@@ -48,6 +48,10 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/docs/dropdown-doc/dropdown-doc.component').then((m) => m.DropdownDocComponent),
       },
       {
+        path: 'datepicker',
+        loadComponent: () => import('./modules/docs/datepicker-doc/datepicker-doc.component').then((m) => m.DatepickerDocComponent),
+      },
+      {
         path: 'forms',
         loadComponent: () => import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
       },

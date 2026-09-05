@@ -216,13 +216,13 @@ export class ButtonComponent {
         case 'secondary':
         case 'light':
           classes.push(
-            'text-[#1E2939]',
+            'text-heading',
             'bg-white',
             'border',
-            'border-[#E5E7EB]',
-            'hover:bg-[#F3F4F6]',
-            'active:bg-[#E5E7EB]',
-            'focus:ring-slate-200',
+            'border-default',
+            'hover:bg-neutral-secondary',
+            'active:bg-neutral-tertiary',
+            'focus:ring-brand-100',
             'dark:bg-slate-900',
             'dark:border-slate-700',
             'dark:text-slate-200',
@@ -253,11 +253,11 @@ export class ButtonComponent {
       switch (c) {
         case 'ghost':
           classes.push(
-            'text-[#4A5565]',
+            'text-body',
             'bg-transparent',
-            'hover:bg-[#F3F4F6]',
-            'active:bg-[#E5E7EB]',
-            'focus:ring-slate-200',
+            'hover:bg-neutral-secondary',
+            'active:bg-neutral-tertiary',
+            'focus:ring-brand-100',
             'dark:text-slate-300',
             'dark:hover:bg-slate-800'
           );
@@ -265,15 +265,15 @@ export class ButtonComponent {
         case 'tertiary':
         case 'alternative':
         case 'secondary':
-          // White Button in Figma (border #E5E7EB, text #1E2939, hover #F3F4F6, active #E5E7EB)
+          // White Button in Figma (border-default, text-heading, hover bg-neutral-secondary)
           classes.push(
-            'text-[#1E2939]',
+            'text-heading',
             'bg-white',
             'border',
-            'border-[#E5E7EB]',
-            'hover:bg-[#F3F4F6]',
-            'active:bg-[#E5E7EB]',
-            'focus:ring-slate-200',
+            'border-default',
+            'hover:bg-neutral-secondary',
+            'active:bg-neutral-tertiary',
+            'focus:ring-brand-100',
             'dark:bg-slate-900',
             'dark:text-slate-100',
             'dark:border-slate-700',

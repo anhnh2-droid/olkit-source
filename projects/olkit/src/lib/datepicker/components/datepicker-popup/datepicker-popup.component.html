@@ -1,0 +1,126 @@
+<div
+  class="inline-flex bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl p-5 select-none transition-all"
+  [class.flex-row]="presets().length > 0"
+  [class.flex-col]="presets().length === 0"
+>
+  <!-- Optional Quick Presets Sidebar -->
+  @if (presets().length > 0) {
+    <div class="flex flex-col gap-1 pr-4 mr-4 border-r border-gray-100 dark:border-gray-700 min-w-[130px]">
+      <span class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">
+        Phím tắt
+      </span>
+      @for (preset of presets(); track preset.label) {
+        <button
+          type="button"
+          (click)="applyPreset(preset)"
+          class="text-left px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
+        >
+          {{ preset.label }}
+        </button>
+      }
+    </div>
+  }
+
+  <!-- Calendar Content -->
+  @if (dualMonth() && state.viewMode() === 'day') {
+    <!-- Dual-Month Side-by-Side View -->
+    <div class="flex flex-col">
+      <div class="flex items-start gap-6">
+        <!-- Month 1 (Left) -->
+        <div class="flex flex-col w-[252px]">
+          <div class="flex items-center justify-between w-full pb-2 mb-2 border-b border-gray-100 dark:border-gray-700">
+            <button
+              type="button"
+              (click)="state.navigatePrevious()"
+              class="inline-flex items-center justify-center w-8 h-8 text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+              aria-label="Previous Month"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span class="text-sm font-semibold text-[#101828] dark:text-white select-none">
+              {{ state.headerTitle() }}
+            </span>
+            <button
+              type="button"
+              (click)="state.navigateNext()"
+              class="inline-flex items-center justify-center w-8 h-8 text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+              aria-label="Next Month"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <ol-day-view [customMatrix]="state.dayMatrix()" (daySelect)="onDaySelected($event)" />
+        </div>
+
+        <!-- Month 2 (Right) -->
+        <div class="flex flex-col w-[252px]">
+          <div class="flex items-center justify-between w-full pb-2 mb-2 border-b border-gray-100 dark:border-gray-700">
+            <button
+              type="button"
+              (click)="state.navigatePrevious()"
+              class="inline-flex items-center justify-center w-8 h-8 text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+              aria-label="Previous Month"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span class="text-sm font-semibold text-[#101828] dark:text-white select-none">
+              {{ state.headerTitleNextMonth() }}
+            </span>
+            <button
+              type="button"
+              (click)="state.navigateNext()"
+              class="inline-flex items-center justify-center w-8 h-8 text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+              aria-label="Next Month"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <ol-day-view [customMatrix]="state.dayMatrixNextMonth()" (daySelect)="onDaySelected($event)" />
+        </div>
+      </div>
+
+      <!-- Footer Spanning Both Calendars -->
+      @if (showFooter()) {
+        <ol-datepicker-footer
+          (clearClick)="onFooterClear()"
+          (todayClick)="onFooterToday()"
+        />
+      }
+    </div>
+  } @else {
+    <!-- Single Calendar Content -->
+    <div class="flex flex-col w-[252px]">
+      <!-- Header -->
+      <ol-datepicker-header />
+
+      <!-- Views Switcher -->
+      @switch (state.viewMode()) {
+        @case ('day') {
+          <ol-day-view (daySelect)="onDaySelected($event)" />
+        }
+        @case ('month') {
+          <ol-month-view />
+        }
+        @case ('year') {
+          <ol-year-view />
+        }
+      }
+
+      <!-- Footer -->
+      @if (showFooter()) {
+        <ol-datepicker-footer
+          (clearClick)="onFooterClear()"
+          (todayClick)="onFooterToday()"
+        />
+      }
+    </div>
+  }
+</div>

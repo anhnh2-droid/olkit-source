@@ -1,65 +1,690 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Form Controls</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-brand-700 dark:text-brand-300">Form Controls & Inputs</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3279:34618</span>
   </div>
-  <p class="text-base text-body">
-    Các thành phần nhập liệu bao gồm Input, Toggle, Checkbox, Radio và Select.
+  <p class="text-base text-body leading-relaxed">
+    Toàn bộ hệ thống Form Controls được xây dựng chuẩn xác 100% theo Figma Ôn Luyện Design System (Node 3279:34618): Đầy đủ 4 cấp kích thước (sm 36px, md 40px, lg 48px, xl 52px), bo góc chuẩn (8px), các nhóm tương tác gắn kèm (Attached Search, Attached Currency, Attached Dropdowns, Date Range), 7 trạng thái xác thực cùng mã nguồn HTML và TypeScript đầy đủ cho từng phần.
   </p>
 </header>
 
+<!-- ========================================================================= -->
+<!-- 1. Figma Component Matrix: 4 Sizes x All States (Khớp 100% Ảnh Figma) -->
+<!-- ========================================================================= -->
 <app-doc-example
-  title="1. Text Input"
-  description="Thành phần Input với nhãn label và dòng trợ giúp helperText."
-  [htmlCode]="inputCode"
+  title="1. Figma Component Matrix (4 Sizes x All States)"
+  description="Bảng ma trận linh kiện Input chuẩn Figma gồm 4 kích thước (sm, md, lg, xl) x các trạng thái (Placeholder, Focus/Typing, Filled, Disabled) kèm User icon bên trái và Close icon bên phải."
+  [htmlCode]="inputSizesCode"
+  [tsCode]="inputSizesTs"
 >
-  <div class="max-w-md">
-    <ol-input label="Địa chỉ Email" placeholder="name@onluyen.vn" helperText="Chúng tôi không bao giờ chia sẻ email của bạn." />
+  <div class="overflow-x-auto pb-4">
+    <div class="min-w-[900px] space-y-3">
+      <!-- Header Row -->
+      <div class="grid grid-cols-5 gap-4 px-2 text-xs font-semibold text-body dark:text-gray-400 uppercase tracking-wider">
+        <div class="w-24">Size</div>
+        <div>1. Placeholder (Default)</div>
+        <div>2. Typing (Focus)</div>
+        <div>3. Filled</div>
+        <div>4. Disabled</div>
+      </div>
+
+      <!-- Row 1: Small (sm - 36px) -->
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
+        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Small (36px)</div>
+        <ol-input size="sm" placeholder="Placeholder text" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="sm" [value]="'Write some text he|'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="sm" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="sm" [disabled]="true" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+      </div>
+
+      <!-- Row 2: Medium (md - 40px Default) -->
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
+        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Medium (40px)</div>
+        <ol-input size="md" placeholder="Placeholder text" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="md" [value]="'Write some text he|'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="md" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="md" [disabled]="true" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+      </div>
+
+      <!-- Row 3: Large (lg - 48px) -->
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
+        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Large (48px)</div>
+        <ol-input size="lg" placeholder="Placeholder text" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="lg" [value]="'Write some text he|'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="lg" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="lg" [disabled]="true" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+      </div>
+
+      <!-- Row 4: Extra Large (xl - 52px) -->
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
+        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Extra Large (52px)</div>
+        <ol-input size="xl" placeholder="Placeholder text" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="xl" [value]="'Write some text he|'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="xl" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="xl" [disabled]="true" [value]="'name@company.com'" [leftIcon]="true" [rightIcon]="true" />
+      </div>
+    </div>
   </div>
 </app-doc-example>
 
+<!-- ========================================================================= -->
+<!-- 2. Validation & Interaction States -->
+<!-- ========================================================================= -->
 <app-doc-example
-  title="2. Toggle Switch"
-  description="Công tắc gạt bật tắt trạng thái."
-  [htmlCode]="toggleCode"
+  title="2. Validation & Interaction States"
+  description="7 trạng thái tương tác hoàn chỉnh: Default, Focus, Filled, Read-only, Disabled, Success và Error."
+  [htmlCode]="inputStatesCode"
+  [tsCode]="inputStatesTs"
 >
-  <div class="max-w-md">
-    <ol-toggle label="Bật nhận thông báo qua email" />
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <ol-input
+      label="1. Trạng thái Mặc định"
+      placeholder="Nhập họ và tên..."
+      helperText="Đây là mô tả hướng dẫn nhập liệu."
+      [(value)]="defaultVal"
+    />
+
+    <ol-input
+      label="2. Đang nhập liệu (Focus / Typing)"
+      [(value)]="typingVal"
+      helperText="Khung viền chuyển sang màu thương hiệu."
+    />
+
+    <ol-input
+      label="3. Đã điền thông tin (Filled)"
+      [(value)]="filledVal"
+      helperText="Dữ liệu đã sẵn sàng để gửi."
+    />
+
+    <ol-input
+      label="4. Chỉ đọc (Read-only)"
+      [readonly]="true"
+      [(value)]="readonlyVal"
+      helperText="Giá trị cố định, không thể chỉnh sửa."
+    />
+
+    <ol-input
+      label="5. Vô hiệu hóa (Disabled)"
+      [disabled]="true"
+      [(value)]="disabledVal"
+      helperText="Trường này tạm thời bị khóa."
+    />
+
+    <ol-input
+      label="6. Hợp lệ (Success State)"
+      state="success"
+      [(value)]="successVal"
+      helperText="Mã giảm giá đã áp dụng thành công!"
+    />
+
+    <ol-input
+      label="7. Báo lỗi (Error State)"
+      state="error"
+      [(value)]="errorVal"
+      helperText="Email không đúng định dạng. Vui lòng kiểm tra lại."
+    />
   </div>
 </app-doc-example>
 
+<!-- ========================================================================= -->
+<!-- 3. Icons & Add-on Text (Prefix, Suffix, Password Toggle) -->
+<!-- ========================================================================= -->
 <app-doc-example
-  title="3. Checkbox"
-  description="Hộp kiểm chọn lựa đơn hoặc nhiều tuỳ chọn."
-  [htmlCode]="checkboxCode"
+  title="3. Icons & Add-on Text (Prefix, Suffix, Password Toggle)"
+  description="Hỗ trợ chèn icon bên trái/phải, tiền tố cố định (Prefix), hậu tố (Suffix), hoặc nút ẩn/hiện mật khẩu."
+  [htmlCode]="inputIconsAddonsCode"
+  [tsCode]="inputIconsAddonsTs"
 >
-  <div class="max-w-md">
-    <ol-checkbox label="Tôi đồng ý với các điều khoản dịch vụ" />
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Left Icon -->
+    <ol-input
+      label="Địa chỉ hòm thư (Left Icon)"
+      placeholder="email@domain.com"
+      [leftIcon]="true"
+      [(value)]="emailVal"
+    >
+      <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+    </ol-input>
+
+    <!-- Prefix Add-on -->
+    <ol-input
+      label="Đường dẫn hồ sơ (Prefix Add-on)"
+      prefixText="https://onluyen.vn/u/"
+      placeholder="username"
+      [(value)]="websiteVal"
+    />
+
+    <!-- Suffix Add-on -->
+    <ol-input
+      label="Mức học phí niêm yết (Suffix Add-on)"
+      suffixText="VNĐ"
+      placeholder="0"
+      [(value)]="priceVal"
+    />
+
+    <!-- Password Input with Toggle Eye Button -->
+    <ol-input
+      label="Mật khẩu tài khoản (Password Toggle)"
+      [type]="showPassword() ? 'text' : 'password'"
+      [rightIcon]="true"
+      [(value)]="passwordVal"
+      rightHelperText="Quên mật khẩu?"
+    >
+      <button
+        rightIcon
+        type="button"
+        (click)="showPassword.set(!showPassword())"
+        class="pointer-events-auto p-1 text-body-subtle hover:text-body focus:outline-none cursor-pointer"
+        title="Bật/tắt hiển thị mật khẩu"
+      >
+        @if (!showPassword()) {
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        } @else {
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+          </svg>
+        }
+      </button>
+    </ol-input>
   </div>
 </app-doc-example>
 
+<!-- ========================================================================= -->
+<!-- 4. Add-on Icon Inputs (Khung Icon có viền phân cách riêng) -->
+<!-- ========================================================================= -->
 <app-doc-example
-  title="4. Radio Buttons"
-  description="Nút radio chọn lựa đơn mục trong cùng một nhóm name."
-  [htmlCode]="radioCode"
+  title="4. Add-on Icon Inputs (Khung Icon có viền phân cách riêng)"
+  description="Biến thể Add-on Icon theo Figma với ô chứa icon bên trái có viền phân cách riêng biệt."
+  [htmlCode]="addOnIconCode"
+  [tsCode]="addOnIconTs"
 >
-  <div class="max-w-md space-y-2">
-    <ol-radio name="plan" label="Gói Cá Nhân (Cơ bản)" />
-    <ol-radio name="plan" label="Gói Nhóm (Nâng cao)" />
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <ol-input
+      label="Tìm kiếm nội dung học tập"
+      [addOnIcon]="true"
+      placeholder="Nhập từ khóa tìm kiếm..."
+      [(value)]="addonSearchVal"
+    >
+      <svg addOnIcon class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+    </ol-input>
+
+    <ol-input
+      label="Hòm thư liên hệ hỗ trợ"
+      [addOnIcon]="true"
+      placeholder="contact@onluyen.vn"
+      [(value)]="addonMailVal"
+    >
+      <svg addOnIcon class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+    </ol-input>
   </div>
 </app-doc-example>
 
+<!-- ========================================================================= -->
+<!-- 5. Figma Attached Dropdown & Action Combinations (Chuẩn 100% Figma Node 3279:34618) -->
+<!-- ========================================================================= -->
 <app-doc-example
-  title="5. Select Dropdown"
-  description="Thành phần chọn lựa Select với danh sách các options."
-  [htmlCode]="selectCode"
+  title="5. Figma Attached Dropdowns & Combined Action Groups"
+  description="Các tổ hợp gắn liền đặc trưng trong Figma: Tìm kiếm kèm danh mục thả xuống & nút hành động, Nhập tiền tệ hai đầu thả xuống, Nút trạng thái kèm nút xóa và Ô chọn khoảng ngày Từ - Đến."
+  [htmlCode]="figmaAttachedCombinationsCode"
+  [tsCode]="figmaAttachedCombinationsTs"
 >
-  <div class="max-w-md">
-    <ol-select label="Chọn môn học">
-      <option value="math">Toán học</option>
-      <option value="phys">Vật lý</option>
-      <option value="chem">Hóa học</option>
-      <option value="eng">Tiếng Anh</option>
-    </ol-select>
+  <div class="space-y-6">
+    <!-- Combination 1: Category Dropdown + Search Input + Attached Search Button -->
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Tìm kiếm theo danh mục với nút đính kèm (Figma Search Group)</label>
+      <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
+        <button type="button" class="px-3.5 py-2.5 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+          <span>Tất cả danh mục</span>
+          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <input type="text" placeholder="Tìm kiếm mockups, bài giảng, đề thi..." class="w-full px-3.5 py-2.5 text-sm bg-neutral-secondary text-body outline-none" />
+        <button type="button" class="px-5 py-2.5 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Tìm kiếm</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Combination 2: Currency Dual Dropdown (Sell + Amount + USD/VND) -->
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Nhập số tiền và loại tiền tệ hai đầu (Figma Currency Group)</label>
+      <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default max-w-lg">
+        <button type="button" class="px-3.5 py-2.5 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span>Bán ra</span>
+          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <input type="number" placeholder="500.000" class="w-full px-3.5 py-2.5 text-sm bg-neutral-secondary text-body outline-none" />
+        <button type="button" class="px-3.5 py-2.5 text-sm font-medium text-body bg-neutral-secondary border-s border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span>VNĐ</span>
+          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+      <p class="mt-1.5 text-xs text-body">Cập nhật lần cuối: 20:45, 05/09/2026</p>
+    </div>
+
+    <!-- Combination 3: Date Range (From - To) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl">
+      <ol-input label="Từ ngày (From)" type="date" value="2026-09-01" />
+      <ol-input label="Đến ngày (To)" type="date" value="2026-09-30" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 6. Search Inputs & Action Buttons -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="6. Search Inputs & Action Buttons"
+  description="Các kiểu ô tìm kiếm đơn giản kết hợp nút bấm độc lập."
+  [htmlCode]="searchCombinationsCode"
+  [tsCode]="searchCombinationsTs"
+>
+  <div class="space-y-4 max-w-xl">
+    <ol-input
+      label="Tìm kiếm nhanh"
+      placeholder="Tìm kiếm đề thi, bài giảng..."
+      [leftIcon]="true"
+      [(value)]="searchSimpleVal"
+    >
+      <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+    </ol-input>
+
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Tìm kiếm có nút hành động</label>
+      <div class="flex items-center gap-3">
+        <ol-input
+          placeholder="Tìm kiếm tài liệu học tập..."
+          [leftIcon]="true"
+          [(value)]="searchWithBtnVal"
+          class="w-full"
+        >
+          <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </ol-input>
+        <ol-button color="brand" size="md">Tìm kiếm</ol-button>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 7. Phone Number & Clipboard Copy -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="7. Phone Number & Clipboard Copy Inputs"
+  description="Mẫu nhập số điện thoại kết hợp mã vùng và ô sao chép đường dẫn (Clipboard)."
+  [htmlCode]="phoneInputCode"
+  [tsCode]="phoneInputTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Số điện thoại liên hệ</label>
+      <div class="flex items-center gap-2">
+        <ol-select
+          [options]="[
+            { label: '🇻🇳 +84', value: '+84' },
+            { label: '🇺🇸 +1', value: '+1' },
+            { label: '🇯🇵 +81', value: '+81' }
+          ]"
+          [value]="phoneCountryCode()"
+          class="w-32 shrink-0"
+        />
+        <ol-input
+          type="tel"
+          placeholder="0912 345 678"
+          [(value)]="phoneNumberVal"
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Đường dẫn giới thiệu học viên</label>
+      <div class="flex items-center gap-2">
+        <ol-input
+          [readonly]="true"
+          [value]="inviteUrl()"
+          class="w-full"
+        />
+        <ol-button
+          [color]="isCopied() ? 'success' : 'secondary'"
+          size="md"
+          (btnClick)="copyInviteLink()"
+        >
+          {{ isCopied() ? 'Đã chép!' : 'Sao chép' }}
+        </ol-button>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 8. Form Select Dropdowns -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="8. Select Dropdown Controls"
+  description="Bộ chọn danh sách dạng thả xuống với các kích thước và trạng thái."
+  [htmlCode]="selectDropdownCode"
+  [tsCode]="selectDropdownTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <ol-select
+      label="Khối thi (Small)"
+      size="sm"
+      [options]="[
+        { label: 'Khối A00 (Toán, Lý, Hóa)', value: 'A00' },
+        { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' },
+        { label: 'Khối B00 (Toán, Hóa, Sinh)', value: 'B00' },
+        { label: 'Khối D01 (Toán, Văn, Anh)', value: 'D01' }
+      ]"
+      [value]="'A01'"
+    />
+
+    <ol-select
+      label="Mục tiêu điểm số (Medium)"
+      size="md"
+      [options]="[
+        { label: 'Mục tiêu 7+ điểm', value: '7' },
+        { label: 'Mục tiêu 8+ điểm', value: '8' },
+        { label: 'Mục tiêu 9+ điểm (VIP)', value: '9' }
+      ]"
+      [value]="'9'"
+    />
+
+    <ol-select
+      label="Hình thức học (Large)"
+      size="lg"
+      [options]="[
+        { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
+        { label: 'Kèm 1-1 cùng gia sư', value: '1on1' }
+      ]"
+      [value]="'online'"
+    />
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 9. Textarea & Interactive Comment Box -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="9. Textarea & Interactive Comment Box"
+  description="Khung nhập văn bản nhiều dòng và giao diện khung bình luận tương tác có thanh công cụ đính kèm."
+  [htmlCode]="textareaCode"
+  [tsCode]="textareaTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <ol-textarea
+      label="Ý kiến phản hồi về bài học"
+      placeholder="Nhập nhận xét hoặc câu hỏi của bạn..."
+      [(value)]="feedbackVal"
+      [rows]="4"
+      helperText="Phản hồi của bạn sẽ giúp đội ngũ giảng viên hoàn thiện bài giảng tốt hơn."
+    />
+
+    <ol-textarea
+      [commentBox]="true"
+      placeholder="Viết bình luận hoặc trao đổi trực tiếp với giáo viên..."
+      [rows]="3"
+      (submitComment)="onPostComment($event)"
+    />
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 10. File Upload Input -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="10. File Upload Input"
+  description="Các dạng tải lên tập tin: Kiểu thanh nhập liệu tiêu chuẩn và kiểu khung thả tập tin (Dropzone)."
+  [htmlCode]="fileInputCode"
+  [tsCode]="fileInputTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <ol-file-input
+      label="Chọn tài liệu đính kèm"
+      helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
+      (filesChanged)="uploadedFiles1.set($event)"
+    />
+
+    <ol-file-input
+      label="Kéo thả bài tập về nhà"
+      [dropzone]="true"
+      description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
+      helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
+      (filesChanged)="uploadedFiles2.set($event)"
+    />
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 11. Stepper Counter Input -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="11. Number Stepper Counter"
+  description="Bộ tăng giảm số lượng bài tập, trang tài liệu với nút bấm trực quan."
+  [htmlCode]="stepperCounterCode"
+  [tsCode]="stepperCounterTs"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <ol-input-counter
+      label="Số lượng đề luyện tập"
+      [(value)]="counterVal1"
+      [min]="1"
+      [max]="50"
+      helperText="Tối đa 50 đề/ngày"
+    />
+
+    <ol-input-counter
+      label="Thời gian làm bài (Phút)"
+      [(value)]="counterVal2"
+      [step]="5"
+      [min]="15"
+      [max]="180"
+      helperText="Bước nhảy: 5 phút"
+    />
+
+    <ol-input-counter
+      label="Số lượng học sinh kèm"
+      [(value)]="counterVal3"
+      [disabled]="true"
+      helperText="Không thể thay đổi"
+    />
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 12. OTP / Pin Input & Tag Input -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="12. OTP Pin Code & Tag Chips Inputs"
+  description="Ô nhập mã OTP kích hoạt tài khoản và ô nhập từ khóa dạng thẻ (Tag Chips)."
+  [htmlCode]="otpTagsCode"
+  [tsCode]="otpTagsTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-2">Nhập mã xác thực OTP (6 chữ số)</label>
+      <ol-otp-input
+        [length]="6"
+        [(value)]="otpVal"
+        (completed)="onOtpCompleted($event)"
+        helperText="Mã xác thực đã được gửi tới số điện thoại của bạn."
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-2">Thẻ môn học & Kỹ năng</label>
+      <ol-tag-input
+        placeholder="Nhập tên môn và nhấn Enter..."
+        [(tags)]="sampleTags"
+        helperText="Nhấn Enter hoặc dấu phẩy để thêm thẻ mới."
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 13. Checkbox, Radio, Toggle & Range -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="13. Selection Controls (Checkbox, Radio, Toggle, Range Slider)"
+  description="Các bộ chọn tùy chọn đơn, đa lựa chọn và thanh trượt điều chỉnh giá trị."
+  [htmlCode]="selectionControlsCode"
+  [tsCode]="selectionControlsTs"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div>
+      <span class="block text-sm font-semibold text-slate-800 dark:text-gray-200 mb-2">Checkbox</span>
+      <div class="space-y-2">
+        <ol-checkbox label="Nhận thông báo bài học mới" [(checked)]="cbValue1" />
+        <ol-checkbox label="Tự động nộp bài khi hết giờ" [(checked)]="cbValue2" />
+        <ol-checkbox label="Chế độ thi thử nghiêm ngặt" [disabled]="true" [checked]="true" />
+      </div>
+    </div>
+
+    <div>
+      <span class="block text-sm font-semibold text-slate-800 dark:text-gray-200 mb-2">Radio Group</span>
+      <div class="space-y-2">
+        <ol-radio name="examType" value="easy" label="Mức độ Cơ bản (Dưới 7 điểm)" [(selectedValue)]="selectedRadio" />
+        <ol-radio name="examType" value="medium" label="Mức độ Vận dụng (7 - 9 điểm)" [(selectedValue)]="selectedRadio" />
+        <ol-radio name="examType" value="hard" label="Mức độ Nâng cao (9+ điểm)" [(selectedValue)]="selectedRadio" />
+      </div>
+    </div>
+
+    <div>
+      <span class="block text-sm font-semibold text-slate-800 dark:text-gray-200 mb-2">Toggle Switch</span>
+      <div class="space-y-3">
+        <ol-toggle label="Bật âm thanh hiệu ứng" [(checked)]="toggleVal1" />
+        <ol-toggle label="Chế độ nền tối (Dark mode)" [(checked)]="toggleVal2" />
+      </div>
+    </div>
+
+    <div>
+      <span class="block text-sm font-semibold text-slate-800 dark:text-gray-200 mb-2">Âm lượng phát bài giảng ({{ volumeVal() }}%)</span>
+      <ol-range [(value)]="volumeVal" [min]="0" [max]="100" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 14. Floating Labels -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="14. Floating Labels"
+  description="Nhãn nổi chuyển động mượt mà với 3 biến thể: Outlined, Filled và Standard."
+  [htmlCode]="floatingLabelsCode"
+  [tsCode]="floatingLabelsTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <ol-floating-label variant="outlined" label="Tên tài khoản (Outlined)" value="nguyen_van_a" />
+    <ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" value="contact@onluyen.vn" />
+    <ol-floating-label variant="standard" label="Mã kích hoạt (Standard)" value="ACTIVE-2026" />
+  </div>
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 15. Rich Text Editor -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="15. Rich Text Editor"
+  description="Trình soạn thảo văn bản hỗ trợ in đậm, in nghiêng, trích dẫn, danh sách và liên kết."
+  [htmlCode]="richTextCode"
+  [tsCode]="richTextTs"
+>
+  <ol-rich-text-editor
+    label="Soạn thảo câu hỏi hoặc ghi chú học tập"
+    [(content)]="richTextContent"
+  />
+</app-doc-example>
+
+<!-- ========================================================================= -->
+<!-- 16. Real-World Interactive Form -->
+<!-- ========================================================================= -->
+<app-doc-example
+  title="16. Real-World Form: Đăng ký tư vấn học tập"
+  description="Mẫu form liên hệ và đăng ký học tập thực tế kết hợp hoàn chỉnh các component trong Design System."
+  [htmlCode]="contactFormCode"
+  [tsCode]="contactFormTs"
+>
+  <div class="max-w-2xl bg-neutral-primary border border-default rounded-2xl p-6 shadow-xs">
+    <h3 class="text-lg font-bold text-brand-700 mb-1">Đăng ký nhận tư vấn lộ trình học 1-1</h3>
+    <p class="text-sm text-body mb-6">Điền thông tin bên dưới để chuyên gia giáo dục Ôn Luyện hỗ trợ bạn xây dựng lộ trình bứt phá điểm số.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <ol-input
+        label="Họ và tên lót"
+        [required]="true"
+        placeholder="Nguyễn"
+        [(value)]="contactForm().lastName"
+      />
+      <ol-input
+        label="Tên học viên"
+        [required]="true"
+        placeholder="Văn A"
+        [(value)]="contactForm().firstName"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <ol-input
+        label="Địa chỉ Email"
+        type="email"
+        placeholder="name@company.com"
+        [(value)]="contactForm().email"
+      />
+      <ol-input
+        label="Số điện thoại"
+        type="tel"
+        placeholder="0912 345 678"
+        [(value)]="contactForm().phone"
+      />
+    </div>
+
+    <div class="mb-4">
+      <ol-select
+        label="Môn học quan tâm"
+        [options]="[
+          { label: 'Toán học 12 & Luyện thi THPT', value: 'math' },
+          { label: 'Tiếng Anh IELTS / THPT', value: 'english' },
+          { label: 'Vật lý 12 nâng cao', value: 'physics' },
+          { label: 'Hóa học 12', value: 'chemistry' }
+        ]"
+        [value]="contactForm().subject"
+      />
+    </div>
+
+    <div class="mb-4">
+      <ol-textarea
+        label="Mục tiêu điểm số hoặc khó khăn cần hỗ trợ"
+        placeholder="Ví dụ: Em muốn đạt 9+ môn Toán khối A..."
+        [(value)]="contactForm().message"
+        [rows]="3"
+      />
+    </div>
+
+    <div class="mb-6">
+      <ol-checkbox
+        label="Tôi đồng ý nhận tài liệu học tập miễn phí qua Zalo / Email"
+        [checked]="true"
+      />
+    </div>
+
+    <div class="flex items-center justify-end gap-3">
+      <ol-button color="secondary" size="md">Hủy bỏ</ol-button>
+      <ol-button color="brand" size="md">Gửi yêu cầu tư vấn</ol-button>
+    </div>
   </div>
 </app-doc-example>

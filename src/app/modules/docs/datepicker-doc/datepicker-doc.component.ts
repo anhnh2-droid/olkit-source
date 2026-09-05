@@ -1,0 +1,290 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
+import {
+  DatepickerComponent,
+  DateRangePickerComponent,
+  DatepickerPreset,
+  DateRange,
+  formatDate,
+} from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-datepicker-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    DatepickerComponent,
+    DateRangePickerComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './datepicker-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DatepickerDocComponent {
+  // Live states for demos
+  readonly singleDate = signal<Date | null>(new Date());
+  readonly rangeDate = signal<DateRange | null>([
+    new Date(2025, 5, 10),
+    new Date(2025, 5, 20),
+  ]);
+  readonly constrainedDate = signal<Date | null>(null);
+  readonly inlineDate = signal<Date | null>(new Date());
+
+  // Reactive Form Control demo
+  readonly reactiveControl = new FormControl<Date | null>(new Date());
+
+  // Date constraints
+  readonly minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 5);
+  readonly maxDate = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 25);
+  readonly weekendDays = [0, 6]; // Sun, Sat
+
+  // Quick presets for DateRangePicker
+  readonly customPresets: DatepickerPreset[] = [
+    {
+      label: 'Hôm nay',
+      range: () => {
+        const today = new Date();
+        return [today, today];
+      },
+    },
+    {
+      label: '7 ngày qua',
+      range: () => {
+        const end = new Date();
+        const start = new Date();
+        start.setDate(start.getDate() - 6);
+        return [start, end];
+      },
+    },
+    {
+      label: '30 ngày qua',
+      range: () => {
+        const end = new Date();
+        const start = new Date();
+        start.setDate(start.getDate() - 29);
+        return [start, end];
+      },
+    },
+    {
+      label: 'Tháng này',
+      range: () => {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), now.getMonth(), 1);
+        const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+        return [start, end];
+      },
+    },
+  ];
+
+  formatSingle(d: Date | null): string {
+    return d ? formatDate(d, 'DD/MM/YYYY') : '(Chưa chọn)';
+  }
+
+  formatRange(r: DateRange | null): string {
+    if (!r || (!r[0] && !r[1])) return '(Chưa chọn)';
+    const start = r[0] ? formatDate(r[0], 'DD/MM/YYYY') : '...';
+    const end = r[1] ? formatDate(r[1], 'DD/MM/YYYY') : '...';
+    return `${start} - ${end}`;
+  }
+
+  // Snippets
+  readonly basicSnippet = `<!-- 1. Single Datepicker cơ bản -->
+<ol-datepicker [(value)]="singleDate" placeholder="Chọn ngày" />
+
+<!-- Có Label, Helper text và Required -->
+<ol-datepicker
+  [(value)]="singleDate"
+  label="Ngày sinh"
+  helperText="Định dạng DD/MM/YYYY"
+  [required]="true"
+/>`;
+
+  readonly rangeSnippet = `<!-- 2. Date Range Picker (Figma Dual Inputs & Dual Month View) -->
+<ol-date-range-picker
+  [(value)]="rangeDate"
+  variant="dual-inputs"
+  [dualMonth]="true"
+  [showInfoIcon]="true"
+  fromLabel="From"
+  toLabel="To"
+  [required]="true"
+  [presets]="customPresets"
+/>
+
+<!-- Hoặc dạng Joined Input nối tiếp -->
+<ol-date-range-picker
+  [(value)]="rangeDate"
+  variant="joined"
+  label="Khoảng thời gian chiến dịch"
+  [dualMonth]="true"
+/>`;
+
+  readonly constraintsSnippet = `<!-- 3. Giới hạn Min/Max & Khóa ngày cuối tuần -->
+<ol-datepicker
+  [(value)]="constrainedDate"
+  label="Ngày làm việc"
+  [minDate]="minDate"
+  [maxDate]="maxDate"
+  [daysDisabled]="[0, 6]"
+  helperText="Chỉ chọn ngày từ ngày 5 tháng này đến 25 tháng sau, trừ T7 & CN"
+/>`;
+
+  readonly inlineSnippet = `<!-- 4. Lịch nhúng trực tiếp (Inline Calendar) -->
+<ol-datepicker [inline]="true" [(value)]="inlineDate" />
+
+<ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />`;
+
+  readonly reactiveSnippet = `<!-- 5. Tích hợp Reactive Forms -->
+<ol-datepicker [formControl]="reactiveControl" label="Chọn ngày đăng ký" />`;
+
+  readonly basicTs = `import { Component, signal } from '@angular/core';
+import { DatepickerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [DatepickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly singleDate = signal<Date | null>(new Date());
+}`;
+
+  readonly rangeTs = `import { Component, signal } from '@angular/core';
+import { DateRangePickerComponent, DatepickerPreset, DateRange } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [DateRangePickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly rangeDate = signal<DateRange | null>([
+    new Date(2025, 5, 10),
+    new Date(2025, 5, 20),
+  ]);
+
+  readonly customPresets: DatepickerPreset[] = [
+    { label: 'Hôm nay', range: () => [new Date(), new Date()] },
+    {
+      label: '7 ngày qua',
+      range: () => {
+        const start = new Date();
+        start.setDate(start.getDate() - 6);
+        return [start, new Date()];
+      },
+    },
+    {
+      label: '30 ngày qua',
+      range: () => {
+        const start = new Date();
+        start.setDate(start.getDate() - 29);
+        return [start, new Date()];
+      },
+    },
+    {
+      label: 'Tháng này',
+      range: () => {
+        const now = new Date();
+        return [
+          new Date(now.getFullYear(), now.getMonth(), 1),
+          new Date(now.getFullYear(), now.getMonth() + 1, 0),
+        ];
+      },
+    },
+  ];
+}`;
+
+  readonly constraintsTs = `import { Component, signal } from '@angular/core';
+import { DatepickerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [DatepickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly constrainedDate = signal<Date | null>(null);
+
+  readonly minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 5);
+  readonly maxDate = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 25);
+  readonly weekendDays = [0, 6]; // 0: CN, 6: T7
+}`;
+
+  readonly inlineTs = `import { Component, signal } from '@angular/core';
+import { DatepickerComponent, DateRangePickerComponent, DateRange } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [DatepickerComponent, DateRangePickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly inlineDate = signal<Date | null>(new Date());
+  readonly rangeDate = signal<DateRange | null>([new Date(), new Date()]);
+}`;
+
+  readonly reactiveTs = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { DatepickerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [ReactiveFormsModule, DatepickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  readonly reactiveControl = new FormControl<Date | null>(new Date());
+}`;
+
+  // API docs
+  readonly datepickerProps: DocApiProperty[] = [
+    { name: 'value', type: 'Date | null', default: 'null', description: 'Model ngày được chọn (hỗ trợ two-way binding [(value)] hoặc ngModel).' },
+    { name: 'placeholder', type: 'string', default: "'Select date'", description: 'Văn bản gợi ý trong ô input.' },
+    { name: 'label', type: 'string', default: "''", description: 'Nhãn tiêu đề hiển thị phía trên input.' },
+    { name: 'helperText', type: 'string', default: "''", description: 'Đoạn văn bản hướng dẫn/chú thích bên dưới.' },
+    { name: 'required', type: 'boolean', default: 'false', description: 'Hiển thị dấu hoa thị màu đỏ bắt buộc.' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Vô hiệu hóa toàn bộ input và popup.' },
+    { name: 'format', type: 'string', default: "'DD/MM/YYYY'", description: 'Định dạng hiển thị chuỗi ngày tháng.' },
+    { name: 'minDate', type: 'Date | null', default: 'null', description: 'Ngày nhỏ nhất có thể chọn.' },
+    { name: 'maxDate', type: 'Date | null', default: 'null', description: 'Ngày lớn nhất có thể chọn.' },
+    { name: 'daysDisabled', type: 'number[]', default: '[]', description: 'Danh sách các thứ trong tuần bị vô hiệu hóa (0: CN, 1: T2, ..., 6: T7).' },
+    { name: 'datesDisabled', type: 'Date[]', default: '[]', description: 'Danh sách các ngày cụ thể bị vô hiệu hóa.' },
+    { name: 'datesEnabled', type: 'Date[]', default: '[]', description: 'Danh sách các ngày cụ thể được phép chọn.' },
+    { name: 'inline', type: 'boolean', default: 'false', description: 'Hiển thị lịch nhúng tĩnh không kèm ô input và popup dropdown.' },
+    { name: 'showFooter', type: 'boolean', default: 'true', description: 'Hiển thị thanh tác vụ chứa nút Clear và Today.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích thước của ô input.' },
+    { name: 'clearable', type: 'boolean', default: 'true', description: 'Cho phép nút xóa nhanh bên trong input.' },
+  ];
+
+  readonly datepickerEvents: DocApiEvent[] = [
+    { name: 'dateChange', type: 'Date | null', description: 'Sự kiện phát ra khi người dùng chọn hoặc xóa ngày.' },
+  ];
+
+  readonly rangeProps: DocApiProperty[] = [
+    { name: 'value', type: '[Date | null, Date | null] | null', default: 'null', description: 'Model dải ngày được chọn (Start & End).' },
+    { name: 'startPlaceholder', type: 'string', default: "'Start date'", description: 'Placeholder cho ô ngày bắt đầu.' },
+    { name: 'endPlaceholder', type: 'string', default: "'End date'", description: 'Placeholder cho ô ngày kết thúc.' },
+    { name: 'presets', type: 'DatepickerPreset[]', default: '[]', description: 'Danh sách các phím tắt chọn nhanh (Hôm nay, 7 ngày qua, v.v.).' },
+    { name: 'label', type: 'string', default: "''", description: 'Nhãn tiêu đề phía trên nhóm input.' },
+    { name: 'minDate / maxDate', type: 'Date | null', default: 'null', description: 'Giới hạn khoảng ngày khả dụng.' },
+  ];
+
+  readonly rangeEvents: DocApiEvent[] = [
+    { name: 'rangeChange', type: '[Date | null, Date | null] | null', description: 'Sự kiện phát ra khi hoàn tất chọn dải ngày.' },
+  ];
+}

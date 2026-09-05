@@ -1,0 +1,16 @@
+<div class="flex flex-col gap-2 w-full py-2">
+  @for (row of state.yearDecadeData().matrix; track $index) {
+    <div class="grid grid-cols-3 gap-2">
+      @for (cell of row; track cell.year) {
+        <button
+          type="button"
+          [class]="getCellClasses(cell)"
+          [disabled]="cell.isDisabled"
+          (click)="onYearClick(cell)"
+        >
+          {{ cell.year }}
+        </button>
+      }
+    </div>
+  }
+</div>

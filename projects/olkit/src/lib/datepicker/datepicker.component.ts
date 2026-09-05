@@ -1,17 +1,217 @@
-import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  forwardRef,
+  HostListener,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  computed,
+  effect,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
+import { DatepickerStateService } from './services/datepicker-state.service';
+import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
+import { DatepickerSize } from './datepicker.types';
+import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
 @Component({
-  selector: 'fb-datepicker',
+  selector: 'ol-datepicker, fb-datepicker',
   standalone: true,
+  imports: [CommonModule, FormsModule, DatepickerPopupComponent],
+  providers: [
+    DatepickerStateService,
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => DatepickerComponent),
+      multi: true,
+    },
+  ],
   templateUrl: './datepicker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'relative inline-block w-full max-w-sm',
+    '[class.z-50]': 'isOpen()',
+  },
 })
-export class DatepickerComponent {
+export class DatepickerComponent implements ControlValueAccessor {
+  readonly state = inject(DatepickerStateService);
+  private readonly hostEl = inject(ElementRef);
+
+  // Inputs & Models
   readonly value = model<Date | null>(null);
   readonly placeholder = input<string>('Select date');
-  readonly title = input<string>('');
+  readonly label = input<string>('');
+  readonly helperText = input<string>('');
+  readonly required = input<boolean>(false);
+  readonly disabled = input<boolean>(false);
+  readonly format = input<string>('DD/MM/YYYY');
+  readonly minDate = input<Date | null>(null);
+  readonly maxDate = input<Date | null>(null);
+  readonly daysDisabled = input<number[]>([]);
+  readonly datesDisabled = input<Date[]>([]);
+  readonly datesEnabled = input<Date[]>([]);
+  readonly showFooter = input<boolean>(true);
+  readonly inline = input<boolean>(false);
+  readonly size = input<DatepickerSize>('md');
+  readonly clearable = input<boolean>(true);
 
-  selectDate(date: Date): void {
-    // Logic to be implemented
+  // Outputs
+  readonly dateChange = output<Date | null>();
+
+  // Internal state
+  readonly isOpen = signal<boolean>(false);
+  readonly inputValue = signal<string>('');
+
+  private onChange: (val: Date | null) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor() {
+    // Sync external constraints into state
+    effect(() => {
+      this.state.minDate.set(this.minDate());
+      this.state.maxDate.set(this.maxDate());
+      this.state.daysDisabled.set(this.daysDisabled());
+      this.state.datesDisabled.set(this.datesDisabled());
+      this.state.datesEnabled.set(this.datesEnabled());
+    });
+
+    // Sync value changes to state and input string
+    effect(() => {
+      const val = this.value();
+      this.state.initSingle(val);
+      this.inputValue.set(val ? formatDate(val, this.format()) : '');
+    });
+  }
+
+  readonly inputSizeClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'py-2 px-3 ps-9 text-xs rounded-lg';
+      case 'lg':
+        return 'py-3.5 px-4 ps-11 text-base rounded-xl';
+      case 'md':
+      default:
+        return 'py-2.5 px-3.5 ps-10 text-sm rounded-xl';
+    }
+  });
+
+  readonly iconSizeClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'w-3.5 h-3.5 text-gray-500 start-3';
+      case 'lg':
+        return 'w-5 h-5 text-gray-500 start-3.5';
+      case 'md':
+      default:
+        return 'w-4 h-4 text-gray-500 start-3.5';
+    }
+  });
+
+  // ControlValueAccessor
+  writeValue(val: Date | null | string): void {
+    let d: Date | null = null;
+    if (val instanceof Date) {
+      d = startOfDay(val);
+    } else if (typeof val === 'string' && val.trim()) {
+      d = parseDate(val, this.format());
+    }
+    this.value.set(d);
+  }
+
+  registerOnChange(fn: (val: Date | null) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+    // handled via disabled input or ngControl
+  }
+
+  togglePopup(event?: MouseEvent): void {
+    if (this.disabled() || this.inline()) return;
+    if (event) {
+      event.stopPropagation();
+    }
+    this.isOpen.update((v) => !v);
+    if (this.isOpen()) {
+      this.state.initSingle(this.value());
+    } else {
+      this.onTouched();
+    }
+  }
+
+  closePopup(): void {
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.onTouched();
+    }
+  }
+
+  onValueSelected(val: Date | [Date | null, Date | null]): void {
+    if (val instanceof Date) {
+      const selected = startOfDay(val);
+      this.value.set(selected);
+      this.onChange(selected);
+      this.dateChange.emit(selected);
+      if (!this.inline()) {
+        this.closePopup();
+      }
+    }
+  }
+
+  onPopupClear(): void {
+    this.value.set(null);
+    this.onChange(null);
+    this.dateChange.emit(null);
+    if (!this.inline()) {
+      this.closePopup();
+    }
+  }
+
+  onInputChange(val: string): void {
+    this.inputValue.set(val);
+    const parsed = parseDate(val, this.format());
+    if (parsed) {
+      this.value.set(parsed);
+      this.onChange(parsed);
+      this.dateChange.emit(parsed);
+      this.state.initSingle(parsed);
+    } else if (!val.trim()) {
+      this.value.set(null);
+      this.onChange(null);
+      this.dateChange.emit(null);
+      this.state.initSingle(null);
+    }
+  }
+
+  clearInput(event: MouseEvent): void {
+    event.stopPropagation();
+    this.value.set(null);
+    this.inputValue.set('');
+    this.onChange(null);
+    this.dateChange.emit(null);
+    this.state.clear();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.inline()) return;
+    const clickedInside = this.hostEl.nativeElement.contains(event.target);
+    if (!clickedInside) {
+      this.closePopup();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closePopup();
   }
 }

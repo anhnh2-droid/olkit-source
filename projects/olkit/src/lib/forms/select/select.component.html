@@ -1,11 +1,84 @@
-<div>
+<div class="w-full">
   @if (label()) {
-    <label class="block mb-2 text-sm font-medium text-heading">{{ label() }}</label>
+    <div class="flex items-center justify-between mb-1.5">
+      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-slate-800 dark:text-gray-200">
+        <span>{{ label() }}</span>
+        @if (required() || showAsterisk()) {
+          <span class="text-danger font-bold">*</span>
+        }
+      </label>
+    </div>
   }
-  <select
-    [disabled]="disabled()"
-    class="bg-neutral-primary border border-default text-heading text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
-  >
-    <ng-content />
-  </select>
+
+  <div class="relative flex items-center w-full">
+    @if (leftIcon()) {
+      <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-body-subtle dark:text-gray-400">
+        <ng-content select="[leftIcon]" />
+      </div>
+    }
+
+    <select
+      [id]="id()"
+      [disabled]="disabled()"
+      [(ngModel)]="value"
+      class="block w-full border border-default shadow-xs transition-all duration-150 outline-none appearance-none cursor-pointer pe-10 font-normal"
+      [class.rounded-lg]="true"
+      [class.ps-10]="leftIcon()"
+      [class.ps-3.5]="!leftIcon()"
+      [class.h-9]="size() === 'sm'"
+      [class.text-sm]="size() === 'sm' || size() === 'md'"
+      [class.h-10]="size() === 'md'"
+      [class.h-12]="size() === 'lg'"
+      [class.text-base]="size() === 'lg'"
+      [class.bg-neutral-secondary]="state() === 'default' && !disabled()"
+      [class.text-body]="state() === 'default' && !disabled()"
+      [class.focus:border-brand-700]="state() === 'default' && !disabled()"
+      [class.focus:ring-2]="!disabled()"
+      [class.focus:ring-brand-100]="state() === 'default' && !disabled()"
+      [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
+      [class.bg-danger-soft]="state() === 'error' && !disabled()"
+      [class.border-danger]="state() === 'error' && !disabled()"
+      [class.text-danger-strong]="state() === 'error' && !disabled()"
+      [class.focus:border-danger-strong]="state() === 'error' && !disabled()"
+      [class.focus:ring-red-100]="state() === 'error' && !disabled()"
+      [class.bg-success-soft]="state() === 'success' && !disabled()"
+      [class.border-success]="state() === 'success' && !disabled()"
+      [class.text-success-strong]="state() === 'success' && !disabled()"
+      [class.focus:border-success-strong]="state() === 'success' && !disabled()"
+      [class.focus:ring-green-100]="state() === 'success' && !disabled()"
+      [class.bg-disabled]="disabled()"
+      [class.text-fg-disabled]="disabled()"
+      [class.cursor-not-allowed]="disabled()"
+    >
+      @if (options().length > 0) {
+        @for (opt of options(); track opt.value) {
+          <option [value]="opt.value" [disabled]="opt.disabled">{{ opt.label }}</option>
+        }
+      } @else {
+        <ng-content />
+      }
+    </select>
+
+    <!-- Chevron Down Icon -->
+    <div class="absolute inset-y-0 end-0 flex items-center pe-3.5 pointer-events-none text-body-subtle dark:text-gray-400">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </div>
+
+  @if (helperText()) {
+    <p
+      class="mt-1.5 text-xs"
+      [class.text-body]="state() === 'default'"
+      [class.dark:text-gray-400]="state() === 'default'"
+      [class.text-danger-strong]="state() === 'error'"
+      [class.dark:text-red-400]="state() === 'error'"
+      [class.text-success-strong]="state() === 'success'"
+      [class.dark:text-green-400]="state() === 'success'"
+    >
+      {{ helperText() }}
+    </p>
+  }
 </div>
+

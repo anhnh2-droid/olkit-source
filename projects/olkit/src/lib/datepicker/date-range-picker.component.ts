@@ -1,0 +1,230 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  forwardRef,
+  HostListener,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  computed,
+  effect,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
+import { DatepickerStateService } from './services/datepicker-state.service';
+import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
+import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types';
+import { formatDate, parseDate, startOfDay } from './utils/date-utils';
+
+@Component({
+  selector: 'ol-date-range-picker',
+  standalone: true,
+  imports: [CommonModule, FormsModule, DatepickerPopupComponent],
+  providers: [
+    DatepickerStateService,
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => DateRangePickerComponent),
+      multi: true,
+    },
+  ],
+  templateUrl: './date-range-picker.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'relative inline-block w-full max-w-md',
+    '[class.z-50]': 'isOpen()',
+  },
+})
+export class DateRangePickerComponent implements ControlValueAccessor {
+  readonly state = inject(DatepickerStateService);
+  private readonly hostEl = inject(ElementRef);
+
+  // Inputs & Models
+  readonly value = model<DateRange | null>(null);
+  readonly startPlaceholder = input<string>('Start date');
+  readonly endPlaceholder = input<string>('End date');
+  readonly label = input<string>('');
+  readonly fromLabel = input<string>('From');
+  readonly toLabel = input<string>('To');
+  readonly showInfoIcon = input<boolean>(false);
+  readonly variant = input<'dual-inputs' | 'joined'>('dual-inputs');
+  readonly dualMonth = input<boolean>(true);
+  readonly helperText = input<string>('');
+  readonly required = input<boolean>(false);
+  readonly disabled = input<boolean>(false);
+  readonly format = input<string>('DD/MM/YYYY');
+  readonly minDate = input<Date | null>(null);
+  readonly maxDate = input<Date | null>(null);
+  readonly daysDisabled = input<number[]>([]);
+  readonly datesDisabled = input<Date[]>([]);
+  readonly datesEnabled = input<Date[]>([]);
+  readonly showFooter = input<boolean>(true);
+  readonly presets = input<DatepickerPreset[]>([]);
+  readonly inline = input<boolean>(false);
+  readonly size = input<DatepickerSize>('md');
+  readonly clearable = input<boolean>(true);
+
+  // Outputs
+  readonly rangeChange = output<DateRange | null>();
+
+  // Internal state
+  readonly isOpen = signal<boolean>(false);
+  readonly startInputValue = signal<string>('');
+  readonly endInputValue = signal<string>('');
+
+  private onChange: (val: DateRange | null) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor() {
+    // Sync external constraints into state
+    effect(() => {
+      this.state.minDate.set(this.minDate());
+      this.state.maxDate.set(this.maxDate());
+      this.state.daysDisabled.set(this.daysDisabled());
+      this.state.datesDisabled.set(this.datesDisabled());
+      this.state.datesEnabled.set(this.datesEnabled());
+    });
+
+    // Sync value changes to state and inputs
+    effect(() => {
+      const val = this.value();
+      this.state.initRange(val);
+      const start = val && val[0] ? formatDate(val[0], this.format()) : '';
+      const end = val && val[1] ? formatDate(val[1], this.format()) : '';
+      this.startInputValue.set(start);
+      this.endInputValue.set(end);
+    });
+  }
+
+  readonly inputSizeClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'py-2 px-3 text-xs rounded-lg';
+      case 'lg':
+        return 'py-3.5 px-4 text-base rounded-xl';
+      case 'md':
+      default:
+        return 'py-2.5 px-3.5 text-sm rounded-xl';
+    }
+  });
+
+  // ControlValueAccessor
+  writeValue(val: DateRange | null): void {
+    if (Array.isArray(val)) {
+      const start = val[0] ? startOfDay(val[0]) : null;
+      const end = val[1] ? startOfDay(val[1]) : null;
+      this.value.set([start, end]);
+    } else {
+      this.value.set(null);
+    }
+  }
+
+  registerOnChange(fn: (val: DateRange | null) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+    // handled via disabled input or ngControl
+  }
+
+  togglePopup(event?: MouseEvent): void {
+    if (this.disabled() || this.inline()) return;
+    if (event) {
+      event.stopPropagation();
+    }
+    this.isOpen.update((v) => !v);
+    if (this.isOpen()) {
+      this.state.initRange(this.value());
+    } else {
+      this.onTouched();
+    }
+  }
+
+  closePopup(): void {
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.onTouched();
+    }
+  }
+
+  onValueSelected(val: Date | [Date | null, Date | null]): void {
+    if (Array.isArray(val)) {
+      const start = val[0] ? startOfDay(val[0]) : null;
+      const end = val[1] ? startOfDay(val[1]) : null;
+      const newRange: DateRange = [start, end];
+      this.value.set(newRange);
+      this.onChange(newRange);
+      this.rangeChange.emit(newRange);
+
+      if (start && end && !this.inline()) {
+        this.closePopup();
+      }
+    }
+  }
+
+  onPopupClear(): void {
+    this.value.set(null);
+    this.onChange(null);
+    this.rangeChange.emit(null);
+    if (!this.inline()) {
+      this.closePopup();
+    }
+  }
+
+  onStartInputChange(val: string): void {
+    this.startInputValue.set(val);
+    const parsed = parseDate(val, this.format());
+    const currentEnd = this.value()?.[1] || null;
+    if (parsed) {
+      const range: DateRange = [parsed, currentEnd];
+      this.value.set(range);
+      this.onChange(range);
+      this.rangeChange.emit(range);
+      this.state.initRange(range);
+    }
+  }
+
+  onEndInputChange(val: string): void {
+    this.endInputValue.set(val);
+    const parsed = parseDate(val, this.format());
+    const currentStart = this.value()?.[0] || null;
+    if (parsed) {
+      const range: DateRange = [currentStart, parsed];
+      this.value.set(range);
+      this.onChange(range);
+      this.rangeChange.emit(range);
+      this.state.initRange(range);
+    }
+  }
+
+  clearRange(event: MouseEvent): void {
+    event.stopPropagation();
+    this.value.set(null);
+    this.startInputValue.set('');
+    this.endInputValue.set('');
+    this.onChange(null);
+    this.rangeChange.emit(null);
+    this.state.clear();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.inline()) return;
+    const clickedInside = this.hostEl.nativeElement.contains(event.target);
+    if (!clickedInside) {
+      this.closePopup();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closePopup();
+  }
+}

@@ -1,32 +1,667 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ToggleComponent, InputComponent, SelectComponent, CheckboxComponent, RadioComponent } from '@edmicro/olkit';
+import { FormsModule } from '@angular/forms';
+import {
+  InputComponent,
+  SelectComponent,
+  TextareaComponent,
+  FileInputComponent,
+  InputCounterComponent,
+  OtpInputComponent,
+  TagInputComponent,
+  RichTextEditorComponent,
+  CheckboxComponent,
+  RadioComponent,
+  ToggleComponent,
+  RangeComponent,
+  FloatingLabelComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-forms-doc',
   standalone: true,
-  imports: [CommonModule, ToggleComponent, InputComponent, SelectComponent, CheckboxComponent, RadioComponent, DocExampleComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    InputComponent,
+    SelectComponent,
+    TextareaComponent,
+    FileInputComponent,
+    InputCounterComponent,
+    OtpInputComponent,
+    TagInputComponent,
+    RichTextEditorComponent,
+    CheckboxComponent,
+    RadioComponent,
+    ToggleComponent,
+    RangeComponent,
+    FloatingLabelComponent,
+    ButtonComponent,
+    DocExampleComponent,
+  ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormsDocComponent {
-  readonly inputCode = `<ol-input
-  label="Địa chỉ Email"
-  placeholder="name@onluyen.vn"
-  helperText="Chúng tôi không bao giờ chia sẻ email của bạn."
+  // 1. Input Sizes
+  readonly textValSm = signal<string>('');
+  readonly textValMd = signal<string>('Nguyen Van A');
+  readonly textValLg = signal<string>('');
+  readonly textValXl = signal<string>('');
+
+  // 2. Validation States
+  readonly defaultVal = signal<string>('');
+  readonly typingVal = signal<string>('Write some text he|');
+  readonly filledVal = signal<string>('name@company.com');
+  readonly readonlyVal = signal<string>('read.only@company.com');
+  readonly disabledVal = signal<string>('EDM-STUDENT-88992');
+  readonly successVal = signal<string>('OL-VIP-2026');
+  readonly errorVal = signal<string>('invalid-email-address');
+
+  // 3. Icons & Addons
+  readonly emailVal = signal<string>('contact@onluyen.vn');
+  readonly websiteVal = signal<string>('edmicro');
+  readonly priceVal = signal<string>('250.000');
+  readonly showPassword = signal<boolean>(false);
+  readonly passwordVal = signal<string>('SecretPassword123!');
+
+  // 4. Add-on Icon
+  readonly addonSearchVal = signal<string>('');
+  readonly addonMailVal = signal<string>('alex@onluyen.vn');
+
+  // 5. Search & Combinations
+  readonly searchSimpleVal = signal<string>('');
+  readonly searchWithBtnVal = signal<string>('');
+  readonly searchCategoryVal = signal<string>('all');
+
+  // 6. Phone Input
+  readonly phoneCountryCode = signal<string>('+84');
+  readonly phoneNumberVal = signal<string>('0912345678');
+
+  // 7. Clipboard Copy
+  readonly inviteUrl = signal<string>('https://onluyen.vn/join/OL-2026-VIP');
+  readonly isCopied = signal<boolean>(false);
+
+  copyInviteLink(): void {
+    navigator.clipboard.writeText(this.inviteUrl());
+    this.isCopied.set(true);
+    setTimeout(() => this.isCopied.set(false), 2000);
+  }
+
+  // 8. Counter / Stepper
+  readonly counterVal1 = signal<number>(5);
+  readonly counterVal2 = signal<number>(45);
+  readonly counterVal3 = signal<number>(1);
+  readonly quantityVal = signal<number>(2);
+  readonly bedroomsCount = signal<number>(3);
+  readonly nightsCount = signal<number>(5);
+
+  // 9. Files
+  readonly uploadedFiles1 = signal<File[]>([]);
+  readonly uploadedFiles2 = signal<File[]>([]);
+
+  // 10. OTP & Tags
+  readonly otpVal = signal<string>('246810');
+  readonly otp4Val = signal<string>('');
+  readonly otp6Val = signal<string>('246810');
+  readonly otpStatusMsg = signal<string>('');
+  readonly sampleTags = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
+  readonly selectedSkills = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
+
+  onOtpCompleted(code: string): void {
+    this.otpStatusMsg.set(`Mã OTP "${code}" đã được xác thực thành công!`);
+    setTimeout(() => this.otpStatusMsg.set(''), 4000);
+  }
+
+  // 11. Textarea & Comment
+  readonly feedbackVal = signal<string>('Nội dung bài giảng rất trực quan và dễ hiểu!');
+  readonly commentVal = signal<string>('');
+  readonly commentList = signal<string[]>([
+    'Thầy cô giảng giải rất chi tiết, em đã hiểu bài!',
+    'Em mong có thêm nhiều bài tập nâng cao dạng này ạ.',
+  ]);
+
+  onPostComment(cmt: string): void {
+    if (cmt.trim()) {
+      this.commentList.update((list) => [...list, cmt]);
+      this.commentVal.set('');
+    }
+  }
+
+  // 12. Controls & Toggles
+  readonly cbValue1 = signal<boolean>(true);
+  readonly cbValue2 = signal<boolean>(false);
+  readonly selectedRadio = signal<string>('medium');
+  readonly toggleVal1 = signal<boolean>(true);
+  readonly toggleVal2 = signal<boolean>(false);
+  readonly richTextContent = signal<string>('### Kế hoạch ôn tập tuần này\n- **Toán:** Luyện 2 đề thi thử\n- **Tiếng Anh:** Ôn 50 từ vựng Unit 4');
+  readonly volumeVal = signal<number>(75);
+  readonly agreeTerms = signal<boolean>(true);
+  readonly selectedPlan = signal<string>('pro');
+  readonly emailNotify = signal<boolean>(true);
+
+  // 13. Real-world Contact Form Model
+  readonly contactForm = signal({
+    firstName: 'Minh',
+    lastName: 'Trần',
+    phone: '0912345678',
+    email: 'minh.tran@edmicro.vn',
+    subject: 'math',
+    message: 'Tôi muốn đăng ký tư vấn gói luyện thi VIP 1 năm.',
+  });
+
+  // Code snippets for all groups
+  readonly inputSizesCode = `<!-- Small (sm - 36px) -->
+<ol-input size="sm" label="Tên người dùng (Small)" placeholder="Nhập tên..." />
+
+<!-- Medium (md - 40px - Default) -->
+<ol-input size="md" label="Địa chỉ Email (Medium)" placeholder="name@company.com" [required]="true" />
+
+<!-- Large (lg - 48px) -->
+<ol-input size="lg" label="Tiêu đề thảo luận (Large)" placeholder="Nhập tiêu đề..." />
+
+<!-- Extra Large (xl - 52px) -->
+<ol-input size="xl" label="Tiêu đề nổi bật (Extra Large)" placeholder="Nhập tiêu đề lớn..." />`;
+
+  readonly inputSizesTs = `import { Component, signal } from '@angular/core';
+import { InputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  name = signal('');
+  email = signal('name@company.com');
+}`;
+
+  readonly inputStatesCode = `<!-- Default -->
+<ol-input label="Tên đăng nhập" state="default" placeholder="Nhập tên..." />
+
+<!-- Typing / Focus -->
+<ol-input label="Đang nhập (Focus)" [value]="'Write some text he|'" />
+
+<!-- Filled -->
+<ol-input label="Đã điền (Filled)" [value]="'name@company.com'" />
+
+<!-- Read-only -->
+<ol-input label="Chỉ đọc (Read-only)" [readonly]="true" [value]="'read.only@company.com'" />
+
+<!-- Disabled -->
+<ol-input label="Vô hiệu hóa (Disabled)" [disabled]="true" [value]="'EDM-88992'" />
+
+<!-- Success -->
+<ol-input label="Mã khuyến mãi (Success)" state="success" [value]="'OL-VIP-2026'" helperText="Mã hợp lệ." />
+
+<!-- Error -->
+<ol-input label="Email (Error)" state="error" [value]="'invalid-email'" helperText="Email không đúng định dạng." />`;
+
+  readonly inputStatesTs = `import { Component, signal } from '@angular/core';
+import { InputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  promoCode = signal('OL-VIP-2026');
+  emailState = signal<'default' | 'success' | 'error'>('error');
+}`;
+
+  readonly inputIconsAddonsCode = `<!-- Left Icon -->
+<ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
+  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+</ol-input>
+
+<!-- Prefix Addon -->
+<ol-input label="Đường dẫn hồ sơ" prefixText="https://onluyen.vn/u/" placeholder="username" />
+
+<!-- Suffix Addon -->
+<ol-input label="Học phí" suffixText="VNĐ" placeholder="0" />
+
+<!-- Password Toggle -->
+<ol-input label="Mật khẩu" [type]="showPassword ? 'text' : 'password'" [rightIcon]="true" rightHelperText="Quên mật khẩu?">
+  <button rightIcon type="button" (click)="showPassword = !showPassword">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+  </button>
+</ol-input>`;
+
+  readonly inputIconsAddonsTs = `import { Component, signal } from '@angular/core';
+import { InputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  showPassword = signal(false);
+  togglePassword(): void {
+    this.showPassword.update(v => !v);
+  }
+}`;
+
+  readonly addOnIconCode = `<!-- Add-on Icon Box -->
+<ol-input label="Tìm kiếm hồ sơ" [addOnIcon]="true" placeholder="Nhập từ khóa...">
+  <svg addOnIcon class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+  </svg>
+</ol-input>`;
+
+  readonly addOnIconTs = `import { Component, signal } from '@angular/core';
+import { InputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  searchKeyword = signal('');
+}`;
+
+  readonly figmaAttachedCombinationsCode = `<!-- 1. Figma: Search with Category Dropdown + Attached Action Button -->
+<div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
+  <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
+    <span>Tất cả danh mục</span>
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </button>
+  <input type="text" placeholder="Tìm kiếm tài liệu, bài giảng..." class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
+  <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 flex items-center gap-1.5 shrink-0">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <span>Tìm kiếm</span>
+  </button>
+</div>
+
+<!-- 2. Figma: Currency / Amount Input with Dual Attached Dropdowns -->
+<div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
+  <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
+    <span>Bán ra</span>
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </button>
+  <input type="number" placeholder="500.000" class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
+  <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-s border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
+    <span>VNĐ</span>
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </button>
+</div>
+
+<!-- 3. Figma: Date Range (From - To) -->
+<div class="grid grid-cols-2 gap-3">
+  <ol-input label="Từ ngày (From)" type="date" value="2026-09-01" />
+  <ol-input label="Đến ngày (To)" type="date" value="2026-09-30" />
+</div>`;
+
+  readonly figmaAttachedCombinationsTs = `import { Component, signal } from '@angular/core';
+import { InputComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent, ButtonComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  amount = signal(500000);
+  category = signal('all');
+}`;
+
+  readonly searchCombinationsCode = `<!-- Simple Search -->
+<ol-input placeholder="Tìm kiếm khóa học, đề thi..." [leftIcon]="true">
+  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+</ol-input>
+
+<!-- Search with Submit Button -->
+<div class="flex items-center gap-3">
+  <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
+    <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+  </ol-input>
+  <ol-button color="brand" size="md">Tìm kiếm</ol-button>
+</div>`;
+
+  readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
+import { InputComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent, ButtonComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  searchQuery = signal('');
+  onSearch(): void {
+    console.log('Searching for:', this.searchQuery());
+  }
+}`;
+
+  readonly phoneInputCode = `<!-- Phone with Country Select -->
+<div class="flex items-center gap-2">
+  <ol-select
+    [options]="[
+      { label: '🇻🇳 +84', value: '+84' },
+      { label: '🇺🇸 +1', value: '+1' },
+      { label: '🇯🇵 +81', value: '+81' }
+    ]"
+    [value]="phoneCountryCode()"
+    class="w-32 shrink-0"
+  />
+  <ol-input type="tel" placeholder="0912 345 678" [(value)]="phoneNumberVal" class="w-full" />
+</div>
+
+<!-- Clipboard Copy Input -->
+<div class="flex items-center gap-2">
+  <ol-input [readonly]="true" [value]="inviteUrl()" class="w-full" />
+  <ol-button [color]="isCopied() ? 'success' : 'secondary'" size="md" (btnClick)="copyInviteLink()">
+    <span>{{ isCopied() ? 'Đã chép!' : 'Sao chép' }}</span>
+  </ol-button>
+</div>`;
+
+  readonly phoneInputTs = `import { Component, signal } from '@angular/core';
+import { InputComponent, SelectComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputComponent, SelectComponent, ButtonComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  phoneCountryCode = signal('+84');
+  phoneNumberVal = signal('0912 345 678');
+  inviteUrl = signal('https://onluyen.vn/join/OL-2026-VIP');
+  isCopied = signal(false);
+
+  copyInviteLink(): void {
+    navigator.clipboard.writeText(this.inviteUrl());
+    this.isCopied.set(true);
+    setTimeout(() => this.isCopied.set(false), 2000);
+  }
+}`;
+
+  readonly selectDropdownCode = `<!-- Small Select -->
+<ol-select
+  label="Khối thi (Small)"
+  size="sm"
+  [options]="[
+    { label: 'Khối A00 (Toán, Lý, Hóa)', value: 'A00' },
+    { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' }
+  ]"
+  value="A01"
+/>
+
+<!-- Medium Select (Default) -->
+<ol-select
+  label="Mục tiêu điểm số (Medium)"
+  size="md"
+  [options]="[
+    { label: 'Mục tiêu 8+ điểm', value: '8' },
+    { label: 'Mục tiêu 9+ điểm (VIP)', value: '9' }
+  ]"
+  value="9"
+/>
+
+<!-- Large Select -->
+<ol-select
+  label="Hình thức học (Large)"
+  size="lg"
+  [options]="[
+    { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
+    { label: 'Kèm 1-1 cùng gia sư', value: '1on1' }
+  ]"
+  value="online"
 />`;
 
-  readonly toggleCode = `<ol-toggle label="Bật nhận thông báo qua email" />`;
+  readonly selectDropdownTs = `import { Component, signal } from '@angular/core';
+import { SelectComponent } from '@edmicro/olkit';
 
-  readonly checkboxCode = `<ol-checkbox label="Tôi đồng ý với các điều khoản dịch vụ" />`;
+@Component({
+  standalone: true,
+  imports: [SelectComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  selectedBlock = signal('A01');
+  targetScore = signal('9');
+}`;
 
-  readonly radioCode = `<ol-radio name="plan" label="Gói Cá Nhân (Cơ bản)" />
-<ol-radio name="plan" label="Gói Nhóm (Nâng cao)" />`;
+  readonly textareaCode = `<!-- Standard Textarea -->
+<ol-textarea
+  label="Ý kiến phản hồi"
+  placeholder="Nhập nhận xét hoặc câu hỏi của bạn..."
+  [rows]="4"
+  helperText="Phản hồi của bạn giúp chúng tôi hoàn thiện hơn."
+/>
 
-  readonly selectCode = `<ol-select label="Chọn môn học">
-  <option value="math">Toán học</option>
-  <option value="phys">Vật lý</option>
-  <option value="chem">Hóa học</option>
-</ol-select>`;
+<!-- Interactive Comment Box with Toolbar -->
+<ol-textarea
+  [commentBox]="true"
+  placeholder="Viết bình luận hoặc trao đổi với giáo viên..."
+  [rows]="3"
+  (submitComment)="onPostComment($event)"
+/>`;
+
+  readonly textareaTs = `import { Component, signal } from '@angular/core';
+import { TextareaComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [TextareaComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  feedback = signal('');
+  onPostComment(cmt: string): void {
+    console.log('Submitted comment:', cmt);
+  }
+}`;
+
+  readonly fileInputCode = `<!-- Standard File Input -->
+<ol-file-input
+  label="Chọn tài liệu đính kèm"
+  helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
+  [(files)]="uploadedFiles1"
+/>
+
+<!-- Drag & Drop Dropzone -->
+<ol-file-input
+  label="Kéo thả bài tập về nhà"
+  variant="dropzone"
+  description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
+  helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
+  [(files)]="uploadedFiles2"
+/>`;
+
+  readonly fileInputTs = `import { Component, signal } from '@angular/core';
+import { FileInputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [FileInputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  uploadedFiles1 = signal<File[]>([]);
+  uploadedFiles2 = signal<File[]>([]);
+}`;
+
+  readonly stepperCounterCode = `<!-- Stepper Quantity Counter -->
+<ol-input-counter
+  label="Số lượng đề luyện tập"
+  [(value)]="counterVal1"
+  [min]="1"
+  [max]="50"
+  helperText="Tối đa 50 đề/ngày"
+/>
+
+<!-- Stepper with Step Jump -->
+<ol-input-counter
+  label="Thời gian làm bài (Phút)"
+  [(value)]="counterVal2"
+  [step]="5"
+  [min]="15"
+  [max]="180"
+  helperText="Bước nhảy: 5 phút"
+/>`;
+
+  readonly stepperCounterTs = `import { Component, signal } from '@angular/core';
+import { InputCounterComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [InputCounterComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  examCount = signal(5);
+  durationMinutes = signal(90);
+}`;
+
+  readonly otpTagsCode = `<!-- OTP Pin Code (6 digits) -->
+<ol-otp-input
+  [length]="6"
+  [(value)]="otpVal"
+  (completed)="onOtpCompleted($event)"
+  helperText="Mã xác thực đã gửi tới số điện thoại."
+/>
+
+<!-- Tag Chips Input -->
+<ol-tag-input
+  placeholder="Nhập tên môn và nhấn Enter..."
+  [(tags)]="sampleTags"
+  helperText="Nhấn Enter hoặc dấu phẩy để thêm thẻ mới."
+/>`;
+
+  readonly otpTagsTs = `import { Component, signal } from '@angular/core';
+import { OtpInputComponent, TagInputComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OtpInputComponent, TagInputComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  otpVal = signal('');
+  sampleTags = signal(['Toán 12', 'Vật lý', 'Luyện thi THPT']);
+
+  onOtpCompleted(code: string): void {
+    console.log('OTP Verified:', code);
+  }
+}`;
+
+  readonly selectionControlsCode = `<!-- Checkbox -->
+<ol-checkbox label="Nhận thông báo bài học mới" [(checked)]="cbValue" />
+
+<!-- Radio Group -->
+<ol-radio name="examType" value="easy" label="Mức độ Cơ bản" [(selectedValue)]="selectedRadio" />
+<ol-radio name="examType" value="hard" label="Mức độ Nâng cao (9+)" [(selectedValue)]="selectedRadio" />
+
+<!-- Toggle Switch -->
+<ol-toggle label="Chế độ nền tối (Dark mode)" [(checked)]="darkModeVal" />
+
+<!-- Range Slider -->
+<ol-range [(value)]="volumeVal" [min]="0" [max]="100" />`;
+
+  readonly selectionControlsTs = `import { Component, signal } from '@angular/core';
+import { CheckboxComponent, RadioComponent, ToggleComponent, RangeComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [CheckboxComponent, RadioComponent, ToggleComponent, RangeComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  cbValue = signal(true);
+  selectedRadio = signal('hard');
+  darkModeVal = signal(false);
+  volumeVal = signal(75);
+}`;
+
+  readonly floatingLabelsCode = `<!-- Floating Label (Outlined) -->
+<ol-floating-label variant="outlined" label="Tên tài khoản (Outlined)" value="nguyen_van_a" />
+
+<!-- Floating Label (Filled) -->
+<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" value="contact@onluyen.vn" />
+
+<!-- Floating Label (Standard) -->
+<ol-floating-label variant="standard" label="Mật khẩu (Standard)" type="password" value="secret123" />`;
+
+  readonly floatingLabelsTs = `import { Component, signal } from '@angular/core';
+import { FloatingLabelComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [FloatingLabelComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  username = signal('nguyen_van_a');
+  email = signal('contact@onluyen.vn');
+}`;
+
+  readonly richTextCode = `<!-- Rich Text Editor -->
+<ol-rich-text-editor
+  label="Nội dung bài viết / Thảo luận"
+  [(content)]="richContent"
+  helperText="Hỗ trợ in đậm, in nghiêng, trích dẫn, danh sách và liên kết."
+/>`;
+
+  readonly richTextTs = `import { Component, signal } from '@angular/core';
+import { RichTextEditorComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [RichTextEditorComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  richContent = signal('### Kế hoạch ôn tập tuần này\\n- **Toán:** Luyện 2 đề');
+}`;
+
+  readonly contactFormCode = `<!-- Real-world Form -->
+<form (ngSubmit)="onSubmit()" class="space-y-4">
+  <div class="grid grid-cols-2 gap-4">
+    <ol-input label="Họ & Tên đệm" [(value)]="form.firstName" [required]="true" />
+    <ol-input label="Tên" [(value)]="form.lastName" [required]="true" />
+  </div>
+  <div class="grid grid-cols-2 gap-4">
+    <ol-input label="Số điện thoại" type="tel" [(value)]="form.phone" />
+    <ol-input label="Email liên hệ" type="email" [(value)]="form.email" [required]="true" />
+  </div>
+  <ol-select
+    label="Chủ đề tư vấn"
+    [options]="[
+      { label: 'Luyện thi THPT Quốc Gia', value: 'thpt' },
+      { label: 'Khóa học Đánh giá năng lực (ĐGNL)', value: 'dgnl' }
+    ]"
+    [(value)]="form.subject"
+  />
+  <ol-textarea label="Ghi chú thêm" [rows]="3" [(value)]="form.message" />
+  <ol-button color="brand" size="lg" [fullWidth]="true">Gửi thông tin đăng ký</ol-button>
+</form>`;
+
+  readonly contactFormTs = `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputComponent, SelectComponent, TextareaComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [FormsModule, InputComponent, SelectComponent, TextareaComponent, ButtonComponent],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  form = {
+    firstName: 'Minh',
+    lastName: 'Trần',
+    phone: '0912345678',
+    email: 'minh.tran@edmicro.vn',
+    subject: 'thpt',
+    message: 'Tôi muốn tư vấn lộ trình 9+.'
+  };
+
+  onSubmit(): void {
+    console.log('Submitted form data:', this.form);
+  }
+}`;
 }

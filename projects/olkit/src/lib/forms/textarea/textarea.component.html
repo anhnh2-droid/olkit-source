@@ -1,12 +1,106 @@
-<div>
+<div class="w-full">
   @if (label()) {
-    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{ label() }}</label>
+    <div class="flex items-center justify-between mb-1.5">
+      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-slate-800 dark:text-gray-200">
+        <span>{{ label() }}</span>
+        @if (required() || showAsterisk()) {
+          <span class="text-danger font-bold">*</span>
+        }
+      </label>
+    </div>
   }
-  <textarea
-    [rows]="rows()"
-    [disabled]="disabled()"
-    [placeholder]="placeholder()"
-    [(value)]="value"
-    class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-  ></textarea>
+
+  @if (!commentBox()) {
+    <!-- Standard Textarea Input -->
+    <div class="relative w-full">
+      <textarea
+        [id]="id()"
+        [rows]="rows()"
+        [disabled]="disabled()"
+        [placeholder]="placeholder()"
+        [maxLength]="maxLength() ?? 5000"
+        [(ngModel)]="value"
+        class="block w-full p-3 text-sm rounded-lg transition-all duration-150 outline-none border border-default font-normal shadow-xs"
+        [class.bg-neutral-secondary]="state() === 'default' && !disabled()"
+        [class.text-body]="state() === 'default' && !disabled()"
+        [class.focus:border-brand-700]="state() === 'default' && !disabled()"
+        [class.focus:ring-2]="!disabled()"
+        [class.focus:ring-brand-100]="state() === 'default' && !disabled()"
+        [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
+        [class.bg-danger-soft]="state() === 'error' && !disabled()"
+        [class.border-danger]="state() === 'error' && !disabled()"
+        [class.text-danger-strong]="state() === 'error' && !disabled()"
+        [class.focus:border-danger-strong]="state() === 'error' && !disabled()"
+        [class.focus:ring-red-100]="state() === 'error' && !disabled()"
+        [class.bg-success-soft]="state() === 'success' && !disabled()"
+        [class.border-success]="state() === 'success' && !disabled()"
+        [class.text-success-strong]="state() === 'success' && !disabled()"
+        [class.focus:border-success-strong]="state() === 'success' && !disabled()"
+        [class.focus:ring-green-100]="state() === 'success' && !disabled()"
+        [class.bg-disabled]="disabled()"
+        [class.text-fg-disabled]="disabled()"
+        [class.cursor-not-allowed]="disabled()"
+      ></textarea>
+    </div>
+  } @else {
+    <!-- Figma Ready-to-use Comment / Reply Textarea Card -->
+    <div class="border border-default rounded-lg bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-700 transition-all">
+      <textarea
+        [id]="id()"
+        [rows]="rows()"
+        [disabled]="disabled()"
+        [placeholder]="placeholder() || 'Viết bình luận hoặc phản hồi...'"
+        [(ngModel)]="value"
+        class="block w-full p-3.5 text-sm text-body bg-transparent border-0 outline-none resize-none placeholder-gray-400"
+      ></textarea>
+
+      <!-- Bottom Action Bar -->
+      <div class="flex items-center justify-between px-3 py-2 border-t border-default bg-gray-50/50 dark:bg-gray-800/50">
+        <div class="flex items-center gap-1 text-body-subtle">
+          <button type="button" class="p-1.5 hover:bg-neutral-secondary rounded-lg text-body-subtle hover:text-body transition-colors" title="Đính kèm tệp">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+          </button>
+          <button type="button" class="p-1.5 hover:bg-neutral-secondary rounded-lg text-body-subtle hover:text-body transition-colors" title="Chèn vị trí/hình ảnh">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </button>
+          <button type="button" class="p-1.5 hover:bg-neutral-secondary rounded-lg text-body-subtle hover:text-body transition-colors" title="Biểu tượng cảm xúc">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          (click)="onSubmit()"
+          [disabled]="disabled() || !value().trim()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-brand-700 hover:bg-brand-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-xs transition-colors"
+        >
+          <span>Gửi</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (helperText() || showCharCount()) {
+    <div class="flex items-center justify-between mt-1.5 text-xs">
+      @if (helperText()) {
+        <p
+          [class.text-body]="state() === 'default'"
+          [class.dark:text-gray-400]="state() === 'default'"
+          [class.text-danger-strong]="state() === 'error'"
+          [class.dark:text-red-400]="state() === 'error'"
+          [class.text-success-strong]="state() === 'success'"
+          [class.dark:text-green-400]="state() === 'success'"
+        >
+          {{ helperText() }}
+        </p>
+      }
+      @if (showCharCount()) {
+        <span class="text-body-subtle dark:text-gray-400 ms-auto">
+          {{ value().length }}{{ maxLength() ? '/' + maxLength() : '' }} ký tự
+        </span>
+      }
+    </div>
+  }
 </div>
+

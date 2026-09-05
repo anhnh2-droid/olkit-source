@@ -45,7 +45,7 @@ export * from './lib/clipboard/clipboard.component';
 export * from './lib/collapse/collapse.component';
 
 // 13. Datepicker
-export * from './lib/datepicker/datepicker.component';
+export * from './lib/datepicker';
 
 // 14. Drawer
 export * from './lib/drawer/drawer.component';
@@ -68,6 +68,10 @@ export * from './lib/forms/file-input/file-input.component';
 export * from './lib/forms/range/range.component';
 export * from './lib/forms/floating-label/floating-label.component';
 export * from './lib/forms/input-counter/input-counter.component';
+export * from './lib/forms/otp-input/otp-input.component';
+export * from './lib/forms/tag-input/tag-input.component';
+export * from './lib/forms/rich-text-editor/rich-text-editor.component';
+
 
 // 18. Kbd
 export * from './lib/kbd/kbd.component';

@@ -1,6 +1,6 @@
-<div class="border border-default rounded-base overflow-hidden bg-neutral-primary shadow-xs mb-8 transition-all">
+<div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8 transition-all">
   <!-- Header -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-default bg-neutral-secondary">
+  <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
     <div>
       @if (title()) {
         <h3 class="text-base font-semibold text-heading">{{ title() }}</h3>
@@ -29,13 +29,13 @@
   </div>
 
   <!-- Live Preview Area -->
-  <div class="p-6 overflow-x-auto bg-neutral-primary">
+  <div class="p-6 overflow-visible bg-neutral-primary rounded-b-base">
     <ng-content />
   </div>
 
   <!-- Code Block Section (Expandable with Line-by-line selection) -->
   @if (showCode() && (htmlCode() || tsCode())) {
-    <div class="border-t border-default bg-[#0B0F19] text-gray-200">
+    <div class="border-t border-default bg-[#0B0F19] text-gray-200 rounded-b-base overflow-hidden">
       <!-- Top Bar: Tabs & Copy -->
       <div class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs">
         <div class="flex items-center gap-1.5">

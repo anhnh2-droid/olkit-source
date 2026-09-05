@@ -1,0 +1,393 @@
+import { DayCell, MonthCell, YearCell } from '../datepicker.types';
+
+export const WEEKDAYS_SHORT_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+export const WEEKDAYS_SHORT_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export const MONTHS_SHORT_VI = [
+  'Thg 1',
+  'Thg 2',
+  'Thg 3',
+  'Thg 4',
+  'Thg 5',
+  'Thg 6',
+  'Thg 7',
+  'Thg 8',
+  'Thg 9',
+  'Thg 10',
+  'Thg 11',
+  'Thg 12',
+];
+
+export const MONTHS_FULL_VI = [
+  'Tháng 1',
+  'Tháng 2',
+  'Tháng 3',
+  'Tháng 4',
+  'Tháng 5',
+  'Tháng 6',
+  'Tháng 7',
+  'Tháng 8',
+  'Tháng 9',
+  'Tháng 10',
+  'Tháng 11',
+  'Tháng 12',
+];
+
+export const MONTHS_FULL_EN = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+export function cloneDate(date: Date): Date {
+  return new Date(date.getTime());
+}
+
+export function startOfDay(date: Date): Date {
+  const d = cloneDate(date);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+export function endOfDay(date: Date): Date {
+  const d = cloneDate(date);
+  d.setHours(23, 59, 59, 999);
+  return d;
+}
+
+export function isSameDay(d1: Date | null | undefined, d2: Date | null | undefined): boolean {
+  if (!d1 || !d2) return false;
+  return (
+    d1.getFullYear() === d2.getFullYear() &&
+    d1.getMonth() === d2.getMonth() &&
+    d1.getDate() === d2.getDate()
+  );
+}
+
+export function isSameMonth(d1: Date | null | undefined, d2: Date | null | undefined): boolean {
+  if (!d1 || !d2) return false;
+  return d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth();
+}
+
+export function isSameYear(d1: Date | null | undefined, d2: Date | null | undefined): boolean {
+  if (!d1 || !d2) return false;
+  return d1.getFullYear() === d2.getFullYear();
+}
+
+export function isToday(date: Date): boolean {
+  return isSameDay(date, new Date());
+}
+
+export function isBetween(
+  date: Date,
+  start: Date | null | undefined,
+  end: Date | null | undefined,
+  inclusive = true
+): boolean {
+  if (!start || !end) return false;
+  const time = startOfDay(date).getTime();
+  const startTime = startOfDay(start).getTime();
+  const endTime = startOfDay(end).getTime();
+
+  const min = Math.min(startTime, endTime);
+  const max = Math.max(startTime, endTime);
+
+  return inclusive ? time >= min && time <= max : time > min && time < max;
+}
+
+export function isDateDisabled(
+  date: Date,
+  minDate?: Date | null,
+  maxDate?: Date | null,
+  daysDisabled?: number[] | null,
+  datesDisabled?: Date[] | null,
+  datesEnabled?: Date[] | null
+): boolean {
+  const target = startOfDay(date).getTime();
+
+  if (minDate && target < startOfDay(minDate).getTime()) {
+    return true;
+  }
+
+  if (maxDate && target > startOfDay(maxDate).getTime()) {
+    return true;
+  }
+
+  if (daysDisabled && daysDisabled.includes(date.getDay())) {
+    return true;
+  }
+
+  if (datesEnabled && datesEnabled.length > 0) {
+    const isExplicitlyEnabled = datesEnabled.some((d) => isSameDay(d, date));
+    if (!isExplicitlyEnabled) return true;
+  }
+
+  if (datesDisabled && datesDisabled.length > 0) {
+    const isExplicitlyDisabled = datesDisabled.some((d) => isSameDay(d, date));
+    if (isExplicitlyDisabled) return true;
+  }
+
+  return false;
+}
+
+export function formatDate(date: Date | null | undefined, format = 'DD/MM/YYYY'): string {
+  if (!date || isNaN(date.getTime())) return '';
+
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear().toString();
+
+  return format
+    .replace('YYYY', year)
+    .replace('YY', year.slice(-2))
+    .replace('MM', month)
+    .replace('DD', day);
+}
+
+export function parseDate(dateStr: string, format = 'DD/MM/YYYY'): Date | null {
+  if (!dateStr || !dateStr.trim()) return null;
+
+  const clean = dateStr.trim();
+  let day = 1;
+  let month = 1;
+  let year = new Date().getFullYear();
+
+  if (format === 'DD/MM/YYYY') {
+    const parts = clean.split(/[-/.]/);
+    if (parts.length >= 3) {
+      day = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10);
+      year = parseInt(parts[2], 10);
+    } else {
+      return null;
+    }
+  } else if (format === 'YYYY-MM-DD') {
+    const parts = clean.split(/[-/.]/);
+    if (parts.length >= 3) {
+      year = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10);
+      day = parseInt(parts[2], 10);
+    } else {
+      return null;
+    }
+  } else if (format === 'MM/DD/YYYY') {
+    const parts = clean.split(/[-/.]/);
+    if (parts.length >= 3) {
+      month = parseInt(parts[0], 10);
+      day = parseInt(parts[1], 10);
+      year = parseInt(parts[2], 10);
+    } else {
+      return null;
+    }
+  } else {
+    const d = new Date(clean);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
+  if (month < 1 || month > 12) return null;
+  if (day < 1 || day > 31) return null;
+
+  const parsed = new Date(year, month - 1, day);
+  if (
+    parsed.getFullYear() !== year ||
+    parsed.getMonth() !== month - 1 ||
+    parsed.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return parsed;
+}
+
+/**
+ * Generates 42 days grid (6 weeks x 7 days) for the calendar view
+ */
+export function generateMonthMatrix(
+  viewDate: Date,
+  options: {
+    selectedDate?: Date | null;
+    rangeStart?: Date | null;
+    rangeEnd?: Date | null;
+    hoverDate?: Date | null;
+    minDate?: Date | null;
+    maxDate?: Date | null;
+    daysDisabled?: number[] | null;
+    datesDisabled?: Date[] | null;
+    datesEnabled?: Date[] | null;
+  } = {}
+): DayCell[][] {
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+
+  // First day of current month
+  const firstDay = new Date(year, month, 1);
+  const firstDayOfWeek = firstDay.getDay(); // 0 (Sun) to 6 (Sat)
+
+  // Starting date is the first Sunday on or before firstDay
+  const startDate = new Date(year, month, 1 - firstDayOfWeek);
+
+  const matrix: DayCell[][] = [];
+  let current = cloneDate(startDate);
+
+  const selDate = options.selectedDate;
+  const rStart = options.rangeStart;
+  const rEnd = options.rangeEnd;
+  const hDate = options.hoverDate;
+
+  // Determine active range bounds for highlight
+  let effectiveRangeStart: Date | null = null;
+  let effectiveRangeEnd: Date | null = null;
+
+  if (rStart && rEnd) {
+    effectiveRangeStart = rStart.getTime() < rEnd.getTime() ? rStart : rEnd;
+    effectiveRangeEnd = rStart.getTime() < rEnd.getTime() ? rEnd : rStart;
+  } else if (rStart && hDate) {
+    effectiveRangeStart = rStart.getTime() < hDate.getTime() ? rStart : hDate;
+    effectiveRangeEnd = rStart.getTime() < hDate.getTime() ? hDate : rStart;
+  }
+
+  for (let week = 0; week < 6; week++) {
+    const row: DayCell[] = [];
+    for (let day = 0; day < 7; day++) {
+      const cellDate = cloneDate(current);
+      const isCurrMonth = cellDate.getMonth() === month;
+      const isCellToday = isToday(cellDate);
+      const isSelected = selDate ? isSameDay(cellDate, selDate) : false;
+
+      const isRangeStart = effectiveRangeStart ? isSameDay(cellDate, effectiveRangeStart) : false;
+      const isRangeEnd = effectiveRangeEnd ? isSameDay(cellDate, effectiveRangeEnd) : false;
+      const isInRange =
+        effectiveRangeStart && effectiveRangeEnd
+          ? isBetween(cellDate, effectiveRangeStart, effectiveRangeEnd, false)
+          : false;
+
+      const isRangeHover = !!(rStart && !rEnd && hDate && isInRange);
+
+      const isDisabled = isDateDisabled(
+        cellDate,
+        options.minDate,
+        options.maxDate,
+        options.daysDisabled,
+        options.datesDisabled,
+        options.datesEnabled
+      );
+
+      row.push({
+        date: cellDate,
+        dayNumber: cellDate.getDate(),
+        isCurrentMonth: isCurrMonth,
+        isToday: isCellToday,
+        isSelected: isSelected || (isRangeStart && isRangeEnd) || (isRangeStart && !rEnd),
+        isRangeStart,
+        isRangeEnd,
+        isInRange,
+        isRangeHover,
+        isDisabled,
+      });
+
+      current.setDate(current.getDate() + 1);
+    }
+    matrix.push(row);
+  }
+
+  return matrix;
+}
+
+export function generateMonthsMatrix(
+  viewDate: Date,
+  selectedDate?: Date | null,
+  minDate?: Date | null,
+  maxDate?: Date | null
+): MonthCell[][] {
+  const currentYear = viewDate.getFullYear();
+  const now = new Date();
+  const isThisYear = now.getFullYear() === currentYear;
+  const currentMonthIdx = now.getMonth();
+
+  const cells: MonthCell[] = [];
+  for (let i = 0; i < 12; i++) {
+    const isCurrMonth = isThisYear && currentMonthIdx === i;
+    const isSelected =
+      selectedDate ? selectedDate.getFullYear() === currentYear && selectedDate.getMonth() === i : false;
+
+    let isDisabled = false;
+    if (minDate && new Date(currentYear, i + 1, 0) < startOfDay(minDate)) {
+      isDisabled = true;
+    }
+    if (maxDate && new Date(currentYear, i, 1) > endOfDay(maxDate)) {
+      isDisabled = true;
+    }
+
+    cells.push({
+      monthIndex: i,
+      monthName: MONTHS_FULL_EN[i],
+      isCurrentMonth: isCurrMonth,
+      isSelected,
+      isDisabled,
+    });
+  }
+
+  // 4 rows x 3 columns
+  const matrix: MonthCell[][] = [];
+  for (let r = 0; r < 4; r++) {
+    matrix.push(cells.slice(r * 3, r * 3 + 3));
+  }
+  return matrix;
+}
+
+export function generateYearsMatrix(
+  viewDate: Date,
+  selectedDate?: Date | null,
+  minDate?: Date | null,
+  maxDate?: Date | null
+): { startYear: number; endYear: number; matrix: YearCell[][] } {
+  const currentYear = viewDate.getFullYear();
+  // Decade calculation: e.g. 2020-2031 (12 years in 4x3 grid)
+  const decadeStart = Math.floor(currentYear / 10) * 10 - 1; // 1 year before
+  const decadeEnd = decadeStart + 11; // 12 years total
+
+  const nowYear = new Date().getFullYear();
+  const cells: YearCell[] = [];
+
+  for (let y = decadeStart; y <= decadeEnd; y++) {
+    const isCurrentYear = y === nowYear;
+    const isSelected = selectedDate ? selectedDate.getFullYear() === y : false;
+
+    let isDisabled = false;
+    if (minDate && y < minDate.getFullYear()) {
+      isDisabled = true;
+    }
+    if (maxDate && y > maxDate.getFullYear()) {
+      isDisabled = true;
+    }
+
+    cells.push({
+      year: y,
+      isCurrentYear,
+      isSelected,
+      isDisabled,
+    });
+  }
+
+  // 4 rows x 3 columns
+  const matrix: YearCell[][] = [];
+  for (let r = 0; r < 4; r++) {
+    matrix.push(cells.slice(r * 3, r * 3 + 3));
+  }
+
+  return {
+    startYear: decadeStart + 1,
+    endYear: decadeEnd - 1,
+    matrix,
+  };
+}

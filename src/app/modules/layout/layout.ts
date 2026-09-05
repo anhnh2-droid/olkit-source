@@ -49,6 +49,7 @@ export class LayoutComponent {
     { id: 'button-group', name: 'Button Group', path: '/button-group' },
     { id: 'card', name: 'Card', path: '/card' },
     { id: 'dropdown', name: 'Dropdown', path: '/dropdown' },
+    { id: 'datepicker', name: 'Datepicker', path: '/datepicker', badge: 'New' },
     { id: 'forms', name: 'Forms', path: '/forms' },
     { id: 'kbd', name: 'KBD (Keyboard)', path: '/kbd' },
     { id: 'modal', name: 'Modal', path: '/modal' },

@@ -1,0 +1,49 @@
+<div class="w-full">
+  @if (label()) {
+    <label [for]="id()" class="block mb-1.5 text-sm font-medium text-[#101828] dark:text-gray-200">
+      {{ label() }}
+    </label>
+  }
+
+  <div
+    (click)="focusInput()"
+    class="flex flex-wrap items-center gap-1.5 min-h-[42px] p-2 bg-neutral-primary border border-default rounded-xl shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-600 transition-all cursor-text"
+    [class.bg-gray-100]="disabled()"
+    [class.dark:bg-gray-800]="disabled()"
+    [class.cursor-not-allowed]="disabled()"
+    [class.opacity-60]="disabled()"
+  >
+    @for (tag of tags(); track tag; let i = $index) {
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-50 text-brand-800 dark:bg-brand-950/50 dark:text-brand-300 border border-brand-200 dark:border-brand-800/60">
+        <span>{{ tag }}</span>
+        @if (!disabled()) {
+          <button
+            type="button"
+            (click)="removeTag(i); $event.stopPropagation()"
+            class="text-brand-600 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-200 p-0.5 rounded-md hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors"
+          >
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        }
+      </span>
+    }
+
+    <input
+      #tagInputField
+      [id]="id()"
+      type="text"
+      [disabled]="disabled()"
+      [placeholder]="tags().length === 0 ? placeholder() : ''"
+      [ngModel]="inputValue()"
+      (ngModelChange)="inputValue.set($event)"
+      (keydown)="onKeyDown($event)"
+      class="flex-1 min-w-[120px] bg-transparent border-0 text-sm text-heading outline-none py-1 px-1 placeholder-gray-400"
+    />
+  </div>
+
+  @if (helperText()) {
+    <p class="mt-1.5 text-xs text-[#4A5565] dark:text-gray-400">{{ helperText() }}</p>
+  }
+</div>

@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'fb-range',
+  selector: 'ol-range',
   standalone: true,
+  imports: [FormsModule],
   templateUrl: './range.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -12,7 +14,9 @@ export class RangeComponent {
   readonly max = input<number>(100);
   readonly step = input<number>(1);
   readonly label = input<string>('');
+  readonly helperText = input<string>('');
+  readonly showValue = input<boolean>(false);
   readonly disabled = input<boolean>(false);
-
-  // Logic to be implemented
+  readonly id = input<string>('');
 }
+

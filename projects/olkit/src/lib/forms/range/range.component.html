@@ -1,13 +1,32 @@
-<div>
-  @if (label()) {
-    <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{ label() }}</label>
+<div class="w-full">
+  @if (label() || showValue()) {
+    <div class="flex items-center justify-between mb-1.5">
+      @if (label()) {
+        <label [for]="id()" class="text-sm font-medium text-[#101828] dark:text-gray-200">
+          {{ label() }}
+        </label>
+      }
+      @if (showValue()) {
+        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 ms-auto">
+          {{ value() }}
+        </span>
+      }
+    </div>
   }
+
   <input
+    [id]="id()"
     type="range"
     [min]="min()"
     [max]="max()"
     [step]="step()"
+    [(ngModel)]="value"
     [disabled]="disabled()"
-    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-brand-600 disabled:opacity-50 disabled:cursor-not-allowed"
   />
+
+  @if (helperText()) {
+    <p class="mt-1.5 text-xs text-[#4A5565] dark:text-gray-400">{{ helperText() }}</p>
+  }
 </div>
+

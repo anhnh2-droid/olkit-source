@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'fb-floating-label',
+  selector: 'ol-floating-label',
   standalone: true,
+  imports: [FormsModule],
   templateUrl: './floating-label.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -10,6 +12,8 @@ export class FloatingLabelComponent {
   readonly value = model<string>('');
   readonly label = input<string>('Floating label');
   readonly type = input<string>('text');
-
-  // Logic to be implemented
+  readonly disabled = input<boolean>(false);
+  readonly helperText = input<string>('');
+  readonly id = input<string>('');
 }
+
