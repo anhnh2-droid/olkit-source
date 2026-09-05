@@ -68,13 +68,14 @@ export class ButtonComponent {
       'select-none',
       'shadow-xs',
       'cursor-pointer',
+      'border',
     ];
 
-    // Corner radius (Figma standard 12px = rounded-xl, Pill = rounded-full)
+    // Corner radius (Figma standard 12px = rounded-base, Pill = rounded-full)
     if (isPill) {
       classes.push('rounded-full');
     } else {
-      classes.push('rounded-xl');
+      classes.push('rounded-base');
     }
 
     // Sizes (Matching Figma Dimensions: xs=32px, sm=36px, md=40px, lg=44px, xl=48px)
@@ -128,7 +129,7 @@ export class ButtonComponent {
         'cursor-not-allowed',
         'pointer-events-none',
         'dark:bg-slate-800',
-        'dark:text-slate-500'
+        'dark:text-slate-500',
       );
       return classes.join(' ');
     }
@@ -149,7 +150,7 @@ export class ButtonComponent {
             'dark:border-emerald-500',
             'dark:text-emerald-400',
             'dark:hover:bg-emerald-600',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
         case 'red':
@@ -165,7 +166,7 @@ export class ButtonComponent {
             'dark:border-rose-500',
             'dark:text-rose-400',
             'dark:hover:bg-rose-600',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
         case 'yellow':
@@ -181,7 +182,7 @@ export class ButtonComponent {
             'dark:border-orange-500',
             'dark:text-orange-400',
             'dark:hover:bg-orange-600',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
         case 'purple':
@@ -195,7 +196,7 @@ export class ButtonComponent {
             'dark:border-purple-400',
             'dark:text-purple-400',
             'dark:hover:bg-purple-600',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
         case 'dark':
@@ -209,7 +210,7 @@ export class ButtonComponent {
             'dark:border-slate-600',
             'dark:text-slate-200',
             'dark:hover:bg-slate-700',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
         case 'alternative':
@@ -226,7 +227,7 @@ export class ButtonComponent {
             'dark:bg-slate-900',
             'dark:border-slate-700',
             'dark:text-slate-200',
-            'dark:hover:bg-slate-800'
+            'dark:hover:bg-slate-800',
           );
           break;
         case 'brand':
@@ -244,7 +245,7 @@ export class ButtonComponent {
             'dark:border-brand-400',
             'dark:text-brand-400',
             'dark:hover:bg-brand-700',
-            'dark:hover:text-white'
+            'dark:hover:text-white',
           );
           break;
       }
@@ -255,11 +256,18 @@ export class ButtonComponent {
           classes.push(
             'text-body',
             'bg-transparent',
+<<<<<<< Updated upstream
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-100',
+=======
+            'border-transparent',
+            'hover:bg-[#F3F4F6]',
+            'active:bg-[#E5E7EB]',
+            'focus:ring-slate-200',
+>>>>>>> Stashed changes
             'dark:text-slate-300',
-            'dark:hover:bg-slate-800'
+            'dark:hover:bg-slate-800',
           );
           break;
         case 'tertiary':
@@ -277,30 +285,32 @@ export class ButtonComponent {
             'dark:bg-slate-900',
             'dark:text-slate-100',
             'dark:border-slate-700',
-            'dark:hover:bg-slate-800'
+            'dark:hover:bg-slate-800',
           );
           break;
         case 'light':
           classes.push(
             'text-slate-900',
             'bg-slate-100',
+            'border-transparent',
             'hover:bg-slate-200',
             'active:bg-slate-300',
             'focus:ring-slate-200',
             'dark:bg-slate-800',
             'dark:text-white',
-            'dark:hover:bg-slate-700'
+            'dark:hover:bg-slate-700',
           );
           break;
         case 'dark':
           classes.push(
             'text-white',
             'bg-[#1E2939]',
+            'border-transparent',
             'hover:bg-[#101828]',
             'active:bg-[#0B111A]',
             'focus:ring-slate-500',
             'dark:bg-slate-800',
-            'dark:hover:bg-slate-700'
+            'dark:hover:bg-slate-700',
           );
           break;
         case 'green':
@@ -309,11 +319,12 @@ export class ButtonComponent {
           classes.push(
             'text-white',
             'bg-[#007A55]',
+            'border-transparent',
             'hover:bg-[#006045]',
             'active:bg-[#004D37]',
             'focus:ring-emerald-300',
             'dark:bg-emerald-600',
-            'dark:hover:bg-emerald-700'
+            'dark:hover:bg-emerald-700',
           );
           break;
         case 'red':
@@ -322,11 +333,12 @@ export class ButtonComponent {
           classes.push(
             'text-white',
             'bg-[#C70036]',
+            'border-transparent',
             'hover:bg-[#A50036]',
             'active:bg-[#85002C]',
             'focus:ring-rose-300',
             'dark:bg-rose-600',
-            'dark:hover:bg-rose-700'
+            'dark:hover:bg-rose-700',
           );
           break;
         case 'yellow':
@@ -335,22 +347,24 @@ export class ButtonComponent {
           classes.push(
             'text-white',
             'bg-[#FF5A1F]',
+            'border-transparent',
             'hover:bg-[#D03801]',
             'active:bg-[#B43403]',
             'focus:ring-orange-300',
             'dark:bg-orange-600',
-            'dark:hover:bg-orange-700'
+            'dark:hover:bg-orange-700',
           );
           break;
         case 'purple':
           classes.push(
             'text-white',
             'bg-purple-600',
+            'border-transparent',
             'hover:bg-purple-700',
             'active:bg-purple-800',
             'focus:ring-purple-300',
             'dark:bg-purple-600',
-            'dark:hover:bg-purple-700'
+            'dark:hover:bg-purple-700',
           );
           break;
         case 'brand':
@@ -361,11 +375,12 @@ export class ButtonComponent {
           classes.push(
             'text-white',
             'bg-brand-700',
+            'border-transparent',
             'hover:bg-brand-800',
             'active:bg-brand-900',
             'focus:ring-brand-200',
             'dark:bg-brand-700',
-            'dark:hover:bg-brand-800'
+            'dark:hover:bg-brand-800',
           );
           break;
       }

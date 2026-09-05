@@ -18,6 +18,7 @@ export class ButtonsDocComponent {
   readonly dynamicPill = signal<boolean>(true);
   readonly dynamicDisabled = signal<boolean>(false);
   readonly clickCount = signal<number>(0);
+  readonly outlineToggle = signal<boolean>(false);
 
   toggleLoading(): void {
     this.isLoading.update((v) => !v);
@@ -25,6 +26,10 @@ export class ButtonsDocComponent {
 
   incrementClick(): void {
     this.clickCount.update((v) => v + 1);
+  }
+
+  toggleOutlineTest(): void {
+    this.outlineToggle.update((v) => !v);
   }
 
   // 1. Download App Buttons Code Snippets
@@ -155,19 +160,19 @@ export class ButtonsDocComponent {
 
   // 7. Ghost Transparent Matrix Code Snippets
   readonly ghostMatrixCode = `<!-- Ghost Transparent (Figma fill transparent, hover #F3F4F6, text #4A5565) -->
-<ol-button [pill]="true" color="ghost" size="xs">Button text</ol-button>
-<ol-button [pill]="true" color="ghost" size="sm">Button text</ol-button>
-<ol-button [pill]="true" color="ghost" size="md">Button text</ol-button>
-<ol-button [pill]="true" color="ghost" size="lg">Button text</ol-button>
-<ol-button [pill]="true" color="ghost" size="xl">Button text</ol-button>`;
+<ol-button color="ghost" size="xs">Button text</ol-button>
+<ol-button color="ghost" size="sm">Button text</ol-button>
+<ol-button color="ghost" size="md">Button text</ol-button>
+<ol-button color="ghost" size="lg">Button text</ol-button>
+<ol-button color="ghost" size="xl">Button text</ol-button>`;
 
   // 8. Dark Slate Matrix Code Snippets
   readonly darkMatrixCode = `<!-- Dark / Slate (#1E2939, text white) -->
-<ol-button [pill]="true" color="dark" size="xs">Button text</ol-button>
-<ol-button [pill]="true" color="dark" size="sm">Button text</ol-button>
-<ol-button [pill]="true" color="dark" size="md">Button text</ol-button>
-<ol-button [pill]="true" color="dark" size="lg">Button text</ol-button>
-<ol-button [pill]="true" color="dark" size="xl">Button text</ol-button>`;
+<ol-button color="dark" size="xs">Button text</ol-button>
+<ol-button color="dark" size="sm">Button text</ol-button>
+<ol-button color="dark" size="md">Button text</ol-button>
+<ol-button color="dark" size="lg">Button text</ol-button>
+<ol-button color="dark" size="xl">Button text</ol-button>`;
 
   // 9. Full Outline Matrices Code Snippets
   readonly outlineMatricesCode = `<!-- Outline Variants (Viền màu trong suốt Figma) -->
@@ -179,7 +184,7 @@ export class ButtonsDocComponent {
 
   // 10. Logo Inside Code Snippets
   readonly logoInsideCode = `<!-- Logo Inside Buttons (Figma Logo Slots) -->
-<ol-button [pill]="true" [iconOnly]="true" size="xl" color="secondary">
+<ol-button [iconOnly]="true" size="xl" color="secondary">
   <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z"/>
   </svg>
@@ -193,6 +198,18 @@ export class ButtonsDocComponent {
 
 <ol-button [pill]="false" [iconOnly]="true" size="md" color="secondary">
   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+</ol-button>`;
+
+  // 13. Outline Toggle Stability Test (Regression: border-box size shift fix)
+  readonly outlineToggleCode = `<!-- Bật/tắt outline không được làm kích thước nút / icon bị nhảy -->
+<ol-button color="brand" size="md" [outline]="isOutline()">Brand</ol-button>
+<ol-button color="secondary" size="md" [outline]="isOutline()">Secondary</ol-button>
+<ol-button color="danger" size="md" [outline]="isOutline()">Danger</ol-button>
+
+<ol-button color="brand" size="md" [iconOnly]="true" [outline]="isOutline()">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+  </svg>
 </ol-button>`;
 
   // API Reference Metadata
