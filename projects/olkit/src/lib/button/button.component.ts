@@ -75,7 +75,7 @@ export class ButtonComponent {
     if (isPill) {
       classes.push('rounded-full');
     } else {
-      classes.push('rounded-base');
+      classes.push('rounded-md');
     }
 
     // Sizes (Matching Figma Dimensions: xs=32px, sm=36px, md=40px, lg=44px, xl=48px)
@@ -256,16 +256,10 @@ export class ButtonComponent {
           classes.push(
             'text-body',
             'bg-transparent',
-<<<<<<< Updated upstream
-            'hover:bg-neutral-secondary',
-            'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
-=======
             'border-transparent',
             'hover:bg-[#F3F4F6]',
             'active:bg-[#E5E7EB]',
             'focus:ring-slate-200',
->>>>>>> Stashed changes
             'dark:text-slate-300',
             'dark:hover:bg-slate-800',
           );
