@@ -1,0 +1,150 @@
+<div class="space-y-12 max-w-6xl mx-auto">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50/40 to-white dark:from-gray-900 dark:via-blue-950/20 dark:to-gray-900 border border-default p-8 sm:p-12 shadow-sm">
+    <div class="relative z-10 max-w-3xl space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100/80 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 text-xs font-semibold border border-blue-200 dark:border-blue-800">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+        Ôn Luyện Design System v1.0
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-heading">
+        OlKit UI Component Library
+      </h1>
+
+      <p class="text-lg text-body leading-relaxed">
+        Bộ thư viện giao diện UI Component hiện đại dành riêng cho hệ thống Ôn Luyện. Xây dựng trên nền tảng <span class="font-semibold text-heading">Angular 22 Standalone</span>, hỗ trợ <span class="font-semibold text-heading">Tailwind CSS v4</span>, đồng bộ 100% với Figma Design Tokens và tích hợp đa giao diện (Multi-theme & Dark Mode).
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          routerLink="/buttons"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-base shadow-sm transition-all hover:shadow-md cursor-pointer"
+        >
+          Khám phá Components
+          <svg class="w-4 h-4 ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <a
+          routerLink="/colors"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-heading bg-neutral-primary hover:bg-neutral-secondary border border-default rounded-base shadow-xs transition-all cursor-pointer"
+        >
+          🎨 Xem Figma Tokens
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics / Stats -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    @for (stat of stats; track stat.label) {
+      <div class="p-5 bg-neutral-primary rounded-xl border border-default shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+        <div class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">
+          {{ stat.value }}
+        </div>
+        <div class="font-semibold text-heading text-sm mt-1">
+          {{ stat.label }}
+        </div>
+        <div class="text-xs text-body-subtle mt-0.5">
+          {{ stat.desc }}
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Quick Start Guide -->
+  <section class="bg-neutral-primary rounded-2xl border border-default p-6 sm:p-8 shadow-xs space-y-6">
+    <div class="flex items-center gap-3 border-b border-default pb-4">
+      <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 text-lg font-bold">
+        🚀
+      </div>
+      <div>
+        <h2 class="text-xl font-bold text-heading">Cài đặt nhanh</h2>
+        <p class="text-sm text-body-subtle">Hướng dẫn tích hợp OlKit vào dự án Angular của bạn</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+          Cài đặt thư viện qua NPM
+        </h3>
+        <div class="bg-neutral-secondary p-3.5 rounded-lg border border-default text-xs font-mono text-heading flex items-center justify-between">
+          <code>npm install @edmicro/olkit</code>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+          Import CSS & Design Tokens
+        </h3>
+        <div class="bg-neutral-secondary p-3.5 rounded-lg border border-default text-xs font-mono text-heading">
+          <code>&#64;import "&#64;edmicro/olkit/olkit.css";</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component Explorer Section -->
+  <section class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-heading">Danh mục Components</h2>
+        <p class="text-sm text-body-subtle">Lựa chọn component để xem tài liệu chi tiết, API parameters và ví dụ trực quan</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        @for (cat of categories; track cat.id) {
+          <button
+            type="button"
+            (click)="filterCategory(cat.id)"
+            [class.bg-blue-600]="selectedCategory === cat.id"
+            [class.text-white]="selectedCategory === cat.id"
+            [class.bg-neutral-secondary]="selectedCategory !== cat.id"
+            [class.text-body]="selectedCategory !== cat.id"
+            [class.hover:bg-neutral-secondary-medium]="selectedCategory !== cat.id"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border border-default"
+          >
+            {{ cat.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Component Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (comp of filteredComponents; track comp.name) {
+        <a
+          [routerLink]="comp.path"
+          class="group p-5 bg-neutral-primary hover:bg-neutral-secondary/60 rounded-xl border border-default hover:border-blue-400 dark:hover:border-blue-600 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">{{ comp.icon }}</span>
+              @if (comp.badge) {
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-xs bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                  {{ comp.badge }}
+                </span>
+              }
+            </div>
+            <h3 class="text-lg font-bold text-heading group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              {{ comp.name }}
+            </h3>
+            <p class="text-xs text-body line-clamp-2 leading-relaxed">
+              {{ comp.description }}
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-default flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+            <span>Xem tài liệu &amp; Code</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+</div>

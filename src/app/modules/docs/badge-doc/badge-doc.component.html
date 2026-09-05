@@ -1,0 +1,35 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Badges</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Nhãn trạng thái và đếm số lượng với đầy đủ các bảng màu ngữ cảnh.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Default Badges"
+  description="Các nhãn trạng thái bo góc tiêu chuẩn."
+  [htmlCode]="defaultBadgesCode"
+>
+  <div class="flex flex-wrap gap-3">
+    <ol-badge color="default">Default</ol-badge>
+    <ol-badge color="dark">Dark</ol-badge>
+    <ol-badge color="red">Red</ol-badge>
+    <ol-badge color="green">Green</ol-badge>
+    <ol-badge color="yellow">Yellow</ol-badge>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Pill Badges (Viên thuốc)"
+  description="Nhãn trạng thái bo tròn hoàn toàn với [rounded]=true."
+  [htmlCode]="pillBadgesCode"
+>
+  <div class="flex flex-wrap gap-3">
+    <ol-badge color="default" [rounded]="true">Default Pill</ol-badge>
+    <ol-badge color="green" [rounded]="true">Success Pill</ol-badge>
+    <ol-badge color="red" [rounded]="true">Danger Pill</ol-badge>
+  </div>
+</app-doc-example>

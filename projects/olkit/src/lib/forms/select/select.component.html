@@ -1,0 +1,11 @@
+<div>
+  @if (label()) {
+    <label class="block mb-2 text-sm font-medium text-heading">{{ label() }}</label>
+  }
+  <select
+    [disabled]="disabled()"
+    class="bg-neutral-primary border border-default text-heading text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+  >
+    <ng-content />
+  </select>
+</div>

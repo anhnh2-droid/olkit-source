@@ -1,0 +1,95 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Toast</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component Toast để hiển thị các thông báo nhanh nổi trên màn hình, hỗ trợ các loại Success/Danger/Warning/Info, bộ đếm thời gian tự tắt (Auto-dismiss) và nút đóng.
+  </p>
+</header>
+
+<!-- 1. Toast Types -->
+<app-doc-example
+  title="1. Toast Status Types"
+  description="Các kiểu thông báo trạng thái tiêu chuẩn kèm icon minh hoạ và nút đóng."
+  [htmlCode]="typesToastCode"
+>
+  <div class="space-y-3 max-w-sm">
+    <ol-toast type="success" [dismissible]="true">
+      Lưu kết quả ôn thi thành công.
+    </ol-toast>
+
+    <ol-toast type="danger" [dismissible]="true">
+      Mất kết nối tới hệ thống thi trực tuyến.
+    </ol-toast>
+
+    <ol-toast type="warning" [dismissible]="true">
+      Thời gian làm bài còn lại dưới 5 phút!
+    </ol-toast>
+
+    <ol-toast type="info" [dismissible]="true">
+      Bạn có 1 bài tập mới từ giáo viên.
+    </ol-toast>
+  </div>
+</app-doc-example>
+
+<!-- 2. Auto-dismiss Toast -->
+<app-doc-example
+  title="2. Auto-dismiss Timer (Tự động tắt)"
+  description="Khi đặt duration (mili-giây), toast sẽ tự động ẩn đi và phát sự kiện (closed) sau khoảng thời gian chỉ định."
+  [htmlCode]="autoDismissCode"
+>
+  <div class="space-y-4">
+    <ol-button color="brand" (click)="triggerAutoToast()">Kích hoạt Toast tự tắt (3s)</ol-button>
+
+    @if (autoToast()) {
+      <div class="max-w-sm">
+        <ol-toast
+          type="success"
+          [duration]="3000"
+          (closed)="autoToast.set(false)"
+        >
+          Toast này sẽ tự động đóng sau 3 giây!
+        </ol-toast>
+      </div>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 3. Programmatic Actions -->
+<app-doc-example
+  title="3. Programmatic Controls & Actions"
+  description="Gọi các method show(), dismiss(), toggle() trực tiếp từ TypeScript hoặc Template Reference."
+  [htmlCode]="actionsCode"
+>
+  <div class="space-y-4">
+    <div class="flex items-center gap-2">
+      <ol-button size="xs" color="brand" (click)="actionToast.show()">Show</ol-button>
+      <ol-button size="xs" color="danger" (click)="actionToast.dismiss()">Dismiss</ol-button>
+      <ol-button size="xs" color="secondary" (click)="actionToast.toggle()">Toggle</ol-button>
+    </div>
+
+    <div class="max-w-sm">
+      <ol-toast #actionToast type="info">
+        Thông báo Toast được quản lý bằng method.
+      </ol-toast>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Toast Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-toast&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-toast"
+    [properties]="toastProperties"
+    [events]="toastEvents"
+    [methods]="toastMethods"
+  />
+</div>

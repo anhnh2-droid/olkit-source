@@ -1,0 +1,104 @@
+import { Routes } from '@angular/router';
+import { LayoutComponent } from './modules/layout/layout';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: LayoutComponent,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./modules/docs/dashboard-doc/dashboard-doc.component').then((m) => m.DashboardDocComponent),
+      },
+      {
+        path: 'colors',
+        loadComponent: () => import('./modules/docs/colors-doc/colors-doc.component').then((m) => m.ColorsDocComponent),
+      },
+      {
+        path: 'alerts',
+        loadComponent: () => import('./modules/docs/alerts-doc/alerts-doc.component').then((m) => m.AlertsDocComponent),
+      },
+      {
+        path: 'accordion',
+        loadComponent: () => import('./modules/docs/accordion-doc/accordion-doc.component').then((m) => m.AccordionDocComponent),
+      },
+      {
+        path: 'avatar',
+        loadComponent: () => import('./modules/docs/avatar-doc/avatar-doc.component').then((m) => m.AvatarDocComponent),
+      },
+      {
+        path: 'badge',
+        loadComponent: () => import('./modules/docs/badge-doc/badge-doc.component').then((m) => m.BadgeDocComponent),
+      },
+      {
+        path: 'buttons',
+        loadComponent: () => import('./modules/docs/buttons-doc/buttons-doc.component').then((m) => m.ButtonsDocComponent),
+      },
+      {
+        path: 'button-group',
+        loadComponent: () => import('./modules/docs/button-group-doc/button-group-doc.component').then((m) => m.ButtonGroupDocComponent),
+      },
+      {
+        path: 'card',
+        loadComponent: () => import('./modules/docs/card-doc/card-doc.component').then((m) => m.CardDocComponent),
+      },
+      {
+        path: 'dropdown',
+        loadComponent: () => import('./modules/docs/dropdown-doc/dropdown-doc.component').then((m) => m.DropdownDocComponent),
+      },
+      {
+        path: 'forms',
+        loadComponent: () => import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
+      },
+      {
+        path: 'kbd',
+        loadComponent: () => import('./modules/docs/kbd-doc/kbd-doc.component').then((m) => m.KbdDocComponent),
+      },
+      {
+        path: 'modal',
+        loadComponent: () => import('./modules/docs/modal-doc/modal-doc.component').then((m) => m.ModalDocComponent),
+      },
+      {
+        path: 'navbar',
+        loadComponent: () => import('./modules/docs/navbar-doc/navbar-doc.component').then((m) => m.NavbarDocComponent),
+      },
+      {
+        path: 'pagination',
+        loadComponent: () => import('./modules/docs/pagination-doc/pagination-doc.component').then((m) => m.PaginationDocComponent),
+      },
+      {
+        path: 'progress',
+        loadComponent: () => import('./modules/docs/progress-doc/progress-doc.component').then((m) => m.ProgressDocComponent),
+      },
+      {
+        path: 'rating',
+        loadComponent: () => import('./modules/docs/rating-doc/rating-doc.component').then((m) => m.RatingDocComponent),
+      },
+      {
+        path: 'skeleton',
+        loadComponent: () => import('./modules/docs/skeleton-doc/skeleton-doc.component').then((m) => m.SkeletonDocComponent),
+      },
+      {
+        path: 'spinner',
+        loadComponent: () => import('./modules/docs/spinner-doc/spinner-doc.component').then((m) => m.SpinnerDocComponent),
+      },
+      {
+        path: 'tabs',
+        loadComponent: () => import('./modules/docs/tabs-doc/tabs-doc.component').then((m) => m.TabsDocComponent),
+      },
+      {
+        path: 'toast',
+        loadComponent: () => import('./modules/docs/toast-doc/toast-doc.component').then((m) => m.ToastDocComponent),
+      },
+      {
+        path: 'tooltip',
+        loadComponent: () => import('./modules/docs/tooltip-doc/tooltip-doc.component').then((m) => m.TooltipDocComponent),
+      },
+    ],
+  },
+  {
+    path: '**',
+    redirectTo: 'dashboard',
+  },
+];

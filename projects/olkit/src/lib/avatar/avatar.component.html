@@ -1,0 +1,42 @@
+<div class="relative inline-block">
+  @if (src()) {
+    <img
+      [src]="src()"
+      [alt]="alt()"
+      class="object-cover"
+      [class.rounded-full]="shape() === 'circle'"
+      [class.rounded]="shape() === 'rounded'"
+      [class.w-6]="size() === 'xs'"
+      [class.h-6]="size() === 'xs'"
+      [class.w-8]="size() === 'sm'"
+      [class.h-8]="size() === 'sm'"
+      [class.w-10]="size() === 'md'"
+      [class.h-10]="size() === 'md'"
+      [class.w-20]="size() === 'lg'"
+      [class.h-20]="size() === 'lg'"
+      [class.w-36]="size() === 'xl'"
+      [class.h-36]="size() === 'xl'"
+      [class.ring-2]="bordered()"
+      [class.ring-gray-300]="bordered()"
+      [class.dark:ring-gray-500]="bordered()"
+    />
+  } @else {
+    <div
+      class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-gray-600"
+      [class.rounded-full]="shape() === 'circle'"
+      [class.rounded]="shape() === 'rounded'"
+      [class.w-6]="size() === 'xs'"
+      [class.h-6]="size() === 'xs'"
+      [class.w-8]="size() === 'sm'"
+      [class.h-8]="size() === 'sm'"
+      [class.w-10]="size() === 'md'"
+      [class.h-10]="size() === 'md'"
+      [class.w-20]="size() === 'lg'"
+      [class.h-20]="size() === 'lg'"
+      [class.w-36]="size() === 'xl'"
+      [class.h-36]="size() === 'xl'"
+    >
+      <ng-content />
+    </div>
+  }
+</div>

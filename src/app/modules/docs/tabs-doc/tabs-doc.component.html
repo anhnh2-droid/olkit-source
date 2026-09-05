@@ -1,0 +1,124 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tabs</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component Tabs tương tác với chuyển đổi nội dung mượt mà, hỗ trợ Underline & Pills variants, Badge đính kèm và điều khiển Next/Prev qua Actions.
+  </p>
+</header>
+
+<!-- 1. Default Underline Tabs -->
+<app-doc-example
+  title="1. Default Underline Tabs"
+  description="Giao diện tab chuẩn có gạch chân, hỗ trợ trạng thái disabled và badge đính kèm."
+  [htmlCode]="defaultTabsCode"
+  [tsCode]="defaultTabsTs"
+>
+  <div class="w-full">
+    <ol-tabs [(activeTab)]="activeTab1" (tabChange)="onTabChanged($event)">
+      <ol-tab-item title="Hồ sơ học viên" badge="Mới">
+        <p class="text-body leading-relaxed">
+          Thông tin tài khoản, điểm số tích lũy và tiến độ hoàn thành các khóa học luyện thi THPT Quốc Gia trên nền tảng Ôn Luyện.
+        </p>
+      </ol-tab-item>
+
+      <ol-tab-item title="Lịch sử thi thử">
+        <p class="text-body leading-relaxed">
+          Danh sách các bài thi thử Đánh giá Năng lực ĐHQG và kết quả phân tích phổ điểm chi tiết của từng chuyên đề.
+        </p>
+      </ol-tab-item>
+
+      <ol-tab-item title="Cài đặt thông báo">
+        <p class="text-body leading-relaxed">
+          Tùy chỉnh nhắc nhở giờ học hàng ngày qua Email hoặc Ứng dụng di động.
+        </p>
+      </ol-tab-item>
+
+      <ol-tab-item title="Khóa học VIP" [disabled]="true" badge="Pro">
+        <p class="text-body">Nội dung dành riêng cho tài khoản Premium.</p>
+      </ol-tab-item>
+    </ol-tabs>
+
+    @if (tabLogs().length > 0) {
+      <div class="mt-4 p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
+        <div class="text-slate-400 font-semibold mb-1">Event Logs (tabChange):</div>
+        @for (log of tabLogs(); track log) {
+          <div>{{ log }}</div>
+        }
+      </div>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 2. Pills Variant Tabs -->
+<app-doc-example
+  title="2. Pills Variant Tabs"
+  description="Biến thể dạng viên thuốc nổi bật, thích hợp cho trang dashboard và bộ lọc."
+  [htmlCode]="pillsTabsCode"
+>
+  <div class="w-full">
+    <ol-tabs variant="pills" [(activeTab)]="activeTabPills">
+      <ol-tab-item title="Tổng quan">
+        <p class="text-body leading-relaxed">Thống kê nhanh số lượng câu hỏi đã giải quyết trong tuần qua (Đã hoàn thành 124 câu).</p>
+      </ol-tab-item>
+      <ol-tab-item title="Phân tích điểm mạnh">
+        <p class="text-body leading-relaxed">Biểu đồ đánh giá kỹ năng Toán học đạt 9.2/10 và Đọc hiểu Logic đạt 8.8/10.</p>
+      </ol-tab-item>
+      <ol-tab-item title="Gợi ý ôn tập">
+        <p class="text-body leading-relaxed">Danh sách 5 đề thi được AI đề xuất riêng dựa trên các lỗi sai gần đây.</p>
+      </ol-tab-item>
+    </ol-tabs>
+  </div>
+</app-doc-example>
+
+<!-- 3. Programmatic Actions -->
+<app-doc-example
+  title="3. Programmatic Controls & Navigation"
+  description="Điều khiển chuyển tab từ xa bằng các method show(index), nextTab(), prevTab()."
+  [htmlCode]="actionsCode"
+>
+  <div class="w-full space-y-4">
+    <div class="flex flex-wrap gap-2">
+      <ol-button size="sm" color="brand" (click)="myTabs.show(0)">Tab 1 (Hồ sơ)</ol-button>
+      <ol-button size="sm" color="brand" (click)="myTabs.show(1)">Tab 2 (Lịch sử)</ol-button>
+      <ol-button size="sm" color="brand" (click)="myTabs.show(2)">Tab 3 (Cài đặt)</ol-button>
+      <ol-button size="sm" color="secondary" (click)="myTabs.prevTab()">Tab trước (prev)</ol-button>
+      <ol-button size="sm" color="secondary" (click)="myTabs.nextTab()">Tab kế tiếp (next)</ol-button>
+    </div>
+
+    <ol-tabs #myTabs>
+      <ol-tab-item title="Tab 1: Hồ sơ">
+        <p class="text-body">Dữ liệu hồ sơ học sinh và thông tin tài khoản.</p>
+      </ol-tab-item>
+      <ol-tab-item title="Tab 2: Lịch sử">
+        <p class="text-body">Lịch sử làm bài thi thử và bảng xếp hạng tuần.</p>
+      </ol-tab-item>
+      <ol-tab-item title="Tab 3: Cài đặt">
+        <p class="text-body">Cấu hình cá nhân và tùy chọn giao diện.</p>
+      </ol-tab-item>
+    </ol-tabs>
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Tabs Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-tabs&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-tab-item&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-tabs"
+    [properties]="tabsProperties"
+    [events]="tabsEvents"
+    [methods]="tabsMethods"
+  />
+
+  <app-doc-api-table
+    componentName="ol-tab-item"
+    [properties]="itemProperties"
+  />
+</div>

@@ -1,0 +1,119 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Dropdown</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component Dropdown để hiển thị menu tùy chọn có tương tác, hỗ trợ Click/Hover trigger, tự động đóng khi click outside và phím Escape.
+  </p>
+</header>
+
+<!-- 1. Default Dropdown -->
+<app-doc-example
+  title="1. Default Dropdown (Click trigger)"
+  description="Dropdown tiêu chuẩn mở khi nhấp chuột, tự động đóng khi click ra ngoài."
+  [htmlCode]="defaultDropdownCode"
+  [tsCode]="defaultDropdownTs"
+>
+  <div class="py-2">
+    <ol-dropdown label="Menu người dùng">
+      <ol-dropdown-item href="#profile">Hồ sơ cá nhân</ol-dropdown-item>
+      <ol-dropdown-item href="#courses">Khóa học đã lưu</ol-dropdown-item>
+      <ol-dropdown-item href="#settings">Cài đặt tài khoản</ol-dropdown-item>
+      <ol-dropdown-item (itemClick)="logAction('Đã nhấn Đăng xuất')">Đăng xuất</ol-dropdown-item>
+    </ol-dropdown>
+  </div>
+</app-doc-example>
+
+<!-- 2. Hover Trigger Dropdown -->
+<app-doc-example
+  title="2. Hover Trigger Dropdown"
+  description="Kích hoạt mở menu tức thì khi rê chuột qua nút bấm (trigger='hover')."
+  [htmlCode]="hoverDropdownCode"
+>
+  <div class="py-2">
+    <ol-dropdown label="Rê chuột để mở (Hover)" trigger="hover">
+      <ol-dropdown-item href="#thpt">Luyện thi THPT Quốc Gia</ol-dropdown-item>
+      <ol-dropdown-item href="#dgnl">Đánh giá Năng lực (ĐHQG)</ol-dropdown-item>
+      <ol-dropdown-item href="#ielts">Luyện thi IELTS & TOEIC</ol-dropdown-item>
+    </ol-dropdown>
+  </div>
+</app-doc-example>
+
+<!-- 3. Placement Positions -->
+<app-doc-example
+  title="3. Placement Positions"
+  description="Linh hoạt đặt vị trí neo hiển thị menu tại: top-start, bottom-end, right, v.v."
+  [htmlCode]="placementDropdownCode"
+>
+  <div class="flex flex-wrap items-center gap-4 py-8">
+    <ol-dropdown label="Top Start" placement="top-start">
+      <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
+      <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
+    </ol-dropdown>
+
+    <ol-dropdown label="Right" placement="right">
+      <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
+      <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
+    </ol-dropdown>
+
+    <ol-dropdown label="Bottom End" placement="bottom-end">
+      <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
+      <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
+    </ol-dropdown>
+  </div>
+</app-doc-example>
+
+<!-- 4. Programmatic Actions -->
+<app-doc-example
+  title="4. Programmatic Controls & Actions"
+  description="Điều khiển mở/đóng menu thông qua methods show(), hide(), toggle()."
+  [htmlCode]="actionsCode"
+>
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <ol-button size="sm" color="brand" (click)="dropRef.show()">Mở Menu (show)</ol-button>
+      <ol-button size="sm" color="danger" (click)="dropRef.hide()">Đóng Menu (hide)</ol-button>
+      <ol-button size="sm" color="secondary" (click)="dropRef.toggle()">Bật / Tắt (toggle)</ol-button>
+    </div>
+
+    <div class="py-2">
+      <ol-dropdown #dropRef label="Dropdown điều khiển từ xa">
+        <ol-dropdown-item (itemClick)="logAction('Đã nhấn Tuỳ chọn 1')">Tuỳ chọn 1</ol-dropdown-item>
+        <ol-dropdown-item (itemClick)="logAction('Đã nhấn Tuỳ chọn 2')">Tuỳ chọn 2</ol-dropdown-item>
+      </ol-dropdown>
+    </div>
+
+    @if (dropdownLog().length > 0) {
+      <div class="p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
+        <div class="text-slate-400 font-semibold mb-1">Event Logs:</div>
+        @for (log of dropdownLog(); track log) {
+          <div>{{ log }}</div>
+        }
+      </div>
+    }
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Dropdown Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-dropdown&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-dropdown-item&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-dropdown"
+    [properties]="dropdownProperties"
+    [events]="dropdownEvents"
+    [methods]="dropdownMethods"
+  />
+
+  <app-doc-api-table
+    componentName="ol-dropdown-item"
+    [properties]="itemProperties"
+    [events]="itemEvents"
+  />
+</div>

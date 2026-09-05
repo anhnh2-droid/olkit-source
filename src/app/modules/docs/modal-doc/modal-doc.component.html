@@ -1,0 +1,142 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Modal</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component Modal tương tác với đầy đủ phương thức show(), hide(), toggle(), hỗ trợ phím Escape, backdrop blur và đa dạng vị trí placement.
+  </p>
+</header>
+
+<!-- 1. Default Modal -->
+<app-doc-example
+  title="1. Default Modal"
+  description="Modal tiêu chuẩn với backdrop làm mờ nền, header, body và footer slots."
+  [htmlCode]="defaultModalCode"
+  [tsCode]="defaultModalTs"
+>
+  <div>
+    <ol-button color="brand" (click)="defaultModalOpen.set(true)">Mở Modal Điều khoản</ol-button>
+
+    <ol-modal
+      title="Điều khoản dịch vụ Ôn Luyện"
+      [(isOpen)]="defaultModalOpen"
+      (opened)="logEvent('Đã mở Modal Điều khoản')"
+      (closed)="logEvent('Đã đóng Modal Điều khoản')"
+    >
+      <p class="text-body leading-relaxed mb-2">
+        Với hơn 100,000 câu hỏi và hệ thống đánh giá năng lực thích ứng, Ôn Luyện cam kết cung cấp trải nghiệm học tập chuẩn xác và bảo mật thông tin tối đa cho học viên.
+      </p>
+      <p class="text-body leading-relaxed">
+        Hệ thống hỗ trợ ôn luyện đa dạng kỳ thi chuẩn quốc gia như THPT, ĐGNL, ĐGTD, IELTS, TOEIC.
+      </p>
+
+      <div footer class="flex items-center gap-2">
+        <ol-button color="brand" (click)="defaultModalOpen.set(false)">Tôi đồng ý</ol-button>
+        <ol-button color="secondary" [outline]="true" (click)="defaultModalOpen.set(false)">Từ chối</ol-button>
+      </div>
+    </ol-modal>
+  </div>
+</app-doc-example>
+
+<!-- 2. Programmatic Actions -->
+<app-doc-example
+  title="2. Programmatic Controls & Actions"
+  description="Mở/đóng modal trực tiếp qua methods show(), hide(), toggle() mà không cần tạo state quản lý."
+  [htmlCode]="actionsCode"
+>
+  <div class="space-y-4">
+    <div class="flex flex-wrap gap-2">
+      <ol-button color="brand" (click)="progModal.show()">Gọi method progModal.show()</ol-button>
+      <ol-button color="secondary" (click)="progModal.toggle()">Gọi method progModal.toggle()</ol-button>
+    </div>
+
+    <ol-modal
+      #progModal
+      title="Điều khiển Programmatic Actions"
+      (opened)="logEvent('Gọi method show() thành công')"
+      (closed)="logEvent('Gọi method hide() thành công')"
+    >
+      <p class="text-body">
+        Modal này được kích hoạt thông qua việc gọi trực tiếp method <code class="font-mono text-xs text-brand-600 dark:text-brand-400 font-semibold">progModal.show()</code> từ template reference hoặc ViewChild trong TypeScript.
+      </p>
+      <div footer>
+        <ol-button color="danger" (click)="progModal.hide()">Đóng lại (hide)</ol-button>
+      </div>
+    </ol-modal>
+
+    @if (modalEventsLog().length > 0) {
+      <div class="p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
+        <div class="text-slate-400 font-semibold mb-1">Event Logs:</div>
+        @for (log of modalEventsLog(); track log) {
+          <div>{{ log }}</div>
+        }
+      </div>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 3. Modal Sizes -->
+<app-doc-example
+  title="3. Modal Sizes"
+  description="Hỗ trợ 5 kích thước: sm (max-w-md), md (max-w-2xl), lg (max-w-4xl), xl (max-w-6xl), 2xl (max-w-7xl)."
+  [htmlCode]="sizesCode"
+>
+  <div>
+    <div class="flex flex-wrap gap-2">
+      <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
+    </div>
+
+    <ol-modal [size]="currentSize()" [title]="'Kích thước Modal: ' + currentSize()" [(isOpen)]="sizeModalOpen">
+      <p class="text-body">Khung modal co giãn linh hoạt theo tỷ lệ màn hình và kích thước mong muốn.</p>
+      <div footer>
+        <ol-button color="brand" (click)="sizeModalOpen.set(false)">Đã hiểu</ol-button>
+      </div>
+    </ol-modal>
+  </div>
+</app-doc-example>
+
+<!-- 4. Modal Placements -->
+<app-doc-example
+  title="4. Modal Placements"
+  description="Hiển thị hộp thoại tại các vị trí góc màn hình: top-left, top-right, bottom-left, bottom-right hoặc center."
+  [htmlCode]="placementCode"
+>
+  <div>
+    <div class="grid grid-cols-3 gap-2 max-w-md">
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-left')">Top Left</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-center')">Top Center</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-right')">Top Right</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-left')">Bottom Left</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-center')">Bottom Center</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-right')">Bottom Right</ol-button>
+    </div>
+
+    <ol-modal [placement]="currentPlacement()" [title]="'Vị trí: ' + currentPlacement()" [(isOpen)]="placementModalOpen">
+      <p class="text-body">Hộp thoại hiển thị chuẩn xác tại vị trí {{ currentPlacement() }}.</p>
+      <div footer>
+        <ol-button color="brand" (click)="placementModalOpen.set(false)">Đóng</ol-button>
+      </div>
+    </ol-modal>
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Modal Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-modal&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-modal"
+    [properties]="modalProperties"
+    [events]="modalEvents"
+    [methods]="modalMethods"
+  />
+</div>

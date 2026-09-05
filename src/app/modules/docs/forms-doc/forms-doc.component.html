@@ -1,0 +1,65 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Form Controls</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Các thành phần nhập liệu bao gồm Input, Toggle, Checkbox, Radio và Select.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Text Input"
+  description="Thành phần Input với nhãn label và dòng trợ giúp helperText."
+  [htmlCode]="inputCode"
+>
+  <div class="max-w-md">
+    <ol-input label="Địa chỉ Email" placeholder="name@onluyen.vn" helperText="Chúng tôi không bao giờ chia sẻ email của bạn." />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Toggle Switch"
+  description="Công tắc gạt bật tắt trạng thái."
+  [htmlCode]="toggleCode"
+>
+  <div class="max-w-md">
+    <ol-toggle label="Bật nhận thông báo qua email" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Checkbox"
+  description="Hộp kiểm chọn lựa đơn hoặc nhiều tuỳ chọn."
+  [htmlCode]="checkboxCode"
+>
+  <div class="max-w-md">
+    <ol-checkbox label="Tôi đồng ý với các điều khoản dịch vụ" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="4. Radio Buttons"
+  description="Nút radio chọn lựa đơn mục trong cùng một nhóm name."
+  [htmlCode]="radioCode"
+>
+  <div class="max-w-md space-y-2">
+    <ol-radio name="plan" label="Gói Cá Nhân (Cơ bản)" />
+    <ol-radio name="plan" label="Gói Nhóm (Nâng cao)" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="5. Select Dropdown"
+  description="Thành phần chọn lựa Select với danh sách các options."
+  [htmlCode]="selectCode"
+>
+  <div class="max-w-md">
+    <ol-select label="Chọn môn học">
+      <option value="math">Toán học</option>
+      <option value="phys">Vật lý</option>
+      <option value="chem">Hóa học</option>
+      <option value="eng">Tiếng Anh</option>
+    </ol-select>
+  </div>
+</app-doc-example>

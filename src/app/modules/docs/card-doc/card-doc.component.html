@@ -1,0 +1,27 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Card</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Thẻ chứa thông tin có cấu trúc, tích hợp viền, nền và hiệu ứng đổ bóng chuẩn Design System.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Default Card"
+  description="Thẻ thông tin cơ bản chứa tiêu đề, mô tả và nút thao tác."
+  [htmlCode]="defaultCardCode"
+>
+  <div class="max-w-md">
+    <ol-card>
+      <h5 class="text-xl font-bold tracking-tight text-heading mb-2">OlKit Design System</h5>
+      <p class="font-normal text-body text-sm mb-4">
+        Hệ thống component UI chuẩn hoá cho toàn bộ hệ sinh thái Ôn Luyện với Angular 22 và Tailwind CSS v4.
+      </p>
+      <div>
+        <ol-button size="sm">Xem chi tiết</ol-button>
+      </div>
+    </ol-card>
+  </div>
+</app-doc-example>

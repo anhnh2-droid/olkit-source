@@ -1,0 +1,28 @@
+<div class="w-full">
+  @if (label() || showProgress()) {
+    <div class="flex justify-between mb-1">
+      <span class="text-base font-medium text-heading">{{ label() }}</span>
+      @if (showProgress()) {
+        <span class="text-sm font-medium text-heading">{{ progress() }}%</span>
+      }
+    </div>
+  }
+  <div
+    class="w-full bg-gray-200 rounded-full dark:bg-gray-700 overflow-hidden"
+    [class.h-1.5]="size() === 'sm'"
+    [class.h-2.5]="size() === 'md'"
+    [class.h-4]="size() === 'lg'"
+    [class.h-6]="size() === 'xl'"
+  >
+    <div
+      class="h-full rounded-full transition-all duration-300"
+      [class.bg-blue-600]="color() === 'blue'"
+      [class.bg-red-600]="color() === 'red'"
+      [class.bg-green-600]="color() === 'green'"
+      [class.bg-yellow-400]="color() === 'yellow'"
+      [class.bg-purple-600]="color() === 'purple'"
+      [class.bg-indigo-600]="color() === 'indigo'"
+      [style.width.%]="progress()"
+    ></div>
+  </div>
+</div>

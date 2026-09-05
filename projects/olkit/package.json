@@ -1,0 +1,32 @@
+{
+  "name": "@edmicro/olkit",
+  "version": "1.0.1",
+  "description": "Ôn Luyện Design System UI Component Library for Angular",
+  "author": "EDMICRO",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.edmicro.io/onluyenpub/olkit-deploy.git"
+  },
+  "keywords": [
+    "angular",
+    "design-system",
+    "onluyen",
+    "olkit",
+    "ui-library",
+    "tailwind",
+    "components"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=18.0.0",
+    "@angular/core": ">=18.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "style": "olkit.css",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,25 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Navbar</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Thanh điều hướng đầu trang hỗ trợ responsive trên cả thiết bị di động và máy tính.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Default Navbar"
+  description="Thanh điều hướng với logo thương hiệu và các liên kết mục lục."
+  [htmlCode]="navbarCode"
+>
+  <div class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+    <ol-navbar>
+      <span brand class="self-center text-xl font-bold whitespace-nowrap text-heading">OlKit Brand</span>
+      <ol-navbar-item href="#home" [active]="true">Trang chủ</ol-navbar-item>
+      <ol-navbar-item href="#about">Giới thiệu</ol-navbar-item>
+      <ol-navbar-item href="#services">Dịch vụ</ol-navbar-item>
+      <ol-navbar-item href="#contact">Liên hệ</ol-navbar-item>
+    </ol-navbar>
+  </div>
+</app-doc-example>

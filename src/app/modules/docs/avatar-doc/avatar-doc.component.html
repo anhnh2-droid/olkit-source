@@ -1,0 +1,36 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Avatar</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Ảnh đại diện người dùng và nhóm avatar xếp chồng đẹp mắt.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Avatar Sizes"
+  description="Các kích thước avatar từ nhỏ đến lớn."
+  [htmlCode]="avatarSizesCode"
+>
+  <div class="flex items-center gap-4">
+    <ol-avatar size="sm" />
+    <ol-avatar size="md" />
+    <ol-avatar size="lg" />
+    <ol-avatar size="xl" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Avatar Group"
+  description="Nhóm nhiều avatar xếp chồng với viền border cách ly."
+  [htmlCode]="avatarGroupCode"
+>
+  <div>
+    <ol-avatar-group>
+      <ol-avatar size="md" [bordered]="true" />
+      <ol-avatar size="md" [bordered]="true" />
+      <ol-avatar size="md" [bordered]="true" />
+    </ol-avatar-group>
+  </div>
+</app-doc-example>

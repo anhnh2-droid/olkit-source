@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "./styles/primitives.css";
+@import "./styles/layout.css";
+@import "./styles/tokens.css";
+@import "./styles/theme.css";
+@import "./styles/isolation.css";
+
+
+

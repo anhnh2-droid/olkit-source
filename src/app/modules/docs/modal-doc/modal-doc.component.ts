@@ -1,0 +1,143 @@
+import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ModalComponent, ModalPlacement, ModalSize, ButtonComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-modal-doc',
+  standalone: true,
+  imports: [CommonModule, ModalComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  templateUrl: './modal-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ModalDocComponent {
+  readonly defaultModalOpen = signal<boolean>(false);
+  readonly staticModalOpen = signal<boolean>(false);
+  readonly sizeModalOpen = signal<boolean>(false);
+  readonly currentSize = signal<ModalSize>('md');
+
+  readonly placementModalOpen = signal<boolean>(false);
+  readonly currentPlacement = signal<ModalPlacement>('center');
+
+  readonly actionModalRef = viewChild<ModalComponent>('actionModal');
+  readonly modalEventsLog = signal<string[]>([]);
+
+  openWithSize(size: ModalSize): void {
+    this.currentSize.set(size);
+    this.sizeModalOpen.set(true);
+  }
+
+  openWithPlacement(placement: ModalPlacement): void {
+    this.currentPlacement.set(placement);
+    this.placementModalOpen.set(true);
+  }
+
+  logEvent(msg: string): void {
+    const time = new Date().toLocaleTimeString();
+    this.modalEventsLog.update((logs) => [`[${time}] ${msg}`, ...logs.slice(0, 4)]);
+  }
+
+  readonly defaultModalCode = `<!-- Kích hoạt mở Modal -->
+<ol-button color="brand" (click)="modalOpen.set(true)">Mở Modal Điều khoản</ol-button>
+
+<!-- Component Modal -->
+<ol-modal
+  title="Điều khoản dịch vụ Ôn Luyện"
+  [(isOpen)]="modalOpen"
+  (opened)="onOpened()"
+  (closed)="onClosed()"
+>
+  <p class="text-body leading-relaxed">
+    Với hơn 100,000 câu hỏi và hệ thống đánh giá năng lực thích ứng, Ôn Luyện cam kết cung cấp trải nghiệm học tập chuẩn xác và bảo mật thông tin tối đa cho học viên.
+  </p>
+
+  <!-- Footer Actions Slot -->
+  <div footer class="flex items-center gap-2">
+    <ol-button color="brand" (click)="modalOpen.set(false)">Tôi đồng ý</ol-button>
+    <ol-button color="secondary" [outline]="true" (click)="modalOpen.set(false)">Từ chối</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly defaultModalTs = `import { Component, signal } from '@angular/core';
+import { ModalComponent } from '@onluyen/olkit/modal';
+import { ButtonComponent } from '@onluyen/olkit/button';
+
+@Component({
+  selector: 'app-terms',
+  standalone: true,
+  imports: [ModalComponent, ButtonComponent],
+  templateUrl: './terms.html',
+})
+export class TermsComponent {
+  readonly modalOpen = signal<boolean>(false);
+
+  onOpened(): void {
+    console.log('Modal opened');
+  }
+
+  onClosed(): void {
+    console.log('Modal closed');
+  }
+}`;
+
+  readonly actionsCode = `<!-- Điều khiển bằng Methods: show(), hide(), toggle() -->
+<div class="flex flex-wrap gap-2 mb-4">
+  <ol-button color="brand" (click)="progModal.show()">Gọi method show()</ol-button>
+  <ol-button color="secondary" (click)="progModal.toggle()">Gọi method toggle()</ol-button>
+</div>
+
+<ol-modal #progModal title="Điều khiển Programmatic Actions">
+  <p class="text-body">
+    Modal này được kích hoạt thông qua việc gọi trực tiếp method <code class="font-mono text-xs">progModal.show()</code> mà không cần quản lý biến boolean thủ công.
+  </p>
+  <div footer>
+    <ol-button color="danger" (click)="progModal.hide()">Đóng lại (hide)</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly sizesCode = `<div class="flex flex-wrap gap-2">
+  <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
+  <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+  <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
+  <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
+</div>
+
+<ol-modal [size]="currentSize()" [title]="'Kích thước: ' + currentSize()" [(isOpen)]="sizeModalOpen">
+  <p class="text-body">Modal linh hoạt co giãn theo kích thước chỉ định.</p>
+  <div footer>
+    <ol-button color="brand" (click)="sizeModalOpen.set(false)">Đã hiểu</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly placementCode = `<div class="grid grid-cols-3 gap-2 max-w-md">
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-left')">Top Left</ol-button>
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-center')">Top Center</ol-button>
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-right')">Top Right</ol-button>
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-left')">Bottom Left</ol-button>
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-center')">Bottom Center</ol-button>
+  <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-right')">Bottom Right</ol-button>
+</div>`;
+
+  // API Reference Metadata
+  readonly modalProperties: DocApiProperty[] = [
+    { name: '[(isOpen)]', type: 'boolean (model signal)', default: 'false', description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).' },
+    { name: 'title', type: 'string', default: "''", description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'", default: "'md'", description: 'Kích thước chiều rộng tối đa của modal.' },
+    { name: 'backdrop', type: "'static' | 'dynamic'", default: "'dynamic'", description: "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape." },
+    { name: 'placement', type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", default: "'center'", description: 'Vị trí hiển thị của modal trên màn hình.' },
+    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.' },
+  ];
+
+  readonly modalEvents: DocApiEvent[] = [
+    { name: 'opened', type: 'void', description: 'Sự kiện kích hoạt ngay sau khi modal được mở ra.' },
+    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi modal hoàn tất việc đóng lại.' },
+  ];
+
+  readonly modalMethods: DocApiMethod[] = [
+    { name: 'show()', parameters: '()', returnType: 'void', description: 'Mở hiển thị modal và phát ra sự kiện (opened).' },
+    { name: 'hide()', parameters: '()', returnType: 'void', description: 'Đóng modal và phát ra sự kiện (closed).' },
+    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Chuyển đổi qua lại giữa hiển thị và ẩn.' },
+    { name: 'isVisible()', parameters: '()', returnType: 'boolean', description: 'Trả về trạng thái hiện tại (true nếu đang mở).' },
+  ];
+}

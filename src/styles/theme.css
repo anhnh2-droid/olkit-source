@@ -1,0 +1,167 @@
+/* Ánh xạ toàn bộ Primitives, Layout, Typography, Shadows và Tokens vào Tailwind v4 Engine */
+@theme {
+  /* 1. Complete Spacing Scale */
+  --spacing-0: 0px;
+  --spacing-0_5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1_5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-2_5: 0.625rem;
+  --spacing-3: 0.75rem;
+  --spacing-3_5: 0.875rem;
+  --spacing-4: 1rem;
+  --spacing-4_5: 1.125rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-18: 4.5rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-28: 7rem;
+  --spacing-32: 8rem;
+  --spacing-36: 9rem;
+  --spacing-40: 10rem;
+  --spacing-44: 11rem;
+  --spacing-48: 12rem;
+  --spacing-52: 13rem;
+  --spacing-56: 14rem;
+  --spacing-60: 15rem;
+  --spacing-64: 16rem;
+
+  /* 2. Border Radius Scale - Dynamic mapping to CSS Variables for multi-theme support */
+  --radius-none: 0px;
+  --radius-xxs: var(--radius-xxs, 2px);
+  --radius-xs: var(--radius-xs, 4px);
+  --radius-sm: var(--radius-sm, 6px);
+  --radius: var(--radius, 8px);
+  --radius-base: var(--radius-base, 12px);
+  --radius-lg: var(--radius-lg, 16px);
+  --radius-xl: var(--radius-xl, 20px);
+  --radius-2xl: var(--radius-2xl, 24px);
+  --radius-3xl: var(--radius-3xl, 32px);
+  --radius-full: 9999px;
+
+  /* 3. Typography (Font Size & Weight) */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* 4. Shadows */
+  --shadow-xs: 0px 1px 0.5px 0.05px rgba(29, 41, 61, 0.02);
+  --shadow-sm: 0px 1px 2px 0px rgba(29, 41, 61, 0.05);
+  --shadow-md: 0px 4px 6px -1px rgba(29, 41, 61, 0.1), 0px 2px 4px -2px rgba(29, 41, 61, 0.1);
+  --shadow-lg: 0px 10px 15px -3px rgba(29, 41, 61, 0.1), 0px 4px 6px -4px rgba(29, 41, 61, 0.1);
+  --shadow-xl: 0px 20px 25px -5px rgba(29, 41, 61, 0.1), 0px 8px 10px -6px rgba(29, 41, 61, 0.1);
+  --shadow-2xl: 0px 25px 50px -12px rgba(29, 41, 61, 0.25);
+
+  /* 5. Container Max Widths */
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  /* Basic Colors */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Brand Colors */
+  --color-brand-50: var(--color-brand-50, #F5F8FF);
+  --color-brand-100: var(--color-brand-100, #E3EAFF);
+  --color-brand-200: var(--color-brand-200, #D2DCFA);
+  --color-brand-300: var(--color-brand-300, #A3BAFF);
+  --color-brand-400: var(--color-brand-400, #8C9ED4);
+  --color-brand-500: var(--color-brand-500, #6D7FB3);
+  --color-brand-600: var(--color-brand-600, #5168AC);
+  --color-brand-700: var(--color-brand-700, #2B4182);
+  --color-brand-800: var(--color-brand-800, #203165);
+  --color-brand-900: var(--color-brand-900, #152147);
+  --color-brand-950: var(--color-brand-950, #0D142B);
+
+  /* Semantic Theme Tokens - Dynamically mapped to CSS variables */
+  --color-neutral-primary: var(--bg-primary, #FFFFFF);
+  --color-neutral-primary-soft: var(--bg-primary-soft, #FFFFFF);
+  --color-neutral-primary-medium: var(--bg-primary-medium, #FFFFFF);
+  --color-neutral-primary-strong: var(--bg-primary-strong, #FFFFFF);
+  
+  --color-neutral-secondary: var(--bg-secondary, #F9FAFB);
+  --color-neutral-secondary-soft: var(--bg-secondary-soft, #F9FAFB);
+  --color-neutral-secondary-medium: var(--bg-secondary-medium, #F3F4F6);
+  --color-neutral-secondary-strong: var(--bg-secondary-strong, #E5E7EB);
+
+  --color-brand: var(--bg-brand, #2B4182);
+  --color-brand-strong: var(--bg-brand-strong, #203165);
+  --color-brand-medium: var(--bg-brand-medium, #D2DCFA);
+  --color-brand-soft: var(--bg-brand-soft, #E3EAFF);
+  --color-brand-softer: var(--bg-brand-softer, #F5F8FF);
+
+  --color-dark: var(--bg-dark, #1E2939);
+  --color-dark-strong: var(--bg-dark-strong, #101828);
+  --color-disabled: var(--bg-disabled, #F3F4F6);
+
+  /* Status Colors */
+  --color-warning: var(--bg-warning, #FF5A1F);
+  --color-warning-medium: var(--bg-warning-medium, #FEECDC);
+  --color-warning-strong: var(--bg-warning-strong, #B43403);
+  --color-success: var(--bg-success, #008236);
+  --color-success-soft: var(--bg-success-soft, #F0FDF4);
+  --color-success-strong: var(--bg-success-strong, #166534);
+  --color-danger: var(--bg-danger, #E7000B);
+  --color-danger-soft: var(--bg-danger-soft, #FEF2F2);
+  --color-danger-strong: var(--bg-danger-strong, #9F0712);
+
+  /* Typography & Text Tokens */
+  --color-heading: var(--text-heading, #101828);
+  --color-body: var(--text-body, #4A5565);
+  --color-body-subtle: var(--text-body-subtle, #6A7282);
+  --color-fg-brand: var(--text-brand, #2B4182);
+  --color-fg-brand-subtle: var(--text-brand-subtle, #D2DCFA);
+  --color-fg-brand-strong: var(--text-brand-strong, #152147);
+  --color-fg-disabled: var(--text-disabled, #99A1AF);
+
+  /* Border Tokens */
+  --color-default: var(--border-default, #E5E7EB);
+  --color-default-subtle: var(--border-default-subtle, #F3F4F6);
+  --color-default-medium: var(--border-default-medium, #D1D5DC);
+  --color-default-strong: var(--border-default-strong, #99A1AF);
+  --color-border-brand: var(--border-brand, #2B4182);
+  --color-brand-subtle: var(--border-brand-subtle, #D2DCFA);
+  --color-brand-light: var(--border-brand-light, #6D7FB3);
+}

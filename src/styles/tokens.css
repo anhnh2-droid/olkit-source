@@ -1,0 +1,412 @@
+/* 
+  =============================================================================
+  ÔN LUYỆN DESIGN SYSTEM - THEME TOKENS (FIGMA VARIABLES: 150 TOKENS)
+  Phân loại theo đúng cấu trúc nhóm (Groups) trong bảng Figma Variables
+  =============================================================================
+*/
+
+:root {
+  /* -------------------------------------------------------------------------
+     0. BORDER RADIUS SCALE (Default Figma - Modern)
+     ------------------------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-base: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+     1. COLORS / TEXT (22 Tokens)
+     ------------------------------------------------------------------------- */
+  --text-white: var(--color-white);
+  --text-black: var(--color-gray-900);
+  --text-heading: var(--color-gray-900);
+  --text-body: var(--color-gray-600);
+  --text-body-subtle: var(--color-gray-500);
+
+  /* Brand Text */
+  --text-brand: var(--color-brand-700);
+  --text-brand-strong: var(--color-brand-900);
+  --text-brand-subtle: var(--color-brand-200);
+
+  /* Status Text */
+  --text-success: var(--color-green-700);
+  --text-success-strong: var(--color-green-900);
+  --text-danger: var(--color-red-700);
+  --text-danger-strong: var(--color-red-900);
+  --text-warning: var(--color-orange-600);
+  --text-warning-strong: var(--color-orange-700);
+  --text-warning-subtle: var(--color-orange-200);
+  --text-info: var(--color-brand-700);
+  --text-info-strong: var(--color-brand-900);
+  --text-disabled: var(--color-gray-400);
+
+  /* -------------------------------------------------------------------------
+     2. COLORS / BACKGROUND (43 Tokens)
+     ------------------------------------------------------------------------- */
+  --bg-primary: #FFFFFF;
+  --bg-primary-soft: #FFFFFF;
+  --bg-primary-medium: #FFFFFF;
+  --bg-primary-strong: #FFFFFF;
+
+  --bg-secondary: #F9FAFB;
+  --bg-secondary-soft: #F9FAFB;
+  --bg-secondary-medium: #F3F4F6;
+  --bg-secondary-strong: #E5E7EB;
+
+  /* Brand Background */
+  --bg-brand: var(--color-brand-700);
+  --bg-brand-soft: var(--color-brand-100);
+  --bg-brand-softer: var(--color-brand-50);
+  --bg-brand-medium: var(--color-brand-200);
+  --bg-brand-strong: var(--color-brand-800);
+
+  /* Dark Background Tokens */
+  --bg-dark: var(--color-gray-800);
+  --bg-dark-strong: var(--color-gray-900);
+  --bg-disabled: var(--color-gray-100);
+
+  /* Status Backgrounds */
+  --bg-warning: var(--color-orange-500);
+  --bg-warning-medium: var(--color-orange-100);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-success: var(--color-green-600);
+  --bg-success-soft: var(--color-green-50);
+  --bg-success-strong: var(--color-green-800);
+  --bg-danger: var(--color-red-600);
+  --bg-danger-soft: var(--color-red-50);
+  --bg-danger-strong: var(--color-red-800);
+
+  /* Semantic Palette Backgrounds */
+  --bg-purple: var(--color-purple-500);
+  --bg-sky: var(--color-sky-500);
+  --bg-teal: var(--color-teal-800);
+  --bg-pink: var(--color-pink-600);
+  --bg-cyan: var(--color-cyan-500);
+  --bg-fuchsia: var(--color-fuchsia-600);
+  --bg-indigo: var(--color-indigo-600);
+  --bg-orange: var(--color-orange-400);
+
+  /* -------------------------------------------------------------------------
+     3. COLORS / BORDER (25 Tokens)
+     ------------------------------------------------------------------------- */
+  --border-buffer: var(--color-white);
+  --border-muted: var(--color-gray-50);
+  --border-light-subtle: var(--color-gray-100);
+  --border-light: var(--color-gray-100);
+  --border-default-subtle: var(--color-gray-100);
+  --border-default: var(--color-gray-200);
+  --border-default-medium: var(--color-gray-300);
+  --border-default-strong: var(--color-gray-400);
+
+  /* Brand & Status Borders */
+  --border-brand: var(--color-brand-700);
+  --border-brand-subtle: var(--color-brand-200);
+  --border-brand-light: var(--color-brand-500);
+  --border-success: var(--color-green-300);
+  --border-danger: var(--color-red-300);
+  --border-warning: var(--color-orange-300);
+  --border-info: var(--color-brand-300);
+}
+
+/* =============================================================================
+   DARK MODE
+   ============================================================================= */
+.dark {
+  /* 1. Colors / Text - Dark */
+  --text-white: #FFFFFF;
+  --text-black: #FFFFFF;
+  --text-heading: #F8FAFC;
+  --text-body: #94A3B8;
+  --text-body-subtle: #64748B;
+
+  --text-brand: var(--color-brand-400);
+  --text-brand-strong: var(--color-brand-300);
+  --text-brand-subtle: var(--color-brand-900);
+
+  --text-success: var(--color-green-400);
+  --text-success-strong: var(--color-green-300);
+  --text-danger: var(--color-red-400);
+  --text-danger-strong: var(--color-red-300);
+  --text-warning: var(--color-orange-400);
+  --text-warning-strong: var(--color-orange-300);
+  --text-info: var(--color-brand-400);
+  --text-disabled: var(--color-gray-600);
+
+  /* 2. Colors / Background - Dark */
+  --bg-primary: #0F172A;
+  --bg-primary-soft: #0B0F19;
+  --bg-primary-medium: #1E293B;
+  --bg-primary-strong: #334155;
+
+  --bg-secondary: #1E293B;
+  --bg-secondary-soft: #1E293B;
+  --bg-secondary-medium: #334155;
+  --bg-secondary-strong: #475569;
+
+  --bg-brand: var(--color-brand-600);
+  --bg-brand-soft: #172554;
+  --bg-brand-softer: #0F172A;
+  --bg-brand-medium: #1E3A8A;
+  --bg-brand-strong: var(--color-brand-500);
+
+  --bg-dark: #1E293B;
+  --bg-dark-strong: #0F172A;
+  --bg-disabled: #1E293B;
+
+  --bg-warning: #9A3412;
+  --bg-warning-medium: #431407;
+  --bg-warning-strong: #C2410C;
+  --bg-success: #15803D;
+  --bg-success-soft: #052E16;
+  --bg-danger: #B91C1C;
+  --bg-danger-soft: #450A0A;
+
+  /* 3. Colors / Border - Dark */
+  --border-buffer: #020617;
+  --border-muted: #0F172A;
+  --border-light-subtle: #1E293B;
+  --border-light: #334155;
+  --border-default-subtle: #1E293B;
+  --border-default: #334155;
+  --border-default-medium: #475569;
+  --border-default-strong: #64748B;
+
+  --border-brand: var(--color-brand-500);
+  --border-brand-subtle: #1E3A8A;
+  --border-brand-light: var(--color-brand-400);
+  --border-success: #166534;
+  --border-danger: #991B1B;
+  --border-warning: #9A3412;
+  --border-info: #1E40AF;
+}
+
+/* =============================================================================
+   THEME MODE: MINIMAL (0px Sharp Radius, Slate Monochrome)
+   ============================================================================= */
+[data-theme="minimal"] {
+  --radius-xxs: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-base: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+
+  --text-heading: #0F172A;
+  --text-body: #475569;
+  --text-body-subtle: #64748B;
+  --bg-primary: #FFFFFF;
+  --bg-primary-soft: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-secondary-medium: #E2E8F0;
+  --border-default: #CBD5E1;
+  --bg-brand: #0F172A;
+  --bg-brand-strong: #020617;
+  --bg-brand-soft: #E2E8F0;
+  --text-brand: #0F172A;
+}
+
+.dark[data-theme="minimal"],
+[data-theme="minimal"].dark {
+  --radius-xxs: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-base: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+
+  --text-heading: #F8FAFC;
+  --text-body: #94A3B8;
+  --text-body-subtle: #64748B;
+  --bg-primary: #020617;
+  --bg-primary-soft: #0B0F19;
+  --bg-secondary: #0F172A;
+  --bg-secondary-medium: #1E293B;
+  --border-default: #334155;
+  --bg-brand: #38BDF8;
+  --bg-brand-strong: #7DD3FC;
+  --bg-brand-soft: #082F49;
+  --text-brand: #38BDF8;
+}
+
+/* =============================================================================
+   THEME MODE: ENTERPRISE (Compact 4-6px Radius, Corporate Zinc)
+   ============================================================================= */
+[data-theme="enterprise"] {
+  --radius-xxs: 1px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 4px;
+  --radius-base: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+
+  --text-heading: #18181B;
+  --text-body: #52525B;
+  --text-body-subtle: #71717A;
+  --bg-primary: #FFFFFF;
+  --bg-primary-soft: #FAFAFA;
+  --bg-secondary: #F4F4F5;
+  --bg-secondary-medium: #E4E4E7;
+  --border-default: #D4D4D8;
+  --bg-brand: #1E3A8A;
+  --bg-brand-strong: #172554;
+  --bg-brand-soft: #DBEAFE;
+  --text-brand: #1E3A8A;
+}
+
+.dark[data-theme="enterprise"],
+[data-theme="enterprise"].dark {
+  --radius-xxs: 1px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 4px;
+  --radius-base: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+
+  --text-heading: #FAFAFA;
+  --text-body: #A1A1AA;
+  --text-body-subtle: #71717A;
+  --bg-primary: #09090B;
+  --bg-primary-soft: #121215;
+  --bg-secondary: #18181B;
+  --bg-secondary-medium: #27272A;
+  --border-default: #27272A;
+  --bg-brand: #3B82F6;
+  --bg-brand-strong: #60A5FA;
+  --bg-brand-soft: #172554;
+  --text-brand: #60A5FA;
+}
+
+/* =============================================================================
+   THEME MODE: PLAYFUL (Super Rounded 16-32px, Vibrant Purple)
+   ============================================================================= */
+[data-theme="playful"] {
+  --radius-xxs: 4px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 14px;
+  --radius-base: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-3xl: 40px;
+
+  --bg-brand: #9333EA;
+  --bg-brand-strong: #7E22CE;
+  --bg-brand-soft: #F3E8FF;
+  --bg-brand-softer: #FAF5FF;
+  --text-brand: #7E22CE;
+  --border-brand: #C084FC;
+
+  --bg-primary: #FFFFFF;
+  --bg-primary-soft: #FAF5FF;
+  --bg-secondary: #F3E8FF;
+  --bg-secondary-medium: #E9D5FF;
+  --border-default: #E9D5FF;
+  --text-heading: #3B0764;
+  --text-body: #6B21A8;
+}
+
+.dark[data-theme="playful"],
+[data-theme="playful"].dark {
+  --radius-xxs: 4px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 14px;
+  --radius-base: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-3xl: 40px;
+
+  --bg-brand: #C084FC;
+  --bg-brand-strong: #D8B4FE;
+  --bg-brand-soft: #3B0764;
+  --bg-brand-softer: #2E1065;
+  --text-brand: #D8B4FE;
+  --border-brand: #9333EA;
+
+  --bg-primary: #1E0B36;
+  --bg-primary-soft: #160728;
+  --bg-secondary: #2E1065;
+  --bg-secondary-medium: #3B0764;
+  --border-default: #581C87;
+  --text-heading: #FAF5FF;
+  --text-body: #D8B4FE;
+}
+
+/* =============================================================================
+   THEME MODE: MONO (Monochrome High Contrast)
+   ============================================================================= */
+[data-theme="mono"] {
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-base: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+
+  --bg-brand: #09090B;
+  --bg-brand-strong: #000000;
+  --bg-brand-soft: #E4E4E7;
+  --bg-brand-softer: #F4F4F5;
+  --text-brand: #09090B;
+  --border-brand: #09090B;
+
+  --bg-primary: #FFFFFF;
+  --bg-primary-soft: #FAFAFA;
+  --bg-secondary: #F4F4F5;
+  --bg-secondary-medium: #E4E4E7;
+  --border-default: #71717A;
+  --text-heading: #09090B;
+  --text-body: #27272A;
+}
+
+.dark[data-theme="mono"],
+[data-theme="mono"].dark {
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-base: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+
+  --bg-brand: #FAFAFA;
+  --bg-brand-strong: #FFFFFF;
+  --bg-brand-soft: #27272A;
+  --bg-brand-softer: #18181B;
+  --text-brand: #FAFAFA;
+  --border-brand: #FAFAFA;
+
+  --bg-primary: #000000;
+  --bg-primary-soft: #09090B;
+  --bg-secondary: #18181B;
+  --bg-secondary-medium: #27272A;
+  --border-default: #52525B;
+  --text-heading: #FFFFFF;
+  --text-body: #D4D4D8;
+}

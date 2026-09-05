@@ -1,0 +1,99 @@
+import { ChangeDetectionStrategy, Component, computed, HostListener, input, model, output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type ModalPlacement = 'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+@Component({
+  selector: 'ol-modal',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './modal.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ModalComponent {
+  readonly isOpen = model<boolean>(false);
+  readonly title = input<string>('');
+  readonly size = input<ModalSize>('md');
+  readonly dismissible = input<boolean>(true);
+  readonly backdrop = input<'static' | 'dynamic'>('dynamic');
+  readonly placement = input<ModalPlacement>('center');
+
+  readonly opened = output<void>();
+  readonly closed = output<void>();
+
+  readonly placementClasses = computed(() => {
+    switch (this.placement()) {
+      case 'top-left':
+        return 'items-start justify-start p-4';
+      case 'top-center':
+        return 'items-start justify-center p-4';
+      case 'top-right':
+        return 'items-start justify-end p-4';
+      case 'bottom-left':
+        return 'items-end justify-start p-4';
+      case 'bottom-center':
+        return 'items-end justify-center p-4';
+      case 'bottom-right':
+        return 'items-end justify-end p-4';
+      case 'center':
+      default:
+        return 'items-center justify-center p-4';
+    }
+  });
+
+  readonly sizeClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'max-w-md';
+      case 'lg':
+        return 'max-w-4xl';
+      case 'xl':
+        return 'max-w-6xl';
+      case '2xl':
+        return 'max-w-7xl';
+      case 'md':
+      default:
+        return 'max-w-2xl';
+    }
+  });
+
+  @HostListener('window:keydown.escape')
+  handleEscapeKey(): void {
+    if (this.isOpen() && this.dismissible()) {
+      this.hide();
+    }
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget && this.backdrop() === 'dynamic' && this.dismissible()) {
+      this.hide();
+    }
+  }
+
+  show(): void {
+    if (!this.isOpen()) {
+      this.isOpen.set(true);
+      this.opened.emit();
+    }
+  }
+
+  hide(): void {
+    if (this.isOpen()) {
+      this.isOpen.set(false);
+      this.closed.emit();
+    }
+  }
+
+  toggle(): void {
+    if (this.isOpen()) {
+      this.hide();
+    } else {
+      this.show();
+    }
+  }
+
+  isVisible(): boolean {
+    return this.isOpen();
+  }
+}

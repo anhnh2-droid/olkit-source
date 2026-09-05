@@ -1,0 +1,19 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Pagination</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Phân trang dữ liệu nhiều trang với điều hướng trước/sau và chọn số trang.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Default Pagination"
+  description="Phân trang dữ liệu với signal [(currentPage)] hai chiều."
+  [htmlCode]="paginationCode"
+>
+  <div>
+    <ol-pagination [(currentPage)]="currentPage" [totalPages]="5" />
+  </div>
+</app-doc-example>

@@ -1,0 +1,20 @@
+<div
+  class="bg-neutral-primary border border-default rounded-base shadow-xs"
+  [class.flex]="horizontal()"
+  [class.flex-col]="!horizontal()"
+  [class.md:flex-row]="horizontal()"
+>
+  @if (imgSrc()) {
+    <img
+      class="object-cover"
+      [class.rounded-t-base]="!horizontal()"
+      [class.md:rounded-none]="horizontal()"
+      [class.md:rounded-s-base]="horizontal()"
+      [src]="imgSrc()"
+      [alt]="imgAlt()"
+    />
+  }
+  <div class="p-5 flex flex-col justify-between leading-normal">
+    <ng-content />
+  </div>
+</div>

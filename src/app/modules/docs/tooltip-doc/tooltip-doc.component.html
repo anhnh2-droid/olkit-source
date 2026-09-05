@@ -1,0 +1,100 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tooltip</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component Tooltip để hiển thị thông tin chú thích nhanh, hỗ trợ 4 hướng placement, trigger Hover/Click và Light/Dark themes.
+  </p>
+</header>
+
+<!-- 1. Default Tooltip -->
+<app-doc-example
+  title="1. Default Tooltip (Top)"
+  description="Tooltip mặc định xuất hiện ở phía trên khi rê chuột vào phần tử."
+  [htmlCode]="defaultTooltipCode"
+>
+  <div class="py-6">
+    <ol-tooltip content="Tooltip hiển thị trên đỉnh">
+      <ol-button color="brand">Rê chuột vào đây (Top)</ol-button>
+    </ol-tooltip>
+  </div>
+</app-doc-example>
+
+<!-- 2. Placement Positions -->
+<app-doc-example
+  title="2. Tooltip Placements (4 hướng)"
+  description="Hỗ trợ đặt vị trí tại Top, Right, Bottom, Left linh hoạt."
+  [htmlCode]="placementTooltipCode"
+>
+  <div class="flex flex-wrap items-center gap-6 py-6">
+    <ol-tooltip content="Tooltip vị trí Top" placement="top">
+      <ol-button color="secondary" size="sm">Top</ol-button>
+    </ol-tooltip>
+
+    <ol-tooltip content="Tooltip vị trí Right" placement="right">
+      <ol-button color="secondary" size="sm">Right</ol-button>
+    </ol-tooltip>
+
+    <ol-tooltip content="Tooltip vị trí Bottom" placement="bottom">
+      <ol-button color="secondary" size="sm">Bottom</ol-button>
+    </ol-tooltip>
+
+    <ol-tooltip content="Tooltip vị trí Left" placement="left">
+      <ol-button color="secondary" size="sm">Left</ol-button>
+    </ol-tooltip>
+  </div>
+</app-doc-example>
+
+<!-- 3. Click Trigger & Light Theme -->
+<app-doc-example
+  title="3. Click Trigger & Light Theme"
+  description="Kích hoạt khi Click chuột và áp dụng giao diện nền sáng (Light Theme)."
+  [htmlCode]="triggerTooltipCode"
+>
+  <div class="py-6">
+    <ol-tooltip content="Tooltip kích hoạt khi Click" trigger="click" theme="light">
+      <ol-button color="brand" [outline]="true">Bấm vào để xem Tooltip (Click)</ol-button>
+    </ol-tooltip>
+  </div>
+</app-doc-example>
+
+<!-- 4. Programmatic Actions -->
+<app-doc-example
+  title="4. Programmatic Controls & Actions"
+  description="Điều khiển ẩn hiện tooltip từ xa bằng show(), hide(), toggle()."
+  [htmlCode]="actionsCode"
+>
+  <div class="space-y-4 py-4">
+    <div class="flex items-center gap-2">
+      <ol-button size="xs" color="brand" (click)="customTip.show()">Show</ol-button>
+      <ol-button size="xs" color="danger" (click)="customTip.hide()">Hide</ol-button>
+      <ol-button size="xs" color="secondary" (click)="customTip.toggle()">Toggle</ol-button>
+    </div>
+
+    <div class="py-4">
+      <ol-tooltip #customTip content="Được kích hoạt từ xa bằng Action code" trigger="click">
+        <span class="inline-block px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs text-body font-semibold border border-slate-200 dark:border-slate-700">
+          Phần tử mục tiêu
+        </span>
+      </ol-tooltip>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Tooltip Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-tooltip&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-tooltip"
+    [properties]="tooltipProperties"
+    [events]="tooltipEvents"
+    [methods]="tooltipMethods"
+  />
+</div>

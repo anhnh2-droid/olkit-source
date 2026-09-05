@@ -1,0 +1,21 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Progress Bar</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Thanh hiển thị tiến độ công việc và hoàn thành bài tập.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Progress Bar Examples"
+  description="Thanh tiến độ với đa dạng kích thước, màu sắc và nhãn phần trăm."
+  [htmlCode]="progressCode"
+>
+  <div class="space-y-6 max-w-xl">
+    <ol-progress [progress]="currentProgress()" label="Tiến độ hoàn thành" [showProgress]="true" color="blue" />
+    <ol-progress [progress]="70" color="green" size="lg" />
+    <ol-progress [progress]="90" color="red" size="md" />
+  </div>
+</app-doc-example>

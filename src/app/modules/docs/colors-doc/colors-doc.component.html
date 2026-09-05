@@ -1,0 +1,65 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Color Palettes & Design Tokens</h1>
+    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">Figma 0:1</span>
+  </div>
+  <p class="text-lg text-body">
+    Bảng 23 dải màu nguyên bản (Primitives) và hệ thống Semantic Tokens được đồng bộ trực tiếp từ Figma Ôn Luyện Design System.
+  </p>
+</header>
+
+<!-- Copy notification -->
+@if (copiedColor()) {
+  <div class="fixed bottom-6 right-6 z-50 bg-neutral-primary border border-default text-heading px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-bounce">
+    <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span class="text-sm font-medium">Đã copy mã màu: <b>{{ copiedColor() }}</b></span>
+  </div>
+}
+
+<!-- Palette Showcase -->
+<div class="space-y-10">
+  @for (palette of palettes; track palette.name) {
+    <div class="p-6 bg-neutral-primary border border-default rounded-2xl shadow-xs space-y-4">
+      <div>
+        <h3 class="text-lg font-bold text-heading">{{ palette.name }}</h3>
+        <p class="text-sm text-body-subtle">{{ palette.description }}</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-3">
+        @for (step of palette.scale; track step.step) {
+          <div
+            (click)="copyColor(step.hex)"
+            class="group cursor-pointer rounded-xl p-3 flex flex-col justify-between h-28 transition-transform hover:-translate-y-1 hover:shadow-md border border-default/40 relative overflow-hidden"
+            [style.background-color]="step.hex"
+          >
+            <span
+              class="text-xs font-bold"
+              [class.text-slate-800]="step.isDarkText"
+              [class.text-white]="!step.isDarkText"
+            >
+              {{ step.step }}
+            </span>
+            <div class="flex flex-col">
+              <span
+                class="text-[11px] font-mono font-medium tracking-tight"
+                [class.text-slate-700]="step.isDarkText"
+                [class.text-white/90]="!step.isDarkText"
+              >
+                {{ step.hex }}
+              </span>
+              <span
+                class="text-[9px] opacity-0 group-hover:opacity-100 transition-opacity font-mono mt-0.5"
+                [class.text-slate-800]="step.isDarkText"
+                [class.text-white]="!step.isDarkText"
+              >
+                Copy
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

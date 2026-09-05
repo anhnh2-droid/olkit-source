@@ -1,0 +1,124 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Accordion</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+  </div>
+  <p class="text-base text-body">
+    Sử dụng component accordion với Angular 22 Signals và đầy đủ Methods/Actions điều khiển tương tác như Flowbite.
+  </p>
+</header>
+
+<!-- 1. Default Accordion -->
+<app-doc-example
+  title="1. Default Accordion"
+  description="Accordion có viền bo góc chuẩn, tự động đóng các mục khác khi mở mục mới, hỗ trợ two-way binding trạng thái đóng mở qua signal [(isOpen)]."
+  [htmlCode]="defaultAccordionCode"
+  [tsCode]="defaultAccordionTs"
+>
+  <ol-accordion>
+    <ol-accordion-item title="OlKit là gì?" [(isOpen)]="item1Open">
+      <p class="mb-2 text-body">
+        OlKit là thư viện thành phần UI tương tác được xây dựng trên nền tảng Tailwind CSS và Angular 22.
+      </p>
+      <p class="text-body">
+        Kiến trúc Standalone thuần túy với Signals (<code class="text-brand-600 dark:text-brand-400 font-mono text-xs">input()</code>, <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">model()</code>) và ChangeDetection OnPush tối ưu hiệu năng.
+      </p>
+    </ol-accordion-item>
+
+    <ol-accordion-item title="Hỗ trợ Design System tokens?" [(isOpen)]="item2Open">
+      <p class="text-body">
+        Toàn bộ các token màu sắc, typography, spacing, radius đều được ánh xạ vào Tailwind CSS v4 Engine theo thiết kế chuẩn.
+      </p>
+    </ol-accordion-item>
+
+    <ol-accordion-item title="Ưu điểm của Angular 22 Signals?" [(isOpen)]="item3Open">
+      <p class="text-body">
+        Reactivity nhanh chóng, không phụ thuộc vào zone.js cũ, khả năng đồng bộ trạng thái hai chiều với model() signal mượt mà.
+      </p>
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-example>
+
+<!-- 2. Always Open Accordion -->
+<app-doc-example
+  title="2. Always Open (Mở đồng thời nhiều mục)"
+  description="Khi đặt [alwaysOpen]='true', việc mở một mục sẽ không làm đóng các mục đang mở khác."
+  [htmlCode]="alwaysOpenCode"
+>
+  <ol-accordion [alwaysOpen]="true">
+    <ol-accordion-item title="Mục số 1: Luôn giữ trạng thái mở" [(isOpen)]="multi1">
+      <p class="text-body">Khi mở mục khác, mục này sẽ không tự động đóng lại nếu alwaysOpen=true.</p>
+    </ol-accordion-item>
+    <ol-accordion-item title="Mục số 2: Mở độc lập song song" [(isOpen)]="multi2">
+      <p class="text-body">Cả 2 mục đều có thể hiển thị cùng lúc trên màn hình.</p>
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-example>
+
+<!-- 3. Programmatic Actions & Methods -->
+<app-doc-example
+  title="3. Programmatic Controls & Actions"
+  description="Gọi các method open(), close(), toggle(), openAll(), closeAll() trực tiếp từ TypeScript hoặc Template Reference."
+  [htmlCode]="actionsCode"
+  [tsCode]="actionsTs"
+>
+  <div class="flex flex-wrap gap-2 mb-4">
+    <ol-button size="sm" color="brand" (click)="acc.open(0)">Mở mục 1 (open 0)</ol-button>
+    <ol-button size="sm" color="brand" (click)="acc.open(1)">Mở mục 2 (open 1)</ol-button>
+    <ol-button size="sm" color="secondary" (click)="acc.toggle(1)">Toggle mục 2</ol-button>
+    <ol-button size="sm" [outline]="true" color="danger" (click)="acc.closeAll()">Đóng tất cả</ol-button>
+    <ol-button size="sm" [outline]="true" color="success" (click)="acc.openAll()">Mở tất cả</ol-button>
+  </div>
+
+  <ol-accordion #acc [alwaysOpen]="true">
+    <ol-accordion-item itemId="sec-1" title="Mục A: Điều khiển từ xa bằng Actions">
+      <p class="text-body">Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.</p>
+    </ol-accordion-item>
+    <ol-accordion-item itemId="sec-2" title="Mục B: Hỗ trợ chỉ mục index hoặc itemId tùy chọn">
+      <p class="text-body">Có thể gọi hàm open(0) theo số thứ tự hoặc open('sec-2') theo định danh id.</p>
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-example>
+
+<!-- 4. Flush Accordion -->
+<app-doc-example
+  title="4. Flush Accordion (Không viền ngoài)"
+  description="Dạng phẳng tràn viền thích hợp khi nhúng vào các thẻ Card hoặc Drawer phụ."
+  [htmlCode]="flushAccordionCode"
+>
+  <ol-accordion [flush]="true">
+    <ol-accordion-item title="Angular 22 Signals Architecture" [isOpen]="true">
+      <p class="text-body">
+        Thành phần sử dụng signal tinh gọn (<code class="text-brand-600 dark:text-brand-400 font-mono text-xs">signal()</code>, <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">input()</code>, <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">output()</code>) cho tốc độ render tức thì.
+      </p>
+    </ol-accordion-item>
+    <ol-accordion-item title="Tailwind CSS v4 Engine Compatibility">
+      <p class="text-body">
+        Tích hợp hoàn toàn với <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">@tailwindcss/postcss</code> 4.x và biến CSS Design Tokens.
+      </p>
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-example>
+
+<!-- Section API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Accordion Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-accordion&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-accordion-item&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-accordion"
+    [properties]="accordionProperties"
+    [methods]="accordionMethods"
+  />
+
+  <app-doc-api-table
+    componentName="ol-accordion-item"
+    [properties]="itemProperties"
+    [events]="itemEvents"
+    [methods]="itemMethods"
+  />
+</div>

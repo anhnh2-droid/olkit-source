@@ -1,0 +1,12 @@
+<li>
+  <a
+    [href]="href()"
+    class="block py-2 px-3 rounded-base md:p-0 transition-colors"
+    [class.text-fg-brand]="active()"
+    [class.font-semibold]="active()"
+    [class.text-body]="!active()"
+    [class.hover:text-heading]="!active()"
+  >
+    <ng-content />
+  </a>
+</li>

@@ -1,93 +1,294 @@
-# Olkit Source
+# @edmicro/olkit - Ôn Luyện Design System UI Library
 
+Thư viện thành phần giao diện người dùng (UI Components) chuẩn hoá 100% theo **Figma Ôn Luyện Design System** dành cho Angular (phiên bản 18+).
 
+---
 
-## Getting started
+## 🌟 Tính năng nổi bật
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- 🎯 **100% Chuẩn Figma Ôn Luyện**: Chuẩn hoá toàn bộ token màu sắc Brand Prime (`#2B4182`), Crimson Red (`#C70036`), Emerald Green (`#007A55`), Orange (`#FF5A1F`), Grayscale, Shadows, Radii.
+- ⚡ **100% Standalone Components**: Import độc lập từng component trực tiếp vào Component/Page mà không cần NgModule cồng kềnh, tối ưu Tree-shaking tối đa.
+- 🎨 **Không bắt buộc cài Tailwind CSS**: Tích hợp sẵn file CSS độc lập `olkit.css` đã được pre-compile toàn bộ utility classes.
+- 🌓 **Hỗ trợ Dark Mode / Light Mode**: Tự động chuyển đổi hoặc quản lý theo class `.dark`.
+- 📱 **Hỗ trợ đa nền tảng & thiết bị**: Tương thích responsive cho Web, Tablet, Mobile Web và Webview Hybrid App.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## 📦 1. Cài đặt
+```bash
+# Cài đặt qua Bun
+bun add @edmicro/olkit
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+# Hoặc qua NPM
+npm install @edmicro/olkit
 
+# Hoặc qua Yarn
+yarn add @edmicro/olkit
 ```
-cd existing_repo
-git remote add origin https://gitlab.edmicro.io/onluyenpub/olkit-source.git
-git branch -M master
-git push -uf origin master
+
+
+---
+
+## 🎨 2. Cấu hình Styles
+
+### Cách 1: Cấu hình qua `angular.json` (Khuyên dùng - Hoạt động ổn định trên mọi dự án)
+Thêm file `olkit.css` vào mục `styles` trong `angular.json`:
+
+```json
+"architect": {
+  "build": {
+    "options": {
+      "styles": [
+        "node_modules/@edmicro/olkit/olkit.css",
+        "src/styles.css"
+      ]
+    }
+  }
+}
+```
+> ⚠️ **Lưu ý:** Sau khi sửa file `angular.json`, hãy **khởi động lại dev server** (`Ctrl + C` và chạy lại `ng serve` / `bun start`) để Angular nạp stylesheet mới.
+
+---
+
+### Cách 2: Cấu hình trực tiếp trong file CSS / SCSS
+
+#### **Trường hợp A: Dự án KHÔNG sử dụng Tailwind CSS**
+Trong file `src/styles.scss` (hoặc `src/styles.css`):
+```scss
+@import "@edmicro/olkit/olkit.css";
 ```
 
-## Integrate with your tools
+#### **Trường hợp B: Dự án CÓ sử dụng Tailwind CSS v4**
+Trong file `src/styles.css`, cần thêm directive `@source` để Tailwind quét và không loại bỏ (purge) các class của thư viện:
+```css
+@import "tailwindcss";
 
-* [Set up project integrations](https://gitlab.edmicro.io/onluyenpub/olkit-source/-/settings/integrations)
+/* Khai báo để Tailwind v4 quét mã nguồn trong thư viện */
+@source "../node_modules/@edmicro/olkit";
 
-## Collaborate with your team
+@import "@edmicro/olkit/olkit.css";
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+#### **Trường hợp C: Dự án CÓ sử dụng Tailwind CSS v3**
+Thêm đường dẫn quét `node_modules` vào `content` trong file `tailwind.config.js`:
+```js
+module.exports = {
+  content: [
+    "./src/**/*.{html,ts}",
+    "./node_modules/@edmicro/olkit/**/*.{js,mjs}"
+  ],
+  theme: {
+    extend: {}
+  }
+}
+```
 
-## Test and Deploy
 
-Use the built-in continuous integration in GitLab.
+---
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+## 🚀 3. Hướng dẫn sử dụng Components
 
-***
+Do tất cả component đều là **Standalone**, bạn chỉ cần import component nào bạn thực sự sử dụng vào mảng `imports: [...]` của Angular Component.
 
-# Editing this README
+```typescript
+import { Component } from '@angular/core';
+import { 
+  ButtonComponent, 
+  DownloadAppButtonComponent,
+  AlertComponent, 
+  AccordionComponent, 
+  AccordionItemComponent,
+  ModalComponent,
+  TabsComponent,
+  TabItemComponent
+} from '@edmicro/olkit';
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+@Component({
+  selector: 'app-dashboard',
+  standalone: true,
+  imports: [
+    ButtonComponent,
+    DownloadAppButtonComponent,
+    AlertComponent,
+    AccordionComponent,
+    AccordionItemComponent,
+    ModalComponent,
+    TabsComponent,
+    TabItemComponent
+  ],
+  templateUrl: './dashboard.component.html'
+})
+export class DashboardComponent {
+  isModalOpen = false;
 
-## Suggestions for a good README
+  openModal() {
+    this.isModalOpen = true;
+  }
+}
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## 💻 4. Code Mẫu Chi Tiết Từng Component
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 🔘 Buttons (`<ol-button>`)
+Hỗ trợ đầy đủ biến thể theo Figma Ôn Luyện: `brand` (#2B4182), `green` (#007A55), `red` (#C70036), `orange` (#FF5A1F), `ghost`, `tertiary`, `dark`, `white`.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```html
+<!-- 1. Màu sắc cơ bản -->
+<ol-button color="brand" size="md">Bắt đầu ngay</ol-button>
+<ol-button color="green" size="md">Nộp bài</ol-button>
+<ol-button color="red" size="md">Thoát bài thi</ol-button>
+<ol-button color="orange" size="md">Tạm dừng</ol-button>
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+<!-- 2. Kiểu Outline & Ghost -->
+<ol-button color="brand" [outline]="true">Nút viền Brand</ol-button>
+<ol-button color="ghost">Nút trong suốt (Ghost)</ol-button>
+<ol-button color="tertiary">Nút phụ Tertiary</ol-button>
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+<!-- 3. Kích thước (xs, sm, md, lg, xl) -->
+<ol-button size="xs">Cực nhỏ (xs)</ol-button>
+<ol-button size="sm">Nhỏ (sm)</ol-button>
+<ol-button size="md">Tiêu chuẩn (md)</ol-button>
+<ol-button size="lg">Lớn (lg)</ol-button>
+<ol-button size="xl">Rất lớn (xl)</ol-button>
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+<!-- 4. Kiểu bo góc (Pill / 12px / Mặc định) -->
+<ol-button color="brand" [pill]="true">Bo tròn hoàn toàn (Pill)</ol-button>
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+<!-- 5. Trạng thái Loading & Disabled -->
+<ol-button color="brand" [loading]="true" loadingText="Đang xử lý...">Đăng nhập</ol-button>
+<ol-button color="brand" [disabled]="true">Vô hiệu hóa</ol-button>
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+<!-- 6. Button chứa Icon -->
+<ol-button color="brand">
+  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+  </svg>
+  Thêm mới
+</ol-button>
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+---
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 📲 Nút Tải Ứng Dụng (`<ol-download-app-button>`)
+Nút tải chuẩn nhận diện App Store & Google Play từ Figma Ôn Luyện (tự động thích ứng Light/Dark mode).
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```html
+<!-- Tự động thích ứng theme theo hệ thống / dark class -->
+<ol-download-app-button store="appstore" (clicked)="onDownloadIos()" />
+<ol-download-app-button store="googleplay" (clicked)="onDownloadAndroid()" />
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+<!-- Ép giao diện Sáng hoặc Tối -->
+<ol-download-app-button store="appstore" theme="light" />
+<ol-download-app-button store="googleplay" theme="dark" />
+```
 
-## License
-For open source projects, say how it is licensed.
+---
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### 🔔 Alerts (`<ol-alert>`)
+Thông báo phản hồi ngữ cảnh: `info`, `danger` (red), `success` (green), `warning` (orange), `dark`.
+
+```html
+<!-- Thông báo đơn giản -->
+<ol-alert color="info">Đây là thông báo thông tin hệ thống.</ol-alert>
+<ol-alert color="success">Chúc mừng bạn đã hoàn thành bài thi với 100 điểm!</ol-alert>
+<ol-alert color="danger">Đã có lỗi xảy ra trong quá trình lưu kết quả.</ol-alert>
+<ol-alert color="warning">Thời gian làm bài còn lại dưới 5 phút.</ol-alert>
+
+<!-- Thông báo có nút đóng (Dismissible) -->
+<ol-alert color="info" [dismissible]="true" (closed)="onAlertClosed()">
+  Bạn có thể tắt thông báo này khi đã đọc xong.
+</ol-alert>
+
+<!-- Thông báo dạng Border Accent -->
+<ol-alert color="danger" [border]="true">
+  Lỗi bảo mật: Phiên làm việc đã hết hạn.
+</ol-alert>
+```
+
+---
+
+### 🪟 Modals (`<ol-modal>`)
+Cửa sổ hộp thoại tương tác cao, có thể backdrop dismiss, ESC key, nhiều kích thước:
+
+```html
+<ol-button color="brand" (click)="isModalOpen = true">Mở Modal</ol-button>
+
+<ol-modal 
+  [(isOpen)]="isModalOpen" 
+  title="Xác nhận nộp bài thi" 
+  size="md"
+  [dismissible]="true"
+>
+  <p class="text-sm text-gray-600 dark:text-gray-300">
+    Bạn còn 3 câu chưa hoàn thành. Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?
+  </p>
+
+  <div slot="footer" class="flex justify-end gap-3">
+    <ol-button color="ghost" (click)="isModalOpen = false">Làm tiếp</ol-button>
+    <ol-button color="brand" (click)="submitExam()">Xác nhận nộp</ol-button>
+  </div>
+</ol-modal>
+```
+
+---
+
+### 📂 Accordion (`<ol-accordion>` & `<ol-accordion-item>`)
+
+```html
+<ol-accordion [alwaysOpen]="false">
+  <ol-accordion-item title="Chương 1: Khái niệm cơ bản" [isOpen]="true">
+    Nội dung lý thuyết và các định nghĩa cơ bản của chương 1...
+  </ol-accordion-item>
+
+  <ol-accordion-item title="Chương 2: Phương pháp giải bài tập">
+    Các dạng bài tập thường gặp và phương pháp giải chi tiết...
+  </ol-accordion-item>
+
+  <ol-accordion-item title="Chương 3: Đề thi thử">
+    Bộ 10 đề thi thử bám sát cấu trúc mới nhất...
+  </ol-accordion-item>
+</ol-accordion>
+```
+
+---
+
+### 📑 Tabs (`<ol-tabs>` & `<ol-tab-item>`)
+
+```html
+<ol-tabs variant="underline">
+  <ol-tab-item title="Tổng quan" [active]="true">
+    <p>Nội dung tổng quan khoá học...</p>
+  </ol-tab-item>
+
+  <ol-tab-item title="Danh sách bài học">
+    <p>Chi tiết từng bài học trong lộ trình...</p>
+  </ol-tab-item>
+
+  <ol-tab-item title="Đánh giá & Bình luận">
+    <p>Phản hồi từ học sinh và giáo viên...</p>
+  </ol-tab-item>
+</ol-tabs>
+```
+
+---
+
+## 🛠️ 5. Lệnh phát triển & Build (Dành cho Core Team)
+
+```bash
+# Chạy trang tài liệu & demo local
+bun start
+
+# Đóng gói thư viện và đồng bộ sang olkit-deploy
+./build.sh
+# Hoặc trên Windows
+build.bat
+```
+
+---
+
+## 📄 Bản quyền & Liên hệ
+- **Đơn vị phát triển**: EDMICRO - Đội ngũ Frontend Ôn Luyện V4.
+- **Figma Design System**: [Ôn Luyện Design System](https://www.figma.com/design/lip4g3PkcupVurtCxXCkEz/%C3%94n-Luy%E1%BB%87n-Design-System?node-id=2542-21012)
+- **GitLab Repository**: [https://gitlab.edmicro.io/onluyenpub/olkit-deploy](https://gitlab.edmicro.io/onluyenpub/olkit-deploy)

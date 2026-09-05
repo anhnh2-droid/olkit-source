@@ -1,0 +1,21 @@
+<div>
+  @if (label()) {
+    <label class="block mb-2 text-sm font-medium text-heading">{{ label() }}</label>
+  }
+  <input
+    [type]="type()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    [(value)]="value"
+    class="bg-neutral-primary border border-default text-heading text-sm rounded-base focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:placeholder-gray-400"
+    [class.p-2]="size() === 'sm'"
+    [class.text-xs]="size() === 'sm'"
+    [class.p-2.5]="size() === 'md'"
+    [class.text-sm]="size() === 'md'"
+    [class.p-4]="size() === 'lg'"
+    [class.text-base]="size() === 'lg'"
+  />
+  @if (helperText()) {
+    <p class="mt-2 text-sm text-body-subtle">{{ helperText() }}</p>
+  }
+</div>

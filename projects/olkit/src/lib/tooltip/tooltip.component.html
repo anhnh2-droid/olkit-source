@@ -1,0 +1,19 @@
+<div
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (click)="onClick()"
+  class="relative inline-block"
+>
+  <ng-content />
+
+  @if (isVisible()) {
+    <div
+      role="tooltip"
+      class="absolute z-50 px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-all animate-in fade-in zoom-in-95 duration-150 pointer-events-none"
+      [class]="tooltipPositionClasses()"
+      [class]="tooltipThemeClasses()"
+    >
+      {{ content() }}
+    </div>
+  }
+</div>
