@@ -1,24 +1,198 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AvatarComponent, AvatarGroupComponent } from '@edmicro/olkit';
+import { AvatarComponent, AvatarGroupComponent, AvatarSize, AvatarStatus } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+interface DemoUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  avatar: string;
+  status: AvatarStatus;
+}
 
 @Component({
   selector: 'app-avatar-doc',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, AvatarGroupComponent, DocExampleComponent],
+  imports: [CommonModule, AvatarComponent, AvatarGroupComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
-  readonly avatarSizesCode = `<ol-avatar size="sm" />
-<ol-avatar size="md" />
-<ol-avatar size="lg" />
-<ol-avatar size="xl" />`;
+  readonly demoImg = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg2 = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg3 = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg4 = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg5 = 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80';
 
-  readonly avatarGroupCode = `<ol-avatar-group>
-  <ol-avatar size="md" [bordered]="true" />
-  <ol-avatar size="md" [bordered]="true" />
-  <ol-avatar size="md" [bordered]="true" />
+  readonly removableMembers = signal<DemoUser[]>([
+    { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
+    { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
+    { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
+    { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
+    { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+  ]);
+
+  removeMember(id: string): void {
+    this.removableMembers.update((list) => list.filter((m) => m.id !== id));
+  }
+
+  resetMembers(): void {
+    this.removableMembers.set([
+      { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
+      { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
+      { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
+      { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
+      { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+    ]);
+  }
+
+  // Code snippets
+  readonly sizesCode = `<!-- 6 kích thước avatar chuẩn Figma: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px) -->
+<ol-avatar size="xs" src="avatar.jpg" alt="Jese" />
+<ol-avatar size="sm" src="avatar.jpg" alt="Jese" />
+<ol-avatar size="base" src="avatar.jpg" alt="Jese" />
+<ol-avatar size="lg" src="avatar.jpg" alt="Jese" />
+<ol-avatar size="xl" src="avatar.jpg" alt="Jese" />
+<ol-avatar size="2xl" src="avatar.jpg" alt="Jese" />`;
+
+  readonly shapesCode = `<!-- Hình dạng tròn (mặc định) hoặc bo góc vuông mềm -->
+<ol-avatar shape="circle" size="lg" src="avatar.jpg" alt="Circle" />
+<ol-avatar shape="rounded" size="lg" src="avatar.jpg" alt="Rounded" />`;
+
+  readonly statusCode = `<!-- Chấm trạng thái hoạt động: online (#007A55), offline (#C70036), alternative (#D1D5DB), busy, away -->
+<ol-avatar size="lg" src="avatar.jpg" status="online" />
+<ol-avatar size="lg" src="avatar.jpg" status="offline" />
+<ol-avatar size="lg" src="avatar.jpg" status="alternative" />
+<ol-avatar size="lg" src="avatar.jpg" status="busy" />
+<ol-avatar size="lg" src="avatar.jpg" status="away" />`;
+
+  readonly removableCode = `<!-- Avatar kèm nút xoá/gỡ bỏ khỏi danh sách -->
+<ol-avatar
+  size="base"
+  src="avatar.jpg"
+  [removable]="true"
+  (remove)="onRemoveUser(user.id)"
+/>`;
+
+  readonly initialsCode = `<!-- Chữ viết tắt khi không có ảnh (Initials) hoặc Icon Placeholder mặc định -->
+<ol-avatar size="lg" text="NH" />
+<ol-avatar size="lg" text="BG" />
+<ol-avatar size="lg" text="JL" />
+<ol-avatar size="lg" /> <!-- Icon Placeholder người dùng mặc định -->`;
+
+  readonly groupCode = `<!-- Nhóm avatar xếp chồng kèm viền và huy hiệu đếm (+N) -->
+<ol-avatar-group size="base" counter="+10">
+  <ol-avatar size="base" [bordered]="true" src="user1.jpg" />
+  <ol-avatar size="base" [bordered]="true" src="user2.jpg" />
+  <ol-avatar size="base" [bordered]="true" src="user3.jpg" />
+  <ol-avatar size="base" [bordered]="true" text="PH" />
 </ol-avatar-group>`;
+
+  readonly labelCode = `<!-- Avatar kèm tên người dùng và thông tin phụ (email/chức danh/lớp) -->
+<ol-avatar
+  size="lg"
+  src="avatar.jpg"
+  name="Ngô Hoàng Giang"
+  helper="giaovien@onluyen.vn"
+/>`;
+
+  readonly commonTs = `import { Component } from '@angular/core';
+import { AvatarComponent, AvatarGroupComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent, AvatarGroupComponent],
+  template: \`<ol-avatar size="lg" src="avatar.jpg" status="online" />\`
+})
+export class MyAvatarComponent {}`;
+
+  readonly avatarApiProperties: DocApiProperty[] = [
+    {
+      name: 'src',
+      type: 'input<string>',
+      default: "''",
+      description: 'Đường dẫn URL ảnh đại diện người dùng.',
+    },
+    {
+      name: 'alt',
+      type: 'input<string>',
+      default: "''",
+      description: 'Văn bản thay thế khi không tải được ảnh.',
+    },
+    {
+      name: 'text / initials',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ viết tắt hiển thị khi không có ảnh đại diện (Placeholder Avatar).',
+    },
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      default: "'base'",
+      description: 'Kích cỡ avatar: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px).',
+    },
+    {
+      name: 'shape',
+      type: "'circle' | 'rounded'",
+      default: "'circle'",
+      description: 'Hình dạng: circle (tròn hoàn toàn) hoặc rounded (vuông bo mềm 8px).',
+    },
+    {
+      name: 'status',
+      type: "'online' | 'offline' | 'busy' | 'away' | 'alternative' | null",
+      default: 'null',
+      description: 'Chấm màu hiển thị trạng thái hoạt động của người dùng.',
+    },
+    {
+      name: 'statusPosition',
+      type: "'bottom-right' | 'top-right'",
+      default: "'bottom-right'",
+      description: 'Vị trí đặt chấm trạng thái trên avatar.',
+    },
+    {
+      name: 'bordered',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Thêm viền trắng dày 2px (thích hợp khi dùng trong Avatar Group xếp chồng).',
+    },
+    {
+      name: 'removable',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị nút x xóa avatar khỏi nhóm thành viên.',
+    },
+    {
+      name: 'name / helper',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề tên chính và dòng phụ (email/chức danh) bên cạnh avatar.',
+    },
+  ];
+
+  readonly avatarGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      default: "'base'",
+      description: 'Kích thước đồng bộ cho tất cả avatar trong nhóm.',
+    },
+    {
+      name: 'counter',
+      type: 'input<string>',
+      default: "''",
+      description: 'Số lượng thành viên còn lại chưa hiển thị (ví dụ: "+10", "+99").',
+    },
+  ];
+
+  readonly avatarEvents: DocApiEvent[] = [
+    {
+      name: 'remove',
+      type: 'output<MouseEvent>',
+      description: 'Phát ra khi người dùng bấm vào nút x xóa thành viên khỏi danh sách.',
+    },
+  ];
 }
+

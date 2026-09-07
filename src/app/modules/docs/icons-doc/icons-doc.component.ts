@@ -46,7 +46,7 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
           <!-- Search input (Col 4) -->
           <div class="lg:col-span-4 relative">
-            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none text-body-subtle">
+            <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none text-body-subtle">
               <ol-icon name="search" size="sm" />
             </div>
             <input
@@ -70,7 +70,7 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
               (ngModelChange)="iconPixelSize.set($event)"
               class="w-full h-1.5 bg-neutral-secondary-strong rounded-lg appearance-none cursor-pointer accent-blue-600"
             />
-            <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 min-w-[32px] text-right">
+            <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 min-w-8 text-right">
               {{ iconPixelSize() }}px
             </span>
           </div>
@@ -169,7 +169,7 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
                 [class.text-blue-600]="selectedCategory() === cat.id"
                 [class.bg-neutral-primary]="selectedCategory() !== cat.id"
                 [class.text-body-subtle]="selectedCategory() !== cat.id"
-                class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-semibold"
+                class="px-1.5 py-0.2 rounded-full text-2xs font-mono font-semibold"
               >
                 {{ cat.count }}
               </span>
@@ -251,7 +251,7 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
                     {{ icon.name }}
                   </p>
                   @if (icon.label) {
-                    <p class="text-[10px] text-body-subtle truncate mt-0.5">
+                    <p class="text-2xs text-body-subtle truncate mt-0.5">
                       {{ icon.label }}
                     </p>
                   }
@@ -310,7 +310,7 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
                   <ol-icon name="check-circle" size="xs" color="success" />
                   <span>Đã sao chép mã biểu tượng!</span>
                 </div>
-                <code class="text-[11px] font-mono text-body-subtle bg-neutral-secondary px-2 py-0.5 rounded border border-default break-all max-w-[320px]">
+                <code class="text-[11px] font-mono text-body-subtle bg-neutral-secondary px-2 py-0.5 rounded border border-default break-all max-w-80">
                   {{ snippet }}
                 </code>
               </div>

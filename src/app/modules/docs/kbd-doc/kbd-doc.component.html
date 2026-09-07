@@ -1,19 +1,54 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">KBD (Phím tắt)</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phím tắt (KBD)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Hiển thị phím bấm bàn phím và tổ hợp phím tắt.
+  <p class="text-base text-body leading-relaxed">
+    Hiển thị phím bấm bàn phím và các tổ hợp phím tắt thao tác nhanh trong bài thi hoặc hệ thống quản trị.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      KBD thể hiện trực quan các phím bấm vật lý trên bàn phím bằng kiểu chữ font-mono với nền xám và viền nổi 3D nhẹ.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Hướng dẫn làm bài thi trắc nghiệm · Bảng trợ giúp phím tắt trong modal · Hướng dẫn nhanh trong thanh tìm kiếm (Cmd + K).
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Dùng dấu + in đậm để nối các phím trong tổ hợp. Luôn ghi rõ tên phím dễ hiểu (Ctrl, Shift, Alt, Enter, Esc).
+    </p>
+  </div>
+</div>
+
+<!-- 1. Tổ hợp phím tắt -->
 <app-doc-example
-  title="1. Keyboard Shortcuts"
-  description="Hiển thị phím tắt đơn lẻ hoặc kết hợp."
+  title="1. Tổ hợp phím tắt kết hợp (Key Combination)"
+  description="Hiển thị tổ hợp nhiều phím bấm cùng lúc."
   [htmlCode]="kbdCode"
+  [tsCode]="commonTs"
 >
-  <div class="flex items-center gap-2">
+  <div class="flex items-center gap-2 py-2">
     <ol-kbd>Ctrl</ol-kbd>
     <span class="text-gray-500 font-bold">+</span>
     <ol-kbd>Shift</ol-kbd>
@@ -21,3 +56,75 @@
     <ol-kbd>K</ol-kbd>
   </div>
 </app-doc-example>
+
+<!-- 2. Phím tắt trong văn bản -->
+<app-doc-example
+  title="2. Phím tắt nhúng trong câu hướng dẫn (Inline KBD)"
+  description="Lồng ghép phím tắt trực tiếp vào các đoạn văn bản hướng dẫn sử dụng."
+  [htmlCode]="inTextCode"
+  [tsCode]="commonTs"
+>
+  <div class="py-2 space-y-3">
+    <p class="text-sm text-body">
+      Nhấn <ol-kbd>Esc</ol-kbd> để đóng hộp thoại hoặc nhấn <ol-kbd>Ctrl</ol-kbd> + <ol-kbd>Enter</ol-kbd> để gửi bài nhanh.
+    </p>
+    <p class="text-sm text-body">
+      Tìm kiếm nhanh đề thi bằng cách bấm <ol-kbd>Ctrl</ol-kbd> + <ol-kbd>K</ol-kbd> ở bất kỳ màn hình nào.
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- 3. Bảng phím tắt phòng thi -->
+<app-doc-example
+  title="3. Bảng Phím Tắt Thao Tác Trong Phòng Thi (Exam Shortcuts Table)"
+  description="Mẫu danh sách phím tắt điều hướng bài thi dành cho học sinh."
+  [htmlCode]="examShortcutsCode"
+  [tsCode]="commonTs"
+>
+  <div class="py-2 max-w-2xl">
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left border border-default rounded-xl overflow-hidden">
+        <thead class="bg-neutral-secondary text-body font-semibold">
+          <tr>
+            <th class="p-3 border-b border-default">Hành động</th>
+            <th class="p-3 border-b border-default">Phím tắt</th>
+            <th class="p-3 border-b border-default">Mô tả</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-default bg-neutral-primary">
+          <tr>
+            <td class="p-3 font-medium text-heading">Câu kế tiếp</td>
+            <td class="p-3"><ol-kbd>→</ol-kbd> hoặc <ol-kbd>J</ol-kbd></td>
+            <td class="p-3 text-body-subtle">Chuyển nhanh sang câu hỏi tiếp theo</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-medium text-heading">Câu trước đó</td>
+            <td class="p-3"><ol-kbd>←</ol-kbd> hoặc <ol-kbd>K</ol-kbd></td>
+            <td class="p-3 text-body-subtle">Quay lại câu hỏi vừa làm</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-medium text-heading">Cắm cờ câu hỏi</td>
+            <td class="p-3"><ol-kbd>F</ol-kbd></td>
+            <td class="p-3 text-body-subtle">Đánh dấu câu hỏi cần xem lại trước khi nộp</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-medium text-heading">Nộp bài thi</td>
+            <td class="p-3"><ol-kbd>Ctrl</ol-kbd> + <ol-kbd>Shift</ol-kbd> + <ol-kbd>S</ol-kbd></td>
+            <td class="p-3 text-body-subtle">Mở hộp thoại xác nhận nộp bài</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">KBD API Reference</h2>
+    <app-doc-api-table
+      componentName="KbdComponent (ol-kbd)"
+      [properties]="kbdApiProperties"
+    />
+  </div>
+</div>

@@ -1,23 +1,569 @@
+<!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Button Group</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhóm nút (Button group)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">
+      Figma 1149:31693
+    </span>
   </div>
   <p class="text-base text-body">
-    Nhóm các nút bấm liên tiếp nhau trên cùng một hàng với bo góc thông minh.
+    Dãy các nút bấm dính liền nhau, dùng cho các lựa chọn cùng cấp, bộ lọc nhanh hoặc các thao tác liên quan chặt chẽ.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nhóm nút — dãy nút dính liền nhau với bo góc thông minh (chỉ bo góc ngoài ở 2 đầu), chia sẻ đường viền giữa các nút để tạo thành một khối nhất quán.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bộ lọc danh sách bài tập (Tất cả / Đã nộp / Chưa nộp) · Chuyển chế độ xem lưới - danh sách · Nhóm hành động phân trang, đếm số lượng trên bảng kết quả.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Chỉ gộp các nút cùng cấp độ quan trọng, không trộn nút chính với nút phụ. Từ 5 nút trở lên nên cân nhắc chuyển sang Nav tabs hoặc Dropdown.
+    </p>
+  </div>
+</div>
+
+<!-- 2. Bảng Tra Cứu Kích Thước & Màu Sắc Chuẩn (Group button Component Set) -->
 <app-doc-example
-  title="1. Default Button Group"
-  description="Nhóm các nút bấm liền kề."
-  [htmlCode]="buttonGroupCode"
+  title="1. Bảng Kích Thước & Màu Sắc (Component Set)"
+  description="Hỗ trợ 4 kích thước (xs: 28px, sm: 32px, base: 36px, l: 44px) và 2 màu nền (White & Gray)."
+  [htmlCode]="defaultExampleCode"
+  [tsCode]="buttonGroupTs"
 >
-  <div>
-    <ol-button-group>
-      <ol-button color="alternative">Profile</ol-button>
-      <ol-button color="alternative">Settings</ol-button>
-      <ol-button color="alternative">Messages</ol-button>
-    </ol-button-group>
+  <div class="space-y-6">
+    <!-- White variant across sizes -->
+    <div>
+      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">Màu White (Nền trắng, viền xám)</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- xs (28px) -->
+        <ol-button-group size="xs">
+          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">xs (28px)</button>
+          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
+          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+        </ol-button-group>
+
+        <!-- sm (32px) -->
+        <ol-button-group size="sm">
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">sm (32px)</button>
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+        </ol-button-group>
+
+        <!-- base (36px) -->
+        <ol-button-group size="base">
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">base (36px)</button>
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+        </ol-button-group>
+
+        <!-- l (44px) -->
+        <ol-button-group size="l">
+          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">l (44px)</button>
+          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
+          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+        </ol-button-group>
+      </div>
+    </div>
+
+    <!-- Gray variant across sizes -->
+    <div>
+      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">Màu Gray (Nền xám nhạt #F9FAFB)</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- sm (32px) -->
+        <ol-button-group size="sm">
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">sm (32px)</button>
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 2</button>
+          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 3</button>
+        </ol-button-group>
+
+        <!-- base (36px) -->
+        <ol-button-group size="base">
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">base (36px)</button>
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 2</button>
+          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 3</button>
+        </ol-button-group>
+      </div>
+    </div>
   </div>
 </app-doc-example>
+
+<!-- 3. Mẫu Dùng Sẵn — Copy Thẳng Vào Màn (Group button examples — Full 13 Presets) -->
+<h2 class="text-xl font-bold text-heading mt-12 mb-6">Mẫu Dùng Sẵn — Copy Thẳng Vào Màn (Figma Examples)</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- Mẫu 1: Default Segmented Time Filter -->
+  <app-doc-example
+    title="1. Default (Bộ lọc thời gian)"
+    description="Chuyển đổi các khoảng thời gian: Ngày, Tuần, Tháng, Năm, Thập kỷ."
+    [htmlCode]="defaultExampleCode"
+    [tsCode]="filterTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        (click)="setTimeFilter('day')"
+        [class.bg-neutral-secondary]="selectedTimeFilter() === 'day'"
+        [class.font-semibold]="selectedTimeFilter() === 'day'"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Ngày
+      </button>
+      <button
+        type="button"
+        (click)="setTimeFilter('week')"
+        [class.bg-neutral-secondary]="selectedTimeFilter() === 'week'"
+        [class.font-semibold]="selectedTimeFilter() === 'week'"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Tuần
+      </button>
+      <button
+        type="button"
+        (click)="setTimeFilter('month')"
+        [class.bg-neutral-secondary]="selectedTimeFilter() === 'month'"
+        [class.font-semibold]="selectedTimeFilter() === 'month'"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Tháng
+      </button>
+      <button
+        type="button"
+        (click)="setTimeFilter('year')"
+        [class.bg-neutral-secondary]="selectedTimeFilter() === 'year'"
+        [class.font-semibold]="selectedTimeFilter() === 'year'"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Năm
+      </button>
+      <button
+        type="button"
+        (click)="setTimeFilter('decade')"
+        [class.bg-neutral-secondary]="selectedTimeFilter() === 'decade'"
+        [class.font-semibold]="selectedTimeFilter() === 'decade'"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Thập kỷ
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 2: Plus & Minus Counter -->
+  <app-doc-example
+    title="2. Plus & Minus (Bộ đếm số lượng)"
+    description="Nhóm nút tăng giảm số lượng kèm ô hiển thị giá trị ở giữa."
+    [htmlCode]="counterExampleCode"
+    [tsCode]="counterTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        (click)="decrement()"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        title="Giảm"
+      >
+        <ol-icon name="minus" size="xs" />
+      </button>
+      <div class="px-4 h-9 flex items-center justify-center text-sm font-medium border border-default bg-white text-heading min-w-14 select-none">
+        {{ counterValue() }}
+      </div>
+      <button
+        type="button"
+        (click)="increment()"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        title="Tăng"
+      >
+        <ol-icon name="plus" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 3: 2 Buttons (Icon điều hướng) -->
+  <app-doc-example
+    title="3. 2 Buttons (Điều hướng trang)"
+    description="Cặp nút icon điều hướng tiến/lùi gọn gàng."
+    [htmlCode]="navigationTwoButtonsCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="angle-left" size="xs" />
+      </button>
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="angle-right" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 4: Icon Button + Info -->
+  <app-doc-example
+    title="4. Icon button + Info (Hành động & Thông số)"
+    description="Nút tải xuống kết hợp nhãn hiển thị số lượt tải 456k."
+    [htmlCode]="infoButtonCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      >
+        <ol-icon name="download" size="xs" />
+        <span>Tải xuống</span>
+      </button>
+      <div class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-body-subtle">
+        456k
+      </div>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 5: Button + Icon -->
+  <app-doc-example
+    title="5. Button + Icon (Lưu bài giảng)"
+    description="Nút lưu bài giảng kết hợp ô biểu tượng bookmark hiển thị số người đã lưu."
+    [htmlCode]="buttonWithIconCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        Lưu bài giảng
+      </button>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      >
+        <ol-icon name="bookmark" size="xs" />
+        <span>456k</span>
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 6: With Dropdown Button -->
+  <app-doc-example
+    title="6. With Dropdown Button (Thao tác tệp)"
+    description="Nhóm nút bao gồm hành động xem tệp, tải xuống và nút dropdown mở rộng."
+    [htmlCode]="dropdownGroupCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="file-lines" size="xs" />
+        <span>Tất cả tệp</span>
+      </button>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      >
+        <ol-icon name="download" size="xs" />
+        <span>Tải xuống</span>
+      </button>
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="dots-horizontal" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 7: With Badge -->
+  <app-doc-example
+    title="7. With Badge (Tin nhắn & Số lượng)"
+    description="Nút tin nhắn có đính kèm Badge màu đỏ và nút mũi tên mở rộng."
+    [htmlCode]="withBadgeCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="envelope" size="xs" />
+        <span>Tin nhắn</span>
+        <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
+      </button>
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="angle-down" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 8: Numbers Pagination Group -->
+  <app-doc-example
+    title="8. Numbers (Nhóm phân trang số)"
+    description="Dãy số phân trang từ 2 đến 10 với nút lùi/tiến hai đầu."
+    [htmlCode]="numbersPaginationCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="angle-left" size="xs" />
+      </button>
+      @for (p of [2, 3, 4, 5, 6, 7, 8, 9, 10]; track p) {
+        <button
+          type="button"
+          (click)="setPage(p)"
+          [class.bg-neutral-secondary]="selectedPage() === p"
+          [class.font-semibold]="selectedPage() === p"
+          class="w-9 h-9 flex items-center justify-center text-sm border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+        >
+          {{ p }}
+        </button>
+      }
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="angle-right" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 9: Start CTA Button -->
+  <app-doc-example
+    title="9. Start CTA button (Quét mã & Đăng nhập)"
+    description="Kết hợp nút quét mã QR Code và nút Đăng nhập chính."
+    [htmlCode]="startCtaCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        <ol-icon name="qr-code" size="xs" />
+      </button>
+      <button
+        type="button"
+        class="px-4 py-1.5 text-sm font-semibold border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      >
+        Đăng nhập
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 10: Tab Button -->
+  <app-doc-example
+    title="10. Tab button (Nhóm Tab có nút CTA Brand)"
+    description="Dãy tab chọn tệp và nút hành động Đăng nhập nổi bật màu Brand."
+    [htmlCode]="tabButtonGroupCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        Tất cả tệp
+      </button>
+      <button
+        type="button"
+        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      >
+        Tải xuống
+      </button>
+      <button
+        type="button"
+        class="px-4 py-1.5 text-sm font-semibold bg-brand-700 text-white hover:bg-brand-800 cursor-pointer shadow-xs transition-colors"
+      >
+        Đăng nhập
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 11: Only Icons (Căn chỉnh văn bản) -->
+  <app-doc-example
+    title="11. Only Icons (Căn lề văn bản)"
+    description="Bộ nút căn trái, căn giữa, căn đều và căn phải."
+    [htmlCode]="onlyIconsCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group size="sm">
+      <button
+        type="button"
+        (click)="setAlign('left')"
+        [class.bg-neutral-secondary]="selectedAlign() === 'left'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-left" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setAlign('center')"
+        [class.bg-neutral-secondary]="selectedAlign() === 'center'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-center" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setAlign('justify')"
+        [class.bg-neutral-secondary]="selectedAlign() === 'justify'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-justify" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setAlign('right')"
+        [class.bg-neutral-secondary]="selectedAlign() === 'right'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-right" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 12: Vertical (Xếp dọc) -->
+  <app-doc-example
+    title="12. Vertical (Nhóm nút xếp dọc)"
+    description="Nhóm nút bố trí theo chiều dọc với bo góc trên cùng và dưới cùng."
+    [htmlCode]="verticalCode"
+    [tsCode]="filterTs"
+  >
+    <ol-button-group orientation="vertical" size="sm" class="w-48">
+      <button
+        type="button"
+        (click)="setVerticalTime('day')"
+        [class.bg-neutral-secondary]="selectedVerticalTime() === 'day'"
+        [class.font-semibold]="selectedVerticalTime() === 'day'"
+        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Ngày
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalTime('week')"
+        [class.bg-neutral-secondary]="selectedVerticalTime() === 'week'"
+        [class.font-semibold]="selectedVerticalTime() === 'week'"
+        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Tuần
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalTime('month')"
+        [class.bg-neutral-secondary]="selectedVerticalTime() === 'month'"
+        [class.font-semibold]="selectedVerticalTime() === 'month'"
+        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Tháng
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalTime('year')"
+        [class.bg-neutral-secondary]="selectedVerticalTime() === 'year'"
+        [class.font-semibold]="selectedVerticalTime() === 'year'"
+        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Năm
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalTime('decade')"
+        [class.bg-neutral-secondary]="selectedVerticalTime() === 'decade'"
+        [class.font-semibold]="selectedVerticalTime() === 'decade'"
+        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary transition-colors"
+      >
+        Thập kỷ
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+
+  <!-- Mẫu 13: Vertical with Icons -->
+  <app-doc-example
+    title="13. Vertical with Icons (Xếp dọc có icon)"
+    description="Nhóm nút biểu tượng xếp dọc với nút dấu ba chấm mở rộng."
+    [htmlCode]="verticalIconsCode"
+    [tsCode]="buttonGroupTs"
+  >
+    <ol-button-group orientation="vertical" size="sm">
+      <button
+        type="button"
+        (click)="setVerticalAlign('left')"
+        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'left'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-left" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalAlign('center')"
+        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'center'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-center" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalAlign('justify')"
+        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'justify'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-justify" size="xs" />
+      </button>
+      <button
+        type="button"
+        (click)="setVerticalAlign('right')"
+        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'right'"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="align-right" size="xs" />
+      </button>
+      <button
+        type="button"
+        class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+      >
+        <ol-icon name="dots-horizontal" size="xs" />
+      </button>
+    </ol-button-group>
+  </app-doc-example>
+</div>
+
+<!-- 10. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Button Group API Reference</h2>
+    <app-doc-api-table
+      componentName="ButtonGroupComponent (ol-button-group)"
+      [properties]="buttonGroupApiProperties"
+    />
+  </div>
+</div>

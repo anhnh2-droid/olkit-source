@@ -1,21 +1,67 @@
-import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  input,
+  model,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type ToggleSize = 'sm' | 'md' | 'lg';
+export type ToggleColor = 'brand' | 'orange' | 'green' | 'red';
+
+let uniqueToggleId = 0;
 
 @Component({
   selector: 'ol-toggle',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './toggle.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => ToggleComponent),
+      multi: true,
+    },
+  ],
 })
-export class ToggleComponent {
+export class ToggleComponent implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   readonly description = input<string>('');
   readonly disabled = input<boolean>(false);
   readonly size = input<ToggleSize>('md');
+  readonly color = input<ToggleColor>('brand');
+  readonly justifyBetween = input<boolean>(false);
   readonly id = input<string>('');
-}
 
+  private readonly generatedId = `ol-toggle-${uniqueToggleId++}`;
+  protected readonly inputId = computed(() => this.id() || this.generatedId);
+
+  private onChange: (val: boolean) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  onModelChange(val: boolean): void {
+    this.checked.set(val);
+    this.onChange(val);
+    this.onTouched();
+  }
+
+  // CVA Implementation
+  writeValue(val: boolean): void {
+    this.checked.set(!!val);
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {}
+}

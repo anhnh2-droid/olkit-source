@@ -71,6 +71,8 @@ export * from './lib/forms/input-counter/input-counter.component';
 export * from './lib/forms/otp-input/otp-input.component';
 export * from './lib/forms/tag-input/tag-input.component';
 export * from './lib/forms/rich-text-editor/rich-text-editor.component';
+export * from './lib/forms/timepicker/timepicker.component';
+export * from './lib/forms/autocomplete/autocomplete.component';
 
 
 // 18. Kbd
@@ -131,4 +133,5 @@ export * from './lib/tooltip/tooltip.component';
 
 // 35. Icon & Vector Asset System
 export * from './lib/icon';
+export * from './lib/icon-shape/icon-shape.component';
 

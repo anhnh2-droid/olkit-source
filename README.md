@@ -29,10 +29,9 @@ yarn add @edmicro/olkit
 
 ---
 
-## 🎨 2. Cấu hình Styles
+## 🎨 2. Cấu hình Styles (Bắt buộc)
 
-### Cách 1: Cấu hình qua `angular.json` (Khuyên dùng - Hoạt động ổn định trên mọi dự án)
-Thêm file `olkit.css` vào mục `styles` trong `angular.json`:
+Thêm file `olkit.css` vào mục `styles` trong file `angular.json` của dự án:
 
 ```json
 "architect": {
@@ -40,48 +39,17 @@ Thêm file `olkit.css` vào mục `styles` trong `angular.json`:
     "options": {
       "styles": [
         "node_modules/@edmicro/olkit/olkit.css",
-        "src/styles.css"
+        "src/styles.scss"
       ]
     }
   }
 }
 ```
-> ⚠️ **Lưu ý:** Sau khi sửa file `angular.json`, hãy **khởi động lại dev server** (`Ctrl + C` và chạy lại `ng serve` / `bun start`) để Angular nạp stylesheet mới.
 
----
-
-### Cách 2: Cấu hình trực tiếp trong file CSS / SCSS
-
-#### **Trường hợp A: Dự án KHÔNG sử dụng Tailwind CSS**
-Trong file `src/styles.scss` (hoặc `src/styles.css`):
-```scss
-@import "@edmicro/olkit/olkit.css";
-```
-
-#### **Trường hợp B: Dự án CÓ sử dụng Tailwind CSS v4**
-Trong file `src/styles.css`, cần thêm directive `@source` để Tailwind quét và không loại bỏ (purge) các class của thư viện:
-```css
-@import "tailwindcss";
-
-/* Khai báo để Tailwind v4 quét mã nguồn trong thư viện */
-@source "../node_modules/@edmicro/olkit";
-
-@import "@edmicro/olkit/olkit.css";
-```
-
-#### **Trường hợp C: Dự án CÓ sử dụng Tailwind CSS v3**
-Thêm đường dẫn quét `node_modules` vào `content` trong file `tailwind.config.js`:
-```js
-module.exports = {
-  content: [
-    "./src/**/*.{html,ts}",
-    "./node_modules/@edmicro/olkit/**/*.{js,mjs}"
-  ],
-  theme: {
-    extend: {}
-  }
-}
-```
+> 💡 **Tại sao chỉ cần thêm vào `angular.json`?**  
+> File `olkit.css` là bản CSS độc lập đã được biên dịch sẵn toàn bộ Design Tokens (màu sắc Ôn Luyện, bo góc, bóng đổ) và toàn bộ utility classes. Việc khai báo trực tiếp vào `angular.json` đảm bảo hoạt động tương thích 100% trên mọi dự án Angular (SCSS / CSS, có hoặc không có Tailwind CSS) mà không cần cấu hình thêm bất kỳ plugin hay directive nào.
+>
+> ⚠️ **Lưu ý:** Sau khi lưu file `angular.json`, hãy **khởi động lại dev server** (`Ctrl + C` và chạy lại `ng serve` / `npm start`) để Angular áp dụng stylesheet mới.
 
 
 ---

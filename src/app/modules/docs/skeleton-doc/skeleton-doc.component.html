@@ -1,19 +1,84 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Skeleton Loading</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khung chờ (Skeleton)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Khung placeholder đang tải nội dung giúp cải thiện trải nghiệm người dùng (UX).
+  <p class="text-base text-body leading-relaxed">
+    Khung xương giữ chỗ mô phỏng bố cục nội dung trước khi dữ liệu từ máy chủ tải về thành công.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Skeleton mô phỏng hình dạng các dòng chữ, thẻ ảnh và nút bấm đang trong quá trình tải bất đồng bộ (Async Loading).
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Trang chủ học sinh khi chờ tải danh sách bài tập · Khung chi tiết đề thi trắc nghiệm · Bảng tin trao đổi và diễn đàn.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Giữ tỷ lệ kích thước tương đương với nội dung thực tế để tránh hiện tượng nhảy khung (Layout Shift / CLS) khi dữ liệu hiển thị.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Default Skeleton -->
 <app-doc-example
-  title="1. Default Skeleton"
-  description="Khung xương loading cho thẻ thông tin và danh sách."
+  title="1. Khung chờ đoạn văn bản (Text Lines Skeleton)"
+  description="Khung xương loading cho các đoạn văn bản tin tức hoặc câu hỏi."
   [htmlCode]="skeletonCode"
+  [tsCode]="commonTs"
 >
-  <div class="max-w-md">
+  <div class="max-w-md py-2">
     <ol-skeleton />
   </div>
 </app-doc-example>
+
+<!-- 2. Card Skeleton -->
+<app-doc-example
+  title="2. Khung chờ thẻ học liệu / bài tập (Card Skeleton)"
+  description="Mô phỏng toàn bộ cấu trúc thẻ bài tập trước khi có dữ liệu thật."
+  [htmlCode]="cardSkeletonCode"
+  [tsCode]="commonTs"
+>
+  <div class="py-2">
+    <div class="p-4 border border-default rounded-xl bg-neutral-primary animate-pulse space-y-4 max-w-sm">
+      <div class="h-32 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
+      <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+      <div class="space-y-2">
+        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
+        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Skeleton API Reference</h2>
+    <app-doc-api-table
+      componentName="SkeletonComponent (ol-skeleton)"
+      [properties]="skeletonApiProperties"
+    />
+  </div>
+</div>

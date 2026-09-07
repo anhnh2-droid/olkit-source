@@ -56,7 +56,7 @@ export class DropdownDocComponent {
     this.filterLog.update((logs) => [`[${time}] ${msg}`, ...logs.slice(0, 4)]);
   }
 
-  readonly defaultDropdownCode = `<ol-dropdown label="Menu người dùng" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+  readonly defaultDropdownCode = `<ol-dropdown label="Menu người dùng" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
   <ol-dropdown-item href="#profile">Hồ sơ cá nhân</ol-dropdown-item>
   <ol-dropdown-item href="#courses">Khóa học đã lưu</ol-dropdown-item>
   <ol-dropdown-item href="#settings">Cài đặt tài khoản</ol-dropdown-item>
@@ -79,14 +79,14 @@ export class UserMenuComponent {
 }`;
 
   readonly hoverDropdownCode = `<!-- Kích hoạt mở menu khi rê chuột (trigger="hover") -->
-<ol-dropdown label="Rê chuột để mở (Hover)" trigger="hover" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+<ol-dropdown label="Rê chuột để mở (Hover)" trigger="hover" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
   <ol-dropdown-item href="#thpt">Luyện thi THPT Quốc Gia</ol-dropdown-item>
   <ol-dropdown-item href="#dgnl">Đánh giá Năng lực (ĐHQG)</ol-dropdown-item>
   <ol-dropdown-item href="#ielts">Luyện thi IELTS & TOEIC</ol-dropdown-item>
 </ol-dropdown>`;
 
   readonly iconTriggerCode = `<!-- Chiếu icon vào nút bấm qua thuộc tính triggerIcon -->
-<ol-dropdown label="Thông báo" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+<ol-dropdown label="Thông báo" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
   <svg triggerIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
   </svg>
@@ -95,7 +95,7 @@ export class UserMenuComponent {
 </ol-dropdown>
 
 <!-- Không truyền label => nút tự chuyển sang chế độ chỉ icon (icon-only) -->
-<ol-dropdown triggerClass="rounded-full bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 shadow-xs transition-colors">
+<ol-dropdown triggerClass="rounded-full bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 shadow-xs transition-colors">
   <svg triggerIcon class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
     <circle cx="12" cy="5" r="2"/>
     <circle cx="12" cy="12" r="2"/>
@@ -106,17 +106,17 @@ export class UserMenuComponent {
 </ol-dropdown>`;
 
   readonly placementDropdownCode = `<div class="flex flex-wrap items-center gap-4">
-  <ol-dropdown label="Top Start" placement="top-start" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+  <ol-dropdown label="Top Start" placement="top-start" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
     <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
     <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
   </ol-dropdown>
 
-  <ol-dropdown label="Right" placement="right" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+  <ol-dropdown label="Right" placement="right" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
     <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
     <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
   </ol-dropdown>
 
-  <ol-dropdown label="Bottom End" placement="bottom-end" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+  <ol-dropdown label="Bottom End" placement="bottom-end" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
     <ol-dropdown-item href="#1">Mục A</ol-dropdown-item>
     <ol-dropdown-item href="#2">Mục B</ol-dropdown-item>
   </ol-dropdown>
@@ -129,14 +129,14 @@ export class UserMenuComponent {
   <ol-button size="sm" color="secondary" (click)="dropRef.toggle()">Bật / Tắt (toggle)</ol-button>
 </div>
 
-<ol-dropdown #dropRef label="Dropdown điều khiển từ xa" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+<ol-dropdown #dropRef label="Dropdown điều khiển từ xa" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
   <ol-dropdown-item (itemClick)="logAction('Đã nhấn Tuỳ chọn 1')">Tuỳ chọn 1</ol-dropdown-item>
   <ol-dropdown-item (itemClick)="logAction('Đã nhấn Tuỳ chọn 2')">Tuỳ chọn 2</ol-dropdown-item>
 </ol-dropdown>`;
 
   readonly filterPanelCode = `<!-- Chiếu nội dung tuỳ ý (không phải ol-dropdown-item) vào menu -->
 <!-- Bọc trong <li role="none"> để hợp lệ trong <ul> và không bị coi là menuitem -->
-<ol-dropdown #filterDropdown label="Bộ lọc" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
+<ol-dropdown #filterDropdown label="Bộ lọc" triggerClass="rounded-xl bg-brand-600 text-white hover:bg-brand-700 focus:outline-hidden focus:ring-4 focus:ring-brand-300 font-semibold text-sm shadow-xs transition-colors">
   <svg triggerIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V19l-4 2v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
   </svg>

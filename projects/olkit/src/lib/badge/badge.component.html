@@ -1,29 +1,58 @@
-<span
-  class="font-medium me-2 px-2.5 py-0.5 inline-flex items-center"
-  [class.rounded-xs]="!rounded()"
-  [class.rounded-full]="rounded()"
-  [class.text-xs]="size() === 'xs'"
-  [class.text-sm]="size() === 'sm'"
-  [class.bg-blue-100]="color() === 'default'"
-  [class.text-blue-800]="color() === 'default'"
-  [class.dark:bg-blue-900]="color() === 'default'"
-  [class.dark:text-blue-300]="color() === 'default'"
-  [class.bg-gray-100]="color() === 'dark'"
-  [class.text-gray-800]="color() === 'dark'"
-  [class.dark:bg-gray-700]="color() === 'dark'"
-  [class.dark:text-gray-300]="color() === 'dark'"
-  [class.bg-red-100]="color() === 'red'"
-  [class.text-red-800]="color() === 'red'"
-  [class.dark:bg-red-900]="color() === 'red'"
-  [class.dark:text-red-300]="color() === 'red'"
-  [class.bg-green-100]="color() === 'green'"
-  [class.text-green-800]="color() === 'green'"
-  [class.dark:bg-green-900]="color() === 'green'"
-  [class.dark:text-green-300]="color() === 'green'"
-  [class.bg-yellow-100]="color() === 'yellow'"
-  [class.text-yellow-800]="color() === 'yellow'"
-  [class.dark:bg-yellow-900]="color() === 'yellow'"
-  [class.dark:text-yellow-300]="color() === 'yellow'"
->
-  <ng-content />
+<span [class]="badgeClasses()">
+  <!-- 1. Dot indicator -->
+  @if (dot() || type() === 'dot') {
+    <span class="w-1.5 h-1.5 rounded-full shrink-0" [class]="dotClasses()"></span>
+  }
+
+  <!-- 2. Avatar -->
+  @if (avatar() || avatarText() || type() === 'avatar') {
+    <ol-avatar
+      [src]="avatar() || ''"
+      [initials]="avatarText() || ''"
+      [size]="size() === 'lg' ? 'xs' : '2xs'"
+      class="-ms-1 rounded-full shrink-0 flex items-center justify-center overflow-hidden"
+    />
+  }
+
+  <!-- 3. Loading Spinner -->
+  @if (loading() || type() === 'loader') {
+    <svg class="animate-spin w-3 h-3 shrink-0 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+  }
+
+  <!-- 4. Left icon -->
+  @if (leftIcon()) {
+    <ol-icon [name]="leftIcon()!" size="xs" class="shrink-0" />
+  }
+
+  <!-- 5. Main content -->
+  <span class="truncate min-w-0 max-w-full block leading-none"><ng-content /></span>
+
+  <!-- 6. Secondary text separator & content -->
+  @if (secondaryText() || type() === 'secondary') {
+    <span class="w-px h-3 bg-current opacity-30 shrink-0 mx-0.5"></span>
+    <span class="opacity-80 font-normal truncate max-w-full">{{ secondaryText() }}</span>
+  }
+
+  <!-- 7. Right icon -->
+  @if (rightIcon()) {
+    <ol-icon [name]="rightIcon()!" size="xs" class="shrink-0" />
+  }
+
+  <!-- 8. Dismiss / Remove button (Figma Close X) -->
+  @if (removable()) {
+    <button
+      type="button"
+      (click)="onDismiss($event)"
+      class="inline-flex items-center justify-center -me-0.5 p-0.5 rounded-xs hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer transition-colors"
+      aria-label="Remove badge"
+    >
+      <svg class="w-3 h-3 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  }
 </span>
+

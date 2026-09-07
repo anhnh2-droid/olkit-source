@@ -1,3 +1,36 @@
-<div class="flex -space-x-4 rtl:space-x-reverse">
+<div
+  class="flex items-center rtl:space-x-reverse"
+  [class.-space-x-2]="size() === 'xs' || size() === 'sm'"
+  [class.-space-x-3.5]="size() === 'base' || size() === 'md'"
+  [class.-space-x-4]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
+>
   <ng-content />
+
+  @if (counter()) {
+    <div
+      class="inline-flex items-center justify-center font-medium bg-[#E5E7EB] dark:bg-neutral-800 text-[#4A5565] dark:text-neutral-300 ring-2 ring-white dark:ring-neutral-900 rounded-full shrink-0 z-0 select-none"
+      [class.w-4.5]="size() === 'xs'"
+      [class.h-4.5]="size() === 'xs'"
+      [class.text-2xs]="size() === 'xs'"
+      [class.w-6]="size() === 'sm'"
+      [class.h-6]="size() === 'sm'"
+      [class.text-2xs]="size() === 'sm'"
+      [class.w-8]="size() === 'base' || size() === 'md'"
+      [class.h-8]="size() === 'base' || size() === 'md'"
+      [class.text-xs]="size() === 'base' || size() === 'md'"
+      [class.w-11]="size() === 'lg'"
+      [class.h-11]="size() === 'lg'"
+      [class.text-sm]="size() === 'lg'"
+      [class.w-14]="size() === 'xl'"
+      [class.h-14]="size() === 'xl'"
+      [class.text-base]="size() === 'xl'"
+      [class.w-16]="size() === '2xl'"
+      [class.h-16]="size() === '2xl'"
+      [class.text-lg]="size() === '2xl'"
+      [attr.aria-label]="counterAriaLabel()"
+    >
+      {{ counter() }}
+    </div>
+  }
 </div>
+

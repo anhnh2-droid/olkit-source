@@ -1,25 +1,335 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardComponent, ButtonComponent } from '@edmicro/olkit';
+import { FormsModule } from '@angular/forms';
+import {
+  CardComponent,
+  CardVariant,
+  CardPadding,
+  CardShadow,
+  CardRadius,
+  BadgeComponent,
+  ButtonComponent,
+  IconComponent,
+  IconShapeComponent,
+  AvatarComponent,
+  DownloadAppButtonComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-card-doc',
   standalone: true,
-  imports: [CommonModule, CardComponent, ButtonComponent, DocExampleComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    CardComponent,
+    BadgeComponent,
+    ButtonComponent,
+    IconComponent,
+    IconShapeComponent,
+    AvatarComponent,
+    DownloadAppButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardDocComponent {
-  readonly defaultCardCode = `<ol-card>
-  <h5 class="text-xl font-bold tracking-tight text-heading mb-2">
-    OlKit Design System
-  </h5>
-  <p class="font-normal text-body text-sm mb-4">
-    Hệ thống component UI chuẩn hoá cho toàn bộ hệ sinh thái Ôn Luyện với Angular 22 và Tailwind CSS v4.
+  // Playground state
+  readonly selectedVariant = signal<CardVariant>('default');
+  readonly selectedPadding = signal<CardPadding>('md');
+  readonly selectedShadow = signal<CardShadow>('xs');
+  readonly selectedRadius = signal<CardRadius>('xl');
+  readonly isHorizontal = signal<boolean>(false);
+
+  // Tab state for Tab Card demo
+  readonly activeNavTab = signal<string>('stats');
+  readonly activeFullTab = signal<string>('intro');
+
+  // Interactive selected card index
+  readonly selectedBtvnCard = signal<number>(1);
+
+  // TypeScript Code Snippets for Doc Tabs
+  readonly btvnTs = `import { Component, signal } from '@angular/core';
+import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-btvn-card-demo',
+  standalone: true,
+  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  templateUrl: './btvn-card-demo.component.html',
+})
+export class BtvnCardDemoComponent {
+  readonly selectedId = signal<number>(1);
+
+  selectAssignment(id: number): void {
+    this.selectedId.set(id);
+  }
+
+  handleStart(id: number): void {
+    console.log('Bắt đầu làm bài:', id);
+  }
+}`;
+
+  readonly defaultCardTs = `import { Component } from '@angular/core';
+import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-course-card-demo',
+  standalone: true,
+  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  templateUrl: './course-card-demo.component.html',
+})
+export class CourseCardDemoComponent {
+  handleEnroll(courseId: string): void {
+    console.log('Đăng ký khóa học:', courseId);
+  }
+}`;
+
+  readonly splitCardTs = `import { Component } from '@angular/core';
+import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-split-card-demo',
+  standalone: true,
+  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  templateUrl: './split-card-demo.component.html',
+})
+export class SplitCardDemoComponent {}`;
+
+  readonly userProfileTs = `import { Component } from '@angular/core';
+import { CardComponent, BadgeComponent, ButtonComponent, AvatarComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-user-profile-demo',
+  standalone: true,
+  imports: [CardComponent, BadgeComponent, ButtonComponent, AvatarComponent],
+  templateUrl: './user-profile-demo.component.html',
+})
+export class UserProfileDemoComponent {}`;
+
+  readonly navTabsCardTs = `import { Component, signal } from '@angular/core';
+import { CardComponent, IconComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-nav-tabs-card-demo',
+  standalone: true,
+  imports: [CardComponent, IconComponent],
+  templateUrl: './nav-tabs-card-demo.component.html',
+})
+export class NavTabsCardDemoComponent {
+  readonly activeNavTab = signal<'stats' | 'settings' | 'account' | 'files'>('stats');
+
+  setTab(tab: 'stats' | 'settings' | 'account' | 'files'): void {
+    this.activeNavTab.set(tab);
+  }
+}`;
+
+  readonly ctaCardTs = `import { Component } from '@angular/core';
+import { CardComponent, IconShapeComponent, DownloadAppButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-cta-card-demo',
+  standalone: true,
+  imports: [CardComponent, IconShapeComponent, DownloadAppButtonComponent],
+  templateUrl: './cta-card-demo.component.html',
+})
+export class CtaCardDemoComponent {}`;
+
+  readonly btvnCode = `<!-- Thẻ bài tập về nhà Ôn Luyện (Component Set #5270:471) -->
+<!-- 1. Trạng thái Mặc định (Default) -->
+<ol-card [interactive]="true" padding="md" rounded="xl" shadow="xs">
+  <div class="flex items-center justify-between gap-2 mb-3">
+    <ol-badge theme="brand" size="sm" shape="pill">Toán 12</ol-badge>
+    <ol-badge theme="success" size="sm" shape="pill">Đã làm 15/20 câu</ol-badge>
+  </div>
+  <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5">
+    Khảo sát sự biến thiên và vẽ đồ thị hàm số
+  </h4>
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+    Thầy Nguyễn Văn Nam · Lớp 12A1
   </p>
-  <div>
-    <ol-button size="sm">Xem chi tiết</ol-button>
+  <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+    <span class="text-xs text-gray-500">Hạn: 23:59 Hôm nay</span>
+    <ol-button size="sm">Làm bài</ol-button>
+  </div>
+</ol-card>
+
+<!-- 2. Trạng thái Đã chọn (Selected - bg-[#F5F8FF] border-2 border-[#2B4182]) -->
+<ol-card [selected]="true" padding="md" rounded="xl">
+  <!-- Nội dung thẻ bài tập đã chọn -->
+</ol-card>
+
+<!-- 3. Trạng thái Vô hiệu (Disabled - opacity 0.55) -->
+<ol-card [disabled]="true" padding="md" rounded="xl">
+  <!-- Nội dung thẻ bài tập bị khóa -->
+</ol-card>`;
+
+  readonly defaultCardCode = `<!-- Thẻ cơ bản có hình ảnh (Default / Image Card) -->
+<ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
+  <div class="flex items-center gap-2 mb-2">
+    <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
+    <span class="text-xs text-gray-400">45 bài học</span>
+  </div>
+  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+    Toán học nâng cao THPT Quốc Gia
+  </h4>
+  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+    Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
+  </p>
+  <div class="flex items-center justify-between pt-2">
+    <span class="text-base font-bold text-brand-600">499.000đ</span>
+    <ol-button size="sm" iconRight="angle-right">Đăng ký học</ol-button>
   </div>
 </ol-card>`;
+
+  readonly splitCardCode = `<!-- Thẻ bố cục ngang (Split Card / Horizontal) -->
+<ol-card [horizontal]="true" imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=80" imgAlt="Lớp học">
+  <div class="flex items-center gap-2 mb-2">
+    <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
+    <span class="text-xs text-gray-500">Khai giảng 15/09</span>
+  </div>
+  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+    Chinh phục 9+ môn Hoá học 12
+  </h4>
+  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+    Hệ thống lý thuyết cô đọng, bài tập tự luyện tương tác và phân tích chi tiết từng đáp án.
+  </p>
+  <div class="flex items-center gap-3">
+    <ol-button size="sm">Xem chi tiết</ol-button>
+    <ol-button size="sm" [outline]="true">Học thử</ol-button>
+  </div>
+</ol-card>`;
+
+  readonly userProfileCode = `<!-- Thẻ hồ sơ giáo viên / người dùng (User Profile Card) -->
+<ol-card padding="lg" rounded="xl" class="text-center">
+  <div class="flex flex-col items-center">
+    <div class="mb-3">
+      <ol-avatar size="xl" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" />
+    </div>
+    <div class="flex items-center justify-center gap-2 mb-1">
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white">Nguyễn Minh Anh</h4>
+      <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
+    </div>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
+    
+    <div class="flex items-center justify-center gap-2 w-full">
+      <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
+      <ol-button size="sm" [outline]="true" class="flex-1">Nhắn tin</ol-button>
+    </div>
+  </div>
+</ol-card>`;
+
+  readonly ctaCardCode = `<!-- Thẻ kêu gọi tải ứng dụng di động (CTA Download Card) -->
+<ol-card padding="lg" rounded="2xl" class="text-center bg-linear-to-b from-brand-50/50 to-white dark:from-gray-800 dark:to-gray-850">
+  <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+    Học tập mọi lúc mọi nơi trên ứng dụng di động
+  </h3>
+  <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6">
+    Theo dõi lớp học và làm bài tập trực tiếp trên điện thoại với ứng dụng Ôn Luyện trên iOS & Android.
+  </p>
+  <div class="flex flex-wrap items-center justify-center gap-3">
+    <ol-download-app-button store="appstore" />
+    <ol-download-app-button store="googleplay" />
+  </div>
+</ol-card>`;
+
+  readonly navTabsCardCode = `<!-- Thẻ kèm thanh chuyển tab thống kê (With Nav Tabs Card) -->
+<ol-card padding="none" rounded="xl">
+  <!-- Header Nav Tabs -->
+  <div class="p-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700 flex flex-wrap gap-2">
+    <ol-button size="sm" color="brand">Thống kê</ol-button>
+    <ol-button size="sm" [outline]="true">Cài đặt</ol-button>
+    <ol-button size="sm" [outline]="true">Tài khoản</ol-button>
+    <ol-button size="sm" [outline]="true">Tệp tải về</ol-button>
+  </div>
+  
+  <!-- Stats Grid -->
+  <div class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-6">
+    <div class="text-center">
+      <div class="text-2xl font-extrabold text-brand-600">1,248</div>
+      <div class="text-xs text-gray-500">Lượt làm bài</div>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl font-extrabold text-green-600">98.5%</div>
+      <div class="text-xs text-gray-500">Tỷ lệ nộp bài</div>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl font-extrabold text-amber-500">8.6</div>
+      <div class="text-xs text-gray-500">Điểm trung bình</div>
+    </div>
+  </div>
+</ol-card>`;
+
+  readonly cardApiProperties: DocApiProperty[] = [
+    {
+      name: 'variant',
+      type: "'default' | 'flat' | 'outline' | 'interactive' | 'selected' | 'disabled'",
+      default: "'default'",
+      description: 'Biến thể giao diện cơ bản của thẻ.',
+    },
+    {
+      name: 'padding',
+      type: "'none' | 'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Khoảng đệm bên trong thẻ: none (0px), sm (12px), md (16px), lg (24px).',
+    },
+    {
+      name: 'shadow',
+      type: "'none' | 'xs' | 'sm' | 'md' | 'lg'",
+      default: "'xs'",
+      description: 'Mức độ đổ bóng của thẻ.',
+    },
+    {
+      name: 'rounded',
+      type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'xl'",
+      description: 'Độ bo góc viền thẻ: mặc định xl (12px) chuẩn Figma.',
+    },
+    {
+      name: 'horizontal',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bố cục ngang chia đôi ảnh đại diện bên trái và nội dung bên phải.',
+    },
+    {
+      name: 'imgSrc',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Đường dẫn ảnh banner/ảnh đại diện của thẻ.',
+    },
+    {
+      name: 'imgAlt',
+      type: 'input<string>',
+      default: "''",
+      description: 'Văn bản mô tả ảnh (alt attribute).',
+    },
+    {
+      name: 'interactive',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật hiệu ứng hover nổi bật và con trỏ chuột pointer.',
+    },
+    {
+      name: 'selected',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Trạng thái thẻ được chọn (viền xanh thương hiệu #2B4182 và nền #F5F8FF).',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa thẻ (độ mờ 55%, nền xám nhẹ).',
+    },
+    {
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Đường dẫn liên kết khi thẻ hoạt động như một thẻ link <a>.',
+    },
+  ];
 }
+

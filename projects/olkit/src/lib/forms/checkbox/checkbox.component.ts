@@ -1,24 +1,88 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewChild,
+  computed,
+  effect,
+  forwardRef,
+  input,
+  model,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+export type CheckboxSize = 'sm' | 'md' | 'lg';
 
 let uniqueCheckboxId = 0;
 
 @Component({
   selector: 'ol-checkbox',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => CheckboxComponent),
+      multi: true,
+    },
+  ],
 })
-export class CheckboxComponent {
+export class CheckboxComponent implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   readonly description = input<string>('');
   readonly disabled = input<boolean>(false);
+  readonly size = input<CheckboxSize>('md');
+  readonly indeterminate = input<boolean>(false);
+  readonly card = input<boolean>(false);
   readonly id = input<string>('');
 
-  /** Falls back to an auto-generated id so the label stays associated with the input even when consumers don't pass one. */
+  @ViewChild('nativeInput') nativeInput?: ElementRef<HTMLInputElement>;
+
   private readonly generatedId = `ol-checkbox-${uniqueCheckboxId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
-}
 
+  private onChange: (val: boolean) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor() {
+    effect(() => {
+      const isInd = this.indeterminate();
+      if (this.nativeInput?.nativeElement) {
+        this.nativeInput.nativeElement.indeterminate = isInd;
+      }
+    });
+  }
+
+  onModelChange(val: boolean): void {
+    this.checked.set(val);
+    this.onChange(val);
+    this.onTouched();
+  }
+
+  toggleCard(): void {
+    if (this.disabled()) return;
+    const nextVal = !this.checked();
+    this.checked.set(nextVal);
+    this.onChange(nextVal);
+    this.onTouched();
+  }
+
+  // CVA Implementation
+  writeValue(val: boolean): void {
+    this.checked.set(!!val);
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {}
+}

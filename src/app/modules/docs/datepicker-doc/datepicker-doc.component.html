@@ -1,13 +1,45 @@
-<div class="space-y-10">
-  <!-- Header -->
-  <div>
-    <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-      Datepicker & Date Range Picker
-    </h1>
-    <p class="mt-2 text-base text-gray-500 dark:text-gray-400">
-      Bộ chọn ngày và khoảng ngày chuẩn Figma Ôn Luyện Design System. Hỗ trợ đa chế độ xem (Ngày / Tháng / Năm), khoảng ngày (Range Selection), giới hạn Min/Max, phím tắt nhanh và tích hợp Angular Reactive Forms.
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn ngày (Datepicker & Range)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:54120</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Bộ chọn ngày và khoảng ngày chuẩn Figma Ôn Luyện Design System. Hỗ trợ đa chế độ xem (Ngày / Tháng / Năm), khoảng ngày (Range Selection), giới hạn Min/Max, phím tắt nhanh và tích hợp Angular Reactive Forms.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bộ chọn ngày đơn hoặc khoảng ngày trực quan với lịch tháng dạng lưới, phím chuyển tháng/năm nhanh và các phím tắt chọn khoảng thời gian.
     </p>
   </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Lọc báo cáo học tập theo khoảng thời gian · Chọn ngày sinh trong hồ sơ · Lên lịch thi và hạn chót nộp bài tập.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng presets để người dùng chọn nhanh các khoảng phổ biến (7 ngày, 30 ngày, Tháng này). Đặt minDate/maxDate khi có giới hạn nghiệp vụ.
+    </p>
+  </div>
+</div>
 
   <!-- 1. Single Datepicker Basic & Sizes -->
   <app-doc-example
@@ -159,7 +191,7 @@
   </app-doc-example>
 
   <!-- API Documentation -->
-  <div class="space-y-6">
+  <div class="space-y-6 mt-12">
     <h2 class="text-2xl font-bold text-gray-900 dark:text-white">API Reference</h2>
 
     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">DatepickerComponent (ol-datepicker)</h3>
@@ -168,4 +200,3 @@
     <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6">DateRangePickerComponent (ol-date-range-picker)</h3>
     <app-doc-api-table [properties]="rangeProps" [events]="rangeEvents" />
   </div>
-</div>

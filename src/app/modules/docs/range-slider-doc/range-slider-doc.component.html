@@ -1,0 +1,142 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thanh trượt (Range slider)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:54339</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Thanh trượt điều chỉnh giá trị số liên tục hoặc theo bước nhảy (Step). Hỗ trợ thanh trượt đơn (Single Slider), thanh trượt chọn khoảng (Dual Range Slider), bong bóng hiển thị giá trị thời gian thực (Value Tooltip #1E2939) bám theo nút kéo thumb và mốc Min / Max.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Thanh trượt cho phép người dùng chọn một giá trị hoặc một khoảng giá trị trực quan bằng cách kéo chuột hoặc dùng phím mũi tên.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bộ lọc tìm kiếm khóa học (Khoảng học phí, mức điểm sàn) · Trình phát âm thanh/video bài giảng (Âm lượng, tiến độ) · Bộ lọc độ khó câu hỏi.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nên bật showValue hoặc showTooltip để người dùng thấy chính xác số liệu. Luôn quy định step hợp lý theo ngữ cảnh.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Single Slider - Thanh trượt đơn (Figma Specs) -->
+<app-doc-example
+  title="1. Single Slider (Thanh trượt đơn có Tooltip & Giá trị)"
+  description="Nút kéo thumb tròn 20px bo viền trắng nổi bật, dải màu active bar #2B4182 bám sát vị trí kéo kèm tooltip hiển thị giá trị chính xác."
+  [htmlCode]="singleHtml"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-8 max-w-xl py-2">
+    <div>
+      <ol-range
+        label="Âm lượng phát âm tiếng Anh"
+        [(value)]="volumeVal"
+        [min]="0"
+        [max]="100"
+        [showValue]="true"
+        [showTooltip]="true"
+        [showMinMaxLabels]="true"
+        unit="%"
+        helperText="Kéo để điều chỉnh mức âm lượng tai nghe phù hợp"
+      />
+    </div>
+
+    <div>
+      <ol-range
+        label="Tiến độ hoàn thành mục tiêu ngày"
+        [(value)]="progressVal"
+        [min]="0"
+        [max]="100"
+        [step]="5"
+        [showValue]="true"
+        [showMinMaxLabels]="true"
+        unit="%"
+      />
+    </div>
+
+    <div>
+      <ol-range
+        label="Độ sáng nền tài liệu"
+        [(value)]="brightnessVal"
+        [min]="20"
+        [max]="100"
+        [showValue]="true"
+        unit="%"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Dual / Range Slider - Thanh trượt chọn khoảng (Figma Specs) -->
+<app-doc-example
+  title="2. Dual Range Slider (Thanh trượt 2 đầu chọn khoảng Min - Max)"
+  description="Bộ đôi nút kéo độc lập cho phép người dùng chọn khoảng điểm số hoặc khoảng học phí linh hoạt."
+  [htmlCode]="dualHtml"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-8 max-w-xl py-2">
+    <div>
+      <ol-range
+        label="Khoảng điểm mục tiêu thi Đại học"
+        [dualRange]="true"
+        [(minValue)]="scoreMin"
+        [(maxValue)]="scoreMax"
+        [min]="0"
+        [max]="10"
+        [step]="0.5"
+        [showValue]="true"
+        [showMinMaxLabels]="true"
+        unit=" điểm"
+        helperText="Lọc đề thi phù hợp với năng lực từ mức điểm sàn đến mục tiêu kỳ vọng"
+      />
+    </div>
+
+    <div>
+      <ol-range
+        label="Khoảng học phí khóa học (VNĐ)"
+        [dualRange]="true"
+        [(minValue)]="priceMin"
+        [(maxValue)]="priceMax"
+        [min]="100000"
+        [max]="1000000"
+        [step]="50000"
+        [showValue]="true"
+        [showMinMaxLabels]="true"
+        unit=" đ"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Range Slider API Reference</h2>
+    <app-doc-api-table
+      componentName="RangeComponent (ol-range)"
+      [properties]="rangeApiProperties"
+    />
+  </div>
+</div>

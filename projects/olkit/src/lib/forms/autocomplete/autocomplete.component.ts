@@ -1,0 +1,252 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ContentChild,
+  ElementRef,
+  HostListener,
+  TemplateRef,
+  computed,
+  forwardRef,
+  input,
+  model,
+  output,
+  signal,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+export type AutocompleteSize = 'sm' | 'md' | 'lg';
+export type AutocompleteState = 'default' | 'error' | 'success';
+
+export interface AutocompleteOption {
+  label: string;
+  value: any;
+  subLabel?: string;
+  avatar?: string;
+  badge?: string;
+  group?: string;
+  disabled?: boolean;
+  [key: string]: any;
+}
+
+let uniqueAutocompleteId = 0;
+
+@Component({
+  selector: 'ol-autocomplete',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './autocomplete.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => AutocompleteComponent),
+      multi: true,
+    },
+  ],
+})
+export class AutocompleteComponent implements ControlValueAccessor {
+  readonly value = model<any>(null);
+  readonly options = input<any[]>([]);
+  readonly label = input<string>('');
+  readonly placeholder = input<string>('Tìm kiếm hoặc chọn...');
+  readonly labelKey = input<string>('label');
+  readonly valueKey = input<string>('value');
+  readonly multiple = input<boolean>(false);
+  readonly disabled = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
+  readonly loading = input<boolean>(false);
+  readonly size = input<AutocompleteSize>('md');
+  readonly state = input<AutocompleteState>('default');
+  readonly required = input<boolean>(false);
+  readonly showAsterisk = input<boolean>(false);
+  readonly helperText = input<string>('');
+  readonly errorText = input<string>('');
+  readonly id = input<string>('');
+  readonly allowCreate = input<boolean>(false);
+  readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  readonly groupBy = input<string>('');
+
+  readonly createOption = output<string>();
+
+  @ContentChild('optionTemplate') optionTemplate?: TemplateRef<any>;
+
+  private readonly generatedId = `ol-autocomplete-${uniqueAutocompleteId++}`;
+  protected readonly inputId = computed(() => this.id() || this.generatedId);
+
+  readonly searchQuery = signal<string>('');
+  readonly isOpen = signal<boolean>(false);
+  readonly activeIndex = signal<number>(-1);
+
+  private onChange: (val: any) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor(private readonly elementRef: ElementRef) {}
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.elementRef.nativeElement.contains(event.target)) {
+      this.isOpen.set(false);
+    }
+  }
+
+  // Filtered options based on search query
+  readonly filteredOptions = computed(() => {
+    const list = this.options() || [];
+    const query = this.searchQuery().trim().toLowerCase();
+    if (!query) return list;
+
+    return list.filter((item) => {
+      const text = this.getItemLabel(item).toLowerCase();
+      const sub = (item?.subLabel || '').toLowerCase();
+      return text.includes(query) || sub.includes(query);
+    });
+  });
+
+  getItemLabel(item: any): string {
+    if (!item) return '';
+    if (typeof item === 'string' || typeof item === 'number') return `${item}`;
+    return item[this.labelKey()] || item.label || item.name || item.title || JSON.stringify(item);
+  }
+
+  getItemValue(item: any): any {
+    if (!item) return null;
+    if (typeof item === 'string' || typeof item === 'number') return item;
+    return this.valueKey() && item[this.valueKey()] !== undefined ? item[this.valueKey()] : item;
+  }
+
+  isSelected(item: any): boolean {
+    const val = this.value();
+    const itemVal = this.getItemValue(item);
+    if (this.multiple()) {
+      if (!Array.isArray(val)) return false;
+      return val.some((v) => this.areValuesEqual(v, itemVal));
+    }
+    return this.areValuesEqual(val, itemVal);
+  }
+
+  private areValuesEqual(a: any, b: any): boolean {
+    if (a === b) return true;
+    if (!a || !b) return false;
+    if (typeof a === 'object' && typeof b === 'object') {
+      const k = this.valueKey();
+      if (k && a[k] !== undefined && b[k] !== undefined) return a[k] === b[k];
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    return false;
+  }
+
+  onInputFocus(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isOpen.set(true);
+  }
+
+  onSearchChange(val: string): void {
+    this.searchQuery.set(val);
+    this.isOpen.set(true);
+    this.activeIndex.set(0);
+  }
+
+  selectOption(item: any): void {
+    if (item?.disabled) return;
+    const itemVal = this.getItemValue(item);
+
+    if (this.multiple()) {
+      const current = Array.isArray(this.value()) ? [...this.value()] : [];
+      const idx = current.findIndex((v) => this.areValuesEqual(v, itemVal));
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        current.push(itemVal);
+      }
+      this.value.set(current);
+      this.onChange(current);
+    } else {
+      this.value.set(itemVal);
+      this.searchQuery.set(this.getItemLabel(item));
+      this.onChange(itemVal);
+      this.isOpen.set(false);
+    }
+    this.onTouched();
+  }
+
+  removeTag(valToRemove: any, event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    if (this.multiple() && Array.isArray(this.value())) {
+      const updated = this.value().filter((v: any) => !this.areValuesEqual(v, valToRemove));
+      this.value.set(updated);
+      this.onChange(updated);
+      this.onTouched();
+    }
+  }
+
+  clearAll(event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    this.value.set(this.multiple() ? [] : null);
+    this.searchQuery.set('');
+    this.onChange(this.multiple() ? [] : null);
+    this.onTouched();
+  }
+
+  onCreateNew(): void {
+    const query = this.searchQuery().trim();
+    if (query) {
+      this.createOption.emit(query);
+      this.isOpen.set(false);
+    }
+  }
+
+  onKeyDown(event: KeyboardEvent): void {
+    if (this.disabled() || this.readonly()) return;
+    const list = this.filteredOptions();
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        this.isOpen.set(true);
+        this.activeIndex.update((i) => (i < list.length - 1 ? i + 1 : 0));
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        this.isOpen.set(true);
+        this.activeIndex.update((i) => (i > 0 ? i - 1 : list.length - 1));
+        break;
+      case 'Enter':
+        if (this.isOpen() && this.activeIndex() >= 0 && list[this.activeIndex()]) {
+          event.preventDefault();
+          this.selectOption(list[this.activeIndex()]);
+        }
+        break;
+      case 'Escape':
+        this.isOpen.set(false);
+        break;
+    }
+  }
+
+  getDisplayLabelForValue(val: any): string {
+    const found = (this.options() || []).find((opt) => this.areValuesEqual(this.getItemValue(opt), val));
+    return found ? this.getItemLabel(found) : `${val}`;
+  }
+
+  // CVA Implementation
+  writeValue(val: any): void {
+    this.value.set(val);
+    if (!this.multiple() && val !== null && val !== undefined) {
+      this.searchQuery.set(this.getDisplayLabelForValue(val));
+    }
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+    // Handled by signal input
+  }
+}

@@ -1,21 +1,107 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Progress Bar</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiến độ (Progress)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Thanh hiển thị tiến độ công việc và hoàn thành bài tập.
+  <p class="text-base text-body leading-relaxed">
+    Thanh hiển thị trực quan tiến độ học tập, tỷ lệ hoàn thành đề thi và dung lượng tệp tin tải lên.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Progress Bar biểu thị tỷ lệ hoàn thành của một quá trình từ 0% đến 100% bằng một thanh trượt đổ màu tự động.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Tiến độ làm bài thi thử (Đã làm 15/20 câu) · Tỷ lệ hoàn thành lộ trình môn học · Thanh tiến trình upload video/tài liệu bài giảng.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nên bật showProgress="true" để học sinh nắm rõ số liệu % cụ thể. Dùng màu Green cho hoàn thành tốt, Blue cho tiến độ chuẩn, Red khi có cảnh báo.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Progress Bar Tiêu Chuẩn -->
 <app-doc-example
-  title="1. Progress Bar Examples"
-  description="Thanh tiến độ với đa dạng kích thước, màu sắc và nhãn phần trăm."
+  title="1. Thanh Tiến Độ Kèm Nhãn & Phần Trăm (Default Progress)"
+  description="Thanh tiến độ hiển thị tiêu đề và chỉ số % ở góc trên."
   [htmlCode]="progressCode"
+  [tsCode]="commonTs"
 >
-  <div class="space-y-6 max-w-xl">
-    <ol-progress [progress]="currentProgress()" label="Tiến độ hoàn thành" [showProgress]="true" color="blue" />
-    <ol-progress [progress]="70" color="green" size="lg" />
-    <ol-progress [progress]="90" color="red" size="md" />
+  <div class="space-y-6 max-w-xl py-2">
+    <ol-progress [progress]="currentProgress()" label="Tiến độ khóa học Toán 12" [showProgress]="true" color="blue" />
   </div>
 </app-doc-example>
+
+<!-- 2. Bảng Màu Sắc -->
+<app-doc-example
+  title="2. Các Biến Thể Màu Sắc Ngữ Cảnh (Color Variants)"
+  description="Màu sắc phản ánh mức độ hoàn thành và trạng thái của bài học."
+  [htmlCode]="colorsCode"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-5 max-w-xl py-2">
+    <ol-progress [progress]="85" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="green" [showProgress]="true" />
+    <ol-progress [progress]="60" label="Màu xanh Navy thương hiệu" color="blue" [showProgress]="true" />
+    <ol-progress [progress]="40" label="Màu vàng (Cảnh báo sắp hết hạn)" color="yellow" [showProgress]="true" />
+    <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ)" color="red" [showProgress]="true" />
+  </div>
+</app-doc-example>
+
+<!-- 3. Kích Thước -->
+<app-doc-example
+  title="3. Bốn Cấp Kích Thước Độ Dày (Sizes)"
+  description="Độ dày thanh từ sm (6px) đến xl (24px)."
+  [htmlCode]="sizesCode"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-6 max-w-xl py-2">
+    <div>
+      <span class="text-xs text-body font-mono block mb-1">Small (sm - 6px)</span>
+      <ol-progress [progress]="50" size="sm" color="blue" />
+    </div>
+    <div>
+      <span class="text-xs text-body font-mono block mb-1">Medium (md - 10px)</span>
+      <ol-progress [progress]="50" size="md" color="blue" />
+    </div>
+    <div>
+      <span class="text-xs text-body font-mono block mb-1">Large (lg - 16px)</span>
+      <ol-progress [progress]="50" size="lg" color="blue" />
+    </div>
+    <div>
+      <span class="text-xs text-body font-mono block mb-1">Extra Large (xl - 24px)</span>
+      <ol-progress [progress]="50" size="xl" color="blue" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Progress API Reference</h2>
+    <app-doc-api-table
+      componentName="ProgressComponent (ol-progress)"
+      [properties]="progressApiProperties"
+    />
+  </div>
+</div>

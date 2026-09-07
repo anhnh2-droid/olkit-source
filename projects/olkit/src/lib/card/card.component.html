@@ -1,20 +1,58 @@
 <div
-  class="bg-neutral-primary border border-default rounded-base shadow-xs"
+  class="relative border bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
   [class.flex]="horizontal()"
   [class.flex-col]="!horizontal()"
   [class.md:flex-row]="horizontal()"
+  [class.rounded-none]="rounded() === 'none'"
+  [class.rounded-sm]="rounded() === 'sm'"
+  [class.rounded-md]="rounded() === 'md'"
+  [class.rounded-lg]="rounded() === 'lg'"
+  [class.rounded-xl]="rounded() === 'xl'"
+  [class.rounded-2xl]="rounded() === '2xl'"
+  [class.shadow-none]="shadow() === 'none'"
+  [class.shadow-xs]="shadow() === 'xs'"
+  [class.shadow-sm]="shadow() === 'sm'"
+  [class.shadow-md]="shadow() === 'md'"
+  [class.shadow-lg]="shadow() === 'lg'"
+  [class.border-gray-200]="variant() !== 'selected' && !selected()"
+  [class.dark:border-gray-700]="variant() !== 'selected' && !selected()"
+  [class.border-[#2B4182]]="variant() === 'selected' || selected()"
+  [class.border-2]="variant() === 'selected' || selected()"
+  [class.bg-[#F5F8FF]]="variant() === 'selected' || selected()"
+  [class.dark:bg-brand-950/40]="variant() === 'selected' || selected()"
+  [class.hover:border-[#D2DCFA]]="interactive() || variant() === 'interactive'"
+  [class.hover:shadow-md]="interactive() || variant() === 'interactive'"
+  [class.hover:shadow-brand-600/10]="interactive() || variant() === 'interactive'"
+  [class.cursor-pointer]="interactive() || variant() === 'interactive' || !!href()"
+  [class.opacity-55]="disabled() || variant() === 'disabled'"
+  [class.pointer-events-none]="disabled() || variant() === 'disabled'"
+  [class.bg-gray-50]="disabled() || variant() === 'disabled'"
+  [class.dark:bg-gray-900/50]="disabled() || variant() === 'disabled'"
 >
   @if (imgSrc()) {
-    <img
-      class="object-cover"
-      [class.rounded-t-base]="!horizontal()"
-      [class.md:rounded-none]="horizontal()"
-      [class.md:rounded-s-base]="horizontal()"
-      [src]="imgSrc()"
-      [alt]="imgAlt()"
-    />
+    <div
+      class="shrink-0 overflow-hidden"
+      [class.w-full]="!horizontal()"
+      [class.md:w-48]="horizontal()"
+      [class.rounded-t-xl]="!horizontal() && rounded() === 'xl'"
+      [class.md:rounded-l-xl]="horizontal() && rounded() === 'xl'"
+      [class.md:rounded-r-none]="horizontal()"
+    >
+      <img
+        class="w-full h-full object-cover"
+        [src]="imgSrc()"
+        [alt]="imgAlt()"
+      />
+    </div>
   }
-  <div class="p-5 flex flex-col justify-between leading-normal">
+  <div
+    class="flex flex-col justify-between flex-1 min-w-0"
+    [class.p-0]="padding() === 'none'"
+    [class.p-3]="padding() === 'sm'"
+    [class.p-5]="padding() === 'md'"
+    [class.p-6]="padding() === 'lg'"
+  >
     <ng-content />
   </div>
 </div>
+

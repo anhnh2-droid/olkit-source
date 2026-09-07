@@ -1,19 +1,100 @@
-import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  input,
+  model,
+  signal,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from '../../icon/icon.component';
+
+export type FloatingLabelVariant = 'outlined' | 'filled' | 'standard';
+export type FloatingLabelSize = 'sm' | 'md' | 'lg';
+export type FloatingLabelState = 'default' | 'error' | 'success';
+
+let uniqueFloatingId = 0;
 
 @Component({
   selector: 'ol-floating-label',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './floating-label.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => FloatingLabelComponent),
+      multi: true,
+    },
+  ],
 })
-export class FloatingLabelComponent {
+export class FloatingLabelComponent implements ControlValueAccessor {
   readonly value = model<string>('');
   readonly label = input<string>('Floating label');
   readonly type = input<string>('text');
+  readonly variant = input<FloatingLabelVariant>('outlined');
+  readonly size = input<FloatingLabelSize>('md');
+  readonly state = input<FloatingLabelState>('default');
   readonly disabled = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
   readonly helperText = input<string>('');
+  readonly errorText = input<string>('');
   readonly id = input<string>('');
-}
+  readonly autocomplete = input<string>('off');
+  readonly labelBg = input<string>('');
 
+  // Icon inputs
+  readonly prefixIcon = input<string>('');
+  readonly suffixIcon = input<string>('');
+  readonly prefixVariant = input<string>('linear');
+  readonly suffixVariant = input<string>('linear');
+
+  readonly hasPrefix = computed(() => !!this.prefixIcon());
+  readonly hasSuffix = computed(() => !!this.suffixIcon());
+
+  readonly isFocused = signal<boolean>(false);
+
+  readonly isFloated = computed(() => {
+    const val = this.value();
+    return this.isFocused() || (val !== '' && val !== null && val !== undefined);
+  });
+
+  private readonly generatedId = `ol-floating-${uniqueFloatingId++}`;
+  protected readonly inputId = computed(() => this.id() || this.generatedId);
+
+  private onChange: (val: string) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  onFocus(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isFocused.set(true);
+  }
+
+  onBlur(): void {
+    this.isFocused.set(false);
+    this.onTouched();
+  }
+
+  onModelChange(val: string): void {
+    this.value.set(val);
+    this.onChange(val);
+  }
+
+  // CVA Implementation
+  writeValue(val: string): void {
+    this.value.set(val || '');
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {}
+}

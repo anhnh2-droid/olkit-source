@@ -1,0 +1,156 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn giờ (Timepicker)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:52187</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Bộ chọn thời gian tương tác trực quan hỗ trợ cả định dạng 24 giờ (<code>HH:mm</code>) và 12 giờ AM/PM (<code>hh:mm A</code>). Popover hiển thị 3 cột cuộn giờ/phút/buổi kèm danh sách mốc giờ chọn nhanh (Quick Presets).
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Timepicker cho phép người dùng chọn thời gian bằng các cột cuộn số giờ/phút hoặc chọn nhanh từ danh sách mốc giờ định sẵn.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Thiết lập thời gian mở ca thi · Hẹn giờ thông báo nhắc học bài · Đặt lịch tư vấn lộ trình học 1-1 với giáo viên.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng định dạng 24h cho các ca thi chính thức và 12h cho các lịch hẹn tư vấn. Có thể đặt minuteStep=15 để giới hạn bước chọn phút.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Định dạng 24h, 12h & Presets (Figma Specs) -->
+<app-doc-example
+  title="1. Định dạng 24 Giờ, 12 Giờ AM/PM & Mốc Giờ Nhanh (Presets)"
+  description="Lựa chọn khung giờ bằng bảng cuộn độc lập hoặc chọn nhanh các mốc giờ làm bài phổ biến."
+  [htmlCode]="basicHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
+    <div>
+      <ol-timepicker
+        label="Giờ bắt đầu làm bài (24h)"
+        [(value)]="time24"
+        [showPresets]="true"
+        helperText="Định dạng 24 giờ tiêu chuẩn"
+      />
+    </div>
+
+    <div>
+      <ol-timepicker
+        label="Khung giờ tư vấn 1-1 (12h)"
+        format="12h"
+        [(value)]="time12"
+        helperText="Định dạng 12 giờ kèm ký hiệu AM/PM"
+      />
+    </div>
+
+    <div>
+      <ol-timepicker
+        label="Bước nhảy 15 phút (Step: 15)"
+        [(value)]="timeStep5"
+        [minuteStep]="15"
+        helperText="Chỉ hiển thị các mốc :00, :15, :30, :45"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Kích thước (Small, Medium, Large) -->
+<app-doc-example
+  title="2. Ba Cấp Kích Thước (Small 32px, Medium 40px, Large 48px)"
+  description="Kích thước ô nhập và biểu tượng đồng hồ tương ứng chuẩn hệ thống thiết kế Ôn Luyện."
+  [htmlCode]="sizesHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Small (32px)</span>
+      <ol-timepicker size="sm" [(value)]="smTime" />
+    </div>
+
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Medium (40px - Chuẩn)</span>
+      <ol-timepicker size="md" [(value)]="mdTime" />
+    </div>
+
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Large (48px)</span>
+      <ol-timepicker size="lg" [(value)]="lgTime" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Trạng Thái Validation & Disabled -->
+<app-doc-example
+  title="3. Trạng Thái Validation (Default, Success, Error, Disabled)"
+  description="Phản hồi màu sắc viền và thông báo lỗi rõ ràng theo chuẩn Token Figma."
+  [htmlCode]="statesHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-2">
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Mặc định</span>
+      <ol-timepicker value="08:00" />
+    </div>
+
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Hợp lệ (Success)</span>
+      <ol-timepicker
+        state="success"
+        value="09:30"
+        helperText="Phòng thi mở cửa đón thí sinh"
+      />
+    </div>
+
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Lỗi (Error)</span>
+      <ol-timepicker
+        state="error"
+        value=""
+        errorText="Vui lòng chọn giờ thi hợp lệ"
+      />
+    </div>
+
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Vô hiệu hóa (Disabled)</span>
+      <ol-timepicker
+        [disabled]="true"
+        value="11:45"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Timepicker API Reference</h2>
+    <app-doc-api-table
+      componentName="TimepickerComponent (ol-timepicker)"
+      [properties]="timepickerApiProperties"
+    />
+  </div>
+</div>

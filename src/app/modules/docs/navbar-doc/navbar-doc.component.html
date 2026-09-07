@@ -1,25 +1,79 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Navbar</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thanh điều hướng (Navbar)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Thanh điều hướng đầu trang hỗ trợ responsive trên cả thiết bị di động và máy tính.
+  <p class="text-base text-body leading-relaxed">
+    Thanh điều hướng đầu trang chuẩn thiết kế, tự động co giãn và chuyển đổi menu hamburger trên thiết bị di động.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Navbar là thanh điều hướng cố định ở đỉnh website, chứa Logo thương hiệu và các liên kết mục lục chính.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Header trang chủ, trang giới thiệu sản phẩm và cổng thông tin học sinh/giáo viên.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Mục đang hoạt động được đánh dấu bằng thuộc tính active="true". Tự động hiển thị nút Toggle thu gọn trên màn hình hẹp.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Default Navbar -->
 <app-doc-example
-  title="1. Default Navbar"
+  title="1. Thanh Điều Hướng Chuẩn (Default Navbar)"
   description="Thanh điều hướng với logo thương hiệu và các liên kết mục lục."
   [htmlCode]="navbarCode"
+  [tsCode]="commonTs"
 >
-  <div class="border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+  <div class="border border-default rounded-xl overflow-hidden py-2">
     <ol-navbar>
-      <span brand class="self-center text-xl font-bold whitespace-nowrap text-heading">OlKit Brand</span>
+      <span brand class="self-center text-xl font-bold whitespace-nowrap text-brand-700 dark:text-brand-300">Ôn Luyện</span>
       <ol-navbar-item href="#home" [active]="true">Trang chủ</ol-navbar-item>
-      <ol-navbar-item href="#about">Giới thiệu</ol-navbar-item>
-      <ol-navbar-item href="#services">Dịch vụ</ol-navbar-item>
-      <ol-navbar-item href="#contact">Liên hệ</ol-navbar-item>
+      <ol-navbar-item href="#courses">Khóa học</ol-navbar-item>
+      <ol-navbar-item href="#exams">Đề thi thử</ol-navbar-item>
+      <ol-navbar-item href="#contact">Hỗ trợ</ol-navbar-item>
     </ol-navbar>
   </div>
 </app-doc-example>
+
+<!-- 2. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Navbar API Reference</h2>
+    <app-doc-api-table
+      componentName="NavbarComponent (ol-navbar)"
+      [properties]="navbarApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Navbar Item API Reference</h2>
+    <app-doc-api-table
+      componentName="NavbarItemComponent (ol-navbar-item)"
+      [properties]="navbarItemApiProperties"
+    />
+  </div>
+</div>

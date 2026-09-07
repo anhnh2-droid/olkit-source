@@ -88,6 +88,34 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
       },
       {
+        path: 'floating-label',
+        loadComponent: () => import('./modules/docs/floating-label-doc/floating-label-doc.component').then((m) => m.FloatingLabelDocComponent),
+      },
+      {
+        path: 'checkbox-radio',
+        loadComponent: () => import('./modules/docs/checkbox-radio-doc/checkbox-radio-doc.component').then((m) => m.CheckboxRadioDocComponent),
+      },
+      {
+        path: 'toggle',
+        loadComponent: () => import('./modules/docs/toggle-doc/toggle-doc.component').then((m) => m.ToggleDocComponent),
+      },
+      {
+        path: 'range-slider',
+        loadComponent: () => import('./modules/docs/range-slider-doc/range-slider-doc.component').then((m) => m.RangeSliderDocComponent),
+      },
+      {
+        path: 'timepicker',
+        loadComponent: () => import('./modules/docs/timepicker-doc/timepicker-doc.component').then((m) => m.TimepickerDocComponent),
+      },
+      {
+        path: 'autocomplete',
+        loadComponent: () => import('./modules/docs/autocomplete-doc/autocomplete-doc.component').then((m) => m.AutocompleteDocComponent),
+      },
+      {
+        path: 'icon-shape',
+        loadComponent: () => import('./modules/docs/icon-shape-doc/icon-shape-doc.component').then((m) => m.IconShapeDocComponent),
+      },
+      {
         path: 'kbd',
         loadComponent: () => import('./modules/docs/kbd-doc/kbd-doc.component').then((m) => m.KbdDocComponent),
       },

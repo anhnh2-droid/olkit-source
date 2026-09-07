@@ -1,35 +1,220 @@
+<!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Badges</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhãn (Badges)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">
+      Figma 3283:24168
+    </span>
   </div>
   <p class="text-base text-body">
-    Nhãn trạng thái và đếm số lượng với đầy đủ các bảng màu ngữ cảnh.
+    Mẩu chữ nhỏ gắn kèm nội dung để hiển thị trạng thái, phân loại thẻ học liệu hoặc hiển thị số đếm thông báo.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nhãn — mẩu chữ nhỏ kèm icon hoặc avatar để làm nổi bật trạng thái xử lý, phân loại môn học, mức độ bài tập.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Trạng thái bài tập (Đã nộp / Quá hạn / Đang chấm) · Nhãn môn học, khối lớp trên thẻ học liệu · Số bài chưa chấm · Mức độ câu hỏi (Dễ / Vận dụng).
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nhãn chỉ để hiển thị, không phải nút bấm. Giữ nội dung ngắn gọn 1-2 từ. Dùng màu ngữ cảnh chuẩn: Success (hoàn thành), Danger (quá hạn), Warning (sắp hết hạn).
+    </p>
+  </div>
+</div>
+
+<!-- 2. Bảng Màu Ngữ Cảnh Chuẩn (6 Themes) -->
 <app-doc-example
-  title="1. Default Badges"
-  description="Các nhãn trạng thái bo góc tiêu chuẩn."
-  [htmlCode]="defaultBadgesCode"
+  title="1. Bảng Màu Ngữ Cảnh (Themes)"
+  description="6 màu chuẩn theo hệ thống màu Ôn Luyện: Brand, Gray, White, Success, Warning, Danger."
+  [htmlCode]="themesCode"
+  [tsCode]="badgeTs"
 >
-  <div class="flex flex-wrap gap-3">
-    <ol-badge color="default">Default</ol-badge>
-    <ol-badge color="dark">Dark</ol-badge>
-    <ol-badge color="red">Red</ol-badge>
-    <ol-badge color="green">Green</ol-badge>
-    <ol-badge color="yellow">Yellow</ol-badge>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-badge theme="brand">Brand</ol-badge>
+    <ol-badge theme="gray">Gray</ol-badge>
+    <ol-badge theme="white">White</ol-badge>
+    <ol-badge theme="success">Success</ol-badge>
+    <ol-badge theme="warning">Warning</ol-badge>
+    <ol-badge theme="danger">Danger</ol-badge>
   </div>
 </app-doc-example>
 
-<app-doc-example
-  title="2. Pill Badges (Viên thuốc)"
-  description="Nhãn trạng thái bo tròn hoàn toàn với [rounded]=true."
-  [htmlCode]="pillBadgesCode"
->
-  <div class="flex flex-wrap gap-3">
-    <ol-badge color="default" [rounded]="true">Default Pill</ol-badge>
-    <ol-badge color="green" [rounded]="true">Success Pill</ol-badge>
-    <ol-badge color="red" [rounded]="true">Danger Pill</ol-badge>
+<!-- 3. Kích Thước & Hình Dạng (Sizes & Shapes) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+  <!-- Sizes -->
+  <app-doc-example
+    title="2. Kích thước (Sizes)"
+    description="2 kích thước chuẩn: sm (chiều cao 20px, text-xs) và lg (chiều cao 24px, text-sm)."
+    [htmlCode]="sizesCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
+      <ol-badge theme="brand" size="lg">Cỡ lg (24px)</ol-badge>
+      <ol-badge theme="success" size="sm">Hoàn thành</ol-badge>
+      <ol-badge theme="success" size="lg">Hoàn thành</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- Shapes -->
+  <app-doc-example
+    title="3. Hình dạng bo góc (Shapes)"
+    description="Square (bo góc 6px - mặc định) hoặc Pill (bo tròn hoàn toàn)."
+    [htmlCode]="shapesCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-badge theme="brand" shape="square">Square (6px)</ol-badge>
+      <ol-badge theme="brand" shape="pill">Pill (Rounded-full)</ol-badge>
+      <ol-badge theme="danger" shape="square">Square</ol-badge>
+      <ol-badge theme="danger" shape="pill">Pill</ol-badge>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 4. Các Loại Nhãn Nâng Cao (Types) -->
+<h2 class="text-xl font-bold text-heading mt-10 mb-6">Các Kiểu Biến Thể Dùng Sẵn (Types)</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- With Dot -->
+  <app-doc-example
+    title="4. With Dot (Chấm trạng thái)"
+    description="Nhãn đính kèm chấm tròn màu trạng thái 6px trực quan."
+    [htmlCode]="withDotCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-2.5">
+      <ol-badge theme="success" [dot]="true">Đã nộp bài</ol-badge>
+      <ol-badge theme="warning" [dot]="true">Đang chấm</ol-badge>
+      <ol-badge theme="danger" [dot]="true">Quá hạn</ol-badge>
+      <ol-badge theme="brand" [dot]="true">Mới giao</ol-badge>
+      <ol-badge theme="gray" [dot]="true">Chưa bắt đầu</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- With Icon -->
+  <app-doc-example
+    title="5. With Icon (Biểu tượng)"
+    description="Kết hợp biểu tượng bên trái hoặc bên phải mẩu chữ."
+    [htmlCode]="withIconCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-2.5">
+      <ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
+      <ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
+      <ol-badge theme="warning" leftIcon="alert-circle">Cần xem lại</ol-badge>
+      <ol-badge theme="gray" rightIcon="angle-right">Xem chi tiết</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- With Avatar -->
+  <app-doc-example
+    title="6. With Avatar (Ảnh đại diện)"
+    description="Nhãn hiển thị người chấm bài, học sinh hoặc tác giả nội dung."
+    [htmlCode]="withAvatarCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-2.5">
+      <ol-badge theme="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
+      <ol-badge theme="success" size="sm" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
+      <ol-badge theme="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
+      <ol-badge theme="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
+      <ol-badge theme="success" size="lg" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Cỡ Lg: Bonnie Green</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- With Loader -->
+  <app-doc-example
+    title="7. With Loader (Đang tải)"
+    description="Nhãn chứa vòng quay spinner báo tiến trình đang xử lý."
+    [htmlCode]="withLoaderCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-2.5">
+      <ol-badge theme="brand" [loading]="true">Đang đồng bộ</ol-badge>
+      <ol-badge theme="warning" [loading]="true">Đang nộp bài...</ol-badge>
+      <ol-badge theme="success" [loading]="true">Đang lưu đề</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- With Secondary Text -->
+  <app-doc-example
+    title="8. With Secondary Text (Thông số phụ)"
+    description="Nhãn chia 2 phần nội dung chính và thông số phụ bằng đường phân tách mảnh."
+    [htmlCode]="withSecondaryCode"
+    [tsCode]="badgeTs"
+  >
+    <div class="flex flex-wrap items-center gap-2.5">
+      <ol-badge theme="brand" secondaryText="Khối 12">Môn Toán</ol-badge>
+      <ol-badge theme="warning" secondaryText="2 ngày">Hết hạn</ol-badge>
+      <ol-badge theme="success" secondaryText="40/40">Đạt điểm tối đa</ol-badge>
+    </div>
+  </app-doc-example>
+
+  <!-- Removable Badges -->
+  <app-doc-example
+    title="9. Removable (Có nút xóa / Bỏ lọc)"
+    description="Nhãn có nút Close X cho phép người dùng click để gỡ bỏ tag hoặc filter."
+    [htmlCode]="removableCode"
+    [tsCode]="removableTs"
+  >
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        @if (visibleBadges()['badge1']) {
+          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
+        }
+        @if (visibleBadges()['badge2']) {
+          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
+        }
+        @if (visibleBadges()['badge3']) {
+          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>
+        }
+        @if (visibleBadges()['badge4']) {
+          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')">Sắp thi</ol-badge>
+        }
+      </div>
+
+      <button
+        type="button"
+        (click)="resetBadges()"
+        class="text-xs text-blue-600 hover:underline cursor-pointer font-medium"
+      >
+        Khôi phục các nhãn đã xóa
+      </button>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 10. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Badge API Reference</h2>
+    <app-doc-api-table
+      componentName="BadgeComponent (ol-badge)"
+      [properties]="badgeApiProperties"
+      [events]="badgeEvents"
+    />
   </div>
-</app-doc-example>
+</div>

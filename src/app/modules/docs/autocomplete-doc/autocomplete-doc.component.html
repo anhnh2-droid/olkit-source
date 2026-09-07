@@ -1,0 +1,117 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô nhập gợi ý (Autocomplete)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:53107</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn gắn thẻ tag trực tiếp bên trong ô nhập (Multi-select), tùy biến template hiển thị giàu thông tin (Avatar + Subtitle + Badge) và điều hướng bằng bàn phím tiện lợi.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Autocomplete kết hợp giữa ô nhập văn bản và danh sách chọn thả xuống, tự động lọc danh sách theo từng ký tự người dùng gõ.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Tìm kiếm thành viên thêm vào lớp học · Chọn trường THPT/Đại học trong danh sách hàng nghìn trường · Gán nhãn chủ đề câu hỏi.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng custom optionTemplate khi các lựa chọn cần hiển thị avatar hoặc mô tả phụ. Bật loading="true" khi tìm kiếm qua API bất đồng bộ.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Single Select & Multi-select (Figma Specs) -->
+<app-doc-example
+  title="1. Đơn Chọn & Đa Chọn Dạng Thẻ (Tags / Chips Multi-select)"
+  description="Lựa chọn một mục duy nhất hoặc nhiều mục kết hợp, các mục đã chọn tự động chuyển thành thẻ Tag nhỏ gọn có nút xóa nhanh."
+  [htmlCode]="singleHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-2">
+    <div>
+      <ol-autocomplete
+        label="Tìm kiếm môn học (Đơn chọn)"
+        [options]="subjectList()"
+        [(value)]="selectedSubject"
+        placeholder="Gõ để tìm môn học..."
+        helperText="Tự động lọc theo danh mục đề thi THPT Quốc Gia"
+      />
+    </div>
+
+    <div>
+      <ol-autocomplete
+        label="Chọn danh sách môn ôn tập (Đa chọn)"
+        [options]="subjectList()"
+        [(value)]="selectedSubjects"
+        [multiple]="true"
+        placeholder="Chọn thêm môn..."
+        helperText="Các môn được chọn hiển thị dạng thẻ tag bên trong ô nhập"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Template Tùy Biến Giàu Thông Tin (Avatar + Subtitle + Badge) -->
+<app-doc-example
+  title="2. Template Gợi Ý Tùy Biến (Rich Item Suggestion: Avatar + Email + Role)"
+  description="Hiển thị danh sách kết quả trực quan với ảnh đại diện học viên/giáo viên, địa chỉ email và nhãn phân loại quyền hạn."
+  [htmlCode]="customHtml"
+  [tsCode]="commonTs"
+>
+  <div class="max-w-2xl py-2">
+    <ol-autocomplete
+      label="Tìm kiếm thành viên nhóm ôn thi"
+      [options]="userList()"
+      [(value)]="selectedUsers"
+      [multiple]="true"
+      placeholder="Tìm theo tên hoặc email giáo viên, học sinh..."
+      helperText="Hỗ trợ gõ tìm kiếm và điều hướng nhanh bằng phím mũi tên lên/xuống/Enter"
+    >
+      <ng-template #optionTemplate let-user let-selected="selected">
+        <div class="flex items-center gap-3 w-full py-1">
+          <img [src]="user.avatar" alt="Avatar" class="w-8 h-8 rounded-full object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
+            <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
+          </div>
+          <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 shrink-0">
+            {{ user.role }}
+          </span>
+        </div>
+      </ng-template>
+    </ol-autocomplete>
+  </div>
+</app-doc-example>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Autocomplete API Reference</h2>
+    <app-doc-api-table
+      componentName="AutocompleteComponent (ol-autocomplete)"
+      [properties]="autocompleteApiProperties"
+      [events]="autocompleteEvents"
+    />
+  </div>
+</div>

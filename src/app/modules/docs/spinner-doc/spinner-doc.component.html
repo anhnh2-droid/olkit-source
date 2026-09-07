@@ -1,22 +1,130 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Spinner (Loading)</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu tượng chờ (Spinner)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Biểu tượng xoay loading cho các tác vụ bất đồng bộ và tải dữ liệu.
+  <p class="text-base text-body leading-relaxed">
+    Biểu tượng xoay tròn loading cho các tác vụ lưu bài, chấm điểm tự động và tải dữ liệu từ máy chủ.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Spinner là vòng xoay vô hạn chỉ báo hệ thống đang xử lý tác vụ mà người dùng chưa biết trước thời gian chính xác.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bên trong nút Nộp bài khi đang gửi đáp án · Giữa màn hình khi tải trang · Trong ô Autocomplete khi tìm kiếm.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Dùng cỡ xs/sm khi đặt trong nút bấm, md/lg cho vùng nội dung nhỏ và xl khi hiển thị toàn màn hình.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Kích thước -->
 <app-doc-example
-  title="1. Spinner Sizes & Colors"
-  description="Các kích thước và màu sắc Spinner."
-  [htmlCode]="spinnerCode"
+  title="1. Năm Cấp Kích Thước (Sizes: xs, sm, md, lg, xl)"
+  description="Kích cỡ đường kính vòng xoay từ 12px đến 40px."
+  [htmlCode]="sizesCode"
+  [tsCode]="commonTs"
 >
-  <div class="flex items-center gap-6">
-    <ol-spinner size="sm" color="blue" />
-    <ol-spinner size="md" color="green" />
-    <ol-spinner size="lg" color="red" />
-    <ol-spinner size="xl" color="purple" />
+  <div class="flex items-center gap-8 py-2">
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="xs" color="blue" />
+      <span class="text-xs text-body font-mono">xs (12px)</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="sm" color="blue" />
+      <span class="text-xs text-body font-mono">sm (16px)</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="blue" />
+      <span class="text-xs text-body font-mono">md (24px)</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="lg" color="blue" />
+      <span class="text-xs text-body font-mono">lg (32px)</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="xl" color="blue" />
+      <span class="text-xs text-body font-mono">xl (40px)</span>
+    </div>
   </div>
 </app-doc-example>
+
+<!-- 2. Màu sắc -->
+<app-doc-example
+  title="2. Bảng Màu Sắc Ngữ Cảnh (Colors)"
+  description="Tùy chọn màu sắc spinner theo sắc thái giao diện."
+  [htmlCode]="colorsCode"
+  [tsCode]="commonTs"
+>
+  <div class="flex items-center gap-8 py-2">
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="blue" />
+      <span class="text-xs text-body font-mono">blue</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="green" />
+      <span class="text-xs text-body font-mono">green</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="yellow" />
+      <span class="text-xs text-body font-mono">yellow</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="red" />
+      <span class="text-xs text-body font-mono">red</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <ol-spinner size="md" color="purple" />
+      <span class="text-xs text-body font-mono">purple</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Trong nút bấm -->
+<app-doc-example
+  title="3. Spinner Lồng Trong Nút Bấm (Button Loading State)"
+  description="Hiển thị spinner trạng thái khi người dùng nhấn nút thực hiện tác vụ."
+  [htmlCode]="buttonLoadingCode"
+  [tsCode]="commonTs"
+>
+  <div class="py-2">
+    <ol-button color="brand" size="md">
+      <ol-spinner size="sm" color="blue" class="me-2 inline" />
+      <span>Đang lưu bài làm...</span>
+    </ol-button>
+  </div>
+</app-doc-example>
+
+<!-- 4. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Spinner API Reference</h2>
+    <app-doc-api-table
+      componentName="SpinnerComponent (ol-spinner)"
+      [properties]="spinnerApiProperties"
+    />
+  </div>
+</div>

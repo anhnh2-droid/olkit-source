@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type AppDevice = 'appstore' | 'googleplay' | 'google-play';
+export type AppDevice = 'appstore' | 'googleplay' | 'google-play' | 'apple' | 'google';
 export type AppTheme = 'light' | 'dark' | 'auto';
 
 @Component({
@@ -35,7 +35,7 @@ export class DownloadAppButtonComponent {
       'cursor-pointer',
       'select-none',
       'shadow-xs',
-      'focus:outline-none',
+      'focus:outline-hidden',
       'focus:ring-2',
     ];
 

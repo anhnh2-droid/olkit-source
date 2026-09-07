@@ -26,7 +26,7 @@
         <!-- Search bar mockup -->
         <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
           <div class="relative w-full">
-            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
               <svg class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
               </svg>
@@ -36,7 +36,7 @@
               placeholder="Search components & color tokens..."
               class="block w-full p-2 ps-10 text-sm text-heading border border-default rounded-base bg-neutral-secondary focus:ring-blue-500 focus:border-blue-500 dark:placeholder-gray-400"
             />
-            <kbd class="absolute end-2 top-2 px-1.5 py-0.5 text-xs text-body-subtle bg-neutral-primary border border-default rounded-xs">⌘K</kbd>
+            <kbd class="absolute inset-e-2 top-2 px-1.5 py-0.5 text-xs text-body-subtle bg-neutral-primary border border-default rounded-xs">⌘K</kbd>
           </div>
         </div>
 
@@ -86,7 +86,7 @@
       >
         <div class="sticky top-16 overflow-y-auto h-[calc(100vh-4rem)] py-6 pe-6">
           <nav class="space-y-8 text-sm">
-            <!-- Group 1: NỀN TẢNG (Accordion) -->
+            <!-- Group 1: NỀN TẢNG (Foundation) -->
             <div class="space-y-1.5">
               <button
                 type="button"
@@ -96,7 +96,7 @@
                 <div class="flex items-center gap-2 flex-1">
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">NỀN TẢNG</span>
-                  <span class="text-[10px] font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ foundationList.length }}
                   </span>
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
@@ -128,7 +128,7 @@
                           <span>{{ item.name }}</span>
                         </div>
                         @if (item.badge) {
-                          <span class="text-[10px] uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
                             {{ item.badge }}
                           </span>
                         }
@@ -139,7 +139,107 @@
               }
             </div>
 
-            <!-- Group 2: CƠ BẢN (Accordion) -->
+            <!-- Group 2: —————— CƠ BẢN —————— -->
+            <div class="space-y-1.5">
+              <button
+                type="button"
+                (click)="toggleBasic()"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+              >
+                <div class="flex items-center gap-2 flex-1">
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">CƠ BẢN</span>
+                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                    {{ basicList.length }}
+                  </span>
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                </div>
+                <svg
+                  class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
+                  [class.rotate-180]="basicExpanded()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              @if (basicExpanded()) {
+                <ul class="space-y-1 ps-1 pt-1">
+                  @for (comp of basicList; track comp.id) {
+                    <li>
+                      <a
+                        [routerLink]="comp.path"
+                        (click)="closeSidebar()"
+                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
+                      >
+                        <span class="truncate">{{ comp.name }}</span>
+                        @if (comp.badge) {
+                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                            {{ comp.badge }}
+                          </span>
+                        }
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+
+            <!-- Group 3: —————— BIỂU MẪU —————— -->
+            <div class="space-y-1.5">
+              <button
+                type="button"
+                (click)="toggleForms()"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+              >
+                <div class="flex items-center gap-2 flex-1">
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">BIỂU MẪU</span>
+                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                    {{ formsList.length }}
+                  </span>
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                </div>
+                <svg
+                  class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
+                  [class.rotate-180]="formsExpanded()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              @if (formsExpanded()) {
+                <ul class="space-y-1 ps-1 pt-1">
+                  @for (comp of formsList; track comp.id) {
+                    <li>
+                      <a
+                        [routerLink]="comp.path"
+                        (click)="closeSidebar()"
+                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
+                      >
+                        <span class="truncate">{{ comp.name }}</span>
+                        @if (comp.badge) {
+                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                            {{ comp.badge }}
+                          </span>
+                        }
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+
+            <!-- Group 4: —————— THÀNH PHẦN KHÁC —————— -->
             <div class="space-y-1.5">
               <button
                 type="button"
@@ -148,9 +248,9 @@
               >
                 <div class="flex items-center gap-2 flex-1">
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">CƠ BẢN</span>
-                  <span class="text-[10px] font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ componentsList.length }}
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">THÀNH PHẦN KHÁC</span>
+                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                    {{ otherComponentsList.length }}
                   </span>
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
                 </div>
@@ -167,7 +267,7 @@
 
               @if (componentsExpanded()) {
                 <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of componentsList; track comp.id) {
+                  @for (comp of otherComponentsList; track comp.id) {
                     <li>
                       <a
                         [routerLink]="comp.path"
@@ -176,9 +276,9 @@
                         [routerLinkActiveOptions]="{ exact: true }"
                         class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
                       >
-                        <span>{{ comp.name }}</span>
+                        <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-[10px] font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
                             {{ comp.badge }}
                           </span>
                         }

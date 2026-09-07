@@ -1,16 +1,33 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  input,
+  model,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+export type RadioSize = 'sm' | 'md' | 'lg';
 
 let uniqueRadioId = 0;
 
 @Component({
   selector: 'ol-radio',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './radio.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => RadioComponent),
+      multi: true,
+    },
+  ],
 })
-export class RadioComponent {
+export class RadioComponent implements ControlValueAccessor {
   readonly name = input<string>('');
   readonly value = input<any>(null);
   readonly selectedValue = model<any>(null);
@@ -18,19 +35,43 @@ export class RadioComponent {
   readonly label = input<string>('');
   readonly description = input<string>('');
   readonly disabled = input<boolean>(false);
+  readonly size = input<RadioSize>('md');
+  readonly card = input<boolean>(false);
   readonly id = input<string>('');
 
-  /** Falls back to an auto-generated id so the label stays associated with the input even when consumers don't pass one. */
   private readonly generatedId = `ol-radio-${uniqueRadioId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
-  get currentValue(): any {
-    return this.selectedValue() !== null ? this.selectedValue() : this.modelValue();
+  private onChange: (val: any) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  get isChecked(): boolean {
+    const current = this.selectedValue() !== null ? this.selectedValue() : this.modelValue();
+    return current === this.value();
   }
 
-  onModelChange(val: any): void {
+  onSelect(): void {
+    if (this.disabled()) return;
+    const val = this.value();
+    this.selectedValue.set(val);
+    this.modelValue.set(val);
+    this.onChange(val);
+    this.onTouched();
+  }
+
+  // CVA Implementation
+  writeValue(val: any): void {
     this.selectedValue.set(val);
     this.modelValue.set(val);
   }
-}
 
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {}
+}

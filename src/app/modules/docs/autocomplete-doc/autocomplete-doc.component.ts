@@ -1,0 +1,184 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AutocompleteComponent, IconComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-autocomplete-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    AutocompleteComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './autocomplete-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AutocompleteDocComponent {
+  // Single select
+  readonly selectedSubject = signal<string>('toan');
+
+  // Multi select
+  readonly selectedSubjects = signal<string[]>(['toan', 'ly']);
+
+  // Template custom users
+  readonly selectedUsers = signal<string[]>(['bonnie', 'neil']);
+
+  readonly subjectList = signal([
+    { label: 'Toán học 12', value: 'toan', subLabel: '12 chuyên đề nâng cao', badge: 'Môn chính' },
+    { label: 'Vật lý 12', value: 'ly', subLabel: 'Cơ học, Sóng & Điện xoay chiều', badge: 'Môn chính' },
+    { label: 'Hóa học 12', value: 'hoa', subLabel: 'Hóa hữu cơ & vô cơ', badge: 'Môn tự nhiên' },
+    { label: 'Sinh học 12', value: 'sinh', subLabel: 'Di truyền & Sinh thái', badge: 'Môn tự nhiên' },
+    { label: 'Tiếng Anh THPT', value: 'anh', subLabel: 'Ngữ pháp & Từ vựng 9+', badge: 'Ngoại ngữ' },
+    { label: 'Ngữ văn 12', value: 'van', subLabel: 'Nghị luận văn học & Xã hội', badge: 'Môn xã hội' },
+    { label: 'Lịch sử 12', value: 'su', subLabel: 'Lịch sử Việt Nam & Thế giới', badge: 'Môn xã hội' },
+    { label: 'Địa lý 12', value: 'dia', subLabel: 'Địa lý tự nhiên & Kinh tế', badge: 'Môn xã hội' },
+  ]);
+
+  readonly userList = signal([
+    { name: 'Bonnie Green', email: 'bonnie@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png', role: 'Giáo viên Toán', value: 'bonnie' },
+    { name: 'Neil Sims', email: 'neil@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png', role: 'Giáo viên Lý', value: 'neil' },
+    { name: 'Roberta Casas', email: 'roberta@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png', role: 'Học sinh 9+', value: 'roberta' },
+    { name: 'Michael Gough', email: 'michael@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png', role: 'Cố vấn học tập', value: 'michael' },
+  ]);
+
+  readonly commonTs = `import { Component, signal } from '@angular/core';
+import { AutocompleteComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [AutocompleteComponent],
+  template: \`...\`
+})
+export class MyAutocompleteComponent {
+  readonly selectedSubject = signal('toan');
+  readonly selectedUsers = signal<string[]>(['user1']);
+}`;
+
+  readonly singleHtml = `<!-- Autocomplete Đơn chọn (Single Select) -->
+<ol-autocomplete
+  label="Tìm kiếm môn học"
+  [options]="subjectList"
+  [(value)]="selectedSubject"
+  placeholder="Nhập tên môn học..."
+/>`;
+
+  readonly multiHtml = `<!-- Autocomplete Đa chọn (Multi-select dạng Tag Chips) -->
+<ol-autocomplete
+  label="Chọn danh sách môn học"
+  [options]="subjectList"
+  [(value)]="selectedSubjects"
+  [multiple]="true"
+  placeholder="Chọn thêm môn..."
+/>`;
+
+  readonly customHtml = `<!-- Autocomplete Template Giàu Thông Tin (Avatar + Email + Role) -->
+<ol-autocomplete
+  label="Tìm kiếm thành viên nhóm học"
+  [options]="userList"
+  [(value)]="selectedUsers"
+  [multiple]="true"
+  placeholder="Nhập tên thành viên..."
+>
+  <ng-template #optionTemplate let-user let-selected="selected">
+    <div class="flex items-center gap-3 w-full py-1">
+      <img [src]="user.avatar" class="w-8 h-8 rounded-full object-cover shrink-0" />
+      <div class="flex-1 min-w-0">
+        <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
+        <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
+      </div>
+      <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700">
+        {{ user.role }}
+      </span>
+    </div>
+  </ng-template>
+</ol-autocomplete>`;
+
+  readonly autocompleteApiProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'model<any>',
+      default: 'null',
+      description: 'Giá trị đang chọn (string/number cho đơn chọn, mảng any[] cho đa chọn).',
+    },
+    {
+      name: 'options',
+      type: 'input<any[]>',
+      default: '[]',
+      description: 'Danh sách các mục dữ liệu gợi ý (hỗ trợ mảng object hoặc mảng chuỗi).',
+    },
+    {
+      name: 'multiple',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật chế độ chọn nhiều mục với giao diện thẻ tag chip.',
+    },
+    {
+      name: 'labelKey',
+      type: 'input<string>',
+      default: "'label'",
+      description: 'Trường dữ liệu dùng làm nhãn hiển thị trong danh sách.',
+    },
+    {
+      name: 'valueKey',
+      type: 'input<string>',
+      default: "'value'",
+      description: 'Trường dữ liệu dùng làm giá trị định danh khi chọn.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề hiển thị phía trên ô nhập.',
+    },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "'Tìm kiếm hoặc chọn...'",
+      description: 'Văn bản gợi ý khi chưa có giá trị nhập.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description: 'Trạng thái viền và màu xác thực của ô nhập liệu.',
+    },
+    {
+      name: 'loading',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị spinner xoay tròn khi đang gọi API tải dữ liệu tìm kiếm.',
+    },
+    {
+      name: 'allowCreate',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cho phép hiển thị nút thêm mục mới khi từ khóa không có trong danh sách.',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa tương tác người dùng.',
+    },
+  ];
+
+  readonly autocompleteEvents: DocApiEvent[] = [
+    {
+      name: 'createOption',
+      type: 'output<string>',
+      description: 'Phát ra khi người dùng ấn nút tạo mục mới với từ khóa vừa gõ.',
+    },
+  ];
+}

@@ -61,7 +61,7 @@ export class ButtonComponent {
       'whitespace-nowrap',
       'shrink-0',
       'leading-none',
-      'focus:outline-none',
+      'focus:outline-hidden',
       'focus:ring-2',
       'select-none',
       'shadow-xs',
@@ -89,7 +89,7 @@ export class ButtonComponent {
           classes.push('w-12', 'h-12', 'p-3', 'text-base');
           break;
         case 'xl':
-          classes.push('w-[52px]', 'h-[52px]', 'p-3.5', 'text-base');
+          classes.push('w-13', 'h-13', 'p-3.5', 'text-base');
           break;
         case 'md':
         default:
@@ -108,7 +108,7 @@ export class ButtonComponent {
           classes.push('px-6', 'py-3', 'text-base', 'h-12');
           break;
         case 'xl':
-          classes.push('px-6.5', 'py-3.5', 'text-base', 'h-[52px]');
+          classes.push('px-6.5', 'py-3.5', 'text-base', 'h-13');
           break;
         case 'md':
         default:

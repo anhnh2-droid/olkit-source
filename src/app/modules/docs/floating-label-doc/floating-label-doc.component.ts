@@ -1,0 +1,168 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-floating-label-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    FloatingLabelComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './floating-label-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FloatingLabelDocComponent {
+  // Model values
+  readonly outlinedVal = signal<string>('');
+  readonly filledVal = signal<string>('');
+  readonly standardVal = signal<string>('');
+
+  readonly nameVal = signal<string>('Nguyễn Văn A');
+  readonly emailVal = signal<string>('hocsinh@onluyen.vn');
+  readonly phoneVal = signal<string>('0912345678');
+
+  // Sizes
+  readonly smVal = signal<string>('');
+  readonly mdVal = signal<string>('Văn bản mẫu');
+  readonly lgVal = signal<string>('');
+
+  // States
+  readonly successVal = signal<string>('hocsinh@onluyen.vn');
+  readonly errorVal = signal<string>('sai_dinh_dang');
+  readonly disabledVal = signal<string>('nguoidung@edmicro.vn');
+
+  // Icons
+  readonly iconUserVal = signal<string>('Nguyễn Văn A');
+  readonly iconEmailVal = signal<string>('');
+  readonly iconLockVal = signal<string>('123456');
+
+  readonly commonTs = `import { Component, signal } from '@angular/core';
+import { FloatingLabelComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [FloatingLabelComponent],
+  template: \`...\`
+})
+export class MyFormComponent {
+  readonly val = signal('');
+}`;
+
+  readonly basicHtml = `<!-- 3 Kiểu giao diện Floating Label -->
+<ol-floating-label variant="outlined" label="Họ và tên (Outlined)" [(value)]="name" />
+<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />
+<ol-floating-label variant="standard" label="Số điện thoại (Standard)" [(value)]="phone" />`;
+
+  readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
+<ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />
+<ol-floating-label size="md" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
+<ol-floating-label size="lg" label="Kích thước lớn (Large)" [(value)]="valLg" />`;
+
+  readonly statesHtml = `<!-- Trạng thái Validation & Disabled -->
+<ol-floating-label state="default" label="Mặc định" [(value)]="val1" />
+<ol-floating-label state="success" label="Email hợp lệ" [(value)]="valSuccess" helperText="Email đã được xác thực" />
+<ol-floating-label state="error" label="Tên tài khoản" [(value)]="valError" errorText="Tên tài khoản đã tồn tại" />
+<ol-floating-label [disabled]="true" label="Không được sửa" [(value)]="valDisabled" />`;
+
+  readonly iconsHtml = `<!-- Floating Label kết hợp Icon Tiền tố & Hậu tố -->
+<ol-floating-label
+  variant="outlined"
+  label="Tài khoản người dùng"
+  prefixIcon="user"
+  [(value)]="user"
+/>
+
+<ol-floating-label
+  variant="outlined"
+  label="Địa chỉ email"
+  prefixIcon="sms"
+  suffixIcon="info-circle"
+  [(value)]="email"
+/>
+
+<ol-floating-label
+  variant="outlined"
+  type="password"
+  label="Mật khẩu bảo vệ"
+  prefixIcon="lock"
+  suffixIcon="eye"
+  [(value)]="password"
+/>`;
+
+  readonly apiProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'model<string>',
+      default: "''",
+      description: 'Giá trị dữ liệu 2 chiều (two-way binding) của ô nhập liệu.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "'Floating label'",
+      description: 'Tiêu đề nhãn hiển thị, tự động nổi lên trên khi focus hoặc có giá trị.',
+    },
+    {
+      name: 'variant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description: 'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Cấp kích thước chiều cao và cỡ chữ: sm (36px), md (40px chuẩn), lg (48px).',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description: 'Trạng thái xác thực giao diện phản hồi màu sắc viền và nhãn.',
+    },
+    {
+      name: 'prefixIcon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên biểu tượng tiền tố hiển thị ở góc trái ô nhập (vd: user, sms, lock).',
+    },
+    {
+      name: 'suffixIcon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên biểu tượng hậu tố hiển thị ở góc phải ô nhập (vd: eye, info-circle).',
+    },
+    {
+      name: 'labelBg',
+      type: 'input<string>',
+      default: "''",
+      description: 'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng chữ hướng dẫn, ghi chú nhỏ phía dưới ô nhập liệu.',
+    },
+    {
+      name: 'errorText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Thông điệp cảnh báo lỗi hiển thị khi state="error".',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa tương tác và làm mờ giao diện ô nhập.',
+    },
+  ];
+}

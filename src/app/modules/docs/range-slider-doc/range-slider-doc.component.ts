@@ -1,0 +1,160 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RangeComponent, IconComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-range-slider-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    RangeComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './range-slider-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RangeSliderDocComponent {
+  // Single sliders
+  readonly volumeVal = signal<number>(75);
+  readonly progressVal = signal<number>(50);
+  readonly brightnessVal = signal<number>(90);
+
+  // Dual / Range sliders
+  readonly priceMin = signal<number>(250000);
+  readonly priceMax = signal<number>(750000);
+  readonly scoreMin = signal<number>(6);
+  readonly scoreMax = signal<number>(9);
+
+  readonly commonTs = `import { Component, signal } from '@angular/core';
+import { RangeComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [RangeComponent],
+  template: \`...\`
+})
+export class MyRangeComponent {
+  readonly val = signal(50);
+  readonly minVal = signal(6);
+  readonly maxVal = signal(9);
+}`;
+
+  readonly singleHtml = `<!-- Slider đơn kèm bong bóng giá trị Tooltip & Mốc Min/Max -->
+<ol-range 
+  label="Âm lượng bài giảng" 
+  [(value)]="volumeVal" 
+  [min]="0" 
+  [max]="100" 
+  [showValue]="true" 
+  [showTooltip]="true" 
+  [showMinMaxLabels]="true" 
+  unit="%" 
+/>`;
+
+  readonly dualHtml = `<!-- Dual Range Slider chọn khoảng điểm hoặc giá tiền -->
+<ol-range 
+  label="Khoảng điểm mục tiêu THPT" 
+  [dualRange]="true" 
+  [(minValue)]="scoreMin" 
+  [(maxValue)]="scoreMax" 
+  [min]="0" 
+  [max]="10" 
+  [step]="0.5" 
+  [showValue]="true" 
+  [showMinMaxLabels]="true" 
+  unit=" điểm" 
+/>`;
+
+  readonly rangeApiProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'model<number>',
+      default: '50',
+      description: 'Giá trị hiện tại của thanh trượt đơn (two-way binding hoặc CVA).',
+    },
+    {
+      name: 'minValue',
+      type: 'model<number>',
+      default: '20',
+      description: 'Giá trị chặn dưới khi bật chế độ Dual Range (dualRange="true").',
+    },
+    {
+      name: 'maxValue',
+      type: 'model<number>',
+      default: '80',
+      description: 'Giá trị chặn trên khi bật chế độ Dual Range (dualRange="true").',
+    },
+    {
+      name: 'dualRange',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật chế độ thanh trượt 2 đầu chọn khoảng giá trị.',
+    },
+    {
+      name: 'min',
+      type: 'input<number>',
+      default: '0',
+      description: 'Giá trị tối thiểu của thang đo.',
+    },
+    {
+      name: 'max',
+      type: 'input<number>',
+      default: '100',
+      description: 'Giá trị tối đa của thang đo.',
+    },
+    {
+      name: 'step',
+      type: 'input<number>',
+      default: '1',
+      description: 'Bước nhảy giá trị mỗi lần kéo hoặc ấn phím mũi tên.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề hiển thị phía trên thanh trượt.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả hướng dẫn phía dưới thanh trượt.',
+    },
+    {
+      name: 'showValue',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị giá trị số hiện tại góc trên bên phải.',
+    },
+    {
+      name: 'showTooltip',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị bong bóng giá trị nổi bám theo nút kéo.',
+    },
+    {
+      name: 'showMinMaxLabels',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị 2 mốc giá trị Min và Max dưới chân thanh trượt.',
+    },
+    {
+      name: 'unit',
+      type: 'input<string>',
+      default: "''",
+      description: 'Đơn vị đo hiển thị kèm số (ví dụ: "%", " điểm", " đ").',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa tương tác thanh trượt.',
+    },
+  ];
+}

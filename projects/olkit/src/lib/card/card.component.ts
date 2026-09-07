@@ -1,14 +1,29 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+export type CardVariant = 'default' | 'flat' | 'outline' | 'interactive' | 'selected' | 'disabled';
+export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
+export type CardShadow = 'none' | 'xs' | 'sm' | 'md' | 'lg';
+export type CardRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 @Component({
   selector: 'ol-card',
   standalone: true,
+  imports: [CommonModule],
   templateUrl: './card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardComponent {
-  readonly href = input<string | null>(null);
+  readonly variant = input<CardVariant>('default');
+  readonly padding = input<CardPadding>('md');
+  readonly shadow = input<CardShadow>('xs');
+  readonly rounded = input<CardRadius>('xl');
+  readonly horizontal = input<boolean>(false);
   readonly imgSrc = input<string | null>(null);
   readonly imgAlt = input<string>('');
-  readonly horizontal = input<boolean>(false);
+  readonly href = input<string | null>(null);
+  readonly interactive = input<boolean>(false);
+  readonly selected = input<boolean>(false);
+  readonly disabled = input<boolean>(false);
 }
+

@@ -1,19 +1,88 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Pagination</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phân trang (Pagination)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
-  <p class="text-base text-body">
-    Phân trang dữ liệu nhiều trang với điều hướng trước/sau và chọn số trang.
+  <p class="text-base text-body leading-relaxed">
+    Điều hướng phân trang dữ liệu cho bảng danh sách học sinh, thư viện đề thi và lịch sử giao dịch.
   </p>
 </header>
 
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Phân trang chia nhỏ tập dữ liệu lớn thành từng trang có kích thước cố định để tối ưu hiệu năng tải trang và trải nghiệm xem của người dùng.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Chân bảng danh sách học sinh trong lớp · Kho tài liệu và đề thi trắc nghiệm · Bảng chấm điểm bài kiểm tra.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nút trang hiện tại được tô màu nền xanh thương hiệu #2B4182. Nút Previous bị vô hiệu hóa khi ở trang 1 và nút Next bị vô hiệu hóa khi ở trang cuối.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Default Pagination -->
 <app-doc-example
-  title="1. Default Pagination"
-  description="Phân trang dữ liệu với signal [(currentPage)] hai chiều."
+  title="1. Phân trang cơ bản (Default Pagination)"
+  description="Phân trang dữ liệu với signal [(currentPage)] hai chiều và 5 trang mẫu."
   [htmlCode]="paginationCode"
+  [tsCode]="commonTs"
 >
-  <div>
-    <ol-pagination [(currentPage)]="currentPage" [totalPages]="5" />
+  <div class="space-y-4 py-2">
+    <div class="flex items-center justify-between p-4 bg-neutral-secondary border border-default rounded-xl">
+      <span class="text-xs text-body">
+        Đang xem trang <strong class="text-heading font-bold">{{ currentPage() }}</strong> / 5
+      </span>
+      <ol-pagination [(currentPage)]="currentPage" [totalPages]="5" />
+    </div>
   </div>
 </app-doc-example>
+
+<!-- 2. Big Pagination -->
+<app-doc-example
+  title="2. Danh sách nhiều trang (12 trang)"
+  description="Hiển thị phân trang cho tập dữ liệu lớn."
+  [htmlCode]="bigPaginationCode"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-4 py-2">
+    <div class="flex items-center justify-between p-4 bg-neutral-secondary border border-default rounded-xl">
+      <span class="text-xs text-body">
+        Đang xem trang <strong class="text-heading font-bold">{{ currentBigPage() }}</strong> / 12
+      </span>
+      <ol-pagination [(currentPage)]="currentBigPage" [totalPages]="12" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Pagination API Reference</h2>
+    <app-doc-api-table
+      componentName="PaginationComponent (ol-pagination)"
+      [properties]="paginationApiProperties"
+      [events]="paginationEvents"
+    />
+  </div>
+</div>

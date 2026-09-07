@@ -4,9 +4,9 @@ Tài liệu ghi nhớ và tổng hợp toàn bộ hệ thống biến số, toke
 
 ---
 
-## 1. MỤC LỤC & CẤU TRÚC HỆ THỐNG (FOUNDATION - NỀN TẢNG)
+## 1. MỤC LỤC & CẤU TRÚC HỆ THỐNG (THEO CHUẨN FIGMA)
 
-Hệ thống Design System được chia làm 2 nhóm chính:
+Hệ thống Design System được chia làm 4 nhóm chính đúng theo cấu trúc Pages trong Figma:
 
 1. **NỀN TẢNG (Foundation)**:
    - 🎨 **Màu sắc (Colors)**: Hệ thống màu sắc Primitive & Semantic Tokens (Text, Background, Border).
@@ -15,13 +15,24 @@ Hệ thống Design System được chia làm 2 nhóm chính:
    - 🔲 **Bo góc & Đổ bóng (Border Radius & Shadow/Elevation)**: Scale bo góc từ 0px đến Full, Hệ thống Elevation/Shadows.
    - 📐 **Lưới bố cục (Grid Layout)**: Breakpoints (xs, sm, md, lg, xl, 2xl), Container sizes, Column grids.
    - ♣ **Biểu tượng (Icons)**: Quy chuẩn kích thước icon (16px, 20px, 24px, 32px), stroke 1.5/2px, icon sets.
-   - 👶 **Ảnh đại diện (Avatar)**: Các kích thước avatar (xs: 24px, sm: 32px, md: 40px, lg: 48px, xl: 64px, 2xl: 80px), status badge, fallback.
+   - 🧑🏻 **Ảnh đại diện (Avatar - Figma 3197:21106)**: Các kích thước avatar (xs: 18px, sm: 24px, base: 32px, lg: 44px, xl: 56px, 2xl: 64px), status dot, remove button, avatar group & group labels.
    - 📑 **Hoạ tiết (Patterns)**: Quy chuẩn pattern nền, card background graphic.
    - 🚣 **Minh hoạ (Illustration)**: Bộ minh hoạ trạng thái (Empty state, Success, 404, Under construction).
    - 〽 **Logo**: Quy chuẩn Logo Ôn Luyện, kích thước, khoảng cách an toàn, biến thể màu sắc (Color, Dark, Monochromatic).
 
-2. **CƠ BẢN (Components)**:
-   - Toàn bộ các UI Components: Accordion, Alert, Avatar, Badge, Button, Button Group, Card, Carousel, Datepicker, Dropdown, Drawer, Forms (Input, Select, Checkbox, Radio, Switch, Textarea), KBD, Modal, Navbar, Pagination, Popover, Progress, Rating, Sidebar, Skeleton, Spinner, Table, Tabs, Timeline, Toast, Tooltip.
+2. **CƠ BẢN (Basic Components)**:
+   - ↳ **Nút (Buttons)**
+   - ↳ **Nhóm nút (Button group)**
+   - ↳ **Nhãn (Badges)**
+   - ↳ **Phím tắt (KBD)**
+   - ↳ **Thẻ (Cards)**
+
+3. **BIỂU MẪU (Forms)**:
+   - ↳ **Biểu mẫu (Forms)**
+   - ↳ **Datepicker (Bộ chọn ngày)**
+
+4. **THÀNH PHẦN KHÁC (Other Components)**:
+   - Accordion, Alert, Dropdown, Modal, Navbar, Pagination, Progress, Rating, Skeleton, Spinner, Tabs, Toast, Tooltip.
 
 ---
 
@@ -195,17 +206,21 @@ Dựa trên hệ thống lưới **4px Base Grid**:
 
 ---
 
-## 8. ẢNH ĐẠI DIỆN (AVATAR)
+## 8. ẢNH ĐẠI DIỆN (AVATAR - FIGMA 3197:21106)
 
-- **Sizes**:
-  - `xs`: 24x24px (radius-full, font text-2xs)
-  - `sm`: 32x32px (radius-full, font text-xs)
-  - `md`: 40x40px (radius-full, font text-sm)
-  - `lg`: 48x48px (radius-full, font text-base)
-  - `xl`: 64x64px (radius-full, font text-xl)
-  - `2xl`: 80x80px (radius-full, font text-2xl)
-- **Shapes**: `circle` (radius-full) hoặc `rounded` (radius-md/lg).
-- **Status Indicator**: Vị trí bottom-right hoặc top-right (Online: Green, Offline: Gray, Busy: Red, Away: Orange).
+- **Sizes (6 kích cỡ)**:
+  - `xs`: 18x18px (font text-2xs 10px, status dot 6px, remove button 12px)
+  - `sm`: 24x24px (font text-xs 12px, status dot 10px, remove button 14px)
+  - `base` / `md`: 32x32px (font text-sm 14px, status dot 8px, remove button 16px)
+  - `lg`: 44x44px (font text-lg 18px, status dot 12px, remove button 20px)
+  - `xl`: 56x56px (font text-xl 20px, status dot 16px, remove button 20px)
+  - `2xl`: 64x64px (font text-2xl 24px, status dot 16px, remove button 20px)
+- **Shapes**: `circle` (`rounded-full`) hoặc `rounded` (`rounded-lg`/`rounded-md`).
+- **Status Indicator**: Vị trí bottom-right (Online: `#007A55`, Offline: `#C70036`, Alternative: `#D1D5DB`, Busy: Red, Away: Amber).
+- **Removable**: Nút close 'X' ở góc top-right cho phép gỡ người dùng khỏi danh sách chọn.
+- **Avatar Group**: Xếp chồng với viền border cách ly (`ring-2 ring-white dark:ring-neutral-900`) và huy hiệu đếm `counter="+10"`.
+- **Avatar Group Label**: Đặt cạnh tên (`name`) và dòng thông tin phụ (`helper`) như email, chức vụ, lớp học.
+
 
 ---
 

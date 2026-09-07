@@ -1,27 +1,544 @@
-<header class="mb-8">
-  <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Card</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+<!-- HEADER & FIGMA GUIDELINES BOX -->
+<div class="mb-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-xs">
+  <div class="flex items-center gap-2 mb-2">
+    <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2.5 py-1 rounded-md">CƠ BẢN</span>
+    <span class="text-xs text-gray-500 font-mono">Figma #13559:76418</span>
   </div>
-  <p class="text-base text-body">
-    Thẻ chứa thông tin có cấu trúc, tích hợp viền, nền và hiệu ứng đổ bóng chuẩn Design System.
+  
+  <h1 class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">Thẻ (Cards)</h1>
+  <p class="text-base text-gray-600 dark:text-gray-300 mb-6">
+    Khung chứa gom một cụm nội dung liên quan thành một khối đọc được độc lập.
   </p>
-</header>
 
-<app-doc-example
-  title="1. Default Card"
-  description="Thẻ thông tin cơ bản chứa tiêu đề, mô tả và nút thao tác."
-  [htmlCode]="defaultCardCode"
->
-  <div class="max-w-md">
-    <ol-card>
-      <h5 class="text-xl font-bold tracking-tight text-heading mb-2">OlKit Design System</h5>
-      <p class="font-normal text-body text-sm mb-4">
-        Hệ thống component UI chuẩn hoá cho toàn bộ hệ sinh thái Ôn Luyện với Angular 22 và Tailwind CSS v4.
+  <div class="h-px bg-gray-200 dark:bg-gray-700 my-6"></div>
+
+  <!-- 3 GUIDELINES CARDS -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start">
+      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
+        <ol-icon name="widget" size="sm" class="text-brand-600" />
+        <span>Trục & thuộc tính</span>
+      </div>
+      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+        <strong class="text-gray-900 dark:text-gray-200">Props:</strong> Type (<code class="font-mono text-brand-600">Default, With Image, Split, Centered with full image, User profile, Login form, E-commerce, CTA card, With full width tabs, With nav tabs, Pricing card, Testimonial card, Cars with list, Crypto, Grid card, OL Btvn</code>) · Mobile Version (<code class="font-mono text-brand-600">False/True</code>) · Heading, Paragraph, Show Heading.
       </p>
+    </div>
+
+    <div class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start">
+      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
+        <ol-icon name="layers" size="sm" class="text-green-600" />
+        <span>Dùng ở màn nào</span>
+      </div>
+      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+        Thẻ bài tập về nhà trên trang chủ học sinh · thẻ học liệu số trong kho tài nguyên · hồ sơ giáo viên, học sinh · biểu mẫu đăng nhập · thẻ gói dịch vụ, đánh giá trên trang giới thiệu.
+      </p>
+    </div>
+
+    <div class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start">
+      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
+        <ol-icon name="info" size="sm" class="text-amber-500" />
+        <span>Lưu ý khi dùng</span>
+      </div>
+      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+        Bật <strong>"Mobile Version"</strong> cho bố cục di động, đừng co ngang thẻ desktop. Type <strong>"OL Btvn"</strong> là thẻ bài tập riêng của Ôn Luyện, ưu tiên dùng cho luồng giao bài - làm bài. Không lồng thẻ trong thẻ.
+      </p>
+    </div>
+  </div>
+
+  <div class="h-px bg-gray-200 dark:bg-gray-700 my-6"></div>
+
+  <div class="text-xs text-gray-500">
+    <strong class="text-gray-700 dark:text-gray-300">Component trong trang này (1):</strong> • <strong>Card</strong> — khung chứa gom một cụm nội dung liên quan thành một khối đọc được độc lập. (19 biến thể)
+  </div>
+</div>
+
+<!-- 1. THẺ BÀI TẬP ÔN LUYỆN (COMPONENT SET #5270:471) - RẤT QUAN TRỌNG -->
+<app-doc-example
+  title="1. Thẻ bài tập Ôn Luyện (Assignment Cards - Component Set #5270:471)"
+  description="Thẻ chuyên biệt cho luồng giao bài và làm bài tập học sinh với 5 trạng thái thiết kế Figma: Mặc định, Di chuột, Đã chọn, Tiêu điểm, Vô hiệu."
+  [htmlCode]="btvnCode"
+  [tsCode]="btvnTs"
+>
+  <div class="space-y-6 p-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 1. Trạng thái Mặc định -->
       <div>
-        <ol-button size="sm">Xem chi tiết</ol-button>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-gray-700 dark:text-gray-300">1. Mặc định (Default)</span>
+          <span class="text-[11px] text-gray-400 font-mono">border-gray-200 shadow-xs</span>
+        </div>
+        <ol-card [interactive]="true" padding="md" rounded="xl" shadow="xs">
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate">Toán 12</ol-badge>
+            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0">Đã làm 15/20 câu</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Khảo sát sự biến thiên và vẽ đồ thị hàm số
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Thầy Nguyễn Văn Nam · Lớp 12A1
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+            <span class="text-xs text-gray-500">Hạn: 23:59 Hôm nay</span>
+            <ol-button size="sm">Làm bài</ol-button>
+          </div>
+        </ol-card>
+      </div>
+
+      <!-- 2. Trạng thái Di chuột (Hover Preview) -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-600">2. Di chuột (Hover State)</span>
+          <span class="text-[11px] text-gray-400 font-mono">border-[#D2DCFA] shadow-md</span>
+        </div>
+        <ol-card
+          padding="md"
+          rounded="xl"
+          class="border-[#D2DCFA]! shadow-md! shadow-brand-600/15!"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate">Vật lý 12</ol-badge>
+            <ol-badge theme="warning" size="sm" shape="pill" class="shrink-0">Chưa nộp bài</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Dao động cơ & Sóng cơ học nâng cao
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Cô Trần Thu Hà · Lớp 12A2
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+            <span class="text-xs text-red-500 font-medium">Còn 2 giờ</span>
+            <ol-button size="sm">Nộp bài</ol-button>
+          </div>
+        </ol-card>
+      </div>
+
+      <!-- 3. Trạng thái Đã chọn (Selected) -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-700">3. Đã chọn (Selected)</span>
+          <span class="text-[11px] text-gray-400 font-mono">bg-[#F5F8FF] border-2 border-[#2B4182]</span>
+        </div>
+        <ol-card [selected]="true" padding="md" rounded="xl">
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate">Hoá học 12</ol-badge>
+            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0">Điểm 9.5</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Este - Lipit và các dạng bài tập este hóa
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Thầy Lê Hoàng Long · Lớp 12A1
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-brand-200/60 dark:border-brand-800">
+            <span class="text-xs text-green-600 font-medium">Đã chấm xong</span>
+            <ol-button size="sm" [outline]="true">Xem chi tiết</ol-button>
+          </div>
+        </ol-card>
+      </div>
+
+      <!-- 4. Trạng thái Tiêu điểm (Focus) -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-gray-700 dark:text-gray-300">4. Tiêu điểm (Focus)</span>
+          <span class="text-[11px] text-gray-400 font-mono">border-2 border-[#2B4182]</span>
+        </div>
+        <ol-card padding="md" rounded="xl" class="border-2! border-brand-600! ring-4 ring-brand-100 dark:ring-brand-950">
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate">Tiếng Anh 12</ol-badge>
+            <ol-badge theme="gray" size="sm" shape="pill" class="shrink-0">50 câu hỏi</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Reading Comprehension & Grammar Practice
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Ms. Hoàng Yến · Lớp 12A3
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+            <span class="text-xs text-gray-500">Hạn: 18/09/2026</span>
+            <ol-button size="sm">Làm bài</ol-button>
+          </div>
+        </ol-card>
+      </div>
+
+      <!-- 5. Trạng thái Vô hiệu (Disabled) -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-gray-500">5. Vô hiệu (Disabled)</span>
+          <span class="text-[11px] text-gray-400 font-mono">opacity-55 bg-gray-50</span>
+        </div>
+        <ol-card [disabled]="true" padding="md" rounded="xl">
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge theme="gray" size="sm" shape="pill" class="min-w-0 flex-1 truncate">Sinh học 12</ol-badge>
+            <ol-badge theme="danger" size="sm" shape="pill" class="shrink-0">Đã đóng</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Di truyền học quần thể và tiến hóa
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Cô Phạm Thanh Hương · Lớp 12A1
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
+            <span class="text-xs text-gray-400">Đã hết hạn nộp</span>
+            <ol-button size="sm" [disabled]="true">Đã đóng</ol-button>
+          </div>
+        </ol-card>
+      </div>
+
+      <!-- 6. Thử nghiệm bấm chọn tương tác trực tiếp -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-brand-600">6. Trải nghiệm bấm chọn trực tiếp</span>
+          <span class="text-[11px] text-gray-400 font-mono">Click to toggle</span>
+        </div>
+        <ol-card
+          [selected]="selectedBtvnCard() === 99"
+          [interactive]="true"
+          padding="md"
+          rounded="xl"
+          (click)="selectedBtvnCard.set(selectedBtvnCard() === 99 ? 0 : 99)"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
+            <ol-badge [theme]="selectedBtvnCard() === 99 ? 'brand' : 'gray'" size="sm" shape="pill" class="min-w-0 flex-1 truncate">
+              {{ selectedBtvnCard() === 99 ? 'Đang chọn bài tập này' : 'Chưa chọn bài tập' }}
+            </ol-badge>
+            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0">Sẵn sàng</ol-badge>
+          </div>
+          <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5 leading-snug wrap-break-word">
+            Đề ôn tập thi thử học kỳ I - Toán 12
+          </h4>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 truncate">
+            Nhấn vào thẻ này để thử hiệu ứng chọn thẻ bài tập
+          </p>
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+            <span class="text-xs text-brand-600 font-medium">
+              {{ selectedBtvnCard() === 99 ? '✓ Đã kích hoạt' : 'Nhấp để chọn' }}
+            </span>
+            <ol-button size="sm" [outline]="selectedBtvnCard() !== 99" [color]="selectedBtvnCard() === 99 ? 'brand' : 'alternative'">
+              {{ selectedBtvnCard() === 99 ? 'Tiếp tục' : 'Chọn bài' }}
+            </ol-button>
+          </div>
+        </ol-card>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. THẺ CƠ BẢN CÓ HÌNH ẢNH (DEFAULT / WITH IMAGE) -->
+<app-doc-example
+  title="2. Thẻ có hình ảnh đại diện (Default / Image Card)"
+  description="Thẻ thông tin có banner hình ảnh phía trên, nhãn phân loại, tiêu đề, mô tả và nút thao tác chính."
+  [htmlCode]="defaultCardCode"
+  [tsCode]="defaultCardTs"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-2">
+    <!-- Card 1 -->
+    <ol-card
+      imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80"
+      imgAlt="Khoá học Toán"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
+        <span class="text-xs text-gray-400">45 bài học</span>
+      </div>
+      <h4 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+        Toán học nâng cao THPT Quốc Gia
+      </h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed line-clamp-2">
+        Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
+      </p>
+      <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+        <span class="text-base font-bold text-brand-600">499.000đ</span>
+        <ol-button size="sm">Đăng ký học</ol-button>
+      </div>
+    </ol-card>
+
+    <!-- Card 2 -->
+    <ol-card
+      imgSrc="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80"
+      imgAlt="Khoá học Tiếng Anh"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <ol-badge theme="success" size="sm">IELTS Intensive</ol-badge>
+        <span class="text-xs text-gray-400">Band 7.0+</span>
+      </div>
+      <h4 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+        Luyện thi IELTS Cấp tốc 30 ngày
+      </h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed line-clamp-2">
+        Bộ đề thi thử thực chiến độc quyền kèm phân tích chi tiết lỗi sai thường gặp.
+      </p>
+      <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+        <span class="text-base font-bold text-brand-600">899.000đ</span>
+        <ol-button size="sm">Đăng ký học</ol-button>
+      </div>
+    </ol-card>
+
+    <!-- Card 3 -->
+    <ol-card
+      imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop&q=80"
+      imgAlt="Khoá học Vật lý"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <ol-badge theme="warning" size="sm">Vật lý 12</ol-badge>
+        <span class="text-xs text-gray-400">Trọng tâm</span>
+      </div>
+      <h4 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+        Tổng ôn Vật lý 12 Toàn diện
+      </h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed line-clamp-2">
+        Nắm chắc toàn bộ kiến thức 7 chương vật lý 12 và kỹ thuật bấm máy tính Casio.
+      </p>
+      <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
+        <span class="text-base font-bold text-brand-600">399.000đ</span>
+        <ol-button size="sm">Đăng ký học</ol-button>
       </div>
     </ol-card>
   </div>
 </app-doc-example>
+
+<!-- 3. THẺ BỐ CỤC NGANG (SPLIT / HORIZONTAL CARD) -->
+<app-doc-example
+  title="3. Thẻ bố cục ngang (Split Card / Horizontal)"
+  description="Bố cục hình ảnh nằm bên trái và nội dung nằm bên phải (tự động co thành cột trên màn hình điện thoại)."
+  [htmlCode]="splitCardCode"
+  [tsCode]="splitCardTs"
+>
+  <div class="space-y-4 p-2 max-w-3xl">
+    <ol-card
+      [horizontal]="true"
+      imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=80"
+      imgAlt="Lớp học"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
+        <span class="text-xs text-gray-500">Khai giảng 15/09</span>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+        Chinh phục 9+ môn Hoá học 12
+      </h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+        Hệ thống lý thuyết cô đọng, bài tập tự luyện tương tác và phân tích chi tiết từng đáp án từ các chuyên gia giáo dục.
+      </p>
+      <div class="flex items-center gap-3">
+        <ol-button size="sm">Xem chi tiết</ol-button>
+        <ol-button size="sm" [outline]="true">Học thử</ol-button>
+      </div>
+    </ol-card>
+  </div>
+</app-doc-example>
+
+<!-- 4. THẺ HỒ SƠ NGƯỜI DÙNG & GIÁO VIÊN (USER PROFILE CARD) -->
+<app-doc-example
+  title="4. Thẻ hồ sơ giáo viên & học sinh (User Profile Card)"
+  description="Mẫu thẻ giới thiệu cá nhân có Avatar lớn, nhãn phân cấp tài khoản, mô tả và nút tương tác."
+  [htmlCode]="userProfileCode"
+  [tsCode]="userProfileTs"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-2">
+    <!-- Profile 1 -->
+    <ol-card padding="lg" rounded="xl" class="text-center">
+      <div class="flex flex-col items-center">
+        <div class="mb-3">
+          <ol-avatar size="xl" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" />
+        </div>
+        <div class="flex items-center justify-center gap-2 mb-1">
+          <h4 class="text-base font-bold text-gray-900 dark:text-white">Nguyễn Minh Anh</h4>
+          <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
+        
+        <div class="flex items-center justify-center gap-2 w-full">
+          <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
+          <ol-button size="sm" [outline]="true" class="flex-1">Nhắn tin</ol-button>
+        </div>
+      </div>
+    </ol-card>
+
+    <!-- Profile 2 -->
+    <ol-card padding="lg" rounded="xl" class="text-center">
+      <div class="flex flex-col items-center">
+        <div class="mb-3">
+          <ol-avatar size="xl" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" />
+        </div>
+        <div class="flex items-center justify-center gap-2 mb-1">
+          <h4 class="text-base font-bold text-gray-900 dark:text-white">Thầy Lê Hoàng Long</h4>
+          <ol-badge theme="success" size="sm" shape="pill">Master</ol-badge>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Toán học · Chuyên gia Luyện thi</p>
+        
+        <div class="flex items-center justify-center gap-2 w-full">
+          <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
+          <ol-button size="sm" [outline]="true" class="flex-1">Nhắn tin</ol-button>
+        </div>
+      </div>
+    </ol-card>
+
+    <!-- Profile 3 -->
+    <ol-card padding="lg" rounded="xl" class="text-center">
+      <div class="flex flex-col items-center">
+        <div class="mb-3">
+          <ol-avatar size="xl" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" />
+        </div>
+        <div class="flex items-center justify-center gap-2 mb-1">
+          <h4 class="text-base font-bold text-gray-900 dark:text-white">Cô Trần Thu Hà</h4>
+          <ol-badge theme="warning" size="sm" shape="pill">Top 1</ol-badge>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Vật lý · Thủ khoa Sư phạm</p>
+        
+        <div class="flex items-center justify-center gap-2 w-full">
+          <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
+          <ol-button size="sm" [outline]="true" class="flex-1">Nhắn tin</ol-button>
+        </div>
+      </div>
+    </ol-card>
+  </div>
+</app-doc-example>
+
+<!-- 5. THẺ KÈM THANH ĐIỀU HƯỚNG TABS & SỐ LIỆU (WITH NAV TABS CARD) -->
+<app-doc-example
+  title="5. Thẻ có thanh chuyển Tab & Số liệu thống kê (With Nav Tabs Card)"
+  description="Mẫu thẻ tích hợp menu tab điều hướng và hệ thống lưới chỉ số thống kê."
+  [htmlCode]="navTabsCardCode"
+  [tsCode]="navTabsCardTs"
+>
+  <div class="max-w-3xl p-2">
+    <ol-card padding="none" rounded="xl" shadow="xs">
+      <!-- Nav Tabs -->
+      <div class="p-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          (click)="activeNavTab.set('stats')"
+          class="px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5"
+          [class.bg-white]="activeNavTab() === 'stats'"
+          [class.dark:bg-gray-800]="activeNavTab() === 'stats'"
+          [class.text-brand-600]="activeNavTab() === 'stats'"
+          [class.shadow-xs]="activeNavTab() === 'stats'"
+          [class.text-gray-600]="activeNavTab() !== 'stats'"
+          [class.dark:text-gray-400]="activeNavTab() !== 'stats'"
+        >
+          <ol-icon name="widget" size="xs" />
+          <span>Thống kê</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="activeNavTab.set('settings')"
+          class="px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5"
+          [class.bg-white]="activeNavTab() === 'settings'"
+          [class.dark:bg-gray-800]="activeNavTab() === 'settings'"
+          [class.text-brand-600]="activeNavTab() === 'settings'"
+          [class.shadow-xs]="activeNavTab() === 'settings'"
+          [class.text-gray-600]="activeNavTab() !== 'settings'"
+          [class.dark:text-gray-400]="activeNavTab() !== 'settings'"
+        >
+          <ol-icon name="layers" size="xs" />
+          <span>Cài đặt lớp</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="activeNavTab.set('account')"
+          class="px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5"
+          [class.bg-white]="activeNavTab() === 'account'"
+          [class.dark:bg-gray-800]="activeNavTab() === 'account'"
+          [class.text-brand-600]="activeNavTab() === 'account'"
+          [class.shadow-xs]="activeNavTab() === 'account'"
+          [class.text-gray-600]="activeNavTab() !== 'account'"
+          [class.dark:text-gray-400]="activeNavTab() !== 'account'"
+        >
+          <ol-icon name="user" size="xs" />
+          <span>Học sinh</span>
+        </button>
+
+        <button
+          type="button"
+          (click)="activeNavTab.set('files')"
+          class="px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5"
+          [class.bg-white]="activeNavTab() === 'files'"
+          [class.dark:bg-gray-800]="activeNavTab() === 'files'"
+          [class.text-brand-600]="activeNavTab() === 'files'"
+          [class.shadow-xs]="activeNavTab() === 'files'"
+          [class.text-gray-600]="activeNavTab() !== 'files'"
+          [class.dark:text-gray-400]="activeNavTab() !== 'files'"
+        >
+          <ol-icon name="download" size="xs" />
+          <span>Tệp tải về</span>
+        </button>
+      </div>
+
+      <!-- Stats Content -->
+      <div class="p-6">
+        @if (activeNavTab() === 'stats') {
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-brand-600">1,248</div>
+              <div class="text-xs text-gray-500 mt-1">Lượt làm bài</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-green-600">98.5%</div>
+              <div class="text-xs text-gray-500 mt-1">Tỷ lệ nộp đúng hạn</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-amber-500">8.6</div>
+              <div class="text-xs text-gray-500 mt-1">Điểm trung bình</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-gray-800 dark:text-gray-200">24</div>
+              <div class="text-xs text-gray-500 mt-1">Đề thi đã giao</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-purple-600">15</div>
+              <div class="text-xs text-gray-500 mt-1">Lớp đang quản lý</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-gray-50/70 dark:bg-gray-900/40">
+              <div class="text-2xl font-extrabold text-cyan-600">450h</div>
+              <div class="text-xs text-gray-500 mt-1">Thời lượng học tập</div>
+            </div>
+          </div>
+        } @else {
+          <div class="text-center py-8 text-sm text-gray-500">
+            Nội dung tab <strong class="capitalize">{{ activeNavTab() }}</strong> đang được cập nhật.
+          </div>
+        }
+      </div>
+    </ol-card>
+  </div>
+</app-doc-example>
+
+<!-- 6. THẺ KÊU GỌI TẢI ỨNG DỤNG (CTA CARD) -->
+<app-doc-example
+  title="6. Thẻ kêu gọi tải ứng dụng di động (CTA Card)"
+  description="Thẻ thông báo lớn nổi bật với nút tải App Store & Google Play chuẩn thiết kế Ôn Luyện."
+  [htmlCode]="ctaCardCode"
+  [tsCode]="ctaCardTs"
+>
+  <div class="max-w-2xl p-2">
+    <ol-card padding="lg" rounded="2xl" class="text-center border-brand-200 dark:border-gray-700 bg-linear-to-b from-brand-50/40 via-white to-white dark:from-gray-850 dark:to-gray-800">
+      <div class="flex justify-center mb-4">
+        <ol-icon-shape type="circle" size="xl" color="brand" icon="download" />
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+        Học tập mọi lúc mọi nơi trên ứng dụng di động
+      </h3>
+      <p class="text-xs md:text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6 leading-relaxed">
+        Theo dõi lớp học và làm bài tập trực tiếp trên điện thoại với ứng dụng Ôn Luyện trên iOS & Android. Tải ngay hôm nay.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <ol-download-app-button store="appstore" />
+        <ol-download-app-button store="googleplay" />
+      </div>
+    </ol-card>
+  </div>
+</app-doc-example>
+
+<!-- 7. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Card API Reference</h2>
+    <app-doc-api-table
+      componentName="CardComponent (ol-card)"
+      [properties]="cardApiProperties"
+    />
+  </div>
+</div>

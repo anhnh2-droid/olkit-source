@@ -1,22 +1,241 @@
-<div class="w-full">
-  <div class="relative">
-    <input
-      [id]="id()"
-      [type]="type()"
-      [(ngModel)]="value"
-      [disabled]="disabled()"
-      class="block px-3.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-xl border border-default appearance-none focus:outline-none focus:ring-0 focus:border-brand-600 peer disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed"
-      placeholder=" "
-    />
-    <label
-      [for]="id()"
-      class="absolute text-sm text-[#6A7282] dark:text-gray-400 duration-200 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white dark:bg-gray-900 px-1.5 peer-focus:px-1.5 peer-focus:text-brand-600 peer-focus:dark:text-brand-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 start-3 pointer-events-none"
-    >
-      {{ label() }}
-    </label>
-  </div>
-  @if (helperText()) {
-    <p class="mt-1.5 text-xs text-[#4A5565] dark:text-gray-400">{{ helperText() }}</p>
+<div class="relative w-full">
+  @if (variant() === 'outlined') {
+    <!-- 1. Outlined Floating Label -->
+    <div class="relative w-full">
+      @if (prefixIcon()) {
+        <div class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+
+      <input
+        [id]="inputId()"
+        [type]="type()"
+        [ngModel]="value()"
+        (ngModelChange)="onModelChange($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [autocomplete]="autocomplete()"
+        class="block w-full text-heading bg-transparent border rounded-xl appearance-none focus:outline-hidden focus:border-brand-700 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
+        [class.h-9]="size() === 'sm'"
+        [class.px-4]="size() === 'sm' && !hasPrefix() && !hasSuffix()"
+        [class.ps-10]="size() === 'sm' && hasPrefix()"
+        [class.pe-10]="size() === 'sm' && hasSuffix()"
+        [class.text-xs]="size() === 'sm'"
+        [class.h-10]="size() === 'md'"
+        [class.px-5]="size() === 'md' && !hasPrefix() && !hasSuffix()"
+        [class.ps-11]="size() === 'md' && hasPrefix()"
+        [class.pe-11]="size() === 'md' && hasSuffix()"
+        [class.text-sm]="size() === 'md'"
+        [class.h-12]="size() === 'lg'"
+        [class.px-6]="size() === 'lg' && !hasPrefix() && !hasSuffix()"
+        [class.ps-12]="size() === 'lg' && hasPrefix()"
+        [class.pe-12]="size() === 'lg' && hasSuffix()"
+        [class.text-base]="size() === 'lg'"
+        [class.border-default]="state() === 'default' && !disabled()"
+        [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
+        [class.border-danger]="state() === 'error' && !disabled()"
+        [class.border-success]="state() === 'success' && !disabled()"
+      />
+
+      <label
+        [for]="inputId()"
+        class="absolute pointer-events-none transition-all duration-200 transform origin-left z-10 select-none px-1.5"
+        [class.rounded-md]="isFloated()"
+        [class.inset-s-4]="size() === 'sm' && (isFloated() || !hasPrefix())"
+        [class.inset-s-5]="size() === 'md' && (isFloated() || !hasPrefix())"
+        [class.inset-s-6]="size() === 'lg' && (isFloated() || !hasPrefix())"
+        [class.inset-s-10]="!isFloated() && hasPrefix() && size() === 'sm'"
+        [class.inset-s-11]="!isFloated() && hasPrefix() && size() === 'md'"
+        [class.inset-s-12]="!isFloated() && hasPrefix() && size() === 'lg'"
+        [class.text-xs]="size() === 'sm'"
+        [class.text-sm]="size() === 'md'"
+        [class.text-base]="size() === 'lg'"
+        [class.top-2]="isFloated()"
+        [class.-translate-y-4]="isFloated()"
+        [class.scale-75]="isFloated()"
+        [class.bg-white]="isFloated() && !disabled() && !labelBg()"
+        [class.dark:bg-gray-900]="isFloated() && !disabled() && !labelBg()"
+        [class.bg-gray-100]="isFloated() && disabled() && !labelBg()"
+        [class.dark:bg-gray-800]="isFloated() && disabled() && !labelBg()"
+        [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-gray-400]="isFloated() && disabled()"
+        [class.dark:text-gray-500]="isFloated() && disabled()"
+        [class.top-1/2]="!isFloated()"
+        [class.-translate-y-1/2]="!isFloated()"
+        [class.scale-100]="!isFloated()"
+        [class.bg-transparent]="!isFloated()"
+        [class.text-body-subtle]="!isFloated()"
+        [ngClass]="isFloated() && labelBg() ? labelBg() : ''"
+      >
+        {{ label() }}
+      </label>
+
+      @if (suffixIcon()) {
+        <div class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+    </div>
+  } @else if (variant() === 'filled') {
+    <!-- 2. Filled Floating Label -->
+    <div class="relative w-full">
+      @if (prefixIcon()) {
+        <div class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+
+      <input
+        [id]="inputId()"
+        [type]="type()"
+        [ngModel]="value()"
+        (ngModelChange)="onModelChange($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [autocomplete]="autocomplete()"
+        class="block w-full text-heading bg-gray-50 dark:bg-gray-800/80 border-0 border-b-2 border-default appearance-none focus:outline-hidden focus:border-brand-700 rounded-t-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        [class.pt-4]="size() === 'sm'"
+        [class.pb-1]="size() === 'sm'"
+        [class.px-4]="size() === 'sm' && !hasPrefix() && !hasSuffix()"
+        [class.ps-10]="size() === 'sm' && hasPrefix()"
+        [class.pe-10]="size() === 'sm' && hasSuffix()"
+        [class.text-xs]="size() === 'sm'"
+        [class.pt-5]="size() === 'md'"
+        [class.pb-1.5]="size() === 'md'"
+        [class.px-5]="size() === 'md' && !hasPrefix() && !hasSuffix()"
+        [class.ps-11]="size() === 'md' && hasPrefix()"
+        [class.pe-11]="size() === 'md' && hasSuffix()"
+        [class.text-sm]="size() === 'md'"
+        [class.pt-6]="size() === 'lg'"
+        [class.pb-2]="size() === 'lg'"
+        [class.px-6]="size() === 'lg' && !hasPrefix() && !hasSuffix()"
+        [class.ps-12]="size() === 'lg' && hasPrefix()"
+        [class.pe-12]="size() === 'lg' && hasSuffix()"
+        [class.text-base]="size() === 'lg'"
+        [class.border-default]="state() === 'default' && !disabled()"
+        [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
+        [class.border-danger]="state() === 'error' && !disabled()"
+        [class.border-success]="state() === 'success' && !disabled()"
+      />
+
+      <label
+        [for]="inputId()"
+        class="absolute pointer-events-none transition-all duration-200 transform origin-left z-10 select-none"
+        [class.inset-s-4]="size() === 'sm' && (isFloated() || !hasPrefix())"
+        [class.inset-s-5]="size() === 'md' && (isFloated() || !hasPrefix())"
+        [class.inset-s-6]="size() === 'lg' && (isFloated() || !hasPrefix())"
+        [class.inset-s-10]="!isFloated() && hasPrefix() && size() === 'sm'"
+        [class.inset-s-11]="!isFloated() && hasPrefix() && size() === 'md'"
+        [class.inset-s-12]="!isFloated() && hasPrefix() && size() === 'lg'"
+        [class.text-xs]="size() === 'sm'"
+        [class.text-sm]="size() === 'md'"
+        [class.text-base]="size() === 'lg'"
+        [class.top-3]="isFloated()"
+        [class.-translate-y-3]="isFloated()"
+        [class.scale-75]="isFloated()"
+        [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-gray-400]="isFloated() && disabled()"
+        [class.top-1/2]="!isFloated()"
+        [class.-translate-y-1/2]="!isFloated()"
+        [class.scale-100]="!isFloated()"
+        [class.text-body-subtle]="!isFloated()"
+      >
+        {{ label() }}
+      </label>
+
+      @if (suffixIcon()) {
+        <div class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- 3. Standard / Underline Floating Label -->
+    <div class="relative w-full">
+      @if (prefixIcon()) {
+        <div class="absolute inset-s-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+
+      <input
+        [id]="inputId()"
+        [type]="type()"
+        [ngModel]="value()"
+        (ngModelChange)="onModelChange($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [autocomplete]="autocomplete()"
+        class="block w-full text-heading bg-transparent border-0 border-b-2 border-default appearance-none focus:outline-hidden focus:border-brand-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        [class.pt-3]="size() === 'sm'"
+        [class.pb-1]="size() === 'sm'"
+        [class.ps-6]="hasPrefix()"
+        [class.pe-6]="hasSuffix()"
+        [class.text-xs]="size() === 'sm'"
+        [class.pt-4]="size() === 'md'"
+        [class.pb-1.5]="size() === 'md'"
+        [class.text-sm]="size() === 'md'"
+        [class.pt-5]="size() === 'lg'"
+        [class.pb-2]="size() === 'lg'"
+        [class.text-base]="size() === 'lg'"
+        [class.border-default]="state() === 'default' && !disabled()"
+        [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
+        [class.border-danger]="state() === 'error' && !disabled()"
+        [class.border-success]="state() === 'success' && !disabled()"
+      />
+
+      <label
+        [for]="inputId()"
+        class="absolute pointer-events-none transition-all duration-200 transform origin-left z-10 select-none"
+        [class.inset-s-0]="!hasPrefix() || isFloated()"
+        [class.inset-s-6]="!isFloated() && hasPrefix()"
+        [class.text-xs]="size() === 'sm'"
+        [class.text-sm]="size() === 'md'"
+        [class.text-base]="size() === 'lg'"
+        [class.top-2]="isFloated()"
+        [class.-translate-y-5]="isFloated()"
+        [class.scale-75]="isFloated()"
+        [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
+        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-gray-400]="isFloated() && disabled()"
+        [class.top-1/2]="!isFloated()"
+        [class.-translate-y-1/2]="!isFloated()"
+        [class.scale-100]="!isFloated()"
+        [class.text-body-subtle]="!isFloated()"
+      >
+        {{ label() }}
+      </label>
+
+      @if (suffixIcon()) {
+        <div class="absolute inset-e-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
+          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Helper Text & Error Text -->
+  @if (state() === 'error' && errorText()) {
+    <p class="mt-1.5 text-xs text-danger font-medium">{{ errorText() }}</p>
+  } @else if (helperText()) {
+    <p class="mt-1.5 text-xs text-body-subtle">{{ helperText() }}</p>
   }
 </div>
-

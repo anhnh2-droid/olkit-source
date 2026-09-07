@@ -7,6 +7,7 @@ import {
   DatepickerPreset,
   DateRange,
   formatDate,
+  IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -24,6 +25,7 @@ import {
     ReactiveFormsModule,
     DatepickerComponent,
     DateRangePickerComponent,
+    IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
   ],

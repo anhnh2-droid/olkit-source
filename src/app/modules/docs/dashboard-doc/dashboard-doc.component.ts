@@ -77,6 +77,14 @@ export class DashboardDocComponent {
       category: 'primitives',
     },
     {
+      name: 'Icon Shape',
+      path: '/icon-shape',
+      description: 'Nền tròn hoặc vuông bọc quanh biểu tượng để làm nổi bật.',
+      badge: 'New',
+      icon: 'widget',
+      category: 'primitives',
+    },
+    {
       name: 'KBD',
       path: '/kbd',
       description: 'Keyboard key badges for shortcut guides and documentation.',
