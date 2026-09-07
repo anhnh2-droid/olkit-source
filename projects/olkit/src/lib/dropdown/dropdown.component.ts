@@ -1,8 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, HostListener, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type DropdownPlacement = 'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+export type DropdownPlacement =
+  'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
 export type DropdownTrigger = 'click' | 'hover';
+
+let nextDropdownId = 0;
+
+/** Delay (ms) before closing a hover-triggered dropdown, to avoid flicker when
+ * moving the pointer from the trigger button across the gap into the menu. */
+const HOVER_HIDE_DELAY_MS = 150;
 
 @Component({
   selector: 'ol-dropdown',
@@ -16,14 +36,50 @@ export type DropdownTrigger = 'click' | 'hover';
 })
 export class DropdownComponent {
   private readonly elementRef = inject(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly label = input<string>('Dropdown button');
+  private readonly uid = nextDropdownId++;
+  readonly buttonId = `ol-dropdown-button-${this.uid}`;
+  readonly menuId = `ol-dropdown-menu-${this.uid}`;
+
+  private readonly triggerButtonRef = viewChild<ElementRef<HTMLButtonElement>>('triggerButton');
+  private readonly menuRef = viewChild<ElementRef<HTMLElement>>('menu');
+
+  private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private suppressOutsideClickTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private suppressOutsideClick = false;
+
+  readonly label = input<string | null>(null);
   readonly isOpen = model<boolean>(false);
   readonly placement = input<DropdownPlacement>('bottom-start');
   readonly trigger = input<DropdownTrigger>('click');
+  readonly triggerClass = input<string>('');
 
   readonly opened = output<void>();
   readonly closed = output<void>();
+
+  constructor() {
+    effect(() => {
+      if (this.isOpen()) {
+        queueMicrotask(() => this.focusFirstMenuItem());
+      }
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.clearHideTimeout();
+      if (this.suppressOutsideClickTimeoutId !== null) {
+        clearTimeout(this.suppressOutsideClickTimeoutId);
+      }
+    });
+  }
+
+  readonly triggerButtonClasses = computed(() => {
+    const base = 'inline-flex items-center gap-2 ';
+    const hover = 'hover:bg-neutral-secondary-medium';
+    const shape = this.label() ? 'px-5 py-2.5 text-center' : 'p-2.5';
+    const extra = this.triggerClass();
+    return extra ? `${base} ${shape} ${extra}` : `${base} ${hover} ${shape}`;
+  });
 
   readonly menuPlacementClasses = computed(() => {
     switch (this.placement()) {
@@ -47,6 +103,7 @@ export class DropdownComponent {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
+    if (this.suppressOutsideClick) return;
     if (!this.isOpen()) return;
     if (!this.elementRef.nativeElement.contains(event.target)) {
       this.hide();
@@ -57,18 +114,24 @@ export class DropdownComponent {
   onEscape(): void {
     if (this.isOpen()) {
       this.hide();
+      this.triggerButtonRef()?.nativeElement.focus();
     }
   }
 
   onMouseEnter(): void {
     if (this.trigger() === 'hover') {
+      this.clearHideTimeout();
       this.show();
     }
   }
 
   onMouseLeave(): void {
     if (this.trigger() === 'hover') {
-      this.hide();
+      this.clearHideTimeout();
+      this.hideTimeoutId = setTimeout(() => {
+        this.hideTimeoutId = null;
+        this.hide();
+      }, HOVER_HIDE_DELAY_MS);
     }
   }
 
@@ -96,5 +159,17 @@ export class DropdownComponent {
 
   isVisible(): boolean {
     return this.isOpen();
+  }
+
+  private focusFirstMenuItem(): void {
+    const firstItem = this.menuRef()?.nativeElement.querySelector<HTMLElement>('[role="menuitem"]');
+    firstItem?.focus();
+  }
+
+  private clearHideTimeout(): void {
+    if (this.hideTimeoutId !== null) {
+      clearTimeout(this.hideTimeoutId);
+      this.hideTimeoutId = null;
+    }
   }
 }

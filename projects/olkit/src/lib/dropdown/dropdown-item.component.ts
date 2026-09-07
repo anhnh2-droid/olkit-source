@@ -1,8 +1,10 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'ol-dropdown-item',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './dropdown-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
