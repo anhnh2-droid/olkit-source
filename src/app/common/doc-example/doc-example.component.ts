@@ -27,9 +27,26 @@ export class DocExampleComponent {
   readonly activeTab = signal<'html' | 'ts'>('html');
   readonly copied = signal<boolean>(false);
 
+  readonly effectiveTsCode = computed<string>(() => {
+    const custom = this.tsCode();
+    if (custom && custom.trim()) return custom;
+    return `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
+  // Logic component
+}`;
+  });
+
   readonly codeLines = computed<CodeLine[]>(() => {
     const tab = this.activeTab();
-    const raw = (tab === 'html' ? this.htmlCode() : this.tsCode()) || '';
+    const raw = (tab === 'html' ? this.htmlCode() : this.effectiveTsCode()) || '';
     if (!raw.trim()) return [];
 
     const lines = raw.trim().split('\n');
@@ -51,7 +68,7 @@ export class DocExampleComponent {
   }
 
   copyCode(): void {
-    const code = this.activeTab() === 'html' ? this.htmlCode() : this.tsCode();
+    const code = this.activeTab() === 'html' ? this.htmlCode() : this.effectiveTsCode();
     if (!code) return;
     navigator.clipboard.writeText(code.trim());
     this.copied.set(true);

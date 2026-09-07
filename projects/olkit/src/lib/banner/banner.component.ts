@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 @Component({
-  selector: 'fb-banner',
+  selector: 'ol-banner',
   standalone: true,
   templateUrl: './banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

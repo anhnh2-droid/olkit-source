@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-neutral-primary text-body p-8 transition-colors duration-300">
+<div class="min-h-screen bg-neutral-primary text-body p-8">
   <div class="max-w-7xl mx-auto space-y-12">
     
     <!-- Header & Theme Toggle -->
@@ -14,9 +14,10 @@
       <!-- Dark / Light Toggle Button -->
       <button 
         (click)="toggleTheme()" 
-        class="px-4 py-2.5 rounded-xl border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary transition font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
+        class="px-4 py-2.5 rounded-xl border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
       >
-        <span>{{ isDarkMode ? '🌙 Dark Mode' : '☀️ Light Mode' }}</span>
+        <ol-icon [name]="isDarkMode ? 'sun' : 'moon'" size="sm" [class.text-yellow-400]="isDarkMode" />
+        <span>{{ isDarkMode ? 'Dark Mode' : 'Light Mode' }}</span>
       </button>
     </header>
 
@@ -60,9 +61,9 @@
         <div class="space-y-3">
           <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Buttons</h3>
           <div class="flex flex-wrap gap-2">
-            <button class="px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-strong transition cursor-pointer">Brand Solid</button>
-            <button class="px-4 py-2 bg-brand-soft text-fg-brand text-sm font-medium rounded-lg hover:bg-brand-medium transition cursor-pointer">Brand Soft</button>
-            <button class="px-4 py-2 border border-default bg-neutral-primary text-heading text-sm font-medium rounded-lg hover:bg-neutral-tertiary transition cursor-pointer">Outline</button>
+            <button class="px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-strong cursor-pointer">Brand Solid</button>
+            <button class="px-4 py-2 bg-brand-soft text-fg-brand text-sm font-medium rounded-lg hover:bg-brand-medium cursor-pointer">Brand Soft</button>
+            <button class="px-4 py-2 border border-default bg-neutral-primary text-heading text-sm font-medium rounded-lg hover:bg-neutral-tertiary cursor-pointer">Outline</button>
           </div>
         </div>
 

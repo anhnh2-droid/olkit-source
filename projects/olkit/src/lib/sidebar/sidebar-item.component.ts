@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-sidebar-item',
+  selector: 'ol-sidebar-item',
   standalone: true,
   templateUrl: './sidebar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

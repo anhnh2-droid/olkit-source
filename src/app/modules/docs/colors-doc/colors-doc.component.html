@@ -31,7 +31,7 @@
         @for (step of palette.scale; track step.step) {
           <div
             (click)="copyColor(step.hex)"
-            class="group cursor-pointer rounded-xl p-3 flex flex-col justify-between h-28 transition-transform hover:-translate-y-1 hover:shadow-md border border-default/40 relative overflow-hidden"
+            class="group cursor-pointer rounded-xl p-3 flex flex-col justify-between h-28 hover:shadow-md border border-default/40 relative overflow-hidden"
             [style.background-color]="step.hex"
           >
             <span
@@ -50,7 +50,7 @@
                 {{ step.hex }}
               </span>
               <span
-                class="text-[9px] opacity-0 group-hover:opacity-100 transition-opacity font-mono mt-0.5"
+                class="text-[9px] opacity-0 group-hover:opacity-100 font-mono mt-0.5"
                 [class.text-slate-800]="step.isDarkText"
                 [class.text-white]="!step.isDarkText"
               >

@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-neutral-primary-soft text-body transition-colors duration-200">
+<div class="min-h-screen bg-neutral-primary-soft text-body">
   <!-- Header Navbar -->
   <header class="sticky top-0 z-40 flex-none w-full mx-auto bg-neutral-primary/95 border-b border-default backdrop-blur-sm">
     <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-8">
@@ -44,6 +44,7 @@
         <div class="flex items-center gap-2.5">
           <!-- Multi-Theme Preset Selector -->
           <div class="flex items-center gap-1.5 bg-neutral-secondary px-2.5 py-1.5 rounded-base border border-default shadow-2xs">
+            <ol-icon name="palette" size="xs" class="text-blue-600 dark:text-blue-400" />
             <label for="theme-select" class="text-xs text-body-subtle font-medium hidden sm:inline">Theme:</label>
             <select
               id="theme-select"
@@ -52,36 +53,22 @@
               class="text-xs font-semibold text-heading bg-transparent border-none focus:outline-hidden focus:ring-0 cursor-pointer p-0"
             >
               @for (theme of themes; track theme.id) {
-                <option [value]="theme.id">{{ theme.icon }} {{ theme.name }}</option>
+                <option [value]="theme.id">{{ theme.name }}</option>
               }
             </select>
           </div>
-
-          <!-- Quick link to colors -->
-          <a
-            routerLink="/colors"
-            routerLinkActive="text-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="hidden sm:inline-flex text-xs font-semibold px-2.5 py-2 rounded-base transition-colors text-body hover:bg-neutral-secondary cursor-pointer border border-transparent hover:border-default"
-          >
-            🎨 Tokens
-          </a>
 
           <!-- Dark / Light Mode Toggle -->
           <button
             type="button"
             (click)="toggleDarkMode()"
-            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-base border border-transparent hover:border-default focus:outline-hidden cursor-pointer transition-colors"
+            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-base border border-transparent hover:border-default focus:outline-hidden cursor-pointer"
             title="Toggle Dark Mode"
           >
             @if (isDarkMode()) {
-              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd" />
-              </svg>
+              <ol-icon name="sun" size="md" class="text-yellow-400" />
             } @else {
-              <svg class="w-5 h-5 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-              </svg>
+              <ol-icon name="moon" size="md" class="text-gray-700 dark:text-gray-300" />
             }
           </button>
         </div>
@@ -99,52 +86,107 @@
       >
         <div class="sticky top-16 overflow-y-auto h-[calc(100vh-4rem)] py-6 pe-6">
           <nav class="space-y-8 text-sm">
-            <div>
-              <h5 class="mb-3 font-semibold text-heading uppercase tracking-wider text-xs">Getting Started</h5>
-              <ul class="space-y-1">
-                @for (item of gettingStartedList; track item.id) {
-                  <li>
-                    <a
-                      [routerLink]="item.path"
-                      (click)="closeSidebar()"
-                      routerLinkActive="bg-blue-50 text-blue-600 font-semibold dark:bg-blue-900/30 dark:text-blue-400"
-                      [routerLinkActiveOptions]="{ exact: true }"
-                      class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm transition-colors text-body hover:bg-neutral-secondary-medium hover:text-heading cursor-pointer"
-                    >
-                      <span>{{ item.name }}</span>
-                      @if (item.badge) {
-                        <span class="text-[10px] uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                          {{ item.badge }}
-                        </span>
-                      }
-                    </a>
-                  </li>
-                }
-              </ul>
+            <!-- Group 1: NỀN TẢNG (Accordion) -->
+            <div class="space-y-1.5">
+              <button
+                type="button"
+                (click)="toggleFoundation()"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+              >
+                <div class="flex items-center gap-2 flex-1">
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">NỀN TẢNG</span>
+                  <span class="text-[10px] font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                    {{ foundationList.length }}
+                  </span>
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                </div>
+                <svg
+                  class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
+                  [class.rotate-180]="foundationExpanded()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              @if (foundationExpanded()) {
+                <ul class="space-y-1 ps-1 pt-1">
+                  @for (item of foundationList; track item.id) {
+                    <li>
+                      <a
+                        [routerLink]="item.path"
+                        (click)="closeSidebar()"
+                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer group"
+                      >
+                        <div class="flex items-center gap-2.5">
+                          <ol-icon [name]="item.icon || 'star'" size="sm" class="text-body-subtle group-hover:text-heading" />
+                          <span>{{ item.name }}</span>
+                        </div>
+                        @if (item.badge) {
+                          <span class="text-[10px] uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                            {{ item.badge }}
+                          </span>
+                        }
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
             </div>
 
-            <div>
-              <h5 class="mb-3 font-semibold text-heading uppercase tracking-wider text-xs">Components</h5>
-              <ul class="space-y-1">
-                @for (comp of componentsList; track comp.id) {
-                  <li>
-                    <a
-                      [routerLink]="comp.path"
-                      (click)="closeSidebar()"
-                      routerLinkActive="bg-blue-50 text-blue-600 font-semibold dark:bg-blue-900/30 dark:text-blue-400"
-                      [routerLinkActiveOptions]="{ exact: true }"
-                      class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm transition-colors text-body hover:bg-neutral-secondary-medium hover:text-heading cursor-pointer"
-                    >
-                      <span>{{ comp.name }}</span>
-                      @if (comp.badge) {
-                        <span class="text-[10px] font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                          {{ comp.badge }}
-                        </span>
-                      }
-                    </a>
-                  </li>
-                }
-              </ul>
+            <!-- Group 2: CƠ BẢN (Accordion) -->
+            <div class="space-y-1.5">
+              <button
+                type="button"
+                (click)="toggleComponents()"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+              >
+                <div class="flex items-center gap-2 flex-1">
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">CƠ BẢN</span>
+                  <span class="text-[10px] font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
+                    {{ componentsList.length }}
+                  </span>
+                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                </div>
+                <svg
+                  class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
+                  [class.rotate-180]="componentsExpanded()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              @if (componentsExpanded()) {
+                <ul class="space-y-1 ps-1 pt-1">
+                  @for (comp of componentsList; track comp.id) {
+                    <li>
+                      <a
+                        [routerLink]="comp.path"
+                        (click)="closeSidebar()"
+                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
+                      >
+                        <span>{{ comp.name }}</span>
+                        @if (comp.badge) {
+                          <span class="text-[10px] font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                            {{ comp.badge }}
+                          </span>
+                        }
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
             </div>
           </nav>
         </div>

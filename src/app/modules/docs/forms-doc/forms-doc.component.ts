@@ -16,6 +16,7 @@ import {
   RangeComponent,
   FloatingLabelComponent,
   ButtonComponent,
+  DatepickerComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
@@ -39,6 +40,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     RangeComponent,
     FloatingLabelComponent,
     ButtonComponent,
+    DatepickerComponent,
     DocExampleComponent,
   ],
   templateUrl: './forms-doc.component.html',
@@ -75,6 +77,10 @@ export class FormsDocComponent {
   readonly searchSimpleVal = signal<string>('');
   readonly searchWithBtnVal = signal<string>('');
   readonly searchCategoryVal = signal<string>('all');
+
+  // Datepicker states
+  readonly fromDateVal = signal<Date | null>(new Date(2026, 8, 1));
+  readonly toDateVal = signal<Date | null>(new Date(2026, 8, 30));
 
   // 6. Phone Input
   readonly phoneCountryCode = signal<string>('+84');
@@ -290,23 +296,35 @@ export class MyComponent {
   </button>
 </div>
 
-<!-- 3. Figma: Date Range (From - To) -->
-<div class="grid grid-cols-2 gap-3">
-  <ol-input label="Từ ngày (From)" type="date" value="2026-09-01" />
-  <ol-input label="Đến ngày (To)" type="date" value="2026-09-30" />
-</div>`;
+<!-- 3. Figma: Date Pickers (Custom Design System Datepicker) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <ol-datepicker label="Từ ngày (From)" [(value)]="fromDate" format="DD/MM/YYYY" />
+  <ol-datepicker label="Đến ngày (To)" [(value)]="toDate" format="DD/MM/YYYY" />
+</div>
+
+<!-- 4. Figma: Date Range Picker (Unified Dual Input) -->
+<ol-date-range-picker
+  fromLabel="Từ ngày"
+  toLabel="Đến ngày"
+  [(value)]="dateRange"
+  format="DD/MM/YYYY"
+/>`;
 
   readonly figmaAttachedCombinationsTs = `import { Component, signal } from '@angular/core';
-import { InputComponent, ButtonComponent } from '@edmicro/olkit';
+import { DatepickerComponent, DateRangePickerComponent, DateRange } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent, ButtonComponent],
+  imports: [DatepickerComponent, DateRangePickerComponent],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
-  amount = signal(500000);
-  category = signal('all');
+  fromDate = signal<Date | null>(new Date(2026, 8, 1));
+  toDate = signal<Date | null>(new Date(2026, 8, 30));
+  dateRange = signal<DateRange | null>({
+    start: new Date(2026, 8, 1),
+    end: new Date(2026, 8, 30)
+  });
 }`;
 
   readonly searchCombinationsCode = `<!-- Simple Search -->

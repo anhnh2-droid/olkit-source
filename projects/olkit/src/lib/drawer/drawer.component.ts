@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, input, model, output } from '@angul
 export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
 
 @Component({
-  selector: 'fb-drawer',
+  selector: 'ol-drawer',
   standalone: true,
   templateUrl: './drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

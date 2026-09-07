@@ -128,3 +128,7 @@ export * from './lib/toast/toast.component';
 
 // 34. Tooltip
 export * from './lib/tooltip/tooltip.component';
+
+// 35. Icon & Vector Asset System
+export * from './lib/icon';
+

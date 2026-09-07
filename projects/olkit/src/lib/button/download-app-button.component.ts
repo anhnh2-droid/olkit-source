@@ -32,8 +32,6 @@ export class DownloadAppButtonComponent {
       'py-3',
       'rounded-2xl',
       'border',
-      'transition-all',
-      'duration-150',
       'cursor-pointer',
       'select-none',
       'shadow-xs',

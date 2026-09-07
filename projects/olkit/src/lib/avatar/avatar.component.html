@@ -1,42 +1,72 @@
-<div class="relative inline-block">
+<div class="relative inline-block shrink-0">
   @if (src()) {
     <img
       [src]="src()"
       [alt]="alt()"
       class="object-cover"
       [class.rounded-full]="shape() === 'circle'"
-      [class.rounded]="shape() === 'rounded'"
+      [class.rounded-base]="shape() === 'rounded'"
       [class.w-6]="size() === 'xs'"
       [class.h-6]="size() === 'xs'"
       [class.w-8]="size() === 'sm'"
       [class.h-8]="size() === 'sm'"
       [class.w-10]="size() === 'md'"
       [class.h-10]="size() === 'md'"
-      [class.w-20]="size() === 'lg'"
-      [class.h-20]="size() === 'lg'"
-      [class.w-36]="size() === 'xl'"
-      [class.h-36]="size() === 'xl'"
+      [class.w-12]="size() === 'lg'"
+      [class.h-12]="size() === 'lg'"
+      [class.w-16]="size() === 'xl'"
+      [class.h-16]="size() === 'xl'"
+      [class.w-20]="size() === '2xl'"
+      [class.h-20]="size() === '2xl'"
       [class.ring-2]="bordered()"
-      [class.ring-gray-300]="bordered()"
-      [class.dark:ring-gray-500]="bordered()"
+      [class.ring-default]="bordered()"
     />
   } @else {
     <div
-      class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-gray-600"
+      class="relative inline-flex items-center justify-center overflow-hidden bg-neutral-secondary text-body font-semibold border border-default"
       [class.rounded-full]="shape() === 'circle'"
-      [class.rounded]="shape() === 'rounded'"
+      [class.rounded-base]="shape() === 'rounded'"
       [class.w-6]="size() === 'xs'"
       [class.h-6]="size() === 'xs'"
+      [class.text-2xs]="size() === 'xs'"
       [class.w-8]="size() === 'sm'"
       [class.h-8]="size() === 'sm'"
+      [class.text-xs]="size() === 'sm'"
       [class.w-10]="size() === 'md'"
       [class.h-10]="size() === 'md'"
-      [class.w-20]="size() === 'lg'"
-      [class.h-20]="size() === 'lg'"
-      [class.w-36]="size() === 'xl'"
-      [class.h-36]="size() === 'xl'"
+      [class.text-sm]="size() === 'md'"
+      [class.w-12]="size() === 'lg'"
+      [class.h-12]="size() === 'lg'"
+      [class.text-base]="size() === 'lg'"
+      [class.w-16]="size() === 'xl'"
+      [class.h-16]="size() === 'xl'"
+      [class.text-xl]="size() === 'xl'"
+      [class.w-20]="size() === '2xl'"
+      [class.h-20]="size() === '2xl'"
+      [class.text-2xl]="size() === '2xl'"
+      [class.ring-2]="bordered()"
+      [class.ring-default]="bordered()"
     >
       <ng-content />
     </div>
   }
+
+  @if (status()) {
+    <span
+      class="absolute bottom-0 right-0 rounded-full ring-2 ring-neutral-primary"
+      [class.w-2]="size() === 'xs' || size() === 'sm'"
+      [class.h-2]="size() === 'xs' || size() === 'sm'"
+      [class.w-2.5]="size() === 'md'"
+      [class.h-2.5]="size() === 'md'"
+      [class.w-3]="size() === 'lg'"
+      [class.h-3]="size() === 'lg'"
+      [class.w-4]="size() === 'xl' || size() === '2xl'"
+      [class.h-4]="size() === 'xl' || size() === '2xl'"
+      [class.bg-green-500]="status() === 'online'"
+      [class.bg-gray-400]="status() === 'offline'"
+      [class.bg-red-500]="status() === 'busy'"
+      [class.bg-yellow-400]="status() === 'away'"
+    ></span>
+  }
 </div>
+

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 
 @Component({
-  selector: 'fb-clipboard',
+  selector: 'ol-clipboard',
   standalone: true,
   templateUrl: './clipboard.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

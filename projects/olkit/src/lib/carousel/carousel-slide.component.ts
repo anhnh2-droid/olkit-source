@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-carousel-slide',
+  selector: 'ol-carousel-slide',
   standalone: true,
   templateUrl: './carousel-slide.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

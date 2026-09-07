@@ -20,7 +20,7 @@ import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
 @Component({
-  selector: 'ol-datepicker, fb-datepicker',
+  selector: 'ol-datepicker',
   standalone: true,
   imports: [CommonModule, FormsModule, DatepickerPopupComponent],
   providers: [

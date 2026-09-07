@@ -272,10 +272,23 @@
       <p class="mt-1.5 text-xs text-body">Cập nhật lần cuối: 20:45, 05/09/2026</p>
     </div>
 
-    <!-- Combination 3: Date Range (From - To) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl">
-      <ol-input label="Từ ngày (From)" type="date" value="2026-09-01" />
-      <ol-input label="Đến ngày (To)" type="date" value="2026-09-30" />
+    <!-- Combination 3: Date Range (Custom Ôn Luyện Datepicker) -->
+    <div>
+      <label class="block text-sm font-medium text-slate-800 dark:text-gray-200 mb-1.5">Chọn khoảng thời gian (Ôn Luyện Custom Datepicker)</label>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl">
+        <ol-datepicker
+          label="Từ ngày (From)"
+          [(value)]="fromDateVal"
+          format="DD/MM/YYYY"
+          placeholder="Chọn ngày bắt đầu"
+        />
+        <ol-datepicker
+          label="Đến ngày (To)"
+          [(value)]="toDateVal"
+          format="DD/MM/YYYY"
+          placeholder="Chọn ngày kết thúc"
+        />
+      </div>
     </div>
   </div>
 </app-doc-example>

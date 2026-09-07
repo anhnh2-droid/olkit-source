@@ -18,7 +18,7 @@
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
           routerLink="/buttons"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-base shadow-sm transition-all hover:shadow-md cursor-pointer"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-base shadow-sm hover:shadow-md cursor-pointer"
         >
           Khám phá Components
           <svg class="w-4 h-4 ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -28,9 +28,10 @@
 
         <a
           routerLink="/colors"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-heading bg-neutral-primary hover:bg-neutral-secondary border border-default rounded-base shadow-xs transition-all cursor-pointer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-heading bg-neutral-primary hover:bg-neutral-secondary border border-default rounded-base shadow-xs cursor-pointer"
         >
-          🎨 Xem Figma Tokens
+          <ol-icon name="palette" size="xs" class="text-blue-600 dark:text-blue-400" />
+          <span>Xem Figma Tokens</span>
         </a>
       </div>
     </div>
@@ -39,7 +40,7 @@
   <!-- Key Metrics / Stats -->
   <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
     @for (stat of stats; track stat.label) {
-      <div class="p-5 bg-neutral-primary rounded-xl border border-default shadow-xs hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+      <div class="p-5 bg-neutral-primary rounded-xl border border-default shadow-xs hover:border-blue-300 dark:hover:border-blue-700">
         <div class="text-3xl font-extrabold text-blue-600 dark:text-blue-400">
           {{ stat.value }}
         </div>
@@ -57,26 +58,26 @@
   <section class="bg-neutral-primary rounded-2xl border border-default p-6 sm:p-8 shadow-xs space-y-6">
     <div class="flex items-center gap-3 border-b border-default pb-4">
       <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 text-lg font-bold">
-        🚀
+        <ol-icon name="tuning-4" size="md" />
       </div>
       <div>
-        <h2 class="text-xl font-bold text-heading">Cài đặt nhanh</h2>
-        <p class="text-sm text-body-subtle">Hướng dẫn tích hợp OlKit vào dự án Angular của bạn</p>
+        <h2 class="text-xl font-bold text-heading">Bắt đầu nhanh (Quick Start)</h2>
+        <p class="text-xs text-body-subtle">Chỉ mất 2 bước để tích hợp OlKit vào dự án Angular của bạn</p>
       </div>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="space-y-3">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="space-y-2">
         <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
           <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-          Cài đặt thư viện qua NPM
+          Cài đặt package
         </h3>
-        <div class="bg-neutral-secondary p-3.5 rounded-lg border border-default text-xs font-mono text-heading flex items-center justify-between">
-          <code>npm install @edmicro/olkit</code>
+        <div class="bg-neutral-secondary p-3.5 rounded-lg border border-default text-xs font-mono text-heading">
+          <code>npm install &#64;edmicro/olkit</code>
         </div>
       </div>
 
-      <div class="space-y-3">
+      <div class="space-y-2">
         <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
           <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
           Import CSS & Design Tokens
@@ -107,7 +108,7 @@
             [class.bg-neutral-secondary]="selectedCategory !== cat.id"
             [class.text-body]="selectedCategory !== cat.id"
             [class.hover:bg-neutral-secondary-medium]="selectedCategory !== cat.id"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border border-default"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border border-default"
           >
             {{ cat.name }}
           </button>
@@ -120,18 +121,20 @@
       @for (comp of filteredComponents; track comp.name) {
         <a
           [routerLink]="comp.path"
-          class="group p-5 bg-neutral-primary hover:bg-neutral-secondary/60 rounded-xl border border-default hover:border-blue-400 dark:hover:border-blue-600 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer"
+          class="group p-5 bg-neutral-primary hover:bg-neutral-secondary/60 rounded-xl border border-default hover:border-blue-400 dark:hover:border-blue-600 shadow-xs hover:shadow-md flex flex-col justify-between cursor-pointer"
         >
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-2xl">{{ comp.icon }}</span>
+              <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center border border-blue-200 dark:border-blue-900/60 text-blue-600 dark:text-blue-400">
+                <ol-icon [name]="comp.icon" size="sm" />
+              </div>
               @if (comp.badge) {
                 <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-xs bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                   {{ comp.badge }}
                 </span>
               }
             </div>
-            <h3 class="text-lg font-bold text-heading group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            <h3 class="text-lg font-bold text-heading group-hover:text-blue-600 dark:group-hover:text-blue-400">
               {{ comp.name }}
             </h3>
             <p class="text-xs text-body line-clamp-2 leading-relaxed">
@@ -139,7 +142,7 @@
             </p>
           </div>
 
-          <div class="pt-4 mt-4 border-t border-default flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+          <div class="pt-4 mt-4 border-t border-default flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400">
             <span>Xem tài liệu &amp; Code</span>
             <span>&rarr;</span>
           </div>

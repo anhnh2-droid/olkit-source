@@ -27,8 +27,6 @@ export class YearViewComponent {
       'text-xs',
       'font-semibold',
       'rounded-xl',
-      'transition-all',
-      'duration-100',
       'select-none',
       'px-2',
     ];

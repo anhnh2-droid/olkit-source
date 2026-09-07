@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-footer',
+  selector: 'ol-footer',
   standalone: true,
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -42,12 +42,20 @@
   --radius: 8px;
   --radius-base: 12px;
   --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xl: 24px;
   --radius-2xl: 24px;
   --radius-3xl: 32px;
   --radius-full: 9999px;
 
-  /* 3. Typography Primitives (Font Size & Line Height) */
+  /* 3. Border Width Scale */
+  --border-width-0: 0px;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+  --border-width-8: 8px;
+
+  /* 4. Typography Primitives (Font Size & Line Height) */
+  --font-size-2xs: 0.625rem;  /* 10px / lh: 14px */
   --font-size-xs: 0.75rem;    /* 12px / lh: 16px */
   --font-size-sm: 0.875rem;   /* 14px / lh: 20px */
   --font-size-base: 1rem;     /* 16px / lh: 24px */
@@ -66,15 +74,19 @@
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  /* 4. Box Shadows */
+  /* 5. Box Shadows */
+  --shadow-2xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
   --shadow-xs: 0px 1px 0.5px 0.05px rgba(29, 41, 61, 0.02);
   --shadow-sm: 0px 1px 2px 0px rgba(29, 41, 61, 0.05);
+  --shadow-base: 0px 1px 3px 0px rgba(29, 41, 61, 0.1), 0px 1px 2px -1px rgba(29, 41, 61, 0.1);
   --shadow-md: 0px 4px 6px -1px rgba(29, 41, 61, 0.1), 0px 2px 4px -2px rgba(29, 41, 61, 0.1);
   --shadow-lg: 0px 10px 15px -3px rgba(29, 41, 61, 0.1), 0px 4px 6px -4px rgba(29, 41, 61, 0.1);
   --shadow-xl: 0px 20px 25px -5px rgba(29, 41, 61, 0.1), 0px 8px 10px -6px rgba(29, 41, 61, 0.1);
   --shadow-2xl: 0px 25px 50px -12px rgba(29, 41, 61, 0.25);
+  --shadow-inner: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
+  --shadow-top: 0px -1px 14px 0px rgba(19, 28, 52, 0.1);
 
-  /* 5. Container Max Widths */
+  /* 6. Container Max Widths */
   --container-xs: 20rem;   /* 320px */
   --container-sm: 24rem;   /* 384px */
   --container-md: 28rem;   /* 448px */
@@ -87,3 +99,4 @@
   --container-6xl: 72rem;  /* 1152px */
   --container-7xl: 80rem;  /* 1280px */
 }
+

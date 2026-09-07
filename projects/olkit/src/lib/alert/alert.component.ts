@@ -34,7 +34,7 @@ export class AlertComponent {
     const isBorder = this.border();
     const isRounded = this.rounded();
 
-    const classes: string[] = ['relative', 'transition-all', 'duration-200'];
+    const classes: string[] = ['relative'];
 
     // Border and Corner radius
     if (v === 'small') {
@@ -125,7 +125,7 @@ export class AlertComponent {
 
   readonly closeButtonClasses = computed(() => {
     const c = this.color();
-    const base = 'ms-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex items-center justify-center h-8 w-8 cursor-pointer transition-colors focus:outline-hidden';
+    const base = 'ms-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex items-center justify-center h-8 w-8 cursor-pointer focus:outline-hidden';
     switch (c) {
       case 'info':
         return `${base} text-brand-500 hover:bg-brand-100 hover:text-brand-900 dark:text-brand-300 dark:hover:bg-brand-900/60 dark:hover:text-white`;

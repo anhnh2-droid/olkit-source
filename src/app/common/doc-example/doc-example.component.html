@@ -1,4 +1,4 @@
-<div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8 transition-all">
+<div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8">
   <!-- Header -->
   <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
     <div>
@@ -43,7 +43,7 @@
             <button
               type="button"
               (click)="setTab('html')"
-              class="px-3 py-1 rounded-md font-mono text-xs font-semibold transition-all cursor-pointer"
+              class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
               [class.bg-blue-600]="activeTab() === 'html'"
               [class.text-white]="activeTab() === 'html'"
               [class.shadow-xs]="activeTab() === 'html'"
@@ -54,11 +54,11 @@
               HTML
             </button>
           }
-          @if (tsCode()) {
+          @if (effectiveTsCode()) {
             <button
               type="button"
               (click)="setTab('ts')"
-              class="px-3 py-1 rounded-md font-mono text-xs font-semibold transition-all cursor-pointer"
+              class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
               [class.bg-blue-600]="activeTab() === 'ts'"
               [class.text-white]="activeTab() === 'ts'"
               [class.shadow-xs]="activeTab() === 'ts'"
@@ -74,7 +74,7 @@
         <button
           type="button"
           (click)="copyCode()"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-xs text-gray-400 hover:text-white hover:bg-gray-800 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-xs text-gray-400 hover:text-white hover:bg-gray-800 cursor-pointer"
         >
           @if (copied()) {
             <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -95,7 +95,7 @@
         <table class="border-collapse w-full">
           <tbody>
             @for (line of codeLines(); track line.number) {
-              <tr class="hover:bg-slate-800/30 transition-colors group">
+              <tr class="hover:bg-slate-800/30 group">
                 <td class="w-8 pr-4 text-right text-slate-600 group-hover:text-slate-400 select-none align-top text-[11px] font-mono">
                   {{ line.number }}
                 </td>

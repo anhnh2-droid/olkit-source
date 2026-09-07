@@ -44,8 +44,6 @@ export class DayViewComponent {
       'text-xs',
       'font-semibold',
       'select-none',
-      'transition-all',
-      'duration-100',
     ];
 
     if (cell.isDisabled) {

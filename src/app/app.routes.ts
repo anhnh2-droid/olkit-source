@@ -16,6 +16,38 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/docs/colors-doc/colors-doc.component').then((m) => m.ColorsDocComponent),
       },
       {
+        path: 'typography',
+        loadComponent: () => import('./modules/docs/typography-doc/typography-doc.component').then((m) => m.TypographyDocComponent),
+      },
+      {
+        path: 'spacing',
+        loadComponent: () => import('./modules/docs/spacing-doc/spacing-doc.component').then((m) => m.SpacingDocComponent),
+      },
+      {
+        path: 'radius-shadow',
+        loadComponent: () => import('./modules/docs/radius-shadow-doc/radius-shadow-doc.component').then((m) => m.RadiusShadowDocComponent),
+      },
+      {
+        path: 'grid',
+        loadComponent: () => import('./modules/docs/grid-doc/grid-doc.component').then((m) => m.GridDocComponent),
+      },
+      {
+        path: 'icons',
+        loadComponent: () => import('./modules/docs/icons-doc/icons-doc.component').then((m) => m.IconsDocComponent),
+      },
+      {
+        path: 'patterns',
+        loadComponent: () => import('./modules/docs/patterns-doc/patterns-doc.component').then((m) => m.PatternsDocComponent),
+      },
+      {
+        path: 'illustrations',
+        loadComponent: () => import('./modules/docs/illustrations-doc/illustrations-doc.component').then((m) => m.IllustrationsDocComponent),
+      },
+      {
+        path: 'logo',
+        loadComponent: () => import('./modules/docs/logo-doc/logo-doc.component').then((m) => m.LogoDocComponent),
+      },
+      {
         path: 'alerts',
         loadComponent: () => import('./modules/docs/alerts-doc/alerts-doc.component').then((m) => m.AlertsDocComponent),
       },

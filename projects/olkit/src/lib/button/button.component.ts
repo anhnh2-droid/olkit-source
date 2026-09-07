@@ -61,8 +61,6 @@ export class ButtonComponent {
       'whitespace-nowrap',
       'shrink-0',
       'leading-none',
-      'transition-all',
-      'duration-150',
       'focus:outline-none',
       'focus:ring-2',
       'select-none',

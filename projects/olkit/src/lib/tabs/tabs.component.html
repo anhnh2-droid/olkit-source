@@ -15,7 +15,7 @@
               role="tab"
               [disabled]="item.disabled()"
               (click)="selectTab(i)"
-              class="inline-flex items-center gap-2 px-4 py-3 font-semibold transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              class="inline-flex items-center gap-2 px-4 py-3 font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               [class.text-brand-600]="item.isActive() && variant() === 'underline'"
               [class.border-b-2]="item.isActive() && variant() === 'underline'"
               [class.border-brand-600]="item.isActive() && variant() === 'underline'"

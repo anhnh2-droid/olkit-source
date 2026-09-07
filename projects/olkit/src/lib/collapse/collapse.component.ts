@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
 
 @Component({
-  selector: 'fb-collapse',
+  selector: 'ol-collapse',
   standalone: true,
   templateUrl: './collapse.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

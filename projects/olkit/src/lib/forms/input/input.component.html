@@ -20,7 +20,7 @@
 
   <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
   <div
-    class="relative flex items-center w-full border border-default shadow-xs transition-all duration-150 overflow-hidden"
+    class="relative flex items-center w-full border border-default shadow-xs overflow-hidden"
     [class.rounded-lg]="size() === 'sm' || size() === 'md'"
     [class.rounded-xl]="size() === 'lg' || size() === 'xl'"
     [class.h-9]="size() === 'sm'"
@@ -76,7 +76,7 @@
       [readonly]="readonly()"
       [placeholder]="placeholder()"
       [(ngModel)]="value"
-      class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal transition-colors"
+      class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal"
       [class.px-3.5]="!leftIcon() || addOnIcon()"
       [class.ps-2.5]="leftIcon() && !addOnIcon()"
       [class.pe-2.5]="rightIcon() || state() === 'error' || state() === 'success'"

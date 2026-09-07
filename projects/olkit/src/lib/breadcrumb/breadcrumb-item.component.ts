@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-breadcrumb-item',
+  selector: 'ol-breadcrumb-item',
   standalone: true,
   templateUrl: './breadcrumb-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

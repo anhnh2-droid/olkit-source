@@ -32,6 +32,55 @@ export class ButtonsDocComponent {
     this.outlineToggle.update((v) => !v);
   }
 
+  // TS Code Snippets
+  readonly buttonTs = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-button-demo',
+  standalone: true,
+  imports: [ButtonComponent],
+  templateUrl: './button-demo.component.html',
+})
+export class ButtonDemoComponent {
+  handleClick(event: MouseEvent): void {
+    console.log('Button clicked:', event);
+  }
+}`;
+
+  readonly downloadAppTs = `import { Component } from '@angular/core';
+import { DownloadAppButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-download-app-demo',
+  standalone: true,
+  imports: [DownloadAppButtonComponent],
+  templateUrl: './download-app-demo.component.html',
+})
+export class DownloadAppDemoComponent {}`;
+
+  readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-interactive-button-demo',
+  standalone: true,
+  imports: [ButtonComponent],
+  templateUrl: './interactive-button-demo.component.html',
+})
+export class InteractiveButtonDemoComponent {
+  readonly isLoading = signal<boolean>(false);
+  readonly clickCount = signal<number>(0);
+
+  toggleLoading(): void {
+    this.isLoading.update((v) => !v);
+  }
+
+  incrementClick(): void {
+    this.clickCount.update((v) => v + 1);
+  }
+}`;
+
   // 1. Download App Buttons Code Snippets
   readonly downloadAppCode = `<!-- Download App Buttons (Tự động thích ứng Light / Dark Theme) -->
 <ol-download-app-button store="appstore" href="https://apple.com" />

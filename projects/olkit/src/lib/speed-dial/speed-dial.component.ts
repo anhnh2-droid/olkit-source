@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
 
 @Component({
-  selector: 'fb-speed-dial',
+  selector: 'ol-speed-dial',
   standalone: true,
   templateUrl: './speed-dial.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

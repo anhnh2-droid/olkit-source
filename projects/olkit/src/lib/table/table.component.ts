@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-table',
+  selector: 'ol-table',
   standalone: true,
   templateUrl: './table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

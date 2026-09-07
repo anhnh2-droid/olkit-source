@@ -29,7 +29,7 @@
           </thead>
           <tbody class="divide-y divide-default">
             @for (prop of properties(); track prop.name) {
-              <tr class="hover:bg-neutral-secondary/60 transition-colors">
+              <tr class="hover:bg-neutral-secondary/60">
                 <td class="px-5 py-3.5 font-medium">
                   <span class="inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
                     {{ prop.name }}
@@ -72,7 +72,7 @@
           </thead>
           <tbody class="divide-y divide-default">
             @for (event of events(); track event.name) {
-              <tr class="hover:bg-neutral-secondary/60 transition-colors">
+              <tr class="hover:bg-neutral-secondary/60">
                 <td class="px-5 py-3.5 font-medium">
                   <span class="inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
                     {{ event.name }}
@@ -113,7 +113,7 @@
           </thead>
           <tbody class="divide-y divide-default">
             @for (method of methods(); track method.name) {
-              <tr class="hover:bg-neutral-secondary/60 transition-colors">
+              <tr class="hover:bg-neutral-secondary/60">
                 <td class="px-5 py-3.5 font-medium">
                   <span class="inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
                     {{ method.name }}

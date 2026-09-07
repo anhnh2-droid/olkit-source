@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'fb-timeline-item',
+  selector: 'ol-timeline-item',
   standalone: true,
   templateUrl: './timeline-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'fb-list-group',
+  selector: 'ol-list-group',
   standalone: true,
   templateUrl: './list-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

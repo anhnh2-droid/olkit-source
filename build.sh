@@ -13,10 +13,12 @@ fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
 console.log('📦 Auto-bumped version to: ' + pkg.version);
 "
 
-# 1. Clean old build & sync components
+# 1. Clean old build & sync components (if src/app/components exists)
 rm -rf dist/olkit
 mkdir -p projects/olkit/src/lib
-cp -r src/app/components/* projects/olkit/src/lib/
+if [ -d "src/app/components" ]; then
+  cp -r src/app/components/* projects/olkit/src/lib/
+fi
 
 # 2. Build Angular library (partial compilation mode for NPM)
 if command -v bun &> /dev/null; then
