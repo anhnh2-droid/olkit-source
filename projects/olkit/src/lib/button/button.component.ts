@@ -71,14 +71,14 @@ export class ButtonComponent {
       'border',
     ];
 
-    // Corner radius (Figma standard 12px = rounded-base, Pill = rounded-full)
+    // Corner radius (Figma standard 12px = rounded-md, Pill = rounded-full)
     if (isPill) {
       classes.push('rounded-full');
     } else {
       classes.push('rounded-md');
     }
 
-    // Sizes (Matching Figma Dimensions: xs=32px, sm=36px, md=40px, lg=44px, xl=48px)
+    // Sizes (Matching Figma Dimensions: xs=32px, sm=36px, md=40px, lg=48px, xl=52px)
     if (isIconOnly) {
       switch (s) {
         case 'xs':
@@ -88,10 +88,10 @@ export class ButtonComponent {
           classes.push('w-9', 'h-9', 'p-2', 'text-sm');
           break;
         case 'lg':
-          classes.push('w-11', 'h-11', 'p-2.5', 'text-base');
+          classes.push('w-12', 'h-12', 'p-3', 'text-base');
           break;
         case 'xl':
-          classes.push('w-12', 'h-12', 'p-3', 'text-base');
+          classes.push('w-[52px]', 'h-[52px]', 'p-3.5', 'text-base');
           break;
         case 'md':
         default:
@@ -107,10 +107,10 @@ export class ButtonComponent {
           classes.push('px-4', 'py-2', 'text-sm', 'h-9');
           break;
         case 'lg':
-          classes.push('px-5', 'py-2.5', 'text-base', 'h-11');
+          classes.push('px-6', 'py-3', 'text-base', 'h-12');
           break;
         case 'xl':
-          classes.push('px-6', 'py-3', 'text-base', 'h-12');
+          classes.push('px-6.5', 'py-3.5', 'text-base', 'h-[52px]');
           break;
         case 'md':
         default:
