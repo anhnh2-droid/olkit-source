@@ -1,15 +1,24 @@
-<li>
+<ng-template #itemContent>
+  <ng-content />
+</ng-template>
+
+<li role="none">
   @if (href()) {
-    <a [href]="href()" class="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
-      <ng-content />
+    <a
+      [href]="href()"
+      role="menuitem"
+      class="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors font-medium"
+    >
+      <ng-container *ngTemplateOutlet="itemContent" />
     </a>
   } @else {
     <button
       type="button"
+      role="menuitem"
       (click)="handleClick($event)"
       class="block w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer font-medium"
     >
-      <ng-content />
+      <ng-container *ngTemplateOutlet="itemContent" />
     </button>
   }
 </li>
