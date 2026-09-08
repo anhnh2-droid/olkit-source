@@ -1,0 +1,444 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bottom Navigation (Thanh điều hướng dưới)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 208:15901</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Thanh điều hướng đáy theo chuẩn thiết kế Figma 208:15901, bao gồm các biến thể di động (Default, Bordered, Action button, Pagination, Segment controls) và thanh điều khiển cố định đáy màn hình lớn (Call bar, Media player bar).
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5247:441) -->
+<div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
+  <div class="flex items-center justify-between">
+    <div class="text-xs font-semibold uppercase tracking-wider text-brand-600">ĐIỀU HƯỚNG / BOTTOM NAV</div>
+    <span class="text-xs font-medium text-body-subtle">Figma Component Set #1146:27386 & #1146:27418</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-default">
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="info-circle" size="xs" class="text-blue-600" />
+        <span>Trục & thuộc tính</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        <strong>Mobile Props:</strong> Style (Default · Bordered · Action button · Pagination · Segment controls).<br/>
+        <strong>Desktop Controls:</strong> Style (Call · Media Player) · Breakpoint (Mobile · Tablet · Desktop).
+      </p>
+    </div>
+
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="layers" size="xs" class="text-emerald-600" />
+        <span>Phạm vi ứng dụng</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        Màn Mobile học sinh (Học liệu · Lớp học · Bài tập · Cá nhân), trình phát bài giảng video, phòng học & cuộc gọi trực tuyến.
+      </p>
+    </div>
+
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+        <span>Lưu ý khi dùng</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        Trên Mobile dùng thanh dưới; trên Desktop thanh điều khiển (Call/Media) cố định đáy và hỗ trợ đầy đủ 3 breakpoint responsive.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Demo Showcase: Rich Figma Examples -->
+<div class="space-y-10">
+  <!-- Ví dụ 1: 5 Biến Thể Mobile Bottom Navigation (Figma Component Set #1146:27386) -->
+  <app-doc-example
+    title="1. Các Biến Thể Mobile Bottom Navigation (Figma #1146:27386)"
+    description="5 biến thể thanh điều hướng di động trong Figma: Style=Default, Style=Bordered (viền dọc), Style=Action button (FAB giữa), Style=Pagination (lật trang), và Style=Segment controls (kèm toggle chọn chế độ)."
+    [htmlCode]="mobileVariantsHtmlCode"
+    [tsCode]="mobileVariantsTsCode"
+  >
+    <div class="border border-default rounded-2xl p-6 bg-gray-50 dark:bg-slate-950 space-y-8">
+      <!-- 1. Style=Default (#1146:27392) -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-brand-600 uppercase">1. Style=Default (#1146:27392)</div>
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden flex items-center justify-between">
+          <button
+            type="button"
+            (click)="activeDefaultTab.set('materials')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
+            [class]="activeDefaultTab() === 'materials' ? 'text-brand-600 dark:text-blue-400 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="wallet" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Học liệu</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeDefaultTab.set('classes')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
+            [class]="activeDefaultTab() === 'classes' ? 'text-brand-600 dark:text-blue-400 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="file-lines" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Lớp học</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeDefaultTab.set('assignments')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
+            [class]="activeDefaultTab() === 'assignments' ? 'text-brand-600 dark:text-blue-400 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="bookmark" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Bài tập</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeDefaultTab.set('profile')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
+            [class]="activeDefaultTab() === 'profile' ? 'text-brand-600 dark:text-blue-400 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="user-circle" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Cá nhân</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Style=Bordered (#1146:27387) -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-brand-600 uppercase">2. Style=Bordered (#1146:27387 - Có viền phân cách từng tab)</div>
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden flex items-center justify-between">
+          <button
+            type="button"
+            (click)="activeBorderedTab.set('materials')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-gray-200 dark:border-slate-800 cursor-pointer transition-colors"
+            [class]="activeBorderedTab() === 'materials' ? 'text-brand-600 dark:text-blue-400 font-semibold bg-gray-50/50 dark:bg-slate-800/40' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="wallet" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Học liệu</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeBorderedTab.set('classes')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-gray-200 dark:border-slate-800 cursor-pointer transition-colors"
+            [class]="activeBorderedTab() === 'classes' ? 'text-brand-600 dark:text-blue-400 font-semibold bg-gray-50/50 dark:bg-slate-800/40' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="file-lines" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Lớp học</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeBorderedTab.set('assignments')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-gray-200 dark:border-slate-800 cursor-pointer transition-colors"
+            [class]="activeBorderedTab() === 'assignments' ? 'text-brand-600 dark:text-blue-400 font-semibold bg-gray-50/50 dark:bg-slate-800/40' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="bookmark" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Bài tập</span>
+          </button>
+          <button
+            type="button"
+            (click)="activeBorderedTab.set('profile')"
+            class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
+            [class]="activeBorderedTab() === 'profile' ? 'text-brand-600 dark:text-blue-400 font-semibold bg-gray-50/50 dark:bg-slate-800/40' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+          >
+            <ol-icon name="user-circle" size="md"></ol-icon>
+            <span class="text-2xs mt-1">Cá nhân</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Style=Action button (#1146:27412) -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-brand-600 uppercase">3. Style=Action button (#1146:27412 - Nút tròn nổi bật, dạng pill)</div>
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-full border border-gray-200 dark:border-slate-800 shadow-md px-4 py-1 flex items-center justify-between">
+          <button
+            type="button"
+            (click)="activeActionTab.set('home')"
+            class="p-2 cursor-pointer transition-colors"
+            [class]="activeActionTab() === 'home' ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+            title="Trang chủ"
+          >
+            <ol-icon name="home" size="md"></ol-icon>
+          </button>
+          <button
+            type="button"
+            (click)="activeActionTab.set('wallet')"
+            class="p-2 cursor-pointer transition-colors"
+            [class]="activeActionTab() === 'wallet' ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+            title="Học liệu"
+          >
+            <ol-icon name="wallet" size="md"></ol-icon>
+          </button>
+
+          <!-- FAB Center Action Button -->
+          <button
+            type="button"
+            class="w-11 h-11 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-md hover:bg-brand-700 active:scale-95 transition-all cursor-pointer"
+            title="Thêm mới"
+          >
+            <ol-icon name="plus" size="md"></ol-icon>
+          </button>
+
+          <button
+            type="button"
+            (click)="activeActionTab.set('adjust')"
+            class="p-2 cursor-pointer transition-colors"
+            [class]="activeActionTab() === 'adjust' ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+            title="Tuỳ chỉnh"
+          >
+            <ol-icon name="adjustments-vertical" size="md"></ol-icon>
+          </button>
+          <button
+            type="button"
+            (click)="activeActionTab.set('messages')"
+            class="p-2 cursor-pointer transition-colors"
+            [class]="activeActionTab() === 'messages' ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
+            title="Tin nhắn"
+          >
+            <ol-icon name="messages" size="md"></ol-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Style=Pagination (#1146:27397) -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-brand-600 uppercase">4. Style=Pagination (#1146:27397 - Phân trang tài liệu & đề thi)</div>
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm px-4 py-2 flex items-center justify-between">
+          <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Tạo mới">
+            <ol-icon name="file-circle-plus" size="md"></ol-icon>
+          </button>
+          <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Đánh dấu">
+            <ol-icon name="bookmark" size="md"></ol-icon>
+          </button>
+
+          <!-- Bộ Phân Trang Trung Tâm -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-semibold text-gray-700 dark:text-gray-200">
+            <button
+              type="button"
+              (click)="prevPage()"
+              [disabled]="currentMediaPage() <= 1"
+              class="p-0.5 hover:text-brand-600 disabled:opacity-30 cursor-pointer"
+            >
+              <ol-icon name="angle-left" size="xs"></ol-icon>
+            </button>
+            <span>{{ currentMediaPage() }} of {{ totalMediaPages }}</span>
+            <button
+              type="button"
+              (click)="nextPage()"
+              [disabled]="currentMediaPage() >= totalMediaPages"
+              class="p-0.5 hover:text-brand-600 disabled:opacity-30 cursor-pointer"
+            >
+              <ol-icon name="angle-right" size="xs"></ol-icon>
+            </button>
+          </div>
+
+          <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Cài đặt">
+            <ol-icon name="adjustments-vertical" size="md"></ol-icon>
+          </button>
+          <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Tài khoản">
+            <ol-icon name="user-circle" size="md"></ol-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. Style=Segment controls (#1146:27404) -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-brand-600 uppercase">5. Style=Segment controls (#1146:27404 - Kèm Toggle chọn chế độ)</div>
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm p-3 space-y-3">
+          <!-- Segment Tabs Switcher -->
+          <div class="flex items-center justify-center p-1 bg-gray-100 dark:bg-slate-800 rounded-xl gap-1">
+            <button
+              type="button"
+              (click)="isSegmentActive.set(0)"
+              class="flex-1 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-center"
+              [class]="isSegmentActive() === 0 ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-xs font-semibold' : 'text-gray-500 hover:text-gray-900'"
+            >
+              Bật tắt
+            </button>
+            <button
+              type="button"
+              (click)="isSegmentActive.set(1)"
+              class="flex-1 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-center"
+              [class]="isSegmentActive() === 1 ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-xs font-semibold' : 'text-gray-500 hover:text-gray-900'"
+            >
+              Chế độ A
+            </button>
+            <button
+              type="button"
+              (click)="isSegmentActive.set(2)"
+              class="flex-1 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-center"
+              [class]="isSegmentActive() === 2 ? 'bg-white dark:bg-slate-700 text-gray-900 dark:text-white shadow-xs font-semibold' : 'text-gray-500 hover:text-gray-900'"
+            >
+              Chế độ B
+            </button>
+          </div>
+
+          <!-- Dải Icon Navigation -->
+          <div class="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-slate-800">
+            <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer">
+              <ol-icon name="wallet" size="md"></ol-icon>
+            </button>
+            <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer">
+              <ol-icon name="file-lines" size="md"></ol-icon>
+            </button>
+            <button type="button" class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-xs hover:bg-brand-700 cursor-pointer">
+              <ol-icon name="plus" size="md"></ol-icon>
+            </button>
+            <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer">
+              <ol-icon name="adjustments-vertical" size="md"></ol-icon>
+            </button>
+            <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer">
+              <ol-icon name="user-circle" size="md"></ol-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 2: Bottom Controls Bar - Cuộc Gọi Trực Tuyến (Figma #1146:27419 Style=Call) -->
+  <app-doc-example
+    title="2. Thanh Điều Khiển Cuộc Gọi Trực Tuyến (Figma #1146:27419 Style=Call)"
+    description="Thanh điều khiển cố định đáy trong phòng học trực tuyến, hỗ trợ Responsive đa kích thước (Desktop, Tablet, Mobile) với nút Mic, Cam, Cảm xúc, Cài đặt, và nút kết thúc màu đỏ Danger."
+    [htmlCode]="callBarCode"
+    [tsCode]="callBarTsCode"
+  >
+    <div class="border border-default rounded-2xl p-6 bg-gray-50 dark:bg-slate-950 space-y-4">
+      <div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md px-4 sm:px-8 py-3 flex items-center justify-between gap-3 min-w-0">
+        <!-- Trái: Thời lượng cuộc gọi -->
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-300 shrink-0">
+          <ol-icon name="clock" size="sm" class="text-gray-400"></ol-icon>
+          <span>12:43 AM</span>
+        </div>
+
+        <!-- Giữa: Các nút điều khiển cuộc gọi -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            (click)="toggleMute()"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center cursor-pointer transition-colors"
+            [class]="isMuted() ? 'bg-red-50 border-red-200 text-red-600 dark:bg-red-950/40' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800'"
+            [title]="isMuted() ? 'Bật Mic' : 'Tắt Mic'"
+          >
+            <ol-icon name="microphone" size="sm"></ol-icon>
+          </button>
+          <button
+            type="button"
+            (click)="toggleVideo()"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 flex items-center justify-center cursor-pointer transition-colors"
+            [class]="isVideoOff() ? 'bg-red-50 border-red-200 text-red-600 dark:bg-red-950/40' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800'"
+            [title]="isVideoOff() ? 'Bật Camera' : 'Tắt Camera'"
+          >
+            <ol-icon name="video-camera" size="sm"></ol-icon>
+          </button>
+          <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Cảm xúc">
+            <ol-icon name="face-grin" size="sm"></ol-icon>
+          </button>
+          <button type="button" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tuỳ chỉnh">
+            <ol-icon name="adjustments-horizontal" size="sm"></ol-icon>
+          </button>
+
+          <!-- Nút Ngắt Kết Nối Màu Đỏ Danger -->
+          <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xs hover:bg-red-700 cursor-pointer" title="Rời phòng học">
+            <ol-icon name="phone-hangup" size="sm"></ol-icon>
+          </button>
+        </div>
+
+        <!-- Phải: Thông tin phòng học -->
+        <div class="hidden sm:flex items-center gap-3 text-gray-500 dark:text-gray-400 shrink-0">
+          <div class="flex items-center gap-1 text-xs">
+            <ol-icon name="users" size="sm"></ol-icon>
+            <span class="font-semibold">32</span>
+          </div>
+          <ol-icon name="volume-up" size="sm" class="cursor-pointer hover:text-gray-900 dark:hover:text-white"></ol-icon>
+          <ol-icon name="info-circle" size="sm" class="cursor-pointer hover:text-gray-900 dark:hover:text-white"></ol-icon>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 3: Bottom Controls Bar - Trình Phát Video Bài Giảng (Figma #1146:27455 Style=Media Player) -->
+  <app-doc-example
+    title="3. Thanh Điều Khiển Video Bài Giảng (Figma #1146:27455 Style=Media Player)"
+    description="Thanh điều khiển media cố định đáy màn hình phát bài giảng trực tuyến gồm Thumbnail bài học, nút lùi/tiến/phát, thanh tiến trình thời lượng và các nút phụ đề, toàn màn hình."
+    [htmlCode]="mediaPlayerBarCode"
+    [tsCode]="mediaPlayerBarTsCode"
+  >
+    <div class="border border-default rounded-2xl p-6 bg-gray-50 dark:bg-slate-950 space-y-4">
+      <div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Trái: Thumbnail & Tên bài giảng -->
+        <div class="flex items-center gap-3 w-full md:w-auto min-w-0">
+          <div class="w-10 h-10 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+            ÔL
+          </div>
+          <div class="truncate">
+            <div class="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white truncate">Hướng dẫn nhanh trong 20 phút</div>
+            <div class="text-2xs text-gray-400 truncate">Khóa ôn thi THPT Quốc Gia môn Toán</div>
+          </div>
+        </div>
+
+        <!-- Giữa: Nút điều khiển phát & Tiến trình -->
+        <div class="flex flex-col items-center gap-1.5 w-full max-w-md">
+          <div class="flex items-center gap-4 sm:gap-6">
+            <button type="button" class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer" title="Trộn">
+              <ol-icon name="shuffle" size="sm"></ol-icon>
+            </button>
+            <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 cursor-pointer" title="Bài trước">
+              <ol-icon name="backward-step" size="sm"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="togglePlay()"
+              class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-xs hover:bg-brand-700 cursor-pointer"
+              [title]="isPlaying() ? 'Tạm dừng' : 'Phát'"
+            >
+              <ol-icon [name]="isPlaying() ? 'pause' : 'play'" size="xs"></ol-icon>
+            </button>
+            <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 cursor-pointer" title="Bài tiếp">
+              <ol-icon name="forward-step" size="sm"></ol-icon>
+            </button>
+            <button type="button" class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer" title="Lặp lại">
+              <ol-icon name="arrows-repeat" size="sm"></ol-icon>
+            </button>
+          </div>
+
+          <!-- Thanh tiến trình thời lượng bài giảng -->
+          <div class="w-full flex items-center gap-2.5 text-2xs text-gray-500 font-medium">
+            <span>3:45</span>
+            <div class="flex-1 h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="w-3/4 h-full bg-brand-600 rounded-full"></div>
+            </div>
+            <span>5:00</span>
+          </div>
+        </div>
+
+        <!-- Phải: Tiện ích bài giảng -->
+        <div class="hidden md:flex items-center gap-3 text-gray-400 shrink-0">
+          <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Danh sách phát">
+            <ol-icon name="list-music" size="sm"></ol-icon>
+          </button>
+          <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Phụ đề">
+            <ol-icon name="caption" size="sm"></ol-icon>
+          </button>
+          <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Phóng to">
+            <ol-icon name="expand" size="sm"></ol-icon>
+          </button>
+          <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Âm lượng">
+            <ol-icon name="volume-up" size="sm"></ol-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Bottom Nav API Reference</h2>
+    <app-doc-api-table componentName="BottomNavComponent (ol-bottom-nav)" [properties]="bottomNavApiProperties" />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Bottom Nav Item API Reference</h2>
+    <app-doc-api-table componentName="BottomNavItemComponent (ol-bottom-nav-item)" [properties]="bottomNavItemApiProperties" />
+  </div>
+</div>

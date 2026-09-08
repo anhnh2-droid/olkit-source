@@ -38,6 +38,7 @@ export class LayoutComponent {
   readonly foundationExpanded = signal<boolean>(true);
   readonly basicExpanded = signal<boolean>(true);
   readonly formsExpanded = signal<boolean>(true);
+  readonly navigationExpanded = signal<boolean>(true);
   readonly componentsExpanded = signal<boolean>(true);
 
   readonly themes: ThemeOption[] = [
@@ -50,55 +51,63 @@ export class LayoutComponent {
 
   // NỀN TẢNG (Foundation)
   readonly foundationList: ComponentMenuItem[] = [
-    { id: 'colors', name: 'Màu sắc', path: '/colors', icon: 'palette' },
-    { id: 'typography', name: 'Kiểu chữ', path: '/typography', icon: 'book' },
-    { id: 'spacing', name: 'Khoảng cách', path: '/spacing', icon: 'ruler' },
-    { id: 'radius-shadow', name: 'Bo góc & Đổ bóng', path: '/radius-shadow', icon: 'layers' },
-    { id: 'grid', name: 'Lưới bố cục', path: '/grid', icon: 'widget' },
-    { id: 'icons', name: 'Biểu tượng (Icons)', path: '/icons', icon: 'star-shine' },
-    { id: 'avatar', name: 'Ảnh đại diện', path: '/avatar', icon: 'user-circle' },
-    { id: 'patterns', name: 'Hoạ tiết', path: '/patterns', icon: 'three-squares' },
-    { id: 'illustrations', name: 'Minh hoạ', path: '/illustrations', icon: 'photo' },
+    { id: 'colors', name: 'Colors (Màu sắc)', path: '/colors', icon: 'palette' },
+    { id: 'typography', name: 'Typography (Kiểu chữ)', path: '/typography', icon: 'book' },
+    { id: 'spacing', name: 'Spacing (Khoảng cách)', path: '/spacing', icon: 'ruler' },
+    { id: 'radius-shadow', name: 'Radius & Shadow', path: '/radius-shadow', icon: 'layers' },
+    { id: 'grid', name: 'Grid (Lưới bố cục)', path: '/grid', icon: 'widget' },
+    { id: 'icons', name: 'Icons (Biểu tượng)', path: '/icons', icon: 'star-shine' },
+    { id: 'avatar', name: 'Avatar (Ảnh đại diện)', path: '/avatar', icon: 'user-circle' },
+    { id: 'patterns', name: 'Patterns (Hoạ tiết)', path: '/patterns', icon: 'three-squares' },
+    { id: 'illustrations', name: 'Illustrations (Minh hoạ)', path: '/illustrations', icon: 'photo' },
     { id: 'logo', name: 'Logo', path: '/logo', icon: 'onluyen-logo' },
   ];
 
   // —————— CƠ BẢN —————— (Base Components)
   readonly basicList: ComponentMenuItem[] = [
-    { id: 'buttons', name: '↳ Nút (Buttons)', path: '/buttons' },
-    { id: 'button-group', name: '↳ Nhóm nút (Button group)', path: '/button-group' },
-    { id: 'badge', name: '↳ Nhãn (Badges)', path: '/badge' },
-    { id: 'icon-shape', name: '↳ Khung biểu tượng (Icon shape)', path: '/icon-shape', badge: 'New' },
-    { id: 'kbd', name: '↳ Phím tắt (KBD)', path: '/kbd' },
-    { id: 'card', name: '↳ Thẻ (Cards)', path: '/card' },
+    { id: 'buttons', name: '↳ Buttons (Nút)', path: '/buttons' },
+    { id: 'button-group', name: '↳ Button Group (Nhóm nút)', path: '/button-group' },
+    { id: 'badge', name: '↳ Badges (Huy hiệu)', path: '/badge' },
+    { id: 'icon-shape', name: '↳ Icon Shape (Khung icon)', path: '/icon-shape', badge: 'New' },
+    { id: 'kbd', name: '↳ KBD (Phím tắt)', path: '/kbd' },
+    { id: 'card', name: '↳ Cards (Thẻ)', path: '/card' },
   ];
 
   // —————— BIỂU MẪU —————— (Forms)
   readonly formsList: ComponentMenuItem[] = [
-    { id: 'forms', name: '↳ Biểu mẫu (Forms)', path: '/forms' },
-    { id: 'floating-label', name: '↳ Ô nhập nhãn nổi (Floating label)', path: '/floating-label' },
-    { id: 'checkbox-radio', name: '↳ Ô đánh dấu & lựa chọn (Checkbox & radio)', path: '/checkbox-radio' },
-    { id: 'toggle', name: '↳ Công tắc (Toggle)', path: '/toggle' },
-    { id: 'range-slider', name: '↳ Thanh trượt (Range slider)', path: '/range-slider' },
-    { id: 'datepicker', name: '↳ Chọn ngày (Datepicker)', path: '/datepicker' },
-    { id: 'timepicker', name: '↳ Chọn giờ (Timepicker)', path: '/timepicker', badge: 'New' },
-    { id: 'autocomplete', name: '↳ Ô nhập gợi ý (Autocomplete)', path: '/autocomplete', badge: 'New' },
+    { id: 'forms', name: '↳ Forms (Biểu mẫu)', path: '/forms' },
+    { id: 'floating-label', name: '↳ Floating Label (Nhãn nổi)', path: '/floating-label' },
+    { id: 'checkbox-radio', name: '↳ Checkbox & Radio', path: '/checkbox-radio' },
+    { id: 'toggle', name: '↳ Toggle (Công tắc)', path: '/toggle' },
+    { id: 'range-slider', name: '↳ Range Slider (Thanh trượt)', path: '/range-slider' },
+    { id: 'datepicker', name: '↳ Datepicker (Chọn ngày)', path: '/datepicker' },
+    { id: 'timepicker', name: '↳ Timepicker (Chọn giờ)', path: '/timepicker', badge: 'New' },
+    { id: 'autocomplete', name: '↳ Autocomplete (Gợi ý)', path: '/autocomplete', badge: 'New' },
+  ];
+
+  // —————— ĐIỀU HƯỚNG —————— (Navigation)
+  readonly navigationList: ComponentMenuItem[] = [
+    { id: 'navbar', name: '↳ Navbar (Thanh trên)', path: '/navbar', badge: '3279' },
+    { id: 'sidebar', name: '↳ Sidebar (Thanh bên)', path: '/sidebar', badge: '3279' },
+    { id: 'bottom-nav', name: '↳ Bottom Nav (Thanh dưới)', path: '/bottom-nav', badge: '208' },
+    { id: 'tabs', name: '↳ Nav Tabs (Thẻ tab)', path: '/tabs', badge: '3283' },
+    { id: 'breadcrumb', name: '↳ Breadcrumbs (Đường dẫn)', path: '/breadcrumb', badge: '3284' },
+    { id: 'pagination', name: '↳ Pagination (Phân trang)', path: '/pagination', badge: '3284' },
+    { id: 'stepper', name: '↳ Stepper (Tiến trình)', path: '/stepper', badge: '110' },
+    { id: 'dropdown', name: '↳ Dropdowns (Menu thả)', path: '/dropdown', badge: '3282' },
   ];
 
   // —————— THÀNH PHẦN KHÁC —————— (Other Components)
   readonly otherComponentsList: ComponentMenuItem[] = [
     { id: 'accordion', name: '↳ Accordion', path: '/accordion' },
-    { id: 'alerts', name: '↳ Alerts', path: '/alerts', badge: '3284' },
-    { id: 'dropdown', name: '↳ Dropdown', path: '/dropdown' },
-    { id: 'modal', name: '↳ Modal', path: '/modal' },
-    { id: 'navbar', name: '↳ Navbar', path: '/navbar' },
-    { id: 'pagination', name: '↳ Pagination', path: '/pagination' },
-    { id: 'progress', name: '↳ Progress', path: '/progress' },
-    { id: 'rating', name: '↳ Rating', path: '/rating' },
+    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', badge: '3284' },
+    { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal' },
+    { id: 'progress', name: '↳ Progress (Tiến độ)', path: '/progress' },
+    { id: 'rating', name: '↳ Rating (Đánh giá)', path: '/rating' },
     { id: 'skeleton', name: '↳ Skeleton', path: '/skeleton' },
     { id: 'spinner', name: '↳ Spinner', path: '/spinner' },
-    { id: 'tabs', name: '↳ Tabs', path: '/tabs' },
-    { id: 'toast', name: '↳ Toast', path: '/toast' },
-    { id: 'tooltip', name: '↳ Tooltip', path: '/tooltip' },
+    { id: 'toast', name: '↳ Toast (Thông báo)', path: '/toast' },
+    { id: 'tooltip', name: '↳ Tooltip (Chú thích)', path: '/tooltip' },
   ];
 
   constructor() {
@@ -139,6 +148,9 @@ export class LayoutComponent {
     if (this.formsList.some((item) => cleanUrl.startsWith(item.path))) {
       this.formsExpanded.set(true);
     }
+    if (this.navigationList.some((item) => cleanUrl.startsWith(item.path))) {
+      this.navigationExpanded.set(true);
+    }
     if (this.otherComponentsList.some((item) => cleanUrl.startsWith(item.path))) {
       this.componentsExpanded.set(true);
     }
@@ -154,6 +166,10 @@ export class LayoutComponent {
 
   toggleForms(): void {
     this.formsExpanded.update((v) => !v);
+  }
+
+  toggleNavigation(): void {
+    this.navigationExpanded.update((v) => !v);
   }
 
   toggleComponents(): void {

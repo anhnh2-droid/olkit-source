@@ -38,6 +38,7 @@ export class RadioComponent implements ControlValueAccessor {
   readonly size = input<RadioSize>('md');
   readonly card = input<boolean>(false);
   readonly id = input<string>('');
+  readonly checked = input<boolean | null>(null);
 
   private readonly generatedId = `ol-radio-${uniqueRadioId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
@@ -46,6 +47,9 @@ export class RadioComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   get isChecked(): boolean {
+    if (this.checked() !== null) {
+      return this.checked()!;
+    }
     const current = this.selectedValue() !== null ? this.selectedValue() : this.modelValue();
     return current === this.value();
   }

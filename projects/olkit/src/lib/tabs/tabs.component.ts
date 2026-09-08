@@ -1,13 +1,35 @@
-import { ChangeDetectionStrategy, Component, computed, contentChildren, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TabItemComponent } from './tab-item.component';
+import { IconComponent } from '../icon/icon.component';
+import { BadgeComponent } from '../badge/badge.component';
 
-export type TabsVariant = 'underline' | 'pills' | 'card';
+export type TabsVariant =
+  | 'default'
+  | 'underline'
+  | 'border-bottom'
+  | 'pills'
+  | 'button'
+  | 'boxed'
+  | 'button-group'
+  | 'vertical'
+  | 'vertical-pills'
+  | 'vertical-list'
+  | 'card';
+export type TabsSize = 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'ol-tabs',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent, BadgeComponent],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -15,55 +37,109 @@ export type TabsVariant = 'underline' | 'pills' | 'card';
   },
 })
 export class TabsComponent {
-  readonly activeTab = model<number | string>(0);
-  readonly variant = input<TabsVariant>('underline');
+  readonly variant = input<TabsVariant>('default');
+  readonly size = input<TabsSize>('md');
+  readonly fullWidth = input<boolean>(false);
+  readonly mobile = input<boolean>(false);
+  readonly mobileDropdown = input<boolean>(false);
+  readonly selectedIndex = model<number>(0);
+  readonly activeTab = model<number | string>(0); // compatibility alias
 
   readonly tabChange = output<{ index: number; id?: string; title: string }>();
 
   readonly items = contentChildren(TabItemComponent);
 
   readonly currentIndex = computed(() => {
-    const val = this.activeTab();
-    const items = this.items();
-    if (typeof val === 'number') {
-      return val;
-    }
-    const found = items.findIndex((item) => item.tabId() === val);
+    const sel = this.selectedIndex();
+    if (typeof sel === 'number') return sel;
+    const act = this.activeTab();
+    if (typeof act === 'number') return act;
+    const found = this.items().findIndex((item) => item.tabId() === act);
     return found >= 0 ? found : 0;
   });
 
-  selectTab(indexOrId: number | string): void {
+  readonly currentItem = computed(() => {
     const items = this.items();
-    let idx = 0;
-    if (typeof indexOrId === 'number') {
-      idx = Math.max(0, Math.min(indexOrId, items.length - 1));
-      this.activeTab.set(idx);
-    } else {
-      const found = items.findIndex((item) => item.tabId() === indexOrId);
-      if (found >= 0) {
-        idx = found;
-        this.activeTab.set(indexOrId);
-      }
-    }
+    const idx = this.currentIndex();
+    return items[idx] || null;
+  });
 
-    const item = items[idx];
+  readonly isMobileDropdown = computed(() => {
+    if (this.mobile()) {
+      return (
+        this.variant() === 'default' ||
+        this.variant() === 'pills' ||
+        this.variant() === 'border-bottom' ||
+        this.variant() === 'underline'
+      );
+    }
+    return this.mobileDropdown();
+  });
+
+  readonly isVertical = computed(() => {
+    if (this.mobile()) {
+      return (
+        this.variant() === 'button' ||
+        this.variant() === 'boxed' ||
+        this.variant() === 'button-group' ||
+        this.variant() === 'vertical' ||
+        this.variant() === 'vertical-pills' ||
+        this.variant() === 'vertical-list'
+      );
+    }
+    return (
+      this.variant() === 'vertical' ||
+      this.variant() === 'vertical-pills' ||
+      this.variant() === 'vertical-list'
+    );
+  });
+
+  readonly sizeClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'py-1.5 px-3 text-xs gap-1.5';
+      case 'lg':
+        return 'py-3.5 px-6 text-base gap-2.5';
+      case 'md':
+      default:
+        return 'py-2.5 px-4 text-sm gap-2';
+    }
+  });
+
+  selectTab(index: number): void {
+    const items = this.items();
+    if (index < 0 || index >= items.length) return;
+    if (items[index]?.disabled()) return;
+
+    this.selectedIndex.set(index);
+    this.activeTab.set(index);
+
+    const item = items[index];
     if (item) {
       this.tabChange.emit({
-        index: idx,
+        index,
         id: item.tabId(),
-        title: item.title(),
+        title: item.displayLabel(),
       });
     }
   }
 
   show(indexOrId: number | string): void {
-    this.selectTab(indexOrId);
+    if (typeof indexOrId === 'number') {
+      this.selectTab(indexOrId);
+    } else {
+      const idx = this.items().findIndex((it) => it.tabId() === indexOrId);
+      if (idx >= 0) this.selectTab(idx);
+    }
   }
 
   nextTab(): void {
     const items = this.items();
     if (items.length > 0) {
-      const next = (this.currentIndex() + 1) % items.length;
+      let next = (this.currentIndex() + 1) % items.length;
+      while (items[next]?.disabled() && next !== this.currentIndex()) {
+        next = (next + 1) % items.length;
+      }
       this.selectTab(next);
     }
   }
@@ -71,12 +147,11 @@ export class TabsComponent {
   prevTab(): void {
     const items = this.items();
     if (items.length > 0) {
-      const prev = (this.currentIndex() - 1 + items.length) % items.length;
+      let prev = (this.currentIndex() - 1 + items.length) % items.length;
+      while (items[prev]?.disabled() && prev !== this.currentIndex()) {
+        prev = (prev - 1 + items.length) % items.length;
+      }
       this.selectTab(prev);
     }
-  }
-
-  getActiveTab(): TabItemComponent | undefined {
-    return this.items()[this.currentIndex()];
   }
 }

@@ -1,0 +1,411 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Sidebar (Thanh điều hướng bên)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3279:34616</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Thanh điều hướng dọc ứng dụng học tập và quản trị LMS theo chuẩn thiết kế Figma 3279:34616. Hỗ trợ phân nhóm đa cấp, menu con co giãn accordion, huy hiệu thông báo, thanh đôi (Double sidebar) và chế độ thu gọn linh hoạt.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5248:4749) -->
+<div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
+  <div class="flex items-center justify-between">
+    <div class="text-xs font-semibold uppercase tracking-wider text-brand-600">ĐIỀU HƯỚNG / SIDEBAR</div>
+    <span class="text-xs font-medium text-body-subtle">Figma Component Set #1149:82613 & #1149:82699</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-default">
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="info-circle" size="xs" class="text-blue-600" />
+        <span>Trục & thuộc tính</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        <strong>Props:</strong> Type (With icon · With badge · Non icon) · State (Initial · Hover/Active · Disabled · Collapsed · Title) · Text · Left/Right icon.
+      </p>
+    </div>
+
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="layers" size="xs" class="text-emerald-600" />
+        <span>Phạm vi ứng dụng</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        Ghép menu dọc ứng dụng chính, thanh đôi giáo viên (Double sidebar), menu phân cấp trong Drawer & bảng điều khiển.
+      </p>
+    </div>
+
+    <div class="space-y-1">
+      <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
+        <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+        <span>Lưu ý khi dùng</span>
+      </div>
+      <p class="text-xs text-body leading-relaxed">
+        <strong>State=Collapsed:</strong> dùng khi menu thu về 64px (chỉ còn icon). <strong>State=Title:</strong> dòng tiêu đề nhóm cố định.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Demo Showcase: Rich Figma Examples -->
+<div class="space-y-10">
+  <!-- Ví dụ 1: Sidebar Tiêu Chuẩn Figma (Type=Default, Contracted=False & True) -->
+  <app-doc-example
+    title="1. Sidebar Tiêu Chuẩn (Figma Type=Default, Contracted=False/True)"
+    description="Menu dọc tiêu chuẩn quản lý hệ thống gồm Logo thương hiệu, các mục điều hướng với icon, menu con accordion Bài tập, mục có huy hiệu Tin nhắn (4) và thanh công cụ tiện ích ở chân trang."
+    [htmlCode]="defaultSidebarCode"
+    [tsCode]="defaultSidebarTs"
+  >
+    <div class="border border-default rounded-2xl overflow-hidden bg-gray-50 dark:bg-slate-950 p-4 flex justify-center">
+      <div class="h-140 rounded-2xl overflow-hidden shadow-md border border-gray-200 dark:border-slate-800 flex bg-white dark:bg-slate-900">
+        <ol-sidebar [collapsed]="isSidebarCollapsed()">
+          <!-- 1. Header: Logo & Toggle Button -->
+          <div slot="header" class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-slate-800">
+            @if (!isSidebarCollapsed()) {
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">ÔL</div>
+                <div>
+                  <span class="font-bold text-base text-gray-900 dark:text-white leading-none block">Ôn Luyện</span>
+                  <span class="text-2xs text-gray-400 font-medium">Hệ Thống Luyện Thi AI</span>
+                </div>
+              </div>
+            } @else {
+              <div class="w-9 h-9 mx-auto rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">ÔL</div>
+            }
+            <button
+              type="button"
+              (click)="toggleCollapse()"
+              class="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
+              [class.mx-auto]="isSidebarCollapsed()"
+              [title]="isSidebarCollapsed() ? 'Mở rộng (Contracted=False)' : 'Thu gọn (Contracted=True)'"
+            >
+              <ol-icon [name]="isSidebarCollapsed() ? 'chevron-right' : 'chevron-left'" size="sm"></ol-icon>
+            </button>
+          </div>
+
+          <!-- 2. Navigation List Items (Figma Component Set #1149:82699) -->
+          <ol-sidebar-group [title]="isSidebarCollapsed() ? '' : 'QUẢN LÝ HỆ THỐNG'">
+            <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
+            <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+
+            <!-- Submenu Accordion: Bài tập -->
+            <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="isSubmenuOpen()">
+              <ol-sidebar-item [dot]="true">Học liệu số</ol-sidebar-item>
+              <ol-sidebar-item [dot]="true">Kiểm tra đánh giá</ol-sidebar-item>
+              <ol-sidebar-item [dot]="true">Báo cáo</ol-sidebar-item>
+              <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
+            </ol-sidebar-submenu>
+
+            <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+            <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
+            <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+          </ol-sidebar-group>
+
+          <!-- 3. Footer: Utility Action Buttons (Figma #1149:82654) -->
+          <div slot="footer" class="p-3 border-t border-gray-100 dark:border-slate-800">
+            @if (!isSidebarCollapsed()) {
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Cài đặt">
+                  <ol-icon name="cog" size="sm"></ol-icon>
+                </button>
+                <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Ngôn ngữ">
+                  <ol-icon name="globe" size="sm"></ol-icon>
+                </button>
+                <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Tuỳ chỉnh">
+                  <ol-icon name="adjustments-vertical" size="sm"></ol-icon>
+                </button>
+              </div>
+            } @else {
+              <div class="flex flex-col items-center gap-2">
+                <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Cài đặt">
+                  <ol-icon name="cog" size="sm"></ol-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </ol-sidebar>
+
+        <div class="flex-1 bg-white dark:bg-slate-900 p-6 min-w-70">
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-slate-800 mb-4">
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">Khu vực hiển thị nội dung</h3>
+            <span class="text-xs text-gray-400">Trạng thái: {{ isSidebarCollapsed() ? 'Thu gọn (64px)' : 'Mở rộng (260px)' }}</span>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
+            Click vào nút mũi tên trên đầu Sidebar để kiểm tra hiệu ứng chuyển đổi mượt mà giữa chế độ mở rộng và chế độ icon-only thu gọn theo đúng chuẩn Figma.
+          </p>
+          <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60 space-y-2">
+            <div class="text-xs font-semibold text-gray-700 dark:text-gray-300">Tính năng đã tích hợp:</div>
+            <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1 list-disc list-inside">
+              <li>Accordion sub-menu tự động đóng mở kèm dot indicator</li>
+              <li>Huy hiệu màu đỏ (Badge 4) cho tin nhắn mới</li>
+              <li>Thanh công cụ 3 nút tiện ích ở chân trang (Cài đặt, Toàn cầu, Tuỳ chỉnh)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 2: Double Sidebar (Figma Type=Double sidebar, Contracted=False #1149:82672) -->
+  <app-doc-example
+    title="2. Thanh Đôi (Figma Type=Double sidebar, Contracted=False)"
+    description="Thiết kế thanh đôi cao cấp gồm cột icon hẹp bên trái (64px) kết hợp bảng điều khiển giáo viên mở rộng bên phải (288px) có ô tìm kiếm nhanh và card hồ sơ giáo viên."
+    [htmlCode]="doubleSidebarCode"
+    [tsCode]="doubleSidebarTs"
+  >
+    <div class="border border-default rounded-2xl overflow-hidden bg-gray-50 dark:bg-slate-950 p-4 flex justify-center">
+      <div class="flex h-135 rounded-2xl border border-gray-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm max-w-full">
+        <!-- Left Thin Icon Rail (Width 64px) -->
+        <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50 shrink-0">
+          <div class="flex flex-col items-center gap-2.5 w-full">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+            <div class="w-8 h-px bg-gray-200 dark:bg-slate-800 my-1"></div>
+
+            <!-- Main Navigation Rail Icons -->
+            <button
+              type="button"
+              (click)="selectRailItem('home')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'home' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Trang chủ"
+            >
+              <ol-icon name="home" size="md"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="selectRailItem('folder')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'folder' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Tài liệu"
+            >
+              <ol-icon name="folder" size="md"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="selectRailItem('cash')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'cash' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Giao dịch"
+            >
+              <ol-icon name="cash-register" size="md"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="selectRailItem('table')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'table' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Bảng điểm"
+            >
+              <ol-icon name="insert-table-alt" size="md"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="selectRailItem('user')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'user' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Tài khoản"
+            >
+              <ol-icon name="user-circle" size="md"></ol-icon>
+            </button>
+            <button
+              type="button"
+              (click)="selectRailItem('store')"
+              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              [class]="selectedRailItem() === 'store' ? 'bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800'"
+              title="Cửa hàng"
+            >
+              <ol-icon name="store" size="md"></ol-icon>
+            </button>
+          </div>
+
+          <!-- Bottom Action Rail Icons -->
+          <div class="flex flex-col items-center gap-2">
+            <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Sách giáo trình">
+              <ol-icon name="book" size="sm"></ol-icon>
+            </button>
+            <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Cơ sở dữ liệu">
+              <ol-icon name="database" size="sm"></ol-icon>
+            </button>
+            <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Trợ giúp">
+              <ol-icon name="life-saver" size="sm"></ol-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Expanded Content Sidebar (Width 288px / w-72) -->
+        <div class="w-72 flex flex-col justify-between border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+          <div class="p-4 space-y-3.5 overflow-y-auto">
+            <div class="font-semibold text-base text-gray-900 dark:text-white">Bảng điều khiển giáo viên</div>
+
+            <!-- Search Box -->
+            <div class="relative w-full">
+              <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                <ol-icon name="search" size="sm"></ol-icon>
+              </div>
+              <input
+                type="text"
+                placeholder="Tìm kiếm..."
+                class="w-full pl-9 pr-3 py-1.5 text-xs bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
+            <!-- Navigation List Items -->
+            <div class="space-y-1">
+              <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
+              <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+              <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
+                <ol-sidebar-item [dot]="true">Học liệu số</ol-sidebar-item>
+                <ol-sidebar-item [dot]="true">Kiểm tra đánh giá</ol-sidebar-item>
+                <ol-sidebar-item [dot]="true">Báo cáo</ol-sidebar-item>
+                <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
+              </ol-sidebar-submenu>
+              <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+              <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
+              <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+            </div>
+          </div>
+
+          <!-- Footer: User Select Header Card (Figma #1149:82744) -->
+          <div class="p-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-slate-800/60 rounded-xl cursor-pointer transition-colors m-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+              <div class="truncate">
+                <div class="text-xs font-bold text-gray-900 dark:text-white truncate">Joseph McFall</div>
+                <div class="text-2xs text-gray-400 truncate">Giáo viên Toán</div>
+              </div>
+            </div>
+            <ol-icon name="chevron-sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
+          </div>
+        </div>
+
+        <div class="flex-1 bg-gray-50 dark:bg-slate-950 p-6 min-w-64 hidden sm:block">
+          <div class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">Trang làm việc giáo viên</div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            Layout Double sidebar cho phép truy cập nhanh các phân hệ nghiệp vụ chính từ cột rail bên trái, đồng thời giữ cấu trúc danh mục chi tiết ở cột bên phải.
+          </p>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 3: Các Biến Thể Sidebar Header (Figma Component Set #1149:82737) -->
+  <app-doc-example
+    title="3. Các Biến Thể Sidebar Header (Figma Component Set #1149:82737)"
+    description="3 biến thể header chính trong Figma: Type=Logo (logo dài), Type=Heading (tiêu đề ngăn kéo với icon info), Type=User select (thông tin tài khoản kèm chevron sort)."
+    [htmlCode]="sidebarHeadersCode"
+    [tsCode]="sidebarHeadersTs"
+  >
+    <div class="border border-default rounded-2xl p-6 bg-gray-50 dark:bg-slate-950">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Variant 1: Type=Logo -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3">
+          <div class="text-xs font-semibold text-brand-600 uppercase">1. Type=Logo (#1149:82742)</div>
+          <div class="flex items-center gap-2.5 pb-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">ÔL</div>
+            <div>
+              <span class="font-bold text-base text-gray-900 dark:text-white leading-none block">Ôn Luyện</span>
+              <span class="text-2xs text-gray-400 font-medium">Hệ Thống Luyện Thi AI</span>
+            </div>
+          </div>
+          <p class="text-2xs text-gray-400">Header logo dài đặt ở đỉnh Sidebar chính</p>
+        </div>
+
+        <!-- Variant 2: Type=Heading -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3">
+          <div class="text-xs font-semibold text-brand-600 uppercase">2. Type=Heading (#1149:82738)</div>
+          <div class="flex items-center gap-2 pb-2">
+            <ol-icon name="info-circle" size="md" class="text-gray-500"></ol-icon>
+            <span class="font-medium text-base text-gray-700 dark:text-gray-200">Tiêu đề ngăn kéo</span>
+          </div>
+          <p class="text-2xs text-gray-400">Dùng cho Drawer hoặc sidebar thông tin phụ</p>
+        </div>
+
+        <!-- Variant 3: Type=User select -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 space-y-3">
+          <div class="text-xs font-semibold text-brand-600 uppercase">3. Type=User select (#1149:82744)</div>
+          <div class="flex items-center justify-between p-2 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+              <div>
+                <div class="text-xs font-bold text-gray-900 dark:text-white">Joseph McFall</div>
+                <div class="text-2xs text-gray-400">Giáo viên Toán</div>
+              </div>
+            </div>
+            <ol-icon name="chevron-sort" size="xs" class="text-gray-400"></ol-icon>
+          </div>
+          <p class="text-2xs text-gray-400">Card người dùng chuyển đổi tài khoản</p>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 4: Các Trạng Thái Navigation List Item (Figma Component Set #1149:82699) -->
+  <app-doc-example
+    title="4. Trạng Thái Navigation List Item (Figma Component Set #1149:82699)"
+    description="Toàn bộ 8 trạng thái của dòng danh mục điều hướng: With icon (Initial, Hover/Active, Disabled), With badge (Initial, Hover/Active, Disabled), Non icon (State=Title), và Collapsed đa cấp."
+    [htmlCode]="sidebarItemStatesCode"
+    [tsCode]="sidebarItemStatesTs"
+  >
+    <div class="border border-default rounded-2xl p-6 bg-gray-50 dark:bg-slate-950">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. State=Initial -->
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 space-y-2">
+          <div class="text-2xs font-semibold text-gray-400 uppercase">State=Initial</div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <ol-icon name="check-circle" size="sm" class="text-gray-400"></ol-icon>
+              <span class="text-sm font-medium">Trang chủ</span>
+            </div>
+            <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+          </div>
+        </div>
+
+        <!-- 2. State=Hover/Active -->
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 space-y-2">
+          <div class="text-2xs font-semibold text-brand-600 uppercase">State=Hover/Active</div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/80 text-brand-700 dark:text-blue-300 font-semibold cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <ol-icon name="check-circle" size="sm" class="text-brand-600"></ol-icon>
+              <span class="text-sm">Bài tập</span>
+            </div>
+            <ol-icon name="angle-down" size="xs" class="text-brand-600"></ol-icon>
+          </div>
+        </div>
+
+        <!-- 3. State=With badge -->
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 space-y-2">
+          <div class="text-2xs font-semibold text-red-600 uppercase">Type=With badge</div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <ol-icon name="check-circle" size="sm" class="text-gray-400"></ol-icon>
+              <span class="text-sm font-medium">Tin nhắn</span>
+            </div>
+            <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-50 text-red-700 border border-red-200 px-1.5 text-2xs font-bold">4</span>
+          </div>
+        </div>
+
+        <!-- 4. State=Title -->
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-800 space-y-2">
+          <div class="text-2xs font-semibold text-gray-400 uppercase">State=Title (#3197:18998)</div>
+          <div class="p-2.5 text-2xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+            QUẢN LÝ HỆ THỐNG
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Sidebar API Reference</h2>
+    <app-doc-api-table componentName="SidebarComponent (ol-sidebar)" [properties]="sidebarApiProperties" />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Sidebar Item API Reference</h2>
+    <app-doc-api-table componentName="SidebarItemComponent (ol-sidebar-item)" [properties]="sidebarItemApiProperties" />
+  </div>
+</div>

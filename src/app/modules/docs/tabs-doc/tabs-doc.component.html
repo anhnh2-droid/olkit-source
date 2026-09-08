@@ -1,124 +1,475 @@
+<!-- Header & About Frame (Figma #5248:3534) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tabs</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400">ĐIỀU HƯỚNG</span>
   </div>
-  <p class="text-base text-body">
-    Sử dụng component Tabs tương tác với chuyển đổi nội dung mượt mà, hỗ trợ Underline & Pills variants, Badge đính kèm và điều khiển Next/Prev qua Actions.
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-bold tracking-tight text-heading">Thẻ tab (Nav tabs)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3283:24214</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Thanh tab hoàn chỉnh, chuyển giữa các mục nội dung trong cùng một màn.
   </p>
 </header>
 
-<!-- 1. Default Underline Tabs -->
-<app-doc-example
-  title="1. Default Underline Tabs"
-  description="Giao diện tab chuẩn có gạch chân, hỗ trợ trạng thái disabled và badge đính kèm."
-  [htmlCode]="defaultTabsCode"
-  [tsCode]="defaultTabsTs"
->
-  <div class="w-full">
-    <ol-tabs [(activeTab)]="activeTab1" (tabChange)="onTabChanged($event)">
-      <ol-tab-item title="Hồ sơ học viên" badge="Mới">
-        <p class="text-body leading-relaxed">
-          Thông tin tài khoản, điểm số tích lũy và tiến độ hoàn thành các khóa học luyện thi THPT Quốc Gia trên nền tảng Ôn Luyện.
-        </p>
-      </ol-tab-item>
-
-      <ol-tab-item title="Lịch sử thi thử">
-        <p class="text-body leading-relaxed">
-          Danh sách các bài thi thử Đánh giá Năng lực ĐHQG và kết quả phân tích phổ điểm chi tiết của từng chuyên đề.
-        </p>
-      </ol-tab-item>
-
-      <ol-tab-item title="Cài đặt thông báo">
-        <p class="text-body leading-relaxed">
-          Tùy chỉnh nhắc nhở giờ học hàng ngày qua Email hoặc Ứng dụng di động.
-        </p>
-      </ol-tab-item>
-
-      <ol-tab-item title="Khóa học VIP" [disabled]="true" badge="Pro">
-        <p class="text-body">Nội dung dành riêng cho tài khoản Premium.</p>
-      </ol-tab-item>
-    </ol-tabs>
-
-    @if (tabLogs().length > 0) {
-      <div class="mt-4 p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
-        <div class="text-slate-400 font-semibold mb-1">Event Logs (tabChange):</div>
-        @for (log of tabLogs(); track log) {
-          <div>{{ log }}</div>
-        }
-      </div>
-    }
-  </div>
-</app-doc-example>
-
-<!-- 2. Pills Variant Tabs -->
-<app-doc-example
-  title="2. Pills Variant Tabs"
-  description="Biến thể dạng viên thuốc nổi bật, thích hợp cho trang dashboard và bộ lọc."
-  [htmlCode]="pillsTabsCode"
->
-  <div class="w-full">
-    <ol-tabs variant="pills" [(activeTab)]="activeTabPills">
-      <ol-tab-item title="Tổng quan">
-        <p class="text-body leading-relaxed">Thống kê nhanh số lượng câu hỏi đã giải quyết trong tuần qua (Đã hoàn thành 124 câu).</p>
-      </ol-tab-item>
-      <ol-tab-item title="Phân tích điểm mạnh">
-        <p class="text-body leading-relaxed">Biểu đồ đánh giá kỹ năng Toán học đạt 9.2/10 và Đọc hiểu Logic đạt 8.8/10.</p>
-      </ol-tab-item>
-      <ol-tab-item title="Gợi ý ôn tập">
-        <p class="text-body leading-relaxed">Danh sách 5 đề thi được AI đề xuất riêng dựa trên các lỗi sai gần đây.</p>
-      </ol-tab-item>
-    </ol-tabs>
-  </div>
-</app-doc-example>
-
-<!-- 3. Programmatic Actions -->
-<app-doc-example
-  title="3. Programmatic Controls & Navigation"
-  description="Điều khiển chuyển tab từ xa bằng các method show(index), nextTab(), prevTab()."
-  [htmlCode]="actionsCode"
->
-  <div class="w-full space-y-4">
-    <div class="flex flex-wrap gap-2">
-      <ol-button size="sm" color="brand" (click)="myTabs.show(0)">Tab 1 (Hồ sơ)</ol-button>
-      <ol-button size="sm" color="brand" (click)="myTabs.show(1)">Tab 2 (Lịch sử)</ol-button>
-      <ol-button size="sm" color="brand" (click)="myTabs.show(2)">Tab 3 (Cài đặt)</ol-button>
-      <ol-button size="sm" color="secondary" (click)="myTabs.prevTab()">Tab trước (prev)</ol-button>
-      <ol-button size="sm" color="secondary" (click)="myTabs.nextTab()">Tab kế tiếp (next)</ol-button>
+<!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5248:3534) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-brand-600" />
+      <span>Trục & thuộc tính</span>
     </div>
-
-    <ol-tabs #myTabs>
-      <ol-tab-item title="Tab 1: Hồ sơ">
-        <p class="text-body">Dữ liệu hồ sơ học sinh và thông tin tài khoản.</p>
-      </ol-tab-item>
-      <ol-tab-item title="Tab 2: Lịch sử">
-        <p class="text-body">Lịch sử làm bài thi thử và bảng xếp hạng tuần.</p>
-      </ol-tab-item>
-      <ol-tab-item title="Tab 3: Cài đặt">
-        <p class="text-body">Cấu hình cá nhân và tùy chọn giao diện.</p>
-      </ol-tab-item>
-    </ol-tabs>
-  </div>
-</app-doc-example>
-
-<!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-  <div class="mb-6">
-    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Tabs Component API</h2>
-    <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-tabs&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-tab-item&gt;</code>.
+    <p class="text-xs text-body leading-relaxed">
+      <strong>Props:</strong> Type (Default · Pills · Button · Button group · Border bottom · Vertical with list item · Vertical pills) · Mobile (False · True).
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="ol-tabs"
-    [properties]="tabsProperties"
-    [events]="tabsEvents"
-    [methods]="tabsMethods"
-  />
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="monitor" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Tab "Hoạt động lớp / Bài tập / Học liệu" · Tab lọc báo cáo · Tab Đề thi / Ma trận.
+    </p>
+  </div>
 
-  <app-doc-api-table
-    componentName="ol-tab-item"
-    [properties]="itemProperties"
-  />
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Trục State của thẻ tab là trục thừa (chỉ có Initial) vì trạng thái nằm ở từng Mục tab con. Đủ trạng thái Focus và Disabled đã có ở component "Mục tab" (Nav item).
+    </p>
+  </div>
+</div>
+
+<!-- 2. Demo Showcase theo chuẩn 100% Figma node 3283:24214 -->
+<div class="space-y-8">
+  <!-- Ví dụ 1: Type = Default & Type = Border bottom, Mobile = False -->
+  <app-doc-example
+    title="1. Type: Default & Border bottom (Mobile = False)"
+    description="Thanh tab cơ bản dạng gạch chân thương hiệu (Underline/Border bottom) và tiêu đề mặc định với khoảng cách gap 24px (Figma #1149:80531 & #1149:80543)."
+    [htmlCode]="defaultAndBorderBottomCode"
+    [tsCode]="defaultAndBorderBottomTs"
+  >
+    <div class="space-y-6">
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Default, Mobile = False (Figma #1149:80531)
+        </h4>
+        <ol-tabs variant="default" [(selectedIndex)]="activeDefaultTab">
+          <ol-tab-item label="Trang chủ" icon="home">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tài khoản" icon="user-circle">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tệp tải về" icon="download">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Hỗ trợ" icon="user-headset">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
+          </ol-tab-item>
+        </ol-tabs>
+      </div>
+
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Border bottom, Mobile = False (Figma #1149:80543)
+        </h4>
+        <ol-tabs variant="border-bottom" [(selectedIndex)]="activeBorderBottomTab">
+          <ol-tab-item label="Trang chủ" icon="home">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tài khoản" icon="user-circle">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tệp tải về" icon="download">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Hỗ trợ" icon="user-headset">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
+          </ol-tab-item>
+        </ol-tabs>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 2: Type = Pills, Mobile = False -->
+  <app-doc-example
+    title="2. Type: Pills (Mobile = False)"
+    description="Các mục tab dạng viên thuốc bo tròn (rounded-full), trạng thái active nền xanh thương hiệu #2B4182 (Figma #1149:80549)."
+    [htmlCode]="pillsTabsCode"
+    [tsCode]="pillsTabsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-tabs variant="pills" [(selectedIndex)]="activePillsTab">
+        <ol-tab-item label="Trang chủ" icon="home">
+          <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+        </ol-tab-item>
+        <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+          <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt cấu hình...</div>
+        </ol-tab-item>
+        <ol-tab-item label="Tài khoản" icon="user-circle">
+          <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+        </ol-tab-item>
+        <ol-tab-item label="Tệp tải về" icon="download">
+          <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tài liệu...</div>
+        </ol-tab-item>
+        <ol-tab-item label="Hỗ trợ" icon="user-headset">
+          <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Liên hệ trợ giúp...</div>
+        </ol-tab-item>
+      </ol-tabs>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 3: Type = Button & Type = Button group, Mobile = False -->
+  <app-doc-example
+    title="3. Type: Button & Button group (Mobile = False)"
+    description="Kiểu nút bấm trong khung viền (Type = Button) và kiểu phân đoạn gộp liền khối (Type = Button group) (Figma #1149:80561 & #1149:80578)."
+    [htmlCode]="buttonAndGroupTabsCode"
+    [tsCode]="buttonAndGroupTabsTs"
+  >
+    <div class="space-y-6">
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Button, Mobile = False (Figma #1149:80561)
+        </h4>
+        <ol-tabs variant="button" [(selectedIndex)]="activeButtonTab">
+          <ol-tab-item label="Trang chủ" icon="home">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Bảng điều khiển chính...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tùy biến hiển thị...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tài khoản" icon="user-circle">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Tệp tải về" icon="download">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Danh sách tệp tài liệu...</div>
+          </ol-tab-item>
+          <ol-tab-item label="Hỗ trợ" icon="user-headset">
+            <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tổng đài giải đáp...</div>
+          </ol-tab-item>
+        </ol-tabs>
+      </div>
+
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Button group, Mobile = False (Figma #1149:80578)
+        </h4>
+        <ol-tabs variant="button-group" [(selectedIndex)]="activeButtonGroupTab">
+          <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+          <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+          <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+          <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+          <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+        </ol-tabs>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 4: Type = Vertical pills & Type = Vertical with list item, Mobile = False -->
+  <app-doc-example
+    title="4. Type: Vertical pills & Vertical with list item (Mobile = False)"
+    description="Điều hướng theo cột dọc: Vertical pills (160px width) và Vertical with list item (240px card container) (Figma #1149:80555 & #1149:80567)."
+    [htmlCode]="verticalTabsCode"
+    [tsCode]="verticalTabsTs"
+  >
+    <div class="space-y-8">
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+          Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555)
+        </h4>
+        <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default">
+          <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
+            <ol-tab-item label="Trang chủ" icon="home">
+              <div class="p-6 bg-gray-50 dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700">
+                <h4 class="font-bold text-gray-900 dark:text-white mb-2">Trang chủ</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
+              </div>
+            </ol-tab-item>
+            <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+              <div class="p-6 bg-gray-50 dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700">
+                <h4 class="font-bold text-gray-900 dark:text-white mb-2">Cài đặt</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
+              </div>
+            </ol-tab-item>
+            <ol-tab-item label="Tài khoản" icon="user-circle">
+              <div class="p-6 bg-gray-50 dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700">
+                <h4 class="font-bold text-gray-900 dark:text-white mb-2">Tài khoản</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân và thông tin lớp học.</p>
+              </div>
+            </ol-tab-item>
+            <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+            <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+          Type = Vertical with list item, Mobile = False (240px card container - Figma #1149:80567)
+        </h4>
+        <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default">
+          <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
+            <ol-tab-item label="Mục 1" icon="check-circle">
+              <div class="p-6 bg-gray-50 dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700">
+                <h4 class="font-bold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Nội dung chi tiết của phần học mục 1.</p>
+              </div>
+            </ol-tab-item>
+            <ol-tab-item label="Mục 2" icon="check-circle"></ol-tab-item>
+            <ol-tab-item label="Mục 3" icon="check-circle"></ol-tab-item>
+            <ol-tab-item label="Mục 4" icon="check-circle"></ol-tab-item>
+            <ol-tab-item label="Mục 5" icon="check-circle"></ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 5: Mobile = True -->
+  <app-doc-example
+    title="5. Mobile = True (Giao Diện Di Động Theo Chuẩn Figma)"
+    description="Quy chuẩn Figma cho Mobile = True: Dạng Dropdown Select (cho Default, Pills, Border bottom) và dạng Vertical Stack (cho Button, Button group) (Figma #1149:80537, #1149:80584, #1149:80590)."
+    [htmlCode]="mobileTabsCode"
+    [tsCode]="mobileTabsTs"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 5.1 Dropdown select -->
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Default / Pills / Border bottom (Mobile = True - Figma #1149:80537)
+        </h4>
+        <div class="w-full">
+          <ol-tabs variant="default" [mobile]="true" [(selectedIndex)]="activeMobileDropdownTab">
+            <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+            <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+              <div class="py-3 text-sm text-gray-600 dark:text-gray-300">Đang chọn tab: <strong>Cài đặt</strong></div>
+            </ol-tab-item>
+            <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+            <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+            <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+
+      <!-- 5.2 Vertical Button stack -->
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Button (Mobile = True - Figma #1149:80584)
+        </h4>
+        <div class="w-full">
+          <ol-tabs variant="button" [mobile]="true" [(selectedIndex)]="activeMobileButtonTab">
+            <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+            <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+            <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+            <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+            <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+
+      <!-- 5.3 Vertical Button group stack -->
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Button group (Mobile = True - Figma #1149:80590)
+        </h4>
+        <div class="w-full">
+          <ol-tabs variant="button-group" [mobile]="true" [(selectedIndex)]="activeMobileButtonGroupTab">
+            <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+            <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+            <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+            <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+            <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 6: Component Set Nav item (16 Biến thể Figma #1149:80596) -->
+  <app-doc-example
+    title="6. Mục Tab Đơn (Nav item - Figma Component Set #1149:80596)"
+    description="Toàn bộ 16 biến thể chuẩn Figma: 4 Type (Default · Pill · Border bottom · User select) × 4 State (Initial · Hover/Active · Focus · Disabled)."
+    [htmlCode]="navItemStatesCode"
+    [tsCode]="navItemStatesTs"
+  >
+    <div class="space-y-6">
+      <!-- Bảng 16 Biến thể Nav item chuẩn Figma -->
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Ma trận 16 Biến thể Mục Tab (Nav item) theo Figma Design System
+        </h4>
+
+        <table class="w-full text-left border-collapse min-w-175">
+          <thead>
+            <tr class="border-b border-gray-200 dark:border-slate-800 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              <th class="py-3 px-4">Type</th>
+              <th class="py-3 px-4">State = Initial</th>
+              <th class="py-3 px-4">State = Hover / Active</th>
+              <th class="py-3 px-4">State = Focus</th>
+              <th class="py-3 px-4">State = Disabled</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-slate-800/60 text-sm">
+            <!-- 1. Type = Default -->
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-900 dark:text-white">Default</td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 text-brand-600 dark:text-blue-400 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 px-2 py-1 bg-brand-100 dark:bg-brand-950/60 border-2 border-brand-600 rounded text-gray-600 dark:text-gray-300 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 text-gray-400 dark:text-gray-500 text-sm font-medium opacity-50">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 2. Type = Pill -->
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-900 dark:text-white">Pill</td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 py-2.5 px-4 text-gray-600 dark:text-gray-400 text-sm font-medium rounded-xl">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 py-2.5 px-4 bg-brand-600 text-white text-sm font-medium rounded-xl shadow-xs">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 py-2 px-3.5 bg-brand-100 dark:bg-brand-950/60 border-2 border-brand-600 rounded-full text-gray-600 dark:text-gray-300 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 py-2.5 px-4 text-gray-400 dark:text-gray-500 text-sm font-medium rounded-xl opacity-50">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 3. Type = Border bottom -->
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-900 dark:text-white">Border bottom</td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 pb-4 text-gray-600 dark:text-gray-400 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 pb-3 border-b-2 border-brand-600 text-brand-600 dark:text-blue-400 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 pb-3 border-b-2 border-brand-600 text-gray-600 dark:text-gray-300 text-sm font-medium">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-1.5 pb-4 text-gray-400 dark:text-gray-500 text-sm font-medium opacity-50">
+                  <ol-icon name="check-circle" size="xs" />
+                  <span>Mục 1</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 4. Type = User select -->
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-900 dark:text-white">User select</td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-2 p-2 rounded-xl">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" class="w-6 h-6 rounded-full object-cover" alt="" />
+                  <div class="flex flex-col text-left">
+                    <span class="text-xs font-medium text-gray-900 dark:text-white">cô Nguyễn Thị Lan</span>
+                    <span class="text-[11px] text-gray-500">giaovien@onluyen.vn</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-2 p-2 bg-gray-100 dark:bg-slate-800 rounded-xl">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" class="w-6 h-6 rounded-full object-cover" alt="" />
+                  <div class="flex flex-col text-left">
+                    <span class="text-xs font-medium text-gray-900 dark:text-white">cô Nguyễn Thị Lan</span>
+                    <span class="text-[11px] text-gray-500">giaovien@onluyen.vn</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-2 p-1.5 bg-brand-100 dark:bg-brand-950/60 border-2 border-brand-600 rounded-lg">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" class="w-6 h-6 rounded-full object-cover" alt="" />
+                  <div class="flex flex-col text-left">
+                    <span class="text-xs font-medium text-gray-900 dark:text-white">cô Nguyễn Thị Lan</span>
+                    <span class="text-[11px] text-gray-500">giaovien@onluyen.vn</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="inline-flex items-center gap-2 p-2 rounded-xl opacity-50">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" class="w-6 h-6 rounded-full object-cover" alt="" />
+                  <div class="flex flex-col text-left">
+                    <span class="text-xs font-medium text-gray-500">cô Nguyễn Thị Lan</span>
+                    <span class="text-[11px] text-gray-400">giaovien@onluyen.vn</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Tabs Component API (ol-tabs)</h2>
+    <app-doc-api-table
+      componentName="TabsComponent (ol-tabs)"
+      [properties]="tabsProperties"
+      [events]="tabsEvents"
+      [methods]="tabsMethods"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Tab Item Component API (ol-tab-item)</h2>
+    <app-doc-api-table componentName="TabItemComponent (ol-tab-item)" [properties]="itemProperties" />
+  </div>
 </div>

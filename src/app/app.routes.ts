@@ -72,6 +72,14 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/docs/button-group-doc/button-group-doc.component').then((m) => m.ButtonGroupDocComponent),
       },
       {
+        path: 'breadcrumb',
+        loadComponent: () => import('./modules/docs/breadcrumb-doc/breadcrumb-doc.component').then((m) => m.BreadcrumbDocComponent),
+      },
+      {
+        path: 'bottom-nav',
+        loadComponent: () => import('./modules/docs/bottom-nav-doc/bottom-nav-doc.component').then((m) => m.BottomNavDocComponent),
+      },
+      {
         path: 'card',
         loadComponent: () => import('./modules/docs/card-doc/card-doc.component').then((m) => m.CardDocComponent),
       },
@@ -140,12 +148,24 @@ export const routes: Routes = [
         loadComponent: () => import('./modules/docs/rating-doc/rating-doc.component').then((m) => m.RatingDocComponent),
       },
       {
+        path: 'sidebar',
+        loadComponent: () => import('./modules/docs/sidebar-doc/sidebar-doc.component').then((m) => m.SidebarDocComponent),
+      },
+      {
         path: 'skeleton',
         loadComponent: () => import('./modules/docs/skeleton-doc/skeleton-doc.component').then((m) => m.SkeletonDocComponent),
       },
       {
+        path: 'speed-dial',
+        loadComponent: () => import('./modules/docs/buttons-doc/buttons-doc.component').then((m) => m.ButtonsDocComponent),
+      },
+      {
         path: 'spinner',
         loadComponent: () => import('./modules/docs/spinner-doc/spinner-doc.component').then((m) => m.SpinnerDocComponent),
+      },
+      {
+        path: 'stepper',
+        loadComponent: () => import('./modules/docs/stepper-doc/stepper-doc.component').then((m) => m.StepperDocComponent),
       },
       {
         path: 'tabs',

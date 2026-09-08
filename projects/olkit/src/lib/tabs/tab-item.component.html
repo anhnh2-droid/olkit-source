@@ -1,5 +1,5 @@
 @if (isActive()) {
-  <div role="tabpanel" class="animate-in fade-in duration-200">
+  <div role="tabpanel" [attr.aria-labelledby]="tabId()" class="focus:outline-none animate-in fade-in duration-150">
     <ng-content />
   </div>
 }

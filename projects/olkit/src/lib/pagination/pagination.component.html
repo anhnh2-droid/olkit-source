@@ -1,41 +1,372 @@
-<nav aria-label="Page navigation">
-  <ul class="inline-flex -space-x-px text-sm">
-    <li>
+<div class="flex items-center gap-4 flex-wrap max-w-full">
+  <!-- 1. Type = Default (Figma #1149:81851) -->
+  @if (effectiveType() === 'default') {
+    <nav class="inline-flex -space-x-px rounded-xl shadow-xs isolate select-none" aria-label="Pagination">
+      <!-- Prev Button -->
       <button
         type="button"
         (click)="prev()"
-        [disabled]="currentPage() <= 1"
-        class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-body bg-neutral-primary border border-e-0 border-default rounded-s-base hover:bg-neutral-secondary-medium hover:text-heading cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        [disabled]="effectivePageIndex() <= 1"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        aria-label="Trang trước"
       >
-        Previous
+        <ol-icon name="angle-left" size="xs"></ol-icon>
       </button>
-    </li>
-    @for (page of [].constructor(totalPages()); track $index) {
-      <li>
-        <button
-          type="button"
-          (click)="goToPage($index + 1)"
-          class="flex items-center justify-center px-3 h-8 leading-tight border border-default cursor-pointer"
-          [class.text-blue-600]="currentPage() === ($index + 1)"
-          [class.bg-blue-50]="currentPage() === ($index + 1)"
-          [class.dark:bg-blue-900/30]="currentPage() === ($index + 1)"
-          [class.text-body]="currentPage() !== ($index + 1)"
-          [class.bg-neutral-primary]="currentPage() !== ($index + 1)"
-          [class.hover:bg-neutral-secondary-medium]="currentPage() !== ($index + 1)"
-        >
-          {{ $index + 1 }}
-        </button>
-      </li>
-    }
-    <li>
+
+      <!-- Pages Array -->
+      @for (page of visiblePages(); track $index) {
+        @if (page === 'ellipsis') {
+          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+            ...
+          </span>
+        } @else {
+          <button
+            type="button"
+            (click)="goToPage(page)"
+            [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+            [class]="
+              'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+              (page === effectivePageIndex()
+                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
+                : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+            "
+          >
+            {{ page }}
+          </button>
+        }
+      }
+
+      <!-- Next Button -->
       <button
         type="button"
         (click)="next()"
-        [disabled]="currentPage() >= totalPages()"
-        class="flex items-center justify-center px-3 h-8 leading-tight text-body bg-neutral-primary border border-default rounded-e-base hover:bg-neutral-secondary-medium hover:text-heading cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        aria-label="Trang sau"
       >
-        Next
+        <ol-icon name="angle-right" size="xs"></ol-icon>
       </button>
-    </li>
-  </ul>
-</nav>
+    </nav>
+  }
+
+  <!-- 2. Type = Arrows (Figma #1149:81864) -->
+  @if (effectiveType() === 'arrows') {
+    <nav class="inline-flex -space-x-px rounded-xl shadow-xs isolate select-none" aria-label="Pagination">
+      <button
+        type="button"
+        (click)="prev()"
+        [disabled]="effectivePageIndex() <= 1"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+      >
+        <ol-icon name="angle-left" size="xs"></ol-icon>
+      </button>
+
+      <span class="relative inline-flex items-center justify-center px-4 h-9 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+        {{ effectivePageIndex() }} trên {{ calculatedTotalPages() }}
+      </span>
+
+      <button
+        type="button"
+        (click)="next()"
+        [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+      >
+        <ol-icon name="angle-right" size="xs"></ol-icon>
+      </button>
+    </nav>
+  }
+
+  <!-- 3. Type = Dropdown & buttons (Figma #1149:81868) -->
+  @if (effectiveType() === 'dropdown-buttons') {
+    <div class="inline-flex items-center gap-3 select-none flex-wrap">
+      <!-- Dropdown button -->
+      <div class="relative inline-flex items-center">
+        <select
+          [value]="effectivePageIndex()"
+          (change)="goToPage(+$any($event.target).value)"
+          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
+        >
+          @for (p of [].constructor(calculatedTotalPages()); track $index; let i = $index) {
+            <option [value]="i + 1">{{ (i + 1) < 10 ? '0' + (i + 1) : (i + 1) }}</option>
+          }
+        </select>
+        <ol-icon name="angle-down" size="xs" class="pointer-events-none absolute right-2.5 text-gray-500" />
+      </div>
+
+      <!-- Helper info -->
+      <span class="px-3.5 py-2 bg-gray-100 dark:bg-slate-800/60 rounded-xl text-sm font-medium text-gray-400 dark:text-gray-500 select-none whitespace-nowrap">
+        của {{ calculatedTotalPages() }} trang
+      </span>
+
+      <!-- Buttons -->
+      <div class="inline-flex -space-x-px rounded-xl shadow-xs isolate shrink-0">
+        <button
+          type="button"
+          (click)="prev()"
+          [disabled]="effectivePageIndex() <= 1"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+        >
+          <ol-icon name="angle-left" size="xs"></ol-icon>
+        </button>
+        <button
+          type="button"
+          (click)="next()"
+          [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+        >
+          <ol-icon name="angle-right" size="xs"></ol-icon>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- 4. Type = Text buttons (Figma #1149:81874) -->
+  @if (effectiveType() === 'text-buttons') {
+    <nav class="inline-flex -space-x-px rounded-xl shadow-xs isolate select-none max-w-full overflow-x-auto" aria-label="Pagination">
+      <!-- Trang trước -->
+      <button
+        type="button"
+        (click)="prev()"
+        [disabled]="effectivePageIndex() <= 1"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+      >
+        Trang trước
+      </button>
+
+      <!-- Pages -->
+      @for (page of visiblePages(); track $index) {
+        @if (page === 'ellipsis') {
+          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+            ...
+          </span>
+        } @else {
+          <button
+            type="button"
+            (click)="goToPage(page)"
+            [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+            [class]="
+              'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+              (page === effectivePageIndex()
+                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
+                : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+            "
+          >
+            {{ page }}
+          </button>
+        }
+      }
+
+      <!-- Trang sau -->
+      <button
+        type="button"
+        (click)="next()"
+        [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+      >
+        Trang sau
+      </button>
+    </nav>
+  }
+
+  <!-- 5. Type = Two buttons (Figma #1149:81887) -->
+  @if (effectiveType() === 'two-buttons') {
+    <div class="inline-flex items-center gap-3 select-none flex-wrap">
+      <button
+        type="button"
+        (click)="prev()"
+        [disabled]="effectivePageIndex() <= 1"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+      >
+        <ol-icon name="arrow-left" size="xs" />
+        <span>Trang trước</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="next()"
+        [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+      >
+        <span>Trang sau</span>
+        <ol-icon name="arrow-right" size="xs" />
+      </button>
+    </div>
+  }
+
+  <!-- 6. Type = Buttons & helper text (Figma #1149:80890) -->
+  @if (effectiveType() === 'buttons-helper') {
+    <div class="flex flex-col items-center gap-3 select-none">
+      @if (showText()) {
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-300 text-center whitespace-nowrap">
+          Hiển thị từ <strong class="text-gray-900 dark:text-white font-semibold">{{ startRecord() }}</strong> đến <strong class="text-gray-900 dark:text-white font-semibold">{{ endRecord() }}</strong> trong <strong class="text-gray-900 dark:text-white font-semibold">{{ total() }}</strong> dữ liệu
+        </p>
+      }
+      <div class="inline-flex -space-x-px rounded-xl shadow-xs isolate shrink-0">
+        <button
+          type="button"
+          (click)="prev()"
+          [disabled]="effectivePageIndex() <= 1"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        >
+          Trước
+        </button>
+        <button
+          type="button"
+          (click)="next()"
+          [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        >
+          Sau
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- 7. Type = With dropdown (Figma #1149:81895) -->
+  @if (effectiveType() === 'with-dropdown') {
+    <div class="inline-flex items-center gap-4 select-none flex-wrap">
+      <nav class="inline-flex -space-x-px rounded-xl shadow-xs isolate max-w-full overflow-x-auto" aria-label="Pagination">
+        <button
+          type="button"
+          (click)="prev()"
+          [disabled]="effectivePageIndex() <= 1"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+        >
+          Trang trước
+        </button>
+
+        @for (page of visiblePages(); track $index) {
+          @if (page === 'ellipsis') {
+            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+              ...
+            </span>
+          } @else {
+            <button
+              type="button"
+              (click)="goToPage(page)"
+              [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+              [class]="
+                'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+                (page === effectivePageIndex()
+                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
+                  : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+              "
+            >
+              {{ page }}
+            </button>
+          }
+        }
+
+        <button
+          type="button"
+          (click)="next()"
+          [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+        >
+          Trang sau
+        </button>
+      </nav>
+
+      <!-- Dropdown select size -->
+      <div class="relative inline-flex items-center shrink-0">
+        <select
+          [value]="pageSize()"
+          (change)="onPageSizeSelect($event)"
+          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
+        >
+          @for (opt of pageSizeOptions(); track opt) {
+            <option [value]="opt">{{ opt }} mỗi trang</option>
+          }
+        </select>
+        <ol-icon name="angle-down" size="xs" class="pointer-events-none absolute right-2.5 text-gray-500" />
+      </div>
+    </div>
+  }
+
+  <!-- 8. Type = With input (Figma #1149:81910) -->
+  @if (effectiveType() === 'with-input') {
+    <div class="inline-flex items-center gap-4 select-none flex-wrap">
+      <nav class="inline-flex -space-x-px rounded-xl shadow-xs isolate max-w-full overflow-x-auto" aria-label="Pagination">
+        <button
+          type="button"
+          (click)="prev()"
+          [disabled]="effectivePageIndex() <= 1"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+        >
+          Trang trước
+        </button>
+
+        @for (page of visiblePages(); track $index) {
+          @if (page === 'ellipsis') {
+            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+              ...
+            </span>
+          } @else {
+            <button
+              type="button"
+              (click)="goToPage(page)"
+              [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+              [class]="
+                'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
+                (page === effectivePageIndex()
+                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
+                  : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+              "
+            >
+              {{ page }}
+            </button>
+          }
+        }
+
+        <button
+          type="button"
+          (click)="next()"
+          [disabled]="effectivePageIndex() >= calculatedTotalPages()"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+        >
+          Trang sau
+        </button>
+      </nav>
+
+      <!-- Input Jump -->
+      <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 whitespace-nowrap shrink-0">
+        <span>Đi tới</span>
+        <input
+          type="number"
+          min="1"
+          [max]="calculatedTotalPages()"
+          [ngModel]="jumpPageValue()"
+          (ngModelChange)="jumpPageValue.set($event)"
+          (keydown.enter)="handleJump()"
+          placeholder="199"
+          class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
+        />
+        <span>trang</span>
+      </div>
+    </div>
+  }
+
+  <!-- 9. Type = Simple with input (Figma #1149:81928) -->
+  @if (effectiveType() === 'simple-input') {
+    <div class="inline-flex items-center gap-3 select-none flex-wrap">
+      <span class="text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">Đi tới trang</span>
+      <input
+        type="number"
+        min="1"
+        [max]="calculatedTotalPages()"
+        [ngModel]="jumpPageValue()"
+        (ngModelChange)="jumpPageValue.set($event)"
+        (keydown.enter)="handleJump()"
+        placeholder="20"
+        class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
+      />
+      <button
+        type="button"
+        (click)="handleJump()"
+        class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-xl shadow-xs cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Đi
+      </button>
+    </div>
+  }
+</div>

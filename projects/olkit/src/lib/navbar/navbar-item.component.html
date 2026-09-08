@@ -1,12 +1,17 @@
-<li>
-  <a
-    [href]="href()"
-    class="block py-2 px-3 rounded-base md:p-0"
-    [class.text-fg-brand]="active()"
-    [class.font-semibold]="active()"
-    [class.text-body]="!active()"
-    [class.hover:text-heading]="!active()"
-  >
-    <ng-content />
-  </a>
-</li>
+<a
+  [routerLink]="routerLink() || undefined"
+  [routerLinkActive]="routerLinkActive()"
+  [routerLinkActiveOptions]="routerLinkActiveOptions()"
+  [href]="href() || undefined"
+  [class]="itemClasses()"
+  [attr.aria-disabled]="disabled()"
+>
+  @if (icon()) {
+    <ol-icon [name]="icon()!" size="sm" class="shrink-0"></ol-icon>
+  }
+  @if (label()) {
+    <span class="whitespace-nowrap">{{ label() }}</span>
+  }
+  <ng-content />
+</a>
+

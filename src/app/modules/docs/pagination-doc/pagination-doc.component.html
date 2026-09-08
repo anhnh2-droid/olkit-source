@@ -1,32 +1,36 @@
+<!-- Header & About Frame (Figma #5248:4260) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phân trang (Pagination)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400">ĐIỀU HƯỚNG</span>
+  </div>
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-bold tracking-tight text-heading">Phân trang (Pagination)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:22482</span>
   </div>
   <p class="text-base text-body leading-relaxed">
-    Điều hướng phân trang dữ liệu cho bảng danh sách học sinh, thư viện đề thi và lịch sử giao dịch.
+    Chuyển trang cho danh sách dài.
   </p>
 </header>
 
-<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5248:4260) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
-      <span>About / Định nghĩa</span>
+      <ol-icon name="layers" size="xs" class="text-brand-600" />
+      <span>Trục & thuộc tính</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Phân trang chia nhỏ tập dữ liệu lớn thành từng trang có kích thước cố định để tối ưu hiệu năng tải trang và trải nghiệm xem của người dùng.
+      <strong>Props:</strong> Type (Default · Arrows · Dropdown & buttons · Text buttons · Two buttons · Buttons & helper text · With dropdown · With input · Simple with input) · Text · Show text.
     </p>
   </div>
 
   <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="monitor" size="xs" class="text-emerald-600" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Chân bảng danh sách học sinh trong lớp · Kho tài liệu và đề thi trắc nghiệm · Bảng chấm điểm bài kiểm tra.
+      Danh sách học sinh · Danh sách bài tập · Kết quả tìm câu hỏi trong ngân hàng · Bảng báo cáo.
     </p>
   </div>
 
@@ -36,49 +40,173 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nút trang hiện tại được tô màu nền xanh thương hiệu #2B4182. Nút Previous bị vô hiệu hóa khi ở trang 1 và nút Next bị vô hiệu hóa khi ở trang cuối.
+      Trang hiện tại để nút Color=Brand (nền navy #2B4182, chữ trắng), KHÔNG dùng State=Hover (đó là trạng thái rê chuột). Nút "Trang trước" ở trang đầu và "Trang sau" ở trang cuối để State=Disabled.
     </p>
   </div>
 </div>
 
-<!-- 1. Default Pagination -->
-<app-doc-example
-  title="1. Phân trang cơ bản (Default Pagination)"
-  description="Phân trang dữ liệu với signal [(currentPage)] hai chiều và 5 trang mẫu."
-  [htmlCode]="paginationCode"
-  [tsCode]="commonTs"
->
-  <div class="space-y-4 py-2">
-    <div class="flex items-center justify-between p-4 bg-neutral-secondary border border-default rounded-xl">
-      <span class="text-xs text-body">
-        Đang xem trang <strong class="text-heading font-bold">{{ currentPage() }}</strong> / 5
-      </span>
-      <ol-pagination [(currentPage)]="currentPage" [totalPages]="5" />
+<!-- 2. Demo Showcase với 9 Biến thể độc lập theo chuẩn Figma 3284:22482 -->
+<div class="space-y-8">
+  <!-- Ví dụ 1: Type = Default -->
+  <app-doc-example
+    title="1. Type: Default (Thanh Phân Trang Liền Khối)"
+    description="Thanh phân trang chuẩn liền khối, nút trang kích hoạt có nền navy #2B4182 chữ trắng (Figma #1149:81851)."
+    [htmlCode]="typeDefaultCode"
+    [tsCode]="typeDefaultTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="default"
+        [total]="100"
+        [pageSize]="10"
+        [(pageIndex)]="page1"
+      />
     </div>
-  </div>
-</app-doc-example>
+  </app-doc-example>
 
-<!-- 2. Big Pagination -->
-<app-doc-example
-  title="2. Danh sách nhiều trang (12 trang)"
-  description="Hiển thị phân trang cho tập dữ liệu lớn."
-  [htmlCode]="bigPaginationCode"
-  [tsCode]="commonTs"
->
-  <div class="space-y-4 py-2">
-    <div class="flex items-center justify-between p-4 bg-neutral-secondary border border-default rounded-xl">
-      <span class="text-xs text-body">
-        Đang xem trang <strong class="text-heading font-bold">{{ currentBigPage() }}</strong> / 12
-      </span>
-      <ol-pagination [(currentPage)]="currentBigPage" [totalPages]="12" />
+  <!-- Ví dụ 2: Type = Arrows -->
+  <app-doc-example
+    title="2. Type: Arrows (Phân Trang Rút Gọn Mũi Tên)"
+    description="Dạng rút gọn hai nút mũi tên kèm văn bản hiển thị '1 trên 99' ở giữa (Figma #1149:81864)."
+    [htmlCode]="typeArrowsCode"
+    [tsCode]="typeArrowsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="arrows"
+        [total]="990"
+        [pageSize]="10"
+        [(pageIndex)]="page2"
+      />
     </div>
-  </div>
-</app-doc-example>
+  </app-doc-example>
+
+  <!-- Ví dụ 3: Type = Dropdown & buttons -->
+  <app-doc-example
+    title="3. Type: Dropdown & buttons (Chọn Trang Qua Dropdown)"
+    description="Chọn trang nhanh qua menu thả xuống '03' + 'của 99 trang' + nhóm 2 nút tiến lùi (Figma #1149:81868)."
+    [htmlCode]="typeDropdownButtonsCode"
+    [tsCode]="typeDropdownButtonsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="dropdown-buttons"
+        [total]="990"
+        [pageSize]="10"
+        [(pageIndex)]="page3"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 4: Type = Text buttons -->
+  <app-doc-example
+    title="4. Type: Text buttons (Nút Văn Bản 'Trang Trước' / 'Trang Sau')"
+    description="Hai nút đầu và cuối hiển thị rõ ràng chữ 'Trang trước' và 'Trang sau' trên 1 dòng duy nhất (Figma #1149:81874)."
+    [htmlCode]="typeTextButtonsCode"
+    [tsCode]="typeTextButtonsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="text-buttons"
+        [total]="990"
+        [pageSize]="10"
+        [(pageIndex)]="page4"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 5: Type = Two buttons -->
+  <app-doc-example
+    title="5. Type: Two buttons (Hai Nút Độc Lập)"
+    description="Hai nút bấm 'Trang trước' và 'Trang sau' riêng biệt có icon mũi tên (Figma #1149:81887)."
+    [htmlCode]="typeTwoButtonsCode"
+    [tsCode]="typeTwoButtonsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="two-buttons"
+        [total]="100"
+        [pageSize]="10"
+        [(pageIndex)]="page5"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 6: Type = Buttons & helper text -->
+  <app-doc-example
+    title="6. Type: Buttons & helper text (Kèm Văn Bản Thông Kê)"
+    description="Hiển thị dòng văn bản 'Hiển thị từ 1 đến 10 trong 100 dữ liệu' bên trên nhóm nút 'Trước' / 'Sau' (Figma #1149:81890)."
+    [htmlCode]="typeButtonsHelperCode"
+    [tsCode]="typeButtonsHelperTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto flex justify-center">
+      <ol-pagination
+        type="buttons-helper"
+        [total]="100"
+        [pageSize]="10"
+        [(pageIndex)]="page6"
+        [showText]="true"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 7: Type = With dropdown -->
+  <app-doc-example
+    title="7. Type: With dropdown (Kèm Bộ Chọn Số Lượng Mỗi Trang)"
+    description="Thanh phân trang đi kèm menu thả xuống tùy chọn '10 mỗi trang' (Figma #1149:81895)."
+    [htmlCode]="typeWithDropdownCode"
+    [tsCode]="typeWithDropdownTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="with-dropdown"
+        [total]="990"
+        [pageSize]="10"
+        [pageSizeOptions]="[10, 20, 50, 100]"
+        [(pageIndex)]="page7"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 8: Type = With input -->
+  <app-doc-example
+    title="8. Type: With input (Kèm Ô Nhập Nhảy Trang)"
+    description="Thanh phân trang đi kèm ô nhập liệu 'Đi tới [ 199 ] trang' (Figma #1149:81910)."
+    [htmlCode]="typeWithInputCode"
+    [tsCode]="typeWithInputTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="with-input"
+        [total]="990"
+        [pageSize]="10"
+        [(pageIndex)]="page8"
+      />
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 9: Type = Simple with input -->
+  <app-doc-example
+    title="9. Type: Simple with input (Nhảy Trang Đơn Giản)"
+    description="Ô nhập 'Đi tới trang [ 20 ]' kèm nút bấm 'Đi' màu xanh thương hiệu (Figma #1149:81928)."
+    [htmlCode]="typeSimpleInputCode"
+    [tsCode]="typeSimpleInputTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-pagination
+        type="simple-input"
+        [total]="990"
+        [pageSize]="10"
+        [(pageIndex)]="page9"
+      />
+    </div>
+  </app-doc-example>
+</div>
 
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Pagination API Reference</h2>
+    <h2 class="text-xl font-bold text-heading mb-4">Pagination Component API (ol-pagination)</h2>
     <app-doc-api-table
       componentName="PaginationComponent (ol-pagination)"
       [properties]="paginationApiProperties"

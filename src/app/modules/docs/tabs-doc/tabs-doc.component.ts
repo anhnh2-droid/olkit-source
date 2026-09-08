@@ -1,122 +1,418 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { TabsComponent, TabItemComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tabs-doc',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, TabsComponent, TabItemComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsDocComponent {
-  readonly activeTab1 = signal<number>(0);
-  readonly activeTabPills = signal<number>(1);
-  readonly tabLogs = signal<string[]>([]);
+  // Signals for interactive live demos
+  readonly activeDefaultTab = signal<number>(1); // Cài đặt
+  readonly activeBorderBottomTab = signal<number>(1);
+  readonly activePillsTab = signal<number>(1);
+  readonly activeButtonTab = signal<number>(0);
+  readonly activeButtonGroupTab = signal<number>(0);
+  readonly activeVerticalPillsTab = signal<number>(1);
+  readonly activeVerticalListTab = signal<number>(0);
+  readonly activeMobileDropdownTab = signal<number>(1);
+  readonly activeMobileButtonTab = signal<number>(0);
+  readonly activeMobileButtonGroupTab = signal<number>(0);
 
-  onTabChanged(event: { index: number; id?: string; title: string }): void {
-    const time = new Date().toLocaleTimeString();
-    this.tabLogs.update((logs) => [`[${time}] Đã chuyển sang tab #${event.index}: "${event.title}"`, ...logs.slice(0, 4)]);
-  }
-
-  readonly defaultTabsCode = `<ol-tabs [(activeTab)]="currentTab" (tabChange)="onTabChanged($event)">
-  <ol-tab-item title="Hồ sơ học viên" badge="Mới">
-    <p class="text-body leading-relaxed">
-      Thông tin tài khoản, điểm số tích lũy và tiến độ hoàn thành các khóa học luyện thi THPT Quốc Gia.
-    </p>
+  // 1. Default & Border Bottom Code & TS
+  readonly defaultAndBorderBottomCode = `<!-- 1.1 Type = Default, Mobile = False (Figma #1149:80531) -->
+<ol-tabs variant="default" [(selectedIndex)]="activeTab">
+  <ol-tab-item label="Trang chủ" icon="home">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
   </ol-tab-item>
-
-  <ol-tab-item title="Lịch sử thi thử">
-    <p class="text-body leading-relaxed">
-      Danh sách các bài thi thử Đánh giá Năng lực ĐHQG và kết quả phân tích phổ điểm chi tiết.
-    </p>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
   </ol-tab-item>
-
-  <ol-tab-item title="Cài đặt thông báo">
-    <p class="text-body leading-relaxed">
-      Tùy chỉnh nhắc nhở giờ học hàng ngày qua Email hoặc Ứng dụng di động.
-    </p>
+  <ol-tab-item label="Tài khoản" icon="user-circle">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
   </ol-tab-item>
-
-  <ol-tab-item title="Khóa học VIP" [disabled]="true" badge="Pro">
-    <p class="text-body">Nội dung dành riêng cho tài khoản Premium.</p>
+  <ol-tab-item label="Tệp tải về" icon="download">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
   </ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
+  </ol-tab-item>
+</ol-tabs>
+
+<!-- 1.2 Type = Border bottom, Mobile = False (Figma #1149:80543) -->
+<ol-tabs variant="border-bottom" [(selectedIndex)]="activeTab">
+  <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+  <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+  <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
 </ol-tabs>`;
 
-  readonly defaultTabsTs = `import { Component, signal } from '@angular/core';
-import { TabsComponent, TabItemComponent } from '@onluyen/olkit/tabs';
+  readonly defaultAndBorderBottomTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
 
 @Component({
-  selector: 'app-student-profile',
+  selector: 'app-default-tabs-example',
   standalone: true,
-  imports: [TabsComponent, TabItemComponent],
-  templateUrl: './student-profile.html',
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './default-tabs-example.component.html'
 })
-export class StudentProfileComponent {
-  readonly currentTab = signal<number>(0);
-
-  onTabChanged(event: { index: number; title: string }): void {
-    console.log('Active tab index:', event.index);
-  }
+export class DefaultTabsExampleComponent {
+  readonly activeTab = signal<number>(1);
 }`;
 
-  readonly pillsTabsCode = `<ol-tabs variant="pills" [(activeTab)]="pillsTab">
-  <ol-tab-item title="Tổng quan">
-    <p class="text-body">Thống kê nhanh số lượng câu hỏi đã giải quyết trong tuần qua.</p>
+  // 2. Pills Tabs Code & TS
+  readonly pillsTabsCode = `<!-- Type = Pills, Mobile = False (Figma #1149:80549) -->
+<ol-tabs variant="pills" [(selectedIndex)]="activePillsTab">
+  <ol-tab-item label="Trang chủ" icon="home">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
   </ol-tab-item>
-  <ol-tab-item title="Phân tích điểm mạnh">
-    <p class="text-body">Biểu đồ đánh giá kỹ năng Toán học và Đọc hiểu Logic.</p>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt cấu hình...</div>
   </ol-tab-item>
-  <ol-tab-item title="Gợi ý ôn tập">
-    <p class="text-body">Danh sách đề thi được AI đề xuất riêng cho bạn.</p>
+  <ol-tab-item label="Tài khoản" icon="user-circle">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Tệp tải về" icon="download">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tài liệu...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Liên hệ trợ giúp...</div>
   </ol-tab-item>
 </ol-tabs>`;
 
-  readonly actionsCode = `<!-- Điều khiển bằng Methods: show(index), nextTab(), prevTab() -->
-<div class="flex flex-wrap gap-2 mb-4">
-  <ol-button size="sm" color="brand" (click)="myTabs.show(0)">Tab 1 (Hồ sơ)</ol-button>
-  <ol-button size="sm" color="brand" (click)="myTabs.show(1)">Tab 2 (Lịch sử)</ol-button>
-  <ol-button size="sm" color="brand" (click)="myTabs.show(2)">Tab 3 (Cài đặt)</ol-button>
-  <ol-button size="sm" color="secondary" (click)="myTabs.prevTab()">Tab trước (prev)</ol-button>
-  <ol-button size="sm" color="secondary" (click)="myTabs.nextTab()">Tab kế tiếp (next)</ol-button>
+  readonly pillsTabsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-pills-tabs-example',
+  standalone: true,
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './pills-tabs-example.component.html'
+})
+export class PillsTabsExampleComponent {
+  readonly activePillsTab = signal<number>(1);
+}`;
+
+  // 3. Button & Button Group Code & TS
+  readonly buttonAndGroupTabsCode = `<!-- 3.1 Type = Button, Mobile = False (Figma #1149:80561) -->
+<ol-tabs variant="button" [(selectedIndex)]="activeButtonTab">
+  <ol-tab-item label="Trang chủ" icon="home">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Bảng điều khiển chính...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tùy biến hiển thị...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Tài khoản" icon="user-circle">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Tệp tải về" icon="download">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Danh sách tệp tài liệu...</div>
+  </ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tổng đài giải đáp...</div>
+  </ol-tab-item>
+</ol-tabs>
+
+<!-- 3.2 Type = Button group, Mobile = False (Figma #1149:80578) -->
+<ol-tabs variant="button-group" [(selectedIndex)]="activeButtonGroupTab">
+  <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+  <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+  <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+</ol-tabs>`;
+
+  readonly buttonAndGroupTabsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-button-tabs-example',
+  standalone: true,
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './button-tabs-example.component.html'
+})
+export class ButtonTabsExampleComponent {
+  readonly activeButtonTab = signal<number>(0);
+  readonly activeButtonGroupTab = signal<number>(0);
+}`;
+
+  // 4. Vertical Pills & Vertical with List Item Code & TS
+  readonly verticalTabsCode = `<!-- 4.1 Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555) -->
+<ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
+  <ol-tab-item label="Trang chủ" icon="home">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Trang chủ</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
+    </div>
+  </ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Cài đặt</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
+    </div>
+  </ol-tab-item>
+  <ol-tab-item label="Tài khoản" icon="user-circle">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Tài khoản</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân và thông tin lớp học.</p>
+    </div>
+  </ol-tab-item>
+  <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+</ol-tabs>
+
+<!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
+<ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
+  <ol-tab-item label="Mục 1" icon="check-circle">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300">Nội dung chi tiết của phần học mục 1.</p>
+    </div>
+  </ol-tab-item>
+  <ol-tab-item label="Mục 2" icon="check-circle"></ol-tab-item>
+  <ol-tab-item label="Mục 3" icon="check-circle"></ol-tab-item>
+  <ol-tab-item label="Mục 4" icon="check-circle"></ol-tab-item>
+  <ol-tab-item label="Mục 5" icon="check-circle"></ol-tab-item>
+</ol-tabs>`;
+
+  readonly verticalTabsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vertical-tabs-example',
+  standalone: true,
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './vertical-tabs-example.component.html'
+})
+export class VerticalTabsExampleComponent {
+  readonly activeVerticalPillsTab = signal<number>(1);
+  readonly activeVerticalListTab = signal<number>(0);
+}`;
+
+  // 5. Mobile Tabs Code & TS
+  readonly mobileTabsCode = `<!-- 5.1 Mobile = True (Dropdown Select - Figma #1149:80537, #1149:80539, #1149:80541) -->
+<div class="w-full max-w-sm">
+  <ol-tabs variant="default" [mobile]="true" [(selectedIndex)]="activeMobileDropdownTab">
+    <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+      <div class="py-3 text-sm text-gray-600 dark:text-gray-300">Đang chọn: Cài đặt</div>
+    </ol-tab-item>
+    <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+    <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  </ol-tabs>
 </div>
 
-<ol-tabs #myTabs>
-  <ol-tab-item title="Tab 1: Hồ sơ">
-    <p class="text-body">Dữ liệu hồ sơ học sinh.</p>
+<!-- 5.2 Mobile = True (Vertical Stack Button - Figma #1149:80584) -->
+<div class="w-full max-w-sm">
+  <ol-tabs variant="button" [mobile]="true" [(selectedIndex)]="activeMobileButtonTab">
+    <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+    <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+    <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  </ol-tabs>
+</div>
+
+<!-- 5.3 Mobile = True (Vertical Stack Button group - Figma #1149:80590) -->
+<div class="w-full max-w-sm">
+  <ol-tabs variant="button-group" [mobile]="true" [(selectedIndex)]="activeMobileButtonGroupTab">
+    <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
+    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+    <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
+    <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  </ol-tabs>
+</div>`;
+
+  readonly mobileTabsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-mobile-tabs-example',
+  standalone: true,
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './mobile-tabs-example.component.html'
+})
+export class MobileTabsExampleComponent {
+  readonly activeMobileDropdownTab = signal<number>(1);
+  readonly activeMobileButtonTab = signal<number>(0);
+  readonly activeMobileButtonGroupTab = signal<number>(0);
+}`;
+
+  // 6. Nav Item Component Set Code & TS (Figma #1149:80596)
+  readonly navItemStatesCode = `<!-- Component Set: Nav item (Figma #1149:80596) -->
+<!-- 16 Biến thể gồm 4 Type (Default, Pill, Border bottom, User select) × 4 State (Initial, Hover/Active, Focus, Disabled) -->
+
+<!-- Type = User select Live Integration -->
+<ol-tabs variant="vertical-list" [(selectedIndex)]="activeUserSelectTab">
+  <ol-tab-item
+    label="cô Nguyễn Thị Lan"
+    helper="giaovien@onluyen.vn"
+    avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"
+  >
+    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
+    </div>
   </ol-tab-item>
-  <ol-tab-item title="Tab 2: Lịch sử">
-    <p class="text-body">Lịch sử làm bài thi thử.</p>
+
+  <ol-tab-item
+    label="thầy Trần Văn Hùng"
+    helper="hungtv@onluyen.vn"
+    avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces"
+  >
+    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
+    </div>
   </ol-tab-item>
-  <ol-tab-item title="Tab 3: Cài đặt">
-    <p class="text-body">Cấu hình cá nhân.</p>
+
+  <ol-tab-item
+    label="cô Lê Thu Hà"
+    helper="halt@onluyen.vn"
+    avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces"
+    [disabled]="true"
+  >
+    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+      <p class="text-sm text-gray-500">Tài khoản tạm thời vắng mặt</p>
+    </div>
   </ol-tab-item>
 </ol-tabs>`;
 
-  // API Reference Metadata
+  readonly navItemStatesTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-nav-item-states-example',
+  standalone: true,
+  imports: [CommonModule, TabsComponent, TabItemComponent],
+  templateUrl: './nav-item-states-example.component.html'
+})
+export class NavItemStatesExampleComponent {
+  readonly activeUserSelectTab = signal<number>(0);
+}`;
+
+  // API Reference definitions
   readonly tabsProperties: DocApiProperty[] = [
-    { name: '[(activeTab)]', type: 'number | string (model signal)', default: '0', description: 'Chỉ mục (index) hoặc ID của tab đang được chọn.' },
-    { name: 'variant', type: "'underline' | 'pills' | 'card'", default: "'underline'", description: 'Kiểu giao diện thanh tab navigation (gạch chân hoặc dạng viên thuốc pills).' },
+    {
+      name: 'variant',
+      type: "'default' | 'border-bottom' | 'pills' | 'button' | 'button-group' | 'vertical-pills' | 'vertical-list'",
+      default: "'default'",
+      description: 'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).'
+    },
+    {
+      name: 'mobile',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Thuộc tính Mobile (False · True) theo Figma: Tự động chuyển sang Dropdown Select hoặc Xếp dọc khối nút bấm.'
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Kích thước padding, font-size của nút tab.'
+    },
+    {
+      name: 'selectedIndex',
+      type: 'model<number>',
+      default: '0',
+      description: 'Index tab được kích hoạt (hỗ trợ two-way binding [(selectedIndex)]).'
+    },
+    {
+      name: 'fullWidth',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Kéo giãn các nút tab chia đều toàn bộ chiều rộng.'
+    },
+    {
+      name: 'mobileDropdown',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.'
+    },
   ];
 
   readonly tabsEvents: DocApiEvent[] = [
-    { name: 'tabChange', type: '{ index: number; id?: string; title: string }', description: 'Sự kiện kích hoạt khi tab đang chọn thay đổi.' },
+    {
+      name: 'selectedIndexChange',
+      type: 'output<number>',
+      description: 'Bắn ra index tab mới khi người dùng click chọn tab.'
+    },
+    {
+      name: 'tabChange',
+      type: 'output<{ index: number; id?: string; title: string }>',
+      description: 'Sự kiện chứa dữ liệu chi tiết của tab được chọn.'
+    },
   ];
 
   readonly tabsMethods: DocApiMethod[] = [
-    { name: 'selectTab(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'void', description: 'Chuyển đổi đến tab chỉ định theo index hoặc tabId.' },
-    { name: 'show(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'void', description: 'Alias cho selectTab.' },
-    { name: 'nextTab()', parameters: '()', returnType: 'void', description: 'Chuyển sang tab tiếp theo trong danh sách (tự động vòng lại).' },
-    { name: 'prevTab()', parameters: '()', returnType: 'void', description: 'Chuyển lùi về tab phía trước (tự động vòng lại).' },
-    { name: 'getActiveTab()', parameters: '()', returnType: 'TabItemComponent | undefined', description: 'Lấy instance component của tab đang được hiển thị.' },
+    {
+      name: 'selectTab(index)',
+      parameters: 'index: number',
+      returnType: 'void',
+      description: 'Chuyển đổi trực tiếp tới tab theo index chỉ định.'
+    },
+    {
+      name: 'nextTab()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Chuyển sang tab kế tiếp.'
+    },
+    {
+      name: 'prevTab()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Chuyển lùi về tab trước đó.'
+    },
   ];
 
   readonly itemProperties: DocApiProperty[] = [
-    { name: 'tabId', type: 'string', default: 'auto-generated', description: 'Mã định danh duy nhất cho tab item.' },
-    { name: 'title', type: 'string', default: "''", description: 'Tiêu đề hiển thị trên nút tab header.' },
-    { name: 'badge', type: 'string', default: 'undefined', description: 'Chuỗi badge đính kèm bên cạnh tiêu đề tab.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Vô hiệu hoá thao tác click chọn tab này.' },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn tiêu đề của tab (prop Text trong Figma).'
+    },
+    {
+      name: 'icon',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Tên biểu tượng (Lucide icon) đặt trước tiêu đề.'
+    },
+    {
+      name: 'badge',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Huy hiệu số đếm gắn kèm.'
+    },
+    {
+      name: 'helper',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).'
+    },
+    {
+      name: 'avatar',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Đường dẫn ảnh đại diện (dùng cho Type = User select trong Figma).'
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).'
+    },
   ];
 }

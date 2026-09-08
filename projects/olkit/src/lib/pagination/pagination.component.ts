@@ -1,30 +1,149 @@
-import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  output,
+  signal,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../icon/icon.component';
+
+export type PaginationType =
+  | 'default'
+  | 'arrows'
+  | 'dropdown-buttons'
+  | 'text-buttons'
+  | 'two-buttons'
+  | 'buttons-helper'
+  | 'with-dropdown'
+  | 'with-input'
+  | 'simple-input';
+
+export type PaginationVariant = PaginationType | 'grouped' | 'separated';
 
 @Component({
   selector: 'ol-pagination',
   standalone: true,
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './pagination.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'block w-full',
+  },
 })
 export class PaginationComponent {
-  readonly currentPage = model<number>(1);
-  readonly totalPages = input<number>(1);
-  readonly showIcons = input<boolean>(true);
+  readonly type = input<PaginationType>('default');
+  readonly variant = input<PaginationVariant>('default'); // compatibility alias
+  readonly total = input<number>(100);
+  readonly pageSize = model<number>(10);
+  readonly pageIndex = model<number>(1);
+  readonly currentPage = model<number>(1); // compatibility alias
+  readonly totalPagesInput = input<number | null>(null, { alias: 'totalPages' });
+  readonly pageSizeOptions = input<number[]>([10, 20, 50, 100]);
+  readonly showText = input<boolean>(true);
+  readonly text = input<string>('');
+  readonly showInfo = input<boolean>(false);
+  readonly showSizeChanger = input<boolean>(false);
+  readonly showQuickJumper = input<boolean>(false);
 
   readonly pageChange = output<number>();
 
+  jumpPageValue = signal<number | null>(null);
+
+  readonly effectiveType = computed<PaginationType>(() => {
+    const t = this.type();
+    if (t && t !== 'default') return t;
+    const v = this.variant();
+    if (v === 'grouped') return 'default';
+    if (v === 'separated') return 'text-buttons';
+    return (v as PaginationType) || 'default';
+  });
+
+  readonly effectivePageIndex = computed(() => {
+    return this.pageIndex() || this.currentPage() || 1;
+  });
+
+  readonly calculatedTotalPages = computed(() => {
+    if (this.totalPagesInput() !== null && this.totalPagesInput()! > 0) {
+      return this.totalPagesInput()!;
+    }
+    const tot = this.total();
+    const sz = this.pageSize() || 10;
+    return Math.max(1, Math.ceil(tot / sz));
+  });
+
+  readonly startRecord = computed(() => {
+    const tot = this.total();
+    if (tot === 0) return 0;
+    return (this.effectivePageIndex() - 1) * this.pageSize() + 1;
+  });
+
+  readonly endRecord = computed(() => {
+    const tot = this.total();
+    return Math.min(this.effectivePageIndex() * this.pageSize(), tot);
+  });
+
+  readonly visiblePages = computed<(number | 'ellipsis')[]>(() => {
+    const total = this.calculatedTotalPages();
+    const current = this.effectivePageIndex();
+
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+
+    const pages: (number | 'ellipsis')[] = [];
+
+    if (current <= 4) {
+      for (let i = 1; i <= 5; i++) pages.push(i);
+      pages.push('ellipsis');
+      pages.push(total);
+    } else if (current >= total - 3) {
+      pages.push(1);
+      pages.push('ellipsis');
+      for (let i = total - 4; i <= total; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      pages.push('ellipsis');
+      pages.push(current - 1);
+      pages.push(current);
+      pages.push(current + 1);
+      pages.push('ellipsis');
+      pages.push(total);
+    }
+
+    return pages;
+  });
+
   goToPage(page: number): void {
-    if (page >= 1 && page <= this.totalPages()) {
+    if (page >= 1 && page <= this.calculatedTotalPages() && page !== this.effectivePageIndex()) {
+      this.pageIndex.set(page);
       this.currentPage.set(page);
       this.pageChange.emit(page);
     }
   }
 
   prev(): void {
-    this.goToPage(this.currentPage() - 1);
+    this.goToPage(this.effectivePageIndex() - 1);
   }
 
   next(): void {
-    this.goToPage(this.currentPage() + 1);
+    this.goToPage(this.effectivePageIndex() + 1);
+  }
+
+  onPageSizeSelect(event: Event): void {
+    const newSize = Number((event.target as HTMLSelectElement).value);
+    this.pageSize.set(newSize);
+    this.goToPage(1);
+  }
+
+  handleJump(): void {
+    const val = this.jumpPageValue();
+    if (val !== null && val >= 1 && val <= this.calculatedTotalPages()) {
+      this.goToPage(val);
+      this.jumpPageValue.set(null);
+    }
   }
 }

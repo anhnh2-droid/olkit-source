@@ -12,48 +12,263 @@ import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../comm
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginationDocComponent {
-  readonly currentPage = signal<number>(1);
-  readonly currentBigPage = signal<number>(3);
+  // Signals for each individual interactive demo
+  readonly page1 = signal<number>(3);
+  readonly page2 = signal<number>(1);
+  readonly page3 = signal<number>(3);
+  readonly page4 = signal<number>(3);
+  readonly page5 = signal<number>(1);
+  readonly page6 = signal<number>(1);
+  readonly page7 = signal<number>(3);
+  readonly page8 = signal<number>(3);
+  readonly page9 = signal<number>(20);
 
-  readonly commonTs = `import { Component, signal } from '@angular/core';
+  // 1. Type = Default
+  readonly typeDefaultCode = `<!-- Type = Default (Figma #1149:81851) -->
+<ol-pagination
+  type="default"
+  [total]="100"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeDefaultTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PaginationComponent } from '@edmicro/olkit';
 
 @Component({
+  selector: 'app-default-pagination-example',
   standalone: true,
-  imports: [PaginationComponent],
-  template: \`<ol-pagination [(currentPage)]="page" [totalPages]="10" (pageChange)="onPageChange($event)" />\`
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './default-pagination-example.component.html'
 })
-export class MyPaginationComponent {
-  readonly page = signal(1);
-  onPageChange(newPage: number): void {
-    console.log('Tải dữ liệu trang:', newPage);
-  }
+export class DefaultPaginationExampleComponent {
+  readonly pageIndex = signal<number>(3);
 }`;
 
-  readonly paginationCode = `<!-- Phân trang cơ bản 5 trang -->
-<ol-pagination [(currentPage)]="currentPage" [totalPages]="5" />`;
+  // 2. Type = Arrows
+  readonly typeArrowsCode = `<!-- Type = Arrows (Figma #1149:81864) -->
+<ol-pagination
+  type="arrows"
+  [total]="990"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
 
-  readonly bigPaginationCode = `<!-- Phân trang danh sách nhiều trang (12 trang) -->
-<ol-pagination [(currentPage)]="currentBigPage" [totalPages]="12" />`;
+  readonly typeArrowsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
 
+@Component({
+  selector: 'app-arrows-pagination-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './arrows-pagination-example.component.html'
+})
+export class ArrowsPaginationExampleComponent {
+  readonly pageIndex = signal<number>(1);
+}`;
+
+  // 3. Type = Dropdown & buttons
+  readonly typeDropdownButtonsCode = `<!-- Type = Dropdown & buttons (Figma #1149:81868) -->
+<ol-pagination
+  type="dropdown-buttons"
+  [total]="990"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeDropdownButtonsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-dropdown-buttons-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './dropdown-buttons-example.component.html'
+})
+export class DropdownButtonsExampleComponent {
+  readonly pageIndex = signal<number>(3);
+}`;
+
+  // 4. Type = Text buttons
+  readonly typeTextButtonsCode = `<!-- Type = Text buttons (Figma #1149:81874) -->
+<ol-pagination
+  type="text-buttons"
+  [total]="990"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeTextButtonsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-text-buttons-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './text-buttons-example.component.html'
+})
+export class TextButtonsExampleComponent {
+  readonly pageIndex = signal<number>(3);
+}`;
+
+  // 5. Type = Two buttons
+  readonly typeTwoButtonsCode = `<!-- Type = Two buttons (Figma #1149:81887) -->
+<ol-pagination
+  type="two-buttons"
+  [total]="100"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeTwoButtonsTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-two-buttons-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './two-buttons-example.component.html'
+})
+export class TwoButtonsExampleComponent {
+  readonly pageIndex = signal<number>(1);
+}`;
+
+  // 6. Type = Buttons & helper text
+  readonly typeButtonsHelperCode = `<!-- Type = Buttons & helper text (Figma #1149:81890) -->
+<ol-pagination
+  type="buttons-helper"
+  [total]="100"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+  [showText]="true"
+/>`;
+
+  readonly typeButtonsHelperTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-buttons-helper-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './buttons-helper-example.component.html'
+})
+export class ButtonsHelperExampleComponent {
+  readonly pageIndex = signal<number>(1);
+}`;
+
+  // 7. Type = With dropdown
+  readonly typeWithDropdownCode = `<!-- Type = With dropdown (Figma #1149:81895) -->
+<ol-pagination
+  type="with-dropdown"
+  [total]="990"
+  [pageSize]="10"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeWithDropdownTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-with-dropdown-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './with-dropdown-example.component.html'
+})
+export class WithDropdownExampleComponent {
+  readonly pageIndex = signal<number>(3);
+}`;
+
+  // 8. Type = With input
+  readonly typeWithInputCode = `<!-- Type = With input (Figma #1149:81910) -->
+<ol-pagination
+  type="with-input"
+  [total]="990"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeWithInputTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-with-input-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './with-input-example.component.html'
+})
+export class WithInputExampleComponent {
+  readonly pageIndex = signal<number>(3);
+}`;
+
+  // 9. Type = Simple with input
+  readonly typeSimpleInputCode = `<!-- Type = Simple with input (Figma #1149:81928) -->
+<ol-pagination
+  type="simple-input"
+  [total]="990"
+  [pageSize]="10"
+  [(pageIndex)]="pageIndex"
+/>`;
+
+  readonly typeSimpleInputTs = `import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PaginationComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-simple-input-example',
+  standalone: true,
+  imports: [CommonModule, PaginationComponent],
+  templateUrl: './simple-input-example.component.html'
+})
+export class SimpleInputExampleComponent {
+  readonly pageIndex = signal<number>(20);
+}`;
+
+  // API Reference definitions
   readonly paginationApiProperties: DocApiProperty[] = [
     {
-      name: 'currentPage',
+      name: 'type',
+      type: "'default' | 'arrows' | 'dropdown-buttons' | 'text-buttons' | 'two-buttons' | 'buttons-helper' | 'with-dropdown' | 'with-input' | 'simple-input'",
+      default: "'default'",
+      description: '9 Biến thể kiểu phân trang theo chuẩn Figma Ôn Luyện Design System.',
+    },
+    {
+      name: 'total',
+      type: 'input<number>',
+      default: '100',
+      description: 'Tổng số lượng bản ghi trong toàn bộ danh sách dữ liệu.',
+    },
+    {
+      name: 'pageSize',
+      type: 'model<number>',
+      default: '10',
+      description: 'Số lượng bản ghi trên một trang (hỗ trợ two-way binding [(pageSize)]).',
+    },
+    {
+      name: 'pageIndex',
       type: 'model<number>',
       default: '1',
-      description: 'Số trang hiện tại đang được chọn (two-way binding [(currentPage)]).',
+      description: 'Chỉ số trang hiện tại (1-indexed, hỗ trợ two-way binding [(pageIndex)]).',
     },
     {
-      name: 'totalPages',
-      type: 'input<number>',
-      default: '1',
-      description: 'Tổng số trang dữ liệu khả dụng.',
+      name: 'pageSizeOptions',
+      type: 'input<number[]>',
+      default: '[10, 20, 50, 100]',
+      description: 'Danh sách các tùy chọn số lượng bản ghi mỗi trang trong dropdown.',
     },
     {
-      name: 'showIcons',
+      name: 'showText',
       type: 'input<boolean>',
       default: 'true',
-      description: 'Hiển thị biểu tượng mũi tên chuyển trang Trước / Sau.',
+      description: 'Bật/tắt dòng văn bản mô tả (Hiển thị từ 1 đến 10 trong 100 dữ liệu).',
     },
   ];
 
@@ -61,7 +276,7 @@ export class MyPaginationComponent {
     {
       name: 'pageChange',
       type: 'output<number>',
-      description: 'Phát ra số trang mới khi người dùng chuyển trang.',
+      description: 'Sự kiện bắn ra số trang mới khi người dùng chuyển trang.',
     },
   ];
 }

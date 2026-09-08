@@ -74,7 +74,6 @@ export * from './lib/forms/rich-text-editor/rich-text-editor.component';
 export * from './lib/forms/timepicker/timepicker.component';
 export * from './lib/forms/autocomplete/autocomplete.component';
 
-
 // 18. Kbd
 export * from './lib/kbd/kbd.component';
 
@@ -88,6 +87,7 @@ export * from './lib/modal/modal.component';
 // 21. Navbar
 export * from './lib/navbar/navbar.component';
 export * from './lib/navbar/navbar-item.component';
+export * from './lib/navbar/nav-dropdown.component';
 
 // 22. Pagination
 export * from './lib/pagination/pagination.component';
@@ -104,6 +104,8 @@ export * from './lib/rating/rating.component';
 // 26. Sidebar
 export * from './lib/sidebar/sidebar.component';
 export * from './lib/sidebar/sidebar-item.component';
+export * from './lib/sidebar/sidebar-group.component';
+export * from './lib/sidebar/sidebar-submenu.component';
 
 // 27. Skeleton
 export * from './lib/skeleton/skeleton.component';
@@ -135,3 +137,10 @@ export * from './lib/tooltip/tooltip.component';
 export * from './lib/icon';
 export * from './lib/icon-shape/icon-shape.component';
 
+// 36. Bottom Navigation
+export * from './lib/bottom-nav/bottom-nav.component';
+export * from './lib/bottom-nav/bottom-nav-item.component';
+
+// 37. Stepper
+export * from './lib/stepper/stepper.component';
+export * from './lib/stepper/step-item.component';

@@ -1,0 +1,259 @@
+<!-- Header & About Frame (Figma #5247:4983) -->
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400">ĐIỀU HƯỚNG</span>
+  </div>
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-bold tracking-tight text-heading">Đường dẫn (Breadcrumbs)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:24206</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Chỉ vị trí người dùng đang đứng trong cây nội dung.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5247:4983) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-brand-600" />
+      <span>Trục & thuộc tính</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      <strong>Props:</strong> Type (Default · Background · With dropdown · With group buttons · Only buttons · With badge).
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="monitor" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Thanh trên cùng mọi màn Giáo viên · Trong Ngân hàng câu hỏi (Môn → Lớp → Chương → Bài).
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Mục cuối là trang hiện tại, không bấm được — để màu text-body-subtle (#6B7280) và tắt dấu phân cách sau cùng.
+    </p>
+  </div>
+</div>
+
+<!-- 2. Demo Showcase theo chuẩn Figma 3284:24206 -->
+<div class="space-y-8">
+  <!-- Ví dụ 1: Type = Default & Type = Background -->
+  <app-doc-example
+    title="1. Type: Default & Type: Background"
+    description="Đường dẫn phân cấp cơ bản và đường dẫn trong khung đóng hộp nền màu xám #F9FAFB (Figma #1148:31318 & #1148:31343)."
+    [htmlCode]="defaultAndBackgroundCode"
+    [tsCode]="defaultAndBackgroundTs"
+  >
+    <div class="space-y-6">
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Default (Figma #1148:31318)
+        </h4>
+        <ol-breadcrumb variant="default">
+          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
+        </ol-breadcrumb>
+      </div>
+
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+          Type = Background (Figma #1148:31343)
+        </h4>
+        <ol-breadcrumb variant="background">
+          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
+        </ol-breadcrumb>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 2: Type = With dropdown -->
+  <app-doc-example
+    title="2. Type: With dropdown"
+    description="Đường dẫn kết hợp nút chọn danh mục Dropdown mở rộng ở cấp cuối (Figma #1148:31323)."
+    [htmlCode]="withDropdownCode"
+    [tsCode]="withDropdownTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-breadcrumb>
+        <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="/database">Cơ sở dữ liệu</ol-breadcrumb-item>
+        <li class="inline-flex items-center">
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
+          >
+            <ol-icon name="database" size="xs" />
+            <span>Ôn Luyện</span>
+            <ol-icon name="angle-down" size="xs" />
+          </button>
+        </li>
+      </ol-breadcrumb>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 3: Type = With group buttons -->
+  <app-doc-example
+    title="3. Type: With group buttons"
+    description="Đường dẫn tích hợp nhóm nút bấm điều hướng trước/sau ở đầu chuỗi (Figma #1148:31334)."
+    [htmlCode]="withGroupButtonsCode"
+    [tsCode]="withGroupButtonsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-slate-700 overflow-hidden divide-x divide-gray-200 dark:divide-slate-700">
+          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+            <ol-icon name="angle-left" size="xs" />
+          </button>
+          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+            <ol-icon name="angle-right" size="xs" />
+          </button>
+        </div>
+
+        <ol-breadcrumb>
+          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
+          <ol-breadcrumb-item [current]="true">Cài đặt tài khoản</ol-breadcrumb-item>
+        </ol-breadcrumb>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 4: Type = Only buttons -->
+  <app-doc-example
+    title="4. Type: Only buttons"
+    description="Toàn bộ các cấp được biểu diễn dưới dạng các nút bấm lựa chọn nhanh kèm biểu tượng (Figma #1148:31339)."
+    [htmlCode]="onlyButtonsCode"
+    [tsCode]="onlyButtonsTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-breadcrumb>
+        <li class="inline-flex items-center gap-1.5">
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-slate-800"
+          >
+            <ol-icon name="code-branch" size="xs" />
+            <span>onluyen.vn</span>
+            <ol-icon name="angle-down" size="xs" />
+          </button>
+          <ol-icon name="angle-right" size="xs" class="text-gray-400" />
+        </li>
+
+        <li class="inline-flex items-center">
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
+          >
+            <ol-icon name="database" size="xs" />
+            <span>Danh mục</span>
+            <ol-icon name="angle-down" size="xs" />
+          </button>
+        </li>
+      </ol-breadcrumb>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 5: Type = With badge -->
+  <app-doc-example
+    title="5. Type: With badge"
+    description="Đường dẫn đi kèm nhãn huy hiệu phân loại (Badge) và nút hành động nhánh mã nguồn (Figma #1148:31328)."
+    [htmlCode]="withBadgeCode"
+    [tsCode]="withBadgeTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <ol-breadcrumb>
+        <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="/dev">phát triển</ol-breadcrumb-item>
+        <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
+
+        <li class="inline-flex items-center gap-2 ml-1">
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300">
+            tài liệu
+          </span>
+
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
+          >
+            <ol-icon name="code-branch" size="xs" />
+            <span>Sửa lỗi #6597</span>
+            <ol-icon name="angle-down" size="xs" />
+          </button>
+        </li>
+      </ol-breadcrumb>
+    </div>
+  </app-doc-example>
+
+  <!-- Ví dụ 6: Mục Đường Dẫn Đơn (Breadcrumb item - Figma Component Set #1148:31348) -->
+  <app-doc-example
+    title="6. Mục Đường Dẫn Đơn (Breadcrumb item - Figma #1148:31348)"
+    description="3 Trạng thái chuẩn của một chặng đường dẫn: Status = Initial (chữ xám #4A5565), Status = Hover (chữ xanh thương hiệu #2B4182), Status = Active (chữ mờ #6B7280 cho trang hiện tại)."
+    [htmlCode]="defaultAndBackgroundCode"
+    [tsCode]="defaultAndBackgroundTs"
+  >
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+      <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+        Bảng đối chiếu 3 Trạng thái của Breadcrumb item
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Initial -->
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
+          <span class="text-xs font-bold text-gray-500 uppercase">Status = Initial</span>
+          <div class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 font-medium">
+            <ol-icon name="home" size="sm" />
+            <span>Trang chủ</span>
+            <ol-icon name="angle-right" size="xs" class="text-gray-400" />
+          </div>
+        </div>
+
+        <!-- Hover -->
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
+          <span class="text-xs font-bold text-brand-600 uppercase">Status = Hover</span>
+          <div class="flex items-center gap-1.5 text-sm text-brand-600 dark:text-blue-400 font-medium">
+            <ol-icon name="home" size="sm" />
+            <span>Trang chủ</span>
+            <ol-icon name="angle-right" size="xs" class="text-gray-400" />
+          </div>
+        </div>
+
+        <!-- Active -->
+        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
+          <span class="text-xs font-bold text-gray-400 uppercase">Status = Active (Trang hiện tại)</span>
+          <div class="flex items-center gap-1.5 text-sm text-gray-500 font-medium">
+            <ol-icon name="home" size="sm" />
+            <span>Trang chủ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 3. API Reference -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Component API (ol-breadcrumb)</h2>
+    <app-doc-api-table componentName="BreadcrumbComponent (ol-breadcrumb)" [properties]="breadcrumbApiProperties" />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Item Component API (ol-breadcrumb-item)</h2>
+    <app-doc-api-table componentName="BreadcrumbItemComponent (ol-breadcrumb-item)" [properties]="breadcrumbItemApiProperties" />
+  </div>
+</div>

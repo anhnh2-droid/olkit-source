@@ -1,7 +1,21 @@
-<aside class="w-64" aria-label="Sidebar">
-  <div class="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
-    <ul class="space-y-2 font-medium">
-      <ng-content />
-    </ul>
+<aside
+  [class]="sidebarClasses()"
+  [style.width]="currentWidth()"
+  role="navigation"
+  aria-label="Thanh điều hướng bên"
+>
+  <!-- Sidebar Header Slot -->
+  <div class="shrink-0">
+    <ng-content select="[slot=header], [header]" />
+  </div>
+
+  <!-- Sidebar Main Scrollable Content -->
+  <div class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 space-y-4">
+    <ng-content />
+  </div>
+
+  <!-- Sidebar Footer Slot -->
+  <div class="shrink-0 mt-auto">
+    <ng-content select="[slot=footer], [footer]" />
   </div>
 </aside>

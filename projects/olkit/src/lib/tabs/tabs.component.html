@@ -1,65 +1,170 @@
-<div>
-  <!-- Tab Headers Navigation -->
-  <div
-    class="text-sm font-medium text-center"
-    [class.border-b]="variant() === 'underline'"
-    [class.border-slate-200]="variant() === 'underline'"
-    [class.dark:border-slate-800]="variant() === 'underline'"
-  >
-    <ul class="flex flex-wrap -mb-px gap-2" role="tablist">
-      @if (items().length > 0) {
+<!-- 1. Mobile Dropdown View (Type=Default / Pills / Border bottom, Mobile=True - Figma #1149:80537, #1149:80539, #1149:80541) -->
+@if (isMobileDropdown()) {
+  <div class="w-full max-w-md">
+    <div class="relative">
+      <select
+        [value]="currentIndex()"
+        (change)="selectTab($any($event.target).selectedIndex)"
+        class="w-full appearance-none rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2.5 pl-3.5 pr-10 text-sm font-medium text-gray-900 dark:text-white shadow-xs focus:border-brand-500 focus:outline-hidden focus:ring-1 focus:ring-brand-500 cursor-pointer"
+      >
         @for (item of items(); track item.tabId(); let i = $index) {
-          <li role="presentation">
-            <button
-              type="button"
-              role="tab"
-              [disabled]="item.disabled()"
-              (click)="selectTab(i)"
-              class="inline-flex items-center gap-2 px-4 py-3 font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              [class.text-brand-600]="item.isActive() && variant() === 'underline'"
-              [class.border-b-2]="item.isActive() && variant() === 'underline'"
-              [class.border-brand-600]="item.isActive() && variant() === 'underline'"
-              [class.dark:text-brand-400]="item.isActive() && variant() === 'underline'"
-              [class.dark:border-brand-400]="item.isActive() && variant() === 'underline'"
-              [class.text-slate-500]="!item.isActive() && variant() === 'underline'"
-              [class.hover:text-heading]="!item.isActive() && variant() === 'underline'"
-              [class.hover:border-slate-300]="!item.isActive() && variant() === 'underline'"
-              [class.border-transparent]="!item.isActive() && variant() === 'underline'"
-              [class.bg-brand-600]="item.isActive() && variant() === 'pills'"
-              [class.text-white]="item.isActive() && variant() === 'pills'"
-              [class.rounded-xl]="variant() === 'pills'"
-              [class.bg-slate-100]="!item.isActive() && variant() === 'pills'"
-              [class.dark:bg-slate-800]="!item.isActive() && variant() === 'pills'"
-              [class.text-slate-600]="!item.isActive() && variant() === 'pills'"
-              [class.dark:text-slate-300]="!item.isActive() && variant() === 'pills'"
-              [class.hover:bg-slate-200]="!item.isActive() && variant() === 'pills'"
-              [class.dark:hover:bg-slate-700]="!item.isActive() && variant() === 'pills'"
-            >
-              <span>{{ item.title() }}</span>
-              @if (item.badge()) {
-                <span
-                  class="px-2 py-0.5 text-xs font-bold rounded-full"
-                  [class.bg-brand-100]="!item.isActive()"
-                  [class.text-brand-700]="!item.isActive()"
-                  [class.dark:bg-brand-950]="!item.isActive()"
-                  [class.dark:text-brand-300]="!item.isActive()"
-                  [class.bg-white/20]="item.isActive()"
-                  [class.text-white]="item.isActive()"
-                >
-                  {{ item.badge() }}
-                </span>
-              }
-            </button>
-          </li>
+          <option [value]="i" [disabled]="item.disabled()">
+            {{ item.displayLabel() }}
+          </option>
         }
-      } @else {
-        <ng-content select="[tab-headers]" />
-      }
-    </ul>
-  </div>
+      </select>
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 dark:text-gray-400">
+        <ol-icon name="angle-down" size="xs" />
+      </div>
+    </div>
 
-  <!-- Tab Contents Area -->
-  <div class="py-4">
-    <ng-content />
+    <!-- Tab Content Area -->
+    <div class="pt-4 w-full">
+      <ng-content />
+    </div>
   </div>
-</div>
+} @else {
+  <!-- 2. Standard / Desktop / Vertical Stack View -->
+  <div [class]="isVertical() ? 'flex flex-col md:flex-row gap-6 items-start w-full' : 'w-full'">
+    <!-- Tab Headers Navigation -->
+    <div
+      [class]="
+        mobile() && (variant() === 'button' || variant() === 'boxed')
+          ? 'p-3 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs w-full max-w-md'
+          : mobile() && variant() === 'button-group'
+            ? 'bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs divide-y divide-gray-200 dark:divide-slate-800 overflow-hidden w-full max-w-md'
+            : isVertical()
+              ? (variant() === 'vertical-list' ? 'w-full md:w-64 shrink-0' : 'w-full md:w-44 shrink-0')
+              : variant() === 'button' || variant() === 'boxed'
+                ? 'p-3 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs inline-flex max-w-full overflow-x-auto'
+                : variant() === 'button-group'
+                  ? 'bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs inline-flex divide-x divide-gray-200 dark:divide-slate-800 overflow-hidden max-w-full overflow-x-auto'
+                  : variant() === 'border-bottom' || variant() === 'underline'
+                    ? 'border-b border-gray-200 dark:border-slate-800 w-full'
+                    : 'w-full'
+      "
+    >
+      <div
+        [class]="
+          mobile() && (variant() === 'button' || variant() === 'boxed')
+            ? 'flex flex-col gap-1 w-full'
+            : mobile() && variant() === 'button-group'
+              ? 'flex flex-col w-full'
+              : isVertical()
+                ? (variant() === 'vertical-list'
+                    ? 'flex flex-col gap-1 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs'
+                    : 'flex flex-col gap-2.5')
+                : variant() === 'button' || variant() === 'boxed'
+                  ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
+                  : variant() === 'button-group'
+                    ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
+                    : variant() === 'border-bottom' || variant() === 'underline'
+                      ? 'flex items-center gap-6 overflow-x-auto -mb-px ' + (fullWidth() ? 'justify-between' : '')
+                      : 'flex items-center gap-6 overflow-x-auto ' + (fullWidth() ? 'justify-between' : '')
+        "
+        role="tablist"
+      >
+        @for (item of items(); track item.tabId(); let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            [id]="item.tabId()"
+            [disabled]="item.disabled()"
+            [attr.aria-selected]="i === currentIndex()"
+            (click)="selectTab(i)"
+            [class]="
+              'inline-flex items-center font-medium transition-all duration-150 select-none whitespace-nowrap ' +
+              sizeClasses() +
+              ' ' +
+              (fullWidth() || mobile() ? 'w-full justify-start ' : '') +
+              (item.disabled() ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer ') +
+              (
+                mobile() && (variant() === 'button' || variant() === 'boxed')
+                  ? (i === currentIndex()
+                      ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-slate-800 dark:text-white'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800/60')
+                  : mobile() && variant() === 'button-group'
+                    ? (i === currentIndex()
+                        ? 'bg-gray-100 text-gray-900 font-medium dark:bg-slate-800 dark:text-white'
+                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800/60')
+                    : variant() === 'default'
+                      ? (i === currentIndex()
+                          ? 'text-brand-600 dark:text-blue-400 font-semibold'
+                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white')
+                      : variant() === 'border-bottom' || variant() === 'underline'
+                        ? (i === currentIndex()
+                            ? 'border-b-2 border-brand-600 text-brand-600 font-semibold dark:border-blue-400 dark:text-blue-300 pb-3 -mb-px'
+                            : 'border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 dark:text-gray-400 dark:hover:text-white pb-3 -mb-px')
+                        : variant() === 'pills'
+                          ? (i === currentIndex()
+                              ? 'bg-brand-600 text-white font-medium rounded-full shadow-xs dark:bg-blue-600'
+                              : 'text-gray-600 hover:bg-gray-100 rounded-full dark:text-gray-300 dark:hover:bg-slate-800')
+                          : variant() === 'button' || variant() === 'boxed'
+                            ? (i === currentIndex()
+                                ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-slate-800 dark:text-white'
+                                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800/60')
+                            : variant() === 'button-group'
+                              ? (i === currentIndex()
+                                  ? 'bg-gray-100 text-gray-900 font-medium dark:bg-slate-800 dark:text-white'
+                                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800/60')
+                              : variant() === 'vertical-pills' || variant() === 'vertical'
+                                ? (i === currentIndex()
+                                    ? 'bg-brand-600 text-white font-medium rounded-xl shadow-xs justify-start w-full'
+                                    : 'text-gray-600 hover:bg-gray-100 rounded-xl dark:text-gray-300 dark:hover:bg-slate-800 justify-start w-full')
+                                : variant() === 'vertical-list'
+                                  ? (i === currentIndex()
+                                      ? 'bg-gray-50 text-brand-600 font-semibold rounded-xl dark:bg-slate-800 dark:text-blue-300 justify-between w-full'
+                                      : 'text-gray-700 hover:bg-gray-50 rounded-xl dark:text-gray-300 dark:hover:bg-slate-800/60 justify-between w-full')
+                                  : ''
+              )
+            "
+          >
+            <!-- User select format with Avatar (Figma #1149:80606) -->
+            @if (item.avatar()) {
+              <div class="inline-flex items-center gap-3 min-w-0 text-left">
+                <img [src]="item.avatar()!" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-gray-200 dark:border-slate-700" />
+                <div class="flex flex-col min-w-0">
+                  <span class="truncate font-medium text-xs leading-tight text-gray-900 dark:text-white">{{ item.displayLabel() }}</span>
+                  @if (item.helper()) {
+                    <span class="truncate text-[11px] text-gray-500 dark:text-gray-400 font-normal leading-tight">{{ item.helper() }}</span>
+                  }
+                </div>
+              </div>
+            } @else {
+              <div class="inline-flex items-center gap-2 min-w-0">
+                @if (item.icon()) {
+                  <ol-icon [name]="item.icon()!" size="sm" class="shrink-0"></ol-icon>
+                }
+                <span class="truncate">{{ item.displayLabel() }}</span>
+              </div>
+            }
+
+            @if (item.badge() !== null && item.badge() !== undefined && item.badge() !== '') {
+              <ol-badge
+                [theme]="i === currentIndex() && (variant() === 'pills' || variant() === 'vertical-pills') ? 'white' : item.badgeTheme()"
+                size="xs"
+                shape="pill"
+                class="ml-auto"
+              >
+                {{ item.badge() }}
+              </ol-badge>
+            }
+
+            @if (variant() === 'vertical-list' && !item.avatar()) {
+              @if (i === currentIndex()) {
+                <ol-icon name="check-circle" size="xs" class="text-brand-600 shrink-0 ml-auto"></ol-icon>
+              } @else {
+                <ol-icon name="angle-down" size="xs" class="text-gray-400 shrink-0 -rotate-90 ml-auto"></ol-icon>
+              }
+            }
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Tab Content Area -->
+    <div [class]="isVertical() ? 'flex-1 min-w-0 w-full' : 'pt-4 w-full'">
+      <ng-content />
+    </div>
+  </div>
+}

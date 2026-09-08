@@ -1,45 +1,52 @@
 <div (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
-  <button
-    #triggerButton
-    type="button"
-    [id]="buttonId"
-    (click)="toggle()"
-    aria-haspopup="true"
-    [attr.aria-expanded]="isOpen()"
-    [attr.aria-controls]="menuId"
-    [attr.aria-label]="label() ?? 'Toggle menu'"
-    [class]="triggerButtonClasses()"
-  >
-    <ng-content select="[triggerIcon]" />
+  <!-- Custom Slot Trigger or Default Button -->
+  <div (click)="toggle()">
+    <ng-content select="[slot=trigger], [trigger]" />
     @if (label()) {
-      <span>{{ label() }}</span>
-      <svg
-        class="w-3 h-3 shrink-0 transition-transform duration-200"
-        [class.rotate-180]="isOpen()"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 10 6"
+      <button
+        #triggerButton
+        type="button"
+        [id]="buttonId"
+        [disabled]="disabled()"
+        aria-haspopup="true"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="menuId"
+        [class]="triggerClass() ? ('inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer ' + triggerClass()) : 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-800 dark:text-gray-200 dark:border-slate-700 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'"
       >
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-      </svg>
+        <ng-content select="[triggerIcon]" />
+        <span>{{ label() }}</span>
+        <ol-icon
+          name="chevron-down"
+          size="xs"
+          class="transition-transform duration-200"
+          [class.rotate-180]="isOpen()"
+        ></ol-icon>
+      </button>
+    } @else if (!label() && triggerClass()) {
+      <button
+        #triggerButton
+        type="button"
+        [id]="buttonId"
+        [disabled]="disabled()"
+        aria-haspopup="true"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="menuId"
+        [class]="'inline-flex items-center justify-center p-2.5 cursor-pointer ' + triggerClass()"
+      >
+        <ng-content select="[triggerIcon]" />
+      </button>
     }
-  </button>
+  </div>
 
-  @if (isOpen()) {
-    <div
-      class="z-50 absolute min-w-[12rem] bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 rounded-xl shadow-xl border border-slate-200/80 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
-      [class]="menuPlacementClasses()"
-    >
-      <ul
-        #menu
-        [id]="menuId"
-        role="menu"
-        [attr.aria-labelledby]="buttonId"
-        class="py-2 text-sm text-slate-700 dark:text-slate-200"
-      >
-        <ng-content />
-      </ul>
-    </div>
-  }
+  <div
+    #menu
+    [id]="menuId"
+    role="menu"
+    [attr.aria-labelledby]="buttonId"
+    [class]="'z-50 absolute min-w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-800 p-1.5 focus:outline-none transition-all duration-150 ' + menuPlacementClasses() + (menuClass() ? ' ' + menuClass() : '')"
+    [class.hidden]="!isOpen()"
+  >
+    <ng-content />
+  </div>
 </div>
+
