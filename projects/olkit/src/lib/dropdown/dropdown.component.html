@@ -11,7 +11,12 @@
         aria-haspopup="true"
         [attr.aria-expanded]="isOpen()"
         [attr.aria-controls]="menuId"
-        [class]="triggerClass() ? ('inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer ' + triggerClass()) : 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-800 dark:text-gray-200 dark:border-slate-700 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'"
+        [class]="
+          triggerClass()
+            ? 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer ' +
+              triggerClass()
+            : 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-800 dark:text-gray-200 dark:border-slate-700 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+        "
       >
         <ng-content select="[triggerIcon]" />
         <span>{{ label() }}</span>
@@ -43,10 +48,13 @@
     [id]="menuId"
     role="menu"
     [attr.aria-labelledby]="buttonId"
-    [class]="'z-50 absolute min-w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-gray-200 dark:border-slate-800 p-1.5 focus:outline-none transition-all duration-150 ' + menuPlacementClasses() + (menuClass() ? ' ' + menuClass() : '')"
+    [class]="
+      'z-50 absolute min-w-48 bg-white dark:bg-slate-900 rounded-md shadow-xl border border-gray-200 dark:border-slate-800 p-1.5 focus:outline-none transition-all duration-150 ' +
+      menuPlacementClasses() +
+      (menuClass() ? ' ' + menuClass() : '')
+    "
     [class.hidden]="!isOpen()"
   >
     <ng-content />
   </div>
 </div>
-

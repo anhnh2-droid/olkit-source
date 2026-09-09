@@ -15,14 +15,7 @@ import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
 export type DropdownPlacement =
-  | 'bottom'
-  | 'top'
-  | 'left'
-  | 'right'
-  | 'bottom-start'
-  | 'bottom-end'
-  | 'top-start'
-  | 'top-end';
+  'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
 export type DropdownTrigger = 'click' | 'hover';
 export type DropdownAutoClose = boolean | 'inside' | 'outside';
 
@@ -48,7 +41,6 @@ export class DropdownComponent {
   readonly menuId = `ol-dropdown-menu-${this.uid}`;
 
   private readonly triggerButtonRef = viewChild<ElementRef<HTMLButtonElement>>('triggerButton');
-  private readonly menuRef = viewChild<ElementRef<HTMLElement>>('menu');
 
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
 

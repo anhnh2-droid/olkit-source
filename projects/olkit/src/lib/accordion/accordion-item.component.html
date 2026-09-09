@@ -10,18 +10,12 @@
       <ng-content select="[icon]" />
       <span>{{ title() }}</span>
     </span>
-    <svg
-      class="w-5 h-5 shrink-0 transition-transform duration-200"
+    <ol-icon
+      name="chevron-down"
+      size="xs"
+      class="transition-transform duration-200"
       [class.rotate-180]="isOpen()"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      fill="none"
-      viewBox="0 0 24 24"
-    >
-      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7"/>
-    </svg>
+    ></ol-icon>
   </button>
   @if (isOpen()) {
     <div class="p-4 md:p-5 border-t border-default text-body bg-neutral-primary">
