@@ -2,40 +2,169 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-jumbotron-doc',
   standalone: true,
-  imports: [CommonModule, JumbotronComponent, ButtonComponent, IconComponent, DocApiTableComponent],
+  imports: [
+    CommonModule, 
+    JumbotronComponent, 
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent
+  ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JumbotronDocComponent {
+  // 1. Gradient Hero Banner
+  readonly jumbotronGradientHtml = `<div class="max-w-3xl">
+  <ol-jumbotron
+    title="Học Tập Chủ Động, Bứt Phá Điểm Số Cùng Ôn Luyện"
+    subtitle="Hệ thống ngân hàng hơn 500.000 câu hỏi trắc nghiệm chuẩn hóa, chấm chữa chi tiết từng bước bằng trí tuệ nhân tạo AI."
+    badgeText="Trợ lý học tập AI thế hệ mới"
+    variant="gradient"
+  >
+    <div slot="actions" class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
+      <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+    </div>
+  </ol-jumbotron>
+</div>`;
+
+  readonly jumbotronGradientTs = `import { Component } from '@angular/core';
+import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-jumbotron-gradient-demo',
+  standalone: true,
+  imports: [JumbotronComponent, ButtonComponent],
+  templateUrl: './jumbotron-gradient-demo.component.html',
+})
+export class JumbotronGradientDemoComponent {}`;
+
+  // 2. Brand Solid Banner
+  readonly jumbotronBrandHtml = `<div class="max-w-3xl">
+  <ol-jumbotron
+    title="Chinh Phục Kỳ Thi THPT Quốc Gia Cùng 2 Triệu Học Sinh"
+    subtitle="Phương pháp học thông minh với lộ trình cá nhân hóa, bám sát cấu trúc đề thi mới nhất từ Bộ Giáo Dục."
+    badgeText="Khóa học nổi bật 2026"
+    variant="brand"
+  >
+    <div slot="actions" class="flex flex-wrap items-center gap-3">
+      <ol-button color="light" size="md">Tham gia ngay</ol-button>
+      <ol-button color="secondary" size="md">Tìm hiểu thêm</ol-button>
+    </div>
+  </ol-jumbotron>
+</div>`;
+
+  readonly jumbotronBrandTs = `import { Component } from '@angular/core';
+import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-jumbotron-brand-demo',
+  standalone: true,
+  imports: [JumbotronComponent, ButtonComponent],
+  templateUrl: './jumbotron-brand-demo.component.html',
+})
+export class JumbotronBrandDemoComponent {}`;
+
+  // 3. Light / Minimalist Banner
+  readonly jumbotronLightHtml = `<div class="max-w-3xl">
+  <ol-jumbotron
+    title="Bắt Đầu Hành Trình Luyện Đề Hôm Nay"
+    subtitle="Tham gia cộng đồng học tập thông minh nhất Việt Nam. Học mọi lúc, mọi nơi với đội ngũ giáo viên chuyên nghiệp."
+    badgeText="Ưu đãi tháng 9"
+    variant="light"
+  >
+    <div slot="actions" class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" size="md">Đăng ký miễn phí</ol-button>
+      <ol-button color="secondary" size="md">Xem bảng giá</ol-button>
+    </div>
+  </ol-jumbotron>
+</div>`;
+
+  readonly jumbotronLightTs = `import { Component } from '@angular/core';
+import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-jumbotron-light-demo',
+  standalone: true,
+  imports: [JumbotronComponent, ButtonComponent],
+  templateUrl: './jumbotron-light-demo.component.html',
+})
+export class JumbotronLightDemoComponent {}`;
+
+  // 4. Dark theme Banner
+  readonly jumbotronDarkHtml = `<div class="max-w-3xl">
+  <ol-jumbotron
+    title="Đấu Trường Tri Thức Trực Tuyến Toàn Quốc"
+    subtitle="Tham gia thi đấu cùng 10.000+ bạn học sinh, xếp hạng thời gian thực và nhận học bổng giá trị."
+    badgeText="Sự kiện hàng tuần"
+    variant="dark"
+  >
+    <div slot="actions" class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" size="md">Vào phòng thi</ol-button>
+    </div>
+  </ol-jumbotron>
+</div>`;
+
+  readonly jumbotronDarkTs = `import { Component } from '@angular/core';
+import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-jumbotron-dark-demo',
+  standalone: true,
+  imports: [JumbotronComponent, ButtonComponent],
+  templateUrl: './jumbotron-dark-demo.component.html',
+})
+export class JumbotronDarkDemoComponent {}`;
+
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+    <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-slate-500" />
+  </div>
+  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có banner giới thiệu</h3>
+  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+    Khối giới thiệu sẽ xuất hiện khi có chiến dịch mới.
+  </p>
+  <ol-button color="brand" size="sm">Tạo banner</ol-button>
+</div>`;
+
+  readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-gray-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>`;
+
   readonly jumbotronApiProperties: DocApiProperty[] = [
     {
       name: 'title',
       type: 'input<string>',
       default: "''",
-      description: 'Tiêu đề lớn nổi bật của khối Hero Banner.',
+      description: 'Tiêu đề chính nổi bật của khối banner.',
     },
     {
       name: 'subtitle',
       type: 'input<string>',
       default: "''",
-      description: 'Nội dung mô tả phụ dẫn dắt.',
+      description: 'Đoạn mô tả ngắn gọn thông điệp truyền thông.',
     },
     {
       name: 'badgeText',
       type: 'input<string>',
       default: "''",
-      description: 'Nhãn gắn phía trên tiêu đề chính.',
+      description: 'Nhãn huy hiệu nhỏ nằm phía trên tiêu đề.',
     },
     {
       name: 'variant',
-      type: "'brand' | 'dark' | 'gradient' | 'light'",
+      type: "'gradient' | 'brand' | 'dark' | 'light'",
       default: "'gradient'",
-      description: 'Phong cách màu nền của banner.',
+      description: 'Phong cách màu nền của Jumbotron (gradient chuyển sắc, brand solid, dark hoặc light).',
+    },
+    {
+      name: 'slot="actions"',
+      type: 'Template Slot',
+      default: '-',
+      description: 'Khu vực đặt các nút hành động (Call-to-Action buttons).',
     },
   ];
 }
-

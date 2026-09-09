@@ -108,8 +108,8 @@ export class LayoutComponent {
     { id: 'timeline', name: '↳ Dòng thời gian (Timelines)', path: '/timeline' },
     { id: 'gallery', name: '↳ Thư viện ảnh (Gallery)', path: '/gallery' },
     { id: 'carousel', name: '↳ Băng chuyền (Carousel)', path: '/carousel' },
-    { id: 'device-mockup', name: '↳ Khối giới thiệu (Jumbotron)', path: '/jumbotron' },
-    { id: 'jumbotron', name: '↳ Khung thiết bị (Device mockups)', path: '/device-mockup' },
+    { id: 'jumbotron', name: '↳ Khối giới thiệu (Jumbotron)', path: '/jumbotron' },
+    { id: 'device-mockup', name: '↳ Khung thiết bị (Device mockups)', path: '/device-mockup' },
     { id: 'rating', name: '↳ Đánh giá sao (Rating)', path: '/rating' },
     { id: 'chat-bubble', name: '↳ Bong bóng chat (Chat bubble)', path: '/chat-bubble' },
   ];

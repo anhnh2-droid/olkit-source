@@ -1,14 +1,14 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đánh giá (Rating)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đánh Giá Sao (Rating)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:82443</span>
   </div>
   <p class="text-base text-body leading-relaxed">
-    Đánh giá mức độ hài lòng và chất lượng bài giảng khóa học bằng hệ thống thang điểm 5 sao màu vàng nổi bật.
+    Đánh giá mức độ hài lòng và chất lượng bài giảng khóa học bằng hệ thống thang điểm 5 sao màu vàng nổi bật (text-amber-400).
   </p>
 </header>
 
-<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<!-- Hướng dẫn & Quy chuẩn thiết kế -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
@@ -36,30 +36,206 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Các ngôi sao đạt điểm được tô màu vàng (#E3A008) và sao còn lại có màu xám nhẹ (#D1D5DB). Luôn hiển thị kèm tổng số lượt đánh giá.
+      Các ngôi sao đạt điểm được tô màu vàng (text-amber-400) và sao còn lại có màu xám nhẹ (#D1D5DB). Luôn hiển thị kèm tổng số lượt đánh giá.
     </p>
   </div>
 </div>
 
-<!-- 1. Star Rating -->
+<!-- 1. Read-only Rating -->
 <app-doc-example
-  title="1. Đánh giá số sao chuẩn (Star Rating)"
-  description="Hiển thị số sao đánh giá với số sao hiện tại và tối đa."
-  [htmlCode]="ratingCode"
-  [tsCode]="commonTs"
+  title="1. Read-only Rating (Chế độ hiển thị)"
+  description="Hiển thị điểm đánh giá trung bình kèm tổng số lượt đánh giá. Không cho phép tương tác."
+  [htmlCode]="readonlyCode"
+  [tsCode]="readonlyTs"
 >
-  <div class="flex items-center gap-3 py-2">
-    <ol-rating [rating]="4" [max]="5" />
-    <span class="text-sm font-semibold text-heading">4.0 / 5 sao (128 đánh giá)</span>
+  <div class="flex items-center gap-2 py-2">
+    <ol-rating [rating]="readonlyRating" [max]="5" />
+    <span class="text-sm font-semibold text-heading">
+      {{ readonlyRating }} / 5 sao ({{ reviewCount }} đánh giá)
+    </span>
   </div>
 </app-doc-example>
 
-<!-- 2. Review Card -->
+<!-- 2. Interactive Rating -->
 <app-doc-example
-  title="2. Bố cục thẻ đánh giá khóa học (Course Review Card)"
-  description="Mẫu hiển thị đánh giá chất lượng khóa học và tỷ lệ học sinh hài lòng."
-  [htmlCode]="reviewBreakdownCode"
-  [tsCode]="commonTs"
+  title="2. Interactive Rating (Đánh giá tương tác)"
+  description="Cho phép học sinh nhấp vào các ngôi sao để đánh giá chất lượng bài giảng hoặc độ khó của bài tập."
+  [htmlCode]="interactiveCode"
+  [tsCode]="interactiveTs"
+>
+  <div class="space-y-2 py-2">
+    <div class="flex items-center gap-2">
+      <ol-rating 
+        [rating]="interactiveRating()" 
+        [max]="5"
+      />
+      <span class="text-sm text-body-subtle">
+        {{ interactiveRating() }} sao
+      </span>
+    </div>
+    <p class="text-xs text-body-subtle">
+      Nhấp vào sao để đánh giá chất lượng bài giảng
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- 3. Half-star Rating -->
+<app-doc-example
+  title="3. Half-star Rating (Đánh giá nửa sao)"
+  description="Hỗ trợ hiển thị điểm số chính xác hơn với nửa sao (ví dụ: 4.5 sao)."
+  [htmlCode]="halfStarCode"
+  [tsCode]="interactiveTs"
+>
+  <div class="flex items-center gap-2 py-2">
+    <ol-rating [rating]="4.5" [max]="5" />
+    <span class="text-sm font-semibold text-heading">4.5 / 5</span>
+  </div>
+</app-doc-example>
+
+<!-- 4. Size Variants -->
+<app-doc-example
+  title="4. Size Variants (Các kích thước)"
+  description="Các kích thước khác nhau: xs, sm, md (mặc định), lg, xl phù hợp với ngữ cảnh hiển thị."
+  [htmlCode]="sizeVariantsCode"
+  [tsCode]="interactiveTs"
+>
+  <div class="space-y-3 py-2">
+    <!-- Extra Small -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" size="xs" />
+      <span class="text-xs text-body-subtle">Size: xs</span>
+    </div>
+
+    <!-- Small -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" size="sm" />
+      <span class="text-xs text-body-subtle">Size: sm</span>
+    </div>
+
+    <!-- Medium (Default) -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" size="md" />
+      <span class="text-xs text-body-subtle">Size: md (default)</span>
+    </div>
+
+    <!-- Large -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" size="lg" />
+      <span class="text-xs text-body-subtle">Size: lg</span>
+    </div>
+
+    <!-- Extra Large -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" size="xl" />
+      <span class="text-xs text-body-subtle">Size: xl</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 5. Color Variants -->
+<app-doc-example
+  title="5. Color Variants (Màu sắc)"
+  description="Màu sắc ngôi sao: yellow (mặc định), brand, amber (text-amber-400 theo Design System)."
+  [htmlCode]="colorVariantsCode"
+  [tsCode]="interactiveTs"
+>
+  <div class="space-y-3 py-2">
+    <!-- Yellow (Default) -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" color="yellow" />
+      <span class="text-xs text-body-subtle">Yellow (standard)</span>
+    </div>
+
+    <!-- Brand Color -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" color="brand" />
+      <span class="text-xs text-body-subtle">Brand color</span>
+    </div>
+
+    <!-- Amber Color (Design System) -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="5" [max]="5" color="amber" />
+      <span class="text-xs text-body-subtle">Amber color (text-amber-400)</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 6. Rating with Count/Reviews -->
+<app-doc-example
+  title="6. Rating with Count/Reviews (Kèm số lượt đánh giá)"
+  description="Hiển thị điểm đánh giá kèm tổng số lượt đánh giá và tỷ lệ phần trăm hài lòng."
+  [htmlCode]="withCountCode"
+  [tsCode]="readonlyTs"
+>
+  <div class="space-y-4 py-2">
+    <!-- Compact format -->
+    <div class="flex items-center gap-2">
+      <ol-rating [rating]="averageRating" [max]="5" />
+      <span class="text-sm font-bold text-heading">{{ averageRating }}</span>
+      <span class="text-sm text-body-subtle">({{ totalReviews.toLocaleString() }} đánh giá)</span>
+    </div>
+
+    <!-- Detailed format -->
+    <div class="flex items-center gap-3">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1">
+          <span class="text-2xl font-extrabold text-heading">{{ averageRating }}</span>
+          <span class="text-xs text-body-subtle">/5</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <ol-rating [rating]="averageRating" [max]="5" />
+        </div>
+      </div>
+      <div class="text-xs text-body-subtle">
+        <div class="font-semibold text-heading">{{ totalReviews.toLocaleString() }} đánh giá</div>
+        <div>98% học sinh hài lòng</div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 7. Emoji Rating -->
+<app-doc-example
+  title="7. Emoji Rating (Đánh giá bằng emoji)"
+  description="Phương án thay thế cho ngôi sao, sử dụng emoji để đánh giá mức độ khó hoặc cảm xúc."
+  [htmlCode]="emojiRatingCode"
+  [tsCode]="interactiveTs"
+>
+  <div class="space-y-3 py-2">
+    <div class="text-sm font-semibold text-heading mb-2">
+      Đánh giá mức độ khó của bài tập này:
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+        <span class="text-2xl">😢</span>
+        <span class="text-xs text-body-subtle">Rất khó</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+        <span class="text-2xl">😕</span>
+        <span class="text-xs text-body-subtle">Khó</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+        <span class="text-2xl">😐</span>
+        <span class="text-xs text-body-subtle">Trung bình</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+        <span class="text-2xl">🙂</span>
+        <span class="text-xs text-body-subtle">Dễ</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+        <span class="text-2xl">😄</span>
+        <span class="text-xs text-body-subtle">Rất dễ</span>
+      </button>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- Bonus: Course Review Card -->
+<app-doc-example
+  title="Bonus: Course Review Card (Thẻ đánh giá khóa học)"
+  description="Mẫu bố cục đầy đủ hiển thị đánh giá chất lượng khóa học với tên giáo viên và tỷ lệ hài lòng."
+  [htmlCode]="courseReviewCardCode"
+  [tsCode]="readonlyTs"
 >
   <div class="py-2">
     <div class="p-4 bg-neutral-secondary border border-default rounded-xl max-w-md space-y-3">
@@ -74,14 +250,14 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <ol-rating [rating]="5" [max]="5" />
+        <ol-rating [rating]="5" [max]="5" size="sm" />
         <span class="text-xs text-emerald-600 font-medium">98% học sinh hài lòng</span>
       </div>
     </div>
   </div>
 </app-doc-example>
 
-<!-- 3. API Reference -->
+<!-- API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Rating API Reference</h2>

@@ -1,68 +1,202 @@
-<div class="space-y-8 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Thư Viện Ảnh (Gallery)</h1>
-      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #320:17990
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thư Viện Ảnh (Gallery)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #320:17990</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền thống vinh danh thủ khoa nhà trường.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền thống nhà trường.
+    <p class="text-xs text-body leading-relaxed">
+      Gallery tổ chức lưới hình ảnh responsive với các tùy chọn tỷ lệ khung hình (Square, Video 16:9, Portrait) và lớp phủ overlay chú thích khi rê chuột.
     </p>
   </div>
 
-  <!-- 1. Interactive Gallery Example -->
-  
-    <div class="max-w-3xl">
-      <ol-gallery [cols]="3" gap="md">
-        <ol-gallery-item
-          src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
-          title="Kinh nghiệm học Toán 9+"
-          subtitle="Bộ tài liệu thủ khoa 2026"
-          ratio="square"
-        ></ol-gallery-item>
-
-        <ol-gallery-item
-          src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80"
-          title="Sơ đồ tư duy Hóa học 12"
-          subtitle="Chuyên đề Este - Lipit"
-          ratio="square"
-        ></ol-gallery-item>
-
-        <ol-gallery-item
-          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
-          title="Góc học tập trực tuyến"
-          subtitle="Lớp học trực tuyến chất lượng cao"
-          ratio="square"
-        ></ol-gallery-item>
-      </ol-gallery>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
     </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    <p class="text-xs text-body leading-relaxed">
+      Kho infographic tóm tắt lý thuyết · Thư viện đề thi ảnh quét · Vinh danh thủ khoa và giải thưởng học sinh giỏi.
     </p>
   </div>
 
-
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng đúng ratio phù hợp nội dung: Square cho icon/tài liệu, Video cho bài giảng, Portrait cho ảnh chân dung người.
+    </p>
   </div>
-
-
-  <!-- API Reference Table -->
-  <app-doc-api-table title="Đặc Tả API GalleryComponent" [properties]="galleryApiProperties"></app-doc-api-table>
-  <app-doc-api-table title="Đặc Tả API GalleryItemComponent" [properties]="galleryItemApiProperties"></app-doc-api-table>
 </div>
+
+<!-- 1. 3-Column Square Gallery -->
+<app-doc-example
+  title="1. Lưới 3 Cột Chuẩn Vuông (3-Column Square Grid)"
+  description="Lưới 3 cột chuẩn tỷ lệ vuông (1:1) kèm hiệu ứng hover overlay làm mờ nền hiển thị tiêu đề và phụ đề tài liệu."
+  [htmlCode]="gallery3ColsHtml"
+  [tsCode]="gallery3ColsTs"
+>
+  <div class="max-w-3xl">
+    <ol-gallery [cols]="3" gap="md">
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+        title="Kinh nghiệm học Toán 9+"
+        subtitle="Bộ tài liệu thủ khoa 2026"
+        ratio="square"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80"
+        title="Sơ đồ tư duy Hóa học 12"
+        subtitle="Chuyên đề Este - Lipit"
+        ratio="square"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+        title="Góc học tập trực tuyến"
+        subtitle="Lớp học trực tuyến chất lượng cao"
+        ratio="square"
+      ></ol-gallery-item>
+    </ol-gallery>
+  </div>
+</app-doc-example>
+
+<!-- 2. Video Ratio 16:9 Gallery -->
+<app-doc-example
+  title="2. Thư Viện Video Bài Giảng (Video 16:9 Ratio)"
+  description="Lưới 2 cột với tỷ lệ khung hình chuẩn video 16:9 phù hợp danh sách video chữa đề hoặc bài giảng livestream."
+  [htmlCode]="galleryVideoHtml"
+  [tsCode]="galleryVideoTs"
+>
+  <div class="max-w-4xl">
+    <ol-gallery [cols]="2" gap="md">
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+        title="Video chữa đề thi thử THPT Quốc Gia"
+        subtitle="Thời lượng: 45 phút • Giáo viên: Thầy Hoàng Long"
+        ratio="video"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
+        title="Livestream giải đáp thắc mắc chuyên đề"
+        subtitle="Thời lượng: 60 phút • 1.2k học sinh tham gia"
+        ratio="video"
+      ></ol-gallery-item>
+    </ol-gallery>
+  </div>
+</app-doc-example>
+
+<!-- 3. Portrait Ratio Gallery -->
+<app-doc-example
+  title="3. Vinh Danh Thủ Khoa & Giáo Viên (Portrait 3:4 Ratio)"
+  description="Lưới ảnh dọc chân dung 3:4 cho trang vinh danh bảng vàng học sinh đạt điểm 10 hoặc đội ngũ giáo viên."
+  [htmlCode]="galleryPortraitHtml"
+  [tsCode]="galleryPortraitTs"
+>
+  <div class="max-w-3xl">
+    <ol-gallery [cols]="3" gap="md">
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+        title="Nguyễn Thu Hà - Thủ khoa 29.5 điểm"
+        subtitle="Học sinh trường THPT Chuyên Hà Nội - Amsterdam"
+        ratio="portrait"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+        title="Trần Minh Đức - Điểm 10 môn Toán"
+        subtitle="Học sinh trường THPT Chuyên Lam Sơn"
+        ratio="portrait"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80"
+        title="Lê Hoàng Yến - Điểm 10 môn Tiếng Anh"
+        subtitle="Học sinh trường THPT Chuyên Lê Hồng Phong"
+        ratio="portrait"
+      ></ol-gallery-item>
+    </ol-gallery>
+  </div>
+</app-doc-example>
+
+<!-- 4. Interactive Click Gallery -->
+<app-doc-example
+  title="4. Tương Tác Chọn Ảnh (Interactive Item Click)"
+  description="Bắt sự kiện (itemClick) khi người dùng chọn một tài liệu ảnh để mở xem chi tiết hoặc phóng to."
+  [htmlCode]="galleryInteractiveHtml"
+  [tsCode]="galleryInteractiveTs"
+>
+  <div class="space-y-3 max-w-3xl">
+    <ol-gallery [cols]="3" gap="sm">
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+        title="Tài liệu Đại số 12"
+        subtitle="Nhấp để chọn"
+        (itemClick)="onItemClick('Tài liệu Đại số 12')"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80"
+        title="Tài liệu Hình học 12"
+        subtitle="Nhấp để chọn"
+        (itemClick)="onItemClick('Tài liệu Hình học 12')"
+      ></ol-gallery-item>
+
+      <ol-gallery-item
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+        title="Đề thi thử tổng hợp"
+        subtitle="Nhấp để chọn"
+        (itemClick)="onItemClick('Đề thi thử tổng hợp')"
+      ></ol-gallery-item>
+    </ol-gallery>
+
+    <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
+      Ảnh đang chọn: {{ selectedItemTitle() }}
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 5. Empty State & Loading State -->
+<app-doc-example
+  title="5. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện khi thư viện ảnh chưa có tài liệu hoặc đang tải ảnh từ CDN."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="gallery3ColsTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+        Tài liệu hình ảnh sẽ hiển thị ở đây.
+      </p>
+      <ol-button color="brand" size="xs">Tải ảnh lên ngay</ol-button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
+      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Table -->
+<app-doc-api-table title="Đặc Tả API GalleryComponent (ol-gallery)" [properties]="galleryApiProperties"></app-doc-api-table>
+<app-doc-api-table title="Đặc Tả API GalleryItemComponent (ol-gallery-item)" [properties]="galleryItemApiProperties"></app-doc-api-table>

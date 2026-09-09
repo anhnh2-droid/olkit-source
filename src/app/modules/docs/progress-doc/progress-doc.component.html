@@ -1,6 +1,6 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiến độ (Progress)</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiến Độ (Progress)</h1>
     <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
   </div>
   <p class="text-base text-body leading-relaxed">
@@ -45,35 +45,53 @@
 <app-doc-example
   title="1. Thanh Tiến Độ Kèm Nhãn & Phần Trăm (Default Progress)"
   description="Thanh tiến độ hiển thị tiêu đề và chỉ số % ở góc trên."
-  [htmlCode]="progressCode"
-  [tsCode]="commonTs"
+  [htmlCode]="basicProgressHtml"
+  [tsCode]="basicProgressTs"
 >
   <div class="space-y-6 max-w-xl py-2">
-    <ol-progress [progress]="currentProgress()" label="Tiến độ khóa học Toán 12" [showProgress]="true" color="blue" />
+    <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="blue" />
   </div>
 </app-doc-example>
 
-<!-- 2. Bảng Màu Sắc -->
+<!-- 2. Interactive Controls -->
 <app-doc-example
-  title="2. Các Biến Thể Màu Sắc Ngữ Cảnh (Color Variants)"
+  title="2. Tiến Độ Tương Tác Trực Tiếp (Interactive Controls)"
+  description="Kiểm thử tăng/giảm tiến độ thời gian thực bằng các nút điều khiển."
+  [htmlCode]="interactiveProgressHtml"
+  [tsCode]="interactiveProgressTs"
+>
+  <div class="space-y-4 max-w-xl py-2">
+    <ol-progress [progress]="courseProgress()" label="Tiến độ ôn thi môn Toán 12" [showProgress]="true" color="blue" />
+    
+    <div class="flex items-center gap-2 pt-2">
+      <ol-button color="secondary" size="xs" (click)="decreaseProgress()">- 10% Giảm</ol-button>
+      <ol-button color="brand" size="xs" (click)="increaseProgress()">+ 10% Tăng</ol-button>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Bảng Màu Sắc -->
+<app-doc-example
+  title="3. Các Biến Thể Màu Sắc Ngữ Cảnh (Color Variants)"
   description="Màu sắc phản ánh mức độ hoàn thành và trạng thái của bài học."
-  [htmlCode]="colorsCode"
-  [tsCode]="commonTs"
+  [htmlCode]="themeVariantsHtml"
+  [tsCode]="themeVariantsTs"
 >
   <div class="space-y-5 max-w-xl py-2">
-    <ol-progress [progress]="85" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="green" [showProgress]="true" />
-    <ol-progress [progress]="60" label="Màu xanh Navy thương hiệu" color="blue" [showProgress]="true" />
-    <ol-progress [progress]="40" label="Màu vàng (Cảnh báo sắp hết hạn)" color="yellow" [showProgress]="true" />
-    <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ)" color="red" [showProgress]="true" />
+    <ol-progress [progress]="90" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="green" [showProgress]="true" />
+    <ol-progress [progress]="68" label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)" color="blue" [showProgress]="true" />
+    <ol-progress [progress]="45" label="Màu vàng (Cảnh báo sắp hết hạn nộp)" color="yellow" [showProgress]="true" />
+    <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ làm bài)" color="red" [showProgress]="true" />
+    <ol-progress [progress]="75" label="Màu tím (Đang chấm bài tự động AI)" color="purple" [showProgress]="true" />
   </div>
 </app-doc-example>
 
-<!-- 3. Kích Thước -->
+<!-- 4. Kích Thước -->
 <app-doc-example
-  title="3. Bốn Cấp Kích Thước Độ Dày (Sizes)"
+  title="4. Bốn Cấp Kích Thước Độ Dày (Sizes)"
   description="Độ dày thanh từ sm (6px) đến xl (24px)."
-  [htmlCode]="sizesCode"
-  [tsCode]="commonTs"
+  [htmlCode]="sizeVariantsHtml"
+  [tsCode]="sizeVariantsTs"
 >
   <div class="space-y-6 max-w-xl py-2">
     <div>
@@ -95,13 +113,68 @@
   </div>
 </app-doc-example>
 
-<!-- 4. API Reference -->
-<div class="space-y-8 mt-12">
-  <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Progress API Reference</h2>
-    <app-doc-api-table
-      componentName="ProgressComponent (ol-progress)"
-      [properties]="progressApiProperties"
-    />
+<!-- 5. Multi-subject Progress Cards -->
+<app-doc-example
+  title="5. Thống Kê Tiến Độ Nhiều Môn Học (Multi-subject Progress Cards)"
+  description="Bố cục dạng thẻ widget hiển thị đồng thời tiến độ các môn khối xét tuyển đại học."
+  [htmlCode]="multiSubjectHtml"
+  [tsCode]="multiSubjectTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2">
+    <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-sm text-heading">Toán Học</span>
+        <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
+      </div>
+      <ol-progress [progress]="85" color="green" size="sm" />
+    </div>
+
+    <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-sm text-heading">Vật Lý</span>
+        <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
+      </div>
+      <ol-progress [progress]="72" color="blue" size="sm" />
+    </div>
+
+    <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-sm text-heading">Hóa Học</span>
+        <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
+      </div>
+      <ol-progress [progress]="60" color="yellow" size="sm" />
+    </div>
   </div>
-</div>
+</app-doc-example>
+
+<!-- 6. Empty State & Loading State -->
+<app-doc-example
+  title="6. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện khi chưa có tiến độ học tập hoặc đang tải dữ liệu thanh tiến trình."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="basicProgressTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tiến độ học tập</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+        Thanh tiến độ sẽ bắt đầu khi bạn làm bài học đầu tiên.
+      </p>
+      <ol-button color="brand" size="xs">Bắt đầu học ngay</ol-button>
+    </div>
+
+    <div class="w-full max-w-xl space-y-3 p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
+      <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-1/3"></div>
+      <div class="h-2.5 bg-gray-200 dark:bg-slate-800 rounded-full w-full"></div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference -->
+<app-doc-api-table
+  title="Đặc Tả API ProgressComponent (ol-progress)"
+  [properties]="progressApiProperties"
+/>

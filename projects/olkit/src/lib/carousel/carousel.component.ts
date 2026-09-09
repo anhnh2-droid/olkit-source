@@ -13,14 +13,20 @@ export class CarouselComponent {
   readonly controls = input<boolean>(true);
 
   prev(): void {
-    // Logic to be implemented
+    const total = this.slideCount();
+    if (total <= 1) return;
+    const current = this.activeIndex();
+    this.activeIndex.set((current - 1 + total) % total);
   }
 
   next(): void {
-    // Logic to be implemented
+    const total = this.slideCount();
+    if (total <= 1) return;
+    const current = this.activeIndex();
+    this.activeIndex.set((current + 1) % total);
   }
 
   goTo(index: number): void {
-    // Logic to be implemented
+    this.activeIndex.set(index);
   }
 }

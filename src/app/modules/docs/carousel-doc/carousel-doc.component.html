@@ -1,54 +1,132 @@
-<div class="space-y-8 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Băng Chuyền (Carousel)</h1>
-      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #3284:23924
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Băng Chuyền (Carousel)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3284:23924</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Trình chiếu banner khóa học nổi bật, sự kiện vinh danh thủ khoa, khuyến mãi học tập và tin tức giáo dục với khả năng điều hướng mượt mà.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Trình chiếu banner khóa học nổi bật, sự kiện vinh danh thủ khoa và tin tức giáo dục.
+    <p class="text-xs text-body leading-relaxed">
+      Carousel hiển thị tập hợp các nội dung dạng slide trượt tuần tự, hỗ trợ chỉ báo dot và các nút điều hướng Next / Previous.
     </p>
   </div>
 
-  <!-- 1. Interactive Carousel Example -->
-  
-    <div class="max-w-2xl">
-      <ol-carousel [(activeIndex)]="currentSlide" [slideCount]="3" [indicators]="true" [controls]="true">
-        <div class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r from-brand-900 via-brand-700 to-indigo-800 text-white p-8">
-          <div class="max-w-md space-y-2 text-center sm:text-left">
-            <ol-badge theme="yellow" size="xs">Khóa học nổi bật 2026</ol-badge>
-            <h3 class="text-2xl font-bold">Luyện Thi THPT Quốc Gia Toàn Diện</h3>
-            <p class="text-xs text-blue-100">Bám sát cấu trúc đề minh họa mới nhất từ Bộ Giáo Dục.</p>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Banner đầu trang chủ (Hero Banner) · Khối giới thiệu các gói luyện thi THPT · Banner thông báo sự kiện thi thử trực tuyến.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Độ tương phản chữ trên slide cần đạt chuẩn WCAG. Không để quá 5 slide để tránh người dùng bị ngợp thông tin.
+    </p>
+  </div>
+</div>
+
+<!-- 1. Hero Course Carousel -->
+<app-doc-example
+  title="1. Băng Chuyền Banner Khóa Học (Hero Carousel Full Controls)"
+  description="Băng chuyền 3 slide nổi bật với đầy đủ nút chuyển Next/Prev hai bên và dải chấm chỉ báo (Indicators) bên dưới."
+  [htmlCode]="heroCarouselHtml"
+  [tsCode]="heroCarouselTs"
+>
+  <div class="max-w-3xl">
+    <ol-carousel [(activeIndex)]="heroIndex" [slideCount]="heroSlides().length" [indicators]="true" [controls]="true">
+      @for (slide of heroSlides(); track slide.id; let i = $index) {
+        @if (heroIndex() === i) {
+          <div class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
+            <div class="max-w-md space-y-3 text-center sm:text-left">
+              <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
+              <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
+              <p class="text-xs text-blue-100">{{slide.description}}</p>
+              <div class="pt-2">
+                <ol-button color="light" size="sm">Xem khóa học ngay</ol-button>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </ol-carousel>
+  </div>
+</app-doc-example>
+
+<!-- 2. Indicators Only Carousel -->
+<app-doc-example
+  title="2. Băng Chuyền Chỉ Có Dải Chấm (Indicators Only)"
+  description="Biến thể tối giản chỉ giữ lại các chấm điều hướng tròn ở chân slide, thích hợp cho không gian hẹp hoặc thẻ widget."
+  [htmlCode]="customCarouselHtml"
+  [tsCode]="customCarouselTs"
+>
+  <div class="max-w-2xl">
+    <ol-carousel [(activeIndex)]="customIndex" [slideCount]="3" [indicators]="true" [controls]="false">
+      @if (customIndex() === 0) {
+        <div class="w-full h-full flex items-center justify-center bg-brand-600 text-white p-8 rounded-2xl">
+          <div class="text-center space-y-1">
+            <div class="text-3xl font-extrabold">Slide 1</div>
+            <p class="text-xs text-blue-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
           </div>
         </div>
-      </ol-carousel>
-    </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
-    </p>
+      }
+      @if (customIndex() === 1) {
+        <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-2xl">
+          <div class="text-center space-y-1">
+            <div class="text-3xl font-extrabold">Slide 2</div>
+            <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
+          </div>
+        </div>
+      }
+      @if (customIndex() === 2) {
+        <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-2xl">
+          <div class="text-center space-y-1">
+            <div class="text-3xl font-extrabold">Slide 3</div>
+            <p class="text-xs text-purple-100">Hỗ trợ two-way binding [(activeIndex)].</p>
+          </div>
+        </div>
+      }
+    </ol-carousel>
   </div>
+</app-doc-example>
 
+<!-- 3. Empty State & Loading State -->
+<app-doc-example
+  title="3. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện khi carousel chưa có slide hoặc đang tải nội dung truyền thông."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="heroCarouselTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có banner nào</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+        Slide quảng bá sẽ hiển thị ở đây.
+      </p>
+      <ol-button color="brand" size="xs">Tạo slide mới</ol-button>
+    </div>
 
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
   </div>
+</app-doc-example>
 
-
-  <!-- API Reference Table -->
-  <app-doc-api-table title="Đặc Tả API CarouselComponent" [properties]="carouselApiProperties"></app-doc-api-table>
-</div>
+<!-- API Reference Table -->
+<app-doc-api-table title="Đặc Tả API CarouselComponent (ol-carousel)" [properties]="carouselApiProperties"></app-doc-api-table>

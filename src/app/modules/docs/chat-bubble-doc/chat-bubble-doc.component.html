@@ -1,77 +1,213 @@
-<div class="space-y-8 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Bong Bóng Chat (Chat Bubble)</h1>
-      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #380:18014
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bong Bóng Chat (Chat Bubble)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #380:18014</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Giao diện tin nhắn hội thoại giữa học sinh với giáo viên và trợ lý AI giải bài tập thông minh, hỗ trợ avatar, trạng thái đã gửi/đã đọc và typing indicator.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Giao diện tin nhắn hội thoại giữa học sinh với giáo viên và trợ lý AI giải bài tập thông minh.
+    <p class="text-xs text-body leading-relaxed">
+      Bong bóng chat phân biệt rõ ràng người gửi (căn phải, nền Brand #2B4182) và người nhận/bot (căn trái, nền Xám nhẹ).
     </p>
   </div>
 
-  <!-- 1. Interactive Chat Container Example -->
-  
-    <div class="max-w-xl">
-      <ol-chat-container title="Trợ Lý Gia Sư AI Ôn Luyện" status="Đang trực tuyến">
-        <!-- Bot message -->
-        <ol-chat-bubble sender="bot" senderName="Trợ lý AI Ôn Luyện" time="09:15">
-          Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?
-        </ol-chat-bubble>
-
-        <!-- User message -->
-        <ol-chat-bubble sender="user" senderName="Bạn" time="09:16" status="read">
-          Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!
-        </ol-chat-bubble>
-
-        <!-- Bot response with suggestions -->
-        <ol-chat-bubble sender="bot" senderName="Trợ lý AI Ôn Luyện" time="09:16">
-          Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến:
-          <div class="mt-2 space-y-1">
-            <div>1. <b>Phương pháp hình học thuần túy:</b> Dựng đoạn vuông góc MH ⊥ (P).</div>
-            <div>2. <b>Phương pháp tọa độ hóa Oxyz:</b> Dùng công thức d(M, P) = |Ax0 + By0 + Cz0 + D| / √(A² + B² + C²).</div>
-          </div>
-        </ol-chat-bubble>
-
-        <!-- Footer input slot -->
-        <div slot="footer" class="flex items-center gap-2">
-          <input
-            type="text"
-            placeholder="Nhập câu hỏi hoặc công thức cần giải..."
-            class="flex-1 px-3 py-2 text-xs rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-          <button type="button" class="p-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 cursor-pointer shadow-xs">
-            <ol-icon name="paper-airplane" size="xs"></ol-icon>
-          </button>
-        </div>
-      </ol-chat-container>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
     </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    <p class="text-xs text-body leading-relaxed">
+      Hộp thoại trò chuyện với AI gia sư giải đề · Nhóm trao đổi học tập lớp 12A1 · Kênh hỏi đáp 1-1 với giáo viên bộ môn.
     </p>
   </div>
 
-
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bo góc chuẩn rounded-2xl kết hợp đuôi góc nhỏ (rounded-tr-sm hoặc rounded-bl-sm). Hiển thị timestamp rõ ràng.
+    </p>
   </div>
-
-
-  <!-- API Reference Table -->
-  <app-doc-api-table title="Đặc Tả API ChatBubbleComponent" [properties]="chatApiProperties"></app-doc-api-table>
 </div>
+
+<!-- 1. User Message Bubble -->
+<app-doc-example
+  title="1. Tin Nhắn Người Dùng (User Message Bubble)"
+  description="Tin nhắn của người dùng hiển thị bên phải với nền màu brand (#2B4182), chữ trắng, bo góc rounded-2xl và cắt góc phải dưới."
+  [htmlCode]="example1Code"
+  [tsCode]="example1Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4">
+    <div class="flex items-start justify-end gap-2.5">
+      <div class="space-y-1 text-right">
+        <div class="text-2xs text-gray-400 font-medium">Bạn • 09:16</div>
+        <div class="p-3.5 rounded-2xl rounded-tr-sm bg-brand-600 text-white text-xs leading-relaxed text-left max-w-xs">
+          Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!
+        </div>
+      </div>
+      <ol-avatar text="MA" size="sm" color="brand"></ol-avatar>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Bot/AI Message Bubble -->
+<app-doc-example
+  title="2. Tin Nhắn Trợ Lý AI (Bot/AI Message Bubble)"
+  description="Tin nhắn của Bot/AI hiển thị bên trái với nền màu xám, chữ đen, bo góc rounded-2xl và icon AI Sparkles làm avatar."
+  [htmlCode]="example2Code"
+  [tsCode]="example2Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4">
+    <div class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-600 flex items-center justify-center shrink-0">
+        <ol-icon name="sparkles" size="xs"></ol-icon>
+      </div>
+      <div class="space-y-1">
+        <div class="text-2xs text-gray-400 font-medium">Trợ lý AI Ôn Luyện • 09:15</div>
+        <div class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 text-xs leading-relaxed max-w-md">
+          Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?
+        </div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Conversation History with Avatars -->
+<app-doc-example
+  title="3. Hội Thoại Hoàn Chỉnh (Conversation History)"
+  description="Cuộc trò chuyện liên tục với component ol-chat-bubble hỗ trợ avatarText, time và status."
+  [htmlCode]="example3Code"
+  [tsCode]="example3Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 space-y-3">
+    @for (msg of conversationHistory; track msg.id) {
+      <ol-chat-bubble 
+        [sender]="msg.sender" 
+        [senderName]="msg.senderName" 
+        [time]="msg.timestamp" 
+        [avatarText]="msg.avatarText"
+        [status]="msg.status">
+        {{ msg.content }}
+      </ol-chat-bubble>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 4. Typing Indicator -->
+<app-doc-example
+  title="4. Chỉ Báo Đang Soạn Tin (Typing Indicator)"
+  description="Hiệu ứng 3 chấm nhảy (animated bounce dots) báo hiệu Bot/AI đang suy nghĩ và tạo câu trả lời."
+  [htmlCode]="example5Code"
+  [tsCode]="example5Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 space-y-3">
+    <div class="flex items-start gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-600 flex items-center justify-center shrink-0">
+        <ol-icon name="sparkles" size="xs"></ol-icon>
+      </div>
+      <div class="space-y-1">
+        <div class="text-2xs text-gray-400 font-medium">Trợ lý AI đang trả lời...</div>
+        <div class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-slate-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 5. Message Status -->
+<app-doc-example
+  title="5. Trạng Thái Tin Nhắn (Message Statuses)"
+  description="Hiển thị các trạng thái: Đang gửi (sending), Đã gửi (sent), Đã nhận (delivered) và Đã đọc (read)."
+  [htmlCode]="example6Code"
+  [tsCode]="example6Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 space-y-4">
+    <ol-chat-bubble sender="user" senderName="Bạn" time="09:25" avatarText="MA" status="sending">
+      Thầy ơi, em có thắc mắc ạ...
+    </ol-chat-bubble>
+
+    <ol-chat-bubble sender="user" senderName="Bạn" time="09:25" avatarText="MA" status="sent">
+      Em hiểu rồi, cảm ơn thầy!
+    </ol-chat-bubble>
+
+    <ol-chat-bubble sender="user" senderName="Bạn" time="09:26" avatarText="MA" status="delivered">
+      Cho em hỏi thêm về bài tập này được không ạ?
+    </ol-chat-bubble>
+
+    <ol-chat-bubble sender="user" senderName="Bạn" time="09:27" avatarText="MA" status="read">
+      Cảm ơn thầy nhiều ạ!
+    </ol-chat-bubble>
+  </div>
+</app-doc-example>
+
+<!-- 6. Group Chat -->
+<app-doc-example
+  title="6. Nhóm Chat Nhiều Thành Viên (Group Chat)"
+  description="Cuộc trò chuyện nhóm học tập với người gửi sender='other' hiển thị tên và avatar riêng."
+  [htmlCode]="example7Code"
+  [tsCode]="example7Ts"
+>
+  <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 space-y-3">
+    <div class="flex items-center justify-center pb-2 border-b border-gray-100 dark:border-slate-800">
+      <div class="flex items-center gap-2">
+        <div class="flex -space-x-2">
+          <ol-avatar text="MA" size="xs" color="blue"></ol-avatar>
+          <ol-avatar text="HL" size="xs" color="green"></ol-avatar>
+          <ol-avatar text="TB" size="xs" color="brand"></ol-avatar>
+        </div>
+        <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Nhóm Toán 12A1</span>
+        <ol-badge theme="green" size="xs">3 thành viên</ol-badge>
+      </div>
+    </div>
+
+    @for (msg of groupChatMessages; track msg.id) {
+      <ol-chat-bubble 
+        [sender]="msg.sender" 
+        [senderName]="msg.senderName" 
+        [time]="msg.timestamp" 
+        [avatarText]="msg.avatarText"
+        [status]="msg.status">
+        {{ msg.content }}
+      </ol-chat-bubble>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 7. Empty State -->
+<app-doc-example
+  title="7. Trạng Thái Rỗng (Empty State)"
+  description="Giao diện khi bắt đầu một phiên trò chuyện mới chưa có tin nhắn."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="emptyStateTs"
+>
+  <div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+    <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+      <ol-icon name="chat" size="md" class="text-gray-400 dark:text-slate-500" />
+    </div>
+    <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tin nhắn nào</h3>
+    <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+      Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
+    </p>
+    <ol-button color="brand" size="xs">Gửi tin nhắn</ol-button>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Table -->
+<app-doc-api-table 
+  title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)" 
+  [properties]="chatApiProperties">
+</app-doc-api-table>

@@ -1,241 +1,355 @@
-<div class="space-y-10 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Biểu Đồ Thống Kê & Trực Quan Hoá Dữ Liệu (Charts)</h1>
-      <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #3304:2282
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu Đồ Thống Kê & Trực Quan Hóa (Charts)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3304:2282</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Hệ thống 15 loại biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode, tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và theo dõi tiến độ.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Hệ thống biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode, tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và theo dõi tiến độ.
+    <p class="text-xs text-body leading-relaxed">
+      Thư viện biểu đồ chuẩn SVG zero-dependency nhẹ nhàng, tương thích hoàn hảo mọi kích thước màn hình và hỗ trợ tương tác hover/tooltip.
     </p>
   </div>
 
-  <!-- 1. LINE / SMOOTH AREA -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="smooth-area"
-        title="Tiến độ điểm số ôn thi THPT theo tháng"
-        subtitle="So sánh 3 môn khối A00 với đường cong diện tích mượt mà"
-        unit=" điểm"
-        xAxisTitle="Tháng"
-        yAxisTitle="Điểm số"
-        [categories]="lineCategories"
-        [series]="lineSeries"
-      ></ol-chart>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
     </div>
-  
-
-  <!-- 2. STEP LINE -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="step-line"
-        title="Biến thiên xếp hạng học lực theo tuần"
-        subtitle="Dạng đường bậc thang (Step Line Chart)"
-        xAxisTitle="Tuần"
-        yAxisTitle="Thứ hạng"
-        [categories]="stepLineCategories"
-        [series]="stepLineSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 3. GROUPED COLUMN (BAR) -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="bar"
-        title="Thống kê câu trả lời theo từng chuyên đề"
-        subtitle="Cột nhóm so sánh Đúng / Sai / Chưa làm"
-        unit=" câu"
-        xAxisTitle="Chuyên đề"
-        yAxisTitle="Số câu"
-        [categories]="colCategories"
-        [series]="colSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 4. STACKED COLUMN (BAR) -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="stacked-bar"
-        title="Tổng số lượng câu hỏi đã luyện tập"
-        subtitle="Cột xếp chồng (Stacked Column)"
-        unit=" câu"
-        xAxisTitle="Chuyên đề"
-        yAxisTitle="Tổng câu"
-        [categories]="colCategories"
-        [series]="colSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 5. HORIZONTAL BAR -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="horizontal-bar"
-        title="Tỷ lệ hoàn thành kỹ năng Tiếng Anh"
-        subtitle="Biểu đồ thanh ngang (Horizontal Bar)"
-        unit="%"
-        [categories]="hbarCategories"
-        [series]="hbarSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 6. DIVERGING BAR -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="diverging-bar"
-        title="Độ lệch điểm số so với chỉ tiêu đầu năm"
-        subtitle="Phân cực âm (-) và dương (+) đối xứng tâm 0"
-        unit=" đ"
-        [categories]="divergingCategories"
-        [series]="divergingSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 7. PIE & DONUT CHART -->
-  
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-      <ol-chart
-        type="pie"
-        title="Cơ cấu dạng bài theo mức độ"
-        subtitle="Biểu đồ tròn truyền thống (Pie Chart)"
-        unit=" câu"
-        [dataPoints]="pieData"
-      ></ol-chart>
-
-      <ol-chart
-        type="donut"
-        title="Phân bố cấp độ câu hỏi trong đề thi"
-        subtitle="Vành khuyên (Donut Chart) 50 câu trắc nghiệm"
-        unit=" câu"
-        [dataPoints]="pieData"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 8. NIGHTINGALE ROSE -->
-  
-    <div class="max-w-xl mx-auto w-full">
-      <ol-chart
-        type="rose"
-        title="Mật độ phân bổ thời gian học tập theo tuần"
-        subtitle="Hoa hồng Nightingale Rose"
-        unit=" phút"
-        [dataPoints]="roseData"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 9. RADAR CHART -->
-  
-    <div class="max-w-2xl mx-auto w-full">
-      <ol-chart
-        type="radar"
-        title="Đánh giá 6 trụ cột năng lực tư duy Toán học"
-        subtitle="So sánh điểm năng lực cá nhân với chuẩn trung bình toàn quốc"
-        unit=" điểm"
-        [indicators]="radarIndicators"
-        [series]="radarSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 10. GAUGE & RADIAL PROGRESS -->
-  
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-      <ol-chart
-        type="gauge"
-        title="Mục tiêu điểm thi THPT 9+"
-        subtitle="Đã hoàn thành 85/100 điểm mục tiêu"
-        [value]="85"
-        [max]="100"
-      ></ol-chart>
-
-      <ol-chart
-        type="radial"
-        title="Tiến độ lộ trình 30 ngày về đích"
-        subtitle="Đã vượt qua 24 trên tổng số 30 ngày"
-        [value]="24"
-        [max]="30"
-        unit=" ngày"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 11. SCATTER PLOT -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="scatter"
-        title="Tương quan giữa Thời gian luyện tập và Điểm số đạt được"
-        subtitle="So sánh dữ liệu học tập thực tế giữa 2 lớp 12A và 12B"
-        xAxisTitle="Thời gian (phút)"
-        yAxisTitle="Điểm số"
-        [scatterSeries]="scatterSeries"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 12. HEATMAP MATRIX -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="heatmap"
-        title="Bản đồ nhiệt tần suất học tập theo tuần"
-        subtitle="Số lượng bài làm theo từng khung giờ trong 7 ngày"
-        [heatmapData]="heatmapData"
-      ></ol-chart>
-    </div>
-  
-
-  <!-- 13. BOXPLOT -->
-  
-    <div class="w-full">
-      <ol-chart
-        type="boxplot"
-        title="Phổ điểm thi thử THPT Quốc gia các đợt thi (Boxplot)"
-        subtitle="Thống kê 5 giá trị phân vị đặc trưng theo từng đợt đề thi"
-        unit=" điểm"
-        xAxisTitle="Đợt thi"
-        yAxisTitle="Điểm số"
-        [boxplotData]="boxplotData"
-      ></ol-chart>
-    </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    <p class="text-xs text-body leading-relaxed">
+      Bảng phân tích phổ điểm thi thử · Báo cáo tiến độ học tập tuần/tháng · Bản đồ phân bố câu hỏi đúng/sai theo chuyên đề.
     </p>
   </div>
 
-
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng đúng màu sắc semantic: Xanh lá cho Đúng, Đỏ cho Sai, Xanh Navy cho thương hiệu và Vàng cam cho Cảnh báo.
+    </p>
   </div>
-
-
-  <!-- API Documentation Table -->
-  <app-doc-api-table title="Đặc Tả API ChartComponent (Full Specs)" [properties]="chartApiProperties"></app-doc-api-table>
 </div>
+
+<!-- 1. Smooth Area Chart -->
+<app-doc-example
+  title="1. Biểu Đồ Đường Diện Tích Mượt (Smooth Area Chart)"
+  description="Biểu đồ diện tích uốn lượn mượt mà so sánh điểm số 3 môn khối A00 theo các tháng trong kỳ ôn thi."
+  [htmlCode]="smoothAreaHtml"
+  [tsCode]="smoothAreaTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="smooth-area"
+      title="Tiến độ điểm số ôn thi THPT theo tháng"
+      subtitle="So sánh 3 môn khối A00 với đường cong diện tích mượt mà"
+      unit=" điểm"
+      xAxisTitle="Tháng"
+      yAxisTitle="Điểm số"
+      [categories]="lineCategories"
+      [series]="lineSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 2. Step Line Chart -->
+<app-doc-example
+  title="2. Biểu Đồ Đường Bậc Thang (Step Line Chart)"
+  description="Dạng đường bậc thang phản ánh chính xác các bước nhảy thay đổi thứ hạng học sinh trong lớp theo tuần."
+  [htmlCode]="stepLineHtml"
+  [tsCode]="stepLineTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="step-line"
+      title="Biến thiên xếp hạng học lực theo tuần"
+      subtitle="Dạng đường bậc thang (Step Line Chart)"
+      xAxisTitle="Tuần"
+      yAxisTitle="Thứ hạng"
+      [categories]="stepLineCategories"
+      [series]="stepLineSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 3. Grouped Column Bar Chart -->
+<app-doc-example
+  title="3. Biểu Đồ Cột Nhóm (Grouped Column / Bar Chart)"
+  description="Cột nhóm so sánh trực quan số lượng câu trả lời Đúng, Sai và Chưa làm theo từng chuyên đề Toán học."
+  [htmlCode]="groupedBarHtml"
+  [tsCode]="groupedBarTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="bar"
+      title="Thống kê câu trả lời theo từng chuyên đề"
+      subtitle="Cột nhóm so sánh Đúng / Sai / Chưa làm"
+      unit=" câu"
+      xAxisTitle="Chuyên đề"
+      yAxisTitle="Số câu"
+      [categories]="colCategories"
+      [series]="colSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 4. Stacked Column Bar Chart -->
+<app-doc-example
+  title="4. Biểu Đồ Cột Xếp Chồng (Stacked Column Chart)"
+  description="Cột xếp chồng giúp quan sát tổng thể dung lượng bài tập đã làm kết hợp tỷ lệ đúng/sai trên từng cột."
+  [htmlCode]="stackedBarHtml"
+  [tsCode]="stackedBarTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="stacked-bar"
+      title="Tổng số lượng câu hỏi đã luyện tập"
+      subtitle="Cột xếp chồng (Stacked Column)"
+      unit=" câu"
+      xAxisTitle="Chuyên đề"
+      yAxisTitle="Tổng câu"
+      [categories]="colCategories"
+      [series]="colSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 5. Horizontal Bar Chart -->
+<app-doc-example
+  title="5. Biểu Đồ Thanh Ngang (Horizontal Bar Chart)"
+  description="Thanh ngang thích hợp hiển thị tỷ lệ hoàn thành phần trăm của các kỹ năng môn Tiếng Anh có nhãn dài."
+  [htmlCode]="horizontalBarHtml"
+  [tsCode]="horizontalBarTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="horizontal-bar"
+      title="Tỷ lệ hoàn thành kỹ năng Tiếng Anh"
+      subtitle="Biểu đồ thanh ngang (Horizontal Bar)"
+      unit="%"
+      [categories]="hbarCategories"
+      [series]="hbarSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 6. Diverging Bar Chart -->
+<app-doc-example
+  title="6. Biểu Đồ Phân Cực Âm/Dương (Diverging Bar Chart)"
+  description="Biểu đồ phân cực đối xứng qua trục số 0, trực quan hóa độ lệch điểm số tăng (+) hoặc giảm (-) so với chỉ tiêu."
+  [htmlCode]="divergingBarHtml"
+  [tsCode]="divergingBarTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="diverging-bar"
+      title="Độ lệch điểm số so với chỉ tiêu đầu năm"
+      subtitle="Phân cực âm (-) và dương (+) đối xứng tâm 0"
+      unit=" đ"
+      [categories]="divergingCategories"
+      [series]="divergingSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 7. Pie Chart -->
+<app-doc-example
+  title="7. Biểu Đồ Tròn Truyền Thống (Pie Chart)"
+  description="Biểu đồ hình quạt tròn thể hiện tỷ lệ phần trăm các dạng bài theo mức độ nhận thức trong ma trận đề."
+  [htmlCode]="pieHtml"
+  [tsCode]="pieTs"
+>
+  <div class="max-w-xl mx-auto w-full">
+    <ol-chart
+      type="pie"
+      title="Cơ cấu dạng bài theo mức độ nhận thức"
+      subtitle="Biểu đồ tròn truyền thống (Pie Chart)"
+      unit=" câu"
+      [dataPoints]="pieData"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 8. Donut Chart -->
+<app-doc-example
+  title="8. Biểu Đồ Vành Khuyên (Donut Chart)"
+  description="Dạng vành khuyên hiện đại hiển thị phân bố 50 câu trắc nghiệm với khoảng trống trung tâm thanh lịch."
+  [htmlCode]="donutHtml"
+  [tsCode]="donutTs"
+>
+  <div class="max-w-xl mx-auto w-full">
+    <ol-chart
+      type="donut"
+      title="Phân bố cấp độ câu hỏi trong đề thi"
+      subtitle="Vành khuyên (Donut Chart) 50 câu trắc nghiệm"
+      unit=" câu"
+      [dataPoints]="pieData"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 9. Nightingale Rose Chart -->
+<app-doc-example
+  title="9. Biểu Đồ Hoa Hồng (Nightingale Rose Chart)"
+  description="Biểu đồ diện tích cực phân cực biểu thị mật độ phân bổ thời gian học tập theo các nhóm chuyên đề."
+  [htmlCode]="roseHtml"
+  [tsCode]="roseTs"
+>
+  <div class="max-w-xl mx-auto w-full">
+    <ol-chart
+      type="rose"
+      title="Mật độ phân bổ thời gian học tập theo tuần"
+      subtitle="Hoa hồng Nightingale Rose"
+      unit=" phút"
+      [dataPoints]="roseData"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 10. Radar Chart -->
+<app-doc-example
+  title="10. Biểu Đồ Mạng Nhện Đa Chiều (Radar Chart)"
+  description="Đánh giá 6 trụ cột năng lực tư duy Toán học của cá nhân so với chuẩn trung bình toàn quốc."
+  [htmlCode]="radarHtml"
+  [tsCode]="radarTs"
+>
+  <div class="max-w-2xl mx-auto w-full">
+    <ol-chart
+      type="radar"
+      title="Đánh giá 6 trụ cột năng lực tư duy Toán học"
+      subtitle="So sánh điểm năng lực cá nhân với chuẩn trung bình toàn quốc"
+      unit=" điểm"
+      [indicators]="radarIndicators"
+      [series]="radarSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 11. Gauge Chart -->
+<app-doc-example
+  title="11. Đồng Hồ Đo Tiến Độ Mục Tiêu (Gauge Speedometer Chart)"
+  description="Mặt đồng hồ đo bán nguyệt hiển thị mức độ hoàn thành điểm số mục tiêu 9+ (85/100 điểm)."
+  [htmlCode]="gaugeHtml"
+  [tsCode]="gaugeTs"
+>
+  <div class="max-w-xl mx-auto w-full">
+    <ol-chart
+      type="gauge"
+      title="Mục tiêu điểm thi THPT 9+"
+      subtitle="Đã hoàn thành 85/100 điểm mục tiêu"
+      [value]="85"
+      [max]="100"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 12. Radial Progress Chart -->
+<app-doc-example
+  title="12. Vòng Tròn Tiến Độ Toàn Phần (Radial Progress Chart)"
+  description="Vòng cung tiến độ 360 độ theo dõi chặng đường 30 ngày về đích của học sinh."
+  [htmlCode]="radialHtml"
+  [tsCode]="radialTs"
+>
+  <div class="max-w-xl mx-auto w-full">
+    <ol-chart
+      type="radial"
+      title="Tiến độ lộ trình 30 ngày về đích"
+      subtitle="Đã vượt qua 24 trên tổng số 30 ngày"
+      [value]="24"
+      [max]="30"
+      unit=" ngày"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 13. Scatter Plot -->
+<app-doc-example
+  title="13. Biểu Đồ Phân Tán Tương Quan (Scatter Plot)"
+  description="Phân tích tương quan giữa thời gian luyện tập (trục X) và điểm số đạt được (trục Y) giữa 2 lớp học."
+  [htmlCode]="scatterHtml"
+  [tsCode]="scatterTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="scatter"
+      title="Tương quan giữa Thời gian luyện tập và Điểm số đạt được"
+      subtitle="So sánh dữ liệu học tập thực tế giữa 2 lớp 12A và 12B"
+      xAxisTitle="Thời gian (phút)"
+      yAxisTitle="Điểm số"
+      [scatterSeries]="scatterSeries"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 14. Heatmap Matrix -->
+<app-doc-example
+  title="14. Bản Đồ Nhiệt Ma Trận (Heatmap Matrix)"
+  description="Ma trận bản đồ nhiệt thể hiện tần suất luyện đề theo từng khung giờ trong 7 ngày trong tuần."
+  [htmlCode]="heatmapHtml"
+  [tsCode]="heatmapTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="heatmap"
+      title="Bản đồ nhiệt tần suất học tập theo tuần"
+      subtitle="Số lượng bài làm theo từng khung giờ trong 7 ngày"
+      [heatmapData]="heatmapData"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 15. Boxplot Chart -->
+<app-doc-example
+  title="15. Biểu Đồ Hộp Phổ Điểm (Boxplot Chart)"
+  description="Phổ điểm thi thử THPT với 5 giá trị phân vị đặc trưng (Min, Q1, Median, Q3, Max) giúp đánh giá độ phân hóa đề thi."
+  [htmlCode]="boxplotHtml"
+  [tsCode]="boxplotTs"
+>
+  <div class="w-full">
+    <ol-chart
+      type="boxplot"
+      title="Phổ điểm thi thử THPT Quốc gia các đợt thi (Boxplot)"
+      subtitle="Thống kê 5 giá trị phân vị đặc trưng theo từng đợt đề thi"
+      unit=" điểm"
+      xAxisTitle="Đợt thi"
+      yAxisTitle="Điểm số"
+      [boxplotData]="boxplotData"
+    ></ol-chart>
+  </div>
+</app-doc-example>
+
+<!-- 16. Empty State & Loading State -->
+<app-doc-example
+  title="16. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện khi chưa có dữ liệu làm bài hoặc đang kết xuất đồ thị từ máy chủ."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="emptyStateTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+        Dữ liệu biểu đồ sẽ xuất hiện sau khi hoàn thành bài thi.
+      </p>
+      <ol-button color="brand" size="xs">Bắt đầu làm bài</ol-button>
+    </div>
+
+    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Table -->
+<app-doc-api-table title="Đặc Tả API ChartComponent (Full Specs)" [properties]="chartApiProperties"></app-doc-api-table>

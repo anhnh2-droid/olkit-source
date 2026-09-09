@@ -1,77 +1,141 @@
-<div class="space-y-8 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Cây Phân Cấp (Tree View)</h1>
-      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #5007:22406
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #5007:22406</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled), thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled), thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
+    <p class="text-xs text-body leading-relaxed">
+      Cây phân cấp cho phép hiển thị các tầng dữ liệu cha-con (chương trình môn học, bài giảng, dạng bài tập) với khả năng mở rộng/thu gọn và chọn node linh hoạt.
     </p>
   </div>
 
-  <!-- 1. Interactive Tree View Example (Figma Standard) -->
-  
-    <div class="space-y-3">
-      <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
-        <ol-tree
-          [nodes]="mathCurriculum()"
-          [toggleIcon]="'chevron'"
-          (nodeSelect)="onNodeSelect($event)"
-        ></ol-tree>
-      </div>
-      <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
-        Node đang chọn: {{ lastSelectedNode() }}
-      </div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
     </div>
-  
-
-  <!-- 2. Plus / Minus Toggle Example -->
-  
-    <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
-      <ol-tree
-        [nodes]="plusMinusTree()"
-        [toggleIcon]="'plus-minus'"
-        (nodeSelect)="onNodeSelect($event)"
-      ></ol-tree>
-    </div>
-  
-
-  <!-- 3. Checkable Tree Example -->
-  
-    <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
-      <ol-tree
-        [nodes]="checkableTree()"
-        [checkable]="true"
-        (nodeSelect)="onNodeSelect($event)"
-      ></ol-tree>
-    </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    <p class="text-xs text-body leading-relaxed">
+      Mục lục sách giáo khoa điện tử · Cây chuyên đề ngân hàng câu hỏi · Bộ lọc danh mục bài tập theo đơn vị kiến thức.
     </p>
   </div>
 
-
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sử dụng icon Chevron cho cây điều hướng và Plus/Minus cho thư mục quản lý tệp tin. Các node khóa cần hiển thị disabled rõ ràng.
+    </p>
   </div>
-
-
-  <!-- API Reference Table -->
-  <app-doc-api-table title="Đặc Tả API TreeComponent" [properties]="treeApiProperties"></app-doc-api-table>
 </div>
+
+<!-- 1. Interactive Tree View Example (Figma Standard) -->
+<app-doc-example
+  title="1. Cây Phân Cấp Học Liệu SGK (Chevron Toggle & Single Select)"
+  description="Cây đơn vị kiến thức môn Toán 12 với icon Chevron mở/đóng, trạng thái Selected sáng nổi bật và sự kiện chọn node thời gian thực."
+  [htmlCode]="basicTreeHtml"
+  [tsCode]="basicTreeTs"
+>
+  <div class="space-y-3">
+    <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+      <ol-tree
+        [nodes]="mathCurriculum()"
+        [toggleIcon]="'chevron'"
+        (nodeSelect)="onNodeSelect($event)"
+      ></ol-tree>
+    </div>
+    <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
+      Node đang chọn: {{ lastSelectedNode() }}
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. Plus / Minus Toggle Example -->
+<app-doc-example
+  title="2. Cây Thư Mục Plus / Minus (Plus/Minus Toggle)"
+  description="Biểu tượng cộng/trừ trực quan thích hợp cho quản lý thư mục đề thi hoặc cấu trúc tài liệu lưu trữ."
+  [htmlCode]="plusMinusTreeHtml"
+  [tsCode]="plusMinusTreeTs"
+>
+  <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+    <ol-tree
+      [nodes]="plusMinusTree()"
+      [toggleIcon]="'plus-minus'"
+      (nodeSelect)="onNodeSelect($event)"
+    ></ol-tree>
+  </div>
+</app-doc-example>
+
+<!-- 3. Checkable Tree Example -->
+<app-doc-example
+  title="3. Cây Chọn Nhiều Mục Bài Tập (Checkable Multi-Select)"
+  description="Hỗ trợ checkbox chọn nhiều chuyên đề học tập để giáo viên giao bài tập đồng thời hoặc lọc câu hỏi."
+  [htmlCode]="checkableTreeHtml"
+  [tsCode]="checkableTreeTs"
+>
+  <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+    <ol-tree
+      [nodes]="checkableTree()"
+      [checkable]="true"
+      (nodeSelect)="onNodeSelect($event)"
+    ></ol-tree>
+  </div>
+</app-doc-example>
+
+<!-- 4. Bordered Tree Example -->
+<app-doc-example
+  title="4. Cây Có Khung Viền & Trạng Thái Khóa (Bordered & Disabled)"
+  description="Khung viền bordered bao bọc toàn bộ cây và trạng thái disabled mờ nhẹ cho các đề thi đang bị khóa."
+  [htmlCode]="borderedTreeHtml"
+  [tsCode]="borderedTreeTs"
+>
+  <div class="max-w-md">
+    <ol-tree
+      [nodes]="borderedTree()"
+      [bordered]="true"
+      (nodeSelect)="onNodeSelect($event)"
+    ></ol-tree>
+  </div>
+</app-doc-example>
+
+<!-- 5. Empty State & Loading State -->
+<app-doc-example
+  title="5. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện hiển thị khi chưa có dữ liệu học liệu hoặc đang tải cây phân cấp từ máy chủ."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="basicTreeTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="inbox" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có cây mục lục</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400">
+        Học liệu sẽ xuất hiện ở đây khi được tạo mới.
+      </p>
+    </div>
+
+    <div class="space-y-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-2/3"></div>
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2 ml-6"></div>
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4 ml-12"></div>
+      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2 ml-12"></div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Table -->
+<app-doc-api-table title="Đặc Tả API TreeComponent (ol-tree)" [properties]="treeApiProperties"></app-doc-api-table>

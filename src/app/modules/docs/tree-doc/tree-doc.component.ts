@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TreeComponent, OlTreeNode, IconComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -9,7 +10,7 @@ import {
 @Component({
   selector: 'app-tree-doc',
   standalone: true,
-  imports: [CommonModule, TreeComponent, IconComponent, DocApiTableComponent],
+  imports: [CommonModule, TreeComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -92,6 +93,20 @@ export class TreeDocComponent {
     },
   ]);
 
+  // Dữ liệu cho demo Bordered & Disabled
+  readonly borderedTree = signal<OlTreeNode[]>([
+    {
+      id: 'b-1',
+      label: 'Ngân hàng đề thi THPT Quốc Gia (Có khung viền)',
+      expanded: true,
+      children: [
+        { id: 'b-1-1', label: 'Đề thi chính thức năm 2025 (50 câu)' },
+        { id: 'b-1-2', label: 'Đề thi tham khảo năm 2026 (Bộ GD&ĐT)', selected: true },
+        { id: 'b-1-3', label: 'Đề dự phòng (Đang khóa)', disabled: true },
+      ],
+    },
+  ]);
+
   readonly lastSelectedNode = signal<string>('Tìm khoảng đồng biến, nghịch biến (ID: c1-1-2)');
 
   onNodeSelect(node: OlTreeNode): void {
@@ -101,6 +116,193 @@ export class TreeDocComponent {
       this.lastSelectedNode.set(`${node.label} (ID: ${node.id})`);
     }
   }
+
+  // Code snippets
+  readonly basicTreeHtml = `<div class="space-y-3">
+  <div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+    <ol-tree
+      [nodes]="mathCurriculum()"
+      [toggleIcon]="'chevron'"
+      (nodeSelect)="onNodeSelect($event)"
+    ></ol-tree>
+  </div>
+  <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
+    Node đang chọn: {{ lastSelectedNode() }}
+  </div>
+</div>`;
+
+  readonly basicTreeTs = `import { Component, signal } from '@angular/core';
+import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-example',
+  standalone: true,
+  imports: [TreeComponent],
+  templateUrl: './tree-example.component.html',
+})
+export class TreeExampleComponent {
+  readonly mathCurriculum = signal<OlTreeNode[]>([
+    {
+      id: 'c1',
+      label: 'Chương 1. Ứng dụng đạo hàm',
+      expanded: true,
+      children: [
+        {
+          id: 'c1-1',
+          label: 'Bài 1. Tính đơn điệu của hàm số',
+          expanded: true,
+          children: [
+            { id: 'c1-1-1', label: 'Xét tính đơn điệu bằng đạo hàm' },
+            { id: 'c1-1-2', label: 'Tìm khoảng đồng biến, nghịch biến', selected: true },
+            { id: 'c1-1-3', label: 'Ứng dụng vào bài toán tham số' },
+          ],
+        },
+        { id: 'c1-2', label: 'Bài 2. Cực trị của hàm số', expanded: false },
+        { id: 'c1-3', label: 'Bài 3. Giá trị lớn nhất, nhỏ nhất', expanded: false },
+        { id: 'c1-4', label: 'Bài 4. Tiệm cận (chưa có câu hỏi)', disabled: true },
+      ],
+    },
+  ]);
+
+  readonly lastSelectedNode = signal<string>('Tìm khoảng đồng biến, nghịch biến');
+
+  onNodeSelect(node: OlTreeNode): void {
+    this.lastSelectedNode.set(node.label);
+  }
+}`;
+
+  readonly plusMinusTreeHtml = `<div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+  <ol-tree
+    [nodes]="plusMinusTree()"
+    [toggleIcon]="'plus-minus'"
+    (nodeSelect)="onNodeSelect($event)"
+  ></ol-tree>
+</div>`;
+
+  readonly plusMinusTreeTs = `import { Component, signal } from '@angular/core';
+import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-plus-minus-demo',
+  standalone: true,
+  imports: [TreeComponent],
+  templateUrl: './tree-plus-minus-demo.component.html',
+})
+export class TreePlusMinusDemoComponent {
+  readonly plusMinusTree = signal<OlTreeNode[]>([
+    {
+      id: 'pm-1',
+      label: 'Chương 1. Khảo sát hàm số (Dạng Plus/Minus)',
+      expanded: true,
+      children: [
+        { id: 'pm-1-1', label: 'Bài 1. Tính đơn điệu của hàm số' },
+        { id: 'pm-1-2', label: 'Bài 2. Cực trị của hàm số' },
+      ],
+    },
+    {
+      id: 'pm-2',
+      label: 'Chương 2. Hình học không gian Oxyz',
+      expanded: false,
+      children: [
+        { id: 'pm-2-1', label: 'Bài 1. Hệ tọa độ trong không gian' },
+        { id: 'pm-2-2', label: 'Bài 2. Phương trình mặt phẳng' },
+      ],
+    },
+  ]);
+
+  onNodeSelect(node: OlTreeNode): void {
+    console.log('Selected node:', node);
+  }
+}`;
+
+  readonly checkableTreeHtml = `<div class="max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-4 shadow-sm">
+  <ol-tree
+    [nodes]="checkableTree()"
+    [checkable]="true"
+    (nodeSelect)="onNodeSelect($event)"
+  ></ol-tree>
+</div>`;
+
+  readonly checkableTreeTs = `import { Component, signal } from '@angular/core';
+import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-checkable-demo',
+  standalone: true,
+  imports: [TreeComponent],
+  templateUrl: './tree-checkable-demo.component.html',
+})
+export class TreeCheckableDemoComponent {
+  readonly checkableTree = signal<OlTreeNode[]>([
+    {
+      id: 'chk-1',
+      label: 'Toán học 12 — Học kỳ I (Chọn để giao bài)',
+      expanded: true,
+      children: [
+        { id: 'chk-1-1', label: 'Chuyên đề 1: Đạo hàm & Khảo sát hàm số', selected: true },
+        { id: 'chk-1-2', label: 'Chuyên đề 2: Khối đa diện & Thể tích', selected: false },
+        { id: 'chk-1-3', label: 'Chuyên đề 3: Mặt nón, Mặt trụ, Mặt cầu', selected: false },
+      ],
+    },
+  ]);
+
+  onNodeSelect(node: OlTreeNode): void {
+    console.log('Checked node:', node);
+  }
+}`;
+
+  readonly borderedTreeHtml = `<div class="max-w-md">
+  <ol-tree
+    [nodes]="borderedTree()"
+    [bordered]="true"
+    (nodeSelect)="onNodeSelect($event)"
+  ></ol-tree>
+</div>`;
+
+  readonly borderedTreeTs = `import { Component, signal } from '@angular/core';
+import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-bordered-demo',
+  standalone: true,
+  imports: [TreeComponent],
+  templateUrl: './tree-bordered-demo.component.html',
+})
+export class TreeBorderedDemoComponent {
+  readonly borderedTree = signal<OlTreeNode[]>([
+    {
+      id: 'b-1',
+      label: 'Ngân hàng đề thi THPT Quốc Gia (Có khung viền)',
+      expanded: true,
+      children: [
+        { id: 'b-1-1', label: 'Đề thi chính thức năm 2025 (50 câu)' },
+        { id: 'b-1-2', label: 'Đề thi tham khảo năm 2026 (Bộ GD&ĐT)', selected: true },
+        { id: 'b-1-3', label: 'Đề dự phòng (Đang khóa)', disabled: true },
+      ],
+    },
+  ]);
+
+  onNodeSelect(node: OlTreeNode): void {
+    console.log('Selected node:', node);
+  }
+}`;
+
+  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+    <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
+  </div>
+  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có cây mục lục</h3>
+  <p class="text-xs text-gray-500 dark:text-slate-400">
+    Học liệu hoặc cây chương trình môn học sẽ xuất hiện ở đây khi được tạo mới.
+  </p>
+</div>`;
+
+  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 max-w-md animate-pulse">
+  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-2/3"></div>
+  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2 ml-6"></div>
+  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4 ml-12"></div>
+  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2 ml-12"></div>
+</div>`;
 
   readonly treeApiProperties: DocApiProperty[] = [
     {
@@ -114,7 +316,7 @@ export class TreeDocComponent {
       type: 'input<"single" | "multiple">',
       default: '"single"',
       description:
-        'Chế độ chọn node: "single" (chỉ chọn 1 node tại một thời điểm, bấm lại để deactive) hoặc "multiple" (chọn nhiều node đồng thời).',
+        'Chế độ chọn node: "single" (chỉ chọn 1 node tại một thời điểm) hoặc "multiple" (chọn nhiều node).',
     },
     {
       name: 'toggleIcon',

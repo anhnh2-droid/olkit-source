@@ -1,56 +1,155 @@
-<div class="space-y-8 max-w-5xl">
-  <!-- Page Header -->
-  <div class="space-y-2">
-    <div class="flex items-center gap-2">
-      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Khối Giới Thiệu (Jumbotron / Hero Banner)</h1>
-      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
-        Figma #267:16342
-      </span>
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khối Giới Thiệu (Jumbotron / Hero Banner)</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #267:16342</span>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Banner giới thiệu trang chủ, thông điệp truyền thông chính, chiến dịch ôn thi và các nút kêu gọi hành động (Call-to-Action) nổi bật.
+  </p>
+</header>
+
+<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <span>About / Định nghĩa</span>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Banner giới thiệu trang chủ, thông điệp truyền thông chính và các nút kêu gọi hành động (Call-to-Action).
+    <p class="text-xs text-body leading-relaxed">
+      Jumbotron là khối đồ họa kích thước lớn tạo ấn tượng thị giác đầu tiên, chứa tiêu đề mạnh mẽ và các nút CTA chính.
     </p>
   </div>
 
-  <!-- 1. Interactive Jumbotron Example -->
-  
-    <div class="max-w-3xl">
-      <ol-jumbotron
-        title="Học Tập Chủ Động, Bứt Phá Điểm Số Cùng Ôn Luyện"
-        subtitle="Hệ thống ngân hàng hơn 500.000 câu hỏi trắc nghiệm chuẩn hóa, chấm chữa chi tiết từng bước bằng trí tuệ nhân tạo AI."
-        badgeText="Trợ lý học tập AI thế hệ mới"
-        variant="gradient"
-      >
-        <div slot="actions" class="flex flex-wrap items-center gap-3">
-          <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
-          <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
-        </div>
-      </ol-jumbotron>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <span>Dùng ở màn nào</span>
     </div>
-  
-
-<!-- Empty State Example -->
-
-  <div class="flex flex-col items-center justify-center p-12 text-center">
-    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
-    </div>
-    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
-    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
-      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    <p class="text-xs text-body leading-relaxed">
+      Khối đầu trang Landing Page · Banner khuyến khích mở tài khoản Premium · Chào đón học sinh mới vào phòng học.
     </p>
   </div>
 
-
-<!-- Loading Skeleton State -->
-
-  <div class="space-y-4 animate-pulse">
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
-    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Luôn đảm bảo độ tương phản giữa màu nền và chữ. Chọn variant phù hợp ngữ cảnh sáng/tối hoặc thương hiệu.
+    </p>
   </div>
-
-
-  <!-- API Reference Table -->
-  <app-doc-api-table title="Đặc Tả API JumbotronComponent" [properties]="jumbotronApiProperties"></app-doc-api-table>
 </div>
+
+<!-- 1. Gradient Hero Banner -->
+<app-doc-example
+  title="1. Hero Banner Chuyển Sắc (Gradient Variant)"
+  description="Dải màu chuyển sắc hiện đại từ xanh navy đến chàm, phù hợp làm banner thông điệp chính trên trang chủ."
+  [htmlCode]="jumbotronGradientHtml"
+  [tsCode]="jumbotronGradientTs"
+>
+  <div class="max-w-3xl">
+    <ol-jumbotron
+      title="Học Tập Chủ Động, Bứt Phá Điểm Số Cùng Ôn Luyện"
+      subtitle="Hệ thống ngân hàng hơn 500.000 câu hỏi trắc nghiệm chuẩn hóa, chấm chữa chi tiết từng bước bằng trí tuệ nhân tạo AI."
+      badgeText="Trợ lý học tập AI thế hệ mới"
+      variant="gradient"
+    >
+      <div slot="actions" class="flex flex-wrap items-center gap-3">
+        <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
+        <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+      </div>
+    </ol-jumbotron>
+  </div>
+</app-doc-example>
+
+<!-- 2. Brand Solid Banner -->
+<app-doc-example
+  title="2. Banner Màu Thương Hiệu (Brand Variant)"
+  description="Nền màu xanh thương hiệu #2B4182 đậm đà, sang trọng, tập trung sự chú ý vào nút hành động."
+  [htmlCode]="jumbotronBrandHtml"
+  [tsCode]="jumbotronBrandTs"
+>
+  <div class="max-w-3xl">
+    <ol-jumbotron
+      title="Chinh Phục Kỳ Thi THPT Quốc Gia Cùng 2 Triệu Học Sinh"
+      subtitle="Phương pháp học thông minh với lộ trình cá nhân hóa, bám sát cấu trúc đề thi mới nhất từ Bộ Giáo Dục."
+      badgeText="Khóa học nổi bật 2026"
+      variant="brand"
+    >
+      <div slot="actions" class="flex flex-wrap items-center gap-3">
+        <ol-button color="light" size="md">Tham gia ngay</ol-button>
+        <ol-button color="secondary" size="md">Tìm hiểu thêm</ol-button>
+      </div>
+    </ol-jumbotron>
+  </div>
+</app-doc-example>
+
+<!-- 3. Light / Minimalist Banner -->
+<app-doc-example
+  title="3. Banner Nền Sáng Tối Giản (Light Variant)"
+  description="Nền màu xám sáng sạch sẽ, chữ tối màu, phù hợp làm khối tóm tắt dịch vụ hoặc kêu gọi tư vấn học phí."
+  [htmlCode]="jumbotronLightHtml"
+  [tsCode]="jumbotronLightTs"
+>
+  <div class="max-w-3xl">
+    <ol-jumbotron
+      title="Bắt Đầu Hành Trình Luyện Đề Hôm Nay"
+      subtitle="Tham gia cộng đồng học tập thông minh nhất Việt Nam. Học mọi lúc, mọi nơi với đội ngũ giáo viên chuyên nghiệp."
+      badgeText="Ưu đãi tháng 9"
+      variant="light"
+    >
+      <div slot="actions" class="flex flex-wrap items-center gap-3">
+        <ol-button color="brand" size="md">Đăng ký miễn phí</ol-button>
+        <ol-button color="secondary" size="md">Xem bảng giá</ol-button>
+      </div>
+    </ol-jumbotron>
+  </div>
+</app-doc-example>
+
+<!-- 4. Dark Variant -->
+<app-doc-example
+  title="4. Banner Chế Độ Tối (Dark Variant)"
+  description="Nền tối sâu thẳm phù hợp với các sự kiện ban đêm hoặc giao diện Dark mode."
+  [htmlCode]="jumbotronDarkHtml"
+  [tsCode]="jumbotronDarkTs"
+>
+  <div class="max-w-3xl">
+    <ol-jumbotron
+      title="Đấu Trường Tri Thức Trực Tuyến Toàn Quốc"
+      subtitle="Tham gia thi đấu cùng 10.000+ bạn học sinh, xếp hạng thời gian thực và nhận học bổng giá trị."
+      badgeText="Sự kiện hàng tuần"
+      variant="dark"
+    >
+      <div slot="actions" class="flex flex-wrap items-center gap-3">
+        <ol-button color="brand" size="md">Vào phòng thi</ol-button>
+      </div>
+    </ol-jumbotron>
+  </div>
+</app-doc-example>
+
+<!-- 5. Empty State & Loading State -->
+<app-doc-example
+  title="5. Trạng Thái Rỗng & Đang Tải (Empty & Loading States)"
+  description="Giao diện khi chưa có banner hoặc đang nạp dữ liệu từ hệ thống."
+  [htmlCode]="emptyStateHtml"
+  [tsCode]="jumbotronGradientTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-slate-500" />
+      </div>
+      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có banner giới thiệu</h3>
+      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+        Khối giới thiệu sẽ xuất hiện khi có chiến dịch mới.
+      </p>
+      <ol-button color="brand" size="xs">Tạo banner</ol-button>
+    </div>
+
+    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Table -->
+<app-doc-api-table title="Đặc Tả API JumbotronComponent (ol-jumbotron)" [properties]="jumbotronApiProperties"></app-doc-api-table>

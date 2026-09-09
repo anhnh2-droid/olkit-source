@@ -1,41 +1,406 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ChatBubbleComponent, ChatContainerComponent, IconComponent } from '@edmicro/olkit';
+import { 
+  ChatBubbleComponent, 
+  IconComponent, 
+  AvatarComponent, 
+  BadgeComponent,
+  ButtonComponent
+} from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+export interface Message {
+  id: string;
+  content: string;
+  sender: 'user' | 'bot' | 'other';
+  senderName: string;
+  timestamp: string;
+  avatarText: string;
+  avatar?: string;
+  status: 'sending' | 'sent' | 'delivered' | 'read';
+}
 
 @Component({
   selector: 'app-chat-bubble-doc',
   standalone: true,
-  imports: [CommonModule, ChatBubbleComponent, ChatContainerComponent, IconComponent, DocApiTableComponent],
+  imports: [
+    CommonModule, 
+    ChatBubbleComponent, 
+    IconComponent, 
+    AvatarComponent, 
+    BadgeComponent,
+    ButtonComponent,
+    DocExampleComponent, 
+    DocApiTableComponent
+  ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatBubbleDocComponent {
+  // Data mẫu cho conversation history
+  readonly conversationHistory: Message[] = [
+    {
+      id: '1',
+      content: 'Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:15',
+      avatarText: 'AI',
+      status: 'sent'
+    },
+    {
+      id: '2',
+      content: 'Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!',
+      sender: 'user',
+      senderName: 'Bạn',
+      timestamp: '09:16',
+      avatarText: 'MA',
+      status: 'read'
+    },
+    {
+      id: '3',
+      content: 'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:16',
+      avatarText: 'AI',
+      status: 'sent'
+    }
+  ];
+
+  readonly groupChatMessages: Message[] = [
+    {
+      id: '1',
+      content: 'Thầy ơi, cho em hỏi về cách giải phương trình logarit ạ!',
+      sender: 'other',
+      senderName: 'Nguyễn Minh Anh',
+      timestamp: '14:20',
+      avatarText: 'MA',
+      status: 'read'
+    },
+    {
+      id: '2',
+      content: 'Em cần lưu ý điều kiện xác định trước nhé. Biểu thức trong log phải dương.',
+      sender: 'other',
+      senderName: 'Thầy Hoàng Long',
+      timestamp: '14:22',
+      avatarText: 'HL',
+      status: 'read'
+    },
+    {
+      id: '3',
+      content: 'Em hiểu rồi ạ, cảm ơn thầy!',
+      sender: 'user',
+      senderName: 'Bạn',
+      timestamp: '14:23',
+      avatarText: 'TB',
+      status: 'delivered'
+    }
+  ];
+
+  // HTML code examples
+  readonly example1Code = `<div class="flex items-end justify-end gap-2">
+  <div class="flex flex-col items-end max-w-lg">
+    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ message.senderName }}</p>
+    <div class="rounded-2xl rounded-br-sm px-4 py-3 bg-brand-500 dark:bg-brand-600">
+      <p class="text-sm text-white">{{ message.content }}</p>
+    </div>
+    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ message.time }}</p>
+  </div>
+  <ol-avatar [text]="message.avatarText" size="sm" />
+</div>`;
+
+  readonly example2Code = `<div class="flex items-end justify-start gap-2">
+  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+  </div>
+  <div class="flex flex-col items-start max-w-lg">
+    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ botMessage.senderName }}</p>
+    <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+      <p class="text-sm text-gray-900 dark:text-white">{{ botMessage.content }}</p>
+    </div>
+    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ botMessage.time }}</p>
+  </div>
+</div>`;
+
+  readonly example3Code = `<div class="space-y-4">
+  <div *ngFor="let msg of conversationHistory">
+    <ol-chat-bubble 
+      [sender]="msg.sender"
+      [senderName]="msg.senderName"
+      [time]="msg.timestamp"
+      [avatarText]="msg.avatarText"
+      [status]="msg.status">
+      {{ msg.content }}
+    </ol-chat-bubble>
+  </div>
+</div>`;
+
+  readonly example5Code = `<div class="flex items-end justify-start gap-2">
+  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+  </div>
+  <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+    <div class="flex gap-1">
+      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+    </div>
+  </div>
+</div>`;
+
+  readonly example6Code = `<ol-chat-bubble 
+  sender="user"
+  senderName="Bạn"
+  time="09:30"
+  avatarText="MA"
+  status="read">
+  Cảm ơn thầy nhiều ạ!
+</ol-chat-bubble>`;
+
+  readonly example7Code = `<div class="space-y-4">
+  <div *ngFor="let msg of groupChatMessages">
+    <ol-chat-bubble 
+      [sender]="msg.sender"
+      [senderName]="msg.senderName"
+      [time]="msg.timestamp"
+      [avatarText]="msg.avatarText"
+      [status]="msg.status">
+      {{ msg.content }}
+    </ol-chat-bubble>
+  </div>
+</div>`;
+
+  // Standalone TS code for each example
+  readonly example1Ts = `import { Component } from '@angular/core';
+import { AvatarComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-outgoing-demo',
+  standalone: true,
+  imports: [AvatarComponent],
+  templateUrl: './chat-outgoing-demo.component.html'
+})
+export class ChatOutgoingDemoComponent {
+  readonly message = {
+    sender: 'user',
+    senderName: 'Bạn',
+    time: '09:16',
+    avatarText: 'MA',
+    content: 'Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!'
+  };
+}`;
+
+  readonly example2Ts = `import { Component } from '@angular/core';
+import { IconComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-incoming-demo',
+  standalone: true,
+  imports: [IconComponent],
+  templateUrl: './chat-incoming-demo.component.html'
+})
+export class ChatIncomingDemoComponent {
+  readonly botMessage = {
+    senderName: 'Trợ lý AI Ôn Luyện',
+    time: '09:15',
+    content: 'Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?'
+  };
+}`;
+
+  readonly example3Ts = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChatBubbleComponent } from '@edmicro/olkit';
+
+export interface Message {
+  id: string;
+  content: string;
+  sender: 'user' | 'bot' | 'other';
+  senderName: string;
+  timestamp: string;
+  avatarText: string;
+  status: 'sending' | 'sent' | 'delivered' | 'read';
+}
+
+@Component({
+  selector: 'app-chat-history-demo',
+  standalone: true,
+  imports: [CommonModule, ChatBubbleComponent],
+  templateUrl: './chat-history-demo.component.html'
+})
+export class ChatHistoryDemoComponent {
+  readonly conversationHistory: Message[] = [
+    {
+      id: '1',
+      content: 'Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:15',
+      avatarText: 'AI',
+      status: 'sent'
+    },
+    {
+      id: '2',
+      content: 'Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!',
+      sender: 'user',
+      senderName: 'Bạn',
+      timestamp: '09:16',
+      avatarText: 'MA',
+      status: 'read'
+    },
+    {
+      id: '3',
+      content: 'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:16',
+      avatarText: 'AI',
+      status: 'sent'
+    }
+  ];
+}`;
+
+  readonly example4Ts = `import { Component } from '@angular/core';
+import { ChatBubbleComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-dialog-demo',
+  standalone: true,
+  imports: [ChatBubbleComponent],
+  templateUrl: './chat-dialog-demo.component.html'
+})
+export class ChatDialogDemoComponent {}`;
+
+  readonly example5Ts = `import { Component } from '@angular/core';
+import { IconComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-typing-demo',
+  standalone: true,
+  imports: [IconComponent],
+  templateUrl: './chat-typing-demo.component.html'
+})
+export class ChatTypingDemoComponent {
+  readonly isAiTyping = true;
+}`;
+
+  readonly example6Ts = `import { Component } from '@angular/core';
+import { ChatBubbleComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-status-demo',
+  standalone: true,
+  imports: [ChatBubbleComponent],
+  templateUrl: './chat-status-demo.component.html'
+})
+export class ChatStatusDemoComponent {}`;
+
+  readonly example7Ts = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ChatBubbleComponent } from '@edmicro/olkit';
+
+export interface GroupMessage {
+  id: string;
+  content: string;
+  sender: 'user' | 'bot' | 'other';
+  senderName: string;
+  timestamp: string;
+  avatarText: string;
+  status: 'sending' | 'sent' | 'delivered' | 'read';
+}
+
+@Component({
+  selector: 'app-chat-group-demo',
+  standalone: true,
+  imports: [CommonModule, ChatBubbleComponent],
+  templateUrl: './chat-group-demo.component.html'
+})
+export class ChatGroupDemoComponent {
+  readonly groupChatMessages: GroupMessage[] = [
+    {
+      id: '1',
+      content: 'Thầy ơi, cho em hỏi về cách giải phương trình logarit ạ!',
+      sender: 'other',
+      senderName: 'Nguyễn Minh Anh',
+      timestamp: '14:20',
+      avatarText: 'MA',
+      status: 'read'
+    },
+    {
+      id: '2',
+      content: 'Em cần lưu ý điều kiện xác định trước nhé. Biểu thức trong log phải dương.',
+      sender: 'other',
+      senderName: 'Thầy Hoàng Long',
+      timestamp: '14:22',
+      avatarText: 'HL',
+      status: 'read'
+    },
+    {
+      id: '3',
+      content: 'Em hiểu rồi ạ, cảm ơn thầy!',
+      sender: 'user',
+      senderName: 'Bạn',
+      timestamp: '14:23',
+      avatarText: 'TB',
+      status: 'delivered'
+    }
+  ];
+}`;
+
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+    <ol-icon name="chat" size="md" class="text-gray-400 dark:text-slate-500" />
+  </div>
+  <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tin nhắn nào</h3>
+  <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+    Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
+  </p>
+  <ol-button color="brand" size="xs">Gửi tin nhắn</ol-button>
+</div>`;
+
+  readonly emptyStateTs = `import { Component } from '@angular/core';
+import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-empty-demo',
+  standalone: true,
+  imports: [IconComponent, ButtonComponent],
+  templateUrl: './chat-empty-demo.component.html'
+})
+export class ChatEmptyDemoComponent {}`;
+
+  // API Properties cho ChatBubbleComponent
   readonly chatApiProperties: DocApiProperty[] = [
     {
       name: 'sender',
       type: "'user' | 'bot' | 'other'",
-      default: "'bot'",
-      description: 'Vai trò người gửi để định vị bong bóng bên trái hoặc bên phải.',
+      default: "'user'",
+      description: 'Đối tượng gửi tin nhắn (quy định màu nền và hướng căn lề).',
     },
     {
       name: 'senderName',
       type: 'input<string>',
       default: "''",
-      description: 'Tên người gửi tin nhắn.',
+      description: 'Tên người gửi tin nhắn hiển thị phía trên bong bóng.',
     },
     {
       name: 'time',
       type: 'input<string>',
       default: "''",
-      description: 'Thời gian gửi tin nhắn.',
+      description: 'Thời gian gửi tin nhắn (VD: "09:15", "Hôm nay").',
+    },
+    {
+      name: 'avatarText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Ký tự đại diện hiển thị trong avatar tròn.',
     },
     {
       name: 'status',
-      type: "'sending' | 'sent' | 'read' | 'delivered'",
-      default: "'read'",
-      description: 'Trạng thái truyền nhận tin nhắn.',
+      type: "'sending' | 'sent' | 'delivered' | 'read'",
+      default: "'sent'",
+      description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
     },
   ];
 }
-

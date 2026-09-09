@@ -9,13 +9,15 @@ import {
   HeatmapData,
   BoxplotDataPoint,
   IconComponent,
+  ButtonComponent
 } from '@edmicro/olkit';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-chart-doc',
   standalone: true,
-  imports: [CommonModule, ChartComponent, IconComponent, DocApiTableComponent],
+  imports: [CommonModule, ChartComponent, IconComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -159,6 +161,541 @@ export class ChartDocComponent {
     { label: 'Đề thi số 04', min: 3.0, q1: 5.2, median: 6.5, q3: 7.6, max: 9.0, color: '#ED589D' },
   ];
 
+  // =================== Individual Full Code Snippets ===================
+
+  // 1. Smooth Area
+  readonly smoothAreaHtml = `<div class="w-full">
+  <ol-chart
+    type="smooth-area"
+    title="Tiến độ điểm số ôn thi THPT theo tháng"
+    subtitle="So sánh 3 môn khối A00 với đường cong diện tích mượt mà"
+    unit=" điểm"
+    xAxisTitle="Tháng"
+    yAxisTitle="Điểm số"
+    [categories]="lineCategories"
+    [series]="lineSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly smoothAreaTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-smooth-area-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './smooth-area-demo.component.html',
+})
+export class SmoothAreaDemoComponent {
+  readonly lineCategories = ['Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12', 'Tháng 1', 'Tháng 2'];
+  
+  readonly lineSeries: ChartSeries[] = [
+    { name: 'Toán học', data: [6.8, 7.2, 7.8, 8.4, 8.8, 9.2], color: '#2B4182' },
+    { name: 'Vật lý', data: [6.0, 6.5, 7.2, 7.5, 8.0, 8.6], color: '#16A34A' },
+    { name: 'Hoá học', data: [5.5, 6.2, 6.8, 7.4, 7.9, 8.5], color: '#ED589D', strokeDasharray: '4 4' },
+  ];
+}`;
+
+  // 2. Step Line
+  readonly stepLineHtml = `<div class="w-full">
+  <ol-chart
+    type="step-line"
+    title="Biến thiên xếp hạng học lực theo tuần"
+    subtitle="Dạng đường bậc thang (Step Line Chart)"
+    xAxisTitle="Tuần"
+    yAxisTitle="Thứ hạng"
+    [categories]="stepLineCategories"
+    [series]="stepLineSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly stepLineTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-step-line-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './step-line-demo.component.html',
+})
+export class StepLineDemoComponent {
+  readonly stepLineCategories = ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4', 'Tuần 5'];
+  
+  readonly stepLineSeries: ChartSeries[] = [
+    { name: 'Thứ hạng lớp', data: [15, 12, 8, 8, 3], color: '#6C63F0' },
+  ];
+}`;
+
+  // 3. Grouped Bar
+  readonly groupedBarHtml = `<div class="w-full">
+  <ol-chart
+    type="bar"
+    title="Thống kê câu trả lời theo từng chuyên đề"
+    subtitle="Cột nhóm so sánh Đúng / Sai / Chưa làm"
+    unit=" câu"
+    xAxisTitle="Chuyên đề"
+    yAxisTitle="Số câu"
+    [categories]="colCategories"
+    [series]="colSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly groupedBarTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-grouped-bar-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './grouped-bar-demo.component.html',
+})
+export class GroupedBarDemoComponent {
+  readonly colCategories = [
+    'Chương 1: Hàm số',
+    'Chương 2: Mũ - Loga',
+    'Chương 3: Tích phân',
+    'Chương 4: Số phức',
+    'Chương 5: Oxyz',
+  ];
+
+  readonly colSeries: ChartSeries[] = [
+    { name: 'Số câu Đúng', data: [45, 38, 32, 28, 42], color: '#16A34A' },
+    { name: 'Số câu Sai', data: [8, 12, 15, 9, 6], color: '#DC2626' },
+    { name: 'Chưa làm', data: [4, 5, 8, 3, 2], color: '#9CA3AF' },
+  ];
+}`;
+
+  // 4. Stacked Bar
+  readonly stackedBarHtml = `<div class="w-full">
+  <ol-chart
+    type="stacked-bar"
+    title="Tổng số lượng câu hỏi đã luyện tập"
+    subtitle="Cột xếp chồng (Stacked Column)"
+    unit=" câu"
+    xAxisTitle="Chuyên đề"
+    yAxisTitle="Tổng câu"
+    [categories]="colCategories"
+    [series]="colSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly stackedBarTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-stacked-bar-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './stacked-bar-demo.component.html',
+})
+export class StackedBarDemoComponent {
+  readonly colCategories = [
+    'Chương 1: Hàm số',
+    'Chương 2: Mũ - Loga',
+    'Chương 3: Tích phân',
+    'Chương 4: Số phức',
+    'Chương 5: Oxyz',
+  ];
+
+  readonly colSeries: ChartSeries[] = [
+    { name: 'Số câu Đúng', data: [45, 38, 32, 28, 42], color: '#16A34A' },
+    { name: 'Số câu Sai', data: [8, 12, 15, 9, 6], color: '#DC2626' },
+    { name: 'Chưa làm', data: [4, 5, 8, 3, 2], color: '#9CA3AF' },
+  ];
+}`;
+
+  // 5. Horizontal Bar
+  readonly horizontalBarHtml = `<div class="w-full">
+  <ol-chart
+    type="horizontal-bar"
+    title="Tỷ lệ hoàn thành kỹ năng Tiếng Anh"
+    subtitle="Biểu đồ thanh ngang (Horizontal Bar)"
+    unit="%"
+    [categories]="hbarCategories"
+    [series]="hbarSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly horizontalBarTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-horizontal-bar-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './horizontal-bar-demo.component.html',
+})
+export class HorizontalBarDemoComponent {
+  readonly hbarCategories = [
+    'Ngữ pháp Tiếng Anh',
+    'Từ vựng IELTS',
+    'Đọc hiểu Reading',
+    'Viết Writing',
+    'Nghe Listening',
+  ];
+
+  readonly hbarSeries: ChartSeries[] = [
+    { name: 'Đã hoàn thành (%)', data: [92, 85, 78, 64, 88], color: '#2B4182' },
+  ];
+}`;
+
+  // 6. Diverging Bar
+  readonly divergingBarHtml = `<div class="w-full">
+  <ol-chart
+    type="diverging-bar"
+    title="Độ lệch điểm số so với chỉ tiêu đầu năm"
+    subtitle="Phân cực âm (-) và dương (+) đối xứng tâm 0"
+    unit=" đ"
+    [categories]="divergingCategories"
+    [series]="divergingSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly divergingBarTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-diverging-bar-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './diverging-bar-demo.component.html',
+})
+export class DivergingBarDemoComponent {
+  readonly divergingCategories = [
+    'Đại số 12',
+    'Hình không gian',
+    'Xác suất thống kê',
+    'Hàm số nâng cao',
+    'Hình toạ độ Oxyz',
+  ];
+
+  readonly divergingSeries: ChartSeries[] = [
+    { name: 'Độ lệch điểm so với mục tiêu', data: [1.5, -0.8, 0.5, -1.2, 2.0] },
+  ];
+}`;
+
+  // 7. Pie Chart
+  readonly pieHtml = `<div class="max-w-xl mx-auto w-full">
+  <ol-chart
+    type="pie"
+    title="Cơ cấu dạng bài theo mức độ nhận thức"
+    subtitle="Biểu đồ tròn truyền thống (Pie Chart)"
+    unit=" câu"
+    [dataPoints]="pieData"
+  ></ol-chart>
+</div>`;
+
+  readonly pieTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-pie-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './pie-chart-demo.component.html',
+})
+export class PieChartDemoComponent {
+  readonly pieData: ChartDataPoint[] = [
+    { label: 'Nhận biết (Dễ)', value: 18, color: '#16A34A' },
+    { label: 'Thông hiểu (Trung bình)', value: 14, color: '#3AACFF' },
+    { label: 'Vận dụng (Khó)', value: 12, color: '#F59E0B' },
+    { label: 'Vận dụng cao (Rất khó)', value: 6, color: '#EF4444' },
+  ];
+}`;
+
+  // 8. Donut Chart
+  readonly donutHtml = `<div class="max-w-xl mx-auto w-full">
+  <ol-chart
+    type="donut"
+    title="Phân bố cấp độ câu hỏi trong đề thi"
+    subtitle="Vành khuyên (Donut Chart) 50 câu trắc nghiệm"
+    unit=" câu"
+    [dataPoints]="pieData"
+  ></ol-chart>
+</div>`;
+
+  readonly donutTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-donut-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './donut-chart-demo.component.html',
+})
+export class DonutChartDemoComponent {
+  readonly pieData: ChartDataPoint[] = [
+    { label: 'Nhận biết (Dễ)', value: 18, color: '#16A34A' },
+    { label: 'Thông hiểu (Trung bình)', value: 14, color: '#3AACFF' },
+    { label: 'Vận dụng (Khó)', value: 12, color: '#F59E0B' },
+    { label: 'Vận dụng cao (Rất khó)', value: 6, color: '#EF4444' },
+  ];
+}`;
+
+  // 9. Nightingale Rose
+  readonly roseHtml = `<div class="max-w-xl mx-auto w-full">
+  <ol-chart
+    type="rose"
+    title="Mật độ phân bổ thời gian học tập theo tuần"
+    subtitle="Hoa hồng Nightingale Rose"
+    unit=" phút"
+    [dataPoints]="roseData"
+  ></ol-chart>
+</div>`;
+
+  readonly roseTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-rose-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './rose-chart-demo.component.html',
+})
+export class RoseChartDemoComponent {
+  readonly roseData: ChartDataPoint[] = [
+    { label: 'Lý thuyết cơ bản', value: 25, color: '#2B4182' },
+    { label: 'Bài tập áp dụng', value: 40, color: '#3AACFF' },
+    { label: 'Luyện đề bấm giờ', value: 35, color: '#16A34A' },
+    { label: 'Chữa câu sai', value: 20, color: '#F59E0B' },
+    { label: 'Tổng kết sơ đồ tư duy', value: 15, color: '#ED589D' },
+  ];
+}`;
+
+  // 10. Radar Chart
+  readonly radarHtml = `<div class="max-w-2xl mx-auto w-full">
+  <ol-chart
+    type="radar"
+    title="Đánh giá 6 trụ cột năng lực tư duy Toán học"
+    subtitle="So sánh điểm năng lực cá nhân với chuẩn trung bình toàn quốc"
+    unit=" điểm"
+    [indicators]="radarIndicators"
+    [series]="radarSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly radarTs = `import { Component } from '@angular/core';
+import { ChartComponent, ChartSeries, RadarIndicator } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-radar-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './radar-chart-demo.component.html',
+})
+export class RadarChartDemoComponent {
+  readonly radarIndicators: RadarIndicator[] = [
+    { name: 'Tư duy logic', max: 100 },
+    { name: 'Tính toán nhanh', max: 100 },
+    { name: 'Hình học trực quan', max: 100 },
+    { name: 'Vận dụng thực tế', max: 100 },
+    { name: 'Kỹ năng suy luận', max: 100 },
+    { name: 'Tốc độ giải đề', max: 100 },
+  ];
+
+  readonly radarSeries: ChartSeries[] = [
+    { name: 'Điểm năng lực của bạn', data: [88, 75, 92, 65, 84, 90], color: '#2B4182' },
+    {
+      name: 'Chuẩn trung bình toàn quốc',
+      data: [65, 60, 70, 58, 62, 68],
+      color: '#ED589D',
+      strokeDasharray: '3 3',
+    },
+  ];
+}`;
+
+  // 11. Gauge Chart
+  readonly gaugeHtml = `<div class="max-w-xl mx-auto w-full">
+  <ol-chart
+    type="gauge"
+    title="Mục tiêu điểm thi THPT 9+"
+    subtitle="Đã hoàn thành 85/100 điểm mục tiêu"
+    [value]="85"
+    [max]="100"
+  ></ol-chart>
+</div>`;
+
+  readonly gaugeTs = `import { Component } from '@angular/core';
+import { ChartComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-gauge-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './gauge-chart-demo.component.html',
+})
+export class GaugeChartDemoComponent {
+  readonly currentScore = 85;
+  readonly maxScore = 100;
+}`;
+
+  // 12. Radial Progress
+  readonly radialHtml = `<div class="max-w-xl mx-auto w-full">
+  <ol-chart
+    type="radial"
+    title="Tiến độ lộ trình 30 ngày về đích"
+    subtitle="Đã vượt qua 24 trên tổng số 30 ngày"
+    [value]="24"
+    [max]="30"
+    unit=" ngày"
+  ></ol-chart>
+</div>`;
+
+  readonly radialTs = `import { Component } from '@angular/core';
+import { ChartComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-radial-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './radial-chart-demo.component.html',
+})
+export class RadialChartDemoComponent {
+  readonly daysCompleted = 24;
+  readonly totalDays = 30;
+}`;
+
+  // 13. Scatter Plot
+  readonly scatterHtml = `<div class="w-full">
+  <ol-chart
+    type="scatter"
+    title="Tương quan giữa Thời gian luyện tập và Điểm số đạt được"
+    subtitle="So sánh dữ liệu học tập thực tế giữa 2 lớp 12A và 12B"
+    xAxisTitle="Thời gian (phút)"
+    yAxisTitle="Điểm số"
+    [scatterSeries]="scatterSeries"
+  ></ol-chart>
+</div>`;
+
+  readonly scatterTs = `import { Component } from '@angular/core';
+import { ChartComponent, ScatterSeries } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-scatter-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './scatter-chart-demo.component.html',
+})
+export class ScatterChartDemoComponent {
+  readonly scatterSeries: ScatterSeries[] = [
+    {
+      name: 'Học sinh lớp 12A',
+      color: '#2B4182',
+      data: [
+        { x: 25, y: 5.5, label: 'HS 01' },
+        { x: 35, y: 6.8, label: 'HS 02' },
+        { x: 45, y: 7.2, label: 'HS 03' },
+        { x: 50, y: 8.0, label: 'HS 04' },
+        { x: 60, y: 8.5, label: 'HS 05' },
+        { x: 70, y: 9.2, label: 'HS 06' },
+        { x: 80, y: 9.6, label: 'HS 07' },
+        { x: 90, y: 9.8, label: 'HS 08' },
+      ],
+    },
+    {
+      name: 'Học sinh lớp 12B',
+      color: '#ED589D',
+      data: [
+        { x: 20, y: 4.8, label: 'HS 09' },
+        { x: 30, y: 5.6, label: 'HS 10' },
+        { x: 40, y: 6.2, label: 'HS 11' },
+        { x: 55, y: 7.0, label: 'HS 12' },
+        { x: 65, y: 7.8, label: 'HS 13' },
+        { x: 75, y: 8.2, label: 'HS 14' },
+      ],
+    },
+  ];
+}`;
+
+  // 14. Heatmap
+  readonly heatmapHtml = `<div class="w-full">
+  <ol-chart
+    type="heatmap"
+    title="Bản đồ nhiệt tần suất học tập theo tuần"
+    subtitle="Số lượng bài làm theo từng khung giờ trong 7 ngày"
+    [heatmapData]="heatmapData"
+  ></ol-chart>
+</div>`;
+
+  readonly heatmapTs = `import { Component } from '@angular/core';
+import { ChartComponent, HeatmapData } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-heatmap-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './heatmap-chart-demo.component.html',
+})
+export class HeatmapChartDemoComponent {
+  readonly heatmapData: HeatmapData = {
+    xLabels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'],
+    yLabels: ['06:00 - 08:00', '12:00 - 14:00', '18:00 - 20:00', '21:00 - 23:00'],
+    unit: 'bài làm',
+    matrix: [
+      [5, 8, 4, 10, 12, 18, 25],
+      [12, 15, 14, 18, 20, 32, 40],
+      [28, 35, 30, 42, 45, 55, 60],
+      [34, 40, 38, 50, 52, 68, 75],
+    ],
+  };
+}`;
+
+  // 15. Boxplot
+  readonly boxplotHtml = `<div class="w-full">
+  <ol-chart
+    type="boxplot"
+    title="Phổ điểm thi thử THPT Quốc gia các đợt thi (Boxplot)"
+    subtitle="Thống kê 5 giá trị phân vị đặc trưng theo từng đợt đề thi"
+    unit=" điểm"
+    xAxisTitle="Đợt thi"
+    yAxisTitle="Điểm số"
+    [boxplotData]="boxplotData"
+  ></ol-chart>
+</div>`;
+
+  readonly boxplotTs = `import { Component } from '@angular/core';
+import { ChartComponent, BoxplotDataPoint } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-boxplot-chart-demo',
+  standalone: true,
+  imports: [ChartComponent],
+  templateUrl: './boxplot-chart-demo.component.html',
+})
+export class BoxplotChartDemoComponent {
+  readonly boxplotData: BoxplotDataPoint[] = [
+    { label: 'Đề thi số 01', min: 4.0, q1: 6.2, median: 7.5, q3: 8.4, max: 9.8, color: '#2B4182' },
+    { label: 'Đề thi số 02', min: 3.5, q1: 5.8, median: 7.0, q3: 8.0, max: 9.5, color: '#6C63F0' },
+    { label: 'Đề thi số 03', min: 4.5, q1: 6.8, median: 8.0, q3: 8.8, max: 10.0, color: '#16A34A' },
+    { label: 'Đề thi số 04', min: 3.0, q1: 5.2, median: 6.5, q3: 7.6, max: 9.0, color: '#ED589D' },
+  ];
+}`;
+
+  // 16. Empty & Loading
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+  </div>
+  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+    Dữ liệu biểu đồ sẽ xuất hiện sau khi học sinh hoàn thành bài thi.
+  </p>
+  <ol-button color="brand" size="sm">Bắt đầu làm bài</ol-button>
+</div>`;
+
+  readonly emptyStateTs = `import { Component } from '@angular/core';
+import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chart-empty-demo',
+  standalone: true,
+  imports: [IconComponent, ButtonComponent],
+  templateUrl: './chart-empty-demo.component.html',
+})
+export class ChartEmptyDemoComponent {}`;
+
+  readonly skeletonStateHtml = `<div class="w-full h-64 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>`;
+
   // API DOCUMENTATION TABLE
   readonly chartApiProperties: DocApiProperty[] = [
     {
@@ -239,30 +776,5 @@ export class ChartDocComponent {
       default: '100',
       description: 'Giá trị tối đa của thang đo Gauge / Radial.',
     },
-    {
-      name: 'xAxisTitle',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tiêu đề / nhãn định danh cho trục hoành (X-Axis).',
-    },
-    {
-      name: 'yAxisTitle',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tiêu đề / nhãn định danh cho trục tung (Y-Axis).',
-    },
-    {
-      name: 'showLegend',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Bật/tắt thanh chú thích bảng màu các chuỗi dữ liệu.',
-    },
-    {
-      name: 'showGrid',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Bật/tắt các đường gióng toạ độ đứt nét trên biểu đồ.',
-    },
   ];
 }
-
