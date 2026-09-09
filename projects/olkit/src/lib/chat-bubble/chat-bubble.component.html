@@ -1,0 +1,75 @@
+<!-- 1. USER SENDER (Outgoing Bubble - Right aligned) -->
+@if (sender() === 'user') {
+  <div class="flex items-start justify-end gap-2.5 max-w-lg ml-auto">
+    <div class="space-y-1 text-right flex-1 flex flex-col items-end">
+      <!-- Header info -->
+      <div class="flex items-center gap-1.5 text-2xs text-gray-400 font-medium">
+        @if (time()) {
+          <span>{{ time() }}</span>
+        }
+        @if (senderName()) {
+          <span class="font-bold text-gray-600 dark:text-gray-300">{{ senderName() }}</span>
+        }
+      </div>
+
+      <!-- Bubble message content -->
+      <div class="p-3.5 rounded-2xl rounded-tr-xs bg-brand-600 text-white text-xs leading-relaxed text-left shadow-xs max-w-md">
+        <ng-content></ng-content>
+      </div>
+
+      <!-- Message status icon -->
+      @if (status()) {
+        <div class="flex items-center gap-1 text-2xs text-brand-600 dark:text-blue-400">
+          @if (status() === 'read') {
+            <ol-icon name="check-circle" size="xs"></ol-icon>
+          }
+          <span class="text-2xs capitalize">{{ status() }}</span>
+        </div>
+      }
+    </div>
+
+    <ol-avatar [src]="avatar()" [text]="avatarText() || 'U'" size="xs" color="brand" class="shrink-0 mt-1"></ol-avatar>
+  </div>
+}
+
+<!-- 2. BOT / AI SENDER (Incoming Bubble - Left aligned) -->
+@if (sender() === 'bot') {
+  <div class="flex items-start gap-2.5 max-w-lg mr-auto">
+    <div class="w-7 h-7 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 flex items-center justify-center shrink-0 mt-1">
+      <ol-icon name="sparkles" size="xs"></ol-icon>
+    </div>
+
+    <div class="space-y-1 flex-1">
+      <div class="flex items-center gap-1.5 text-2xs text-gray-400 font-medium">
+        <span class="font-bold text-gray-900 dark:text-white">{{ senderName() || 'Trợ lý AI Ôn Luyện' }}</span>
+        @if (time()) {
+          <span>• {{ time() }}</span>
+        }
+      </div>
+
+      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md border border-gray-200/60 dark:border-slate-700/60">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- 3. OTHER USER SENDER (Teacher / Peer) -->
+@if (sender() === 'other') {
+  <div class="flex items-start gap-2.5 max-w-lg mr-auto">
+    <ol-avatar [src]="avatar()" [text]="avatarText() || 'T'" size="xs" color="green" class="shrink-0 mt-1"></ol-avatar>
+
+    <div class="space-y-1 flex-1">
+      <div class="flex items-center gap-1.5 text-2xs text-gray-400 font-medium">
+        <span class="font-bold text-gray-900 dark:text-white">{{ senderName() || 'Giáo viên' }}</span>
+        @if (time()) {
+          <span>• {{ time() }}</span>
+        }
+      </div>
+
+      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+}

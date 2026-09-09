@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent, IconColor, IconSize, IconVariant } from '../../../../../projects/olkit/src/lib/icon/icon.component';
@@ -323,6 +323,15 @@ import { OL_ICONS, IconDefinition } from '../../../../../projects/olkit/src/lib/
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
+  private destroyRef = inject(DestroyRef);
+  private timeoutId?: number;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.timeoutId) clearTimeout(this.timeoutId);
+    });
+  }
+
   readonly searchQuery = signal<string>('');
   readonly selectedCategory = signal<string>('all');
   readonly iconPixelSize = signal<number>(36);
@@ -445,7 +454,8 @@ export class IconsDocComponent {
     
     // Smooth reset to re-trigger animation even if consecutive icons are clicked
     this.copiedSnippet.set(null);
-    setTimeout(() => {
+    if (this.timeoutId) clearTimeout(this.timeoutId);
+    this.timeoutId = window.setTimeout(() => {
       this.copiedSnippet.set(snippet);
     }, 10);
   }

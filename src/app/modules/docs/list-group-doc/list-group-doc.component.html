@@ -1,0 +1,257 @@
+<div class="space-y-8 max-w-5xl">
+  <!-- Page Header -->
+  <div class="space-y-2">
+    <div class="flex items-center gap-2">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Danh Sách (List / List Group)</h1>
+      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
+        Figma #3284:24113
+      </span>
+    </div>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Hiển thị danh sách nhiệm vụ học tập, hồ sơ giáo viên, thông báo, nhật ký điểm thưởng và các menu điều hướng có thể tương tác.
+    </p>
+  </div>
+
+  <!-- 1. Interactive List Group: Active / Default / Disabled -->
+  
+    <div class="w-full max-w-lg">
+      <ol-list-group>
+        <ol-list-group-item [active]="selectedItem() === 1" (itemClick)="selectedItem.set(1)">
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="book" size="sm" class="text-brand-600"></ol-icon>
+              <span class="font-medium">Chuyên đề 1: Hàm số và Đồ thị</span>
+            </div>
+            <ol-badge theme="brand" size="xs">Đang học</ol-badge>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item [active]="selectedItem() === 2" (itemClick)="selectedItem.set(2)">
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="pencil" size="sm" class="text-emerald-600"></ol-icon>
+              <span class="font-medium">Chuyên đề 2: Khảo sát hàm số nâng cao</span>
+            </div>
+            <ol-badge theme="green" size="xs">Hoàn thành</ol-badge>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item [disabled]="true">
+          <div class="flex items-center justify-between w-full text-gray-400">
+            <div class="flex items-center gap-3">
+              <ol-icon name="lock" size="sm"></ol-icon>
+              <span>Chuyên đề 3: Tích phân ứng dụng thực tế (Chưa mở)</span>
+            </div>
+            <ol-badge theme="gray" size="xs">Khóa</ol-badge>
+          </div>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+  <!-- 2. User Profile & Action Button List -->
+  
+    <div class="w-full max-w-xl">
+      <ol-list-group>
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <ol-avatar text="NL" size="md" shape="circle"></ol-avatar>
+              <div class="min-w-0">
+                <div class="font-bold text-gray-900 dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
+                <div class="text-xs text-gray-400 truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <ol-rating [rating]="5" size="xs"></ol-rating>
+              <ol-button color="brand" size="xs">Theo dõi</ol-button>
+            </div>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <ol-avatar text="MA" size="md" shape="circle"></ol-avatar>
+              <div class="min-w-0">
+                <div class="font-bold text-gray-900 dark:text-white truncate">Cô Trần Minh Anh</div>
+                <div class="text-xs text-gray-400 truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <ol-rating [rating]="4.5" size="xs"></ol-rating>
+              <ol-button color="secondary" size="xs">Nhắn tin</ol-button>
+            </div>
+          </div>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+  <!-- 3. Reward / Activity Log List -->
+  
+    <div class="w-full max-w-lg">
+      <ol-list-group>
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center font-bold shrink-0">
+                <ol-icon name="trophy" size="sm"></ol-icon>
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Hoàn thành Đề thi thử Toán THPT #01</div>
+                <div class="text-xs text-gray-400">Hôm nay • 09:30 AM</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-bold text-emerald-600 dark:text-emerald-400 text-sm">+100 điểm</div>
+              <div class="text-2xs text-emerald-600 flex items-center justify-end gap-1 font-medium mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>Hoàn thành</span>
+              </div>
+            </div>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-brand-600 flex items-center justify-center font-bold shrink-0">
+                <ol-icon name="fire" size="sm"></ol-icon>
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Chuỗi 7 ngày học tập liên tiếp</div>
+                <div class="text-xs text-gray-400">Hôm qua • 21:00 PM</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-bold text-brand-600 dark:text-blue-400 text-sm">+50 điểm</div>
+              <div class="text-2xs text-brand-600 flex items-center justify-end gap-1 font-medium mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+                <span>Đạt mốc</span>
+              </div>
+            </div>
+          </div>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+  <!-- 4. Badge Counts & Notification List -->
+  
+    <div class="w-full max-w-lg">
+      <ol-list-group>
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="document-text" size="sm" class="text-brand-600"></ol-icon>
+              <span class="font-medium text-gray-900 dark:text-white">Bài tập môn Toán chưa nộp</span>
+            </div>
+            <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="bell" size="sm" class="text-amber-500"></ol-icon>
+              <span class="font-medium text-gray-900 dark:text-white">Thông báo từ phòng Đào tạo</span>
+            </div>
+            <ol-badge theme="brand" size="xs" shape="pill">12 mới</ol-badge>
+          </div>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+  <!-- 5. Checkbox Selection List -->
+  
+    <div class="w-full max-w-lg">
+      <ol-list-group>
+        <ol-list-group-item>
+          <label class="flex items-center gap-3 w-full cursor-pointer">
+            <input type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+            <div class="flex-1">
+              <div class="font-semibold text-gray-900 dark:text-white">Bật nhắc nhở ôn thi hàng ngày</div>
+              <div class="text-xs text-gray-400">Gửi thông báo qua ứng dụng lúc 20:00</div>
+            </div>
+            <ol-badge theme="green" size="xs">Đang bật</ol-badge>
+          </label>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <label class="flex items-center gap-3 w-full cursor-pointer">
+            <input type="checkbox" class="rounded text-brand-600 focus:ring-brand-500" />
+            <div class="flex-1">
+              <div class="font-semibold text-gray-900 dark:text-white">Tự động nộp bài khi hết thời gian</div>
+              <div class="text-xs text-gray-400">Hệ thống sẽ tự động lưu bài làm và chấm điểm</div>
+            </div>
+          </label>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+  <!-- 6. Navigation Menu Links with Chevron -->
+  
+    <div class="w-full max-w-md">
+      <ol-list-group>
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="user" size="sm" class="text-gray-500"></ol-icon>
+              <span class="font-medium text-gray-900 dark:text-white">Hồ sơ học sinh</span>
+            </div>
+            <ol-icon name="alt-arrow-right" size="xs" class="text-gray-400"></ol-icon>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="book-open" size="sm" class="text-gray-500"></ol-icon>
+              <span class="font-medium text-gray-900 dark:text-white">Ngân hàng đề thi</span>
+            </div>
+            <ol-icon name="alt-arrow-right" size="xs" class="text-gray-400"></ol-icon>
+          </div>
+        </ol-list-group-item>
+
+        <ol-list-group-item>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <ol-icon name="settings" size="sm" class="text-gray-500"></ol-icon>
+              <span class="font-medium text-gray-900 dark:text-white">Cài đặt hệ thống</span>
+            </div>
+            <ol-icon name="alt-arrow-right" size="xs" class="text-gray-400"></ol-icon>
+          </div>
+        </ol-list-group-item>
+      </ol-list-group>
+    </div>
+  
+
+<!-- Empty State Example -->
+
+  <div class="flex flex-col items-center justify-center p-12 text-center">
+    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
+    </div>
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
+    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
+      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    </p>
+  </div>
+
+
+<!-- Loading Skeleton State -->
+
+  <div class="space-y-4 animate-pulse">
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
+    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  </div>
+
+
+  <!-- API Reference Tables -->
+  <app-doc-api-table title="Đặc Tả API ListGroupComponent (ol-list-group)" [properties]="listApiProperties"></app-doc-api-table>
+  <app-doc-api-table title="Đặc Tả API ListGroupItemComponent (ol-list-group-item)" [properties]="itemApiProperties"></app-doc-api-table>
+</div>

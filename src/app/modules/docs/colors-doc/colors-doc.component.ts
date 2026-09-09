@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,6 +9,14 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColorsDocComponent {
+  private destroyRef = inject(DestroyRef);
+  private timeoutId?: number;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.timeoutId) clearTimeout(this.timeoutId);
+    });
+  }
 
   readonly copiedColor = signal<string | null>(null);
 
@@ -256,7 +264,8 @@ export class ColorsDocComponent {
   copyColor(hex: string): void {
     navigator.clipboard.writeText(hex);
     this.copiedColor.set(hex);
-    setTimeout(() => {
+    if (this.timeoutId) clearTimeout(this.timeoutId);
+    this.timeoutId = window.setTimeout(() => {
       this.copiedColor.set(null);
     }, 2000);
   }

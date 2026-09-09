@@ -1,0 +1,56 @@
+<div class="space-y-8 max-w-5xl">
+  <!-- Page Header -->
+  <div class="space-y-2">
+    <div class="flex items-center gap-2">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Khối Giới Thiệu (Jumbotron / Hero Banner)</h1>
+      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
+        Figma #267:16342
+      </span>
+    </div>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Banner giới thiệu trang chủ, thông điệp truyền thông chính và các nút kêu gọi hành động (Call-to-Action).
+    </p>
+  </div>
+
+  <!-- 1. Interactive Jumbotron Example -->
+  
+    <div class="max-w-3xl">
+      <ol-jumbotron
+        title="Học Tập Chủ Động, Bứt Phá Điểm Số Cùng Ôn Luyện"
+        subtitle="Hệ thống ngân hàng hơn 500.000 câu hỏi trắc nghiệm chuẩn hóa, chấm chữa chi tiết từng bước bằng trí tuệ nhân tạo AI."
+        badgeText="Trợ lý học tập AI thế hệ mới"
+        variant="gradient"
+      >
+        <div slot="actions" class="flex flex-wrap items-center gap-3">
+          <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
+          <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+        </div>
+      </ol-jumbotron>
+    </div>
+  
+
+<!-- Empty State Example -->
+
+  <div class="flex flex-col items-center justify-center p-12 text-center">
+    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
+    </div>
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
+    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
+      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    </p>
+  </div>
+
+
+<!-- Loading Skeleton State -->
+
+  <div class="space-y-4 animate-pulse">
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
+    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  </div>
+
+
+  <!-- API Reference Table -->
+  <app-doc-api-table title="Đặc Tả API JumbotronComponent" [properties]="jumbotronApiProperties"></app-doc-api-table>
+</div>

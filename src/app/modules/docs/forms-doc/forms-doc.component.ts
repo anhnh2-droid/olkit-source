@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -31,6 +31,15 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormsDocComponent {
+  private destroyRef = inject(DestroyRef);
+  private timeoutIds: number[] = [];
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.timeoutIds.forEach(id => clearTimeout(id));
+    });
+  }
+
   // 1. Input Sizes
   readonly textValSm = signal<string>('');
   readonly textValMd = signal<string>('Nguyen Van A');
@@ -77,7 +86,8 @@ export class FormsDocComponent {
   copyInviteLink(): void {
     navigator.clipboard.writeText(this.inviteUrl());
     this.isCopied.set(true);
-    setTimeout(() => this.isCopied.set(false), 2000);
+    const id = window.setTimeout(() => this.isCopied.set(false), 2000);
+    this.timeoutIds.push(id);
   }
 
   // 8. Counter / Stepper
@@ -102,7 +112,8 @@ export class FormsDocComponent {
 
   onOtpCompleted(code: string): void {
     this.otpStatusMsg.set(`Mã OTP "${code}" đã được xác thực thành công!`);
-    setTimeout(() => this.otpStatusMsg.set(''), 4000);
+    const id = window.setTimeout(() => this.otpStatusMsg.set(''), 4000);
+    this.timeoutIds.push(id);
   }
 
   // 11. Textarea & Comment

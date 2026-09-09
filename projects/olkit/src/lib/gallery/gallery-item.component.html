@@ -1,0 +1,26 @@
+<div
+  class="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs cursor-pointer bg-gray-100 dark:bg-slate-800"
+  [class.aspect-square]="ratio() === 'square'"
+  [class.aspect-video]="ratio() === 'video'"
+  [class.aspect-3/4]="ratio() === 'portrait'"
+  (click)="handleClick()"
+>
+  <img
+    [src]="src()"
+    [alt]="alt()"
+    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    loading="lazy"
+  />
+
+  <!-- Overlay with Title / Subtitle -->
+  @if (title() || subtitle()) {
+    <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3.5 text-white">
+      @if (title()) {
+        <div class="text-xs font-bold leading-tight drop-shadow-xs">{{ title() }}</div>
+      }
+      @if (subtitle()) {
+        <div class="text-2xs text-gray-200 drop-shadow-xs mt-0.5">{{ subtitle() }}</div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,65 @@
+<div class="space-y-8 max-w-5xl">
+  <!-- Page Header -->
+  <div class="space-y-2">
+    <div class="flex items-center gap-2">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Khung Thiết Bị (Device Mockups)</h1>
+      <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-blue-300">
+        Figma #702:18224
+      </span>
+    </div>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Mô phỏng giao diện sản phẩm chạy trên màn hình máy tính Safari, điện thoại thông minh iPhone và máy tính bảng iPad.
+    </p>
+  </div>
+
+  <!-- 1. Interactive Safari Browser Example -->
+  
+    <div class="max-w-2xl">
+      <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
+        <div class="p-8 bg-gray-50 dark:bg-slate-950 min-h-60 flex flex-col items-center justify-center text-center">
+          <ol-icon name="academic-cap" size="xl" class="text-brand-600 mb-2"></ol-icon>
+          <h4 class="font-bold text-base text-gray-900 dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
+          <p class="text-xs text-gray-400 mt-1 max-w-sm">Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.</p>
+        </div>
+      </ol-device-mockup>
+    </div>
+  
+
+  <!-- 2. Interactive iPhone Example -->
+  
+    <div class="flex justify-center">
+      <ol-device-mockup device="iphone">
+        <div class="space-y-3 p-2 text-center">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold mx-auto">ÔL</div>
+          <h5 class="text-xs font-bold text-gray-900 dark:text-white">Ôn Luyện Mobile App</h5>
+          <p class="text-2xs text-gray-400">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
+        </div>
+      </ol-device-mockup>
+    </div>
+  
+
+<!-- Empty State Example -->
+
+  <div class="flex flex-col items-center justify-center p-12 text-center">
+    <div class="w-16 h-16 mb-4 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500" />
+    </div>
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Chưa có dữ liệu</h3>
+    <p class="text-sm text-gray-500 dark:text-slate-400 mb-4">
+      Dữ liệu sẽ xuất hiện ở đây khi có thông tin mới
+    </p>
+  </div>
+
+
+<!-- Loading Skeleton State -->
+
+  <div class="space-y-4 animate-pulse">
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
+    <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-1/2"></div>
+    <div class="h-32 bg-gray-200 dark:bg-slate-800 rounded"></div>
+  </div>
+
+
+  <!-- API Reference Table -->
+  <app-doc-api-table title="Đặc Tả API DeviceMockupComponent" [properties]="deviceApiProperties"></app-doc-api-table>
+</div>

@@ -179,6 +179,46 @@ export const routes: Routes = [
         path: 'tooltip',
         loadComponent: () => import('./modules/docs/tooltip-doc/tooltip-doc.component').then((m) => m.TooltipDocComponent),
       },
+      {
+        path: 'table',
+        loadComponent: () => import('./modules/docs/table-doc/table-doc.component').then((m) => m.TableDocComponent),
+      },
+      {
+        path: 'chart',
+        loadComponent: () => import('./modules/docs/chart-doc/chart-doc.component').then((m) => m.ChartDocComponent),
+      },
+      {
+        path: 'list-group',
+        loadComponent: () => import('./modules/docs/list-group-doc/list-group-doc.component').then((m) => m.ListGroupDocComponent),
+      },
+      {
+        path: 'tree',
+        loadComponent: () => import('./modules/docs/tree-doc/tree-doc.component').then((m) => m.TreeDocComponent),
+      },
+      {
+        path: 'timeline',
+        loadComponent: () => import('./modules/docs/timeline-doc/timeline-doc.component').then((m) => m.TimelineDocComponent),
+      },
+      {
+        path: 'gallery',
+        loadComponent: () => import('./modules/docs/gallery-doc/gallery-doc.component').then((m) => m.GalleryDocComponent),
+      },
+      {
+        path: 'carousel',
+        loadComponent: () => import('./modules/docs/carousel-doc/carousel-doc.component').then((m) => m.CarouselDocComponent),
+      },
+      {
+        path: 'jumbotron',
+        loadComponent: () => import('./modules/docs/jumbotron-doc/jumbotron-doc.component').then((m) => m.JumbotronDocComponent),
+      },
+      {
+        path: 'device-mockup',
+        loadComponent: () => import('./modules/docs/device-mockup-doc/device-mockup-doc.component').then((m) => m.DeviceMockupDocComponent),
+      },
+      {
+        path: 'chat-bubble',
+        loadComponent: () => import('./modules/docs/chat-bubble-doc/chat-bubble-doc.component').then((m) => m.ChatBubbleDocComponent),
+      },
     ],
   },
   {

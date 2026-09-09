@@ -144,3 +144,28 @@ export * from './lib/bottom-nav/bottom-nav-item.component';
 // 37. Stepper
 export * from './lib/stepper/stepper.component';
 export * from './lib/stepper/step-item.component';
+
+// 38. Tree View
+export * from './lib/tree/tree.component';
+export * from './lib/tree/tree-node.component';
+export * from './lib/tree/tree.types';
+
+// 39. Chart
+export * from './lib/chart/chart.component';
+export * from './lib/chart/chart.types';
+
+// 40. Chat Bubble
+export * from './lib/chat-bubble/chat-bubble.component';
+export * from './lib/chat-bubble/chat-container.component';
+
+// 41. Device Mockup
+export * from './lib/device-mockup/device-mockup.component';
+
+// 42. Gallery
+export * from './lib/gallery/gallery.component';
+export * from './lib/gallery/gallery-item.component';
+
+// 43. Jumbotron
+export * from './lib/jumbotron/jumbotron.component';
+
+

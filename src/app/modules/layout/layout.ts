@@ -39,6 +39,7 @@ export class LayoutComponent {
   readonly basicExpanded = signal<boolean>(true);
   readonly formsExpanded = signal<boolean>(true);
   readonly navigationExpanded = signal<boolean>(true);
+  readonly displayExpanded = signal<boolean>(true);
   readonly componentsExpanded = signal<boolean>(true);
 
   readonly themes: ThemeOption[] = [
@@ -97,13 +98,27 @@ export class LayoutComponent {
     { id: 'dropdown', name: '↳ Dropdowns (Menu thả)', path: '/dropdown', badge: '3282' },
   ];
 
+  // —————— HIỂN THỊ —————— (Display)
+  readonly displayList: ComponentMenuItem[] = [
+    { id: 'table', name: '↳ Bảng (Tables)', path: '/table', badge: '3284' },
+    { id: 'list-group', name: '↳ Danh sách (List)', path: '/list-group' },
+    { id: 'tree', name: '↳ Cây (Tree)', path: '/tree' },
+    { id: 'chart', name: '↳ Biểu đồ (Charts)', path: '/chart', badge: '3304' },
+    { id: 'progress', name: '↳ Thanh tiến trình (Progress bars)', path: '/progress' },
+    { id: 'timeline', name: '↳ Dòng thời gian (Timelines)', path: '/timeline' },
+    { id: 'gallery', name: '↳ Thư viện ảnh (Gallery)', path: '/gallery' },
+    { id: 'carousel', name: '↳ Băng chuyền (Carousel)', path: '/carousel' },
+    { id: 'device-mockup', name: '↳ Khối giới thiệu (Jumbotron)', path: '/jumbotron' },
+    { id: 'jumbotron', name: '↳ Khung thiết bị (Device mockups)', path: '/device-mockup' },
+    { id: 'rating', name: '↳ Đánh giá sao (Rating)', path: '/rating' },
+    { id: 'chat-bubble', name: '↳ Bong bóng chat (Chat bubble)', path: '/chat-bubble' },
+  ];
+
   // —————— THÀNH PHẦN KHÁC —————— (Other Components)
   readonly otherComponentsList: ComponentMenuItem[] = [
     { id: 'accordion', name: '↳ Accordion', path: '/accordion' },
     { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', badge: '3284' },
     { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal' },
-    { id: 'progress', name: '↳ Progress (Tiến độ)', path: '/progress' },
-    { id: 'rating', name: '↳ Rating (Đánh giá)', path: '/rating' },
     { id: 'skeleton', name: '↳ Skeleton', path: '/skeleton' },
     { id: 'spinner', name: '↳ Spinner', path: '/spinner' },
     { id: 'toast', name: '↳ Toast (Thông báo)', path: '/toast' },
@@ -151,6 +166,9 @@ export class LayoutComponent {
     if (this.navigationList.some((item) => cleanUrl.startsWith(item.path))) {
       this.navigationExpanded.set(true);
     }
+    if (this.displayList.some((item) => cleanUrl.startsWith(item.path))) {
+      this.displayExpanded.set(true);
+    }
     if (this.otherComponentsList.some((item) => cleanUrl.startsWith(item.path))) {
       this.componentsExpanded.set(true);
     }
@@ -170,6 +188,10 @@ export class LayoutComponent {
 
   toggleNavigation(): void {
     this.navigationExpanded.update((v) => !v);
+  }
+
+  toggleDisplay(): void {
+    this.displayExpanded.update((v) => !v);
   }
 
   toggleComponents(): void {

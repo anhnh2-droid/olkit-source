@@ -1,0 +1,49 @@
+<div
+  class="relative overflow-hidden rounded-3xl p-6 sm:p-8 md:p-12 border shadow-xl"
+  [class.bg-linear-to-tr]="variant() === 'gradient'"
+  [class.from-brand-950]="variant() === 'gradient'"
+  [class.via-brand-800]="variant() === 'gradient'"
+  [class.to-indigo-900]="variant() === 'gradient'"
+  [class.text-white]="variant() === 'gradient' || variant() === 'brand' || variant() === 'dark'"
+  [class.border-brand-700/50]="variant() === 'gradient'"
+  [class.bg-brand-600]="variant() === 'brand'"
+  [class.border-brand-500]="variant() === 'brand'"
+  [class.bg-slate-900]="variant() === 'dark'"
+  [class.border-slate-800]="variant() === 'dark'"
+  [class.bg-gray-50]="variant() === 'light'"
+  [class.dark:bg-slate-900]="variant() === 'light'"
+  [class.border-gray-200]="variant() === 'light'"
+  [class.dark:border-slate-800]="variant() === 'light'"
+  [class.text-gray-900]="variant() === 'light'"
+  [class.dark:text-white]="variant() === 'light'"
+>
+  <div class="relative z-10 max-w-3xl space-y-4">
+    <!-- Optional Badge Slot or text -->
+    @if (badgeText()) {
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-300">
+        <ng-content select="[slot=badge-icon]"></ng-content>
+        <span>{{ badgeText() }}</span>
+      </div>
+    }
+
+    <!-- Title -->
+    @if (title()) {
+      <h1 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+        {{ title() }}
+      </h1>
+    }
+
+    <!-- Subtitle / Description -->
+    @if (subtitle()) {
+      <p class="text-sm md:text-base max-w-2xl" [class.text-blue-100]="variant() !== 'light'" [class.text-gray-600]="variant() === 'light'" [class.dark:text-gray-300]="variant() === 'light'">
+        {{ subtitle() }}
+      </p>
+    }
+
+    <!-- Content / CTA Slot -->
+    <div class="pt-2 flex flex-wrap items-center gap-3">
+      <ng-content select="[slot=actions]"></ng-content>
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>
