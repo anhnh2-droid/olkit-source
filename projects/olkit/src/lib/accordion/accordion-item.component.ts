@@ -1,13 +1,22 @@
-import { ChangeDetectionStrategy, Component, forwardRef, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  forwardRef,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AccordionComponent } from './accordion.component';
+import { IconComponent } from '../icon';
 
 let nextItemId = 0;
 
 @Component({
   selector: 'ol-accordion-item',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './accordion-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -22,7 +31,10 @@ export class AccordionItemComponent {
   readonly opened = output<void>();
   readonly closed = output<void>();
 
-  private readonly parentAccordion = inject(forwardRef(() => AccordionComponent), { optional: true });
+  private readonly parentAccordion = inject(
+    forwardRef(() => AccordionComponent),
+    { optional: true },
+  );
 
   open(): void {
     if (!this.isOpen()) {
