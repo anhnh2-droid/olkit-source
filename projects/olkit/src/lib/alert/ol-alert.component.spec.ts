@@ -108,9 +108,9 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-brand-50')).toBe(true);
-      expect(alert?.classList.contains('text-brand-800')).toBe(true);
-      expect(alert?.classList.contains('border-brand-200')).toBe(true);
+      expect(alert?.classList.contains('bg-brand-softer')).toBe(true);
+      expect(alert?.classList.contains('text-brand-strong')).toBe(true);
+      expect(alert?.classList.contains('border-brand-subtle')).toBe(true);
     });
 
     it('should render success type with correct classes', () => {
@@ -118,9 +118,9 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-emerald-50')).toBe(true);
-      expect(alert?.classList.contains('text-emerald-800')).toBe(true);
-      expect(alert?.classList.contains('border-emerald-200')).toBe(true);
+      expect(alert?.classList.contains('bg-success-soft')).toBe(true);
+      expect(alert?.classList.contains('text-success-strong')).toBe(true);
+      expect(alert?.classList.contains('border-success-subtle')).toBe(true);
     });
 
     it('should render warning type with correct classes', () => {
@@ -128,9 +128,9 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-amber-50')).toBe(true);
-      expect(alert?.classList.contains('text-amber-800')).toBe(true);
-      expect(alert?.classList.contains('border-amber-200')).toBe(true);
+      expect(alert?.classList.contains('bg-warning-soft')).toBe(true);
+      expect(alert?.classList.contains('text-warning-strong')).toBe(true);
+      expect(alert?.classList.contains('border-warning-subtle')).toBe(true);
     });
 
     it('should render danger type with correct classes', () => {
@@ -138,9 +138,9 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-rose-50')).toBe(true);
-      expect(alert?.classList.contains('text-rose-800')).toBe(true);
-      expect(alert?.classList.contains('border-rose-200')).toBe(true);
+      expect(alert?.classList.contains('bg-danger-soft')).toBe(true);
+      expect(alert?.classList.contains('text-danger-strong')).toBe(true);
+      expect(alert?.classList.contains('border-danger-subtle')).toBe(true);
     });
 
     it('should render neutral type with correct classes', () => {
@@ -157,7 +157,7 @@ describe('OlAlertComponent', () => {
   describe('Style Variants', () => {
     it('should render subtle variant by default', () => {
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-brand-50')).toBe(true);
+      expect(alert?.classList.contains('bg-brand-softer')).toBe(true);
       expect(alert?.classList.contains('border')).toBe(true);
     });
 
@@ -505,7 +505,7 @@ describe('OlAlertComponent', () => {
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('border-l-4')).toBe(true);
       expect(alert?.classList.contains('rounded-xl')).toBe(true);
-      expect(alert?.classList.contains('bg-amber-50')).toBe(true);
+      expect(alert?.classList.contains('bg-warning-soft')).toBe(true);
 
       const title = compiled.querySelector('h4');
       expect(title?.textContent).toBe('Cảnh báo');
@@ -543,19 +543,19 @@ describe('OlAlertComponent', () => {
   describe('Reactive Updates', () => {
     it('should update type reactively', () => {
       let alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-brand-50')).toBe(true);
+      expect(alert?.classList.contains('bg-brand-softer')).toBe(true);
 
       fixture.componentRef.setInput('type', 'success');
       fixture.detectChanges();
 
       alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-emerald-50')).toBe(true);
-      expect(alert?.classList.contains('bg-brand-50')).toBe(false);
+      expect(alert?.classList.contains('bg-success-soft')).toBe(true);
+      expect(alert?.classList.contains('bg-brand-softer')).toBe(false);
     });
 
     it('should update variant reactively', () => {
       let alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-brand-50')).toBe(true);
+      expect(alert?.classList.contains('bg-brand-softer')).toBe(true);
 
       fixture.componentRef.setInput('variant', 'solid');
       fixture.detectChanges();
@@ -578,15 +578,22 @@ describe('OlAlertComponent', () => {
   });
 
   describe('Dark Mode Classes', () => {
-    it('should include dark mode classes for subtle variant', () => {
+    /**
+     * Variant subtle nay dùng token semantic (bg-brand-softer, text-brand-strong,
+     * border-brand-subtle) — token tự đổi giá trị ở .dark nên KHÔNG cần class
+     * dark:* viết tay nữa. Nhờ vậy màu còn đổi theo cả 4 theme phụ, việc mà
+     * class dark:bg-brand-950 cứng không làm được.
+     */
+    it('subtle không cần class dark:* viết tay — token tự lo', () => {
       fixture.componentRef.setInput('type', 'info');
       fixture.componentRef.setInput('variant', 'subtle');
       fixture.detectChanges();
 
       const classes = component.alertClasses();
-      expect(classes).toContain('dark:bg-brand-950/40');
-      expect(classes).toContain('dark:text-brand-300');
-      expect(classes).toContain('dark:border-brand-900');
+      expect(classes).toContain('bg-brand-softer');
+      expect(classes).toContain('text-brand-strong');
+      expect(classes).toContain('border-brand-subtle');
+      expect(classes).not.toContain('dark:bg-brand-950');
     });
 
     it('should include dark mode classes for bordered variant', () => {

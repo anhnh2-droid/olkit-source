@@ -194,45 +194,21 @@ export class OlAlertComponent {
 
   private applySubtleColors(classes: string[], alertType: AlertType): void {
     switch (alertType) {
+      // Dùng token semantic thay bậc primitive: khớp đúng ol-alert trên Figma
+      // (bg-*-soft / text-fg-*-strong / border-*-subtle) và đổi được theo theme.
+      // Trước đây warning lấy thang amber (#FFFBEB vàng) trong khi Figma dùng
+      // orange (#FFF8F1 cam), nên cảnh báo lệch hẳn tông.
       case 'success':
-        classes.push(
-          'bg-emerald-50',
-          'text-emerald-800',
-          'border-emerald-200',
-          'dark:bg-emerald-950/40',
-          'dark:text-emerald-300',
-          'dark:border-emerald-900'
-        );
+        classes.push('bg-success-soft', 'text-success-strong', 'border-success-subtle');
         break;
       case 'warning':
-        classes.push(
-          'bg-amber-50',
-          'text-amber-800',
-          'border-amber-200',
-          'dark:bg-amber-950/40',
-          'dark:text-amber-300',
-          'dark:border-amber-900'
-        );
+        classes.push('bg-warning-soft', 'text-warning-strong', 'border-warning-subtle');
         break;
       case 'danger':
-        classes.push(
-          'bg-rose-50',
-          'text-rose-800',
-          'border-rose-200',
-          'dark:bg-rose-950/40',
-          'dark:text-rose-300',
-          'dark:border-rose-900'
-        );
+        classes.push('bg-danger-soft', 'text-danger-strong', 'border-danger-subtle');
         break;
       case 'info':
-        classes.push(
-          'bg-brand-50',
-          'text-brand-800',
-          'border-brand-200',
-          'dark:bg-brand-950/40',
-          'dark:text-brand-300',
-          'dark:border-brand-900'
-        );
+        classes.push('bg-brand-softer', 'text-brand-strong', 'border-brand-subtle');
         break;
       case 'neutral':
         classes.push(
