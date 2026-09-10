@@ -20,9 +20,7 @@
 
   <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
   <div
-    class="relative flex items-center w-full border border-default shadow-xs overflow-hidden"
-    [class.rounded-lg]="size() === 'sm' || size() === 'md'"
-    [class.rounded-xl]="size() === 'lg' || size() === 'xl'"
+    class="relative flex items-center w-full border border-default shadow-xs overflow-hidden rounded-md"
     [class.h-9]="size() === 'sm'"
     [class.h-10]="size() === 'md'"
     [class.h-12]="size() === 'lg'"
@@ -73,8 +71,6 @@
       [id]="inputId()"
       [attr.aria-invalid]="ariaInvalid()"
       [attr.aria-describedby]="describedBy()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
       [attr.aria-required]="required() ? 'true' : null"
       [type]="type()"
       [disabled]="disabled()"
@@ -82,9 +78,7 @@
       [placeholder]="placeholder()"
       [(ngModel)]="value"
       class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal"
-      [class.px-3.5]="!leftIcon() || addOnIcon()"
-      [class.ps-2.5]="leftIcon() && !addOnIcon()"
-      [class.pe-2.5]="rightIcon() || state() === 'error' || state() === 'success'"
+      [class]="paddingClasses()"
       [class.text-sm]="size() === 'sm' || size() === 'md'"
       [class.text-base]="size() === 'lg' || size() === 'xl'"
       [class.text-heading]="state() === 'default' && !disabled() && !readonly()"
