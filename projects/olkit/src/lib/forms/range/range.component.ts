@@ -45,6 +45,10 @@ export class RangeComponent implements ControlValueAccessor {
   private readonly generatedId = `ol-range-${uniqueRangeId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly singlePercentage = computed(() => {
     const min = this.min();
     const max = this.max();

@@ -64,6 +64,13 @@
     <!-- Input text field -->
     <input
       [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      role="combobox"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-activedescendant]="activeOptionId()"
       type="text"
       [disabled]="disabled()"
       [readonly]="readonly()"
@@ -107,11 +114,18 @@
   <!-- Dropdown Suggestions Menu -->
   @if (isOpen()) {
     <div
-      class="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-default rounded-xl shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
+      [id]="listboxId()"
+      role="listbox"
+      [attr.aria-label]="label() || 'Gợi ý'"
+      class="absolute z-50 w-full mt-1 bg-neutral-primary border border-default rounded-xl shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {
           <div
+            [id]="optionId(idx)"
+            role="option"
+            [attr.aria-selected]="isSelected(item)"
+            [attr.aria-disabled]="item?.disabled ? 'true' : null"
             (click)="selectOption(item)"
             class="flex items-center justify-between px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors"
             [class.bg-brand-50]="isSelected(item) || activeIndex() === idx"

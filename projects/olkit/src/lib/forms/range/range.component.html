@@ -66,6 +66,8 @@
         <!-- Single Input Thumb -->
         <input
           [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
           type="range"
           [min]="min()"
           [max]="max()"

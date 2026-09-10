@@ -1,7 +1,7 @@
 <div class="w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
-      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-heading">
+      <label [for]="inputId()" class="inline-flex items-center gap-1 text-sm font-medium text-heading">
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
           <span class="text-danger font-bold">*</span>
@@ -70,7 +70,12 @@
 
     <!-- Real HTML Input -->
     <input
-      [id]="id()"
+      [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-required]="required() ? 'true' : null"
       [type]="type()"
       [disabled]="disabled()"
       [readonly]="readonly()"
@@ -123,6 +128,8 @@
     <div class="flex items-center justify-between mt-1.5 text-xs">
       @if (helperText()) {
         <p
+          [id]="helperId()"
+          [attr.role]="state() === 'error' ? 'alert' : null"
           [class.text-body]="state() === 'default'"
           [class.text-danger]="state() === 'error'"
           [class.text-success]="state() === 'success'"

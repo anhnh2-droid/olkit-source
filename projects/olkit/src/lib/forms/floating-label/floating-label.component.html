@@ -10,6 +10,8 @@
 
       <input
         [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"
@@ -94,6 +96,8 @@
 
       <input
         [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"
@@ -173,6 +177,8 @@
 
       <input
         [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"

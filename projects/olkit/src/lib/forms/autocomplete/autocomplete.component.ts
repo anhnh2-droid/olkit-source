@@ -46,6 +46,7 @@ let uniqueAutocompleteId = 0;
   ],
 })
 export class AutocompleteComponent implements ControlValueAccessor {
+
   readonly value = model<any>(null);
   readonly options = input<any[]>([]);
   readonly label = input<string>('');
@@ -73,6 +74,22 @@ export class AutocompleteComponent implements ControlValueAccessor {
 
   private readonly generatedId = `ol-autocomplete-${uniqueAutocompleteId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
+  /** Id của mục đang được đánh dấu — trình đọc màn hình đọc mục này khi
+   *  người dùng dùng phím mũi tên (WAI-ARIA combobox pattern). */
+  readonly activeOptionId = computed(() => {
+    const idx = this.activeIndex();
+    return idx >= 0 ? `${this.listboxId()}-option-${idx}` : null;
+  });
+
+  optionId(index: number): string {
+    return `${this.listboxId()}-option-${index}`;
+  }
+
 
   readonly searchQuery = signal<string>('');
   readonly isOpen = signal<boolean>(false);

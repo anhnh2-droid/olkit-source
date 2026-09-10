@@ -64,6 +64,10 @@ export class TimepickerComponent implements ControlValueAccessor {
   private readonly generatedId = `ol-timepicker-${uniqueTimepickerId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
   readonly isOpen = signal<boolean>(false);
   readonly selectedHour = signal<number>(0);
   readonly selectedMinute = signal<number>(0);

@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, QueryList, ViewChildren, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, QueryList, ViewChildren, computed, input, model, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+let nextOtpInputId = 0;
 
 @Component({
   selector: 'ol-otp-input',
@@ -9,6 +11,15 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OtpInputComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-otp-input-${nextOtpInputId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly length = input<number>(6);
   readonly value = model<string>('');
   readonly disabled = input<boolean>(false);

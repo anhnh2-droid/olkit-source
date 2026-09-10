@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export type TextareaState = 'default' | 'error' | 'success';
+
+let nextTextareaId = 0;
 
 @Component({
   selector: 'ol-textarea',
@@ -11,6 +13,15 @@ export type TextareaState = 'default' | 'error' | 'success';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextareaComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-textarea-${nextTextareaId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
   readonly value = model<string>('');
   readonly label = input<string>('');
   readonly placeholder = input<string>('');

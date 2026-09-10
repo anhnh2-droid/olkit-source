@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, computed, input, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+
+let nextTagInputId = 0;
 
 @Component({
   selector: 'ol-tag-input',
@@ -10,6 +12,15 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagInputComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-tag-input-${nextTagInputId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly tags = model<string[]>([]);
   readonly label = input<string>('');
   readonly placeholder = input<string>('Nhập từ khóa và nhấn Enter...');

@@ -33,8 +33,17 @@
     }
 
     <div
+      [id]="inputId()"
+      role="combobox"
+      [attr.aria-expanded]="isOpen()"
+      aria-haspopup="listbox"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.tabindex]="disabled() ? -1 : 0"
       (click)="toggleDropdown()"
-      class="relative flex items-center justify-between flex-1 w-full border border-default cursor-pointer select-none px-3.5"
+      (keydown.enter)="toggleDropdown()"
+      (keydown.space)="toggleDropdown(); $event.preventDefault()"
+      class="relative flex items-center justify-between flex-1 w-full border border-default cursor-pointer select-none px-3.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
       [class.rounded-lg]="addonType() === 'none' && (size() === 'sm' || size() === 'md')"
       [class.rounded-xl]="addonType() === 'none' && size() === 'lg'"
       [class.rounded-e-lg]="addonType() === 'left' && (size() === 'sm' || size() === 'md')"

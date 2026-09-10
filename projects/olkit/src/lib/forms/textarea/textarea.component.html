@@ -1,7 +1,7 @@
 <div class="w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
-      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-gray-800 dark:text-gray-200">
+      <label [for]="inputId()" class="inline-flex items-center gap-1 text-sm font-medium text-gray-800 dark:text-gray-200">
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
           <span class="text-danger font-bold">*</span>
@@ -14,7 +14,9 @@
     <!-- Standard Textarea Input -->
     <div class="relative w-full">
       <textarea
-        [id]="id()"
+        [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
         [rows]="rows()"
         [disabled]="disabled()"
         [placeholder]="placeholder()"
@@ -46,7 +48,9 @@
     <!-- Figma Ready-to-use Comment / Reply Textarea Card -->
     <div class="border border-default rounded-lg bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-700">
       <textarea
-        [id]="id()"
+        [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
         [rows]="rows()"
         [disabled]="disabled()"
         [placeholder]="placeholder() || 'Viết bình luận hoặc phản hồi...'"

@@ -2,13 +2,15 @@
   @if (!dropzone()) {
     <!-- Standard File Button Input -->
     @if (label()) {
-      <label [for]="id()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
         {{ label() }}
       </label>
     }
 
     <input
-      [id]="id()"
+      [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
       type="file"
       [disabled]="disabled()"
       [accept]="accept()"
@@ -26,7 +28,7 @@
   } @else {
     <!-- Figma Dropzone Drag & Drop Area (Figma #1149:48981) -->
     @if (label()) {
-      <label [for]="id()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
         {{ label() }}
       </label>
     }
@@ -48,7 +50,7 @@
       [class.opacity-60]="disabled()"
       [class.cursor-not-allowed]="disabled()"
     >
-      <label [for]="id()" class="flex flex-col items-center justify-center w-full h-full cursor-pointer">
+      <label [for]="inputId()" class="flex flex-col items-center justify-center w-full h-full cursor-pointer">
         <!-- Cloud Upload Icon -->
         <div class="mb-3 p-3 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-400">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,7 +75,9 @@
         }
 
         <input
-          [id]="id()"
+          [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
           type="file"
           [disabled]="disabled()"
           [accept]="accept()"

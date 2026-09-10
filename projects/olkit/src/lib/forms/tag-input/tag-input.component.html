@@ -1,6 +1,6 @@
 <div class="w-full">
   @if (label()) {
-    <label [for]="id()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
       {{ label() }}
     </label>
   }
@@ -32,7 +32,9 @@
 
     <input
       #tagInputField
-      [id]="id()"
+      [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
       type="text"
       [disabled]="disabled()"
       [placeholder]="tags().length === 0 ? placeholder() : ''"

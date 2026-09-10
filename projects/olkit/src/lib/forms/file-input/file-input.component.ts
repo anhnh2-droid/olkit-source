@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 
 export type FileInputSize = 'sm' | 'md' | 'lg';
+
+let nextFileInputId = 0;
 
 @Component({
   selector: 'ol-file-input',
@@ -9,6 +11,15 @@ export type FileInputSize = 'sm' | 'md' | 'lg';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileInputComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-file-input-${nextFileInputId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly label = input<string>('Tải lên tệp');
   readonly helperText = input<string>('');
   readonly disabled = input<boolean>(false);
