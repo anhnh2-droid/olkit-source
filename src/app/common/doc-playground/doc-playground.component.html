@@ -148,9 +148,26 @@
 
   <!-- Code sinh theo giá trị đang chọn -->
   <div class="border-t border-default bg-gray-900 dark:bg-gray-950">
-    <div class="flex items-center gap-2 px-4 py-2 border-b border-gray-800">
-      <span class="text-2xs font-mono text-gray-400">HTML</span>
-      <span class="text-2xs text-gray-500">— cập nhật theo thuộc tính đang chọn</span>
+    <div class="flex items-center gap-1 px-3 py-1.5 border-b border-gray-800">
+      <button
+        type="button"
+        (click)="activeTab.set('html')"
+        class="rounded-md px-2.5 py-1 text-2xs font-mono transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+        [class.bg-gray-800]="activeTab() === 'html'"
+        [class.text-white]="activeTab() === 'html'"
+        [class.text-gray-400]="activeTab() !== 'html'"
+        [class.hover:text-gray-200]="activeTab() !== 'html'"
+      >HTML</button>
+      <button
+        type="button"
+        (click)="activeTab.set('ts')"
+        class="rounded-md px-2.5 py-1 text-2xs font-mono transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+        [class.bg-gray-800]="activeTab() === 'ts'"
+        [class.text-white]="activeTab() === 'ts'"
+        [class.text-gray-400]="activeTab() !== 'ts'"
+        [class.hover:text-gray-200]="activeTab() !== 'ts'"
+      >TypeScript</button>
+      <span class="ms-2 text-2xs text-gray-500">— cập nhật theo thuộc tính đang chọn</span>
     </div>
     <pre class="px-4 py-3 overflow-x-auto text-xs leading-relaxed"><code>@for (line of codeLines(); track line.number) {<span class="select-none text-gray-600 me-3 inline-block w-4 text-end">{{ line.number }}</span><span [innerHTML]="line.html"></span>
 }</code></pre>

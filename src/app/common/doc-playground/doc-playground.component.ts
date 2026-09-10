@@ -28,6 +28,9 @@ export interface PlaygroundControl {
   max?: number;
   /** Mô tả ngắn hiện dưới control. */
   hint?: string;
+  /** Control này không sinh ra thuộc tính mà sinh phần tử con vào slot.
+   *  Ví dụ slot='leftIcon' -> <ol-icon leftIcon name="..." /> */
+  slot?: string;
 }
 
 /**
@@ -101,22 +104,66 @@ export class DocPlaygroundComponent {
 
   readonly generatedCode = computed<string>(() => {
     const tag = this.tag();
-    const attrs = this.activeAttrs().map(({ control, value }) => {
-      if (control.type === 'boolean') return `  [${control.name}]="${value}"`;
-      if (control.type === 'number') return `  [${control.name}]="${value}"`;
-      return `  ${control.name}="${value}"`;
-    });
+    const active = this.activeAttrs();
 
-    const slot = this.slotContent();
-    if (!attrs.length) {
-      return slot ? `<${tag}>${slot}</${tag}>` : `<${tag} />`;
-    }
+    const attrs = active
+      .filter(({ control }) => !control.slot)
+      .map(({ control, value }) => {
+        if (control.type === 'boolean' || control.type === 'number') {
+          return `  [${control.name}]="${value}"`;
+        }
+        return `  ${control.name}="${value}"`;
+      });
+
+    // Control kiểu slot sinh phần tử con, không phải thuộc tính.
+    const slotEls = active
+      .filter(({ control }) => control.slot)
+      .map(({ control, value }) => `  <ol-icon ${control.slot} name="${value}" />`);
+
+    const text = this.slotContent();
+    const children = [...slotEls, ...(text ? [`  ${text}`] : [])];
+
+    if (!attrs.length && !children.length) return `<${tag} />`;
+    if (!attrs.length) return `<${tag}>\n${children.join('\n')}\n</${tag}>`;
+
     const open = `<${tag}\n${attrs.join('\n')}`;
-    return slot ? `${open}>\n  ${slot}\n</${tag}>` : `${open} />`;
+    return children.length ? `${open}>\n${children.join('\n')}\n</${tag}>` : `${open} />`;
   });
 
+  /** Tab đang xem: HTML hay TypeScript. */
+  readonly activeTab = signal<'html' | 'ts'>('html');
+
+  /** Tên class Angular suy từ selector: ol-icon-shape -> IconShapeComponent. */
+  private readonly componentClass = computed(() => {
+    const parts = this.tag().replace(/^ol-/, '').split('-');
+    return parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('') + 'Component';
+  });
+
+  /** Code TypeScript: phần import cần thiết để dùng được đoạn HTML ở trên. */
+  readonly generatedTs = computed<string>(() => {
+    const names = [this.componentClass()];
+    if (this.activeAttrs().some(({ control }) => control.slot || control.type === 'icon')) {
+      names.push('IconComponent');
+    }
+    const list = names.join(', ');
+    return `import { Component } from '@angular/core';
+import { ${list} } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [${list}],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {}`;
+  });
+
+  readonly currentCode = computed(() =>
+    this.activeTab() === 'html' ? this.generatedCode() : this.generatedTs()
+  );
+
   readonly codeLines = computed<{ number: number; html: SafeHtml }[]>(() =>
-    this.generatedCode()
+    this.currentCode()
       .split('\n')
       .map((line, i) => ({
         number: i + 1,
@@ -203,12 +250,13 @@ export class DocPlaygroundComponent {
   readonly copied = signal(false);
 
   copyCode(): void {
-    navigator.clipboard.writeText(this.generatedCode());
+    navigator.clipboard.writeText(this.currentCode());
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), 2000);
   }
 
   private highlight(code: string): string {
+    if (this.activeTab() === 'ts') return this.highlightTs(code);
     const escaped = code
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -221,5 +269,18 @@ export class DocPlaygroundComponent {
         /([@#[\]()\w-]+)=(&quot;.*?&quot;)/g,
         '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>'
       );
+  }
+
+  private highlightTs(code: string): string {
+    const escaped = code
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    return escaped
+      .replace(/\b(import|from|export|class|standalone|selector|imports|templateUrl)\b/g,
+        '<span class="text-purple-400 font-semibold">$1</span>')
+      .replace(/(@Component)/g, '<span class="text-amber-400 font-semibold">$1</span>')
+      .replace(/('[^']*')/g, '<span class="text-emerald-300">$1</span>');
   }
 }

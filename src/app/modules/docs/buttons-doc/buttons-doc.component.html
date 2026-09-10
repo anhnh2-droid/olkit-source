@@ -26,7 +26,13 @@
     [loading]="$any(pgState()['loading'])"
     [disabled]="$any(pgState()['disabled'])"
   >
+    @if (pgState()['leftIcon']) {
+      <ol-icon leftIcon [name]="$any(pgState()['leftIcon'])" size="sm" />
+    }
     Button text
+    @if (pgState()['rightIcon']) {
+      <ol-icon rightIcon [name]="$any(pgState()['rightIcon'])" size="sm" />
+    }
   </ol-button>
 </app-doc-playground>
 

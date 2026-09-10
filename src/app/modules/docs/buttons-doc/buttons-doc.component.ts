@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ButtonComponent, ButtonColor, ButtonSize, DownloadAppButtonComponent } from '@edmicro/olkit';
+import { ButtonComponent, ButtonColor, ButtonSize, DownloadAppButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
@@ -8,7 +8,7 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 @Component({
   selector: 'app-buttons-doc',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent],
+  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent, IconComponent],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -24,13 +24,16 @@ export class ButtonsDocComponent {
     { name: 'pill', type: 'boolean', value: false, default: false, hint: 'Bo tròn hoàn toàn' },
     { name: 'outline', type: 'boolean', value: false, default: false, hint: 'Chỉ viền, nền trong suốt' },
     { name: 'iconOnly', type: 'boolean', value: false, default: false, hint: 'Nút vuông chỉ chứa icon' },
+    { name: 'leftIcon', type: 'icon', slot: 'leftIcon', value: '', default: '', hint: 'Icon đứng trước chữ' },
+    { name: 'rightIcon', type: 'icon', slot: 'rightIcon', value: '', default: '', hint: 'Icon đứng sau chữ' },
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
   ];
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
   readonly pgState = signal<Record<string, string | number | boolean>>({
-    color: 'brand', size: 'md', pill: false, outline: false, iconOnly: false, loading: false, disabled: false,
+    color: 'brand', size: 'md', pill: false, outline: false, iconOnly: false,
+    leftIcon: '', rightIcon: '', loading: false, disabled: false,
   });
 
   readonly isLoading = signal<boolean>(false);
