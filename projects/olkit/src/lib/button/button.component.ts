@@ -26,6 +26,44 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './button.component.html',
+  // Icon đến qua ng-content nên mang encapsulation của component cha; ::ng-deep
+  // là cách duy nhất để button ép size icon con. Selector luôn bắt đầu bằng
+  // .ol-btn-ico-* nên chỉ ảnh hưởng bên trong chính button này.
+  styles: [
+    `
+      .ol-btn-ico-14 ::ng-deep ol-icon,
+      .ol-btn-ico-14 ::ng-deep ol-icon > span {
+        width: 14px !important;
+        height: 14px !important;
+      }
+      .ol-btn-ico-16 ::ng-deep ol-icon,
+      .ol-btn-ico-16 ::ng-deep ol-icon > span {
+        width: 16px !important;
+        height: 16px !important;
+      }
+      .ol-btn-ico-20 ::ng-deep ol-icon,
+      .ol-btn-ico-20 ::ng-deep ol-icon > span {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      /* Icon dán thẳng bằng svg/img thay vì ol-icon cũng theo cùng kích thước. */
+      .ol-btn-ico-14 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-14 ::ng-deep > img {
+        width: 14px;
+        height: 14px;
+      }
+      .ol-btn-ico-16 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-16 ::ng-deep > img {
+        width: 16px;
+        height: 16px;
+      }
+      .ol-btn-ico-20 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-20 ::ng-deep > img {
+        width: 20px;
+        height: 20px;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'inline-flex shrink-0',
@@ -42,6 +80,23 @@ export class ButtonComponent {
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
   readonly btnClick = output<MouseEvent>();
+
+  /**
+   * Kích thước icon (px) theo bảng Figma ol-button.
+   * Có chữ:  xs 14 · sm/md/lg 16 · xl 20
+   * Chỉ icon: xs/sm 14-16 · md/lg/xl 20
+   */
+  readonly iconPx = computed<14 | 16 | 20>(() => {
+    const s = this.size();
+    if (this.iconOnly()) {
+      if (s === 'xs') return 14;
+      if (s === 'sm') return 16;
+      return 20;
+    }
+    if (s === 'xs') return 14;
+    if (s === 'xl') return 20;
+    return 16;
+  });
 
   readonly buttonClasses = computed(() => {
     const c = this.color();
@@ -116,6 +171,10 @@ export class ButtonComponent {
           break;
       }
     }
+
+    // Kích thước icon con theo Figma. Icon vào qua ng-content nên không đặt
+    // trực tiếp được; gắn class đánh dấu, isolation.css áp size cho ol-icon con.
+    classes.push(`ol-btn-ico-${this.iconPx()}`);
 
     // Disabled state (Figma exact match: #F3F4F6 bg, #99A1AF text)
     if (isDisabled) {
