@@ -42,6 +42,43 @@ export class DatepickerDocComponent {
   readonly constrainedDate = signal<Date | null>(null);
   readonly inlineDate = signal<Date | null>(new Date());
 
+  // Data output demo signals
+  readonly outputDateObj = signal<Date | null>(new Date());
+  readonly outputTimestamp = signal<number | null>(new Date().getTime());
+  readonly outputIso = signal<string | null>(new Date().toISOString());
+  readonly outputFormatted = signal<string>(formatDate(new Date(), 'DD/MM/YYYY'));
+
+  onDateOutputChange(date: Date | null): void {
+    this.outputDateObj.set(date);
+    this.outputTimestamp.set(date ? date.getTime() : null);
+    this.outputIso.set(date ? date.toISOString() : null);
+    this.outputFormatted.set(date ? formatDate(date, 'DD/MM/YYYY') : '');
+  }
+
+  readonly dataTypesSnippet = `<!-- Datepicker hỗ trợ lấy đầy đủ các loại dữ liệu đầu ra -->
+<ol-datepicker
+  label="Chọn ngày khảo sát"
+  (dateChange)="onDateChange($event)"
+  (timestampChange)="onTimestampChange($event)"
+  (isoChange)="onIsoChange($event)"
+  (formattedChange)="onFormattedChange($event)"
+/>`;
+
+  readonly dataTypesTs = `import { Component, signal } from '@angular/core';
+import { DatepickerComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [DatepickerComponent],
+  template: \`...\`
+})
+export class MyDateComponent {
+  readonly dateObj = signal<Date | null>(null);
+  readonly timestamp = signal<number | null>(null);
+  readonly isoString = signal<string | null>(null);
+  readonly formatted = signal<string>('');
+}`;
+
   // Reactive Form Control demo
   readonly reactiveControl = new FormControl<Date | null>(new Date());
 
@@ -141,12 +178,17 @@ export class DatepickerDocComponent {
   helperText="Chỉ chọn ngày từ ngày 5 tháng này đến 25 tháng sau, trừ T7 & CN"
 />`;
 
-  readonly inlineSnippet = `<!-- 4. Lịch nhúng trực tiếp (Inline Calendar) -->
-<ol-datepicker [inline]="true" [(value)]="inlineDate" />
+  readonly inlineSingleSnippet = `<!-- 4. Lịch nhúng ngày đơn (Single Inline Calendar) -->
+<ol-datepicker [inline]="true" [(value)]="inlineDate" />`;
 
-<ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />`;
+  readonly inlineRangeSnippet = `<!-- 5. Lịch nhúng dải ngày (Range Inline Calendar with Presets) -->
+<ol-date-range-picker
+  [inline]="true"
+  [(value)]="rangeDate"
+  [presets]="customPresets"
+/>`;
 
-  readonly reactiveSnippet = `<!-- 5. Tích hợp Reactive Forms -->
+  readonly reactiveSnippet = `<!-- 6. Tích hợp Reactive Forms -->
 <ol-datepicker [formControl]="reactiveControl" label="Chọn ngày đăng ký" />`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
@@ -225,17 +267,29 @@ export class ExampleComponent {
   readonly weekendDays = [0, 6]; // 0: CN, 6: T7
 }`;
 
-  readonly inlineTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent, DateRangePickerComponent, DateRange } from '@edmicro/olkit';
+  readonly inlineSingleTs = `import { Component, signal } from '@angular/core';
+import { DatepickerComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DatepickerComponent, DateRangePickerComponent],
+  imports: [DatepickerComponent],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
   readonly inlineDate = signal<Date | null>(new Date());
+}`;
+
+  readonly inlineRangeTs = `import { Component, signal } from '@angular/core';
+import { DateRangePickerComponent, DateRange } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [DateRangePickerComponent],
+  templateUrl: './example.component.html',
+})
+export class ExampleComponent {
   readonly rangeDate = signal<DateRange | null>([new Date(), new Date()]);
 }`;
 
@@ -274,7 +328,10 @@ export class ExampleComponent {
   ];
 
   readonly datepickerEvents: DocApiEvent[] = [
-    { name: 'dateChange', type: 'Date | null', description: 'Sự kiện phát ra khi người dùng chọn hoặc xóa ngày.' },
+    { name: 'dateChange', type: 'Date | null', description: 'Sự kiện phát ra khi chọn hoặc xóa ngày (Date object).' },
+    { name: 'timestampChange', type: 'number | null', description: 'Sự kiện phát ra giá trị Unix Epoch timestamp (milliseconds).' },
+    { name: 'isoChange', type: 'string | null', description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 (ví dụ "2026-09-10T00:00:00.000Z").' },
+    { name: 'formattedChange', type: 'string', description: 'Sự kiện phát ra chuỗi ngày đã format theo tham số format() (ví dụ "10/09/2026").' },
   ];
 
   readonly rangeProps: DocApiProperty[] = [

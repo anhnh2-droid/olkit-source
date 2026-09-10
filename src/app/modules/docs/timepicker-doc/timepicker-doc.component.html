@@ -48,7 +48,7 @@
   [htmlCode]="basicHtml"
   [tsCode]="commonTs"
 >
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
+  <div class="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-6 py-2">
     <div>
       <ol-timepicker
         label="Giờ bắt đầu làm bài (24h)"
@@ -85,7 +85,7 @@
   [htmlCode]="sizesHtml"
   [tsCode]="commonTs"
 >
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
+  <div class="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-6 py-2">
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Small (32px)</span>
       <ol-timepicker size="sm" [(value)]="smTime" />
@@ -103,14 +103,195 @@
   </div>
 </app-doc-example>
 
-<!-- 3. Trạng Thái Validation & Disabled -->
+<!-- 3. Biến thể Khối Add-on (Figma Type=Left add-on & Type=Right add-on) -->
 <app-doc-example
-  title="3. Trạng Thái Validation (Default, Success, Error, Disabled)"
+  title="3. Biến thể Khối Add-on (Left Add-on & Right Add-on)"
+  description="Hỗ trợ khối phụ trợ gắn liền bên trái hoặc bên phải ô nhập (biểu tượng hoặc văn bản như Múi giờ, Ca thi)."
+  [htmlCode]="addonHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-6 py-2">
+    <div>
+      <ol-timepicker
+        label="Giờ bắt đầu ôn tập (Left Icon Add-on)"
+        addonType="left"
+        [(value)]="timeAddonLeft"
+        helperText="Khối biểu tượng đồng hồ bên trái ô nhập"
+      />
+    </div>
+
+    <div>
+      <ol-timepicker
+        label="Hạn chót nộp bài (Right Icon Add-on)"
+        addonType="right"
+        [(value)]="timeAddonRight"
+        helperText="Khối biểu tượng đặt ở đuôi ô nhập"
+      />
+    </div>
+
+    <div>
+      <ol-timepicker
+        label="Múi giờ khu vực (Text Add-on)"
+        addonType="left"
+        addonText="GMT+7"
+        [(value)]="timeAddonText"
+        helperText="Hiển thị mã múi giờ chuẩn"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. Khoảng Thời Gian (Time Range Picker) -->
+<app-doc-example
+  title="4. Khoảng Thời Gian (Time Range: Bắt đầu - Kết thúc)"
+  description="Bố cục ghép đôi 2 bộ Timepicker để thiết lập ca học hoặc thời lượng làm bài thi."
+  [htmlCode]="rangeHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-2">
+    <span class="block text-xs font-semibold text-body-subtle mb-3">Thời gian diễn ra ca thi thử THPT</span>
+    <div class="flex flex-col @sm:flex-row items-center gap-3 max-w-xl">
+      <div class="flex-1 w-full">
+        <ol-timepicker
+          label="Giờ phát đề"
+          [(value)]="rangeStart"
+          addonType="left"
+        />
+      </div>
+      <div class="flex items-center justify-center pt-5 text-body-subtle">
+        <svg class="w-5 h-5 hidden @sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+        <span class="text-xs font-semibold @sm:hidden">đến</span>
+      </div>
+      <div class="flex-1 w-full">
+        <ol-timepicker
+          label="Giờ thu bài"
+          [(value)]="rangeEnd"
+          addonType="right"
+        />
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 5. Bộ Chọn Giờ Nút Bấm Tăng Giảm & AM/PM (Figma Type=Advanced with buttons) -->
+<app-doc-example
+  title="5. Bộ Chọn Giờ Dạng Nút Tăng Giảm & AM/PM (Figma Type=Advanced with buttons)"
+  description="Bảng điều khiển giờ/phút bằng các nút tăng giảm (+/-) độc lập kèm công tắc chuyển đổi buổi AM/PM."
+  [htmlCode]="advancedHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-2 flex flex-col items-center justify-center">
+    <div class="p-6 bg-neutral-primary border border-default rounded-2xl shadow-sm w-full max-w-md">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-default">
+        <span class="text-sm font-semibold text-heading">Hẹn giờ báo thức học bài</span>
+        <span class="text-xs text-body-subtle font-mono font-medium">
+          {{ counterHour() < 10 ? '0' + counterHour() : counterHour() }}:{{ counterMinute() < 10 ? '0' + counterMinute() : counterMinute() }} {{ counterPeriod() }}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-center gap-4">
+        <!-- Hour Counter Box -->
+        <div class="flex flex-col items-center gap-1.5">
+          <button
+            type="button"
+            (click)="incrementHour()"
+            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-lg border border-default transition-colors cursor-pointer"
+            title="Tăng giờ"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+            </svg>
+          </button>
+          <div class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs">
+            {{ counterHour() < 10 ? '0' + counterHour() : counterHour() }}
+          </div>
+          <button
+            type="button"
+            (click)="decrementHour()"
+            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-lg border border-default transition-colors cursor-pointer"
+            title="Giảm giờ"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <span class="text-xs text-body-subtle font-medium mt-0.5">Giờ</span>
+        </div>
+
+        <span class="text-2xl font-extrabold text-heading pb-6">:</span>
+
+        <!-- Minute Counter Box -->
+        <div class="flex flex-col items-center gap-1.5">
+          <button
+            type="button"
+            (click)="incrementMinute()"
+            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-lg border border-default transition-colors cursor-pointer"
+            title="Tăng phút"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+            </svg>
+          </button>
+          <div class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs">
+            {{ counterMinute() < 10 ? '0' + counterMinute() : counterMinute() }}
+          </div>
+          <button
+            type="button"
+            (click)="decrementMinute()"
+            class="p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-lg border border-default transition-colors cursor-pointer"
+            title="Giảm phút"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <span class="text-xs text-body-subtle font-medium mt-0.5">Phút</span>
+        </div>
+
+        <!-- AM/PM Toggle Pill Group -->
+        <div class="flex flex-col gap-2 pb-6 ps-2">
+          <button
+            type="button"
+            (click)="counterPeriod.set('AM')"
+            class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer"
+            [class.bg-brand-700]="counterPeriod() === 'AM'"
+            [class.text-white]="counterPeriod() === 'AM'"
+            [class.shadow-xs]="counterPeriod() === 'AM'"
+            [class.bg-neutral-secondary]="counterPeriod() !== 'AM'"
+            [class.text-body]="counterPeriod() !== 'AM'"
+            [class.hover:bg-neutral-tertiary]="counterPeriod() !== 'AM'"
+          >
+            AM
+          </button>
+          <button
+            type="button"
+            (click)="counterPeriod.set('PM')"
+            class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer"
+            [class.bg-brand-700]="counterPeriod() === 'PM'"
+            [class.text-white]="counterPeriod() === 'PM'"
+            [class.shadow-xs]="counterPeriod() === 'PM'"
+            [class.bg-neutral-secondary]="counterPeriod() !== 'PM'"
+            [class.text-body]="counterPeriod() !== 'PM'"
+            [class.hover:bg-neutral-tertiary]="counterPeriod() !== 'PM'"
+          >
+            PM
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 6. Trạng Thái Validation, Read-only & Disabled -->
+<app-doc-example
+  title="6. Trạng Thái Validation (Default, Success, Error, Read-only, Disabled)"
   description="Phản hồi màu sắc viền và thông báo lỗi rõ ràng theo chuẩn Token Figma."
   [htmlCode]="statesHtml"
   [tsCode]="commonTs"
 >
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-2">
+  <div class="grid grid-cols-1 @sm:grid-cols-2 @2xl:grid-cols-5 gap-6 py-2">
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Mặc định</span>
       <ol-timepicker value="08:00" />
@@ -135,6 +316,14 @@
     </div>
 
     <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2">Chỉ xem (Read-only)</span>
+      <ol-timepicker
+        [readonly]="true"
+        value="14:00"
+      />
+    </div>
+
+    <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Vô hiệu hóa (Disabled)</span>
       <ol-timepicker
         [disabled]="true"
@@ -144,13 +333,65 @@
   </div>
 </app-doc-example>
 
-<!-- 4. API Reference -->
+<!-- 7. Định Dạng Dữ Liệu Đầu Ra (Outputs: String, Timestamp, ISO 8601, Time Object) -->
+<app-doc-example
+  title="7. Định Dạng Dữ Liệu Đầu Ra (Outputs: String, Timestamp, ISO 8601, Time Object)"
+  description="Hỗ trợ lấy đồng thời Chuỗi giờ chuẩn, Unix Epoch Timestamp (ms), ISO 8601 DateTime và Đối tượng cấu trúc { hour, minute, period, formatted }."
+  [htmlCode]="dataTypesSnippet"
+  [tsCode]="dataTypesTs"
+>
+  <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 items-start">
+    <div>
+      <ol-timepicker
+        label="Chọn giờ bắt đầu làm bài"
+        [(value)]="outputTimeStr"
+        (timeChange)="onTimeOutputChange($event)"
+        (timestampChange)="onTimeTimestampChange($event)"
+        (isoChange)="onTimeIsoChange($event)"
+        (timeObjectChange)="onTimeObjectChange($event)"
+        helperText="Thay đổi giờ để xem dữ liệu phát ra tương ứng"
+      />
+    </div>
+
+    <!-- Realtime Output Format Inspector -->
+    <div class="p-4 rounded-xl border border-default bg-neutral-secondary space-y-3">
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider">
+        Dữ liệu thời gian thực (Outputs Inspector)
+      </span>
+
+      <div class="space-y-2 text-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+          <span class="font-medium text-body-subtle">1. String Formatted:</span>
+          <code class="text-brand-700 dark:text-brand-400 font-mono font-bold">{{ outputTimeStr() }}</code>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+          <span class="font-medium text-body-subtle">2. Timestamp (ms today):</span>
+          <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{ outputTimeTimestamp() || '1789029000000' }}</code>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+          <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
+          <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{ outputTimeIso() || '2026-09-10T08:30:00.000Z' }}</code>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+          <span class="font-medium text-body-subtle">4. Time Object:</span>
+          <code class="text-amber-700 dark:text-amber-400 font-mono text-[11px] truncate max-w-xs">{{ (outputTimeObj() | json) || '{"hour":8,"minute":30,"formatted":"08:30"}' }}</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 8. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Timepicker API Reference</h2>
     <app-doc-api-table
       componentName="TimepickerComponent (ol-timepicker)"
       [properties]="timepickerApiProperties"
+      [events]="timepickerEvents"
     />
   </div>
 </div>

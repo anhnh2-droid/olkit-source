@@ -181,9 +181,9 @@ export class DatepickerStateService {
 
   selectDay(date: Date): { completed: boolean; value: Date | DateRange } {
     const d = startOfDay(date);
-    this.viewDate.set(cloneDate(d));
 
     if (this.selectionMode() === 'single') {
+      this.viewDate.set(cloneDate(d));
       this.selectedDate.set(d);
       return { completed: true, value: d };
     }

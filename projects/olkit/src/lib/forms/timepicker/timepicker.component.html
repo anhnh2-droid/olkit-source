@@ -10,68 +10,116 @@
     </div>
   }
 
-  <!-- Trigger Box -->
-  <div
-    (click)="toggleDropdown()"
-    class="relative flex items-center justify-between w-full border border-default shadow-xs cursor-pointer select-none px-3.5"
-    [class.rounded-lg]="size() === 'sm' || size() === 'md'"
-    [class.rounded-xl]="size() === 'lg'"
-    [class.h-8]="size() === 'sm'"
-    [class.h-10]="size() === 'md'"
-    [class.h-12]="size() === 'lg'"
-    [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
-    [class.border-brand-700]="isOpen()"
-    [class.ring-2]="isOpen()"
-    [class.ring-brand-100]="isOpen()"
-    [class.dark:ring-brand-950]="isOpen()"
-    [class.border-danger]="state() === 'error' && !disabled()"
-    [class.bg-danger-soft]="state() === 'error' && !disabled()"
-    [class.border-success]="state() === 'success' && !disabled()"
-    [class.bg-success-soft]="state() === 'success' && !disabled()"
-    [class.bg-disabled]="disabled() || readonly()"
-    [class.cursor-not-allowed]="disabled()"
-    [class.opacity-60]="disabled()"
-  >
-    <div class="flex items-center gap-2.5 overflow-hidden min-w-0">
-      <!-- Clock Icon -->
-      <svg class="w-4 h-4 text-body-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10" stroke-width="2"/>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
-      </svg>
-      <span
-        class="truncate font-normal"
-        [class.text-xs]="size() === 'sm'"
-        [class.text-sm]="size() === 'md'"
-        [class.text-base]="size() === 'lg'"
-        [class.text-body-subtle]="!value()"
-        [class.text-heading]="!!value()"
+  <!-- Trigger Box Container with Add-on Support -->
+  <div class="flex items-stretch w-full shadow-xs">
+    @if (addonType() === 'left') {
+      <div
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body-subtle shrink-0"
+        [class.rounded-s-lg]="size() === 'sm' || size() === 'md'"
+        [class.rounded-s-xl]="size() === 'lg'"
+        [class.h-8]="size() === 'sm'"
+        [class.h-10]="size() === 'md'"
+        [class.h-12]="size() === 'lg'"
       >
-        {{ value() || placeholder() }}
-      </span>
+        @if (addonText()) {
+          <span class="text-xs font-medium">{{ addonText() }}</span>
+        } @else {
+          <svg class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
+          </svg>
+        }
+      </div>
+    }
+
+    <div
+      (click)="toggleDropdown()"
+      class="relative flex items-center justify-between flex-1 w-full border border-default cursor-pointer select-none px-3.5"
+      [class.rounded-lg]="addonType() === 'none' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-xl]="addonType() === 'none' && size() === 'lg'"
+      [class.rounded-e-lg]="addonType() === 'left' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-e-xl]="addonType() === 'left' && size() === 'lg'"
+      [class.rounded-s-lg]="addonType() === 'right' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-s-xl]="addonType() === 'right' && size() === 'lg'"
+      [class.h-8]="size() === 'sm'"
+      [class.h-10]="size() === 'md'"
+      [class.h-12]="size() === 'lg'"
+      [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
+      [class.border-brand-700]="isOpen()"
+      [class.ring-2]="isOpen()"
+      [class.ring-brand-100]="isOpen()"
+      [class.dark:ring-brand-950]="isOpen()"
+      [class.border-danger]="state() === 'error' && !disabled()"
+      [class.bg-danger-soft]="state() === 'error' && !disabled()"
+      [class.border-success]="state() === 'success' && !disabled()"
+      [class.bg-success-soft]="state() === 'success' && !disabled()"
+      [class.bg-disabled]="disabled() || readonly()"
+      [class.cursor-not-allowed]="disabled()"
+      [class.opacity-60]="disabled()"
+    >
+      <div class="flex items-center gap-2.5 overflow-hidden min-w-0">
+        @if (addonType() === 'none') {
+          <!-- Clock Icon -->
+          <svg class="w-4 h-4 text-body-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
+          </svg>
+        }
+        <span
+          class="truncate font-normal"
+          [class.text-xs]="size() === 'sm'"
+          [class.text-sm]="size() === 'md'"
+          [class.text-base]="size() === 'lg'"
+          [class.text-body-subtle]="!value()"
+          [class.text-heading]="!!value()"
+        >
+          {{ value() || placeholder() }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0 ms-1">
+        @if (value() && !disabled() && !readonly()) {
+          <button
+            type="button"
+            (click)="clear($event)"
+            class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        }
+        <svg
+          class="w-4 h-4 text-body-subtle transition-transform duration-200"
+          [class.rotate-180]="isOpen()"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
     </div>
 
-    <div class="flex items-center gap-1.5 shrink-0 ms-1">
-      @if (value() && !disabled() && !readonly()) {
-        <button
-          type="button"
-          (click)="clear($event)"
-          class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      }
-      <svg
-        class="w-4 h-4 text-body-subtle transition-transform duration-200"
-        [class.rotate-180]="isOpen()"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
+    @if (addonType() === 'right') {
+      <div
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body-subtle shrink-0"
+        [class.rounded-e-lg]="size() === 'sm' || size() === 'md'"
+        [class.rounded-e-xl]="size() === 'lg'"
+        [class.h-8]="size() === 'sm'"
+        [class.h-10]="size() === 'md'"
+        [class.h-12]="size() === 'lg'"
       >
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-      </svg>
-    </div>
+        @if (addonText()) {
+          <span class="text-xs font-medium">{{ addonText() }}</span>
+        } @else {
+          <svg class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/>
+          </svg>
+        }
+      </div>
+    }
   </div>
 
   <!-- Popover Panel -->
@@ -105,38 +153,55 @@
         <!-- Hour Column -->
         <div class="flex flex-col items-center">
           <span class="text-xs font-semibold text-body-subtle mb-1">Giờ</span>
-          <div class="h-44 w-16 overflow-y-auto scrollbar-thin border border-default rounded-lg p-1 space-y-1">
-            @if (format() === '12h') {
-              @for (h of hours12; track h) {
-                <button
-                  type="button"
-                  (click)="selectHour(h)"
-                  class="w-full py-1 text-center text-sm rounded-md transition-colors font-medium"
-                  [class.bg-brand-700]="selectedHour() === h"
-                  [class.text-white]="selectedHour() === h"
-                  [class.hover:bg-gray-100]="selectedHour() !== h"
-                  [class.dark:hover:bg-gray-700]="selectedHour() !== h"
-                  [class.text-heading]="selectedHour() !== h"
-                >
-                  {{ pad(h) }}
-                </button>
+          <div class="relative group/col w-16 h-44 rounded-lg overflow-hidden border border-default">
+            <!-- Top Fade Gradient -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white dark:from-gray-800 to-transparent z-10"></div>
+
+            <div
+              #hourContainer
+              class="h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-1 py-4 space-y-1 scroll-smooth"
+            >
+              @if (format() === '12h') {
+                @for (h of hours12; track h) {
+                  <button
+                    type="button"
+                    (click)="selectHour(h)"
+                    class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
+                    [class.bg-brand-700]="selectedHour() === h"
+                    [class.text-white]="selectedHour() === h"
+                    [class.font-semibold]="selectedHour() === h"
+                    [class.scale-105]="selectedHour() === h"
+                    [class.shadow-xs]="selectedHour() === h"
+                    [class.hover:bg-gray-100]="selectedHour() !== h"
+                    [class.dark:hover:bg-gray-700]="selectedHour() !== h"
+                    [class.text-heading]="selectedHour() !== h"
+                  >
+                    {{ pad(h) }}
+                  </button>
+                }
+              } @else {
+                @for (h of hours24; track h) {
+                  <button
+                    type="button"
+                    (click)="selectHour(h)"
+                    class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
+                    [class.bg-brand-700]="selectedHour() === h"
+                    [class.text-white]="selectedHour() === h"
+                    [class.font-semibold]="selectedHour() === h"
+                    [class.scale-105]="selectedHour() === h"
+                    [class.shadow-xs]="selectedHour() === h"
+                    [class.hover:bg-gray-100]="selectedHour() !== h"
+                    [class.dark:hover:bg-gray-700]="selectedHour() !== h"
+                    [class.text-heading]="selectedHour() !== h"
+                  >
+                    {{ pad(h) }}
+                  </button>
+                }
               }
-            } @else {
-              @for (h of hours24; track h) {
-                <button
-                  type="button"
-                  (click)="selectHour(h)"
-                  class="w-full py-1 text-center text-sm rounded-md transition-colors font-medium"
-                  [class.bg-brand-700]="selectedHour() === h"
-                  [class.text-white]="selectedHour() === h"
-                  [class.hover:bg-gray-100]="selectedHour() !== h"
-                  [class.dark:hover:bg-gray-700]="selectedHour() !== h"
-                  [class.text-heading]="selectedHour() !== h"
-                >
-                  {{ pad(h) }}
-                </button>
-              }
-            }
+            </div>
+
+            <!-- Bottom Fade Gradient -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white dark:from-gray-800 to-transparent z-10"></div>
           </div>
         </div>
 
@@ -145,23 +210,37 @@
         <!-- Minute Column -->
         <div class="flex flex-col items-center">
           <span class="text-xs font-semibold text-body-subtle mb-1">Phút</span>
-          <div class="h-44 w-16 overflow-y-auto scrollbar-thin border border-default rounded-lg p-1 space-y-1">
-            @for (m of minutes; track m) {
-              @if (m % minuteStep() === 0) {
-                <button
-                  type="button"
-                  (click)="selectMinute(m)"
-                  class="w-full py-1 text-center text-sm rounded-md transition-colors font-medium"
-                  [class.bg-brand-700]="selectedMinute() === m"
-                  [class.text-white]="selectedMinute() === m"
-                  [class.hover:bg-gray-100]="selectedMinute() !== m"
-                  [class.dark:hover:bg-gray-700]="selectedMinute() !== m"
-                  [class.text-heading]="selectedMinute() !== m"
-                >
-                  {{ pad(m) }}
-                </button>
+          <div class="relative group/col w-16 h-44 rounded-lg overflow-hidden border border-default">
+            <!-- Top Fade Gradient -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white dark:from-gray-800 to-transparent z-10"></div>
+
+            <div
+              #minuteContainer
+              class="h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-1 py-4 space-y-1 scroll-smooth"
+            >
+              @for (m of minutes; track m) {
+                @if (m % minuteStep() === 0) {
+                  <button
+                    type="button"
+                    (click)="selectMinute(m)"
+                    class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
+                    [class.bg-brand-700]="selectedMinute() === m"
+                    [class.text-white]="selectedMinute() === m"
+                    [class.font-semibold]="selectedMinute() === m"
+                    [class.scale-105]="selectedMinute() === m"
+                    [class.shadow-xs]="selectedMinute() === m"
+                    [class.hover:bg-gray-100]="selectedMinute() !== m"
+                    [class.dark:hover:bg-gray-700]="selectedMinute() !== m"
+                    [class.text-heading]="selectedMinute() !== m"
+                  >
+                    {{ pad(m) }}
+                  </button>
+                }
               }
-            }
+            </div>
+
+            <!-- Bottom Fade Gradient -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white dark:from-gray-800 to-transparent z-10"></div>
           </div>
         </div>
 

@@ -7,7 +7,9 @@ import {
   forwardRef,
   input,
   model,
+  output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -15,6 +17,13 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
 export type TimepickerFormat = '24h' | '12h';
 export type TimepickerSize = 'sm' | 'md' | 'lg';
 export type TimepickerState = 'default' | 'error' | 'success';
+
+export interface TimeObject {
+  hour: number;
+  minute: number;
+  period?: 'AM' | 'PM';
+  formatted: string;
+}
 
 let uniqueTimepickerId = 0;
 
@@ -48,6 +57,9 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly minuteStep = input<number>(1);
   readonly showPresets = input<boolean>(false);
+  readonly addonType = input<'none' | 'left' | 'right'>('none');
+  readonly addonText = input<string>('');
+  readonly addonIcon = input<string>('');
 
   private readonly generatedId = `ol-timepicker-${uniqueTimepickerId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
@@ -69,14 +81,51 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly hours12 = Array.from({ length: 12 }, (_, i) => (i === 0 ? 12 : i));
   readonly minutes = Array.from({ length: 60 }, (_, i) => i);
 
+  readonly hourContainerRef = viewChild<ElementRef<HTMLElement>>('hourContainer');
+  readonly minuteContainerRef = viewChild<ElementRef<HTMLElement>>('minuteContainer');
+
+  // Outputs for multiple data formats
+  readonly timeChange = output<string>();
+  readonly timestampChange = output<number | null>();
+  readonly isoChange = output<string | null>();
+  readonly timeObjectChange = output<TimeObject | null>();
+
   private onChange: (val: string) => void = () => {};
   private onTouched: () => void = () => {};
+
+  private emitAllChanges(formatted: string): void {
+    this.timeChange.emit(formatted);
+    if (!formatted) {
+      this.timestampChange.emit(null);
+      this.isoChange.emit(null);
+      this.timeObjectChange.emit(null);
+      return;
+    }
+
+    const now = new Date();
+    let hour24 = this.selectedHour();
+    if (this.format() === '12h') {
+      if (this.selectedPeriod() === 'PM' && hour24 < 12) hour24 += 12;
+      if (this.selectedPeriod() === 'AM' && hour24 === 12) hour24 = 0;
+    }
+    const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour24, this.selectedMinute(), 0, 0);
+
+    this.timestampChange.emit(targetDate.getTime());
+    this.isoChange.emit(targetDate.toISOString());
+    this.timeObjectChange.emit({
+      hour: this.selectedHour(),
+      minute: this.selectedMinute(),
+      period: this.format() === '12h' ? this.selectedPeriod() : undefined,
+      formatted,
+    });
+  }
 
   constructor(private readonly elementRef: ElementRef) {}
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (!this.elementRef.nativeElement.contains(event.target)) {
+    const path = event.composedPath();
+    if (!path.includes(this.elementRef.nativeElement)) {
       this.isOpen.set(false);
     }
   }
@@ -86,8 +135,30 @@ export class TimepickerComponent implements ControlValueAccessor {
     const nextState = !this.isOpen();
     if (nextState) {
       this.parseCurrentValue();
+      this.scrollToSelected();
     }
     this.isOpen.set(nextState);
+  }
+
+  private scrollToSelected(): void {
+    setTimeout(() => {
+      const hourContainer = this.hourContainerRef()?.nativeElement;
+      if (hourContainer) {
+        const activeBtn = hourContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        if (activeBtn) {
+          hourContainer.scrollTop =
+            activeBtn.offsetTop - hourContainer.offsetTop - hourContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+        }
+      }
+      const minuteContainer = this.minuteContainerRef()?.nativeElement;
+      if (minuteContainer) {
+        const activeBtn = minuteContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        if (activeBtn) {
+          minuteContainer.scrollTop =
+            activeBtn.offsetTop - minuteContainer.offsetTop - minuteContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+        }
+      }
+    }, 50);
   }
 
   private parseCurrentValue(): void {
@@ -138,6 +209,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   selectPreset(time: string): void {
     this.value.set(time);
     this.onChange(time);
+    this.emitAllChanges(time);
     this.onTouched();
     this.isOpen.set(false);
   }
@@ -146,6 +218,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     event.stopPropagation();
     this.value.set('');
     this.onChange('');
+    this.emitAllChanges('');
     this.onTouched();
   }
 
@@ -169,6 +242,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     }
     this.value.set(formatted);
     this.onChange(formatted);
+    this.emitAllChanges(formatted);
     this.onTouched();
   }
 

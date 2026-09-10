@@ -149,31 +149,39 @@
     </div>
   </app-doc-example>
 
-  <!-- 4. Inline Calendar -->
+  <!-- 4. Single Inline Calendar -->
   <app-doc-example
-    title="4. Lịch Nhúng Trực Tiếp (Inline Calendar)"
-    description="Hiển thị trực tiếp lịch trên giao diện hoặc trong modal mà không cần click mở input dropdown."
-    [htmlCode]="inlineSnippet"
-    [tsCode]="inlineTs"
+    title="4. Lịch Nhúng Ngày Đơn (Single Inline Calendar)"
+    description="Hiển thị trực tiếp lịch 1 tháng trên giao diện hoặc trong modal mà không cần click mở input dropdown."
+    [htmlCode]="inlineSingleSnippet"
+    [tsCode]="inlineSingleTs"
   >
-    <div class="flex flex-wrap gap-8 items-start">
-      <div class="flex flex-col gap-2">
-        <span class="text-xs font-semibold text-gray-500 uppercase">Single Inline</span>
-        <ol-datepicker [inline]="true" [(value)]="inlineDate" />
-        <span class="text-xs text-gray-500">Đã chọn: <b>{{ formatSingle(inlineDate()) }}</b></span>
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <span class="text-xs font-semibold text-gray-500 uppercase">Range Inline with Presets</span>
-        <ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />
-        <span class="text-xs text-gray-500">Khoảng chọn: <b>{{ formatRange(rangeDate()) }}</b></span>
-      </div>
+    <div class="flex flex-col items-center sm:items-start gap-3">
+      <ol-datepicker [inline]="true" [(value)]="inlineDate" />
+      <span class="text-xs text-body-subtle">
+        Đã chọn: <b class="text-heading">{{ formatSingle(inlineDate()) }}</b>
+      </span>
     </div>
   </app-doc-example>
 
-  <!-- 5. Reactive Forms -->
+  <!-- 5. Range Inline Calendar with Presets -->
   <app-doc-example
-    title="5. Tích Hợp Reactive Forms"
+    title="5. Lịch Nhúng Dải Ngày & Phím Tắt (Range Inline Calendar)"
+    description="Hiển thị lịch dải ngày 2 tháng song song kèm cột/hàng phím tắt tiện lợi, tự động xếp trên - dưới khi ở màn hình nhỏ hoặc không gian hẹp."
+    [htmlCode]="inlineRangeSnippet"
+    [tsCode]="inlineRangeTs"
+  >
+    <div class="flex flex-col items-start gap-3">
+      <ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />
+      <span class="text-xs text-body-subtle">
+        Khoảng chọn: <b class="text-heading">{{ formatRange(rangeDate()) }}</b>
+      </span>
+    </div>
+  </app-doc-example>
+
+  <!-- 6. Reactive Forms -->
+  <app-doc-example
+    title="6. Tích Hợp Reactive Forms"
     description="Tương thích hoàn toàn với FormControl, FormGroup và FormBuilder."
     [htmlCode]="reactiveSnippet"
     [tsCode]="reactiveTs"
@@ -186,6 +194,54 @@
       />
       <div class="text-xs text-gray-500">
         FormControl Value: <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">{{ reactiveControl.value | json }}</code>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- 7. Output Data Types -->
+  <app-doc-example
+    title="7. Định Dạng Dữ Liệu Đầu Ra (Outputs: Date, Timestamp, ISO, Formatted String)"
+    description="Hỗ trợ lấy đồng thời Date Object, Epoch Timestamp (ms), ISO 8601 String và Chuỗi ngày định dạng sẵn phù hợp lưu trữ API & Database."
+    [htmlCode]="dataTypesSnippet"
+    [tsCode]="dataTypesTs"
+  >
+    <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 items-start">
+      <div>
+        <ol-datepicker
+          label="Chọn ngày làm bài"
+          [(value)]="outputDateObj"
+          (dateChange)="onDateOutputChange($event)"
+          helperText="Thay đổi ngày để xem dữ liệu tương ứng"
+        />
+      </div>
+
+      <!-- Realtime Output Format Inspector -->
+      <div class="p-4 rounded-xl border border-default bg-neutral-secondary space-y-3">
+        <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider">
+          Dữ liệu thời gian thực (Outputs Inspector)
+        </span>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+            <span class="font-medium text-body-subtle">1. Date Object (JS):</span>
+            <code class="text-brand-700 dark:text-brand-400 font-mono truncate max-w-xs">{{ outputDateObj() }}</code>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+            <span class="font-medium text-body-subtle">2. Timestamp (ms):</span>
+            <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{ outputTimestamp() || 'null' }}</code>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+            <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
+            <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{ outputIso() || 'null' }}</code>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+            <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
+            <code class="text-amber-700 dark:text-amber-400 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
+          </div>
+        </div>
       </div>
     </div>
   </app-doc-example>

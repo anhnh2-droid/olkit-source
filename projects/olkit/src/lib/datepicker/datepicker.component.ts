@@ -62,6 +62,9 @@ export class DatepickerComponent implements ControlValueAccessor {
 
   // Outputs
   readonly dateChange = output<Date | null>();
+  readonly timestampChange = output<number | null>();
+  readonly isoChange = output<string | null>();
+  readonly formattedChange = output<string>();
 
   // Internal state
   readonly isOpen = signal<boolean>(false);
@@ -69,6 +72,13 @@ export class DatepickerComponent implements ControlValueAccessor {
 
   private onChange: (val: Date | null) => void = () => {};
   private onTouched: () => void = () => {};
+
+  private emitAllChanges(d: Date | null): void {
+    this.dateChange.emit(d);
+    this.timestampChange.emit(d ? d.getTime() : null);
+    this.isoChange.emit(d ? d.toISOString() : null);
+    this.formattedChange.emit(d ? formatDate(d, this.format()) : '');
+  }
 
   constructor() {
     // Sync external constraints into state
@@ -137,9 +147,6 @@ export class DatepickerComponent implements ControlValueAccessor {
 
   togglePopup(event?: MouseEvent): void {
     if (this.disabled() || this.inline()) return;
-    if (event) {
-      event.stopPropagation();
-    }
     this.isOpen.update((v) => !v);
     if (this.isOpen()) {
       this.state.initSingle(this.value());
@@ -160,7 +167,7 @@ export class DatepickerComponent implements ControlValueAccessor {
       const selected = startOfDay(val);
       this.value.set(selected);
       this.onChange(selected);
-      this.dateChange.emit(selected);
+      this.emitAllChanges(selected);
       if (!this.inline()) {
         this.closePopup();
       }
@@ -170,7 +177,7 @@ export class DatepickerComponent implements ControlValueAccessor {
   onPopupClear(): void {
     this.value.set(null);
     this.onChange(null);
-    this.dateChange.emit(null);
+    this.emitAllChanges(null);
     if (!this.inline()) {
       this.closePopup();
     }
@@ -182,12 +189,12 @@ export class DatepickerComponent implements ControlValueAccessor {
     if (parsed) {
       this.value.set(parsed);
       this.onChange(parsed);
-      this.dateChange.emit(parsed);
+      this.emitAllChanges(parsed);
       this.state.initSingle(parsed);
     } else if (!val.trim()) {
       this.value.set(null);
       this.onChange(null);
-      this.dateChange.emit(null);
+      this.emitAllChanges(null);
       this.state.initSingle(null);
     }
   }
@@ -197,14 +204,15 @@ export class DatepickerComponent implements ControlValueAccessor {
     this.value.set(null);
     this.inputValue.set('');
     this.onChange(null);
-    this.dateChange.emit(null);
+    this.emitAllChanges(null);
     this.state.clear();
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (this.inline()) return;
-    const clickedInside = this.hostEl.nativeElement.contains(event.target);
+    const path = event.composedPath();
+    const clickedInside = path.includes(this.hostEl.nativeElement);
     if (!clickedInside) {
       this.closePopup();
     }

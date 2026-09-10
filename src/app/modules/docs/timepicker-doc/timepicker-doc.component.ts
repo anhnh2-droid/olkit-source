@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TimepickerComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-timepicker-doc',
@@ -31,6 +31,52 @@ export class TimepickerDocComponent {
   readonly mdTime = signal<string>('09:30');
   readonly lgTime = signal<string>('10:45');
 
+  // Add-on models
+  readonly timeAddonLeft = signal<string>('07:30');
+  readonly timeAddonRight = signal<string>('11:00');
+  readonly timeAddonText = signal<string>('15:45');
+
+  // Time Range
+  readonly rangeStart = signal<string>('08:00');
+  readonly rangeEnd = signal<string>('11:30');
+
+  // Advanced counter state
+  readonly counterHour = signal<number>(3);
+  readonly counterMinute = signal<number>(27);
+  readonly counterPeriod = signal<'AM' | 'PM'>('AM');
+
+  // Output formats demo
+  readonly outputTimeStr = signal<string>('08:30');
+  readonly outputTimeTimestamp = signal<number | null>(null);
+  readonly outputTimeIso = signal<string | null>(null);
+  readonly outputTimeObj = signal<any>(null);
+
+  onTimeOutputChange(time: string): void {
+    this.outputTimeStr.set(time);
+  }
+  onTimeTimestampChange(ts: number | null): void {
+    this.outputTimeTimestamp.set(ts);
+  }
+  onTimeIsoChange(iso: string | null): void {
+    this.outputTimeIso.set(iso);
+  }
+  onTimeObjectChange(obj: any): void {
+    this.outputTimeObj.set(obj);
+  }
+
+  incrementHour(): void {
+    this.counterHour.update((h) => (h >= 12 ? 1 : h + 1));
+  }
+  decrementHour(): void {
+    this.counterHour.update((h) => (h <= 1 ? 12 : h - 1));
+  }
+  incrementMinute(): void {
+    this.counterMinute.update((m) => (m >= 59 ? 0 : m + 1));
+  }
+  decrementMinute(): void {
+    this.counterMinute.update((m) => (m <= 0 ? 59 : m - 1));
+  }
+
   readonly commonTs = `import { Component, signal } from '@angular/core';
 import { TimepickerComponent } from '@edmicro/olkit';
 
@@ -53,11 +99,48 @@ export class MyTimeComponent {
 <ol-timepicker size="md" label="Medium (40px)" [(value)]="mdTime" />
 <ol-timepicker size="lg" label="Large (48px)" [(value)]="lgTime" />`;
 
-  readonly statesHtml = `<!-- Trạng thái Validation -->
+  readonly addonHtml = `<!-- Khối Add-on Icon & Chữ (Figma Type=Left add-on / Right add-on) -->
+<ol-timepicker label="Giờ hẹn làm bài" addonType="left" [(value)]="timeAddonLeft" />
+<ol-timepicker label="Giờ kết thúc ca thi" addonType="right" [(value)]="timeAddonRight" />
+<ol-timepicker label="Múi giờ Việt Nam" addonType="left" addonText="GMT+7" [(value)]="timeAddonText" />`;
+
+  readonly rangeHtml = `<!-- Khoảng Thời Gian (Time Range: Từ giờ - Đến giờ) -->
+<div class="flex items-center gap-3">
+  <ol-timepicker label="Bắt đầu lúc" [(value)]="rangeStart" />
+  <span class="text-body-subtle font-medium mt-6">đến</span>
+  <ol-timepicker label="Kết thúc lúc" [(value)]="rangeEnd" />
+</div>`;
+
+  readonly advancedHtml = `<!-- Bộ Chọn Giờ Nút Tăng Giảm & AM/PM (Figma Type=Advanced with buttons) -->
+<div class="p-4 bg-neutral-primary border border-default rounded-xl shadow-md max-w-sm">
+  <div class="flex items-center justify-between gap-4">
+    <!-- Hour Counter -->
+    <div class="flex flex-col items-center">
+      <button (click)="incrementHour()" class="p-1 rounded hover:bg-neutral-secondary">▲</button>
+      <span class="text-xl font-bold font-mono">{{ counterHour() }}</span>
+      <button (click)="decrementHour()" class="p-1 rounded hover:bg-neutral-secondary">▼</button>
+    </div>
+    <span class="text-xl font-bold">:</span>
+    <!-- Minute Counter -->
+    <div class="flex flex-col items-center">
+      <button (click)="incrementMinute()" class="p-1 rounded hover:bg-neutral-secondary">▲</button>
+      <span class="text-xl font-mono font-bold">{{ counterMinute() }}</span>
+      <button (click)="decrementMinute()" class="p-1 rounded hover:bg-neutral-secondary">▼</button>
+    </div>
+    <!-- AM / PM Switch -->
+    <div class="flex rounded-lg border border-default overflow-hidden">
+      <button (click)="counterPeriod.set('AM')" [class.bg-brand-700]="counterPeriod() === 'AM'" [class.text-white]="counterPeriod() === 'AM'">AM</button>
+      <button (click)="counterPeriod.set('PM')" [class.bg-brand-700]="counterPeriod() === 'PM'" [class.text-white]="counterPeriod() === 'PM'">PM</button>
+    </div>
+  </div>
+</div>`;
+
+  readonly statesHtml = `<!-- Trạng thái Validation & Read-only, Disabled -->
 <ol-timepicker state="default" label="Mặc định" value="08:00" />
 <ol-timepicker state="success" label="Hợp lệ" value="09:00" helperText="Khung giờ còn trống" />
 <ol-timepicker state="error" label="Lỗi trùng giờ" value="" errorText="Khung giờ này đã có thí sinh đăng ký" />
-<ol-timepicker [disabled]="true" label="Đã đóng ca thi" value="11:30" />`;
+<ol-timepicker [disabled]="true" label="Đã đóng ca thi" value="11:30" />
+<ol-timepicker [readonly]="true" label="Chỉ xem" value="14:00" />`;
 
   readonly timepickerApiProperties: DocApiProperty[] = [
     {
@@ -71,6 +154,18 @@ export class MyTimeComponent {
       type: 'input<string>',
       default: "''",
       description: 'Nhãn tiêu đề phía trên ô chọn giờ.',
+    },
+    {
+      name: 'addonType',
+      type: "'none' | 'left' | 'right'",
+      default: "'none'",
+      description: 'Khối nhãn hoặc biểu tượng gắn kèm bên trái hoặc bên phải ô nhập chuẩn Figma.',
+    },
+    {
+      name: 'addonText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Văn bản hiển thị trong khối Add-on (ví dụ "GMT+7", "Giờ").',
     },
     {
       name: 'format',
@@ -100,7 +195,7 @@ export class MyTimeComponent {
       name: 'showPresets',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Hiển thị danh sách các mốc giờ chọn nhanh phía bên phải popover.',
+      description: 'Hiển thị danh sách các mốc giờ chọn nhanh ở đầu popover.',
     },
     {
       name: 'helperText',
@@ -114,11 +209,36 @@ export class MyTimeComponent {
       default: "''",
       description: 'Thông báo lỗi màu đỏ khi state="error".',
     },
-    {
-      name: 'disabled',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Vô hiệu hóa tương tác và mở popover.',
-    },
+  ];
+
+  readonly dataTypesSnippet = `<!-- Timepicker hỗ trợ lấy đầy đủ các loại dữ liệu đầu ra -->
+<ol-timepicker
+  label="Giờ bắt đầu làm bài"
+  (timeChange)="onTimeChange($event)"
+  (timestampChange)="onTimestampChange($event)"
+  (isoChange)="onIsoChange($event)"
+  (timeObjectChange)="onTimeObjectChange($event)"
+/>`;
+
+  readonly dataTypesTs = `import { Component, signal } from '@angular/core';
+import { TimepickerComponent, TimeObject } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [TimepickerComponent],
+  template: \`...\`
+})
+export class MyTimeComponent {
+  readonly timeStr = signal<string>('08:30');
+  readonly timestamp = signal<number | null>(null);
+  readonly isoString = signal<string | null>(null);
+  readonly timeObj = signal<TimeObject | null>(null);
+}`;
+
+  readonly timepickerEvents: DocApiEvent[] = [
+    { name: 'timeChange', type: 'string', description: 'Sự kiện phát ra chuỗi thời gian định dạng (ví dụ "08:30" hoặc "02:45 PM").' },
+    { name: 'timestampChange', type: 'number | null', description: 'Sự kiện phát ra Unix Epoch timestamp (milliseconds) kết hợp ngày hiện tại với giờ/phút đã chọn.' },
+    { name: 'isoChange', type: 'string | null', description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 đầy đủ ngày giờ (ví dụ "2026-09-10T08:30:00.000Z").' },
+    { name: 'timeObjectChange', type: 'TimeObject | null', description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.' },
   ];
 }

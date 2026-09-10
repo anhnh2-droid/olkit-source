@@ -1,74 +1,140 @@
 @if (card()) {
   <!-- Card Radio Layout -->
-  <div
-    (click)="onSelect()"
-    class="relative flex items-start gap-3.5 p-4 border rounded-xl cursor-pointer shadow-xs select-none"
+  <label
+    [for]="inputId()"
+    class="relative flex items-start gap-3.5 p-4 border rounded-xl cursor-pointer shadow-xs select-none transition-colors duration-150"
     [class.bg-brand-50]="isChecked && !disabled()"
     [class.border-brand-700]="isChecked && !disabled()"
-    [class.dark:bg-brand-950]="isChecked && !disabled()"
+    [class.dark:bg-brand-950/40]="isChecked && !disabled()"
     [class.dark:border-brand-500]="isChecked && !disabled()"
     [class.bg-white]="!isChecked && !disabled()"
-    [class.dark:bg-gray-800]="!isChecked && !disabled()"
-    [class.border-default]="!isChecked && !disabled()"
-    [class.hover:border-gray-400]="!isChecked && !disabled()"
+    [class.dark:bg-slate-900]="!isChecked && !disabled()"
+    [class.border-gray-200]="!isChecked && !disabled()"
+    [class.dark:border-slate-700]="!isChecked && !disabled()"
+    [class.hover:border-gray-300]="!isChecked && !disabled()"
     [class.opacity-60]="disabled()"
     [class.cursor-not-allowed]="disabled()"
     [class.bg-gray-100]="disabled()"
   >
-    <div class="flex items-center h-5 mt-0.5">
-      <input
-        [id]="inputId()"
-        [name]="name()"
-        type="radio"
-        [value]="value()"
-        [checked]="isChecked"
-        (change)="onSelect()"
-        [disabled]="disabled()"
-        class="text-brand-700 bg-white border-gray-300 focus:ring-brand-200 dark:focus:ring-brand-900 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 cursor-pointer disabled:cursor-not-allowed"
+    <!-- Hidden native input for form binding & accessibility -->
+    <input
+      [id]="inputId()"
+      [name]="name()"
+      type="radio"
+      [value]="value()"
+      [checked]="isChecked"
+      (change)="onSelect()"
+      [disabled]="disabled()"
+      class="sr-only"
+    />
+
+    <!-- Custom styled radio circle -->
+    <div class="flex items-center h-5 mt-0.5 shrink-0">
+      <div
+        class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0"
         [class.w-4]="size() === 'sm' || size() === 'md'"
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"
         [class.h-5]="size() === 'lg'"
-      />
+        [class.border-brand-700]="isChecked && !disabled()"
+        [class.dark:border-brand-500]="isChecked && !disabled()"
+        [class.bg-white]="!disabled()"
+        [class.dark:bg-slate-800]="!disabled()"
+        [class.border-gray-300]="!isChecked && !disabled()"
+        [class.dark:border-slate-600]="!isChecked && !disabled()"
+        [class.bg-gray-100]="disabled()"
+        [class.border-gray-300]="disabled()"
+      >
+        <div
+          class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
+          [class.w-2]="size() === 'sm' || size() === 'md'"
+          [class.h-2]="size() === 'sm' || size() === 'md'"
+          [class.w-2.5]="size() === 'lg'"
+          [class.h-2.5]="size() === 'lg'"
+          [class.opacity-100]="isChecked"
+          [class.scale-100]="isChecked"
+          [class.opacity-0]="!isChecked"
+          [class.scale-0]="!isChecked"
+          [class.opacity-50]="disabled()"
+        ></div>
+      </div>
     </div>
 
     <div class="flex-1 min-w-0">
       <ng-content />
       @if (label()) {
-        <label [for]="inputId()" class="font-medium text-heading block select-none cursor-pointer" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
+        <span class="font-medium text-heading block select-none" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
           {{ label() }}
-        </label>
+        </span>
       }
       @if (description()) {
         <p class="text-xs text-body-subtle mt-0.5 select-none">{{ description() }}</p>
       }
     </div>
-  </div>
+  </label>
 } @else {
   <!-- Standard Radio Layout -->
-  <div class="flex items-start">
-    <div class="flex items-center h-5">
-      <input
-        [id]="inputId()"
-        [name]="name()"
-        type="radio"
-        [value]="value()"
-        [checked]="isChecked"
-        (change)="onSelect()"
-        [disabled]="disabled()"
-        class="text-brand-700 bg-white border-gray-300 focus:ring-brand-200 dark:focus:ring-brand-900 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+  <label
+    [for]="inputId()"
+    class="inline-flex items-start cursor-pointer select-none group"
+    [class.cursor-not-allowed]="disabled()"
+  >
+    <!-- Hidden native input -->
+    <input
+      [id]="inputId()"
+      [name]="name()"
+      type="radio"
+      [value]="value()"
+      [checked]="isChecked"
+      (change)="onSelect()"
+      [disabled]="disabled()"
+      class="sr-only"
+    />
+
+    <!-- Custom styled radio circle -->
+    <div class="flex items-center h-5 shrink-0">
+      <div
+        class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand-600"
         [class.w-4]="size() === 'sm' || size() === 'md'"
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"
         [class.h-5]="size() === 'lg'"
-      />
+        [class.border-brand-700]="isChecked && !disabled()"
+        [class.dark:border-brand-500]="isChecked && !disabled()"
+        [class.bg-white]="!disabled()"
+        [class.dark:bg-slate-800]="!disabled()"
+        [class.border-gray-300]="!isChecked && !disabled()"
+        [class.dark:border-slate-600]="!isChecked && !disabled()"
+        [class.bg-gray-100]="disabled()"
+        [class.border-gray-300]="disabled()"
+        [class.opacity-50]="disabled()"
+      >
+        <div
+          class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
+          [class.w-2]="size() === 'sm' || size() === 'md'"
+          [class.h-2]="size() === 'sm' || size() === 'md'"
+          [class.w-2.5]="size() === 'lg'"
+          [class.h-2.5]="size() === 'lg'"
+          [class.opacity-100]="isChecked"
+          [class.scale-100]="isChecked"
+          [class.opacity-0]="!isChecked"
+          [class.scale-0]="!isChecked"
+          [class.opacity-50]="disabled()"
+        ></div>
+      </div>
     </div>
+
     @if (label() || description()) {
       <div class="ms-2.5">
         @if (label()) {
-          <label [for]="inputId()" class="font-medium text-heading cursor-pointer select-none" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
+          <span
+            class="font-medium text-heading block transition-colors group-hover:text-brand-700 dark:group-hover:text-brand-400"
+            [class.text-sm]="size() === 'sm' || size() === 'md'"
+            [class.text-base]="size() === 'lg'"
+            [class.text-gray-400]="disabled()"
+          >
             {{ label() }}
-          </label>
+          </span>
         }
         @if (description()) {
           <p class="text-xs text-body-subtle mt-0.5">
@@ -77,5 +143,5 @@
         }
       </div>
     }
-  </div>
+  </label>
 }

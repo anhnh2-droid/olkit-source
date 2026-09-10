@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { CheckboxComponent, RadioComponent, IconComponent } from '@edmicro/olkit';
+import {
+  CheckboxComponent,
+  RadioComponent,
+  AvatarComponent,
+  BadgeComponent,
+  IconComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
@@ -13,6 +19,8 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     FormsModule,
     CheckboxComponent,
     RadioComponent,
+    AvatarComponent,
+    BadgeComponent,
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
@@ -27,10 +35,25 @@ export class CheckboxRadioDocComponent {
   readonly cbIndeterminate = signal<boolean>(true);
   readonly cbTerms = signal<boolean>(true);
 
+  // Sizes demo
+  readonly cbSizeSm = signal<boolean>(true);
+  readonly cbSizeMd = signal<boolean>(true);
+  readonly cbSizeLg = signal<boolean>(true);
+  readonly radioSizeSm = signal<string>('sm');
+  readonly radioSizeMd = signal<string>('md');
+  readonly radioSizeLg = signal<string>('lg');
+
+  // List group demo
+  readonly listCheck1 = signal<boolean>(true);
+  readonly listCheck2 = signal<boolean>(false);
+  readonly listCheck3 = signal<boolean>(true);
+  readonly listRadio = signal<string>('math');
+
   // Radio models
   readonly selectedRole = signal<string>('student');
   readonly selectedLevel = signal<string>('medium');
   readonly selectedPlan = signal<string>('pro');
+  readonly selectedUser = signal<string>('joseph');
 
   // Card selections
   readonly cardFeature1 = signal<boolean>(true);

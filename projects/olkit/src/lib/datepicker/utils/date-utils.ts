@@ -249,11 +249,14 @@ export function generateMonthMatrix(
   let effectiveRangeEnd: Date | null = null;
 
   if (rStart && rEnd) {
-    effectiveRangeStart = rStart.getTime() < rEnd.getTime() ? rStart : rEnd;
-    effectiveRangeEnd = rStart.getTime() < rEnd.getTime() ? rEnd : rStart;
+    effectiveRangeStart = rStart.getTime() <= rEnd.getTime() ? rStart : rEnd;
+    effectiveRangeEnd = rStart.getTime() <= rEnd.getTime() ? rEnd : rStart;
   } else if (rStart && hDate) {
-    effectiveRangeStart = rStart.getTime() < hDate.getTime() ? rStart : hDate;
-    effectiveRangeEnd = rStart.getTime() < hDate.getTime() ? hDate : rStart;
+    effectiveRangeStart = rStart.getTime() <= hDate.getTime() ? rStart : hDate;
+    effectiveRangeEnd = rStart.getTime() <= hDate.getTime() ? hDate : rStart;
+  } else if (rStart) {
+    effectiveRangeStart = rStart;
+    effectiveRangeEnd = null;
   }
 
   for (let week = 0; week < 6; week++) {

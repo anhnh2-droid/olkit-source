@@ -30,6 +30,8 @@ export class DatepickerPopupComponent {
 
   readonly valueChange = output<Date | [Date | null, Date | null]>();
   readonly clearClick = output<void>();
+  readonly applyClick = output<void>();
+  readonly cancelClick = output<void>();
 
   onDaySelected(date: Date): void {
     if (this.state.selectionMode() === 'single') {
@@ -51,6 +53,14 @@ export class DatepickerPopupComponent {
 
   onFooterClear(): void {
     this.clearClick.emit();
+  }
+
+  onFooterApply(): void {
+    this.applyClick.emit();
+  }
+
+  onFooterCancel(): void {
+    this.cancelClick.emit();
   }
 
   applyPreset(preset: DatepickerPreset): void {

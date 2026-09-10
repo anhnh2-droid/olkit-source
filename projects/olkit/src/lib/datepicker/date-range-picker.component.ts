@@ -136,9 +136,6 @@ export class DateRangePickerComponent implements ControlValueAccessor {
 
   togglePopup(event?: MouseEvent): void {
     if (this.disabled() || this.inline()) return;
-    if (event) {
-      event.stopPropagation();
-    }
     this.isOpen.update((v) => !v);
     if (this.isOpen()) {
       this.state.initRange(this.value());
@@ -158,24 +155,59 @@ export class DateRangePickerComponent implements ControlValueAccessor {
     if (Array.isArray(val)) {
       const start = val[0] ? startOfDay(val[0]) : null;
       const end = val[1] ? startOfDay(val[1]) : null;
+
+      // Cập nhật live preview vào các ô input
+      if (start) {
+        this.startInputValue.set(formatDate(start, this.format()));
+      }
+      if (end) {
+        this.endInputValue.set(formatDate(end, this.format()));
+      }
+
+      // Nếu ở chế độ nhúng Inline: tự động đồng bộ giá trị ra ngoài
+      if (this.inline()) {
+        const newRange: DateRange = [start, end];
+        this.value.set(newRange);
+        this.onChange(newRange);
+        this.rangeChange.emit(newRange);
+      }
+    }
+  }
+
+  onPopupApply(): void {
+    const start = this.state.rangeStart();
+    const end = this.state.rangeEnd();
+    if (start && end) {
       const newRange: DateRange = [start, end];
       this.value.set(newRange);
       this.onChange(newRange);
       this.rangeChange.emit(newRange);
-
-      if (start && end && !this.inline()) {
+      this.startInputValue.set(formatDate(start, this.format()));
+      this.endInputValue.set(formatDate(end, this.format()));
+      if (!this.inline()) {
         this.closePopup();
       }
     }
   }
 
-  onPopupClear(): void {
-    this.value.set(null);
-    this.onChange(null);
-    this.rangeChange.emit(null);
+  onPopupCancel(): void {
     if (!this.inline()) {
+      // Khôi phục lại state về giá trị cũ đã lưu trước đó
+      this.state.initRange(this.value());
+      const val = this.value();
+      this.startInputValue.set(val && val[0] ? formatDate(val[0], this.format()) : '');
+      this.endInputValue.set(val && val[1] ? formatDate(val[1], this.format()) : '');
       this.closePopup();
     }
+  }
+
+  onPopupClear(): void {
+    this.value.set(null);
+    this.startInputValue.set('');
+    this.endInputValue.set('');
+    this.onChange(null);
+    this.rangeChange.emit(null);
+    this.state.clear();
   }
 
   onStartInputChange(val: string): void {
@@ -217,7 +249,8 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (this.inline()) return;
-    const clickedInside = this.hostEl.nativeElement.contains(event.target);
+    const path = event.composedPath();
+    const clickedInside = path.includes(this.hostEl.nativeElement);
     if (!clickedInside) {
       this.closePopup();
     }

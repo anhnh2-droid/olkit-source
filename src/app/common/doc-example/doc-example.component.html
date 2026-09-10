@@ -1,16 +1,67 @@
 <div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8">
   <!-- Header -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
+  <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
     <div>
       @if (title()) {
-        <h3 class="text-base font-semibold text-heading">{{ title() }}</h3>
+        <h3 class="text-sm sm:text-base font-semibold text-heading">{{ title() }}</h3>
       }
       @if (description()) {
         <p class="text-xs text-body-subtle mt-0.5">{{ description() }}</p>
       }
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Responsive Viewport Switcher -->
+      @if (enableViewport()) {
+        <div class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default">
+          <button
+            type="button"
+            (click)="setViewport('desktop')"
+            title="Desktop (100%)"
+            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
+            [class.bg-neutral-primary]="viewport() === 'desktop'"
+            [class.text-brand-600]="viewport() === 'desktop'"
+            [class.shadow-xs]="viewport() === 'desktop'"
+            [class.text-body-subtle]="viewport() !== 'desktop'"
+            [class.hover:text-heading]="viewport() !== 'desktop'"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            (click)="setViewport('tablet')"
+            title="Tablet (768px)"
+            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
+            [class.bg-neutral-primary]="viewport() === 'tablet'"
+            [class.text-brand-600]="viewport() === 'tablet'"
+            [class.shadow-xs]="viewport() === 'tablet'"
+            [class.text-body-subtle]="viewport() !== 'tablet'"
+            [class.hover:text-heading]="viewport() !== 'tablet'"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            (click)="setViewport('mobile')"
+            title="Mobile (375px)"
+            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
+            [class.bg-neutral-primary]="viewport() === 'mobile'"
+            [class.text-brand-600]="viewport() === 'mobile'"
+            [class.shadow-xs]="viewport() === 'mobile'"
+            [class.text-body-subtle]="viewport() !== 'mobile'"
+            [class.hover:text-heading]="viewport() !== 'mobile'"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </button>
+        </div>
+      }
+
       <!-- Toggle Code Button using ol-button -->
       @if (effectiveHtmlCode() || effectiveTsCode()) {
         <ol-button
@@ -29,8 +80,10 @@
   </div>
 
   <!-- Live Preview Area -->
-  <div class="p-6 overflow-visible bg-neutral-primary rounded-b-base">
-    <ng-content />
+  <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
+    <div [class]="previewContainerClass()">
+      <ng-content />
+    </div>
   </div>
 
   <!-- Code Block Section (Expandable with Line-by-line selection) -->

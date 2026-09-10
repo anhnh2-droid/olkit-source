@@ -151,6 +151,7 @@ export class LayoutComponent {
       )
       .subscribe((event) => {
         this.updateActiveSection(event.urlAfterRedirects || event.url);
+        this.sidebarOpen.set(false);
         if (typeof window !== 'undefined') {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }

@@ -25,18 +25,34 @@ export class DocExampleComponent {
   readonly code = input<string>(''); // Alias for backward compatibility
   readonly language = input<'html' | 'typescript'>('html');
 
+  readonly enableViewport = input<boolean>(true);
+  readonly viewport = signal<'desktop' | 'tablet' | 'mobile'>('desktop');
   readonly showCode = signal<boolean>(false);
   readonly activeTab = signal<'html' | 'ts'>('html');
   readonly copied = signal<boolean>(false);
 
+  readonly previewContainerClass = computed<string>(() => {
+    const mode = this.viewport();
+    if (mode === 'mobile') {
+      return '@container max-w-[375px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300';
+    }
+    if (mode === 'tablet') {
+      return '@container max-w-[768px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300';
+    }
+    return '@container w-full transition-all duration-300';
+  });
+
+  setViewport(mode: 'desktop' | 'tablet' | 'mobile'): void {
+    this.viewport.set(mode);
+  }
+
   readonly effectiveTsCode = computed<string>(() => {
     const custom = this.tsCode();
     if (custom && custom.trim()) return custom;
-    
-    // Check if code input is provided and language is typescript
+
     const codeInput = this.code();
     if (codeInput && codeInput.trim() && this.language() === 'typescript') return codeInput;
-    
+
     return `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -50,15 +66,14 @@ export class ExampleComponent {
   // Logic component
 }`;
   });
-  
+
   readonly effectiveHtmlCode = computed<string>(() => {
     const custom = this.htmlCode();
     if (custom && custom.trim()) return custom;
-    
-    // Check if code input is provided and language is html
+
     const codeInput = this.code();
     if (codeInput && codeInput.trim() && this.language() === 'html') return codeInput;
-    
+
     return '';
   });
 
@@ -68,7 +83,7 @@ export class ExampleComponent {
     if (!raw.trim()) return [];
 
     const lines = raw.trim().split('\n');
-    return lines.map((line, index) => {
+    return lines.map((line: string, index: number) => {
       const formatted = tab === 'html' ? this.formatHtml(line) : this.formatTs(line);
       return {
         number: index + 1,
@@ -78,7 +93,7 @@ export class ExampleComponent {
   });
 
   toggleCode(): void {
-    this.showCode.update(v => !v);
+    this.showCode.update((v) => !v);
   }
 
   setTab(tab: 'html' | 'ts'): void {
@@ -102,7 +117,10 @@ export class ExampleComponent {
     let res = escape(code);
 
     res = res.replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-rose-400 font-semibold">$2</span>');
-    res = res.replace(/([@#\(\)\[\]\w-]+)=(&quot;.*?&quot;)/g, '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>');
+    res = res.replace(
+      /([@#\(\)\[\]\w-]+)=(&quot;.*?&quot;)/g,
+      '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>'
+    );
     res = res.replace(/(&quot;.*?&quot;)/g, '<span class="text-emerald-300">$1</span>');
     res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-slate-500 italic">$1</span>');
 
@@ -115,7 +133,23 @@ export class ExampleComponent {
 
     let res = escape(code);
 
-    const keywords = ['import', 'from', 'export', 'class', 'const', 'let', 'readonly', 'function', 'return', 'interface', 'type', 'boolean', 'string', 'number', 'void'];
+    const keywords = [
+      'import',
+      'from',
+      'export',
+      'class',
+      'const',
+      'let',
+      'readonly',
+      'function',
+      'return',
+      'interface',
+      'type',
+      'boolean',
+      'string',
+      'number',
+      'void',
+    ];
     const kwRegex = new RegExp(`\\b(${keywords.join('|')})\\b`, 'g');
     res = res.replace(kwRegex, '<span class="text-purple-400 font-semibold">$1</span>');
 

@@ -19,10 +19,8 @@ export class DayViewComponent {
 
   onCellClick(cell: DayCell): void {
     if (cell.isDisabled) return;
-    const res = this.state.selectDay(cell.date);
-    if (res.completed) {
-      this.daySelect.emit(cell.date);
-    }
+    this.state.selectDay(cell.date);
+    this.daySelect.emit(cell.date);
   }
 
   onCellMouseEnter(cell: DayCell): void {
@@ -57,8 +55,10 @@ export class DayViewComponent {
     const isSingleSelected =
       cell.isSelected && !cell.isRangeStart && !cell.isRangeEnd && !cell.isInRange;
     const isBothEnds = cell.isRangeStart && cell.isRangeEnd;
+    const isOnlyStart =
+      cell.isRangeStart && !this.state.rangeEnd() && !this.state.hoverDate();
 
-    if (isSingleSelected || isBothEnds) {
+    if (isSingleSelected || isBothEnds || isOnlyStart) {
       classes.push('bg-[#2B4182]', 'text-white', 'rounded-lg', 'shadow-xs');
       return classes;
     }

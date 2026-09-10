@@ -1,4 +1,4 @@
-<div class="relative inline-block w-full max-w-xl" [class.z-50]="isOpen()">
+<div class="relative inline-block" [class.w-full]="!inline()" [class.max-w-xl]="!inline()" [class.z-50]="isOpen()">
   @if (inline()) {
     <!-- Inline Calendar Mode -->
     <ol-datepicker-popup
@@ -7,13 +7,15 @@
       [presets]="presets()"
       (valueChange)="onValueSelected($event)"
       (clearClick)="onPopupClear()"
+      (applyClick)="onPopupApply()"
+      (cancelClick)="onPopupCancel()"
     />
   } @else {
     <!-- Input Trigger & Dropdown Mode -->
     <div class="flex flex-col gap-1.5 w-full">
       @if (variant() === 'dual-inputs') {
         <!-- Figma Variant: 2 Separate Inputs (From & To) -->
-        <div class="grid grid-cols-2 gap-4 w-full" (click)="togglePopup($event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full" (click)="togglePopup($event)">
           <!-- From Input -->
           <div class="flex flex-col gap-1.5">
             <label class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-200 select-none">
@@ -169,13 +171,15 @@
 
       <!-- Dropdown Popup -->
       @if (isOpen()) {
-        <div class="absolute z-9999 top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl">
+        <div class="absolute z-9999 top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl max-w-[calc(100vw-2rem)]">
           <ol-datepicker-popup
             [showFooter]="showFooter()"
             [dualMonth]="dualMonth()"
             [presets]="presets()"
             (valueChange)="onValueSelected($event)"
             (clearClick)="onPopupClear()"
+            (applyClick)="onPopupApply()"
+            (cancelClick)="onPopupCancel()"
           />
         </div>
       }
