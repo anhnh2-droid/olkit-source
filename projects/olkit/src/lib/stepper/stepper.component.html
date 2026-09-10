@@ -15,7 +15,7 @@
           }
         </div>
         <!-- Progress Bar -->
-        <div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
+        <div class="w-full bg-neutral-tertiary-medium h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
           @for (step of steps(); track step.stepId(); let i = $index) {
             <div
               class="h-full flex-1 rounded-full transition-all duration-300"
@@ -78,7 +78,7 @@
                   [class]="
                     'text-sm truncate ' +
                     (step.effectiveState() === 'active'
-                      ? 'font-bold text-brand-900 dark:text-brand-300'
+                      ? 'font-bold text-fg-brand-strong '
                       : step.effectiveState() === 'completed'
                         ? 'font-semibold text-heading'
                         : step.effectiveState() === 'error'
@@ -148,7 +148,7 @@
                 (step.effectiveState() === 'completed'
                   ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                   : step.effectiveState() === 'active'
-                    ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
+                    ? 'border-2 border-brand-600 bg-brand-softer text-brand-700 ring-4 ring-brand-100  dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                     : step.effectiveState() === 'error'
                       ? 'bg-red-50 border-2 border-red-500 text-red-600'
                       : 'bg-neutral-primary text-body-subtle border border-gray-300 dark:border-gray-600')
@@ -234,7 +234,7 @@
                     (step.effectiveState() === 'completed'
                       ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                       : step.effectiveState() === 'active'
-                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
+                        ? 'border-2 border-brand-600 bg-brand-softer text-brand-700 ring-4 ring-brand-100  dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
                           : 'bg-neutral-tertiary text-body-subtle border border-default')
@@ -262,7 +262,7 @@
                     (step.effectiveState() === 'completed'
                       ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                       : step.effectiveState() === 'active'
-                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 shadow-xs dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400'
+                        ? 'border-2 border-brand-600 bg-brand-softer text-brand-700 shadow-xs  dark:text-brand-300 dark:border-brand-400'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
                           : 'bg-neutral-primary text-body-subtle border border-gray-300 dark:border-gray-600')
@@ -307,7 +307,7 @@
 
             <!-- Connecting Line (Horizontal) -->
             @if (i < steps().length - 1) {
-              <div class="flex-1 mx-4 h-0.5 bg-gray-200 dark:bg-gray-700 relative overflow-hidden">
+              <div class="flex-1 mx-4 h-0.5 bg-neutral-tertiary-medium relative overflow-hidden">
                 <div
                   class="h-full bg-brand-600 transition-all duration-300"
                   [class.w-full]="i < currentStep()"

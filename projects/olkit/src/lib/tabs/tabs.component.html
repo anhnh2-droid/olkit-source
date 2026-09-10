@@ -5,7 +5,7 @@
       <select
         [value]="currentIndex()"
         (change)="selectTab($any($event.target).selectedIndex)"
-        class="w-full appearance-none rounded-lg border border-gray-300 dark:border-gray-700 bg-neutral-primary py-2.5 pl-3.5 pr-10 text-sm font-medium text-heading shadow-xs focus:border-brand-500 focus:outline-hidden focus:ring-1 focus:ring-brand-500 cursor-pointer"
+        class="w-full appearance-none rounded-lg border border-default-medium bg-neutral-primary py-2.5 pl-3.5 pr-10 text-sm font-medium text-heading shadow-xs focus:border-brand-500 focus:outline-hidden focus:ring-1 focus:ring-brand-500 cursor-pointer"
       >
         @for (item of items(); track item.tabId(); let i = $index) {
           <option [value]="i" [disabled]="item.disabled()">

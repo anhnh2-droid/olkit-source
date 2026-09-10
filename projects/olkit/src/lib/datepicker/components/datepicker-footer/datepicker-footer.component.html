@@ -1,6 +1,6 @@
 @if (isRangeMode()) {
   <!-- Range Mode Footer: Realtime Range Summary & Action Buttons -->
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-gray-100 dark:border-gray-700">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium">
     <!-- Range Summary Indicator -->
     <div class="flex items-center gap-1.5 text-xs text-body w-full sm:w-auto">
       <div class="w-2 h-2 rounded-full" [class.bg-emerald-500]="canApply()" [class.bg-amber-500]="!canApply() && state.rangeStart()" [class.bg-gray-300]="!state.rangeStart()"></div>
@@ -40,7 +40,7 @@
   </div>
 } @else {
   <!-- Single Mode Footer: Clear & Today -->
-  <div class="flex items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-gray-100 dark:border-gray-700">
+  <div class="flex items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium">
     <button
       type="button"
       (click)="onClear()"

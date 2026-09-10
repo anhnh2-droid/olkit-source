@@ -224,17 +224,17 @@
   --color-warning-subtle: var(--border-warning-subtle, #FCD9BD);
 
   /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
-  --color-bg-white: var(--bg-white, #FFFFFF);
-  --color-bg-gray: var(--bg-gray, #D1D5DB);
+  --color-white-surface: var(--bg-white, #FFFFFF);
+  --color-gray-surface: var(--bg-gray, #D1D5DB);
 
-  --color-border-dark: var(--border-dark, #1E2939);
-  --color-border-dark-subtle: var(--border-dark-subtle, #1E2939);
-  --color-border-light-medium: var(--border-light-medium, #F3F4F6);
+  --color-dark-line: var(--border-dark, #1E2939);
+  --color-dark-line-subtle: var(--border-dark-subtle, #1E2939);
+  --color-light-medium: var(--border-light-medium, #F3F4F6);
   --color-buffer-medium: var(--border-buffer-medium, #FFFFFF);
   --color-buffer-strong: var(--border-buffer-strong, #FFFFFF);
   --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #F9FAFB);
-  --color-border-orange: var(--border-orange, #FF8A4C);
-  --color-border-purple: var(--border-purple, #AD46FF);
+  --color-orange-line: var(--border-orange, #FF8A4C);
+  --color-purple-line: var(--border-purple, #AD46FF);
 
   --color-fg-cyan: var(--text-cyan, #0092B8);
   --color-fg-indigo: var(--text-indigo, #544BD4);
