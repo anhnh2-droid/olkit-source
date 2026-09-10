@@ -15,6 +15,7 @@
   --radius-sm: 6px;
   --radius: 8px;
   --radius-base: 12px;
+  --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-2xl: 24px;
@@ -210,6 +211,7 @@
   --radius-sm: 0px;
   --radius: 0px;
   --radius-base: 0px;
+  --radius-md: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
   --radius-2xl: 0px;
@@ -227,6 +229,25 @@
   --bg-brand-strong: #020617;
   --bg-brand-soft: #E2E8F0;
   --text-brand: #0F172A;
+
+  /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
+  --bg-primary-medium: #F8FAFC;
+  --bg-primary-strong: #F1F5F9;
+  --bg-secondary-soft: #F8FAFC;
+  --bg-secondary-strong: #CBD5E1;
+  --bg-tertiary: #F1F5F9;
+  --bg-tertiary-soft: #F8FAFC;
+  --bg-tertiary-medium: #E2E8F0;
+  --bg-quaternary: #E2E8F0;
+  --bg-quaternary-medium: #CBD5E1;
+  --bg-disabled: #F1F5F9;
+  --border-default-subtle: #E2E8F0;
+  --border-default-medium: #94A3B8;
+  --border-default-strong: #64748B;
+  --border-light: #E2E8F0;
+  --border-light-subtle: #F1F5F9;
+  --border-muted: #F8FAFC;
+  --text-disabled: #94A3B8;
 }
 
 .dark[data-theme="minimal"],
@@ -236,6 +257,7 @@
   --radius-sm: 0px;
   --radius: 0px;
   --radius-base: 0px;
+  --radius-md: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
   --radius-2xl: 0px;
@@ -253,6 +275,25 @@
   --bg-brand-strong: #7DD3FC;
   --bg-brand-soft: #082F49;
   --text-brand: #38BDF8;
+
+  /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
+  --bg-primary-medium: #0F172A;
+  --bg-primary-strong: #1E293B;
+  --bg-secondary-soft: #0B0F19;
+  --bg-secondary-strong: #334155;
+  --bg-tertiary: #1E293B;
+  --bg-tertiary-soft: #0F172A;
+  --bg-tertiary-medium: #334155;
+  --bg-quaternary: #334155;
+  --bg-quaternary-medium: #475569;
+  --bg-disabled: #1E293B;
+  --border-default-subtle: #1E293B;
+  --border-default-medium: #475569;
+  --border-default-strong: #64748B;
+  --border-light: #334155;
+  --border-light-subtle: #1E293B;
+  --border-muted: #0F172A;
+  --text-disabled: #64748B;
 }
 
 /* =============================================================================
@@ -264,6 +305,7 @@
   --radius-sm: 4px;
   --radius: 4px;
   --radius-base: 6px;
+  --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 8px;
   --radius-2xl: 10px;
@@ -281,6 +323,25 @@
   --bg-brand-strong: #172554;
   --bg-brand-soft: #DBEAFE;
   --text-brand: #1E3A8A;
+
+  /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
+  --bg-primary-medium: #F8FAFC;
+  --bg-primary-strong: #F1F5F9;
+  --bg-secondary-soft: #F8FAFC;
+  --bg-secondary-strong: #CBD5E1;
+  --bg-tertiary: #F1F5F9;
+  --bg-tertiary-soft: #F8FAFC;
+  --bg-tertiary-medium: #E2E8F0;
+  --bg-quaternary: #E2E8F0;
+  --bg-quaternary-medium: #CBD5E1;
+  --bg-disabled: #F1F5F9;
+  --border-default-subtle: #E2E8F0;
+  --border-default-medium: #94A3B8;
+  --border-default-strong: #64748B;
+  --border-light: #E2E8F0;
+  --border-light-subtle: #F1F5F9;
+  --border-muted: #F8FAFC;
+  --text-disabled: #94A3B8;
 }
 
 .dark[data-theme="enterprise"],
@@ -290,6 +351,7 @@
   --radius-sm: 4px;
   --radius: 4px;
   --radius-base: 6px;
+  --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 8px;
   --radius-2xl: 10px;
@@ -307,6 +369,25 @@
   --bg-brand-strong: #60A5FA;
   --bg-brand-soft: #172554;
   --text-brand: #60A5FA;
+
+  /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
+  --bg-primary-medium: #0F172A;
+  --bg-primary-strong: #1E293B;
+  --bg-secondary-soft: #0B0F19;
+  --bg-secondary-strong: #334155;
+  --bg-tertiary: #1E293B;
+  --bg-tertiary-soft: #0F172A;
+  --bg-tertiary-medium: #334155;
+  --bg-quaternary: #334155;
+  --bg-quaternary-medium: #475569;
+  --bg-disabled: #1E293B;
+  --border-default-subtle: #1E293B;
+  --border-default-medium: #475569;
+  --border-default-strong: #64748B;
+  --border-light: #334155;
+  --border-light-subtle: #1E293B;
+  --border-muted: #0F172A;
+  --text-disabled: #64748B;
 }
 
 /* =============================================================================
@@ -318,6 +399,7 @@
   --radius-sm: 12px;
   --radius: 14px;
   --radius-base: 18px;
+  --radius-md: 18px;
   --radius-lg: 24px;
   --radius-xl: 28px;
   --radius-2xl: 32px;
@@ -337,6 +419,25 @@
   --border-default: #E9D5FF;
   --text-heading: #3B0764;
   --text-body: #6B21A8;
+
+  /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
+  --bg-primary-medium: #FAF5FF;
+  --bg-primary-strong: #F3E8FF;
+  --bg-secondary-soft: #FAF5FF;
+  --bg-secondary-strong: #E9D4FF;
+  --bg-tertiary: #F3E8FF;
+  --bg-tertiary-soft: #FAF5FF;
+  --bg-tertiary-medium: #E9D4FF;
+  --bg-quaternary: #E9D4FF;
+  --bg-quaternary-medium: #DAB2FF;
+  --bg-disabled: #F3E8FF;
+  --border-default-subtle: #F3E8FF;
+  --border-default-medium: #DAB2FF;
+  --border-default-strong: #C27AFF;
+  --border-light: #F3E8FF;
+  --border-light-subtle: #FAF5FF;
+  --border-muted: #FAF5FF;
+  --text-disabled: #C27AFF;
 }
 
 .dark[data-theme="playful"],
@@ -346,6 +447,7 @@
   --radius-sm: 12px;
   --radius: 14px;
   --radius-base: 18px;
+  --radius-md: 18px;
   --radius-lg: 24px;
   --radius-xl: 28px;
   --radius-2xl: 32px;
@@ -365,6 +467,25 @@
   --border-default: #581C87;
   --text-heading: #FAF5FF;
   --text-body: #D8B4FE;
+
+  /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
+  --bg-primary-medium: #2E1065;
+  --bg-primary-strong: #3B0764;
+  --bg-secondary-soft: #1E0B36;
+  --bg-secondary-strong: #581C87;
+  --bg-tertiary: #3B0764;
+  --bg-tertiary-soft: #2E1065;
+  --bg-tertiary-medium: #581C87;
+  --bg-quaternary: #581C87;
+  --bg-quaternary-medium: #6B21A8;
+  --bg-disabled: #3B0764;
+  --border-default-subtle: #3B0764;
+  --border-default-medium: #6B21A8;
+  --border-default-strong: #9333EA;
+  --border-light: #581C87;
+  --border-light-subtle: #3B0764;
+  --border-muted: #2E1065;
+  --text-disabled: #9333EA;
 }
 
 /* =============================================================================
@@ -376,6 +497,7 @@
   --radius-sm: 6px;
   --radius: 8px;
   --radius-base: 10px;
+  --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
   --radius-2xl: 22px;
@@ -395,6 +517,25 @@
   --border-default: #71717A;
   --text-heading: #09090B;
   --text-body: #27272A;
+
+  /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
+  --bg-primary-medium: #F5F5F5;
+  --bg-primary-strong: #E5E5E5;
+  --bg-secondary-soft: #FAFAFA;
+  --bg-secondary-strong: #D4D4D4;
+  --bg-tertiary: #F5F5F5;
+  --bg-tertiary-soft: #FAFAFA;
+  --bg-tertiary-medium: #E5E5E5;
+  --bg-quaternary: #E5E5E5;
+  --bg-quaternary-medium: #D4D4D4;
+  --bg-disabled: #F5F5F5;
+  --border-default-subtle: #E5E5E5;
+  --border-default-medium: #A3A3A3;
+  --border-default-strong: #737373;
+  --border-light: #E5E5E5;
+  --border-light-subtle: #F5F5F5;
+  --border-muted: #FAFAFA;
+  --text-disabled: #A3A3A3;
 }
 
 .dark[data-theme="mono"],
@@ -404,6 +545,7 @@
   --radius-sm: 6px;
   --radius: 8px;
   --radius-base: 10px;
+  --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
   --radius-2xl: 22px;
@@ -423,4 +565,23 @@
   --border-default: #52525B;
   --text-heading: #FFFFFF;
   --text-body: #D4D4D8;
+
+  /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
+  --bg-primary-medium: #171717;
+  --bg-primary-strong: #262626;
+  --bg-secondary-soft: #0A0A0A;
+  --bg-secondary-strong: #404040;
+  --bg-tertiary: #262626;
+  --bg-tertiary-soft: #171717;
+  --bg-tertiary-medium: #404040;
+  --bg-quaternary: #404040;
+  --bg-quaternary-medium: #525252;
+  --bg-disabled: #262626;
+  --border-default-subtle: #262626;
+  --border-default-medium: #525252;
+  --border-default-strong: #737373;
+  --border-light: #404040;
+  --border-light-subtle: #262626;
+  --border-muted: #171717;
+  --text-disabled: #737373;
 }
