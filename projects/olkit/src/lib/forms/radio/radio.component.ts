@@ -51,6 +51,12 @@ export class RadioComponent implements ControlValueAccessor {
       return this.checked()!;
     }
     const current = this.selectedValue() !== null ? this.selectedValue() : this.modelValue();
+    // Chưa chọn gì thì current là null. Không được so thẳng với value() —
+    // khi value cũng chưa gán (cũng null) thì null === null cho ra true và
+    // radio hiện như đã chọn ngay lúc vừa dựng.
+    if (current === null || current === undefined) {
+      return false;
+    }
     return current === this.value();
   }
 
