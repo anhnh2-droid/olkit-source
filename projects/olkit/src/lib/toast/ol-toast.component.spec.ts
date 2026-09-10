@@ -411,8 +411,8 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-emerald-50');
-      expect(classes).toContain('text-emerald-900');
+      expect(classes).toContain('bg-success-soft');
+      expect(classes).toContain('text-success-strong');
     });
 
     it('should apply danger classes', () => {
@@ -423,8 +423,8 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-rose-50');
-      expect(classes).toContain('text-rose-900');
+      expect(classes).toContain('bg-danger-soft');
+      expect(classes).toContain('text-danger-strong');
     });
 
     it('should apply warning classes', () => {
@@ -435,8 +435,8 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-amber-50');
-      expect(classes).toContain('text-amber-900');
+      expect(classes).toContain('bg-warning-soft');
+      expect(classes).toContain('text-warning');
     });
 
     it('should apply info classes', () => {
@@ -447,8 +447,8 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-brand-50');
-      expect(classes).toContain('text-brand-900');
+      expect(classes).toContain('bg-brand-softer');
+      expect(classes).toContain('text-brand-strong');
     });
 
     it('should apply neutral classes by default', () => {
@@ -460,7 +460,7 @@ describe('OlToastComponent', () => {
 
       const classes = component.toastClasses();
       expect(classes).toContain('bg-white');
-      expect(classes).toContain('text-gray-900');
+      expect(classes).toContain('text-heading');
     });
 
     it('should apply progress bar color based on type', () => {

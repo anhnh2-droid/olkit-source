@@ -11,16 +11,21 @@ import {
 import { CommonModule } from '@angular/common';
 import { Toast } from './ol-toast.interface';
 
+/**
+ * Bảng màu theo ol-toast trên Figma. Hai loại có màu trạng thái là Warning
+ * (bg-warning-soft / text-fg-warning / border-warning-subtle) và Error
+ * (bg-danger-soft / text-fg-danger-strong / border-danger-subtle); các loại
+ * còn lại nền trắng. Success và Info Figma chưa có nên suy theo cùng công
+ * thức. Dùng token semantic nên không cần class dark:* viết tay và màu đổi
+ * được theo cả 4 theme phụ — trước đây warning lấy thang amber (vàng) trong
+ * khi Figma dùng orange (cam).
+ */
 const TYPE_CLASSES: Record<string, string> = {
-  success:
-    'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-100',
-  danger:
-    'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/40 dark:text-rose-100',
-  warning:
-    'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100',
-  info: 'bg-brand-50 text-brand-900 border-brand-200 dark:bg-brand-950/40 dark:text-brand-100',
-  neutral:
-    'bg-white text-gray-900 border-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700',
+  success: 'bg-success-soft text-success-strong border-success-subtle',
+  danger: 'bg-danger-soft text-danger-strong border-danger-subtle',
+  warning: 'bg-warning-soft text-warning border-warning-subtle',
+  info: 'bg-brand-softer text-brand-strong border-brand-subtle',
+  neutral: 'bg-white text-heading border-default',
 };
 
 const PROGRESS_BAR_CLASSES: Record<string, string> = {
