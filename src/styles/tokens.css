@@ -336,6 +336,37 @@
   --border-light-subtle: #F1F5F9;
   --border-muted: #F8FAFC;
   --text-disabled: #94A3B8;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-700);
+  --text-success-strong: var(--color-green-800);
+  --text-danger: var(--color-red-700);
+  --text-danger-strong: var(--color-red-800);
+  --text-warning: var(--color-orange-900);
+  --text-warning-strong: var(--color-orange-950);
+  --text-warning-subtle: var(--color-orange-600);
+  --text-info: var(--color-brand-700);
+  --text-info-strong: var(--color-brand-800);
+  --bg-success: var(--color-green-600);
+  --bg-success-soft: var(--color-green-50);
+  --bg-success-medium: var(--color-green-100);
+  --bg-success-strong: var(--color-green-700);
+  --bg-danger: var(--color-red-600);
+  --bg-danger-soft: var(--color-red-50);
+  --bg-danger-medium: var(--color-red-100);
+  --bg-danger-strong: var(--color-red-700);
+  --bg-warning: var(--color-orange-500);
+  --bg-warning-soft: var(--color-orange-50);
+  --bg-warning-medium: var(--color-orange-100);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-300);
+  --border-success-subtle: var(--color-green-200);
+  --border-danger: var(--color-red-300);
+  --border-danger-subtle: var(--color-red-200);
+  --border-warning: var(--color-orange-300);
+  --border-warning-subtle: var(--color-orange-200);
+  --border-info: var(--color-brand-300);
 }
 
 .dark[data-theme="minimal"],
@@ -382,6 +413,37 @@
   --border-light-subtle: #1E293B;
   --border-muted: #0F172A;
   --text-disabled: #64748B;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-400);
+  --text-success-strong: var(--color-green-300);
+  --text-danger: var(--color-red-400);
+  --text-danger-strong: var(--color-red-300);
+  --text-warning: var(--color-orange-300);
+  --text-warning-strong: var(--color-orange-200);
+  --text-warning-subtle: var(--color-orange-500);
+  --text-info: var(--color-brand-400);
+  --text-info-strong: var(--color-brand-300);
+  --bg-success: var(--color-green-700);
+  --bg-success-soft: var(--color-green-950);
+  --bg-success-medium: var(--color-green-900);
+  --bg-success-strong: var(--color-green-600);
+  --bg-danger: var(--color-red-700);
+  --bg-danger-soft: var(--color-red-950);
+  --bg-danger-medium: var(--color-red-900);
+  --bg-danger-strong: var(--color-red-600);
+  --bg-warning: var(--color-orange-600);
+  --bg-warning-soft: var(--color-orange-950);
+  --bg-warning-medium: var(--color-orange-900);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-600);
+  --border-success-subtle: var(--color-green-900);
+  --border-danger: var(--color-red-600);
+  --border-danger-subtle: var(--color-red-900);
+  --border-warning: var(--color-orange-500);
+  --border-warning-subtle: var(--color-orange-900);
+  --border-info: var(--color-brand-600);
 }
 
 /* =============================================================================
@@ -430,6 +492,37 @@
   --border-light-subtle: #F1F5F9;
   --border-muted: #F8FAFC;
   --text-disabled: #94A3B8;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-700);
+  --text-success-strong: var(--color-green-800);
+  --text-danger: var(--color-red-700);
+  --text-danger-strong: var(--color-red-800);
+  --text-warning: var(--color-orange-900);
+  --text-warning-strong: var(--color-orange-950);
+  --text-warning-subtle: var(--color-orange-600);
+  --text-info: var(--color-brand-700);
+  --text-info-strong: var(--color-brand-800);
+  --bg-success: var(--color-green-700);
+  --bg-success-soft: var(--color-green-50);
+  --bg-success-medium: var(--color-green-100);
+  --bg-success-strong: var(--color-green-700);
+  --bg-danger: var(--color-red-700);
+  --bg-danger-soft: var(--color-red-50);
+  --bg-danger-medium: var(--color-red-100);
+  --bg-danger-strong: var(--color-red-700);
+  --bg-warning: var(--color-orange-700);
+  --bg-warning-soft: var(--color-orange-50);
+  --bg-warning-medium: var(--color-orange-100);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-300);
+  --border-success-subtle: var(--color-green-200);
+  --border-danger: var(--color-red-300);
+  --border-danger-subtle: var(--color-red-200);
+  --border-warning: var(--color-orange-300);
+  --border-warning-subtle: var(--color-orange-200);
+  --border-info: var(--color-brand-300);
 }
 
 .dark[data-theme="enterprise"],
@@ -476,6 +569,37 @@
   --border-light-subtle: #1E293B;
   --border-muted: #0F172A;
   --text-disabled: #64748B;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-400);
+  --text-success-strong: var(--color-green-300);
+  --text-danger: var(--color-red-400);
+  --text-danger-strong: var(--color-red-300);
+  --text-warning: var(--color-orange-300);
+  --text-warning-strong: var(--color-orange-200);
+  --text-warning-subtle: var(--color-orange-500);
+  --text-info: var(--color-brand-400);
+  --text-info-strong: var(--color-brand-300);
+  --bg-success: var(--color-green-800);
+  --bg-success-soft: var(--color-green-950);
+  --bg-success-medium: var(--color-green-900);
+  --bg-success-strong: var(--color-green-600);
+  --bg-danger: var(--color-red-800);
+  --bg-danger-soft: var(--color-red-950);
+  --bg-danger-medium: var(--color-red-900);
+  --bg-danger-strong: var(--color-red-600);
+  --bg-warning: var(--color-orange-800);
+  --bg-warning-soft: var(--color-orange-950);
+  --bg-warning-medium: var(--color-orange-900);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-600);
+  --border-success-subtle: var(--color-green-900);
+  --border-danger: var(--color-red-600);
+  --border-danger-subtle: var(--color-red-900);
+  --border-warning: var(--color-orange-500);
+  --border-warning-subtle: var(--color-orange-900);
+  --border-info: var(--color-brand-600);
 }
 
 /* =============================================================================
@@ -526,6 +650,37 @@
   --border-light-subtle: #FAF5FF;
   --border-muted: #FAF5FF;
   --text-disabled: #C27AFF;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-600);
+  --text-success-strong: var(--color-green-800);
+  --text-danger: var(--color-red-600);
+  --text-danger-strong: var(--color-red-800);
+  --text-warning: var(--color-orange-900);
+  --text-warning-strong: var(--color-orange-950);
+  --text-warning-subtle: var(--color-orange-600);
+  --text-info: var(--color-purple-700);
+  --text-info-strong: var(--color-purple-800);
+  --bg-success: var(--color-green-500);
+  --bg-success-soft: var(--color-green-100);
+  --bg-success-medium: var(--color-green-100);
+  --bg-success-strong: var(--color-green-700);
+  --bg-danger: var(--color-red-500);
+  --bg-danger-soft: var(--color-red-100);
+  --bg-danger-medium: var(--color-red-100);
+  --bg-danger-strong: var(--color-red-700);
+  --bg-warning: var(--color-orange-400);
+  --bg-warning-soft: var(--color-orange-100);
+  --bg-warning-medium: var(--color-orange-100);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-300);
+  --border-success-subtle: var(--color-green-200);
+  --border-danger: var(--color-red-300);
+  --border-danger-subtle: var(--color-red-200);
+  --border-warning: var(--color-orange-300);
+  --border-warning-subtle: var(--color-orange-200);
+  --border-info: var(--color-purple-300);
 }
 
 .dark[data-theme="playful"],
@@ -574,6 +729,37 @@
   --border-light-subtle: #3B0764;
   --border-muted: #2E1065;
   --text-disabled: #9333EA;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-green-400);
+  --text-success-strong: var(--color-green-300);
+  --text-danger: var(--color-red-400);
+  --text-danger-strong: var(--color-red-300);
+  --text-warning: var(--color-orange-300);
+  --text-warning-strong: var(--color-orange-200);
+  --text-warning-subtle: var(--color-orange-500);
+  --text-info: var(--color-purple-400);
+  --text-info-strong: var(--color-purple-300);
+  --bg-success: var(--color-green-600);
+  --bg-success-soft: var(--color-green-950);
+  --bg-success-medium: var(--color-green-900);
+  --bg-success-strong: var(--color-green-600);
+  --bg-danger: var(--color-red-600);
+  --bg-danger-soft: var(--color-red-950);
+  --bg-danger-medium: var(--color-red-900);
+  --bg-danger-strong: var(--color-red-600);
+  --bg-warning: var(--color-orange-500);
+  --bg-warning-soft: var(--color-orange-950);
+  --bg-warning-medium: var(--color-orange-900);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning-strongest: var(--color-orange-800);
+  --border-success: var(--color-green-600);
+  --border-success-subtle: var(--color-green-900);
+  --border-danger: var(--color-red-600);
+  --border-danger-subtle: var(--color-red-900);
+  --border-warning: var(--color-orange-500);
+  --border-warning-subtle: var(--color-orange-900);
+  --border-info: var(--color-purple-600);
 }
 
 /* =============================================================================
@@ -624,6 +810,37 @@
   --border-light-subtle: #F5F5F5;
   --border-muted: #FAFAFA;
   --text-disabled: #A3A3A3;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-gray-700);
+  --text-success-strong: var(--color-gray-900);
+  --text-danger: var(--color-gray-900);
+  --text-danger-strong: var(--color-gray-950);
+  --text-warning: var(--color-gray-700);
+  --text-warning-strong: var(--color-gray-900);
+  --text-warning-subtle: var(--color-gray-600);
+  --text-info: var(--color-gray-700);
+  --text-info-strong: var(--color-gray-900);
+  --bg-success: var(--color-gray-600);
+  --bg-success-soft: var(--color-gray-50);
+  --bg-success-medium: var(--color-gray-100);
+  --bg-success-strong: var(--color-gray-700);
+  --bg-danger: var(--color-gray-800);
+  --bg-danger-soft: var(--color-gray-100);
+  --bg-danger-medium: var(--color-gray-200);
+  --bg-danger-strong: var(--color-gray-900);
+  --bg-warning: var(--color-gray-500);
+  --bg-warning-soft: var(--color-gray-50);
+  --bg-warning-medium: var(--color-gray-100);
+  --bg-warning-strong: var(--color-gray-700);
+  --bg-warning-strongest: var(--color-gray-800);
+  --border-success: var(--color-gray-300);
+  --border-success-subtle: var(--color-gray-200);
+  --border-danger: var(--color-gray-500);
+  --border-danger-subtle: var(--color-gray-300);
+  --border-warning: var(--color-gray-300);
+  --border-warning-subtle: var(--color-gray-200);
+  --border-info: var(--color-gray-300);
 }
 
 .dark[data-theme="mono"],
@@ -672,4 +889,35 @@
   --border-light-subtle: #262626;
   --border-muted: #171717;
   --text-disabled: #737373;
+  /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
+     badge, toast vẫn ra đúng màu của theme Modern. */
+  --text-success: var(--color-gray-300);
+  --text-success-strong: var(--color-gray-200);
+  --text-danger: var(--color-gray-100);
+  --text-danger-strong: var(--color-gray-50);
+  --text-warning: var(--color-gray-300);
+  --text-warning-strong: var(--color-gray-200);
+  --text-warning-subtle: var(--color-gray-400);
+  --text-info: var(--color-gray-300);
+  --text-info-strong: var(--color-gray-200);
+  --bg-success: var(--color-gray-600);
+  --bg-success-soft: var(--color-gray-950);
+  --bg-success-medium: var(--color-gray-900);
+  --bg-success-strong: var(--color-gray-500);
+  --bg-danger: var(--color-gray-300);
+  --bg-danger-soft: var(--color-gray-800);
+  --bg-danger-medium: var(--color-gray-700);
+  --bg-danger-strong: var(--color-gray-200);
+  --bg-warning: var(--color-gray-600);
+  --bg-warning-soft: var(--color-gray-950);
+  --bg-warning-medium: var(--color-gray-900);
+  --bg-warning-strong: var(--color-gray-500);
+  --bg-warning-strongest: var(--color-gray-400);
+  --border-success: var(--color-gray-600);
+  --border-success-subtle: var(--color-gray-800);
+  --border-danger: var(--color-gray-400);
+  --border-danger-subtle: var(--color-gray-600);
+  --border-warning: var(--color-gray-600);
+  --border-warning-subtle: var(--color-gray-800);
+  --border-info: var(--color-gray-600);
 }

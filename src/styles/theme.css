@@ -157,18 +157,33 @@
   --color-disabled: var(--bg-disabled, #F3F4F6);
 
   /* Status Colors
-     Lưu ý: các token KHÔNG hậu tố (--color-danger/success/warning) chỉ được dùng
-     qua class text-* nên map về --text-* để đúng kênh màu và đủ contrast.
-     Nền dùng biến thể -soft/-medium/-strong, map về --bg-*. */
-  --color-warning: var(--text-warning, #D03801);
+     Token KHÔNG hậu tố (--color-danger/success/warning) map về --text-* vì
+     trong thư viện chúng chỉ được dùng qua class text-*; dùng --bg-* ở đây sẽ
+     nhạt hơn một bậc và tụt contrast.
+     Nền lấy các biến thể -soft/-medium/-strong/-surface, map về --bg-*.
+     Đầy đủ hai kênh nên không còn phải chọn giữa chữ và nền. */
+  --color-warning: var(--text-warning, #771D1D);
+  --color-fg-warning-subtle: var(--text-warning-subtle, #D03801);
+  --color-warning-strong: var(--text-warning-strong, #441306);
+  --color-warning-surface: var(--bg-warning, #FF5A1F);
+  --color-warning-soft: var(--bg-warning-soft, #FFF8F1);
   --color-warning-medium: var(--bg-warning-medium, #FEECDC);
-  --color-warning-strong: var(--text-warning-strong, #B43403);
+  --color-warning-strongest: var(--bg-warning-strongest, #8A2C0D);
+
   --color-success: var(--text-success, #007A55);
-  --color-success-soft: var(--bg-success-soft, #ECFDF5);
   --color-success-strong: var(--text-success-strong, #004F3B);
+  --color-success-surface: var(--bg-success, #009966);
+  --color-success-soft: var(--bg-success-soft, #ECFDF5);
+  --color-success-medium: var(--bg-success-medium, #D0FAE5);
+
   --color-danger: var(--text-danger, #C70036);
-  --color-danger-soft: var(--bg-danger-soft, #FEF0F2);
   --color-danger-strong: var(--text-danger-strong, #8B0836);
+  --color-danger-surface: var(--bg-danger, #EC003F);
+  --color-danger-soft: var(--bg-danger-soft, #FEF0F2);
+  --color-danger-medium: var(--bg-danger-medium, #FFE4E6);
+
+  --color-info: var(--text-info, #2B4182);
+  --color-info-strong: var(--text-info-strong, #152147);
 
   /* Typography & Text Tokens */
   --color-heading: var(--text-heading, #101828);
@@ -201,10 +216,6 @@
   /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
   --color-bg-white: var(--bg-white, #FFFFFF);
   --color-bg-gray: var(--bg-gray, #D1D5DB);
-  --color-danger-medium: var(--bg-danger-medium, #FFE4E6);
-  --color-success-medium: var(--bg-success-medium, #D0FAE5);
-  --color-warning-soft: var(--bg-warning-soft, #FFF8F1);
-  --color-warning-strongest: var(--bg-warning-strongest, #8A2C0D);
 
   --color-border-dark: var(--border-dark, #1E2939);
   --color-border-dark-subtle: var(--border-dark-subtle, #1E2939);
