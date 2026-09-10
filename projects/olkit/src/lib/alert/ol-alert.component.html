@@ -3,7 +3,7 @@
     [class]="alertClasses()"
     role="alert"
     [attr.aria-live]="type() === 'danger' ? 'assertive' : 'polite'"
-    @fadeOut>
+    animate.leave="alert-fade-out">
     <div class="flex items-start gap-3">
       <!-- Leading Icon -->
       @if (showIcon()) {

@@ -11,7 +11,6 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate, state } from '@angular/animations';
 import { IconComponent } from '../icon/icon.component';
 import { OlTooltipDirective } from '../tooltip/ol-tooltip.directive';
 import {
@@ -41,17 +40,9 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   imports: [CommonModule, IconComponent, OlTooltipDirective],
   templateUrl: './speed-dial.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('menuAnimation', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'scale(0.85)' }),
-        animate('150ms cubic-bezier(0, 0, 0.2, 1)', style({ opacity: 1, transform: 'scale(1)' })),
-      ]),
-      transition(':leave', [
-        animate('100ms cubic-bezier(0.4, 0, 1, 1)', style({ opacity: 0, transform: 'scale(0.85)' })),
-      ]),
-    ]),
-  ],
+  styles: [`
+    @import '../shared/styles/animations.css';
+  `],
 })
 export class OlSpeedDialComponent {
   private readonly elementRef = inject(ElementRef);

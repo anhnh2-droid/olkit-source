@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { OlAlertComponent } from './ol-alert.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Component } from '@angular/core';
 
 describe('OlAlertComponent', () => {
@@ -10,7 +9,7 @@ describe('OlAlertComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlAlertComponent, BrowserAnimationsModule],
+      imports: [OlAlertComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OlAlertComponent);

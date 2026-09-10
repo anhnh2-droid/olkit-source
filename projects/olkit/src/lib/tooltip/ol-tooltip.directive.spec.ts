@@ -3,7 +3,6 @@ import { Component, DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { OlTooltipDirective } from './ol-tooltip.directive';
 import { PositioningService } from '../shared/services/positioning.service';
-import { provideAnimations } from '@angular/platform-browser/animations';
 
 @Component({
   template: `

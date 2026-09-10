@@ -30,9 +30,9 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-3">
         @for (step of palette.scale; track step.step) {
           <div
-            (click)="copyColor(step.hex)"
+            (click)="copyColor(getColorValue(step.varName))"
             class="group cursor-pointer rounded-xl p-3 flex flex-col justify-between h-28 hover:shadow-md border border-default/40 relative overflow-hidden"
-            [style.background-color]="step.hex"
+            [style.background-color]="'var(' + step.varName + ')'"
           >
             <span
               class="text-xs font-bold"
@@ -47,7 +47,7 @@
                 [class.text-slate-700]="step.isDarkText"
                 [class.text-white/90]="!step.isDarkText"
               >
-                {{ step.hex }}
+                {{ getColorValue(step.varName) }}
               </span>
               <span
                 class="text-[9px] opacity-0 group-hover:opacity-100 font-mono mt-0.5"

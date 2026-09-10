@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { OlBannerComponent } from './ol-banner.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -9,7 +8,7 @@ describe('OlBannerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlBannerComponent, BrowserAnimationsModule],
+      imports: [OlBannerComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OlBannerComponent);

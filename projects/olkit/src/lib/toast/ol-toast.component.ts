@@ -9,12 +9,6 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-} from '@angular/animations';
 import { Toast } from './ol-toast.interface';
 
 const TYPE_CLASSES: Record<string, string> = {
@@ -59,23 +53,9 @@ const ICON_CLASSES: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   templateUrl: './ol-toast.component.html',
-  animations: [
-    trigger('slideIn', [
-      transition(':enter', [
-        style({ transform: 'translateX(100%)', opacity: 0 }),
-        animate(
-          '300ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ transform: 'translateX(0)', opacity: 1 })
-        ),
-      ]),
-      transition(':leave', [
-        animate(
-          '200ms cubic-bezier(0.4, 0, 0.6, 1)',
-          style({ transform: 'translateX(100%)', opacity: 0 })
-        ),
-      ]),
-    ]),
-  ],
+  styles: [`
+    @import '../shared/styles/animations.css';
+  `],
 })
 export class OlToastComponent implements OnInit, OnDestroy {
   config = input.required<Toast>();

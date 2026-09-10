@@ -6,7 +6,6 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate } from '@angular/animations';
 
 /**
  * Standalone Backdrop Component
@@ -17,28 +16,21 @@ import { trigger, transition, style, animate } from '@angular/animations';
   standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [`
+    @import '../styles/animations.css';
+  `],
   template: `
     @if (visible()) {
       <div
-        class="fixed inset-0 z-40 transition-opacity duration-300"
+        class="fixed inset-0 z-40"
         [class]="backdropClasses()"
         [style.opacity]="visible() ? opacity() : 0"
         (click)="backdropClick.emit($event)"
-        @fadeInOut
+        animate.enter="backdrop-enter"
+        animate.leave="backdrop-leave"
       ></div>
     }
   `,
-  animations: [
-    trigger('fadeInOut', [
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('300ms ease-out', style({ opacity: '*' })),
-      ]),
-      transition(':leave', [
-        animate('300ms ease-in', style({ opacity: 0 })),
-      ]),
-    ]),
-  ],
 })
 export class BackdropComponent {
   /**

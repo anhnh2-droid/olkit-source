@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { OlToastComponent } from './ol-toast.component';
 import { Toast } from './ol-toast.interface';
 import { signal } from '@angular/core';
@@ -24,7 +23,7 @@ describe('OlToastComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlToastComponent, BrowserAnimationsModule],
+      imports: [OlToastComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OlToastComponent);

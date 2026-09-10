@@ -8,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { IconComponent } from '../icon/icon.component';
 
 export type BannerVariant = 'brand' | 'gradient' | 'warning' | 'dark' | 'subtle';
@@ -36,16 +35,6 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
   dark: 'bg-white/10 text-white',
   subtle: 'bg-gray-200 text-gray-900 dark:bg-slate-700 dark:text-slate-100',
 };
-
-const slideDown = trigger('slideDown', [
-  transition(':enter', [
-    style({ transform: 'translateY(-100%)', opacity: 0 }),
-    animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ transform: 'translateY(0)', opacity: 1 })),
-  ]),
-  transition(':leave', [
-    animate('300ms cubic-bezier(0.4, 0, 0.6, 1)', style({ transform: 'translateY(-100%)', opacity: 0 })),
-  ]),
-]);
 
 /**
  * Banner Component - Full-width announcement component
@@ -82,7 +71,9 @@ const slideDown = trigger('slideDown', [
   imports: [CommonModule, IconComponent],
   templateUrl: './ol-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [slideDown],
+  styles: [`
+    @import '../shared/styles/animations.css';
+  `],
 })
 export class OlBannerComponent implements OnInit {
   // Inputs

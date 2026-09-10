@@ -15,7 +15,8 @@
   <!-- Action Items List / Menu -->
   @if (isOpen()) {
     <div 
-      [@menuAnimation]
+      animate.enter="menu-scale-enter"
+      animate.leave="menu-scale-leave"
       [class]="itemsContainerClasses()"
       role="menu"
       [attr.aria-orientation]="direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'"

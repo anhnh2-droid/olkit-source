@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlTooltipComponent } from './ol-tooltip.component';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { Component } from '@angular/core';
 
 @Component({
@@ -28,7 +27,6 @@ describe('OlTooltipComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
-      providers: [provideAnimations()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);

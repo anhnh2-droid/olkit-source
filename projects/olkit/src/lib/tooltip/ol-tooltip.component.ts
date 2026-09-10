@@ -4,7 +4,6 @@ import {
   input,
   computed,
 } from '@angular/core';
-import { fadeIn } from '../shared/utils/animation.utils';
 
 /**
  * Internal Tooltip Component
@@ -19,14 +18,16 @@ import { fadeIn } from '../shared/utils/animation.utils';
       [class]="tooltipClasses()"
       role="tooltip"
       [id]="tooltipId()"
-      [@fadeIn]>
+      animate.enter="tooltip-fade-enter">
       {{ content() }}
       @if (arrow()) {
         <div [class]="arrowClasses()" #arrowEl></div>
       }
     </div>
   `,
-  animations: [fadeIn(150)],
+  styles: [`
+    @import '../shared/styles/animations.css';
+  `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlTooltipComponent {

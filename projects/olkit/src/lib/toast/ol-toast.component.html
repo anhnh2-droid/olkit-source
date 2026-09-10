@@ -1,6 +1,7 @@
 <div
   [class]="toastClasses()"
-  [@slideIn]
+  animate.enter="toast-slide-enter"
+  animate.leave="toast-slide-leave"
   role="alert"
   [attr.aria-live]="config().type === 'danger' ? 'assertive' : 'polite'"
   (mouseenter)="onMouseEnter()"

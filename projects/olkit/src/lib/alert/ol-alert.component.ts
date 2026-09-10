@@ -7,7 +7,6 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { IconComponent } from '../icon/icon.component';
 
 export type AlertType = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -31,19 +30,9 @@ const AUTO_ICONS: Record<AlertType, string> = {
   host: {
     class: 'block w-full',
   },
-  animations: [
-    trigger('fadeOut', [
-      transition(':leave', [
-        animate(
-          '300ms ease-out',
-          style({
-            opacity: 0,
-            transform: 'translateY(-8px)',
-          })
-        ),
-      ]),
-    ]),
-  ],
+  styles: [`
+    @import '../shared/styles/animations.css';
+  `],
 })
 export class OlAlertComponent {
   // Inputs
