@@ -2,7 +2,7 @@
   @if (backdrop()) {
     <div
       (click)="onBackdropClick()"
-      class="fixed inset-0 z-30 bg-gray-900/50 dark:bg-gray-900/80"
+      class="fixed inset-0 z-drawer-backdrop bg-gray-900/50 dark:bg-gray-900/80"
       aria-hidden="true"
     ></div>
   }
@@ -12,7 +12,7 @@
     aria-modal="true"
     [attr.aria-label]="ariaLabel()"
     tabindex="-1"
-    class="fixed z-40 flex flex-col overflow-y-auto bg-neutral-primary border-default p-4 transition-transform duration-300 ease-out"
+    class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default p-4 transition-transform duration-300 ease-out"
     [class]="panelClasses()"
   >
     @if (showClose()) {

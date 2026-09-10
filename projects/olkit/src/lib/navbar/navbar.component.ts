@@ -40,7 +40,7 @@ export class NavbarComponent {
 
   readonly navbarClasses = computed(() => {
     const classes = [
-      'w-full bg-neutral-primary transition-colors duration-200 z-40',
+      'w-full bg-neutral-primary transition-colors duration-200 z-sticky',
     ];
     if (this.sticky()) {
       classes.push('sticky top-0');

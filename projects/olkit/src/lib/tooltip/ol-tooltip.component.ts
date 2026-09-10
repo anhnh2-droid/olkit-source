@@ -48,7 +48,7 @@ export class OlTooltipComponent {
    */
   tooltipClasses = computed(() => {
     const baseClasses =
-      'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-50 max-w-xs';
+      'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-tooltip max-w-xs';
 
     const themeClasses = {
       dark: 'bg-gray-900 dark:bg-gray-950 text-white shadow-lg',

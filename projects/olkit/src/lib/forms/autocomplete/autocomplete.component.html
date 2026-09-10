@@ -117,7 +117,7 @@
       [id]="listboxId()"
       role="listbox"
       [attr.aria-label]="label() || 'Gợi ý'"
-      class="absolute z-50 w-full mt-1 bg-neutral-primary border border-default rounded-xl shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
+      class="absolute z-dropdown w-full mt-1 bg-neutral-primary border border-default rounded-xl shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {

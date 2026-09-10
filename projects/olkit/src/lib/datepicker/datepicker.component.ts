@@ -35,7 +35,7 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'relative inline-block w-full max-w-sm',
-    '[class.z-50]': 'isOpen()',
+    '[class.z-dropdown]': 'isOpen()',
   },
 })
 export class DatepickerComponent implements ControlValueAccessor {

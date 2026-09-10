@@ -1,4 +1,4 @@
-<div class="relative inline-block" [class.w-full]="!inline()" [class.max-w-xl]="!inline()" [class.z-50]="isOpen()">
+<div class="relative inline-block" [class.w-full]="!inline()" [class.max-w-xl]="!inline()" [class.z-dropdown]="isOpen()">
   @if (inline()) {
     <!-- Inline Calendar Mode -->
     <ol-datepicker-popup
@@ -171,7 +171,7 @@
 
       <!-- Dropdown Popup -->
       @if (isOpen()) {
-        <div class="absolute z-9999 top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl max-w-[calc(100vw-2rem)]">
+        <div class="absolute z-dropdown top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl max-w-[calc(100vw-2rem)]">
           <ol-datepicker-popup
             [showFooter]="showFooter()"
             [dualMonth]="dualMonth()"

@@ -16,7 +16,7 @@ export class BottomNavComponent {
 
   readonly navClasses = computed(() => {
     const classes = [
-      'left-0 right-0 z-40 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md',
+      'left-0 right-0 z-sticky w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md',
       this.position() === 'fixed' ? 'fixed bottom-0' : 'relative',
     ];
     if (this.bordered()) {

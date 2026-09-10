@@ -116,7 +116,7 @@ describe('OlBannerComponent', () => {
       const classes = component.bannerClasses();
       expect(classes).toContain('sticky');
       expect(classes).toContain('top-0');
-      expect(classes).toContain('z-40');
+      expect(classes).toContain('z-sticky');
     });
 
     it('should apply top-fixed position classes', () => {
@@ -126,7 +126,7 @@ describe('OlBannerComponent', () => {
       const classes = component.bannerClasses();
       expect(classes).toContain('fixed');
       expect(classes).toContain('top-0');
-      expect(classes).toContain('z-50');
+      expect(classes).toContain('z-sticky');
     });
 
     it('should apply inline position classes', () => {

@@ -47,7 +47,7 @@ export class OlToastContainerComponent {
   }
 
   getContainerClasses(position: ToastPosition): string {
-    const base = 'fixed z-50 flex flex-col gap-3 p-4';
+    const base = 'fixed z-toast flex flex-col gap-3 p-4';
 
     const positionClasses: Record<ToastPosition, string> = {
       'top-left': 'top-0 left-0',

@@ -243,6 +243,19 @@
   --color-fg-purple: var(--text-purple, #9810FA);
   --color-fg-yellow: var(--text-yellow, #FFC022);
 
+  /* Thang xếp lớp — xem chú thích trong tokens.css */
+  --z-index-base: var(--z-base, 0);
+  --z-index-raised: var(--z-raised, 10);
+  --z-index-sticky: var(--z-sticky, 20);
+  --z-index-drawer-backdrop: var(--z-drawer-backdrop, 30);
+  --z-index-drawer: var(--z-drawer, 40);
+  --z-index-dropdown: var(--z-dropdown, 50);
+  --z-index-popover: var(--z-popover, 60);
+  --z-index-modal-backdrop: var(--z-modal-backdrop, 70);
+  --z-index-modal: var(--z-modal, 80);
+  --z-index-tooltip: var(--z-tooltip, 90);
+  --z-index-toast: var(--z-toast, 100);
+
   /* Surface Aliases */
   --color-surface-raised: var(--bg-primary, #FFFFFF);
   --color-surface-sunken: var(--bg-secondary, #F9FAFB);

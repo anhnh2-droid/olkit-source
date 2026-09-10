@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
   template: `
     @if (visible()) {
       <div
-        class="fixed inset-0 z-40"
+        class="fixed inset-0 z-modal-backdrop"
         [class]="backdropClasses()"
         [style.opacity]="visible() ? opacity() : 0"
         (click)="backdropClick.emit($event)"

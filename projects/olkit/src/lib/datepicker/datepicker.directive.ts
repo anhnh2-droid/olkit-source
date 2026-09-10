@@ -64,7 +64,7 @@ export class DatepickerDirective implements OnDestroy {
 
     this.popupRef = this.vcr.createComponent(DatepickerPopupComponent);
     const popupEl = this.popupRef.location.nativeElement as HTMLElement;
-    popupEl.classList.add('absolute', 'z-50', 'mt-1.5');
+    popupEl.classList.add('absolute', 'z-dropdown', 'mt-1.5');
 
     this.popupRef.instance.valueChange.subscribe((val) => {
       if (val instanceof Date) {

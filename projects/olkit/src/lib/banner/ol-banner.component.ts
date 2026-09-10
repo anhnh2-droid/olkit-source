@@ -22,10 +22,10 @@ const VARIANT_CLASSES: Record<BannerVariant, string> = {
 };
 
 const POSITION_CLASSES: Record<BannerPosition, string> = {
-  'top-fixed': 'fixed top-0 left-0 right-0 z-50',
-  'top-sticky': 'sticky top-0 z-40',
+  'top-fixed': 'fixed top-0 left-0 right-0 z-sticky',
+  'top-sticky': 'sticky top-0 z-sticky',
   'inline': 'relative',
-  'bottom-floating': 'fixed bottom-4 left-4 right-4 z-50 rounded-xl shadow-lg max-w-screen-xl mx-auto',
+  'bottom-floating': 'fixed bottom-4 left-4 right-4 z-toast rounded-xl shadow-lg max-w-screen-xl mx-auto',
 };
 
 const BADGE_CLASSES: Record<BannerVariant, string> = {

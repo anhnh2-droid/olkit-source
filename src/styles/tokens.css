@@ -176,6 +176,24 @@
   --text-pink: var(--color-pink-600);
   --text-purple: var(--color-purple-600);
   --text-yellow: var(--color-yellow-400);
+
+  /* ---- Thang xếp lớp ----
+     Trước đây 75 lượt z-* rải rác trong thư viện, dùng chung z-50 cho modal,
+     tooltip, toast, dropdown, popover và datepicker nên thứ tự chồng lớp phụ
+     thuộc thứ tự render; lại còn z-999 / z-9999 / z-[100] phá thang.
+     Đặt tên theo vai trò để thứ tự luôn xác định. Figma không có nhóm này —
+     xếp lớp là chuyện của code, không đẩy ngược lên Figma. */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-drawer-backdrop: 30;
+  --z-drawer: 40;
+  --z-dropdown: 50;
+  --z-popover: 60;
+  --z-modal-backdrop: 70;
+  --z-modal: 80;
+  --z-tooltip: 90;
+  --z-toast: 100;
 }
 
 /* =============================================================================

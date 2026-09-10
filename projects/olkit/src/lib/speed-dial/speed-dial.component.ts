@@ -74,7 +74,7 @@ export class OlSpeedDialComponent {
 
   // Computed classes
   containerClasses = computed(() => {
-    return `relative inline-flex items-center justify-center w-12 h-12 z-50 ${this.customClass()}`;
+    return `relative inline-flex items-center justify-center w-12 h-12 z-dropdown ${this.customClass()}`;
   });
 
   itemsContainerClasses = computed(() => {
@@ -104,7 +104,7 @@ export class OlSpeedDialComponent {
           originClass = 'origin-left';
           break;
       }
-      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
+      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-dropdown pointer-events-auto`;
     }
 
     switch (dir) {
@@ -130,7 +130,7 @@ export class OlSpeedDialComponent {
         break;
     }
 
-    return `${positionClasses} ${layoutClasses} ${originClass} z-50 pointer-events-auto`;
+    return `${positionClasses} ${layoutClasses} ${originClass} z-dropdown pointer-events-auto`;
   });
 
   triggerButtonClasses = computed(() => {

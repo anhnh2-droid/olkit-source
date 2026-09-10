@@ -98,7 +98,7 @@ describe('OlTooltipComponent', () => {
       expect(tooltip?.classList.contains('text-sm')).toBe(true);
       expect(tooltip?.classList.contains('font-medium')).toBe(true);
       expect(tooltip?.classList.contains('whitespace-nowrap')).toBe(true);
-      expect(tooltip?.classList.contains('z-50')).toBe(true);
+      expect(tooltip?.classList.contains('z-tooltip')).toBe(true);
     });
   });
 
