@@ -49,6 +49,8 @@ export * from './lib/datepicker';
 
 // 14. Drawer
 export * from './lib/drawer/drawer.component';
+export * from './lib/drawer/drawer-header.component';
+export * from './lib/drawer/drawer-footer.component';
 
 // 15. Dropdown
 export * from './lib/dropdown/dropdown.component';
@@ -83,6 +85,8 @@ export * from './lib/list-group/list-group-item.component';
 
 // 20. Modal
 export * from './lib/modal/modal.component';
+export * from './lib/modal/modal-header.component';
+export * from './lib/modal/modal-footer.component';
 
 // 21. Navbar
 export * from './lib/navbar/navbar.component';

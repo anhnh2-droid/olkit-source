@@ -1,5 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, HostListener, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+import { FocusTrapService } from '../shared/services/focus-trap.service';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement = 'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
@@ -12,6 +27,11 @@ export type ModalPlacement = 'center' | 'top-left' | 'top-center' | 'top-right' 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalComponent {
+  private readonly focusTrap = inject(FocusTrapService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
   readonly size = input<ModalSize>('md');
@@ -21,6 +41,22 @@ export class ModalComponent {
 
   readonly opened = output<void>();
   readonly closed = output<void>();
+
+  constructor() {
+    // Giữ focus trong modal khi mở, trả focus về nơi cũ khi đóng.
+    // Trước đây modal có role="dialog" aria-modal="true" nhưng Tab vẫn thoát
+    // ra ngoài — lỗi a11y, trong khi FocusTrapService đã có sẵn mà không ai dùng.
+    effect(() => {
+      const el = this.panel()?.nativeElement;
+      if (this.isOpen() && el) {
+        this.focusTrap.trap(el);
+      } else {
+        this.focusTrap.release();
+      }
+    });
+
+    this.destroyRef.onDestroy(() => this.focusTrap.release());
+  }
 
   readonly placementClasses = computed(() => {
     switch (this.placement()) {

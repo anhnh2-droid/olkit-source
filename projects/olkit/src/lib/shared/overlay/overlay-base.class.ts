@@ -1,11 +1,11 @@
-import { Directive, effect, signal, WritableSignal } from '@angular/core';
+import { Directive, effect, OnDestroy, signal, WritableSignal } from '@angular/core';
 
 /**
  * Abstract base class cho các overlay components (Modal, Drawer, Popover)
  * Cung cấp functionality chung cho việc mở/đóng và xử lý interactions
  */
 @Directive()
-export abstract class OverlayBase {
+export abstract class OverlayBase implements OnDestroy {
   /**
    * Signal tracking trạng thái mở/đóng của overlay
    */
@@ -31,6 +31,10 @@ export abstract class OverlayBase {
    */
   protected animating: WritableSignal<boolean> = signal(false);
 
+  /** Handle của setTimeout animation — lưu lại để huỷ khi destroy, tránh
+   *  callback chạy trên instance đã chết. */
+  private animationTimer: ReturnType<typeof setTimeout> | null = null;
+
   constructor() {
     // Setup keyboard listener effect
     effect(() => {
@@ -53,7 +57,11 @@ export abstract class OverlayBase {
     this.onOpen();
 
     // Reset animating state sau khi animation complete
-    setTimeout(() => this.animating.set(false), 300);
+    if (this.animationTimer !== null) clearTimeout(this.animationTimer);
+    this.animationTimer = setTimeout(() => {
+      this.animating.set(false);
+      this.animationTimer = null;
+    }, 300);
   }
 
   /**
@@ -66,9 +74,11 @@ export abstract class OverlayBase {
     this.onClose();
 
     // Đợi animation complete trước khi set isOpen = false
-    setTimeout(() => {
+    if (this.animationTimer !== null) clearTimeout(this.animationTimer);
+    this.animationTimer = setTimeout(() => {
       this.isOpen.set(false);
       this.animating.set(false);
+      this.animationTimer = null;
     }, 300);
   }
 
@@ -136,9 +146,19 @@ export abstract class OverlayBase {
   }
 
   /**
-   * Cleanup khi component bị destroy
+   * Cleanup khi component bị destroy.
+   * Gọi tự động qua ngOnDestroy — trước đây hàm này tồn tại nhưng không ai gọi,
+   * nên component destroy lúc đang mở sẽ để lại listener keydown trên document.
    */
   protected cleanup(): void {
     this.removeEscapeListener();
+    if (this.animationTimer !== null) {
+      clearTimeout(this.animationTimer);
+      this.animationTimer = null;
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.cleanup();
   }
 }
