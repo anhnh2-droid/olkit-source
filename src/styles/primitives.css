@@ -105,31 +105,37 @@
   --color-orange-900: #771D1D;
   --color-orange-950: #441306;
 
-  /* Amber */
+  /* Amber — lấy đúng thang colors/yellow của Figma.
+     Figma không có thang "amber" riêng; trước đây code giữ nguyên màu vàng
+     mặc định của Tailwind nên lệch 10/11 bậc so với thiết kế. Giữ tên class
+     để 89 lượt dùng trong thư viện không phải sửa. */
   --color-amber-50: #FFFBEB;
-  --color-amber-100: #FEF3C6;
-  --color-amber-200: #FEE685;
-  --color-amber-300: #FFD230;
-  --color-amber-400: #FFB900;
-  --color-amber-500: #FE9A00;
-  --color-amber-600: #E17100;
-  --color-amber-700: #BB4D00;
-  --color-amber-800: #973C00;
-  --color-amber-900: #7B3306;
-  --color-amber-950: #461901;
+  --color-amber-100: #FFF3C4;
+  --color-amber-200: #FFE79A;
+  --color-amber-300: #FFD666;
+  --color-amber-400: #FFC022;
+  --color-amber-500: #FFB000;
+  --color-amber-600: #FFA000;
+  --color-amber-700: #B87A00;
+  --color-amber-800: #8F5F00;
+  --color-amber-900: #6B4700;
+  --color-amber-950: #3D2900;
 
-  /* Yellow */
-  --color-yellow-50: #FEFCE8;
-  --color-yellow-100: #FEF9C2;
-  --color-yellow-200: #FFF085;
-  --color-yellow-300: #FFDF20;
-  --color-yellow-400: #FDC700;
-  --color-yellow-500: #F0B100;
-  --color-yellow-600: #D08700;
-  --color-yellow-700: #A65F00;
-  --color-yellow-800: #894B00;
-  --color-yellow-900: #733E0A;
-  --color-yellow-950: #432004;
+  /* Yellow — Figma colors/yellow. Trước đây lệch cả 11/11 bậc.
+     Vàng là MÀU PHỤ (Figma dùng cho text-fg-yellow), không phải màu cảnh báo
+     — warning dùng thang orange. Bậc 400 #FFC022 quá sáng: chỉ đạt 1.64:1
+     trên nền trắng nên không được dùng làm chữ hay viền. */
+  --color-yellow-50: #FFFBEB;
+  --color-yellow-100: #FFF3C4;
+  --color-yellow-200: #FFE79A;
+  --color-yellow-300: #FFD666;
+  --color-yellow-400: #FFC022;
+  --color-yellow-500: #FFB000;
+  --color-yellow-600: #FFA000;
+  --color-yellow-700: #B87A00;
+  --color-yellow-800: #8F5F00;
+  --color-yellow-900: #6B4700;
+  --color-yellow-950: #3D2900;
 
   /* Lime */
   --color-lime-50: #F7FEE7;
