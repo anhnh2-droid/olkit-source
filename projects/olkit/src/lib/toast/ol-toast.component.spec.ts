@@ -1,9 +1,20 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlToastComponent } from './ol-toast.component';
 import { Toast } from './ol-toast.interface';
 import { signal } from '@angular/core';
 
 describe('OlToastComponent', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let component: OlToastComponent;
   let fixture: ComponentFixture<OlToastComponent>;
 
@@ -226,7 +237,8 @@ describe('OlToastComponent', () => {
 
       const compiled = fixture.nativeElement;
       const img = compiled.querySelector('img');
-      const svg = compiled.querySelector('svg');
+      // Nut dong cua toast cung chua <svg>, nen chi xet vung icon noi dung
+      const svg = compiled.querySelector('ol-icon svg');
 
       expect(img).toBeTruthy();
       expect(svg).toBeFalsy();
@@ -242,7 +254,7 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeTruthy();
     });
 
@@ -254,7 +266,7 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeFalsy();
     });
 
@@ -266,7 +278,7 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeFalsy();
     });
 
@@ -280,7 +292,7 @@ describe('OlToastComponent', () => {
       expect(component.progress()).toBe(100);
     });
 
-    it('should decrease progress over time', fakeAsync(() => {
+    it('should decrease progress over time', () => {
       fixture.componentRef.setInput(
         'config',
         createToast({ showProgress: true, duration: 1000 })
@@ -289,34 +301,33 @@ describe('OlToastComponent', () => {
 
       expect(component.progress()).toBe(100);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
       expect(component.progress()).toBeLessThan(100);
       expect(component.progress()).toBeGreaterThan(0);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
       expect(component.progress()).toBeCloseTo(0, 1);
-    }));
+    });
   });
 
   describe('Pause on hover', () => {
-    it('should pause progress on mouse enter', fakeAsync(() => {
+    it('should pause progress on mouse enter', () => {
       fixture.componentRef.setInput(
         'config',
         createToast({ showProgress: true, duration: 1000 })
       );
       fixture.detectChanges();
 
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       component.onMouseEnter();
-      tick(200);
+      vi.advanceTimersByTime(200);
 
       // Progress should not change while paused
       expect(component.progress()).toBe(progressBefore);
-    }));
-
-    it('should resume progress on mouse leave', fakeAsync(() => {
+    });
+    it('should resume progress on mouse leave', () => {
       fixture.componentRef.setInput(
         'config',
         createToast({ showProgress: true, duration: 1000 })
@@ -324,15 +335,15 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       component.onMouseEnter();
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       component.onMouseLeave();
-      tick(200);
+      vi.advanceTimersByTime(200);
 
       // Progress should resume
       expect(component.progress()).toBeLessThan(progressBefore);
-    }));
+    });
   });
 
   describe('Events', () => {
@@ -460,7 +471,7 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const progressClasses = component.progressBarClasses();
-      expect(progressClasses).toContain('bg-emerald-600');
+      expect(progressClasses).toContain('bg-emerald-500');
     });
   });
 
@@ -500,7 +511,7 @@ describe('OlToastComponent', () => {
   });
 
   describe('Lifecycle', () => {
-    it('should start progress on init', fakeAsync(() => {
+    it('should start progress on init', () => {
       fixture.componentRef.setInput(
         'config',
         createToast({ showProgress: true, duration: 1000 })
@@ -509,26 +520,25 @@ describe('OlToastComponent', () => {
 
       expect(component.progress()).toBe(100);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
 
       expect(component.progress()).toBeLessThan(100);
-    }));
-
-    it('should clear interval on destroy', fakeAsync(() => {
+    });
+    it('should clear interval on destroy', () => {
       fixture.componentRef.setInput(
         'config',
         createToast({ showProgress: true, duration: 1000 })
       );
       fixture.detectChanges();
 
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       fixture.destroy();
-      tick(500);
+      vi.advanceTimersByTime(500);
 
       // Progress should not change after destroy
       expect(component.progress()).toBe(progressBefore);
-    }));
+    });
   });
 });

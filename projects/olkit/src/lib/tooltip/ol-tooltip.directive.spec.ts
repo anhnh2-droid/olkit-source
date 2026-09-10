@@ -1,6 +1,6 @@
 import type { Mocked } from 'vitest';
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { Component, DebugElement } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component, DebugElement, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { OlTooltipDirective } from './ol-tooltip.directive';
 import { PositioningService } from '../shared/services/positioning.service';
@@ -8,12 +8,12 @@ import { PositioningService } from '../shared/services/positioning.service';
 @Component({
   template: `
     <button
-      [olTooltip]="tooltipContent"
-      [tooltipPosition]="position"
-      [tooltipTheme]="theme"
-      [tooltipDelay]="delay"
-      [tooltipDisabled]="disabled"
-      [tooltipArrow]="arrow"
+      [olTooltip]="tooltipContent()"
+      [tooltipPosition]="position()"
+      [tooltipTheme]="theme()"
+      [tooltipDelay]="delay()"
+      [tooltipDisabled]="disabled()"
+      [tooltipArrow]="arrow()"
       data-testid="trigger">
       Trigger
     </button>
@@ -22,15 +22,26 @@ import { PositioningService } from '../shared/services/positioning.service';
   imports: [OlTooltipDirective],
 })
 class TestHostComponent {
-  tooltipContent = 'Test tooltip';
-  position: 'top' | 'bottom' | 'left' | 'right' = 'top';
-  theme: 'dark' | 'light' | 'brand' = 'dark';
-  delay = 150;
-  disabled = false;
-  arrow = true;
+  tooltipContent = signal('Test tooltip');
+  position = signal<'top' | 'bottom' | 'left' | 'right'>('top');
+  theme = signal<'dark' | 'light' | 'brand'>('dark');
+  delay = signal(150);
+  disabled = signal(false);
+  arrow = signal(true);
 }
 
 describe('OlTooltipDirective', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
   let triggerElement: DebugElement;
@@ -90,106 +101,110 @@ describe('OlTooltipDirective', () => {
   });
 
   describe('Show/Hide with Mouse Events', () => {
-    it('should show tooltip on mouseenter after delay', fakeAsync(() => {
+    it('should show tooltip on mouseenter after delay', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(100);
+      vi.advanceTimersByTime(100);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
 
-      tick(50); // Total 150ms
+      vi.advanceTimersByTime(50); // Total 150ms
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
-
-    it('should hide tooltip on mouseleave', fakeAsync(() => {
+    });
+    it('should hide tooltip on mouseleave', () => {
       // Show tooltip
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
 
       // Hide tooltip
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250); // 100ms delay + 150ms animation
+      vi.advanceTimersByTime(250); // 100ms delay + 150ms animation
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should not show tooltip if mouseleave before delay', fakeAsync(() => {
+    });
+    it('should not show tooltip if mouseleave before delay', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(100);
+      vi.advanceTimersByTime(100);
+      fixture.detectChanges();
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(100);
+      vi.advanceTimersByTime(100);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should respect custom delay', fakeAsync(() => {
-      component.delay = 500;
+    });
+    it('should respect custom delay', () => {
+      component.delay.set(500);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(400);
+      vi.advanceTimersByTime(400);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
 
-      tick(100); // Total 500ms
+      vi.advanceTimersByTime(100); // Total 500ms
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
-
-    it('should show immediately with zero delay', fakeAsync(() => {
-      component.delay = 0;
+    });
+    it('should show immediately with zero delay', () => {
+      component.delay.set(0);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
+    });
   });
 
   describe('Show/Hide with Focus Events', () => {
-    it('should show tooltip immediately on focus', fakeAsync(() => {
+    it('should show tooltip immediately on focus', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('focus'));
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
-
-    it('should hide tooltip immediately on blur', fakeAsync(() => {
+    });
+    it('should hide tooltip immediately on blur', () => {
       // Show tooltip
       triggerElement.nativeElement.dispatchEvent(new Event('focus'));
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
 
       // Hide tooltip
       triggerElement.nativeElement.dispatchEvent(new Event('blur'));
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
+    });
   });
 
   describe('Touch Events', () => {
-    it('should show tooltip on touchstart', fakeAsync(() => {
+    it('should show tooltip on touchstart', () => {
       const touchEvent = new TouchEvent('touchstart', {
         bubbles: true,
         cancelable: true,
       });
 
       triggerElement.nativeElement.dispatchEvent(touchEvent);
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
-
-    it('should auto-hide tooltip after 2s on touch', fakeAsync(() => {
+    });
+    it('should auto-hide tooltip after 2s on touch', () => {
       const touchEvent = new TouchEvent('touchstart', {
         bubbles: true,
         cancelable: true,
       });
 
       triggerElement.nativeElement.dispatchEvent(touchEvent);
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
 
-      tick(2000); // Auto-hide after 2s
-      tick(150); // Animation
+      vi.advanceTimersByTime(2000); // Auto-hide after 2s
+      vi.advanceTimersByTime(150); // Animation
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should clear auto-hide on touchend', fakeAsync(() => {
+    });
+    it('should clear auto-hide on touchend', () => {
       const touchStartEvent = new TouchEvent('touchstart', {
         bubbles: true,
         cancelable: true,
@@ -200,113 +215,120 @@ describe('OlTooltipDirective', () => {
       });
 
       triggerElement.nativeElement.dispatchEvent(touchStartEvent);
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
       triggerElement.nativeElement.dispatchEvent(touchEndEvent);
-      tick(2000);
+      vi.advanceTimersByTime(2000);
+      fixture.detectChanges();
 
       // Tooltip should still be visible (no auto-hide)
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
-    }));
+    });
   });
 
   describe('Tooltip Content', () => {
-    it('should display correct content', fakeAsync(() => {
+    it('should display correct content', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.textContent?.trim()).toBe('Test tooltip');
-    }));
-
-    it('should not show tooltip with empty content', fakeAsync(() => {
-      component.tooltipContent = '';
+    });
+    it('should not show tooltip with empty content', () => {
+      component.tooltipContent.set('');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should not show tooltip with whitespace-only content', fakeAsync(() => {
-      component.tooltipContent = '   ';
+    });
+    it('should not show tooltip with whitespace-only content', () => {
+      component.tooltipContent.set('   ');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should update content dynamically', fakeAsync(() => {
+    });
+    it('should update content dynamically', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       let tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.textContent?.trim()).toBe('Test tooltip');
 
       // Hide and change content
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250);
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
 
-      component.tooltipContent = 'Updated tooltip';
+      component.tooltipContent.set('Updated tooltip');
       fixture.detectChanges();
 
       // Show again
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.textContent?.trim()).toBe('Updated tooltip');
-    }));
+    });
   });
 
   describe('Theme Styles', () => {
-    it('should apply dark theme classes', fakeAsync(() => {
-      component.theme = 'dark';
+    it('should apply dark theme classes', () => {
+      component.theme.set('dark');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-slate-900')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
-    }));
-
-    it('should apply light theme classes', fakeAsync(() => {
-      component.theme = 'light';
+    });
+    it('should apply light theme classes', () => {
+      component.theme.set('light');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
       expect(tooltip?.classList.contains('text-slate-900')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
-    }));
-
-    it('should apply brand theme classes', fakeAsync(() => {
-      component.theme = 'brand';
+    });
+    it('should apply brand theme classes', () => {
+      component.theme.set('brand');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-brand-700')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
-    }));
+    });
   });
 
   describe('Positioning', () => {
-    it('should call positioning service with correct placement', fakeAsync(() => {
-      component.position = 'bottom';
+    it('should call positioning service with correct placement', () => {
+      component.position.set('bottom');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       expect(positioningService.computeAndApply).toHaveBeenCalledWith(
         triggerElement.nativeElement,
@@ -318,104 +340,110 @@ describe('OlTooltipDirective', () => {
           shift: true,
         })
       );
-    }));
-
-    it('should setup auto update', fakeAsync(() => {
+    });
+    it('should setup auto update', async () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+      await vi.runOnlyPendingTimersAsync();
 
       expect(positioningService.autoUpdate).toHaveBeenCalled();
-    }));
-
-    it('should pass arrow element when enabled', fakeAsync(() => {
-      component.arrow = true;
+    });
+    it('should pass arrow element when enabled', async () => {
+      component.arrow.set(true);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+      await vi.runOnlyPendingTimersAsync();
 
       const call = positioningService.computeAndApply.mock.lastCall;
       expect(call![2]!.arrow).toBeTruthy();
-    }));
-
-    it('should not pass arrow element when disabled', fakeAsync(() => {
-      component.arrow = false;
+    });
+    it('should not pass arrow element when disabled', () => {
+      component.arrow.set(false);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const call = positioningService.computeAndApply.mock.lastCall;
       expect(call![2]!.arrow).toBeUndefined();
-    }));
+    });
   });
 
   describe('Disabled State', () => {
-    it('should not show tooltip when disabled', fakeAsync(() => {
-      component.disabled = true;
+    it('should not show tooltip when disabled', () => {
+      component.disabled.set(true);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should hide existing tooltip when disabled', fakeAsync(() => {
+    });
+    it('should hide existing tooltip when disabled', () => {
       // Show tooltip
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
 
       // Disable
-      component.disabled = true;
+      component.disabled.set(true);
       fixture.detectChanges();
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should not show on focus when disabled', fakeAsync(() => {
-      component.disabled = true;
+    });
+    it('should not show on focus when disabled', () => {
+      component.disabled.set(true);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('focus'));
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
+    });
   });
 
   describe('ARIA Attributes', () => {
-    it('should add aria-describedby when tooltip is shown', fakeAsync(() => {
+    it('should add aria-describedby when tooltip is shown', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const ariaDescribedBy =
         triggerElement.nativeElement.getAttribute('aria-describedby');
       expect(ariaDescribedBy).toBeTruthy();
       expect(ariaDescribedBy).toContain('ol-tooltip-');
-    }));
-
-    it('should remove aria-describedby when tooltip is hidden', fakeAsync(() => {
+    });
+    it('should remove aria-describedby when tooltip is hidden', () => {
       // Show
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
       expect(
         triggerElement.nativeElement.getAttribute('aria-describedby')
       ).toBeTruthy();
 
       // Hide
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250);
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
       expect(
         triggerElement.nativeElement.getAttribute('aria-describedby')
       ).toBeNull();
-    }));
-
-    it('should have matching tooltip ID', fakeAsync(() => {
+    });
+    it('should have matching tooltip ID', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const ariaDescribedBy =
         triggerElement.nativeElement.getAttribute('aria-describedby');
@@ -423,166 +451,180 @@ describe('OlTooltipDirective', () => {
       const tooltipId = tooltip?.getAttribute('id');
 
       expect(ariaDescribedBy).toBe(tooltipId);
-    }));
-
-    it('should have role="tooltip" on tooltip element', fakeAsync(() => {
+    });
+    it('should have role="tooltip" on tooltip element', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip).toBeTruthy();
-    }));
+    });
   });
 
   describe('Arrow Rendering', () => {
-    it('should render arrow when enabled', fakeAsync(() => {
-      component.arrow = true;
+    it('should render arrow when enabled', () => {
+      component.arrow.set(true);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       const arrow = tooltip?.querySelector('[class*="rotate-45"]');
       expect(arrow).toBeTruthy();
-    }));
-
-    it('should not render arrow when disabled', fakeAsync(() => {
-      component.arrow = false;
+    });
+    it('should not render arrow when disabled', () => {
+      component.arrow.set(false);
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       const arrow = tooltip?.querySelector('[class*="rotate-45"]');
       expect(arrow).toBeNull();
-    }));
+    });
   });
 
   describe('Cleanup and Memory Management', () => {
-    it('should cleanup on directive destroy', fakeAsync(() => {
+    it('should cleanup on directive destroy', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
       expect(document.querySelector('[role="tooltip"]')).toBeTruthy();
 
       fixture.destroy();
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should clear pending show timeout on destroy', fakeAsync(() => {
+    });
+    it('should clear pending show timeout on destroy', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(100); // Before tooltip shows
+      vi.advanceTimersByTime(100); // Before tooltip shows
 
       fixture.destroy();
-      tick(100);
+      vi.advanceTimersByTime(100);
+      fixture.detectChanges();
 
       expect(document.querySelector('[role="tooltip"]')).toBeNull();
-    }));
-
-    it('should cleanup auto update on hide', fakeAsync(() => {
+    });
+    it('should cleanup auto update on hide', async () => {
       const cleanupSpy = vi.fn();
       positioningService.autoUpdate.mockReturnValue(cleanupSpy);
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+      await vi.runOnlyPendingTimersAsync();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250);
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
 
       expect(cleanupSpy).toHaveBeenCalled();
-    }));
-
-    it('should remove tooltip from DOM on destroy', fakeAsync(() => {
+    });
+    it('should remove tooltip from DOM on destroy', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.parentElement).toBe(document.body);
 
       fixture.destroy();
-      tick(0);
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
 
       expect(tooltip?.parentElement).toBeNull();
-    }));
+    });
   });
 
   describe('Multiple Tooltips', () => {
-    it('should not show multiple tooltips on same element', fakeAsync(() => {
+    it('should not show multiple tooltips on same element', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       // Try to show again
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltips = document.querySelectorAll('[role="tooltip"]');
       expect(tooltips.length).toBe(1);
-    }));
-
-    it('should handle rapid hover in/out', fakeAsync(() => {
+    });
+    it('should handle rapid hover in/out', () => {
       // Rapid hover in and out
       for (let i = 0; i < 5; i++) {
         triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-        tick(50);
+        vi.advanceTimersByTime(50);
+        fixture.detectChanges();
         triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-        tick(50);
+        vi.advanceTimersByTime(50);
+        fixture.detectChanges();
       }
 
       const tooltips = document.querySelectorAll('[role="tooltip"]');
       expect(tooltips.length).toBeLessThanOrEqual(1);
-    }));
+    });
   });
 
   describe('Edge Cases', () => {
-    it('should handle tooltip appended to body', fakeAsync(() => {
+    it('should handle tooltip appended to body', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.parentElement).toBe(document.body);
-    }));
-
-    it('should handle position changes', fakeAsync(() => {
-      component.position = 'top';
+    });
+    it('should handle position changes', () => {
+      component.position.set('top');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250);
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
 
-      component.position = 'bottom';
+      component.position.set('bottom');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       const lastCall = positioningService.computeAndApply.mock.lastCall;
       expect(lastCall![2]!.placement).toBe('bottom');
-    }));
-
-    it('should handle theme changes', fakeAsync(() => {
+    });
+    it('should handle theme changes', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       let tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-slate-900')).toBe(true);
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
-      tick(250);
+      vi.advanceTimersByTime(250);
+      fixture.detectChanges();
 
-      component.theme = 'light';
+      component.theme.set('light');
       fixture.detectChanges();
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
-      tick(150);
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
 
       tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
-    }));
+    });
   });
 });

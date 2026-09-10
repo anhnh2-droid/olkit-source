@@ -1,8 +1,19 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlAlertComponent } from './ol-alert.component';
 import { Component } from '@angular/core';
 
 describe('OlAlertComponent', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let component: OlAlertComponent;
   let fixture: ComponentFixture<OlAlertComponent>;
   let compiled: HTMLElement;
@@ -384,16 +395,15 @@ describe('OlAlertComponent', () => {
       expect(button).toBeTruthy();
     });
 
-    it('should hide alert when dismiss is called', fakeAsync(() => {
+    it('should hide alert when dismiss is called', () => {
       expect(component.visible()).toBe(true);
 
       component.dismiss();
-      tick();
+      vi.advanceTimersByTime(0);
 
       expect(component.visible()).toBe(false);
-    }));
-
-    it('should emit onDismiss after 300ms', fakeAsync(() => {
+    });
+    it('should emit onDismiss after 300ms', () => {
       let dismissed = false;
       component.onDismiss.subscribe(() => {
         dismissed = true;
@@ -402,21 +412,19 @@ describe('OlAlertComponent', () => {
       component.dismiss();
       expect(dismissed).toBe(false);
 
-      tick(300);
+      vi.advanceTimersByTime(300);
       expect(dismissed).toBe(true);
-    }));
-
-    it('should dismiss on button click', fakeAsync(() => {
+    });
+    it('should dismiss on button click', () => {
       fixture.componentRef.setInput('dismissible', true);
       fixture.detectChanges();
 
       const button = compiled.querySelector('button') as HTMLButtonElement;
       button.click();
-      tick();
+      vi.advanceTimersByTime(0);
 
       expect(component.visible()).toBe(false);
-    }));
-
+    });
     it('should apply correct close button classes for subtle variant', () => {
       fixture.componentRef.setInput('dismissible', true);
       fixture.componentRef.setInput('type', 'success');

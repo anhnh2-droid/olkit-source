@@ -201,6 +201,19 @@ describe('OlAccordionComponent', () => {
     })
     class ApiTestComponent {}
 
+    @Component({
+      template: `
+        <ol-accordion [multiple]="true">
+          <ol-accordion-item title="Item 1" itemId="item-1" />
+          <ol-accordion-item title="Item 2" itemId="item-2" />
+          <ol-accordion-item title="Item 3" itemId="item-3" />
+        </ol-accordion>
+      `,
+      standalone: true,
+      imports: [OlAccordionComponent, OlAccordionItemComponent],
+    })
+    class MultiApiTestComponent {}
+
     let hostFixture: ComponentFixture<ApiTestComponent>;
     let accordion: OlAccordionComponent;
 
@@ -288,12 +301,20 @@ describe('OlAccordionComponent', () => {
 
     describe('openAll', () => {
       it('should open all items', () => {
-        accordion.openAll();
-        
-        const items = accordion.items();
-        expect(items[0].isOpen()).toBe(true);
-        expect(items[1].isOpen()).toBe(true);
-        expect(items[2].isOpen()).toBe(true);
+        // openAll chi giu duoc nhieu item mo khi multiple = true; o che do single
+        // (mac dinh) accordion tu dong dong item khac qua handleItemOpened.
+        // Dung fixture rieng co [multiple]="true".
+        const multiFixture = TestBed.createComponent(MultiApiTestComponent);
+        multiFixture.detectChanges();
+        const multiAccordion: OlAccordionComponent =
+          multiFixture.debugElement.children[0].componentInstance;
+        multiAccordion.openAll();
+
+        const multiItems = multiAccordion.items();
+        expect(multiItems[0].isOpen()).toBe(true);
+        expect(multiItems[1].isOpen()).toBe(true);
+        expect(multiItems[2].isOpen()).toBe(true);
+
       });
     });
 

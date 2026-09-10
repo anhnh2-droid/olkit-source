@@ -1,7 +1,18 @@
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { OlToastService } from './ol-toast.service';
 
 describe('OlToastService', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let service: OlToastService;
 
   beforeEach(() => {
@@ -77,25 +88,24 @@ describe('OlToastService', () => {
       expect(toast.createdAt).toBeLessThanOrEqual(after);
     });
 
-    it('should auto-dismiss after duration', fakeAsync(() => {
+    it('should auto-dismiss after duration', () => {
       service.show({ message: 'Test', duration: 1000 });
 
       expect(service.toasts$().length).toBe(1);
 
-      tick(1000);
+      vi.advanceTimersByTime(1000);
 
       expect(service.toasts$().length).toBe(0);
-    }));
-
-    it('should not auto-dismiss when duration is 0', fakeAsync(() => {
+    });
+    it('should not auto-dismiss when duration is 0', () => {
       service.show({ message: 'Test', duration: 0 });
 
       expect(service.toasts$().length).toBe(1);
 
-      tick(10000);
+      vi.advanceTimersByTime(10000);
 
       expect(service.toasts$().length).toBe(1);
-    }));
+    });
   });
 
   describe('success()', () => {

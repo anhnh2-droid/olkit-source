@@ -1,8 +1,19 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlBannerComponent } from './ol-banner.component';
 import { IconComponent } from '../icon/icon.component';
 
 describe('OlBannerComponent', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let component: OlBannerComponent;
   let fixture: ComponentFixture<OlBannerComponent>;
 
@@ -31,15 +42,14 @@ describe('OlBannerComponent', () => {
       expect(bannerEl).toBeTruthy();
     });
 
-    it('should hide when dismiss is called', fakeAsync(() => {
+    it('should hide when dismiss is called', () => {
       component.dismiss();
       fixture.detectChanges();
-      tick();
+      vi.advanceTimersByTime(0);
 
       expect(component.visible()).toBe(false);
-    }));
-
-    it('should emit onDismiss after animation completes', fakeAsync(() => {
+    });
+    it('should emit onDismiss after animation completes', () => {
       let dismissed = false;
       component.onDismiss.subscribe(() => {
         dismissed = true;
@@ -48,9 +58,9 @@ describe('OlBannerComponent', () => {
       component.dismiss();
       expect(dismissed).toBe(false);
 
-      tick(300);
+      vi.advanceTimersByTime(300);
       expect(dismissed).toBe(true);
-    }));
+    });
   });
 
   describe('Variants', () => {
@@ -176,7 +186,8 @@ describe('OlBannerComponent', () => {
 
   describe('Icon', () => {
     it('should not show icon by default', () => {
-      const icon = fixture.nativeElement.querySelector('ol-icon');
+      // Loai tru icon cua nut dong (luon render) — chi kiem tra icon noi dung
+      const icon = fixture.nativeElement.querySelector('ol-icon:not([name="close"])');
       expect(icon).toBeNull();
     });
 
@@ -213,25 +224,23 @@ describe('OlBannerComponent', () => {
   });
 
   describe('LocalStorage Persistence', () => {
-    it('should not persist dismiss state without storageKey', fakeAsync(() => {
+    it('should not persist dismiss state without storageKey', () => {
       component.dismiss();
-      tick(300);
+      vi.advanceTimersByTime(300);
 
       const keys = Object.keys(localStorage);
       expect(keys.length).toBe(0);
-    }));
-
-    it('should persist dismiss state with storageKey', fakeAsync(() => {
+    });
+    it('should persist dismiss state with storageKey', () => {
       fixture.componentRef.setInput('storageKey', 'test-banner');
       fixture.detectChanges();
 
       component.dismiss();
-      tick(300);
+      vi.advanceTimersByTime(300);
 
       const dismissed = localStorage.getItem('ol-banner-dismissed-test-banner');
       expect(dismissed).toBe('true');
-    }));
-
+    });
     it('should hide banner on init if previously dismissed', () => {
       localStorage.setItem('ol-banner-dismissed-test-banner-2', 'true');
 
@@ -250,7 +259,7 @@ describe('OlBannerComponent', () => {
       expect(newFixture.componentInstance.visible()).toBe(true);
     });
 
-    it('should handle localStorage errors gracefully', fakeAsync(() => {
+    it('should handle localStorage errors gracefully', () => {
       vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceeded'); });
 
       fixture.componentRef.setInput('storageKey', 'test-banner');
@@ -258,10 +267,9 @@ describe('OlBannerComponent', () => {
 
       expect(() => {
         component.dismiss();
-        tick(300);
+        vi.advanceTimersByTime(300);
       }).not.toThrow();
-    }));
-
+    });
     it('should handle localStorage read errors gracefully', () => {
       vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError'); });
 

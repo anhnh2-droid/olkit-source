@@ -237,6 +237,12 @@ export class OlTooltipDirective implements OnDestroy {
     // Attach to application
     this.appRef.attachView(this.tooltipComponent.hostView);
 
+    // Render ngay để template có mặt trong DOM trước khi ta đọc phần tử con
+    // (mũi tên). Ở chế độ zoneless, attachView không tự chạy change detection,
+    // nên nếu bỏ dòng này thì querySelector('[class*="rotate-45"]') phía dưới
+    // luôn trả null và mũi tên không bao giờ được định vị.
+    this.tooltipComponent.changeDetectorRef.detectChanges();
+
     // Get tooltip element
     this.tooltipElement =
       this.tooltipComponent.location.nativeElement.firstElementChild as HTMLElement;
