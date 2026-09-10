@@ -98,6 +98,7 @@ export * from './lib/pagination/pagination.component';
 
 // 23. Popover
 export * from './lib/popover/popover.component';
+export * from './lib/popover/popover-content.component';
 
 // 24. Progress
 export * from './lib/progress/progress.component';

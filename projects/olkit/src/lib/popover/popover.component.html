@@ -1,11 +1,28 @@
 <div class="relative inline-block">
-  <div (click)="toggle()" class="cursor-pointer">
+  <!-- Trigger là <button> chứ không phải <div> để focus được bằng bàn phím
+       và Enter/Space hoạt động sẵn theo ngữ nghĩa gốc. -->
+  <button
+    #triggerEl
+    type="button"
+    (click)="onTriggerClick()"
+    (mouseenter)="onTriggerEnter()"
+    (mouseleave)="onTriggerLeave()"
+    (focus)="onTriggerEnter()"
+    [attr.aria-expanded]="isOpen()"
+    aria-haspopup="dialog"
+    class="cursor-pointer bg-transparent p-0 text-inherit focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200 rounded-md"
+  >
     <ng-content select="[trigger]" />
-  </div>
+  </button>
+
   @if (isOpen()) {
     <div
-      role="tooltip"
-      class="absolute z-50 w-72 text-sm text-body bg-surface-raised border border-border rounded-xl shadow-lg mt-2 overflow-hidden transition-all duration-200 animate-in fade-in zoom-in-95"
+      #panel
+      role="dialog"
+      [attr.aria-label]="title() || 'Bảng nổi'"
+      (mouseenter)="onTriggerEnter()"
+      (mouseleave)="onTriggerLeave()"
+      class="absolute z-50 w-72 text-sm text-body bg-surface-raised border border-border rounded-xl shadow-lg overflow-hidden transition-all duration-200 animate-in fade-in zoom-in-95"
     >
       @if (title()) {
         <div class="px-4 py-2.5 bg-surface-sunken/60 border-b border-border">
@@ -18,4 +35,3 @@
     </div>
   }
 </div>
-
