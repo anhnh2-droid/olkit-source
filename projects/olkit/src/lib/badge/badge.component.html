@@ -22,8 +22,8 @@
     </svg>
   }
 
-  <!-- 4. Left icon -->
-  @if (leftIcon()) {
+  <!-- 4. Left icon — nhường chỗ cho spinner khi đang loading -->
+  @if (leftIcon() && !loading() && type() !== 'loader') {
     <ol-icon [name]="leftIcon()!" size="xs" class="shrink-0" />
   }
 

@@ -46,6 +46,13 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
         width: 20px !important;
         height: 20px !important;
       }
+      /* Loading: spinner đứng thay icon, nên mọi icon từ ng-content bị ẩn.
+         Vẫn giữ chữ để người dùng biết nút đang làm gì. */
+      .ol-btn-loading ::ng-deep ol-icon,
+      .ol-btn-loading ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-loading ::ng-deep > img {
+        display: none !important;
+      }
       /* Icon dán thẳng bằng svg/img thay vì ol-icon cũng theo cùng kích thước. */
       .ol-btn-ico-14 ::ng-deep > svg:not(.animate-spin),
       .ol-btn-ico-14 ::ng-deep > img {
@@ -175,6 +182,11 @@ export class ButtonComponent {
     // Kích thước icon con theo Figma. Icon vào qua ng-content nên không đặt
     // trực tiếp được; gắn class đánh dấu, isolation.css áp size cho ol-icon con.
     classes.push(`ol-btn-ico-${this.iconPx()}`);
+
+    // Khi loading, spinner đứng thay icon: ẩn icon đến qua ng-content.
+    if (this.loading()) {
+      classes.push('ol-btn-loading');
+    }
 
     // Disabled state (Figma exact match: #F3F4F6 bg, #99A1AF text)
     if (isDisabled) {

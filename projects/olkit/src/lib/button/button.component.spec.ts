@@ -51,6 +51,17 @@ describe('ButtonComponent', () => {
     expect(fixture.componentInstance.buttonClasses()).toContain('ol-btn-ico-20');
   });
 
+  it('loading gắn class để icon slot nhường chỗ cho spinner', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.buttonClasses()).toContain('ol-btn-loading');
+  });
+
+  it('không loading thì không gắn class ẩn icon', () => {
+    fixture.detectChanges();
+    expect(fixture.componentInstance.buttonClasses()).not.toContain('ol-btn-loading');
+  });
+
   it('spinner dùng đúng kích thước icon của size', () => {
     fixture.componentRef.setInput('size', 'xs');
     fixture.componentRef.setInput('loading', true);
