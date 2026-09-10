@@ -131,6 +131,12 @@
 
   /* Brand & Status Borders */
   --border-brand: var(--color-brand-700);
+
+  /* Focus — theo Figma colors/border/border-focus và
+     colors/background/bg-focus-ring. Trước đây code không có token này nên
+     mọi focus ring phải viết thẳng bậc màu (ring-brand-200). */
+  --border-focus: var(--color-brand-700);
+  --bg-focus-ring: var(--color-brand-200);
   --border-brand-subtle: var(--color-brand-200);
   --border-brand-light: var(--color-brand-500);
   --border-success: var(--color-green-300);
@@ -214,6 +220,8 @@
   --border-default-strong: var(--color-gray-600);
 
   --border-brand: var(--color-brand-500);
+  --border-focus: var(--color-brand-300);
+  --bg-focus-ring: var(--color-brand-800);
   --border-brand-subtle: var(--color-brand-800);
   --border-brand-light: var(--color-brand-400);
   --border-success: var(--color-green-600);

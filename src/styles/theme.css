@@ -189,6 +189,8 @@
   --color-border-medium: var(--border-default-medium, #D1D5DC);
   --color-border-strong: var(--border-default-strong, #99A1AF);
   --color-border-brand: var(--border-brand, #2B4182);
+  --color-focus: var(--border-focus, #2B4182);
+  --color-focus-ring: var(--bg-focus-ring, #D2DCFA);
   --color-brand-subtle: var(--border-brand-subtle, #D2DCFA);
   --color-brand-light: var(--border-brand-light, #6D7FB3);
 

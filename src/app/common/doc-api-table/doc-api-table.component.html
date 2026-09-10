@@ -1,7 +1,7 @@
 <div class="space-y-6">
   @if (componentName()) {
     <div class="flex items-center gap-2.5 pb-2 border-b border-default">
-      <code class="font-mono text-sm md:text-base font-bold px-2.5 py-1 rounded-base bg-brand-50 text-brand-700 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60 shadow-2xs">
+      <code class="font-mono text-sm md:text-base font-bold px-2.5 py-1 rounded-base bg-brand-softer text-brand-700 dark:bg-brand-soft/80 dark:text-fg-brand-strong border border-brand-200/60 dark:border-brand-800/60 shadow-2xs">
         &lt;{{ componentName() }}&gt;
       </code>
       <span class="text-base md:text-lg font-bold text-heading">API Reference</span>
@@ -13,7 +13,7 @@
     <div>
       <div class="flex items-center gap-2 mb-3">
         <h4 class="text-sm md:text-base font-bold text-heading">Properties (Inputs)</h4>
-        <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300">
+        <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-soft dark:bg-brand-900/60 text-brand-700 dark:text-fg-brand-strong">
           {{ properties().length }}
         </span>
       </div>
@@ -31,7 +31,7 @@
             @for (prop of properties(); track prop.name) {
               <tr class="hover:bg-neutral-secondary/60">
                 <td class="px-5 py-3.5 font-medium">
-                  <span class="inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60">
+                  <span class="inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold bg-brand-softer text-brand-700 dark:bg-brand-soft/60 dark:text-fg-brand-strong border border-brand-200/60 dark:border-brand-800/60">
                     {{ prop.name }}
                   </span>
                 </td>

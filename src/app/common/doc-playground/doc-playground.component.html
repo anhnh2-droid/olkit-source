@@ -4,7 +4,7 @@
     <div>
       <h3 class="text-sm sm:text-base font-semibold text-heading flex items-center gap-2">
         {{ title() }}
-        <span class="text-2xs font-medium px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300">
+        <span class="text-2xs font-medium px-1.5 py-0.5 rounded-full bg-brand-soft text-fg-brand-strong dark:bg-brand-soft dark:text-fg-brand-strong">
           Playground
         </span>
       </h3>
@@ -15,7 +15,7 @@
       <button
         type="button"
         (click)="reset()"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-body border border-default rounded-md hover:bg-neutral-tertiary transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-body border border-default rounded-md hover:bg-neutral-tertiary transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -25,10 +25,10 @@
       <button
         type="button"
         (click)="copyCode()"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
-        [class.bg-brand-700]="!copied()"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+        [class.bg-brand]="!copied()"
         [class.text-white]="!copied()"
-        [class.hover:bg-brand-800]="!copied()"
+        [class.hover:bg-brand-strong]="!copied()"
         [class.bg-success-soft]="copied()"
         [class.text-success-strong]="copied()"
       >
@@ -72,7 +72,7 @@
                 [id]="'pg-' + tag() + '-' + control.name"
                 [ngModel]="valueOf(control.name)"
                 (ngModelChange)="setValue(control.name, $event)"
-                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 @for (opt of control.options; track opt) {
                   <option [value]="opt">{{ opt }}</option>
@@ -86,8 +86,8 @@
                 [id]="'pg-' + tag() + '-' + control.name"
                 [attr.aria-checked]="valueOf(control.name)"
                 (click)="setValue(control.name, !valueOf(control.name))"
-                class="relative inline-flex h-5 w-9 min-w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
-                [class.bg-brand-700]="valueOf(control.name)"
+                class="relative inline-flex h-5 w-9 min-w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+                [class.bg-brand]="valueOf(control.name)"
                 [class.bg-neutral-quaternary]="!valueOf(control.name)"
               >
                 <span
@@ -105,7 +105,7 @@
                 [min]="control.min ?? null"
                 [max]="control.max ?? null"
                 (input)="onInput(control.name, $event, true)"
-                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
               />
             }
             @case ('icon') {
@@ -114,7 +114,7 @@
                 [id]="'pg-' + tag() + '-' + control.name"
                 (click)="openIconPicker(control.name)"
                 aria-haspopup="dialog"
-                class="flex w-full items-center gap-2 rounded-md border border-default bg-neutral-primary px-2.5 py-1.5 text-xs text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+                class="flex w-full items-center gap-2 rounded-md border border-default bg-neutral-primary px-2.5 py-1.5 text-xs text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 @if (valueOf(control.name)) {
                   <ol-icon [name]="$any(valueOf(control.name))" size="sm" />
@@ -133,7 +133,7 @@
                 [id]="'pg-' + tag() + '-' + control.name"
                 [value]="valueOf(control.name)"
                 (input)="onInput(control.name, $event)"
-                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+                class="w-full px-2.5 py-1.5 text-xs rounded-md border border-default bg-neutral-primary text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
               />
             }
           }
@@ -180,7 +180,7 @@
           type="button"
           (click)="closeIconPicker()"
           aria-label="Đóng"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-md text-body-subtle hover:bg-neutral-tertiary hover:text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-md text-body-subtle hover:bg-neutral-tertiary hover:text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -196,13 +196,13 @@
           (input)="iconQuery.set($any($event.target).value)"
           placeholder="Tìm theo tên icon…"
           aria-label="Tìm icon"
-          class="w-full rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+          class="w-full rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
         />
         <select
           [ngModel]="iconStyle()"
           (ngModelChange)="iconStyle.set($event)"
           aria-label="Lọc theo kiểu nét"
-          class="rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+          class="rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           @for (st of iconStyles(); track st.id) {
             <option [value]="st.id">{{ st.label }}</option>
@@ -212,7 +212,7 @@
           [ngModel]="iconCategory()"
           (ngModelChange)="iconCategory.set($event)"
           aria-label="Lọc theo danh mục"
-          class="rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+          class="rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           @for (cat of iconCategories(); track cat.id) {
             <option [value]="cat.id">{{ cat.label }} ({{ cat.count }})</option>
@@ -231,9 +231,9 @@
                 type="button"
                 (click)="pickIcon(pickerControl, ic.name)"
                 [title]="ic.name + ' · ' + ic.category"
-                class="flex flex-col items-center gap-1.5 rounded-md border border-transparent p-2 text-body hover:border-default hover:bg-neutral-tertiary cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
-                [class.border-brand-700]="valueOf(pickerControl) === ic.name"
-                [class.bg-brand-50]="valueOf(pickerControl) === ic.name"
+                class="flex flex-col items-center gap-1.5 rounded-md border border-transparent p-2 text-body hover:border-default hover:bg-neutral-tertiary cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+                [class.border-focus]="valueOf(pickerControl) === ic.name"
+                [class.bg-brand-softer]="valueOf(pickerControl) === ic.name"
               >
                 <ol-icon [name]="ic.name" size="lg" />
                 <span class="w-full truncate text-center font-mono text-2xs text-body-subtle">{{ ic.name }}</span>
