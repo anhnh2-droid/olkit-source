@@ -445,7 +445,7 @@
             <div class="flex items-center gap-2">
               <span
                 class="w-2.5 h-2.5 rounded-full shrink-0 transition-transform group-hover/pieleg:scale-125"
-                [style.background-color]="item.hidden ? '#9CA3AF' : item.color"
+                [style.background-color]="item.hidden ? 'var(--color-gray-400)' : item.color"
               ></span>
               <span class="text-gray-700 dark:text-gray-300 truncate max-w-36 font-medium">{{ item.label }}</span>
             </div>
@@ -539,7 +539,7 @@
               cx="50"
               cy="50"
               r="45"
-              stroke="#2B4182"
+              stroke="var(--color-brand-700)"
               stroke-width="10"
               stroke-dasharray="141.37 282.74"
               [attr.stroke-dashoffset]="gaugeOffset()"
@@ -564,7 +564,7 @@
               cx="50"
               cy="50"
               r="45"
-              stroke="#2B4182"
+              stroke="var(--color-brand-700)"
               stroke-width="10"
               stroke-dasharray="282.74 282.74"
               [attr.stroke-dashoffset]="radialOffset()"
@@ -927,7 +927,7 @@
         >
           <span
             class="w-2.5 h-2.5 rounded-full transition-transform group-hover/leg:scale-125"
-            [style.background-color]="s.hidden ? '#9CA3AF' : s.color"
+            [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
         </div>
@@ -951,7 +951,7 @@
         >
           <span
             class="w-2.5 h-2.5 rounded-full transition-transform group-hover/rleg:scale-125"
-            [style.background-color]="s.hidden ? '#9CA3AF' : s.color"
+            [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
         </div>
@@ -975,7 +975,7 @@
         >
           <span
             class="w-2.5 h-2.5 rounded-full transition-transform group-hover/sleg:scale-125"
-            [style.background-color]="s.hidden ? '#9CA3AF' : s.color"
+            [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
         </div>

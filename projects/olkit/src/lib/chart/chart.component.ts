@@ -61,17 +61,22 @@ export class ChartComponent {
   /** Đơn vị hiển thị sau số liệu */
   readonly unit = input<string>('');
 
-  // Default theme palette
+  /**
+   * Bảng màu series mặc định — trỏ về primitive của design system thay vì
+   * hardcode hex, nên đổi được theo theme/dark mode.
+   * Ba màu đầu khớp đúng token Figma (bg-brand, bg-indigo, bg-pink); các màu
+   * còn lại lấy bậc gần nhất trong thang primitive.
+   */
   readonly defaultPalette = [
-    '#2B4182', // brand primary
-    '#6C63F0', // purple / indigo
-    '#3AACFF', // sky blue
-    '#16A34A', // green
-    '#ED589D', // pink
-    '#F59E0B', // amber
-    '#EF4444', // red
-    '#8B5CF6', // violet
-    '#06B6D4', // cyan
+    'var(--color-brand-700)', // brand primary
+    'var(--color-indigo-500)', // indigo
+    'var(--color-sky-300)', // sky
+    'var(--color-green-600)', // green
+    'var(--color-pink-500)', // pink
+    'var(--color-amber-500)', // amber
+    'var(--color-red-500)', // red
+    'var(--color-violet-500)', // violet
+    'var(--color-cyan-500)', // cyan
   ];
 
   // Tooltip interactive state
@@ -744,7 +749,7 @@ export class ChartComponent {
         const zeroPct = (Math.abs(minVal) / range) * 100;
         const items = series.map((s, sIdx) => {
           const val = s.data[cIdx] || 0;
-          const color = val >= 0 ? s.color || '#16A34A' : '#DC2626';
+          const color = val >= 0 ? s.color || 'var(--color-green-600)' : 'var(--color-red-600)';
           const widthPct = (Math.abs(val) / range) * 100;
           const leftPct = val >= 0 ? zeroPct : zeroPct - widthPct;
           return { name: s.name, value: val, widthPct, leftPct, color };
