@@ -11,8 +11,6 @@
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
-        [class.w-4]="size() === 'xs'"
-        [class.h-4]="size() === 'xs'"
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
         [class.w-8]="size() === 'base' || size() === 'md'"
@@ -26,8 +24,8 @@
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
         [class.dark:ring-neutral-900]="bordered()"
-      [ngClass]="{'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
-    />
+        [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
+      />
     } @else if (initials() || text()) {
       <div
         class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-300 font-semibold uppercase"
@@ -35,8 +33,6 @@
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
         [class.text-[8px]]="size() === '2xs'"
-        [class.w-4]="size() === 'xs'"
-        [class.h-4]="size() === 'xs'"
         [class.text-[9px]]="size() === 'xs'"
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
@@ -56,8 +52,8 @@
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
         [class.dark:ring-neutral-900]="bordered()"
-      [ngClass]="{'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
-    >
+        [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
+      >
         {{ initials() || text() }}
       </div>
     } @else {
@@ -66,8 +62,6 @@
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
-        [class.w-4]="size() === 'xs'"
-        [class.h-4]="size() === 'xs'"
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
         [class.w-8]="size() === 'base' || size() === 'md'"
@@ -81,8 +75,8 @@
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
         [class.dark:ring-neutral-900]="bordered()"
-      [ngClass]="{'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
-    >
+        [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
+      >
         <ng-content>
           <!-- Default Figma User Placeholder Icon -->
           <svg
