@@ -57,9 +57,12 @@
   --text-success-strong: var(--color-green-900);
   --text-danger: var(--color-red-700);
   --text-danger-strong: var(--color-red-900);
-  --text-warning: var(--color-orange-600);
-  --text-warning-strong: var(--color-orange-700);
-  --text-warning-subtle: var(--color-orange-200);
+  /* Cảnh báo — theo Figma colors/text/text-fg-warning*. Trước đây warning
+     lấy orange-600 (trùng bậc với -subtle) và -strong lấy orange-700 (trùng
+     luôn với nền bg-warning-strong), nên chữ chìm vào nền. */
+  --text-warning: var(--color-orange-900);
+  --text-warning-strong: var(--color-orange-950);
+  --text-warning-subtle: var(--color-orange-600);
   --text-info: var(--color-brand-700);
   --text-info-strong: var(--color-brand-900);
   --text-disabled: var(--color-gray-400);
@@ -219,9 +222,13 @@
   --text-success-strong: var(--color-green-300);
   --text-danger: var(--color-red-400);
   --text-danger-strong: var(--color-red-300);
-  --text-warning: var(--color-orange-400);
-  --text-warning-strong: var(--color-orange-300);
+  --text-warning: var(--color-orange-300);
+  --text-warning-strong: var(--color-orange-200);
+  --text-warning-subtle: var(--color-orange-500);
   --text-info: var(--color-brand-400);
+  /* Trước đây dark mode thiếu hẳn token này nên rơi về brand-900 của :root
+     — gần như đen trên nền tối. */
+  --text-info-strong: var(--color-brand-300);
   --text-disabled: var(--color-gray-600);
 
   /* 2. Colors / Background - Dark */
