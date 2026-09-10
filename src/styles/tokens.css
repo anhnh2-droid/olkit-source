@@ -129,7 +129,11 @@
 .dark {
   /* 1. Colors / Text - Dark */
   --text-white: #FFFFFF;
-  --text-black: #FFFFFF;
+  /* Theo Figma colors/text/text-black: giữ gray/900 ở CẢ light lẫn dark.
+     Đây là cặp token "tuyệt đối" cùng với --text-white — dùng khi cần đen/trắng
+     bất kể theme (vd chữ trên nền ảnh). Trước đây code đảo thành #FFFFFF ở dark,
+     làm mất ý nghĩa đó. Chữ tiêu đề đổi theo theme dùng --text-heading. */
+  --text-black: var(--color-gray-900);
   --text-heading: var(--color-white);
   --text-body: var(--color-gray-400);
   --text-body-subtle: var(--color-gray-400);
