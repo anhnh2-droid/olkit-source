@@ -280,22 +280,22 @@ export class TableDocComponent {
   // CODE EXAMPLES ĐẦY ĐỦ CHO TỪ EXAMPLE (htmlCode, tsCode)
   // ============================================================================
 
-  readonly interactiveTableHtml = `<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden">
+  readonly interactiveTableHtml = `<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
   <!-- Top Toolbar -->
-  <div class="p-4 bg-gray-50/70 dark:bg-slate-800/60 border-b border-gray-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+  <div class="p-4 bg-gray-50/70 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
     <div class="relative w-64">
       <ol-icon name="search" size="xs" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></ol-icon>
       <input
         type="text"
         placeholder="Tìm học sinh hoặc bài tập..."
         [(ngModel)]="searchQuery"
-        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
       />
     </div>
 
     <div class="flex items-center gap-2">
       <!-- Filter Dropdown -->
-      <div class="relative flex items-center rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs">
+      <div class="relative flex items-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs">
         <ol-icon name="filter" size="xs" class="text-gray-400 mr-2"></ol-icon>
         <select
           [(ngModel)]="selectedFilter"
@@ -320,10 +320,10 @@ export class TableDocComponent {
   <!-- Table Content -->
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-      <thead class="bg-brand-50/50 dark:bg-slate-800/90 text-2xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-slate-700">
+      <thead class="bg-brand-50/50 dark:bg-gray-800/90 text-2xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" class="rounded text-brand-600 focus:ring-brand-500 cursor-pointer" />
+            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer" />
           </th>
           <th class="py-3 px-4">
             <div class="flex items-center gap-1.5">
@@ -352,11 +352,11 @@ export class TableDocComponent {
           <th class="py-3 px-4 text-right">Thao tác</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
         @for (item of pagedAssignments(); track item.id) {
-          <tr class="hover:bg-gray-50/80 dark:hover:bg-slate-800/40 transition-colors">
+          <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-800/40 transition-colors">
             <td class="p-3.5 text-center">
-              <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-brand-600 focus:ring-brand-500 cursor-pointer" />
+              <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer" />
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">
@@ -391,7 +391,7 @@ export class TableDocComponent {
               }
             </td>
             <td class="py-3 px-4 text-right space-x-1">
-              <button type="button" class="p-1.5 text-gray-400 hover:text-brand-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Chỉnh sửa">
+              <button type="button" class="p-1.5 text-gray-400 hover:text-brand-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Chỉnh sửa">
                 <ol-icon name="edit" size="xs"></ol-icon>
               </button>
               <button type="button" class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer" title="Xóa">
@@ -405,7 +405,7 @@ export class TableDocComponent {
   </div>
 
   <!-- Pagination -->
-  <div class="px-4 py-3 bg-gray-50/70 dark:bg-slate-800/60 border-t border-gray-100 dark:border-slate-800">
+  <div class="px-4 py-3 bg-gray-50/70 dark:bg-gray-800/60 border-t border-gray-100 dark:border-gray-800">
     <ol-pagination
       type="default"
       [total]="filteredAssignments().length"
@@ -573,10 +573,10 @@ export class InteractiveTableComponent {
   }
 }`;
 
-  readonly stripedTableHtml = `<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden">
+  readonly stripedTableHtml = `<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-      <thead class="bg-gray-100/80 dark:bg-slate-800 font-bold uppercase text-2xs text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-slate-700">
+      <thead class="bg-gray-100/80 dark:bg-gray-800 font-bold uppercase text-2xs text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="py-3 px-4">Mã số</th>
           <th class="py-3 px-4">Tên bài thi</th>
@@ -586,14 +586,14 @@ export class InteractiveTableComponent {
           <th class="py-3 px-4 text-right">Lượt thi</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
         @for (exam of exams; track exam.id) {
           <tr 
             [class.bg-gray-50]="$index % 2 === 0" 
-            [class.dark:bg-slate-800/40]="$index % 2 === 0" 
-            class="hover:bg-blue-50/60 dark:hover:bg-slate-800/70 transition-colors"
+            [class.dark:bg-gray-800/40]="$index % 2 === 0" 
+            class="hover:bg-brand-50/60 dark:hover:bg-gray-800/70 transition-colors"
           >
-            <td class="py-3 px-4 font-mono font-medium text-brand-600 dark:text-blue-400">{{ exam.code }}</td>
+            <td class="py-3 px-4 font-mono font-medium text-brand-700 dark:text-brand-400">{{ exam.code }}</td>
             <td class="py-3 px-4 font-semibold text-gray-900 dark:text-white">{{ exam.title }}</td>
             <td class="py-3 px-4 text-center font-medium">{{ exam.questions }} câu</td>
             <td class="py-3 px-4 text-center font-medium">{{ exam.duration }} phút</td>
@@ -637,10 +637,10 @@ export class StripedTableComponent {
   ];
 }`;
 
-  readonly richCellTableHtml = `<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden">
+  readonly richCellTableHtml = `<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-      <thead class="bg-gray-50 dark:bg-slate-800/80 font-bold uppercase text-2xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-slate-700">
+      <thead class="bg-gray-50 dark:bg-gray-800/80 font-bold uppercase text-2xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="py-3 px-4">Thí sinh</th>
           <th class="py-3 px-4 text-center">Điểm A00</th>
@@ -649,16 +649,16 @@ export class StripedTableComponent {
           <th class="py-3 px-4 text-right">Xếp loại</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
         @for (student of students; track student.id) {
-          <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors">
+          <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
             <td class="py-3 px-4">
               <div class="flex items-center gap-2.5">
                 <ol-avatar [text]="student.avatarText" size="sm"></ol-avatar>
                 <span class="font-bold text-gray-900 dark:text-white">{{ student.name }}</span>
               </div>
             </td>
-            <td class="py-3 px-4 text-center font-bold text-brand-600 dark:text-blue-400 text-sm">
+            <td class="py-3 px-4 text-center font-bold text-brand-700 dark:text-brand-400 text-sm">
               {{ student.totalScore }}
             </td>
             <td class="py-3 px-4 w-48">
@@ -720,52 +720,52 @@ export class RichCellTableComponent {
   ];
 }`;
 
-  readonly loadingSkeletonHtml = `<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden animate-pulse">
+  readonly loadingSkeletonHtml = `<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden animate-pulse">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs">
-      <thead class="bg-brand-50/50 dark:bg-slate-800/90 border-b border-gray-200 dark:border-slate-700">
+      <thead class="bg-brand-50/50 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <div class="w-4 h-4 bg-brand-100 dark:bg-slate-700 rounded mx-auto"></div>
+            <div class="w-4 h-4 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div>
           </th>
           <th class="py-3 px-4">
-            <div class="w-32 h-3.5 bg-brand-100 dark:bg-slate-700 rounded"></div>
+            <div class="w-32 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
           </th>
           <th class="py-3 px-4">
-            <div class="w-20 h-3.5 bg-brand-100 dark:bg-slate-700 rounded"></div>
+            <div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
           </th>
           <th class="py-3 px-4 text-center">
-            <div class="w-12 h-3.5 bg-brand-100 dark:bg-slate-700 rounded mx-auto"></div>
+            <div class="w-12 h-3.5 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div>
           </th>
           <th class="py-3 px-4">
-            <div class="w-20 h-3.5 bg-brand-100 dark:bg-slate-700 rounded"></div>
+            <div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
           </th>
           <th class="py-3 px-4 text-right">
-            <div class="w-16 h-3.5 bg-brand-100 dark:bg-slate-700 rounded ml-auto"></div>
+            <div class="w-16 h-3.5 bg-brand-100 dark:bg-gray-700 rounded ml-auto"></div>
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-slate-800">
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
         @for (row of [1, 2, 3, 4, 5]; track $index) {
           <tr>
             <td class="p-3.5 text-center">
-              <div class="w-4 h-4 bg-gray-200 dark:bg-slate-800 rounded mx-auto"></div>
+              <div class="w-4 h-4 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div>
             </td>
             <td class="py-3 px-4 space-y-2">
-              <div class="w-48 h-3.5 bg-gray-200 dark:bg-slate-800 rounded"></div>
-              <div class="w-32 h-2.5 bg-gray-100 dark:bg-slate-850 rounded"></div>
+              <div class="w-48 h-3.5 bg-gray-200 dark:bg-gray-800 rounded"></div>
+              <div class="w-32 h-2.5 bg-gray-100 dark:bg-gray-850 rounded"></div>
             </td>
             <td class="py-3 px-4">
-              <div class="w-24 h-3.5 bg-gray-200 dark:bg-slate-800 rounded"></div>
+              <div class="w-24 h-3.5 bg-gray-200 dark:bg-gray-800 rounded"></div>
             </td>
             <td class="py-3 px-4 text-center">
-              <div class="w-8 h-3.5 bg-gray-200 dark:bg-slate-800 rounded mx-auto"></div>
+              <div class="w-8 h-3.5 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div>
             </td>
             <td class="py-3 px-4">
-              <div class="w-16 h-5 bg-gray-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="w-16 h-5 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
             </td>
             <td class="py-3 px-4 text-right">
-              <div class="w-14 h-3.5 bg-gray-200 dark:bg-slate-800 rounded ml-auto"></div>
+              <div class="w-14 h-3.5 bg-gray-200 dark:bg-gray-800 rounded ml-auto"></div>
             </td>
           </tr>
         }
@@ -788,8 +788,8 @@ export class LoadingSkeletonTableComponent {
   // Không cần data, chỉ render skeleton UI với animate-pulse
 }`;
 
-  readonly emptyStateHtml = `<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-  <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-400 mb-3">
+  readonly emptyStateHtml = `<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
+  <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 mb-3">
     <ol-icon name="document-text" size="lg"></ol-icon>
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white">Chưa có bài tập nào</h3>

@@ -122,18 +122,18 @@ import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class JumbotronDarkDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có banner giới thiệu</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
     Khối giới thiệu sẽ xuất hiện khi có chiến dịch mới.
   </p>
   <ol-button color="brand" size="sm">Tạo banner</ol-button>
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-gray-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-gray-200 dark:bg-gray-800 rounded-3xl animate-pulse"></div>`;
 
   readonly jumbotronApiProperties: DocApiProperty[] = [
     {

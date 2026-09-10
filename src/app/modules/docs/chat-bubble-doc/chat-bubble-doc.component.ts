@@ -102,25 +102,25 @@ export class ChatBubbleDocComponent {
   // HTML code examples
   readonly example1Code = `<div class="flex items-end justify-end gap-2">
   <div class="flex flex-col items-end max-w-lg">
-    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ message.senderName }}</p>
+    <p class="text-xs text-gray-600 dark:text-gray-400 mb-1 px-2">{{ message.senderName }}</p>
     <div class="rounded-2xl rounded-br-sm px-4 py-3 bg-brand-500 dark:bg-brand-600">
       <p class="text-sm text-white">{{ message.content }}</p>
     </div>
-    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ message.time }}</p>
+    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 px-2">{{ message.time }}</p>
   </div>
   <ol-avatar [text]="message.avatarText" size="sm" />
 </div>`;
 
   readonly example2Code = `<div class="flex items-end justify-start gap-2">
   <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+    <ol-icon name="sparkles" size="sm" class="text-brand-700 dark:text-brand-400" />
   </div>
   <div class="flex flex-col items-start max-w-lg">
-    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ botMessage.senderName }}</p>
-    <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+    <p class="text-xs text-gray-600 dark:text-gray-400 mb-1 px-2">{{ botMessage.senderName }}</p>
+    <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
       <p class="text-sm text-gray-900 dark:text-white">{{ botMessage.content }}</p>
     </div>
-    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ botMessage.time }}</p>
+    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1 px-2">{{ botMessage.time }}</p>
   </div>
 </div>`;
 
@@ -139,9 +139,9 @@ export class ChatBubbleDocComponent {
 
   readonly example5Code = `<div class="flex items-end justify-start gap-2">
   <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+    <ol-icon name="sparkles" size="sm" class="text-brand-700 dark:text-brand-400" />
   </div>
-  <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+  <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
     <div class="flex gap-1">
       <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
       <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
@@ -348,12 +348,12 @@ export class ChatGroupDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="chat" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="chat" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
   <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tin nhắn nào</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
     Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
   </p>
   <ol-button color="brand" size="xs">Gửi tin nhắn</ol-button>

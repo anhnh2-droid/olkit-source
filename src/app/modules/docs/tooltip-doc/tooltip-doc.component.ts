@@ -31,7 +31,7 @@ export class TooltipDocComponent {
   readonly basicHtml = `<button 
   type="button" 
   olTooltip="Lưu câu hỏi vào đề thi yêu thích" 
-  class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition">
+  class="px-4 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-700 transition">
   Hover vào đây
 </button>`;
 
@@ -49,22 +49,22 @@ export class BasicTooltipDemoComponent {}`;
 
   // 2. Positions
   readonly positionsHtml = `<!-- Top (Mặc định) -->
-<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
   Phía trên (Top)
 </button>
 
 <!-- Bottom -->
-<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
   Phía dưới (Bottom)
 </button>
 
 <!-- Left -->
-<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
   Bên trái (Left)
 </button>
 
 <!-- Right -->
-<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
   Bên phải (Right)
 </button>`;
 
@@ -82,17 +82,17 @@ export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
   readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
-<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-slate-800 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-gray-800 text-white rounded-lg">
   Dark Theme
 </button>
 
 <!-- Light Theme -->
-<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-slate-800 border border-slate-200 rounded-lg">
+<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-gray-800 border border-gray-200 rounded-lg">
   Light Theme
 </button>
 
 <!-- Brand Theme -->
-<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand-600 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand-700 text-white rounded-lg">
   Brand Theme
 </button>`;
 
@@ -110,17 +110,17 @@ export class TooltipThemesDemoComponent {}`;
 
   // 4. Delay
   readonly delayHtml = `<!-- Không trễ (0ms) -->
-<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-gray-300 rounded-lg">
   Hiện ngay (0ms)
 </button>
 
 <!-- Mặc định (150ms) -->
-<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-gray-300 rounded-lg">
   Tiêu chuẩn (150ms)
 </button>
 
 <!-- Trễ 500ms -->
-<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-gray-300 rounded-lg">
   Trễ chậm (500ms)
 </button>`;
 

@@ -122,7 +122,7 @@ export class ExampleComponent {
       '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>'
     );
     res = res.replace(/(&quot;.*?&quot;)/g, '<span class="text-emerald-300">$1</span>');
-    res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-slate-500 italic">$1</span>');
+    res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-gray-500 italic">$1</span>');
 
     return res;
   }
@@ -155,7 +155,7 @@ export class ExampleComponent {
 
     res = res.replace(/(@[\w]+)/g, '<span class="text-amber-400 font-semibold">$1</span>');
     res = res.replace(/(&quot;.*?&quot;|&#39;.*?&#39;|`.*?`)/g, '<span class="text-emerald-300">$1</span>');
-    res = res.replace(/(\/\/.*$)/g, '<span class="text-slate-500 italic">$1</span>');
+    res = res.replace(/(\/\/.*$)/g, '<span class="text-gray-500 italic">$1</span>');
 
     return res;
   }

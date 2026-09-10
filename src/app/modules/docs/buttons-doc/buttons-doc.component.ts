@@ -152,7 +152,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button [pill]="true" color="warning" size="xl">Button text</ol-button>`;
 
   // 6. Brand Primary Blue Full Matrix Code Snippets
-  readonly brandMatrixCode = `<!-- Brand Primary Blue (Figma fill #2B4182 / brand-600) -->
+  readonly brandMatrixCode = `<!-- Brand Primary Blue (Figma fill #2B4182 / brand-700) -->
 <!-- Row 1: Left + Right Icons across 5 sizes + Circle Icon -->
 <ol-button [pill]="true" color="brand" size="md">
   <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>

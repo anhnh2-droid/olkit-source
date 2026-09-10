@@ -57,8 +57,8 @@
     </ol-alert>
 
     @if (dismissLogs().length > 0) {
-      <div class="p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
-        <div class="text-slate-400 font-semibold mb-1">Event Logs (dismissed):</div>
+      <div class="p-3 bg-gray-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
+        <div class="text-gray-400 font-semibold mb-1">Event Logs (dismissed):</div>
         @for (log of dismissLogs(); track log) {
           <div>{{ log }}</div>
         }
@@ -138,11 +138,11 @@
 </app-doc-example>
 
 <!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Alert Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-alert&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">&lt;ol-alert&gt;</code>.
     </p>
   </div>
 

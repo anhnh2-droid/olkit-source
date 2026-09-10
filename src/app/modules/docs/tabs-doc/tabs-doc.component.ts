@@ -149,19 +149,19 @@ export class ButtonTabsExampleComponent {
   readonly verticalTabsCode = `<!-- 4.1 Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555) -->
 <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
       <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Trang chủ</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
       <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Cài đặt</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
       <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Tài khoản</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân và thông tin lớp học.</p>
     </div>
@@ -173,7 +173,7 @@ export class ButtonTabsExampleComponent {
 <!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
 <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
   <ol-tab-item label="Mục 1" icon="check-circle">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
       <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300">Nội dung chi tiết của phần học mục 1.</p>
     </div>
@@ -262,7 +262,7 @@ export class MobileTabsExampleComponent {
     helper="giaovien@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
       <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
     </div>
   </ol-tab-item>
@@ -272,7 +272,7 @@ export class MobileTabsExampleComponent {
     helper="hungtv@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
       <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
     </div>
   </ol-tab-item>
@@ -283,7 +283,7 @@ export class MobileTabsExampleComponent {
     avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces"
     [disabled]="true"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
+    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
       <p class="text-sm text-gray-500">Tài khoản tạm thời vắng mặt</p>
     </div>
   </ol-tab-item>

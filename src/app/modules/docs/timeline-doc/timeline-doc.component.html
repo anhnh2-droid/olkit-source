@@ -12,7 +12,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-brand-700" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -48,7 +48,7 @@
   [htmlCode]="verticalTimelineCode"
   [tsCode]="verticalTimelineTs"
 >
-  <div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="max-w-lg bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
     <ol-timeline>
       <ol-timeline-item date="08:00 - Hôm nay" title="Bắt đầu ca thi thử THPT Quốc Gia môn Toán">
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -78,7 +78,7 @@
   [htmlCode]="roadmapTimelineCode"
   [tsCode]="roadmapTimelineTs"
 >
-  <div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="max-w-lg bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
     <ol-timeline>
       @for (item of roadmapMilestones(); track item.title) {
         <ol-timeline-item [date]="item.date" [title]="item.title">
@@ -96,10 +96,10 @@
   [htmlCode]="submissionHistoryCode"
   [tsCode]="verticalTimelineTs"
 >
-  <div class="max-w-xl bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="max-w-xl bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
     <ol-timeline>
       <ol-timeline-item date="2 ngày trước" title="Đề thi thử THPT môn Toán - Đề số 04">
-        <div class="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+        <div class="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Kết quả bài làm</span>
             <ol-badge theme="green" size="xs">8.6 / 10 điểm</ol-badge>
@@ -128,9 +128,9 @@
   [tsCode]="emptyStateTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm text-center">
-      <div class="w-12 h-12 mb-3 mx-auto rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-        <ol-icon name="clock" size="md" class="text-gray-400 dark:text-slate-500"></ol-icon>
+    <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm text-center">
+      <div class="w-12 h-12 mb-3 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+        <ol-icon name="clock" size="md" class="text-gray-400 dark:text-gray-500"></ol-icon>
       </div>
       <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có hoạt động nào</h3>
       <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
@@ -139,10 +139,10 @@
       <ol-button color="brand" size="xs">Bắt đầu luyện đề ngay</ol-button>
     </div>
 
-    <div class="space-y-4 p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
-      <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-24"></div>
-      <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-      <div class="h-16 bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+    <div class="space-y-4 p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse">
+      <div class="h-3 bg-gray-200 dark:bg-gray-800 rounded w-24"></div>
+      <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4"></div>
+      <div class="h-16 bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
     </div>
   </div>
 </app-doc-example>

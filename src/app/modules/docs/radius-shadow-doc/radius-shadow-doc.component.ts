@@ -10,12 +10,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span class="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">Nền tảng</span>
+          <span class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3210:20952</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="widget-2" size="xl" class="text-blue-600 dark:text-blue-400" />
+          <ol-icon name="widget-2" size="xl" class="text-brand-700 dark:text-brand-400" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Bo góc & Đổ bóng (Border Radius & Shadow)</h1>
         </div>
         <p class="mt-2 text-sm text-body">
@@ -34,7 +34,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           @for (r of radiusList; track r.name) {
             <div class="flex flex-col items-center text-center p-3 bg-neutral-secondary border border-default rounded-base">
               <div
-                class="w-16 h-16 bg-blue-700 dark:bg-blue-600 flex items-center justify-center text-white text-xs font-bold mb-3 shadow-sm"
+                class="w-16 h-16 bg-brand-700 dark:bg-brand-600 flex items-center justify-center text-white text-xs font-bold mb-3 shadow-sm"
                 [style.borderRadius]="r.value"
               >
                 {{ r.value }}
@@ -57,7 +57,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           @for (b of borderList; track b.name) {
             <div class="flex flex-col items-center text-center p-4 bg-neutral-secondary border border-default rounded-base">
               <div
-                class="w-20 h-20 bg-neutral-primary border-blue-600 flex items-center justify-center text-body text-xs font-bold mb-3 rounded-base"
+                class="w-20 h-20 bg-neutral-primary border-brand-700 flex items-center justify-center text-body text-xs font-bold mb-3 rounded-base"
                 [style.borderWidth]="b.value"
               >
                 {{ b.value }}

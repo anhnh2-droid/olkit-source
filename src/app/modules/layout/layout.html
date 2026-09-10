@@ -16,11 +16,11 @@
             </svg>
           </button>
           <a routerLink="/dashboard" class="flex items-center gap-2 cursor-pointer">
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-base bg-blue-600 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-sm">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-base bg-brand-700 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-sm">
               OL
             </div>
             <span class="text-lg sm:text-xl font-bold tracking-tight text-heading">OlKit</span>
-            <span class="hidden xs:inline-block bg-blue-100 text-blue-800 text-2xs sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">Angular 22</span>
+            <span class="hidden xs:inline-block bg-brand-100 text-brand-800 text-2xs sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">Angular 22</span>
           </a>
         </div>
 
@@ -35,7 +35,7 @@
             <input
               type="search"
               placeholder="Search components & color tokens..."
-              class="block w-full p-2 ps-10 text-sm text-heading border border-default rounded-base bg-neutral-secondary focus:ring-blue-500 focus:border-blue-500 dark:placeholder-gray-400"
+              class="block w-full p-2 ps-10 text-sm text-heading border border-default rounded-base bg-neutral-secondary focus:ring-brand-500 focus:border-brand-500 dark:placeholder-gray-400"
             />
             <kbd class="absolute inset-e-2 top-2 px-1.5 py-0.5 text-xs text-body-subtle bg-neutral-primary border border-default rounded-xs">⌘K</kbd>
           </div>
@@ -45,7 +45,7 @@
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <!-- Multi-Theme Preset Selector -->
           <div class="flex items-center gap-1 bg-neutral-secondary px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-base border border-default shadow-2xs max-w-[150px] sm:max-w-none">
-            <ol-icon name="palette" size="xs" class="text-blue-600 dark:text-blue-400 shrink-0" />
+            <ol-icon name="palette" size="xs" class="text-brand-700 dark:text-brand-400 shrink-0" />
             <label for="theme-select" class="text-xs text-body-subtle font-medium hidden lg:inline">Theme:</label>
             <select
               id="theme-select"
@@ -96,11 +96,11 @@
         <!-- Mobile Drawer Header -->
         <div class="flex items-center justify-between p-4 border-b border-default md:hidden shrink-0">
           <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-base bg-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+            <div class="w-7 h-7 rounded-base bg-brand-700 flex items-center justify-center text-white font-bold text-sm shadow-sm">
               OL
             </div>
             <span class="font-bold text-heading">OlKit</span>
-            <span class="bg-blue-100 text-blue-800 text-2xs font-semibold px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">Angular 22</span>
+            <span class="bg-brand-100 text-brand-800 text-2xs font-semibold px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">Angular 22</span>
           </div>
           <button
             type="button"
@@ -120,15 +120,15 @@
               <button
                 type="button"
                 (click)="toggleFoundation()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">NỀN TẢNG</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ foundationList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -157,7 +157,7 @@
                           <span>{{ item.name }}</span>
                         </div>
                         @if (item.badge) {
-                          <span class="text-2xs uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs uppercase font-bold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ item.badge }}
                           </span>
                         }
@@ -173,15 +173,15 @@
               <button
                 type="button"
                 (click)="toggleBasic()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">CƠ BẢN</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ basicList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -207,7 +207,7 @@
                       >
                         <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ comp.badge }}
                           </span>
                         }
@@ -223,15 +223,15 @@
               <button
                 type="button"
                 (click)="toggleForms()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">BIỂU MẪU</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ formsList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -257,7 +257,7 @@
                       >
                         <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ comp.badge }}
                           </span>
                         }
@@ -273,15 +273,15 @@
               <button
                 type="button"
                 (click)="toggleNavigation()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">ĐIỀU HƯỚNG</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ navigationList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -307,7 +307,7 @@
                       >
                         <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ comp.badge }}
                           </span>
                         }
@@ -323,15 +323,15 @@
               <button
                 type="button"
                 (click)="toggleDisplay()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">HIỂN THỊ</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ displayList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -357,7 +357,7 @@
                       >
                         <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ comp.badge }}
                           </span>
                         }
@@ -373,15 +373,15 @@
               <button
                 type="button"
                 (click)="toggleFeedback()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
+                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-brand-700 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                   <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">PHẢN HỒI</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
                     {{ feedbackList.length }}
                   </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
+                  <div class="h-px bg-default flex-1 group-hover:bg-brand-300 dark:group-hover:bg-brand-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
@@ -407,7 +407,7 @@
                       >
                         <span class="truncate">{{ comp.name }}</span>
                         @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span class="text-2xs font-semibold bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded-xs dark:bg-brand-900 dark:text-brand-300">
                             {{ comp.badge }}
                           </span>
                         }

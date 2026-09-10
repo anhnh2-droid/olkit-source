@@ -32,7 +32,7 @@ interface IconCatalog {
   template: `
     <div class="space-y-6">
       <header class="space-y-2">
-        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400">
           <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
         </div>
         <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
@@ -47,22 +47,22 @@ interface IconCatalog {
             type="button"
             (click)="selectCollection(collection.id)"
             [attr.aria-pressed]="selectedCollection() === collection.id"
-            [class.border-blue-600]="selectedCollection() === collection.id"
-            [class.bg-blue-50]="selectedCollection() === collection.id"
-            [class.dark:bg-blue-950/30]="selectedCollection() === collection.id"
-            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            [class.border-brand-700]="selectedCollection() === collection.id"
+            [class.bg-brand-50]="selectedCollection() === collection.id"
+            [class.dark:bg-brand-950/30]="selectedCollection() === collection.id"
+            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-bold text-heading">{{ collection.label }}</span>
                   @if (selectedCollection() === collection.id) {
-                    <span class="rounded-full bg-blue-600 px-2 py-0.5 text-2xs font-bold text-white">Đang chọn</span>
+                    <span class="rounded-full bg-brand-700 px-2 py-0.5 text-2xs font-bold text-white">Đang chọn</span>
                   }
                 </div>
                 <p class="mt-1 text-xs text-body-subtle">{{ collection.description }}</p>
               </div>
-              <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">{{ collection.count }}</span>
+              <span class="font-mono text-xs font-bold text-brand-700 dark:text-brand-400">{{ collection.count }}</span>
             </div>
             <div class="mt-3 flex items-center justify-between border-t border-default pt-2 text-2xs text-body-subtle">
               <span>{{ collection.styles }}</span><span>{{ collection.license }}</span>
@@ -81,7 +81,7 @@ interface IconCatalog {
               [ngModel]="searchQuery()"
               (ngModelChange)="setSearch($event)"
               placeholder="Tìm theo tên hoặc mã icon..."
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
             />
           </label>
 
@@ -90,7 +90,7 @@ interface IconCatalog {
             <select
               [ngModel]="selectedStyle()"
               (ngModelChange)="setStyle($event)"
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
             >
               <option value="all">Tất cả kiểu nét</option>
               @for (style of styles(); track style.id) {
@@ -101,13 +101,13 @@ interface IconCatalog {
 
           <div class="flex items-center gap-2 rounded-base border border-default bg-neutral-secondary px-3 lg:col-span-3">
             <span class="whitespace-nowrap text-xs font-semibold text-body">Kích thước</span>
-            <input type="range" min="16" max="64" step="2" [ngModel]="iconPixelSize()" (ngModelChange)="iconPixelSize.set($event)" class="h-1.5 w-full cursor-pointer accent-blue-600" />
-            <span class="min-w-9 text-right font-mono text-xs font-bold text-blue-600">{{ iconPixelSize() }}px</span>
+            <input type="range" min="16" max="64" step="2" [ngModel]="iconPixelSize()" (ngModelChange)="iconPixelSize.set($event)" class="h-1.5 w-full cursor-pointer accent-brand-700" />
+            <span class="min-w-9 text-right font-mono text-xs font-bold text-brand-700">{{ iconPixelSize() }}px</span>
           </div>
 
           <div class="flex items-center justify-end gap-1 lg:col-span-1">
-            <button type="button" (click)="viewMode.set('grid')" [class.bg-blue-600]="viewMode() === 'grid'" [class.text-white]="viewMode() === 'grid'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="Xem dạng lưới"><ol-icon name="menu-dots-square" size="sm" /></button>
-            <button type="button" (click)="viewMode.set('list')" [class.bg-blue-600]="viewMode() === 'list'" [class.text-white]="viewMode() === 'list'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="Xem dạng danh sách"><ol-icon name="list" size="sm" /></button>
+            <button type="button" (click)="viewMode.set('grid')" [class.bg-brand-700]="viewMode() === 'grid'" [class.text-white]="viewMode() === 'grid'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700" aria-label="Xem dạng lưới"><ol-icon name="menu-dots-square" size="sm" /></button>
+            <button type="button" (click)="viewMode.set('list')" [class.bg-brand-700]="viewMode() === 'list'" [class.text-white]="viewMode() === 'list'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700" aria-label="Xem dạng danh sách"><ol-icon name="list" size="sm" /></button>
           </div>
         </div>
 
@@ -117,13 +117,13 @@ interface IconCatalog {
               type="button"
               (click)="setCategory(category.id)"
               [attr.aria-pressed]="selectedCategory() === category.id"
-              [class.bg-blue-600]="selectedCategory() === category.id"
-              [class.border-blue-600]="selectedCategory() === category.id"
+              [class.bg-brand-700]="selectedCategory() === category.id"
+              [class.border-brand-700]="selectedCategory() === category.id"
               [class.text-white]="selectedCategory() === category.id"
-              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-blue-600"
+              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-brand-400 focus-visible:outline-2 focus-visible:outline-brand-700"
             >
               <span>{{ category.label }}</span>
-              <span [class.bg-white]="selectedCategory() === category.id" [class.text-blue-600]="selectedCategory() === category.id" class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle">{{ category.count }}</span>
+              <span [class.bg-white]="selectedCategory() === category.id" [class.text-brand-700]="selectedCategory() === category.id" class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle">{{ category.count }}</span>
             </button>
           }
         </div>
@@ -132,14 +132,14 @@ interface IconCatalog {
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold text-heading">{{ resultStart() }}–{{ resultEnd() }} / {{ filteredIcons().length }} icon</span>
             @if (selectedCategory() !== 'all' || selectedStyle() !== 'all' || searchQuery()) {
-              <button type="button" (click)="resetFilters()" class="text-xs font-semibold text-blue-600 hover:underline">Xóa bộ lọc</button>
+              <button type="button" (click)="resetFilters()" class="text-xs font-semibold text-brand-700 hover:underline">Xóa bộ lọc</button>
             }
           </div>
 
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-label="Màu icon">
               @for (color of colorPresets; track color.id) {
-                <button type="button" (click)="selectColorPreset(color.id)" [title]="color.label" [attr.aria-label]="color.label" [attr.aria-pressed]="selectedColor() === color.id" [class.ring-2]="selectedColor() === color.id" [class.ring-blue-500]="selectedColor() === color.id" class="h-5 w-5 rounded-full border border-default ring-offset-1" [ngClass]="color.bgClass"></button>
+                <button type="button" (click)="selectColorPreset(color.id)" [title]="color.label" [attr.aria-label]="color.label" [attr.aria-pressed]="selectedColor() === color.id" [class.ring-2]="selectedColor() === color.id" [class.ring-brand-500]="selectedColor() === color.id" class="h-5 w-5 rounded-full border border-default ring-offset-1" [ngClass]="color.bgClass"></button>
               }
               <label class="relative h-5 w-5 overflow-hidden rounded-full border border-default" [style.background]="isCustomColorSelected() ? customHex() : 'conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)'" title="Chọn màu tùy chỉnh">
                 <input type="color" [ngModel]="customHex()" (ngModelChange)="onCustomColorChange($event)" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
@@ -157,7 +157,7 @@ interface IconCatalog {
 
       @if (loading()) {
         <div class="rounded-base border border-default bg-neutral-primary py-24 text-center">
-          <div class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600"></div>
+          <div class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-brand-200 border-t-blue-600"></div>
           <p class="text-sm font-semibold text-heading">Đang tải {{ selectedCollectionLabel() }}</p>
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
         </div>
@@ -170,30 +170,30 @@ interface IconCatalog {
         <div class="rounded-base border border-default bg-neutral-primary py-20 text-center text-body-subtle">
           <ol-icon name="search" size="2xl" class="mx-auto mb-3 opacity-30 text-heading" />
           <p class="text-sm font-medium">Không tìm thấy icon phù hợp.</p>
-          <button type="button" (click)="resetFilters()" class="mt-3 rounded-base bg-blue-600 px-4 py-2 text-xs font-semibold text-white">Xem tất cả icon</button>
+          <button type="button" (click)="resetFilters()" class="mt-3 rounded-base bg-brand-700 px-4 py-2 text-xs font-semibold text-white">Xem tất cả icon</button>
         </div>
       } @else if (viewMode() === 'grid') {
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           @for (icon of pagedIcons(); track icon.id) {
-            <button type="button" (click)="copySnippet(icon)" class="group relative flex min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-blue-500/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+            <button type="button" (click)="copySnippet(icon)" class="group relative flex min-h-36 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-brand-500/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
               <div class="flex h-12 w-full items-center justify-center"><ol-icon [name]="icon.id" [size]="iconPixelSize()" [color]="selectedColor()" /></div>
               <div class="w-full min-w-0">
-                <p class="truncate font-mono text-xs font-semibold text-heading group-hover:text-blue-600">{{ icon.name }}</p>
-                <p class="mt-1 truncate text-2xs text-body-subtle">{{ icon.category }}</p>
+                <p class="break-all font-mono text-2xs leading-tight font-semibold text-heading group-hover:text-brand-700" [title]="icon.name">{{ icon.name }}</p>
+                <p class="mt-1 truncate text-2xs text-body-subtle" [title]="icon.category">{{ icon.category }}</p>
               </div>
-              <span class="absolute right-1.5 top-1.5 rounded bg-blue-600 px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100">Copy</span>
+              <span class="absolute right-1.5 top-1.5 rounded bg-brand-700 px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100">Copy</span>
             </button>
           }
         </div>
       } @else {
         <div class="divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary">
           @for (icon of pagedIcons(); track icon.id) {
-            <button type="button" (click)="copySnippet(icon)" class="flex w-full items-center justify-between gap-4 p-3 text-left hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-blue-600">
+            <button type="button" (click)="copySnippet(icon)" class="flex w-full items-center justify-between gap-4 p-3 text-left hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-brand-700">
               <div class="flex min-w-0 items-center gap-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base border border-default bg-neutral-secondary"><ol-icon [name]="icon.id" size="md" [color]="selectedColor()" /></span>
                 <span class="min-w-0"><span class="block truncate font-mono text-sm font-semibold text-heading">{{ icon.id }}</span><span class="block text-xs text-body-subtle">{{ icon.category }} · {{ icon.styleLabel }}</span></span>
               </div>
-              <span class="shrink-0 rounded-base border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600 dark:border-blue-900 dark:bg-blue-950/40">Sao chép HTML</span>
+              <span class="shrink-0 rounded-base border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 dark:border-brand-900 dark:bg-brand-950/40">Sao chép HTML</span>
             </button>
           }
         </div>
@@ -205,7 +205,7 @@ interface IconCatalog {
           <div class="flex items-center gap-1">
             <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1" class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40">Trước</button>
             @for (page of visiblePages(); track page) {
-              <button type="button" (click)="goToPage(page)" [attr.aria-current]="page === currentPage() ? 'page' : null" [class.bg-blue-600]="page === currentPage()" [class.text-white]="page === currentPage()" class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body">{{ page }}</button>
+              <button type="button" (click)="goToPage(page)" [attr.aria-current]="page === currentPage() ? 'page' : null" [class.bg-brand-700]="page === currentPage()" [class.text-white]="page === currentPage()" class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body">{{ page }}</button>
             }
             <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40">Sau</button>
           </div>
@@ -258,7 +258,7 @@ export class IconsDocComponent {
 
   readonly colorPresets = [
     { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
-    { id: 'brand', label: 'Brand', bgClass: 'bg-blue-600' },
+    { id: 'brand', label: 'Brand', bgClass: 'bg-brand-700' },
     { id: 'success', label: 'Thành công', bgClass: 'bg-emerald-500' },
     { id: 'danger', label: 'Cảnh báo', bgClass: 'bg-rose-500' },
     { id: 'warning', label: 'Chú ý', bgClass: 'bg-amber-500' },

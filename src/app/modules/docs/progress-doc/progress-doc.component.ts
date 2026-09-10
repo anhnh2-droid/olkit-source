@@ -125,7 +125,7 @@ import { ProgressComponent } from '@edmicro/olkit';
 export class ProgressSizeDemoComponent {}`;
 
   readonly multiSubjectHtml = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2">
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-xl border border-default bg-white dark:bg-gray-900 shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Toán Học</span>
       <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
@@ -133,7 +133,7 @@ export class ProgressSizeDemoComponent {}`;
     <ol-progress [progress]="85" color="green" size="sm" />
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-xl border border-default bg-white dark:bg-gray-900 shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Vật Lý</span>
       <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
@@ -141,7 +141,7 @@ export class ProgressSizeDemoComponent {}`;
     <ol-progress [progress]="72" color="blue" size="sm" />
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-xl border border-default bg-white dark:bg-gray-900 shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Hóa Học</span>
       <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
@@ -175,12 +175,12 @@ export class ProgressMultiSubjectDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
   <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tiến độ học tập</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
     Thanh tiến độ sẽ bắt đầu khi bạn làm bài học đầu tiên.
   </p>
   <ol-button color="brand" size="xs">Bắt đầu học ngay</ol-button>
@@ -198,8 +198,8 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 export class ProgressEmptyDemoComponent {}`;
 
   readonly skeletonStateHtml = `<div class="w-full max-w-xl space-y-2 animate-pulse">
-  <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-1/3"></div>
-  <div class="h-2.5 bg-gray-200 dark:bg-slate-800 rounded-full w-full"></div>
+  <div class="h-3 bg-gray-200 dark:bg-gray-800 rounded w-1/3"></div>
+  <div class="h-2.5 bg-gray-200 dark:bg-gray-800 rounded-full w-full"></div>
 </div>`;
 
   // API Properties

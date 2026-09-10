@@ -20,7 +20,7 @@
             title="Desktop (100%)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'desktop'"
-            [class.text-brand-600]="viewport() === 'desktop'"
+            [class.text-brand-700]="viewport() === 'desktop'"
             [class.shadow-xs]="viewport() === 'desktop'"
             [class.text-body-subtle]="viewport() !== 'desktop'"
             [class.hover:text-heading]="viewport() !== 'desktop'"
@@ -35,7 +35,7 @@
             title="Tablet (768px)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'tablet'"
-            [class.text-brand-600]="viewport() === 'tablet'"
+            [class.text-brand-700]="viewport() === 'tablet'"
             [class.shadow-xs]="viewport() === 'tablet'"
             [class.text-body-subtle]="viewport() !== 'tablet'"
             [class.hover:text-heading]="viewport() !== 'tablet'"
@@ -50,7 +50,7 @@
             title="Mobile (375px)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'mobile'"
-            [class.text-brand-600]="viewport() === 'mobile'"
+            [class.text-brand-700]="viewport() === 'mobile'"
             [class.shadow-xs]="viewport() === 'mobile'"
             [class.text-body-subtle]="viewport() !== 'mobile'"
             [class.hover:text-heading]="viewport() !== 'mobile'"
@@ -97,7 +97,7 @@
               type="button"
               (click)="setTab('html')"
               class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
-              [class.bg-blue-600]="activeTab() === 'html'"
+              [class.bg-brand-700]="activeTab() === 'html'"
               [class.text-white]="activeTab() === 'html'"
               [class.shadow-xs]="activeTab() === 'html'"
               [class.text-gray-400]="activeTab() !== 'html'"
@@ -112,7 +112,7 @@
               type="button"
               (click)="setTab('ts')"
               class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
-              [class.bg-blue-600]="activeTab() === 'ts'"
+              [class.bg-brand-700]="activeTab() === 'ts'"
               [class.text-white]="activeTab() === 'ts'"
               [class.shadow-xs]="activeTab() === 'ts'"
               [class.text-gray-400]="activeTab() !== 'ts'"
@@ -148,8 +148,8 @@
         <table class="border-collapse w-full">
           <tbody>
             @for (line of codeLines(); track line.number) {
-              <tr class="hover:bg-slate-800/30 group">
-                <td class="w-8 pr-4 text-right text-slate-600 group-hover:text-slate-400 select-none align-top text-[11px] font-mono">
+              <tr class="hover:bg-gray-800/30 group">
+                <td class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono">
                   {{ line.number }}
                 </td>
                 <td class="whitespace-pre font-mono select-text text-gray-200">

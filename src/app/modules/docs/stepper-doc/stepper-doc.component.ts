@@ -191,7 +191,7 @@ export class WithDotsStepperDemoComponent {
       <ol-step-item title="Ký hợp đồng điện tử" subtitle="Xác thực eKYC" icon="document-text" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
     <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
       Bước {{ currentStep() + 1 }}: Nội dung thao tác
     </h3>
@@ -236,7 +236,7 @@ export class VerticalStepperDemoComponent {
       <ol-step-item title="Xuất bản đề" subtitle="Tạo mã & link làm bài" icon="check" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
     <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
       Chi tiết bước {{ currentStep() + 1 }}
     </h3>
@@ -272,7 +272,7 @@ export class CardsStepperDemoComponent {
 }`;
 
   // 7. Mobile Breakpoint
-  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 shadow-xs">
+  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-gray-700 rounded-2xl bg-white dark:bg-gray-900 shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" breakpoint="mobile">
     <ol-step-item title="Thông tin chung" />
     <ol-step-item title="Chọn ngân hàng câu hỏi" />
@@ -319,7 +319,7 @@ export class MobileStepperDemoComponent {
   // 8. Nav Link States
   readonly statesHtml = `<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
   <!-- 1. Initial State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+  <div class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
     <span class="text-xs font-bold text-gray-500 block mb-3 uppercase tracking-wider">1. Initial (Chờ)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Văn bản gợi ý" subtitle="Trạng thái chờ" state="initial" />
@@ -327,15 +327,15 @@ export class MobileStepperDemoComponent {
   </div>
 
   <!-- 2. Active State -->
-  <div class="p-4 rounded-xl border border-brand-200 dark:border-blue-900 bg-brand-50/30 dark:bg-blue-950/20">
-    <span class="text-xs font-bold text-brand-600 block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
+  <div class="p-4 rounded-xl border border-brand-200 dark:border-brand-900 bg-brand-50/30 dark:bg-brand-950/20">
+    <span class="text-xs font-bold text-brand-700 block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Thông tin cá nhân" subtitle="Đang điền thông tin" state="active" />
     </ol-stepper>
   </div>
 
   <!-- 3. Completed State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+  <div class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
     <span class="text-xs font-bold text-emerald-600 block mb-3 uppercase tracking-wider">3. Completed (Hoàn tất)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xác thực OTP" subtitle="Đã hoàn thành" state="completed" />
@@ -351,7 +351,7 @@ export class MobileStepperDemoComponent {
   </div>
 
   <!-- 5. Disabled State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 opacity-60">
+  <div class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 opacity-60">
     <span class="text-xs font-bold text-gray-400 block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xuất bản đề" subtitle="Chưa mở khóa" [disabled]="true" />
@@ -371,11 +371,11 @@ import { StepperComponent, StepItemComponent } from '@edmicro/olkit';
 export class StepperStatesDemoComponent {}`;
 
   // 9. Interactive Full Flow
-  readonly fullFlowHtml = `<div class="border border-gray-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-xs">
+  readonly fullFlowHtml = `<div class="border border-gray-200 dark:border-gray-700 rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" [linear]="false">
     <!-- Bước 1 -->
     <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800">
         <h4 class="font-bold text-gray-900 dark:text-white mb-2">1. Cấu hình thông tin cơ bản</h4>
         <p class="text-sm text-gray-500 mb-6">Nhập tên đề thi, khối lớp và thời lượng thi quy định.</p>
         <div class="flex justify-end">
@@ -389,7 +389,7 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 2 -->
     <ol-step-item title="Ngân hàng câu hỏi" subtitle="Ma trận & phân loại câu">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800">
         <h4 class="font-bold text-gray-900 dark:text-white mb-2">2. Thiết lập ma trận câu hỏi</h4>
         <p class="text-sm text-gray-500 mb-6">Chọn số lượng câu nhận biết, thông hiểu, vận dụng.</p>
         <div class="flex justify-between">
@@ -404,7 +404,7 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 3 -->
     <ol-step-item title="Cài đặt ca thi" subtitle="Thời gian & giám sát">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800">
         <h4 class="font-bold text-gray-900 dark:text-white mb-2">3. Thiết lập thời gian & mã bảo mật</h4>
         <p class="text-sm text-gray-500 mb-6">Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.</p>
         <div class="flex justify-between">
@@ -419,7 +419,7 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 4 -->
     <ol-step-item title="Hoàn tất" subtitle="Kiểm tra & Giao đề">
-      <div class="p-8 text-center bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
+      <div class="p-8 text-center bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800">
         <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
           <ol-icon name="check" size="lg" />
         </div>

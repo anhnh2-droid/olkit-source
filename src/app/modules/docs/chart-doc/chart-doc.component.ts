@@ -672,12 +672,12 @@ export class BoxplotChartDemoComponent {
 }`;
 
   // 16. Empty & Loading
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
     Dữ liệu biểu đồ sẽ xuất hiện sau khi học sinh hoàn thành bài thi.
   </p>
   <ol-button color="brand" size="sm">Bắt đầu làm bài</ol-button>
@@ -694,7 +694,7 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class ChartEmptyDemoComponent {}`;
 
-  readonly skeletonStateHtml = `<div class="w-full h-64 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full h-64 bg-gray-200 dark:bg-gray-800 rounded-2xl animate-pulse"></div>`;
 
   // API DOCUMENTATION TABLE
   readonly chartApiProperties: DocApiProperty[] = [

@@ -80,11 +80,11 @@ export class ListGroupDocComponent {
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
       icon: 'fire',
-      iconBg: 'bg-blue-50 dark:bg-blue-950 text-brand-600',
+      iconBg: 'bg-brand-50 dark:bg-brand-950 text-brand-700',
       points: '+50 điểm',
-      pointColor: 'text-brand-600 dark:text-blue-400',
+      pointColor: 'text-brand-700 dark:text-brand-400',
       status: 'Đạt mốc',
-      statusColor: 'text-brand-600',
+      statusColor: 'text-brand-700',
       dotColor: 'bg-brand-500'
     },
     {
@@ -147,7 +147,7 @@ export class ListGroupDocComponent {
     <ol-list-group-item [active]="selectedItem() === 1" (itemClick)="selectedItem.set(1)">
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="book" size="sm" class="text-brand-600"></ol-icon>
+          <ol-icon name="book" size="sm" class="text-brand-700"></ol-icon>
           <span class="font-medium">Chuyên đề 1: Hàm số và Đồ thị</span>
         </div>
         <ol-badge theme="brand" size="xs">Đang học</ol-badge>
@@ -337,11 +337,11 @@ export class ActivityLogComponent {
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
       icon: 'fire',
-      iconBg: 'bg-blue-50 dark:bg-blue-950 text-brand-600',
+      iconBg: 'bg-brand-50 dark:bg-brand-950 text-brand-700',
       points: '+50 điểm',
-      pointColor: 'text-brand-600 dark:text-blue-400',
+      pointColor: 'text-brand-700 dark:text-brand-400',
       status: 'Đạt mốc',
-      statusColor: 'text-brand-600',
+      statusColor: 'text-brand-700',
       dotColor: 'bg-brand-500'
     }
   ];
@@ -352,7 +352,7 @@ export class ActivityLogComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="document-text" size="sm" class="text-brand-600"></ol-icon>
+          <ol-icon name="document-text" size="sm" class="text-brand-700"></ol-icon>
           <span class="font-medium text-gray-900 dark:text-white">Bài tập môn Toán chưa nộp</span>
         </div>
         <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
@@ -411,7 +411,7 @@ export class NotificationListComponent {}`;
           <input 
             type="checkbox" 
             [(ngModel)]="setting.enabled" 
-            class="rounded text-brand-600 focus:ring-brand-500" 
+            class="rounded text-brand-700 focus:ring-brand-500" 
           />
           <div class="flex-1">
             <div class="font-semibold text-gray-900 dark:text-white">{{ setting.title }}</div>
@@ -508,12 +508,12 @@ export class NavigationMenuComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full max-w-md">
-  <div class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-    <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500"></ol-icon>
+  <div class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+    <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-gray-500"></ol-icon>
     </div>
     <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có thông báo nào</h3>
-    <p class="text-xs text-gray-500 dark:text-slate-400">
+    <p class="text-xs text-gray-500 dark:text-gray-400">
       Thông báo mới sẽ xuất hiện ở đây khi có cập nhật từ hệ thống.
     </p>
   </div>

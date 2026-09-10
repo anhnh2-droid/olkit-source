@@ -1,7 +1,7 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Color Palettes & Design Tokens</h1>
-    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300">Figma 0:1</span>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-900 dark:text-brand-300">Figma 0:1</span>
   </div>
   <p class="text-lg text-body">
     Bảng 23 dải màu nguyên bản (Primitives) và hệ thống Semantic Tokens được đồng bộ trực tiếp từ Figma Ôn Luyện Design System.
@@ -36,7 +36,7 @@
           >
             <span
               class="text-xs font-bold"
-              [class.text-slate-800]="step.isDarkText"
+              [class.text-gray-800]="step.isDarkText"
               [class.text-white]="!step.isDarkText"
             >
               {{ step.step }}
@@ -44,14 +44,14 @@
             <div class="flex flex-col">
               <span
                 class="text-[11px] font-mono font-medium tracking-tight"
-                [class.text-slate-700]="step.isDarkText"
+                [class.text-gray-700]="step.isDarkText"
                 [class.text-white/90]="!step.isDarkText"
               >
                 {{ getColorValue(step.varName) }}
               </span>
               <span
                 class="text-[9px] opacity-0 group-hover:opacity-100 font-mono mt-0.5"
-                [class.text-slate-800]="step.isDarkText"
+                [class.text-gray-800]="step.isDarkText"
                 [class.text-white]="!step.isDarkText"
               >
                 Copy

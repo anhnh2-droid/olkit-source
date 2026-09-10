@@ -10,12 +10,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span class="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">Nền tảng</span>
+          <span class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3279:21066</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="paint" size="xl" class="text-blue-600 dark:text-blue-400" />
+          <ol-icon name="paint" size="xl" class="text-brand-700 dark:text-brand-400" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Minh hoạ (Illustrations)</h1>
         </div>
         <p class="mt-2 text-sm text-body">
@@ -27,7 +27,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         <!-- Case 1: Empty State -->
         <div class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center">
-          <div class="w-20 h-20 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center mb-4 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400">
+          <div class="w-20 h-20 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center mb-4 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-400">
             <ol-icon name="folder-open" [size]="36" />
           </div>
           <h3 class="font-semibold text-heading text-base">Chưa có dữ liệu</h3>

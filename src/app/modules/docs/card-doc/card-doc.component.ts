@@ -180,7 +180,7 @@ export class CtaCardDemoComponent {}`;
     Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
   </p>
   <div class="flex items-center justify-between pt-2">
-    <span class="text-base font-bold text-brand-600">499.000đ</span>
+    <span class="text-base font-bold text-brand-700">499.000đ</span>
     <ol-button size="sm" iconRight="angle-right">Đăng ký học</ol-button>
   </div>
 </ol-card>`;
@@ -249,7 +249,7 @@ export class CtaCardDemoComponent {}`;
   <!-- Stats Grid -->
   <div class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-6">
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-brand-600">1,248</div>
+      <div class="text-2xl font-extrabold text-brand-700">1,248</div>
       <div class="text-xs text-gray-500">Lượt làm bài</div>
     </div>
     <div class="text-center">

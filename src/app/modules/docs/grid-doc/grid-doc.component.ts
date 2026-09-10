@@ -10,12 +10,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span class="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">Nền tảng</span>
+          <span class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3210:20947</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="widget-2" size="xl" class="text-blue-600 dark:text-blue-400" />
+          <ol-icon name="widget-2" size="xl" class="text-brand-700 dark:text-brand-400" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Lưới bố cục (Grid Layout)</h1>
         </div>
         <p class="mt-2 text-sm text-body">
@@ -67,7 +67,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         <h2 class="text-lg font-semibold text-heading">12-Column Grid System Demo</h2>
         <div class="grid grid-cols-12 gap-2 bg-neutral-secondary p-4 rounded-base border border-default">
           @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
-            <div class="h-12 bg-blue-100 dark:bg-blue-900/50 border border-blue-300 dark:border-blue-700 rounded-xs flex items-center justify-center text-xs font-semibold text-blue-700 dark:text-blue-300">
+            <div class="h-12 bg-brand-100 dark:bg-brand-900/50 border border-brand-300 dark:border-brand-700 rounded-xs flex items-center justify-center text-xs font-semibold text-brand-700 dark:text-brand-300">
               col-1
             </div>
           }
@@ -77,7 +77,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           <div class="col-span-4 h-12 bg-indigo-100 dark:bg-indigo-900/50 border border-indigo-300 dark:border-indigo-700 rounded-xs flex items-center justify-center text-xs font-semibold text-indigo-700 dark:text-indigo-300">
             col-span-4 (Sidebar)
           </div>
-          <div class="col-span-8 h-12 bg-blue-100 dark:bg-blue-900/50 border border-blue-300 dark:border-blue-700 rounded-xs flex items-center justify-center text-xs font-semibold text-blue-700 dark:text-blue-300">
+          <div class="col-span-8 h-12 bg-brand-100 dark:bg-brand-900/50 border border-brand-300 dark:border-brand-700 rounded-xs flex items-center justify-center text-xs font-semibold text-brand-700 dark:text-brand-300">
             col-span-8 (Main Content)
           </div>
         </div>

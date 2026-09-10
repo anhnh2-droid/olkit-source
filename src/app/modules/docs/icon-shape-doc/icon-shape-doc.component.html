@@ -1,7 +1,7 @@
 <!-- HEADER & FIGMA GUIDELINES BOX -->
 <div class="mb-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-xs">
   <div class="flex items-center gap-2 mb-2">
-    <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2.5 py-1 rounded-md">CƠ BẢN</span>
+    <span class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2.5 py-1 rounded-md">CƠ BẢN</span>
     <span class="text-xs text-gray-500 font-mono">Figma #1149:56577</span>
   </div>
   
@@ -16,11 +16,11 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start">
       <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
-        <ol-icon name="widget" size="sm" class="text-brand-600" />
+        <ol-icon name="widget" size="sm" class="text-brand-700" />
         <span>Trục & thuộc tính</span>
       </div>
       <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-        <strong class="text-gray-900 dark:text-gray-200">Props:</strong> Size (<code class="font-mono text-brand-600">xs, sm, base, lg, xl, 2xl</code>) · Color (<code class="font-mono text-brand-600">White, Dark, Brand, Red, Gray, Green, Yellow</code>) · Type (<code class="font-mono text-brand-600">Circle, Square</code>) · Icon style (đổi biểu tượng bên trong).
+        <strong class="text-gray-900 dark:text-gray-200">Props:</strong> Size (<code class="font-mono text-brand-700">xs, sm, base, lg, xl, 2xl</code>) · Color (<code class="font-mono text-brand-700">White, Dark, Brand, Red, Gray, Green, Yellow</code>) · Type (<code class="font-mono text-brand-700">Circle, Square</code>) · Icon style (đổi biểu tượng bên trong).
       </p>
     </div>
 
@@ -86,9 +86,9 @@
               type="button"
               (click)="selectedType.set(t)"
               class="px-3 py-1.5 text-xs font-medium rounded-lg border capitalize transition-all"
-              [class.bg-brand-600]="selectedType() === t"
+              [class.bg-brand-700]="selectedType() === t"
               [class.text-white]="selectedType() === t"
-              [class.border-brand-600]="selectedType() === t"
+              [class.border-brand-700]="selectedType() === t"
               [class.bg-white]="selectedType() !== t"
               [class.dark:bg-gray-800]="selectedType() !== t"
               [class.text-gray-700]="selectedType() !== t"
@@ -111,9 +111,9 @@
               type="button"
               (click)="selectedSize.set(s)"
               class="px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border uppercase transition-all"
-              [class.bg-brand-600]="selectedSize() === s"
+              [class.bg-brand-700]="selectedSize() === s"
               [class.text-white]="selectedSize() === s"
-              [class.border-brand-600]="selectedSize() === s"
+              [class.border-brand-700]="selectedSize() === s"
               [class.bg-white]="selectedSize() !== s"
               [class.dark:bg-gray-800]="selectedSize() !== s"
               [class.text-gray-700]="selectedSize() !== s"
@@ -136,9 +136,9 @@
               type="button"
               (click)="selectedColor.set(c)"
               class="px-2 py-1 text-xs font-medium rounded-lg border capitalize transition-all"
-              [class.bg-brand-600]="selectedColor() === c"
+              [class.bg-brand-700]="selectedColor() === c"
               [class.text-white]="selectedColor() === c"
-              [class.border-brand-600]="selectedColor() === c"
+              [class.border-brand-700]="selectedColor() === c"
               [class.bg-white]="selectedColor() !== c"
               [class.dark:bg-gray-800]="selectedColor() !== c"
               [class.text-gray-700]="selectedColor() !== c"
@@ -161,9 +161,9 @@
               type="button"
               (click)="selectedIcon.set(ic)"
               class="p-2 rounded-lg border transition-all flex items-center justify-center"
-              [class.bg-brand-600]="selectedIcon() === ic"
+              [class.bg-brand-700]="selectedIcon() === ic"
               [class.text-white]="selectedIcon() === ic"
-              [class.border-brand-600]="selectedIcon() === ic"
+              [class.border-brand-700]="selectedIcon() === ic"
               [class.bg-white]="selectedIcon() !== ic"
               [class.dark:bg-gray-800]="selectedIcon() !== ic"
               [class.text-gray-700]="selectedIcon() !== ic"
@@ -191,7 +191,7 @@
     <!-- Hình tròn (Circle) -->
     <div>
       <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
-        <span class="w-3 h-3 rounded-full bg-brand-600 inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-brand-700 inline-block"></span>
         <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">A. Hình tròn (Type = Circle) — 42 biến thể</h3>
       </div>
       
@@ -238,7 +238,7 @@
     <!-- Hình vuông (Square) -->
     <div>
       <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
-        <span class="w-3 h-3 rounded-xs bg-brand-600 inline-block"></span>
+        <span class="w-3 h-3 rounded-xs bg-brand-700 inline-block"></span>
         <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">B. Hình vuông (Type = Square) — 42 biến thể</h3>
       </div>
       

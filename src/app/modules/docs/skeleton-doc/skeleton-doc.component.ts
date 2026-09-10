@@ -74,7 +74,7 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
   standalone: true,
   imports: [OlSkeletonComponent],
   template: \`
-    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+    <div class="p-4 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 space-y-4 max-w-sm">
       <ol-skeleton type="card" height="120px" rounded="lg" />
       <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
@@ -109,21 +109,21 @@ export class SkeletonCardDemoComponent {}`;
   readonly animationsCode = `<!-- Hiệu ứng chuyển động (pulse, wave, none) -->
 <div class="space-y-3 max-w-md">
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">Pulse (nhấp nháy):</span>
+    <span class="text-xs text-gray-500 mb-1 block">Pulse (nhấp nháy):</span>
     <ol-skeleton type="text" animation="pulse" width="100%" />
   </div>
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">Wave (lượn sóng):</span>
+    <span class="text-xs text-gray-500 mb-1 block">Wave (lượn sóng):</span>
     <ol-skeleton type="text" animation="wave" width="100%" />
   </div>
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">None (tĩnh):</span>
+    <span class="text-xs text-gray-500 mb-1 block">None (tĩnh):</span>
     <ol-skeleton type="text" animation="none" width="100%" />
   </div>
 </div>`;
 
   readonly cardSkeletonCode = `<!-- Skeleton cho khối thẻ bài tập / bài giảng (Card Skeleton) -->
-<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+<div class="p-4 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 space-y-4 max-w-sm">
   <ol-skeleton type="card" height="120px" rounded="lg" />
   <ol-skeleton type="text" width="75%" />
   <div class="space-y-2">

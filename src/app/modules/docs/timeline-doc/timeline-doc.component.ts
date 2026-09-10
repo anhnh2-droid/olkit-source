@@ -89,7 +89,7 @@ export class TimelineDocComponent {
   readonly isLoading = signal<boolean>(false);
 
   // Code examples
-  readonly verticalTimelineCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly verticalTimelineCode = `<div class="max-w-lg bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="08:00 - Hôm nay" title="Bắt đầu ca thi thử THPT Quốc Gia môn Toán">
       <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -122,7 +122,7 @@ import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
 })
 export class TimelineDemoComponent {}`;
 
-  readonly roadmapTimelineCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly roadmapTimelineCode = `<div class="max-w-lg bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
   <ol-timeline>
     @for (item of roadmapMilestones(); track item.title) {
       <ol-timeline-item [date]="item.date" [title]="item.title">
@@ -150,10 +150,10 @@ export class RoadmapTimelineDemoComponent {
   ]);
 }`;
 
-  readonly submissionHistoryCode = `<div class="max-w-xl bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly submissionHistoryCode = `<div class="max-w-xl bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="2 ngày trước" title="Đề thi thử THPT môn Toán - Đề số 04">
-      <div class="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+      <div class="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Kết quả bài làm</span>
           <ol-badge theme="green" size="xs">8.6 / 10 điểm</ol-badge>
@@ -184,9 +184,9 @@ import { TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonCompone
 })
 export class SubmissionTimelineDemoComponent {}`;
 
-  readonly emptyStateCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-10 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm text-center">
-  <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="clock" size="md" class="text-gray-400 dark:text-slate-500"></ol-icon>
+  readonly emptyStateCode = `<div class="max-w-lg bg-white dark:bg-gray-900 p-10 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm text-center">
+  <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="clock" size="md" class="text-gray-400 dark:text-gray-500"></ol-icon>
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có hoạt động nào</h3>
   <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
@@ -206,10 +206,10 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class TimelineEmptyDemoComponent {}`;
 
-  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
-  <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-24"></div>
-  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-  <div class="h-16 bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse">
+  <div class="h-3 bg-gray-200 dark:bg-gray-800 rounded w-24"></div>
+  <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4"></div>
+  <div class="h-16 bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
 </div>`;
 
   // API Tables
