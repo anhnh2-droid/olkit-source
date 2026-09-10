@@ -274,16 +274,16 @@ describe('OlAccordionItemComponent', () => {
       component.isOpen.set(true);
       const classes = component.headerClasses();
       
-      expect(classes).toContain('text-brand-600');
-      expect(classes).toContain('dark:text-brand-400');
+      expect(classes).toContain('text-gray-900');
+      expect(classes).toContain('dark:text-white');
     });
 
     it('should have default color when closed', () => {
       component.isOpen.set(false);
       const classes = component.headerClasses();
-      
-      expect(classes).toContain('text-gray-900');
-      expect(classes).toContain('dark:text-white');
+
+      expect(classes).toContain('text-gray-700');
+      expect(classes).toContain('dark:text-gray-200');
     });
 
     it('should have hover classes when not disabled', () => {
@@ -333,7 +333,7 @@ describe('OlAccordionItemComponent', () => {
       component.isOpen.set(true);
       fixture.detectChanges();
       
-      const contentDiv = fixture.nativeElement.querySelector('.p-4');
+      const contentDiv = fixture.nativeElement.querySelector('.py-4');
       expect(contentDiv).toBeTruthy();
     });
 

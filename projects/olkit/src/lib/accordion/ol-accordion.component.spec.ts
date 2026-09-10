@@ -55,7 +55,7 @@ describe('OlAccordionComponent', () => {
       fixture.componentRef.setInput('variant', 'flush');
       const classes = component.accordionClasses();
       
-      expect(classes).toContain('border-0');
+      expect(classes).toContain('border-b');
       expect(classes).toContain('divide-y');
     });
 

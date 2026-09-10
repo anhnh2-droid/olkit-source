@@ -1,23 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlTooltipComponent } from './ol-tooltip.component';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   template: `
     <ol-tooltip-internal
-      [content]="content"
-      [theme]="theme"
-      [tooltipId]="tooltipId"
-      [arrow]="arrow" />
+      [content]="content()"
+      [theme]="theme()"
+      [tooltipId]="tooltipId()"
+      [arrow]="arrow()" />
   `,
   standalone: true,
   imports: [OlTooltipComponent],
 })
 class TestHostComponent {
-  content = 'Test content';
-  theme: 'dark' | 'light' | 'brand' = 'dark';
-  tooltipId = 'test-tooltip';
-  arrow = true;
+  content = signal('Test content');
+  theme = signal<'dark' | 'light' | 'brand'>('dark');
+  tooltipId = signal('test-tooltip');
+  arrow = signal(true);
 }
 
 describe('OlTooltipComponent', () => {
@@ -60,7 +60,7 @@ describe('OlTooltipComponent', () => {
 
   describe('Theme Classes', () => {
     it('should apply dark theme classes', () => {
-      component.theme = 'dark';
+      component.theme.set('dark');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -70,7 +70,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should apply light theme classes', () => {
-      component.theme = 'light';
+      component.theme.set('light');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -81,7 +81,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should apply brand theme classes', () => {
-      component.theme = 'brand';
+      component.theme.set('brand');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -104,7 +104,7 @@ describe('OlTooltipComponent', () => {
 
   describe('Arrow Rendering', () => {
     it('should render arrow when enabled', () => {
-      component.arrow = true;
+      component.arrow.set(true);
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
@@ -112,7 +112,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should not render arrow when disabled', () => {
-      component.arrow = false;
+      component.arrow.set(false);
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
@@ -120,8 +120,8 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should have correct arrow classes for dark theme', () => {
-      component.theme = 'dark';
-      component.arrow = true;
+      component.theme.set('dark');
+      component.arrow.set(true);
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
@@ -130,8 +130,8 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should have correct arrow classes for light theme', () => {
-      component.theme = 'light';
-      component.arrow = true;
+      component.theme.set('light');
+      component.arrow.set(true);
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
@@ -140,8 +140,8 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should have correct arrow classes for brand theme', () => {
-      component.theme = 'brand';
-      component.arrow = true;
+      component.theme.set('brand');
+      component.arrow.set(true);
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
@@ -151,7 +151,7 @@ describe('OlTooltipComponent', () => {
 
   describe('Content Updates', () => {
     it('should update content dynamically', () => {
-      component.content = 'Updated content';
+      component.content.set('Updated content');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -159,7 +159,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should handle empty content', () => {
-      component.content = '';
+      component.content.set('');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -167,7 +167,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should handle long content', () => {
-      component.content = 'This is a very long tooltip content that should wrap properly';
+      component.content.set('This is a very long tooltip content that should wrap properly');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -177,13 +177,13 @@ describe('OlTooltipComponent', () => {
 
   describe('Theme Switching', () => {
     it('should switch from dark to light theme', () => {
-      component.theme = 'dark';
+      component.theme.set('dark');
       fixture.detectChanges();
 
       let tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-slate-900')).toBe(true);
 
-      component.theme = 'light';
+      component.theme.set('light');
       fixture.detectChanges();
 
       tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -192,10 +192,10 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should switch to brand theme', () => {
-      component.theme = 'dark';
+      component.theme.set('dark');
       fixture.detectChanges();
 
-      component.theme = 'brand';
+      component.theme.set('brand');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
@@ -211,7 +211,7 @@ describe('OlTooltipComponent', () => {
     });
 
     it('should update tooltip ID', () => {
-      component.tooltipId = 'new-tooltip-id';
+      component.tooltipId.set('new-tooltip-id');
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');

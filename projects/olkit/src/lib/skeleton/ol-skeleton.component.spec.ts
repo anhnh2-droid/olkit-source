@@ -297,8 +297,9 @@ describe('OlSkeletonComponent', () => {
       fixture.detectChanges();
 
       const div = compiled.querySelector('div');
-      expect(div?.style.width).toBe('0');
-      expect(div?.style.height).toBe('0');
+      // Trinh duyet chuan hoa '0' thanh '0px' khi doc lai tu style
+      expect(div?.style.width).toBe('0px');
+      expect(div?.style.height).toBe('0px');
     });
 
     it('should handle percentage values', () => {
