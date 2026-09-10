@@ -1,5 +1,9 @@
 @if (isActive()) {
-  <div role="tabpanel" [attr.aria-labelledby]="tabId()" class="focus:outline-none animate-in fade-in duration-150">
+  <div
+    role="tabpanel"
+    [attr.aria-labelledby]="tabId()"
+    class="flex min-h-0 flex-1 flex-col focus:outline-none animate-in fade-in duration-150"
+  >
     <ng-content />
   </div>
 }
