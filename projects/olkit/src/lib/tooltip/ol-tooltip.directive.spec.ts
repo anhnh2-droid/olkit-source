@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Component, DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
@@ -33,17 +34,17 @@ describe('OlTooltipDirective', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
   let triggerElement: DebugElement;
-  let positioningService: jasmine.SpyObj<PositioningService>;
+  let positioningService: Mocked<PositioningService>;
 
   beforeEach(async () => {
-    const positioningSpy = jasmine.createSpyObj('PositioningService', [
-      'computeAndApply',
-      'autoUpdate',
-      'applyPosition',
-      'applyArrowPosition',
-    ]);
+    const positioningSpy = {
+      computeAndApply: vi.fn(),
+      autoUpdate: vi.fn(),
+      applyPosition: vi.fn(),
+      applyArrowPosition: vi.fn(),
+    };
 
-    positioningSpy.computeAndApply.and.returnValue(
+    positioningSpy.computeAndApply.mockReturnValue(
       Promise.resolve({
         x: 0,
         y: 0,
@@ -53,12 +54,11 @@ describe('OlTooltipDirective', () => {
       })
     );
 
-    positioningSpy.autoUpdate.and.returnValue(() => {});
+    positioningSpy.autoUpdate.mockReturnValue(() => {});
 
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
       providers: [
-        provideAnimations(),
         { provide: PositioningService, useValue: positioningSpy },
       ],
     }).compileComponents();
@@ -68,7 +68,7 @@ describe('OlTooltipDirective', () => {
     triggerElement = fixture.debugElement.query(By.css('[data-testid="trigger"]'));
     positioningService = TestBed.inject(
       PositioningService
-    ) as jasmine.SpyObj<PositioningService>;
+    ) as unknown as Mocked<PositioningService>;
 
     fixture.detectChanges();
   });
@@ -310,8 +310,8 @@ describe('OlTooltipDirective', () => {
 
       expect(positioningService.computeAndApply).toHaveBeenCalledWith(
         triggerElement.nativeElement,
-        jasmine.any(HTMLElement),
-        jasmine.objectContaining({
+        expect.any(HTMLElement),
+        expect.objectContaining({
           placement: 'bottom',
           offset: 8,
           flip: true,
@@ -334,8 +334,8 @@ describe('OlTooltipDirective', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       tick(150);
 
-      const call = positioningService.computeAndApply.calls.mostRecent();
-      expect(call.args[2].arrow).toBeTruthy();
+      const call = positioningService.computeAndApply.mock.lastCall;
+      expect(call![2]!.arrow).toBeTruthy();
     }));
 
     it('should not pass arrow element when disabled', fakeAsync(() => {
@@ -345,8 +345,8 @@ describe('OlTooltipDirective', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       tick(150);
 
-      const call = positioningService.computeAndApply.calls.mostRecent();
-      expect(call.args[2].arrow).toBeUndefined();
+      const call = positioningService.computeAndApply.mock.lastCall;
+      expect(call![2]!.arrow).toBeUndefined();
     }));
   });
 
@@ -483,8 +483,8 @@ describe('OlTooltipDirective', () => {
     }));
 
     it('should cleanup auto update on hide', fakeAsync(() => {
-      const cleanupSpy = jasmine.createSpy('cleanup');
-      positioningService.autoUpdate.and.returnValue(cleanupSpy);
+      const cleanupSpy = vi.fn();
+      positioningService.autoUpdate.mockReturnValue(cleanupSpy);
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       tick(150);
@@ -561,8 +561,8 @@ describe('OlTooltipDirective', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       tick(150);
 
-      const lastCall = positioningService.computeAndApply.calls.mostRecent();
-      expect(lastCall.args[2].placement).toBe('bottom');
+      const lastCall = positioningService.computeAndApply.mock.lastCall;
+      expect(lastCall![2]!.placement).toBe('bottom');
     }));
 
     it('should handle theme changes', fakeAsync(() => {

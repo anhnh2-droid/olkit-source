@@ -352,7 +352,7 @@ describe('OlToastComponent', () => {
     });
 
     it('should call onAction and emit dismiss when action button clicked', () => {
-      const actionSpy = jasmine.createSpy('onAction');
+      const actionSpy = vi.fn();
 
       fixture.componentRef.setInput(
         'config',

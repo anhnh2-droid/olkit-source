@@ -132,16 +132,16 @@ describe('OlAccordionItemComponent', () => {
       expect(component.isOpen()).toBe(false);
     });
 
-    it('should emit opened event when toggled open', (done) => {
+    it('should emit opened event when toggled open', () => new Promise<void>((done) => {
       component.opened.subscribe(() => {
         expect(component.isOpen()).toBe(true);
         done();
       });
       
       component.toggle();
-    });
+    }));
 
-    it('should emit closed event when toggled closed', (done) => {
+    it('should emit closed event when toggled closed', () => new Promise<void>((done) => {
       component.isOpen.set(true);
       
       component.closed.subscribe(() => {
@@ -150,7 +150,7 @@ describe('OlAccordionItemComponent', () => {
       });
       
       component.toggle();
-    });
+    }));
 
     it('should not toggle when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
@@ -225,15 +225,15 @@ describe('OlAccordionItemComponent', () => {
       expect(component.isOpen()).toBe(true);
     });
 
-    it('should emit opened event', (done) => {
+    it('should emit opened event', () => new Promise<void>((done) => {
       component.opened.subscribe(() => {
         done();
       });
       
       component.open();
-    });
+    }));
 
-    it('should emit closed event', (done) => {
+    it('should emit closed event', () => new Promise<void>((done) => {
       component.isOpen.set(true);
       
       component.closed.subscribe(() => {
@@ -241,7 +241,7 @@ describe('OlAccordionItemComponent', () => {
       });
       
       component.close();
-    });
+    }));
   });
 
   describe('Disabled State', () => {

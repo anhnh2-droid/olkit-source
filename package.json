@@ -9,7 +9,7 @@
     "build:css": "npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify",
     "deploy": "bash build.sh",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test olkit"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

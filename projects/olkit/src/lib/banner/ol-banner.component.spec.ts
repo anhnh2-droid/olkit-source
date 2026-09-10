@@ -204,7 +204,7 @@ describe('OlBannerComponent', () => {
     });
 
     it('should call dismiss when dismiss button is clicked', () => {
-      spyOn(component, 'dismiss');
+      vi.spyOn(component, 'dismiss');
       const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
       dismissBtn.click();
 
@@ -251,7 +251,7 @@ describe('OlBannerComponent', () => {
     });
 
     it('should handle localStorage errors gracefully', fakeAsync(() => {
-      spyOn(Storage.prototype, 'setItem').and.throwError('QuotaExceeded');
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceeded'); });
 
       fixture.componentRef.setInput('storageKey', 'test-banner');
       fixture.detectChanges();
@@ -263,7 +263,7 @@ describe('OlBannerComponent', () => {
     }));
 
     it('should handle localStorage read errors gracefully', () => {
-      spyOn(Storage.prototype, 'getItem').and.throwError('SecurityError');
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError'); });
 
       const newFixture = TestBed.createComponent(OlBannerComponent);
       newFixture.componentRef.setInput('storageKey', 'error-banner');

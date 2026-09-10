@@ -268,7 +268,7 @@ describe('OlToastService', () => {
 
   describe('Toast with action', () => {
     it('should store action callback', () => {
-      const actionFn = jasmine.createSpy('actionFn');
+      const actionFn = vi.fn();
 
       service.show({
         message: 'Test',
