@@ -23,6 +23,22 @@
   --radius-full: 9999px;
 
   /* -------------------------------------------------------------------------
+     0b. ANIMATION (timing & easing)
+     Trước đây khai trong shared/styles/animations-vars.css nhưng file đó không
+     ai import, mà animations.css lại dùng các biến này — nên mọi animation
+     chạy bằng giá trị fallback, token timing vô dụng. Đưa lên :root global vì
+     component dùng ViewEncapsulation.Emulated sẽ scope mất :root.
+     ------------------------------------------------------------------------- */
+  --anim-duration-fast: 150ms;
+  --anim-duration-normal: 300ms;
+  --anim-duration-slow: 500ms;
+  --anim-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --anim-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --anim-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --anim-linear: linear;
+  --anim-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* -------------------------------------------------------------------------
      1. COLORS / TEXT (22 Tokens)
      ------------------------------------------------------------------------- */
   --text-white: var(--color-white);

@@ -4,15 +4,6 @@ import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 import { OL_ICONS } from './icons.data';
 
-export interface IconManifestEntry {
-  nodeId?: string;
-  name: string;
-  label?: string;
-  category: string;
-  theme: string;
-  path: string;
-}
-
 interface IconifyIconData {
   body: string;
   width?: number;
@@ -40,8 +31,6 @@ export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();
   private readonly inFlight = new Map<string, Observable<SafeHtml | null>>();
-  private manifest: Record<string, IconManifestEntry> | null = null;
-  private manifestLoading$: Observable<Record<string, IconManifestEntry> | null> | null = null;
   private readonly iconifyCollections = new Map<string, IconifyCollectionData>();
   private readonly iconifyCollectionLoading = new Map<string, Promise<IconifyCollectionData | null>>();
 
@@ -53,32 +42,6 @@ export class OlIconService {
     this.basePath = path.replace(/\/$/, '');
   }
 
-  /**
-   * Nạp danh mục chỉ mục manifest.json nếu có
-   */
-  private loadManifest(): Observable<Record<string, IconManifestEntry> | null> {
-    if (this.manifest) {
-      return of(this.manifest);
-    }
-    if (this.manifestLoading$) {
-      return this.manifestLoading$;
-    }
-
-    this.manifestLoading$ = from(
-      fetch(`${this.basePath}/manifest.json`)
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null)
-    ).pipe(
-      tap((data) => {
-        if (data) {
-          this.manifest = data;
-        }
-      }),
-      shareReplay(1)
-    );
-
-    return this.manifestLoading$;
-  }
 
   /**
    * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ In-Memory Pre-bundled Registry (OL_ICONS)
@@ -285,20 +248,6 @@ export class OlIconService {
       urls.push(`${this.basePath}/${def.assetPath}`);
     }
 
-    // 2. Kiểm tra trong `manifest.json` (Figma generated)
-    if (this.manifest) {
-      for (const candidateKey of [
-        `${normVariant}:${resolvedName}`,
-        resolvedName,
-        `${normVariant}:${normName}`,
-        normName,
-      ]) {
-        const entry = this.manifest[candidateKey];
-        if (entry?.path) {
-          urls.push(`${this.basePath}/${entry.path}`);
-        }
-      }
-    }
 
     // 3. File types aliases
     if (normName.startsWith('file-') || resolvedName.startsWith('file-')) {
