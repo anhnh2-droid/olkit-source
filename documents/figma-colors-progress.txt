@@ -1,0 +1,39 @@
+DANH SÁCH MÀU ĐÃ LẤY TỪ FIGMA (Cập nhật: 2026-09-10)
+========================================================
+
+✅ BRAND (colors/brand/*) - 12 bậc
+✅ GRAY (colors/gray/*) - 11 bậc  
+✅ EMERALD (colors/emerald/*) - 11 bậc
+✅ ORANGE (colors/orange/*) - 11 bậc
+✅ ROSE (colors/rose/*) - 11 bậc
+✅ SKY (colors/sky/*) - 11 bậc
+
+SKY (Xanh phụ trợ):
+050: #EEF6FF
+100: #DBEBFF
+200: #BEDBFF
+300: #3AACFF
+400: #5FA5FD
+500: #2684FC
+600: #1447E6
+700: #1C398E
+800: #17306F
+900: #132754
+950: #0C1734
+
+⏳ CẦN LẤY THÊM (dự kiến 11 bậc mỗi thang):
+- Slate, Zinc, Neutral, Stone
+- Red
+- Amber (đã gọi nhưng trả về rỗng)
+- Yellow, Lime, Green
+- Teal, Cyan, Blue
+- Indigo, Violet, Purple, Fuchsia, Pink
+
+SAI LỆCH ĐÃ PHÁT HIỆN:
+-----------------------
+1. Orange-900: Code có #7B3306, Figma là #771D1D ❌
+2. Rose-050: Code có #FFF1F2, Figma là #FEF0F2 ❌
+3. Gray-300: Đã sửa từ #D1D5DC → #D1D5DB ✅
+4. Indigo-600: Đã sửa từ #4F39F6 → #544BD4 ✅
+5. Pink-600: Đã sửa từ #E60076 → #D93B84 ✅
+6. Stone-400,500,600,700: Đã chuẩn hóa ✅

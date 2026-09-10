@@ -1,0 +1,147 @@
+=================================================================
+TOÀN BỘ MÀU PRIMITIVES TỪ FIGMA ÔN LUYỆN DESIGN SYSTEM
+So sánh với code trong primitives.css
+Cập nhật: 2026-09-10
+=================================================================
+
+✅ INDIGO (Tím - colors/indigo/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #F1F0FE           | #EEF2FF                | ❌ SAI
+100: #E2E0FD           | #E0E7FF                | ❌ SAI
+200: #C7C3FA           | #C6D2FF                | ❌ SAI
+300: #A9A3F6           | #A3B3FF                | ❌ SAI
+400: #8B83F3           | #7C86FF                | ❌ SAI
+500: #6C63F0           | #615FFF                | ❌ SAI
+600: #544BD4           | #544BD4                | ✅ ĐÚNG (đã sửa)
+700: #413AA8           | #432DD7                | ❌ SAI
+800: #312C80           | #372AAC                | ❌ SAI
+900: #241F5C           | #312C85                | ❌ SAI
+950: #151238           | #1E1A4D                | ❌ SAI
+
+✅ PINK (Hồng - colors/pink/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #FEF1F7           | #FDF2F8                | ❌ SAI
+100: #FCDCEB           | #FCE7F3                | ❌ SAI
+200: #F9BBD8           | #FCCEE8                | ❌ SAI
+300: #F492BF           | #FDA5D5                | ❌ SAI
+400: #F075AE           | #FB64B6                | ❌ SAI
+500: #ED589D           | #F6339A                | ❌ SAI
+600: #D93B84           | #D93B84                | ✅ ĐÚNG (đã sửa)
+700: #B32A6A           | #C6005C                | ❌ SAI
+800: #8C2153           | #A3004C                | ❌ SAI
+900: #661840           | #861043                | ❌ SAI
+950: #3D0E26           | #510424                | ❌ SAI
+
+✅ SKY (Xanh phụ trợ - colors/sky/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #EEF6FF           | #F0F9FF                | ❌ SAI
+100: #DBEBFF           | #DFF2FE                | ❌ SAI
+200: #BEDBFF           | #B8E6FE                | ❌ SAI
+300: #3AACFF           | #74D4FF                | ❌ SAI
+400: #5FA5FD           | #00BCFF                | ❌ SAI
+500: #2684FC           | #00A6F4                | ❌ SAI
+600: #1447E6           | #0084D1                | ❌ SAI
+700: #1C398E           | #0069A8                | ❌ SAI
+800: #17306F           | #00598A                | ❌ SAI
+900: #132754           | #024A70                | ❌ SAI
+950: #0C1734           | #052F4A                | ❌ SAI
+
+✅ GRAY (Trung tính - colors/gray/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #F9FAFB           | #F9FAFB                | ✅ ĐÚNG
+100: #F3F4F6           | #F3F4F6                | ✅ ĐÚNG
+200: #E5E7EB           | #E5E7EB                | ✅ ĐÚNG
+300: #D1D5DB           | #D1D5DB                | ✅ ĐÚNG (đã sửa)
+400: #99A1AF           | #99A1AF                | ✅ ĐÚNG
+500: #6B7280           | #6A7282                | ❌ SAI (1 bit)
+600: #4A5565           | #4A5565                | ✅ ĐÚNG
+700: #364153           | #364153                | ✅ ĐÚNG
+800: #1E2939           | #1E2939                | ✅ ĐÚNG
+900: #101828           | #101828                | ✅ ĐÚNG
+950: #030712           | #030712                | ✅ ĐÚNG
+
+✅ BRAND (Thương hiệu - colors/brand/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #F5F8FF           | #F5F8FF                | ✅ ĐÚNG
+100: #E3EAFF           | #E3EAFF                | ✅ ĐÚNG
+200: #D2DCFA           | #D2DCFA                | ✅ ĐÚNG
+300: #A3BAFF           | #A3BAFF                | ✅ ĐÚNG
+400: #8C9ED4           | #8C9ED4                | ✅ ĐÚNG
+500: #6D7FB3           | #6D7FB3                | ✅ ĐÚNG
+600: #5168AC           | #5168AC                | ✅ ĐÚNG
+700: #2B4182           | #2B4182                | ✅ ĐÚNG
+800: #203165           | #203165                | ✅ ĐÚNG
+850: #1C274C           | #1C274C                | ✅ ĐÚNG (đã bổ sung)
+900: #152147           | #152147                | ✅ ĐÚNG
+950: #0D142B           | #0D142B                | ✅ ĐÚNG
+
+✅ EMERALD (Thành công - colors/emerald/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #ECFDF5           | #ECFDF5                | ✅ ĐÚNG
+100: #D0FAE5           | #D0FAE5                | ✅ ĐÚNG
+200: #A4F4CF           | #A4F4CF                | ✅ ĐÚNG
+300: #5EE9B5           | #5EE9B5                | ✅ ĐÚNG
+400: #00D492           | #00D492                | ✅ ĐÚNG
+500: #00BC7D           | #00BC7D                | ✅ ĐÚNG
+600: #009966           | #009966                | ✅ ĐÚNG
+700: #007A55           | #007A55                | ✅ ĐÚNG
+800: #006045           | #006045                | ✅ ĐÚNG
+900: #004F3B           | #004F3B                | ✅ ĐÚNG
+950: #002C22           | #002C22                | ✅ ĐÚNG
+
+✅ ORANGE (Cảnh báo - colors/orange/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #FFF8F1           | #FFF8F1                | ✅ ĐÚNG
+100: #FEECDC           | #FEECDC                | ✅ ĐÚNG
+200: #FCD9BD           | #FCD9BD                | ✅ ĐÚNG
+300: #FDBA8C           | #FDBA8C                | ✅ ĐÚNG
+400: #FF8A4C           | #FF8A4C                | ✅ ĐÚNG
+500: #FF5A1F           | #FF5A1F                | ✅ ĐÚNG
+600: #D03801           | #D03801                | ✅ ĐÚNG
+700: #B43403           | #B43403                | ✅ ĐÚNG
+800: #8A2C0D           | #8A2C0D                | ✅ ĐÚNG
+900: #771D1D           | #771D1D                | ✅ ĐÚNG (đã sửa)
+950: #441306           | #441306                | ✅ ĐÚNG
+
+✅ ROSE (Nguy hiểm - colors/rose/*):
+------------------------------------
+Figma                   | Code hiện tại          | Status
+050: #FEF0F2           | #FEF0F2                | ✅ ĐÚNG (đã sửa)
+100: #FFE4E6           | #FFE4E6                | ✅ ĐÚNG
+200: #FFCCD3           | #FFCCD3                | ✅ ĐÚNG
+300: #FFA1AD           | #FFA1AD                | ✅ ĐÚNG
+400: #FF637E           | #FF637E                | ✅ ĐÚNG
+500: #FF2056           | #FF2056                | ✅ ĐÚNG
+600: #EC003F           | #EC003F                | ✅ ĐÚNG
+700: #C70036           | #C70036                | ✅ ĐÚNG
+800: #A50036           | #A50036                | ✅ ĐÚNG
+900: #8B0836           | #8B0836                | ✅ ĐÚNG
+950: #4D0218           | #4D0218                | ✅ ĐÚNG
+
+=================================================================
+TỔNG KẾT:
+=================================================================
+- Brand: 12/12 ✅ HOÀN HẢO
+- Gray: 10/11 ✅ GẦN HOÀN HẢO (sai 1 bit ở gray-500)
+- Emerald: 11/11 ✅ HOÀN HẢO
+- Orange: 11/11 ✅ HOÀN HẢO
+- Rose: 11/11 ✅ HOÀN HẢO
+
+- Indigo: 1/11 ❌ SAI 10 MÀU (chỉ 600 đúng)
+- Pink: 1/11 ❌ SAI 10 MÀU (chỉ 600 đúng)
+- Sky: 0/11 ❌ SAI TẤT CẢ 11 MÀU
+
+CẦN SỬA NGAY: Indigo, Pink, Sky (tổng 32 màu)
+CÓ THỂ BỎ QUA: Gray-500 (sai #6B7280 vs #6A7282, chênh 1 bit)
+
+NGUYÊN NHÂN:
+- Indigo, Pink, Sky đang dùng màu chuẩn Tailwind CSS
+- Figma Design System Ôn Luyện đã customize các thang này
+- Brand, Gray, Emerald, Orange, Rose đã được sync đúng

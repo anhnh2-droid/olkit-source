@@ -21,18 +21,10 @@ if [ -d "src/app/components" ]; then
 fi
 
 # 2. Build Angular library (partial compilation mode for NPM)
-if command -v bun &> /dev/null; then
-  bun run build:lib
-else
-  npm run build:lib
-fi
+ng build olkit
 
 # 3. Compile standalone CSS
-if command -v bun &> /dev/null; then
-  bun x @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify
-else
-  npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify
-fi
+npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify
 
 # 4. Copy README
 cp projects/olkit/README.md dist/olkit/README.md

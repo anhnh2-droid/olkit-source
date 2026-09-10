@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { IconComponent } from '../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({

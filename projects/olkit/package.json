@@ -1,6 +1,6 @@
 {
   "name": "@edmicro/olkit",
-  "version": "1.0.4",
+  "version": "1.0.10",
   "description": "Ôn Luyện Design System UI Component Library for Angular",
   "author": "EDMICRO",
   "license": "MIT",
@@ -22,6 +22,7 @@
     "@angular/core": ">=18.0.0"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
     "tslib": "^2.3.0"
   },
   "sideEffects": false,
