@@ -19,7 +19,7 @@ let nextTabId = 0;
   templateUrl: './tab-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'block w-full',
+    '[class]': 'hostClass()',
   },
 })
 export class TabItemComponent {
@@ -36,6 +36,10 @@ export class TabItemComponent {
 
   readonly displayLabel = computed(() => this.label() || this.title() || '');
   readonly displaySubtitle = computed(() => this.subtitle() || this.helper() || '');
+
+  protected readonly hostClass = computed(() =>
+    this.isActive() ? 'flex min-h-0 w-full flex-1 flex-col' : 'contents'
+  );
 
   private readonly parentTabs = inject(forwardRef(() => TabsComponent), { optional: true });
 
