@@ -99,6 +99,7 @@ export class IconComponent {
       const v = this.variant();
       const sync = this.iconService.getIconSync(n, v);
       if (!sync) {
+        this.asyncSvg.set(null);
         this.iconService.getIcon(n, v).subscribe((svg) => {
           this.asyncSvg.set(svg);
         });
@@ -148,7 +149,7 @@ export class IconComponent {
   });
 
   readonly isMulticolor = computed(() => {
-    const n = this.name();
+    const n = this.name().split(':').at(-1) ?? this.name();
     return (
       n.startsWith('file-') ||
       n === 'docx' ||

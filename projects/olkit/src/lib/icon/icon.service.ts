@@ -13,6 +13,26 @@ export interface IconManifestEntry {
   path: string;
 }
 
+interface IconifyIconData {
+  body: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyAliasData {
+  parent: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyCollectionData {
+  prefix: string;
+  width?: number;
+  height?: number;
+  icons: Record<string, IconifyIconData>;
+  aliases?: Record<string, IconifyAliasData>;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -22,6 +42,8 @@ export class OlIconService {
   private readonly inFlight = new Map<string, Observable<SafeHtml | null>>();
   private manifest: Record<string, IconManifestEntry> | null = null;
   private manifestLoading$: Observable<Record<string, IconManifestEntry> | null> | null = null;
+  private readonly iconifyCollections = new Map<string, IconifyCollectionData>();
+  private readonly iconifyCollectionLoading = new Map<string, Promise<IconifyCollectionData | null>>();
 
   private basePath = 'icons';
 
@@ -67,6 +89,15 @@ export class OlIconService {
       return this.cache.get(key)!;
     }
 
+    const iconifyId = this.parseIconifyId(name);
+    if (iconifyId) {
+      const svg = this.resolveIconifySvg(iconifyId.prefix, iconifyId.name);
+      if (!svg) return null;
+      const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(svg));
+      this.cache.set(key, safe);
+      return safe;
+    }
+
     const normVariant = (variant || 'linear').trim().toLowerCase();
     const normName = name.trim().toLowerCase();
     const resolvedName = this.aliasMap[normName] || normName;
@@ -106,6 +137,27 @@ export class OlIconService {
     }
 
     const key = this.normalizeKey(name, variant);
+    const iconifyId = this.parseIconifyId(name);
+
+    if (iconifyId) {
+      if (this.inFlight.has(key)) return this.inFlight.get(key)!;
+
+      const request$ = from(this.loadIconifyCollection(iconifyId.prefix)).pipe(
+        map(() => {
+          const svg = this.resolveIconifySvg(iconifyId.prefix, iconifyId.name);
+          if (!svg) return null;
+          const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(svg));
+          this.cache.set(key, safe);
+          return safe;
+        }),
+        catchError(() => of(null)),
+        tap(() => this.inFlight.delete(key)),
+        shareReplay(1)
+      );
+
+      this.inFlight.set(key, request$);
+      return request$;
+    }
 
     // 2. Kiểm tra Pre-bundled in-memory SVGs (0ms, 0 Network Requests)
     const normVariant = (variant || 'linear').trim().toLowerCase();
@@ -170,6 +222,55 @@ export class OlIconService {
     }
 
     return null;
+  }
+
+  private parseIconifyId(value: string): { prefix: 'solar' | 'mynaui' | 'olkit'; name: string } | null {
+    const match = value.trim().toLowerCase().match(/^(solar|mynaui|olkit):([a-z0-9][a-z0-9-]*)$/);
+    if (!match) return null;
+    return { prefix: match[1] as 'solar' | 'mynaui' | 'olkit', name: match[2] };
+  }
+
+  private loadIconifyCollection(prefix: string): Promise<IconifyCollectionData | null> {
+    if (this.iconifyCollections.has(prefix)) {
+      return Promise.resolve(this.iconifyCollections.get(prefix)!);
+    }
+
+    const pending = this.iconifyCollectionLoading.get(prefix);
+    if (pending) return pending;
+
+    const request = fetch(`assets/iconify/${prefix}/icons.json`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: IconifyCollectionData | null) => {
+        if (data?.icons) this.iconifyCollections.set(prefix, data);
+        return data;
+      })
+      .catch(() => null)
+      .finally(() => this.iconifyCollectionLoading.delete(prefix));
+
+    this.iconifyCollectionLoading.set(prefix, request);
+    return request;
+  }
+
+  private resolveIconifySvg(prefix: string, name: string): string | null {
+    const collection = this.iconifyCollections.get(prefix);
+    if (!collection) return null;
+
+    let icon = collection.icons[name];
+    let width = icon?.width;
+    let height = icon?.height;
+
+    if (!icon) {
+      const alias = collection.aliases?.[name];
+      if (!alias) return null;
+      icon = collection.icons[alias.parent];
+      width = alias.width ?? icon?.width;
+      height = alias.height ?? icon?.height;
+    }
+
+    if (!icon) return null;
+    const viewBoxWidth = width ?? collection.width ?? 24;
+    const viewBoxHeight = height ?? collection.height ?? 24;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxWidth} ${viewBoxHeight}">${icon.body}</svg>`;
   }
 
   private readonly builtinSvgMap: Record<string, string> = {
@@ -405,4 +506,3 @@ export class OlIconService {
     return cleaned;
   }
 }
-
