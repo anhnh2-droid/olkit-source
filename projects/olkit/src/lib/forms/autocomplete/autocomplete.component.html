@@ -18,9 +18,7 @@
     [class.min-h-9]="size() === 'sm'"
     [class.min-h-10]="size() === 'md'"
     [class.min-h-12]="size() === 'lg'"
-    [class.p-1.5]="multiple()"
     [class.px-3]="!multiple() && size() === 'sm'"
-    [class.px-3.5]="!multiple() && (size() === 'md' || size() === 'lg')"
     [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
     [class.border-brand-700]="isOpen()"
     [class.ring-2]="isOpen()"
@@ -33,7 +31,8 @@
     [class.bg-disabled]="disabled() || readonly()"
     [class.cursor-not-allowed]="disabled()"
     [class.opacity-60]="disabled()"
-  >
+      [ngClass]="{'p-1.5': multiple(), 'px-3.5': !multiple() && (size() === 'md' || size() === 'lg')}"
+    >
     <!-- Search Icon -->
     @if (!multiple() || !value() || value()?.length === 0) {
       <svg class="w-4 h-4 text-body-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

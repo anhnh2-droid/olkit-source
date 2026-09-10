@@ -114,7 +114,6 @@
         [class.pe-10]="size() === 'sm' && hasSuffix()"
         [class.text-xs]="size() === 'sm'"
         [class.pt-5]="size() === 'md'"
-        [class.pb-1.5]="size() === 'md'"
         [class.px-5]="size() === 'md' && !hasPrefix() && !hasSuffix()"
         [class.ps-11]="size() === 'md' && hasPrefix()"
         [class.pe-11]="size() === 'md' && hasSuffix()"
@@ -129,7 +128,8 @@
         [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
         [class.border-danger]="state() === 'error' && !disabled()"
         [class.border-success]="state() === 'success' && !disabled()"
-      />
+      [ngClass]="{'pb-1.5': size() === 'md'}"
+    />
 
       <label
         [for]="inputId()"
@@ -194,7 +194,6 @@
         [class.pe-6]="hasSuffix()"
         [class.text-xs]="size() === 'sm'"
         [class.pt-4]="size() === 'md'"
-        [class.pb-1.5]="size() === 'md'"
         [class.text-sm]="size() === 'md'"
         [class.pt-5]="size() === 'lg'"
         [class.pb-2]="size() === 'lg'"
@@ -203,7 +202,8 @@
         [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
         [class.border-danger]="state() === 'error' && !disabled()"
         [class.border-success]="state() === 'success' && !disabled()"
-      />
+      [ngClass]="{'pb-1.5': size() === 'md'}"
+    />
 
       <label
         [for]="inputId()"

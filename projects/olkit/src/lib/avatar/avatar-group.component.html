@@ -1,16 +1,14 @@
 <div
   class="flex items-center rtl:space-x-reverse"
   [class.-space-x-2]="size() === 'xs' || size() === 'sm'"
-  [class.-space-x-3.5]="size() === 'base' || size() === 'md'"
   [class.-space-x-4]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
->
+      [ngClass]="{'-space-x-3.5': size() === 'base' || size() === 'md'}"
+    >
   <ng-content />
 
   @if (counter()) {
     <div
       class="inline-flex items-center justify-center font-medium bg-gray-200 dark:bg-neutral-800 text-gray-600 dark:text-neutral-300 ring-2 ring-white dark:ring-neutral-900 rounded-full shrink-0 z-0 select-none"
-      [class.w-4.5]="size() === 'xs'"
-      [class.h-4.5]="size() === 'xs'"
       [class.text-2xs]="size() === 'xs'"
       [class.w-6]="size() === 'sm'"
       [class.h-6]="size() === 'sm'"
@@ -28,6 +26,7 @@
       [class.h-16]="size() === '2xl'"
       [class.text-lg]="size() === '2xl'"
       [attr.aria-label]="counterAriaLabel()"
+      [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs'}"
     >
       {{ counter() }}
     </div>

@@ -49,14 +49,13 @@
           class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
           [class.w-2]="size() === 'sm' || size() === 'md'"
           [class.h-2]="size() === 'sm' || size() === 'md'"
-          [class.w-2.5]="size() === 'lg'"
-          [class.h-2.5]="size() === 'lg'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
-        ></div>
+      [ngClass]="{'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg'}"
+    ></div>
       </div>
     </div>
 
@@ -113,14 +112,13 @@
           class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
           [class.w-2]="size() === 'sm' || size() === 'md'"
           [class.h-2]="size() === 'sm' || size() === 'md'"
-          [class.w-2.5]="size() === 'lg'"
-          [class.h-2.5]="size() === 'lg'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
-        ></div>
+      [ngClass]="{'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg'}"
+    ></div>
       </div>
     </div>
 

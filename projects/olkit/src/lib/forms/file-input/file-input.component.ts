@@ -27,6 +27,21 @@ export class FileInputComponent {
   readonly title = input<string>('Nhấp để tải lên hoặc kéo và thả vào đây');
   readonly description = input<string>('Hỗ trợ SVG, PNG, JPG hoặc GIF (Tối đa 800x400px)');
   readonly size = input<FileInputSize>('md');
+
+  /**
+   * Padding theo size. Không dùng [class.p-1.5] trên template vì Angular
+   * cắt phần sau dấu chấm — nó render ra "p-1" (4px thay vì 6px).
+   */
+  readonly paddingClass = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'p-1';
+      case 'lg':
+        return 'p-2';
+      default:
+        return 'p-1.5';
+    }
+  });
   readonly accept = input<string>('*');
   readonly multiple = input<boolean>(false);
   readonly id = input<string>('');

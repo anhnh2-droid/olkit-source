@@ -39,6 +39,13 @@ export class SelectComponent {
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
   readonly leftIcon = input<boolean>(false);
+
+  /**
+   * Padding trái: 10 khi có icon, 3.5 khi không.
+   * Không dùng [class.ps-3.5] trên template vì Angular cắt phần sau dấu
+   * chấm — nó render ra "ps-3" (12px thay vì 14px).
+   */
+  readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
   readonly id = input<string>('');
 }
 
