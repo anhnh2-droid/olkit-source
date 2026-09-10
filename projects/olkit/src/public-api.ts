@@ -55,6 +55,7 @@ export * from './lib/drawer/drawer-footer.component';
 // 15. Dropdown
 export * from './lib/dropdown/dropdown.component';
 export * from './lib/dropdown/dropdown-item.component';
+export * from './lib/dropdown/dropdown-header.component';
 
 // 16. Footer
 export * from './lib/footer/footer.component';
