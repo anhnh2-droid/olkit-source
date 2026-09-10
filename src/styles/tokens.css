@@ -149,6 +149,33 @@
   --border-danger: var(--color-red-300);
   --border-warning: var(--color-orange-300);
   --border-info: var(--color-brand-300);
+
+  /* ---- Bổ sung 20 token Figma có mà code thiếu (đối chiếu 2026-09-11) ----
+     Figma đặt tên bg-neutral-* và text-fg-*, code bỏ tiền tố cho gọn. */
+  --bg-white: var(--color-white);
+  --bg-gray: var(--color-gray-300);
+  --bg-danger-medium: var(--color-red-100);
+  --bg-success-medium: var(--color-green-100);
+  --bg-warning-soft: var(--color-orange-50);
+  --bg-warning-strongest: var(--color-orange-800);
+
+  --border-dark: var(--color-gray-800);
+  --border-dark-subtle: var(--color-gray-800);
+  --border-light-medium: var(--color-gray-100);
+  --border-buffer-medium: var(--color-white);
+  --border-buffer-strong: var(--color-white);
+  --border-buffer-gradient-secondary: var(--color-gray-50);
+  --border-orange: var(--color-orange-400);
+  --border-purple: var(--color-purple-500);
+
+  /* Màu chữ phụ — dùng cho chart, tag, biểu tượng môn học. Không phải màu
+     trạng thái: warning vẫn là orange. */
+  --text-cyan: var(--color-cyan-600);
+  --text-indigo: var(--color-indigo-600);
+  --text-lime: var(--color-lime-600);
+  --text-pink: var(--color-pink-600);
+  --text-purple: var(--color-purple-600);
+  --text-yellow: var(--color-yellow-400);
 }
 
 /* =============================================================================
@@ -237,6 +264,30 @@
   --border-danger: var(--color-red-600);
   --border-warning: var(--color-orange-500);
   --border-info: var(--color-brand-600);
+
+  /* 20 token bổ sung — giá trị mode Modern (dark) của Figma */
+  --bg-white: var(--color-white);
+  --bg-gray: var(--color-gray-600);
+  --bg-danger-medium: var(--color-red-900);
+  --bg-success-medium: var(--color-green-900);
+  --bg-warning-soft: var(--color-orange-950);
+  --bg-warning-strongest: var(--color-orange-800);
+
+  --border-dark: var(--color-gray-600);
+  --border-dark-subtle: var(--color-gray-700);
+  --border-light-medium: var(--color-gray-700);
+  --border-buffer-medium: var(--color-gray-900);
+  --border-buffer-strong: var(--color-gray-800);
+  --border-buffer-gradient-secondary: var(--color-gray-950);
+  --border-orange: var(--color-orange-400);
+  --border-purple: var(--color-purple-500);
+
+  --text-cyan: var(--color-cyan-500);
+  --text-indigo: var(--color-indigo-500);
+  --text-lime: var(--color-lime-500);
+  --text-pink: var(--color-pink-500);
+  --text-purple: var(--color-purple-500);
+  --text-yellow: var(--color-yellow-400);
 }
 
 /* =============================================================================

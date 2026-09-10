@@ -198,6 +198,30 @@
   --color-danger-subtle: var(--border-danger-subtle, #FFCCD3);
   --color-warning-subtle: var(--border-warning-subtle, #FCD9BD);
 
+  /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
+  --color-bg-white: var(--bg-white, #FFFFFF);
+  --color-bg-gray: var(--bg-gray, #D1D5DB);
+  --color-danger-medium: var(--bg-danger-medium, #FFE4E6);
+  --color-success-medium: var(--bg-success-medium, #D0FAE5);
+  --color-warning-soft: var(--bg-warning-soft, #FFF8F1);
+  --color-warning-strongest: var(--bg-warning-strongest, #8A2C0D);
+
+  --color-border-dark: var(--border-dark, #1E2939);
+  --color-border-dark-subtle: var(--border-dark-subtle, #1E2939);
+  --color-border-light-medium: var(--border-light-medium, #F3F4F6);
+  --color-buffer-medium: var(--border-buffer-medium, #FFFFFF);
+  --color-buffer-strong: var(--border-buffer-strong, #FFFFFF);
+  --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #F9FAFB);
+  --color-border-orange: var(--border-orange, #FF8A4C);
+  --color-border-purple: var(--border-purple, #AD46FF);
+
+  --color-fg-cyan: var(--text-cyan, #0092B8);
+  --color-fg-indigo: var(--text-indigo, #544BD4);
+  --color-fg-lime: var(--text-lime, #5EA500);
+  --color-fg-pink: var(--text-pink, #D93B84);
+  --color-fg-purple: var(--text-purple, #9810FA);
+  --color-fg-yellow: var(--text-yellow, #FFC022);
+
   /* Surface Aliases */
   --color-surface-raised: var(--bg-primary, #FFFFFF);
   --color-surface-sunken: var(--bg-secondary, #F9FAFB);
