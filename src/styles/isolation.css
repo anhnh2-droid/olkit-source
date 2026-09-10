@@ -61,6 +61,22 @@ ol-button > button.rounded-md { border-radius: var(--radius-md, 12px) !important
 ol-button > button.rounded-xl { border-radius: var(--radius-xl, 24px) !important; }
 ol-button > button.rounded-full { border-radius: var(--radius-full, 9999px) !important; }
 
+/* Kích thước icon trong button (Figma: xs 14 · sm/base/l 16 · xl 20; bản
+   chỉ-icon 14/16/20). Icon vào qua ng-content nên nằm ngoài encapsulation
+   của ol-button — nếu CSS ngoài đặt lại width/height cho svg thì icon sẽ
+   lệch, nên chốt lại ở đây giống cách đã làm với padding và height. */
+ol-button > button.ol-btn-ico-14 ol-icon,
+ol-button > button.ol-btn-ico-14 ol-icon > span { width: 14px !important; height: 14px !important; }
+ol-button > button.ol-btn-ico-16 ol-icon,
+ol-button > button.ol-btn-ico-16 ol-icon > span { width: 16px !important; height: 16px !important; }
+ol-button > button.ol-btn-ico-20 ol-icon,
+ol-button > button.ol-btn-ico-20 ol-icon > span { width: 20px !important; height: 20px !important; }
+
+/* Loading: spinner đứng thay icon. */
+ol-button > button.ol-btn-loading ol-icon,
+ol-button > button.ol-btn-loading > svg:not(.animate-spin),
+ol-button > button.ol-btn-loading > img { display: none !important; }
+
 /* 2. Download App Button Isolation */
 ol-download-app-button {
   display: inline-block;

@@ -139,6 +139,12 @@
   --bg-focus-ring: var(--color-brand-200);
   --border-brand-subtle: var(--color-brand-200);
   --border-brand-light: var(--color-brand-500);
+  /* Viền nhạt cho focus ring theo Figma colors/border/border-*-subtle.
+     Trước đây thiếu hẳn nên button phải mượn bậc primitive (emerald-300…)
+     và ra sai màu so với thiết kế. */
+  --border-success-subtle: var(--color-green-200);
+  --border-danger-subtle: var(--color-red-200);
+  --border-warning-subtle: var(--color-orange-200);
   --border-success: var(--color-green-300);
   --border-danger: var(--color-red-300);
   --border-warning: var(--color-orange-300);
@@ -224,6 +230,9 @@
   --bg-focus-ring: var(--color-brand-800);
   --border-brand-subtle: var(--color-brand-800);
   --border-brand-light: var(--color-brand-400);
+  --border-success-subtle: var(--color-green-900);
+  --border-danger-subtle: var(--color-red-900);
+  --border-warning-subtle: var(--color-orange-900);
   --border-success: var(--color-green-600);
   --border-danger: var(--color-red-600);
   --border-warning: var(--color-orange-500);

@@ -45,6 +45,59 @@ describe('ButtonComponent', () => {
     }
   });
 
+
+  /**
+   * Khoá bảng màu theo Figma ol-button (node 1146:24616), size base, solid.
+   * Lệch bảng này nghĩa là code đã trôi khỏi thiết kế.
+   */
+  describe('bảng màu solid khớp Figma', () => {
+    const CASES: { color: string; expect: string[] }[] = [
+      // Brand #2B4182 / hover #203165
+      { color: 'brand', expect: ['bg-brand-700', 'hover:bg-brand-800'] },
+      // Secondary nền #F9FAFB, khác Tertiary (nền trắng)
+      { color: 'secondary', expect: ['bg-neutral-secondary', 'hover:bg-neutral-tertiary'] },
+      { color: 'tertiary', expect: ['bg-white', 'hover:bg-neutral-secondary'] },
+      // Success #007A55 / hover #006045
+      { color: 'success', expect: ['bg-green-700', 'hover:bg-green-800'] },
+      // Danger #C70036 / hover #A50036
+      { color: 'danger', expect: ['bg-red-700', 'hover:bg-red-800'] },
+      // Warning #B43403 / hover #8A2C0D — bậc 700/800, không phải 500/600
+      { color: 'warning', expect: ['bg-orange-700', 'hover:bg-orange-800'] },
+      // Dark #1E2939 / hover #101828
+      { color: 'dark', expect: ['bg-gray-800', 'hover:bg-gray-900'] },
+      // Ghost: trong suốt, hover #F9FAFB
+      { color: 'ghost', expect: ['bg-transparent', 'hover:bg-neutral-secondary'] },
+    ];
+
+    for (const { color, expect: wanted } of CASES) {
+      it(`color=${color}`, () => {
+        fixture.componentRef.setInput('color', color);
+        fixture.detectChanges();
+        const cls = fixture.componentInstance.buttonClasses();
+        for (const w of wanted) expect(cls).toContain(w);
+      });
+    }
+  });
+
+  /** Figma dùng colors/border/border-*-subtle cho focus ring, không phải bậc primitive. */
+  describe('focus ring dùng token semantic của Figma', () => {
+    const RINGS: Record<string, string> = {
+      success: 'focus:ring-success-subtle',
+      danger: 'focus:ring-danger-subtle',
+      warning: 'focus:ring-warning-subtle',
+      dark: 'focus:ring-border',
+      ghost: 'focus:ring-border-light',
+    };
+
+    for (const [color, ring] of Object.entries(RINGS)) {
+      it(`${color} -> ${ring}`, () => {
+        fixture.componentRef.setInput('color', color);
+        fixture.detectChanges();
+        expect(fixture.componentInstance.buttonClasses()).toContain(ring);
+      });
+    }
+  });
+
   it('gắn class đánh dấu để CSS áp size cho icon con', () => {
     fixture.componentRef.setInput('size', 'xl');
     fixture.detectChanges();

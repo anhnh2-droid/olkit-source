@@ -215,7 +215,7 @@ export class ButtonComponent {
             'hover:bg-green-700',
             'hover:text-white',
             'active:bg-green-800',
-            'focus:ring-emerald-300',
+            'focus:ring-success-subtle',
             'dark:border-emerald-500',
             'dark:text-emerald-400',
             'dark:hover:bg-emerald-600',
@@ -231,7 +231,7 @@ export class ButtonComponent {
             'hover:bg-red-700',
             'hover:text-white',
             'active:bg-red-800',
-            'focus:ring-rose-300',
+            'focus:ring-danger-subtle',
             'dark:border-rose-500',
             'dark:text-rose-400',
             'dark:hover:bg-rose-600',
@@ -247,7 +247,7 @@ export class ButtonComponent {
             'hover:bg-orange-500',
             'hover:text-white',
             'active:bg-orange-600',
-            'focus:ring-orange-300',
+            'focus:ring-warning-subtle',
             'dark:border-orange-500',
             'dark:text-orange-400',
             'dark:hover:bg-orange-600',
@@ -322,31 +322,53 @@ export class ButtonComponent {
       // Solid variants
       switch (c) {
         case 'ghost':
+          // Figma Ghost: nền trong suốt, chữ text-heading, hover bg-secondary
+          // #F9FAFB (code cũ dùng gray-100 #F3F4F6 — đậm hơn một bậc).
           classes.push(
-            'text-body',
+            'text-heading',
             'bg-transparent',
             'border-transparent',
-            'hover:bg-gray-100',
-            'active:bg-gray-200',
-            'focus:ring-gray-200',
-            'dark:text-gray-300',
+            'shadow-none',
+            'hover:bg-neutral-secondary',
+            'active:bg-neutral-tertiary',
+            'focus:ring-border-light',
+            'dark:text-gray-200',
             'dark:hover:bg-gray-800',
           );
           break;
-        case 'tertiary':
-        case 'alternative':
         case 'secondary':
-          // White Button in Figma (border-default, text-heading, hover bg-neutral-secondary)
+        case 'alternative':
+          // Figma Secondary: nền bg-secondary #F9FAFB, hover #F3F4F6, chữ
+          // text-body #4A5565. Khác Tertiary ở nền (trắng) — trước đây code
+          // gộp chung nên Secondary bị hiển thị nền trắng.
           classes.push(
-            'text-heading',
+            'text-body',
+            'bg-neutral-secondary',
+            'border',
+            'border-default',
+            'hover:bg-neutral-tertiary',
+            'hover:text-heading',
+            'active:bg-neutral-tertiary',
+            'focus:ring-brand-100',
+            'dark:bg-gray-800',
+            'dark:text-gray-200',
+            'dark:border-gray-700',
+            'dark:hover:bg-gray-700',
+          );
+          break;
+        case 'tertiary':
+          // Figma Tertiary: nền trắng, hover bg-secondary #F9FAFB.
+          classes.push(
+            'text-body',
             'bg-white',
             'border',
             'border-default',
             'hover:bg-neutral-secondary',
+            'hover:text-heading',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-100',
             'dark:bg-gray-900',
-            'dark:text-gray-100',
+            'dark:text-gray-200',
             'dark:border-gray-700',
             'dark:hover:bg-gray-800',
           );
@@ -358,7 +380,7 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-gray-200',
             'active:bg-gray-300',
-            'focus:ring-gray-200',
+            'focus:ring-border-light',
             'dark:bg-gray-800',
             'dark:text-white',
             'dark:hover:bg-gray-700',
@@ -371,7 +393,7 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-gray-900',
             'active:bg-gray-950',
-            'focus:ring-gray-500',
+            'focus:ring-border',
             'dark:bg-gray-800',
             'dark:hover:bg-gray-700',
           );
@@ -386,7 +408,7 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-green-800',
             'active:bg-green-900',
-            'focus:ring-emerald-300',
+            'focus:ring-success-subtle',
             'dark:bg-emerald-600',
             'dark:hover:bg-emerald-700',
           );
@@ -401,23 +423,25 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-red-800',
             'active:bg-red-900',
-            'focus:ring-rose-300',
+            'focus:ring-danger-subtle',
             'dark:bg-rose-600',
             'dark:hover:bg-rose-700',
           );
           break;
         case 'yellow':
         case 'warning':
-          // Figma Orange: #FF5A1F, hover #D03801, active #B43403
+          // Figma ol-button Warning: nền orange/700 #B43403, hover orange/800
+          // #8A2C0D. Trước đây code lấy bậc 500/600 nên ra cam sáng hơn hẳn
+          // thiết kế (#FF5A1F) và chữ trắng không đủ tương phản.
           classes.push(
             'text-white',
-            'bg-orange-500',
+            'bg-orange-700',
             'border-transparent',
-            'hover:bg-orange-600',
-            'active:bg-orange-700',
-            'focus:ring-orange-300',
-            'dark:bg-orange-600',
-            'dark:hover:bg-orange-700',
+            'hover:bg-orange-800',
+            'active:bg-orange-900',
+            'focus:ring-warning-subtle',
+            'dark:bg-orange-700',
+            'dark:hover:bg-orange-800',
           );
           break;
         case 'purple':

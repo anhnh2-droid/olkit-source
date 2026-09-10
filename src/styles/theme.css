@@ -186,6 +186,7 @@
   --color-default-strong: var(--border-default-strong, #99A1AF);
   --color-border: var(--border-default, #E5E7EB);
   --color-border-subtle: var(--border-default-subtle, #F3F4F6);
+  --color-border-light: var(--border-light, #F3F4F6);
   --color-border-medium: var(--border-default-medium, #D1D5DC);
   --color-border-strong: var(--border-default-strong, #99A1AF);
   --color-border-brand: var(--border-brand, #2B4182);
@@ -193,6 +194,9 @@
   --color-focus-ring: var(--bg-focus-ring, #D2DCFA);
   --color-brand-subtle: var(--border-brand-subtle, #D2DCFA);
   --color-brand-light: var(--border-brand-light, #6D7FB3);
+  --color-success-subtle: var(--border-success-subtle, #A4F4CF);
+  --color-danger-subtle: var(--border-danger-subtle, #FFCCD3);
+  --color-warning-subtle: var(--border-warning-subtle, #FCD9BD);
 
   /* Surface Aliases */
   --color-surface-raised: var(--bg-primary, #FFFFFF);
