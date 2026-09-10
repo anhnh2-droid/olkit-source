@@ -30,22 +30,35 @@ ol-button > button.px-4 { padding-left: var(--spacing-4, 1rem) !important; paddi
 ol-button > button.px-4\.5 { padding-left: var(--spacing-4_5, 1.125rem) !important; padding-right: var(--spacing-4_5, 1.125rem) !important; }
 ol-button > button.px-5 { padding-left: var(--spacing-5, 1.25rem) !important; padding-right: var(--spacing-5, 1.25rem) !important; }
 ol-button > button.px-6 { padding-left: var(--spacing-6, 1.5rem) !important; padding-right: var(--spacing-6, 1.5rem) !important; }
+ol-button > button.px-6\.5 { padding-left: 1.625rem !important; padding-right: 1.625rem !important; }
 
 ol-button > button.py-1\.5 { padding-top: var(--spacing-1_5, 0.375rem) !important; padding-bottom: var(--spacing-1_5, 0.375rem) !important; }
 ol-button > button.py-2 { padding-top: var(--spacing-2, 0.5rem) !important; padding-bottom: var(--spacing-2, 0.5rem) !important; }
 ol-button > button.py-2\.5 { padding-top: var(--spacing-2_5, 0.625rem) !important; padding-bottom: var(--spacing-2_5, 0.625rem) !important; }
 ol-button > button.py-3 { padding-top: var(--spacing-3, 0.75rem) !important; padding-bottom: var(--spacing-3, 0.75rem) !important; }
+ol-button > button.py-3\.5 { padding-top: var(--spacing-3_5, 0.875rem) !important; padding-bottom: var(--spacing-3_5, 0.875rem) !important; }
 
-/* Button Heights */
+/* Button Heights — khớp Figma: xs=32 sm=36 md=40 lg=48 xl=52 */
 ol-button > button.h-8 { height: 2rem !important; }
 ol-button > button.h-9 { height: 2.25rem !important; }
 ol-button > button.h-10 { height: 2.5rem !important; }
 ol-button > button.h-11 { height: 2.75rem !important; }
 ol-button > button.h-12 { height: 3rem !important; }
+ol-button > button.h-13 { height: 3.25rem !important; }
 
-/* Button Gap & Radii */
+/* Icon-only (vuông) */
+ol-button > button.w-8 { width: 2rem !important; }
+ol-button > button.w-9 { width: 2.25rem !important; }
+ol-button > button.w-10 { width: 2.5rem !important; }
+ol-button > button.w-12 { width: 3rem !important; }
+ol-button > button.w-13 { width: 3.25rem !important; }
+
+/* Button Gap & Radii
+   rounded-md là bo góc mặc định của MỌI button không phải pill — trước đây
+   không được bảo vệ. Fallback lấy đúng thang token (md=12px, xl=24px). */
 ol-button > button.gap-1\.5 { gap: var(--spacing-1_5, 0.375rem) !important; }
-ol-button > button.rounded-xl { border-radius: var(--radius-xl, 20px) !important; }
+ol-button > button.rounded-md { border-radius: var(--radius-md, 12px) !important; }
+ol-button > button.rounded-xl { border-radius: var(--radius-xl, 24px) !important; }
 ol-button > button.rounded-full { border-radius: var(--radius-full, 9999px) !important; }
 
 /* 2. Download App Button Isolation */
@@ -64,4 +77,4 @@ ol-download-app-button > button {
 
 ol-download-app-button .px-5 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
 ol-download-app-button .py-3 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
-ol-download-app-button .rounded-2xl { border-radius: 1.5rem !important; }
+ol-download-app-button .rounded-2xl { border-radius: var(--radius-2xl, 24px) !important; }

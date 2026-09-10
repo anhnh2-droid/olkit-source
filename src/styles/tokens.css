@@ -130,9 +130,9 @@
   /* 1. Colors / Text - Dark */
   --text-white: #FFFFFF;
   --text-black: #FFFFFF;
-  --text-heading: #F8FAFC;
-  --text-body: #94A3B8;
-  --text-body-subtle: #64748B;
+  --text-heading: var(--color-white);
+  --text-body: var(--color-gray-400);
+  --text-body-subtle: var(--color-gray-400);
 
   --text-brand: var(--color-brand-400);
   --text-brand-strong: var(--color-brand-300);
@@ -148,15 +148,15 @@
   --text-disabled: var(--color-gray-600);
 
   /* 2. Colors / Background - Dark */
-  --bg-primary: #0F172A;
-  --bg-primary-soft: #0B0F19;
-  --bg-primary-medium: #1E293B;
-  --bg-primary-strong: #334155;
+  --bg-primary: var(--color-gray-950);
+  --bg-primary-soft: var(--color-gray-900);
+  --bg-primary-medium: var(--color-gray-800);
+  --bg-primary-strong: var(--color-gray-700);
 
-  --bg-secondary: #1E293B;
-  --bg-secondary-soft: #1E293B;
-  --bg-secondary-medium: #334155;
-  --bg-secondary-strong: #475569;
+  --bg-secondary: var(--color-gray-950);
+  --bg-secondary-soft: var(--color-gray-900);
+  --bg-secondary-medium: var(--color-gray-800);
+  --bg-secondary-strong: var(--color-gray-700);
 
   /* Tertiary & Quaternary — Figma Modern (dark) dùng thang gray */
   --bg-tertiary: var(--color-gray-800);
@@ -166,40 +166,40 @@
   --bg-quaternary-medium: var(--color-gray-600);
 
   --bg-brand: var(--color-brand-600);
-  --bg-brand-soft: #172554;
-  --bg-brand-softer: #0F172A;
-  --bg-brand-medium: #1E3A8A;
+  --bg-brand-soft: var(--color-brand-900);
+  --bg-brand-softer: var(--color-brand-950);
+  --bg-brand-medium: var(--color-brand-800);
   --bg-brand-strong: var(--color-brand-500);
 
-  --bg-dark: #1E293B;
-  --bg-dark-strong: #0F172A;
-  --bg-disabled: #1E293B;
+  --bg-dark: var(--color-gray-800);
+  --bg-dark-strong: var(--color-gray-700);
+  --bg-disabled: var(--color-gray-800);
 
-  --bg-warning: #9A3412;
-  --bg-warning-medium: #431407;
-  --bg-warning-strong: #C2410C;
-  --bg-success: #15803D;
-  --bg-success-soft: #052E16;
-  --bg-danger: #B91C1C;
-  --bg-danger-soft: #450A0A;
+  --bg-warning: var(--color-orange-600);
+  --bg-warning-medium: var(--color-orange-900);
+  --bg-warning-strong: var(--color-orange-700);
+  --bg-success: var(--color-green-600);
+  --bg-success-soft: var(--color-green-950);
+  --bg-danger: var(--color-red-700);
+  --bg-danger-soft: var(--color-red-950);
 
   /* 3. Colors / Border - Dark */
-  --border-buffer: #020617;
-  --border-muted: #0F172A;
-  --border-light-subtle: #1E293B;
-  --border-light: #334155;
-  --border-default-subtle: #1E293B;
-  --border-default: #334155;
-  --border-default-medium: #475569;
-  --border-default-strong: #64748B;
+  --border-buffer: var(--color-gray-950);
+  --border-muted: var(--color-gray-900);
+  --border-light-subtle: var(--color-gray-900);
+  --border-light: var(--color-gray-800);
+  --border-default-subtle: var(--color-gray-900);
+  --border-default: var(--color-gray-800);
+  --border-default-medium: var(--color-gray-700);
+  --border-default-strong: var(--color-gray-600);
 
   --border-brand: var(--color-brand-500);
-  --border-brand-subtle: #1E3A8A;
+  --border-brand-subtle: var(--color-brand-800);
   --border-brand-light: var(--color-brand-400);
-  --border-success: #166534;
-  --border-danger: #991B1B;
-  --border-warning: #9A3412;
-  --border-info: #1E40AF;
+  --border-success: var(--color-green-600);
+  --border-danger: var(--color-red-600);
+  --border-warning: var(--color-orange-500);
+  --border-info: var(--color-brand-600);
 }
 
 /* =============================================================================

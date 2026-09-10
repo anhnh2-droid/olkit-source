@@ -39,6 +39,11 @@
   --spacing-56: 14rem;
   --spacing-60: 15rem;
   --spacing-64: 16rem;
+  /* Bổ sung theo Figma spacing/*: px + 3 bậc cao còn thiếu */
+  --spacing-px: 1px;
+  --spacing-72: 18rem;
+  --spacing-80: 20rem;
+  --spacing-96: 24rem;
 
   /* 2. Border Radius Scale - Standard Figma Ôn Luyện Design System */
   --radius-none: 0px;
@@ -102,6 +107,10 @@
   --shadow-2xl: 0px 25px 50px -12px rgba(29, 41, 61, 0.25);
   --shadow-inner: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
   --shadow-top: 0px -1px 14px 0px rgba(19, 28, 52, 0.1);
+  /* Shadow thương hiệu — theo effect style Figma shadow-brand / shadow-brand-sm.
+     Dùng brand-700 #2B4182 thay vì đen trung tính. */
+  --shadow-brand: 0px 4px 6px 0px rgba(43, 65, 130, 0.24), 0px 10px 15px -3px rgba(43, 65, 130, 0.18);
+  --shadow-brand-sm: 0px 2px 4px 0px rgba(43, 65, 130, 0.16);
 
   /* 5. Container Max Widths */
   --container-xs: 20rem;
@@ -131,6 +140,7 @@
   --color-brand-700: var(--color-brand-700, #2B4182);
   --color-brand-800: var(--color-brand-800, #203165);
   --color-brand-900: var(--color-brand-900, #152147);
+  --color-brand-850: var(--color-brand-850, #1C274C);
   --color-brand-950: var(--color-brand-950, #0D142B);
 
   /* Semantic Theme Tokens - Dynamically mapped to CSS variables */
