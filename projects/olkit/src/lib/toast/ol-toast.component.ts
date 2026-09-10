@@ -44,7 +44,7 @@ const ICON_CLASSES: Record<string, string> = {
   danger: 'text-rose-600 dark:text-rose-400',
   warning: 'text-amber-600 dark:text-amber-400',
   info: 'text-brand-600 dark:text-brand-400',
-  neutral: 'text-gray-600 dark:text-gray-400',
+  neutral: 'text-body',
 };
 
 @Component({

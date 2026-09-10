@@ -175,13 +175,13 @@ export class IconComponent {
       case 'white':
         return 'text-white';
       case 'primary':
-        return 'text-gray-900 dark:text-white';
+        return 'text-heading';
       case 'secondary':
-        return 'text-gray-600 dark:text-gray-300';
+        return 'text-body';
       case 'brand':
         return 'text-brand-600 dark:text-brand-400';
       case 'muted':
-        return 'text-gray-400 dark:text-gray-500';
+        return 'text-disabled';
       case 'success':
         return 'text-green-600 dark:text-green-400';
       case 'danger':

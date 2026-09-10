@@ -77,15 +77,15 @@ export class OlAccordionItemComponent {
       : 'cursor-not-allowed opacity-60';
       
     const state = this.isOpen() 
-      ? (isFlush ? 'text-gray-900 dark:text-white font-semibold' : 'bg-gray-50 dark:bg-gray-800/80 text-gray-900 dark:text-white font-semibold')
-      : (isFlush ? 'text-gray-700 dark:text-gray-300 font-medium' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 font-medium');
+      ? (isFlush ? 'text-heading font-semibold' : 'bg-neutral-tertiary/80 text-heading font-semibold')
+      : (isFlush ? 'text-body font-medium' : 'bg-neutral-primary text-body font-medium');
     
     return `${base} ${interactive} ${state}`;
   });
   
   readonly chevronClasses = computed(() => {
-    const base = 'text-gray-400 dark:text-gray-500 transition-transform duration-200 shrink-0';
-    const rotation = this.isOpen() ? 'rotate-180 text-gray-700 dark:text-gray-200' : 'rotate-0';
+    const base = 'text-disabled transition-transform duration-200 shrink-0';
+    const rotation = this.isOpen() ? 'rotate-180 text-body' : 'rotate-0';
     
     return `${base} ${rotation}`;
   });
@@ -99,9 +99,9 @@ export class OlAccordionItemComponent {
 
   readonly bodyClasses = computed(() => {
     if (this.isFlush()) {
-      return 'px-0 pt-1 pb-4 text-base text-gray-600 dark:text-gray-300 leading-relaxed';
+      return 'px-0 pt-1 pb-4 text-base text-body leading-relaxed';
     }
-    return 'border-t border-gray-200 dark:border-gray-700 px-5 py-4 text-base text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-900 leading-relaxed';
+    return 'border-t border-default px-5 py-4 text-base text-body bg-neutral-primary leading-relaxed';
   });
   
   // Methods

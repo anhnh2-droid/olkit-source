@@ -5,7 +5,7 @@
       <select
         [value]="currentIndex()"
         (change)="selectTab($any($event.target).selectedIndex)"
-        class="w-full appearance-none rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 py-2.5 pl-3.5 pr-10 text-sm font-medium text-gray-900 dark:text-white shadow-xs focus:border-brand-500 focus:outline-hidden focus:ring-1 focus:ring-brand-500 cursor-pointer"
+        class="w-full appearance-none rounded-lg border border-gray-300 dark:border-gray-700 bg-neutral-primary py-2.5 pl-3.5 pr-10 text-sm font-medium text-heading shadow-xs focus:border-brand-500 focus:outline-hidden focus:ring-1 focus:ring-brand-500 cursor-pointer"
       >
         @for (item of items(); track item.tabId(); let i = $index) {
           <option [value]="i" [disabled]="item.disabled()">
@@ -13,7 +13,7 @@
           </option>
         }
       </select>
-      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 dark:text-gray-400">
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-body-subtle">
         <ol-icon name="angle-down" size="xs" />
       </div>
     </div>
@@ -30,17 +30,17 @@
     <div
       [class]="
         mobile() && (variant() === 'button' || variant() === 'boxed')
-          ? 'p-3 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs w-full max-w-md'
+          ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs w-full max-w-md'
           : mobile() && variant() === 'button-group'
-            ? 'bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs divide-y divide-gray-200 dark:divide-gray-800 overflow-hidden w-full max-w-md'
+            ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs divide-y divide-gray-200 dark:divide-gray-800 overflow-hidden w-full max-w-md'
             : isVertical()
               ? (variant() === 'vertical-list' ? 'w-full md:w-64 shrink-0' : 'w-full md:w-44 shrink-0')
               : variant() === 'button' || variant() === 'boxed'
-                ? 'p-3 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs inline-flex max-w-full overflow-x-auto'
+                ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
                 : variant() === 'button-group'
-                  ? 'bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs inline-flex divide-x divide-gray-200 dark:divide-gray-800 overflow-hidden max-w-full overflow-x-auto'
+                  ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex divide-x divide-gray-200 dark:divide-gray-800 overflow-hidden max-w-full overflow-x-auto'
                   : variant() === 'border-bottom' || variant() === 'underline'
-                    ? 'border-b border-gray-200 dark:border-gray-800 w-full'
+                    ? 'border-b border-default w-full'
                     : 'w-full'
       "
     >
@@ -52,7 +52,7 @@
               ? 'flex flex-col w-full'
               : isVertical()
                 ? (variant() === 'vertical-list'
-                    ? 'flex flex-col gap-1 p-2 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs'
+                    ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-2xl border border-default shadow-xs'
                     : 'flex flex-col gap-2.5')
                 : variant() === 'button' || variant() === 'boxed'
                   ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
@@ -90,7 +90,7 @@
                     : variant() === 'default'
                       ? (i === currentIndex()
                           ? 'text-brand-600 dark:text-brand-400 font-semibold'
-                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white')
+                          : 'text-body hover:text-gray-900 dark:hover:text-white')
                       : variant() === 'border-bottom' || variant() === 'underline'
                         ? (i === currentIndex()
                             ? 'border-b-2 border-brand-600 text-brand-600 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
@@ -122,11 +122,11 @@
             <!-- User select format with Avatar (Figma #1149:80606) -->
             @if (item.avatar()) {
               <div class="inline-flex items-center gap-3 min-w-0 text-left">
-                <img [src]="item.avatar()!" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-gray-200 dark:border-gray-700" />
+                <img [src]="item.avatar()!" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-default" />
                 <div class="flex flex-col min-w-0">
-                  <span class="truncate font-medium text-xs leading-tight text-gray-900 dark:text-white">{{ item.displayLabel() }}</span>
+                  <span class="truncate font-medium text-xs leading-tight text-heading">{{ item.displayLabel() }}</span>
                   @if (item.helper()) {
-                    <span class="truncate text-[11px] text-gray-500 dark:text-gray-400 font-normal leading-tight">{{ item.helper() }}</span>
+                    <span class="truncate text-[11px] text-body-subtle font-normal leading-tight">{{ item.helper() }}</span>
                   }
                 </div>
               </div>

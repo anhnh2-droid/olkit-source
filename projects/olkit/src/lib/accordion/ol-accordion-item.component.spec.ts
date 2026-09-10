@@ -274,16 +274,14 @@ describe('OlAccordionItemComponent', () => {
       component.isOpen.set(true);
       const classes = component.headerClasses();
       
-      expect(classes).toContain('text-gray-900');
-      expect(classes).toContain('dark:text-white');
+      expect(classes).toContain('text-heading');
     });
 
     it('should have default color when closed', () => {
       component.isOpen.set(false);
       const classes = component.headerClasses();
 
-      expect(classes).toContain('text-gray-700');
-      expect(classes).toContain('dark:text-gray-200');
+      expect(classes).toContain('text-body');
     });
 
     it('should have hover classes when not disabled', () => {

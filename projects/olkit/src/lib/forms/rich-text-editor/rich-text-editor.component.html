@@ -1,6 +1,6 @@
 <div class="w-full">
   @if (label()) {
-    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
       {{ label() }}
     </label>
   }
@@ -12,7 +12,7 @@
         type="button"
         (click)="formatText('**', '**', 'chữ in đậm')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="In đậm (Bold)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,7 +24,7 @@
         type="button"
         (click)="formatText('*', '*', 'chữ in nghiêng')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="In nghiêng (Italic)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,7 +36,7 @@
         type="button"
         (click)="formatText('~~', '~~', 'chữ gạch ngang')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Gạch ngang (Strikethrough)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -50,7 +50,7 @@
         type="button"
         (click)="insertLink()"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Chèn liên kết (Link)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -62,7 +62,7 @@
         type="button"
         (click)="insertCodeBlock()"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Khối mã (Code)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,7 +76,7 @@
         type="button"
         (click)="insertList(false)"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Danh sách dấu chấm (Bullet List)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,7 +88,7 @@
         type="button"
         (click)="insertList(true)"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Danh sách đánh số (Numbered List)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,7 +100,7 @@
         type="button"
         (click)="formatText('> ', '', 'Trích dẫn quan trọng...')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
         title="Trích dẫn (Quote)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,6 +125,6 @@
   </div>
 
   @if (helperText()) {
-    <p class="mt-1.5 text-xs text-gray-600 dark:text-gray-400">{{ helperText() }}</p>
+    <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }
 </div>

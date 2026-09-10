@@ -11,7 +11,7 @@
     <div class="flex flex-col gap-1.5 w-full">
       <!-- Label -->
       @if (label()) {
-        <label class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">
+        <label class="flex items-center gap-1 text-sm font-medium text-body">
           <span>{{ label() }}</span>
           @if (required()) {
             <span class="text-red-700 font-bold">*</span>
@@ -24,7 +24,7 @@
         <!-- Calendar Icon Prefix -->
         <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5">
           <svg
-            class="w-4 h-4 text-gray-500 dark:text-gray-400"
+            class="w-4 h-4 text-body-subtle"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -70,7 +70,7 @@
 
       <!-- Helper Text -->
       @if (helperText()) {
-        <p class="text-xs text-gray-500 dark:text-gray-400">
+        <p class="text-xs text-body-subtle">
           {{ helperText() }}
         </p>
       }

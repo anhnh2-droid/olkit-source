@@ -2,7 +2,7 @@
   <!-- Range Mode Footer: Realtime Range Summary & Action Buttons -->
   <div class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-gray-100 dark:border-gray-700">
     <!-- Range Summary Indicator -->
-    <div class="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300 w-full sm:w-auto">
+    <div class="flex items-center gap-1.5 text-xs text-body w-full sm:w-auto">
       <div class="w-2 h-2 rounded-full" [class.bg-emerald-500]="canApply()" [class.bg-amber-500]="!canApply() && state.rangeStart()" [class.bg-gray-300]="!state.rangeStart()"></div>
       <span class="font-medium truncate select-none">{{ rangeSummaryText() }}</span>
     </div>
@@ -12,7 +12,7 @@
       <button
         type="button"
         (click)="onCancel()"
-        class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors cursor-pointer select-none"
+        class="px-3 py-1.5 text-xs font-medium text-body bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors cursor-pointer select-none"
       >
         Hủy
       </button>

@@ -23,7 +23,7 @@
         class="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors shrink-0"
       >
         @if (toggleIcon() === 'plus-minus') {
-          <span class="w-4 h-4 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center text-xs font-mono font-bold leading-none text-gray-600 dark:text-gray-300">
+          <span class="w-4 h-4 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center text-xs font-mono font-bold leading-none text-body">
             {{ node().expanded ? '−' : '+' }}
           </span>
         } @else {
@@ -80,7 +80,7 @@
 
   <!-- Children Nodes (Indented 20px guide line + pl-5 child offset) -->
   @if (node().expanded && node().children && node().children!.length > 0) {
-    <div class="ml-5 space-y-1 mt-1 border-l border-gray-200 dark:border-gray-800 pl-5">
+    <div class="ml-5 space-y-1 mt-1 border-l border-default pl-5">
       @for (child of node().children; track child.id) {
         <ol-tree-node
           [node]="child"

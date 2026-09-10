@@ -3,13 +3,13 @@
   <div [class]="isVertical() ? 'w-full md:w-80 shrink-0' : 'w-full mb-6'">
     @if (isMobile()) {
       <!-- Mobile Layout -->
-      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700">
+      <div class="p-4 rounded-xl bg-neutral-tertiary/80 border border-default">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
             Bước {{ currentStep() + 1 }} / {{ steps().length }}
           </span>
           @if (steps()[currentStep()]; as activeStep) {
-            <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">
+            <span class="text-xs text-body-subtle font-medium">
               {{ activeStep.title() }}
             </span>
           }
@@ -35,7 +35,7 @@
             [class]="
               'flex items-center justify-between p-4 rounded-xl border transition-all duration-200 text-left ' +
               (step.effectiveState() === 'disabled'
-                ? 'opacity-50 cursor-not-allowed bg-gray-50 dark:bg-gray-800/40 border-gray-200 dark:border-gray-700'
+                ? 'opacity-50 cursor-not-allowed bg-neutral-tertiary/40 border-default'
                 : 'cursor-pointer hover:shadow-xs ') +
               (step.effectiveState() === 'active'
                 ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-950/40 dark:border-brand-400 shadow-xs ring-2 ring-brand-500/20'
@@ -43,7 +43,7 @@
                   ? 'border-brand-200 bg-brand-50/30 dark:bg-gray-800/80 dark:border-gray-700'
                   : step.effectiveState() === 'error'
                     ? 'border-red-500 bg-red-50/60 dark:bg-red-950/30'
-                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900')
+                    : 'border-default bg-neutral-primary')
             "
             [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
           >
@@ -58,7 +58,7 @@
                       ? 'bg-brand-600 text-white dark:bg-brand-600'
                       : step.effectiveState() === 'error'
                         ? 'bg-red-500 text-white'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400')
+                        : 'bg-neutral-tertiary text-body-subtle')
                 "
               >
                 @if (step.effectiveState() === 'completed') {
@@ -80,16 +80,16 @@
                     (step.effectiveState() === 'active'
                       ? 'font-bold text-brand-900 dark:text-brand-300'
                       : step.effectiveState() === 'completed'
-                        ? 'font-semibold text-gray-900 dark:text-white'
+                        ? 'font-semibold text-heading'
                         : step.effectiveState() === 'error'
                           ? 'font-semibold text-red-600 dark:text-red-400'
-                          : 'font-medium text-gray-600 dark:text-gray-400')
+                          : 'font-medium text-body')
                   "
                 >
                   {{ step.title() }}
                 </div>
                 @if (step.effectiveSubtitle()) {
-                  <div class="text-xs text-gray-400 dark:text-gray-500 truncate">
+                  <div class="text-xs text-disabled truncate">
                     {{ step.effectiveSubtitle() }}
                   </div>
                 }
@@ -151,7 +151,7 @@
                     ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                     : step.effectiveState() === 'error'
                       ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600')
+                      : 'bg-neutral-primary text-body-subtle border border-gray-300 dark:border-gray-600')
               "
               [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
             >
@@ -174,16 +174,16 @@
                   (step.effectiveState() === 'active'
                     ? 'font-bold text-brand-600 dark:text-brand-400'
                     : step.effectiveState() === 'completed'
-                      ? 'font-semibold text-gray-900 dark:text-white'
+                      ? 'font-semibold text-heading'
                       : step.effectiveState() === 'error'
                         ? 'font-semibold text-red-600 dark:text-red-400'
-                        : 'font-medium text-gray-500 dark:text-gray-400')
+                        : 'font-medium text-body-subtle')
                 "
               >
                 {{ step.title() }}
               </div>
               @if (step.effectiveSubtitle()) {
-                <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <div class="text-xs text-disabled mt-0.5">
                   {{ step.effectiveSubtitle() }}
                 </div>
               }
@@ -237,7 +237,7 @@
                         ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700')
+                          : 'bg-neutral-tertiary text-body-subtle border border-default')
                   "
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
@@ -265,7 +265,7 @@
                         ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 shadow-xs dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                          : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600')
+                          : 'bg-neutral-primary text-body-subtle border border-gray-300 dark:border-gray-600')
                   "
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
@@ -288,16 +288,16 @@
                       (step.effectiveState() === 'active'
                         ? 'font-bold text-brand-600 dark:text-brand-400'
                         : step.effectiveState() === 'completed'
-                          ? 'font-semibold text-gray-900 dark:text-white'
+                          ? 'font-semibold text-heading'
                           : step.effectiveState() === 'error'
                             ? 'font-semibold text-red-600 dark:text-red-400'
-                            : 'font-medium text-gray-500 dark:text-gray-400')
+                            : 'font-medium text-body-subtle')
                     "
                   >
                     {{ step.title() }}
                   </div>
                   @if (step.effectiveSubtitle()) {
-                    <div class="text-xs text-gray-400 dark:text-gray-500 hidden md:block">
+                    <div class="text-xs text-disabled hidden md:block">
                       {{ step.effectiveSubtitle() }}
                     </div>
                   }

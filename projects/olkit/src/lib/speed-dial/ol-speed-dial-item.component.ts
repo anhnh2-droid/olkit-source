@@ -21,11 +21,11 @@ import { SpeedDialType } from './ol-speed-dial.interface';
         type="button"
         [disabled]="disabled()"
         (click)="handleClick($event)"
-        class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/70 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-left"
+        class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-body rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/70 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-left"
         [class]="customClass()"
       >
         @if (icon()) {
-          <ol-icon [name]="icon()!" size="sm" class="shrink-0 text-gray-500 dark:text-gray-400"></ol-icon>
+          <ol-icon [name]="icon()!" size="sm" class="shrink-0 text-body-subtle"></ol-icon>
         }
         <span class="truncate flex-1">{{ label() }}</span>
       </button>
@@ -36,7 +36,7 @@ import { SpeedDialType } from './ol-speed-dial.interface';
         (click)="handleClick($event)"
         [olTooltip]="tooltip() || label()"
         [tooltipPosition]="tooltipPosition()"
-        class="flex items-center justify-center w-12 h-12 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
+        class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
         [class.rounded-xl]="type() === 'default'"
         [class.rounded-full]="type() === 'rounded'"
         [class]="customClass()"

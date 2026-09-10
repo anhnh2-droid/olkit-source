@@ -31,10 +31,10 @@
       class="inline-flex items-center gap-1.5 text-sm select-none"
       [class]="
         isCurrent()
-          ? 'font-medium text-gray-500 dark:text-gray-400'
+          ? 'font-medium text-body-subtle'
           : status() === 'hover'
             ? 'font-medium text-brand-600 dark:text-brand-400 cursor-pointer'
-            : 'font-medium text-gray-600 dark:text-gray-400'
+            : 'font-medium text-body'
       "
       [attr.aria-current]="isCurrent() ? 'page' : null"
     >
@@ -43,7 +43,7 @@
   }
 
   @if (!isCurrent() && showSeparator()) {
-    <span class="text-gray-400 dark:text-gray-500 flex items-center select-none" aria-hidden="true">
+    <span class="text-disabled flex items-center select-none" aria-hidden="true">
       @switch (effectiveSeparator()) {
         @case ('slash') {
           <span class="text-xs font-normal">/</span>

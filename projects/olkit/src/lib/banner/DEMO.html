@@ -11,10 +11,10 @@
     
     <!-- Header -->
     <div class="text-center space-y-4 py-8">
-      <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+      <h1 class="text-4xl font-bold text-heading">
         Banner Component
       </h1>
-      <p class="text-lg text-gray-600 dark:text-gray-400">
+      <p class="text-lg text-body">
         Full-width announcement component với variants, positions và localStorage persistence
       </p>
       <p class="text-sm text-gray-500">
@@ -24,11 +24,11 @@
 
     <!-- Basic Examples -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Basic Examples</h2>
+      <h2 class="text-2xl font-bold text-heading">Basic Examples</h2>
       
       <!-- Brand (default) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Brand (default)</h3>
+        <h3 class="text-sm font-semibold text-body">Brand (default)</h3>
         <ol-banner>
           Ôn Luyện ra mắt kho học liệu số mới cho giáo viên
         </ol-banner>
@@ -36,7 +36,7 @@
 
       <!-- Gradient -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Gradient</h3>
+        <h3 class="text-sm font-semibold text-body">Gradient</h3>
         <ol-banner variant="gradient">
           Chào mừng năm học mới 2024-2025! 🎉
         </ol-banner>
@@ -44,7 +44,7 @@
 
       <!-- Warning -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Warning</h3>
+        <h3 class="text-sm font-semibold text-body">Warning</h3>
         <ol-banner variant="warning">
           Hệ thống sẽ bảo trì vào 20:00 tối nay (khoảng 30 phút)
         </ol-banner>
@@ -52,7 +52,7 @@
 
       <!-- Dark -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Dark</h3>
+        <h3 class="text-sm font-semibold text-body">Dark</h3>
         <ol-banner variant="dark">
           Khám phá tính năng AI chấm bài tự động mới nhất
         </ol-banner>
@@ -60,7 +60,7 @@
 
       <!-- Subtle -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Subtle</h3>
+        <h3 class="text-sm font-semibold text-body">Subtle</h3>
         <ol-banner variant="subtle">
           Cập nhật phiên bản mới với nhiều cải tiến về hiệu suất
         </ol-banner>
@@ -69,11 +69,11 @@
 
     <!-- With Icon and Badge -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">With Icon and Badge</h2>
+      <h2 class="text-2xl font-bold text-heading">With Icon and Badge</h2>
       
       <!-- With Icon -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">With Icon</h3>
+        <h3 class="text-sm font-semibold text-body">With Icon</h3>
         <ol-banner
           variant="brand"
           icon="bullhorn">
@@ -83,7 +83,7 @@
 
       <!-- With Badge -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">With Badge</h3>
+        <h3 class="text-sm font-semibold text-body">With Badge</h3>
         <ol-banner
           variant="gradient"
           [showBadge]="true"
@@ -94,7 +94,7 @@
 
       <!-- Icon + Badge -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Icon + Badge</h3>
+        <h3 class="text-sm font-semibold text-body">Icon + Badge</h3>
         <ol-banner
           variant="brand"
           icon="sparkles"
@@ -107,11 +107,11 @@
 
     <!-- Positions -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Positions</h2>
+      <h2 class="text-2xl font-bold text-heading">Positions</h2>
       
       <!-- Top Sticky (default) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Top Sticky (default)</h3>
+        <h3 class="text-sm font-semibold text-body">Top Sticky (default)</h3>
         <ol-banner position="top-sticky">
           Sticky banner - Cuộn trang để xem hiệu ứng
         </ol-banner>
@@ -119,7 +119,7 @@
 
       <!-- Inline -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Inline</h3>
+        <h3 class="text-sm font-semibold text-body">Inline</h3>
         <ol-banner position="inline" variant="subtle">
           Inline banner - Hiển thị như một block bình thường
         </ol-banner>
@@ -127,14 +127,14 @@
 
       <!-- Bottom Floating -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Bottom Floating (check bottom of page)</h3>
+        <h3 class="text-sm font-semibold text-body">Bottom Floating (check bottom of page)</h3>
         <p class="text-sm text-gray-600">Banner sẽ hiển thị ở góc dưới màn hình với shadow và rounded corners</p>
       </div>
     </section>
 
     <!-- With CTA Button -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">With CTA Button</h2>
+      <h2 class="text-2xl font-bold text-heading">With CTA Button</h2>
       
       <div class="space-y-4">
         <!-- Brand with CTA -->
@@ -165,7 +165,7 @@
 
     <!-- Non-dismissible -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Non-dismissible</h2>
+      <h2 class="text-2xl font-bold text-heading">Non-dismissible</h2>
       
       <ol-banner
         variant="dark"
@@ -177,7 +177,7 @@
 
     <!-- With localStorage Persistence -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">With localStorage Persistence</h2>
+      <h2 class="text-2xl font-bold text-heading">With localStorage Persistence</h2>
       
       <div class="space-y-2">
         <ol-banner
@@ -194,7 +194,7 @@
 
     <!-- Responsive Demo -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Responsive Behavior</h2>
+      <h2 class="text-2xl font-bold text-heading">Responsive Behavior</h2>
       
       <div class="space-y-2">
         <ol-banner variant="brand" icon="mobile-alt" [showBadge]="true" badgeText="Mới">
@@ -211,11 +211,11 @@
 
     <!-- Real-world Examples -->
     <section class="space-y-6 pb-32">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Real-world Examples</h2>
+      <h2 class="text-2xl font-bold text-heading">Real-world Examples</h2>
       
       <!-- Cookie consent -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Cookie Consent</h3>
+        <h3 class="text-sm font-semibold text-body">Cookie Consent</h3>
         <ol-banner
           variant="dark"
           position="bottom-floating"
@@ -230,7 +230,7 @@
 
       <!-- App update -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">App Update Available</h3>
+        <h3 class="text-sm font-semibold text-body">App Update Available</h3>
         <ol-banner
           variant="gradient"
           icon="download"
@@ -245,7 +245,7 @@
 
       <!-- Limited time offer -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Limited Time Offer</h3>
+        <h3 class="text-sm font-semibold text-body">Limited Time Offer</h3>
         <ol-banner
           variant="warning"
           icon="clock"
@@ -260,7 +260,7 @@
 
       <!-- System maintenance -->
       <div class="space-y-2">
-        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">System Maintenance</h3>
+        <h3 class="text-sm font-semibold text-body">System Maintenance</h3>
         <ol-banner
           variant="subtle"
           icon="wrench"

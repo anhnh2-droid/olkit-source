@@ -2,7 +2,7 @@
   @if (!dropzone()) {
     <!-- Standard File Button Input -->
     @if (label()) {
-      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
         {{ label() }}
       </label>
     }
@@ -23,12 +23,12 @@
     />
 
     @if (helperText()) {
-      <p class="mt-1.5 text-xs text-gray-600 dark:text-gray-400">{{ helperText() }}</p>
+      <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
     }
   } @else {
     <!-- Figma Dropzone Drag & Drop Area (Figma #1149:48981) -->
     @if (label()) {
-      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+      <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
         {{ label() }}
       </label>
     }
@@ -58,7 +58,7 @@
           </svg>
         </div>
 
-        <p class="mb-1 text-sm text-gray-900 dark:text-gray-200 font-medium">
+        <p class="mb-1 text-sm text-heading font-medium">
           <span class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">{{ title() }}</span>
         </p>
         <p class="text-xs text-body-subtle dark:text-gray-400">{{ description() }}</p>
@@ -89,7 +89,7 @@
     </div>
 
     @if (helperText()) {
-      <p class="mt-1.5 text-xs text-gray-600 dark:text-gray-400">{{ helperText() }}</p>
+      <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
     }
   }
 </div>

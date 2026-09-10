@@ -1,9 +1,9 @@
-<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm space-y-4 font-sans select-none">
+<div class="w-full bg-neutral-primary rounded-2xl border border-default p-5 shadow-sm space-y-4 font-sans select-none">
   <!-- Header Title -->
   @if (title()) {
     <div class="flex items-center justify-between">
       <div>
-        <h4 class="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-2">
+        <h4 class="font-bold text-sm text-heading flex items-center gap-2">
           <span>{{ title() }}</span>
           @if (unit()) {
             <span class="text-xs font-normal text-gray-400">({{ unit() }})</span>
@@ -313,9 +313,9 @@
           <div class="space-y-1">
             <!-- Category & Value Header -->
             <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-gray-700 dark:text-gray-300">{{ item.category }}</span>
+              <span class="font-medium text-body">{{ item.category }}</span>
               @if (item.isStacked) {
-                <span class="text-xs font-bold text-gray-900 dark:text-white">
+                <span class="text-xs font-bold text-heading">
                   {{ item.total }}{{ unit() }}
                 </span>
               }
@@ -323,7 +323,7 @@
 
             <!-- 3.1 Stacked Horizontal -->
             @if (item.isStacked) {
-              <div class="h-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden flex relative">
+              <div class="h-4 w-full bg-neutral-tertiary rounded-full overflow-hidden flex relative">
                 @for (seg of item.segments; track seg) {
                   <div
                     class="h-full transition-all duration-300 group/hseg relative"
@@ -340,7 +340,7 @@
 
             <!-- 3.2 Diverging (Positive/Negative) -->
             @if (item.isDiverging) {
-              <div class="relative h-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+              <div class="relative h-4 w-full bg-neutral-tertiary rounded-full overflow-hidden">
                 <!-- Center Zero Line -->
                 <div
                   class="absolute top-0 bottom-0 w-0.5 bg-gray-400 dark:bg-gray-500 z-10"
@@ -366,14 +366,14 @@
               <div class="space-y-1.5">
                 @for (itm of item.items; track itm) {
                   <div class="flex items-center gap-3">
-                    <div class="flex-1 h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                    <div class="flex-1 h-3 bg-neutral-tertiary rounded-full overflow-hidden">
                       <div
                         class="h-full rounded-full transition-all duration-300"
                         [style.width.%]="itm.widthPct"
                         [style.background-color]="itm.color"
                       ></div>
                     </div>
-                    <span class="text-2xs font-semibold text-gray-700 dark:text-gray-300 w-12 text-right">
+                    <span class="text-2xs font-semibold text-body w-12 text-right">
                       {{ itm.value }}{{ unit() }}
                     </span>
                   </div>
@@ -409,7 +409,7 @@
             }
           </svg>
           <div class="absolute flex flex-col items-center justify-center text-center">
-            <span class="text-2xl font-bold text-gray-900 dark:text-white">{{ totalDonutValue() }}</span>
+            <span class="text-2xl font-bold text-heading">{{ totalDonutValue() }}</span>
             <span class="text-2xs text-gray-400">Tổng cộng</span>
           </div>
         </div>
@@ -447,10 +447,10 @@
                 class="w-2.5 h-2.5 rounded-full shrink-0 transition-transform group-hover/pieleg:scale-125"
                 [style.background-color]="item.hidden ? 'var(--color-gray-400)' : item.color"
               ></span>
-              <span class="text-gray-700 dark:text-gray-300 truncate max-w-36 font-medium">{{ item.label }}</span>
+              <span class="text-body truncate max-w-36 font-medium">{{ item.label }}</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="font-bold text-gray-900 dark:text-white">{{ item.value }}{{ unit() }}</span>
+              <span class="font-bold text-heading">{{ item.value }}{{ unit() }}</span>
               <span class="text-2xs text-gray-400 w-9 text-right">{{ item.percentage }}%</span>
             </div>
           </div>
@@ -549,7 +549,7 @@
             />
           </svg>
           <div class="relative z-10 text-center mb-1">
-            <span class="text-3xl font-black text-gray-900 dark:text-white">{{ gaugePercentage() }}%</span>
+            <span class="text-3xl font-black text-heading">{{ gaugePercentage() }}%</span>
             <span class="text-2xs text-gray-400 block">{{ value() }} / {{ max() }} {{ unit() || 'điểm' }}</span>
           </div>
         </div>
@@ -574,7 +574,7 @@
             />
           </svg>
           <div class="absolute text-center flex flex-col items-center">
-            <span class="text-2xl font-bold text-gray-900 dark:text-white">{{ gaugePercentage() }}%</span>
+            <span class="text-2xl font-bold text-heading">{{ gaugePercentage() }}%</span>
             <span class="text-3xs text-gray-400">{{ value() }}/{{ max() }} {{ unit() }}</span>
           </div>
         </div>
@@ -725,7 +725,7 @@
           <!-- Top X-Labels -->
           <div class="flex items-center gap-1.5 pl-20">
             @for (xLab of heatmapComputed()!.xLabels; track xLab) {
-              <div class="w-9 text-center text-3xs font-semibold text-gray-500 dark:text-gray-400">
+              <div class="w-9 text-center text-3xs font-semibold text-body-subtle">
                 {{ xLab }}
               </div>
             }
@@ -734,7 +734,7 @@
           <!-- Matrix Rows -->
           @for (yLab of heatmapComputed()!.yLabels; track yLab; let r = $index) {
             <div class="flex items-center gap-1.5">
-              <span class="w-20 text-right text-2xs font-medium text-gray-600 dark:text-gray-400 pr-2 truncate">
+              <span class="w-20 text-right text-2xs font-medium text-body pr-2 truncate">
                 {{ yLab }}
               </span>
               <div class="flex items-center gap-1.5">
@@ -912,7 +912,7 @@
 
   <!-- Series Legend Footer (Click to filter / toggle series like amCharts 4) -->
   @if (showLegend() && series().length > 1 && type() !== 'radar' && type() !== 'pie' && type() !== 'donut' && type() !== 'rose') {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle">
       @for (s of seriesLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
@@ -936,7 +936,7 @@
   }
 
   @if (showLegend() && type() === 'radar' && series().length > 0) {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle">
       @for (s of radarLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
@@ -960,7 +960,7 @@
   }
 
   @if (showLegend() && type() === 'scatter' && scatterSeries().length > 0) {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle">
       @for (s of scatterLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"

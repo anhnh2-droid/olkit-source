@@ -104,7 +104,7 @@ export class OlSpeedDialComponent {
           originClass = 'origin-left';
           break;
       }
-      return `${positionClasses} ${originClass} p-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
+      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
     }
 
     switch (dir) {

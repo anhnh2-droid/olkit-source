@@ -28,10 +28,10 @@ export class SidebarComponent {
 
   readonly sidebarClasses = computed(() => {
     const classes = [
-      'flex flex-col h-full bg-white dark:bg-gray-900 transition-all duration-300 ease-in-out select-none',
+      'flex flex-col h-full bg-neutral-primary transition-all duration-300 ease-in-out select-none',
     ];
     if (this.bordered()) {
-      classes.push('border-r border-gray-200 dark:border-gray-800');
+      classes.push('border-r border-default');
     }
     return classes.join(' ');
   });

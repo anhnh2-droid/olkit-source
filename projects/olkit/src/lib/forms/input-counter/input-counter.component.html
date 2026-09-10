@@ -1,6 +1,6 @@
 <div class="w-full">
   @if (label()) {
-    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-gray-200">
+    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
       {{ label() }}
     </label>
   }
@@ -10,7 +10,7 @@
       type="button"
       [disabled]="disabled() || (value() ?? 0) <= min()"
       (click)="decrement()"
-      class="inline-flex items-center justify-center text-heading bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border-e border-default"
+      class="inline-flex items-center justify-center text-heading bg-neutral-tertiary hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border-e border-default"
       [class.w-9]="size() === 'sm'"
       [class.h-9]="size() === 'sm'"
       [class.w-10]="size() === 'md'"
@@ -47,7 +47,7 @@
       type="button"
       [disabled]="disabled() || (value() ?? 0) >= max()"
       (click)="increment()"
-      class="inline-flex items-center justify-center text-heading bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border-s border-default"
+      class="inline-flex items-center justify-center text-heading bg-neutral-tertiary hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border-s border-default"
       [class.w-9]="size() === 'sm'"
       [class.h-9]="size() === 'sm'"
       [class.w-10]="size() === 'md'"
@@ -62,7 +62,7 @@
   </div>
 
   @if (helperText()) {
-    <p class="mt-1.5 text-xs text-gray-600 dark:text-gray-400">{{ helperText() }}</p>
+    <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }
 </div>
 

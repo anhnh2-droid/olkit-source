@@ -20,7 +20,7 @@ export class BottomNavComponent {
       this.position() === 'fixed' ? 'fixed bottom-0' : 'relative',
     ];
     if (this.bordered()) {
-      classes.push('border-t border-gray-200 dark:border-gray-800');
+      classes.push('border-t border-default');
     }
     if (this.shadow()) {
       classes.push('shadow-lg');

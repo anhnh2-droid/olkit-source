@@ -19,12 +19,12 @@
     </span>
   </div>
   @if (secondaryText()) {
-    <span class="text-xs text-gray-400 dark:text-gray-500 font-normal">
+    <span class="text-xs text-disabled font-normal">
       {{ secondaryText() }}
     </span>
   }
   @if (kbd()) {
-    <kbd class="text-2xs font-mono text-gray-500 bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-700 shrink-0">
+    <kbd class="text-2xs font-mono text-gray-500 bg-neutral-tertiary px-1.5 py-0.5 rounded border border-default shrink-0">
       {{ kbd() }}
     </kbd>
   }
