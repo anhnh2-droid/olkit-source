@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '@edmicro/olkit';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 /** Một prop có thể chỉnh trong playground. */
@@ -17,7 +18,7 @@ export interface PlaygroundControl {
   name: string;
   /** Nhãn hiển thị; không có thì dùng name. */
   label?: string;
-  type: 'select' | 'boolean' | 'text' | 'number';
+  type: 'select' | 'boolean' | 'text' | 'number' | 'icon';
   /** Danh sách lựa chọn cho type='select'. */
   options?: (string | number)[];
   value: string | number | boolean;
@@ -36,7 +37,7 @@ export interface PlaygroundControl {
 @Component({
   selector: 'app-doc-playground',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, IconComponent],
   templateUrl: './doc-playground.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -122,6 +123,82 @@ export class DocPlaygroundComponent {
         html: this.sanitizer.bypassSecurityTrustHtml(this.highlight(line) || '&nbsp;'),
       }))
   );
+
+  // ----- Chọn icon -----
+  /** Icon nội bộ (bộ olkit): tên + danh mục + kiểu, nạp lười khi mở popup. */
+  readonly iconList = signal<{ name: string; category: string; style: string }[]>([]);
+  readonly iconQuery = signal('');
+  readonly iconCategory = signal('all');
+  readonly iconStyle = signal('all');
+  /** Tên control đang mở popup chọn icon; null là đang đóng. */
+  readonly iconPickerFor = signal<string | null>(null);
+  readonly iconLoading = signal(false);
+
+  /** Danh mục có trong bộ icon, kèm số lượng. */
+  readonly iconCategories = computed(() => {
+    const counts = new Map<string, number>();
+    for (const ic of this.iconList()) counts.set(ic.category, (counts.get(ic.category) ?? 0) + 1);
+    return [
+      { id: 'all', label: 'Tất cả', count: this.iconList().length },
+      ...[...counts.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, count]) => ({ id, label: this.toLabel(id), count })),
+    ];
+  });
+
+  /** Kiểu nét có trong bộ icon. */
+  readonly iconStyles = computed(() => {
+    const counts = new Map<string, number>();
+    for (const ic of this.iconList()) counts.set(ic.style, (counts.get(ic.style) ?? 0) + 1);
+    return [
+      { id: 'all', label: 'Tất cả kiểu' },
+      ...[...counts.entries()].map(([id]) => ({ id, label: this.toLabel(id) })),
+    ];
+  });
+
+  readonly filteredIcons = computed(() => {
+    const q = this.iconQuery().trim().toLowerCase();
+    const cat = this.iconCategory();
+    const st = this.iconStyle();
+    return this.iconList().filter(
+      (ic) =>
+        (cat === 'all' || ic.category === cat) &&
+        (st === 'all' || ic.style === st) &&
+        (!q || ic.name.includes(q))
+    );
+  });
+
+  private toLabel(value: string): string {
+    return value.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  async openIconPicker(name: string): Promise<void> {
+    this.iconPickerFor.set(name);
+    if (this.iconList().length) return;
+    this.iconLoading.set(true);
+    try {
+      const res = await fetch('assets/iconify/olkit/catalog.json');
+      if (!res.ok) return;
+      const data = (await res.json()) as { icons: [string, string, string][] };
+      this.iconList.set(data.icons.map(([name, category, style]) => ({ name, category, style })));
+    } catch {
+      // Không nạp được thì popup để trống, người dùng vẫn gõ tay được.
+    } finally {
+      this.iconLoading.set(false);
+    }
+  }
+
+  closeIconPicker(): void {
+    this.iconPickerFor.set(null);
+    this.iconQuery.set('');
+    this.iconCategory.set('all');
+    this.iconStyle.set('all');
+  }
+
+  pickIcon(control: string, icon: string): void {
+    this.setValue(control, icon);
+    this.closeIconPicker();
+  }
 
   readonly copied = signal(false);
 

@@ -1,3 +1,20 @@
+
+<!-- Playground: chọn icon trực tiếp, đổi thuộc tính, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-icon-shape"
+  description="Bấm ô icon để chọn từ thư viện 443 icon nội bộ. Code bên dưới tự cập nhật."
+  tag="ol-icon-shape"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-icon-shape
+    [icon]="$any(pgState()['icon'])"
+    [type]="$any(pgState()['type'])"
+    [size]="$any(pgState()['size'])"
+    [color]="$any(pgState()['color'])"
+  />
+</app-doc-playground>
+
 <!-- HEADER & FIGMA GUIDELINES BOX -->
 <div class="mb-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-xs">
   <div class="flex items-center gap-2 mb-2">

@@ -10,6 +10,7 @@ import {
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-icon-shape-doc',
@@ -18,6 +19,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     CommonModule,
     FormsModule,
     IconShapeComponent,
+    DocPlaygroundComponent,
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
@@ -26,6 +28,18 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconShapeDocComponent {
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-icon-shape. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'icon', type: 'icon', value: 'star-shine', default: '', hint: 'Bấm để chọn từ 443 icon nội bộ' },
+    { name: 'type', type: 'select', options: ['circle', 'square'], value: 'circle', default: 'circle' },
+    { name: 'size', type: 'select', options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl'], value: 'base', default: 'base' },
+    { name: 'color', type: 'select', options: ['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow'], value: 'brand', default: 'brand' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    icon: 'star-shine', type: 'circle', size: 'base', color: 'brand',
+  });
+
   readonly sizes: IconShapeSize[] = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'];
   readonly colors: IconShapeColor[] = ['green', 'red', 'brand', 'yellow', 'gray', 'dark', 'white'];
   readonly types: IconShapeType[] = ['circle', 'square'];
