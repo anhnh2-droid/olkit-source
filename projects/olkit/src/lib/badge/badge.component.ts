@@ -91,18 +91,20 @@ export class BadgeComponent {
       'overflow-hidden',
     ];
 
-    // Corner radius: Square (Figma default 6px = rounded-md) or Pill (rounded-full)
+    // Bo góc: Figma ol-badge dùng 6px, tức --radius-sm. Trước đây dùng
+    // rounded-md (12px) — comment cũ ghi nhầm "6px = rounded-md".
     if (isPill) {
       classes.push('rounded-full');
     } else {
-      classes.push('rounded-md');
+      classes.push('rounded-sm');
     }
 
     // Sizes (Matching Figma node 3283:24168)
     if (s === 'lg') {
-      classes.push('text-sm', 'py-1', 'px-2', 'gap-1.5', 'h-6');
+      // Figma lg: cao 28px, padding ngang 6px (trước đây 24px / 8px)
+      classes.push('text-sm', 'py-1', 'px-1.5', 'gap-1.5', 'h-7');
     } else {
-      // sm (default)
+      // Figma sm: cao 20px, padding 6/2px
       classes.push('text-xs', 'py-0.5', 'px-1.5', 'gap-1', 'h-5');
     }
 
@@ -163,7 +165,8 @@ export class BadgeComponent {
         classes.push(
           'bg-gray-50',
           'border-default',
-          'text-gray-600',
+          // Figma dùng text-heading (#101828); trước đây gray-600 (#4A5565) nhạt hơn
+          'text-heading',
           'dark:bg-gray-800',
           'dark:border-gray-700',
           'dark:text-gray-300'
