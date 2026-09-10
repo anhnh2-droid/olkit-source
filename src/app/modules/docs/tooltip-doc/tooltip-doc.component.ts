@@ -1,73 +1,210 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TooltipComponent, ButtonComponent } from '@edmicro/olkit';
+import { FormsModule } from '@angular/forms';
+import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tooltip-doc',
   standalone: true,
-  imports: [CommonModule, TooltipComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlTooltipDirective,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TooltipDocComponent {
-  readonly defaultTooltipCode = `<ol-tooltip content="Tooltip hiển thị trên đỉnh">
-  <ol-button color="brand">Rê chuột vào đây (Top)</ol-button>
-</ol-tooltip>`;
+  // Playground
+  readonly tooltipContent = signal<string>('Lưu câu hỏi vào mục yêu thích (Ctrl + S)');
+  readonly tooltipPosition = signal<'top' | 'bottom' | 'left' | 'right'>('top');
+  readonly tooltipTheme = signal<'dark' | 'light' | 'brand'>('dark');
+  readonly tooltipDelay = signal<number>(150);
+  readonly tooltipArrow = signal<boolean>(true);
 
-  readonly placementTooltipCode = `<div class="flex flex-wrap items-center gap-4 py-8">
-  <ol-tooltip content="Tooltip vị trí Top" placement="top">
-    <ol-button color="secondary" size="sm">Top</ol-button>
-  </ol-tooltip>
+  // 1. Basic Tooltip
+  readonly basicHtml = `<button 
+  type="button" 
+  olTooltip="Lưu câu hỏi vào đề thi yêu thích" 
+  class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition">
+  Hover vào đây
+</button>`;
 
-  <ol-tooltip content="Tooltip vị trí Right" placement="right">
-    <ol-button color="secondary" size="sm">Right</ol-button>
-  </ol-tooltip>
+  readonly basicTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlTooltipDirective } from '@edmicro/olkit';
 
-  <ol-tooltip content="Tooltip vị trí Bottom" placement="bottom">
-    <ol-button color="secondary" size="sm">Bottom</ol-button>
-  </ol-tooltip>
+@Component({
+  selector: 'app-basic-tooltip-demo',
+  standalone: true,
+  imports: [CommonModule, OlTooltipDirective],
+  templateUrl: './basic-tooltip-demo.html',
+})
+export class BasicTooltipDemoComponent {}`;
 
-  <ol-tooltip content="Tooltip vị trí Left" placement="left">
-    <ol-button color="secondary" size="sm">Left</ol-button>
-  </ol-tooltip>
+  // 2. Positions
+  readonly positionsHtml = `<!-- Top (Mặc định) -->
+<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+  Phía trên (Top)
+</button>
+
+<!-- Bottom -->
+<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+  Phía dưới (Bottom)
+</button>
+
+<!-- Left -->
+<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+  Bên trái (Left)
+</button>
+
+<!-- Right -->
+<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+  Bên phải (Right)
+</button>`;
+
+  readonly positionsTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlTooltipDirective } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tooltip-positions-demo',
+  standalone: true,
+  imports: [CommonModule, OlTooltipDirective],
+  templateUrl: './tooltip-positions-demo.html',
+})
+export class TooltipPositionsDemoComponent {}`;
+
+  // 3. Themes
+  readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-slate-800 text-white rounded-lg">
+  Dark Theme
+</button>
+
+<!-- Light Theme -->
+<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-slate-800 border border-slate-200 rounded-lg">
+  Light Theme
+</button>
+
+<!-- Brand Theme -->
+<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand-600 text-white rounded-lg">
+  Brand Theme
+</button>`;
+
+  readonly themesTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlTooltipDirective } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tooltip-themes-demo',
+  standalone: true,
+  imports: [CommonModule, OlTooltipDirective],
+  templateUrl: './tooltip-themes-demo.html',
+})
+export class TooltipThemesDemoComponent {}`;
+
+  // 4. Delay
+  readonly delayHtml = `<!-- Không trễ (0ms) -->
+<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-slate-300 rounded-lg">
+  Hiện ngay (0ms)
+</button>
+
+<!-- Mặc định (150ms) -->
+<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-slate-300 rounded-lg">
+  Tiêu chuẩn (150ms)
+</button>
+
+<!-- Trễ 500ms -->
+<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-slate-300 rounded-lg">
+  Trễ chậm (500ms)
+</button>`;
+
+  readonly delayTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlTooltipDirective } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tooltip-delay-demo',
+  standalone: true,
+  imports: [CommonModule, OlTooltipDirective],
+  templateUrl: './tooltip-delay-demo.html',
+})
+export class TooltipDelayDemoComponent {}`;
+
+  // 5. Icon Buttons & Badges
+  readonly realWorldHtml = `<div class="flex items-center gap-3">
+  <!-- Nút Icon xóa -->
+  <button 
+    type="button" 
+    olTooltip="Xóa câu hỏi khỏi đề thi" 
+    tooltipPosition="top"
+    class="p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition">
+    <ol-icon name="trash" [size]="20" />
+  </button>
+
+  <!-- Badge điểm số -->
+  <span 
+    olTooltip="Điểm thi thử cao nhất toàn trường" 
+    tooltipTheme="brand"
+    class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full cursor-help">
+    9.8 / 10
+  </span>
 </div>`;
 
-  readonly triggerTooltipCode = `<!-- Click Trigger và Light Theme -->
-<ol-tooltip content="Tooltip kích hoạt khi Click" trigger="click" theme="light">
-  <ol-button color="brand" [outline]="true">Bấm vào để xem Tooltip (Click)</ol-button>
-</ol-tooltip>`;
+  readonly realWorldTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
 
-  readonly actionsCode = `<!-- Điều khiển bằng Methods: show(), hide(), toggle() -->
-<div class="flex items-center gap-2 mb-4">
-  <ol-button size="xs" color="brand" (click)="customTip.show()">Show</ol-button>
-  <ol-button size="xs" color="danger" (click)="customTip.hide()">Hide</ol-button>
-  <ol-button size="xs" color="secondary" (click)="customTip.toggle()">Toggle</ol-button>
-</div>
+@Component({
+  selector: 'app-tooltip-realworld-demo',
+  standalone: true,
+  imports: [CommonModule, OlTooltipDirective, IconComponent],
+  templateUrl: './tooltip-realworld-demo.html',
+})
+export class TooltipRealworldDemoComponent {}`;
 
-<ol-tooltip #customTip content="Được kích hoạt từ xa bằng Action code" trigger="click">
-  <span class="inline-block p-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs text-body font-semibold">
-    Phần tử mục tiêu
-  </span>
-</ol-tooltip>`;
-
-  // API Reference Metadata
-  readonly tooltipProperties: DocApiProperty[] = [
-    { name: 'content', type: 'string', default: "''", description: 'Nội dung chữ hoặc hướng dẫn hiển thị trong tooltip.' },
-    { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: 'Vị trí neo hiển thị của tooltip so với phần tử mục tiêu.' },
-    { name: 'trigger', type: "'hover' | 'click'", default: "'hover'", description: 'Hành động kích hoạt (rê chuột hoặc nhấp chuột).' },
-    { name: 'theme', type: "'dark' | 'light'", default: "'dark'", description: 'Giao diện nền tối (dark) hoặc sáng (light).' },
-  ];
-
-  readonly tooltipEvents: DocApiEvent[] = [
-    { name: 'opened', type: 'void', description: 'Sự kiện kích hoạt khi tooltip bắt đầu hiển thị.' },
-    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi tooltip bị ẩn đi.' },
-  ];
-
-  readonly tooltipMethods: DocApiMethod[] = [
-    { name: 'show()', parameters: '()', returnType: 'void', description: 'Hiển thị tooltip.' },
-    { name: 'hide()', parameters: '()', returnType: 'void', description: 'Ẩn tooltip.' },
-    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Đảo trạng thái ẩn/hiện của tooltip.' },
+  // API Table Properties
+  readonly tooltipApiProperties: DocApiProperty[] = [
+    {
+      name: 'olTooltip',
+      type: 'string',
+      default: "''",
+      description: 'Nội dung câu giải thích ngắn gọn hiển thị trong tooltip (bắt buộc).',
+    },
+    {
+      name: 'tooltipPosition',
+      type: "'top' | 'bottom' | 'left' | 'right'",
+      default: "'top'",
+      description: 'Hướng hiển thị của tooltip neo theo vị trí phần tử kích hoạt.',
+    },
+    {
+      name: 'tooltipTheme',
+      type: "'dark' | 'light' | 'brand'",
+      default: "'dark'",
+      description: 'Tông màu sắc hiển thị (Nền tối dark, Nền sáng light, Nền xanh brand).',
+    },
+    {
+      name: 'tooltipDelay',
+      type: 'number',
+      default: '150',
+      description: 'Thời gian trễ (mili-giây) trước khi hiển thị nhằm tránh giật lag khi rê chuột lướt qua.',
+    },
+    {
+      name: 'tooltipArrow',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiển thị mũi tên tam giác nhỏ định vị chỉ về phía phần tử neo.',
+    },
+    {
+      name: 'tooltipDisabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vô hiệu hóa việc hiển thị tooltip.',
+    },
   ];
 }

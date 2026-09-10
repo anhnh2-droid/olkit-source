@@ -1,60 +1,125 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-spinner-doc',
   standalone: true,
-  imports: [CommonModule, SpinnerComponent, ButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, OlSpinnerComponent, ButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './spinner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SpinnerDocComponent {
-  readonly commonTs = `import { Component } from '@angular/core';
-import { SpinnerComponent } from '@edmicro/olkit';
+  // TS Code Snippets
+  readonly sizesTs = `import { Component } from '@angular/core';
+import { OlSpinnerComponent } from '@edmicro/olkit';
 
 @Component({
+  selector: 'app-spinner-sizes-demo',
   standalone: true,
-  imports: [SpinnerComponent],
-  template: \`<ol-spinner size="md" color="blue" />\`
+  imports: [OlSpinnerComponent],
+  template: \`
+    <div class="flex items-center gap-6">
+      <ol-spinner size="xs" color="brand" />
+      <ol-spinner size="sm" color="brand" />
+      <ol-spinner size="md" color="brand" />
+      <ol-spinner size="lg" color="brand" />
+      <ol-spinner size="xl" color="brand" />
+    </div>
+  \`,
 })
-export class MySpinnerComponent {}`;
+export class SpinnerSizesDemoComponent {}`;
 
-  readonly sizesCode = `<!-- 5 Cấp kích thước: xs (12px), sm (16px), md (24px), lg (32px), xl (40px) -->
-<ol-spinner size="xs" color="blue" />
-<ol-spinner size="sm" color="blue" />
-<ol-spinner size="md" color="blue" />
-<ol-spinner size="lg" color="blue" />
-<ol-spinner size="xl" color="blue" />`;
+  readonly colorsTs = `import { Component } from '@angular/core';
+import { OlSpinnerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-spinner-colors-demo',
+  standalone: true,
+  imports: [OlSpinnerComponent],
+  template: \`
+    <div class="flex items-center gap-6">
+      <ol-spinner size="md" color="brand" />
+      <ol-spinner size="md" color="success" />
+      <ol-spinner size="md" color="warning" />
+      <ol-spinner size="md" color="danger" />
+      <ol-spinner size="md" color="gray" />
+    </div>
+  \`,
+})
+export class SpinnerColorsDemoComponent {}`;
+
+  readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
+import { OlSpinnerComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-button-loading-demo',
+  standalone: true,
+  imports: [OlSpinnerComponent, ButtonComponent],
+  template: \`
+    <ol-button color="brand" size="md" [disabled]="loading()" (btnClick)="submit()">
+      @if (loading()) {
+        <ol-spinner size="sm" color="white" class="me-2 inline" />
+      }
+      <span>{{ loading() ? 'Đang lưu bài làm...' : 'Nộp bài thi' }}</span>
+    </ol-button>
+  \`,
+})
+export class ButtonLoadingDemoComponent {
+  readonly loading = signal(false);
+
+  submit(): void {
+    this.loading.set(true);
+    setTimeout(() => this.loading.set(false), 2000);
+  }
+}`;
+
+  readonly sizesCode = `<!-- 5 Cấp kích thước: xs (12px), sm (16px), md (24px), lg (36px), xl (48px) -->
+<ol-spinner size="xs" color="brand" />
+<ol-spinner size="sm" color="brand" />
+<ol-spinner size="md" color="brand" />
+<ol-spinner size="lg" color="brand" />
+<ol-spinner size="xl" color="brand" />`;
 
   readonly colorsCode = `<!-- Bảng màu sắc tương ứng với ngữ cảnh sử dụng -->
-<ol-spinner size="md" color="blue" />
-<ol-spinner size="md" color="green" />
-<ol-spinner size="md" color="yellow" />
-<ol-spinner size="md" color="red" />
-<ol-spinner size="md" color="purple" />
+<ol-spinner size="md" color="brand" />
+<ol-spinner size="md" color="success" />
+<ol-spinner size="md" color="warning" />
+<ol-spinner size="md" color="danger" />
 <ol-spinner size="md" color="gray" />`;
 
   readonly buttonLoadingCode = `<!-- Spinner lồng ghép bên trong nút bấm gửi dữ liệu -->
 <ol-button color="brand" size="md">
-  <ol-spinner size="sm" color="blue" class="me-2 inline" />
+  <ol-spinner size="sm" color="white" class="me-2 inline" />
   <span>Đang lưu bài làm...</span>
 </ol-button>`;
 
   readonly spinnerApiProperties: DocApiProperty[] = [
     {
+      name: 'variant',
+      type: "'circle' | 'dots' | 'pulse'",
+      default: "'circle'",
+      description: 'Kiểu dáng hiển thị spinner: vòng tròn xoay khuyết (circle), ba chấm nảy (dots), xung nhịp mở rộng (pulse).',
+    },
+    {
       name: 'size',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       default: "'md'",
-      description: 'Kích cỡ đường kính spinner: xs (12px), sm (16px), md (24px), lg (32px), xl (40px).',
+      description: 'Kích cỡ đường kính: xs (12px), sm (16px), md (24px), lg (36px), xl (48px).',
     },
     {
       name: 'color',
-      type: "'blue' | 'gray' | 'green' | 'red' | 'yellow' | 'pink' | 'purple'",
-      default: "'blue'",
-      description: 'Màu sắc biểu tượng xoay.',
+      type: "'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'",
+      default: "'brand'",
+      description: 'Màu sắc biểu tượng xoay phù hợp với ngữ cảnh nhận diện.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "'Đang tải'",
+      description: 'Nhãn aria-label hỗ trợ khả năng tiếp cận (Accessibility / Screen Readers).',
     },
   ];
 }

@@ -1,95 +1,191 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Toast</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Toasts - Thông Báo Nổi</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3337:16705</span>
   </div>
   <p class="text-base text-body">
-    Sử dụng component Toast để hiển thị các thông báo nhanh nổi trên màn hình, hỗ trợ các loại Success/Danger/Warning/Info, bộ đếm thời gian tự tắt (Auto-dismiss) và nút đóng.
+    Hệ thống thông báo nổi hoạt động theo cơ chế Service ngầm, hỗ trợ đếm lùi thời gian tự đóng, xếp chồng đa vị trí và nút hoàn tác hành động.
   </p>
 </header>
 
-<!-- 1. Toast Types -->
-<app-doc-example
-  title="1. Toast Status Types"
-  description="Các kiểu thông báo trạng thái tiêu chuẩn kèm icon minh hoạ và nút đóng."
-  [htmlCode]="typesToastCode"
->
-  <div class="space-y-3 max-w-sm">
-    <ol-toast type="success" [dismissible]="true">
-      Lưu kết quả ôn thi thành công.
-    </ol-toast>
+<!-- Interactive Playground -->
+<section class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
 
-    <ol-toast type="danger" [dismissible]="true">
-      Mất kết nối tới hệ thống thi trực tuyến.
-    </ol-toast>
-
-    <ol-toast type="warning" [dismissible]="true">
-      Thời gian làm bài còn lại dưới 5 phút!
-    </ol-toast>
-
-    <ol-toast type="info" [dismissible]="true">
-      Bạn có 1 bài tập mới từ giáo viên.
-    </ol-toast>
-  </div>
-</app-doc-example>
-
-<!-- 2. Auto-dismiss Toast -->
-<app-doc-example
-  title="2. Auto-dismiss Timer (Tự động tắt)"
-  description="Khi đặt duration (mili-giây), toast sẽ tự động ẩn đi và phát sự kiện (closed) sau khoảng thời gian chỉ định."
-  [htmlCode]="autoDismissCode"
->
-  <div class="space-y-4">
-    <ol-button color="brand" (click)="triggerAutoToast()">Kích hoạt Toast tự tắt (3s)</ol-button>
-
-    @if (autoToast()) {
-      <div class="max-w-sm">
-        <ol-toast
-          type="success"
-          [duration]="3000"
-          (closed)="autoToast.set(false)"
-        >
-          Toast này sẽ tự động đóng sau 3 giây!
-        </ol-toast>
-      </div>
-    }
-  </div>
-</app-doc-example>
-
-<!-- 3. Programmatic Actions -->
-<app-doc-example
-  title="3. Programmatic Controls & Actions"
-  description="Gọi các method show(), dismiss(), toggle() trực tiếp từ TypeScript hoặc Template Reference."
-  [htmlCode]="actionsCode"
->
-  <div class="space-y-4">
-    <div class="flex items-center gap-2">
-      <ol-button size="xs" color="brand" (click)="actionToast.show()">Show</ol-button>
-      <ol-button size="xs" color="danger" (click)="actionToast.dismiss()">Dismiss</ol-button>
-      <ol-button size="xs" color="secondary" (click)="actionToast.toggle()">Toggle</ol-button>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+    <!-- Type -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Type</label>
+      <select 
+        [(ngModel)]="toastType" 
+        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
+        <option value="success">Success</option>
+        <option value="danger">Danger</option>
+        <option value="warning">Warning</option>
+        <option value="info">Info</option>
+        <option value="neutral">Neutral</option>
+      </select>
     </div>
 
-    <div class="max-w-sm">
-      <ol-toast #actionToast type="info">
-        Thông báo Toast được quản lý bằng method.
-      </ol-toast>
+    <!-- Position -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Position</label>
+      <select 
+        [(ngModel)]="toastPosition" 
+        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
+        <option value="top-right">Top Right</option>
+        <option value="top-left">Top Left</option>
+        <option value="top-center">Top Center</option>
+        <option value="bottom-right">Bottom Right</option>
+        <option value="bottom-left">Bottom Left</option>
+        <option value="bottom-center">Bottom Center</option>
+      </select>
     </div>
+
+    <!-- Title -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Title</label>
+      <input 
+        type="text" 
+        [(ngModel)]="toastTitle" 
+        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
+        placeholder="Nhập tiêu đề...">
+    </div>
+
+    <!-- Duration -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Duration (ms) - 0 = không tự tắt</label>
+      <input 
+        type="number" 
+        [(ngModel)]="toastDuration" 
+        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
+        min="0" 
+        step="1000">
+    </div>
+
+    <!-- Message -->
+    <div class="md:col-span-2">
+      <label class="block text-sm font-semibold text-body mb-2">Message</label>
+      <input 
+        type="text" 
+        [(ngModel)]="toastMessage" 
+        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
+        placeholder="Nhập thông điệp...">
+    </div>
+  </div>
+
+  <!-- Checkboxes -->
+  <div class="flex flex-wrap gap-6 mb-6">
+    <label class="flex items-center gap-2 cursor-pointer select-none">
+      <input type="checkbox" [(ngModel)]="showProgress" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+      <span class="text-sm font-medium text-body">Hiển thị thanh đếm thời gian (Progress Bar)</span>
+    </label>
+
+    <label class="flex items-center gap-2 cursor-pointer select-none">
+      <input type="checkbox" [(ngModel)]="showAction" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+      <span class="text-sm font-medium text-body">Bật nút hành động [Hoàn tác]</span>
+    </label>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <ol-button color="brand" (click)="showPlaygroundToast()">
+      <ol-icon name="play" size="sm"></ol-icon>
+      <span class="ms-1">Kích hoạt Toast</span>
+    </ol-button>
+    <ol-button color="secondary" [outline]="true" (click)="clearAll()">
+      <ol-icon name="x" size="sm"></ol-icon>
+      <span class="ms-1">Xóa toàn bộ Toasts</span>
+    </ol-button>
+  </div>
+</section>
+
+<!-- 1. Setup & Configuration -->
+<app-doc-example
+  title="1. Cấu hình Container gốc (Global Setup)"
+  description="Thêm component <ol-toast-container /> vào app.html để khởi tạo vùng neo hiển thị cho toàn bộ ứng dụng."
+  [htmlCode]="setupHtml"
+  [tsCode]="setupTs"
+>
+  <div class="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-900 text-sm text-body leading-relaxed">
+    <p class="font-semibold text-blue-900 dark:text-blue-300 mb-1">📌 Lưu ý quan trọng:</p>
+    <p>Component <code class="font-mono text-xs font-bold px-1.5 py-0.5 bg-white dark:bg-slate-900 rounded">&lt;ol-toast-container /&gt;</code> đã được nhúng sẵn ở cấp root (<code class="font-mono text-xs">app.html</code>). Bạn chỉ cần inject <code class="font-mono text-xs font-bold">OlToastService</code> trong bất kỳ component nào để sử dụng.</p>
   </div>
 </app-doc-example>
 
-<!-- API Reference -->
+<!-- 2. Toast Types -->
+<app-doc-example
+  title="2. Các loại thông báo cơ bản (Toast Types)"
+  description="Các method tiện ích: success(), error(), warning(), info() giúp gọi nhanh theo từng ngữ cảnh tương tác."
+  [htmlCode]="typesHtml"
+  [tsCode]="typesTs"
+>
+  <div class="flex flex-wrap gap-2">
+    <ol-button color="success" (click)="showSuccess()">Toast Thành công</ol-button>
+    <ol-button color="danger" (click)="showError()">Toast Báo lỗi</ol-button>
+    <ol-button color="warning" (click)="showWarning()">Toast Cảnh báo</ol-button>
+    <ol-button color="brand" (click)="showInfo()">Toast Thông tin</ol-button>
+  </div>
+</app-doc-example>
+
+<!-- 3. Action Toast -->
+<app-doc-example
+  title="3. Thông báo kèm nút hoàn tác (Action Toast)"
+  description="Hỗ trợ nút bấm hoàn tác (Undo) hoặc điều hướng xem chi tiết kèm callback xử lý logic."
+  [htmlCode]="actionToastHtml"
+  [tsCode]="actionToastTs"
+>
+  <ol-button color="warning" (click)="showActionToast()">
+    <ol-icon name="alert-triangle" size="sm"></ol-icon>
+    <span class="ms-1">Gửi Toast Có nút Hoàn tác</span>
+  </ol-button>
+</app-doc-example>
+
+<!-- 4. Social Notification (Avatar) -->
+<app-doc-example
+  title="4. Thông báo có ảnh đại diện (User Avatar Toast)"
+  description="Hiển thị ảnh đại diện người gửi thông báo (Giáo viên chấm bài, Bạn học kết bạn) thay cho icon trạng thái."
+  [htmlCode]="avatarToastHtml"
+  [tsCode]="avatarToastTs"
+>
+  <ol-button color="brand" (click)="showWithAvatar()">
+    <ol-icon name="user" size="sm"></ol-icon>
+    <span class="ms-1">Toast Tin nhắn Giáo viên</span>
+  </ol-button>
+</app-doc-example>
+
+<!-- 5. Multiple Positions -->
+<app-doc-example
+  title="5. Đa dạng vị trí hiển thị (Toast Positions)"
+  description="Hỗ trợ 6 vị trí hiển thị trên màn hình: top-right, top-left, top-center, bottom-right, bottom-left, bottom-center."
+  [htmlCode]="positionsHtml"
+  [tsCode]="positionsTs"
+>
+  <div class="flex flex-wrap gap-2">
+    <ol-button [outline]="true" size="sm" (click)="showMultiplePositions()">
+      Hiển thị 4 góc màn hình
+    </ol-button>
+    <ol-button [outline]="true" size="sm" (click)="showCenterPositions()">
+      Hiển thị ở vị trí chính giữa
+    </ol-button>
+  </div>
+</app-doc-example>
+
+<!-- API Reference Section -->
 <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
   <div class="mb-6">
-    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Toast Component API</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Toast Service & Config API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-toast&gt;</code>.
+      Chi tiết các phương thức điều khiển của <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">OlToastService</code> và thuộc tính cấu hình <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">ToastConfig</code>.
     </p>
   </div>
 
   <app-doc-api-table
-    componentName="ol-toast"
-    [properties]="toastProperties"
-    [events]="toastEvents"
-    [methods]="toastMethods"
+    componentName="OlToastService (Methods)"
+    [methods]="toastServiceMethods"
+  />
+
+  <app-doc-api-table
+    componentName="ToastConfig (Options)"
+    [properties]="toastConfigProperties"
   />
 </div>

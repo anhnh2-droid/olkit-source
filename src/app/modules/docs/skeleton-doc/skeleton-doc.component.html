@@ -45,40 +45,88 @@
 <app-doc-example
   title="1. Khung chờ đoạn văn bản (Text Lines Skeleton)"
   description="Khung xương loading cho các đoạn văn bản tin tức hoặc câu hỏi."
-  [htmlCode]="skeletonCode"
-  [tsCode]="commonTs"
+  [htmlCode]="basicCode"
+  [tsCode]="basicTs"
 >
-  <div class="max-w-md py-2">
-    <ol-skeleton />
+  <div class="max-w-md py-2 space-y-2">
+    <ol-skeleton type="text" width="100%" />
+    <ol-skeleton type="text" width="80%" />
+    <ol-skeleton type="text" width="60%" />
   </div>
 </app-doc-example>
 
-<!-- 2. Card Skeleton -->
+<!-- 2. Types Skeleton -->
 <app-doc-example
-  title="2. Khung chờ thẻ học liệu / bài tập (Card Skeleton)"
+  title="2. Đa dạng hình khối (Types: Avatar, Text, Button)"
+  description="Kết hợp linh hoạt hình tròn avatar, dòng văn bản và khối nút bấm."
+  [htmlCode]="typesCode"
+  [tsCode]="typesTs"
+>
+  <div class="py-2 flex items-center gap-4 max-w-md">
+    <ol-skeleton type="avatar" rounded="full" />
+    <div class="space-y-2 flex-1">
+      <ol-skeleton type="text" width="40%" />
+      <ol-skeleton type="text" width="70%" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. Animations -->
+<app-doc-example
+  title="3. Hiệu ứng chuyển động (Animation Variants)"
+  description="Hỗ trợ animation nhấp nháy (pulse), sóng ánh sáng (wave) và đứng yên (none)."
+  [htmlCode]="animationsCode"
+  [tsCode]="animationsTs"
+>
+  <div class="space-y-4 max-w-md py-2">
+    <div>
+      <span class="text-xs text-slate-500 mb-1 block">Pulse (nhấp nháy):</span>
+      <ol-skeleton type="text" animation="pulse" width="100%" />
+    </div>
+    <div>
+      <span class="text-xs text-slate-500 mb-1 block">Wave (lượn sóng):</span>
+      <ol-skeleton type="text" animation="wave" width="100%" />
+    </div>
+    <div>
+      <span class="text-xs text-slate-500 mb-1 block">None (tĩnh):</span>
+      <ol-skeleton type="text" animation="none" width="100%" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. Card Skeleton -->
+<app-doc-example
+  title="4. Khung chờ thẻ học liệu / bài tập (Card Skeleton)"
   description="Mô phỏng toàn bộ cấu trúc thẻ bài tập trước khi có dữ liệu thật."
   [htmlCode]="cardSkeletonCode"
-  [tsCode]="commonTs"
+  [tsCode]="cardSkeletonTs"
 >
   <div class="py-2">
-    <div class="p-4 border border-default rounded-xl bg-neutral-primary animate-pulse space-y-4 max-w-sm">
-      <div class="h-32 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
-      <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+      <ol-skeleton type="card" height="120px" rounded="lg" />
+      <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
-        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
-        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+        <ol-skeleton type="text" width="100%" />
+        <ol-skeleton type="text" width="85%" />
+      </div>
+      <div class="flex justify-end">
+        <ol-skeleton type="button" width="90px" height="36px" rounded="md" />
       </div>
     </div>
   </div>
 </app-doc-example>
 
-<!-- 3. API Reference -->
-<div class="space-y-8 mt-12">
-  <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Skeleton API Reference</h2>
-    <app-doc-api-table
-      componentName="SkeletonComponent (ol-skeleton)"
-      [properties]="skeletonApiProperties"
-    />
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Skeleton Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-skeleton&gt;</code>.
+    </p>
   </div>
+
+  <app-doc-api-table
+    componentName="ol-skeleton"
+    [properties]="skeletonApiProperties"
+  />
 </div>

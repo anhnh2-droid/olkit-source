@@ -44,30 +44,30 @@
 <!-- 1. Kích thước -->
 <app-doc-example
   title="1. Năm Cấp Kích Thước (Sizes: xs, sm, md, lg, xl)"
-  description="Kích cỡ đường kính vòng xoay từ 12px đến 40px."
+  description="Kích cỡ đường kính vòng xoay từ 12px đến 48px."
   [htmlCode]="sizesCode"
-  [tsCode]="commonTs"
+  [tsCode]="sizesTs"
 >
   <div class="flex items-center gap-8 py-2">
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="xs" color="blue" />
+      <ol-spinner size="xs" color="brand" />
       <span class="text-xs text-body font-mono">xs (12px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="sm" color="blue" />
+      <ol-spinner size="sm" color="brand" />
       <span class="text-xs text-body font-mono">sm (16px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="blue" />
+      <ol-spinner size="md" color="brand" />
       <span class="text-xs text-body font-mono">md (24px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="lg" color="blue" />
-      <span class="text-xs text-body font-mono">lg (32px)</span>
+      <ol-spinner size="lg" color="brand" />
+      <span class="text-xs text-body font-mono">lg (36px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="xl" color="blue" />
-      <span class="text-xs text-body font-mono">xl (40px)</span>
+      <ol-spinner size="xl" color="brand" />
+      <span class="text-xs text-body font-mono">xl (48px)</span>
     </div>
   </div>
 </app-doc-example>
@@ -77,28 +77,28 @@
   title="2. Bảng Màu Sắc Ngữ Cảnh (Colors)"
   description="Tùy chọn màu sắc spinner theo sắc thái giao diện."
   [htmlCode]="colorsCode"
-  [tsCode]="commonTs"
+  [tsCode]="colorsTs"
 >
   <div class="flex items-center gap-8 py-2">
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="blue" />
-      <span class="text-xs text-body font-mono">blue</span>
+      <ol-spinner size="md" color="brand" />
+      <span class="text-xs text-body font-mono">brand</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="green" />
-      <span class="text-xs text-body font-mono">green</span>
+      <ol-spinner size="md" color="success" />
+      <span class="text-xs text-body font-mono">success</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="yellow" />
-      <span class="text-xs text-body font-mono">yellow</span>
+      <ol-spinner size="md" color="warning" />
+      <span class="text-xs text-body font-mono">warning</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="red" />
-      <span class="text-xs text-body font-mono">red</span>
+      <ol-spinner size="md" color="danger" />
+      <span class="text-xs text-body font-mono">danger</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="purple" />
-      <span class="text-xs text-body font-mono">purple</span>
+      <ol-spinner size="md" color="gray" />
+      <span class="text-xs text-body font-mono">gray</span>
     </div>
   </div>
 </app-doc-example>
@@ -108,23 +108,27 @@
   title="3. Spinner Lồng Trong Nút Bấm (Button Loading State)"
   description="Hiển thị spinner trạng thái khi người dùng nhấn nút thực hiện tác vụ."
   [htmlCode]="buttonLoadingCode"
-  [tsCode]="commonTs"
+  [tsCode]="buttonLoadingTs"
 >
   <div class="py-2">
     <ol-button color="brand" size="md">
-      <ol-spinner size="sm" color="blue" class="me-2 inline" />
+      <ol-spinner size="sm" color="white" class="me-2 inline" />
       <span>Đang lưu bài làm...</span>
     </ol-button>
   </div>
 </app-doc-example>
 
-<!-- 4. API Reference -->
-<div class="space-y-8 mt-12">
-  <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Spinner API Reference</h2>
-    <app-doc-api-table
-      componentName="SpinnerComponent (ol-spinner)"
-      [properties]="spinnerApiProperties"
-    />
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Spinner Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-spinner&gt;</code>.
+    </p>
   </div>
+
+  <app-doc-api-table
+    componentName="ol-spinner"
+    [properties]="spinnerApiProperties"
+  />
 </div>

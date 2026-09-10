@@ -1,0 +1,47 @@
+@if (visible()) {
+  <div
+    [class]="alertClasses()"
+    role="alert"
+    [attr.aria-live]="type() === 'danger' ? 'assertive' : 'polite'"
+    @fadeOut>
+    <div class="flex items-start gap-3">
+      <!-- Leading Icon -->
+      @if (showIcon()) {
+        <ol-icon
+          [name]="iconName()"
+          [class]="iconClasses()"
+          [size]="20" />
+      }
+
+      <!-- Content -->
+      <div class="flex-1 min-w-0">
+        <!-- Title -->
+        @if (title()) {
+          <h4 class="font-semibold mb-1 text-sm">{{ title() }}</h4>
+        }
+
+        <!-- Body Content (ng-content) -->
+        <div class="text-sm leading-relaxed">
+          <ng-content />
+        </div>
+
+        <!-- Action Buttons Slot -->
+        <div class="mt-3 flex items-center gap-2">
+          <ng-content select="[alertActions]" />
+        </div>
+      </div>
+
+      <!-- Dismiss Button -->
+      @if (dismissible()) {
+        <button
+          type="button"
+          [class]="closeButtonClasses()"
+          (click)="dismiss()"
+          [attr.aria-label]="'Đóng thông báo'">
+          <span class="sr-only">Đóng</span>
+          <ol-icon name="close" [size]="16" />
+        </button>
+      }
+    </div>
+  </div>
+}

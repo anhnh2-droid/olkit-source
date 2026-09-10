@@ -4,11 +4,11 @@
  */
 
 // 1. Accordion
-export * from './lib/accordion/accordion.component';
-export * from './lib/accordion/accordion-item.component';
+export * from './lib/accordion';
 
 // 2. Alert
-export * from './lib/alert/alert.component';
+export * from './lib/alert';
+export { AlertComponent, type AlertColor } from './lib/alert/alert.component';
 
 // 3. Avatar
 export * from './lib/avatar/avatar.component';
@@ -18,7 +18,7 @@ export * from './lib/avatar/avatar-group.component';
 export * from './lib/badge/badge.component';
 
 // 5. Banner
-export * from './lib/banner/banner.component';
+export * from './lib/banner';
 
 // 6. Breadcrumb
 export * from './lib/breadcrumb/breadcrumb.component';
@@ -108,13 +108,13 @@ export * from './lib/sidebar/sidebar-group.component';
 export * from './lib/sidebar/sidebar-submenu.component';
 
 // 27. Skeleton
-export * from './lib/skeleton/skeleton.component';
+export * from './lib/skeleton';
 
 // 28. Speed Dial
-export * from './lib/speed-dial/speed-dial.component';
+export * from './lib/speed-dial';
 
 // 29. Spinner
-export * from './lib/spinner/spinner.component';
+export * from './lib/spinner';
 
 // 30. Table
 export * from './lib/table/table.component';
@@ -129,9 +129,11 @@ export * from './lib/timeline/timeline-item.component';
 
 // 33. Toast
 export * from './lib/toast/toast.component';
+export * from './lib/toast';
 
 // 34. Tooltip
 export * from './lib/tooltip/tooltip.component';
+export * from './lib/tooltip';
 
 // 35. Icon & Vector Asset System
 export * from './lib/icon';

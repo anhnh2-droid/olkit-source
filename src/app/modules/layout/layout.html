@@ -339,24 +339,24 @@
               }
             </div>
 
-            <!-- Group 6: —————— THÀNH PHẦN KHÁC —————— -->
+            <!-- Group 6: —————— PHẢN HỒI (Feedback - Dưới cùng theo chuẩn Figma) —————— -->
             <div class="space-y-1.5">
               <button
                 type="button"
-                (click)="toggleComponents()"
+                (click)="toggleFeedback()"
                 class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
               >
                 <div class="flex items-center gap-2 flex-1">
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">THÀNH PHẦN KHÁC</span>
+                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">PHẢN HỒI</span>
                   <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ otherComponentsList.length }}
+                    {{ feedbackList.length }}
                   </span>
                   <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
                 </div>
                 <svg
                   class="w-4 h-4 text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="componentsExpanded()"
+                  [class.rotate-180]="feedbackExpanded()"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -365,9 +365,9 @@
                 </svg>
               </button>
 
-              @if (componentsExpanded()) {
+              @if (feedbackExpanded()) {
                 <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of otherComponentsList; track comp.id) {
+                  @for (comp of feedbackList; track comp.id) {
                     <li>
                       <a
                         [routerLink]="comp.path"

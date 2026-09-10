@@ -1,0 +1,255 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-banner-doc',
+  standalone: true,
+  imports: [CommonModule, FormsModule, OlBannerComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  templateUrl: './banner-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class BannerDocComponent {
+  // Playground controls
+  variant = signal<'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'>('brand');
+  position = signal<'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'>('top-sticky');
+  showBadge = signal(true);
+  badgeText = signal('Mới');
+  showIcon = signal(true);
+  iconName = signal('bullhorn');
+  dismissible = signal(true);
+  bannerText = signal('Ôn Luyện ra mắt kho học liệu số mới cho giáo viên!');
+  
+  // Persistence demo
+  showPersistentBanner = signal(true);
+  
+  resetPersistence(): void {
+    localStorage.removeItem('ol-banner-dismissed-demo');
+    this.showPersistentBanner.set(true);
+  }
+  
+  // Code examples
+  readonly basicExample = `<ol-banner>
+  Ôn Luyện ra mắt kho học liệu số mới
+</ol-banner>`;
+
+  readonly variantsExample = `<!-- Brand (default) -->
+<ol-banner variant="brand">
+  Thông báo với màu brand
+</ol-banner>
+
+<!-- Gradient -->
+<ol-banner variant="gradient">
+  Gradient từ brand sang purple
+</ol-banner>
+
+<!-- Warning -->
+<ol-banner variant="warning">
+  Cảnh báo quan trọng
+</ol-banner>
+
+<!-- Dark -->
+<ol-banner variant="dark">
+  Banner tối cho contrast
+</ol-banner>
+
+<!-- Subtle -->
+<ol-banner variant="subtle">
+  Banner nhẹ nhàng
+</ol-banner>`;
+
+  readonly positionsExample = `<!-- Top Fixed -->
+<ol-banner position="top-fixed">
+  Luôn ở top, che content
+</ol-banner>
+
+<!-- Top Sticky (default) -->
+<ol-banner position="top-sticky">
+  Sticky khi scroll
+</ol-banner>
+
+<!-- Inline -->
+<ol-banner position="inline">
+  Trong flow content
+</ol-banner>
+
+<!-- Bottom Floating -->
+<ol-banner position="bottom-floating">
+  Nổi ở cuối màn hình
+</ol-banner>`;
+
+  readonly withBadgeExample = `<ol-banner
+  variant="gradient"
+  [showBadge]="true"
+  badgeText="Hot"
+  icon="bullhorn">
+  Flash Sale 50% - Chỉ còn 2 giờ!
+</ol-banner>`;
+
+  readonly withCTAExample = `<ol-banner variant="warning" position="bottom-floating">
+  <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
+  <button bannerCta class="px-4 py-1.5 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+    Gia hạn ngay
+  </button>
+</ol-banner>`;
+
+  readonly persistenceExample = `<ol-banner
+  variant="subtle"
+  storageKey="maintenance-2024-09"
+  [dismissible]="true"
+  (onDismiss)="handleDismiss()">
+  Hệ thống bảo trì 20:00 tối nay
+</ol-banner>
+
+// Banner sẽ không hiện lại sau khi dismiss
+// Clear để test:
+localStorage.removeItem('ol-banner-dismissed-maintenance-2024-09');`;
+
+  readonly nonDismissibleExample = `<ol-banner
+  variant="dark"
+  position="top-fixed"
+  [dismissible]="false">
+  🎉 Chúc mừng năm học mới 2024-2025!
+</ol-banner>`;
+
+  readonly basicTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <ol-banner>
+      Ôn Luyện ra mắt kho học liệu số mới
+    </ol-banner>
+  \`,
+})
+export class BannerDemoComponent {}`;
+
+  readonly variantsTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-variants-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <div class="space-y-3">
+      <ol-banner variant="brand">Thông báo với màu brand</ol-banner>
+      <ol-banner variant="gradient">Gradient từ brand sang purple</ol-banner>
+      <ol-banner variant="warning">Cảnh báo quan trọng</ol-banner>
+      <ol-banner variant="dark">Banner tối cho contrast</ol-banner>
+      <ol-banner variant="subtle">Banner nhẹ nhàng</ol-banner>
+    </div>
+  \`,
+})
+export class BannerVariantsDemoComponent {}`;
+
+  readonly positionsTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-positions-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <ol-banner position="top-sticky" variant="brand">Sticky khi scroll</ol-banner>
+    <ol-banner position="inline" variant="subtle">Trong flow content</ol-banner>
+  \`,
+})
+export class BannerPositionsDemoComponent {}`;
+
+  readonly withBadgeTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-badge-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <ol-banner
+      variant="gradient"
+      [showBadge]="true"
+      badgeText="Hot"
+      icon="bullhorn">
+      Flash Sale 50% - Chỉ còn 2 giờ!
+    </ol-banner>
+  \`,
+})
+export class BannerBadgeDemoComponent {}`;
+
+  readonly withCtaTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-cta-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <ol-banner variant="warning" position="inline">
+      <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
+      <button bannerCta class="px-4 py-1.5 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+        Gia hạn ngay
+      </button>
+    </ol-banner>
+  \`,
+})
+export class BannerCtaDemoComponent {}`;
+
+  readonly persistenceTs = `import { Component, signal } from '@angular/core';
+import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-persistence-demo',
+  standalone: true,
+  imports: [OlBannerComponent, ButtonComponent],
+  template: \`
+    @if (showBanner()) {
+      <ol-banner
+        variant="subtle"
+        storageKey="maintenance-notice"
+        [dismissible]="true"
+        (onDismiss)="showBanner.set(false)">
+        Banner này tự nhớ trạng thái đã đóng qua localStorage
+      </ol-banner>
+    }
+  \`,
+})
+export class BannerPersistenceDemoComponent {
+  readonly showBanner = signal(true);
+}`;
+
+  readonly nonDismissibleTs = `import { Component } from '@angular/core';
+import { OlBannerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-banner-nondismissible-demo',
+  standalone: true,
+  imports: [OlBannerComponent],
+  template: \`
+    <ol-banner variant="dark" position="inline" [dismissible]="false">
+      🎉 Chúc mừng năm học mới 2024-2025!
+    </ol-banner>
+  \`,
+})
+export class BannerNonDismissibleDemoComponent {}`;
+
+  // API Reference
+  readonly bannerProperties: DocApiProperty[] = [
+    { name: 'variant', type: "'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'", default: "'brand'", description: 'Biến thể màu sắc của banner.' },
+    { name: 'position', type: "'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'", default: "'top-sticky'", description: 'Vị trí hiển thị của banner.' },
+    { name: 'storageKey', type: 'string', default: "''", description: 'Key lưu localStorage để nhớ trạng thái dismiss.' },
+    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Hiển thị nút đóng banner.' },
+    { name: 'showBadge', type: 'boolean', default: 'false', description: 'Hiển thị badge nhãn.' },
+    { name: 'badgeText', type: 'string', default: "'Mới'", description: 'Nội dung text của badge.' },
+    { name: 'icon', type: 'string', default: "''", description: 'Tên icon hiển thị (từ icon library).' },
+  ];
+
+  readonly bannerEvents: DocApiEvent[] = [
+    { name: 'onDismiss', type: 'void', description: 'Sự kiện kích hoạt sau khi banner bị đóng (sau animation 300ms).' },
+  ];
+}

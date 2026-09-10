@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { OlToastContainerComponent } from '@edmicro/olkit';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, OlToastContainerComponent],
   selector: 'app-root',
   templateUrl: './app.html',
 })

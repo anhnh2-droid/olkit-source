@@ -49,11 +49,15 @@ export const routes: Routes = [
       },
       {
         path: 'alerts',
-        loadComponent: () => import('./modules/docs/alerts-doc/alerts-doc.component').then((m) => m.AlertsDocComponent),
+        loadChildren: () => import('./modules/docs/alert-doc/alert-doc.routes').then((m) => m.ALERT_DOC_ROUTES),
+      },
+      {
+        path: 'banner',
+        loadChildren: () => import('./modules/docs/banner-doc/banner-doc.routes').then((m) => m.BANNER_DOC_ROUTES),
       },
       {
         path: 'accordion',
-        loadComponent: () => import('./modules/docs/accordion-doc/accordion-doc.component').then((m) => m.AccordionDocComponent),
+        loadChildren: () => import('./modules/docs/accordion-doc/accordion-doc.routes').then((m) => m.ACCORDION_DOC_ROUTES),
       },
       {
         path: 'avatar',
@@ -153,15 +157,15 @@ export const routes: Routes = [
       },
       {
         path: 'skeleton',
-        loadComponent: () => import('./modules/docs/skeleton-doc/skeleton-doc.component').then((m) => m.SkeletonDocComponent),
+        loadChildren: () => import('./modules/docs/skeleton-doc/skeleton-doc.routes').then((m) => m.SKELETON_DOC_ROUTES),
       },
       {
         path: 'speed-dial',
-        loadComponent: () => import('./modules/docs/buttons-doc/buttons-doc.component').then((m) => m.ButtonsDocComponent),
+        loadChildren: () => import('./modules/docs/speed-dial-doc/speed-dial-doc.routes').then((m) => m.SPEED_DIAL_DOC_ROUTES),
       },
       {
         path: 'spinner',
-        loadComponent: () => import('./modules/docs/spinner-doc/spinner-doc.component').then((m) => m.SpinnerDocComponent),
+        loadChildren: () => import('./modules/docs/spinner-doc/spinner-doc.routes').then((m) => m.SPINNER_DOC_ROUTES),
       },
       {
         path: 'stepper',
@@ -173,11 +177,11 @@ export const routes: Routes = [
       },
       {
         path: 'toast',
-        loadComponent: () => import('./modules/docs/toast-doc/toast-doc.component').then((m) => m.ToastDocComponent),
+        loadChildren: () => import('./modules/docs/toast-doc/toast-doc.routes').then((m) => m.TOAST_DOC_ROUTES),
       },
       {
         path: 'tooltip',
-        loadComponent: () => import('./modules/docs/tooltip-doc/tooltip-doc.component').then((m) => m.TooltipDocComponent),
+        loadChildren: () => import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
       },
       {
         path: 'table',

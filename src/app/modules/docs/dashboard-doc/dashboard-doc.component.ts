@@ -186,6 +186,14 @@ export class DashboardDocComponent {
       category: 'overlay',
     },
     {
+      name: 'Speed Dial',
+      path: '/speed-dial',
+      description: 'Floating action buttons that expand into a menu of shortcuts with rich animations.',
+      badge: 'New',
+      icon: 'plus-circle',
+      category: 'overlay',
+    },
+    {
       name: 'Datepicker',
       path: '/datepicker',
       description: 'Modern date and range selector with month/year navigation and quick presets.',

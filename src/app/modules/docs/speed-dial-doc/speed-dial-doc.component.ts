@@ -1,0 +1,279 @@
+import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {
+  OlSpeedDialComponent,
+  OlSpeedDialItemComponent,
+  SpeedDialAction,
+  SpeedDialDirection,
+  SpeedDialType,
+  SpeedDialTrigger,
+  SpeedDialColor,
+  OlToastService,
+} from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-speed-dial-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlSpeedDialComponent,
+    OlSpeedDialItemComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './speed-dial-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SpeedDialDocComponent {
+  private readonly toast = inject(OlToastService);
+
+  // Playground state
+  readonly playgroundDirection = signal<SpeedDialDirection>('top');
+  readonly playgroundType = signal<SpeedDialType>('default');
+  readonly playgroundTrigger = signal<SpeedDialTrigger>('click');
+  readonly playgroundColor = signal<SpeedDialColor>('brand');
+  readonly playgroundBackdrop = signal<boolean>(false);
+  readonly playgroundDisabled = signal<boolean>(false);
+  readonly lastAction = signal<string>('Chưa có hành động');
+
+  // Actions for Standard Floating Speed Dial (Figma #14231:74723)
+  readonly standardActions: SpeedDialAction[] = [
+    {
+      id: 'share',
+      label: 'Chia sẻ',
+      icon: 'share-2',
+      tooltip: 'Chia sẻ đề thi',
+      onClick: () => this.handleAction('Đã chọn: Chia sẻ đề thi'),
+    },
+    {
+      id: 'print',
+      label: 'In tài liệu',
+      icon: 'printer',
+      tooltip: 'In đề thi ra PDF',
+      onClick: () => this.handleAction('Đã chọn: In tài liệu'),
+    },
+    {
+      id: 'save',
+      label: 'Lưu bài làm',
+      icon: 'bookmark',
+      tooltip: 'Lưu vào kho đề',
+      onClick: () => this.handleAction('Đã chọn: Lưu bài làm'),
+    },
+    {
+      id: 'copy',
+      label: 'Sao chép',
+      icon: 'copy',
+      tooltip: 'Sao chép liên kết',
+      onClick: () => this.handleAction('Đã chọn: Sao chép liên kết'),
+    },
+  ];
+
+  // Actions for Dropdown Menu Speed Dial (Icon + Text)
+  readonly menuActions: SpeedDialAction[] = [
+    {
+      id: 'new-article',
+      label: 'Bài viết mới',
+      icon: 'file-text',
+      onClick: () => this.handleAction('Tạo bài viết mới'),
+    },
+    {
+      id: 'new-topic',
+      label: 'Chủ đề mới',
+      icon: 'folder-plus',
+      onClick: () => this.handleAction('Tạo chủ đề thảo luận mới'),
+    },
+    {
+      id: 'new-message',
+      label: 'Tin nhắn mới',
+      icon: 'message-square',
+      onClick: () => this.handleAction('Gửi tin nhắn mới'),
+    },
+    {
+      id: 'archive',
+      label: 'Lưu trữ bài',
+      icon: 'archive',
+      onClick: () => this.handleAction('Đã lưu trữ bài học'),
+    },
+  ];
+
+  handleAction(message: string): void {
+    this.lastAction.set(message);
+    this.toast.info(message, {
+      title: 'Speed Dial Event',
+      duration: 3000,
+    });
+  }
+
+  // Code snippets for Demos
+  readonly basicCode = `<ol-speed-dial 
+  direction="top"
+  type="default"
+  [actions]="actions"
+  (actionClick)="onAction($event)"
+></ol-speed-dial>`;
+
+  readonly basicTs = `import { Component, inject } from '@angular/core';
+import { OlSpeedDialComponent, SpeedDialAction, OlToastService } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-speed-dial-basic-demo',
+  standalone: true,
+  imports: [OlSpeedDialComponent],
+  templateUrl: './speed-dial-basic-demo.html',
+})
+export class SpeedDialBasicDemoComponent {
+  private readonly toast = inject(OlToastService);
+
+  readonly actions: SpeedDialAction[] = [
+    { id: 'share', label: 'Chia sẻ', icon: 'share-2', tooltip: 'Chia sẻ' },
+    { id: 'print', label: 'In tài liệu', icon: 'printer', tooltip: 'In' },
+    { id: 'save', label: 'Lưu đề thi', icon: 'bookmark', tooltip: 'Lưu' },
+    { id: 'copy', label: 'Sao chép', icon: 'copy', tooltip: 'Sao chép' },
+  ];
+
+  onAction(action: SpeedDialAction): void {
+    this.toast.success('Thao tác: ' + action.label);
+  }
+}`;
+
+  readonly directionsCode = `<!-- Bung lên trên (Top) -->
+<ol-speed-dial direction="top" [actions]="actions"></ol-speed-dial>
+
+<!-- Bung xuống dưới (Bottom) -->
+<ol-speed-dial direction="bottom" [actions]="actions"></ol-speed-dial>
+
+<!-- Bung sang trái (Left) -->
+<ol-speed-dial direction="left" [actions]="actions"></ol-speed-dial>
+
+<!-- Bung sang phải (Right) -->
+<ol-speed-dial direction="right" [actions]="actions"></ol-speed-dial>`;
+
+  readonly menuCode = `<ol-speed-dial 
+  type="menu" 
+  direction="top" 
+  color="brand"
+  [actions]="menuActions"
+></ol-speed-dial>`;
+
+  readonly hoverCode = `<ol-speed-dial 
+  trigger="hover" 
+  type="rounded" 
+  direction="top" 
+  [backdrop]="true" 
+  [actions]="actions"
+></ol-speed-dial>`;
+
+  readonly customTemplateCode = `<ol-speed-dial color="brand" direction="top">
+  <ol-speed-dial-item 
+    label="Chia sẻ" 
+    icon="share-2" 
+    (onClick)="onAction('Chia sẻ')"
+  ></ol-speed-dial-item>
+  <ol-speed-dial-item 
+    label="In tài liệu" 
+    icon="printer" 
+    (onClick)="onAction('In tài liệu')"
+  ></ol-speed-dial-item>
+  <ol-speed-dial-item 
+    label="Lưu kho đề" 
+    icon="bookmark" 
+    (onClick)="onAction('Lưu kho đề')"
+  ></ol-speed-dial-item>
+</ol-speed-dial>`;
+
+  // API Tables
+  readonly properties: DocApiProperty[] = [
+    {
+      name: 'direction',
+      type: "'top' | 'bottom' | 'left' | 'right'",
+      default: "'top'",
+      description: 'Hướng bung danh sách các nút hành động con.',
+    },
+    {
+      name: 'type',
+      type: "'default' | 'rounded' | 'menu'",
+      default: "'default'",
+      description: 'Kiểu hiển thị: default (vuông bo góc 12px), rounded (nút tròn 9999px), menu (danh sách card icon + chữ).',
+    },
+    {
+      name: 'trigger',
+      type: "'click' | 'hover'",
+      default: "'click'",
+      description: 'Cách thức kích hoạt mở menu: khi bấm click hoặc khi di chuột hover.',
+    },
+    {
+      name: 'color',
+      type: "'brand' | 'neutral' | 'success' | 'danger' | 'warning'",
+      default: "'brand'",
+      description: 'Tone màu của nút kích hoạt chính (Floating Action Button).',
+    },
+    {
+      name: 'actions',
+      type: 'SpeedDialAction[]',
+      default: '[]',
+      description: 'Mảng danh sách các mục hành động nhanh.',
+    },
+    {
+      name: 'icon',
+      type: 'string',
+      default: "'plus'",
+      description: 'Icon trên nút kích hoạt chính (tự động xoay 45° khi mở).',
+    },
+    {
+      name: 'isOpen',
+      type: 'boolean (model)',
+      default: 'false',
+      description: 'Trạng thái mở/đóng hai chiều (two-way binding `[(isOpen)]`).',
+    },
+    {
+      name: 'backdrop',
+      type: 'boolean',
+      default: 'false',
+      description: 'Bật lớp nền mờ (backdrop) phía sau khi mở menu.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vô hiệu hóa nút kích hoạt.',
+    },
+    {
+      name: 'closeOnClickOutside',
+      type: 'boolean',
+      default: 'true',
+      description: 'Tự động đóng menu khi bấm chuột ra ngoài.',
+    },
+    {
+      name: 'closeOnEscape',
+      type: 'boolean',
+      default: 'true',
+      description: 'Tự động đóng menu khi nhấn phím Escape trên bàn phím.',
+    },
+  ];
+
+  readonly events: DocApiEvent[] = [
+    {
+      name: 'onOpen',
+      type: 'void',
+      description: 'Phát ra khi menu Speed Dial bắt đầu mở.',
+    },
+    {
+      name: 'onClose',
+      type: 'void',
+      description: 'Phát ra khi menu Speed Dial đóng lại.',
+    },
+    {
+      name: 'actionClick',
+      type: 'SpeedDialAction',
+      description: 'Phát ra khi một mục hành động trong danh sách được nhấn.',
+    },
+  ];
+}

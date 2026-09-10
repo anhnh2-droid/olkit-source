@@ -1,83 +1,395 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ToastComponent, ToastType, ButtonComponent } from '@edmicro/olkit';
+import { FormsModule } from '@angular/forms';
+import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocApiProperty, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-toast-doc',
   standalone: true,
-  imports: [CommonModule, ToastComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
   templateUrl: './toast-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToastDocComponent {
-  readonly successToast = signal<boolean>(true);
-  readonly dangerToast = signal<boolean>(true);
-  readonly warningToast = signal<boolean>(true);
-  readonly autoToast = signal<boolean>(false);
+  private readonly toastService = inject(OlToastService);
 
-  triggerAutoToast(): void {
-    this.autoToast.set(true);
+  // Playground signals
+  readonly toastType = signal<'success' | 'danger' | 'warning' | 'info' | 'neutral'>('success');
+  readonly toastPosition = signal<'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'>('top-right');
+  readonly toastTitle = signal<string>('Thành công');
+  readonly toastMessage = signal<string>('Đã lưu bài tập vào hệ thống!');
+  readonly toastDuration = signal<number>(5000);
+  readonly showProgress = signal<boolean>(true);
+  readonly showAction = signal<boolean>(false);
+
+  showPlaygroundToast(): void {
+    this.toastService.show({
+      type: this.toastType(),
+      title: this.toastTitle() || undefined,
+      message: this.toastMessage(),
+      position: this.toastPosition(),
+      duration: this.toastDuration(),
+      showProgress: this.showProgress(),
+      actionLabel: this.showAction() ? 'Hoàn tác' : undefined,
+      onAction: this.showAction()
+        ? () => {
+            this.toastService.info('Đã hoàn tác thao tác vừa thực hiện!', {
+              title: 'Hoàn tác thành công',
+              duration: 3000,
+            });
+          }
+        : undefined,
+    });
   }
 
-  readonly typesToastCode = `<div class="space-y-3">
-  <ol-toast type="success" [dismissible]="true">
-    Lưu kết quả ôn thi thành công.
-  </ol-toast>
+  // Demo actions
+  showSuccess(): void {
+    this.toastService.success('Đã lưu bài làm vào hệ thống thành công!', {
+      title: 'Nộp bài thi',
+      duration: 3500,
+      showProgress: true,
+    });
+  }
 
-  <ol-toast type="danger" [dismissible]="true">
-    Mất kết nối tới hệ thống thi trực tuyến.
-  </ol-toast>
+  showError(): void {
+    this.toastService.error('Mất kết nối mạng. Vui lòng kiểm tra lại đường truyền!', {
+      title: 'Lỗi nộp bài',
+      duration: 0,
+    });
+  }
 
-  <ol-toast type="warning" [dismissible]="true">
-    Thời gian làm bài còn lại dưới 5 phút!
-  </ol-toast>
+  showWarning(): void {
+    this.toastService.warning('Gói luyện thi VIP sẽ hết hạn sau 2 ngày nữa.', {
+      title: 'Cảnh báo gia hạn',
+      duration: 5000,
+      showProgress: true,
+    });
+  }
 
-  <ol-toast type="info" [dismissible]="true">
-    Bạn có 1 bài tập mới từ giáo viên.
-  </ol-toast>
+  showActionToast(): void {
+    this.toastService.warning('Đã xóa câu hỏi khỏi danh sách đề ôn.', {
+      title: 'Đã xóa câu hỏi',
+      duration: 6000,
+      showProgress: true,
+      actionLabel: 'Hoàn tác',
+      onAction: () => {
+        this.toastService.success('Đã khôi phục câu hỏi thành công!', {
+          title: 'Khôi phục',
+          duration: 3000,
+        });
+      },
+    });
+  }
+
+  showInfo(): void {
+    this.toastService.info('Bạn có 5 câu hỏi chưa hoàn thành trong đề thi thử.', {
+      title: 'Thông báo',
+      position: 'bottom-right',
+    });
+  }
+
+  showWithAvatar(): void {
+    this.toastService.show({
+      type: 'info',
+      title: 'Thầy Nguyễn Văn A',
+      message: 'Đã nhận xét và chấm điểm bài tập Toán hình của bạn: 9.5/10',
+      avatar: 'https://i.pravatar.cc/150?img=11',
+      position: 'top-right',
+      actionLabel: 'Xem bài',
+      onAction: () => console.log('Mở trang xem nhận xét'),
+    });
+  }
+
+  showMultiplePositions(): void {
+    const positions: Array<'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'> = [
+      'top-right',
+      'top-left',
+      'bottom-right',
+      'bottom-left',
+    ];
+    positions.forEach((pos, i) => {
+      setTimeout(() => {
+        this.toastService.info(`Thông báo nổi tại vị trí ${pos}`, { position: pos, duration: 3000 });
+      }, i * 200);
+    });
+  }
+
+  showCenterPositions(): void {
+    this.toastService.info('Toast hiển thị ở giữa phía trên', { position: 'top-center', duration: 3000 });
+    setTimeout(() => {
+      this.toastService.info('Toast hiển thị ở giữa phía dưới', { position: 'bottom-center', duration: 3000 });
+    }, 300);
+  }
+
+  clearAll(): void {
+    this.toastService.clear();
+  }
+
+  // 1. Setup
+  readonly setupHtml = `<!-- app.html -->
+<router-outlet />
+<!-- Container quản lý và hiển thị toàn bộ toasts trên toàn ứng dụng -->
+<ol-toast-container />`;
+
+  readonly setupTs = `// app.ts
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { OlToastContainerComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet, OlToastContainerComponent],
+  templateUrl: './app.html',
+})
+export class App {}`;
+
+  // 2. Service Injection & Types
+  readonly typesHtml = `<div class="flex flex-wrap gap-2">
+  <ol-button color="success" (onClick)="showSuccess()">Toast Thành công</ol-button>
+  <ol-button color="danger" (onClick)="showError()">Toast Báo lỗi</ol-button>
+  <ol-button color="warning" (onClick)="showWarning()">Toast Cảnh báo</ol-button>
+  <ol-button color="brand" (onClick)="showInfo()">Toast Thông tin</ol-button>
 </div>`;
 
-  readonly autoDismissCode = `<!-- Toast tự động ẩn sau 3000ms (duration=3000) -->
-<ol-button color="brand" (click)="triggerAutoToast()">Kích hoạt Toast tự tắt (3s)</ol-button>
+  readonly typesTs = `import { Component, inject } from '@angular/core';
+import { OlToastService, ButtonComponent } from '@edmicro/olkit';
 
-@if (autoToast()) {
-  <ol-toast
-    type="success"
-    [duration]="3000"
-    (closed)="autoToast.set(false)"
-  >
-    Toast này sẽ tự động đóng sau 3 giây!
-  </ol-toast>
+@Component({
+  selector: 'app-toast-types-demo',
+  standalone: true,
+  imports: [ButtonComponent],
+  templateUrl: './toast-types-demo.html',
+})
+export class ToastTypesDemoComponent {
+  private readonly toast = inject(OlToastService);
+
+  showSuccess(): void {
+    this.toast.success('Đã lưu bài làm vào hệ thống!');
+  }
+
+  showError(): void {
+    this.toast.error('Mất kết nối mạng. Vui lòng thử lại!');
+  }
+
+  showWarning(): void {
+    this.toast.warning('Tài khoản sắp hết hạn gói VIP.');
+  }
+
+  showInfo(): void {
+    this.toast.info('Bạn có bài kiểm tra mới được giao.');
+  }
 }`;
 
-  readonly actionsCode = `<!-- Điều khiển bằng Methods: show(), dismiss(), toggle() -->
-<div class="flex items-center gap-2 mb-4">
-  <ol-button size="xs" color="brand" (click)="actionToast.show()">Show</ol-button>
-  <ol-button size="xs" color="danger" (click)="actionToast.dismiss()">Dismiss</ol-button>
-  <ol-button size="xs" color="secondary" (click)="actionToast.toggle()">Toggle</ol-button>
-</div>
+  // 3. Custom Config & Actions
+  readonly actionToastHtml = `<ol-button color="warning" (onClick)="showActionToast()">
+  <ol-icon name="alert-triangle" size="sm"></ol-icon>
+  <span class="ms-1">Toast Có nút Hoàn tác</span>
+</ol-button>`;
 
-<ol-toast #actionToast type="info">
-  Thông báo Toast được quản lý bằng method.
-</ol-toast>`;
+  readonly actionToastTs = `import { Component, inject } from '@angular/core';
+import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
 
-  // API Reference Metadata
-  readonly toastProperties: DocApiProperty[] = [
-    { name: 'type', type: "'success' | 'danger' | 'warning' | 'info' | 'default'", default: "'default'", description: 'Loại thông báo và icon trạng thái hiển thị.' },
-    { name: 'duration', type: 'number', default: '0', description: 'Thời gian tự động ẩn tính theo mili-giây (0 = không tự động tắt).' },
-    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Hiển thị nút đóng (X) bên phải toast.' },
-    { name: '[(isVisible)]', type: 'boolean (model signal)', default: 'true', description: 'Trạng thái hiển thị của toast (hỗ trợ two-way binding).' },
+@Component({
+  selector: 'app-action-toast-demo',
+  standalone: true,
+  imports: [ButtonComponent, IconComponent],
+  templateUrl: './action-toast-demo.html',
+})
+export class ActionToastDemoComponent {
+  private readonly toast = inject(OlToastService);
+
+  showActionToast(): void {
+    this.toast.warning('Đã xóa câu hỏi khỏi danh sách đề ôn.', {
+      title: 'Đã xóa câu hỏi',
+      duration: 6000,
+      showProgress: true,
+      actionLabel: 'Hoàn tác',
+      onAction: () => console.log('Đã khôi phục câu hỏi vừa xóa!'),
+    });
+  }
+}`;
+
+  // 4. Social Notification (Avatar)
+  readonly avatarToastHtml = `<ol-button color="brand" (onClick)="showAvatarToast()">
+  <ol-icon name="user" size="sm"></ol-icon>
+  <span class="ms-1">Toast Tin nhắn Giáo viên</span>
+</ol-button>`;
+
+  readonly avatarToastTs = `import { Component, inject } from '@angular/core';
+import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-avatar-toast-demo',
+  standalone: true,
+  imports: [ButtonComponent, IconComponent],
+  templateUrl: './avatar-toast-demo.html',
+})
+export class AvatarToastDemoComponent {
+  private readonly toast = inject(OlToastService);
+
+  showAvatarToast(): void {
+    this.toast.show({
+      type: 'info',
+      title: 'Thầy Nguyễn Văn A',
+      message: 'Đã nhận xét bài kiểm tra của bạn: Đạt 9.5/10 điểm',
+      avatar: 'https://i.pravatar.cc/150?img=11',
+      position: 'top-right',
+      duration: 5000,
+      actionLabel: 'Xem ngay',
+      onAction: () => console.log('Mở chi tiết bài chấm'),
+    });
+  }
+}`;
+
+  // 5. Positions
+  readonly positionsHtml = `<div class="flex flex-wrap gap-2">
+  <ol-button [outline]="true" size="sm" (onClick)="showMultiplePositions()">
+    Hiển thị 4 góc màn hình
+  </ol-button>
+  <ol-button [outline]="true" size="sm" (onClick)="showCenterPositions()">
+    Hiển thị ở vị trí chính giữa
+  </ol-button>
+</div>`;
+
+  readonly positionsTs = `import { Component, inject } from '@angular/core';
+import { OlToastService, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-positions-demo',
+  standalone: true,
+  imports: [ButtonComponent],
+  templateUrl: './positions-demo.html',
+})
+export class PositionsDemoComponent {
+  private readonly toast = inject(OlToastService);
+
+  showMultiplePositions(): void {
+    this.toast.info('Top Right Toast', { position: 'top-right' });
+    this.toast.info('Bottom Left Toast', { position: 'bottom-left' });
+  }
+
+  showCenterPositions(): void {
+    this.toast.info('Top Center Toast', { position: 'top-center' });
+    this.toast.info('Bottom Center Toast', { position: 'bottom-center' });
+  }
+}`;
+
+  // API Tables
+  readonly toastServiceMethods: DocApiMethod[] = [
+    {
+      name: 'show',
+      parameters: 'config: ToastConfig',
+      returnType: 'string',
+      description: 'Hiển thị toast theo cấu hình tùy chỉnh đầy đủ, trả về ID của toast.',
+    },
+    {
+      name: 'success',
+      parameters: 'message: string, config?: Partial<ToastConfig>',
+      returnType: 'string',
+      description: 'Hiển thị nhanh toast thành công (màu xanh lá).',
+    },
+    {
+      name: 'error',
+      parameters: 'message: string, config?: Partial<ToastConfig>',
+      returnType: 'string',
+      description: 'Hiển thị nhanh toast thông báo lỗi (màu đỏ).',
+    },
+    {
+      name: 'warning',
+      parameters: 'message: string, config?: Partial<ToastConfig>',
+      returnType: 'string',
+      description: 'Hiển thị nhanh toast cảnh báo (màu vàng).',
+    },
+    {
+      name: 'info',
+      parameters: 'message: string, config?: Partial<ToastConfig>',
+      returnType: 'string',
+      description: 'Hiển thị nhanh toast thông tin (màu xanh dương).',
+    },
+    {
+      name: 'dismiss',
+      parameters: 'id: string',
+      returnType: 'void',
+      description: 'Đóng và gỡ bỏ toast cụ thể theo ID.',
+    },
+    {
+      name: 'clear',
+      parameters: 'position?: ToastPosition',
+      returnType: 'void',
+      description: 'Xóa tất cả toasts hiện có (hoặc chỉ xóa toasts tại một vị trí cụ thể).',
+    },
   ];
 
-  readonly toastEvents: DocApiEvent[] = [
-    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi toast bị đóng hoặc hết hạn duration.' },
-  ];
-
-  readonly toastMethods: DocApiMethod[] = [
-    { name: 'dismiss()', parameters: '()', returnType: 'void', description: 'Đóng toast và phát ra sự kiện closed.' },
-    { name: 'show()', parameters: '()', returnType: 'void', description: 'Hiển thị lại toast (đặt isVisible = true).' },
-    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Đảo ngược trạng thái ẩn/hiện của toast.' },
+  readonly toastConfigProperties: DocApiProperty[] = [
+    {
+      name: 'message',
+      type: 'string',
+      default: '-',
+      description: 'Nội dung thông điệp chính của thông báo (bắt buộc).',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề in đậm đầu toast (tùy chọn).',
+    },
+    {
+      name: 'type',
+      type: "'success' | 'danger' | 'warning' | 'info' | 'neutral'",
+      default: "'neutral'",
+      description: 'Phân loại màu sắc và phong cách giao diện trạng thái.',
+    },
+    {
+      name: 'duration',
+      type: 'number',
+      default: '5000',
+      description: 'Thời gian hiển thị tính theo mili-giây (đặt = 0 để tắt tự động đóng).',
+    },
+    {
+      name: 'position',
+      type: "'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'",
+      default: "'top-right'",
+      description: 'Vị trí neo hiển thị danh sách toast trên khung nhìn màn hình.',
+    },
+    {
+      name: 'showProgress',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiển thị thanh đo thời gian chạy lùi tự đóng dưới đáy thẻ toast.',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'true',
+      description: 'Cho phép hiển thị nút [X] cho người dùng chủ động tắt.',
+    },
+    {
+      name: 'actionLabel',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn chữ nút hành động bổ sung (ví dụ: Hoàn tác, Xem chi tiết).',
+    },
+    {
+      name: 'onAction',
+      type: '() => void',
+      default: '-',
+      description: 'Hàm xử lý kích hoạt khi người dùng nhấn nút hành động.',
+    },
+    {
+      name: 'avatar',
+      type: 'string',
+      default: "''",
+      description: 'Đường dẫn ảnh đại diện hiển thị thay thế icon thông thường.',
+    },
   ];
 }

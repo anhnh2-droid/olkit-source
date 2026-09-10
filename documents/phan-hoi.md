@@ -571,45 +571,900 @@ graph TD
 
 ## 13. KẾ HOẠCH TRIỂN KHAI CHI TIẾT (IMPLEMENTATION ROADMAP)
 
-### Bảng Phân Công 11 Thành Phần Nhóm Phản Hồi
+### 13.1. Bảng Phân Công 11 Thành Phần Nhóm Phản Hồi
 
-| STT | Thành phần | Figma Specs | Vị trí thư viện (`projects/olkit/src/lib/`) | Vị trí Docs (`src/app/modules/docs/`) | Độ ưu tiên |
-| :-: | :--- | :--- | :--- | :--- | :-: |
-| 1 | **Alerts** (Cảnh báo) | #3284:18927 | `alert/` (`ol-alert`) | `alerts-doc/` | ⭐⭐⭐ P1 |
-| 2 | **Toasts** (Thông báo nổi) | #3337:16705 | `toast/` (`ol-toast`, `OlToastService`) | `toast-doc/` | ⭐⭐⭐ P1 |
-| 3 | **Banner** (Dải thông báo) | #248:16106 | `banner/` (`ol-banner`) | `banner-doc/` | ⭐⭐ P2 |
-| 4 | **Modals** (Hộp thoại) | #3284:23179 | `modal/` (`ol-modal`, `OlModalService`) | `modal-doc/` | ⭐⭐⭐ P1 |
-| 5 | **Drawer** (Ngăn kéo) | #13261:80923 | `drawer/` (`ol-drawer`, `OlDrawerService`) | `drawer-doc/` | ⭐⭐ P2 |
-| 6 | **Popovers** (Bảng nổi) | #3303:16685 | `popover/` (`ol-popover`, `[olPopover]`) | `popover-doc/` | ⭐⭐ P2 |
-| 7 | **Tooltips** (Gợi ý) | #3283:24170 | `tooltip/` (`[olTooltip]`) | `tooltip-doc/` | ⭐⭐⭐ P1 |
-| 8 | **Spinners** (Vòng quay tải) | #3284:24046 | `spinner/` (`ol-spinner`) | `spinner-doc/` | ⭐⭐⭐ P1 |
-| 9 | **Skeleton** (Khung chờ) | #13251:80911 | `skeleton/` (`ol-skeleton`) | `skeleton-doc/` | ⭐⭐⭐ P1 |
-| 10 | **Accordion** (Danh sách xếp gọn) | #3282:18777 | `accordion/` (`ol-accordion`, `ol-accordion-item`) | `accordion-doc/` | ⭐⭐⭐ P1 |
-| 11 | **Speed Dial** (Nút hành động nhanh) | #14231:74723 | `speed-dial/` (`ol-speed-dial`, `ol-speed-dial-item`) | `speed-dial-doc/` | ⭐⭐ P2 |
+| STT | Thành phần | Figma Specs | Vị trí thư viện (`projects/olkit/src/lib/`) | Vị trí Docs (`src/app/modules/docs/`) | Độ ưu tiên | Thời gian ước tính |
+| :-: | :--- | :--- | :--- | :--- | :-: | :-: |
+| 1 | **Alerts** (Cảnh báo) | #3284:18927 | `alert/` (`ol-alert`) | `alerts-doc/` | ⭐⭐⭐ P1 | 3-4 ngày |
+| 2 | **Toasts** (Thông báo nổi) | #3337:16705 | `toast/` (`ol-toast`, `OlToastService`) | `toast-doc/` | ⭐⭐⭐ P1 | 4-5 ngày |
+| 3 | **Banner** (Dải thông báo) | #248:16106 | `banner/` (`ol-banner`) | `banner-doc/` | ⭐⭐ P2 | 2-3 ngày |
+| 4 | **Modals** (Hộp thoại) | #3284:23179 | `modal/` (`ol-modal`, `OlModalService`) | `modal-doc/` | ⭐⭐⭐ P1 | 5-6 ngày |
+| 5 | **Drawer** (Ngăn kéo) | #13261:80923 | `drawer/` (`ol-drawer`, `OlDrawerService`) | `drawer-doc/` | ⭐⭐ P2 | 4-5 ngày |
+| 6 | **Popovers** (Bảng nổi) | #3303:16685 | `popover/` (`ol-popover`, `[olPopover]`) | `popover-doc/` | ⭐⭐ P2 | 4-5 ngày |
+| 7 | **Tooltips** (Gợi ý) | #3283:24170 | `tooltip/` (`[olTooltip]`) | `tooltip-doc/` | ⭐⭐⭐ P1 | 2-3 ngày |
+| 8 | **Spinners** (Vòng quay tải) | #3284:24046 | `spinner/` (`ol-spinner`) | `spinner-doc/` | ⭐⭐⭐ P1 | 2 ngày |
+| 9 | **Skeleton** (Khung chờ) | #13251:80911 | `skeleton/` (`ol-skeleton`) | `skeleton-doc/` | ⭐⭐⭐ P1 | 2-3 ngày |
+| 10 | **Accordion** (Danh sách xếp gọn) | #3282:18777 | `accordion/` (`ol-accordion`, `ol-accordion-item`) | `accordion-doc/` | ⭐⭐⭐ P1 | 3-4 ngày |
+| 11 | **Speed Dial** (Nút hành động nhanh) | #14231:74723 | `speed-dial/` (`ol-speed-dial`, `ol-speed-dial-item`) | `speed-dial-doc/` | ⭐⭐ P2 | 3-4 ngày |
+
+**Tổng thời gian ước tính:** 34-42 ngày làm việc (~7-8 tuần)
 
 ---
 
-### Các Giai Đoạn Thực Hiện Chuẩn Hóa
+### 13.2. Chiến Lược Triển Khai Theo Pha (Phased Rollout Strategy)
 
-#### Giai Đoạn 1: Rà Soát & Hoàn Thiện Core Library (`projects/olkit/src/lib/`)
-- [ ] Kiểm tra 100% component đã sử dụng Standalone + Signal-based inputs (`input()`, `output()`, `model()`).
-- [ ] Loại bỏ triệt để các thuộc tính `style=""` inline và các class hardcode pixel tùy tiện (`h-[28px]`, `w-[120px]`).
-- [ ] Đảm bảo đầy đủ cơ chế Injection Service độc lập cho `ToastService`, `ModalService`, `DrawerService`.
-- [ ] Hoàn thiện Dark mode tokens cho 11 component tương thích biến Tailwind v4.
+#### **Pha 1: Foundation Components (Tuần 1-3) - Ưu tiên P1**
+Tập trung vào các component cơ bản nhất, sử dụng nhiều nhất trong hệ thống:
 
-#### Giai Đoạn 2: Tổ Chức Menu Điều Hướng Showcase (`src/app/modules/layout/`)
-- [ ] Cập nhật `layout.ts` thêm nhóm menu `feedbackList` (PHẢN HỒI) với đầy đủ 11 liên kết và icon chỉ mục chuẩn.
-- [ ] Đăng ký khai báo routes trong `src/app/app.routes.ts` cho các trang tài liệu còn thiếu (`/banner`, `/drawer`, `/popover`, `/speed-dial`).
-- [ ] Tích hợp tính năng tự động mở rộng nhóm menu Phản hồi (`feedbackExpanded`) khi người dùng truy cập route liên quan.
+**Sprint 1 (Tuần 1):**
+- ✅ **Spinners** (2 ngày) - Component đơn giản nhất, không có dependency
+- ✅ **Tooltips** (3 ngày) - Directive đơn giản, dependency thấp
+- ✅ **Skeleton** (2 ngày) - Component tĩnh, không có logic phức tạp
 
-#### Giai Đoạn 3: Xây Dựng Trang Tài Liệu Showcase Tương Tác
-- [ ] Xây dựng giao diện Showcase chi tiết cho từng thành phần (Live Interactive Playground, Bảng tra cứu Props/Events, Mã nguồn Angular Copy-paste).
-- [ ] Bổ sung các ví dụ thực tế trong ngữ cảnh nền tảng giáo dục Ôn Luyện (Nộp bài thi, Báo cáo tiến độ, Chấm điểm AI, Hộp hỏi đáp).
+**Sprint 2 (Tuần 2):**
+- ✅ **Alerts** (4 ngày) - Component nội tuyến, không cần service
+- ✅ **Accordion** (3 ngày) - Component với state management đơn giản
 
-#### Giai Đoạn 4: Kiểm Thử Đa Trình Duyệt & Khả Năng Tiếp Cận (A11y Verification)
-- [ ] Kiểm tra điều hướng phím: Tab index, phím Escape đóng Modal/Drawer/Popover/Tooltip.
-- [ ] Kiểm tra tương thích Dark Mode trên cả 11 thành phần.
-- [ ] Đảm bảo không có lỗi render hay cảnh báo console trong suốt quá trình thao tác.
+**Sprint 3 (Tuần 3):**
+- ✅ **Toasts** (5 ngày) - Component động + Service injection đầu tiên
+- ⚠️ Checkpoint: Review kiến trúc service injection cho Pha 2
+
+---
+
+#### **Pha 2: Overlay & Interactive Components (Tuần 4-6) - Ưu tiên P1 & P2**
+Triển khai các component có lớp phủ và tương tác phức tạp:
+
+**Sprint 4 (Tuần 4-5):**
+- ✅ **Modals** (6 ngày) - Component phức tạp nhất, cần focus trap, backdrop, animation
+  - Xây dựng cơ sở hạ tầng overlay base class có thể tái sử dụng
+  - Implement focus trap utility
+  - Xây dựng backdrop component dùng chung
+
+**Sprint 5 (Tuần 5-6):**
+- ✅ **Drawer** (5 ngày) - Tái sử dụng overlay infrastructure từ Modal
+- ✅ **Popovers** (5 ngày) - Sử dụng positioning library (Floating UI)
+
+---
+
+#### **Pha 3: System-wide Components (Tuần 7-8) - Ưu tiên P2**
+Hoàn thiện các component áp dụng toàn hệ thống:
+
+**Sprint 6 (Tuần 7):**
+- ✅ **Banner** (3 ngày) - Component full-width, persistence với localStorage
+- ✅ **Speed Dial** (4 ngày) - FAB với animation stagger
+
+**Sprint 7 (Tuần 8):**
+- 🧪 Integration testing toàn bộ 11 components
+- 📝 Hoàn thiện documentation
+- ♿ Accessibility audit với screen reader
+- 🎨 Dark mode verification
+
+---
+
+### 13.3. Các Giai Đoạn Thực Hiện Chi Tiết
+
+#### **Giai Đoạn 1: Chuẩn Bị & Thiết Lập (Setup Phase) - 2 ngày**
+
+**Mục tiêu:** Xây dựng foundation và infrastructure cho toàn bộ nhóm Feedback components
+
+**Nhiệm vụ:**
+- [ ] **Tạo shared utilities & base classes:**
+  - `overlay-base.class.ts` - Base class cho Modal, Drawer, Popover
+  - `focus-trap.service.ts` - Service quản lý focus trap
+  - `backdrop.component.ts` - Component backdrop dùng chung
+  - `positioning.service.ts` - Service định vị (wrapper Floating UI)
+  
+- [ ] **Setup animation tokens:**
+  - Định nghĩa animation timing functions trong Tailwind config
+  - Tạo animation presets: `fade-in`, `slide-up`, `scale-in`, `stagger-children`
+  
+- [ ] **Chuẩn bị color tokens cho Dark Mode:**
+  - Verify tất cả color tokens trong bảng Token Màu Sắc đã được định nghĩa
+  - Test tokens trong cả Light và Dark mode
+  
+- [ ] **Setup test infrastructure:**
+  - Tạo test utilities cho testing components với overlay
+  - Setup accessibility testing với `@angular/cdk/a11y`
+
+**Deliverables:**
+- ✅ Shared utilities hoàn chỉnh
+- ✅ Animation system sẵn sàng
+- ✅ Test infrastructure hoạt động
+
+---
+
+#### **Giai Đoạn 2: Triển Khai Core Components (Implementation Phase)**
+
+##### **2.1. Quy Trình Triển Khai Chuẩn Cho Mỗi Component**
+
+**Bước 1: Phân Tích Figma Specs (0.5 ngày)**
+- [ ] Export toàn bộ variants từ Figma
+- [ ] Document spacing, sizing, color tokens
+- [ ] Identify interactive states (hover, focus, disabled, active)
+- [ ] List animation requirements
+
+**Bước 2: Xây Dựng Component Structure (1 ngày)**
+- [ ] Tạo component standalone với `ChangeDetectionStrategy.OnPush`
+- [ ] Define inputs using `input<T>()` signal
+- [ ] Define outputs using `output<T>()`
+- [ ] Define models using `model<T>()` cho two-way binding
+- [ ] Setup computed signals cho derived state
+
+**Bước 3: Implement Template & Styling (1 ngày)**
+- [ ] Build template với ng-content projection
+- [ ] Apply Tailwind utility classes (NO inline styles, NO hardcoded px)
+- [ ] Implement conditional rendering với `@if`, `@for`
+- [ ] Add animation classes
+
+**Bước 4: Accessibility Implementation (0.5 ngày)**
+- [ ] Add ARIA attributes (`role`, `aria-*`)
+- [ ] Implement keyboard navigation
+- [ ] Add focus management
+- [ ] Test với screen reader (NVDA/JAWS)
+
+**Bước 5: Service Layer (nếu cần) (1 ngày)**
+- [ ] Tạo Injectable service
+- [ ] Implement dynamic component injection
+- [ ] Add queue management (Toast)
+- [ ] Add singleton/multi-instance support
+
+**Bước 6: Testing (1 ngày)**
+- [ ] Unit tests cho component logic
+- [ ] Integration tests cho user interactions
+- [ ] Accessibility tests
+- [ ] Visual regression tests
+
+**Bước 7: Documentation (0.5 ngày)**
+- [ ] Tạo showcase page trong `src/app/modules/docs/`
+- [ ] Add live examples với controls
+- [ ] Document all props/events/methods
+- [ ] Add usage guidelines và best practices
+- [ ] Provide copy-paste code snippets
+
+---
+
+##### **2.2. Chi Tiết Triển Khai Từng Component**
+
+#### **Component 1: SPINNERS (2 ngày) - BASELINE**
+
+**Đặc điểm:** Component đơn giản nhất, không có logic phức tạp, sử dụng làm baseline cho automation.
+
+**Checklist:**
+- [ ] Variants: `circle`, `dots`, `pulse`
+- [ ] Sizes: `xs`, `sm`, `md`, `lg`, `xl`
+- [ ] Colors: `brand`, `white`, `success`, `warning`, `danger`, `gray`
+- [ ] Animation: CSS animation với `@keyframes`
+- [ ] Props table documentation
+- [ ] 3+ live examples
+- [ ] Inline button spinner example
+
+**Files cần tạo:**
+```
+projects/olkit/src/lib/spinner/
+├── ol-spinner.component.ts
+├── ol-spinner.component.spec.ts
+└── index.ts
+
+src/app/modules/docs/spinner-doc/
+├── spinner-doc.component.ts
+├── spinner-doc.component.html
+└── spinner-doc.routes.ts
+```
+
+---
+
+#### **Component 2: TOOLTIPS (3 ngày)**
+
+**Đặc điểm:** Directive-based, positioning complex, sử dụng CDK Overlay hoặc Floating UI.
+
+**Checklist:**
+- [ ] Implement directive `[olTooltip]`
+- [ ] Positions: `top`, `bottom`, `left`, `right`
+- [ ] Themes: `dark`, `light`, `brand`
+- [ ] Delay: configurable show/hide delay
+- [ ] Positioning: integrate `@floating-ui/dom`
+- [ ] Arrow pointer rendering
+- [ ] Keyboard trigger (focus)
+- [ ] Touch device support
+- [ ] Max-width constraint
+- [ ] Props: `olTooltip`, `tooltipPosition`, `tooltipTheme`, `tooltipDelay`
+
+**Technical Notes:**
+- Sử dụng `@floating-ui/dom` cho positioning
+- Lazy render tooltip content
+- Destroy on component destroy để tránh memory leak
+
+---
+
+#### **Component 3: SKELETON (2-3 ngày)**
+
+**Đặc điểm:** Static component, animation với `pulse` hoặc `wave`.
+
+**Checklist:**
+- [ ] Types: `text`, `avatar`, `card`, `button`, `image`, `custom`
+- [ ] Sizes: configurable width/height
+- [ ] Rounded: `none`, `sm`, `md`, `lg`, `xl`, `full`
+- [ ] Animation: `pulse`, `wave`, `none`
+- [ ] Theming: light/dark auto-adapt
+- [ ] Composable: multiple skeletons in list
+- [ ] Props: `type`, `width`, `height`, `rounded`, `animation`
+
+**Examples:**
+- Single line skeleton
+- Multi-line paragraph skeleton
+- Card skeleton với avatar + title + description
+- Table skeleton với rows
+
+---
+
+#### **Component 4: ALERTS (3-4 ngày)**
+
+**Đặc điểm:** Static/inline component, dismissible, nhiều variants.
+
+**Checklist:**
+- [ ] Types: `info`, `success`, `warning`, `danger`, `neutral`
+- [ ] Variants: `subtle`, `solid`, `bordered`, `accent-left`
+- [ ] Dismissible với animation fade-out
+- [ ] Icon support: leading icon auto theo type
+- [ ] Title + Description slots
+- [ ] Action buttons slot (footer)
+- [ ] Rounded corners: configurable
+- [ ] Props: `type`, `variant`, `title`, `icon`, `dismissible`, `rounded`
+- [ ] Events: `onDismiss`
+- [ ] Bullet list support trong content
+
+**Animation:**
+- Fade out khi dismiss: `transition-opacity duration-300`
+
+---
+
+#### **Component 5: ACCORDION (3-4 ngày)**
+
+**Đặc điểm:** Parent-child component, state management, animation expand/collapse.
+
+**Checklist:**
+- [ ] Components: `OlAccordion` + `OlAccordionItem`
+- [ ] Modes: single expand vs multiple expand
+- [ ] Variants: `bordered`, `flush`, `separated`
+- [ ] Animation: smooth expand với `@angular/animations`
+- [ ] Icons: chevron rotate animation
+- [ ] Disabled state support
+- [ ] Keyboard navigation: Arrow keys, Enter, Space
+- [ ] ARIA: `aria-expanded`, `aria-controls`
+- [ ] Props (Accordion): `multiple`, `variant`
+- [ ] Props (Item): `isOpen` (model), `title`, `disabled`
+
+**Technical Notes:**
+- Parent quản lý state của children khi `multiple=false`
+- Sử dụng `ContentChildren` để query child items
+
+---
+
+#### **Component 6: TOASTS (4-5 ngày)**
+
+**Đặc điểm:** Service-based, queue management, auto-dismiss, stacking.
+
+**Checklist:**
+- [ ] Component: `OlToastComponent`
+- [ ] Service: `OlToastService` với singleton
+- [ ] Types: `success`, `danger`, `warning`, `info`, `neutral`
+- [ ] Positions: `top-right`, `top-left`, `top-center`, `bottom-right`, `bottom-left`, `bottom-center`
+- [ ] Auto-dismiss với progress bar
+- [ ] Action button support: "Undo", "View"
+- [ ] Avatar/icon support
+- [ ] Queue management: limit, FIFO
+- [ ] Animation: slide-in + fade-out
+- [ ] Pause on hover
+- [ ] Methods: `success()`, `error()`, `warning()`, `info()`, `show()`, `clear()`, `clearAll()`
+
+**Technical Implementation:**
+```typescript
+interface ToastConfig {
+  id?: string;
+  type?: 'success' | 'danger' | 'warning' | 'info' | 'neutral';
+  title?: string;
+  message: string;
+  duration?: number; // 0 = no auto-dismiss
+  position?: ToastPosition;
+  actionLabel?: string;
+  onAction?: () => void;
+  showProgress?: boolean;
+  avatar?: string;
+}
+```
+
+**Animation:**
+- Entry: `slideInRight` / `slideInLeft` / `slideInDown` theo position
+- Exit: `fadeOut` + `slideOut`
+- Stagger: delay 50ms giữa các toast
+
+---
+
+#### **Component 7: BANNER (2-3 ngày)**
+
+**Đặc điểm:** Full-width, sticky/fixed position, localStorage persistence.
+
+**Checklist:**
+- [ ] Positions: `top-fixed`, `top-sticky`, `inline`, `bottom-floating`
+- [ ] Variants: `brand`, `gradient`, `warning`, `dark`, `subtle`
+- [ ] Dismissible với localStorage persistence
+- [ ] Content slots: badge, text, CTA, dismiss button
+- [ ] Responsive: breakpoint-aware layout
+- [ ] Props: `position`, `variant`, `storageKey`, `dismissible`
+- [ ] Events: `onDismiss`
+
+**LocalStorage Logic:**
+```typescript
+const STORAGE_KEY = `ol-banner-dismissed-${storageKey}`;
+const isDismissed = localStorage.getItem(STORAGE_KEY);
+```
+
+---
+
+#### **Component 8: MODALS (5-6 ngày) - COMPLEX**
+
+**Đặc điểm:** Most complex component, focus trap, backdrop, animation, service-based.
+
+**Checklist:**
+- [ ] Component: `OlModalComponent`
+- [ ] Service: `OlModalService`
+- [ ] Sizes: `sm`, `md`, `lg`, `xl`, `full`
+- [ ] Slots: header, body, footer
+- [ ] Backdrop: click to close (configurable)
+- [ ] Focus trap: auto-focus first input, trap Tab key
+- [ ] Keyboard: Escape to close
+- [ ] Animation: backdrop fade + modal scale-in
+- [ ] Scroll lock: prevent body scroll khi modal mở
+- [ ] Stacking: support multiple modals (z-index management)
+- [ ] Close button position: top-right
+- [ ] Props: `isOpen` (model), `size`, `title`, `closeOnBackdrop`, `closeOnEscape`, `centered`
+- [ ] Events: `onClose`, `onOpen`, `onBackdropClick`
+- [ ] ARIA: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`
+
+**Technical Implementation:**
+- Sử dụng CDK Overlay hoặc Portal API
+- Focus trap service: `@angular/cdk/a11y`
+- Body scroll lock: `overflow: hidden` trên body element
+
+**Service Methods:**
+```typescript
+open(component: Type<any>, config?: ModalConfig): ModalRef;
+openConfirm(config: ConfirmDialogConfig): ModalRef;
+closeAll(): void;
+```
+
+---
+
+#### **Component 9: DRAWER (4-5 ngày)**
+
+**Đặc điểm:** Similar to Modal, side-sliding, reuse overlay infrastructure.
+
+**Checklist:**
+- [ ] Component: `OlDrawerComponent`
+- [ ] Service: `OlDrawerService`
+- [ ] Placements: `left`, `right`, `top`, `bottom`
+- [ ] Sizes: `sm`, `md`, `lg`, `full` (cho left/right), height cho top/bottom
+- [ ] Backdrop mode: with/without backdrop
+- [ ] Push mode: push content vs overlay content
+- [ ] Animation: slide transform + backdrop fade
+- [ ] Slots: header, body, footer
+- [ ] Props: `isOpen` (model), `placement`, `size`, `title`, `backdrop`
+- [ ] Reuse Modal's focus trap và scroll lock logic
+
+**Animation:**
+```css
+/* Right drawer */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+```
+
+---
+
+#### **Component 10: POPOVERS (4-5 ngày)**
+
+**Đặc điểm:** Rich content, interactive, positioning complex, click-outside to close.
+
+**Checklist:**
+- [ ] Directive: `[olPopover]`
+- [ ] Component: `OlPopoverComponent`
+- [ ] Placements: `top`, `bottom`, `left`, `right`, `top-start`, `top-end`, `bottom-start`, `bottom-end`, v.v.
+- [ ] Triggers: `click`, `hover`, `focus`, `manual`
+- [ ] Arrow pointer: auto-positioned
+- [ ] Offset: configurable distance từ trigger
+- [ ] Flip behavior: auto-flip khi không đủ space
+- [ ] Click outside to close
+- [ ] Content types: template, component, string
+- [ ] Max-width constraint
+- [ ] Props: `olPopover`, `placement`, `trigger`, `showArrow`, `offset`
+- [ ] ARIA: `role="dialog"` hoặc `role="tooltip"` depending on content
+
+**Positioning:**
+- Sử dụng `@floating-ui/dom` với middleware: `flip`, `shift`, `arrow`, `offset`
+
+**Rich Content Examples:**
+- User profile card
+- Filter form
+- Confirm dialog (popconfirm)
+- Color picker
+
+---
+
+#### **Component 11: SPEED DIAL (3-4 ngày)**
+
+**Đặc điểm:** FAB with expanding actions, animation stagger, positioning.
+
+**Checklist:**
+- [ ] Components: `OlSpeedDial` + `OlSpeedDialItem`
+- [ ] Directions: `up`, `down`, `left`, `right`
+- [ ] Triggers: `click`, `hover`
+- [ ] Positions: `bottom-right`, `bottom-left`, `top-right`, `top-left`
+- [ ] Animation: stagger expand/collapse
+- [ ] Main button icon transform: `+` rotate to `×`
+- [ ] Action items: icon + label tooltip
+- [ ] Backdrop overlay (optional)
+- [ ] Keyboard: Tab navigation, Escape to close
+- [ ] Props (Dial): `direction`, `trigger`, `position`
+- [ ] Props (Item): `icon`, `label`, event `onClick`
+
+**Animation:**
+```typescript
+// Stagger animation với delay
+children.forEach((child, index) => {
+  child.style.transitionDelay = `${index * 50}ms`;
+});
+```
+
+---
+
+#### **Giai Đoạn 3: Tổ Chức Menu & Routing (Navigation Setup) - 2 ngày**
+
+**Mục tiêu:** Tạo navigation structure cho documentation site.
+
+**Nhiệm vụ:**
+- [ ] **Update `src/app/modules/layout/layout.ts`:**
+  ```typescript
+  export const feedbackList: MenuItem[] = [
+    { 
+      name: 'Alerts', 
+      route: '/docs/alerts', 
+      icon: 'alert-triangle',
+      description: 'Cảnh báo nội tuyến quan trọng'
+    },
+    { 
+      name: 'Toasts', 
+      route: '/docs/toasts', 
+      icon: 'message-circle',
+      description: 'Thông báo nổi tạm thời'
+    },
+    // ... 9 items khác
+  ];
+  ```
+
+- [ ] **Register routes trong `src/app/app.routes.ts`:**
+  ```typescript
+  {
+    path: 'docs/alerts',
+    loadComponent: () => import('./modules/docs/alerts-doc/alerts-doc.component')
+  },
+  // ... 10 routes khác
+  ```
+
+- [ ] **Add expand/collapse logic cho feedback group:**
+  - Auto-expand khi active route thuộc nhóm
+  - Persist state trong localStorage
+
+---
+
+#### **Giai Đoạn 4: Xây Dựng Documentation Pages (Documentation Phase) - 5 ngày**
+
+**Mục tiêu:** Tạo showcase interactive cho mỗi component.
+
+**Template Structure cho mỗi Doc Page:**
+
+```html
+<!-- Component: alerts-doc.component.html -->
+<div class="doc-container">
+  <!-- Hero Section -->
+  <section class="doc-hero">
+    <h1>Alerts - Cảnh Báo</h1>
+    <p class="lead">Component thông báo nội tuyến để hiển thị thông tin quan trọng...</p>
+    
+    <div class="doc-meta">
+      <span class="badge">Figma: #3284:18927</span>
+      <span class="badge">Component: ol-alert</span>
+      <span class="badge">Version: 1.0.0</span>
+    </div>
+  </section>
+
+  <!-- Live Playground -->
+  <section class="doc-playground">
+    <h2>Interactive Playground</h2>
+    <div class="playground-controls">
+      <!-- Controls để thay đổi props real-time -->
+      <label>
+        Type:
+        <select [(ngModel)]="alertType">
+          <option value="info">Info</option>
+          <option value="success">Success</option>
+          <!-- ... -->
+        </select>
+      </label>
+      <!-- More controls -->
+    </div>
+    
+    <div class="playground-preview">
+      <ol-alert 
+        [type]="alertType" 
+        [variant]="alertVariant"
+        [dismissible]="alertDismissible">
+        {{ alertContent }}
+      </ol-alert>
+    </div>
+  </section>
+
+  <!-- API Reference -->
+  <section class="doc-api">
+    <h2>API Reference</h2>
+    
+    <h3>Props (Inputs)</h3>
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>type</code></td>
+          <td><code>'info' | 'success' | ...</code></td>
+          <td><code>'info'</code></td>
+          <td>Loại trạng thái cảnh báo</td>
+        </tr>
+        <!-- ... -->
+      </tbody>
+    </table>
+
+    <h3>Events (Outputs)</h3>
+    <!-- Events table -->
+
+    <h3>Slots (Content Projection)</h3>
+    <!-- Slots documentation -->
+  </section>
+
+  <!-- Usage Examples -->
+  <section class="doc-examples">
+    <h2>Usage Examples</h2>
+    
+    <div class="example-card">
+      <h3>Basic Alert</h3>
+      <div class="example-preview">
+        <!-- Live example -->
+      </div>
+      <div class="example-code">
+        <pre><code>{{ basicAlertCode }}</code></pre>
+        <button (click)="copyCode(basicAlertCode)">Copy</button>
+      </div>
+    </div>
+
+    <!-- 3-5 more examples -->
+  </section>
+
+  <!-- Guidelines -->
+  <section class="doc-guidelines">
+    <h2>Best Practices</h2>
+    <ul>
+      <li>✅ Use success alerts for completed actions</li>
+      <li>✅ Keep alert messages concise (under 2 lines)</li>
+      <li>❌ Don't use multiple alerts of same type in one section</li>
+      <!-- ... -->
+    </ul>
+  </section>
+
+  <!-- Accessibility -->
+  <section class="doc-accessibility">
+    <h2>Accessibility</h2>
+    <ul>
+      <li><strong>ARIA Role:</strong> <code>role="alert"</code></li>
+      <li><strong>ARIA Live:</strong> <code>aria-live="assertive"</code> for errors</li>
+      <li><strong>Keyboard:</strong> Focusable dismiss button</li>
+    </ul>
+  </section>
+
+  <!-- Related Components -->
+  <section class="doc-related">
+    <h2>Related Components</h2>
+    <div class="related-grid">
+      <a routerLink="/docs/toasts" class="related-card">
+        <h4>Toasts</h4>
+        <p>For temporary notifications</p>
+      </a>
+      <a routerLink="/docs/banner" class="related-card">
+        <h4>Banner</h4>
+        <p>For system-wide announcements</p>
+      </a>
+    </div>
+  </section>
+</div>
+```
+
+**Checklist cho mỗi Doc Page:**
+- [ ] Hero section với metadata
+- [ ] Interactive playground với controls
+- [ ] Complete API reference table
+- [ ] 3-5 realistic usage examples
+- [ ] Copy-to-clipboard functionality
+- [ ] Best practices & guidelines
+- [ ] Accessibility documentation
+- [ ] Related components links
+- [ ] Responsive layout
+- [ ] Code syntax highlighting
+
+---
+
+#### **Giai Đoạn 5: Testing & Quality Assurance (QA Phase) - 5 ngày**
+
+**5.1. Unit Testing (2 ngày)**
+
+Viết unit tests cho tất cả 11 components.
+
+**Test Coverage Targets:**
+- Component logic: 100%
+- Template rendering: 90%
+- Event handlers: 100%
+- Props validation: 100%
+
+**Example Test Suite:**
+```typescript
+describe('OlAlertComponent', () => {
+  it('should render with default props', () => {});
+  it('should apply correct color class based on type', () => {});
+  it('should show/hide icon based on icon prop', () => {});
+  it('should emit onDismiss when close button clicked', () => {});
+  it('should hide alert after dismiss animation', () => {});
+  // ... 10-15 more tests per component
+});
+```
+
+---
+
+**5.2. Integration Testing (1 ngày)**
+
+Test interaction giữa components và services.
+
+**Test Scenarios:**
+- Toast service queue management
+- Modal service stacking
+- Focus trap behavior
+- Overlay backdrop interactions
+- Keyboard navigation flow
+
+---
+
+**5.3. Accessibility Testing (1 ngày)**
+
+**Tools:**
+- `axe-core` automated testing
+- NVDA screen reader manual testing
+- Keyboard-only navigation testing
+- Color contrast verification
+
+**Checklist:**
+- [ ] All interactive elements keyboard-accessible
+- [ ] Proper ARIA labels and roles
+- [ ] Focus indicators visible
+- [ ] Screen reader announcements correct
+- [ ] Color contrast ratio ≥ 4.5:1
+- [ ] No keyboard traps (except intentional like Modal)
+
+---
+
+**5.4. Cross-browser Testing (1 ngày)**
+
+**Target Browsers:**
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile Safari (iOS)
+- Mobile Chrome (Android)
+
+**Test Items:**
+- Rendering consistency
+- Animation performance
+- Touch interactions (mobile)
+- Responsive breakpoints
+
+---
+
+**5.5. Visual Regression Testing (setup in parallel)**
+
+**Tools:**
+- Percy.io hoặc Chromatic
+- Capture screenshots của tất cả variants
+- Auto-detect visual changes in CI/CD
+
+---
+
+#### **Giai Đoạn 6: Optimization & Polish (Optimization Phase) - 3 ngày**
+
+**6.1. Performance Optimization (1 ngày)**
+
+- [ ] Lazy load components khi có thể
+- [ ] Optimize animation performance (use `transform` và `opacity` only)
+- [ ] Reduce bundle size: tree-shaking, dead code elimination
+- [ ] Optimize change detection: `OnPush` strategy cho tất cả components
+- [ ] Profile với Chrome DevTools
+
+**Performance Targets:**
+- First render < 50ms
+- Animation 60 FPS
+- Bundle size < 50KB (gzipped) cho toàn bộ feedback group
+
+---
+
+**6.2. Dark Mode Verification (1 ngày)**
+
+- [ ] Test tất cả 11 components trong Dark Mode
+- [ ] Verify color contrast ratios
+- [ ] Test theme switching transition
+- [ ] Fix any visual inconsistencies
+
+---
+
+**6.3. Final Polish (1 ngày)**
+
+- [ ] Code review toàn bộ implementation
+- [ ] Refactor duplicated code
+- [ ] Improve error messages
+- [ ] Add inline documentation (JSDoc)
+- [ ] Update CHANGELOG.md
+- [ ] Prepare release notes
+
+---
+
+### 13.4. Dependency Graph & Parallel Development
+
+Để tối ưu thời gian, một số components có thể phát triển song song:
+
+```
+Week 1:
+  ├─ Spinners (Dev A) ──┐
+  ├─ Tooltips (Dev B) ──┼── Independent, can run parallel
+  └─ Skeleton (Dev C) ──┘
+
+Week 2:
+  ├─ Alerts (Dev A) ────┐
+  └─ Accordion (Dev B) ─┴── Can run parallel
+
+Week 3:
+  └─ Toasts (Dev A) ───── Needs spinner as dependency for loading state
+
+Week 4-5:
+  ├─ Modals (Dev A + Dev B) ─┬── Complex, needs 2 devs
+  └─ Build overlay infrastructure
+
+Week 5-6:
+  ├─ Drawer (Dev A) ─────┬── Both reuse modal infrastructure
+  └─ Popovers (Dev B) ───┘
+
+Week 7:
+  ├─ Banner (Dev A) ─────┬── Can run parallel
+  └─ Speed Dial (Dev B) ─┘
+
+Week 8:
+  └─ Integration Testing & Documentation (All devs)
+```
+
+---
+
+### 13.5. Risk Management & Mitigation
+
+#### **Rủi ro Kỹ Thuật**
+
+| Rủi ro | Mức độ | Biện pháp giảm thiểu |
+|---|---|---|
+| Overlay positioning phức tạp (Popover, Tooltip) | 🔴 Cao | Sử dụng thư viện đã test kỹ như `@floating-ui/dom`, không tự implement |
+| Focus trap conflicts với existing code | 🟡 Trung bình | Test kỹ integration, sử dụng CDK focus trap có sẵn |
+| Animation performance trên low-end devices | 🟡 Trung bình | Provide `prefers-reduced-motion` support, simplify animations |
+| Dark mode color contrast issues | 🟢 Thấp | Define color tokens rõ ràng từ đầu, test sớm |
+| Bundle size quá lớn | 🟡 Trung bình | Tree-shakeable exports, lazy load các phần không cần thiết |
+
+#### **Rủi ro Tiến Độ**
+
+| Rủi ro | Mức độ | Biện pháp giảm thiểu |
+|---|---|---|
+| Modal/Drawer phức tạp hơn ước tính | 🟡 Trung bình | Allocate buffer time (5-6 ngày thay vì 4), có thể split thành 2 sprints |
+| Developer bị block bởi dependencies | 🟡 Trung bình | Xây dựng mock/stub interfaces trước, real implementation sau |
+| Testing phát hiện bugs lớn | 🟡 Trung bình | Start testing sớm từ Pha 1, không để tập trung cuối dự án |
+| Documentation bị delay | 🟢 Thấp | Write docs đồng thời với implementation, không tách biệt |
+
+---
+
+### 13.6. Definition of Done (DoD)
+
+Một component được coi là **DONE** khi:
+
+**Code Quality:**
+- ✅ Sử dụng Standalone Component + Signals
+- ✅ Zero inline styles, zero hardcoded pixels
+- ✅ Tuân thủ naming conventions
+- ✅ Code coverage ≥ 80%
+- ✅ No TypeScript errors, no linting warnings
+- ✅ Passed code review
+
+**Functionality:**
+- ✅ Tất cả variants từ Figma đã được implement
+- ✅ Tất cả props/events hoạt động đúng
+- ✅ Animation smooth và performant
+- ✅ Responsive trên mobile/tablet/desktop
+- ✅ Dark mode hoạt động đúng
+
+**Accessibility:**
+- ✅ WCAG 2.1 Level AA compliant
+- ✅ Keyboard navigation hoạt động
+- ✅ Screen reader tested
+- ✅ Focus indicators visible
+- ✅ ARIA attributes đầy đủ
+
+**Documentation:**
+- ✅ Showcase page hoàn chỉnh
+- ✅ API reference đầy đủ
+- ✅ 3+ usage examples
+- ✅ Best practices documented
+- ✅ Related components linked
+
+**Testing:**
+- ✅ Unit tests passed
+- ✅ Integration tests passed
+- ✅ Accessibility tests passed
+- ✅ Cross-browser tested
+- ✅ Visual regression passed
+
+---
+
+### 13.7. Success Metrics (KPIs)
+
+Đánh giá thành công của dự án qua các chỉ số:
+
+**Development Velocity:**
+- ✅ On-time delivery rate: ≥ 90%
+- ✅ Average component completion time: ≤ 4 ngày
+
+**Code Quality:**
+- ✅ Test coverage: ≥ 80%
+- ✅ Bug density: < 5 bugs/component trong QA phase
+- ✅ Code review approval rate: 100%
+
+**Performance:**
+- ✅ Bundle size: < 50KB (gzipped) cho feedback group
+- ✅ First render: < 50ms
+- ✅ Animation FPS: ≥ 60
+
+**Accessibility:**
+- ✅ Axe violations: 0
+- ✅ Keyboard navigation: 100% coverage
+- ✅ Screen reader compatibility: NVDA + JAWS
+
+**Adoption:**
+- ✅ Documentation completeness: 100%
+- ✅ Developer satisfaction: ≥ 4.5/5 (survey sau 1 tháng)
+- ✅ Usage in production: ≥ 5 features sử dụng feedback components
+
+---
+
+**Tổng kết:**
+Kế hoạch triển khai này đảm bảo:
+1. ✅ Phát triển có hệ thống từ đơn giản → phức tạp
+2. ✅ Tối ưu thời gian với parallel development
+3. ✅ Quality assurance ở mọi giai đoạn
+4. ✅ Documentation đầy đủ cho developer experience
+5. ✅ Risk management proactive
+6. ✅ Clear success criteria
 
 ---
 

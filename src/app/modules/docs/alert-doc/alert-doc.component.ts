@@ -1,0 +1,249 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-alert-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlAlertComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './alert-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AlertDocComponent {
+  // Playground controls
+  readonly alertType = signal<'info' | 'success' | 'warning' | 'danger' | 'neutral'>('success');
+  readonly alertVariant = signal<'subtle' | 'solid' | 'bordered' | 'accent-left'>('subtle');
+  readonly alertTitle = signal<string>('Thành công!');
+  readonly alertMessage = signal<string>('Đã lưu bài tập vào hệ thống thành công.');
+  readonly showIcon = signal<boolean>(true);
+  readonly dismissible = signal<boolean>(true);
+  readonly dismissLogs = signal<string[]>([]);
+
+  handleDismiss(name: string = 'Demo Alert'): void {
+    const time = new Date().toLocaleTimeString();
+    this.dismissLogs.update((logs) => [`[${time}] Đã đóng cảnh báo: ${name}`, ...logs.slice(0, 4)]);
+  }
+
+  // 1. Basic Alert
+  readonly basicHtml = `<ol-alert type="success" title="Nộp bài thành công!">
+  Kết quả bài thi Đánh giá năng lực của bạn đã được ghi nhận với điểm số 9.2/10.
+</ol-alert>`;
+
+  readonly basicTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-basic-alert-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent],
+  templateUrl: './basic-alert-demo.html',
+})
+export class BasicAlertDemoComponent {}`;
+
+  // 2. Alert Types
+  readonly typesHtml = `<!-- Info (Thông tin) -->
+<ol-alert type="info" title="Thông tin kỳ thi">
+  Hệ thống sẽ mở cổng thi thử THPT Quốc Gia từ ngày 15/09 đến hết ngày 20/09.
+</ol-alert>
+
+<!-- Success (Thành công) -->
+<ol-alert type="success" title="Hoàn thành bài luyện">
+  Chúc mừng bạn đã hoàn thành 20/20 câu hỏi phần Hàm số!
+</ol-alert>
+
+<!-- Warning (Cảnh báo) -->
+<ol-alert type="warning" title="Sắp hết thời gian làm bài">
+  Bạn còn 5 phút để hoàn thành và nộp bài kiểm tra 45 phút.
+</ol-alert>
+
+<!-- Danger (Lỗi / Nguy hiểm) -->
+<ol-alert type="danger" title="Mất kết nối máy chủ">
+  Đường truyền mạng bị gián đoạn. Câu trả lời đang được lưu tạm trên thiết bị.
+</ol-alert>
+
+<!-- Neutral (Trung tính) -->
+<ol-alert type="neutral" title="Lưu ý làm bài">
+  Thí sinh được phép sử dụng máy tính bỏ túi nằm trong danh mục Bộ GD&ĐT quy định.
+</ol-alert>`;
+
+  readonly typesTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-alert-types-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent],
+  templateUrl: './alert-types-demo.html',
+})
+export class AlertTypesDemoComponent {}`;
+
+  // 3. Alert Variants
+  readonly variantsHtml = `<!-- Subtle (Mặc định - Nền pastel dịu nhẹ) -->
+<ol-alert type="info" variant="subtle" title="Subtle Variant">
+  Nền nhạt dịu mắt, tương phản cao, phù hợp cho hầu hết thông báo trên trang học tập.
+</ol-alert>
+
+<!-- Solid (Nền đậm nổi bật) -->
+<ol-alert type="success" variant="solid" title="Solid Variant">
+  Nền màu đậm nổi bật tối đa, thu hút sự chú ý ngay lập tức của học sinh.
+</ol-alert>
+
+<!-- Bordered (Viền sắc nét) -->
+<ol-alert type="warning" variant="bordered" title="Bordered Variant">
+  Nền trong suốt kèm viền màu sắc nét, thích hợp đặt bên trong các khối nội dung bài giảng.
+</ol-alert>
+
+<!-- Accent Left (Thanh viền trái nhấn mạnh) -->
+<ol-alert type="danger" variant="accent-left" title="Accent Left Variant">
+  Viền trái dày 4px tạo điểm nhấn mạnh mẽ cho các thông báo quan trọng khẩn cấp.
+</ol-alert>`;
+
+  readonly variantsTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-alert-variants-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent],
+  templateUrl: './alert-variants-demo.html',
+})
+export class AlertVariantsDemoComponent {}`;
+
+  // 4. Dismissible Alert
+  readonly dismissibleHtml = `<ol-alert
+  type="warning"
+  title="Cảnh báo phiên đăng nhập"
+  [dismissible]="true"
+  (onDismiss)="onDismissAlert()">
+  Tài khoản đang đăng nhập trên một thiết bị khác. Nhấn nút [X] để bỏ qua.
+</ol-alert>`;
+
+  readonly dismissibleTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-dismissible-alert-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent],
+  templateUrl: './dismissible-alert-demo.html',
+})
+export class DismissibleAlertDemoComponent {
+  onDismissAlert(): void {
+    console.log('Người dùng đã đóng cảnh báo');
+  }
+}`;
+
+  // 5. Actions Alert
+  readonly actionsHtml = `<ol-alert type="danger" variant="accent-left" title="Tài khoản sắp hết hạn gói VIP Pro">
+  <p class="text-sm">
+    Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ trình ôn luyện.
+  </p>
+  <div alertActions class="flex items-center gap-2 mt-3">
+    <ol-button size="sm" color="danger">Gia hạn ngay</ol-button>
+    <ol-button size="sm" color="secondary" [outline]="true">Xem chi tiết gói</ol-button>
+  </div>
+</ol-alert>`;
+
+  readonly actionsTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-actions-alert-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent, ButtonComponent],
+  templateUrl: './actions-alert-demo.html',
+})
+export class ActionsAlertDemoComponent {}`;
+
+  // 6. Custom Icon
+  readonly customIconHtml = `<!-- Icon tự động theo type (mặc định) -->
+<ol-alert type="success" [icon]="true" title="Tự động hiển thị Icon">
+  Hệ thống tự nhận diện và hiển thị biểu tượng tương ứng với trạng thái thành công.
+</ol-alert>
+
+<!-- Icon tùy chỉnh theo tên SVG -->
+<ol-alert type="info" icon="star" title="Icon tùy chỉnh">
+  Sử dụng biểu tượng ngôi sao thông qua thuộc tính icon="star".
+</ol-alert>
+
+<!-- Ẩn biểu tượng hoàn toàn -->
+<ol-alert type="neutral" [icon]="false" title="Không hiển thị Icon">
+  Tắt hiển thị icon bằng cách truyền [icon]="false".
+</ol-alert>`;
+
+  readonly customIconTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-custom-icon-alert-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent],
+  templateUrl: './custom-icon-alert-demo.html',
+})
+export class CustomIconAlertDemoComponent {}`;
+
+  // API Properties
+  readonly alertApiProperties: DocApiProperty[] = [
+    {
+      name: 'type',
+      type: "'info' | 'success' | 'warning' | 'danger' | 'neutral'",
+      default: "'info'",
+      description: 'Phân loại mức độ cảnh báo (Thông tin, Thành công, Cảnh báo, Nguy hiểm, Trung tính).',
+    },
+    {
+      name: 'variant',
+      type: "'subtle' | 'solid' | 'bordered' | 'accent-left'",
+      default: "'subtle'",
+      description: 'Phong cách trực quan hiển thị màu nền, viền và đường kẻ nhấn.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề in đậm đầu thông báo.',
+    },
+    {
+      name: 'icon',
+      type: 'string | boolean',
+      default: 'true',
+      description: 'Tên icon tùy chỉnh hoặc bật/tắt (true = auto icon theo type, false = ẩn icon).',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiển thị nút đóng [X] ở góc phải cho phép người dùng tắt thông báo.',
+    },
+    {
+      name: 'rounded',
+      type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+      default: "'lg'",
+      description: 'Mức độ bo cong góc viền của khung cảnh báo.',
+    },
+  ];
+
+  // API Events
+  readonly alertApiEvents: DocApiEvent[] = [
+    {
+      name: 'onDismiss',
+      type: 'output<void>()',
+      description: 'Sự kiện kích hoạt khi người dùng nhấn nút đóng [X] kèm hiệu ứng fade-out.',
+    },
+  ];
+}

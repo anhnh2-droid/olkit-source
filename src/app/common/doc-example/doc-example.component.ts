@@ -22,6 +22,8 @@ export class DocExampleComponent {
   readonly description = input<string>('');
   readonly htmlCode = input<string>('');
   readonly tsCode = input<string>('');
+  readonly code = input<string>(''); // Alias for backward compatibility
+  readonly language = input<'html' | 'typescript'>('html');
 
   readonly showCode = signal<boolean>(false);
   readonly activeTab = signal<'html' | 'ts'>('html');
@@ -30,6 +32,11 @@ export class DocExampleComponent {
   readonly effectiveTsCode = computed<string>(() => {
     const custom = this.tsCode();
     if (custom && custom.trim()) return custom;
+    
+    // Check if code input is provided and language is typescript
+    const codeInput = this.code();
+    if (codeInput && codeInput.trim() && this.language() === 'typescript') return codeInput;
+    
     return `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -43,10 +50,21 @@ export class ExampleComponent {
   // Logic component
 }`;
   });
+  
+  readonly effectiveHtmlCode = computed<string>(() => {
+    const custom = this.htmlCode();
+    if (custom && custom.trim()) return custom;
+    
+    // Check if code input is provided and language is html
+    const codeInput = this.code();
+    if (codeInput && codeInput.trim() && this.language() === 'html') return codeInput;
+    
+    return '';
+  });
 
   readonly codeLines = computed<CodeLine[]>(() => {
     const tab = this.activeTab();
-    const raw = (tab === 'html' ? this.htmlCode() : this.effectiveTsCode()) || '';
+    const raw = (tab === 'html' ? this.effectiveHtmlCode() : this.effectiveTsCode()) || '';
     if (!raw.trim()) return [];
 
     const lines = raw.trim().split('\n');
@@ -68,7 +86,7 @@ export class ExampleComponent {
   }
 
   copyCode(): void {
-    const code = this.activeTab() === 'html' ? this.htmlCode() : this.effectiveTsCode();
+    const code = this.activeTab() === 'html' ? this.effectiveHtmlCode() : this.effectiveTsCode();
     if (!code) return;
     navigator.clipboard.writeText(code.trim());
     this.copied.set(true);

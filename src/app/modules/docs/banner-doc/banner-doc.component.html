@@ -1,0 +1,355 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Banner</h1>
+    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #248:16106</span>
+  </div>
+  <p class="text-base text-body">
+    Dải thông báo toàn chiều rộng cho announcements hệ thống như bảo trì, promotion, hoặc cập nhật quan trọng.
+  </p>
+</header>
+
+<!-- Interactive Playground -->
+<div class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+    <!-- Variant -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Variant</label>
+      <select [(ngModel)]="variant" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
+        <option value="brand">Brand</option>
+        <option value="gradient">Gradient</option>
+        <option value="warning">Warning</option>
+        <option value="dark">Dark</option>
+        <option value="subtle">Subtle</option>
+      </select>
+    </div>
+
+    <!-- Position -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Position</label>
+      <select [(ngModel)]="position" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
+        <option value="top-fixed">Top Fixed</option>
+        <option value="top-sticky">Top Sticky</option>
+        <option value="inline">Inline</option>
+        <option value="bottom-floating">Bottom Floating</option>
+      </select>
+    </div>
+
+    <!-- Icon Name -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Icon Name</label>
+      <input type="text" [(ngModel)]="iconName" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" placeholder="bullhorn">
+    </div>
+
+    <!-- Badge Text -->
+    <div>
+      <label class="block text-sm font-semibold text-body mb-2">Badge Text</label>
+      <input type="text" [(ngModel)]="badgeText" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" placeholder="Mới">
+    </div>
+
+    <!-- Banner Text -->
+    <div class="md:col-span-2">
+      <label class="block text-sm font-semibold text-body mb-2">Banner Text</label>
+      <input type="text" [(ngModel)]="bannerText" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" placeholder="Message...">
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-4 mb-6">
+    <label class="flex items-center gap-2 cursor-pointer">
+      <input type="checkbox" [(ngModel)]="showBadge" class="w-4 h-4">
+      <span class="text-sm font-medium text-body">Show Badge</span>
+    </label>
+    <label class="flex items-center gap-2 cursor-pointer">
+      <input type="checkbox" [(ngModel)]="showIcon" class="w-4 h-4">
+      <span class="text-sm font-medium text-body">Show Icon</span>
+    </label>
+    <label class="flex items-center gap-2 cursor-pointer">
+      <input type="checkbox" [(ngModel)]="dismissible" class="w-4 h-4">
+      <span class="text-sm font-medium text-body">Dismissible</span>
+    </label>
+  </div>
+
+  <!-- Live Preview -->
+  <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg p-4 bg-white dark:bg-slate-950">
+    <p class="text-xs text-slate-500 mb-3">Live Preview:</p>
+    <ol-banner
+      [variant]="variant()"
+      [position]="position()"
+      [showBadge]="showBadge()"
+      [badgeText]="badgeText()"
+      [icon]="showIcon() ? iconName() : ''"
+      [dismissible]="dismissible()">
+      {{ bannerText() }}
+    </ol-banner>
+  </div>
+</div>
+
+<!-- 1. Basic Usage -->
+<app-doc-example
+  title="1. Basic Usage"
+  description="Banner đơn giản nhất với nội dung text."
+  [htmlCode]="basicExample"
+  [tsCode]="basicTs">
+  <ol-banner>
+    Ôn Luyện ra mắt kho học liệu số mới
+  </ol-banner>
+</app-doc-example>
+
+<!-- 2. All Variants -->
+<app-doc-example
+  title="2. All Variants"
+  description="5 biến thể màu sắc cho các tình huống khác nhau."
+  [htmlCode]="variantsExample"
+  [tsCode]="variantsTs">
+  <div class="space-y-3">
+    <ol-banner variant="brand">
+      Thông báo với màu brand
+    </ol-banner>
+
+    <ol-banner variant="gradient">
+      Gradient từ brand sang purple
+    </ol-banner>
+
+    <ol-banner variant="warning">
+      Cảnh báo quan trọng
+    </ol-banner>
+
+    <ol-banner variant="dark">
+      Banner tối cho contrast
+    </ol-banner>
+
+    <ol-banner variant="subtle">
+      Banner nhẹ nhàng
+    </ol-banner>
+  </div>
+</app-doc-example>
+
+<!-- 3. All Positions -->
+<app-doc-example
+  title="3. All Positions"
+  description="4 vị trí hiển thị khác nhau. Top-fixed và bottom-floating có z-index cao nhất (z-50)."
+  [htmlCode]="positionsExample"
+  [tsCode]="positionsTs">
+  <div class="space-y-6">
+    <div>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Top Sticky (default):</p>
+      <ol-banner position="top-sticky" variant="brand">
+        Sticky khi scroll
+      </ol-banner>
+    </div>
+
+    <div>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Inline:</p>
+      <ol-banner position="inline" variant="subtle">
+        Trong flow content
+      </ol-banner>
+    </div>
+
+    <div>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Bottom Floating (mô phỏng):</p>
+      <div class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg p-4 h-48">
+        <div class="absolute bottom-4 left-4 right-4">
+          <ol-banner position="inline" variant="dark">
+            Nổi ở cuối màn hình (demo inline)
+          </ol-banner>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. With Badge and Icon -->
+<app-doc-example
+  title="4. With Badge and Icon"
+  description="Kết hợp icon và badge để tăng sức hút thị giác."
+  [htmlCode]="withBadgeExample"
+  [tsCode]="withBadgeTs">
+  <ol-banner
+    variant="gradient"
+    [showBadge]="true"
+    badgeText="Hot"
+    icon="bullhorn">
+    Flash Sale 50% - Chỉ còn 2 giờ!
+  </ol-banner>
+</app-doc-example>
+
+<!-- 5. With CTA Button -->
+<app-doc-example
+  title="5. With CTA Button"
+  description="Sử dụng slot [bannerCta] để thêm nút hành động."
+  [htmlCode]="withCTAExample"
+  [tsCode]="withCtaTs">
+  <ol-banner variant="warning" position="inline">
+    <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
+    <button bannerCta class="px-4 py-1.5 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+      Gia hạn ngay
+    </button>
+  </ol-banner>
+</app-doc-example>
+
+<!-- 6. LocalStorage Persistence -->
+<app-doc-example
+  title="6. LocalStorage Persistence"
+  description="Banner nhớ trạng thái dismiss qua localStorage. Sau khi đóng, banner sẽ không hiện lại cho đến khi clear storage."
+  [htmlCode]="persistenceExample"
+  [tsCode]="persistenceTs">
+  <div class="space-y-3">
+    @if (showPersistentBanner()) {
+      <ol-banner
+        variant="subtle"
+        storageKey="demo"
+        [dismissible]="true"
+        (onDismiss)="showPersistentBanner.set(false)">
+        Banner này sẽ nhớ trạng thái đã đóng qua localStorage
+      </ol-banner>
+    } @else {
+      <div class="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg text-center">
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Banner đã bị dismiss và lưu vào localStorage</p>
+        <ol-button size="sm" color="brand" (click)="resetPersistence()">
+          Reset để xem lại
+        </ol-button>
+      </div>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 7. Non-dismissible -->
+<app-doc-example
+  title="7. Non-dismissible"
+  description="Banner không thể đóng, thích hợp cho thông báo quan trọng bắt buộc."
+  [htmlCode]="nonDismissibleExample"
+  [tsCode]="nonDismissibleTs">
+  <ol-banner
+    variant="dark"
+    position="inline"
+    [dismissible]="false">
+    🎉 Chúc mừng năm học mới 2024-2025!
+  </ol-banner>
+</app-doc-example>
+
+<!-- Best Practices -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Best Practices</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="text-lg font-semibold text-green-600 dark:text-green-400 mb-3">✅ Nên làm</h3>
+      <ul class="space-y-2 text-sm text-body">
+        <li>• Dùng cho thông báo toàn hệ thống</li>
+        <li>• Giữ message ngắn gọn (1-2 dòng)</li>
+        <li>• Dùng storageKey cho banner quan trọng nhưng có thể dismiss</li>
+        <li>• Dùng top-fixed tiết kiệm (nó che content)</li>
+        <li>• Dùng position phù hợp với context</li>
+        <li>• Kết hợp icon + badge cho announcement quan trọng</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-3">❌ Không nên</h3>
+      <ul class="space-y-2 text-sm text-body">
+        <li>• Không stack nhiều banner cùng lúc</li>
+        <li>• Không dùng cho thông báo cá nhân (dùng Toast)</li>
+        <li>• Không auto-dismiss banner quan trọng</li>
+        <li>• Không dùng text quá dài</li>
+        <li>• Không lạm dụng variant gradient</li>
+        <li>• Không dùng dismissible=false cho banner marketing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Accessibility -->
+<div class="mt-8">
+  <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Accessibility</h2>
+  
+  <div class="bg-slate-50 dark:bg-slate-900 rounded-xl p-6 space-y-3 text-sm">
+    <div class="flex items-start gap-3">
+      <span class="font-mono text-xs bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">role="banner"</span>
+      <span class="text-body flex-1">Semantic role cho screen readers</span>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="font-mono text-xs bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">aria-live="polite"</span>
+      <span class="text-body flex-1">Thông báo thay đổi mà không ngắt lời user</span>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="font-mono text-xs bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">focus:ring-2</span>
+      <span class="text-body flex-1">Focus visible cho dismiss button</span>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="font-mono text-xs bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">aria-label</span>
+      <span class="text-body flex-1">Label rõ ràng cho nút đóng</span>
+    </div>
+  </div>
+</div>
+
+<!-- Z-index Hierarchy -->
+<div class="mt-8">
+  <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Position Z-index Hierarchy</h2>
+  
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-100 dark:bg-slate-800">
+        <tr>
+          <th class="px-4 py-3 text-left font-semibold text-heading">Position</th>
+          <th class="px-4 py-3 text-left font-semibold text-heading">Z-index</th>
+          <th class="px-4 py-3 text-left font-semibold text-heading">Note</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs">top-fixed</td>
+          <td class="px-4 py-3 font-mono text-xs">z-50</td>
+          <td class="px-4 py-3 text-body">Highest - Luôn trên cùng</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs">bottom-floating</td>
+          <td class="px-4 py-3 font-mono text-xs">z-50</td>
+          <td class="px-4 py-3 text-body">Highest - Nổi trên content</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs">top-sticky</td>
+          <td class="px-4 py-3 font-mono text-xs">z-40</td>
+          <td class="px-4 py-3 text-body">Medium - Sticky khi scroll</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs">inline</td>
+          <td class="px-4 py-3 font-mono text-xs">relative</td>
+          <td class="px-4 py-3 text-body">No z-index - Trong flow</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Related Components -->
+<div class="mt-8">
+  <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Related Components</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg">
+      <h3 class="font-semibold text-heading mb-2">Alert</h3>
+      <p class="text-sm text-body">Inline notifications trong content flow</p>
+    </div>
+    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-lg">
+      <h3 class="font-semibold text-heading mb-2">Toast</h3>
+      <p class="text-sm text-body">Temporary notifications tự động biến mất</p>
+    </div>
+  </div>
+</div>
+
+<!-- API Reference -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Banner Component API</h2>
+    <p class="text-body text-sm">
+      Chi tiết các tham số đầu vào (Inputs) và sự kiện (Outputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-banner&gt;</code>.
+    </p>
+  </div>
+
+  <app-doc-api-table
+    componentName="ol-banner"
+    [properties]="bannerProperties"
+    [events]="bannerEvents"
+  />
+</div>

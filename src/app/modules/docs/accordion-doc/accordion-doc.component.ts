@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccordionComponent, AccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-accordion-doc',
   standalone: true,
-  imports: [CommonModule, AccordionComponent, AccordionItemComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, OlAccordionComponent, OlAccordionItemComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -19,35 +19,36 @@ export class AccordionDocComponent {
   readonly multi1 = signal<boolean>(true);
   readonly multi2 = signal<boolean>(true);
 
-  readonly programAccordion = viewChild<AccordionComponent>('programAccordion');
-
   readonly defaultAccordionCode = `<ol-accordion>
-  <ol-accordion-item title="OlKit là gì?" [(isOpen)]="item1Open">
+  <ol-accordion-item title="Giáo viên có thể giao bài cho nhiều lớp cùng lúc không?" [(isOpen)]="item1Open">
+    <p class="mb-2 text-body">
+      Thầy cô có thể giao cùng một bài cho nhiều lớp chỉ trong vài thao tác, hệ thống tự tách kết quả theo từng lớp và từng học sinh.
+    </p>
     <p class="text-body">
-      OlKit là thư viện thành phần UI tương tác được xây dựng trên nền tảng Tailwind CSS và Angular 22.
+      Ngoài ra, bạn có thể hẹn giờ mở bài và đặt hạn nộp riêng cho mỗi lớp.
     </p>
   </ol-accordion-item>
 
-  <ol-accordion-item title="Hỗ trợ Design System tokens?" [(isOpen)]="item2Open">
+  <ol-accordion-item title="Ôn Luyện có dùng được trên điện thoại và máy tính bảng không?" [(isOpen)]="item2Open">
     <p class="text-body">
-      Toàn bộ các token màu sắc, typography, spacing, radius đều được ánh xạ vào Tailwind CSS v4 Engine theo thiết kế chuẩn.
+      Hệ thống hỗ trợ đầy đủ trên trình duyệt web máy tính, điện thoại thông minh và máy tính bảng thông qua ứng dụng di động iOS/Android.
     </p>
   </ol-accordion-item>
 
-  <ol-accordion-item title="Ưu điểm của Angular 22 Signals?" [(isOpen)]="item3Open">
+  <ol-accordion-item title="Ôn Luyện có sẵn kho đề thi và bài tập mẫu không?" [(isOpen)]="item3Open">
     <p class="text-body">
-      Reactivity nhanh chóng, không phụ thuộc vào zone.js cũ, khả năng đồng bộ trạng thái hai chiều với model() signal mượt mà.
+      Kho học liệu tích hợp sẵn hơn 100,000+ câu hỏi và đề thi chuẩn bám sát cấu trúc của Bộ GD&ĐT, bao gồm kỳ thi THPT, ĐGNL, ĐGTD.
     </p>
   </ol-accordion-item>
 </ol-accordion>`;
 
   readonly defaultAccordionTs = `import { Component, signal } from '@angular/core';
-import { AccordionComponent, AccordionItemComponent } from '@onluyen/olkit/accordion';
+import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [AccordionComponent, AccordionItemComponent],
+  imports: [OlAccordionComponent, OlAccordionItemComponent],
   templateUrl: './faq.html',
 })
 export class FaqComponent {
@@ -56,24 +57,77 @@ export class FaqComponent {
   readonly item3Open = signal<boolean>(false);
 }`;
 
-  readonly alwaysOpenCode = `<ol-accordion [alwaysOpen]="true">
-  <ol-accordion-item title="Mục số 1: Luôn giữ trạng thái mở" [(isOpen)]="multi1">
-    <p class="text-body">Khi mở mục khác, mục này sẽ không tự động đóng lại nếu alwaysOpen=true.</p>
+  readonly separatedCode = `<ol-accordion variant="separated">
+  <ol-accordion-item title="Kho học liệu Ôn Luyện có những loại nào?" [isOpen]="true">
+    <p class="text-body">
+      Gồm bài tập trắc nghiệm, đề thi thử bấm giờ, bài giảng video lý thuyết và lời giải chi tiết từng bước cho học sinh.
+    </p>
+  </ol-accordion-item>
+  <ol-accordion-item title="Tôi có thể đóng góp học liệu cho Ôn Luyện không?">
+    <p class="text-body">
+      Ôn Luyện luôn chào đón thầy cô đóng góp học liệu chất lượng cao, có cơ chế xét duyệt và hỗ trợ nhuận bút minh bạch.
+    </p>
+  </ol-accordion-item>
+</ol-accordion>`;
+
+  readonly separatedTs = `import { Component } from '@angular/core';
+import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-separated-demo',
+  standalone: true,
+  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  template: \`
+    <ol-accordion variant="separated">
+      <ol-accordion-item title="Kho học liệu Ôn Luyện" [isOpen]="true">
+        <p class="text-body">Nội dung thẻ dạng card độc lập.</p>
+      </ol-accordion-item>
+    </ol-accordion>
+  \`,
+})
+export class SeparatedDemoComponent {}`;
+
+  readonly alwaysOpenCode = `<ol-accordion [multiple]="true">
+  <ol-accordion-item title="Mục số 1: Giữ trạng thái mở khi bấm mục khác" [(isOpen)]="multi1">
+    <p class="text-body">Khi mở mục khác, mục này sẽ không tự động đóng lại nếu multiple=true.</p>
   </ol-accordion-item>
   <ol-accordion-item title="Mục số 2: Mở độc lập song song" [(isOpen)]="multi2">
     <p class="text-body">Cả 2 mục đều có thể hiển thị cùng lúc trên màn hình.</p>
   </ol-accordion-item>
 </ol-accordion>`;
 
+  readonly alwaysOpenTs = `import { Component, signal } from '@angular/core';
+import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-always-open-demo',
+  standalone: true,
+  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  template: \`
+    <ol-accordion [multiple]="true">
+      <ol-accordion-item title="Mục số 1" [(isOpen)]="multi1">
+        <p class="text-body">Khi mở mục khác, mục này sẽ không tự động đóng lại nếu multiple=true.</p>
+      </ol-accordion-item>
+      <ol-accordion-item title="Mục số 2" [(isOpen)]="multi2">
+        <p class="text-body">Cả 2 mục đều có thể hiển thị cùng lúc trên màn hình.</p>
+      </ol-accordion-item>
+    </ol-accordion>
+  \`,
+})
+export class AlwaysOpenDemoComponent {
+  readonly multi1 = signal(true);
+  readonly multi2 = signal(true);
+}`;
+
   readonly actionsCode = `<div class="flex flex-wrap gap-2 mb-4">
-  <ol-button size="sm" color="brand" (click)="acc.open(0)">Mở mục 1</ol-button>
-  <ol-button size="sm" color="brand" (click)="acc.open(1)">Mở mục 2</ol-button>
-  <ol-button size="sm" color="secondary" (click)="acc.toggle(1)">Toggle mục 2</ol-button>
-  <ol-button size="sm" [outline]="true" color="danger" (click)="acc.closeAll()">Đóng tất cả</ol-button>
-  <ol-button size="sm" [outline]="true" color="success" (click)="acc.openAll()">Mở tất cả</ol-button>
+  <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1</ol-button>
+  <ol-button size="sm" color="brand" (click)="programAcc.open(1)">Mở mục 2</ol-button>
+  <ol-button size="sm" color="secondary" (click)="programAcc.toggle(1)">Toggle mục 2</ol-button>
+  <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()">Đóng tất cả</ol-button>
+  <ol-button size="sm" [outline]="true" color="success" (click)="programAcc.openAll()">Mở tất cả</ol-button>
 </div>
 
-<ol-accordion #acc [alwaysOpen]="true">
+<ol-accordion #programAcc [multiple]="true">
   <ol-accordion-item itemId="sec-1" title="Mục A: Điều khiển từ xa bằng Actions">
     <p class="text-body">Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.</p>
   </ol-accordion-item>
@@ -83,48 +137,61 @@ export class FaqComponent {
 </ol-accordion>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { AccordionComponent, AccordionItemComponent } from '@onluyen/olkit/accordion';
-import { ButtonComponent } from '@onluyen/olkit/button';
+import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-actions-demo',
   standalone: true,
-  imports: [AccordionComponent, AccordionItemComponent, ButtonComponent],
-  templateUrl: './actions-demo.html',
+  imports: [OlAccordionComponent, OlAccordionItemComponent, ButtonComponent],
+  template: \`
+    <div class="flex flex-wrap gap-2 mb-4">
+      <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1</ol-button>
+      <ol-button size="sm" color="secondary" (click)="programAcc.toggle(1)">Toggle mục 2</ol-button>
+      <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()">Đóng tất cả</ol-button>
+    </div>
+
+    <ol-accordion #programAcc [multiple]="true">
+      <ol-accordion-item itemId="sec-1" title="Mục A">Nội dung mục A</ol-accordion-item>
+      <ol-accordion-item itemId="sec-2" title="Mục B">Nội dung mục B</ol-accordion-item>
+    </ol-accordion>
+  \`,
 })
-export class ActionsDemoComponent {
-  readonly accordionRef = viewChild<AccordionComponent>('acc');
+export class ActionsDemoComponent {}`;
 
-  openFirst(): void {
-    this.accordionRef()?.open(0);
-  }
-
-  toggleSecond(): void {
-    this.accordionRef()?.toggle(1);
-  }
-
-  closeAll(): void {
-    this.accordionRef()?.closeAll();
-  }
-}`;
-
-  readonly flushAccordionCode = `<ol-accordion [flush]="true">
-  <ol-accordion-item title="Angular 22 Signals Architecture" [isOpen]="true">
+  readonly flushAccordionCode = `<ol-accordion variant="flush">
+  <ol-accordion-item title="Tôi nhận hỗ trợ kỹ thuật Ôn Luyện ở đâu?" [isOpen]="true">
     <p class="text-body">
-      Thành phần sử dụng signal tinh gọn cho tốc độ render tức thì.
+      Bạn có thể liên hệ tổng đài hỗ trợ kỹ thuật hoặc gửi yêu cầu qua kênh chat trực tuyến 24/7 trên ứng dụng.
     </p>
   </ol-accordion-item>
-  <ol-accordion-item title="Tailwind CSS v4 Engine Compatibility">
+  <ol-accordion-item title="Gặp lỗi khi làm bài thì báo cho ai?">
     <p class="text-body">
-      Tích hợp hoàn toàn với @tailwindcss/postcss 4.x và biến CSS Design Tokens.
+      Mỗi câu hỏi đều có nút Báo lỗi trực tiếp, đội ngũ chuyên môn sẽ kiểm tra và phản hồi trong vòng 15 phút.
     </p>
   </ol-accordion-item>
 </ol-accordion>`;
 
+  readonly flushAccordionTs = `import { Component } from '@angular/core';
+import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-flush-demo',
+  standalone: true,
+  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  template: \`
+    <ol-accordion variant="flush">
+      <ol-accordion-item title="Hỗ trợ kỹ thuật" [isOpen]="true">
+        <p class="text-body">Hỗ trợ 24/7 qua hotline và chat.</p>
+      </ol-accordion-item>
+    </ol-accordion>
+  \`,
+})
+export class FlushDemoComponent {}`;
+
   // API Reference Metadata
   readonly accordionProperties: DocApiProperty[] = [
-    { name: 'alwaysOpen', type: 'boolean', default: 'false', description: 'Cho phép mở nhiều accordion item cùng một lúc.' },
-    { name: 'flush', type: 'boolean', default: 'false', description: 'Bỏ viền ngoài và bóng bo góc để nhúng vừa khít vào card hoặc drawer.' },
+    { name: 'multiple', type: 'boolean', default: 'false', description: 'Cho phép mở nhiều accordion item cùng một lúc (chế độ alwaysOpen).' },
+    { name: 'variant', type: "'bordered' | 'flush' | 'separated'", default: "'bordered'", description: 'Kiểu viền hiển thị: bordered (có khung bo viền), flush (tràn viền không bo), separated (tách rời từng thẻ).' },
   ];
 
   readonly accordionMethods: DocApiMethod[] = [

@@ -1,0 +1,383 @@
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { OlBannerComponent } from './ol-banner.component';
+import { IconComponent } from '../icon/icon.component';
+
+describe('OlBannerComponent', () => {
+  let component: OlBannerComponent;
+  let fixture: ComponentFixture<OlBannerComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [OlBannerComponent, BrowserAnimationsModule],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(OlBannerComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  describe('Visibility', () => {
+    it('should be visible by default', () => {
+      expect(component.visible()).toBe(true);
+      const bannerEl = fixture.nativeElement.querySelector('[role="banner"]');
+      expect(bannerEl).toBeTruthy();
+    });
+
+    it('should hide when dismiss is called', fakeAsync(() => {
+      component.dismiss();
+      fixture.detectChanges();
+      tick();
+
+      expect(component.visible()).toBe(false);
+    }));
+
+    it('should emit onDismiss after animation completes', fakeAsync(() => {
+      let dismissed = false;
+      component.onDismiss.subscribe(() => {
+        dismissed = true;
+      });
+
+      component.dismiss();
+      expect(dismissed).toBe(false);
+
+      tick(300);
+      expect(dismissed).toBe(true);
+    }));
+  });
+
+  describe('Variants', () => {
+    it('should apply brand variant classes by default', () => {
+      const classes = component.bannerClasses();
+      expect(classes).toContain('bg-brand-700');
+      expect(classes).toContain('text-white');
+    });
+
+    it('should apply gradient variant classes', () => {
+      fixture.componentRef.setInput('variant', 'gradient');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('bg-gradient-to-r');
+      expect(classes).toContain('from-brand-600');
+      expect(classes).toContain('to-purple-600');
+    });
+
+    it('should apply warning variant classes', () => {
+      fixture.componentRef.setInput('variant', 'warning');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('bg-amber-50');
+      expect(classes).toContain('text-amber-900');
+      expect(classes).toContain('border-amber-200');
+      expect(classes).toContain('border-b');
+    });
+
+    it('should apply dark variant classes', () => {
+      fixture.componentRef.setInput('variant', 'dark');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('bg-slate-900');
+      expect(classes).toContain('text-white');
+    });
+
+    it('should apply subtle variant classes', () => {
+      fixture.componentRef.setInput('variant', 'subtle');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('bg-gray-50');
+      expect(classes).toContain('text-gray-900');
+      expect(classes).toContain('border-b');
+    });
+  });
+
+  describe('Positions', () => {
+    it('should apply top-sticky position by default', () => {
+      const classes = component.bannerClasses();
+      expect(classes).toContain('sticky');
+      expect(classes).toContain('top-0');
+      expect(classes).toContain('z-40');
+    });
+
+    it('should apply top-fixed position classes', () => {
+      fixture.componentRef.setInput('position', 'top-fixed');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('fixed');
+      expect(classes).toContain('top-0');
+      expect(classes).toContain('z-50');
+    });
+
+    it('should apply inline position classes', () => {
+      fixture.componentRef.setInput('position', 'inline');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('relative');
+    });
+
+    it('should apply bottom-floating position classes', () => {
+      fixture.componentRef.setInput('position', 'bottom-floating');
+      fixture.detectChanges();
+
+      const classes = component.bannerClasses();
+      expect(classes).toContain('fixed');
+      expect(classes).toContain('bottom-4');
+      expect(classes).toContain('rounded-xl');
+      expect(classes).toContain('shadow-lg');
+    });
+  });
+
+  describe('Badge', () => {
+    it('should not show badge by default', () => {
+      const badge = fixture.nativeElement.querySelector('span[class*="rounded-full"]');
+      expect(badge).toBeNull();
+    });
+
+    it('should show badge when showBadge is true', () => {
+      fixture.componentRef.setInput('showBadge', true);
+      fixture.detectChanges();
+
+      const badge = fixture.nativeElement.querySelector('span[class*="rounded-full"]');
+      expect(badge).toBeTruthy();
+      expect(badge.textContent.trim()).toBe('Mới');
+    });
+
+    it('should show custom badge text', () => {
+      fixture.componentRef.setInput('showBadge', true);
+      fixture.componentRef.setInput('badgeText', 'Hot');
+      fixture.detectChanges();
+
+      const badge = fixture.nativeElement.querySelector('span[class*="rounded-full"]');
+      expect(badge.textContent.trim()).toBe('Hot');
+    });
+
+    it('should apply variant-specific badge classes', () => {
+      fixture.componentRef.setInput('showBadge', true);
+      fixture.componentRef.setInput('variant', 'warning');
+      fixture.detectChanges();
+
+      const badgeClasses = component.badgeClasses();
+      expect(badgeClasses).toContain('bg-amber-200');
+      expect(badgeClasses).toContain('text-amber-900');
+    });
+  });
+
+  describe('Icon', () => {
+    it('should not show icon by default', () => {
+      const icon = fixture.nativeElement.querySelector('ol-icon');
+      expect(icon).toBeNull();
+    });
+
+    it('should show icon when icon input is provided', () => {
+      fixture.componentRef.setInput('icon', 'bullhorn');
+      fixture.detectChanges();
+
+      const icon = fixture.nativeElement.querySelector('ol-icon');
+      expect(icon).toBeTruthy();
+    });
+  });
+
+  describe('Dismissible', () => {
+    it('should show dismiss button by default', () => {
+      const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
+      expect(dismissBtn).toBeTruthy();
+    });
+
+    it('should not show dismiss button when dismissible is false', () => {
+      fixture.componentRef.setInput('dismissible', false);
+      fixture.detectChanges();
+
+      const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
+      expect(dismissBtn).toBeNull();
+    });
+
+    it('should call dismiss when dismiss button is clicked', () => {
+      spyOn(component, 'dismiss');
+      const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
+      dismissBtn.click();
+
+      expect(component.dismiss).toHaveBeenCalled();
+    });
+  });
+
+  describe('LocalStorage Persistence', () => {
+    it('should not persist dismiss state without storageKey', fakeAsync(() => {
+      component.dismiss();
+      tick(300);
+
+      const keys = Object.keys(localStorage);
+      expect(keys.length).toBe(0);
+    }));
+
+    it('should persist dismiss state with storageKey', fakeAsync(() => {
+      fixture.componentRef.setInput('storageKey', 'test-banner');
+      fixture.detectChanges();
+
+      component.dismiss();
+      tick(300);
+
+      const dismissed = localStorage.getItem('ol-banner-dismissed-test-banner');
+      expect(dismissed).toBe('true');
+    }));
+
+    it('should hide banner on init if previously dismissed', () => {
+      localStorage.setItem('ol-banner-dismissed-test-banner-2', 'true');
+
+      const newFixture = TestBed.createComponent(OlBannerComponent);
+      newFixture.componentRef.setInput('storageKey', 'test-banner-2');
+      newFixture.detectChanges();
+
+      expect(newFixture.componentInstance.visible()).toBe(false);
+    });
+
+    it('should show banner on init if not previously dismissed', () => {
+      const newFixture = TestBed.createComponent(OlBannerComponent);
+      newFixture.componentRef.setInput('storageKey', 'new-banner');
+      newFixture.detectChanges();
+
+      expect(newFixture.componentInstance.visible()).toBe(true);
+    });
+
+    it('should handle localStorage errors gracefully', fakeAsync(() => {
+      spyOn(Storage.prototype, 'setItem').and.throwError('QuotaExceeded');
+
+      fixture.componentRef.setInput('storageKey', 'test-banner');
+      fixture.detectChanges();
+
+      expect(() => {
+        component.dismiss();
+        tick(300);
+      }).not.toThrow();
+    }));
+
+    it('should handle localStorage read errors gracefully', () => {
+      spyOn(Storage.prototype, 'getItem').and.throwError('SecurityError');
+
+      const newFixture = TestBed.createComponent(OlBannerComponent);
+      newFixture.componentRef.setInput('storageKey', 'error-banner');
+
+      expect(() => {
+        newFixture.detectChanges();
+      }).not.toThrow();
+
+      expect(newFixture.componentInstance.visible()).toBe(true);
+    });
+  });
+
+  describe('Content Projection', () => {
+    it('should project default content', () => {
+      const testFixture = TestBed.createComponent(OlBannerComponent);
+      const compiled = testFixture.nativeElement as HTMLElement;
+      testFixture.detectChanges();
+
+      const contentSlot = compiled.querySelector('.flex-1.min-w-0');
+      expect(contentSlot).toBeTruthy();
+    });
+
+    it('should project CTA button content', () => {
+      const testFixture = TestBed.createComponent(OlBannerComponent);
+      const compiled = testFixture.nativeElement as HTMLElement;
+      testFixture.detectChanges();
+
+      const ctaSlot = compiled.querySelector('.flex-shrink-0');
+      expect(ctaSlot).toBeTruthy();
+    });
+  });
+
+  describe('Accessibility', () => {
+    it('should have role="banner"', () => {
+      const banner = fixture.nativeElement.querySelector('[role="banner"]');
+      expect(banner).toBeTruthy();
+    });
+
+    it('should have aria-live="polite"', () => {
+      const banner = fixture.nativeElement.querySelector('[aria-live="polite"]');
+      expect(banner).toBeTruthy();
+    });
+
+    it('should have aria-label', () => {
+      const banner = fixture.nativeElement.querySelector('[aria-label="Thông báo hệ thống"]');
+      expect(banner).toBeTruthy();
+    });
+
+    it('should have aria-label on dismiss button', () => {
+      const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
+      expect(dismissBtn).toBeTruthy();
+    });
+
+    it('should have focus styles on dismiss button', () => {
+      const dismissBtn = fixture.nativeElement.querySelector('button[aria-label="Đóng banner"]');
+      const classes = dismissBtn.className;
+      expect(classes).toContain('focus:outline-none');
+      expect(classes).toContain('focus:ring-2');
+    });
+  });
+
+  describe('Dismiss Button Variants', () => {
+    it('should apply correct dismiss button classes for brand variant', () => {
+      const classes = component.dismissButtonClasses();
+      expect(classes).toContain('text-white/70');
+      expect(classes).toContain('hover:bg-white/10');
+    });
+
+    it('should apply correct dismiss button classes for warning variant', () => {
+      fixture.componentRef.setInput('variant', 'warning');
+      fixture.detectChanges();
+
+      const classes = component.dismissButtonClasses();
+      expect(classes).toContain('text-amber-600');
+      expect(classes).toContain('hover:bg-amber-100');
+    });
+
+    it('should apply correct dismiss button classes for subtle variant', () => {
+      fixture.componentRef.setInput('variant', 'subtle');
+      fixture.detectChanges();
+
+      const classes = component.dismissButtonClasses();
+      expect(classes).toContain('text-gray-500');
+      expect(classes).toContain('hover:bg-gray-200');
+    });
+  });
+
+  describe('Responsive Behavior', () => {
+    it('should have responsive flex direction classes', () => {
+      const banner = fixture.nativeElement.querySelector('[role="banner"]');
+      const container = banner.querySelector('.flex');
+      const classes = container.className;
+
+      expect(classes).toContain('flex-col');
+      expect(classes).toContain('sm:flex-row');
+    });
+
+    it('should have responsive text size classes', () => {
+      const banner = fixture.nativeElement.querySelector('[role="banner"]');
+      const contentDiv = banner.querySelector('.text-sm');
+      const classes = contentDiv.className;
+
+      expect(classes).toContain('text-sm');
+      expect(classes).toContain('sm:text-base');
+    });
+
+    it('should have responsive gap classes', () => {
+      const banner = fixture.nativeElement.querySelector('[role="banner"]');
+      const container = banner.querySelector('.gap-3');
+      const classes = container.className;
+
+      expect(classes).toContain('gap-3');
+      expect(classes).toContain('sm:gap-4');
+    });
+  });
+});

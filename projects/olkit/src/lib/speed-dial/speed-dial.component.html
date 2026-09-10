@@ -1,15 +1,86 @@
-<div class="fixed inset-e-6 bottom-6 group">
-  <div class="flex flex-col items-center mb-4 space-y-2" [class.hidden]="!isOpen()">
-    <ng-content />
-  </div>
+<!-- Optional Backdrop -->
+@if (backdrop() && isOpen()) {
+  <div 
+    class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-xs z-40 transition-opacity"
+    (click)="close()"
+    (mouseenter)="onBackdropMouseEnter()"
+  ></div>
+}
+
+<div 
+  [class]="containerClasses()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <!-- Action Items List / Menu -->
+  @if (isOpen()) {
+    <div 
+      [@menuAnimation]
+      [class]="itemsContainerClasses()"
+      role="menu"
+      [attr.aria-orientation]="direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'"
+    >
+      @if (actions().length > 0) {
+        @for (action of actions(); track action.id || action.label) {
+          @if (type() === 'menu') {
+            <!-- Menu Item (Icon + Text) -->
+            <button
+              type="button"
+              role="menuitem"
+              [disabled]="action.disabled"
+              (click)="handleAction(action, $event)"
+              class="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-left cursor-pointer"
+              [class]="action.class || ''"
+            >
+              @if (action.icon) {
+                <ol-icon [name]="action.icon" size="sm" class="shrink-0 text-gray-500 dark:text-gray-400"></ol-icon>
+              }
+              <span class="truncate flex-1">{{ action.label }}</span>
+            </button>
+          } @else {
+            <!-- Floating Button Item (Circle / Rounded Square) -->
+            <button
+              type="button"
+              role="menuitem"
+              [disabled]="action.disabled"
+              (click)="handleAction(action, $event)"
+              [olTooltip]="action.tooltip || action.label"
+              [tooltipPosition]="tooltipPositionForItems()"
+              class="flex items-center justify-center w-12 h-12 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-slate-700 shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative cursor-pointer"
+              [class.rounded-xl]="type() === 'default'"
+              [class.rounded-full]="type() === 'rounded'"
+              [class]="action.class || ''"
+              [attr.aria-label]="action.label"
+            >
+              @if (action.icon) {
+                <ol-icon [name]="action.icon" size="md" class="transition-transform group-hover:scale-110"></ol-icon>
+              }
+            </button>
+          }
+        }
+      } @else {
+        <!-- Content Projection for manual items -->
+        <ng-content />
+      }
+    </div>
+  }
+
+  <!-- Main Trigger Button -->
   <button
     type="button"
     (click)="toggle()"
-    class="flex items-center justify-center text-white bg-blue-700 rounded-full w-14 h-14 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 focus:outline-hidden dark:focus:ring-blue-800"
+    [disabled]="disabled()"
+    [class]="triggerButtonClasses()"
+    [olTooltip]="tooltip() || ''"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-label]="ariaLabel()"
+    class="cursor-pointer"
   >
-    <svg class="w-5 h-5 transition-transform group-hover:rotate-45" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
-      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16"/>
-    </svg>
-    <span class="sr-only">Open actions menu</span>
+    <ol-icon 
+      [name]="icon()" 
+      size="md" 
+      class="transition-transform duration-200"
+      [class.rotate-45]="isOpen() && icon() === 'plus'"
+    ></ol-icon>
   </button>
 </div>

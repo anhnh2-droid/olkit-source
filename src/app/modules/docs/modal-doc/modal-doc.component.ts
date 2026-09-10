@@ -60,16 +60,32 @@ export class ModalDocComponent {
 </ol-modal>`;
 
   readonly defaultModalTs = `import { Component, signal } from '@angular/core';
-import { ModalComponent } from '@onluyen/olkit/modal';
-import { ButtonComponent } from '@onluyen/olkit/button';
+import { ModalComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
-  selector: 'app-terms',
+  selector: 'app-terms-demo',
   standalone: true,
   imports: [ModalComponent, ButtonComponent],
-  templateUrl: './terms.html',
+  template: \`
+    <ol-button color="brand" (click)="modalOpen.set(true)">Mở Modal Điều khoản</ol-button>
+
+    <ol-modal
+      title="Điều khoản dịch vụ Ôn Luyện"
+      [(isOpen)]="modalOpen"
+      (opened)="onOpened()"
+      (closed)="onClosed()"
+    >
+      <p class="text-body leading-relaxed">
+        Với hơn 100,000 câu hỏi và hệ thống đánh giá năng lực thích ứng, Ôn Luyện cam kết cung cấp trải nghiệm học tập chuẩn xác và bảo mật thông tin tối đa cho học viên.
+      </p>
+      <div footer class="flex items-center gap-2">
+        <ol-button color="brand" (click)="modalOpen.set(false)">Tôi đồng ý</ol-button>
+        <ol-button color="secondary" [outline]="true" (click)="modalOpen.set(false)">Từ chối</ol-button>
+      </div>
+    </ol-modal>
+  \`,
 })
-export class TermsComponent {
+export class TermsDemoComponent {
   readonly modalOpen = signal<boolean>(false);
 
   onOpened(): void {
@@ -96,6 +112,31 @@ export class TermsComponent {
   </div>
 </ol-modal>`;
 
+  readonly actionsTs = `import { Component, viewChild } from '@angular/core';
+import { ModalComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-modal-actions-demo',
+  standalone: true,
+  imports: [ModalComponent, ButtonComponent],
+  template: \`
+    <div class="flex flex-wrap gap-2 mb-4">
+      <ol-button color="brand" (click)="modalRef()?.show()">Gọi method show()</ol-button>
+      <ol-button color="secondary" (click)="modalRef()?.toggle()">Gọi method toggle()</ol-button>
+    </div>
+
+    <ol-modal #progModal title="Điều khiển Programmatic Actions">
+      <p class="text-body">Modal điều khiển trực tiếp bằng code qua template ref hoặc viewChild.</p>
+      <div footer>
+        <ol-button color="danger" (click)="modalRef()?.hide()">Đóng lại</ol-button>
+      </div>
+    </ol-modal>
+  \`,
+})
+export class ModalActionsDemoComponent {
+  readonly modalRef = viewChild<ModalComponent>('progModal');
+}`;
+
   readonly sizesCode = `<div class="flex flex-wrap gap-2">
   <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
   <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
@@ -110,6 +151,39 @@ export class TermsComponent {
   </div>
 </ol-modal>`;
 
+  readonly sizesTs = `import { Component, signal } from '@angular/core';
+import { ModalComponent, ModalSize, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-modal-sizes-demo',
+  standalone: true,
+  imports: [ModalComponent, ButtonComponent],
+  template: \`
+    <div class="flex flex-wrap gap-2">
+      <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
+    </div>
+
+    <ol-modal [size]="currentSize()" [title]="'Kích thước: ' + currentSize()" [(isOpen)]="isOpen">
+      <p class="text-body">Modal co giãn theo kích thước: {{ currentSize() }}.</p>
+      <div footer>
+        <ol-button color="brand" (click)="isOpen.set(false)">Đã hiểu</ol-button>
+      </div>
+    </ol-modal>
+  \`,
+})
+export class ModalSizesDemoComponent {
+  readonly isOpen = signal(false);
+  readonly currentSize = signal<ModalSize>('md');
+
+  openWithSize(size: ModalSize): void {
+    this.currentSize.set(size);
+    this.isOpen.set(true);
+  }
+}`;
+
   readonly placementCode = `<div class="grid grid-cols-3 gap-2 max-w-md">
   <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-left')">Top Left</ol-button>
   <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-center')">Top Center</ol-button>
@@ -117,7 +191,49 @@ export class TermsComponent {
   <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-left')">Bottom Left</ol-button>
   <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-center')">Bottom Center</ol-button>
   <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-right')">Bottom Right</ol-button>
-</div>`;
+</div>
+
+<ol-modal [placement]="currentPlacement()" [title]="'Vị trí: ' + currentPlacement()" [(isOpen)]="placementModalOpen">
+  <p class="text-body">Hộp thoại hiển thị chuẩn xác tại vị trí {{ currentPlacement() }}.</p>
+  <div footer>
+    <ol-button color="brand" (click)="placementModalOpen.set(false)">Đóng</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly placementTs = `import { Component, signal } from '@angular/core';
+import { ModalComponent, ModalPlacement, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-modal-placement-demo',
+  standalone: true,
+  imports: [ModalComponent, ButtonComponent],
+  template: \`
+    <div class="grid grid-cols-3 gap-2 max-w-md">
+      <ol-button size="xs" color="secondary" (click)="open('top-left')">Top Left</ol-button>
+      <ol-button size="xs" color="secondary" (click)="open('top-center')">Top Center</ol-button>
+      <ol-button size="xs" color="secondary" (click)="open('top-right')">Top Right</ol-button>
+      <ol-button size="xs" color="secondary" (click)="open('bottom-left')">Bottom Left</ol-button>
+      <ol-button size="xs" color="secondary" (click)="open('bottom-center')">Bottom Center</ol-button>
+      <ol-button size="xs" color="secondary" (click)="open('bottom-right')">Bottom Right</ol-button>
+    </div>
+
+    <ol-modal [placement]="placement()" [title]="'Vị trí: ' + placement()" [(isOpen)]="isOpen">
+      <p class="text-body">Hộp thoại hiển thị tại: {{ placement() }}.</p>
+      <div footer>
+        <ol-button color="brand" (click)="isOpen.set(false)">Đóng</ol-button>
+      </div>
+    </ol-modal>
+  \`,
+})
+export class ModalPlacementDemoComponent {
+  readonly isOpen = signal(false);
+  readonly placement = signal<ModalPlacement>('center');
+
+  open(p: ModalPlacement): void {
+    this.placement.set(p);
+    this.isOpen.set(true);
+  }
+}`;
 
   // API Reference Metadata
   readonly modalProperties: DocApiProperty[] = [

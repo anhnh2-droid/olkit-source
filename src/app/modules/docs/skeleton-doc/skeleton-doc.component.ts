@@ -1,46 +1,177 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SkeletonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSkeletonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-skeleton-doc',
   standalone: true,
-  imports: [CommonModule, SkeletonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, OlSkeletonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './skeleton-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonDocComponent {
-  readonly commonTs = `import { Component } from '@angular/core';
-import { SkeletonComponent } from '@edmicro/olkit';
+  // TS Code Snippets
+  readonly basicTs = `import { Component } from '@angular/core';
+import { OlSkeletonComponent } from '@edmicro/olkit';
 
 @Component({
+  selector: 'app-skeleton-basic-demo',
   standalone: true,
-  imports: [SkeletonComponent],
-  template: \`<ol-skeleton />\`
+  imports: [OlSkeletonComponent],
+  template: \`
+    <div class="max-w-md space-y-2">
+      <ol-skeleton type="text" width="100%" />
+      <ol-skeleton type="text" width="80%" />
+      <ol-skeleton type="text" width="60%" />
+    </div>
+  \`,
 })
-export class MySkeletonComponent {}`;
+export class SkeletonBasicDemoComponent {}`;
 
-  readonly skeletonCode = `<!-- Skeleton văn bản tiêu chuẩn -->
-<ol-skeleton />`;
+  readonly typesTs = `import { Component } from '@angular/core';
+import { OlSkeletonComponent } from '@edmicro/olkit';
 
-  readonly cardSkeletonCode = `<!-- Skeleton cho khối thẻ bài tập (Card Skeleton) -->
-<div class="p-4 border border-default rounded-xl bg-neutral-primary animate-pulse space-y-4 max-w-sm">
-  <div class="h-32 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
-  <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
-  <div class="space-y-2">
-    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded"></div>
-    <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-5/6"></div>
+@Component({
+  selector: 'app-skeleton-types-demo',
+  standalone: true,
+  imports: [OlSkeletonComponent],
+  template: \`
+    <div class="flex items-center gap-4">
+      <ol-skeleton type="avatar" rounded="full" />
+      <div class="space-y-2 flex-1">
+        <ol-skeleton type="text" width="40%" />
+        <ol-skeleton type="text" width="70%" />
+      </div>
+    </div>
+  \`,
+})
+export class SkeletonTypesDemoComponent {}`;
+
+  readonly animationsTs = `import { Component } from '@angular/core';
+import { OlSkeletonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-skeleton-animations-demo',
+  standalone: true,
+  imports: [OlSkeletonComponent],
+  template: \`
+    <div class="space-y-3">
+      <ol-skeleton type="text" animation="pulse" width="100%" />
+      <ol-skeleton type="text" animation="wave" width="100%" />
+      <ol-skeleton type="text" animation="none" width="100%" />
+    </div>
+  \`,
+})
+export class SkeletonAnimationsDemoComponent {}`;
+
+  readonly cardSkeletonTs = `import { Component } from '@angular/core';
+import { OlSkeletonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-skeleton-card-demo',
+  standalone: true,
+  imports: [OlSkeletonComponent],
+  template: \`
+    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+      <ol-skeleton type="card" height="120px" rounded="lg" />
+      <ol-skeleton type="text" width="75%" />
+      <div class="space-y-2">
+        <ol-skeleton type="text" width="100%" />
+        <ol-skeleton type="text" width="85%" />
+      </div>
+      <div class="flex justify-end">
+        <ol-skeleton type="button" width="90px" height="36px" rounded="md" />
+      </div>
+    </div>
+  \`,
+})
+export class SkeletonCardDemoComponent {}`;
+
+  // HTML Snippets
+  readonly basicCode = `<!-- Skeleton văn bản tiêu chuẩn -->
+<div class="max-w-md space-y-2">
+  <ol-skeleton type="text" width="100%" />
+  <ol-skeleton type="text" width="80%" />
+  <ol-skeleton type="text" width="60%" />
+</div>`;
+
+  readonly typesCode = `<!-- Các kiểu Skeleton: Avatar, Text, Button, Card -->
+<div class="flex items-center gap-4">
+  <ol-skeleton type="avatar" rounded="full" />
+  <div class="space-y-2 flex-1">
+    <ol-skeleton type="text" width="40%" />
+    <ol-skeleton type="text" width="70%" />
   </div>
 </div>`;
 
+  readonly animationsCode = `<!-- Hiệu ứng chuyển động (pulse, wave, none) -->
+<div class="space-y-3 max-w-md">
+  <div>
+    <span class="text-xs text-slate-500 mb-1 block">Pulse (nhấp nháy):</span>
+    <ol-skeleton type="text" animation="pulse" width="100%" />
+  </div>
+  <div>
+    <span class="text-xs text-slate-500 mb-1 block">Wave (lượn sóng):</span>
+    <ol-skeleton type="text" animation="wave" width="100%" />
+  </div>
+  <div>
+    <span class="text-xs text-slate-500 mb-1 block">None (tĩnh):</span>
+    <ol-skeleton type="text" animation="none" width="100%" />
+  </div>
+</div>`;
+
+  readonly cardSkeletonCode = `<!-- Skeleton cho khối thẻ bài tập / bài giảng (Card Skeleton) -->
+<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+  <ol-skeleton type="card" height="120px" rounded="lg" />
+  <ol-skeleton type="text" width="75%" />
+  <div class="space-y-2">
+    <ol-skeleton type="text" width="100%" />
+    <ol-skeleton type="text" width="85%" />
+  </div>
+  <div class="flex justify-end">
+    <ol-skeleton type="button" width="90px" height="36px" rounded="md" />
+  </div>
+</div>`;
+
+  // API Reference Metadata
   readonly skeletonApiProperties: DocApiProperty[] = [
     {
-      name: 'animate-pulse',
-      type: 'CSS Animation',
-      default: 'true',
-      description: 'Hiệu ứng nhấp nháy chuyển màu mượt mà biểu thị trạng thái đang tải dữ liệu.',
+      name: 'type',
+      type: "'text' | 'avatar' | 'card' | 'button' | 'image' | 'custom'",
+      default: "'text'",
+      description: 'Kiểu dáng thành phần giữ chỗ (dòng chữ, ảnh đại diện, thẻ hoặc nút bấm).',
+    },
+    {
+      name: 'width',
+      type: 'string',
+      default: "''",
+      description: 'Chiều rộng tùy chỉnh (ví dụ: "100%", "200px", "60%").',
+    },
+    {
+      name: 'height',
+      type: 'string',
+      default: "''",
+      description: 'Chiều cao tùy chỉnh (ví dụ: "16px", "120px", "40px").',
+    },
+    {
+      name: 'rounded',
+      type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+      default: "'md'",
+      description: 'Độ bo tròn các góc của khung xương.',
+    },
+    {
+      name: 'animation',
+      type: "'pulse' | 'wave' | 'none'",
+      default: "'pulse'",
+      description: 'Hiệu ứng hoạt họa đang tải (pulse: nhấp nháy, wave: lượn sóng ngang, none: đứng yên).',
+    },
+    {
+      name: 'aspectRatio',
+      type: "'16/9' | '4/3'",
+      default: "'16/9'",
+      description: 'Tỷ lệ khung hình áp dụng khi type="image".',
     },
   ];
 }

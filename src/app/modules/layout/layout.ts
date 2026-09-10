@@ -35,12 +35,12 @@ export class LayoutComponent {
   readonly sidebarOpen = signal<boolean>(false);
   readonly selectedTheme = signal<string>('default');
 
-  readonly foundationExpanded = signal<boolean>(true);
-  readonly basicExpanded = signal<boolean>(true);
-  readonly formsExpanded = signal<boolean>(true);
-  readonly navigationExpanded = signal<boolean>(true);
-  readonly displayExpanded = signal<boolean>(true);
-  readonly componentsExpanded = signal<boolean>(true);
+  readonly foundationExpanded = signal<boolean>(false);
+  readonly basicExpanded = signal<boolean>(false);
+  readonly formsExpanded = signal<boolean>(false);
+  readonly navigationExpanded = signal<boolean>(false);
+  readonly displayExpanded = signal<boolean>(false);
+  readonly feedbackExpanded = signal<boolean>(false);
 
   readonly themes: ThemeOption[] = [
     { id: 'default', name: 'Default (Figma)', icon: 'palette' },
@@ -114,15 +114,17 @@ export class LayoutComponent {
     { id: 'chat-bubble', name: '↳ Bong bóng chat (Chat bubble)', path: '/chat-bubble' },
   ];
 
-  // —————— THÀNH PHẦN KHÁC —————— (Other Components)
-  readonly otherComponentsList: ComponentMenuItem[] = [
-    { id: 'accordion', name: '↳ Accordion', path: '/accordion' },
-    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', badge: '3284' },
-    { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal' },
-    { id: 'skeleton', name: '↳ Skeleton', path: '/skeleton' },
-    { id: 'spinner', name: '↳ Spinner', path: '/spinner' },
-    { id: 'toast', name: '↳ Toast (Thông báo)', path: '/toast' },
-    { id: 'tooltip', name: '↳ Tooltip (Chú thích)', path: '/tooltip' },
+  // —————— PHẢN HỒI —————— (Feedback - Dưới cùng theo chuẩn Figma)
+  readonly feedbackList: ComponentMenuItem[] = [
+    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', icon: 'alert-triangle' },
+    { id: 'toast', name: '↳ Toasts (Thông báo)', path: '/toast', icon: 'message-circle' },
+    { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'bullhorn' },
+    { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
+    { id: 'tooltip', name: '↳ Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
+    { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'spinner' },
+    { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'square-dashed' },
+    { id: 'accordion', name: '↳ Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
+    { id: 'speed-dial', name: '↳ Speed Dial (Hành động nhanh)', path: '/speed-dial', icon: 'plus-circle' },
   ];
 
   constructor() {
@@ -149,29 +151,28 @@ export class LayoutComponent {
       )
       .subscribe((event) => {
         this.updateActiveSection(event.urlAfterRedirects || event.url);
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
       });
   }
 
   private updateActiveSection(url: string): void {
     const cleanUrl = url.split('?')[0].split('#')[0];
-    if (this.foundationList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.foundationExpanded.set(true);
-    }
-    if (this.basicList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.basicExpanded.set(true);
-    }
-    if (this.formsList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.formsExpanded.set(true);
-    }
-    if (this.navigationList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.navigationExpanded.set(true);
-    }
-    if (this.displayList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.displayExpanded.set(true);
-    }
-    if (this.otherComponentsList.some((item) => cleanUrl.startsWith(item.path))) {
-      this.componentsExpanded.set(true);
-    }
+    
+    const isFoundation = this.foundationList.some((item) => cleanUrl.startsWith(item.path)) || cleanUrl === '/' || cleanUrl === '/dashboard';
+    const isBasic = this.basicList.some((item) => cleanUrl.startsWith(item.path));
+    const isForms = this.formsList.some((item) => cleanUrl.startsWith(item.path));
+    const isNavigation = this.navigationList.some((item) => cleanUrl.startsWith(item.path));
+    const isDisplay = this.displayList.some((item) => cleanUrl.startsWith(item.path));
+    const isFeedback = this.feedbackList.some((item) => cleanUrl.startsWith(item.path));
+
+    this.foundationExpanded.set(isFoundation);
+    this.basicExpanded.set(isBasic);
+    this.formsExpanded.set(isForms);
+    this.navigationExpanded.set(isNavigation);
+    this.displayExpanded.set(isDisplay);
+    this.feedbackExpanded.set(isFeedback);
   }
 
   toggleFoundation(): void {
@@ -186,16 +187,16 @@ export class LayoutComponent {
     this.formsExpanded.update((v) => !v);
   }
 
+  toggleFeedback(): void {
+    this.feedbackExpanded.update((v) => !v);
+  }
+
   toggleNavigation(): void {
     this.navigationExpanded.update((v) => !v);
   }
 
   toggleDisplay(): void {
     this.displayExpanded.update((v) => !v);
-  }
-
-  toggleComponents(): void {
-    this.componentsExpanded.update((v) => !v);
   }
 
   onThemeChange(event: Event): void {

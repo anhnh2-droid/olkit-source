@@ -12,7 +12,7 @@
 
     <div class="flex items-center gap-2">
       <!-- Toggle Code Button using ol-button -->
-      @if (htmlCode() || tsCode()) {
+      @if (effectiveHtmlCode() || effectiveTsCode()) {
         <ol-button
           size="xs"
           [color]="showCode() ? 'brand' : 'secondary'"
@@ -34,12 +34,12 @@
   </div>
 
   <!-- Code Block Section (Expandable with Line-by-line selection) -->
-  @if (showCode() && (htmlCode() || tsCode())) {
+  @if (showCode() && (effectiveHtmlCode() || effectiveTsCode())) {
     <div class="border-t border-default bg-[#0B0F19] text-gray-200 rounded-b-base overflow-hidden">
       <!-- Top Bar: Tabs & Copy -->
       <div class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs">
         <div class="flex items-center gap-1.5">
-          @if (htmlCode()) {
+          @if (effectiveHtmlCode()) {
             <button
               type="button"
               (click)="setTab('html')"
