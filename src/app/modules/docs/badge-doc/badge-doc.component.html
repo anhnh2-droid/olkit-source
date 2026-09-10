@@ -1,3 +1,22 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-badge"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-badge"
+  slotContent="Badge"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-badge
+    [theme]="$any(pgState()['theme'])"
+    [size]="$any(pgState()['size'])"
+    [shape]="$any(pgState()['shape'])"
+    [leftIcon]="$any(pgState()['leftIcon']) || null"
+    [rightIcon]="$any(pgState()['rightIcon']) || null"
+    [dot]="$any(pgState()['dot'])"
+  >Badge</ol-badge>
+</app-doc-playground>
+
 <!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">

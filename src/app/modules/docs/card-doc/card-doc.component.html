@@ -1,3 +1,21 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-card"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-card"
+  slotContent="Nội dung thẻ"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-card
+    [variant]="$any(pgState()['variant'])"
+    [padding]="$any(pgState()['padding'])"
+    [shadow]="$any(pgState()['shadow'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [horizontal]="$any(pgState()['horizontal'])"
+  >Nội dung thẻ</ol-card>
+</app-doc-playground>
+
 <!-- HEADER & FIGMA GUIDELINES BOX -->
 <div class="mb-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-xs">
   <div class="flex items-center gap-2 mb-2">

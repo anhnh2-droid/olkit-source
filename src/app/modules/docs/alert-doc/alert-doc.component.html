@@ -1,3 +1,21 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-alert"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-alert"
+  slotContent="Nội dung thông báo"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-alert
+    [type]="$any(pgState()['type'])"
+    [variant]="$any(pgState()['variant'])"
+    [title]="$any(pgState()['title'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [dismissible]="$any(pgState()['dismissible'])"
+  >Nội dung thông báo</ol-alert>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Alerts - Cảnh Báo</h1>

@@ -3,15 +3,28 @@ import { CommonModule } from '@angular/common';
 import { BadgeComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-badge-doc',
   standalone: true,
-  imports: [CommonModule, BadgeComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [DocPlaygroundComponent, CommonModule, BadgeComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDocComponent {
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-badge. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'theme', type: 'select', options: ['brand', 'gray', 'white', 'danger', 'warning', 'success', 'dark', 'red', 'yellow', 'green'], value: 'gray', default: 'gray' },
+    { name: 'size', type: 'select', options: ['xs', 'sm', 'lg'], value: 'sm', default: 'sm' },
+    { name: 'shape', type: 'select', options: ['square', 'pill'], value: 'square', default: 'square' },
+    { name: 'leftIcon', type: 'icon', value: '', default: '', hint: 'Icon trước chữ' },
+    { name: 'rightIcon', type: 'icon', value: '', default: '', hint: 'Icon sau chữ' },
+    { name: 'dot', type: 'boolean', value: false, default: false, hint: 'Chấm trạng thái' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({ theme: 'gray', size: 'sm', shape: 'square', leftIcon: '', rightIcon: '', dot: false });
+
   readonly visibleBadges = signal<Record<string, boolean>>({
     badge1: true,
     badge2: true,
