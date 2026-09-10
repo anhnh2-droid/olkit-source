@@ -8,6 +8,28 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-button"
+  description="Đổi thuộc tính bên phải để xem nút thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-button"
+  slotContent="Button text"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-button
+    [color]="$any(pgState()['color'])"
+    [size]="$any(pgState()['size'])"
+    [pill]="$any(pgState()['pill'])"
+    [outline]="$any(pgState()['outline'])"
+    [iconOnly]="$any(pgState()['iconOnly'])"
+    [loading]="$any(pgState()['loading'])"
+    [disabled]="$any(pgState()['disabled'])"
+  >
+    Button text
+  </ol-button>
+</app-doc-playground>
+
 <!-- 1. Download App Buttons (Figma 1146:24595) -->
 <app-doc-example
   title="1. Download App Buttons (Figma Node 1146:24595)"

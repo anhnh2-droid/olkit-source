@@ -3,15 +3,36 @@ import { CommonModule } from '@angular/common';
 import { ButtonComponent, ButtonColor, ButtonSize, DownloadAppButtonComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-buttons-doc',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonsDocComponent {
+  /** Thuộc tính đem ra chỉnh trong playground — khớp API thật của ol-button. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'color', type: 'select', default: 'brand',
+      options: ['brand', 'primary', 'secondary', 'tertiary', 'ghost', 'success', 'green', 'danger', 'red', 'warning', 'yellow', 'purple', 'dark', 'light', 'alternative', 'default'],
+      value: 'brand', hint: 'Bảng màu theo Figma Ôn Luyện',
+    },
+    { name: 'size', type: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'], value: 'md', default: 'md', hint: 'xs 32px · sm 36px · md 40px · lg 48px · xl 52px' },
+    { name: 'pill', type: 'boolean', value: false, default: false, hint: 'Bo tròn hoàn toàn' },
+    { name: 'outline', type: 'boolean', value: false, default: false, hint: 'Chỉ viền, nền trong suốt' },
+    { name: 'iconOnly', type: 'boolean', value: false, default: false, hint: 'Nút vuông chỉ chứa icon' },
+    { name: 'loading', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    color: 'brand', size: 'md', pill: false, outline: false, iconOnly: false, loading: false, disabled: false,
+  });
+
   readonly isLoading = signal<boolean>(false);
   readonly dynamicColor = signal<ButtonColor>('brand');
   readonly dynamicSize = signal<ButtonSize>('md');
