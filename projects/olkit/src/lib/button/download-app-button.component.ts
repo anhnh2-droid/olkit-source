@@ -41,10 +41,10 @@ export class DownloadAppButtonComponent {
 
     if (t === 'dark') {
       classes.push(
-        'bg-[#1E293B]',
-        'border-[#1E293B]',
+        'bg-gray-800',
+        'border-gray-800',
         'text-white',
-        'hover:bg-[#0F172A]',
+        'hover:bg-gray-900',
         'focus:ring-gray-500'
       );
     } else if (t === 'light') {
@@ -63,10 +63,10 @@ export class DownloadAppButtonComponent {
         'text-gray-900',
         'hover:bg-gray-50',
         'focus:ring-gray-200',
-        'dark:bg-[#1E293B]',
-        'dark:border-[#1E293B]',
+        'dark:bg-gray-800',
+        'dark:border-gray-800',
         'dark:text-white',
-        'dark:hover:bg-[#0F172A]',
+        'dark:hover:bg-gray-900',
         'dark:focus:ring-gray-500'
       );
     }

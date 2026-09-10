@@ -120,8 +120,8 @@ export class ButtonComponent {
     // Disabled state (Figma exact match: #F3F4F6 bg, #99A1AF text)
     if (isDisabled) {
       classes.push(
-        'bg-[#F3F4F6]',
-        'text-[#99A1AF]',
+        'bg-gray-100',
+        'text-gray-400',
         'border-transparent',
         'shadow-none',
         'cursor-not-allowed',
@@ -138,12 +138,12 @@ export class ButtonComponent {
         case 'green':
         case 'success':
           classes.push(
-            'text-[#007A55]',
+            'text-green-700',
             'border',
-            'border-[#007A55]',
-            'hover:bg-[#007A55]',
+            'border-green-700',
+            'hover:bg-green-700',
             'hover:text-white',
-            'active:bg-[#006045]',
+            'active:bg-green-800',
             'focus:ring-emerald-300',
             'dark:border-emerald-500',
             'dark:text-emerald-400',
@@ -154,12 +154,12 @@ export class ButtonComponent {
         case 'red':
         case 'danger':
           classes.push(
-            'text-[#C70036]',
+            'text-red-700',
             'border',
-            'border-[#C70036]',
-            'hover:bg-[#C70036]',
+            'border-red-700',
+            'hover:bg-red-700',
             'hover:text-white',
-            'active:bg-[#A50036]',
+            'active:bg-red-800',
             'focus:ring-rose-300',
             'dark:border-rose-500',
             'dark:text-rose-400',
@@ -170,12 +170,12 @@ export class ButtonComponent {
         case 'yellow':
         case 'warning':
           classes.push(
-            'text-[#FF5A1F]',
+            'text-orange-500',
             'border',
-            'border-[#FF5A1F]',
-            'hover:bg-[#FF5A1F]',
+            'border-orange-500',
+            'hover:bg-orange-500',
             'hover:text-white',
-            'active:bg-[#D03801]',
+            'active:bg-orange-600',
             'focus:ring-orange-300',
             'dark:border-orange-500',
             'dark:text-orange-400',
@@ -199,10 +199,10 @@ export class ButtonComponent {
           break;
         case 'dark':
           classes.push(
-            'text-[#1E2939]',
+            'text-gray-800',
             'border',
-            'border-[#1E2939]',
-            'hover:bg-[#1E2939]',
+            'border-gray-800',
+            'hover:bg-gray-800',
             'hover:text-white',
             'focus:ring-gray-400',
             'dark:border-gray-600',
@@ -255,8 +255,8 @@ export class ButtonComponent {
             'text-body',
             'bg-transparent',
             'border-transparent',
-            'hover:bg-[#F3F4F6]',
-            'active:bg-[#E5E7EB]',
+            'hover:bg-gray-100',
+            'active:bg-gray-200',
             'focus:ring-gray-200',
             'dark:text-gray-300',
             'dark:hover:bg-gray-800',
@@ -296,10 +296,10 @@ export class ButtonComponent {
         case 'dark':
           classes.push(
             'text-white',
-            'bg-[#1E2939]',
+            'bg-gray-800',
             'border-transparent',
-            'hover:bg-[#101828]',
-            'active:bg-[#0B111A]',
+            'hover:bg-gray-900',
+            'active:bg-gray-950',
             'focus:ring-gray-500',
             'dark:bg-gray-800',
             'dark:hover:bg-gray-700',
@@ -307,13 +307,14 @@ export class ButtonComponent {
           break;
         case 'green':
         case 'success':
-          // Figma Green: #007A55, hover #006045, active #004D37
+          // Figma Green: #007A55 (700), hover #006045 (800), active 900
+          // (truoc day active hardcode #004D37 — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-[#007A55]',
+            'bg-green-700',
             'border-transparent',
-            'hover:bg-[#006045]',
-            'active:bg-[#004D37]',
+            'hover:bg-green-800',
+            'active:bg-green-900',
             'focus:ring-emerald-300',
             'dark:bg-emerald-600',
             'dark:hover:bg-emerald-700',
@@ -321,13 +322,14 @@ export class ButtonComponent {
           break;
         case 'red':
         case 'danger':
-          // Figma Crimson Red: #C70036, hover #A50036, active #85002C
+          // Figma Crimson Red: #C70036 (700), hover #A50036 (800), active 900
+          // (truoc day active hardcode #85002C — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-[#C70036]',
+            'bg-red-700',
             'border-transparent',
-            'hover:bg-[#A50036]',
-            'active:bg-[#85002C]',
+            'hover:bg-red-800',
+            'active:bg-red-900',
             'focus:ring-rose-300',
             'dark:bg-rose-600',
             'dark:hover:bg-rose-700',
@@ -338,10 +340,10 @@ export class ButtonComponent {
           // Figma Orange: #FF5A1F, hover #D03801, active #B43403
           classes.push(
             'text-white',
-            'bg-[#FF5A1F]',
+            'bg-orange-500',
             'border-transparent',
-            'hover:bg-[#D03801]',
-            'active:bg-[#B43403]',
+            'hover:bg-orange-600',
+            'active:bg-orange-700',
             'focus:ring-orange-300',
             'dark:bg-orange-600',
             'dark:hover:bg-orange-700',

@@ -59,17 +59,17 @@ export class DayViewComponent {
       cell.isRangeStart && !this.state.rangeEnd() && !this.state.hoverDate();
 
     if (isSingleSelected || isBothEnds || isOnlyStart) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-lg', 'shadow-xs');
+      classes.push('bg-brand-700', 'text-white', 'rounded-lg', 'shadow-xs');
       return classes;
     }
 
     if (cell.isRangeStart) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-l-lg', 'rounded-r-none', 'shadow-xs');
+      classes.push('bg-brand-700', 'text-white', 'rounded-l-lg', 'rounded-r-none', 'shadow-xs');
       return classes;
     }
 
     if (cell.isRangeEnd) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-r-lg', 'rounded-l-none', 'shadow-xs');
+      classes.push('bg-brand-700', 'text-white', 'rounded-r-lg', 'rounded-l-none', 'shadow-xs');
       return classes;
     }
 
@@ -86,7 +86,7 @@ export class DayViewComponent {
     }
 
     if (cell.isToday) {
-      classes.push('border', 'border-[#2B4182]', 'text-[#2B4182]', 'dark:border-brand-400', 'dark:text-brand-400', 'rounded-lg');
+      classes.push('border', 'border-brand-700', 'text-brand-700', 'dark:border-brand-400', 'dark:text-brand-400', 'rounded-lg');
     } else {
       classes.push('rounded-lg');
     }

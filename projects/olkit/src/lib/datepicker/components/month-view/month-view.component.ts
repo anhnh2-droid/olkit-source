@@ -39,12 +39,12 @@ export class MonthViewComponent {
     classes.push('cursor-pointer');
 
     if (cell.isSelected) {
-      classes.push('bg-[#2B4182]', 'text-white', 'shadow-xs');
+      classes.push('bg-brand-700', 'text-white', 'shadow-xs');
       return classes;
     }
 
     if (cell.isCurrentMonth) {
-      classes.push('border', 'border-[#2B4182]', 'text-[#2B4182]', 'dark:border-brand-400', 'dark:text-brand-400');
+      classes.push('border', 'border-brand-700', 'text-brand-700', 'dark:border-brand-400', 'dark:text-brand-400');
     } else {
       classes.push('text-gray-700', 'dark:text-gray-200');
     }

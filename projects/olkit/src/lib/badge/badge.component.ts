@@ -110,9 +110,9 @@ export class BadgeComponent {
     switch (t) {
       case 'brand':
         classes.push(
-          'bg-[#F5F8FF]',
-          'border-[#D2DCFA]',
-          'text-[#152147]',
+          'bg-brand-50',
+          'border-brand-200',
+          'text-brand-900',
           'dark:bg-brand-950/60',
           'dark:border-brand-800',
           'dark:text-brand-300'
@@ -120,9 +120,9 @@ export class BadgeComponent {
         break;
       case 'danger':
         classes.push(
-          'bg-[#FEF0F2]',
-          'border-[#FFCCD3]',
-          'text-[#8B0836]',
+          'bg-red-50',
+          'border-red-200',
+          'text-red-900',
           'dark:bg-rose-950/60',
           'dark:border-rose-900',
           'dark:text-rose-300'
@@ -130,9 +130,9 @@ export class BadgeComponent {
         break;
       case 'warning':
         classes.push(
-          'bg-[#FFF8F1]',
-          'border-[#FCD9BD]',
-          'text-[#771D1D]',
+          'bg-orange-50',
+          'border-orange-200',
+          'text-orange-900',
           'dark:bg-amber-950/60',
           'dark:border-amber-900',
           'dark:text-amber-300'
@@ -140,9 +140,9 @@ export class BadgeComponent {
         break;
       case 'success':
         classes.push(
-          'bg-[#ECFDF5]',
-          'border-[#A4F4CF]',
-          'text-[#004F3B]',
+          'bg-green-50',
+          'border-green-200',
+          'text-green-900',
           'dark:bg-emerald-950/60',
           'dark:border-emerald-900',
           'dark:text-emerald-300'
@@ -161,9 +161,9 @@ export class BadgeComponent {
       case 'gray':
       default:
         classes.push(
-          'bg-[#F9FAFB]',
+          'bg-gray-50',
           'border-default',
-          'text-[#4A5565]',
+          'text-gray-600',
           'dark:bg-gray-800',
           'dark:border-gray-700',
           'dark:text-gray-300'
@@ -178,13 +178,13 @@ export class BadgeComponent {
     const t = this.normalizedTheme();
     switch (t) {
       case 'brand':
-        return 'bg-[#2B4182] dark:bg-brand-400';
+        return 'bg-brand-700 dark:bg-brand-400';
       case 'danger':
-        return 'bg-[#C70036] dark:bg-rose-400';
+        return 'bg-red-700 dark:bg-rose-400';
       case 'warning':
-        return 'bg-[#FF5A1F] dark:bg-amber-400';
+        return 'bg-orange-500 dark:bg-amber-400';
       case 'success':
-        return 'bg-[#007A55] dark:bg-emerald-400';
+        return 'bg-green-700 dark:bg-emerald-400';
       case 'white':
         return 'bg-gray-700 dark:bg-gray-300';
       case 'gray':

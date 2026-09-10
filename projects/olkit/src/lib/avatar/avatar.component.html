@@ -29,7 +29,7 @@
       />
     } @else if (initials() || text()) {
       <div
-        class="relative inline-flex items-center justify-center overflow-hidden bg-[#F3F4F6] dark:bg-neutral-800 text-[#4A5565] dark:text-neutral-300 font-semibold uppercase"
+        class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-300 font-semibold uppercase"
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
@@ -62,7 +62,7 @@
       </div>
     } @else {
       <div
-        class="relative inline-flex items-center justify-center overflow-hidden bg-[#F3F4F6] dark:bg-neutral-800 text-[#4A5565] dark:text-neutral-400 font-semibold"
+        class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-400 font-semibold"
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
@@ -118,9 +118,9 @@
         [class.h-3]="size() === 'lg'"
         [class.w-4]="size() === 'xl' || size() === '2xl'"
         [class.h-4]="size() === 'xl' || size() === '2xl'"
-        [class.bg-[#007A55]]="status() === 'online'"
-        [class.bg-[#C70036]]="status() === 'offline'"
-        [class.bg-[#D1D5DB]]="status() === 'alternative'"
+        [class.bg-green-700]="status() === 'online'"
+        [class.bg-red-700]="status() === 'offline'"
+        [class.bg-gray-300]="status() === 'alternative'"
         [class.dark:bg-neutral-500]="status() === 'alternative'"
         [class.bg-red-500]="status() === 'busy'"
         [class.bg-amber-400]="status() === 'away'"
@@ -132,7 +132,7 @@
       <button
         type="button"
         (click)="onRemoveClick($event)"
-        class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center rounded-full bg-[#F3F4F6] hover:bg-neutral-200 dark:bg-neutral-700 dark:hover:bg-neutral-600 text-[#4A5565] dark:text-neutral-200 shadow-sm border border-white dark:border-neutral-900 cursor-pointer transition-transform active:scale-95"
+        class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-neutral-200 dark:bg-neutral-700 dark:hover:bg-neutral-600 text-gray-600 dark:text-neutral-200 shadow-sm border border-white dark:border-neutral-900 cursor-pointer transition-transform active:scale-95"
         [class.w-3]="size() === 'xs'"
         [class.h-3]="size() === 'xs'"
         [class.w-3.5]="size() === 'sm'"
@@ -176,7 +176,7 @@
       </span>
       @if (helper() && showHelper()) {
         <span
-          class="text-[#4A5565] dark:text-neutral-400 truncate"
+          class="text-gray-600 dark:text-neutral-400 truncate"
           [class.text-2xs]="size() === 'xs'"
           [class.text-xs]="size() === 'sm'"
           [class.text-sm]="size() === 'base' || size() === 'md'"
