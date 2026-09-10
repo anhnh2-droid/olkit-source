@@ -40,13 +40,13 @@ export class NavbarComponent {
 
   readonly navbarClasses = computed(() => {
     const classes = [
-      'w-full bg-white dark:bg-slate-900 transition-colors duration-200 z-40',
+      'w-full bg-white dark:bg-gray-900 transition-colors duration-200 z-40',
     ];
     if (this.sticky()) {
       classes.push('sticky top-0');
     }
     if (this.bordered()) {
-      classes.push('border-b border-gray-200 dark:border-slate-800');
+      classes.push('border-b border-gray-200 dark:border-gray-800');
     }
     return classes.join(' ');
   });

@@ -60,7 +60,7 @@ export class ToastComponent implements OnDestroy {
         return 'bg-brand-100 text-brand-600 dark:bg-brand-950 dark:text-brand-300';
       case 'default':
       default:
-        return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        return 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300';
     }
   });
 

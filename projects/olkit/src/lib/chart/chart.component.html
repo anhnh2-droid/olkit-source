@@ -1,4 +1,4 @@
-<div class="w-full bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 p-5 shadow-sm space-y-4 font-sans select-none">
+<div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-5 shadow-sm space-y-4 font-sans select-none">
   <!-- Header Title -->
   @if (title()) {
     <div class="flex items-center justify-between">
@@ -54,7 +54,7 @@
                   [attr.x2]="padding.left + innerWidth()"
                   [attr.y2]="padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()"
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-slate-800"
+                  class="text-gray-100 dark:text-gray-800"
                   stroke-dasharray="4 4"
                   stroke-width="1"
                 />
@@ -104,7 +104,7 @@
                   [attr.cy]="p.y"
                   r="4"
                   [attr.fill]="s.color"
-                  class="transition-all duration-200 stroke-white dark:stroke-slate-900 stroke-2 group-hover/point:r-6"
+                  class="transition-all duration-200 stroke-white dark:stroke-gray-900 stroke-2 group-hover/point:r-6"
                 />
                 <!-- SVG Hover Tooltip -->
                 <g class="opacity-0 group-hover/point:opacity-100 transition-opacity pointer-events-none z-20">
@@ -187,7 +187,7 @@
                   [attr.x2]="padding.left + innerWidth()"
                   [attr.y2]="padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()"
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-slate-800"
+                  class="text-gray-100 dark:text-gray-800"
                   stroke-dasharray="4 4"
                   stroke-width="1"
                 />
@@ -323,7 +323,7 @@
 
             <!-- 3.1 Stacked Horizontal -->
             @if (item.isStacked) {
-              <div class="h-4 w-full bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden flex relative">
+              <div class="h-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden flex relative">
                 @for (seg of item.segments; track seg) {
                   <div
                     class="h-full transition-all duration-300 group/hseg relative"
@@ -340,7 +340,7 @@
 
             <!-- 3.2 Diverging (Positive/Negative) -->
             @if (item.isDiverging) {
-              <div class="relative h-4 w-full bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="relative h-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                 <!-- Center Zero Line -->
                 <div
                   class="absolute top-0 bottom-0 w-0.5 bg-gray-400 dark:bg-gray-500 z-10"
@@ -366,7 +366,7 @@
               <div class="space-y-1.5">
                 @for (itm of item.items; track itm) {
                   <div class="flex items-center gap-3">
-                    <div class="flex-1 h-3 bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="flex-1 h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                       <div
                         class="h-full rounded-full transition-all duration-300"
                         [style.width.%]="itm.widthPct"
@@ -393,7 +393,7 @@
       @if (type() === 'donut') {
         <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
           <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-slate-800" fill="transparent" />
+            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-gray-800" fill="transparent" />
             @for (seg of donutSegments(); track seg) {
               <circle
                 cx="50"
@@ -424,7 +424,7 @@
                 <path
                   [attr.d]="slice.pathD"
                   [attr.fill]="slice.color"
-                  class="transition-all duration-300 opacity-90 group-hover/slice:opacity-100 stroke-white dark:stroke-slate-900 stroke-1"
+                  class="transition-all duration-300 opacity-90 group-hover/slice:opacity-100 stroke-white dark:stroke-gray-900 stroke-1"
                 />
               </g>
             }
@@ -437,7 +437,7 @@
         @for (item of pieBreakdownItems(); track item) {
           <div
             (click)="toggleLegendItem(item.label)"
-            class="flex items-center justify-between text-xs cursor-pointer select-none py-1.5 px-2 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-slate-800 active:scale-95 group/pieleg"
+            class="flex items-center justify-between text-xs cursor-pointer select-none py-1.5 px-2 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/pieleg"
             [class.opacity-35]="item.hidden"
             [class.line-through]="item.hidden"
             title="Nhấp để ẩn/hiện phân đoạn này"
@@ -470,7 +470,7 @@
               [attr.points]="ring"
               fill="none"
               stroke="currentColor"
-              class="text-gray-200 dark:text-slate-800"
+              class="text-gray-200 dark:text-gray-800"
               stroke-width="1"
               stroke-dasharray="3 3"
             />
@@ -485,7 +485,7 @@
                 [attr.x2]="axis.x2"
                 [attr.y2]="axis.y2"
                 stroke="currentColor"
-                class="text-gray-200 dark:text-slate-800"
+                class="text-gray-200 dark:text-gray-800"
                 stroke-width="1"
               />
               <text
@@ -517,7 +517,7 @@
                   [attr.cy]="p.y"
                   r="3.5"
                   [attr.fill]="s.color"
-                  class="stroke-white dark:stroke-slate-900 stroke-1.5 cursor-pointer"
+                  class="stroke-white dark:stroke-gray-900 stroke-1.5 cursor-pointer"
                 />
               }
             </g>
@@ -534,7 +534,7 @@
       @if (type() === 'gauge') {
         <div class="relative w-48 h-32 overflow-hidden flex items-end justify-center">
           <svg class="w-48 h-48 absolute top-0 transform rotate-180" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-slate-800" stroke-dasharray="141.37 282.74" fill="transparent" />
+            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-gray-800" stroke-dasharray="141.37 282.74" fill="transparent" />
             <circle
               cx="50"
               cy="50"
@@ -559,7 +559,7 @@
       @if (type() === 'radial') {
         <div class="relative w-40 h-40 flex items-center justify-center">
           <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-slate-800" fill="transparent" />
+            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="10" class="text-gray-100 dark:text-gray-800" fill="transparent" />
             <circle
               cx="50"
               cy="50"
@@ -610,7 +610,7 @@
                   [attr.x2]="padding.left + innerWidth()"
                   [attr.y2]="tick.y"
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-slate-800"
+                  class="text-gray-100 dark:text-gray-800"
                   stroke-dasharray="3 3"
                   stroke-width="1"
                 />
@@ -635,7 +635,7 @@
                   [attr.cy]="p.cy"
                   [attr.r]="p.r"
                   [attr.fill]="p.color"
-                  class="opacity-80 group-hover/sp:opacity-100 transition-all stroke-white dark:stroke-slate-900 stroke-1 group-hover/sp:r-8"
+                  class="opacity-80 group-hover/sp:opacity-100 transition-all stroke-white dark:stroke-gray-900 stroke-1 group-hover/sp:r-8"
                 />
                 <!-- Tooltip -->
                 <g class="opacity-0 group-hover/sp:opacity-100 transition-opacity pointer-events-none z-20">
@@ -666,7 +666,7 @@
             [attr.y1]="padding.top + innerHeight()"
             [attr.x2]="padding.left + innerWidth()"
             [attr.y2]="padding.top + innerHeight()"
-            class="stroke-gray-300 dark:stroke-slate-700"
+            class="stroke-gray-300 dark:stroke-gray-700"
             stroke-width="1"
           />
           <line
@@ -674,7 +674,7 @@
             [attr.y1]="padding.top"
             [attr.x2]="padding.left"
             [attr.y2]="padding.top + innerHeight()"
-            class="stroke-gray-300 dark:stroke-slate-700"
+            class="stroke-gray-300 dark:stroke-gray-700"
             stroke-width="1"
           />
 
@@ -686,7 +686,7 @@
                 [attr.y1]="padding.top + innerHeight()"
                 [attr.x2]="tick.x"
                 [attr.y2]="padding.top + innerHeight() + 4"
-                class="stroke-gray-300 dark:stroke-slate-700"
+                class="stroke-gray-300 dark:stroke-gray-700"
                 stroke-width="1"
               />
               <text
@@ -794,7 +794,7 @@
                   [attr.x2]="padding.left + innerWidth()"
                   [attr.y2]="padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()"
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-slate-800"
+                  class="text-gray-100 dark:text-gray-800"
                   stroke-dasharray="3 3"
                   stroke-width="1"
                 />
@@ -912,11 +912,11 @@
 
   <!-- Series Legend Footer (Click to filter / toggle series like amCharts 4) -->
   @if (showLegend() && series().length > 1 && type() !== 'radar' && type() !== 'pie' && type() !== 'donut' && type() !== 'rose') {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
       @for (s of seriesLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-slate-800 active:scale-95 group/leg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/leg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
           [class.text-gray-400]="s.hidden"
@@ -936,11 +936,11 @@
   }
 
   @if (showLegend() && type() === 'radar' && series().length > 0) {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
       @for (s of radarLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-slate-800 active:scale-95 group/rleg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/rleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
           [class.text-gray-400]="s.hidden"
@@ -960,11 +960,11 @@
   }
 
   @if (showLegend() && type() === 'scatter' && scatterSeries().length > 0) {
-    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-slate-800">
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
       @for (s of scatterLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-slate-800 active:scale-95 group/sleg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/sleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
           [class.text-gray-400]="s.hidden"

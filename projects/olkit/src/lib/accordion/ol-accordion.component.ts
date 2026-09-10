@@ -40,16 +40,16 @@ export class OlAccordionComponent {
     
     switch (v) {
       case 'bordered':
-        return 'border border-gray-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-2xs divide-y divide-gray-200 dark:divide-slate-700';
+        return 'border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden bg-white dark:bg-gray-900 shadow-2xs divide-y divide-gray-200 dark:divide-gray-700';
       
       case 'flush':
-        return 'border-b border-gray-200 dark:border-slate-700 divide-y divide-gray-200 dark:divide-slate-700 bg-transparent';
+        return 'border-b border-gray-200 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700 bg-transparent';
       
       case 'separated':
         return 'space-y-3';
       
       default:
-        return 'border border-gray-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-900 shadow-2xs divide-y divide-gray-200 dark:divide-slate-700';
+        return 'border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden bg-white dark:bg-gray-900 shadow-2xs divide-y divide-gray-200 dark:divide-gray-700';
     }
   });
 

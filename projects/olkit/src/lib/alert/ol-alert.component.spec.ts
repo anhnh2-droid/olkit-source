@@ -594,7 +594,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const classes = component.alertClasses();
-      expect(classes).toContain('dark:bg-slate-900');
+      expect(classes).toContain('dark:bg-gray-900');
     });
   });
 });

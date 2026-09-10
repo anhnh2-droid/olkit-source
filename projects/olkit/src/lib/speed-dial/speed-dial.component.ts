@@ -25,7 +25,7 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   brand:
     'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus:ring-brand-300 dark:bg-brand-500 dark:hover:bg-brand-600 dark:focus:ring-brand-800',
   neutral:
-    'bg-gray-800 text-white hover:bg-gray-900 active:bg-black focus:ring-gray-300 dark:bg-slate-700 dark:hover:bg-slate-600 dark:focus:ring-slate-800',
+    'bg-gray-800 text-white hover:bg-gray-900 active:bg-black focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-800',
   success:
     'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 focus:ring-emerald-300 dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:focus:ring-emerald-800',
   danger:
@@ -104,7 +104,7 @@ export class OlSpeedDialComponent {
           originClass = 'origin-left';
           break;
       }
-      return `${positionClasses} ${originClass} p-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
+      return `${positionClasses} ${originClass} p-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
     }
 
     switch (dir) {

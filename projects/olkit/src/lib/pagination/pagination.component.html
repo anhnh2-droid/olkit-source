@@ -7,7 +7,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
         aria-label="Trang trước"
       >
         <ol-icon name="angle-left" size="xs"></ol-icon>
@@ -16,7 +16,7 @@
       <!-- Pages Array -->
       @for (page of visiblePages(); track $index) {
         @if (page === 'ellipsis') {
-          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 select-none whitespace-nowrap shrink-0">
             ...
           </span>
         } @else {
@@ -27,8 +27,8 @@
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
-                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
-                : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-brand-600 dark:bg-brand-600'
+                : 'font-medium border border-gray-200 dark:border-gray-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800')
             "
           >
             {{ page }}
@@ -41,7 +41,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
         aria-label="Trang sau"
       >
         <ol-icon name="angle-right" size="xs"></ol-icon>
@@ -56,12 +56,12 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
       >
         <ol-icon name="angle-left" size="xs"></ol-icon>
       </button>
 
-      <span class="relative inline-flex items-center justify-center px-4 h-9 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+      <span class="relative inline-flex items-center justify-center px-4 h-9 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 select-none whitespace-nowrap shrink-0">
         {{ effectivePageIndex() }} trên {{ calculatedTotalPages() }}
       </span>
 
@@ -69,7 +69,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
       >
         <ol-icon name="angle-right" size="xs"></ol-icon>
       </button>
@@ -84,7 +84,7 @@
         <select
           [value]="effectivePageIndex()"
           (change)="goToPage(+$any($event.target).value)"
-          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
+          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
         >
           @for (p of [].constructor(calculatedTotalPages()); track $index; let i = $index) {
             <option [value]="i + 1">{{ (i + 1) < 10 ? '0' + (i + 1) : (i + 1) }}</option>
@@ -94,7 +94,7 @@
       </div>
 
       <!-- Helper info -->
-      <span class="px-3.5 py-2 bg-gray-100 dark:bg-slate-800/60 rounded-xl text-sm font-medium text-gray-400 dark:text-gray-500 select-none whitespace-nowrap">
+      <span class="px-3.5 py-2 bg-gray-100 dark:bg-gray-800/60 rounded-xl text-sm font-medium text-gray-400 dark:text-gray-500 select-none whitespace-nowrap">
         của {{ calculatedTotalPages() }} trang
       </span>
 
@@ -104,7 +104,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="angle-left" size="xs"></ol-icon>
         </button>
@@ -112,7 +112,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="angle-right" size="xs"></ol-icon>
         </button>
@@ -128,7 +128,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-gray-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap shrink-0"
       >
         Trang trước
       </button>
@@ -136,7 +136,7 @@
       <!-- Pages -->
       @for (page of visiblePages(); track $index) {
         @if (page === 'ellipsis') {
-          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+          <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 select-none whitespace-nowrap shrink-0">
             ...
           </span>
         } @else {
@@ -147,8 +147,8 @@
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
-                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
-                : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+                ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-brand-600 dark:bg-brand-600'
+                : 'font-medium border border-gray-200 dark:border-gray-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800')
             "
           >
             {{ page }}
@@ -161,7 +161,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-slate-800 cursor-pointer bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-gray-700 disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap shrink-0"
       >
         Trang sau
       </button>
@@ -175,7 +175,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
       >
         <ol-icon name="arrow-left" size="xs" />
         <span>Trang trước</span>
@@ -185,7 +185,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
       >
         <span>Trang sau</span>
         <ol-icon name="arrow-right" size="xs" />
@@ -206,7 +206,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Trước
         </button>
@@ -214,7 +214,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Sau
         </button>
@@ -230,14 +230,14 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
 
         @for (page of visiblePages(); track $index) {
           @if (page === 'ellipsis') {
-            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 select-none whitespace-nowrap shrink-0">
               ...
             </span>
           } @else {
@@ -248,8 +248,8 @@
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
-                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
-                  : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-brand-600 dark:bg-brand-600'
+                  : 'font-medium border border-gray-200 dark:border-gray-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800')
               "
             >
               {{ page }}
@@ -261,7 +261,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>
@@ -272,7 +272,7 @@
         <select
           [value]="pageSize()"
           (change)="onPageSizeSelect($event)"
-          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
+          class="appearance-none px-3.5 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-500 whitespace-nowrap"
         >
           @for (opt of pageSizeOptions(); track opt) {
             <option [value]="opt">{{ opt }} mỗi trang</option>
@@ -291,14 +291,14 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
 
         @for (page of visiblePages(); track $index) {
           @if (page === 'ellipsis') {
-            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 select-none whitespace-nowrap shrink-0">
+            <span class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 select-none whitespace-nowrap shrink-0">
               ...
             </span>
           } @else {
@@ -309,8 +309,8 @@
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
-                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-blue-600 dark:bg-blue-600'
-                  : 'font-medium border border-gray-200 dark:border-slate-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-slate-900 dark:text-gray-300 dark:hover:bg-slate-800')
+                  ? 'z-10 font-semibold border border-brand-600 bg-brand-600 text-white dark:border-brand-600 dark:bg-brand-600'
+                  : 'font-medium border border-gray-200 dark:border-gray-700 bg-white text-gray-600 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800')
               "
             >
               {{ page }}
@@ -322,7 +322,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>
@@ -339,7 +339,7 @@
           (ngModelChange)="jumpPageValue.set($event)"
           (keydown.enter)="handleJump()"
           placeholder="199"
-          class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
+          class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
         />
         <span>trang</span>
       </div>
@@ -358,7 +358,7 @@
         (ngModelChange)="jumpPageValue.set($event)"
         (keydown.enter)="handleJump()"
         placeholder="20"
-        class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
+        class="w-16 px-2.5 py-1.5 text-center text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white shadow-xs"
       />
       <button
         type="button"

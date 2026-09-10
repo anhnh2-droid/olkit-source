@@ -16,11 +16,11 @@ export class BottomNavComponent {
 
   readonly navClasses = computed(() => {
     const classes = [
-      'left-0 right-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md',
+      'left-0 right-0 z-40 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md',
       this.position() === 'fixed' ? 'fixed bottom-0' : 'relative',
     ];
     if (this.bordered()) {
-      classes.push('border-t border-gray-200 dark:border-slate-800');
+      classes.push('border-t border-gray-200 dark:border-gray-800');
     }
     if (this.shadow()) {
       classes.push('shadow-lg');

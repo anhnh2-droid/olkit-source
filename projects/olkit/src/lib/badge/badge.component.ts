@@ -113,9 +113,9 @@ export class BadgeComponent {
           'bg-[#F5F8FF]',
           'border-[#D2DCFA]',
           'text-[#152147]',
-          'dark:bg-blue-950/60',
-          'dark:border-blue-800',
-          'dark:text-blue-300'
+          'dark:bg-brand-950/60',
+          'dark:border-brand-800',
+          'dark:text-brand-300'
         );
         break;
       case 'danger':
@@ -153,9 +153,9 @@ export class BadgeComponent {
           'bg-white',
           'border-default',
           'text-heading',
-          'dark:bg-slate-900',
-          'dark:border-slate-700',
-          'dark:text-slate-200'
+          'dark:bg-gray-900',
+          'dark:border-gray-700',
+          'dark:text-gray-200'
         );
         break;
       case 'gray':
@@ -164,9 +164,9 @@ export class BadgeComponent {
           'bg-[#F9FAFB]',
           'border-default',
           'text-[#4A5565]',
-          'dark:bg-slate-800',
-          'dark:border-slate-700',
-          'dark:text-slate-300'
+          'dark:bg-gray-800',
+          'dark:border-gray-700',
+          'dark:text-gray-300'
         );
         break;
     }
@@ -178,7 +178,7 @@ export class BadgeComponent {
     const t = this.normalizedTheme();
     switch (t) {
       case 'brand':
-        return 'bg-[#2B4182] dark:bg-blue-400';
+        return 'bg-[#2B4182] dark:bg-brand-400';
       case 'danger':
         return 'bg-[#C70036] dark:bg-rose-400';
       case 'warning':

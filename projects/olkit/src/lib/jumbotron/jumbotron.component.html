@@ -8,12 +8,12 @@
   [class.border-brand-700/50]="variant() === 'gradient'"
   [class.bg-brand-600]="variant() === 'brand'"
   [class.border-brand-500]="variant() === 'brand'"
-  [class.bg-slate-900]="variant() === 'dark'"
-  [class.border-slate-800]="variant() === 'dark'"
+  [class.bg-gray-900]="variant() === 'dark'"
+  [class.border-gray-800]="variant() === 'dark'"
   [class.bg-gray-50]="variant() === 'light'"
-  [class.dark:bg-slate-900]="variant() === 'light'"
+  [class.dark:bg-gray-900]="variant() === 'light'"
   [class.border-gray-200]="variant() === 'light'"
-  [class.dark:border-slate-800]="variant() === 'light'"
+  [class.dark:border-gray-800]="variant() === 'light'"
   [class.text-gray-900]="variant() === 'light'"
   [class.dark:text-white]="variant() === 'light'"
 >
@@ -35,7 +35,7 @@
 
     <!-- Subtitle / Description -->
     @if (subtitle()) {
-      <p class="text-sm md:text-base max-w-2xl" [class.text-blue-100]="variant() !== 'light'" [class.text-gray-600]="variant() === 'light'" [class.dark:text-gray-300]="variant() === 'light'">
+      <p class="text-sm md:text-base max-w-2xl" [class.text-brand-100]="variant() !== 'light'" [class.text-gray-600]="variant() === 'light'" [class.dark:text-gray-300]="variant() === 'light'">
         {{ subtitle() }}
       </p>
     }

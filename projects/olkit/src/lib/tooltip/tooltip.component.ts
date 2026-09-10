@@ -42,9 +42,9 @@ export class TooltipComponent {
 
   readonly tooltipThemeClasses = computed(() => {
     if (this.theme() === 'light') {
-      return 'bg-white text-slate-900 border border-slate-200 shadow-lg dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700';
+      return 'bg-white text-gray-900 border border-gray-200 shadow-lg dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700';
     }
-    return 'bg-slate-900 text-white shadow-md dark:bg-slate-700';
+    return 'bg-gray-900 text-white shadow-md dark:bg-gray-700';
   });
 
   onMouseEnter(): void {

@@ -17,8 +17,8 @@ const VARIANT_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-brand-700 text-white dark:bg-brand-800',
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
   warning: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-900',
-  dark: 'bg-slate-900 text-white dark:bg-slate-950',
-  subtle: 'bg-gray-50 text-gray-900 border-gray-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700',
+  dark: 'bg-gray-900 text-white dark:bg-gray-950',
+  subtle: 'bg-gray-50 text-gray-900 border-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700',
 };
 
 const POSITION_CLASSES: Record<BannerPosition, string> = {
@@ -33,7 +33,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
   gradient: 'bg-white/20 text-white',
   warning: 'bg-amber-200 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
   dark: 'bg-white/10 text-white',
-  subtle: 'bg-gray-200 text-gray-900 dark:bg-slate-700 dark:text-slate-100',
+  subtle: 'bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-gray-100',
 };
 
 /**
@@ -115,7 +115,7 @@ export class OlBannerComponent implements OnInit {
     }
 
     if (variant === 'subtle') {
-      return 'text-gray-500 hover:bg-gray-200 dark:text-slate-400 dark:hover:bg-slate-700';
+      return 'text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700';
     }
 
     // Default for brand, gradient, dark

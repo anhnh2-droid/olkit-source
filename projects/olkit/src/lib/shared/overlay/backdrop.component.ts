@@ -58,8 +58,8 @@ export class BackdropComponent {
    */
   protected backdropClasses = computed(() => {
     const classes = [
-      'bg-slate-900/60',
-      'dark:bg-slate-900/80',
+      'bg-gray-900/60',
+      'dark:bg-gray-900/80',
       this.customClass(),
     ];
     return classes.filter(Boolean).join(' ');

@@ -3,9 +3,9 @@
   <div [class]="isVertical() ? 'w-full md:w-80 shrink-0' : 'w-full mb-6'">
     @if (isMobile()) {
       <!-- Mobile Layout -->
-      <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-brand-600 dark:text-blue-400 uppercase tracking-wider">
+          <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
             Bước {{ currentStep() + 1 }} / {{ steps().length }}
           </span>
           @if (steps()[currentStep()]; as activeStep) {
@@ -15,13 +15,13 @@
           }
         </div>
         <!-- Progress Bar -->
-        <div class="w-full bg-gray-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
+        <div class="w-full bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
           @for (step of steps(); track step.stepId(); let i = $index) {
             <div
               class="h-full flex-1 rounded-full transition-all duration-300"
               [class.bg-brand-600]="i <= currentStep()"
               [class.bg-gray-300]="i > currentStep()"
-              [class.dark:bg-slate-600]="i > currentStep()"
+              [class.dark:bg-gray-600]="i > currentStep()"
             ></div>
           }
         </div>
@@ -35,15 +35,15 @@
             [class]="
               'flex items-center justify-between p-4 rounded-xl border transition-all duration-200 text-left ' +
               (step.effectiveState() === 'disabled'
-                ? 'opacity-50 cursor-not-allowed bg-gray-50 dark:bg-slate-800/40 border-gray-200 dark:border-slate-700'
+                ? 'opacity-50 cursor-not-allowed bg-gray-50 dark:bg-gray-800/40 border-gray-200 dark:border-gray-700'
                 : 'cursor-pointer hover:shadow-xs ') +
               (step.effectiveState() === 'active'
-                ? 'border-brand-500 bg-brand-50/70 dark:bg-blue-950/40 dark:border-blue-400 shadow-xs ring-2 ring-brand-500/20'
+                ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-950/40 dark:border-brand-400 shadow-xs ring-2 ring-brand-500/20'
                 : step.effectiveState() === 'completed'
-                  ? 'border-brand-200 bg-brand-50/30 dark:bg-slate-800/80 dark:border-slate-700'
+                  ? 'border-brand-200 bg-brand-50/30 dark:bg-gray-800/80 dark:border-gray-700'
                   : step.effectiveState() === 'error'
                     ? 'border-red-500 bg-red-50/60 dark:bg-red-950/30'
-                    : 'border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900')
+                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900')
             "
             [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
           >
@@ -53,12 +53,12 @@
                 [class]="
                   'w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs transition-colors ' +
                   (step.effectiveState() === 'completed'
-                    ? 'bg-brand-600 text-white dark:bg-blue-600'
+                    ? 'bg-brand-600 text-white dark:bg-brand-600'
                     : step.effectiveState() === 'active'
-                      ? 'bg-brand-600 text-white dark:bg-blue-600'
+                      ? 'bg-brand-600 text-white dark:bg-brand-600'
                       : step.effectiveState() === 'error'
                         ? 'bg-red-500 text-white'
-                        : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400')
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400')
                 "
               >
                 @if (step.effectiveState() === 'completed') {
@@ -78,7 +78,7 @@
                   [class]="
                     'text-sm truncate ' +
                     (step.effectiveState() === 'active'
-                      ? 'font-bold text-brand-900 dark:text-blue-300'
+                      ? 'font-bold text-brand-900 dark:text-brand-300'
                       : step.effectiveState() === 'completed'
                         ? 'font-semibold text-gray-900 dark:text-white'
                         : step.effectiveState() === 'error'
@@ -99,12 +99,12 @@
             <!-- Right Status Icon -->
             <div class="shrink-0 ml-3">
               @if (step.effectiveState() === 'completed') {
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-blue-400">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
                   <ol-icon name="check-circle" size="xs" color="brand"></ol-icon>
                   <span class="hidden sm:inline">Hoàn tất</span>
                 </span>
               } @else if (step.effectiveState() === 'active') {
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-blue-400">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
                   <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
                   <span class="hidden sm:inline">Đang thực hiện</span>
                 </span>
@@ -131,7 +131,7 @@
                 class="absolute left-4.25 top-9 bottom-0 w-0.5 transition-colors duration-200"
                 [class.bg-brand-600]="i < currentStep()"
                 [class.bg-gray-200]="i >= currentStep()"
-                [class.dark:bg-slate-700]="i >= currentStep()"
+                [class.dark:bg-gray-700]="i >= currentStep()"
               ></div>
             }
 
@@ -146,12 +146,12 @@
                   ? 'opacity-50 cursor-not-allowed bg-gray-100 text-gray-400 border border-gray-200'
                   : 'cursor-pointer ') +
                 (step.effectiveState() === 'completed'
-                  ? 'bg-brand-600 text-white shadow-xs dark:bg-blue-600'
+                  ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                   : step.effectiveState() === 'active'
-                    ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-400 dark:ring-blue-950'
+                    ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                     : step.effectiveState() === 'error'
                       ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                      : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-slate-600')
+                      : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600')
               "
               [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
             >
@@ -172,7 +172,7 @@
                 [class]="
                   'text-sm transition-colors ' +
                   (step.effectiveState() === 'active'
-                    ? 'font-bold text-brand-600 dark:text-blue-400'
+                    ? 'font-bold text-brand-600 dark:text-brand-400'
                     : step.effectiveState() === 'completed'
                       ? 'font-semibold text-gray-900 dark:text-white'
                       : step.effectiveState() === 'error'
@@ -212,10 +212,10 @@
                     (step.effectiveState() === 'completed'
                       ? 'w-4 h-4 rounded-full bg-brand-600 text-white'
                       : step.effectiveState() === 'active'
-                        ? 'w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-100 dark:ring-blue-950'
+                        ? 'w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-100 dark:ring-brand-950'
                         : step.effectiveState() === 'error'
                           ? 'w-4 h-4 rounded-full bg-red-500 ring-4 ring-red-100'
-                          : 'w-3.5 h-3.5 rounded-full bg-gray-300 dark:bg-slate-700')
+                          : 'w-3.5 h-3.5 rounded-full bg-gray-300 dark:bg-gray-700')
                   "
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
@@ -232,12 +232,12 @@
                   [class]="
                     'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-200 shrink-0 cursor-pointer disabled:cursor-not-allowed ' +
                     (step.effectiveState() === 'completed'
-                      ? 'bg-brand-600 text-white shadow-xs dark:bg-blue-600'
+                      ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                       : step.effectiveState() === 'active'
-                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-400 dark:ring-blue-950'
+                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 ring-4 ring-brand-100 dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400 dark:ring-brand-950'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                          : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-slate-700')
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700')
                   "
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
@@ -260,12 +260,12 @@
                   [class]="
                     'w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-200 shrink-0 cursor-pointer disabled:cursor-not-allowed ' +
                     (step.effectiveState() === 'completed'
-                      ? 'bg-brand-600 text-white shadow-xs dark:bg-blue-600'
+                      ? 'bg-brand-600 text-white shadow-xs dark:bg-brand-600'
                       : step.effectiveState() === 'active'
-                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 shadow-xs dark:bg-blue-950 dark:text-blue-300 dark:border-blue-400'
+                        ? 'border-2 border-brand-600 bg-brand-50 text-brand-700 shadow-xs dark:bg-brand-950 dark:text-brand-300 dark:border-brand-400'
                         : step.effectiveState() === 'error'
                           ? 'bg-red-50 border-2 border-red-500 text-red-600'
-                          : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-slate-600')
+                          : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600')
                   "
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
@@ -286,7 +286,7 @@
                     [class]="
                       'text-sm transition-colors ' +
                       (step.effectiveState() === 'active'
-                        ? 'font-bold text-brand-600 dark:text-blue-400'
+                        ? 'font-bold text-brand-600 dark:text-brand-400'
                         : step.effectiveState() === 'completed'
                           ? 'font-semibold text-gray-900 dark:text-white'
                           : step.effectiveState() === 'error'
@@ -307,7 +307,7 @@
 
             <!-- Connecting Line (Horizontal) -->
             @if (i < steps().length - 1) {
-              <div class="flex-1 mx-4 h-0.5 bg-gray-200 dark:bg-slate-700 relative overflow-hidden">
+              <div class="flex-1 mx-4 h-0.5 bg-gray-200 dark:bg-gray-700 relative overflow-hidden">
                 <div
                   class="h-full bg-brand-600 transition-all duration-300"
                   [class.w-full]="i < currentStep()"

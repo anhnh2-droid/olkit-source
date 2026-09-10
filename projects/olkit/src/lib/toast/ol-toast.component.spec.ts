@@ -447,8 +447,8 @@ describe('OlToastComponent', () => {
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-blue-50');
-      expect(classes).toContain('text-blue-900');
+      expect(classes).toContain('bg-brand-50');
+      expect(classes).toContain('text-brand-900');
     });
 
     it('should apply neutral classes by default', () => {

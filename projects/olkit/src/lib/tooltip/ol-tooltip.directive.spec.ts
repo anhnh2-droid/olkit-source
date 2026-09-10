@@ -291,7 +291,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-slate-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
     });
     it('should apply light theme classes', () => {
@@ -304,7 +304,7 @@ describe('OlTooltipDirective', () => {
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
-      expect(tooltip?.classList.contains('text-slate-900')).toBe(true);
+      expect(tooltip?.classList.contains('text-gray-900')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
     });
     it('should apply brand theme classes', () => {
@@ -610,7 +610,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       let tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-slate-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
       vi.advanceTimersByTime(250);

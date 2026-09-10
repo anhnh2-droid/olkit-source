@@ -96,7 +96,7 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const classes = component.bannerClasses();
-      expect(classes).toContain('bg-slate-900');
+      expect(classes).toContain('bg-gray-900');
       expect(classes).toContain('text-white');
     });
 

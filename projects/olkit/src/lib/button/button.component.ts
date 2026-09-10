@@ -126,8 +126,8 @@ export class ButtonComponent {
         'shadow-none',
         'cursor-not-allowed',
         'pointer-events-none',
-        'dark:bg-slate-800',
-        'dark:text-slate-500',
+        'dark:bg-gray-800',
+        'dark:text-gray-500',
       );
       return classes.join(' ');
     }
@@ -204,10 +204,10 @@ export class ButtonComponent {
             'border-[#1E2939]',
             'hover:bg-[#1E2939]',
             'hover:text-white',
-            'focus:ring-slate-400',
-            'dark:border-slate-600',
-            'dark:text-slate-200',
-            'dark:hover:bg-slate-700',
+            'focus:ring-gray-400',
+            'dark:border-gray-600',
+            'dark:text-gray-200',
+            'dark:hover:bg-gray-700',
             'dark:hover:text-white',
           );
           break;
@@ -222,10 +222,10 @@ export class ButtonComponent {
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-100',
-            'dark:bg-slate-900',
-            'dark:border-slate-700',
-            'dark:text-slate-200',
-            'dark:hover:bg-slate-800',
+            'dark:bg-gray-900',
+            'dark:border-gray-700',
+            'dark:text-gray-200',
+            'dark:hover:bg-gray-800',
           );
           break;
         case 'brand':
@@ -257,9 +257,9 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-[#F3F4F6]',
             'active:bg-[#E5E7EB]',
-            'focus:ring-slate-200',
-            'dark:text-slate-300',
-            'dark:hover:bg-slate-800',
+            'focus:ring-gray-200',
+            'dark:text-gray-300',
+            'dark:hover:bg-gray-800',
           );
           break;
         case 'tertiary':
@@ -274,23 +274,23 @@ export class ButtonComponent {
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-100',
-            'dark:bg-slate-900',
-            'dark:text-slate-100',
-            'dark:border-slate-700',
-            'dark:hover:bg-slate-800',
+            'dark:bg-gray-900',
+            'dark:text-gray-100',
+            'dark:border-gray-700',
+            'dark:hover:bg-gray-800',
           );
           break;
         case 'light':
           classes.push(
-            'text-slate-900',
-            'bg-slate-100',
+            'text-gray-900',
+            'bg-gray-100',
             'border-transparent',
-            'hover:bg-slate-200',
-            'active:bg-slate-300',
-            'focus:ring-slate-200',
-            'dark:bg-slate-800',
+            'hover:bg-gray-200',
+            'active:bg-gray-300',
+            'focus:ring-gray-200',
+            'dark:bg-gray-800',
             'dark:text-white',
-            'dark:hover:bg-slate-700',
+            'dark:hover:bg-gray-700',
           );
           break;
         case 'dark':
@@ -300,9 +300,9 @@ export class ButtonComponent {
             'border-transparent',
             'hover:bg-[#101828]',
             'active:bg-[#0B111A]',
-            'focus:ring-slate-500',
-            'dark:bg-slate-800',
-            'dark:hover:bg-slate-700',
+            'focus:ring-gray-500',
+            'dark:bg-gray-800',
+            'dark:hover:bg-gray-700',
           );
           break;
         case 'green':

@@ -19,7 +19,7 @@
 
       <!-- Message status icon -->
       @if (status()) {
-        <div class="flex items-center gap-1 text-2xs text-brand-600 dark:text-blue-400">
+        <div class="flex items-center gap-1 text-2xs text-brand-600 dark:text-brand-400">
           @if (status() === 'read') {
             <ol-icon name="check-circle" size="xs"></ol-icon>
           }
@@ -47,7 +47,7 @@
         }
       </div>
 
-      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md border border-gray-200/60 dark:border-slate-700/60">
+      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md border border-gray-200/60 dark:border-gray-700/60">
         <ng-content></ng-content>
       </div>
     </div>
@@ -67,7 +67,7 @@
         }
       </div>
 
-      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md">
+      <div class="p-3.5 rounded-2xl rounded-tl-xs bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 text-xs leading-relaxed shadow-xs max-w-md">
         <ng-content></ng-content>
       </div>
     </div>

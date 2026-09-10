@@ -73,12 +73,12 @@ export class OlAccordionItemComponent {
     const base = `w-full flex items-center justify-between gap-4 ${padding} text-left transition-colors`;
     
     const interactive = !this.disabled() 
-      ? 'hover:bg-gray-50 dark:hover:bg-slate-800/60 focus:outline-hidden cursor-pointer'
+      ? 'hover:bg-gray-50 dark:hover:bg-gray-800/60 focus:outline-hidden cursor-pointer'
       : 'cursor-not-allowed opacity-60';
       
     const state = this.isOpen() 
-      ? (isFlush ? 'text-gray-900 dark:text-white font-semibold' : 'bg-gray-50 dark:bg-slate-800/80 text-gray-900 dark:text-white font-semibold')
-      : (isFlush ? 'text-gray-700 dark:text-gray-300 font-medium' : 'bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-200 font-medium');
+      ? (isFlush ? 'text-gray-900 dark:text-white font-semibold' : 'bg-gray-50 dark:bg-gray-800/80 text-gray-900 dark:text-white font-semibold')
+      : (isFlush ? 'text-gray-700 dark:text-gray-300 font-medium' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 font-medium');
     
     return `${base} ${interactive} ${state}`;
   });
@@ -101,7 +101,7 @@ export class OlAccordionItemComponent {
     if (this.isFlush()) {
       return 'px-0 pt-1 pb-4 text-base text-gray-600 dark:text-gray-300 leading-relaxed';
     }
-    return 'border-t border-gray-200 dark:border-slate-700 px-5 py-4 text-base text-gray-600 dark:text-gray-300 bg-white dark:bg-slate-900 leading-relaxed';
+    return 'border-t border-gray-200 dark:border-gray-700 px-5 py-4 text-base text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-900 leading-relaxed';
   });
   
   // Methods

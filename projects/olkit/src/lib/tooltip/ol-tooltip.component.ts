@@ -51,9 +51,9 @@ export class OlTooltipComponent {
       'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-50 max-w-xs';
 
     const themeClasses = {
-      dark: 'bg-slate-900 dark:bg-slate-950 text-white shadow-lg',
+      dark: 'bg-gray-900 dark:bg-gray-950 text-white shadow-lg',
       light:
-        'bg-white dark:bg-slate-100 text-slate-900 dark:text-slate-800 border border-gray-200 shadow-md',
+        'bg-white dark:bg-gray-100 text-gray-900 dark:text-gray-800 border border-gray-200 shadow-md',
       brand: 'bg-brand-700 text-white shadow-lg',
     };
 
@@ -67,8 +67,8 @@ export class OlTooltipComponent {
     const baseClasses = 'absolute w-2 h-2 rotate-45';
 
     const themeClasses = {
-      dark: 'bg-slate-900 dark:bg-slate-950',
-      light: 'bg-white dark:bg-slate-100 border border-gray-200',
+      dark: 'bg-gray-900 dark:bg-gray-950',
+      light: 'bg-white dark:bg-gray-100 border border-gray-200',
       brand: 'bg-brand-700',
     };
 

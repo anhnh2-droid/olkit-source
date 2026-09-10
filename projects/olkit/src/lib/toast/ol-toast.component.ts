@@ -18,16 +18,16 @@ const TYPE_CLASSES: Record<string, string> = {
     'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/40 dark:text-rose-100',
   warning:
     'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100',
-  info: 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/40 dark:text-blue-100',
+  info: 'bg-brand-50 text-brand-900 border-brand-200 dark:bg-brand-950/40 dark:text-brand-100',
   neutral:
-    'bg-white text-gray-900 border-gray-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700',
+    'bg-white text-gray-900 border-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700',
 };
 
 const PROGRESS_BAR_CLASSES: Record<string, string> = {
   success: 'bg-emerald-500/80 dark:bg-emerald-400/80',
   danger: 'bg-rose-500/80 dark:bg-rose-400/80',
   warning: 'bg-amber-500/80 dark:bg-amber-400/80',
-  info: 'bg-blue-500/80 dark:bg-blue-400/80',
+  info: 'bg-brand-500/80 dark:bg-brand-400/80',
   neutral: 'bg-gray-400/80 dark:bg-gray-500/80',
 };
 
@@ -43,7 +43,7 @@ const ICON_CLASSES: Record<string, string> = {
   success: 'text-emerald-600 dark:text-emerald-400',
   danger: 'text-rose-600 dark:text-rose-400',
   warning: 'text-amber-600 dark:text-amber-400',
-  info: 'text-blue-600 dark:text-blue-400',
+  info: 'text-brand-600 dark:text-brand-400',
   neutral: 'text-gray-600 dark:text-gray-400',
 };
 

@@ -172,7 +172,7 @@ export class OlAlertComponent {
         return `${base} text-brand-600 hover:bg-brand-100 focus:ring-brand-200 dark:text-brand-400 dark:hover:bg-brand-900/30 dark:focus:ring-brand-800`;
       case 'neutral':
       default:
-        return `${base} text-gray-600 hover:bg-gray-100 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-slate-700 dark:focus:ring-slate-600`;
+        return `${base} text-gray-600 hover:bg-gray-100 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600`;
     }
   });
 
@@ -239,9 +239,9 @@ export class OlAlertComponent {
           'bg-gray-50',
           'text-gray-800',
           'border-gray-200',
-          'dark:bg-slate-800',
-          'dark:text-slate-100',
-          'dark:border-slate-700'
+          'dark:bg-gray-800',
+          'dark:text-gray-100',
+          'dark:border-gray-700'
         );
         break;
     }
@@ -270,13 +270,13 @@ export class OlAlertComponent {
         classes.push('bg-brand-600', 'dark:bg-brand-600');
         break;
       case 'neutral':
-        classes.push('bg-gray-600', 'dark:bg-slate-600');
+        classes.push('bg-gray-600', 'dark:bg-gray-600');
         break;
     }
   }
 
   private applyBorderedColors(classes: string[], alertType: AlertType): void {
-    classes.push('bg-white', 'dark:bg-slate-900', 'border-2');
+    classes.push('bg-white', 'dark:bg-gray-900', 'border-2');
 
     switch (alertType) {
       case 'success':
@@ -315,8 +315,8 @@ export class OlAlertComponent {
         classes.push(
           'text-gray-800',
           'border-gray-500',
-          'dark:text-slate-100',
-          'dark:border-slate-600'
+          'dark:text-gray-100',
+          'dark:border-gray-600'
         );
         break;
     }

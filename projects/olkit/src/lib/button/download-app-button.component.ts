@@ -45,29 +45,29 @@ export class DownloadAppButtonComponent {
         'border-[#1E293B]',
         'text-white',
         'hover:bg-[#0F172A]',
-        'focus:ring-slate-500'
+        'focus:ring-gray-500'
       );
     } else if (t === 'light') {
       classes.push(
         'bg-white',
-        'border-slate-200',
-        'text-slate-900',
-        'hover:bg-slate-50',
-        'focus:ring-slate-200'
+        'border-gray-200',
+        'text-gray-900',
+        'hover:bg-gray-50',
+        'focus:ring-gray-200'
       );
     } else {
       // auto mode: responsive to Tailwind dark mode class
       classes.push(
         'bg-white',
-        'border-slate-200',
-        'text-slate-900',
-        'hover:bg-slate-50',
-        'focus:ring-slate-200',
+        'border-gray-200',
+        'text-gray-900',
+        'hover:bg-gray-50',
+        'focus:ring-gray-200',
         'dark:bg-[#1E293B]',
         'dark:border-[#1E293B]',
         'dark:text-white',
         'dark:hover:bg-[#0F172A]',
-        'dark:focus:ring-slate-500'
+        'dark:focus:ring-gray-500'
       );
     }
 

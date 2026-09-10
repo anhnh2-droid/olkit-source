@@ -1,7 +1,7 @@
 <div class="w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
-      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-slate-800 dark:text-gray-200">
+      <label [for]="id()" class="inline-flex items-center gap-1 text-sm font-medium text-gray-800 dark:text-gray-200">
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
           <span class="text-danger font-bold">*</span>
