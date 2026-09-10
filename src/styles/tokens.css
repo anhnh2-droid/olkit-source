@@ -60,6 +60,13 @@
   --bg-secondary-medium: #F3F4F6;
   --bg-secondary-strong: #E5E7EB;
 
+  /* Tertiary & Quaternary — theo Figma colors/background/bg-neutral-tertiary|quaternary */
+  --bg-tertiary: var(--color-gray-100);
+  --bg-tertiary-soft: var(--color-gray-50);
+  --bg-tertiary-medium: var(--color-gray-200);
+  --bg-quaternary: var(--color-gray-200);
+  --bg-quaternary-medium: var(--color-gray-300);
+
   /* Brand Background */
   --bg-brand: var(--color-brand-700);
   --bg-brand-soft: var(--color-brand-100);
@@ -149,6 +156,13 @@
   --bg-secondary-soft: #1E293B;
   --bg-secondary-medium: #334155;
   --bg-secondary-strong: #475569;
+
+  /* Tertiary & Quaternary — Figma Modern (dark) dùng thang gray */
+  --bg-tertiary: var(--color-gray-800);
+  --bg-tertiary-soft: var(--color-gray-900);
+  --bg-tertiary-medium: var(--color-gray-700);
+  --bg-quaternary: var(--color-gray-700);
+  --bg-quaternary-medium: var(--color-gray-600);
 
   --bg-brand: var(--color-brand-600);
   --bg-brand-soft: #172554;

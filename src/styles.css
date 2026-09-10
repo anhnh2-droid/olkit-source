@@ -8,12 +8,17 @@
 @import "./styles/isolation.css";
 
 
-* {
-  font-family: 'Inter', sans-serif;
+/* Font mặc định đặt trên :root/body, KHÔNG dùng selector `*`.
+   Trước đây `* { font-family: Inter }` (unlayered) đè lên @layer base của
+   Tailwind, khiến class font-mono / font-serif bị vô hiệu — ol-kbd và
+   ol-dropdown-item không render được monospace.
+   Họ font khai trong @theme (theme.css) để Tailwind sinh utility đúng. */
+:root {
+  font-family: var(--font-sans);
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
 
