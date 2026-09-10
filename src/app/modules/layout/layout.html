@@ -89,12 +89,12 @@
 
       <!-- Left Sidebar (Responsive Off-Canvas Drawer on Mobile) -->
       <aside
-        class="fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] bg-neutral-primary border-r border-default shadow-2xl md:shadow-none transition-transform duration-200 ease-in-out md:static md:z-auto md:w-64 md:h-auto md:overflow-y-visible md:translate-x-0 md:bg-transparent flex flex-col"
+        class="fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] bg-neutral-primary border-r border-default shadow-2xl md:shadow-none transition-transform duration-200 ease-in-out md:sticky md:top-16 md:z-auto md:w-72 md:min-w-[18rem] md:max-w-[18rem] md:translate-x-0 md:bg-transparent md:h-[calc(100vh-4rem)] flex flex-col shrink-0"
         [class.-translate-x-full]="!sidebarOpen()"
         [class.translate-x-0]="sidebarOpen()"
       >
         <!-- Mobile Drawer Header -->
-        <div class="flex items-center justify-between p-4 border-b border-default md:hidden">
+        <div class="flex items-center justify-between p-4 border-b border-default md:hidden shrink-0">
           <div class="flex items-center gap-2">
             <div class="w-7 h-7 rounded-base bg-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
               OL
@@ -113,7 +113,7 @@
           </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto h-[calc(100vh-4rem)] md:sticky md:top-16 py-4 md:py-6 px-4 md:px-0 md:pe-6 scrollbar-thin">
+        <div class="flex-1 overflow-y-auto py-4 md:py-6 px-4 md:px-0 md:pe-6 scrollbar-thin">
           <nav class="space-y-8 text-sm">
             <!-- Group 1: NỀN TẢNG (Foundation) -->
             <div class="space-y-1.5">
