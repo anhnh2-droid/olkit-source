@@ -46,8 +46,8 @@ const MAU_SUBTLE: Record<AlertType, string[]> = {
   success: ['bg-success-soft', 'text-success-strong', 'border-success-subtle'],
   warning: ['bg-warning-soft', 'text-warning-strong', 'border-warning-subtle'],
   danger: ['bg-danger-soft', 'text-danger-strong', 'border-danger-subtle'],
-  info: ['bg-brand-softer', 'text-brand-strong', 'border-brand-subtle'],
-  neutral: ['bg-gray-50', 'text-gray-800', 'border-gray-200'],
+  info: ['bg-brand-softer', 'text-fg-brand-strong', 'border-brand-subtle'],
+  neutral: ['bg-neutral-secondary-medium', 'text-heading', 'border-default-medium'],
 };
 
 const MAU_ICON: Record<AlertType, string> = {
@@ -225,9 +225,6 @@ export class OlAlertComponent {
     } else {
       // subtle và accent-left dùng chung bảng màu Figma
       classes.push(...MAU_SUBTLE[t]);
-      if (t === 'neutral') {
-        classes.push('dark:bg-gray-800', 'dark:text-gray-100', 'dark:border-gray-700');
-      }
     }
   }
 
@@ -270,7 +267,7 @@ export class OlAlertComponent {
         classes.push('text-danger-strong', 'border-danger');
         break;
       case 'info':
-        classes.push('text-brand-strong', 'border-brand');
+        classes.push('text-fg-brand-strong', 'border-brand');
         break;
       case 'neutral':
         classes.push('text-gray-800', 'border-gray-500', 'dark:text-gray-100', 'dark:border-gray-600');

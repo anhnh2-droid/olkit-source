@@ -109,7 +109,7 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-brand-softer')).toBe(true);
-      expect(alert?.classList.contains('text-brand-strong')).toBe(true);
+      expect(alert?.classList.contains('text-fg-brand-strong')).toBe(true);
       expect(alert?.classList.contains('border-brand-subtle')).toBe(true);
     });
 
@@ -148,9 +148,9 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-gray-50')).toBe(true);
-      expect(alert?.classList.contains('text-gray-800')).toBe(true);
-      expect(alert?.classList.contains('border-gray-200')).toBe(true);
+      expect(alert?.classList.contains('bg-neutral-secondary-medium')).toBe(true);
+      expect(alert?.classList.contains('text-heading')).toBe(true);
+      expect(alert?.classList.contains('border-default-medium')).toBe(true);
     });
   });
 
@@ -649,7 +649,7 @@ describe('OlAlertComponent', () => {
 
       const classes = component.alertClasses();
       expect(classes).toContain('bg-brand-softer');
-      expect(classes).toContain('text-brand-strong');
+      expect(classes).toContain('text-fg-brand-strong');
       expect(classes).toContain('border-brand-subtle');
       expect(classes).not.toContain('dark:bg-brand-950');
     });
