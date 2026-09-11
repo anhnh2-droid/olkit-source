@@ -155,7 +155,7 @@
   
   --color-neutral-secondary: var(--bg-secondary, #F9FAFB);
   --color-neutral-secondary-soft: var(--bg-secondary-soft, #F9FAFB);
-  --color-neutral-secondary-medium: var(--bg-secondary-medium, #F3F4F6);
+  --color-neutral-secondary-medium: var(--bg-secondary-medium, #F9FAFB);
   --color-neutral-secondary-strong: var(--bg-secondary-strong, #E5E7EB);
 
   /* Tertiary — theo Figma colors/background/bg-neutral-tertiary (gray/100).
@@ -216,7 +216,7 @@
   /* Border Tokens */
   --color-default: var(--border-default, #E5E7EB);
   --color-default-subtle: var(--border-default-subtle, #F3F4F6);
-  --color-default-medium: var(--border-default-medium, #D1D5DC);
+  --color-default-medium: var(--border-default-medium, #E5E7EB);
   --color-default-strong: var(--border-default-strong, #99A1AF);
   --color-border: var(--border-default, #E5E7EB);
   --color-border-subtle: var(--border-default-subtle, #F3F4F6);
