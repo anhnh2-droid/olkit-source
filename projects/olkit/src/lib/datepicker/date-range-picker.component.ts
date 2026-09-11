@@ -54,7 +54,12 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   readonly dualMonth = input<boolean>(true);
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly format = input<string>('DD/MM/YYYY');
   readonly minDate = input<Date | null>(null);
   readonly maxDate = input<Date | null>(null);
@@ -130,8 +135,8 @@ export class DateRangePickerComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // handled via disabled input or ngControl
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 
   togglePopup(event?: MouseEvent): void {

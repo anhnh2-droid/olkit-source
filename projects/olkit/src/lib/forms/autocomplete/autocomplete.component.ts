@@ -46,7 +46,6 @@ let uniqueAutocompleteId = 0;
   ],
 })
 export class AutocompleteComponent implements ControlValueAccessor {
-
   readonly value = model<any>(null);
   readonly options = input<any[]>([]);
   readonly label = input<string>('');
@@ -54,7 +53,12 @@ export class AutocompleteComponent implements ControlValueAccessor {
   readonly labelKey = input<string>('label');
   readonly valueKey = input<string>('value');
   readonly multiple = input<boolean>(false);
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly loading = input<boolean>(false);
   readonly size = input<AutocompleteSize>('md');
@@ -89,7 +93,6 @@ export class AutocompleteComponent implements ControlValueAccessor {
   optionId(index: number): string {
     return `${this.listboxId()}-option-${index}`;
   }
-
 
   readonly searchQuery = signal<string>('');
   readonly isOpen = signal<boolean>(false);
@@ -243,7 +246,9 @@ export class AutocompleteComponent implements ControlValueAccessor {
   }
 
   getDisplayLabelForValue(val: any): string {
-    const found = (this.options() || []).find((opt) => this.areValuesEqual(this.getItemValue(opt), val));
+    const found = (this.options() || []).find((opt) =>
+      this.areValuesEqual(this.getItemValue(opt), val),
+    );
     return found ? this.getItemLabel(found) : `${val}`;
   }
 
@@ -263,7 +268,7 @@ export class AutocompleteComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // Handled by signal input
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

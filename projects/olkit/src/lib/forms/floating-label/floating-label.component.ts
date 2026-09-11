@@ -38,7 +38,12 @@ export class FloatingLabelComponent implements ControlValueAccessor {
   readonly variant = input<FloatingLabelVariant>('outlined');
   readonly size = input<FloatingLabelSize>('md');
   readonly state = input<FloatingLabelState>('default');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly helperText = input<string>('');
   readonly errorText = input<string>('');
@@ -100,5 +105,7 @@ export class FloatingLabelComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

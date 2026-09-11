@@ -39,7 +39,12 @@ export class RangeComponent implements ControlValueAccessor {
   readonly showTooltip = input<boolean>(false);
   readonly showMinMaxLabels = input<boolean>(false);
   readonly unit = input<string>('');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly id = input<string>('');
 
   private readonly generatedId = `ol-range-${uniqueRangeId++}`;
@@ -114,5 +119,7 @@ export class RangeComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

@@ -175,4 +175,6 @@ export * from './lib/gallery/gallery-item.component';
 // 43. Jumbotron
 export * from './lib/jumbotron/jumbotron.component';
 
-
+// 44. Hạ tầng dùng chung — trước đây không export nên ol-backdrop,
+// FocusTrapService và PositioningService không dùng được từ ngoài.
+export * from './lib/shared';

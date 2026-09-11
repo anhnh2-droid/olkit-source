@@ -34,7 +34,12 @@ export class RadioComponent implements ControlValueAccessor {
   readonly modelValue = model<any>(null);
   readonly label = input<string>('');
   readonly description = input<string>('');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly size = input<RadioSize>('md');
   readonly card = input<boolean>(false);
   readonly id = input<string>('');
@@ -83,5 +88,7 @@ export class RadioComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

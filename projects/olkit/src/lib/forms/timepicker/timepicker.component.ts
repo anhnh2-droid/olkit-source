@@ -48,7 +48,12 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly format = input<TimepickerFormat>('24h');
   readonly size = input<TimepickerSize>('md');
   readonly state = input<TimepickerState>('default');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
@@ -296,7 +301,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // Handled by signal input
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }
