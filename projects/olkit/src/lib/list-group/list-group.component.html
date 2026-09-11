@@ -1,5 +1,10 @@
 <ul
   class="w-full text-sm font-medium text-heading bg-neutral-primary border border-default-strong rounded-lg"
+  [class.flex]="type() !== 'divider'"
+  [class.flex-col]="type() !== 'divider'"
+  [class.gap-4]="type() === 'default' || type() === 'cta'"
+  [class.gap-6]="type() === 'card'"
+  [class.p-6]="type() === 'card'"
 >
   <ng-content />
 </ul>

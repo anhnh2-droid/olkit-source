@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  inject,
+  input,
+  output,
+} from '@angular/core';
+import { ListGroupComponent } from './list-group.component';
 
 @Component({
   selector: 'ol-list-group-item',
@@ -12,6 +21,18 @@ export class ListGroupItemComponent {
   readonly href = input<string | null>(null);
 
   readonly itemClick = output<MouseEvent>();
+
+  /**
+   * Đọc kiểu từ `ol-list-group` bọc ngoài, cùng khuôn với `ol-accordion-item`.
+   * Chỉ kiểu `divider` mới kẻ đường ngăn giữa các mục; dùng riêng lẻ (không có
+   * vỏ) thì vẫn kẻ để giữ hành vi sẵn có.
+   */
+  private readonly parentListGroup = inject(
+    forwardRef(() => ListGroupComponent),
+    { optional: true },
+  );
+
+  readonly hasDivider = computed(() => (this.parentListGroup?.type() ?? 'divider') === 'divider');
 
   handleClick(event: MouseEvent): void {
     // Trước đây thân hàm rỗng nên `itemClick` không bao giờ phát, dù docs đã
