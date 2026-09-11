@@ -181,7 +181,7 @@ export class IconComponent {
       case 'brand':
         return 'text-brand-700 dark:text-brand-400';
       case 'muted':
-        return 'text-disabled';
+        return 'text-fg-disabled';
       case 'success':
         return 'text-green-600 dark:text-green-400';
       case 'danger':

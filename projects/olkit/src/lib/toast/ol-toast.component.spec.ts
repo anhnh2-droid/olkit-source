@@ -448,7 +448,7 @@ describe('OlToastComponent', () => {
 
       const classes = component.toastClasses();
       expect(classes).toContain('bg-brand-softer');
-      expect(classes).toContain('text-brand-strong');
+      expect(classes).toContain('text-fg-brand-strong');
     });
 
     it('should apply neutral classes by default', () => {

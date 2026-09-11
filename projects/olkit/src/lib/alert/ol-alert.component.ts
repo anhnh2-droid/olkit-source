@@ -54,7 +54,7 @@ const MAU_ICON: Record<AlertType, string> = {
   success: 'text-success',
   warning: 'text-warning',
   danger: 'text-danger',
-  info: 'text-brand',
+  info: 'text-fg-brand',
   neutral: 'text-body',
 };
 
@@ -188,7 +188,7 @@ export class OlAlertComponent {
       case 'danger':
         return `${base} bg-danger-medium text-danger-strong`;
       case 'info':
-        return `${base} bg-brand-soft text-brand-strong`;
+        return `${base} bg-brand-soft text-fg-brand-strong`;
       default:
         return `${base} bg-neutral-quaternary text-heading`;
     }
@@ -210,7 +210,7 @@ export class OlAlertComponent {
       case 'danger':
         return `${base} text-danger hover:bg-danger-medium focus:ring-danger-subtle`;
       case 'info':
-        return `${base} text-brand hover:bg-brand-soft focus:ring-brand-subtle`;
+        return `${base} text-fg-brand hover:bg-brand-soft focus:ring-brand-subtle`;
       case 'neutral':
       default:
         return `${base} text-body hover:bg-gray-100 focus:ring-gray-200 dark:hover:bg-gray-700 dark:hover:text-white`;

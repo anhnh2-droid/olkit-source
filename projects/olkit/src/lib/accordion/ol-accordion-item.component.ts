@@ -84,7 +84,7 @@ export class OlAccordionItemComponent {
   });
   
   readonly chevronClasses = computed(() => {
-    const base = 'text-disabled transition-transform duration-200 shrink-0';
+    const base = 'text-fg-disabled transition-transform duration-200 shrink-0';
     const rotation = this.isOpen() ? 'rotate-180 text-body' : 'rotate-0';
     
     return `${base} ${rotation}`;

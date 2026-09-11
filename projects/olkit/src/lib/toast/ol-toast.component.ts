@@ -24,7 +24,7 @@ const TYPE_CLASSES: Record<string, string> = {
   success: 'bg-success-soft text-success-strong border-success-subtle',
   danger: 'bg-danger-soft text-danger-strong border-danger-subtle',
   warning: 'bg-warning-soft text-warning border-warning-subtle',
-  info: 'bg-brand-softer text-brand-strong border-brand-subtle',
+  info: 'bg-brand-softer text-fg-brand-strong border-brand-subtle',
   neutral: 'bg-white text-heading border-default',
 };
 

@@ -43,7 +43,7 @@
   }
 
   @if (!isCurrent() && showSeparator()) {
-    <span class="text-disabled flex items-center select-none" aria-hidden="true">
+    <span class="text-fg-disabled flex items-center select-none" aria-hidden="true">
       @switch (effectiveSeparator()) {
         @case ('slash') {
           <span class="text-xs font-normal">/</span>
