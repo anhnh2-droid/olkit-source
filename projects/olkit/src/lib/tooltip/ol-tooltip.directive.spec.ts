@@ -14,7 +14,8 @@ import { PositioningService } from '../shared/services/positioning.service';
       [tooltipDelay]="delay()"
       [tooltipDisabled]="disabled()"
       [tooltipArrow]="arrow()"
-      data-testid="trigger">
+      data-testid="trigger"
+    >
       Trigger
     </button>
   `,
@@ -62,23 +63,21 @@ describe('OlTooltipDirective', () => {
         placement: 'top',
         middlewareData: {},
         strategy: 'absolute' as const,
-      })
+      }),
     );
 
     positioningSpy.autoUpdate.mockReturnValue(() => {});
 
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
-      providers: [
-        { provide: PositioningService, useValue: positioningSpy },
-      ],
+      providers: [{ provide: PositioningService, useValue: positioningSpy }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
     component = fixture.componentInstance;
     triggerElement = fixture.debugElement.query(By.css('[data-testid="trigger"]'));
     positioningService = TestBed.inject(
-      PositioningService
+      PositioningService,
     ) as unknown as Mocked<PositioningService>;
 
     fixture.detectChanges();
@@ -291,7 +290,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-dark')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
     });
     it('should apply light theme classes', () => {
@@ -338,7 +337,7 @@ describe('OlTooltipDirective', () => {
           offset: 8,
           flip: true,
           shift: true,
-        })
+        }),
       );
     });
     it('should setup auto update', async () => {
@@ -418,8 +417,7 @@ describe('OlTooltipDirective', () => {
       vi.advanceTimersByTime(150);
       fixture.detectChanges();
 
-      const ariaDescribedBy =
-        triggerElement.nativeElement.getAttribute('aria-describedby');
+      const ariaDescribedBy = triggerElement.nativeElement.getAttribute('aria-describedby');
       expect(ariaDescribedBy).toBeTruthy();
       expect(ariaDescribedBy).toContain('ol-tooltip-');
     });
@@ -428,25 +426,20 @@ describe('OlTooltipDirective', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       vi.advanceTimersByTime(150);
       fixture.detectChanges();
-      expect(
-        triggerElement.nativeElement.getAttribute('aria-describedby')
-      ).toBeTruthy();
+      expect(triggerElement.nativeElement.getAttribute('aria-describedby')).toBeTruthy();
 
       // Hide
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
       vi.advanceTimersByTime(250);
       fixture.detectChanges();
-      expect(
-        triggerElement.nativeElement.getAttribute('aria-describedby')
-      ).toBeNull();
+      expect(triggerElement.nativeElement.getAttribute('aria-describedby')).toBeNull();
     });
     it('should have matching tooltip ID', () => {
       triggerElement.nativeElement.dispatchEvent(new Event('mouseenter'));
       vi.advanceTimersByTime(150);
       fixture.detectChanges();
 
-      const ariaDescribedBy =
-        triggerElement.nativeElement.getAttribute('aria-describedby');
+      const ariaDescribedBy = triggerElement.nativeElement.getAttribute('aria-describedby');
       const tooltip = document.querySelector('[role="tooltip"]');
       const tooltipId = tooltip?.getAttribute('id');
 
@@ -610,7 +603,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       let tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-dark')).toBe(true);
 
       triggerElement.nativeElement.dispatchEvent(new Event('mouseleave'));
       vi.advanceTimersByTime(250);

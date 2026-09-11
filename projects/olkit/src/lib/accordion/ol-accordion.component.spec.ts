@@ -45,7 +45,7 @@ describe('OlAccordionComponent', () => {
     it('should apply bordered classes', () => {
       fixture.componentRef.setInput('variant', 'bordered');
       const classes = component.accordionClasses();
-      
+
       expect(classes).toContain('border');
       expect(classes).toContain('rounded-xl');
       expect(classes).toContain('overflow-hidden');
@@ -54,7 +54,7 @@ describe('OlAccordionComponent', () => {
     it('should apply flush classes', () => {
       fixture.componentRef.setInput('variant', 'flush');
       const classes = component.accordionClasses();
-      
+
       expect(classes).toContain('border-b');
       expect(classes).toContain('divide-y');
     });
@@ -62,7 +62,7 @@ describe('OlAccordionComponent', () => {
     it('should apply separated classes', () => {
       fixture.componentRef.setInput('variant', 'separated');
       const classes = component.accordionClasses();
-      
+
       expect(classes).toContain('space-y-3');
     });
   });
@@ -71,14 +71,14 @@ describe('OlAccordionComponent', () => {
     it('should set aria-multiselectable to false when multiple is false', () => {
       fixture.componentRef.setInput('multiple', false);
       fixture.detectChanges();
-      
+
       expect(fixture.nativeElement.getAttribute('aria-multiselectable')).toBe('false');
     });
 
     it('should set aria-multiselectable to true when multiple is true', () => {
       fixture.componentRef.setInput('multiple', true);
       fixture.detectChanges();
-      
+
       expect(fixture.nativeElement.getAttribute('aria-multiselectable')).toBe('true');
     });
   });
@@ -99,8 +99,9 @@ describe('OlAccordionComponent', () => {
 
       const hostFixture = TestBed.createComponent(TestHostComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
       expect(accordion.items().length).toBe(2);
     });
   });
@@ -122,19 +123,20 @@ describe('OlAccordionComponent', () => {
     it('should close other items when one opens', () => {
       const hostFixture = TestBed.createComponent(SingleModeTestComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
       const items = accordion.items();
-      
+
       // Open first item
       items[0].open();
       hostFixture.detectChanges();
       expect(items[0].isOpen()).toBe(true);
-      
+
       // Open second item
       items[1].open();
       hostFixture.detectChanges();
-      
+
       // First should be closed, second should be open
       expect(items[0].isOpen()).toBe(false);
       expect(items[1].isOpen()).toBe(true);
@@ -143,13 +145,14 @@ describe('OlAccordionComponent', () => {
     it('should handle toggle correctly', () => {
       const hostFixture = TestBed.createComponent(SingleModeTestComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
       const items = accordion.items();
-      
+
       items[0].toggle();
       expect(items[0].isOpen()).toBe(true);
-      
+
       items[1].toggle();
       expect(items[0].isOpen()).toBe(false);
       expect(items[1].isOpen()).toBe(true);
@@ -173,14 +176,15 @@ describe('OlAccordionComponent', () => {
     it('should allow multiple items to be open', () => {
       const hostFixture = TestBed.createComponent(MultipleModeTestComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
       const items = accordion.items();
-      
+
       items[0].open();
       items[1].open();
       items[2].open();
-      
+
       expect(items[0].isOpen()).toBe(true);
       expect(items[1].isOpen()).toBe(true);
       expect(items[2].isOpen()).toBe(true);
@@ -265,7 +269,7 @@ describe('OlAccordionComponent', () => {
       it('should close item by index', () => {
         const item = accordion.getItem(0);
         item?.open();
-        
+
         accordion.close(0);
         expect(item?.isOpen()).toBe(false);
       });
@@ -273,7 +277,7 @@ describe('OlAccordionComponent', () => {
       it('should close item by id', () => {
         const item = accordion.getItem('item-2');
         item?.open();
-        
+
         accordion.close('item-2');
         expect(item?.isOpen()).toBe(false);
       });
@@ -284,7 +288,7 @@ describe('OlAccordionComponent', () => {
         accordion.toggle(0);
         let item = accordion.getItem(0);
         expect(item?.isOpen()).toBe(true);
-        
+
         accordion.toggle(0);
         expect(item?.isOpen()).toBe(false);
       });
@@ -293,7 +297,7 @@ describe('OlAccordionComponent', () => {
         accordion.toggle('item-2');
         let item = accordion.getItem('item-2');
         expect(item?.isOpen()).toBe(true);
-        
+
         accordion.toggle('item-2');
         expect(item?.isOpen()).toBe(false);
       });
@@ -314,7 +318,6 @@ describe('OlAccordionComponent', () => {
         expect(multiItems[0].isOpen()).toBe(true);
         expect(multiItems[1].isOpen()).toBe(true);
         expect(multiItems[2].isOpen()).toBe(true);
-
       });
     });
 
@@ -322,7 +325,7 @@ describe('OlAccordionComponent', () => {
       it('should close all items', () => {
         accordion.openAll();
         accordion.closeAll();
-        
+
         const items = accordion.items();
         expect(items[0].isOpen()).toBe(false);
         expect(items[1].isOpen()).toBe(false);
@@ -358,16 +361,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
       const secondButton = document.getElementById(items[1].headerId()) as HTMLButtonElement;
-      
+
       firstButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'ArrowDown' });
       Object.defineProperty(event, 'target', { value: firstButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(secondButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -375,16 +378,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
       const secondButton = document.getElementById(items[1].headerId()) as HTMLButtonElement;
-      
+
       secondButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'ArrowUp' });
       Object.defineProperty(event, 'target', { value: secondButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(firstButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -392,16 +395,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const lastButton = document.getElementById(items[2].headerId()) as HTMLButtonElement;
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
-      
+
       lastButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'ArrowDown' });
       Object.defineProperty(event, 'target', { value: lastButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(firstButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -409,16 +412,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
       const lastButton = document.getElementById(items[2].headerId()) as HTMLButtonElement;
-      
+
       firstButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'ArrowUp' });
       Object.defineProperty(event, 'target', { value: firstButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(lastButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -426,16 +429,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const lastButton = document.getElementById(items[2].headerId()) as HTMLButtonElement;
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
-      
+
       lastButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'Home' });
       Object.defineProperty(event, 'target', { value: lastButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(firstButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -443,16 +446,16 @@ describe('OlAccordionComponent', () => {
       const items = accordion.items();
       const firstButton = document.getElementById(items[0].headerId()) as HTMLButtonElement;
       const lastButton = document.getElementById(items[2].headerId()) as HTMLButtonElement;
-      
+
       firstButton.focus();
-      
+
       const event = new KeyboardEvent('keydown', { key: 'End' });
       Object.defineProperty(event, 'target', { value: firstButton, enumerable: true });
-      
+
       const focusSpy = vi.spyOn(lastButton, 'focus');
-      
+
       accordion.handleKeyboard(event);
-      
+
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -460,7 +463,7 @@ describe('OlAccordionComponent', () => {
       const div = document.createElement('div');
       const event = new KeyboardEvent('keydown', { key: 'ArrowDown' });
       Object.defineProperty(event, 'target', { value: div, enumerable: true });
-      
+
       // Should not throw
       expect(() => accordion.handleKeyboard(event)).not.toThrow();
     });
@@ -483,11 +486,12 @@ describe('OlAccordionComponent', () => {
     it('should not open disabled items via parent API', () => {
       const hostFixture = TestBed.createComponent(DisabledTestComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
-      
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
+
       accordion.open(1);
-      
+
       const items = accordion.items();
       expect(items[1].isOpen()).toBe(false);
     });
@@ -495,16 +499,17 @@ describe('OlAccordionComponent', () => {
     it('should skip disabled items in single mode', () => {
       const hostFixture = TestBed.createComponent(DisabledTestComponent);
       hostFixture.detectChanges();
-      
-      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordionComponent;
+
+      const accordion = hostFixture.debugElement.children[0]
+        .componentInstance as OlAccordionComponent;
       const items = accordion.items();
-      
+
       items[0].open();
       expect(items[0].isOpen()).toBe(true);
-      
+
       // Try to open disabled item
       items[1].toggle();
-      
+
       // First should still be open, disabled should not open
       expect(items[0].isOpen()).toBe(true);
       expect(items[1].isOpen()).toBe(false);

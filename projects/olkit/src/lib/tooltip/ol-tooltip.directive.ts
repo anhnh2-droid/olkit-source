@@ -98,23 +98,15 @@ export class OlTooltipDirective implements OnDestroy {
     const element = this.elementRef.nativeElement;
 
     // Mouse events
-    this.mouseEnterListener = this.renderer.listen(
-      element,
-      'mouseenter',
-      () => {
-        if (!this.tooltipDisabled()) {
-          this.scheduleShow();
-        }
+    this.mouseEnterListener = this.renderer.listen(element, 'mouseenter', () => {
+      if (!this.tooltipDisabled()) {
+        this.scheduleShow();
       }
-    );
+    });
 
-    this.mouseLeaveListener = this.renderer.listen(
-      element,
-      'mouseleave',
-      () => {
-        this.scheduleHide(100);
-      }
-    );
+    this.mouseLeaveListener = this.renderer.listen(element, 'mouseleave', () => {
+      this.scheduleHide(100);
+    });
 
     // Focus events (keyboard accessibility)
     this.focusListener = this.renderer.listen(element, 'focus', () => {
@@ -141,7 +133,7 @@ export class OlTooltipDirective implements OnDestroy {
           }, 2000);
         }
       },
-      { passive: false }
+      { passive: false },
     );
 
     this.touchEndListener = this.renderer.listen(element, 'touchend', () => {
@@ -244,18 +236,14 @@ export class OlTooltipDirective implements OnDestroy {
     this.tooltipComponent.changeDetectorRef.detectChanges();
 
     // Get tooltip element
-    this.tooltipElement =
-      this.tooltipComponent.location.nativeElement.firstElementChild as HTMLElement;
+    this.tooltipElement = this.tooltipComponent.location.nativeElement
+      .firstElementChild as HTMLElement;
 
     // Append to body
     document.body.appendChild(this.tooltipElement);
 
     // Set ARIA attribute on host element
-    this.renderer.setAttribute(
-      this.elementRef.nativeElement,
-      'aria-describedby',
-      this.tooltipId
-    );
+    this.renderer.setAttribute(this.elementRef.nativeElement, 'aria-describedby', this.tooltipId);
 
     // Position tooltip
     this.positionTooltip();
@@ -294,10 +282,7 @@ export class OlTooltipDirective implements OnDestroy {
     }
 
     // Remove ARIA attribute
-    this.renderer.removeAttribute(
-      this.elementRef.nativeElement,
-      'aria-describedby'
-    );
+    this.renderer.removeAttribute(this.elementRef.nativeElement, 'aria-describedby');
 
     // Remove from DOM
     if (this.tooltipElement && this.tooltipElement.parentElement) {
@@ -338,7 +323,7 @@ export class OlTooltipDirective implements OnDestroy {
         flip: true,
         shift: true,
         arrow: arrowElement,
-      }
+      },
     );
 
     // Setup auto update for dynamic positioning
@@ -353,7 +338,7 @@ export class OlTooltipDirective implements OnDestroy {
           this.positioningService.applyArrowPosition(
             arrowElement,
             newCoordinates.middlewareData,
-            newCoordinates.placement
+            newCoordinates.placement,
           );
         }
       },
@@ -363,7 +348,7 @@ export class OlTooltipDirective implements OnDestroy {
         flip: true,
         shift: true,
         arrow: arrowElement,
-      }
+      },
     );
   }
 

@@ -1,12 +1,10 @@
 <div
   class="ol-accordion-item"
   [class.border]="isSeparated()"
-  [class.border-gray-200]="isSeparated()"
-  [class.dark:border-gray-700]="isSeparated()"
+  [class.border-default]="isSeparated()"
   [class.rounded-xl]="isSeparated()"
   [class.overflow-hidden]="isSeparated()"
   [class.bg-white]="isSeparated()"
-  [class.dark:bg-gray-900]="isSeparated()"
   [class.shadow-2xs]="isSeparated()"
 >
   <!-- Header / Trigger -->
@@ -21,11 +19,9 @@
     (click)="toggle()"
   >
     <span class="flex-1 text-left">{{ title() }}</span>
-
     <!-- Chevron Icon -->
     <ol-icon name="chevron-down" [size]="18" [class]="chevronClasses()" />
   </button>
-
   <!-- Content -->
   <div
     [class]="contentClasses()"

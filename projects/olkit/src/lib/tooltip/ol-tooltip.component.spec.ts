@@ -8,7 +8,8 @@ import { Component, signal } from '@angular/core';
       [content]="content()"
       [theme]="theme()"
       [tooltipId]="tooltipId()"
-      [arrow]="arrow()" />
+      [arrow]="arrow()"
+    />
   `,
   standalone: true,
   imports: [OlTooltipComponent],
@@ -64,7 +65,7 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-dark')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
       expect(tooltip?.classList.contains('shadow-lg')).toBe(true);
     });
@@ -125,7 +126,7 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
-      expect(arrow?.classList.contains('bg-gray-900')).toBe(true);
+      expect(arrow?.classList.contains('bg-dark')).toBe(true);
       expect(arrow?.classList.contains('rotate-45')).toBe(true);
     });
 
@@ -181,14 +182,14 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       let tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('bg-dark')).toBe(true);
 
       component.theme.set('light');
       fixture.detectChanges();
 
       tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
-      expect(tooltip?.classList.contains('bg-gray-900')).toBe(false);
+      expect(tooltip?.classList.contains('bg-dark')).toBe(false);
     });
 
     it('should switch to brand theme', () => {

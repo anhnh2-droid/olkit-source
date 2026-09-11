@@ -1,9 +1,4 @@
-import {
-  Component,
-  ChangeDetectionStrategy,
-  input,
-  computed,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
 
 /**
  * Internal Tooltip Component
@@ -18,16 +13,19 @@ import {
       [class]="tooltipClasses()"
       role="tooltip"
       [id]="tooltipId()"
-      animate.enter="tooltip-fade-enter">
+      animate.enter="tooltip-fade-enter"
+    >
       {{ content() }}
       @if (arrow()) {
         <div [class]="arrowClasses()" #arrowEl></div>
       }
     </div>
   `,
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlTooltipComponent {
@@ -51,7 +49,7 @@ export class OlTooltipComponent {
       'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-tooltip max-w-xs';
 
     const themeClasses = {
-      dark: 'bg-gray-900 dark:bg-gray-950 text-white shadow-lg',
+      dark: 'bg-dark text-white shadow-lg',
       light:
         'bg-white dark:bg-gray-100 text-gray-900 dark:text-gray-800 border border-gray-200 shadow-md',
       brand: 'bg-brand-700 text-white shadow-lg',
@@ -67,7 +65,7 @@ export class OlTooltipComponent {
     const baseClasses = 'absolute w-2 h-2 rotate-45';
 
     const themeClasses = {
-      dark: 'bg-gray-900 dark:bg-gray-950',
+      dark: 'bg-dark',
       light: 'bg-white dark:bg-gray-100 border border-gray-200',
       brand: 'bg-brand-700',
     };

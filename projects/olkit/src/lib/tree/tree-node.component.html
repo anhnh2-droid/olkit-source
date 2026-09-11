@@ -2,15 +2,11 @@
   <div
     tabindex="0"
     class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg text-sm transition-colors cursor-pointer group outline-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-600 dark:focus-visible:ring-brand-500"
-    [class.bg-brand-50]="node().selected"
-    [class.text-brand-900]="node().selected"
-    [class.dark:bg-gray-800]="node().selected"
-    [class.dark:text-brand-300]="node().selected"
+    [class.bg-brand-softer]="node().selected"
+    [class.text-fg-brand]="node().selected"
     [class.font-medium]="node().selected"
-    [class.text-gray-900]="!node().selected && !node().disabled"
-    [class.dark:text-white]="!node().selected && !node().disabled"
-    [class.hover:bg-gray-100]="!node().selected && !node().disabled"
-    [class.dark:hover:bg-gray-800/80]="!node().selected && !node().disabled"
+    [class.text-heading]="!node().selected && !node().disabled"
+    [class.hover:bg-brand-softer]="!node().selected && !node().disabled"
     [class.opacity-50]="node().disabled"
     [class.cursor-not-allowed]="node().disabled"
     (click)="handleClick()"
@@ -20,11 +16,11 @@
       <button
         type="button"
         (click)="handleToggle($event)"
-        class="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors shrink-0"
+        class="w-5 h-5 flex items-center justify-center rounded text-body-subtle hover:text-heading transition-colors shrink-0"
       >
         @if (toggleIcon() === 'plus-minus') {
           <span
-            class="w-4 h-4 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center text-xs font-mono font-bold leading-none text-body"
+            class="w-4 h-4 rounded border border-default-strong flex items-center justify-center text-xs font-mono font-bold leading-none text-body"
           >
             {{ node().expanded ? '−' : '+' }}
           </span>
@@ -39,12 +35,11 @@
       @if (!checkable()) {
         <span class="w-5 h-5 flex items-center justify-center shrink-0">
           <span
-            class="w-1.5 h-1.5 rounded-full bg-gray-surface group-hover:bg-brand-500 transition-colors"
+            class="w-1.5 h-1.5 rounded-full bg-gray-surface group-hover:bg-brand transition-colors"
           ></span>
         </span>
       }
     }
-
     <!-- Checkbox option (when checkable) -->
     @if (checkable()) {
       <div class="flex items-center justify-center shrink-0" (click)="$event.stopPropagation()">
@@ -57,23 +52,20 @@
         ></ol-checkbox>
       </div>
     }
-
     <!-- Node Icon (if provided) -->
     @if (node().icon) {
       <ol-icon
         [name]="node().icon!"
         size="xs"
-        [class.text-brand-700]="node().selected"
-        [class.text-gray-400]="!node().selected"
+        [class.text-fg-brand]="node().selected"
+        [class.text-body-subtle]="!node().selected"
       ></ol-icon>
     }
-
     <!-- Node Label -->
     <span class="truncate flex-1">{{ node().label }}</span>
-
     <!-- Count or Badge -->
     @if (node().count !== undefined) {
-      <span class="text-2xs text-gray-400 font-mono"> ({{ node().count }}) </span>
+      <span class="text-2xs text-body-subtle font-mono"> ({{ node().count }}) </span>
     }
     @if (node().badge) {
       <ol-badge [theme]="node().badgeTheme || 'brand'" size="xs" shape="pill">
@@ -81,7 +73,6 @@
       </ol-badge>
     }
   </div>
-
   <!-- Children Nodes (Indented 20px guide line + pl-5 child offset) -->
   @if (node().expanded && node().children && node().children!.length > 0) {
     <div class="ml-5 space-y-1 mt-1 border-l border-default pl-5">

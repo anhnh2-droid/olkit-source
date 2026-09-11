@@ -44,7 +44,7 @@ export class TooltipComponent {
     if (this.theme() === 'light') {
       return 'bg-white text-gray-900 border border-default-medium shadow-lg dark:bg-gray-800 dark:text-gray-100';
     }
-    return 'bg-gray-900 text-white shadow-md dark:bg-gray-700';
+    return 'bg-dark text-white shadow-md';
   });
 
   onMouseEnter(): void {
