@@ -55,12 +55,12 @@
   /* Status Text */
   --text-success: var(--color-green-700);
   --text-success-strong: var(--color-green-900);
-  --text-danger: var(--color-red-700);
+  --text-danger: var(--color-red-600);
   --text-danger-strong: var(--color-red-900);
   /* Cảnh báo — theo Figma colors/text/text-fg-warning*. Trước đây warning
      lấy orange-600 (trùng bậc với -subtle) và -strong lấy orange-700 (trùng
      luôn với nền bg-warning-strong), nên chữ chìm vào nền. */
-  --text-warning: var(--color-orange-900);
+  --text-warning: var(--color-orange-600);
   --text-warning-strong: var(--color-orange-950);
   --text-warning-subtle: var(--color-orange-600);
   --text-info: var(--color-brand-900);
@@ -106,7 +106,7 @@
   --bg-success: var(--color-green-700);
   --bg-success-soft: var(--color-green-50);
   --bg-success-strong: var(--color-green-800);
-  --bg-danger: var(--color-red-700);
+  --bg-danger: var(--color-red-600);
   --bg-danger-soft: var(--color-red-50);
   --bg-danger-strong: var(--color-red-800);
 
@@ -149,8 +149,8 @@
   --border-danger-subtle: var(--color-red-200);
   --border-warning-subtle: var(--color-orange-200);
   --border-success: var(--color-green-700);
-  --border-danger: var(--color-red-700);
-  --border-warning: var(--color-orange-600);
+  --border-danger: var(--color-red-600);
+  --border-warning: var(--color-orange-500);
   --border-info: var(--color-brand-300);
 
   /* ---- Bổ sung 20 token Figma có mà code thiếu (đối chiếu 2026-09-11) ----
@@ -365,9 +365,9 @@
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-700);
   --text-success-strong: var(--color-green-800);
-  --text-danger: var(--color-red-700);
+  --text-danger: var(--color-red-600);
   --text-danger-strong: var(--color-red-800);
-  --text-warning: var(--color-orange-900);
+  --text-warning: var(--color-orange-600);
   --text-warning-strong: var(--color-orange-950);
   --text-warning-subtle: var(--color-orange-600);
   --text-info: var(--color-brand-700);
@@ -387,9 +387,9 @@
   --bg-warning-strongest: var(--color-orange-800);
   --border-success: var(--color-green-300);
   --border-success-subtle: var(--color-green-200);
-  --border-danger: var(--color-red-300);
+  --border-danger: var(--color-red-600);
   --border-danger-subtle: var(--color-red-200);
-  --border-warning: var(--color-orange-300);
+  --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-brand-300);
 
@@ -529,9 +529,9 @@
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-700);
   --text-success-strong: var(--color-green-800);
-  --text-danger: var(--color-red-700);
+  --text-danger: var(--color-red-600);
   --text-danger-strong: var(--color-red-800);
-  --text-warning: var(--color-orange-900);
+  --text-warning: var(--color-orange-600);
   --text-warning-strong: var(--color-orange-950);
   --text-warning-subtle: var(--color-orange-600);
   --text-info: var(--color-brand-700);
@@ -540,7 +540,7 @@
   --bg-success-soft: var(--color-green-50);
   --bg-success-medium: var(--color-green-100);
   --bg-success-strong: var(--color-green-700);
-  --bg-danger: var(--color-red-700);
+  --bg-danger: var(--color-red-600);
   --bg-danger-soft: var(--color-red-50);
   --bg-danger-medium: var(--color-red-100);
   --bg-danger-strong: var(--color-red-700);
@@ -551,9 +551,9 @@
   --bg-warning-strongest: var(--color-orange-800);
   --border-success: var(--color-green-300);
   --border-success-subtle: var(--color-green-200);
-  --border-danger: var(--color-red-300);
+  --border-danger: var(--color-red-600);
   --border-danger-subtle: var(--color-red-200);
-  --border-warning: var(--color-orange-300);
+  --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-brand-300);
 
@@ -697,7 +697,7 @@
   --text-success-strong: var(--color-green-800);
   --text-danger: var(--color-red-600);
   --text-danger-strong: var(--color-red-800);
-  --text-warning: var(--color-orange-900);
+  --text-warning: var(--color-orange-600);
   --text-warning-strong: var(--color-orange-950);
   --text-warning-subtle: var(--color-orange-600);
   --text-info: var(--color-purple-700);
@@ -717,9 +717,9 @@
   --bg-warning-strongest: var(--color-orange-800);
   --border-success: var(--color-green-300);
   --border-success-subtle: var(--color-green-200);
-  --border-danger: var(--color-red-300);
+  --border-danger: var(--color-red-600);
   --border-danger-subtle: var(--color-red-200);
-  --border-warning: var(--color-orange-300);
+  --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-purple-300);
 
