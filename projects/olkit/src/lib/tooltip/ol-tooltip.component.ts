@@ -48,6 +48,8 @@ export class OlTooltipComponent {
     const baseClasses =
       'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-tooltip max-w-xs';
 
+    // Figma `ol-tooltip` chỉ định nghĩa nền tối; hai theme `light` và `brand`
+    // là mở rộng NGOÀI Figma nên giữ bậc số cho tới khi thiết kế định nghĩa.
     const themeClasses = {
       dark: 'bg-dark text-white shadow-lg',
       light:

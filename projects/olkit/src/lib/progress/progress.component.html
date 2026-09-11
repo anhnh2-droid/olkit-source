@@ -8,6 +8,8 @@
     </div>
   }
   <div class="w-full bg-neutral-quaternary rounded-full overflow-hidden" [class]="heightClass()">
+    <!-- purple/indigo KHÔNG có trong Figma nên giữ bậc số; ngược lại Figma có
+         Gray/Dark mà code chưa có — đã ghi vào mục cần Figma bổ sung. -->
     <div
       class="h-full rounded-full transition-all duration-300"
       [class.bg-brand]="color() === 'blue'"
