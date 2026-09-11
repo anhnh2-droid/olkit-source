@@ -1,0 +1,65 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ChatBubbleComponent, type ChatSender } from './chat-bubble.component';
+
+/**
+ * Spec khoá `ol-chat-bubble` (Figma trang ⤷ Chat bubble).
+ *
+ * Đã đo trên DOM: bóng người gửi nền #2B4182 (bg-brand) chữ trắng; bóng trợ lý
+ * và giáo viên nền #F3F4F6 (bg-neutral-tertiary) chữ #4A5565.
+ *
+ * LỆCH FIGMA CÓ CHỦ ĐÍCH: Figma bind CẢ HAI hướng vào `bg-neutral-tertiary`,
+ * tức không phân biệt ai gửi. Code giữ bóng người gửi màu brand và đã báo lại
+ * để thiết kế bổ sung.
+ */
+describe('ChatBubbleComponent', () => {
+  let fixture: ComponentFixture<ChatBubbleComponent>;
+  let el: HTMLElement;
+
+  const bong = () => el.querySelector('[class*="rounded-2xl"]') as HTMLElement;
+
+  const dat = (sender: ChatSender) => {
+    fixture.componentRef.setInput('sender', sender);
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [ChatBubbleComponent] }).compileComponents();
+    fixture = TestBed.createComponent(ChatBubbleComponent);
+    el = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  it('người gửi — nền brand, chữ trắng, bo góc lệch về phải', () => {
+    dat('user');
+    const c = [...bong().classList];
+
+    expect(c).toEqual(expect.arrayContaining(['bg-brand', 'text-white', 'rounded-tr-xs']));
+  });
+
+  it('trợ lý và giáo viên — nền trung tính, chữ body, bo góc lệch về trái', () => {
+    for (const sender of ['bot', 'other'] as ChatSender[]) {
+      dat(sender);
+      const c = [...bong().classList];
+      expect({
+        sender,
+        nen: c.includes('bg-neutral-tertiary'),
+        chu: c.includes('text-body'),
+      }).toEqual({ sender, nen: true, chu: true });
+      expect({ sender, leTrai: c.includes('rounded-tl-xs') }).toEqual({ sender, leTrai: true });
+    }
+  });
+
+  it('không hướng nào còn tên màu thô', () => {
+    for (const sender of ['user', 'bot', 'other'] as ChatSender[]) {
+      dat(sender);
+      const tho = [...el.querySelectorAll('*')]
+        .flatMap((n) => [...n.classList])
+        .filter((c) =>
+          /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
+            c,
+          ),
+        );
+      expect({ sender, mauTho: [...new Set(tho)] }).toEqual({ sender, mauTho: [] });
+    }
+  });
+});
