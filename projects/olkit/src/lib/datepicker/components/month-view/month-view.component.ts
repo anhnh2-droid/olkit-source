@@ -32,24 +32,24 @@ export class MonthViewComponent {
     ];
 
     if (cell.isDisabled) {
-      classes.push('text-gray-300', 'dark:text-gray-600', 'cursor-not-allowed', 'pointer-events-none');
+      classes.push('text-fg-disabled', 'cursor-not-allowed', 'pointer-events-none');
       return classes;
     }
 
     classes.push('cursor-pointer');
 
     if (cell.isSelected) {
-      classes.push('bg-brand-700', 'text-white', 'shadow-xs');
+      classes.push('bg-brand', 'text-white', 'shadow-xs');
       return classes;
     }
 
     if (cell.isCurrentMonth) {
-      classes.push('border', 'border-brand-700', 'text-brand-700', 'dark:border-brand-400', 'dark:text-brand-400');
+      classes.push('border', 'border-brand', 'text-heading');
     } else {
-      classes.push('text-gray-700', 'dark:text-gray-200');
+      classes.push('text-body');
     }
 
-    classes.push('hover:bg-gray-100', 'hover:text-gray-900', 'dark:hover:bg-gray-700', 'dark:hover:text-white');
+    classes.push('hover:bg-neutral-tertiary-medium', 'hover:text-heading');
 
     return classes;
   }

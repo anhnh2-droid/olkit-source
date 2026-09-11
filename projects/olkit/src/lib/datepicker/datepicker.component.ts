@@ -113,12 +113,12 @@ export class DatepickerComponent implements ControlValueAccessor {
   readonly iconSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        return 'w-3.5 h-3.5 text-gray-500 inset-s-3';
+        return 'w-3.5 h-3.5 text-body-subtle inset-s-3';
       case 'lg':
-        return 'w-5 h-5 text-gray-500 inset-s-3.5';
+        return 'w-5 h-5 text-body-subtle inset-s-3.5';
       case 'md':
       default:
-        return 'w-4 h-4 text-gray-500 inset-s-3.5';
+        return 'w-4 h-4 text-body-subtle inset-s-3.5';
     }
   });
 

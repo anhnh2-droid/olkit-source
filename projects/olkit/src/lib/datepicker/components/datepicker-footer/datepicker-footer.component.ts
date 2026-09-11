@@ -26,7 +26,8 @@ export class DatepickerFooterComponent {
     if (start && end) {
       const startStr = formatDate(start, 'DD/MM/YYYY');
       const endStr = formatDate(end, 'DD/MM/YYYY');
-      const diffDays = Math.round(Math.abs(end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+      const diffDays =
+        Math.round(Math.abs(end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
       return `${startStr} - ${endStr} (${diffDays} ngày)`;
     } else if (start) {
       const startStr = formatDate(start, 'DD/MM/YYYY');

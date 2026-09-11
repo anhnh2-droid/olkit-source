@@ -1,9 +1,16 @@
 @if (isRangeMode()) {
   <!-- Range Mode Footer: Realtime Range Summary & Action Buttons -->
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium">
+  <div
+    class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium"
+  >
     <!-- Range Summary Indicator -->
     <div class="flex items-center gap-1.5 text-xs text-body w-full sm:w-auto">
-      <div class="w-2 h-2 rounded-full" [class.bg-emerald-500]="canApply()" [class.bg-amber-500]="!canApply() && state.rangeStart()" [class.bg-gray-300]="!state.rangeStart()"></div>
+      <div
+        class="w-2 h-2 rounded-full"
+        [class.bg-emerald-500]="canApply()"
+        [class.bg-amber-500]="!canApply() && state.rangeStart()"
+        [class.bg-gray-300]="!state.rangeStart()"
+      ></div>
       <span class="font-medium truncate select-none">{{ rangeSummaryText() }}</span>
     </div>
 
@@ -12,7 +19,7 @@
       <button
         type="button"
         (click)="onCancel()"
-        class="px-3 py-1.5 text-xs font-medium text-body bg-neutral-tertiary-medium hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors cursor-pointer select-none"
+        class="px-3 py-1.5 text-xs font-medium text-body bg-neutral-tertiary-medium hover:bg-neutral-tertiary-medium rounded-lg transition-colors cursor-pointer select-none"
       >
         Hủy
       </button>
@@ -20,7 +27,7 @@
       <button
         type="button"
         (click)="onClear()"
-        class="px-3 py-1.5 text-xs font-medium text-fg-danger hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-colors cursor-pointer select-none"
+        class="px-3 py-1.5 text-xs font-medium text-fg-danger hover:bg-danger-soft rounded-lg transition-colors cursor-pointer select-none"
       >
         Xóa
       </button>
@@ -32,7 +39,12 @@
         class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold text-white bg-brand-700 hover:bg-brand-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-all cursor-pointer select-none"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 13l4 4L19 7"
+          />
         </svg>
         Xác nhận
       </button>
@@ -40,7 +52,9 @@
   </div>
 } @else {
   <!-- Single Mode Footer: Clear & Today -->
-  <div class="flex items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium">
+  <div
+    class="flex items-center justify-between gap-3 w-full pt-3 mt-2 border-t border-light-medium"
+  >
     <button
       type="button"
       (click)="onClear()"
@@ -54,8 +68,20 @@
       (click)="onToday()"
       class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-brand-700 rounded-xl hover:bg-brand-800 focus:outline-hidden focus:ring-2 focus:ring-brand-200 transition-colors cursor-pointer text-center select-none shadow-xs"
     >
-      <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      <svg
+        class="w-4 h-4"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+        />
       </svg>
       Today
     </button>
