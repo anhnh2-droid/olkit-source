@@ -24,7 +24,7 @@
     [class.min-h-12]="size() === 'lg'"
     [class.px-3]="!multiple() && size() === 'sm'"
     [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
-    [class.border-brand]="isOpen()"
+    [class.border-brand]="isOpen() && state() === 'default'"
     [class.ring-2]="isOpen()"
     [class.ring-brand-subtle]="isOpen()"
     [class.border-danger]="state() === 'error' && !disabled()"

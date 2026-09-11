@@ -63,7 +63,7 @@
       [class.h-10]="size() === 'md'"
       [class.h-12]="size() === 'lg'"
       [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
-      [class.border-brand]="isOpen()"
+      [class.border-brand]="isOpen() && state() === 'default'"
       [class.ring-2]="isOpen()"
       [class.ring-brand-subtle]="isOpen()"
       [class.border-danger-subtle]="state() === 'error' && !disabled()"
