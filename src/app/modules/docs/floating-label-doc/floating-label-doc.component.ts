@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-floating-label-doc',
@@ -15,6 +19,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './floating-label-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -114,7 +119,8 @@ export class MyFormComponent {
       name: 'variant',
       type: "'outlined' | 'filled' | 'standard'",
       default: "'outlined'",
-      description: 'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
+      description:
+        'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
     },
     {
       name: 'size',
@@ -144,7 +150,8 @@ export class MyFormComponent {
       name: 'labelBg',
       type: 'input<string>',
       default: "''",
-      description: 'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
+      description:
+        'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
     },
     {
       name: 'helperText',

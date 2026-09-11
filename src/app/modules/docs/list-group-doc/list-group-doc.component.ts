@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,7 +11,10 @@ import {
   IconComponent,
   RatingComponent,
 } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 interface ActivityLog {
@@ -55,6 +59,7 @@ interface MenuItem {
     RatingComponent,
     DocApiTableComponent,
     DocExampleComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -73,7 +78,7 @@ export class ListGroupDocComponent {
       pointColor: 'text-emerald-600 dark:text-emerald-400',
       status: 'Hoàn thành',
       statusColor: 'text-emerald-600',
-      dotColor: 'bg-emerald-500'
+      dotColor: 'bg-emerald-500',
     },
     {
       id: '2',
@@ -85,7 +90,7 @@ export class ListGroupDocComponent {
       pointColor: 'text-brand-700 dark:text-brand-400',
       status: 'Đạt mốc',
       statusColor: 'text-brand-700',
-      dotColor: 'bg-brand-500'
+      dotColor: 'bg-brand-500',
     },
     {
       id: '3',
@@ -97,8 +102,8 @@ export class ListGroupDocComponent {
       pointColor: 'text-amber-600 dark:text-amber-400',
       status: 'Xuất sắc',
       statusColor: 'text-amber-600',
-      dotColor: 'bg-amber-500'
-    }
+      dotColor: 'bg-amber-500',
+    },
   ];
 
   readonly settings: Setting[] = [
@@ -106,26 +111,26 @@ export class ListGroupDocComponent {
       id: '1',
       title: 'Bật nhắc nhở ôn thi hàng ngày',
       description: 'Gửi thông báo qua ứng dụng lúc 20:00',
-      enabled: true
+      enabled: true,
     },
     {
       id: '2',
       title: 'Tự động nộp bài khi hết thời gian',
       description: 'Hệ thống sẽ tự động lưu bài làm và chấm điểm',
-      enabled: false
+      enabled: false,
     },
     {
       id: '3',
       title: 'Hiển thị đáp án ngay sau khi nộp',
       description: 'Xem đáp án chi tiết và lời giải từng câu',
-      enabled: false
+      enabled: false,
     },
     {
       id: '4',
       title: 'Bật chế độ Dark Mode tự động',
       description: 'Chuyển sang giao diện tối vào buổi tối',
-      enabled: true
-    }
+      enabled: true,
+    },
   ];
 
   readonly menuItems: MenuItem[] = [
@@ -134,7 +139,7 @@ export class ListGroupDocComponent {
     { id: '3', label: 'Lịch sử làm bài', icon: 'clock', path: '/history' },
     { id: '4', label: 'Cài đặt hệ thống', icon: 'settings', path: '/settings' },
     { id: '5', label: 'Bảo mật & Quyền riêng tư', icon: 'shield', path: '/security' },
-    { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' }
+    { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' },
   ];
 
   navigateTo(path: string): void {

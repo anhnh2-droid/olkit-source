@@ -1,10 +1,17 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bong Bóng Chat (Chat Bubble)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #380:18014</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Bong Bóng Chat (Chat Bubble)
+    </h1>
+    <app-figma-link nodeId="380:18014" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #380:18014</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Giao diện tin nhắn hội thoại giữa học sinh với giáo viên và trợ lý AI giải bài tập thông minh, hỗ trợ avatar, trạng thái đã gửi/đã đọc và typing indicator.
+    Giao diện tin nhắn hội thoại giữa học sinh với giáo viên và trợ lý AI giải bài tập thông minh,
+    hỗ trợ avatar, trạng thái đã gửi/đã đọc và typing indicator.
   </p>
 </header>
 
@@ -16,7 +23,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bong bóng chat phân biệt rõ ràng người gửi (căn phải, nền Brand #2B4182) và người nhận/bot (căn trái, nền Xám nhẹ).
+      Bong bóng chat phân biệt rõ ràng người gửi (căn phải, nền Brand #2B4182) và người nhận/bot
+      (căn trái, nền Xám nhẹ).
     </p>
   </div>
 
@@ -26,7 +34,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Hộp thoại trò chuyện với AI gia sư giải đề · Nhóm trao đổi học tập lớp 12A1 · Kênh hỏi đáp 1-1 với giáo viên bộ môn.
+      Hộp thoại trò chuyện với AI gia sư giải đề · Nhóm trao đổi học tập lớp 12A1 · Kênh hỏi đáp 1-1
+      với giáo viên bộ môn.
     </p>
   </div>
 
@@ -36,7 +45,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bo góc chuẩn rounded-2xl kết hợp đuôi góc nhỏ (rounded-tr-sm hoặc rounded-bl-sm). Hiển thị timestamp rõ ràng.
+      Bo góc chuẩn rounded-2xl kết hợp đuôi góc nhỏ (rounded-tr-sm hoặc rounded-bl-sm). Hiển thị
+      timestamp rõ ràng.
     </p>
   </div>
 </div>
@@ -48,11 +58,15 @@
   [htmlCode]="example1Code"
   [tsCode]="example1Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4"
+  >
     <div class="flex items-start justify-end gap-2.5">
       <div class="space-y-1 text-right">
         <div class="text-2xs text-gray-400 font-medium">Bạn • 09:16</div>
-        <div class="p-3.5 rounded-2xl rounded-tr-sm bg-brand-700 text-white text-xs leading-relaxed text-left max-w-xs">
+        <div
+          class="p-3.5 rounded-2xl rounded-tr-sm bg-brand-700 text-white text-xs leading-relaxed text-left max-w-xs"
+        >
           Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!
         </div>
       </div>
@@ -68,14 +82,20 @@
   [htmlCode]="example2Code"
   [tsCode]="example2Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4"
+  >
     <div class="flex items-start gap-2.5">
-      <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0">
+      <div
+        class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0"
+      >
         <ol-icon name="sparkles" size="xs"></ol-icon>
       </div>
       <div class="space-y-1">
         <div class="text-2xs text-gray-400 font-medium">Trợ lý AI Ôn Luyện • 09:15</div>
-        <div class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs leading-relaxed max-w-md">
+        <div
+          class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs leading-relaxed max-w-md"
+        >
           Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?
         </div>
       </div>
@@ -90,14 +110,17 @@
   [htmlCode]="example3Code"
   [tsCode]="example3Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+  >
     @for (msg of conversationHistory; track msg.id) {
-      <ol-chat-bubble 
-        [sender]="msg.sender" 
-        [senderName]="msg.senderName" 
-        [time]="msg.timestamp" 
+      <ol-chat-bubble
+        [sender]="msg.sender"
+        [senderName]="msg.senderName"
+        [time]="msg.timestamp"
         [avatarText]="msg.avatarText"
-        [status]="msg.status">
+        [status]="msg.status"
+      >
         {{ msg.content }}
       </ol-chat-bubble>
     }
@@ -111,14 +134,20 @@
   [htmlCode]="example5Code"
   [tsCode]="example5Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+  >
     <div class="flex items-start gap-2.5">
-      <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0">
+      <div
+        class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0"
+      >
         <ol-icon name="sparkles" size="xs"></ol-icon>
       </div>
       <div class="space-y-1">
         <div class="text-2xs text-gray-400 font-medium">Trợ lý AI đang trả lời...</div>
-        <div class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 flex items-center gap-1.5">
+        <div
+          class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 flex items-center gap-1.5"
+        >
           <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
           <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
           <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
@@ -135,7 +164,9 @@
   [htmlCode]="example6Code"
   [tsCode]="example6Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-4">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-4"
+  >
     <ol-chat-bubble sender="user" senderName="Bạn" time="09:25" avatarText="MA" status="sending">
       Thầy ơi, em có thắc mắc ạ...
     </ol-chat-bubble>
@@ -161,8 +192,12 @@
   [htmlCode]="example7Code"
   [tsCode]="example7Ts"
 >
-  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
-    <div class="flex items-center justify-center pb-2 border-b border-gray-100 dark:border-gray-800">
+  <div
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+  >
+    <div
+      class="flex items-center justify-center pb-2 border-b border-gray-100 dark:border-gray-800"
+    >
       <div class="flex items-center gap-2">
         <div class="flex -space-x-2">
           <ol-avatar text="MA" size="xs" color="blue"></ol-avatar>
@@ -175,12 +210,13 @@
     </div>
 
     @for (msg of groupChatMessages; track msg.id) {
-      <ol-chat-bubble 
-        [sender]="msg.sender" 
-        [senderName]="msg.senderName" 
-        [time]="msg.timestamp" 
+      <ol-chat-bubble
+        [sender]="msg.sender"
+        [senderName]="msg.senderName"
+        [time]="msg.timestamp"
         [avatarText]="msg.avatarText"
-        [status]="msg.status">
+        [status]="msg.status"
+      >
         {{ msg.content }}
       </ol-chat-bubble>
     }
@@ -194,8 +230,12 @@
   [htmlCode]="emptyStateHtml"
   [tsCode]="emptyStateTs"
 >
-  <div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-    <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+  <div
+    class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"
+  >
+    <div
+      class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+    >
       <ol-icon name="chat" size="md" class="text-gray-400 dark:text-gray-500" />
     </div>
     <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tin nhắn nào</h3>
@@ -207,7 +247,8 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table 
-  title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)" 
-  [properties]="chatApiProperties">
+<app-doc-api-table
+  title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)"
+  [properties]="chatApiProperties"
+>
 </app-doc-api-table>

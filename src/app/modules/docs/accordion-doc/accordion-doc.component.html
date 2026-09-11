@@ -1,10 +1,15 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Accordion (Xếp gọn)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3282:18777</span>
+    <app-figma-link nodeId="3282:18777" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #3282:18777</span
+    >
   </div>
   <p class="text-base text-body">
-    Thành phần xếp gọn hiển thị các danh mục câu hỏi thường gặp (FAQ), cấu hình bài học hoặc nội dung phân cấp thu gọn mượt mà.
+    Thành phần xếp gọn hiển thị các danh mục câu hỏi thường gặp (FAQ), cấu hình bài học hoặc nội
+    dung phân cấp thu gọn mượt mà.
   </p>
 </header>
 
@@ -16,24 +21,34 @@
   [tsCode]="defaultAccordionTs"
 >
   <ol-accordion>
-    <ol-accordion-item title="Giáo viên có thể giao bài cho nhiều lớp cùng lúc không?" [(isOpen)]="item1Open">
+    <ol-accordion-item
+      title="Giáo viên có thể giao bài cho nhiều lớp cùng lúc không?"
+      [(isOpen)]="item1Open"
+    >
       <p class="mb-2 text-body">
-        Thầy cô có thể giao cùng một bài cho nhiều lớp chỉ trong vài thao tác, hệ thống tự tách kết quả theo từng lớp và từng học sinh.
+        Thầy cô có thể giao cùng một bài cho nhiều lớp chỉ trong vài thao tác, hệ thống tự tách kết
+        quả theo từng lớp và từng học sinh.
       </p>
+      <p class="text-body">Ngoài ra, bạn có thể hẹn giờ mở bài và đặt hạn nộp riêng cho mỗi lớp.</p>
+    </ol-accordion-item>
+
+    <ol-accordion-item
+      title="Ôn Luyện có dùng được trên điện thoại và máy tính bảng không?"
+      [(isOpen)]="item2Open"
+    >
       <p class="text-body">
-        Ngoài ra, bạn có thể hẹn giờ mở bài và đặt hạn nộp riêng cho mỗi lớp.
+        Hệ thống hỗ trợ đầy đủ trên trình duyệt web máy tính, điện thoại thông minh và máy tính bảng
+        thông qua ứng dụng di động iOS/Android.
       </p>
     </ol-accordion-item>
 
-    <ol-accordion-item title="Ôn Luyện có dùng được trên điện thoại và máy tính bảng không?" [(isOpen)]="item2Open">
+    <ol-accordion-item
+      title="Ôn Luyện có sẵn kho đề thi và bài tập mẫu không?"
+      [(isOpen)]="item3Open"
+    >
       <p class="text-body">
-        Hệ thống hỗ trợ đầy đủ trên trình duyệt web máy tính, điện thoại thông minh và máy tính bảng thông qua ứng dụng di động iOS/Android.
-      </p>
-    </ol-accordion-item>
-
-    <ol-accordion-item title="Ôn Luyện có sẵn kho đề thi và bài tập mẫu không?" [(isOpen)]="item3Open">
-      <p class="text-body">
-        Kho học liệu tích hợp sẵn hơn 100,000+ câu hỏi và đề thi chuẩn bám sát cấu trúc của Bộ GD&ĐT, bao gồm kỳ thi THPT, ĐGNL, ĐGTD.
+        Kho học liệu tích hợp sẵn hơn 100,000+ câu hỏi và đề thi chuẩn bám sát cấu trúc của Bộ
+        GD&ĐT, bao gồm kỳ thi THPT, ĐGNL, ĐGTD.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -49,12 +64,14 @@
   <ol-accordion variant="flush">
     <ol-accordion-item title="Tôi nhận hỗ trợ kỹ thuật Ôn Luyện ở đâu?" [isOpen]="true">
       <p class="text-body">
-        Bạn có thể liên hệ tổng đài hỗ trợ kỹ thuật hoặc gửi yêu cầu qua kênh chat trực tuyến 24/7 trên ứng dụng.
+        Bạn có thể liên hệ tổng đài hỗ trợ kỹ thuật hoặc gửi yêu cầu qua kênh chat trực tuyến 24/7
+        trên ứng dụng.
       </p>
     </ol-accordion-item>
     <ol-accordion-item title="Gặp lỗi khi làm bài thì báo cho ai?">
       <p class="text-body">
-        Mỗi câu hỏi đều có nút Báo lỗi trực tiếp, đội ngũ chuyên môn sẽ kiểm tra và phản hồi trong vòng 15 phút.
+        Mỗi câu hỏi đều có nút Báo lỗi trực tiếp, đội ngũ chuyên môn sẽ kiểm tra và phản hồi trong
+        vòng 15 phút.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -70,12 +87,14 @@
   <ol-accordion variant="separated">
     <ol-accordion-item title="Kho học liệu Ôn Luyện có những loại nào?" [isOpen]="true">
       <p class="text-body">
-        Gồm bài tập trắc nghiệm, đề thi thử bấm giờ, bài giảng video lý thuyết và lời giải chi tiết từng bước cho học sinh.
+        Gồm bài tập trắc nghiệm, đề thi thử bấm giờ, bài giảng video lý thuyết và lời giải chi tiết
+        từng bước cho học sinh.
       </p>
     </ol-accordion-item>
     <ol-accordion-item title="Tôi có thể đóng góp học liệu cho Ôn Luyện không?">
       <p class="text-body">
-        Ôn Luyện luôn chào đón thầy cô đóng góp học liệu chất lượng cao, có cơ chế xét duyệt và hỗ trợ nhuận bút minh bạch.
+        Ôn Luyện luôn chào đón thầy cô đóng góp học liệu chất lượng cao, có cơ chế xét duyệt và hỗ
+        trợ nhuận bút minh bạch.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -92,19 +111,25 @@
     <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1 (open(0))</ol-button>
     <ol-button size="sm" color="brand" (click)="programAcc.open(1)">Mở mục 2 (open(1))</ol-button>
     <ol-button size="sm" color="secondary" (click)="programAcc.toggle(1)">Toggle mục 2</ol-button>
-    <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()">Đóng tất cả</ol-button>
-    <ol-button size="sm" [outline]="true" color="success" (click)="programAcc.openAll()">Mở tất cả</ol-button>
+    <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()"
+      >Đóng tất cả</ol-button
+    >
+    <ol-button size="sm" [outline]="true" color="success" (click)="programAcc.openAll()"
+      >Mở tất cả</ol-button
+    >
   </div>
 
   <ol-accordion #programAcc [multiple]="true">
     <ol-accordion-item itemId="sec-1" title="Mục A: Điều khiển từ xa bằng Actions">
-      <p class="text-body">
-        Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.
-      </p>
+      <p class="text-body">Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.</p>
     </ol-accordion-item>
     <ol-accordion-item itemId="sec-2" title="Mục B: Hỗ trợ chỉ mục index hoặc itemId tùy chọn">
       <p class="text-body">
-        Có thể gọi hàm <code class="text-brand-700 dark:text-brand-400 font-mono text-xs">open(0)</code> theo số thứ tự hoặc <code class="text-brand-700 dark:text-brand-400 font-mono text-xs">open('sec-2')</code> theo định danh id.
+        Có thể gọi hàm
+        <code class="text-brand-700 dark:text-brand-400 font-mono text-xs">open(0)</code> theo số
+        thứ tự hoặc
+        <code class="text-brand-700 dark:text-brand-400 font-mono text-xs">open('sec-2')</code> theo
+        định danh id.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -115,7 +140,15 @@
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Accordion Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">&lt;ol-accordion&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">&lt;ol-accordion-item&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods)
+      cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+        >&lt;ol-accordion&gt;</code
+      >
+      và
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+        >&lt;ol-accordion-item&gt;</code
+      >.
     </p>
   </div>
 

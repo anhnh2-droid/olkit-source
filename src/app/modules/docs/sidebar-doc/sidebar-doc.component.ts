@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   SidebarComponent,
@@ -9,7 +10,10 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-sidebar-doc',
@@ -24,6 +28,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './sidebar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -341,7 +346,8 @@ export class SidebarItemStatesComponent {}`;
       name: 'collapsed',
       type: 'model<boolean>',
       default: 'false',
-      description: 'Trạng thái thu gọn mini mode của thanh bên (hỗ trợ two-way binding [(collapsed)]).',
+      description:
+        'Trạng thái thu gọn mini mode của thanh bên (hỗ trợ two-way binding [(collapsed)]).',
     },
     {
       name: 'width',
@@ -380,7 +386,8 @@ export class SidebarItemStatesComponent {}`;
       name: 'icon',
       type: 'input<string>',
       default: 'null',
-      description: 'Tên icon hiển thị bên trái (Figma: chart-pie, file-lines, shopping-bag, inbox-full, users-group, user-headset, ...).',
+      description:
+        'Tên icon hiển thị bên trái (Figma: chart-pie, file-lines, shopping-bag, inbox-full, users-group, user-headset, ...).',
     },
     {
       name: 'badge',

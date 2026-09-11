@@ -1,10 +1,12 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô nhập gợi ý (Autocomplete)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:53107</span>
+    <app-figma-link nodeId="1149:53107" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn gắn thẻ tag trực tiếp bên trong ô nhập (Multi-select), tùy biến template hiển thị giàu thông tin (Avatar + Subtitle + Badge) và điều hướng bằng bàn phím tiện lợi.
+    Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn
+    gắn thẻ tag trực tiếp bên trong ô nhập (Multi-select), tùy biến template hiển thị giàu thông tin
+    (Avatar + Subtitle + Badge) và điều hướng bằng bàn phím tiện lợi.
   </p>
 </header>
 
@@ -16,7 +18,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Autocomplete kết hợp giữa ô nhập văn bản và danh sách chọn thả xuống, tự động lọc danh sách theo từng ký tự người dùng gõ.
+      Autocomplete kết hợp giữa ô nhập văn bản và danh sách chọn thả xuống, tự động lọc danh sách
+      theo từng ký tự người dùng gõ.
     </p>
   </div>
 
@@ -26,7 +29,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Tìm kiếm thành viên thêm vào lớp học · Chọn trường THPT/Đại học trong danh sách hàng nghìn trường · Gán nhãn chủ đề câu hỏi.
+      Tìm kiếm thành viên thêm vào lớp học · Chọn trường THPT/Đại học trong danh sách hàng nghìn
+      trường · Gán nhãn chủ đề câu hỏi.
     </p>
   </div>
 
@@ -36,7 +40,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng custom optionTemplate khi các lựa chọn cần hiển thị avatar hoặc mô tả phụ. Bật loading="true" khi tìm kiếm qua API bất đồng bộ.
+      Sử dụng custom optionTemplate khi các lựa chọn cần hiển thị avatar hoặc mô tả phụ. Bật
+      loading="true" khi tìm kiếm qua API bất đồng bộ.
     </p>
   </div>
 </div>
@@ -90,12 +95,18 @@
     >
       <ng-template #optionTemplate let-user let-selected="selected">
         <div class="flex items-center gap-3 w-full py-1">
-          <img [src]="user.avatar" alt="Avatar" class="w-8 h-8 rounded-full object-cover shrink-0" />
+          <img
+            [src]="user.avatar"
+            alt="Avatar"
+            class="w-8 h-8 rounded-full object-cover shrink-0"
+          />
           <div class="flex-1 min-w-0">
             <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
             <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
           </div>
-          <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 shrink-0">
+          <span
+            class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 shrink-0"
+          >
             {{ user.role }}
           </span>
         </div>

@@ -1,9 +1,14 @@
 import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-toast-doc',
@@ -15,6 +20,7 @@ import { DocApiProperty, DocApiMethod, DocApiTableComponent } from '../../../com
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './toast-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,7 +30,9 @@ export class ToastDocComponent {
 
   // Playground signals
   readonly toastType = signal<'success' | 'danger' | 'warning' | 'info' | 'neutral'>('success');
-  readonly toastPosition = signal<'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'>('top-right');
+  readonly toastPosition = signal<
+    'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'
+  >('top-right');
   readonly toastTitle = signal<string>('Thành công');
   readonly toastMessage = signal<string>('Đã lưu bài tập vào hệ thống!');
   readonly toastDuration = signal<number>(5000);
@@ -118,15 +126,24 @@ export class ToastDocComponent {
     ];
     positions.forEach((pos, i) => {
       setTimeout(() => {
-        this.toastService.info(`Thông báo nổi tại vị trí ${pos}`, { position: pos, duration: 3000 });
+        this.toastService.info(`Thông báo nổi tại vị trí ${pos}`, {
+          position: pos,
+          duration: 3000,
+        });
       }, i * 200);
     });
   }
 
   showCenterPositions(): void {
-    this.toastService.info('Toast hiển thị ở giữa phía trên', { position: 'top-center', duration: 3000 });
+    this.toastService.info('Toast hiển thị ở giữa phía trên', {
+      position: 'top-center',
+      duration: 3000,
+    });
     setTimeout(() => {
-      this.toastService.info('Toast hiển thị ở giữa phía dưới', { position: 'bottom-center', duration: 3000 });
+      this.toastService.info('Toast hiển thị ở giữa phía dưới', {
+        position: 'bottom-center',
+        duration: 3000,
+      });
     }, 300);
   }
 

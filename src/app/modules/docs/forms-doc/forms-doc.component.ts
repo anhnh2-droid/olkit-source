@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,7 +11,10 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-forms-doc',
@@ -26,6 +30,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,7 +41,7 @@ export class FormsDocComponent {
 
   constructor() {
     this.destroyRef.onDestroy(() => {
-      this.timeoutIds.forEach(id => clearTimeout(id));
+      this.timeoutIds.forEach((id) => clearTimeout(id));
     });
   }
 
@@ -137,7 +142,9 @@ export class FormsDocComponent {
   readonly selectedRadio = signal<string>('medium');
   readonly toggleVal1 = signal<boolean>(true);
   readonly toggleVal2 = signal<boolean>(false);
-  readonly richTextContent = signal<string>('### Kế hoạch ôn tập tuần này\n- **Toán:** Luyện 2 đề thi thử\n- **Tiếng Anh:** Ôn 50 từ vựng Unit 4');
+  readonly richTextContent = signal<string>(
+    '### Kế hoạch ôn tập tuần này\n- **Toán:** Luyện 2 đề thi thử\n- **Tiếng Anh:** Ôn 50 từ vựng Unit 4',
+  );
   readonly volumeVal = signal<number>(75);
   readonly agreeTerms = signal<boolean>(true);
   readonly selectedPlan = signal<string>('pro');
@@ -150,18 +157,62 @@ export class FormsDocComponent {
   readonly autocompleteMultiple = signal<string[]>(['toan', 'ly']);
   readonly subjectOptions = signal([
     { label: 'Toán học 12', value: 'toan', subLabel: '12 chuyên đề nâng cao', badge: 'Môn chính' },
-    { label: 'Vật lý 12', value: 'ly', subLabel: 'Cơ học, Sóng & Điện xoay chiều', badge: 'Môn chính' },
+    {
+      label: 'Vật lý 12',
+      value: 'ly',
+      subLabel: 'Cơ học, Sóng & Điện xoay chiều',
+      badge: 'Môn chính',
+    },
     { label: 'Hóa học 12', value: 'hoa', subLabel: 'Hóa hữu cơ & vô cơ', badge: 'Môn tự nhiên' },
-    { label: 'Sinh học 12', value: 'sinh', subLabel: 'Di truyền & Sinh thái', badge: 'Môn tự nhiên' },
-    { label: 'Tiếng Anh THPT', value: 'anh', subLabel: 'Ngữ pháp & Từ vựng 9+', badge: 'Ngoại ngữ' },
-    { label: 'Ngữ văn 12', value: 'van', subLabel: 'Nghị luận văn học & Xã hội', badge: 'Môn xã hội' },
+    {
+      label: 'Sinh học 12',
+      value: 'sinh',
+      subLabel: 'Di truyền & Sinh thái',
+      badge: 'Môn tự nhiên',
+    },
+    {
+      label: 'Tiếng Anh THPT',
+      value: 'anh',
+      subLabel: 'Ngữ pháp & Từ vựng 9+',
+      badge: 'Ngoại ngữ',
+    },
+    {
+      label: 'Ngữ văn 12',
+      value: 'van',
+      subLabel: 'Nghị luận văn học & Xã hội',
+      badge: 'Môn xã hội',
+    },
   ]);
 
   readonly userList = signal([
-    { name: 'Bonnie Green', email: 'bonnie@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png', role: 'Giáo viên', value: 'bonnie' },
-    { name: 'Neil Sims', email: 'neil@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png', role: 'Cố vấn', value: 'neil' },
-    { name: 'Roberta Casas', email: 'roberta@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png', role: 'Học sinh', value: 'roberta' },
-    { name: 'Michael Gough', email: 'michael@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png', role: 'Chuyên gia', value: 'michael' },
+    {
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png',
+      role: 'Giáo viên',
+      value: 'bonnie',
+    },
+    {
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png',
+      role: 'Cố vấn',
+      value: 'neil',
+    },
+    {
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png',
+      role: 'Học sinh',
+      value: 'roberta',
+    },
+    {
+      name: 'Michael Gough',
+      email: 'michael@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png',
+      role: 'Chuyên gia',
+      value: 'michael',
+    },
   ]);
   readonly selectedUser = signal<string>('bonnie');
   readonly selectedUsers = signal<string[]>(['bonnie', 'roberta']);
@@ -711,32 +762,117 @@ export class MyComponent {
 }`;
 
   readonly inputApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<string>', default: "''", description: 'Giá trị ô nhập liệu (two-way binding [(value)]).' },
-    { name: 'type', type: 'input<string>', default: "'text'", description: 'Loại input (text, password, email, number, tel,...).' },
-    { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề nhãn phía trên ô nhập.' },
-    { name: 'placeholder', type: 'input<string>', default: "''", description: 'Văn bản gợi ý khi chưa có giá trị.' },
-    { name: 'helperText', type: 'input<string>', default: "''", description: 'Dòng mô tả hoặc trợ giúp bên dưới.' },
-    { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px), xl (52px).' },
-    { name: 'state', type: "'default' | 'error' | 'success' | 'warning'", default: "'default'", description: 'Trạng thái viền xác thực dữ liệu.' },
-    { name: 'prefixText / suffixText', type: 'input<string>', default: "''", description: 'Chữ cố định gắn liền ở đầu hoặc cuối ô nhập.' },
-    { name: 'leftIcon / rightIcon', type: 'input<boolean>', default: 'false', description: 'Cho phép nhúng icon tùy biến vào bên trái hoặc phải.' },
-    { name: 'disabled / readonly', type: 'input<boolean>', default: 'false', description: 'Khóa tương tác hoặc đặt chế độ chỉ đọc.' },
-    { name: 'required', type: 'input<boolean>', default: 'false', description: 'Hiển thị dấu hoa thị bắt buộc điền.' },
+    {
+      name: 'value',
+      type: 'model<string>',
+      default: "''",
+      description: 'Giá trị ô nhập liệu (two-way binding [(value)]).',
+    },
+    {
+      name: 'type',
+      type: 'input<string>',
+      default: "'text'",
+      description: 'Loại input (text, password, email, number, tel,...).',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhãn phía trên ô nhập.',
+    },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "''",
+      description: 'Văn bản gợi ý khi chưa có giá trị.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả hoặc trợ giúp bên dưới.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg' | 'xl'",
+      default: "'md'",
+      description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px), xl (52px).',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success' | 'warning'",
+      default: "'default'",
+      description: 'Trạng thái viền xác thực dữ liệu.',
+    },
+    {
+      name: 'prefixText / suffixText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ cố định gắn liền ở đầu hoặc cuối ô nhập.',
+    },
+    {
+      name: 'leftIcon / rightIcon',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cho phép nhúng icon tùy biến vào bên trái hoặc phải.',
+    },
+    {
+      name: 'disabled / readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Khóa tương tác hoặc đặt chế độ chỉ đọc.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị dấu hoa thị bắt buộc điền.',
+    },
   ];
 
   readonly selectApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<any>', default: 'null', description: 'Giá trị tùy chọn đang được chọn.' },
-    { name: 'options', type: 'input<any[]>', default: '[]', description: 'Danh sách các tùy chọn { label, value }.' },
-    { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề nhãn phía trên dropdown.' },
+    {
+      name: 'value',
+      type: 'model<any>',
+      default: 'null',
+      description: 'Giá trị tùy chọn đang được chọn.',
+    },
+    {
+      name: 'options',
+      type: 'input<any[]>',
+      default: '[]',
+      description: 'Danh sách các tùy chọn { label, value }.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhãn phía trên dropdown.',
+    },
     { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích cỡ dropdown.' },
-    { name: 'disabled', type: 'input<boolean>', default: 'false', description: 'Vô hiệu hóa dropdown.' },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa dropdown.',
+    },
   ];
 
   readonly textareaApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<string>', default: "''", description: 'Nội dung văn bản nhiều dòng.' },
+    {
+      name: 'value',
+      type: 'model<string>',
+      default: "''",
+      description: 'Nội dung văn bản nhiều dòng.',
+    },
     { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề ô văn bản.' },
     { name: 'placeholder', type: 'input<string>', default: "''", description: 'Văn bản gợi ý.' },
     { name: 'rows', type: 'input<number>', default: '4', description: 'Số dòng hiển thị ban đầu.' },
-    { name: 'commentBox', type: 'input<boolean>', default: 'false', description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.' },
+    {
+      name: 'commentBox',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.',
+    },
   ];
 }

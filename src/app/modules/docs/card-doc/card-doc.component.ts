@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -15,13 +16,20 @@ import {
   DownloadAppButtonComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
-import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-card-doc',
   standalone: true,
-  imports: [DocPlaygroundComponent, 
+  imports: [
+    DocPlaygroundComponent,
     CommonModule,
     FormsModule,
     CardComponent,
@@ -33,6 +41,7 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
     DownloadAppButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,14 +49,44 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 export class CardDocComponent {
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-card. */
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'variant', type: 'select', options: ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'], value: 'default', default: 'default' },
-    { name: 'padding', type: 'select', options: ['none', 'sm', 'md', 'lg'], value: 'md', default: 'md' },
-    { name: 'shadow', type: 'select', options: ['none', 'xs', 'sm', 'md', 'lg'], value: 'xs', default: 'xs' },
-    { name: 'rounded', type: 'select', options: ['none', 'sm', 'md', 'lg', 'xl', '2xl'], value: 'xl', default: 'xl' },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'padding',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'shadow',
+      type: 'select',
+      options: ['none', 'xs', 'sm', 'md', 'lg'],
+      value: 'xs',
+      default: 'xs',
+    },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', '2xl'],
+      value: 'xl',
+      default: 'xl',
+    },
     { name: 'horizontal', type: 'boolean', value: false, default: false },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({ variant: 'default', padding: 'md', shadow: 'xs', rounded: 'xl', horizontal: false });
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    variant: 'default',
+    padding: 'md',
+    shadow: 'xs',
+    rounded: 'xl',
+    horizontal: false,
+  });
 
   // Playground state
   readonly selectedVariant = signal<CardVariant>('default');
@@ -344,4 +383,3 @@ export class CtaCardDemoComponent {}`;
     },
   ];
 }
-

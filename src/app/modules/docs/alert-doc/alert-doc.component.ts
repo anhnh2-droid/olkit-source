@@ -1,21 +1,31 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
-import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-alert-doc',
   standalone: true,
-  imports: [DocPlaygroundComponent, 
+  imports: [
+    DocPlaygroundComponent,
     CommonModule,
     FormsModule,
     OlAlertComponent,
     ButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,14 +33,38 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 export class AlertDocComponent {
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-alert. */
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'type', type: 'select', options: ['info', 'success', 'warning', 'danger', 'neutral'], value: 'info', default: 'info' },
-    { name: 'variant', type: 'select', options: ['subtle', 'solid', 'bordered', 'accent-left'], value: 'subtle', default: 'subtle' },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['info', 'success', 'warning', 'danger', 'neutral'],
+      value: 'info',
+      default: 'info',
+    },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['subtle', 'solid', 'bordered', 'accent-left'],
+      value: 'subtle',
+      default: 'subtle',
+    },
     { name: 'title', type: 'text', value: 'Tiêu đề thông báo', default: '' },
-    { name: 'rounded', type: 'select', options: ['none', 'sm', 'md', 'lg', 'xl', 'full'], value: 'lg', default: 'lg' },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+      value: 'lg',
+      default: 'lg',
+    },
     { name: 'dismissible', type: 'boolean', value: false, default: false },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({ type: 'info', variant: 'subtle', title: 'Tiêu đề thông báo', rounded: 'lg', dismissible: false });
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    type: 'info',
+    variant: 'subtle',
+    title: 'Tiêu đề thông báo',
+    rounded: 'lg',
+    dismissible: false,
+  });
 
   // Playground controls
   readonly alertType = signal<'info' | 'success' | 'warning' | 'danger' | 'neutral'>('success');
@@ -252,7 +286,8 @@ export class CustomIconAlertDemoComponent {}`;
       name: 'type',
       type: "'info' | 'success' | 'warning' | 'danger' | 'neutral'",
       default: "'info'",
-      description: 'Phân loại mức độ cảnh báo (Thông tin, Thành công, Cảnh báo, Nguy hiểm, Trung tính).',
+      description:
+        'Phân loại mức độ cảnh báo (Thông tin, Thành công, Cảnh báo, Nguy hiểm, Trung tính).',
     },
     {
       name: 'variant',

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import {
@@ -28,6 +29,7 @@ import {
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './datepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,10 +37,7 @@ import {
 export class DatepickerDocComponent {
   // Live states for demos
   readonly singleDate = signal<Date | null>(new Date());
-  readonly rangeDate = signal<DateRange | null>([
-    new Date(2025, 5, 10),
-    new Date(2025, 5, 20),
-  ]);
+  readonly rangeDate = signal<DateRange | null>([new Date(2025, 5, 10), new Date(2025, 5, 20)]);
   readonly constrainedDate = signal<Date | null>(null);
   readonly inlineDate = signal<Date | null>(new Date());
 
@@ -309,41 +308,172 @@ export class ExampleComponent {
 
   // API docs
   readonly datepickerProps: DocApiProperty[] = [
-    { name: 'value', type: 'Date | null', default: 'null', description: 'Model ngày được chọn (hỗ trợ two-way binding [(value)] hoặc ngModel).' },
-    { name: 'placeholder', type: 'string', default: "'Select date'", description: 'Văn bản gợi ý trong ô input.' },
-    { name: 'label', type: 'string', default: "''", description: 'Nhãn tiêu đề hiển thị phía trên input.' },
-    { name: 'helperText', type: 'string', default: "''", description: 'Đoạn văn bản hướng dẫn/chú thích bên dưới.' },
-    { name: 'required', type: 'boolean', default: 'false', description: 'Hiển thị dấu hoa thị màu đỏ bắt buộc.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Vô hiệu hóa toàn bộ input và popup.' },
-    { name: 'format', type: 'string', default: "'DD/MM/YYYY'", description: 'Định dạng hiển thị chuỗi ngày tháng.' },
-    { name: 'minDate', type: 'Date | null', default: 'null', description: 'Ngày nhỏ nhất có thể chọn.' },
-    { name: 'maxDate', type: 'Date | null', default: 'null', description: 'Ngày lớn nhất có thể chọn.' },
-    { name: 'daysDisabled', type: 'number[]', default: '[]', description: 'Danh sách các thứ trong tuần bị vô hiệu hóa (0: CN, 1: T2, ..., 6: T7).' },
-    { name: 'datesDisabled', type: 'Date[]', default: '[]', description: 'Danh sách các ngày cụ thể bị vô hiệu hóa.' },
-    { name: 'datesEnabled', type: 'Date[]', default: '[]', description: 'Danh sách các ngày cụ thể được phép chọn.' },
-    { name: 'inline', type: 'boolean', default: 'false', description: 'Hiển thị lịch nhúng tĩnh không kèm ô input và popup dropdown.' },
-    { name: 'showFooter', type: 'boolean', default: 'true', description: 'Hiển thị thanh tác vụ chứa nút Clear và Today.' },
-    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích thước của ô input.' },
-    { name: 'clearable', type: 'boolean', default: 'true', description: 'Cho phép nút xóa nhanh bên trong input.' },
+    {
+      name: 'value',
+      type: 'Date | null',
+      default: 'null',
+      description: 'Model ngày được chọn (hỗ trợ two-way binding [(value)] hoặc ngModel).',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: "'Select date'",
+      description: 'Văn bản gợi ý trong ô input.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn tiêu đề hiển thị phía trên input.',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      default: "''",
+      description: 'Đoạn văn bản hướng dẫn/chú thích bên dưới.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiển thị dấu hoa thị màu đỏ bắt buộc.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vô hiệu hóa toàn bộ input và popup.',
+    },
+    {
+      name: 'format',
+      type: 'string',
+      default: "'DD/MM/YYYY'",
+      description: 'Định dạng hiển thị chuỗi ngày tháng.',
+    },
+    {
+      name: 'minDate',
+      type: 'Date | null',
+      default: 'null',
+      description: 'Ngày nhỏ nhất có thể chọn.',
+    },
+    {
+      name: 'maxDate',
+      type: 'Date | null',
+      default: 'null',
+      description: 'Ngày lớn nhất có thể chọn.',
+    },
+    {
+      name: 'daysDisabled',
+      type: 'number[]',
+      default: '[]',
+      description: 'Danh sách các thứ trong tuần bị vô hiệu hóa (0: CN, 1: T2, ..., 6: T7).',
+    },
+    {
+      name: 'datesDisabled',
+      type: 'Date[]',
+      default: '[]',
+      description: 'Danh sách các ngày cụ thể bị vô hiệu hóa.',
+    },
+    {
+      name: 'datesEnabled',
+      type: 'Date[]',
+      default: '[]',
+      description: 'Danh sách các ngày cụ thể được phép chọn.',
+    },
+    {
+      name: 'inline',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiển thị lịch nhúng tĩnh không kèm ô input và popup dropdown.',
+    },
+    {
+      name: 'showFooter',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiển thị thanh tác vụ chứa nút Clear và Today.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Kích thước của ô input.',
+    },
+    {
+      name: 'clearable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Cho phép nút xóa nhanh bên trong input.',
+    },
   ];
 
   readonly datepickerEvents: DocApiEvent[] = [
-    { name: 'dateChange', type: 'Date | null', description: 'Sự kiện phát ra khi chọn hoặc xóa ngày (Date object).' },
-    { name: 'timestampChange', type: 'number | null', description: 'Sự kiện phát ra giá trị Unix Epoch timestamp (milliseconds).' },
-    { name: 'isoChange', type: 'string | null', description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 (ví dụ "2026-09-10T00:00:00.000Z").' },
-    { name: 'formattedChange', type: 'string', description: 'Sự kiện phát ra chuỗi ngày đã format theo tham số format() (ví dụ "10/09/2026").' },
+    {
+      name: 'dateChange',
+      type: 'Date | null',
+      description: 'Sự kiện phát ra khi chọn hoặc xóa ngày (Date object).',
+    },
+    {
+      name: 'timestampChange',
+      type: 'number | null',
+      description: 'Sự kiện phát ra giá trị Unix Epoch timestamp (milliseconds).',
+    },
+    {
+      name: 'isoChange',
+      type: 'string | null',
+      description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 (ví dụ "2026-09-10T00:00:00.000Z").',
+    },
+    {
+      name: 'formattedChange',
+      type: 'string',
+      description:
+        'Sự kiện phát ra chuỗi ngày đã format theo tham số format() (ví dụ "10/09/2026").',
+    },
   ];
 
   readonly rangeProps: DocApiProperty[] = [
-    { name: 'value', type: '[Date | null, Date | null] | null', default: 'null', description: 'Model dải ngày được chọn (Start & End).' },
-    { name: 'startPlaceholder', type: 'string', default: "'Start date'", description: 'Placeholder cho ô ngày bắt đầu.' },
-    { name: 'endPlaceholder', type: 'string', default: "'End date'", description: 'Placeholder cho ô ngày kết thúc.' },
-    { name: 'presets', type: 'DatepickerPreset[]', default: '[]', description: 'Danh sách các phím tắt chọn nhanh (Hôm nay, 7 ngày qua, v.v.).' },
-    { name: 'label', type: 'string', default: "''", description: 'Nhãn tiêu đề phía trên nhóm input.' },
-    { name: 'minDate / maxDate', type: 'Date | null', default: 'null', description: 'Giới hạn khoảng ngày khả dụng.' },
+    {
+      name: 'value',
+      type: '[Date | null, Date | null] | null',
+      default: 'null',
+      description: 'Model dải ngày được chọn (Start & End).',
+    },
+    {
+      name: 'startPlaceholder',
+      type: 'string',
+      default: "'Start date'",
+      description: 'Placeholder cho ô ngày bắt đầu.',
+    },
+    {
+      name: 'endPlaceholder',
+      type: 'string',
+      default: "'End date'",
+      description: 'Placeholder cho ô ngày kết thúc.',
+    },
+    {
+      name: 'presets',
+      type: 'DatepickerPreset[]',
+      default: '[]',
+      description: 'Danh sách các phím tắt chọn nhanh (Hôm nay, 7 ngày qua, v.v.).',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn tiêu đề phía trên nhóm input.',
+    },
+    {
+      name: 'minDate / maxDate',
+      type: 'Date | null',
+      default: 'null',
+      description: 'Giới hạn khoảng ngày khả dụng.',
+    },
   ];
 
   readonly rangeEvents: DocApiEvent[] = [
-    { name: 'rangeChange', type: '[Date | null, Date | null] | null', description: 'Sự kiện phát ra khi hoàn tất chọn dải ngày.' },
+    {
+      name: 'rangeChange',
+      type: '[Date | null, Date | null] | null',
+      description: 'Sự kiện phát ra khi hoàn tất chọn dải ngày.',
+    },
   ];
 }

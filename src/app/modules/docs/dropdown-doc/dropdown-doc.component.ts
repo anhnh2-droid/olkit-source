@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   DropdownComponent,
@@ -42,6 +43,7 @@ import {
     InputCounterComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './dropdown-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -1101,7 +1103,8 @@ export class SystemStatesDemoComponent {}`;
       name: 'placement',
       type: 'DropdownPlacement',
       default: "'bottom-start'",
-      description: 'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end".',
+      description:
+        'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end".',
     },
     {
       name: 'trigger',

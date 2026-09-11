@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { TreeComponent, OlTreeNode, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -10,7 +11,14 @@ import {
 @Component({
   selector: 'app-tree-doc',
   standalone: true,
-  imports: [CommonModule, TreeComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    TreeComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

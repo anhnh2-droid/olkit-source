@@ -14,19 +14,19 @@
     [leftIcon]="$any(pgState()['leftIcon']) || null"
     [rightIcon]="$any(pgState()['rightIcon']) || null"
     [dot]="$any(pgState()['dot'])"
-  >Badge</ol-badge>
+    >Badge</ol-badge
+  >
 </app-doc-playground>
 
 <!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhãn (Badges)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">
-      Figma 3283:24168
-    </span>
+    <app-figma-link nodeId="3283:24168" />
   </div>
   <p class="text-base text-body">
-    Mẩu chữ nhỏ gắn kèm nội dung để hiển thị trạng thái, phân loại thẻ học liệu hoặc hiển thị số đếm thông báo.
+    Mẩu chữ nhỏ gắn kèm nội dung để hiển thị trạng thái, phân loại thẻ học liệu hoặc hiển thị số đếm
+    thông báo.
   </p>
 </header>
 
@@ -38,7 +38,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nhãn — mẩu chữ nhỏ kèm icon hoặc avatar để làm nổi bật trạng thái xử lý, phân loại môn học, mức độ bài tập.
+      Nhãn — mẩu chữ nhỏ kèm icon hoặc avatar để làm nổi bật trạng thái xử lý, phân loại môn học,
+      mức độ bài tập.
     </p>
   </div>
 
@@ -48,7 +49,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Trạng thái bài tập (Đã nộp / Quá hạn / Đang chấm) · Nhãn môn học, khối lớp trên thẻ học liệu · Số bài chưa chấm · Mức độ câu hỏi (Dễ / Vận dụng).
+      Trạng thái bài tập (Đã nộp / Quá hạn / Đang chấm) · Nhãn môn học, khối lớp trên thẻ học liệu ·
+      Số bài chưa chấm · Mức độ câu hỏi (Dễ / Vận dụng).
     </p>
   </div>
 
@@ -58,7 +60,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nhãn chỉ để hiển thị, không phải nút bấm. Giữ nội dung ngắn gọn 1-2 từ. Dùng màu ngữ cảnh chuẩn: Success (hoàn thành), Danger (quá hạn), Warning (sắp hết hạn).
+      Nhãn chỉ để hiển thị, không phải nút bấm. Giữ nội dung ngắn gọn 1-2 từ. Dùng màu ngữ cảnh
+      chuẩn: Success (hoàn thành), Danger (quá hạn), Warning (sắp hết hạn).
     </p>
   </div>
 </div>
@@ -157,10 +160,20 @@
   >
     <div class="flex flex-wrap items-center gap-2.5">
       <ol-badge theme="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
-      <ol-badge theme="success" size="sm" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
+      <ol-badge
+        theme="success"
+        size="sm"
+        avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+        >Bonnie Green</ol-badge
+      >
       <ol-badge theme="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
       <ol-badge theme="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
-      <ol-badge theme="success" size="lg" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Cỡ Lg: Bonnie Green</ol-badge>
+      <ol-badge
+        theme="success"
+        size="lg"
+        avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+        >Cỡ Lg: Bonnie Green</ol-badge
+      >
     </div>
   </app-doc-example>
 
@@ -202,16 +215,24 @@
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2.5">
         @if (visibleBadges()['badge1']) {
-          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
+          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')"
+            >Toán học</ol-badge
+          >
         }
         @if (visibleBadges()['badge2']) {
-          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
+          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')"
+            >Đã duyệt</ol-badge
+          >
         }
         @if (visibleBadges()['badge3']) {
-          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>
+          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')"
+            >Bộ lọc: Lớp 10A1</ol-badge
+          >
         }
         @if (visibleBadges()['badge4']) {
-          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')">Sắp thi</ol-badge>
+          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')"
+            >Sắp thi</ol-badge
+          >
         }
       </div>
 

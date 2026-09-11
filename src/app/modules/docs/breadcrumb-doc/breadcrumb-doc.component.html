@@ -1,11 +1,13 @@
 <!-- Header & About Frame (Figma #5247:4983) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">ĐIỀU HƯỚNG</span>
+    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400"
+      >ĐIỀU HƯỚNG</span
+    >
   </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-bold tracking-tight text-heading">Đường dẫn (Breadcrumbs)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:24206</span>
+    <app-figma-link nodeId="3284:24206" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Chỉ vị trí người dùng đang đứng trong cây nội dung.
@@ -20,7 +22,8 @@
       <span>Trục & thuộc tính</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      <strong>Props:</strong> Type (Default · Background · With dropdown · With group buttons · Only buttons · With badge).
+      <strong>Props:</strong> Type (Default · Background · With dropdown · With group buttons · Only
+      buttons · With badge).
     </p>
   </div>
 
@@ -40,7 +43,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Mục cuối là trang hiện tại, không bấm được — để màu text-body-subtle (#6B7280) và tắt dấu phân cách sau cùng.
+      Mục cuối là trang hiện tại, không bấm được — để màu text-body-subtle (#6B7280) và tắt dấu phân
+      cách sau cùng.
     </p>
   </div>
 </div>
@@ -56,7 +60,9 @@
   >
     <div class="space-y-6">
       <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+        <h4
+          class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
+        >
           Type = Default (Figma #1148:31318)
         </h4>
         <ol-breadcrumb variant="default">
@@ -68,7 +74,9 @@
       </div>
 
       <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+        <h4
+          class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
+        >
           Type = Background (Figma #1148:31343)
         </h4>
         <ol-breadcrumb variant="background">
@@ -116,11 +124,19 @@
   >
     <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
       <div class="flex items-center gap-3 flex-wrap">
-        <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700">
-          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+        <div
+          class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700"
+        >
+          <button
+            type="button"
+            class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300"
+          >
             <ol-icon name="angle-left" size="xs" />
           </button>
-          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+          <button
+            type="button"
+            class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300"
+          >
             <ol-icon name="angle-right" size="xs" />
           </button>
         </div>
@@ -183,7 +199,9 @@
         <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
         <li class="inline-flex items-center gap-2 ml-1">
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300">
+          <span
+            class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300"
+          >
             tài liệu
           </span>
 
@@ -208,14 +226,20 @@
     [tsCode]="defaultAndBackgroundTs"
   >
     <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+      <h4
+        class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
+      >
         Bảng đối chiếu 3 Trạng thái của Breadcrumb item
       </h4>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Initial -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2">
+        <div
+          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+        >
           <span class="text-xs font-bold text-gray-500 uppercase">Status = Initial</span>
-          <div class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 font-medium">
+          <div
+            class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 font-medium"
+          >
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
             <ol-icon name="angle-right" size="xs" class="text-gray-400" />
@@ -223,9 +247,13 @@
         </div>
 
         <!-- Hover -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2">
+        <div
+          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+        >
           <span class="text-xs font-bold text-brand-700 uppercase">Status = Hover</span>
-          <div class="flex items-center gap-1.5 text-sm text-brand-700 dark:text-brand-400 font-medium">
+          <div
+            class="flex items-center gap-1.5 text-sm text-brand-700 dark:text-brand-400 font-medium"
+          >
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
             <ol-icon name="angle-right" size="xs" class="text-gray-400" />
@@ -233,8 +261,12 @@
         </div>
 
         <!-- Active -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2">
-          <span class="text-xs font-bold text-gray-400 uppercase">Status = Active (Trang hiện tại)</span>
+        <div
+          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+        >
+          <span class="text-xs font-bold text-gray-400 uppercase"
+            >Status = Active (Trang hiện tại)</span
+          >
           <div class="flex items-center gap-1.5 text-sm text-gray-500 font-medium">
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
@@ -249,11 +281,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Component API (ol-breadcrumb)</h2>
-    <app-doc-api-table componentName="BreadcrumbComponent (ol-breadcrumb)" [properties]="breadcrumbApiProperties" />
+    <app-doc-api-table
+      componentName="BreadcrumbComponent (ol-breadcrumb)"
+      [properties]="breadcrumbApiProperties"
+    />
   </div>
 
   <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Item Component API (ol-breadcrumb-item)</h2>
-    <app-doc-api-table componentName="BreadcrumbItemComponent (ol-breadcrumb-item)" [properties]="breadcrumbItemApiProperties" />
+    <h2 class="text-xl font-bold text-heading mb-4">
+      Breadcrumb Item Component API (ol-breadcrumb-item)
+    </h2>
+    <app-doc-api-table
+      componentName="BreadcrumbItemComponent (ol-breadcrumb-item)"
+      [properties]="breadcrumbItemApiProperties"
+    />
   </div>
 </div>

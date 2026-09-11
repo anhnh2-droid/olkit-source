@@ -1,10 +1,18 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu Đồ Thống Kê & Trực Quan Hóa (Charts)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3304:2282</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Biểu Đồ Thống Kê & Trực Quan Hóa (Charts)
+    </h1>
+    <app-figma-link nodeId="3304:2282" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #3304:2282</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Hệ thống 15 loại biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode, tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và theo dõi tiến độ.
+    Hệ thống 15 loại biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode,
+    tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và
+    theo dõi tiến độ.
   </p>
 </header>
 
@@ -16,7 +24,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Thư viện biểu đồ chuẩn SVG zero-dependency nhẹ nhàng, tương thích hoàn hảo mọi kích thước màn hình và hỗ trợ tương tác hover/tooltip.
+      Thư viện biểu đồ chuẩn SVG zero-dependency nhẹ nhàng, tương thích hoàn hảo mọi kích thước màn
+      hình và hỗ trợ tương tác hover/tooltip.
     </p>
   </div>
 
@@ -26,7 +35,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bảng phân tích phổ điểm thi thử · Báo cáo tiến độ học tập tuần/tháng · Bản đồ phân bố câu hỏi đúng/sai theo chuyên đề.
+      Bảng phân tích phổ điểm thi thử · Báo cáo tiến độ học tập tuần/tháng · Bản đồ phân bố câu hỏi
+      đúng/sai theo chuyên đề.
     </p>
   </div>
 
@@ -36,7 +46,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng đúng màu sắc semantic: Xanh lá cho Đúng, Đỏ cho Sai, Xanh Navy cho thương hiệu và Vàng cam cho Cảnh báo.
+      Sử dụng đúng màu sắc semantic: Xanh lá cho Đúng, Đỏ cho Sai, Xanh Navy cho thương hiệu và Vàng
+      cam cho Cảnh báo.
     </p>
   </div>
 </div>
@@ -336,8 +347,12 @@
   [tsCode]="emptyStateTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"
+    >
+      <div
+        class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+      >
         <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-gray-500" />
       </div>
       <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
@@ -352,4 +367,7 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API ChartComponent (Full Specs)" [properties]="chartApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API ChartComponent (Full Specs)"
+  [properties]="chartApiProperties"
+></app-doc-api-table>

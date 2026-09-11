@@ -1,10 +1,14 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô đánh dấu & lựa chọn (Checkbox & Radio)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:54696</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Ô đánh dấu & lựa chọn (Checkbox & Radio)
+    </h1>
+    <app-figma-link nodeId="1149:54696" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Hệ thống thành phần lựa chọn đa mục (Checkbox) và lựa chọn đơn mục (Radio) chuẩn mực từ Figma. Hỗ trợ đầy đủ trạng thái Chưa chọn, Đã chọn, Trạng thái bán phần (Indeterminate), Vô hiệu hóa và các bố cục nâng cao dạng thẻ chọn (Card Selection).
+    Hệ thống thành phần lựa chọn đa mục (Checkbox) và lựa chọn đơn mục (Radio) chuẩn mực từ Figma.
+    Hỗ trợ đầy đủ trạng thái Chưa chọn, Đã chọn, Trạng thái bán phần (Indeterminate), Vô hiệu hóa và
+    các bố cục nâng cao dạng thẻ chọn (Card Selection).
   </p>
 </header>
 
@@ -16,7 +20,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Checkbox dùng khi người dùng có thể chọn đồng thời 0, 1 hoặc nhiều lựa chọn độc lập. Radio dùng khi chỉ được phép chọn duy nhất 1 mục trong nhóm.
+      Checkbox dùng khi người dùng có thể chọn đồng thời 0, 1 hoặc nhiều lựa chọn độc lập. Radio
+      dùng khi chỉ được phép chọn duy nhất 1 mục trong nhóm.
     </p>
   </div>
 
@@ -26,7 +31,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Checkbox: Danh sách chọn môn thi, bộ lọc tìm kiếm nhiều tiêu chí, đồng ý điều khoản. Radio: Chọn đáp án trắc nghiệm A/B/C/D, chọn gói học, phương thức thanh toán.
+      Checkbox: Danh sách chọn môn thi, bộ lọc tìm kiếm nhiều tiêu chí, đồng ý điều khoản. Radio:
+      Chọn đáp án trắc nghiệm A/B/C/D, chọn gói học, phương thức thanh toán.
     </p>
   </div>
 
@@ -36,7 +42,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Luôn cung cấp nhãn text rõ ràng cho mỗi mục. Sử dụng biến thể card="true" khi muốn tạo khối chọn nổi bật có mô tả chi tiết như bảng giá, gói dịch vụ.
+      Luôn cung cấp nhãn text rõ ràng cho mỗi mục. Sử dụng biến thể card="true" khi muốn tạo khối
+      chọn nổi bật có mô tả chi tiết như bảng giá, gói dịch vụ.
     </p>
   </div>
 </div>
@@ -50,11 +57,10 @@
 >
   <div class="grid grid-cols-1 @lg:grid-cols-2 gap-8 py-2">
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Checkbox Tiêu Chuẩn & Mô Tả</span>
-      <ol-checkbox
-        label="Tự động lưu bài làm mỗi 30 giây"
-        [(checked)]="cbBasic1"
-      />
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Checkbox Tiêu Chuẩn & Mô Tả</span
+      >
+      <ol-checkbox label="Tự động lưu bài làm mỗi 30 giây" [(checked)]="cbBasic1" />
       <ol-checkbox
         label="Nhận thông báo qua Email"
         description="Chúng tôi sẽ gửi báo cáo tiến độ học tập và đề thi mới vào sáng thứ 2 hàng tuần."
@@ -68,7 +74,9 @@
     </div>
 
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Trạng thái Đặc Biệt & Vô Hiệu Hóa</span>
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Trạng thái Đặc Biệt & Vô Hiệu Hóa</span
+      >
       <ol-checkbox
         label="Chọn tất cả lớp học (Indeterminate)"
         [indeterminate]="cbIndeterminate()"
@@ -96,17 +104,39 @@
 >
   <div class="grid grid-cols-1 @lg:grid-cols-2 gap-8 py-2">
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Checkbox Sizes</span>
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Checkbox Sizes</span
+      >
       <ol-checkbox size="sm" label="Kích thước Nhỏ (Small - 16px)" [(checked)]="cbSizeSm" />
       <ol-checkbox size="md" label="Kích thước Chuẩn (Medium - 16px)" [(checked)]="cbSizeMd" />
       <ol-checkbox size="lg" label="Kích thước Lớn (Large - 20px)" [(checked)]="cbSizeLg" />
     </div>
 
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Radio Sizes</span>
-      <ol-radio name="radioSizeDemo" value="sm" size="sm" label="Kích thước Nhỏ (Small - 16px)" [(selectedValue)]="radioSizeSm" />
-      <ol-radio name="radioSizeDemo" value="md" size="md" label="Kích thước Chuẩn (Medium - 16px)" [(selectedValue)]="radioSizeMd" />
-      <ol-radio name="radioSizeDemo" value="lg" size="lg" label="Kích thước Lớn (Large - 20px)" [(selectedValue)]="radioSizeLg" />
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Radio Sizes</span
+      >
+      <ol-radio
+        name="radioSizeDemo"
+        value="sm"
+        size="sm"
+        label="Kích thước Nhỏ (Small - 16px)"
+        [(selectedValue)]="radioSizeSm"
+      />
+      <ol-radio
+        name="radioSizeDemo"
+        value="md"
+        size="md"
+        label="Kích thước Chuẩn (Medium - 16px)"
+        [(selectedValue)]="radioSizeMd"
+      />
+      <ol-radio
+        name="radioSizeDemo"
+        value="lg"
+        size="lg"
+        label="Kích thước Lớn (Large - 20px)"
+        [(selectedValue)]="radioSizeLg"
+      />
     </div>
   </div>
 </app-doc-example>
@@ -120,7 +150,9 @@
 >
   <div class="grid grid-cols-1 @lg:grid-cols-2 gap-8 py-2">
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Lựa chọn đối tượng học viên</span>
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Lựa chọn đối tượng học viên</span
+      >
       <ol-radio
         name="userRole"
         value="student"
@@ -145,7 +177,9 @@
     </div>
 
     <div class="space-y-4">
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">Mức độ bài kiểm tra & Khóa</span>
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
+        >Mức độ bài kiểm tra & Khóa</span
+      >
       <ol-radio
         name="examLevel"
         value="easy"
@@ -184,31 +218,66 @@
 >
   <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 py-2">
     <div>
-      <span class="block text-sm font-semibold text-heading mb-3">Môn học đã đăng ký (Multi-select)</span>
-      <div class="rounded-xl border border-default divide-y divide-default bg-neutral-primary overflow-hidden">
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Môn học đã đăng ký (Multi-select)</span
+      >
+      <div
+        class="rounded-xl border border-default divide-y divide-default bg-neutral-primary overflow-hidden"
+      >
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-checkbox label="Toán học 12 (Nâng cao)" description="45 bài giảng, 120 đề luyện thi" [(checked)]="listCheck1" />
+          <ol-checkbox
+            label="Toán học 12 (Nâng cao)"
+            description="45 bài giảng, 120 đề luyện thi"
+            [(checked)]="listCheck1"
+          />
         </div>
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-checkbox label="Vật lý 12 (Chuyên đề Điện xoay chiều)" description="30 bài giảng, 80 đề luyện thi" [(checked)]="listCheck2" />
+          <ol-checkbox
+            label="Vật lý 12 (Chuyên đề Điện xoay chiều)"
+            description="30 bài giảng, 80 đề luyện thi"
+            [(checked)]="listCheck2"
+          />
         </div>
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-checkbox label="Tiếng Anh (IELTS Academic 6.5+)" description="60 bài giảng, 150 đề luyện thi" [(checked)]="listCheck3" />
+          <ol-checkbox
+            label="Tiếng Anh (IELTS Academic 6.5+)"
+            description="60 bài giảng, 150 đề luyện thi"
+            [(checked)]="listCheck3"
+          />
         </div>
       </div>
     </div>
 
     <div>
-      <span class="block text-sm font-semibold text-heading mb-3">Môn thi chính tốt nghiệp (Single-select)</span>
-      <div class="rounded-xl border border-default divide-y divide-default bg-neutral-primary overflow-hidden">
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Môn thi chính tốt nghiệp (Single-select)</span
+      >
+      <div
+        class="rounded-xl border border-default divide-y divide-default bg-neutral-primary overflow-hidden"
+      >
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-radio name="mainSubject" value="math" label="Tổ hợp Khoa học Tự nhiên (Toán - Lý - Hóa)" [(selectedValue)]="listRadio" />
+          <ol-radio
+            name="mainSubject"
+            value="math"
+            label="Tổ hợp Khoa học Tự nhiên (Toán - Lý - Hóa)"
+            [(selectedValue)]="listRadio"
+          />
         </div>
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-radio name="mainSubject" value="social" label="Tổ hợp Khoa học Xã hội (Sử - Địa - GDCD)" [(selectedValue)]="listRadio" />
+          <ol-radio
+            name="mainSubject"
+            value="social"
+            label="Tổ hợp Khoa học Xã hội (Sử - Địa - GDCD)"
+            [(selectedValue)]="listRadio"
+          />
         </div>
         <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
-          <ol-radio name="mainSubject" value="language" label="Tổ hợp Ngoại ngữ & Tin học ứng dụng" [(selectedValue)]="listRadio" />
+          <ol-radio
+            name="mainSubject"
+            value="language"
+            label="Tổ hợp Ngoại ngữ & Tin học ứng dụng"
+            [(selectedValue)]="listRadio"
+          />
         </div>
       </div>
     </div>
@@ -225,12 +294,7 @@
   <div class="space-y-6 py-2">
     <span class="block text-sm font-semibold text-heading">Chọn giáo viên hướng dẫn chuyên đề</span>
     <div class="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-4">
-      <ol-radio
-        name="mentorUser"
-        value="joseph"
-        [card]="true"
-        [(selectedValue)]="selectedUser"
-      >
+      <ol-radio name="mentorUser" value="joseph" [card]="true" [(selectedValue)]="selectedUser">
         <div class="flex items-center gap-3">
           <ol-avatar text="JM" size="md" color="brand" />
           <div>
@@ -243,12 +307,7 @@
         </div>
       </ol-radio>
 
-      <ol-radio
-        name="mentorUser"
-        value="neil"
-        [card]="true"
-        [(selectedValue)]="selectedUser"
-      >
+      <ol-radio name="mentorUser" value="neil" [card]="true" [(selectedValue)]="selectedUser">
         <div class="flex items-center gap-3">
           <ol-avatar text="NS" size="md" color="green" />
           <div>
@@ -261,12 +320,7 @@
         </div>
       </ol-radio>
 
-      <ol-radio
-        name="mentorUser"
-        value="karen"
-        [card]="true"
-        [(selectedValue)]="selectedUser"
-      >
+      <ol-radio name="mentorUser" value="karen" [card]="true" [(selectedValue)]="selectedUser">
         <div class="flex items-center gap-3">
           <ol-avatar text="KN" size="md" color="purple" />
           <div>
@@ -291,7 +345,9 @@
 >
   <div class="space-y-6 py-2">
     <div>
-      <span class="block text-sm font-semibold text-heading mb-3">Lựa chọn gói học tập (Card Radio Group)</span>
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Lựa chọn gói học tập (Card Radio Group)</span
+      >
       <div class="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-4">
         <ol-radio
           name="planPricing"
@@ -323,7 +379,9 @@
     </div>
 
     <div>
-      <span class="block text-sm font-semibold text-heading mb-3">Tính năng bổ trợ (Card Checkbox Multi-select)</span>
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Tính năng bổ trợ (Card Checkbox Multi-select)</span
+      >
       <div class="grid grid-cols-1 @lg:grid-cols-2 gap-4">
         <ol-checkbox
           [card]="true"
@@ -361,4 +419,3 @@
     />
   </div>
 </div>
-

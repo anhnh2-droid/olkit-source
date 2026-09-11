@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TimelineComponent, TimelineItemComponent, IconComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  TimelineComponent,
+  TimelineItemComponent,
+  IconComponent,
+  BadgeComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 export interface TimelineEvent {
@@ -23,7 +33,8 @@ export interface TimelineEvent {
     BadgeComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,22 +47,23 @@ export class TimelineDocComponent {
       title: 'Bắt đầu ca thi thử THPT Quốc Gia môn Toán',
       description: 'Hoàn thành 50 câu trắc nghiệm trong 90 phút với điểm số 8.6/10.',
       icon: 'pencil',
-      theme: 'brand'
+      theme: 'brand',
     },
     {
       date: '10:30 - Hôm nay',
       title: 'Giáo viên trả nhận xét bài tập tự luận',
-      description: 'Thầy Hoàng Long đã chấm xong phần Hình học không gian và đính kèm video chữa chi tiết.',
+      description:
+        'Thầy Hoàng Long đã chấm xong phần Hình học không gian và đính kèm video chữa chi tiết.',
       icon: 'chat',
-      theme: 'green'
+      theme: 'green',
     },
     {
       date: '14:00 - Dự kiến',
       title: 'Tham gia phòng luyện thi trực tiếp (Live Quiz)',
       description: 'Đấu trường tri thức 100 học sinh toàn quốc.',
       icon: 'bolt',
-      theme: 'yellow'
-    }
+      theme: 'yellow',
+    },
   ]);
 
   // Data mẫu cho roadmap timeline
@@ -61,29 +73,29 @@ export class TimelineDocComponent {
       title: 'Tổng ôn kiến thức SGK 12',
       description: 'Nắm vững lý thuyết trọng tâm 12 chương',
       icon: 'book-open',
-      theme: 'green'
+      theme: 'green',
     },
     {
       date: 'Giai đoạn 2',
       title: 'Luyện 50 đề thi thử chuẩn',
       description: 'Cọ xát với ma trận đề minh họa của Bộ GD&ĐT',
       icon: 'pencil',
-      theme: 'brand'
+      theme: 'brand',
     },
     {
       date: 'Giai đoạn 3',
       title: 'Rèn luyện tốc độ & Bẫy câu hỏi',
       description: 'Tối ưu thời gian làm bài trắc nghiệm dưới 90 phút',
       icon: 'bolt',
-      theme: 'yellow'
+      theme: 'yellow',
     },
     {
       date: 'Giai đoạn 4',
       title: 'Kỳ thi THPT Quốc Gia 2026',
       description: 'Tự tin đạt điểm 9+ các môn khối xét tuyển',
       icon: 'trophy',
-      theme: 'red'
-    }
+      theme: 'red',
+    },
   ]);
 
   readonly isLoading = signal<boolean>(false);

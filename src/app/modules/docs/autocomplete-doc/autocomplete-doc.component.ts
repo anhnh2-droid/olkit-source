@@ -1,9 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AutocompleteComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-autocomplete-doc',
@@ -15,6 +20,7 @@ import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../comm
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './autocomplete-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,20 +37,74 @@ export class AutocompleteDocComponent {
 
   readonly subjectList = signal([
     { label: 'Toán học 12', value: 'toan', subLabel: '12 chuyên đề nâng cao', badge: 'Môn chính' },
-    { label: 'Vật lý 12', value: 'ly', subLabel: 'Cơ học, Sóng & Điện xoay chiều', badge: 'Môn chính' },
+    {
+      label: 'Vật lý 12',
+      value: 'ly',
+      subLabel: 'Cơ học, Sóng & Điện xoay chiều',
+      badge: 'Môn chính',
+    },
     { label: 'Hóa học 12', value: 'hoa', subLabel: 'Hóa hữu cơ & vô cơ', badge: 'Môn tự nhiên' },
-    { label: 'Sinh học 12', value: 'sinh', subLabel: 'Di truyền & Sinh thái', badge: 'Môn tự nhiên' },
-    { label: 'Tiếng Anh THPT', value: 'anh', subLabel: 'Ngữ pháp & Từ vựng 9+', badge: 'Ngoại ngữ' },
-    { label: 'Ngữ văn 12', value: 'van', subLabel: 'Nghị luận văn học & Xã hội', badge: 'Môn xã hội' },
-    { label: 'Lịch sử 12', value: 'su', subLabel: 'Lịch sử Việt Nam & Thế giới', badge: 'Môn xã hội' },
-    { label: 'Địa lý 12', value: 'dia', subLabel: 'Địa lý tự nhiên & Kinh tế', badge: 'Môn xã hội' },
+    {
+      label: 'Sinh học 12',
+      value: 'sinh',
+      subLabel: 'Di truyền & Sinh thái',
+      badge: 'Môn tự nhiên',
+    },
+    {
+      label: 'Tiếng Anh THPT',
+      value: 'anh',
+      subLabel: 'Ngữ pháp & Từ vựng 9+',
+      badge: 'Ngoại ngữ',
+    },
+    {
+      label: 'Ngữ văn 12',
+      value: 'van',
+      subLabel: 'Nghị luận văn học & Xã hội',
+      badge: 'Môn xã hội',
+    },
+    {
+      label: 'Lịch sử 12',
+      value: 'su',
+      subLabel: 'Lịch sử Việt Nam & Thế giới',
+      badge: 'Môn xã hội',
+    },
+    {
+      label: 'Địa lý 12',
+      value: 'dia',
+      subLabel: 'Địa lý tự nhiên & Kinh tế',
+      badge: 'Môn xã hội',
+    },
   ]);
 
   readonly userList = signal([
-    { name: 'Bonnie Green', email: 'bonnie@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png', role: 'Giáo viên Toán', value: 'bonnie' },
-    { name: 'Neil Sims', email: 'neil@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png', role: 'Giáo viên Lý', value: 'neil' },
-    { name: 'Roberta Casas', email: 'roberta@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png', role: 'Học sinh 9+', value: 'roberta' },
-    { name: 'Michael Gough', email: 'michael@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png', role: 'Cố vấn học tập', value: 'michael' },
+    {
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png',
+      role: 'Giáo viên Toán',
+      value: 'bonnie',
+    },
+    {
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png',
+      role: 'Giáo viên Lý',
+      value: 'neil',
+    },
+    {
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png',
+      role: 'Học sinh 9+',
+      value: 'roberta',
+    },
+    {
+      name: 'Michael Gough',
+      email: 'michael@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png',
+      role: 'Cố vấn học tập',
+      value: 'michael',
+    },
   ]);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';

@@ -1,13 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { ProgressComponent, IconComponent, ButtonComponent, BadgeComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-progress-doc',
   standalone: true,
-  imports: [CommonModule, ProgressComponent, IconComponent, ButtonComponent, BadgeComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    ProgressComponent,
+    IconComponent,
+    ButtonComponent,
+    BadgeComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -20,11 +33,11 @@ export class ProgressDocComponent {
   readonly chemistryProgress = signal<number>(60);
 
   increaseProgress(): void {
-    this.courseProgress.update(v => Math.min(100, v + 10));
+    this.courseProgress.update((v) => Math.min(100, v + 10));
   }
 
   decreaseProgress(): void {
-    this.courseProgress.update(v => Math.max(0, v - 10));
+    this.courseProgress.update((v) => Math.max(0, v - 10));
   }
 
   // Code examples

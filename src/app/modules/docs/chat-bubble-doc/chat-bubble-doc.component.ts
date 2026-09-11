@@ -1,14 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { 
-  ChatBubbleComponent, 
-  IconComponent, 
-  AvatarComponent, 
+import {
+  ChatBubbleComponent,
+  IconComponent,
+  AvatarComponent,
   BadgeComponent,
-  ButtonComponent
+  ButtonComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 export interface Message {
   id: string;
@@ -25,14 +29,15 @@ export interface Message {
   selector: 'app-chat-bubble-doc',
   standalone: true,
   imports: [
-    CommonModule, 
-    ChatBubbleComponent, 
-    IconComponent, 
-    AvatarComponent, 
+    CommonModule,
+    ChatBubbleComponent,
+    IconComponent,
+    AvatarComponent,
     BadgeComponent,
     ButtonComponent,
-    DocExampleComponent, 
-    DocApiTableComponent
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,7 +52,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Trợ lý AI Ôn Luyện',
       timestamp: '09:15',
       avatarText: 'AI',
-      status: 'sent'
+      status: 'sent',
     },
     {
       id: '2',
@@ -56,17 +61,18 @@ export class ChatBubbleDocComponent {
       senderName: 'Bạn',
       timestamp: '09:16',
       avatarText: 'MA',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '3',
-      content: 'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
+      content:
+        'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
       sender: 'bot',
       senderName: 'Trợ lý AI Ôn Luyện',
       timestamp: '09:16',
       avatarText: 'AI',
-      status: 'sent'
-    }
+      status: 'sent',
+    },
   ];
 
   readonly groupChatMessages: Message[] = [
@@ -77,7 +83,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Nguyễn Minh Anh',
       timestamp: '14:20',
       avatarText: 'MA',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '2',
@@ -86,7 +92,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Thầy Hoàng Long',
       timestamp: '14:22',
       avatarText: 'HL',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '3',
@@ -95,8 +101,8 @@ export class ChatBubbleDocComponent {
       senderName: 'Bạn',
       timestamp: '14:23',
       avatarText: 'TB',
-      status: 'delivered'
-    }
+      status: 'delivered',
+    },
   ];
 
   // HTML code examples

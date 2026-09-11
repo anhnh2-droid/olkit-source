@@ -1,13 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { KbdComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-kbd-doc',
   standalone: true,
-  imports: [CommonModule, KbdComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    KbdComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './kbd-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

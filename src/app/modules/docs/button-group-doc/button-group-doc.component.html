@@ -2,12 +2,11 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhóm nút (Button group)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">
-      Figma 1149:31693
-    </span>
+    <app-figma-link nodeId="1149:31693" />
   </div>
   <p class="text-base text-body">
-    Dãy các nút bấm dính liền nhau, dùng cho các lựa chọn cùng cấp, bộ lọc nhanh hoặc các thao tác liên quan chặt chẽ.
+    Dãy các nút bấm dính liền nhau, dùng cho các lựa chọn cùng cấp, bộ lọc nhanh hoặc các thao tác
+    liên quan chặt chẽ.
   </p>
 </header>
 
@@ -19,7 +18,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nhóm nút — dãy nút dính liền nhau với bo góc thông minh (chỉ bo góc ngoài ở 2 đầu), chia sẻ đường viền giữa các nút để tạo thành một khối nhất quán.
+      Nhóm nút — dãy nút dính liền nhau với bo góc thông minh (chỉ bo góc ngoài ở 2 đầu), chia sẻ
+      đường viền giữa các nút để tạo thành một khối nhất quán.
     </p>
   </div>
 
@@ -29,7 +29,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bộ lọc danh sách bài tập (Tất cả / Đã nộp / Chưa nộp) · Chuyển chế độ xem lưới - danh sách · Nhóm hành động phân trang, đếm số lượng trên bảng kết quả.
+      Bộ lọc danh sách bài tập (Tất cả / Đã nộp / Chưa nộp) · Chuyển chế độ xem lưới - danh sách ·
+      Nhóm hành động phân trang, đếm số lượng trên bảng kết quả.
     </p>
   </div>
 
@@ -39,7 +40,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Chỉ gộp các nút cùng cấp độ quan trọng, không trộn nút chính với nút phụ. Từ 5 nút trở lên nên cân nhắc chuyển sang Nav tabs hoặc Dropdown.
+      Chỉ gộp các nút cùng cấp độ quan trọng, không trộn nút chính với nút phụ. Từ 5 nút trở lên nên
+      cân nhắc chuyển sang Nav tabs hoặc Dropdown.
     </p>
   </div>
 </div>
@@ -54,54 +56,148 @@
   <div class="space-y-6">
     <!-- White variant across sizes -->
     <div>
-      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">Màu White (Nền trắng, viền xám)</div>
+      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">
+        Màu White (Nền trắng, viền xám)
+      </div>
       <div class="flex flex-wrap items-center gap-4">
         <!-- xs (28px) -->
         <ol-button-group size="xs">
-          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">xs (28px)</button>
-          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
-          <button type="button" class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+          <button
+            type="button"
+            class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            xs (28px)
+          </button>
+          <button
+            type="button"
+            class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-2.5 py-1 text-xs font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
 
         <!-- sm (32px) -->
         <ol-button-group size="sm">
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">sm (32px)</button>
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            sm (32px)
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
 
         <!-- base (36px) -->
         <ol-button-group size="base">
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">base (36px)</button>
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            base (36px)
+          </button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
 
         <!-- l (44px) -->
         <ol-button-group size="l">
-          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">l (44px)</button>
-          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 2</button>
-          <button type="button" class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Nút 3</button>
+          <button
+            type="button"
+            class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            l (44px)
+          </button>
+          <button
+            type="button"
+            class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-4.5 py-2.5 text-base font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
       </div>
     </div>
 
     <!-- Gray variant across sizes -->
     <div>
-      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">Màu Gray (Nền xám nhạt #F9FAFB)</div>
+      <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">
+        Màu Gray (Nền xám nhạt #F9FAFB)
+      </div>
       <div class="flex flex-wrap items-center gap-4">
         <!-- sm (32px) -->
         <ol-button-group size="sm">
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">sm (32px)</button>
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 2</button>
-          <button type="button" class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 3</button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            sm (32px)
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
 
         <!-- base (36px) -->
         <ol-button-group size="base">
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">base (36px)</button>
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 2</button>
-          <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">Nút 3</button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            base (36px)
+          </button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            Nút 2
+          </button>
+          <button
+            type="button"
+            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
+          >
+            Nút 3
+          </button>
         </ol-button-group>
       </div>
     </div>
@@ -109,7 +205,9 @@
 </app-doc-example>
 
 <!-- 3. Mẫu Dùng Sẵn — Copy Thẳng Vào Màn (Group button examples — Full 13 Presets) -->
-<h2 class="text-xl font-bold text-heading mt-12 mb-6">Mẫu Dùng Sẵn — Copy Thẳng Vào Màn (Figma Examples)</h2>
+<h2 class="text-xl font-bold text-heading mt-12 mb-6">
+  Mẫu Dùng Sẵn — Copy Thẳng Vào Màn (Figma Examples)
+</h2>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
   <!-- Mẫu 1: Default Segmented Time Filter -->
@@ -184,7 +282,9 @@
       >
         <ol-icon name="minus" size="xs" />
       </button>
-      <div class="px-4 h-9 flex items-center justify-center text-sm font-medium border border-default bg-white text-heading min-w-14 select-none">
+      <div
+        class="px-4 h-9 flex items-center justify-center text-sm font-medium border border-default bg-white text-heading min-w-14 select-none"
+      >
         {{ counterValue() }}
       </div>
       <button
@@ -311,7 +411,9 @@
       >
         <ol-icon name="envelope" size="xs" />
         <span>Tin nhắn</span>
-        <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
+        <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold"
+          >1</ol-badge
+        >
       </button>
       <button
         type="button"

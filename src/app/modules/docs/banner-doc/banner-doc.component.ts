@@ -1,14 +1,27 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-banner-doc',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlBannerComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlBannerComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './banner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -22,15 +35,15 @@ export class BannerDocComponent {
   iconName = signal('bullhorn');
   dismissible = signal(true);
   bannerText = signal('Ôn Luyện ra mắt kho học liệu số mới cho giáo viên!');
-  
+
   // Persistence demo
   showPersistentBanner = signal(true);
-  
+
   resetPersistence(): void {
     localStorage.removeItem('ol-banner-dismissed-demo');
     this.showPersistentBanner.set(true);
   }
-  
+
   // Code examples
   readonly basicExample = `<ol-banner>
   Ôn Luyện ra mắt kho học liệu số mới
@@ -240,16 +253,50 @@ export class BannerNonDismissibleDemoComponent {}`;
 
   // API Reference
   readonly bannerProperties: DocApiProperty[] = [
-    { name: 'variant', type: "'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'", default: "'brand'", description: 'Biến thể màu sắc của banner.' },
-    { name: 'position', type: "'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'", default: "'top-sticky'", description: 'Vị trí hiển thị của banner.' },
-    { name: 'storageKey', type: 'string', default: "''", description: 'Key lưu localStorage để nhớ trạng thái dismiss.' },
-    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Hiển thị nút đóng banner.' },
+    {
+      name: 'variant',
+      type: "'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'",
+      default: "'brand'",
+      description: 'Biến thể màu sắc của banner.',
+    },
+    {
+      name: 'position',
+      type: "'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'",
+      default: "'top-sticky'",
+      description: 'Vị trí hiển thị của banner.',
+    },
+    {
+      name: 'storageKey',
+      type: 'string',
+      default: "''",
+      description: 'Key lưu localStorage để nhớ trạng thái dismiss.',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiển thị nút đóng banner.',
+    },
     { name: 'showBadge', type: 'boolean', default: 'false', description: 'Hiển thị badge nhãn.' },
-    { name: 'badgeText', type: 'string', default: "'Mới'", description: 'Nội dung text của badge.' },
-    { name: 'icon', type: 'string', default: "''", description: 'Tên icon hiển thị (từ icon library).' },
+    {
+      name: 'badgeText',
+      type: 'string',
+      default: "'Mới'",
+      description: 'Nội dung text của badge.',
+    },
+    {
+      name: 'icon',
+      type: 'string',
+      default: "''",
+      description: 'Tên icon hiển thị (từ icon library).',
+    },
   ];
 
   readonly bannerEvents: DocApiEvent[] = [
-    { name: 'onDismiss', type: 'void', description: 'Sự kiện kích hoạt sau khi banner bị đóng (sau animation 300ms).' },
+    {
+      name: 'onDismiss',
+      type: 'void',
+      description: 'Sự kiện kích hoạt sau khi banner bị đóng (sau animation 300ms).',
+    },
   ];
 }

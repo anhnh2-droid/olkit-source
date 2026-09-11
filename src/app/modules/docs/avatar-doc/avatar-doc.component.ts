@@ -1,8 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { AvatarComponent, AvatarGroupComponent, AvatarSize, AvatarStatus } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 interface DemoUser {
   id: string;
@@ -16,23 +21,70 @@ interface DemoUser {
 @Component({
   selector: 'app-avatar-doc',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, AvatarGroupComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    AvatarComponent,
+    AvatarGroupComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
-  readonly demoImg = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg2 = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg3 = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg4 = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg5 = 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg =
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg2 =
+    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg3 =
+    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg4 =
+    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg5 =
+    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80';
 
   readonly removableMembers = signal<DemoUser[]>([
-    { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
-    { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
-    { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
-    { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
-    { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+    {
+      id: '1',
+      name: 'Jese Leos',
+      email: 'jese@onluyen.vn',
+      role: 'Giáo viên',
+      avatar: this.demoImg,
+      status: 'online',
+    },
+    {
+      id: '2',
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      role: 'Giáo viên',
+      avatar: this.demoImg2,
+      status: 'online',
+    },
+    {
+      id: '3',
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg3,
+      status: 'offline',
+    },
+    {
+      id: '4',
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg4,
+      status: 'alternative',
+    },
+    {
+      id: '5',
+      name: 'Leslie Livingston',
+      email: 'leslie@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg5,
+      status: 'online',
+    },
   ]);
 
   removeMember(id: string): void {
@@ -41,11 +93,46 @@ export class AvatarDocComponent {
 
   resetMembers(): void {
     this.removableMembers.set([
-      { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
-      { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
-      { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
-      { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
-      { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+      {
+        id: '1',
+        name: 'Jese Leos',
+        email: 'jese@onluyen.vn',
+        role: 'Giáo viên',
+        avatar: this.demoImg,
+        status: 'online',
+      },
+      {
+        id: '2',
+        name: 'Bonnie Green',
+        email: 'bonnie@onluyen.vn',
+        role: 'Giáo viên',
+        avatar: this.demoImg2,
+        status: 'online',
+      },
+      {
+        id: '3',
+        name: 'Neil Sims',
+        email: 'neil@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg3,
+        status: 'offline',
+      },
+      {
+        id: '4',
+        name: 'Roberta Casas',
+        email: 'roberta@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg4,
+        status: 'alternative',
+      },
+      {
+        id: '5',
+        name: 'Leslie Livingston',
+        email: 'leslie@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg5,
+        status: 'online',
+      },
     ]);
   }
 
@@ -132,7 +219,8 @@ export class MyAvatarComponent {}`;
       name: 'size',
       type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích cỡ avatar: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px).',
+      description:
+        'Kích cỡ avatar: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px).',
     },
     {
       name: 'shape',
@@ -195,4 +283,3 @@ export class MyAvatarComponent {}`;
     },
   ];
 }
-

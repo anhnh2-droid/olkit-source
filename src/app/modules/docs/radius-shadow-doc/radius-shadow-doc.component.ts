@@ -1,22 +1,29 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({
   selector: 'app-radius-shadow-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400">Nền tảng</span>
+          <span
+            class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
+            >Nền tảng</span
+          >
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3210:20952</span>
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="widget-2" size="xl" class="text-brand-700 dark:text-brand-400" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">Bo góc & Đổ bóng (Border Radius & Shadow)</h1>
+          <h1 class="text-3xl font-bold tracking-tight text-heading">
+            Bo góc & Đổ bóng (Border Radius & Shadow)
+          </h1>
+          <app-figma-link nodeId="3201:20979" />
         </div>
         <p class="mt-2 text-sm text-body">
           Quy chuẩn các mức độ bo góc và đổ bóng (Elevation) chuẩn Figma Ôn Luyện Design System.
@@ -32,7 +39,9 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
 
         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4">
           @for (r of radiusList; track r.name) {
-            <div class="flex flex-col items-center text-center p-3 bg-neutral-secondary border border-default rounded-base">
+            <div
+              class="flex flex-col items-center text-center p-3 bg-neutral-secondary border border-default rounded-base"
+            >
               <div
                 class="w-16 h-16 bg-brand-700 dark:bg-brand-600 flex items-center justify-center text-white text-xs font-bold mb-3 shadow-sm"
                 [style.borderRadius]="r.value"
@@ -55,7 +64,9 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
           @for (b of borderList; track b.name) {
-            <div class="flex flex-col items-center text-center p-4 bg-neutral-secondary border border-default rounded-base">
+            <div
+              class="flex flex-col items-center text-center p-4 bg-neutral-secondary border border-default rounded-base"
+            >
               <div
                 class="w-20 h-20 bg-neutral-primary border-brand-700 flex items-center justify-center text-body text-xs font-bold mb-3 rounded-base"
                 [style.borderWidth]="b.value"
@@ -112,13 +123,42 @@ export class RadiusShadowDocComponent {
   ];
 
   readonly shadowList = [
-    { name: 'shadow-2xs', desc: '0 1px 2px rgba(0,0,0,0.05)', boxShadow: '0px 1px 2px 0px rgba(0, 0, 0, 0.05)' },
-    { name: 'shadow-xs', desc: 'Subtle elevation 1', boxShadow: '0px 1px 0.5px 0.05px rgba(29, 41, 61, 0.02)' },
+    {
+      name: 'shadow-2xs',
+      desc: '0 1px 2px rgba(0,0,0,0.05)',
+      boxShadow: '0px 1px 2px 0px rgba(0, 0, 0, 0.05)',
+    },
+    {
+      name: 'shadow-xs',
+      desc: 'Subtle elevation 1',
+      boxShadow: '0px 1px 0.5px 0.05px rgba(29, 41, 61, 0.02)',
+    },
     { name: 'shadow-sm', desc: 'Cards hover', boxShadow: '0px 1px 2px 0px rgba(29, 41, 61, 0.05)' },
-    { name: 'shadow-md', desc: 'Dropdown / Popover', boxShadow: '0px 4px 6px -1px rgba(29, 41, 61, 0.1), 0px 2px 4px -2px rgba(29, 41, 61, 0.1)' },
-    { name: 'shadow-lg', desc: 'Dialog / Modal', boxShadow: '0px 10px 15px -3px rgba(29, 41, 61, 0.1), 0px 4px 6px -4px rgba(29, 41, 61, 0.1)' },
-    { name: 'shadow-xl', desc: 'Float Action Drawer', boxShadow: '0px 20px 25px -5px rgba(29, 41, 61, 0.1), 0px 8px 10px -6px rgba(29, 41, 61, 0.1)' },
-    { name: 'shadow-2xl', desc: 'Lightbox / Overlay', boxShadow: '0px 25px 50px -12px rgba(29, 41, 61, 0.25)' },
-    { name: 'shadow-inner', desc: 'Inset depressed effect', boxShadow: 'inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05)' },
+    {
+      name: 'shadow-md',
+      desc: 'Dropdown / Popover',
+      boxShadow: '0px 4px 6px -1px rgba(29, 41, 61, 0.1), 0px 2px 4px -2px rgba(29, 41, 61, 0.1)',
+    },
+    {
+      name: 'shadow-lg',
+      desc: 'Dialog / Modal',
+      boxShadow: '0px 10px 15px -3px rgba(29, 41, 61, 0.1), 0px 4px 6px -4px rgba(29, 41, 61, 0.1)',
+    },
+    {
+      name: 'shadow-xl',
+      desc: 'Float Action Drawer',
+      boxShadow:
+        '0px 20px 25px -5px rgba(29, 41, 61, 0.1), 0px 8px 10px -6px rgba(29, 41, 61, 0.1)',
+    },
+    {
+      name: 'shadow-2xl',
+      desc: 'Lightbox / Overlay',
+      boxShadow: '0px 25px 50px -12px rgba(29, 41, 61, 0.25)',
+    },
+    {
+      name: 'shadow-inner',
+      desc: 'Inset depressed effect',
+      boxShadow: 'inset 0px 2px 4px 0px rgba(0, 0, 0, 0.05)',
+    },
   ];
 }

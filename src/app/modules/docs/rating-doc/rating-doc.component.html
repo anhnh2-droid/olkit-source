@@ -1,10 +1,11 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đánh Giá Sao (Rating)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:82443</span>
+    <app-figma-link nodeId="1149:82443" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Đánh giá mức độ hài lòng và chất lượng bài giảng khóa học bằng hệ thống thang điểm 5 sao màu vàng nổi bật (text-amber-400).
+    Đánh giá mức độ hài lòng và chất lượng bài giảng khóa học bằng hệ thống thang điểm 5 sao màu
+    vàng nổi bật (text-amber-400).
   </p>
 </header>
 
@@ -16,7 +17,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Rating hiển thị số lượng ngôi sao tương ứng với điểm số chất lượng của khóa học, giáo viên hoặc tài liệu học tập.
+      Rating hiển thị số lượng ngôi sao tương ứng với điểm số chất lượng của khóa học, giáo viên
+      hoặc tài liệu học tập.
     </p>
   </div>
 
@@ -26,7 +28,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Thẻ khóa học trên trang chủ · Phần đánh giá nhận xét sau buổi học kèm 1-1 · Hồ sơ uy tín của giáo viên.
+      Thẻ khóa học trên trang chủ · Phần đánh giá nhận xét sau buổi học kèm 1-1 · Hồ sơ uy tín của
+      giáo viên.
     </p>
   </div>
 
@@ -36,7 +39,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Các ngôi sao đạt điểm được tô màu vàng (text-amber-400) và sao còn lại có màu xám nhẹ (#D1D5DB). Luôn hiển thị kèm tổng số lượt đánh giá.
+      Các ngôi sao đạt điểm được tô màu vàng (text-amber-400) và sao còn lại có màu xám nhẹ
+      (#D1D5DB). Luôn hiển thị kèm tổng số lượt đánh giá.
     </p>
   </div>
 </div>
@@ -65,17 +69,10 @@
 >
   <div class="space-y-2 py-2">
     <div class="flex items-center gap-2">
-      <ol-rating 
-        [rating]="interactiveRating()" 
-        [max]="5"
-      />
-      <span class="text-sm text-body-subtle">
-        {{ interactiveRating() }} sao
-      </span>
+      <ol-rating [rating]="interactiveRating()" [max]="5" />
+      <span class="text-sm text-body-subtle"> {{ interactiveRating() }} sao </span>
     </div>
-    <p class="text-xs text-body-subtle">
-      Nhấp vào sao để đánh giá chất lượng bài giảng
-    </p>
+    <p class="text-xs text-body-subtle">Nhấp vào sao để đánh giá chất lượng bài giảng</p>
   </div>
 </app-doc-example>
 
@@ -202,27 +199,40 @@
   [tsCode]="interactiveTs"
 >
   <div class="space-y-3 py-2">
-    <div class="text-sm font-semibold text-heading mb-2">
-      Đánh giá mức độ khó của bài tập này:
-    </div>
+    <div class="text-sm font-semibold text-heading mb-2">Đánh giá mức độ khó của bài tập này:</div>
     <div class="flex items-center gap-3">
-      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+      <button
+        type="button"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer"
+      >
         <span class="text-2xl">😢</span>
         <span class="text-xs text-body-subtle">Rất khó</span>
       </button>
-      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+      <button
+        type="button"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer"
+      >
         <span class="text-2xl">😕</span>
         <span class="text-xs text-body-subtle">Khó</span>
       </button>
-      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+      <button
+        type="button"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer"
+      >
         <span class="text-2xl">😐</span>
         <span class="text-xs text-body-subtle">Trung bình</span>
       </button>
-      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+      <button
+        type="button"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer"
+      >
         <span class="text-2xl">🙂</span>
         <span class="text-xs text-body-subtle">Dễ</span>
       </button>
-      <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+      <button
+        type="button"
+        class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer"
+      >
         <span class="text-2xl">😄</span>
         <span class="text-xs text-body-subtle">Rất dễ</span>
       </button>

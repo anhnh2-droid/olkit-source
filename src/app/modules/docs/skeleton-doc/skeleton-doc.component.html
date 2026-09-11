@@ -1,7 +1,7 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khung chờ (Skeleton)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <app-figma-link nodeId="13251:80911" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Khung xương giữ chỗ mô phỏng bố cục nội dung trước khi dữ liệu từ máy chủ tải về thành công.
@@ -16,7 +16,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Skeleton mô phỏng hình dạng các dòng chữ, thẻ ảnh và nút bấm đang trong quá trình tải bất đồng bộ (Async Loading).
+      Skeleton mô phỏng hình dạng các dòng chữ, thẻ ảnh và nút bấm đang trong quá trình tải bất đồng
+      bộ (Async Loading).
     </p>
   </div>
 
@@ -26,7 +27,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Trang chủ học sinh khi chờ tải danh sách bài tập · Khung chi tiết đề thi trắc nghiệm · Bảng tin trao đổi và diễn đàn.
+      Trang chủ học sinh khi chờ tải danh sách bài tập · Khung chi tiết đề thi trắc nghiệm · Bảng
+      tin trao đổi và diễn đàn.
     </p>
   </div>
 
@@ -36,7 +38,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Giữ tỷ lệ kích thước tương đương với nội dung thực tế để tránh hiện tượng nhảy khung (Layout Shift / CLS) khi dữ liệu hiển thị.
+      Giữ tỷ lệ kích thước tương đương với nội dung thực tế để tránh hiện tượng nhảy khung (Layout
+      Shift / CLS) khi dữ liệu hiển thị.
     </p>
   </div>
 </div>
@@ -102,7 +105,9 @@
   [tsCode]="cardSkeletonTs"
 >
   <div class="py-2">
-    <div class="p-4 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 space-y-4 max-w-sm">
+    <div
+      class="p-4 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 space-y-4 max-w-sm"
+    >
       <ol-skeleton type="card" height="120px" rounded="lg" />
       <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
@@ -121,12 +126,12 @@
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Skeleton Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">&lt;ol-skeleton&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs) cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+        >&lt;ol-skeleton&gt;</code
+      >.
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="ol-skeleton"
-    [properties]="skeletonApiProperties"
-  />
+  <app-doc-api-table componentName="ol-skeleton" [properties]="skeletonApiProperties" />
 </div>

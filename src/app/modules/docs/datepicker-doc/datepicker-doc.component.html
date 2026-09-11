@@ -1,10 +1,14 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn ngày (Datepicker & Range)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:54120</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Chọn ngày (Datepicker & Range)
+    </h1>
+    <app-figma-link nodeId="1149:51144" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Bộ chọn ngày và khoảng ngày chuẩn Figma Ôn Luyện Design System. Hỗ trợ đa chế độ xem (Ngày / Tháng / Năm), khoảng ngày (Range Selection), giới hạn Min/Max, phím tắt nhanh và tích hợp Angular Reactive Forms.
+    Bộ chọn ngày và khoảng ngày chuẩn Figma Ôn Luyện Design System. Hỗ trợ đa chế độ xem (Ngày /
+    Tháng / Năm), khoảng ngày (Range Selection), giới hạn Min/Max, phím tắt nhanh và tích hợp
+    Angular Reactive Forms.
   </p>
 </header>
 
@@ -16,7 +20,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bộ chọn ngày đơn hoặc khoảng ngày trực quan với lịch tháng dạng lưới, phím chuyển tháng/năm nhanh và các phím tắt chọn khoảng thời gian.
+      Bộ chọn ngày đơn hoặc khoảng ngày trực quan với lịch tháng dạng lưới, phím chuyển tháng/năm
+      nhanh và các phím tắt chọn khoảng thời gian.
     </p>
   </div>
 
@@ -26,7 +31,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Lọc báo cáo học tập theo khoảng thời gian · Chọn ngày sinh trong hồ sơ · Lên lịch thi và hạn chót nộp bài tập.
+      Lọc báo cáo học tập theo khoảng thời gian · Chọn ngày sinh trong hồ sơ · Lên lịch thi và hạn
+      chót nộp bài tập.
     </p>
   </div>
 
@@ -36,223 +42,251 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng presets để người dùng chọn nhanh các khoảng phổ biến (7 ngày, 30 ngày, Tháng này). Đặt minDate/maxDate khi có giới hạn nghiệp vụ.
+      Sử dụng presets để người dùng chọn nhanh các khoảng phổ biến (7 ngày, 30 ngày, Tháng này). Đặt
+      minDate/maxDate khi có giới hạn nghiệp vụ.
     </p>
   </div>
 </div>
 
-  <!-- 1. Single Datepicker Basic & Sizes -->
-  <app-doc-example
-    title="1. Single Datepicker"
-    description="Chọn ngày đơn với đầy đủ nhãn, ghi chú và các kích thước khác nhau."
-    [htmlCode]="basicSnippet"
-    [tsCode]="basicTs"
-  >
-    <div class="flex flex-col gap-6 max-w-xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-        <ol-datepicker
-          [(value)]="singleDate"
-          label="Ngày sinh"
-          [required]="true"
-          helperText="Định dạng chuẩn DD/MM/YYYY"
-        />
+<!-- 1. Single Datepicker Basic & Sizes -->
+<app-doc-example
+  title="1. Single Datepicker"
+  description="Chọn ngày đơn với đầy đủ nhãn, ghi chú và các kích thước khác nhau."
+  [htmlCode]="basicSnippet"
+  [tsCode]="basicTs"
+>
+  <div class="flex flex-col gap-6 max-w-xl">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      <ol-datepicker
+        [(value)]="singleDate"
+        label="Ngày sinh"
+        [required]="true"
+        helperText="Định dạng chuẩn DD/MM/YYYY"
+      />
 
-        <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-          <span class="text-xs font-medium text-gray-500 uppercase">Giá trị đang chọn:</span>
-          <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
-            {{ formatSingle(singleDate()) }}
-          </p>
-        </div>
-      </div>
-
-      <!-- Size Variants -->
-      <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
-        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-3">
-          Các biến thể kích thước (Sizes)
-        </span>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-          <ol-datepicker [(value)]="singleDate" size="sm" placeholder="Kích thước Small (sm)" />
-          <ol-datepicker [(value)]="singleDate" size="md" placeholder="Kích thước Medium (md)" />
-          <ol-datepicker [(value)]="singleDate" size="lg" placeholder="Kích thước Large (lg)" />
-        </div>
-      </div>
-    </div>
-  </app-doc-example>
-
-  <!-- 2. Date Range Picker -->
-  <app-doc-example
-    title="2. Date Range Picker (Figma Dual Inputs & Dual Month)"
-    description="Giao diện chuẩn Figma với 2 ô From / To riêng biệt và popup lịch hiển thị 2 tháng song song (Dual Month View) cùng hiệu ứng chọn dải ngày trực quan."
-    [htmlCode]="rangeSnippet"
-    [tsCode]="rangeTs"
-  >
-    <div class="flex flex-col gap-6 max-w-2xl">
-      <!-- Variant 1: Dual Inputs (From / To) -->
-      <div>
-        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
-          Biến thể 1: 2 Ô Input riêng biệt (From / To) kèm icon thông tin & lịch 2 tháng
-        </span>
-        <ol-date-range-picker
-          [(value)]="rangeDate"
-          variant="dual-inputs"
-          [dualMonth]="true"
-          [showInfoIcon]="true"
-          fromLabel="From"
-          toLabel="To"
-          [required]="true"
-          startPlaceholder="Chọn ngày"
-          endPlaceholder="12 Jan 2025"
-          [presets]="customPresets"
-        />
-      </div>
-
-      <!-- Variant 2: Joined Range Input -->
-      <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
-        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
-          Biến thể 2: Ô Input nối tiếp (Joined Range)
-        </span>
-        <ol-date-range-picker
-          [(value)]="rangeDate"
-          variant="joined"
-          [dualMonth]="true"
-          label="Khoảng thời gian chiến dịch"
-          [required]="true"
-          [presets]="customPresets"
-        />
-      </div>
-
-      <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
-        <span class="text-xs font-medium text-gray-500 uppercase">Khoảng ngày đã chọn:</span>
+      <div
+        class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+      >
+        <span class="text-xs font-medium text-gray-500 uppercase">Giá trị đang chọn:</span>
         <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
-          {{ formatRange(rangeDate()) }}
+          {{ formatSingle(singleDate()) }}
         </p>
       </div>
     </div>
-  </app-doc-example>
 
-  <!-- 3. Datepicker Constraints -->
-  <app-doc-example
-    title="3. Giới Hạn Ngày (Constraints)"
-    description="Vô hiệu hóa ngày ngoài khoảng minDate/maxDate và tự động khóa các ngày cuối tuần (Thứ 7 & Chủ Nhật)."
-    [htmlCode]="constraintsSnippet"
-    [tsCode]="constraintsTs"
-  >
-    <div class="flex flex-col gap-4 max-w-md">
-      <ol-datepicker
-        [(value)]="constrainedDate"
-        label="Chọn ngày làm việc hợp lệ"
-        [minDate]="minDate"
-        [maxDate]="maxDate"
-        [daysDisabled]="weekendDays"
-        helperText="Chỉ chọn ngày từ ngày 5 tháng này đến ngày 25 tháng sau, trừ T7 & CN"
-      />
-    </div>
-  </app-doc-example>
-
-  <!-- 4. Single Inline Calendar -->
-  <app-doc-example
-    title="4. Lịch Nhúng Ngày Đơn (Single Inline Calendar)"
-    description="Hiển thị trực tiếp lịch 1 tháng trên giao diện hoặc trong modal mà không cần click mở input dropdown."
-    [htmlCode]="inlineSingleSnippet"
-    [tsCode]="inlineSingleTs"
-  >
-    <div class="flex flex-col items-center sm:items-start gap-3">
-      <ol-datepicker [inline]="true" [(value)]="inlineDate" />
-      <span class="text-xs text-body-subtle">
-        Đã chọn: <b class="text-heading">{{ formatSingle(inlineDate()) }}</b>
+    <!-- Size Variants -->
+    <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
+      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-3">
+        Các biến thể kích thước (Sizes)
       </span>
-    </div>
-  </app-doc-example>
-
-  <!-- 5. Range Inline Calendar with Presets -->
-  <app-doc-example
-    title="5. Lịch Nhúng Dải Ngày & Phím Tắt (Range Inline Calendar)"
-    description="Hiển thị lịch dải ngày 2 tháng song song kèm cột/hàng phím tắt tiện lợi, tự động xếp trên - dưới khi ở màn hình nhỏ hoặc không gian hẹp."
-    [htmlCode]="inlineRangeSnippet"
-    [tsCode]="inlineRangeTs"
-  >
-    <div class="flex flex-col items-start gap-3">
-      <ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />
-      <span class="text-xs text-body-subtle">
-        Khoảng chọn: <b class="text-heading">{{ formatRange(rangeDate()) }}</b>
-      </span>
-    </div>
-  </app-doc-example>
-
-  <!-- 6. Reactive Forms -->
-  <app-doc-example
-    title="6. Tích Hợp Reactive Forms"
-    description="Tương thích hoàn toàn với FormControl, FormGroup và FormBuilder."
-    [htmlCode]="reactiveSnippet"
-    [tsCode]="reactiveTs"
-  >
-    <div class="flex flex-col gap-4 max-w-md">
-      <ol-datepicker
-        [formControl]="reactiveControl"
-        label="Ngày đăng ký (FormControl)"
-        helperText="Giá trị tự động đồng bộ qua Reactive Forms CVA"
-      />
-      <div class="text-xs text-gray-500">
-        FormControl Value: <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">{{ reactiveControl.value | json }}</code>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <ol-datepicker [(value)]="singleDate" size="sm" placeholder="Kích thước Small (sm)" />
+        <ol-datepicker [(value)]="singleDate" size="md" placeholder="Kích thước Medium (md)" />
+        <ol-datepicker [(value)]="singleDate" size="lg" placeholder="Kích thước Large (lg)" />
       </div>
     </div>
-  </app-doc-example>
+  </div>
+</app-doc-example>
 
-  <!-- 7. Output Data Types -->
-  <app-doc-example
-    title="7. Định Dạng Dữ Liệu Đầu Ra (Outputs: Date, Timestamp, ISO, Formatted String)"
-    description="Hỗ trợ lấy đồng thời Date Object, Epoch Timestamp (ms), ISO 8601 String và Chuỗi ngày định dạng sẵn phù hợp lưu trữ API & Database."
-    [htmlCode]="dataTypesSnippet"
-    [tsCode]="dataTypesTs"
-  >
-    <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 items-start">
-      <div>
-        <ol-datepicker
-          label="Chọn ngày làm bài"
-          [(value)]="outputDateObj"
-          (dateChange)="onDateOutputChange($event)"
-          helperText="Thay đổi ngày để xem dữ liệu tương ứng"
-        />
-      </div>
+<!-- 2. Date Range Picker -->
+<app-doc-example
+  title="2. Date Range Picker (Figma Dual Inputs & Dual Month)"
+  description="Giao diện chuẩn Figma với 2 ô From / To riêng biệt và popup lịch hiển thị 2 tháng song song (Dual Month View) cùng hiệu ứng chọn dải ngày trực quan."
+  [htmlCode]="rangeSnippet"
+  [tsCode]="rangeTs"
+>
+  <div class="flex flex-col gap-6 max-w-2xl">
+    <!-- Variant 1: Dual Inputs (From / To) -->
+    <div>
+      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
+        Biến thể 1: 2 Ô Input riêng biệt (From / To) kèm icon thông tin & lịch 2 tháng
+      </span>
+      <ol-date-range-picker
+        [(value)]="rangeDate"
+        variant="dual-inputs"
+        [dualMonth]="true"
+        [showInfoIcon]="true"
+        fromLabel="From"
+        toLabel="To"
+        [required]="true"
+        startPlaceholder="Chọn ngày"
+        endPlaceholder="12 Jan 2025"
+        [presets]="customPresets"
+      />
+    </div>
 
-      <!-- Realtime Output Format Inspector -->
-      <div class="p-4 rounded-xl border border-default bg-neutral-secondary space-y-3">
-        <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider">
-          Dữ liệu thời gian thực (Outputs Inspector)
-        </span>
+    <!-- Variant 2: Joined Range Input -->
+    <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
+      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
+        Biến thể 2: Ô Input nối tiếp (Joined Range)
+      </span>
+      <ol-date-range-picker
+        [(value)]="rangeDate"
+        variant="joined"
+        [dualMonth]="true"
+        label="Khoảng thời gian chiến dịch"
+        [required]="true"
+        [presets]="customPresets"
+      />
+    </div>
 
-        <div class="space-y-2 text-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
-            <span class="font-medium text-body-subtle">1. Date Object (JS):</span>
-            <code class="text-brand-700 dark:text-brand-400 font-mono truncate max-w-xs">{{ outputDateObj() }}</code>
-          </div>
+    <div
+      class="p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+    >
+      <span class="text-xs font-medium text-gray-500 uppercase">Khoảng ngày đã chọn:</span>
+      <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
+        {{ formatRange(rangeDate()) }}
+      </p>
+    </div>
+  </div>
+</app-doc-example>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
-            <span class="font-medium text-body-subtle">2. Timestamp (ms):</span>
-            <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{ outputTimestamp() || 'null' }}</code>
-          </div>
+<!-- 3. Datepicker Constraints -->
+<app-doc-example
+  title="3. Giới Hạn Ngày (Constraints)"
+  description="Vô hiệu hóa ngày ngoài khoảng minDate/maxDate và tự động khóa các ngày cuối tuần (Thứ 7 & Chủ Nhật)."
+  [htmlCode]="constraintsSnippet"
+  [tsCode]="constraintsTs"
+>
+  <div class="flex flex-col gap-4 max-w-md">
+    <ol-datepicker
+      [(value)]="constrainedDate"
+      label="Chọn ngày làm việc hợp lệ"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [daysDisabled]="weekendDays"
+      helperText="Chỉ chọn ngày từ ngày 5 tháng này đến ngày 25 tháng sau, trừ T7 & CN"
+    />
+  </div>
+</app-doc-example>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
-            <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
-            <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{ outputIso() || 'null' }}</code>
-          </div>
+<!-- 4. Single Inline Calendar -->
+<app-doc-example
+  title="4. Lịch Nhúng Ngày Đơn (Single Inline Calendar)"
+  description="Hiển thị trực tiếp lịch 1 tháng trên giao diện hoặc trong modal mà không cần click mở input dropdown."
+  [htmlCode]="inlineSingleSnippet"
+  [tsCode]="inlineSingleTs"
+>
+  <div class="flex flex-col items-center sm:items-start gap-3">
+    <ol-datepicker [inline]="true" [(value)]="inlineDate" />
+    <span class="text-xs text-body-subtle">
+      Đã chọn: <b class="text-heading">{{ formatSingle(inlineDate()) }}</b>
+    </span>
+  </div>
+</app-doc-example>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
-            <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
-            <code class="text-amber-700 dark:text-amber-400 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
-          </div>
+<!-- 5. Range Inline Calendar with Presets -->
+<app-doc-example
+  title="5. Lịch Nhúng Dải Ngày & Phím Tắt (Range Inline Calendar)"
+  description="Hiển thị lịch dải ngày 2 tháng song song kèm cột/hàng phím tắt tiện lợi, tự động xếp trên - dưới khi ở màn hình nhỏ hoặc không gian hẹp."
+  [htmlCode]="inlineRangeSnippet"
+  [tsCode]="inlineRangeTs"
+>
+  <div class="flex flex-col items-start gap-3">
+    <ol-date-range-picker [inline]="true" [(value)]="rangeDate" [presets]="customPresets" />
+    <span class="text-xs text-body-subtle">
+      Khoảng chọn: <b class="text-heading">{{ formatRange(rangeDate()) }}</b>
+    </span>
+  </div>
+</app-doc-example>
+
+<!-- 6. Reactive Forms -->
+<app-doc-example
+  title="6. Tích Hợp Reactive Forms"
+  description="Tương thích hoàn toàn với FormControl, FormGroup và FormBuilder."
+  [htmlCode]="reactiveSnippet"
+  [tsCode]="reactiveTs"
+>
+  <div class="flex flex-col gap-4 max-w-md">
+    <ol-datepicker
+      [formControl]="reactiveControl"
+      label="Ngày đăng ký (FormControl)"
+      helperText="Giá trị tự động đồng bộ qua Reactive Forms CVA"
+    />
+    <div class="text-xs text-gray-500">
+      FormControl Value:
+      <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">{{
+        reactiveControl.value | json
+      }}</code>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 7. Output Data Types -->
+<app-doc-example
+  title="7. Định Dạng Dữ Liệu Đầu Ra (Outputs: Date, Timestamp, ISO, Formatted String)"
+  description="Hỗ trợ lấy đồng thời Date Object, Epoch Timestamp (ms), ISO 8601 String và Chuỗi ngày định dạng sẵn phù hợp lưu trữ API & Database."
+  [htmlCode]="dataTypesSnippet"
+  [tsCode]="dataTypesTs"
+>
+  <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 items-start">
+    <div>
+      <ol-datepicker
+        label="Chọn ngày làm bài"
+        [(value)]="outputDateObj"
+        (dateChange)="onDateOutputChange($event)"
+        helperText="Thay đổi ngày để xem dữ liệu tương ứng"
+      />
+    </div>
+
+    <!-- Realtime Output Format Inspector -->
+    <div class="p-4 rounded-xl border border-default bg-neutral-secondary space-y-3">
+      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider">
+        Dữ liệu thời gian thực (Outputs Inspector)
+      </span>
+
+      <div class="space-y-2 text-xs">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
+          <span class="font-medium text-body-subtle">1. Date Object (JS):</span>
+          <code class="text-brand-700 dark:text-brand-400 font-mono truncate max-w-xs">{{
+            outputDateObj()
+          }}</code>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
+          <span class="font-medium text-body-subtle">2. Timestamp (ms):</span>
+          <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{
+            outputTimestamp() || 'null'
+          }}</code>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
+          <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
+          <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{
+            outputIso() || 'null'
+          }}</code>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
+          <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
+          <code class="text-amber-700 dark:text-amber-400 font-mono font-bold">{{
+            outputFormatted() || 'null'
+          }}</code>
         </div>
       </div>
     </div>
-  </app-doc-example>
-
-  <!-- API Documentation -->
-  <div class="space-y-6 mt-12">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">API Reference</h2>
-
-    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">DatepickerComponent (ol-datepicker)</h3>
-    <app-doc-api-table [properties]="datepickerProps" [events]="datepickerEvents" />
-
-    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6">DateRangePickerComponent (ol-date-range-picker)</h3>
-    <app-doc-api-table [properties]="rangeProps" [events]="rangeEvents" />
   </div>
+</app-doc-example>
+
+<!-- API Documentation -->
+<div class="space-y-6 mt-12">
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-white">API Reference</h2>
+
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
+    DatepickerComponent (ol-datepicker)
+  </h3>
+  <app-doc-api-table [properties]="datepickerProps" [events]="datepickerEvents" />
+
+  <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6">
+    DateRangePickerComponent (ol-date-range-picker)
+  </h3>
+  <app-doc-api-table [properties]="rangeProps" [events]="rangeEvents" />
+</div>

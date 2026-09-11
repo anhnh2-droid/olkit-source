@@ -1,10 +1,17 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bảng Dữ Liệu (Tables)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3284:22719</span>
+    <app-figma-link nodeId="3284:22719" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #3284:22719</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Bảng quản lý học sinh, danh sách bài tập, bảng điểm chi tiết với bộ lọc tìm kiếm, checkbox chọn nhiều dòng, huy hiệu trạng thái và phân trang. Tuân thủ 4 trạng thái chuẩn Figma #5255:1002: Có dữ liệu, Đang tải (Loading Skeleton), Rỗng (Empty State) và Rich Cell với Avatar + Badge + Progress.
+    Bảng quản lý học sinh, danh sách bài tập, bảng điểm chi tiết với bộ lọc tìm kiếm, checkbox chọn
+    nhiều dòng, huy hiệu trạng thái và phân trang. Tuân thủ 4 trạng thái chuẩn Figma #5255:1002: Có
+    dữ liệu, Đang tải (Loading Skeleton), Rỗng (Empty State) và Rich Cell với Avatar + Badge +
+    Progress.
   </p>
 </header>
 
@@ -15,11 +22,19 @@
   [htmlCode]="interactiveTableHtml"
   [tsCode]="interactiveTableTs"
 >
-  <div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+  <div
+    class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden"
+  >
     <!-- Top Toolbar -->
-    <div class="p-4 bg-gray-50/70 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
+    <div
+      class="p-4 bg-gray-50/70 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3"
+    >
       <div class="relative w-64">
-        <ol-icon name="search" size="xs" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></ol-icon>
+        <ol-icon
+          name="search"
+          size="xs"
+          class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+        ></ol-icon>
         <input
           type="text"
           placeholder="Tìm học sinh hoặc bài tập..."
@@ -31,7 +46,9 @@
 
       <div class="flex items-center gap-2">
         <!-- Filter Dropdown -->
-        <div class="relative flex items-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs">
+        <div
+          class="relative flex items-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs"
+        >
           <ol-icon name="filter" size="xs" class="text-gray-400 mr-2"></ol-icon>
           <select
             [ngModel]="selectedFilter()"
@@ -44,7 +61,11 @@
             <option value="pending">Chưa nộp</option>
             <option value="overdue">Quá hạn</option>
           </select>
-          <ol-icon name="angle-down" size="xs" class="text-gray-400 pointer-events-none -ml-3"></ol-icon>
+          <ol-icon
+            name="angle-down"
+            size="xs"
+            class="text-gray-400 pointer-events-none -ml-3"
+          ></ol-icon>
         </div>
 
         <ol-button color="brand" size="sm">
@@ -57,10 +78,17 @@
     <!-- Table Content Grid -->
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-        <thead class="bg-brand-50/50 dark:bg-gray-800/90 text-2xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
+        <thead
+          class="bg-brand-50/50 dark:bg-gray-800/90 text-2xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700"
+        >
           <tr>
             <th class="p-3.5 w-12 text-center">
-              <input type="checkbox" [checked]="selectAll()" (change)="toggleSelectAll()" class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer" />
+              <input
+                type="checkbox"
+                [checked]="selectAll()"
+                (change)="toggleSelectAll()"
+                class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer"
+              />
             </th>
             <th class="py-3 px-4">
               <div class="flex items-center gap-1.5">
@@ -93,14 +121,23 @@
           @for (item of pagedAssignments(); track item.id) {
             <tr class="hover:bg-gray-50/80 dark:hover:bg-gray-800/40 transition-colors">
               <td class="p-3.5 text-center">
-                <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer" />
+                <input
+                  type="checkbox"
+                  [checked]="item.selected"
+                  (change)="toggleItem(item.id)"
+                  class="rounded text-brand-700 focus:ring-brand-500 cursor-pointer"
+                />
               </td>
               <td class="py-3 px-4">
                 <div class="flex items-center gap-3">
                   <ol-avatar [text]="item.avatarText" size="sm" shape="circle"></ol-avatar>
                   <div class="min-w-0">
-                    <div class="font-semibold text-gray-900 dark:text-white truncate">{{ item.title }}</div>
-                    <div class="text-2xs text-gray-400 mt-0.5">{{ item.studentName }} • {{ item.studentEmail }}</div>
+                    <div class="font-semibold text-gray-900 dark:text-white truncate">
+                      {{ item.title }}
+                    </div>
+                    <div class="text-2xs text-gray-400 mt-0.5">
+                      {{ item.studentName }} • {{ item.studentEmail }}
+                    </div>
                   </div>
                 </div>
               </td>
@@ -110,7 +147,12 @@
                   <span>{{ item.deadline }}</span>
                 </div>
               </td>
-              <td class="py-3 px-4 text-center font-bold text-sm" [class.text-emerald-600]="item.score >= 8" [class.text-amber-600]="item.score >= 6 && item.score < 8" [class.text-red-600]="item.score < 6">
+              <td
+                class="py-3 px-4 text-center font-bold text-sm"
+                [class.text-emerald-600]="item.score >= 8"
+                [class.text-amber-600]="item.score >= 6 && item.score < 8"
+                [class.text-red-600]="item.score < 6"
+              >
                 {{ item.score }}
               </td>
               <td class="py-3 px-4">
@@ -125,10 +167,18 @@
                 }
               </td>
               <td class="py-3 px-4 text-right space-x-1">
-                <button type="button" class="p-1.5 text-gray-400 hover:text-brand-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Chỉnh sửa">
+                <button
+                  type="button"
+                  class="p-1.5 text-gray-400 hover:text-brand-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                  title="Chỉnh sửa"
+                >
                   <ol-icon name="edit" size="xs"></ol-icon>
                 </button>
-                <button type="button" class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer" title="Xóa">
+                <button
+                  type="button"
+                  class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                  title="Xóa"
+                >
                   <ol-icon name="trash" size="xs"></ol-icon>
                 </button>
               </td>
@@ -145,7 +195,9 @@
     </div>
 
     <!-- Table Footer / Pagination Component -->
-    <div class="px-4 py-3 bg-gray-50/70 dark:bg-gray-800/60 border-t border-gray-100 dark:border-gray-800">
+    <div
+      class="px-4 py-3 bg-gray-50/70 dark:bg-gray-800/60 border-t border-gray-100 dark:border-gray-800"
+    >
       <ol-pagination
         type="default"
         [total]="filteredAssignments().length"
@@ -163,10 +215,14 @@
   description="Bảng với các dòng chẵn lẻ xen kẽ màu nền (#F9FAFB), giúp phân biệt rõ ràng giữa các dòng dữ liệu. Áp dụng cho danh sách đề thi, mã bài kiểm tra."
   [htmlCode]="stripedTableHtml"
 >
-  <div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+  <div
+    class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden"
+  >
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-        <thead class="bg-gray-100/80 dark:bg-gray-800 font-bold uppercase text-2xs text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
+        <thead
+          class="bg-gray-100/80 dark:bg-gray-800 font-bold uppercase text-2xs text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700"
+        >
           <tr>
             <th class="py-3 px-4">Mã số</th>
             <th class="py-3 px-4">Tên bài thi</th>
@@ -178,13 +234,23 @@
         </thead>
         <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
           @for (row of [1, 2, 3, 4, 5]; track $index) {
-            <tr [class.bg-gray-50]="$index % 2 === 0" [class.dark:bg-gray-800/40]="$index % 2 === 0" class="hover:bg-brand-50/60 dark:hover:bg-gray-800/70 transition-colors">
-              <td class="py-3 px-4 font-mono font-medium text-brand-700 dark:text-brand-400">#THPT-0{{ $index + 1 }}</td>
-              <td class="py-3 px-4 font-semibold text-gray-900 dark:text-white">Đề thi thử Tốt nghiệp THPT 2026 môn Toán</td>
+            <tr
+              [class.bg-gray-50]="$index % 2 === 0"
+              [class.dark:bg-gray-800/40]="$index % 2 === 0"
+              class="hover:bg-brand-50/60 dark:hover:bg-gray-800/70 transition-colors"
+            >
+              <td class="py-3 px-4 font-mono font-medium text-brand-700 dark:text-brand-400">
+                #THPT-0{{ $index + 1 }}
+              </td>
+              <td class="py-3 px-4 font-semibold text-gray-900 dark:text-white">
+                Đề thi thử Tốt nghiệp THPT 2026 môn Toán
+              </td>
               <td class="py-3 px-4 text-center font-medium">50 câu</td>
               <td class="py-3 px-4 text-center font-medium">90 phút</td>
               <td class="py-3 px-4"><ol-badge theme="brand" size="xs">Khối 12</ol-badge></td>
-              <td class="py-3 px-4 text-right font-bold text-gray-900 dark:text-white">1,{{ 240 + $index * 115 }}</td>
+              <td class="py-3 px-4 text-right font-bold text-gray-900 dark:text-white">
+                1,{{ 240 + $index * 115 }}
+              </td>
             </tr>
           }
         </tbody>
@@ -199,10 +265,14 @@
   description="Bảng điểm tổng hợp với Avatar học sinh, thanh tiến độ ôn tập (Progress Bar), đánh giá sao (Rating) và badge xếp loại. Chuẩn Figma Specs #5255:1002."
   [htmlCode]="richCellTableHtml"
 >
-  <div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+  <div
+    class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden"
+  >
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs text-gray-700 dark:text-gray-200">
-        <thead class="bg-gray-50 dark:bg-gray-800/80 font-bold uppercase text-2xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+        <thead
+          class="bg-gray-50 dark:bg-gray-800/80 font-bold uppercase text-2xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700"
+        >
           <tr>
             <th class="py-3 px-4">Thí sinh</th>
             <th class="py-3 px-4 text-center">Điểm A00</th>
@@ -220,7 +290,9 @@
                   <span class="font-bold text-gray-900 dark:text-white">{{ s.name }}</span>
                 </div>
               </td>
-              <td class="py-3 px-4 text-center font-bold text-brand-700 dark:text-brand-400 text-sm">
+              <td
+                class="py-3 px-4 text-center font-bold text-brand-700 dark:text-brand-400 text-sm"
+              >
                 {{ s.totalScore }}
               </td>
               <td class="py-3 px-4 w-48">
@@ -228,7 +300,11 @@
                   <div class="flex justify-between text-2xs font-semibold">
                     <span>{{ s.progress }}%</span>
                   </div>
-                  <ol-progress [progress]="s.progress" [color]="s.progress >= 80 ? 'green' : 'blue'" size="sm"></ol-progress>
+                  <ol-progress
+                    [progress]="s.progress"
+                    [color]="s.progress >= 80 ? 'green' : 'blue'"
+                    size="sm"
+                  ></ol-progress>
                 </div>
               </td>
               <td class="py-3 px-4">
@@ -259,31 +335,57 @@
   description="Giữ nguyên cấu trúc cột và chiều cao dòng bằng các thanh placeholder animate-pulse để không bị giật layout (Figma #5255:1002)."
   [htmlCode]="loadingSkeletonHtml"
 >
-  <div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden animate-pulse">
+  <div
+    class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden animate-pulse"
+  >
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs">
-        <thead class="bg-brand-50/50 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700">
+        <thead
+          class="bg-brand-50/50 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700"
+        >
           <tr>
-            <th class="p-3.5 w-12 text-center"><div class="w-4 h-4 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div></th>
-            <th class="py-3 px-4"><div class="w-32 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div></th>
-            <th class="py-3 px-4"><div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div></th>
-            <th class="py-3 px-4 text-center"><div class="w-12 h-3.5 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div></th>
-            <th class="py-3 px-4"><div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div></th>
-            <th class="py-3 px-4 text-right"><div class="w-16 h-3.5 bg-brand-100 dark:bg-gray-700 rounded ml-auto"></div></th>
+            <th class="p-3.5 w-12 text-center">
+              <div class="w-4 h-4 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div>
+            </th>
+            <th class="py-3 px-4">
+              <div class="w-32 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
+            </th>
+            <th class="py-3 px-4">
+              <div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
+            </th>
+            <th class="py-3 px-4 text-center">
+              <div class="w-12 h-3.5 bg-brand-100 dark:bg-gray-700 rounded mx-auto"></div>
+            </th>
+            <th class="py-3 px-4">
+              <div class="w-20 h-3.5 bg-brand-100 dark:bg-gray-700 rounded"></div>
+            </th>
+            <th class="py-3 px-4 text-right">
+              <div class="w-16 h-3.5 bg-brand-100 dark:bg-gray-700 rounded ml-auto"></div>
+            </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
           @for (row of [1, 2, 3, 4, 5]; track $index) {
             <tr>
-              <td class="p-3.5 text-center"><div class="w-4 h-4 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div></td>
+              <td class="p-3.5 text-center">
+                <div class="w-4 h-4 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div>
+              </td>
               <td class="py-3 px-4 space-y-2">
                 <div class="w-48 h-3.5 bg-gray-200 dark:bg-gray-800 rounded"></div>
                 <div class="w-32 h-2.5 bg-gray-100 dark:bg-gray-850 rounded"></div>
               </td>
-              <td class="py-3 px-4"><div class="w-24 h-3.5 bg-gray-200 dark:bg-gray-800 rounded"></div></td>
-              <td class="py-3 px-4 text-center"><div class="w-8 h-3.5 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div></td>
-              <td class="py-3 px-4"><div class="w-16 h-5 bg-gray-200 dark:bg-gray-800 rounded-full"></div></td>
-              <td class="py-3 px-4 text-right"><div class="w-14 h-3.5 bg-gray-200 dark:bg-gray-800 rounded ml-auto"></div></td>
+              <td class="py-3 px-4">
+                <div class="w-24 h-3.5 bg-gray-200 dark:bg-gray-800 rounded"></div>
+              </td>
+              <td class="py-3 px-4 text-center">
+                <div class="w-8 h-3.5 bg-gray-200 dark:bg-gray-800 rounded mx-auto"></div>
+              </td>
+              <td class="py-3 px-4">
+                <div class="w-16 h-5 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <div class="w-14 h-3.5 bg-gray-200 dark:bg-gray-800 rounded ml-auto"></div>
+              </td>
             </tr>
           }
         </tbody>
@@ -298,8 +400,12 @@
   description="Khi chưa có dữ liệu, hiển thị icon minh họa, tiêu đề thân thiện và nút hành động chính. Chuẩn Figma #5255:1002."
   [htmlCode]="emptyStateHtml"
 >
-  <div class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-    <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 mb-3">
+  <div
+    class="w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
+  >
+    <div
+      class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 mb-3"
+    >
       <ol-icon name="document-text" size="lg"></ol-icon>
     </div>
     <h3 class="text-base font-bold text-gray-900 dark:text-white">Chưa có bài tập nào</h3>
@@ -316,4 +422,7 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API TableComponent" [properties]="tableApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API TableComponent"
+  [properties]="tableApiProperties"
+></app-doc-api-table>

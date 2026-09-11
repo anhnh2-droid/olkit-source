@@ -1,25 +1,30 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { 
+import {
   DeviceMockupComponent,
   IconComponent,
   ButtonComponent,
-  BadgeComponent
+  BadgeComponent,
 } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-device-mockup-doc',
   standalone: true,
   imports: [
-    CommonModule, 
+    CommonModule,
     DeviceMockupComponent,
     IconComponent,
     ButtonComponent,
     BadgeComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './device-mockup-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,13 +36,15 @@ export class DeviceMockupDocComponent {
       name: 'device',
       type: "'browser' | 'iphone' | 'tablet'",
       default: "'browser'",
-      description: 'Loại khung thiết bị mô phỏng. Hỗ trợ: Trình duyệt Desktop (browser), iPhone (iphone), Máy tính bảng iPad (tablet).',
+      description:
+        'Loại khung thiết bị mô phỏng. Hỗ trợ: Trình duyệt Desktop (browser), iPhone (iphone), Máy tính bảng iPad (tablet).',
     },
     {
       name: 'url',
       type: 'input<string>',
       default: "'https://app.onluyen.vn'",
-      description: 'Đường dẫn URL hiển thị trên thanh địa chỉ của trình duyệt (chỉ áp dụng cho device="browser").',
+      description:
+        'Đường dẫn URL hiển thị trên thanh địa chỉ của trình duyệt (chỉ áp dụng cho device="browser").',
     },
   ];
 

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -9,8 +10,14 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
-import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-icon-shape-doc',
@@ -23,6 +30,7 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './icon-shape-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,14 +38,41 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 export class IconShapeDocComponent {
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-icon-shape. */
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'icon', type: 'icon', value: 'star-shine', default: '', hint: 'Bấm để chọn từ 443 icon nội bộ' },
-    { name: 'type', type: 'select', options: ['circle', 'square'], value: 'circle', default: 'circle' },
-    { name: 'size', type: 'select', options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl'], value: 'base', default: 'base' },
-    { name: 'color', type: 'select', options: ['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow'], value: 'brand', default: 'brand' },
+    {
+      name: 'icon',
+      type: 'icon',
+      value: 'star-shine',
+      default: '',
+      hint: 'Bấm để chọn từ 443 icon nội bộ',
+    },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['circle', 'square'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow'],
+      value: 'brand',
+      default: 'brand',
+    },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({
-    icon: 'star-shine', type: 'circle', size: 'base', color: 'brand',
+    icon: 'star-shine',
+    type: 'circle',
+    size: 'base',
+    color: 'brand',
   });
 
   readonly sizes: IconShapeSize[] = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'];
@@ -207,7 +242,8 @@ export class LearningMaterialsDemoComponent {}`;
       name: 'size',
       type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích cỡ khung: xs (20px), sm (32px), base (40px), lg (48px), xl (56px), 2xl (80px).',
+      description:
+        'Kích cỡ khung: xs (20px), sm (32px), base (40px), lg (48px), xl (56px), 2xl (80px).',
     },
     {
       name: 'color',

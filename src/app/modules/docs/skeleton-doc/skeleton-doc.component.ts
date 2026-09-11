@@ -1,13 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSkeletonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-skeleton-doc',
   standalone: true,
-  imports: [CommonModule, OlSkeletonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    OlSkeletonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './skeleton-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -165,7 +176,8 @@ export class SkeletonCardDemoComponent {}`;
       name: 'animation',
       type: "'pulse' | 'wave' | 'none'",
       default: "'pulse'",
-      description: 'Hiệu ứng hoạt họa đang tải (pulse: nhấp nháy, wave: lượn sóng ngang, none: đứng yên).',
+      description:
+        'Hiệu ứng hoạt họa đang tải (pulse: nhấp nháy, wave: lượn sóng ngang, none: đứng yên).',
     },
     {
       name: 'aspectRatio',

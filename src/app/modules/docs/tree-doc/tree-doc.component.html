@@ -1,10 +1,16 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #5007:22406</span>
+    <app-figma-link nodeId="5007:22406" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #5007:22406</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled), thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
+    Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ
+    đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled),
+    thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
   </p>
 </header>
 
@@ -16,7 +22,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Cây phân cấp cho phép hiển thị các tầng dữ liệu cha-con (chương trình môn học, bài giảng, dạng bài tập) với khả năng mở rộng/thu gọn và chọn node linh hoạt.
+      Cây phân cấp cho phép hiển thị các tầng dữ liệu cha-con (chương trình môn học, bài giảng, dạng
+      bài tập) với khả năng mở rộng/thu gọn và chọn node linh hoạt.
     </p>
   </div>
 
@@ -26,7 +33,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Mục lục sách giáo khoa điện tử · Cây chuyên đề ngân hàng câu hỏi · Bộ lọc danh mục bài tập theo đơn vị kiến thức.
+      Mục lục sách giáo khoa điện tử · Cây chuyên đề ngân hàng câu hỏi · Bộ lọc danh mục bài tập
+      theo đơn vị kiến thức.
     </p>
   </div>
 
@@ -36,7 +44,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng icon Chevron cho cây điều hướng và Plus/Minus cho thư mục quản lý tệp tin. Các node khóa cần hiển thị disabled rõ ràng.
+      Sử dụng icon Chevron cho cây điều hướng và Plus/Minus cho thư mục quản lý tệp tin. Các node
+      khóa cần hiển thị disabled rõ ràng.
     </p>
   </div>
 </div>
@@ -49,7 +58,9 @@
   [tsCode]="basicTreeTs"
 >
   <div class="space-y-3">
-    <div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+    <div
+      class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
+    >
       <ol-tree
         [nodes]="mathCurriculum()"
         [toggleIcon]="'chevron'"
@@ -69,7 +80,9 @@
   [htmlCode]="plusMinusTreeHtml"
   [tsCode]="plusMinusTreeTs"
 >
-  <div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+  <div
+    class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
+  >
     <ol-tree
       [nodes]="plusMinusTree()"
       [toggleIcon]="'plus-minus'"
@@ -85,7 +98,9 @@
   [htmlCode]="checkableTreeHtml"
   [tsCode]="checkableTreeTs"
 >
-  <div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+  <div
+    class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
+  >
     <ol-tree
       [nodes]="checkableTree()"
       [checkable]="true"
@@ -118,8 +133,12 @@
   [tsCode]="basicTreeTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800"
+    >
+      <div
+        class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+      >
         <ol-icon name="inbox" size="md" class="text-gray-400 dark:text-gray-500" />
       </div>
       <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có cây mục lục</h3>
@@ -128,7 +147,9 @@
       </p>
     </div>
 
-    <div class="space-y-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse">
+    <div
+      class="space-y-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse"
+    >
       <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-2/3"></div>
       <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/2 ml-6"></div>
       <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4 ml-12"></div>
@@ -138,4 +159,7 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API TreeComponent (ol-tree)" [properties]="treeApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API TreeComponent (ol-tree)"
+  [properties]="treeApiProperties"
+></app-doc-api-table>

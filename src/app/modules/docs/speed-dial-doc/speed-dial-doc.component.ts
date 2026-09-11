@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -28,6 +29,7 @@ import {
     OlSpeedDialItemComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -201,7 +203,8 @@ export class SpeedDialBasicDemoComponent {
       name: 'type',
       type: "'default' | 'rounded' | 'menu'",
       default: "'default'",
-      description: 'Kiểu hiển thị: default (vuông bo góc 12px), rounded (nút tròn 9999px), menu (danh sách card icon + chữ).',
+      description:
+        'Kiểu hiển thị: default (vuông bo góc 12px), rounded (nút tròn 9999px), menu (danh sách card icon + chữ).',
     },
     {
       name: 'trigger',

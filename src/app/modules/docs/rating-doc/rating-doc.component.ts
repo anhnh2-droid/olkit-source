@@ -1,13 +1,24 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RatingComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-rating-doc',
   standalone: true,
-  imports: [CommonModule, RatingComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    RatingComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './rating-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -319,7 +330,8 @@ export class CourseReviewCardDemoComponent {
       name: '[readonly]',
       type: 'boolean',
       default: 'true',
-      description: 'Chế độ chỉ hiển thị (không cho phép tương tác). Đặt thành false để cho phép người dùng nhấp chọn sao.',
+      description:
+        'Chế độ chỉ hiển thị (không cho phép tương tác). Đặt thành false để cho phép người dùng nhấp chọn sao.',
     },
     {
       name: '[size]',
@@ -331,7 +343,8 @@ export class CourseReviewCardDemoComponent {
       name: '[color]',
       type: "'yellow' | 'amber' | 'brand' | string",
       default: "'yellow'",
-      description: 'Màu sắc của các ngôi sao đã được đánh giá. Sử dụng "yellow" hoặc "amber" (text-amber-400) theo Design System.',
+      description:
+        'Màu sắc của các ngôi sao đã được đánh giá. Sử dụng "yellow" hoặc "amber" (text-amber-400) theo Design System.',
     },
     {
       name: '[allowHalf]',
@@ -343,7 +356,8 @@ export class CourseReviewCardDemoComponent {
       name: '(ratingChange)',
       type: 'EventEmitter<number>',
       default: '-',
-      description: 'Sự kiện phát ra khi người dùng nhấp chọn một số sao mới (chỉ hoạt động khi readonly=false).',
+      description:
+        'Sự kiện phát ra khi người dùng nhấp chọn một số sao mới (chỉ hoạt động khi readonly=false).',
     },
   ];
 }

@@ -1,14 +1,37 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { ButtonComponent, ButtonColor, ButtonSize, DownloadAppButtonComponent, IconComponent } from '@edmicro/olkit';
+import {
+  ButtonComponent,
+  ButtonColor,
+  ButtonSize,
+  DownloadAppButtonComponent,
+  IconComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
-import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-buttons-doc',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent, IconComponent],
+  imports: [
+    CommonModule,
+    ButtonComponent,
+    DownloadAppButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    DocPlaygroundComponent,
+    IconComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -16,24 +39,84 @@ export class ButtonsDocComponent {
   /** Thuộc tính đem ra chỉnh trong playground — khớp API thật của ol-button. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
-      name: 'color', type: 'select', default: 'brand',
-      options: ['brand', 'primary', 'secondary', 'tertiary', 'ghost', 'success', 'green', 'danger', 'red', 'warning', 'yellow', 'purple', 'dark', 'light', 'alternative', 'default'],
-      value: 'brand', hint: 'Bảng màu theo Figma Ôn Luyện',
+      name: 'color',
+      type: 'select',
+      default: 'brand',
+      options: [
+        'brand',
+        'primary',
+        'secondary',
+        'tertiary',
+        'ghost',
+        'success',
+        'green',
+        'danger',
+        'red',
+        'warning',
+        'yellow',
+        'purple',
+        'dark',
+        'light',
+        'alternative',
+        'default',
+      ],
+      value: 'brand',
+      hint: 'Bảng màu theo Figma Ôn Luyện',
     },
-    { name: 'size', type: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'], value: 'md', default: 'md', hint: 'xs 32px · sm 36px · md 40px · lg 48px · xl 52px' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      value: 'md',
+      default: 'md',
+      hint: 'xs 32px · sm 36px · md 40px · lg 48px · xl 52px',
+    },
     { name: 'pill', type: 'boolean', value: false, default: false, hint: 'Bo tròn hoàn toàn' },
-    { name: 'outline', type: 'boolean', value: false, default: false, hint: 'Chỉ viền, nền trong suốt' },
-    { name: 'iconOnly', type: 'boolean', value: false, default: false, hint: 'Nút vuông chỉ chứa icon' },
-    { name: 'leftIcon', type: 'icon', slot: 'leftIcon', value: '', default: '', hint: 'Icon đứng trước chữ' },
-    { name: 'rightIcon', type: 'icon', slot: 'rightIcon', value: '', default: '', hint: 'Icon đứng sau chữ' },
+    {
+      name: 'outline',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Chỉ viền, nền trong suốt',
+    },
+    {
+      name: 'iconOnly',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Nút vuông chỉ chứa icon',
+    },
+    {
+      name: 'leftIcon',
+      type: 'icon',
+      slot: 'leftIcon',
+      value: '',
+      default: '',
+      hint: 'Icon đứng trước chữ',
+    },
+    {
+      name: 'rightIcon',
+      type: 'icon',
+      slot: 'rightIcon',
+      value: '',
+      default: '',
+      hint: 'Icon đứng sau chữ',
+    },
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
   ];
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
   readonly pgState = signal<Record<string, string | number | boolean>>({
-    color: 'brand', size: 'md', pill: false, outline: false, iconOnly: false,
-    leftIcon: '', rightIcon: '', loading: false, disabled: false,
+    color: 'brand',
+    size: 'md',
+    pill: false,
+    outline: false,
+    iconOnly: false,
+    leftIcon: '',
+    rightIcon: '',
+    loading: false,
+    disabled: false,
   });
 
   readonly isLoading = signal<boolean>(false);
@@ -287,24 +370,91 @@ export class InteractiveButtonDemoComponent {
 
   // API Reference Metadata
   readonly buttonProperties: DocApiProperty[] = [
-    { name: 'color', type: "'brand' | 'secondary' | 'tertiary' | 'ghost' | 'success' | 'danger' | 'warning' | 'purple' | 'dark' | 'light'", default: "'brand'", description: 'Bảng màu trạng thái theo Figma Ôn Luyện Design System (Node 2542:21012).' },
-    { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: '5 kích thước chuẩn Figma: xs (32px), sm (36px), md (40px), lg (44px), xl (48px).' },
-    { name: 'pill', type: 'boolean', default: 'false', description: 'Bo tròn hoàn toàn (rounded-full) theo ma trận thiết kế Pill buttons.' },
-    { name: 'outline', type: 'boolean', default: 'false', description: 'Chế độ viền màu trong suốt.' },
-    { name: 'iconOnly', type: 'boolean', default: 'false', description: 'Tỉ lệ vuông 1:1 hoặc hình tròn chuyên dụng cho nút chỉ có icon.' },
-    { name: 'loading', type: 'boolean', default: 'false', description: 'Kích hoạt hiệu ứng con quay spinner và tự động disable nút.' },
-    { name: 'disabled', type: 'boolean', default: 'false', description: 'Vô hiệu hóa nút theo chuẩn Figma (#F3F4F6 bg, #99A1AF text, chặn click).' },
-    { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'Thuộc tính type native của thẻ button.' },
+    {
+      name: 'color',
+      type: "'brand' | 'secondary' | 'tertiary' | 'ghost' | 'success' | 'danger' | 'warning' | 'purple' | 'dark' | 'light'",
+      default: "'brand'",
+      description: 'Bảng màu trạng thái theo Figma Ôn Luyện Design System (Node 2542:21012).',
+    },
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      default: "'md'",
+      description:
+        '5 kích thước chuẩn Figma: xs (32px), sm (36px), md (40px), lg (44px), xl (48px).',
+    },
+    {
+      name: 'pill',
+      type: 'boolean',
+      default: 'false',
+      description: 'Bo tròn hoàn toàn (rounded-full) theo ma trận thiết kế Pill buttons.',
+    },
+    {
+      name: 'outline',
+      type: 'boolean',
+      default: 'false',
+      description: 'Chế độ viền màu trong suốt.',
+    },
+    {
+      name: 'iconOnly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Tỉ lệ vuông 1:1 hoặc hình tròn chuyên dụng cho nút chỉ có icon.',
+    },
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Kích hoạt hiệu ứng con quay spinner và tự động disable nút.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vô hiệu hóa nút theo chuẩn Figma (#F3F4F6 bg, #99A1AF text, chặn click).',
+    },
+    {
+      name: 'type',
+      type: "'button' | 'submit' | 'reset'",
+      default: "'button'",
+      description: 'Thuộc tính type native của thẻ button.',
+    },
   ];
 
   readonly buttonEvents: DocApiEvent[] = [
-    { name: 'btnClick', type: 'MouseEvent', description: 'Sự kiện kích hoạt khi người dùng nhấn chuột vào nút (chỉ phát khi không disabled).' },
+    {
+      name: 'btnClick',
+      type: 'MouseEvent',
+      description:
+        'Sự kiện kích hoạt khi người dùng nhấn chuột vào nút (chỉ phát khi không disabled).',
+    },
   ];
 
   readonly downloadProperties: DocApiProperty[] = [
-    { name: 'store', type: "'appstore' | 'googleplay'", default: "'appstore'", description: 'Cửa hàng ứng dụng App Store hoặc Google Play.' },
-    { name: 'theme', type: "'auto' | 'light' | 'dark'", default: "'auto'", description: 'Chế độ giao diện: tự động theo theme hệ thống, hoặc ép cứng nền sáng (Light) / tối (Dark #1E293B).' },
-    { name: 'href', type: 'string', default: "'#'", description: 'Đường dẫn liên kết tải ứng dụng.' },
-    { name: 'target', type: 'string', default: "'_blank'", description: 'Thuộc tính target của thẻ liên kết.' },
+    {
+      name: 'store',
+      type: "'appstore' | 'googleplay'",
+      default: "'appstore'",
+      description: 'Cửa hàng ứng dụng App Store hoặc Google Play.',
+    },
+    {
+      name: 'theme',
+      type: "'auto' | 'light' | 'dark'",
+      default: "'auto'",
+      description:
+        'Chế độ giao diện: tự động theo theme hệ thống, hoặc ép cứng nền sáng (Light) / tối (Dark #1E293B).',
+    },
+    {
+      name: 'href',
+      type: 'string',
+      default: "'#'",
+      description: 'Đường dẫn liên kết tải ứng dụng.',
+    },
+    {
+      name: 'target',
+      type: 'string',
+      default: "'_blank'",
+      description: 'Thuộc tính target của thẻ liên kết.',
+    },
   ];
 }

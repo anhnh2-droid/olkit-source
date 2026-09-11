@@ -1,7 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { GalleryComponent, GalleryItemComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  GalleryComponent,
+  GalleryItemComponent,
+  IconComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
@@ -14,7 +23,8 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     IconComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './gallery-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

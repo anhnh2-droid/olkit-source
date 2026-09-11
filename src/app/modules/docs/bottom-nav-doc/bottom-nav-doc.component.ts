@@ -1,8 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-bottom-nav-doc',
@@ -12,6 +16,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './bottom-nav-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -494,13 +499,15 @@ export class BottomMediaPlayerBarComponent {
       name: 'safeArea',
       type: 'input<boolean>',
       default: 'true',
-      description: 'Tự động tính khoảng đệm an toàn dưới đáy cho thiết bị iPhone/iOS (safe area inset).',
+      description:
+        'Tự động tính khoảng đệm an toàn dưới đáy cho thiết bị iPhone/iOS (safe area inset).',
     },
     {
       name: 'position',
       type: "input<'fixed' | 'relative'>",
       default: "'fixed'",
-      description: 'Chế độ định vị cố định đáy màn hình (fixed) hoặc tương đối trong khung mockup (relative).',
+      description:
+        'Chế độ định vị cố định đáy màn hình (fixed) hoặc tương đối trong khung mockup (relative).',
     },
   ];
 
@@ -515,7 +522,8 @@ export class BottomMediaPlayerBarComponent {
       name: 'icon',
       type: 'input<string>',
       default: "''",
-      description: 'Tên biểu tượng SVG (Figma: wallet, home, file-lines, bookmark, messages, user-circle, ...).',
+      description:
+        'Tên biểu tượng SVG (Figma: wallet, home, file-lines, bookmark, messages, user-circle, ...).',
     },
     {
       name: 'label',

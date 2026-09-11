@@ -1,9 +1,13 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tooltip-doc',
@@ -15,6 +19,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -192,7 +197,8 @@ export class TooltipRealworldDemoComponent {}`;
       name: 'tooltipDelay',
       type: 'number',
       default: '150',
-      description: 'Thời gian trễ (mili-giây) trước khi hiển thị nhằm tránh giật lag khi rê chuột lướt qua.',
+      description:
+        'Thời gian trễ (mili-giây) trước khi hiển thị nhằm tránh giật lag khi rê chuột lướt qua.',
     },
     {
       name: 'tooltipArrow',

@@ -1,10 +1,15 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thư Viện Ảnh (Gallery)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #320:17990</span>
+    <app-figma-link nodeId="320:17990" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #320:17990</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền thống vinh danh thủ khoa nhà trường.
+    Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền
+    thống vinh danh thủ khoa nhà trường.
   </p>
 </header>
 
@@ -16,7 +21,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Gallery tổ chức lưới hình ảnh responsive với các tùy chọn tỷ lệ khung hình (Square, Video 16:9, Portrait) và lớp phủ overlay chú thích khi rê chuột.
+      Gallery tổ chức lưới hình ảnh responsive với các tùy chọn tỷ lệ khung hình (Square, Video
+      16:9, Portrait) và lớp phủ overlay chú thích khi rê chuột.
     </p>
   </div>
 
@@ -26,7 +32,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Kho infographic tóm tắt lý thuyết · Thư viện đề thi ảnh quét · Vinh danh thủ khoa và giải thưởng học sinh giỏi.
+      Kho infographic tóm tắt lý thuyết · Thư viện đề thi ảnh quét · Vinh danh thủ khoa và giải
+      thưởng học sinh giỏi.
     </p>
   </div>
 
@@ -36,7 +43,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng đúng ratio phù hợp nội dung: Square cho icon/tài liệu, Video cho bài giảng, Portrait cho ảnh chân dung người.
+      Sử dụng đúng ratio phù hợp nội dung: Square cho icon/tài liệu, Video cho bài giảng, Portrait
+      cho ảnh chân dung người.
     </p>
   </div>
 </div>
@@ -178,8 +186,12 @@
   [tsCode]="gallery3ColsTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800"
+    >
+      <div
+        class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+      >
         <ol-icon name="photograph" size="md" class="text-gray-400 dark:text-gray-500" />
       </div>
       <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
@@ -189,7 +201,9 @@
       <ol-button color="brand" size="xs">Tải ảnh lên ngay</ol-button>
     </div>
 
-    <div class="grid grid-cols-3 gap-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse">
+    <div
+      class="grid grid-cols-3 gap-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 animate-pulse"
+    >
       <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
       <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
       <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
@@ -198,5 +212,11 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API GalleryComponent (ol-gallery)" [properties]="galleryApiProperties"></app-doc-api-table>
-<app-doc-api-table title="Đặc Tả API GalleryItemComponent (ol-gallery-item)" [properties]="galleryItemApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API GalleryComponent (ol-gallery)"
+  [properties]="galleryApiProperties"
+></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API GalleryItemComponent (ol-gallery-item)"
+  [properties]="galleryItemApiProperties"
+></app-doc-api-table>

@@ -1,19 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-jumbotron-doc',
   standalone: true,
   imports: [
-    CommonModule, 
-    JumbotronComponent, 
+    CommonModule,
+    JumbotronComponent,
     ButtonComponent,
     IconComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -158,7 +163,8 @@ export class JumbotronDarkDemoComponent {}`;
       name: 'variant',
       type: "'gradient' | 'brand' | 'dark' | 'light'",
       default: "'gradient'",
-      description: 'Phong cách màu nền của Jumbotron (gradient chuyển sắc, brand solid, dark hoặc light).',
+      description:
+        'Phong cách màu nền của Jumbotron (gradient chuyển sắc, brand solid, dark hoặc light).',
     },
     {
       name: 'slot="actions"',

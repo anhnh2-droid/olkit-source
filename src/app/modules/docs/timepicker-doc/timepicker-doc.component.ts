@@ -1,9 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TimepickerComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-timepicker-doc',
@@ -15,6 +20,7 @@ import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../comm
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -147,7 +153,8 @@ export class MyTimeComponent {
       name: 'value',
       type: 'model<string>',
       default: "''",
-      description: 'Giá trị chuỗi thời gian hiện tại ("HH:mm" hoặc "hh:mm A") hỗ trợ two-way binding & CVA.',
+      description:
+        'Giá trị chuỗi thời gian hiện tại ("HH:mm" hoặc "hh:mm A") hỗ trợ two-way binding & CVA.',
     },
     {
       name: 'label',
@@ -236,9 +243,27 @@ export class MyTimeComponent {
 }`;
 
   readonly timepickerEvents: DocApiEvent[] = [
-    { name: 'timeChange', type: 'string', description: 'Sự kiện phát ra chuỗi thời gian định dạng (ví dụ "08:30" hoặc "02:45 PM").' },
-    { name: 'timestampChange', type: 'number | null', description: 'Sự kiện phát ra Unix Epoch timestamp (milliseconds) kết hợp ngày hiện tại với giờ/phút đã chọn.' },
-    { name: 'isoChange', type: 'string | null', description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 đầy đủ ngày giờ (ví dụ "2026-09-10T08:30:00.000Z").' },
-    { name: 'timeObjectChange', type: 'TimeObject | null', description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.' },
+    {
+      name: 'timeChange',
+      type: 'string',
+      description: 'Sự kiện phát ra chuỗi thời gian định dạng (ví dụ "08:30" hoặc "02:45 PM").',
+    },
+    {
+      name: 'timestampChange',
+      type: 'number | null',
+      description:
+        'Sự kiện phát ra Unix Epoch timestamp (milliseconds) kết hợp ngày hiện tại với giờ/phút đã chọn.',
+    },
+    {
+      name: 'isoChange',
+      type: 'string | null',
+      description:
+        'Sự kiện phát ra chuỗi chuẩn ISO 8601 đầy đủ ngày giờ (ví dụ "2026-09-10T08:30:00.000Z").',
+    },
+    {
+      name: 'timeObjectChange',
+      type: 'TimeObject | null',
+      description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.',
+    },
   ];
 }

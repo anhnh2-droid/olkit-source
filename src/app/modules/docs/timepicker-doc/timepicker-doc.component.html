@@ -1,10 +1,12 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn giờ (Timepicker)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:52187</span>
+    <app-figma-link nodeId="1149:52187" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Bộ chọn thời gian tương tác trực quan hỗ trợ cả định dạng 24 giờ (<code>HH:mm</code>) và 12 giờ AM/PM (<code>hh:mm A</code>). Popover hiển thị 3 cột cuộn giờ/phút/buổi kèm danh sách mốc giờ chọn nhanh (Quick Presets).
+    Bộ chọn thời gian tương tác trực quan hỗ trợ cả định dạng 24 giờ (<code>HH:mm</code>) và 12 giờ
+    AM/PM (<code>hh:mm A</code>). Popover hiển thị 3 cột cuộn giờ/phút/buổi kèm danh sách mốc giờ
+    chọn nhanh (Quick Presets).
   </p>
 </header>
 
@@ -16,7 +18,8 @@
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Timepicker cho phép người dùng chọn thời gian bằng các cột cuộn số giờ/phút hoặc chọn nhanh từ danh sách mốc giờ định sẵn.
+      Timepicker cho phép người dùng chọn thời gian bằng các cột cuộn số giờ/phút hoặc chọn nhanh từ
+      danh sách mốc giờ định sẵn.
     </p>
   </div>
 
@@ -26,7 +29,8 @@
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Thiết lập thời gian mở ca thi · Hẹn giờ thông báo nhắc học bài · Đặt lịch tư vấn lộ trình học 1-1 với giáo viên.
+      Thiết lập thời gian mở ca thi · Hẹn giờ thông báo nhắc học bài · Đặt lịch tư vấn lộ trình học
+      1-1 với giáo viên.
     </p>
   </div>
 
@@ -36,7 +40,8 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng định dạng 24h cho các ca thi chính thức và 12h cho các lịch hẹn tư vấn. Có thể đặt minuteStep=15 để giới hạn bước chọn phút.
+      Sử dụng định dạng 24h cho các ca thi chính thức và 12h cho các lịch hẹn tư vấn. Có thể đặt
+      minuteStep=15 để giới hạn bước chọn phút.
     </p>
   </div>
 </div>
@@ -149,27 +154,26 @@
   [tsCode]="commonTs"
 >
   <div class="py-2">
-    <span class="block text-xs font-semibold text-body-subtle mb-3">Thời gian diễn ra ca thi thử THPT</span>
+    <span class="block text-xs font-semibold text-body-subtle mb-3"
+      >Thời gian diễn ra ca thi thử THPT</span
+    >
     <div class="flex flex-col @sm:flex-row items-center gap-3 max-w-xl">
       <div class="flex-1 w-full">
-        <ol-timepicker
-          label="Giờ phát đề"
-          [(value)]="rangeStart"
-          addonType="left"
-        />
+        <ol-timepicker label="Giờ phát đề" [(value)]="rangeStart" addonType="left" />
       </div>
       <div class="flex items-center justify-center pt-5 text-body-subtle">
         <svg class="w-5 h-5 hidden @sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M14 5l7 7m0 0l-7 7m7-7H3"
+          />
         </svg>
         <span class="text-xs font-semibold @sm:hidden">đến</span>
       </div>
       <div class="flex-1 w-full">
-        <ol-timepicker
-          label="Giờ thu bài"
-          [(value)]="rangeEnd"
-          addonType="right"
-        />
+        <ol-timepicker label="Giờ thu bài" [(value)]="rangeEnd" addonType="right" />
       </div>
     </div>
   </div>
@@ -187,7 +191,10 @@
       <div class="flex items-center justify-between pb-4 mb-4 border-b border-default">
         <span class="text-sm font-semibold text-heading">Hẹn giờ báo thức học bài</span>
         <span class="text-xs text-body-subtle font-mono font-medium">
-          {{ counterHour() < 10 ? '0' + counterHour() : counterHour() }}:{{ counterMinute() < 10 ? '0' + counterMinute() : counterMinute() }} {{ counterPeriod() }}
+          {{ counterHour() < 10 ? '0' + counterHour() : counterHour() }}:{{
+            counterMinute() < 10 ? '0' + counterMinute() : counterMinute()
+          }}
+          {{ counterPeriod() }}
         </span>
       </div>
 
@@ -201,10 +208,17 @@
             title="Tăng giờ"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
             </svg>
           </button>
-          <div class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs">
+          <div
+            class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs"
+          >
             {{ counterHour() < 10 ? '0' + counterHour() : counterHour() }}
           </div>
           <button
@@ -214,7 +228,12 @@
             title="Giảm giờ"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </button>
           <span class="text-xs text-body-subtle font-medium mt-0.5">Giờ</span>
@@ -231,10 +250,17 @@
             title="Tăng phút"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 15l7-7 7 7"
+              />
             </svg>
           </button>
-          <div class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs">
+          <div
+            class="w-14 h-12 flex items-center justify-center bg-neutral-secondary border border-default rounded-xl text-xl font-bold font-mono text-heading shadow-2xs"
+          >
             {{ counterMinute() < 10 ? '0' + counterMinute() : counterMinute() }}
           </div>
           <button
@@ -244,7 +270,12 @@
             title="Giảm phút"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </button>
           <span class="text-xs text-body-subtle font-medium mt-0.5">Phút</span>
@@ -299,36 +330,22 @@
 
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Hợp lệ (Success)</span>
-      <ol-timepicker
-        state="success"
-        value="09:30"
-        helperText="Phòng thi mở cửa đón thí sinh"
-      />
+      <ol-timepicker state="success" value="09:30" helperText="Phòng thi mở cửa đón thí sinh" />
     </div>
 
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Lỗi (Error)</span>
-      <ol-timepicker
-        state="error"
-        value=""
-        errorText="Vui lòng chọn giờ thi hợp lệ"
-      />
+      <ol-timepicker state="error" value="" errorText="Vui lòng chọn giờ thi hợp lệ" />
     </div>
 
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Chỉ xem (Read-only)</span>
-      <ol-timepicker
-        [readonly]="true"
-        value="14:00"
-      />
+      <ol-timepicker [readonly]="true" value="14:00" />
     </div>
 
     <div>
       <span class="block text-xs font-semibold text-body-subtle mb-2">Vô hiệu hóa (Disabled)</span>
-      <ol-timepicker
-        [disabled]="true"
-        value="11:45"
-      />
+      <ol-timepicker [disabled]="true" value="11:45" />
     </div>
   </div>
 </app-doc-example>
@@ -360,24 +377,41 @@
       </span>
 
       <div class="space-y-2 text-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
           <span class="font-medium text-body-subtle">1. String Formatted:</span>
-          <code class="text-brand-700 dark:text-brand-400 font-mono font-bold">{{ outputTimeStr() }}</code>
+          <code class="text-brand-700 dark:text-brand-400 font-mono font-bold">{{
+            outputTimeStr()
+          }}</code>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
           <span class="font-medium text-body-subtle">2. Timestamp (ms today):</span>
-          <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{ outputTimeTimestamp() || '1789029000000' }}</code>
+          <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{
+            outputTimeTimestamp() || '1789029000000'
+          }}</code>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
           <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
-          <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{ outputTimeIso() || '2026-09-10T08:30:00.000Z' }}</code>
+          <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{
+            outputTimeIso() || '2026-09-10T08:30:00.000Z'
+          }}</code>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
+        >
           <span class="font-medium text-body-subtle">4. Time Object:</span>
-          <code class="text-amber-700 dark:text-amber-400 font-mono text-[11px] truncate max-w-xs">{{ (outputTimeObj() | json) || '{"hour":8,"minute":30,"formatted":"08:30"}' }}</code>
+          <code
+            class="text-amber-700 dark:text-amber-400 font-mono text-[11px] truncate max-w-xs"
+            >{{ (outputTimeObj() | json) || '{"hour":8,"minute":30,"formatted":"08:30"}' }}</code
+          >
         </div>
       </div>
     </div>

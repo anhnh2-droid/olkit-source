@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   ChartComponent,
@@ -9,15 +10,26 @@ import {
   HeatmapData,
   BoxplotDataPoint,
   IconComponent,
-  ButtonComponent
+  ButtonComponent,
 } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-chart-doc',
   standalone: true,
-  imports: [CommonModule, ChartComponent, IconComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    ChartComponent,
+    IconComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,7 +39,12 @@ export class ChartDocComponent {
   readonly lineSeries: ChartSeries[] = [
     { name: 'Toán học', data: [6.8, 7.2, 7.8, 8.4, 8.8, 9.2], color: '#2B4182' },
     { name: 'Vật lý', data: [6.0, 6.5, 7.2, 7.5, 8.0, 8.6], color: '#16A34A' },
-    { name: 'Hoá học', data: [5.5, 6.2, 6.8, 7.4, 7.9, 8.5], color: '#ED589D', strokeDasharray: '4 4' },
+    {
+      name: 'Hoá học',
+      data: [5.5, 6.2, 6.8, 7.4, 7.9, 8.5],
+      color: '#ED589D',
+      strokeDasharray: '4 4',
+    },
   ];
 
   // 2. STEP LINE
@@ -726,7 +743,8 @@ export class ChartEmptyDemoComponent {}`;
       name: 'categories',
       type: 'input<string[]>',
       default: '[]',
-      description: 'Danh sách nhãn trục hoành (X) hoặc trục tung (Y) cho biểu đồ Cột, Đường, Thanh ngang.',
+      description:
+        'Danh sách nhãn trục hoành (X) hoặc trục tung (Y) cho biểu đồ Cột, Đường, Thanh ngang.',
     },
     {
       name: 'series',

@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  IconComponent,
-} from '@edmicro/olkit';
+import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-breadcrumb-doc',
@@ -18,6 +18,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './breadcrumb-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -194,7 +195,8 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       name: 'variant',
       type: "'default' | 'background' | 'with-dropdown' | 'with-group-buttons' | 'only-buttons' | 'with-badge'",
       default: "'default'",
-      description: 'Biến thể giao diện theo quy chuẩn Figma (Default, Background, With dropdown, With group buttons, Only buttons, With badge).',
+      description:
+        'Biến thể giao diện theo quy chuẩn Figma (Default, Background, With dropdown, With group buttons, Only buttons, With badge).',
     },
     {
       name: 'separator',
@@ -239,7 +241,8 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       name: 'current',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Đánh dấu cấp trang hiện tại (tự động gắn aria-current="page" và tắt dấu phân cách).',
+      description:
+        'Đánh dấu cấp trang hiện tại (tự động gắn aria-current="page" và tắt dấu phân cách).',
     },
     {
       name: 'status',

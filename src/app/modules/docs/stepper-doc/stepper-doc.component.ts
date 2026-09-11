@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   StepperComponent,
@@ -7,7 +8,10 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-stepper-doc',
@@ -20,6 +24,7 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './stepper-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -462,13 +467,15 @@ export class ExamFlowStepperDemoComponent {
       name: 'currentStep',
       type: 'model<number>',
       default: '0',
-      description: 'Chỉ số bước đang được kích hoạt (0-indexed). Có thể 2-way binding [(currentStep)].',
+      description:
+        'Chỉ số bước đang được kích hoạt (0-indexed). Có thể 2-way binding [(currentStep)].',
     },
     {
       name: 'variant',
       type: "input<'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards'>",
       default: "'default'",
-      description: 'Kiểu hiển thị của Stepper theo Figma (Default, Only icons, Icons & text, With dots, Vertical, Cards).',
+      description:
+        'Kiểu hiển thị của Stepper theo Figma (Default, Only icons, Icons & text, With dots, Vertical, Cards).',
     },
     {
       name: 'orientation',
@@ -535,4 +542,3 @@ export class ExamFlowStepperDemoComponent {
     },
   ];
 }
-

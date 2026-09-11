@@ -13,21 +13,29 @@
     [title]="$any(pgState()['title'])"
     [rounded]="$any(pgState()['rounded'])"
     [dismissible]="$any(pgState()['dismissible'])"
-  >Nội dung thông báo</ol-alert>
+    >Nội dung thông báo</ol-alert
+  >
 </app-doc-playground>
 
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Alerts - Cảnh Báo</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3284:18927</span>
+    <app-figma-link nodeId="3284:18927" />
+    <span
+      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      >Figma #3284:18927</span
+    >
   </div>
   <p class="text-base text-body">
-    Thành phần cảnh báo nội tuyến hiển thị phản hồi trạng thái quan trọng, thông báo thời hạn làm bài, kết quả thi và cảnh báo hệ thống.
+    Thành phần cảnh báo nội tuyến hiển thị phản hồi trạng thái quan trọng, thông báo thời hạn làm
+    bài, kết quả thi và cảnh báo hệ thống.
   </p>
 </header>
 
 <!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+<section
+  class="mb-12 p-6 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800"
+>
   <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -35,9 +43,10 @@
     <div class="lg:col-span-1 space-y-4">
       <div>
         <label class="block text-sm font-semibold text-body mb-2">Type</label>
-        <select 
-          [(ngModel)]="alertType" 
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body">
+        <select
+          [(ngModel)]="alertType"
+          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        >
           <option value="info">Info</option>
           <option value="success">Success</option>
           <option value="warning">Warning</option>
@@ -48,9 +57,10 @@
 
       <div>
         <label class="block text-sm font-semibold text-body mb-2">Variant</label>
-        <select 
-          [(ngModel)]="alertVariant" 
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body">
+        <select
+          [(ngModel)]="alertVariant"
+          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        >
           <option value="subtle">Subtle</option>
           <option value="solid">Solid</option>
           <option value="bordered">Bordered</option>
@@ -60,56 +70,67 @@
 
       <div>
         <label class="block text-sm font-semibold text-body mb-2">Title</label>
-        <input 
+        <input
           type="text"
-          [(ngModel)]="alertTitle" 
+          [(ngModel)]="alertTitle"
           class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
-          placeholder="Alert title" />
+          placeholder="Alert title"
+        />
       </div>
 
       <div>
         <label class="block text-sm font-semibold text-body mb-2">Message</label>
-        <textarea 
-          [(ngModel)]="alertMessage" 
+        <textarea
+          [(ngModel)]="alertMessage"
           class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
           rows="3"
-          placeholder="Alert message"></textarea>
+          placeholder="Alert message"
+        ></textarea>
       </div>
 
       <div class="flex flex-col gap-3 pt-1">
         <label class="flex items-center gap-2 cursor-pointer select-none">
-          <input 
-            type="checkbox" 
+          <input
+            type="checkbox"
             [(ngModel)]="showIcon"
-            class="w-4 h-4 rounded border-gray-300 text-brand-700 focus:ring-brand-500" />
+            class="w-4 h-4 rounded border-gray-300 text-brand-700 focus:ring-brand-500"
+          />
           <span class="text-sm font-medium text-body">Hiển thị Icon</span>
         </label>
 
         <label class="flex items-center gap-2 cursor-pointer select-none">
-          <input 
-            type="checkbox" 
+          <input
+            type="checkbox"
             [(ngModel)]="dismissible"
-            class="w-4 h-4 rounded border-gray-300 text-brand-700 focus:ring-brand-500" />
+            class="w-4 h-4 rounded border-gray-300 text-brand-700 focus:ring-brand-500"
+          />
           <span class="text-sm font-medium text-body">Cho phép đóng [X]</span>
         </label>
       </div>
     </div>
 
     <!-- Preview -->
-    <div class="lg:col-span-2 p-6 bg-white dark:bg-gray-950 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-center">
-      <div class="mb-3 text-xs font-semibold text-body-subtle uppercase tracking-wider">Live Preview</div>
+    <div
+      class="lg:col-span-2 p-6 bg-white dark:bg-gray-950 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-center"
+    >
+      <div class="mb-3 text-xs font-semibold text-body-subtle uppercase tracking-wider">
+        Live Preview
+      </div>
       <ol-alert
         [type]="alertType()"
         [variant]="alertVariant()"
         [title]="alertTitle()"
         [icon]="showIcon()"
         [dismissible]="dismissible()"
-        (onDismiss)="handleDismiss('Playground Alert')">
+        (onDismiss)="handleDismiss('Playground Alert')"
+      >
         {{ alertMessage() }}
       </ol-alert>
 
       @if (dismissLogs().length > 0) {
-        <div class="mt-4 p-3 bg-gray-100 dark:bg-gray-900 rounded-lg text-xs font-mono text-body-subtle space-y-1">
+        <div
+          class="mt-4 p-3 bg-gray-100 dark:bg-gray-900 rounded-lg text-xs font-mono text-body-subtle space-y-1"
+        >
           @for (log of dismissLogs(); track log) {
             <div>{{ log }}</div>
           }
@@ -173,9 +194,7 @@
       Cổng thi thử mở từ 15/09 đến hết 20/09.
     </ol-alert>
 
-    <ol-alert type="warning" layout="small" badge="Mới">
-      Còn 5 phút để nộp bài.
-    </ol-alert>
+    <ol-alert type="warning" layout="small" badge="Mới"> Còn 5 phút để nộp bài. </ol-alert>
 
     <ol-alert type="danger" layout="border-top" title="Mất kết nối">
       Câu trả lời đang được lưu tạm trên thiết bị.
@@ -227,7 +246,8 @@
     type="warning"
     title="Cảnh báo phiên đăng nhập"
     [dismissible]="true"
-    (onDismiss)="handleDismiss('Cảnh báo phiên')">
+    (onDismiss)="handleDismiss('Cảnh báo phiên')"
+  >
     Tài khoản đang đăng nhập trên một thiết bị khác. Nhấn nút [X] để bỏ qua.
   </ol-alert>
 </app-doc-example>
@@ -241,7 +261,8 @@
 >
   <ol-alert type="danger" variant="accent-left" title="Tài khoản sắp hết hạn gói VIP Pro">
     <p class="text-sm">
-      Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ trình ôn luyện.
+      Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ
+      trình ôn luyện.
     </p>
     <div alertActions class="flex items-center gap-2 mt-3">
       <ol-button size="sm" color="danger">Gia hạn ngay</ol-button>
@@ -277,7 +298,11 @@
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Alert Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và vị trí nhúng nội dung (Slots) của component <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded">&lt;ol-alert&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và vị trí nhúng nội dung (Slots) của
+      component
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+        >&lt;ol-alert&gt;</code
+      >.
     </p>
   </div>
 

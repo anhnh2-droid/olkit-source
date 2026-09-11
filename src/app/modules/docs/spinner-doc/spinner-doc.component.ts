@@ -1,13 +1,25 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-spinner-doc',
   standalone: true,
-  imports: [CommonModule, OlSpinnerComponent, ButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    OlSpinnerComponent,
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './spinner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -101,7 +113,8 @@ export class ButtonLoadingDemoComponent {
       name: 'variant',
       type: "'circle' | 'dots' | 'pulse'",
       default: "'circle'",
-      description: 'Kiểu dáng hiển thị spinner: vòng tròn xoay khuyết (circle), ba chấm nảy (dots), xung nhịp mở rộng (pulse).',
+      description:
+        'Kiểu dáng hiển thị spinner: vòng tròn xoay khuyết (circle), ba chấm nảy (dots), xung nhịp mở rộng (pulse).',
     },
     {
       name: 'size',

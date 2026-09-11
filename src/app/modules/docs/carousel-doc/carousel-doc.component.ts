@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { CarouselComponent, BadgeComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
 import {
-  CarouselComponent,
-  BadgeComponent,
-  IconComponent,
-  ButtonComponent
-} from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 export interface PromoSlide {
@@ -28,7 +27,8 @@ export interface PromoSlide {
     IconComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,7 +41,7 @@ export class CarouselDocComponent {
       badgeTheme: 'yellow',
       title: 'Luyện Thi THPT Quốc Gia Toàn Diện',
       description: 'Bám sát cấu trúc đề minh họa mới nhất từ Bộ Giáo Dục.',
-      bgGradient: 'from-brand-900 via-brand-700 to-indigo-800'
+      bgGradient: 'from-brand-900 via-brand-700 to-indigo-800',
     },
     {
       id: '2',
@@ -49,7 +49,7 @@ export class CarouselDocComponent {
       badgeTheme: 'green',
       title: 'Khảo Sát & Ứng Dụng Đạo Hàm Nâng Cao',
       description: 'Hơn 50 dạng toán thực tế và phương pháp giải nhanh trắc nghiệm.',
-      bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800'
+      bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800',
     },
     {
       id: '3',
@@ -57,8 +57,8 @@ export class CarouselDocComponent {
       badgeTheme: 'brand',
       title: 'Đấu Trường Live Quiz Toàn Quốc',
       description: 'Thi đấu trực tiếp cùng 10.000+ sĩ tử khối A, B, D toàn quốc.',
-      bgGradient: 'from-purple-900 via-violet-800 to-fuchsia-800'
-    }
+      bgGradient: 'from-purple-900 via-violet-800 to-fuchsia-800',
+    },
   ]);
 
   readonly heroIndex = signal<number>(0);

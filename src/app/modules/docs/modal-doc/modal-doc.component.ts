@@ -1,13 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { ModalComponent, ModalPlacement, ModalSize, ButtonComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-modal-doc',
   standalone: true,
-  imports: [CommonModule, ModalComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    ModalComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -237,23 +250,82 @@ export class ModalPlacementDemoComponent {
 
   // API Reference Metadata
   readonly modalProperties: DocApiProperty[] = [
-    { name: '[(isOpen)]', type: 'boolean (model signal)', default: 'false', description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).' },
-    { name: 'title', type: 'string', default: "''", description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.' },
-    { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'", default: "'md'", description: 'Kích thước chiều rộng tối đa của modal.' },
-    { name: 'backdrop', type: "'static' | 'dynamic'", default: "'dynamic'", description: "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape." },
-    { name: 'placement', type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", default: "'center'", description: 'Vị trí hiển thị của modal trên màn hình.' },
-    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.' },
+    {
+      name: '[(isOpen)]',
+      type: 'boolean (model signal)',
+      default: 'false',
+      description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'",
+      description: 'Kích thước chiều rộng tối đa của modal.',
+    },
+    {
+      name: 'backdrop',
+      type: "'static' | 'dynamic'",
+      default: "'dynamic'",
+      description:
+        "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape.",
+    },
+    {
+      name: 'placement',
+      type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      default: "'center'",
+      description: 'Vị trí hiển thị của modal trên màn hình.',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'true',
+      description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.',
+    },
   ];
 
   readonly modalEvents: DocApiEvent[] = [
-    { name: 'opened', type: 'void', description: 'Sự kiện kích hoạt ngay sau khi modal được mở ra.' },
-    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi modal hoàn tất việc đóng lại.' },
+    {
+      name: 'opened',
+      type: 'void',
+      description: 'Sự kiện kích hoạt ngay sau khi modal được mở ra.',
+    },
+    {
+      name: 'closed',
+      type: 'void',
+      description: 'Sự kiện kích hoạt khi modal hoàn tất việc đóng lại.',
+    },
   ];
 
   readonly modalMethods: DocApiMethod[] = [
-    { name: 'show()', parameters: '()', returnType: 'void', description: 'Mở hiển thị modal và phát ra sự kiện (opened).' },
-    { name: 'hide()', parameters: '()', returnType: 'void', description: 'Đóng modal và phát ra sự kiện (closed).' },
-    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Chuyển đổi qua lại giữa hiển thị và ẩn.' },
-    { name: 'isVisible()', parameters: '()', returnType: 'boolean', description: 'Trả về trạng thái hiện tại (true nếu đang mở).' },
+    {
+      name: 'show()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Mở hiển thị modal và phát ra sự kiện (opened).',
+    },
+    {
+      name: 'hide()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Đóng modal và phát ra sự kiện (closed).',
+    },
+    {
+      name: 'toggle()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Chuyển đổi qua lại giữa hiển thị và ẩn.',
+    },
+    {
+      name: 'isVisible()',
+      parameters: '()',
+      returnType: 'boolean',
+      description: 'Trả về trạng thái hiện tại (true nếu đang mở).',
+    },
   ];
 }

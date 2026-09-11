@@ -1,13 +1,27 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { TabsComponent, TabItemComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tabs-doc',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    TabsComponent,
+    TabItemComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+  ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -309,37 +323,39 @@ export class NavItemStatesExampleComponent {
       name: 'variant',
       type: "'default' | 'border-bottom' | 'pills' | 'button' | 'button-group' | 'vertical-pills' | 'vertical-list'",
       default: "'default'",
-      description: 'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).'
+      description:
+        'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).',
     },
     {
       name: 'mobile',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Thuộc tính Mobile (False · True) theo Figma: Tự động chuyển sang Dropdown Select hoặc Xếp dọc khối nút bấm.'
+      description:
+        'Thuộc tính Mobile (False · True) theo Figma: Tự động chuyển sang Dropdown Select hoặc Xếp dọc khối nút bấm.',
     },
     {
       name: 'size',
       type: "'sm' | 'md' | 'lg'",
       default: "'md'",
-      description: 'Kích thước padding, font-size của nút tab.'
+      description: 'Kích thước padding, font-size của nút tab.',
     },
     {
       name: 'selectedIndex',
       type: 'model<number>',
       default: '0',
-      description: 'Index tab được kích hoạt (hỗ trợ two-way binding [(selectedIndex)]).'
+      description: 'Index tab được kích hoạt (hỗ trợ two-way binding [(selectedIndex)]).',
     },
     {
       name: 'fullWidth',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Kéo giãn các nút tab chia đều toàn bộ chiều rộng.'
+      description: 'Kéo giãn các nút tab chia đều toàn bộ chiều rộng.',
     },
     {
       name: 'mobileDropdown',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.'
+      description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.',
     },
   ];
 
@@ -347,12 +363,12 @@ export class NavItemStatesExampleComponent {
     {
       name: 'selectedIndexChange',
       type: 'output<number>',
-      description: 'Bắn ra index tab mới khi người dùng click chọn tab.'
+      description: 'Bắn ra index tab mới khi người dùng click chọn tab.',
     },
     {
       name: 'tabChange',
       type: 'output<{ index: number; id?: string; title: string }>',
-      description: 'Sự kiện chứa dữ liệu chi tiết của tab được chọn.'
+      description: 'Sự kiện chứa dữ liệu chi tiết của tab được chọn.',
     },
   ];
 
@@ -361,19 +377,19 @@ export class NavItemStatesExampleComponent {
       name: 'selectTab(index)',
       parameters: 'index: number',
       returnType: 'void',
-      description: 'Chuyển đổi trực tiếp tới tab theo index chỉ định.'
+      description: 'Chuyển đổi trực tiếp tới tab theo index chỉ định.',
     },
     {
       name: 'nextTab()',
       parameters: '()',
       returnType: 'void',
-      description: 'Chuyển sang tab kế tiếp.'
+      description: 'Chuyển sang tab kế tiếp.',
     },
     {
       name: 'prevTab()',
       parameters: '()',
       returnType: 'void',
-      description: 'Chuyển lùi về tab trước đó.'
+      description: 'Chuyển lùi về tab trước đó.',
     },
   ];
 
@@ -382,37 +398,37 @@ export class NavItemStatesExampleComponent {
       name: 'label',
       type: 'input<string>',
       default: "''",
-      description: 'Nhãn tiêu đề của tab (prop Text trong Figma).'
+      description: 'Nhãn tiêu đề của tab (prop Text trong Figma).',
     },
     {
       name: 'icon',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Tên biểu tượng (Lucide icon) đặt trước tiêu đề.'
+      description: 'Tên biểu tượng (Lucide icon) đặt trước tiêu đề.',
     },
     {
       name: 'badge',
       type: 'input<string | number | null>',
       default: 'null',
-      description: 'Huy hiệu số đếm gắn kèm.'
+      description: 'Huy hiệu số đếm gắn kèm.',
     },
     {
       name: 'helper',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).'
+      description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).',
     },
     {
       name: 'avatar',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Đường dẫn ảnh đại diện (dùng cho Type = User select trong Figma).'
+      description: 'Đường dẫn ảnh đại diện (dùng cho Type = User select trong Figma).',
     },
     {
       name: 'disabled',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).'
+      description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).',
     },
   ];
 }

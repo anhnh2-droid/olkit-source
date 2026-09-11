@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,7 +11,10 @@ import {
   RatingComponent,
   ProgressComponent,
 } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 export interface AssignmentRecord {
@@ -54,6 +58,7 @@ export interface StudentScoreRecord {
     ProgressComponent,
     DocApiTableComponent,
     DocExampleComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -243,7 +248,7 @@ export class TableDocComponent {
 
   toggleItem(id: string): void {
     this.assignments.update((list) =>
-      list.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item))
+      list.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item)),
     );
     const allChecked = this.assignments().every((item) => item.selected);
     this.selectAll.set(allChecked);
