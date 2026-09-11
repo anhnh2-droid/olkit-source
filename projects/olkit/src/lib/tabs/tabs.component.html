@@ -40,7 +40,7 @@
         mobile() && (variant() === 'button' || variant() === 'boxed')
           ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs w-full max-w-md'
           : mobile() && variant() === 'button-group'
-            ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs divide-y divide-gray-200 dark:divide-gray-800 overflow-hidden w-full max-w-md'
+            ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs divide-y divide-default overflow-hidden w-full max-w-md'
             : isVertical()
               ? variant() === 'vertical-list'
                 ? 'w-full md:w-64 shrink-0'
@@ -48,7 +48,7 @@
               : variant() === 'button' || variant() === 'boxed'
                 ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
                 : variant() === 'button-group'
-                  ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex divide-x divide-gray-200 dark:divide-gray-800 overflow-hidden max-w-full overflow-x-auto'
+                  ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
                   : variant() === 'border-bottom' || variant() === 'underline'
                     ? 'border-b border-default w-full'
                     : 'w-full'
@@ -100,15 +100,15 @@
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
                   : variant() === 'default'
                     ? i === currentIndex()
-                      ? 'text-brand-700 dark:text-brand-400 font-semibold'
-                      : 'text-body hover:text-gray-900 dark:hover:text-white'
+                      ? 'text-fg-brand font-semibold'
+                      : 'text-body hover:text-heading'
                     : variant() === 'border-bottom' || variant() === 'underline'
                       ? i === currentIndex()
-                        ? 'border-b-2 border-brand-700 text-brand-700 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
-                        : 'border-b-2 border-transparent text-body hover:text-gray-900 hover:border-gray-300 dark:hover:text-white pb-3 -mb-px'
+                        ? 'border-b-2 border-brand text-fg-brand font-semibold pb-3 -mb-px'
+                        : 'border-b-2 border-transparent text-body hover:text-heading hover:border-default-strong pb-3 -mb-px'
                       : variant() === 'pills'
                         ? i === currentIndex()
-                          ? 'bg-brand-700 text-white font-medium rounded-full shadow-xs dark:bg-brand-600'
+                          ? 'bg-brand text-white font-medium rounded-full shadow-xs'
                           : 'text-gray-600 hover:bg-gray-100 rounded-full dark:text-gray-300 dark:hover:bg-gray-800'
                         : variant() === 'button' || variant() === 'boxed'
                           ? i === currentIndex()
