@@ -201,12 +201,12 @@ describe('OlSpinnerComponent', () => {
       expect(container?.classList.contains('text-emerald-600')).toBe(true);
     });
 
-    it('should apply warning color (text-amber-500)', () => {
+    it('should apply warning color (text-yellow-500)', () => {
       fixture.componentRef.setInput('color', 'warning');
       fixture.detectChanges();
 
       const container = compiled.querySelector('[role="status"]');
-      expect(container?.classList.contains('text-amber-500')).toBe(true);
+      expect(container?.classList.contains('text-yellow-500')).toBe(true);
     });
 
     it('should apply danger color (text-rose-600)', () => {

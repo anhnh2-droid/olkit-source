@@ -10,8 +10,8 @@ const THEME_CLASSES: Record<string, string[]> = {
   brand: ['bg-brand-50', 'border-brand-200', 'text-brand-900'],
   // Theme=Danger: bg-danger-soft #FEF0F2, border-danger-subtle #FFCCD3, text-fg-danger-strong #8B0836
   danger: ['bg-red-50', 'border-red-200', 'text-red-900'],
-  // Theme=Warning dùng thang orange, KHÔNG phải amber
-  warning: ['bg-orange-50', 'border-orange-200', 'text-orange-900'],
+  // Theme=Warning dùng thang yellow: nền vàng nhạt, chữ vàng đậm (5.52:1)
+  warning: ['bg-yellow-50', 'border-yellow-200', 'text-yellow-800'],
   // Theme=Success: bg-success-soft #ECFDF5, border-success-subtle #A4F4CF
   success: ['bg-green-50', 'border-green-200', 'text-green-900'],
   // Theme=Gray: chữ dùng text-heading #101828 (không phải gray-600 #4A5565)

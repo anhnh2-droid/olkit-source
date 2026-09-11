@@ -132,12 +132,12 @@ export class BadgeComponent {
         break;
       case 'warning':
         classes.push(
-          'bg-orange-50',
-          'border-orange-200',
-          'text-orange-900',
-          'dark:bg-amber-950/60',
-          'dark:border-amber-900',
-          'dark:text-amber-300'
+          'bg-yellow-50',
+          'border-yellow-200',
+          'text-yellow-800',
+          'dark:bg-yellow-950/60',
+          'dark:border-yellow-900',
+          'dark:text-yellow-300'
         );
         break;
       case 'success':
@@ -185,7 +185,7 @@ export class BadgeComponent {
       case 'danger':
         return 'bg-red-700 dark:bg-rose-400';
       case 'warning':
-        return 'bg-orange-500 dark:bg-amber-400';
+        return 'bg-yellow-400 dark:bg-yellow-500';
       case 'success':
         return 'bg-green-700 dark:bg-emerald-400';
       case 'white':

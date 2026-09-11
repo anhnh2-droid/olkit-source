@@ -61,8 +61,8 @@ describe('ButtonComponent', () => {
       { color: 'success', expect: ['bg-green-700', 'hover:bg-green-800'] },
       // Danger #C70036 / hover #A50036
       { color: 'danger', expect: ['bg-red-700', 'hover:bg-red-800'] },
-      // Warning #B43403 / hover #8A2C0D — bậc 700/800, không phải 500/600
-      { color: 'warning', expect: ['bg-orange-700', 'hover:bg-orange-800'] },
+      // Warning nền vàng #FFC022 / hover #FFB000, chữ tối — bậc 700/800, không phải 500/600
+      { color: 'warning', expect: ['bg-yellow-400', 'hover:bg-yellow-500'] },
       // Dark #1E2939 / hover #101828
       { color: 'dark', expect: ['bg-gray-800', 'hover:bg-gray-900'] },
       // Ghost: trong suốt, hover #F9FAFB

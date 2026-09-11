@@ -74,7 +74,7 @@ export class OlSpinnerComponent {
    * - brand: border-brand-600 (default)
    * - white: border-white
    * - success: border-emerald-600
-   * - warning: border-amber-500
+   * - warning: border-yellow-500
    * - danger: border-rose-600
    * - gray: border-gray-400
    */
@@ -104,7 +104,7 @@ export class OlSpinnerComponent {
         classes.push('text-emerald-600');
         break;
       case 'warning':
-        classes.push('text-amber-500');
+        classes.push('text-yellow-500');
         break;
       case 'danger':
         classes.push('text-rose-600');

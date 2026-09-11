@@ -16,7 +16,7 @@ export type BannerPosition = 'top-fixed' | 'top-sticky' | 'inline' | 'bottom-flo
 const VARIANT_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-brand-700 text-white dark:bg-brand-800',
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
-  warning: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-900',
+  warning: 'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-yellow-200 dark:border-yellow-900',
   dark: 'bg-gray-900 text-white dark:bg-gray-950',
   subtle: 'bg-gray-50 text-gray-900 border-default-medium dark:bg-gray-800 dark:text-gray-100',
 };
@@ -31,7 +31,7 @@ const POSITION_CLASSES: Record<BannerPosition, string> = {
 const BADGE_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-white/20 text-white',
   gradient: 'bg-white/20 text-white',
-  warning: 'bg-amber-200 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
+  warning: 'bg-yellow-200 text-yellow-950 dark:bg-yellow-900 dark:text-yellow-200',
   dark: 'bg-white/10 text-white',
   subtle: 'bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-gray-100',
 };
@@ -111,7 +111,7 @@ export class OlBannerComponent implements OnInit {
     const variant = this.variant();
 
     if (variant === 'warning') {
-      return 'text-amber-600 hover:bg-amber-100 dark:text-amber-200 dark:hover:bg-amber-900/40';
+      return 'text-yellow-800 hover:bg-yellow-100 dark:text-yellow-300 dark:hover:bg-yellow-900/40';
     }
 
     if (variant === 'subtle') {

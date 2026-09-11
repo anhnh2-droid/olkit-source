@@ -31,7 +31,7 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus:ring-rose-300 dark:bg-rose-500 dark:hover:bg-rose-600 dark:focus:ring-rose-800',
   warning:
-    'bg-amber-600 text-white hover:bg-amber-700 active:bg-amber-800 focus:ring-amber-300 dark:bg-amber-500 dark:hover:bg-amber-600 dark:focus:ring-amber-800',
+    'bg-yellow-400 text-black hover:bg-yellow-500 active:bg-yellow-600 focus:ring-yellow-300 dark:bg-yellow-500 dark:hover:bg-yellow-600 dark:focus:ring-yellow-800',
 };
 
 @Component({

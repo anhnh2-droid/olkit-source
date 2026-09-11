@@ -241,17 +241,17 @@ export class ButtonComponent {
         case 'yellow':
         case 'warning':
           classes.push(
-            'text-orange-500',
+            'text-yellow-800',
             'border',
-            'border-orange-500',
-            'hover:bg-orange-500',
-            'hover:text-white',
-            'active:bg-orange-600',
+            'border-yellow-400',
+            'hover:bg-yellow-400',
+            'hover:text-black',
+            'active:bg-yellow-500',
             'focus:ring-warning-subtle',
-            'dark:border-orange-500',
-            'dark:text-orange-400',
-            'dark:hover:bg-orange-600',
-            'dark:hover:text-white',
+            'dark:border-yellow-500',
+            'dark:text-yellow-300',
+            'dark:hover:bg-yellow-500',
+            'dark:hover:text-black',
           );
           break;
         case 'purple':
@@ -430,18 +430,18 @@ export class ButtonComponent {
           break;
         case 'yellow':
         case 'warning':
-          // Figma ol-button Warning: nền orange/700 #B43403, hover orange/800
-          // #8A2C0D. Trước đây code lấy bậc 500/600 nên ra cam sáng hơn hẳn
-          // thiết kế (#FF5A1F) và chữ trắng không đủ tương phản.
+          // Figma ol-button Warning: nền VÀNG tươi yellow-400 #FFC022, hover
+          // yellow-500. Vàng tươi không làm chữ được (1.64:1) nên chữ phải TỐI
+          // #101828 — đạt 10.83:1 trên nền vàng.
           classes.push(
-            'text-white',
-            'bg-orange-700',
+            'text-black',
+            'bg-yellow-400',
             'border-transparent',
-            'hover:bg-orange-800',
-            'active:bg-orange-900',
+            'hover:bg-yellow-500',
+            'active:bg-yellow-600',
             'focus:ring-warning-subtle',
-            'dark:bg-orange-700',
-            'dark:hover:bg-orange-800',
+            'dark:bg-yellow-500',
+            'dark:hover:bg-yellow-600',
           );
           break;
         case 'purple':

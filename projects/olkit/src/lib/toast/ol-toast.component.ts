@@ -31,7 +31,7 @@ const TYPE_CLASSES: Record<string, string> = {
 const PROGRESS_BAR_CLASSES: Record<string, string> = {
   success: 'bg-emerald-500/80 dark:bg-emerald-400/80',
   danger: 'bg-rose-500/80 dark:bg-rose-400/80',
-  warning: 'bg-amber-500/80 dark:bg-amber-400/80',
+  warning: 'bg-yellow-400/80 dark:bg-yellow-500/80',
   info: 'bg-brand-500/80 dark:bg-brand-400/80',
   neutral: 'bg-gray-400/80 dark:bg-gray-500/80',
 };
@@ -47,7 +47,7 @@ const AUTO_ICONS: Record<string, string> = {
 const ICON_CLASSES: Record<string, string> = {
   success: 'text-emerald-600 dark:text-emerald-400',
   danger: 'text-rose-600 dark:text-rose-400',
-  warning: 'text-amber-600 dark:text-amber-400',
+  warning: 'text-yellow-800 dark:text-yellow-300',
   info: 'text-brand-600 dark:text-brand-400',
   neutral: 'text-body',
 };

@@ -85,9 +85,9 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const classes = component.bannerClasses();
-      expect(classes).toContain('bg-amber-50');
-      expect(classes).toContain('text-amber-900');
-      expect(classes).toContain('border-amber-200');
+      expect(classes).toContain('bg-yellow-50');
+      expect(classes).toContain('text-yellow-800');
+      expect(classes).toContain('border-yellow-200');
       expect(classes).toContain('border-b');
     });
 
@@ -179,8 +179,8 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const badgeClasses = component.badgeClasses();
-      expect(badgeClasses).toContain('bg-amber-200');
-      expect(badgeClasses).toContain('text-amber-900');
+      expect(badgeClasses).toContain('bg-yellow-200');
+      expect(badgeClasses).toContain('text-yellow-950');
     });
   });
 
@@ -345,8 +345,8 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const classes = component.dismissButtonClasses();
-      expect(classes).toContain('text-amber-600');
-      expect(classes).toContain('hover:bg-amber-100');
+      expect(classes).toContain('text-yellow-800');
+      expect(classes).toContain('hover:bg-yellow-100');
     });
 
     it('should apply correct dismiss button classes for subtle variant', () => {

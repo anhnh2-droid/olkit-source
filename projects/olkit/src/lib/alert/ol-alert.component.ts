@@ -133,7 +133,7 @@ export class OlAlertComponent {
         classes.push('text-emerald-600', 'dark:text-emerald-400');
         break;
       case 'warning':
-        classes.push('text-amber-600', 'dark:text-amber-400');
+        classes.push('text-yellow-800', 'dark:text-yellow-300');
         break;
       case 'danger':
         classes.push('text-rose-600', 'dark:text-rose-400');
@@ -165,7 +165,7 @@ export class OlAlertComponent {
       case 'success':
         return `${base} text-emerald-600 hover:bg-emerald-100 focus:ring-emerald-200 dark:text-emerald-400 dark:hover:bg-emerald-900/30 dark:focus:ring-emerald-800`;
       case 'warning':
-        return `${base} text-amber-600 hover:bg-amber-100 focus:ring-amber-200 dark:text-amber-400 dark:hover:bg-amber-900/30 dark:focus:ring-amber-800`;
+        return `${base} text-yellow-800 hover:bg-yellow-100 focus:ring-yellow-200 dark:text-amber-400 dark:hover:bg-amber-900/30 dark:focus:ring-amber-800`;
       case 'danger':
         return `${base} text-rose-600 hover:bg-rose-100 focus:ring-rose-200 dark:text-rose-400 dark:hover:bg-rose-900/30 dark:focus:ring-rose-800`;
       case 'info':
@@ -237,7 +237,7 @@ export class OlAlertComponent {
         classes.push('bg-emerald-600', 'dark:bg-emerald-600');
         break;
       case 'warning':
-        classes.push('bg-amber-600', 'dark:bg-amber-600');
+        classes.push('bg-yellow-400', 'dark:bg-yellow-500');
         break;
       case 'danger':
         classes.push('bg-rose-600', 'dark:bg-rose-600');
@@ -265,10 +265,10 @@ export class OlAlertComponent {
         break;
       case 'warning':
         classes.push(
-          'text-amber-800',
-          'border-amber-500',
-          'dark:text-amber-300',
-          'dark:border-amber-600'
+          'text-yellow-800',
+          'border-yellow-400',
+          'dark:text-yellow-300',
+          'dark:border-yellow-500'
         );
         break;
       case 'danger':
