@@ -48,4 +48,3 @@ export class SelectComponent {
   readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
   readonly id = input<string>('');
 }
-

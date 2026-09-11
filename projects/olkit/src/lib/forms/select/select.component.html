@@ -12,7 +12,6 @@
       </label>
     </div>
   }
-
   <div class="relative flex items-center w-full">
     @if (leftIcon()) {
       <div
@@ -21,7 +20,6 @@
         <ng-content select="[leftIcon]" />
       </div>
     }
-
     <select
       [id]="inputId()"
       [attr.aria-invalid]="ariaInvalid()"
@@ -64,7 +62,6 @@
         <ng-content />
       }
     </select>
-
     <!-- Chevron Down Icon -->
     <div
       class="absolute inset-y-0 inset-e-0 flex items-center pe-3.5 pointer-events-none text-body-subtle"
@@ -74,16 +71,12 @@
       </svg>
     </div>
   </div>
-
   @if (helperText()) {
     <p
       class="mt-1.5 text-xs"
       [class.text-body]="state() === 'default'"
-      [class.dark:text-gray-400]="state() === 'default'"
       [class.text-fg-danger-strong]="state() === 'error'"
-      [class.dark:text-red-400]="state() === 'error'"
       [class.text-fg-success-strong]="state() === 'success'"
-      [class.dark:text-green-400]="state() === 'success'"
     >
       {{ helperText() }}
     </p>
