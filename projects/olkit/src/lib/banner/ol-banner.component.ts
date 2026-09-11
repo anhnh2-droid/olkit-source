@@ -18,7 +18,7 @@ const VARIANT_CLASSES: Record<BannerVariant, string> = {
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
   warning: 'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-yellow-200 dark:border-yellow-900',
   dark: 'bg-gray-900 text-white dark:bg-gray-950',
-  subtle: 'bg-gray-50 text-gray-900 border-default-medium dark:bg-gray-800 dark:text-gray-100',
+  subtle: 'bg-gray-50 text-heading border-default-medium dark:bg-gray-800',
 };
 
 const POSITION_CLASSES: Record<BannerPosition, string> = {
@@ -33,7 +33,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
   gradient: 'bg-white/20 text-white',
   warning: 'bg-yellow-200 text-yellow-950 dark:bg-yellow-900 dark:text-yellow-200',
   dark: 'bg-white/10 text-white',
-  subtle: 'bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-gray-100',
+  subtle: 'bg-gray-200 text-heading dark:bg-gray-700',
 };
 
 /**

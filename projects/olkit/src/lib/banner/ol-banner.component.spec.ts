@@ -106,7 +106,8 @@ describe('OlBannerComponent', () => {
 
       const classes = component.bannerClasses();
       expect(classes).toContain('bg-gray-50');
-      expect(classes).toContain('text-gray-900');
+      // text-gray-900 + dark:text-gray-100 nay gộp thành token --text-heading
+      expect(classes).toContain('text-heading');
       expect(classes).toContain('border-b');
     });
   });
