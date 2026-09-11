@@ -101,12 +101,12 @@ export class DropdownDocComponent {
   // 1. Default Dropdown
   readonly defaultHtml = `<ol-dropdown label="Menu thao tác">
   <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
-  <ol-dropdown-item icon="adjustments-horizontal" label="Cài đặt tài khoản" href="#settings" />
+  <ol-dropdown-item icon="cog" label="Cài đặt tài khoản" href="#settings" />
   <ol-dropdown-item icon="lock" label="Đổi mật khẩu" href="#security" />
   <ol-dropdown-item icon="bell" label="Thông báo" href="#notifications" />
   <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
   <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
-  <ol-dropdown-item icon="arrow-right-to-bracket" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
+  <ol-dropdown-item icon="arrow-right" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
 </ol-dropdown>`;
 
   readonly defaultTs = `import { Component } from '@angular/core';
@@ -139,7 +139,7 @@ export class DefaultDropdownDemoComponent {
   </div>
 
   <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
-  <ol-dropdown-item icon="adjustments-horizontal" label="Cài đặt tài khoản" href="#settings" />
+  <ol-dropdown-item icon="cog" label="Cài đặt tài khoản" href="#settings" />
   <ol-dropdown-item icon="lock" label="Bảo mật & Mật khẩu" href="#security" />
   <ol-dropdown-item icon="bell" label="Cài đặt thông báo" href="#notifications" />
   <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
@@ -157,7 +157,7 @@ export class DefaultDropdownDemoComponent {
 
   <!-- PRO Upgrade CTA -->
   <ol-dropdown-item icon="rocket" label="Nâng cấp PRO" href="#upgrade" class="text-brand-600 font-semibold" />
-  <ol-dropdown-item icon="arrow-right-to-bracket" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
+  <ol-dropdown-item icon="arrow-right" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
 </ol-dropdown>`;
 
   readonly userProfileTs = `import { Component, signal } from '@angular/core';
@@ -194,21 +194,21 @@ export class UserProfileDropdownDemoComponent {
   // 3. With Shortcuts & Submenu
   readonly shortcutsHtml = `<ol-dropdown label="Định dạng văn bản" menuClass="w-56">
   <ol-dropdown-item icon="letter-bold" label="Đậm" kbd="⌘B" />
-  <ol-dropdown-item icon="letter-italic" label="Nghiêng" kbd="⌘I" />
-  <ol-dropdown-item icon="letter-underline" label="Gạch chân" kbd="⌘U" />
-  <ol-dropdown-item icon="text-slash" label="Gạch ngang" kbd="⌘X" />
+  <ol-dropdown-item icon="italic" label="Nghiêng" kbd="⌘I" />
+  <ol-dropdown-item icon="underline" label="Gạch chân" kbd="⌘U" />
+  <ol-dropdown-item icon="text-strike" label="Gạch ngang" kbd="⌘X" />
   <ol-dropdown-item icon="link" label="Tạo liên kết" kbd="⌘K" />
 
   <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
 
-  <ol-dropdown-item icon="ordered-list" label="Danh sách số" kbd="⌘8" [selected]="true" />
+  <ol-dropdown-item icon="list-ol" label="Danh sách số" kbd="⌘8" [selected]="true" />
   <ol-dropdown-item icon="list" label="Danh sách chấm" kbd="⌘7" />
 
   <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
 
-  <ol-dropdown-item icon="font-family" label="Phông chữ" suffixIcon="chevron-right" />
-  <ol-dropdown-item icon="text-size" label="Cỡ chữ" suffixIcon="chevron-right" />
-  <ol-dropdown-item icon="font-color" label="Màu chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="text" label="Phông chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="font-size" label="Cỡ chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="palette" label="Màu chữ" suffixIcon="chevron-right" />
 </ol-dropdown>`;
 
   readonly shortcutsTs = `import { Component } from '@angular/core';
@@ -720,7 +720,7 @@ export class IllustrationDropdownDemoComponent {}`;
     </a>
 
     <a href="#settings" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
-      <ol-icon name="adjustments-vertical" size="lg" />
+      <ol-icon name="cog" size="lg" />
       <span class="text-[11px] font-medium">Cài đặt</span>
     </a>
 
@@ -735,7 +735,7 @@ export class IllustrationDropdownDemoComponent {}`;
     </a>
 
     <a href="#chat" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-brand-50 dark:bg-blue-950/50 text-brand-700 dark:text-blue-300 font-semibold transition-colors text-center">
-      <ol-icon name="message-square" size="lg" color="brand" />
+      <ol-icon name="message" size="lg" color="brand" />
       <span class="text-[11px]">Trò chuyện</span>
     </a>
 
@@ -953,7 +953,7 @@ export class FormSelectsDropdownDemoComponent {
       type="button"
       class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 shadow-2xs transition-colors cursor-pointer"
     >
-      <ol-icon name="dots-horizontal" size="sm" />
+      <ol-icon name="more-horizontal" size="sm" />
     </button>
     <ol-dropdown-item icon="arrow-right" label="Chia sẻ link" />
     <ol-dropdown-item icon="download" label="Tải xuống tài liệu" />

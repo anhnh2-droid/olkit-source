@@ -1,4 +1,55 @@
-@if (card()) {
+@if (standalone()) {
+  <!-- Standalone Checkbox (no label wrapper) -->
+  <input
+    #nativeInput
+    [id]="inputId()"
+    type="checkbox"
+    [ngModel]="checked()"
+    (ngModelChange)="onModelChange($event)"
+    [disabled]="disabled()"
+    class="sr-only"
+  />
+  <div
+    class="rounded border transition-colors duration-150 flex items-center justify-center shrink-0 cursor-pointer"
+    [style.border-radius.px]="4"
+    [class.w-4]="size() === 'sm' || size() === 'md'"
+    [class.h-4]="size() === 'sm' || size() === 'md'"
+    [class.w-5]="size() === 'lg'"
+    [class.h-5]="size() === 'lg'"
+    [class.bg-brand-700]="(checked() || indeterminate()) && !disabled()"
+    [class.border-brand-700]="(checked() || indeterminate()) && !disabled()"
+    [class.dark:bg-brand-600]="(checked() || indeterminate()) && !disabled()"
+    [class.dark:border-brand-600]="(checked() || indeterminate()) && !disabled()"
+    [class.bg-white]="!checked() && !indeterminate() && !disabled()"
+    [class.border-gray-300]="!checked() && !indeterminate() && !disabled()"
+    [class.dark:bg-slate-800]="!checked() && !indeterminate() && !disabled()"
+    [class.dark:border-slate-600]="!checked() && !indeterminate() && !disabled()"
+    [class.bg-gray-100]="disabled()"
+    [class.border-gray-300]="disabled()"
+    [class.opacity-50]="disabled()"
+    [class.cursor-not-allowed]="disabled()"
+    (click)="!disabled() && onModelChange(!checked())"
+  >
+    <svg
+      class="w-3 h-3 text-white transition-transform duration-100"
+      [class.opacity-100]="checked() && !indeterminate()"
+      [class.scale-100]="checked() && !indeterminate()"
+      [class.opacity-0]="!checked() || indeterminate()"
+      [class.scale-75]="!checked() || indeterminate()"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      viewBox="0 0 24 24"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    @if (indeterminate()) {
+      <svg class="w-3 h-3 text-white absolute" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+      </svg>
+    }
+  </div>
+} @else if (card()) {
   <!-- Card Checkbox Layout -->
   <label
     [for]="inputId()"
@@ -31,6 +82,7 @@
     <div class="flex items-center h-5 mt-0.5 shrink-0">
       <div
         class="rounded border transition-colors duration-150 flex items-center justify-center shrink-0"
+        [style.border-radius.px]="4"
         [class.w-4]="size() === 'sm' || size() === 'md'"
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"
@@ -101,6 +153,7 @@
     <div class="flex items-center h-5 shrink-0">
       <div
         class="rounded border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand-600"
+        [style.border-radius.px]="4"
         [class.w-4]="size() === 'sm' || size() === 'md'"
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"

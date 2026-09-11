@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { ButtonComponent } from '@edmicro/olkit';
+import { ButtonComponent, IconComponent } from '@edmicro/olkit';
 
 export interface CodeLine {
   number: number;
@@ -11,7 +11,7 @@ export interface CodeLine {
 @Component({
   selector: 'app-doc-example',
   standalone: true,
-  imports: [CommonModule, ButtonComponent],
+  imports: [CommonModule, ButtonComponent, IconComponent],
   templateUrl: './doc-example.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

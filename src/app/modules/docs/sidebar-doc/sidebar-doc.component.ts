@@ -84,9 +84,9 @@ export class SidebarDocComponent {
       <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
     </ol-sidebar-submenu>
 
-    <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+    <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
     <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
-    <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+    <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
   </ol-sidebar-group>
 
   <!-- 3. Footer: Action Buttons (Figma #1149:82654) -->
@@ -99,7 +99,7 @@ export class SidebarDocComponent {
         <ol-icon name="globe" size="sm"></ol-icon>
       </button>
       <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Tuỳ chỉnh">
-        <ol-icon name="adjustments-vertical" size="sm"></ol-icon>
+        <ol-icon name="cog" size="sm"></ol-icon>
       </button>
     </div>
   </div>
@@ -156,10 +156,10 @@ export class DefaultSidebarComponent {
         <ol-icon name="folder" size="md"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Giao dịch">
-        <ol-icon name="cash-register" size="md"></ol-icon>
+        <ol-icon name="calculator" size="md"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Bảng điểm">
-        <ol-icon name="insert-table-alt" size="md"></ol-icon>
+        <ol-icon name="table" size="md"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tài khoản">
         <ol-icon name="user-circle" size="md"></ol-icon>
@@ -178,7 +178,7 @@ export class DefaultSidebarComponent {
         <ol-icon name="database" size="sm"></ol-icon>
       </button>
       <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Trợ giúp">
-        <ol-icon name="life-saver" size="sm"></ol-icon>
+        <ol-icon name="help-circle" size="sm"></ol-icon>
       </button>
     </div>
   </div>
@@ -210,9 +210,9 @@ export class DefaultSidebarComponent {
           <ol-sidebar-item [dot]="true">Báo cáo</ol-sidebar-item>
           <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
         </ol-sidebar-submenu>
-        <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+        <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
         <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
-        <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+        <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
       </div>
     </div>
 
@@ -225,7 +225,7 @@ export class DefaultSidebarComponent {
           <div class="text-2xs text-gray-400 truncate">Giáo viên Toán</div>
         </div>
       </div>
-      <ol-icon name="chevron-sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
+      <ol-icon name="sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
     </div>
   </div>
 </div>`;
@@ -284,7 +284,7 @@ export class DoubleSidebarComponent {
       <div class="text-2xs text-gray-400">Giáo viên Toán</div>
     </div>
   </div>
-  <ol-icon name="chevron-sort" size="xs" class="text-gray-400"></ol-icon>
+  <ol-icon name="sort" size="xs" class="text-gray-400"></ol-icon>
 </div>`;
 
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
@@ -307,12 +307,12 @@ export class SidebarHeadersComponent {}`;
 <ol-sidebar-item icon="check-circle" [active]="true">Bài tập</ol-sidebar-item>
 
 <!-- 3. Type=With badge (#1149:82710) -->
-<ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+<ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
 
 <!-- 4. State=Title (#3197:18998) -->
 <ol-sidebar-group title="QUẢN LÝ HỆ THỐNG">
   <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
-  <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+  <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
 </ol-sidebar-group>`;
 
   readonly sidebarItemStatesTs = `import { Component } from '@angular/core';
