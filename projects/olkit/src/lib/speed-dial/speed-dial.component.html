@@ -1,25 +1,23 @@
 <!-- Optional Backdrop -->
 @if (backdrop() && isOpen()) {
-  <div 
+  <div
     class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-xs z-drawer transition-opacity"
     (click)="close()"
     (mouseenter)="onBackdropMouseEnter()"
   ></div>
 }
 
-<div 
-  [class]="containerClasses()"
-  (mouseenter)="onMouseEnter()"
-  (mouseleave)="onMouseLeave()"
->
+<div [class]="containerClasses()" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
   <!-- Action Items List / Menu -->
   @if (isOpen()) {
-    <div 
+    <div
       animate.enter="menu-scale-enter"
       animate.leave="menu-scale-leave"
       [class]="itemsContainerClasses()"
       role="menu"
-      [attr.aria-orientation]="direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'"
+      [attr.aria-orientation]="
+        direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'
+      "
     >
       @if (actions().length > 0) {
         @for (action of actions(); track action.id || action.label) {
@@ -54,7 +52,11 @@
               [attr.aria-label]="action.label"
             >
               @if (action.icon) {
-                <ol-icon [name]="action.icon" size="md" class="transition-transform group-hover:scale-110"></ol-icon>
+                <ol-icon
+                  [name]="action.icon"
+                  size="md"
+                  class="transition-transform group-hover:scale-110"
+                ></ol-icon>
               }
             </button>
           }
@@ -77,9 +79,9 @@
     [attr.aria-label]="ariaLabel()"
     class="cursor-pointer"
   >
-    <ol-icon 
-      [name]="icon()" 
-      size="md" 
+    <ol-icon
+      [name]="icon()"
+      size="md"
       class="transition-transform duration-200"
       [class.rotate-45]="isOpen() && icon() === 'plus'"
     ></ol-icon>

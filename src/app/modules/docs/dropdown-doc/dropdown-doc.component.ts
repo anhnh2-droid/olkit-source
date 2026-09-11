@@ -196,20 +196,20 @@ export class UserProfileDropdownDemoComponent {
   // 3. With Shortcuts & Submenu
   readonly shortcutsHtml = `<ol-dropdown label="Định dạng văn bản" menuClass="w-56">
   <ol-dropdown-item icon="letter-bold" label="Đậm" kbd="⌘B" />
-  <ol-dropdown-item icon="italic" label="Nghiêng" kbd="⌘I" />
-  <ol-dropdown-item icon="underline" label="Gạch chân" kbd="⌘U" />
-  <ol-dropdown-item icon="text-strike" label="Gạch ngang" kbd="⌘X" />
+  <ol-dropdown-item icon="letter" label="Nghiêng" kbd="⌘I" />
+  <ol-dropdown-item icon="letter" label="Gạch chân" kbd="⌘U" />
+  <ol-dropdown-item icon="letter" label="Gạch ngang" kbd="⌘X" />
   <ol-dropdown-item icon="link" label="Tạo liên kết" kbd="⌘K" />
 
   <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
 
-  <ol-dropdown-item icon="list-ol" label="Danh sách số" kbd="⌘8" [selected]="true" />
+  <ol-dropdown-item icon="list" label="Danh sách số" kbd="⌘8" [selected]="true" />
   <ol-dropdown-item icon="list" label="Danh sách chấm" kbd="⌘7" />
 
   <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
 
-  <ol-dropdown-item icon="text" label="Phông chữ" suffixIcon="chevron-right" />
-  <ol-dropdown-item icon="font-size" label="Cỡ chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="document-text" label="Phông chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="document-text" label="Cỡ chữ" suffixIcon="chevron-right" />
   <ol-dropdown-item icon="palette" label="Màu chữ" suffixIcon="chevron-right" />
 </ol-dropdown>`;
 
@@ -737,7 +737,7 @@ export class IllustrationDropdownDemoComponent {}`;
     </a>
 
     <a href="#chat" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-brand-50 dark:bg-blue-950/50 text-brand-700 dark:text-blue-300 font-semibold transition-colors text-center">
-      <ol-icon name="message" size="lg" color="brand" />
+      <ol-icon name="chat-round" size="lg" color="brand" />
       <span class="text-[11px]">Trò chuyện</span>
     </a>
 
@@ -955,7 +955,7 @@ export class FormSelectsDropdownDemoComponent {
       type="button"
       class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 shadow-2xs transition-colors cursor-pointer"
     >
-      <ol-icon name="more-horizontal" size="sm" />
+      <ol-icon name="menu-dots" size="sm" />
     </button>
     <ol-dropdown-item icon="arrow-right" label="Chia sẻ link" />
     <ol-dropdown-item icon="download" label="Tải xuống tài liệu" />

@@ -76,7 +76,7 @@ export class NavbarDocComponent {
     <ol-navbar-item [active]="true" label="Trang chủ" icon="home"></ol-navbar-item>
 
     <ol-nav-dropdown label="Khóa học" icon="book-open">
-      <ol-dropdown-item icon="graduation-cap">Luyện thi THPT Quốc Gia</ol-dropdown-item>
+      <ol-dropdown-item icon="square-academic-cap">Luyện thi THPT Quốc Gia</ol-dropdown-item>
       <ol-dropdown-item icon="globe">Luyện thi IELTS & TOEIC</ol-dropdown-item>
       <ol-dropdown-item icon="bookmark">Chương trình THCS & Vào 10</ol-dropdown-item>
     </ol-nav-dropdown>
@@ -151,7 +151,7 @@ export class NavbarDocComponent {
       @if (isMobileCoursesExpanded()) {
         <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand-500/40 space-y-1.5 py-1">
           <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 text-left cursor-pointer">
-            <ol-icon name="graduation-cap" size="xs" class="text-brand-600"></ol-icon>
+            <ol-icon name="square-academic-cap" size="xs" class="text-brand-600"></ol-icon>
             <span>Luyện thi THPT Quốc Gia</span>
           </button>
           <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 text-left cursor-pointer">
@@ -557,7 +557,7 @@ export class NavbarCenteredLogoComponent {}`;
       <div class="p-2 w-80 space-y-1">
         <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer">
           <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center shrink-0">
-            <ol-icon name="graduation-cap" size="sm"></ol-icon>
+            <ol-icon name="square-academic-cap" size="sm"></ol-icon>
           </div>
           <div>
             <div class="text-xs font-bold text-gray-900 dark:text-white">Luyện thi THPT Quốc Gia</div>

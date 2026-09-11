@@ -74,7 +74,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
     [class]="activeDefaultTab() === 'classes' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
   >
-    <ol-icon name="file-lines" size="md"></ol-icon>
+    <ol-icon name="file-text" size="md"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
   </button>
   <button
@@ -114,7 +114,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-gray-200 dark:border-gray-800 cursor-pointer transition-colors"
     [class]="activeBorderedTab() === 'classes' ? 'text-brand-700 dark:text-brand-400 font-semibold bg-gray-50/50 dark:bg-gray-800/40' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
   >
-    <ol-icon name="file-lines" size="md"></ol-icon>
+    <ol-icon name="file-text" size="md"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
   </button>
   <button
@@ -183,14 +183,14 @@ export class BottomNavDocComponent {
     [class]="activeActionTab() === 'messages' ? 'text-brand-700 font-semibold' : 'text-gray-500 hover:text-gray-900 dark:text-gray-400'"
     title="Tin nhắn"
   >
-    <ol-icon name="message" size="md"></ol-icon>
+    <ol-icon name="chat-round" size="md"></ol-icon>
   </button>
 </div>
 
 <!-- 4. STYLE=PAGINATION (Figma #1146:27397 - PHÂN TRANG TÀI LIỆU & ĐỀ THI) -->
 <div class="max-w-md mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm px-4 py-2 flex items-center justify-between">
   <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Tạo mới">
-    <ol-icon name="file-plus" size="md"></ol-icon>
+    <ol-icon name="file" size="md"></ol-icon>
   </button>
   <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer" title="Đánh dấu">
     <ol-icon name="bookmark" size="md"></ol-icon>
@@ -261,7 +261,7 @@ export class BottomNavDocComponent {
       <ol-icon name="wallet" size="md"></ol-icon>
     </button>
     <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 cursor-pointer">
-      <ol-icon name="file-lines" size="md"></ol-icon>
+      <ol-icon name="file-text" size="md"></ol-icon>
     </button>
     <button type="button" class="w-9 h-9 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-xs hover:bg-brand-700 cursor-pointer">
       <ol-icon name="plus" size="md"></ol-icon>
@@ -346,7 +346,7 @@ export class BottomNavVariantsComponent {
       <ol-icon name="video" size="sm"></ol-icon>
     </button>
     <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Cảm xúc">
-      <ol-icon name="smile" size="sm"></ol-icon>
+      <ol-icon name="file-smile" size="sm"></ol-icon>
     </button>
     <button type="button" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tuỳ chỉnh">
       <ol-icon name="cog" size="sm"></ol-icon>
@@ -354,7 +354,7 @@ export class BottomNavVariantsComponent {
 
     <!-- Nút Ngắt Kết Nối Màu Đỏ Danger -->
     <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xs hover:bg-red-700 cursor-pointer" title="Rời phòng học">
-      <ol-icon name="phone-x" size="sm"></ol-icon>
+      <ol-icon name="phone" size="sm"></ol-icon>
     </button>
   </div>
 
@@ -418,7 +418,7 @@ export class BottomCallBarComponent {
         <ol-icon name="shuffle" size="sm"></ol-icon>
       </button>
       <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 cursor-pointer" title="Bài trước">
-        <ol-icon name="skip-back" size="sm"></ol-icon>
+        <ol-icon name="forward" size="sm"></ol-icon>
       </button>
       <button
         type="button"
@@ -429,7 +429,7 @@ export class BottomCallBarComponent {
         <ol-icon [name]="isPlaying() ? 'pause' : 'play'" size="xs"></ol-icon>
       </button>
       <button type="button" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 cursor-pointer" title="Bài tiếp">
-        <ol-icon name="skip-forward" size="sm"></ol-icon>
+        <ol-icon name="forward" size="sm"></ol-icon>
       </button>
       <button type="button" class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer" title="Lặp lại">
         <ol-icon name="refresh" size="sm"></ol-icon>
@@ -452,10 +452,10 @@ export class BottomCallBarComponent {
       <ol-icon name="list" size="sm"></ol-icon>
     </button>
     <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Phụ đề">
-      <ol-icon name="text" size="sm"></ol-icon>
+      <ol-icon name="document-text" size="sm"></ol-icon>
     </button>
     <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Phóng to">
-      <ol-icon name="fullscreen" size="sm"></ol-icon>
+      <ol-icon name="maximize" size="sm"></ol-icon>
     </button>
     <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Âm lượng">
       <ol-icon name="volume" size="sm"></ol-icon>

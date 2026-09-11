@@ -63,11 +63,7 @@
     <div class="py-2">
       <ol-dropdown label="Menu thao tác">
         <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
-        <ol-dropdown-item
-          icon="cog"
-          label="Cài đặt tài khoản"
-          href="#settings"
-        />
+        <ol-dropdown-item icon="cog" label="Cài đặt tài khoản" href="#settings" />
         <ol-dropdown-item icon="lock" label="Đổi mật khẩu" href="#security" />
         <ol-dropdown-item icon="bell" label="Thông báo" href="#notifications" [selected]="true" />
         <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
@@ -105,11 +101,7 @@
         </div>
 
         <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
-        <ol-dropdown-item
-          icon="cog"
-          label="Cài đặt tài khoản"
-          href="#settings"
-        />
+        <ol-dropdown-item icon="cog" label="Cài đặt tài khoản" href="#settings" />
         <ol-dropdown-item icon="lock" label="Bảo mật & Mật khẩu" href="#security" />
         <ol-dropdown-item icon="bell" label="Cài đặt thông báo" href="#notifications" />
         <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
@@ -149,20 +141,20 @@
     <div class="py-2">
       <ol-dropdown label="Định dạng văn bản" menuClass="w-56">
         <ol-dropdown-item icon="letter-bold" label="Đậm" kbd="⌘B" />
-        <ol-dropdown-item icon="letter-italic" label="Nghiêng" kbd="⌘I" />
-        <ol-dropdown-item icon="letter-underline" label="Gạch chân" kbd="⌘U" />
-        <ol-dropdown-item icon="text-slash" label="Gạch ngang" kbd="⌘X" />
+        <ol-dropdown-item icon="letter" label="Nghiêng" kbd="⌘I" />
+        <ol-dropdown-item icon="letter" label="Gạch chân" kbd="⌘U" />
+        <ol-dropdown-item icon="letter" label="Gạch ngang" kbd="⌘X" />
         <ol-dropdown-item icon="link" label="Tạo liên kết" kbd="⌘K" />
 
         <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
 
-        <ol-dropdown-item icon="ordered-list" label="Danh sách số" kbd="⌘8" [selected]="true" />
+        <ol-dropdown-item icon="list" label="Danh sách số" kbd="⌘8" [selected]="true" />
         <ol-dropdown-item icon="list" label="Danh sách chấm" kbd="⌘7" />
 
         <div class="my-1 border-t border-gray-100 dark:border-gray-800"></div>
 
-        <ol-dropdown-item icon="font-family" label="Phông chữ" suffixIcon="chevron-right" />
-        <ol-dropdown-item icon="text-size" label="Cỡ chữ" suffixIcon="chevron-right" />
+        <ol-dropdown-item icon="document-text" label="Phông chữ" suffixIcon="chevron-right" />
+        <ol-dropdown-item icon="document-text" label="Cỡ chữ" suffixIcon="chevron-right" />
         <ol-dropdown-item icon="palette" label="Màu chữ" suffixIcon="chevron-right" />
       </ol-dropdown>
     </div>
@@ -789,7 +781,7 @@
             href="#chat"
             class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 font-semibold transition-colors text-center"
           >
-            <ol-icon name="message-square" size="lg" color="brand" />
+            <ol-icon name="chat-square" size="lg" color="brand" />
             <span class="text-[11px]">Trò chuyện</span>
           </a>
 
@@ -1185,7 +1177,7 @@
           type="button"
           class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 shadow-2xs transition-colors cursor-pointer"
         >
-          <ol-icon name="dots-horizontal" size="sm" />
+          <ol-icon name="menu-dots" size="sm" />
         </button>
         <ol-dropdown-item icon="arrow-right" label="Chia sẻ link" />
         <ol-dropdown-item icon="download" label="Tải xuống tài liệu" />

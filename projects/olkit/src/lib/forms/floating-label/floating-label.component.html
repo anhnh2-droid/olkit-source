@@ -3,15 +3,21 @@
     <!-- 1. Outlined Floating Label -->
     <div class="relative w-full">
       @if (prefixIcon()) {
-        <div class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="prefixIcon()"
+            [variant]="prefixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
 
       <input
         [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"
@@ -63,8 +69,12 @@
         [class.bg-gray-100]="isFloated() && disabled() && !labelBg()"
         [class.dark:bg-gray-800]="isFloated() && disabled() && !labelBg()"
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="
+          isFloated() && isFocused() && state() === 'default' && !disabled()
+        "
+        [class.text-body-subtle]="
+          isFloated() && !isFocused() && state() === 'default' && !disabled()
+        "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
@@ -80,8 +90,14 @@
       </label>
 
       @if (suffixIcon()) {
-        <div class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="suffixIcon()"
+            [variant]="suffixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
     </div>
@@ -89,15 +105,21 @@
     <!-- 2. Filled Floating Label -->
     <div class="relative w-full">
       @if (prefixIcon()) {
-        <div class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-s-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="prefixIcon()"
+            [variant]="prefixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
 
       <input
         [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"
@@ -128,8 +150,8 @@
         [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
         [class.border-danger]="state() === 'error' && !disabled()"
         [class.border-success]="state() === 'success' && !disabled()"
-      [ngClass]="{'pb-1.5': size() === 'md'}"
-    />
+        [ngClass]="{ 'pb-1.5': size() === 'md' }"
+      />
 
       <label
         [for]="inputId()"
@@ -147,8 +169,12 @@
         [class.-translate-y-3]="isFloated()"
         [class.scale-75]="isFloated()"
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="
+          isFloated() && isFocused() && state() === 'default' && !disabled()
+        "
+        [class.text-body-subtle]="
+          isFloated() && !isFocused() && state() === 'default' && !disabled()
+        "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
@@ -161,8 +187,14 @@
       </label>
 
       @if (suffixIcon()) {
-        <div class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-e-3.5 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="suffixIcon()"
+            [variant]="suffixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
     </div>
@@ -170,15 +202,21 @@
     <!-- 3. Standard / Underline Floating Label -->
     <div class="relative w-full">
       @if (prefixIcon()) {
-        <div class="absolute inset-s-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="prefixIcon()" [variant]="prefixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-s-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="prefixIcon()"
+            [variant]="prefixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
 
       <input
         [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
         [type]="type()"
         [ngModel]="value()"
         (ngModelChange)="onModelChange($event)"
@@ -202,8 +240,8 @@
         [class.border-brand-700]="isFocused() && state() === 'default' && !disabled()"
         [class.border-danger]="state() === 'error' && !disabled()"
         [class.border-success]="state() === 'success' && !disabled()"
-      [ngClass]="{'pb-1.5': size() === 'md'}"
-    />
+        [ngClass]="{ 'pb-1.5': size() === 'md' }"
+      />
 
       <label
         [for]="inputId()"
@@ -217,8 +255,12 @@
         [class.-translate-y-5]="isFloated()"
         [class.scale-75]="isFloated()"
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
-        [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
+        [class.dark:text-brand-400]="
+          isFloated() && isFocused() && state() === 'default' && !disabled()
+        "
+        [class.text-body-subtle]="
+          isFloated() && !isFocused() && state() === 'default' && !disabled()
+        "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
@@ -231,8 +273,14 @@
       </label>
 
       @if (suffixIcon()) {
-        <div class="absolute inset-e-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10">
-          <ol-icon [name]="suffixIcon()" [variant]="suffixVariant()" [size]="size() === 'sm' ? 16 : 20" />
+        <div
+          class="absolute inset-e-0 top-1/2 -translate-y-1/2 flex items-center pointer-events-none text-body-subtle z-10"
+        >
+          <ol-icon
+            [name]="suffixIcon()"
+            [variant]="suffixVariant()"
+            [size]="size() === 'sm' ? 16 : 20"
+          />
         </div>
       }
     </div>

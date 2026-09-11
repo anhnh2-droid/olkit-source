@@ -51,12 +51,8 @@
   [class.dark:text-yellow-300]="color() === 'yellow'"
 >
   @if (icon()) {
-    <ol-icon
-      [name]="icon()"
-      [size]="iconSize()"
-    />
+    <ol-icon [name]="icon()" [size]="iconSize()" />
   } @else {
     <ng-content />
   }
 </div>
-

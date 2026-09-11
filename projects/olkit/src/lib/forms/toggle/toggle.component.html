@@ -11,7 +11,11 @@
     <!-- Left text in justifyBetween mode -->
     <div class="me-4 text-sm">
       @if (label()) {
-        <span class="font-medium text-heading block" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
+        <span
+          class="font-medium text-heading block"
+          [class.text-sm]="size() === 'sm' || size() === 'md'"
+          [class.text-base]="size() === 'lg'"
+        >
           {{ label() }}
         </span>
       }
@@ -63,7 +67,11 @@
     <!-- Right text in standard mode -->
     <div class="ms-3 text-sm">
       @if (label()) {
-        <span class="font-medium text-heading block" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
+        <span
+          class="font-medium text-heading block"
+          [class.text-sm]="size() === 'sm' || size() === 'md'"
+          [class.text-base]="size() === 'lg'"
+        >
           {{ label() }}
         </span>
       }

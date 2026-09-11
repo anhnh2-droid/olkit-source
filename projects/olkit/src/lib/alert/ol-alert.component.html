@@ -3,8 +3,8 @@
     [class]="alertClasses()"
     role="alert"
     [attr.aria-live]="type() === 'danger' ? 'assertive' : 'polite'"
-    animate.leave="alert-fade-out">
-
+    animate.leave="alert-fade-out"
+  >
     <!-- Mỗi ng-content chỉ được khai MỘT lần và phải nằm ngoài khối điều kiện:
          Angular chiếu nội dung đúng một lần lúc khởi tạo, ng-content đặt trong
          @if/@switch sẽ không nhận được nội dung. Nên bốn bố cục của Figma đổi
@@ -42,9 +42,10 @@
           type="button"
           [class]="closeButtonClasses()"
           (click)="dismiss()"
-          [attr.aria-label]="'Đóng thông báo'">
+          [attr.aria-label]="'Đóng thông báo'"
+        >
           <span class="sr-only">Đóng</span>
-          <ol-icon name="close" [size]="16" />
+          <ol-icon name="close-circle" [size]="16" />
         </button>
       }
     </div>

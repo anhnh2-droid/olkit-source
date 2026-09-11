@@ -52,7 +52,7 @@ export class DeviceMockupDocComponent {
   readonly browserHtmlCode = `<div class="max-w-2xl">
   <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
     <div class="p-8 bg-gray-50 dark:bg-slate-950 min-h-64 flex flex-col items-center justify-center text-center">
-      <ol-icon name="graduation-cap" size="xl" class="text-brand-600 mb-3"></ol-icon>
+      <ol-icon name="square-academic-cap" size="xl" class="text-brand-600 mb-3"></ol-icon>
       <h4 class="font-bold text-base text-gray-900 dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
       <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 max-w-sm">
         Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.

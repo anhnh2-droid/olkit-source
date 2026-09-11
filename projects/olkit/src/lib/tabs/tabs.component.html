@@ -13,8 +13,10 @@
           </option>
         }
       </select>
-      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-body-subtle">
-        <ol-icon name="angle-down" size="xs" />
+      <div
+        class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-body-subtle"
+      >
+        <ol-icon name="alt-arrow-down" size="xs" />
       </div>
     </div>
 
@@ -25,7 +27,13 @@
   </div>
 } @else {
   <!-- 2. Standard / Desktop / Vertical Stack View -->
-  <div [class]="isVertical() ? 'flex flex-col md:flex-row gap-6 items-start w-full' : 'flex w-full flex-col min-h-0'">
+  <div
+    [class]="
+      isVertical()
+        ? 'flex flex-col md:flex-row gap-6 items-start w-full'
+        : 'flex w-full flex-col min-h-0'
+    "
+  >
     <!-- Tab Headers Navigation -->
     <div
       [class]="
@@ -34,7 +42,9 @@
           : mobile() && variant() === 'button-group'
             ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs divide-y divide-gray-200 dark:divide-gray-800 overflow-hidden w-full max-w-md'
             : isVertical()
-              ? (variant() === 'vertical-list' ? 'w-full md:w-64 shrink-0' : 'w-full md:w-44 shrink-0')
+              ? variant() === 'vertical-list'
+                ? 'w-full md:w-64 shrink-0'
+                : 'w-full md:w-44 shrink-0'
               : variant() === 'button' || variant() === 'boxed'
                 ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
                 : variant() === 'button-group'
@@ -51,16 +61,18 @@
             : mobile() && variant() === 'button-group'
               ? 'flex flex-col w-full'
               : isVertical()
-                ? (variant() === 'vertical-list'
-                    ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-2xl border border-default shadow-xs'
-                    : 'flex flex-col gap-2.5')
+                ? variant() === 'vertical-list'
+                  ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-2xl border border-default shadow-xs'
+                  : 'flex flex-col gap-2.5'
                 : variant() === 'button' || variant() === 'boxed'
                   ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
                   : variant() === 'button-group'
                     ? 'flex items-center ' + (fullWidth() ? 'w-full' : '')
                     : variant() === 'border-bottom' || variant() === 'underline'
-                      ? 'flex items-center gap-6 overflow-x-auto -mb-px ' + (fullWidth() ? 'justify-between' : '')
-                      : 'flex items-center gap-6 overflow-x-auto ' + (fullWidth() ? 'justify-between' : '')
+                      ? 'flex items-center gap-6 overflow-x-auto -mb-px ' +
+                        (fullWidth() ? 'justify-between' : '')
+                      : 'flex items-center gap-6 overflow-x-auto ' +
+                        (fullWidth() ? 'justify-between' : '')
         "
         role="tablist"
       >
@@ -78,55 +90,61 @@
               ' ' +
               (fullWidth() || mobile() ? 'w-full justify-start ' : '') +
               (item.disabled() ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer ') +
-              (
-                mobile() && (variant() === 'button' || variant() === 'boxed')
-                  ? (i === currentIndex()
-                      ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60')
-                  : mobile() && variant() === 'button-group'
-                    ? (i === currentIndex()
-                        ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60')
-                    : variant() === 'default'
-                      ? (i === currentIndex()
-                          ? 'text-brand-700 dark:text-brand-400 font-semibold'
-                          : 'text-body hover:text-gray-900 dark:hover:text-white')
-                      : variant() === 'border-bottom' || variant() === 'underline'
-                        ? (i === currentIndex()
-                            ? 'border-b-2 border-brand-700 text-brand-700 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
-                            : 'border-b-2 border-transparent text-body hover:text-gray-900 hover:border-gray-300 dark:hover:text-white pb-3 -mb-px')
-                        : variant() === 'pills'
-                          ? (i === currentIndex()
-                              ? 'bg-brand-700 text-white font-medium rounded-full shadow-xs dark:bg-brand-600'
-                              : 'text-gray-600 hover:bg-gray-100 rounded-full dark:text-gray-300 dark:hover:bg-gray-800')
-                          : variant() === 'button' || variant() === 'boxed'
-                            ? (i === currentIndex()
-                                ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
-                                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60')
-                            : variant() === 'button-group'
-                              ? (i === currentIndex()
-                                  ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
-                                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60')
-                              : variant() === 'vertical-pills' || variant() === 'vertical'
-                                ? (i === currentIndex()
-                                    ? 'bg-brand-700 text-white font-medium rounded-xl shadow-xs justify-start w-full'
-                                    : 'text-gray-600 hover:bg-gray-100 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800 justify-start w-full')
-                                : variant() === 'vertical-list'
-                                  ? (i === currentIndex()
-                                      ? 'bg-gray-50 text-brand-700 font-semibold rounded-xl dark:bg-gray-800 dark:text-brand-300 justify-between w-full'
-                                      : 'text-gray-700 hover:bg-gray-50 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800/60 justify-between w-full')
-                                  : ''
-              )
+              (mobile() && (variant() === 'button' || variant() === 'boxed')
+                ? i === currentIndex()
+                  ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                : mobile() && variant() === 'button-group'
+                  ? i === currentIndex()
+                    ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                  : variant() === 'default'
+                    ? i === currentIndex()
+                      ? 'text-brand-700 dark:text-brand-400 font-semibold'
+                      : 'text-body hover:text-gray-900 dark:hover:text-white'
+                    : variant() === 'border-bottom' || variant() === 'underline'
+                      ? i === currentIndex()
+                        ? 'border-b-2 border-brand-700 text-brand-700 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
+                        : 'border-b-2 border-transparent text-body hover:text-gray-900 hover:border-gray-300 dark:hover:text-white pb-3 -mb-px'
+                      : variant() === 'pills'
+                        ? i === currentIndex()
+                          ? 'bg-brand-700 text-white font-medium rounded-full shadow-xs dark:bg-brand-600'
+                          : 'text-gray-600 hover:bg-gray-100 rounded-full dark:text-gray-300 dark:hover:bg-gray-800'
+                        : variant() === 'button' || variant() === 'boxed'
+                          ? i === currentIndex()
+                            ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
+                            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                          : variant() === 'button-group'
+                            ? i === currentIndex()
+                              ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
+                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                            : variant() === 'vertical-pills' || variant() === 'vertical'
+                              ? i === currentIndex()
+                                ? 'bg-brand-700 text-white font-medium rounded-xl shadow-xs justify-start w-full'
+                                : 'text-gray-600 hover:bg-gray-100 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800 justify-start w-full'
+                              : variant() === 'vertical-list'
+                                ? i === currentIndex()
+                                  ? 'bg-gray-50 text-brand-700 font-semibold rounded-xl dark:bg-gray-800 dark:text-brand-300 justify-between w-full'
+                                  : 'text-gray-700 hover:bg-gray-50 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800/60 justify-between w-full'
+                                : '')
             "
           >
             <!-- User select format with Avatar (Figma #1149:80606) -->
             @if (item.avatar()) {
               <div class="inline-flex items-center gap-3 min-w-0 text-left">
-                <img [src]="item.avatar()!" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-default" />
+                <img
+                  [src]="item.avatar()!"
+                  alt=""
+                  class="w-8 h-8 rounded-full object-cover shrink-0 border border-default"
+                />
                 <div class="flex flex-col min-w-0">
-                  <span class="truncate font-medium text-xs leading-tight text-heading">{{ item.displayLabel() }}</span>
+                  <span class="truncate font-medium text-xs leading-tight text-heading">{{
+                    item.displayLabel()
+                  }}</span>
                   @if (item.helper()) {
-                    <span class="truncate text-[11px] text-body-subtle font-normal leading-tight">{{ item.helper() }}</span>
+                    <span class="truncate text-[11px] text-body-subtle font-normal leading-tight">{{
+                      item.helper()
+                    }}</span>
                   }
                 </div>
               </div>
@@ -141,7 +159,11 @@
 
             @if (item.badge() !== null && item.badge() !== undefined && item.badge() !== '') {
               <ol-badge
-                [theme]="i === currentIndex() && (variant() === 'pills' || variant() === 'vertical-pills') ? 'white' : item.badgeTheme()"
+                [theme]="
+                  i === currentIndex() && (variant() === 'pills' || variant() === 'vertical-pills')
+                    ? 'white'
+                    : item.badgeTheme()
+                "
                 size="xs"
                 shape="pill"
                 class="ml-auto"
@@ -152,9 +174,17 @@
 
             @if (variant() === 'vertical-list' && !item.avatar()) {
               @if (i === currentIndex()) {
-                <ol-icon name="check-circle" size="xs" class="text-brand-700 shrink-0 ml-auto"></ol-icon>
+                <ol-icon
+                  name="check-circle"
+                  size="xs"
+                  class="text-brand-700 shrink-0 ml-auto"
+                ></ol-icon>
               } @else {
-                <ol-icon name="angle-down" size="xs" class="text-gray-400 shrink-0 -rotate-90 ml-auto"></ol-icon>
+                <ol-icon
+                  name="alt-arrow-down"
+                  size="xs"
+                  class="text-gray-400 shrink-0 -rotate-90 ml-auto"
+                ></ol-icon>
               }
             }
           </button>
@@ -163,7 +193,9 @@
     </div>
 
     <!-- Tab Content Area -->
-    <div [class]="isVertical() ? 'flex-1 min-w-0 w-full' : 'flex min-h-0 flex-1 flex-col pt-4 w-full'">
+    <div
+      [class]="isVertical() ? 'flex-1 min-w-0 w-full' : 'flex min-h-0 flex-1 flex-col pt-4 w-full'"
+    >
       <ng-content />
     </div>
   </div>

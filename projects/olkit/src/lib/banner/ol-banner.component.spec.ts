@@ -188,7 +188,7 @@ describe('OlBannerComponent', () => {
   describe('Icon', () => {
     it('should not show icon by default', () => {
       // Loai tru icon cua nut dong (luon render) — chi kiem tra icon noi dung
-      const icon = fixture.nativeElement.querySelector('ol-icon:not([name="close"])');
+      const icon = fixture.nativeElement.querySelector('ol-icon:not([name="close-circle"])');
       expect(icon).toBeNull();
     });
 

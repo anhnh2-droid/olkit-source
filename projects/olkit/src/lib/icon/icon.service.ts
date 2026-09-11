@@ -304,11 +304,11 @@ export class OlIconService {
    * Hỗ trợ tree-shaking - chỉ bundle icons thực sử dụng.
    */
   private readonly aliasMap: Record<string, string> = {
-    share: 'share-2',
-    'share-nodes': 'share-2',
+    share: 'screen-share',
+    'share-nodes': 'screen-share',
     print: 'printer',
-    'file-copy': 'copy',
-    'file-copy-alt': 'copy',
+    'file-copy': 'file',
+    'file-copy-alt': 'file',
     'floppy-disk-alt': 'bookmark',
     'search-minimalistic': 'minimalistic-magnifer',
     'box-shadow': 'layers',
@@ -325,7 +325,8 @@ export class OlIconService {
     code: 'code-file',
     bars: 'menu',
     hamburger: 'menu',
-    inbox: 'inbox-full',
+    'hamburger-menu': 'menu',
+    'inbox-full': 'inbox',
   };
 
   private getCandidateUrls(name: string, variant: string = 'linear'): string[] {

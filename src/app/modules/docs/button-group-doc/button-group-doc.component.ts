@@ -162,7 +162,7 @@ export class FilterGroupDemoComponent {
 
   readonly dropdownGroupCode = `<ol-button-group size="sm">
   <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
-    <ol-icon name="file-lines" size="xs" />
+    <ol-icon name="file-text" size="xs" />
     <span>Tất cả tệp</span>
   </button>
   <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">
@@ -170,7 +170,7 @@ export class FilterGroupDemoComponent {
     <span>Tải xuống</span>
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:bg-neutral-secondary">
-    <ol-icon name="more-horizontal" size="xs" />
+    <ol-icon name="menu-dots" size="xs" />
   </button>
 </ol-button-group>`;
 
@@ -231,10 +231,10 @@ export class FilterGroupDemoComponent {
     <ol-icon name="align-left" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="text-align-center" size="xs" />
+    <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="text-align-justify" size="xs" />
+    <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
@@ -254,16 +254,16 @@ export class FilterGroupDemoComponent {
     <ol-icon name="align-left" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="text-align-center" size="xs" />
+    <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="text-align-justify" size="xs" />
+    <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="more-horizontal" size="xs" />
+    <ol-icon name="menu-dots" size="xs" />
   </button>
 </ol-button-group>`;
 

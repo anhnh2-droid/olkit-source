@@ -5,7 +5,9 @@
     </label>
   }
 
-  <div class="relative inline-flex items-center rounded-xl shadow-xs border border-default bg-neutral-primary overflow-hidden">
+  <div
+    class="relative inline-flex items-center rounded-xl shadow-xs border border-default bg-neutral-primary overflow-hidden"
+  >
     <button
       type="button"
       [disabled]="disabled() || (value() ?? 0) <= min()"
@@ -19,7 +21,7 @@
       [class.h-12]="size() === 'lg'"
     >
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4" />
       </svg>
     </button>
 
@@ -56,7 +58,12 @@
       [class.h-12]="size() === 'lg'"
     >
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M12 4v16m8-8H4"
+        />
       </svg>
     </button>
   </div>
@@ -65,4 +72,3 @@
     <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }
 </div>
-

@@ -5,10 +5,15 @@
       <div class="flex items-center gap-3 xl:gap-6 min-w-0">
         <ng-content select="[slot=brand], [brand]">
           @if (brandLogo()) {
-            <a href="/" class="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg whitespace-nowrap">
+            <a
+              href="/"
+              class="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg whitespace-nowrap"
+            >
               <img [src]="brandLogo()" [alt]="brandName()" class="h-9 w-auto" />
               @if (brandName()) {
-                <span class="font-bold text-heading text-lg whitespace-nowrap">{{ brandName() }}</span>
+                <span class="font-bold text-heading text-lg whitespace-nowrap">{{
+                  brandName()
+                }}</span>
               }
             </a>
           }
@@ -24,7 +29,9 @@
       @if (showSearch()) {
         <div class="hidden xl:flex flex-1 max-w-50 2xl:max-w-xs mx-2 lg:mx-4 min-w-0">
           <div class="relative w-full">
-            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+            <div
+              class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"
+            >
               <ol-icon name="search" size="sm"></ol-icon>
             </div>
             <input
@@ -36,7 +43,10 @@
               class="w-full pl-9 pr-14 py-2 text-sm bg-neutral-tertiary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 transition"
             />
             <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none">
-              <kbd class="px-1.5 py-0.5 text-2xs font-semibold text-gray-400 bg-neutral-tertiary-medium rounded border border-gray-300 dark:border-gray-600">Ctrl K</kbd>
+              <kbd
+                class="px-1.5 py-0.5 text-2xs font-semibold text-gray-400 bg-neutral-tertiary-medium rounded border border-gray-300 dark:border-gray-600"
+                >Ctrl K</kbd
+              >
             </div>
           </div>
         </div>
@@ -57,7 +67,7 @@
           @if (isCollapsed()) {
             <ol-icon name="menu" size="md"></ol-icon>
           } @else {
-            <ol-icon name="close" size="md"></ol-icon>
+            <ol-icon name="close-circle" size="md"></ol-icon>
           }
         </button>
       </div>
@@ -66,14 +76,18 @@
 
   <!-- Mobile Drawer / Dropdown Panel matching Figma 3279:21067 / #1149:75488 -->
   @if (!isCollapsed()) {
-    <div class="xl:hidden border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl">
+    <div
+      class="xl:hidden border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl"
+    >
       <!-- Mobile User Profile Slot -->
       <ng-content select="[slot=mobile-user]" />
 
       <!-- Mobile Search Input -->
       @if (showSearch()) {
         <div class="relative w-full md:hidden">
-          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+          <div
+            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400"
+          >
             <ol-icon name="search" size="sm"></ol-icon>
           </div>
           <input

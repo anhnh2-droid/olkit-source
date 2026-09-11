@@ -87,13 +87,13 @@ export class MyFormComponent {
 <ol-checkbox label="Chọn tất cả danh sách" [indeterminate]="true" />`;
 
   readonly radioHtml = `<!-- Radio Group lựa chọn mức độ -->
-<ol-radio name="level" value="easy" label="Mức độ Cơ bản (Dưới 7 điểm)" [(selectedValue)]="selectedLevel" />
-<ol-radio name="level" value="medium" label="Mức độ Vận dụng (7 - 9 điểm)" [(selectedValue)]="selectedLevel" />
-<ol-radio name="level" value="hard" label="Mức độ Nâng cao (9+ điểm)" [(selectedValue)]="selectedLevel" />`;
+<ol-radio name="chart-bar" value="easy" label="Mức độ Cơ bản (Dưới 7 điểm)" [(selectedValue)]="selectedLevel" />
+<ol-radio name="chart-bar" value="medium" label="Mức độ Vận dụng (7 - 9 điểm)" [(selectedValue)]="selectedLevel" />
+<ol-radio name="chart-bar" value="hard" label="Mức độ Nâng cao (9+ điểm)" [(selectedValue)]="selectedLevel" />`;
 
   readonly cardHtml = `<!-- Card Radio & Card Checkbox Lựa chọn gói học -->
 <ol-radio 
-  name="plan" 
+  name="calendar" 
   value="pro" 
   [card]="true" 
   label="Gói Ôn Luyện Pro" 

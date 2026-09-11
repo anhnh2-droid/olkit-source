@@ -209,7 +209,7 @@ export class ToastTypesDemoComponent {
 
   // 3. Custom Config & Actions
   readonly actionToastHtml = `<ol-button color="warning" (onClick)="showActionToast()">
-  <ol-icon name="warning" size="sm"></ol-icon>
+  <ol-icon name="danger-triangle" size="sm"></ol-icon>
   <span class="ms-1">Toast Có nút Hoàn tác</span>
 </ol-button>`;
 

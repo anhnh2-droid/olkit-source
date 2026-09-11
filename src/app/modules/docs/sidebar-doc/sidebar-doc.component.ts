@@ -79,7 +79,7 @@ export class SidebarDocComponent {
   <!-- 2. Navigation Items (Figma Component Set #1149:82699) -->
   <ol-sidebar-group [title]="isSidebarCollapsed() ? '' : 'QUẢN LÝ HỆ THỐNG'">
     <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-    <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+    <ol-sidebar-item icon="file-text">Lớp học số</ol-sidebar-item>
 
     <!-- Accordion Submenu: Bài tập -->
     <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
@@ -164,7 +164,7 @@ export class DefaultSidebarComponent {
         <ol-icon name="calculator" size="md"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Bảng điểm">
-        <ol-icon name="table" size="md"></ol-icon>
+        <ol-icon name="widget" size="md"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tài khoản">
         <ol-icon name="user-circle" size="md"></ol-icon>
@@ -183,7 +183,7 @@ export class DefaultSidebarComponent {
         <ol-icon name="database" size="sm"></ol-icon>
       </button>
       <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Trợ giúp">
-        <ol-icon name="help-circle" size="sm"></ol-icon>
+        <ol-icon name="question-circle" size="sm"></ol-icon>
       </button>
     </div>
   </div>
@@ -208,7 +208,7 @@ export class DefaultSidebarComponent {
       <!-- Navigation List Items -->
       <div class="space-y-1">
         <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-        <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+        <ol-sidebar-item icon="file-text">Lớp học số</ol-sidebar-item>
         <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
           <ol-sidebar-item [dot]="true">Học liệu số</ol-sidebar-item>
           <ol-sidebar-item [dot]="true">Kiểm tra đánh giá</ol-sidebar-item>

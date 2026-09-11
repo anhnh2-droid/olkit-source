@@ -14,7 +14,9 @@
 
   <!-- Overlay with Title / Subtitle -->
   @if (title() || subtitle()) {
-    <div class="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3.5 text-white">
+    <div
+      class="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3.5 text-white"
+    >
       @if (title()) {
         <div class="text-xs font-bold leading-tight drop-shadow-xs">{{ title() }}</div>
       }

@@ -20,7 +20,9 @@
   <div class="relative z-10 max-w-3xl space-y-4">
     <!-- Optional Badge Slot or text -->
     @if (badgeText()) {
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-300">
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-300"
+      >
         <ng-content select="[slot=badge-icon]"></ng-content>
         <span>{{ badgeText() }}</span>
       </div>
@@ -35,7 +37,12 @@
 
     <!-- Subtitle / Description -->
     @if (subtitle()) {
-      <p class="text-sm md:text-base max-w-2xl" [class.text-brand-100]="variant() !== 'light'" [class.text-gray-600]="variant() === 'light'" [class.dark:text-gray-300]="variant() === 'light'">
+      <p
+        class="text-sm md:text-base max-w-2xl"
+        [class.text-brand-100]="variant() !== 'light'"
+        [class.text-gray-600]="variant() === 'light'"
+        [class.dark:text-gray-300]="variant() === 'light'"
+      >
         {{ subtitle() }}
       </p>
     }

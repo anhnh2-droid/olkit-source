@@ -66,8 +66,8 @@
         <!-- Single Input Thumb -->
         <input
           [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
+          [attr.aria-invalid]="ariaInvalid()"
+          [attr.aria-describedby]="describedBy()"
           type="range"
           [min]="min()"
           [max]="max()"
@@ -85,7 +85,9 @@
             [style.left.%]="singlePercentage()"
           >
             {{ value() }}{{ unit() }}
-            <div class="absolute left-1/2 -bottom-1 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900"></div>
+            <div
+              class="absolute left-1/2 -bottom-1 transform -translate-x-1/2 border-4 border-transparent border-t-gray-900"
+            ></div>
           </div>
         }
       }

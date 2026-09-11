@@ -1,14 +1,26 @@
-<div class="w-full max-w-xl mx-auto rounded-3xl border border-default bg-neutral-primary shadow-xl overflow-hidden flex flex-col h-130">
+<div
+  class="w-full max-w-xl mx-auto rounded-3xl border border-default bg-neutral-primary shadow-xl overflow-hidden flex flex-col h-130"
+>
   <!-- Chat Header -->
-  <div class="px-5 py-3.5 border-b border-default-subtle flex items-center justify-between bg-gray-50/70 dark:bg-gray-800/60">
+  <div
+    class="px-5 py-3.5 border-b border-default-subtle flex items-center justify-between bg-gray-50/70 dark:bg-gray-800/60"
+  >
     <div class="flex items-center gap-2.5">
       <div class="relative">
-        <div class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs">AI</div>
-        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-buffer-medium rounded-full"></span>
+        <div
+          class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs"
+        >
+          AI
+        </div>
+        <span
+          class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-buffer-medium rounded-full"
+        ></span>
       </div>
       <div>
         <div class="text-xs font-bold text-heading leading-tight">{{ title() }}</div>
-        <div class="text-2xs text-emerald-600 dark:text-emerald-400 font-medium">{{ status() }}</div>
+        <div class="text-2xs text-emerald-600 dark:text-emerald-400 font-medium">
+          {{ status() }}
+        </div>
       </div>
     </div>
     <div>

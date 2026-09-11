@@ -49,7 +49,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
  *   variant="gradient"
  *   [showBadge]="true"
  *   badgeText="Mới"
- *   icon="bullhorn">
+ *   icon="notification-unread">
  *   Tính năng AI chấm bài tự động đã có mặt!
  * </ol-banner>
  * 

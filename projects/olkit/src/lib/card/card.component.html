@@ -38,11 +38,7 @@
       [class.md:rounded-l-xl]="horizontal() && rounded() === 'xl'"
       [class.md:rounded-r-none]="horizontal()"
     >
-      <img
-        class="w-full h-full object-cover"
-        [src]="imgSrc()"
-        [alt]="imgAlt()"
-      />
+      <img class="w-full h-full object-cover" [src]="imgSrc()" [alt]="imgAlt()" />
     </div>
   }
   <div
@@ -55,4 +51,3 @@
     <ng-content />
   </div>
 </div>
-

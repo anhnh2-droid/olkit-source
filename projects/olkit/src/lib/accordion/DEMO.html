@@ -14,7 +14,7 @@
         <p>Nội dung chương 1 về giới thiệu cơ bản...</p>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Chương 2: Kiến thức cơ bản">
         <p>Nội dung chương 2 về kiến thức cơ bản...</p>
         <ul class="list-disc ml-5">
@@ -23,7 +23,7 @@
           <li>Khái niệm 3</li>
         </ul>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Chương 3: Nâng cao">
         <p>Nội dung chương 3 về kiến thức nâng cao...</p>
       </ol-accordion-item>
@@ -35,13 +35,16 @@
     <h2 class="text-xl font-semibold mb-4">2. Multiple Mode (Cho phép mở nhiều item)</h2>
     <ol-accordion [multiple]="true" variant="separated">
       <ol-accordion-item title="Câu hỏi 1: Angular là gì?">
-        <p><strong>Đáp án:</strong> Angular là một framework JavaScript mạnh mẽ để xây dựng ứng dụng web.</p>
+        <p>
+          <strong>Đáp án:</strong> Angular là một framework JavaScript mạnh mẽ để xây dựng ứng dụng
+          web.
+        </p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Câu hỏi 2: Component là gì?">
         <p><strong>Đáp án:</strong> Component là khối xây dựng cơ bản của ứng dụng Angular.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Câu hỏi 3: Signal là gì?">
         <p><strong>Đáp án:</strong> Signal là reactive primitive mới trong Angular 16+.</p>
       </ol-accordion-item>
@@ -55,11 +58,11 @@
       <ol-accordion-item title="Section 1">
         <p>Flush variant không có border ngoài, chỉ có divider giữa các items.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Section 2">
         <p>Thích hợp cho các layout tối giản.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Section 3">
         <p>Rất phổ biến trong dashboard và admin panels.</p>
       </ol-accordion-item>
@@ -73,11 +76,11 @@
       <ol-accordion-item title="Bài học miễn phí">
         <p>Nội dung bài học miễn phí cho tất cả người dùng.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Bài học Premium (Sắp ra mắt)" [disabled]="true">
         <p>Nội dung premium dành cho thành viên cao cấp.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Bài tập thực hành">
         <p>Các bài tập giúp củng cố kiến thức đã học.</p>
       </ol-accordion-item>
@@ -89,18 +92,19 @@
     <h2 class="text-xl font-semibold mb-4">5. Two-way Binding</h2>
     <div class="mb-4 p-4 bg-neutral-tertiary rounded">
       <p>FAQ 1 Open: {{ faq1Open }}</p>
-      <button 
+      <button
         class="mt-2 px-4 py-2 bg-brand-600 text-white rounded hover:bg-brand-700"
-        (click)="faq1Open = !faq1Open">
+        (click)="faq1Open = !faq1Open"
+      >
         Toggle FAQ 1 từ bên ngoài
       </button>
     </div>
-    
+
     <ol-accordion [multiple]="true">
       <ol-accordion-item title="FAQ 1: Làm sao để đăng ký?" [(isOpen)]="faq1Open">
         <p>Bạn có thể đăng ký bằng cách click vào nút "Đăng ký" ở góc trên bên phải.</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="FAQ 2: Giá cả như thế nào?">
         <p>Chúng tôi có nhiều gói giá khác nhau phù hợp với nhu cầu của bạn.</p>
       </ol-accordion-item>
@@ -111,37 +115,41 @@
   <section>
     <h2 class="text-xl font-semibold mb-4">6. Programmatic Control</h2>
     <div class="mb-4 space-x-2">
-      <button 
+      <button
         class="px-4 py-2 bg-brand-600 text-white rounded hover:bg-brand-700"
-        (click)="accordion.open(0)">
+        (click)="accordion.open(0)"
+      >
         Mở Item 0
       </button>
-      <button 
+      <button
         class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-        (click)="accordion.openAll()">
+        (click)="accordion.openAll()"
+      >
         Mở Tất Cả
       </button>
-      <button 
+      <button
         class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-        (click)="accordion.closeAll()">
+        (click)="accordion.closeAll()"
+      >
         Đóng Tất Cả
       </button>
-      <button 
+      <button
         class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"
-        (click)="accordion.toggle(1)">
+        (click)="accordion.toggle(1)"
+      >
         Toggle Item 1
       </button>
     </div>
-    
+
     <ol-accordion #accordion [multiple]="true">
       <ol-accordion-item title="Item 0">
         <p>Nội dung item 0</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Item 1">
         <p>Nội dung item 1</p>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="Item 2">
         <p>Nội dung item 2</p>
       </ol-accordion-item>
@@ -160,7 +168,7 @@
           <button class="px-4 py-2 bg-brand-600 text-white rounded">Đăng ký ngay</button>
         </div>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="🎯 Lộ trình học tập">
         <ol class="list-decimal ml-5 space-y-2">
           <li>Tuần 1-2: Cơ bản về TypeScript và Angular</li>
@@ -170,7 +178,7 @@
           <li>Tuần 9-10: Forms và Validation</li>
         </ol>
       </ol-accordion-item>
-      
+
       <ol-accordion-item title="💬 Đánh giá từ học viên">
         <div class="space-y-3">
           <div class="p-3 bg-neutral-tertiary rounded">

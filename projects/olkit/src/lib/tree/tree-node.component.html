@@ -23,17 +23,24 @@
         class="w-5 h-5 flex items-center justify-center rounded text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors shrink-0"
       >
         @if (toggleIcon() === 'plus-minus') {
-          <span class="w-4 h-4 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center text-xs font-mono font-bold leading-none text-body">
+          <span
+            class="w-4 h-4 rounded border border-gray-300 dark:border-gray-600 flex items-center justify-center text-xs font-mono font-bold leading-none text-body"
+          >
             {{ node().expanded ? '−' : '+' }}
           </span>
         } @else {
-          <ol-icon [name]="node().expanded ? 'alt-arrow-down' : 'alt-arrow-right'" size="xs"></ol-icon>
+          <ol-icon
+            [name]="node().expanded ? 'alt-arrow-down' : 'alt-arrow-right'"
+            size="xs"
+          ></ol-icon>
         }
       </button>
     } @else {
       @if (!checkable()) {
         <span class="w-5 h-5 flex items-center justify-center shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-gray-surface group-hover:bg-brand-500 transition-colors"></span>
+          <span
+            class="w-1.5 h-1.5 rounded-full bg-gray-surface group-hover:bg-brand-500 transition-colors"
+          ></span>
         </span>
       }
     }
@@ -66,9 +73,7 @@
 
     <!-- Count or Badge -->
     @if (node().count !== undefined) {
-      <span class="text-2xs text-gray-400 font-mono">
-        ({{ node().count }})
-      </span>
+      <span class="text-2xs text-gray-400 font-mono"> ({{ node().count }}) </span>
     }
     @if (node().badge) {
       <ol-badge [theme]="node().badgeTheme || 'brand'" size="xs" shape="pill">

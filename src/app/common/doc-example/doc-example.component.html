@@ -1,6 +1,8 @@
 <div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8">
   <!-- Header -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
+  <div
+    class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-default bg-neutral-secondary rounded-t-base"
+  >
     <div>
       @if (title()) {
         <h3 class="text-sm sm:text-base font-semibold text-heading">{{ title() }}</h3>
@@ -13,7 +15,9 @@
     <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Responsive Viewport Switcher -->
       @if (enableViewport()) {
-        <div class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default">
+        <div
+          class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default"
+        >
           <button
             type="button"
             (click)="setViewport('desktop')"
@@ -64,7 +68,7 @@
           [outline]="!showCode()"
           (btnClick)="toggleCode()"
         >
-          <ol-icon name="code" size="sm" class="me-1" />
+          <ol-icon name="code-file" size="sm" class="me-1" />
           <span>{{ showCode() ? 'Ẩn Code' : 'Xem Code' }}</span>
         </ol-button>
       }
@@ -82,7 +86,9 @@
   @if (showCode() && (effectiveHtmlCode() || effectiveTsCode())) {
     <div class="border-t border-default bg-[#0B0F19] text-gray-200 rounded-b-base overflow-hidden">
       <!-- Top Bar: Tabs & Copy -->
-      <div class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs">
+      <div
+        class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs"
+      >
         <div class="flex items-center gap-1.5">
           @if (effectiveHtmlCode()) {
             <button
@@ -125,7 +131,7 @@
             <ol-icon name="check" size="sm" class="text-emerald-400" />
             <span class="text-emerald-400 font-medium">Đã chép!</span>
           } @else {
-            <ol-icon name="copy" size="sm" />
+            <ol-icon name="file" size="sm" />
             <span>Sao chép toàn bộ</span>
           }
         </button>
@@ -137,7 +143,9 @@
           <tbody>
             @for (line of codeLines(); track line.number) {
               <tr class="hover:bg-gray-800/30 group">
-                <td class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono">
+                <td
+                  class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono"
+                >
                   {{ line.number }}
                 </td>
                 <td class="whitespace-pre font-mono select-text text-gray-200">

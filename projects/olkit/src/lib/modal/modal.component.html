@@ -13,7 +13,9 @@
       class="relative w-full max-h-full transition-all duration-200 animate-in fade-in zoom-in-95"
       [class]="sizeClasses()"
     >
-      <div class="relative bg-neutral-primary rounded-2xl shadow-2xl border border-default overflow-hidden">
+      <div
+        class="relative bg-neutral-primary rounded-2xl shadow-2xl border border-default overflow-hidden"
+      >
         @if (title() || dismissible()) {
           <div class="flex items-center justify-between p-5 border-b border-default-subtle">
             <h3 class="text-xl font-bold text-heading">
@@ -26,8 +28,20 @@
                 class="text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-xl text-sm w-9 h-9 ms-auto inline-flex justify-center items-center cursor-pointer transition-colors focus:outline-hidden focus:ring-2 focus:ring-brand-200"
                 aria-label="Đóng hộp thoại"
               >
-                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
-                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                <svg
+                  class="w-4 h-4"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 14 14"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
+                  />
                 </svg>
               </button>
             }
@@ -40,7 +54,9 @@
         </div>
 
         <!-- Modal Footer Actions Slot -->
-        <div class="p-5 border-t border-default-subtle bg-neutral-secondary flex items-center justify-end gap-3">
+        <div
+          class="p-5 border-t border-default-subtle bg-neutral-secondary flex items-center justify-end gap-3"
+        >
           <ng-content select="[footer]">
             <button
               type="button"

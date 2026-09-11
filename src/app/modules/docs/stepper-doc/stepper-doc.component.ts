@@ -83,8 +83,8 @@ export class DefaultStepperDemoComponent {
   // 2. Icons & Text
   readonly iconTextHtml = `<ol-stepper [(currentStep)]="currentStep" variant="icons-text">
   <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" icon="user" />
-  <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="id" />
-  <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="card" />
+  <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="user-id" />
+  <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="credit-card" />
   <ol-step-item title="Xác nhận & Giao đề" subtitle="Văn bản gợi ý" icon="document-text" />
 </ol-stepper>
 
@@ -121,8 +121,8 @@ export class IconTextStepperDemoComponent {
   // 3. Only Icons
   readonly onlyIconsHtml = `<ol-stepper [(currentStep)]="currentStep" variant="only-icons">
   <ol-step-item title="Bước 1" icon="user" />
-  <ol-step-item title="Bước 2" icon="id" />
-  <ol-step-item title="Bước 3" icon="card" />
+  <ol-step-item title="Bước 2" icon="user-id" />
+  <ol-step-item title="Bước 3" icon="credit-card" />
   <ol-step-item title="Bước 4" icon="document-text" />
 </ol-stepper>
 
@@ -191,8 +191,8 @@ export class WithDotsStepperDemoComponent {
   <div class="col-span-1">
     <ol-stepper [(currentStep)]="currentStep" variant="vertical">
       <ol-step-item title="Thông tin cá nhân" subtitle="Họ tên, email, trường học" icon="user" />
-      <ol-step-item title="Tài liệu chuyên môn" subtitle="Bằng cấp & chứng chỉ" icon="id" />
-      <ol-step-item title="Cài đặt ngân hàng" subtitle="Tài khoản nhận thanh toán" icon="card" />
+      <ol-step-item title="Tài liệu chuyên môn" subtitle="Bằng cấp & chứng chỉ" icon="user-id" />
+      <ol-step-item title="Cài đặt ngân hàng" subtitle="Tài khoản nhận thanh toán" icon="credit-card" />
       <ol-step-item title="Ký hợp đồng điện tử" subtitle="Xác thực eKYC" icon="document-text" />
     </ol-stepper>
   </div>

@@ -22,7 +22,7 @@ import { PositioningService } from '../shared/services/positioning.service';
  * @example
  * ```html
  * <button olTooltip="Lưu câu hỏi">
- *   <ol-icon name="save" />
+ *   <ol-icon name="download" />
  * </button>
  *
  * <span olTooltip="Điểm cao nhất" tooltipPosition="bottom">9.5/10</span>

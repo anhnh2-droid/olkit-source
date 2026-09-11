@@ -9,7 +9,12 @@
 >
   <div class="flex items-center gap-2.5 min-w-0 flex-1 whitespace-nowrap">
     @if (icon()) {
-      <ol-icon [name]="icon()!" size="sm" class="shrink-0" [color]="danger() ? 'danger' : isItemActive() ? 'brand' : 'current'"></ol-icon>
+      <ol-icon
+        [name]="icon()!"
+        size="sm"
+        class="shrink-0"
+        [color]="danger() ? 'danger' : isItemActive() ? 'brand' : 'current'"
+      ></ol-icon>
     }
     <span class="text-sm font-medium whitespace-nowrap">
       @if (label()) {
@@ -24,7 +29,9 @@
     </span>
   }
   @if (kbd()) {
-    <kbd class="text-2xs font-mono text-gray-500 bg-neutral-tertiary px-1.5 py-0.5 rounded border border-default shrink-0">
+    <kbd
+      class="text-2xs font-mono text-gray-500 bg-neutral-tertiary px-1.5 py-0.5 rounded border border-default shrink-0"
+    >
       {{ kbd() }}
     </kbd>
   }
@@ -32,4 +39,3 @@
     <ol-icon [name]="suffixIcon()!" size="xs" class="shrink-0 text-gray-400"></ol-icon>
   }
 </a>
-
