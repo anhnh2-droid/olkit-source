@@ -1,16 +1,9 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  DestroyRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
-import { ToastComponent } from '../../../../../projects/olkit/src/lib/toast/toast.component';
+import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit';
 
@@ -36,7 +29,7 @@ interface IconCatalog {
 @Component({
   selector: 'app-icons-doc',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent, ToastComponent, FigmaLinkComponent],
+  imports: [CommonModule, FormsModule, IconComponent, FigmaLinkComponent],
   template: `
     <div class="space-y-6">
       <header class="space-y-2">
@@ -394,40 +387,14 @@ interface IconCatalog {
           </div>
         </nav>
       }
-
-      <div class="fixed bottom-6 right-6 z-50 pointer-events-none">
-        @if (copiedSnippet(); as snippet) {
-          <div class="pointer-events-auto shadow-2xl">
-            <ol-toast
-              type="success"
-              [dismissible]="true"
-              [duration]="3500"
-              (closed)="copiedSnippet.set(null)"
-            >
-              <div class="flex flex-col gap-1 pr-1 text-left">
-                <div class="flex items-center gap-1.5 text-xs font-bold text-heading">
-                  <ol-icon name="check-circle" size="xs" color="success" /><span
-                    >Đã sao chép mã icon</span
-                  >
-                </div>
-                <code
-                  class="max-w-96 break-all rounded border border-default bg-neutral-secondary px-2 py-1 font-mono text-2xs text-body-subtle"
-                  >{{ snippet }}</code
-                >
-              </div>
-            </ol-toast>
-          </div>
-        }
-      </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly toastService = inject(OlToastService);
   private readonly catalogCache = new Map<IconCollectionId, BrowserIcon[]>();
   private readonly styleLabelCache = new Map<IconCollectionId, Map<string, string>>();
-  private timeoutId?: number;
   private requestId = 0;
 
   readonly collectionOptions: Array<{
@@ -477,7 +444,6 @@ export class IconsDocComponent {
   readonly allIcons = signal<BrowserIcon[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
-  readonly copiedSnippet = signal<string | null>(null);
 
   readonly colorPresets = [
     { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
@@ -553,9 +519,6 @@ export class IconsDocComponent {
   });
 
   constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.timeoutId) clearTimeout(this.timeoutId);
-    });
     void this.selectCollection('solar');
   }
 
@@ -643,9 +606,13 @@ export class IconsDocComponent {
       parts.push(`color="${this.selectedColor()}"`);
     const snippet = `${parts.join(' ')} />`;
     navigator.clipboard?.writeText(snippet).catch(() => {});
-    this.copiedSnippet.set(null);
-    if (this.timeoutId) clearTimeout(this.timeoutId);
-    this.timeoutId = window.setTimeout(() => this.copiedSnippet.set(snippet), 10);
+    // Toast đi qua OlToastService + <ol-toast-container /> khai sẵn ở app.html,
+    // thay cho component ol-toast bản cũ đã gỡ khỏi thư viện.
+    this.toastService.success(snippet, {
+      title: 'Đã sao chép mã icon',
+      duration: 3500,
+      icon: 'check-circle',
+    });
   }
 
   private toLabel(value: string): string {

@@ -133,7 +133,6 @@ export * from './lib/timeline/timeline.component';
 export * from './lib/timeline/timeline-item.component';
 
 // 33. Toast
-export * from './lib/toast/toast.component';
 export * from './lib/toast';
 
 // 34. Tooltip
