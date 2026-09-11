@@ -21,11 +21,15 @@ import {
   SpeedDialType,
 } from './ol-speed-dial.interface';
 
+/**
+ * Màu nút chính. Figma `ol-speed-dial-examples` (#1149:84847) KHÔNG có trục
+ * màu — nút chính chỉ bind `bg-brand-strong`, và `bg-dark` cho biến thể tối.
+ * Nên `brand` và `neutral` dùng token; `success`/`danger`/`warning` là biến
+ * thể ngoài Figma nên giữ nguyên bậc số cho tới khi thiết kế định nghĩa.
+ */
 const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
-  brand:
-    'bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900 focus:ring-brand-300 dark:bg-brand-500 dark:hover:bg-brand-600 dark:focus:ring-brand-800',
-  neutral:
-    'bg-gray-800 text-white hover:bg-gray-900 active:bg-black focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-800',
+  brand: 'bg-brand-strong text-white hover:bg-brand active:bg-brand-strong focus:ring-brand-subtle',
+  neutral: 'bg-dark text-white hover:bg-dark-strong active:bg-dark-strong focus:ring-brand-subtle',
   success:
     'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 focus:ring-emerald-300 dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:focus:ring-emerald-800',
   danger:
@@ -40,9 +44,11 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   imports: [CommonModule, IconComponent, OlTooltipDirective],
   templateUrl: './speed-dial.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
 })
 export class OlSpeedDialComponent {
   private readonly elementRef = inject(ElementRef);

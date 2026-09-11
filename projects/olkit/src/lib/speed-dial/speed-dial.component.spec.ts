@@ -1,0 +1,73 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { OlSpeedDialComponent } from './speed-dial.component';
+import type { SpeedDialColor } from './ol-speed-dial.interface';
+
+/**
+ * Spec khoá TOKEN màu của speed-dial theo Figma `ol-speed-dial-examples`
+ * (#1149:84847) và `ol-speed-dial-item` (#1149:84896).
+ *
+ * Figma KHÔNG có trục màu cho nút chính: chỉ bind `bg-brand-strong` và
+ * `bg-dark`. Vì vậy spec này khoá hai điều khác nhau:
+ *   - brand / neutral  -> phải dùng token (Figma định nghĩa)
+ *   - success/danger/warning -> CỐ Ý giữ bậc số (Figma chưa định nghĩa)
+ *
+ * Vòng focus giữ `focus:ring-brand-500`: Figma không bind ring cho speed-dial.
+ */
+describe('OlSpeedDialComponent — token màu theo Figma', () => {
+  let fixture: ComponentFixture<OlSpeedDialComponent>;
+
+  const classNutChinh = () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const nut = el.querySelector('button');
+    return nut?.getAttribute('class') ?? '';
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [OlSpeedDialComponent] }).compileComponents();
+    fixture = TestBed.createComponent(OlSpeedDialComponent);
+    fixture.detectChanges();
+  });
+
+  it('màu brand dùng token, không dùng brand bậc số', () => {
+    fixture.componentRef.setInput('color', 'brand');
+    fixture.detectChanges();
+
+    const cls = classNutChinh();
+    expect(cls).toContain('bg-brand-strong');
+    expect(cls).toContain('hover:bg-brand');
+    expect(cls).not.toMatch(/bg-brand-\d/);
+  });
+
+  it('màu neutral dùng bg-dark theo Figma, không dùng gray bậc số', () => {
+    fixture.componentRef.setInput('color', 'neutral');
+    fixture.detectChanges();
+
+    const cls = classNutChinh();
+    expect(cls).toContain('bg-dark');
+    expect(cls).not.toMatch(/bg-gray-\d/);
+    expect(cls).not.toContain('active:bg-black');
+  });
+
+  it('brand và neutral không còn cặp dark: viết tay (token tự đổi mode)', () => {
+    for (const c of ['brand', 'neutral'] as const) {
+      fixture.componentRef.setInput('color', c);
+      fixture.detectChanges();
+      expect({ mau: c, coDark: /(?:^|\s)dark:/.test(classNutChinh()) }).toEqual({
+        mau: c,
+        coDark: false,
+      });
+    }
+  });
+
+  it('success/danger/warning CỐ Ý giữ bậc số vì Figma chưa định nghĩa', () => {
+    for (const c of ['success', 'danger', 'warning'] as SpeedDialColor[]) {
+      fixture.componentRef.setInput('color', c);
+      fixture.detectChanges();
+      // Nếu Figma bổ sung ba màu này, đổi sang token rồi sửa test cho khớp.
+      expect({ mau: c, coBacSo: /bg-(?:emerald|rose|yellow)-\d/.test(classNutChinh()) }).toEqual({
+        mau: c,
+        coBacSo: true,
+      });
+    }
+  });
+});
