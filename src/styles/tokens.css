@@ -63,7 +63,7 @@
   --text-warning: var(--color-orange-900);
   --text-warning-strong: var(--color-orange-950);
   --text-warning-subtle: var(--color-orange-600);
-  --text-info: var(--color-brand-700);
+  --text-info: var(--color-brand-900);
   --text-info-strong: var(--color-brand-900);
   --text-disabled: var(--color-gray-400);
 
@@ -85,7 +85,7 @@
   --bg-tertiary-soft: var(--color-gray-100);
   --bg-tertiary-medium: var(--color-gray-100);
   --bg-quaternary: var(--color-gray-200);
-  --bg-quaternary-medium: var(--color-gray-300);
+  --bg-quaternary-medium: var(--color-gray-200);
 
   /* Brand Background */
   --bg-brand: var(--color-brand-700);
@@ -103,17 +103,17 @@
   --bg-warning: var(--color-orange-500);
   --bg-warning-medium: var(--color-orange-100);
   --bg-warning-strong: var(--color-orange-700);
-  --bg-success: var(--color-green-600);
+  --bg-success: var(--color-green-700);
   --bg-success-soft: var(--color-green-50);
   --bg-success-strong: var(--color-green-800);
-  --bg-danger: var(--color-red-600);
+  --bg-danger: var(--color-red-700);
   --bg-danger-soft: var(--color-red-50);
   --bg-danger-strong: var(--color-red-800);
 
   /* Semantic Palette Backgrounds */
   --bg-purple: var(--color-purple-500);
   --bg-sky: var(--color-sky-500);
-  --bg-teal: var(--color-teal-800);
+  --bg-teal: var(--color-teal-600);
   --bg-pink: var(--color-pink-600);
   --bg-cyan: var(--color-cyan-500);
   --bg-fuchsia: var(--color-fuchsia-600);
@@ -148,9 +148,9 @@
   --border-success-subtle: var(--color-green-200);
   --border-danger-subtle: var(--color-red-200);
   --border-warning-subtle: var(--color-orange-200);
-  --border-success: var(--color-green-300);
-  --border-danger: var(--color-red-300);
-  --border-warning: var(--color-orange-300);
+  --border-success: var(--color-green-700);
+  --border-danger: var(--color-red-700);
+  --border-warning: var(--color-orange-600);
   --border-info: var(--color-brand-300);
 
   /* ---- Bổ sung 20 token Figma có mà code thiếu (đối chiếu 2026-09-11) ----
@@ -218,14 +218,14 @@
   --text-brand-strong: var(--color-brand-300);
   --text-brand-subtle: var(--color-brand-300);
 
-  --text-success: var(--color-green-400);
+  --text-success: var(--color-green-600);
   --text-success-strong: var(--color-green-300);
-  --text-danger: var(--color-red-400);
+  --text-danger: var(--color-red-500);
   --text-danger-strong: var(--color-red-300);
   --text-warning: var(--color-orange-300);
   --text-warning-strong: var(--color-orange-200);
   --text-warning-subtle: var(--color-orange-500);
-  --text-info: var(--color-brand-400);
+  --text-info: var(--color-brand-300);
   /* Trước đây dark mode thiếu hẳn token này nên rơi về brand-900 của :root
      — gần như đen trên nền tối. */
   --text-info-strong: var(--color-brand-300);
@@ -253,7 +253,7 @@
   --bg-brand-soft: var(--color-brand-900);
   --bg-brand-softer: var(--color-brand-950);
   --bg-brand-medium: var(--color-brand-800);
-  --bg-brand-strong: var(--color-brand-500);
+  --bg-brand-strong: var(--color-brand-700);
 
   --bg-dark: var(--color-gray-800);
   --bg-dark-strong: var(--color-gray-700);
@@ -277,7 +277,7 @@
   --border-default-medium: var(--color-gray-700);
   --border-default-strong: var(--color-gray-600);
 
-  --border-brand: var(--color-brand-500);
+  --border-brand: var(--color-brand-600);
   --border-focus: var(--color-brand-300);
   --bg-focus-ring: var(--color-brand-800);
   --border-brand-subtle: var(--color-brand-800);
