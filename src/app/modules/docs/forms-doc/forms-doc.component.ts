@@ -734,7 +734,13 @@ export class MyComponent {
     [(value)]="form.subject"
   />
   <ol-textarea label="Ghi chú thêm" [rows]="3" [(value)]="form.message" />
-  <ol-button color="brand" size="lg" [fullWidth]="true">Gửi thông tin đăng ký</ol-button>
+
+  <!-- ol-button không có input fullWidth: host là inline-flex, muốn tràn hàng
+       thì đặt class="w-full" như các trang khác đang dùng. -->
+  <div class="flex items-center justify-end gap-3">
+    <ol-button color="secondary" size="base">Hủy bỏ</ol-button>
+    <ol-button color="brand" size="base">Gửi yêu cầu tư vấn</ol-button>
+  </div>
 </form>`;
 
   readonly contactFormTs = `import { Component, signal } from '@angular/core';

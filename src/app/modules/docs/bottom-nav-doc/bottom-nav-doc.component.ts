@@ -364,7 +364,7 @@ export class BottomNavVariantsComponent {
       <ol-icon name="users" size="sm"></ol-icon>
       <span class="font-semibold">32</span>
     </div>
-    <ol-icon name="volume" size="sm" class="cursor-pointer hover:text-gray-900 dark:hover:text-white"></ol-icon>
+    <ol-icon name="audio" size="sm" class="cursor-pointer hover:text-gray-900 dark:hover:text-white"></ol-icon>
     <ol-icon name="info-circle" size="sm" class="cursor-pointer hover:text-gray-900 dark:hover:text-white"></ol-icon>
   </div>
 </div>`;
@@ -458,7 +458,7 @@ export class BottomCallBarComponent {
       <ol-icon name="maximize" size="sm"></ol-icon>
     </button>
     <button type="button" class="hover:text-gray-700 dark:hover:text-white cursor-pointer" title="Âm lượng">
-      <ol-icon name="volume" size="sm"></ol-icon>
+      <ol-icon name="audio" size="sm"></ol-icon>
     </button>
   </div>
 </div>`;

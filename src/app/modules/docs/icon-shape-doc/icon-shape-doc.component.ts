@@ -158,39 +158,48 @@ export class LearningMaterialsDemoComponent {}`;
 <ol-icon-shape type="square" size="lg" icon="star" color="brand" />`;
 
   readonly statCardsCode = `<!-- Thẻ thống kê giáo viên (Teacher Dashboard Stat Cards) -->
-<ol-card bgColor="#F5FAFF" class="relative">
-  <div class="flex flex-col gap-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <!-- Thẻ 1: Tổng học sinh -->
+  <div
+    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Tổng học sinh</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">1,248</h4>
+      <p class="text-xs text-body-subtle font-medium">Tổng học sinh</p>
+      <h4 class="text-xl font-bold text-heading">1,248</h4>
     </div>
   </div>
 
-  <!-- Thẻ 2: Bài thi đã nộp -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 2: Bài đã chấm xong -->
+  <div
+    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="green" icon="check" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Bài đã chấm xong</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">98.5%</h4>
+      <p class="text-xs text-body-subtle font-medium">Bài đã chấm xong</p>
+      <h4 class="text-xl font-bold text-heading">98.5%</h4>
     </div>
   </div>
 
-  <!-- Thẻ 3: Cần chấm lại -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 3: Bài tập quá hạn -->
+  <div
+    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="red" icon="clock" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Bài tập quá hạn</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">12 bài</h4>
+      <p class="text-xs text-body-subtle font-medium">Bài tập quá hạn</p>
+      <h4 class="text-xl font-bold text-heading">12 bài</h4>
     </div>
   </div>
 
-  <!-- Thẻ 4: Điểm xuất sắc -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 4: Học sinh giỏi -->
+  <div
+    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="yellow" icon="star" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Học sinh giỏi</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">342 em</h4>
+      <p class="text-xs text-body-subtle font-medium">Học sinh giỏi</p>
+      <h4 class="text-xl font-bold text-heading">342 em</h4>
     </div>
   </div>
 </div>`;

@@ -61,7 +61,7 @@ export class TimelineDocComponent {
       date: '14:00 - Dự kiến',
       title: 'Tham gia phòng luyện thi trực tiếp (Live Quiz)',
       description: 'Đấu trường tri thức 100 học sinh toàn quốc.',
-      icon: 'bolt',
+      icon: 'cloud-bolt',
       theme: 'yellow',
     },
   ]);
@@ -86,14 +86,14 @@ export class TimelineDocComponent {
       date: 'Giai đoạn 3',
       title: 'Rèn luyện tốc độ & Bẫy câu hỏi',
       description: 'Tối ưu thời gian làm bài trắc nghiệm dưới 90 phút',
-      icon: 'bolt',
+      icon: 'cloud-bolt',
       theme: 'yellow',
     },
     {
       date: 'Giai đoạn 4',
       title: 'Kỳ thi THPT Quốc Gia 2026',
       description: 'Tự tin đạt điểm 9+ các môn khối xét tuyển',
-      icon: 'trophy',
+      icon: 'medal-star',
       theme: 'red',
     },
   ]);

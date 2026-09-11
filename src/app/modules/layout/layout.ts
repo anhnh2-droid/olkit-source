@@ -123,22 +123,22 @@ export class LayoutComponent {
 
   // —————— PHẢN HỒI —————— (Feedback - Dưới cùng theo chuẩn Figma)
   readonly feedbackList: ComponentMenuItem[] = [
-    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', icon: 'alert-triangle' },
-    { id: 'toast', name: '↳ Toasts (Thông báo)', path: '/toast', icon: 'message-circle' },
-    { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'bullhorn' },
+    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', icon: 'danger-triangle' },
+    { id: 'toast', name: '↳ Toasts (Thông báo)', path: '/toast', icon: 'chat-round' },
+    { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'letter' },
     { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
     { id: 'drawer', name: '↳ Drawer (Ngăn kéo)', path: '/drawer', icon: 'minimize' },
     { id: 'popover', name: '↳ Popover (Bảng nổi)', path: '/popover', icon: 'widget' },
     { id: 'tooltip', name: '↳ Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
-    { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'spinner' },
-    { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'square-dashed' },
+    { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'refresh-circle' },
+    { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'document' },
     { id: 'accordion', name: '↳ Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
     { id: 'collapse', name: '↳ Collapse (Gập mở)', path: '/collapse', icon: 'minimize' },
     {
       id: 'speed-dial',
       name: '↳ Speed Dial (Hành động nhanh)',
       path: '/speed-dial',
-      icon: 'plus-circle',
+      icon: 'add-circle',
     },
   ];
 

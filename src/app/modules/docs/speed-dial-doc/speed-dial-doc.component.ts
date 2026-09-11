@@ -51,7 +51,7 @@ export class SpeedDialDocComponent {
     {
       id: 'share',
       label: 'Chia sẻ',
-      icon: 'share-2',
+      icon: 'screen-share',
       tooltip: 'Chia sẻ đề thi',
       onClick: () => this.handleAction('Đã chọn: Chia sẻ đề thi'),
     },
@@ -72,7 +72,7 @@ export class SpeedDialDocComponent {
     {
       id: 'copy',
       label: 'Sao chép',
-      icon: 'copy',
+      icon: 'file',
       tooltip: 'Sao chép liên kết',
       onClick: () => this.handleAction('Đã chọn: Sao chép liên kết'),
     },
@@ -89,19 +89,19 @@ export class SpeedDialDocComponent {
     {
       id: 'new-topic',
       label: 'Chủ đề mới',
-      icon: 'folder-plus',
+      icon: 'add-folder',
       onClick: () => this.handleAction('Tạo chủ đề thảo luận mới'),
     },
     {
       id: 'new-message',
       label: 'Tin nhắn mới',
-      icon: 'message-square',
+      icon: 'chat-square',
       onClick: () => this.handleAction('Gửi tin nhắn mới'),
     },
     {
       id: 'archive',
       label: 'Lưu trữ bài',
-      icon: 'archive',
+      icon: 'inbox-archive',
       onClick: () => this.handleAction('Đã lưu trữ bài học'),
     },
   ];
@@ -135,10 +135,10 @@ export class SpeedDialBasicDemoComponent {
   private readonly toast = inject(OlToastService);
 
   readonly actions: SpeedDialAction[] = [
-    { id: 'share', label: 'Chia sẻ', icon: 'share-2', tooltip: 'Chia sẻ' },
+    { id: 'share', label: 'Chia sẻ', icon: 'screen-share', tooltip: 'Chia sẻ' },
     { id: 'print', label: 'In tài liệu', icon: 'printer', tooltip: 'In' },
     { id: 'save', label: 'Lưu đề thi', icon: 'bookmark', tooltip: 'Lưu' },
-    { id: 'copy', label: 'Sao chép', icon: 'copy', tooltip: 'Sao chép' },
+    { id: 'copy', label: 'Sao chép', icon: 'file', tooltip: 'Sao chép' },
   ];
 
   onAction(action: SpeedDialAction): void {

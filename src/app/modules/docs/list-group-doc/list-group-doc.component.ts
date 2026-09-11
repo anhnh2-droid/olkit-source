@@ -72,7 +72,7 @@ export class ListGroupDocComponent {
       id: '1',
       title: 'Hoàn thành Đề thi thử Toán THPT #01',
       time: 'Hôm nay • 09:30 AM',
-      icon: 'trophy',
+      icon: 'medal-star',
       iconBg: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600',
       points: '+100 điểm',
       pointColor: 'text-emerald-600 dark:text-emerald-400',
@@ -84,7 +84,7 @@ export class ListGroupDocComponent {
       id: '2',
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
-      icon: 'fire',
+      icon: 'restart',
       iconBg: 'bg-brand-50 dark:bg-brand-950 text-brand-700',
       points: '+50 điểm',
       pointColor: 'text-brand-700 dark:text-brand-400',
@@ -138,7 +138,7 @@ export class ListGroupDocComponent {
     { id: '2', label: 'Ngân hàng đề thi', icon: 'book-open', path: '/exams' },
     { id: '3', label: 'Lịch sử làm bài', icon: 'clock', path: '/history' },
     { id: '4', label: 'Cài đặt hệ thống', icon: 'settings', path: '/settings' },
-    { id: '5', label: 'Bảo mật & Quyền riêng tư', icon: 'shield', path: '/security' },
+    { id: '5', label: 'Bảo mật & Quyền riêng tư', icon: 'shield-check', path: '/security' },
     { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' },
   ];
 
@@ -329,7 +329,7 @@ export class ActivityLogComponent {
       id: '1',
       title: 'Hoàn thành Đề thi thử Toán THPT #01',
       time: 'Hôm nay • 09:30 AM',
-      icon: 'trophy',
+      icon: 'medal-star',
       iconBg: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600',
       points: '+100 điểm',
       pointColor: 'text-emerald-600 dark:text-emerald-400',
@@ -341,7 +341,7 @@ export class ActivityLogComponent {
       id: '2',
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
-      icon: 'fire',
+      icon: 'restart',
       iconBg: 'bg-brand-50 dark:bg-brand-950 text-brand-700',
       points: '+50 điểm',
       pointColor: 'text-brand-700 dark:text-brand-400',
@@ -504,7 +504,7 @@ export class NavigationMenuComponent {
     { id: '1', label: 'Hồ sơ học sinh', icon: 'user', path: '/profile' },
     { id: '2', label: 'Ngân hàng đề thi', icon: 'book-open', path: '/exams' },
     { id: '3', label: 'Cài đặt hệ thống', icon: 'settings', path: '/settings' },
-    { id: '4', label: 'Bảo mật & Quyền riêng tư', icon: 'shield', path: '/security' }
+    { id: '4', label: 'Bảo mật & Quyền riêng tư', icon: 'shield-check', path: '/security' }
   ];
 
   navigateTo(path: string): void {

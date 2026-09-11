@@ -232,7 +232,7 @@ export class CtaCardDemoComponent {}`;
   </p>
   <div class="flex items-center justify-between pt-2">
     <span class="text-base font-bold text-brand-700">499.000đ</span>
-    <ol-button size="sm" iconRight="angle-right">Đăng ký học</ol-button>
+    <ol-button size="sm">Đăng ký học</ol-button>
   </div>
 </ol-card>`;
 

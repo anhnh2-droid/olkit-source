@@ -44,7 +44,7 @@ export class DashboardDocComponent {
       path: '/buttons',
       description: 'Solid, outline, soft, ghost & size variants with full state styling.',
       badge: 'Core',
-      icon: 'plus-circle',
+      icon: 'add-circle',
       category: 'primitives',
     },
     {
@@ -192,7 +192,7 @@ export class DashboardDocComponent {
       description:
         'Floating action buttons that expand into a menu of shortcuts with rich animations.',
       badge: 'New',
-      icon: 'plus-circle',
+      icon: 'add-circle',
       category: 'overlay',
     },
     {
