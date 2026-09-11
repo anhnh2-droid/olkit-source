@@ -163,7 +163,7 @@ export class OlAlertComponent {
   readonly iconClasses = computed(() => {
     const classes = ['shrink-0'];
     if (this.variant() === 'solid') {
-      classes.push('text-white', 'dark:text-white');
+      classes.push('text-white');
       return classes.join(' ');
     }
     classes.push(MAU_ICON[this.type()]);
@@ -232,10 +232,10 @@ export class OlAlertComponent {
         classes.push('text-black', 'bg-warning-surface');
         break;
       case 'success':
-        classes.push('text-white', 'bg-success-surface', 'dark:bg-success-surface');
+        classes.push('text-white', 'bg-success-surface');
         break;
       case 'danger':
-        classes.push('text-white', 'bg-danger-surface', 'dark:bg-danger-surface');
+        classes.push('text-white', 'bg-danger-surface');
         break;
       case 'info':
         classes.push('text-white', 'bg-brand');
