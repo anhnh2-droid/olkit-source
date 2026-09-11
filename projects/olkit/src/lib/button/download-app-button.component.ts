@@ -39,35 +39,35 @@ export class DownloadAppButtonComponent {
       'focus:ring-2',
     ];
 
+    // Figma `ol-download-app-button` (#1146:24595, trục Device × Type):
+    //   Light  nền #FFFFFF · viền #E5E7EB · chữ #4A5565
+    //   Dark   nền #1E2939 · viền #1E2939 · chữ #FFFFFF
+    // Chữ của biến thể Light trước đây dùng #101828, đậm hơn Figma một bậc.
+    // Vòng focus giữ bậc số: Figma không bind focus ring cho component này.
     if (t === 'dark') {
       classes.push(
-        'bg-gray-800',
-        'border-gray-800',
+        'bg-dark',
+        'border-dark',
         'text-white',
-        'hover:bg-gray-900',
-        'focus:ring-gray-500'
+        'hover:bg-dark-strong',
+        'focus:ring-gray-500',
       );
     } else if (t === 'light') {
       classes.push(
-        'bg-white',
-        'border-gray-200',
-        'text-gray-900',
-        'hover:bg-gray-50',
-        'focus:ring-gray-200'
+        'bg-neutral-primary',
+        'border-default-medium',
+        'text-body',
+        'hover:bg-neutral-secondary-medium',
+        'focus:ring-gray-200',
       );
     } else {
-      // auto mode: responsive to Tailwind dark mode class
+      // Chế độ auto: token tự đổi theo `.dark` nên không cần cặp `dark:` viết tay.
       classes.push(
-        'bg-white',
-        'border-gray-200',
-        'text-gray-900',
-        'hover:bg-gray-50',
+        'bg-neutral-primary',
+        'border-default-medium',
+        'text-body',
+        'hover:bg-neutral-secondary-medium',
         'focus:ring-gray-200',
-        'dark:bg-gray-800',
-        'dark:border-gray-800',
-        'dark:text-white',
-        'dark:hover:bg-gray-900',
-        'dark:focus:ring-gray-500'
       );
     }
 

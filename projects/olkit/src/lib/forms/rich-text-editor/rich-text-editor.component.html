@@ -10,13 +10,13 @@
   >
     <!-- Formatting Toolbar (Figma #1149:49749) -->
     <div
-      class="flex flex-wrap items-center gap-1 p-2 border-b border-default bg-gray-50/70 dark:bg-gray-800/70"
+      class="flex flex-wrap items-center gap-1 p-2 border-b border-default bg-neutral-secondary-medium/70"
     >
       <button
         type="button"
         (click)="formatText('**', '**', 'chữ in đậm')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="In đậm (Bold)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,7 +33,7 @@
         type="button"
         (click)="formatText('*', '*', 'chữ in nghiêng')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="In nghiêng (Italic)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -50,7 +50,7 @@
         type="button"
         (click)="formatText('~~', '~~', 'chữ gạch ngang')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Gạch ngang (Strikethrough)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,13 +63,13 @@
         </svg>
       </button>
 
-      <div class="w-px h-5 bg-gray-300 dark:bg-gray-700 mx-1"></div>
+      <div class="w-px h-5 bg-neutral-quaternary mx-1"></div>
 
       <button
         type="button"
         (click)="insertLink()"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Chèn liên kết (Link)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,7 +86,7 @@
         type="button"
         (click)="insertCodeBlock()"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Khối mã (Code)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,13 +99,13 @@
         </svg>
       </button>
 
-      <div class="w-px h-5 bg-gray-300 dark:bg-gray-700 mx-1"></div>
+      <div class="w-px h-5 bg-neutral-quaternary mx-1"></div>
 
       <button
         type="button"
         (click)="insertList(false)"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Danh sách dấu chấm (Bullet List)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@
         type="button"
         (click)="insertList(true)"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Danh sách đánh số (Numbered List)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@
         type="button"
         (click)="formatText('> ', '', 'Trích dẫn quan trọng...')"
         [disabled]="disabled()"
-        class="p-1.5 rounded-lg text-body hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40"
+        class="p-1.5 rounded-lg text-body hover:bg-neutral-tertiary-medium disabled:opacity-40"
         title="Trích dẫn (Quote)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,7 +163,7 @@
       [placeholder]="placeholder()"
       [ngModel]="currentValue"
       (ngModelChange)="onModelChange($event)"
-      class="block w-full p-3.5 text-sm text-heading bg-transparent border-0 outline-none resize-y placeholder-gray-400 font-sans"
+      class="block w-full p-3.5 text-sm text-heading bg-transparent border-0 outline-none resize-y placeholder:text-body-subtle font-sans"
       [style.min-height]="minHeight()"
     ></textarea>
   </div>
