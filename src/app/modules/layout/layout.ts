@@ -77,6 +77,8 @@ export class LayoutComponent {
     { id: 'icon-shape', name: '↳ Icon Shape (Khung icon)', path: '/icon-shape', badge: 'New' },
     { id: 'kbd', name: '↳ KBD (Phím tắt)', path: '/kbd' },
     { id: 'card', name: '↳ Cards (Thẻ)', path: '/card' },
+    { id: 'clipboard', name: '↳ Clipboard (Sao chép)', path: '/clipboard' },
+    { id: 'footer', name: '↳ Footer (Chân trang)', path: '/footer' },
   ];
 
   // —————— BIỂU MẪU —————— (Forms)
@@ -126,10 +128,12 @@ export class LayoutComponent {
     { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'bullhorn' },
     { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
     { id: 'drawer', name: '↳ Drawer (Ngăn kéo)', path: '/drawer', icon: 'minimize' },
+    { id: 'popover', name: '↳ Popover (Bảng nổi)', path: '/popover', icon: 'widget' },
     { id: 'tooltip', name: '↳ Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
     { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'spinner' },
     { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'square-dashed' },
     { id: 'accordion', name: '↳ Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
+    { id: 'collapse', name: '↳ Collapse (Gập mở)', path: '/collapse', icon: 'minimize' },
     {
       id: 'speed-dial',
       name: '↳ Speed Dial (Hành động nhanh)',

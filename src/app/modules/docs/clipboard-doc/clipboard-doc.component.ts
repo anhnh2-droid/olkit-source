@@ -1,0 +1,61 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ClipboardComponent, IconComponent } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-clipboard-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ClipboardComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+  ],
+  templateUrl: './clipboard-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ClipboardDocComponent {
+  readonly maCaiDat = 'npm i @edmicro/olkit';
+  readonly maIcon = '<ol-icon name="check-circle" size="sm" />';
+
+  readonly coBanHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
+
+  readonly coBanTs = `import { Component } from '@angular/core';
+import { ClipboardComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [ClipboardComponent],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {}`;
+
+  readonly ghepHtml = `<div class="flex items-center gap-2 rounded-xl border border-default bg-neutral-secondary-medium px-3 py-2">
+  <code class="flex-1 font-mono text-xs text-body">npm i &#64;edmicro/olkit</code>
+  <ol-clipboard targetValue="npm i &#64;edmicro/olkit" />
+</div>`;
+
+  readonly thoiGianHtml = `<!-- Giữ trạng thái "Copied!" trong 5 giây thay vì 2 giây mặc định -->
+<ol-clipboard targetValue="mã cần sao chép" [resetAfter]="5000" />`;
+
+  readonly apiProperties: DocApiProperty[] = [
+    {
+      name: 'targetValue',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chuỗi được ghi vào bộ nhớ tạm. Rỗng thì bấm nút không làm gì.',
+    },
+    {
+      name: 'resetAfter',
+      type: 'input<number>',
+      default: '2000',
+      description: 'Sau bao nhiêu mili giây thì nút quay lại biểu tượng sao chép ban đầu.',
+    },
+  ];
+}

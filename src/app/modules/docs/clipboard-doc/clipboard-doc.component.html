@@ -1,0 +1,89 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Sao chép (Clipboard)</h1>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Nút sao chép một chuỗi vào bộ nhớ tạm, tự đổi sang trạng thái đã chép rồi quay lại sau vài giây.
+    Thường ghép cạnh khối mã hoặc ô chứa đường dẫn.
+  </p>
+</header>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Component chỉ dựng đúng một nút. Figma không có trang riêng — đây là tiện ích dựng sẵn của thư
+      viện, dùng API <code class="font-mono">navigator.clipboard</code> của trình duyệt.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Sao chép mã mời vào lớp · Sao chép đường dẫn bài thi để gửi học sinh · Sao chép đoạn mã cài
+      đặt trong tài liệu.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      <code class="font-mono">navigator.clipboard</code> chỉ chạy trong ngữ cảnh bảo mật (HTTPS hoặc
+      localhost). Ngoài ngữ cảnh đó nút không báo lỗi mà chỉ im lặng không làm gì.
+    </p>
+  </div>
+</div>
+
+<app-doc-example
+  title="1. Dùng cơ bản"
+  description="Bấm nút để chép chuỗi trong targetValue; nút đổi sang trạng thái đã chép rồi tự quay lại."
+  [htmlCode]="coBanHtml"
+  [tsCode]="coBanTs"
+>
+  <ol-clipboard [targetValue]="maCaiDat" />
+</app-doc-example>
+
+<app-doc-example
+  title="2. Ghép cạnh khối mã"
+  description="Cách dùng thường gặp nhất: một dòng mã và nút sao chép nằm cùng khung."
+  [htmlCode]="ghepHtml"
+>
+  <div
+    class="flex items-center gap-2 rounded-xl border border-default bg-neutral-secondary-medium px-3 py-2"
+  >
+    <code class="flex-1 font-mono text-xs text-body">{{ maCaiDat }}</code>
+    <ol-clipboard [targetValue]="maCaiDat" />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Đổi thời gian quay lại"
+  description="resetAfter quyết định giữ trạng thái đã chép bao lâu, tính bằng mili giây."
+  [htmlCode]="thoiGianHtml"
+>
+  <div
+    class="flex items-center gap-2 rounded-xl border border-default bg-neutral-secondary-medium px-3 py-2"
+  >
+    <code class="flex-1 font-mono text-xs text-body">{{ maIcon }}</code>
+    <ol-clipboard [targetValue]="maIcon" [resetAfter]="5000" />
+  </div>
+</app-doc-example>
+
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-api-table
+      componentName="ClipboardComponent (ol-clipboard)"
+      [properties]="apiProperties"
+    />
+  </div>
+</div>

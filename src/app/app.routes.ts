@@ -155,6 +155,27 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'collapse',
+        loadComponent: () =>
+          import('./modules/docs/collapse-doc/collapse-doc.component').then(
+            (m) => m.CollapseDocComponent,
+          ),
+      },
+      {
+        path: 'clipboard',
+        loadComponent: () =>
+          import('./modules/docs/clipboard-doc/clipboard-doc.component').then(
+            (m) => m.ClipboardDocComponent,
+          ),
+      },
+      {
+        path: 'footer',
+        loadComponent: () =>
+          import('./modules/docs/footer-doc/footer-doc.component').then(
+            (m) => m.FooterDocComponent,
+          ),
+      },
+      {
         path: 'forms',
         loadComponent: () =>
           import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
@@ -230,6 +251,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./modules/docs/pagination-doc/pagination-doc.component').then(
             (m) => m.PaginationDocComponent,
+          ),
+      },
+      {
+        path: 'popover',
+        loadComponent: () =>
+          import('./modules/docs/popover-doc/popover-doc.component').then(
+            (m) => m.PopoverDocComponent,
           ),
       },
       {
