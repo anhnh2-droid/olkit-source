@@ -110,26 +110,19 @@
 <!-- 3. Kích Thước (Small 36px, Medium 44px, Large 56px) -->
 <app-doc-example
   title="3. Ba Cấp Kích Thước (Small, Medium, Large)"
-  description="Kích thước track và nút knob tròn tương ứng: Small 36x20px (knob 16px), Medium 44x24px (knob 20px), Large 56x28px (knob 24px)."
+  description="Hai kích thước theo Figma ol-toggle: base 36x20px (knob 16px) và lg 44x24px (knob 20px)."
   [htmlCode]="sizesHtml"
   [tsCode]="commonTs"
 >
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 py-2">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-2">
     <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Small (36x20px)</span>
-      <ol-toggle size="sm" label="Kích thước nhỏ" [(checked)]="sizeSm" />
+      <span class="block text-xs font-semibold text-body-subtle mb-2">base (36x20px)</span>
+      <ol-toggle size="base" label="Kích thước chuẩn" [(checked)]="sizeSm" />
     </div>
 
     <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2"
-        >Medium (44x24px - Chuẩn)</span
-      >
-      <ol-toggle size="md" label="Kích thước chuẩn" [(checked)]="sizeMd" />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Large (56x28px)</span>
-      <ol-toggle size="lg" label="Kích thước lớn" [(checked)]="sizeLg" />
+      <span class="block text-xs font-semibold text-body-subtle mb-2">lg (44x24px)</span>
+      <ol-toggle size="lg" label="Kích thước lớn" [(checked)]="sizeMd" />
     </div>
   </div>
 </app-doc-example>

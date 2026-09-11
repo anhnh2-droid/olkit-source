@@ -21,16 +21,16 @@ describe('ToggleComponent', () => {
       'div.relative.rounded-full',
     ) as HTMLElement;
 
-  it('sm — 36×20px như Figma "base"', () => {
-    fixture.componentRef.setInput('size', 'sm');
+  it('base — 36×20px theo Figma', () => {
+    fixture.componentRef.setInput('size', 'base');
     fixture.detectChanges();
     const cls = ray().classList;
     expect(cls.contains('w-9')).toBe(true);
     expect(cls.contains('h-5')).toBe(true);
   });
 
-  it('md — 44×24px như Figma "lg"', () => {
-    fixture.componentRef.setInput('size', 'md');
+  it('lg — 44×24px theo Figma', () => {
+    fixture.componentRef.setInput('size', 'lg');
     fixture.detectChanges();
     const cls = ray().classList;
     expect(cls.contains('w-11')).toBe(true);

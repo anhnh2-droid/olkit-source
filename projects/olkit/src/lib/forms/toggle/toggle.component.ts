@@ -9,7 +9,11 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-export type ToggleSize = 'sm' | 'md' | 'lg';
+/**
+ * Cỡ theo Figma `ol-toggle` (#1149:54431): base 36x20, lg 44x24.
+ * Figma chỉ định nghĩa hai cỡ này nên thư viện cũng chỉ có hai.
+ */
+export type ToggleSize = 'base' | 'lg';
 export type ToggleColor = 'brand' | 'orange' | 'green' | 'red';
 
 let uniqueToggleId = 0;
@@ -33,7 +37,7 @@ export class ToggleComponent implements ControlValueAccessor {
   readonly label = input<string>('');
   readonly description = input<string>('');
   readonly disabled = input<boolean>(false);
-  readonly size = input<ToggleSize>('md');
+  readonly size = input<ToggleSize>('base');
   readonly color = input<ToggleColor>('brand');
   readonly justifyBetween = input<boolean>(false);
   readonly id = input<string>('');

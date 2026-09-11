@@ -39,7 +39,6 @@ export class ToggleDocComponent {
   // Sizes
   readonly sizeSm = signal<boolean>(true);
   readonly sizeMd = signal<boolean>(true);
-  readonly sizeLg = signal<boolean>(true);
 
   // Settings row
   readonly setting2FA = signal<boolean>(true);
@@ -74,9 +73,8 @@ export class MyComponent {
 <ol-toggle color="red" label="Màu đỏ (Red #E7000B)" [(checked)]="colorRed" />`;
 
   readonly sizesHtml = `<!-- Ba cấp kích thước: sm, md, lg -->
-<ol-toggle size="sm" label="Kích thước nhỏ (sm)" [(checked)]="sizeSm" />
-<ol-toggle size="md" label="Kích thước chuẩn (md)" [(checked)]="sizeMd" />
-<ol-toggle size="lg" label="Kích thước lớn (lg)" [(checked)]="sizeLg" />`;
+<ol-toggle size="base" label="Kích thước chuẩn (base)" [(checked)]="sizeSm" />
+<ol-toggle size="lg" label="Kích thước lớn (lg)" [(checked)]="sizeMd" />`;
 
   readonly settingsRowHtml = `<!-- Hàng cài đặt (Settings Row Layout) -->
 <div class="p-4 border border-default rounded-xl flex items-center justify-between">
