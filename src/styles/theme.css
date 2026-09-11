@@ -191,6 +191,7 @@
   --color-warning-surface: var(--bg-warning, #ff5a1f);
   --color-warning-soft: var(--bg-warning-soft, #fff8f1);
   --color-warning-medium: var(--bg-warning-medium, #feecdc);
+  --color-warning-strong: var(--bg-warning-strong, #ffb000);
   --color-warning-strongest: var(--bg-warning-strongest, #8a2c0d);
 
   --color-success: var(--border-success, #007a55);
