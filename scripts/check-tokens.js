@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+/**
+ * Chặn màu thô Tailwind tái phát trong thư viện.
+ *
+ * Thư viện phải dùng token ngữ nghĩa (bg-brand, text-body, border-default…)
+ * thay cho bậc số của bảng màu Tailwind (bg-gray-100, text-red-500…). Trước đây
+ * chỉ có quy ước bằng văn bản trong CLAUDE.md, không có gì chặn nên số lượt cứ
+ * tăng lại sau mỗi đợt dọn.
+ *
+ * Cách chấm: mỗi thư mục có một NGƯỠNG bằng đúng số lượt còn lại hôm nay, kèm
+ * lý do vì sao được phép còn. Vượt ngưỡng -> lỗi. Thư mục không có trong bảng
+ * mà xuất hiện dù chỉ một lượt -> lỗi. Giảm được thì hạ ngưỡng xuống.
+ *
+ *   node scripts/check-tokens.js
+ *   node scripts/check-tokens.js --chi-tiet   (in từng chỗ)
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
+
+/** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
+const NGUONG = {
+  chart: [103, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
+  button: [33, 'purple/light và nhánh outline của dark — ngoài Figma'],
+  'speed-dial': [21, 'Figma không có trục màu cho component này'],
+  banner: [17, 'warning/dark/gradient ngoài Figma'],
+  forms: [11, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
+  jumbotron: [11, 'gradient và biến thể light/dark ngoài Figma'],
+  spinner: [8, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
+  carousel: [8, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
+  tooltip: [6, 'theme light và brand ngoài Figma'],
+  'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
+  progress: [2, 'purple/indigo ngoài Figma'],
+  avatar: [2, 'trạng thái busy/away; Figma chỉ có Online/Offline/Alternative'],
+  datepicker: [1, 'vòng focus, Figma không bind'],
+};
+
+const MAU_THO =
+  /(?:[a-z-]+(?:\[[^\]]*\])?:)*(?:bg|text|border(?:-[trblxyse]{1,2})?|ring|shadow|from|to|via|divide|outline|decoration|accent|caret|fill|stroke|placeholder)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo|orange|pink|teal|cyan|lime|emerald|violet|fuchsia|rose|sky|stone|zinc)-\d{2,3}(?![\w-])/g;
+
+const BO_QUA = (ten) => ten.endsWith('.spec.ts') || ten === 'DEMO.html' || ten === 'README.md';
+
+function duyet(thuMuc, ra = []) {
+  for (const muc of fs.readdirSync(thuMuc, { withFileTypes: true })) {
+    const duongDan = path.join(thuMuc, muc.name);
+    if (muc.isDirectory()) duyet(duongDan, ra);
+    else if (/\.(ts|html)$/.test(muc.name) && !BO_QUA(muc.name)) ra.push(duongDan);
+  }
+  return ra;
+}
+
+const chiTiet = process.argv.includes('--chi-tiet');
+const dem = {};
+const chos = {};
+
+for (const f of duyet(GOC)) {
+  const nhom = path.relative(GOC, f).split(path.sep)[0];
+  const noiDung = fs.readFileSync(f, 'utf8');
+  for (const dong of noiDung.split('\n').entries()) {
+    const [i, text] = dong;
+    const khop = text.match(MAU_THO);
+    if (!khop) continue;
+    dem[nhom] = (dem[nhom] || 0) + khop.length;
+    (chos[nhom] = chos[nhom] || []).push(`${path.relative(GOC, f)}:${i + 1}  ${khop.join(' ')}`);
+  }
+}
+
+const loi = [];
+for (const [nhom, so] of Object.entries(dem).sort((a, b) => b[1] - a[1])) {
+  const muc = NGUONG[nhom];
+  if (!muc) {
+    loi.push(`  ${nhom}: ${so} lượt — thư mục này phải sạch, không có trong bảng ngưỡng`);
+  } else if (so > muc[0]) {
+    loi.push(`  ${nhom}: ${so} lượt, vượt ngưỡng ${muc[0]} (${muc[1]})`);
+  }
+}
+
+for (const [nhom, muc] of Object.entries(NGUONG)) {
+  const so = dem[nhom] || 0;
+  if (so < muc[0]) {
+    loi.push(
+      `  ${nhom}: còn ${so} lượt, thấp hơn ngưỡng ${muc[0]} — hạ ngưỡng trong scripts/check-tokens.js`,
+    );
+  }
+}
+
+const tong = Object.values(dem).reduce((a, b) => a + b, 0);
+console.log(`Màu thô trong thư viện: ${tong} lượt / ${Object.keys(dem).length} thư mục`);
+
+if (chiTiet) {
+  for (const [nhom, ds] of Object.entries(chos).sort()) {
+    console.log(`\n  === ${nhom} (${dem[nhom]}) ===`);
+    for (const d of ds) console.log(`    ${d}`);
+  }
+}
+
+if (loi.length) {
+  console.error('\nKHÔNG ĐẠT:');
+  for (const d of loi) console.error(d);
+  console.error('\nDùng token ngữ nghĩa thay bậc số. Nếu thật sự ngoài Figma thì');
+  console.error('thêm chú thích tại chỗ và cập nhật bảng ngưỡng kèm lý do.');
+  process.exit(1);
+}
+
+console.log('ĐẠT: không thư mục nào vượt ngưỡng.');
