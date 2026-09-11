@@ -19,7 +19,7 @@ describe('CheckboxComponent', () => {
   /** Ô vuông đánh dấu (không phải khung bọc ngoài). */
   const o = () =>
     (fixture.nativeElement as HTMLElement).querySelector(
-      'div.border.flex.items-center.justify-center'
+      'div.border.flex.items-center.justify-center',
     ) as HTMLElement;
 
   it('bo góc 4px — rounded-xs, không phải rounded (8px)', () => {
@@ -35,34 +35,37 @@ describe('CheckboxComponent', () => {
     expect(o().classList.contains('h-4')).toBe(true);
   });
 
-  it('chưa chọn — nền trắng, viền #E5E7EB (gray-200)', () => {
+  it('chưa chọn — nền trắng, viền token border-default-strong', () => {
     fixture.detectChanges();
     const cls = o().classList;
     expect(cls.contains('bg-white')).toBe(true);
-    expect(cls.contains('border-gray-200')).toBe(true);
-    // gray-300 (#D1D5DB) đậm hơn Figma một bậc
+    // Figma Initial: strokes = border-default-strong (#E5E7EB sáng / #4A5565 tối)
+    expect(cls.contains('border-default-strong')).toBe(true);
     expect(cls.contains('border-gray-300')).toBe(false);
   });
 
-  it('đã chọn — nền brand #2B4182', () => {
+  it('đã chọn — nền và viền token brand', () => {
     fixture.componentRef.setInput('checked', true);
     fixture.detectChanges();
     const cls = o().classList;
-    expect(cls.contains('bg-brand-700')).toBe(true);
-    expect(cls.contains('border-brand-700')).toBe(true);
+    // Figma Checked: fills = bg-brand, strokes = border-brand
+    expect(cls.contains('bg-brand')).toBe(true);
+    expect(cls.contains('border-brand')).toBe(true);
   });
 
-  it('vô hiệu hoá — nền #F9FAFB, viền #F3F4F6', () => {
+  it('vô hiệu hoá — token bg-neutral-secondary-strong + border-border-light', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
     const cls = o().classList;
-    expect(cls.contains('bg-gray-50')).toBe(true);
-    expect(cls.contains('border-gray-100')).toBe(true);
+    expect(cls.contains('bg-neutral-secondary-strong')).toBe(true);
+    // tên class của --border-light là border-border-light (theme.css khai
+    // --color-border-light); 'border-light' KHÔNG sinh CSS.
+    expect(cls.contains('border-border-light')).toBe(true);
   });
 
   it('trạng thái nửa chọn cũng tô nền brand', () => {
     fixture.componentRef.setInput('indeterminate', true);
     fixture.detectChanges();
-    expect(o().classList.contains('bg-brand-700')).toBe(true);
+    expect(o().classList.contains('bg-brand')).toBe(true);
   });
 });
