@@ -25,15 +25,17 @@ const TYPE_CLASSES: Record<string, string> = {
   danger: 'bg-danger-soft text-fg-danger-strong border-danger-subtle',
   warning: 'bg-warning-soft text-fg-warning border-warning-subtle',
   info: 'bg-brand-softer text-fg-brand-strong border-brand-subtle',
-  neutral: 'bg-white text-heading border-default',
+  neutral: 'bg-neutral-primary-medium text-heading border-default-medium',
 };
 
+/** Figma không định nghĩa thanh tiến trình theo type; dùng cùng họ token với
+ * TYPE_CLASSES ở trên để hai thứ không trôi khỏi nhau. */
 const PROGRESS_BAR_CLASSES: Record<string, string> = {
-  success: 'bg-emerald-500/80 dark:bg-emerald-400/80',
-  danger: 'bg-rose-500/80 dark:bg-rose-400/80',
-  warning: 'bg-yellow-400/80 dark:bg-yellow-500/80',
-  info: 'bg-brand-500/80 dark:bg-brand-400/80',
-  neutral: 'bg-gray-400/80 dark:bg-gray-500/80',
+  success: 'bg-success-strong',
+  danger: 'bg-danger-surface',
+  warning: 'bg-warning-strong',
+  info: 'bg-brand',
+  neutral: 'bg-neutral-quaternary',
 };
 
 const AUTO_ICONS: Record<string, string> = {
@@ -45,10 +47,10 @@ const AUTO_ICONS: Record<string, string> = {
 };
 
 const ICON_CLASSES: Record<string, string> = {
-  success: 'text-emerald-600 dark:text-emerald-400',
-  danger: 'text-rose-600 dark:text-rose-400',
-  warning: 'text-yellow-800 dark:text-yellow-300',
-  info: 'text-brand-700 dark:text-brand-400',
+  success: 'text-fg-success',
+  danger: 'text-fg-danger',
+  warning: 'text-fg-warning',
+  info: 'text-fg-brand',
   neutral: 'text-body',
 };
 
@@ -58,9 +60,11 @@ const ICON_CLASSES: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   templateUrl: './ol-toast.component.html',
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
 })
 export class OlToastComponent implements OnInit, OnDestroy {
   config = input.required<Toast>();
@@ -74,7 +78,8 @@ export class OlToastComponent implements OnInit, OnDestroy {
   // Computed
   toastClasses = computed(() => {
     const type = this.config().type || 'neutral';
-    const baseClasses = 'relative overflow-hidden rounded-xl border shadow-lg min-w-[320px] max-w-md';
+    const baseClasses =
+      'relative overflow-hidden rounded-xl border shadow-lg min-w-[320px] max-w-md';
     return `${baseClasses} ${TYPE_CLASSES[type]}`;
   });
 
@@ -142,7 +147,7 @@ export class OlToastComponent implements OnInit, OnDestroy {
 
     this.progressInterval = setInterval(() => {
       if (!this.isPaused) {
-        this.progress.update(v => Math.max(0, v - decrement));
+        this.progress.update((v) => Math.max(0, v - decrement));
       }
     }, interval);
   }

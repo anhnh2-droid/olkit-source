@@ -63,10 +63,16 @@ describe('OlBannerComponent', () => {
     });
   });
 
+  /**
+   * Figma `ol-banner` (#1146:21254) KHÔNG có trục màu — Type chỉ là bố cục.
+   * Nên chỉ `brand` và `subtle` khoá TOKEN; `warning`/`dark`/`gradient` là biến
+   * thể ngoài Figma nên CỐ Ý còn khoá bậc số. Nếu thiết kế bổ sung ba biến thể
+   * này thì đổi sang token rồi sửa các assert tương ứng bên dưới.
+   */
   describe('Variants', () => {
     it('should apply brand variant classes by default', () => {
       const classes = component.bannerClasses();
-      expect(classes).toContain('bg-brand-700');
+      expect(classes).toContain('bg-brand');
       expect(classes).toContain('text-white');
     });
 
@@ -105,7 +111,7 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const classes = component.bannerClasses();
-      expect(classes).toContain('bg-gray-50');
+      expect(classes).toContain('bg-neutral-tertiary');
       // text-gray-900 + dark:text-gray-100 nay gộp thành token --text-heading
       expect(classes).toContain('text-heading');
       expect(classes).toContain('border-b');
@@ -261,7 +267,9 @@ describe('OlBannerComponent', () => {
     });
 
     it('should handle localStorage errors gracefully', () => {
-      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('QuotaExceeded'); });
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new Error('QuotaExceeded');
+      });
 
       fixture.componentRef.setInput('storageKey', 'test-banner');
       fixture.detectChanges();
@@ -272,7 +280,9 @@ describe('OlBannerComponent', () => {
       }).not.toThrow();
     });
     it('should handle localStorage read errors gracefully', () => {
-      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError'); });
+      vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+        throw new Error('SecurityError');
+      });
 
       const newFixture = TestBed.createComponent(OlBannerComponent);
       newFixture.componentRef.setInput('storageKey', 'error-banner');
@@ -355,8 +365,8 @@ describe('OlBannerComponent', () => {
       fixture.detectChanges();
 
       const classes = component.dismissButtonClasses();
-      expect(classes).toContain('text-gray-500');
-      expect(classes).toContain('hover:bg-gray-200');
+      expect(classes).toContain('text-body');
+      expect(classes).toContain('hover:bg-neutral-quaternary');
     });
   });
 

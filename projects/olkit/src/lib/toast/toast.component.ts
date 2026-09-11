@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, input, model, OnDestroy, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  model,
+  OnDestroy,
+  output,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type ToastType = 'success' | 'danger' | 'warning' | 'info' | 'default';
@@ -51,16 +60,16 @@ export class ToastComponent implements OnDestroy {
   readonly iconContainerClasses = computed(() => {
     switch (this.type()) {
       case 'success':
-        return 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300';
+        return 'bg-success-soft text-fg-success-strong';
       case 'danger':
-        return 'bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300';
+        return 'bg-danger-soft text-fg-danger-strong';
       case 'warning':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300';
+        return 'bg-warning-soft text-fg-warning';
       case 'info':
-        return 'bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300';
+        return 'bg-brand-softer text-fg-brand-strong';
       case 'default':
       default:
-        return 'bg-gray-100 text-body dark:bg-gray-800';
+        return 'bg-neutral-tertiary text-body';
     }
   });
 
