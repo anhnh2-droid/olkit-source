@@ -10,7 +10,6 @@ import {
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { OlIconService } from './icon.service';
-import { isMulticolorIcon } from './icon-metadata';
 
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number;
 export type IconColor =
@@ -25,7 +24,8 @@ export type IconColor =
   | 'muted'
   | string;
 
-export type IconVariant = 'linear' | 'bold' | 'line-duotone' | 'file-type' | 'brand' | 'custom' | string;
+export type IconVariant =
+  'linear' | 'bold' | 'line-duotone' | 'file-type' | 'brand' | 'custom' | string;
 
 @Component({
   selector: 'ol-icon',
@@ -146,11 +146,15 @@ export class IconComponent {
 
   readonly isCustomColor = computed(() => {
     const c = this.color();
-    return typeof c === 'string' && (c.startsWith('#') || c.startsWith('rgb') || c.startsWith('hsl'));
+    return (
+      typeof c === 'string' && (c.startsWith('#') || c.startsWith('rgb') || c.startsWith('hsl'))
+    );
   });
 
   readonly isMulticolor = computed(() => {
-    return isMulticolorIcon(this.name());
+    // ICON_METADATA không có mục nào isMulticolor: true (0/10.860),
+    // nên hàm cũ luôn trả false. Bỏ import 2,4 MB metadata khỏi runtime.
+    return false;
   });
 
   readonly colorClasses = computed(() => {
