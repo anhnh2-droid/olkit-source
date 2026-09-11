@@ -177,12 +177,12 @@ describe('OlSpinnerComponent', () => {
   });
 
   describe('Color Classes', () => {
-    it('should apply brand color (text-brand-600)', () => {
+    it('should apply brand color (text-brand-700)', () => {
       fixture.componentRef.setInput('color', 'brand');
       fixture.detectChanges();
 
       const container = compiled.querySelector('[role="status"]');
-      expect(container?.classList.contains('text-brand-600')).toBe(true);
+      expect(container?.classList.contains('text-brand-700')).toBe(true);
     });
 
     it('should apply white color (text-white)', () => {
@@ -232,7 +232,7 @@ describe('OlSpinnerComponent', () => {
       expect(classes).toContain('inline-flex');
       expect(classes).toContain('items-center');
       expect(classes).toContain('justify-center');
-      expect(classes).toContain('text-brand-600');
+      expect(classes).toContain('text-brand-700');
     });
 
     it('should compute sizeClasses correctly for md', () => {
@@ -391,14 +391,14 @@ describe('OlSpinnerComponent', () => {
 
     it('should update color reactively', () => {
       let container = compiled.querySelector('[role="status"]');
-      expect(container?.classList.contains('text-brand-600')).toBe(true);
+      expect(container?.classList.contains('text-brand-700')).toBe(true);
 
       fixture.componentRef.setInput('color', 'success');
       fixture.detectChanges();
 
       container = compiled.querySelector('[role="status"]');
       expect(container?.classList.contains('text-emerald-600')).toBe(true);
-      expect(container?.classList.contains('text-brand-600')).toBe(false);
+      expect(container?.classList.contains('text-brand-700')).toBe(false);
     });
   });
 });

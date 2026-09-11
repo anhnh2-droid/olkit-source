@@ -71,7 +71,7 @@ export class OlSpinnerComponent {
 
   /**
    * Màu sắc của spinner
-   * - brand: border-brand-600 (default)
+   * - brand: border-brand-700 (default)
    * - white: border-white
    * - success: border-emerald-600
    * - warning: border-yellow-500
@@ -95,7 +95,7 @@ export class OlSpinnerComponent {
     const colorValue = this.color();
     switch (colorValue) {
       case 'brand':
-        classes.push('text-brand-600');
+        classes.push('text-brand-700');
         break;
       case 'white':
         classes.push('text-white');
