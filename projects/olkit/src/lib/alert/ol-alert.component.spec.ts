@@ -119,7 +119,7 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-success-soft')).toBe(true);
-      expect(alert?.classList.contains('text-success-strong')).toBe(true);
+      expect(alert?.classList.contains('text-fg-success-strong')).toBe(true);
       expect(alert?.classList.contains('border-success-subtle')).toBe(true);
     });
 
@@ -129,7 +129,7 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-warning-soft')).toBe(true);
-      expect(alert?.classList.contains('text-warning-strong')).toBe(true);
+      expect(alert?.classList.contains('text-fg-warning-strong')).toBe(true);
       expect(alert?.classList.contains('border-warning-subtle')).toBe(true);
     });
 
@@ -139,7 +139,7 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-danger-soft')).toBe(true);
-      expect(alert?.classList.contains('text-danger-strong')).toBe(true);
+      expect(alert?.classList.contains('text-fg-danger-strong')).toBe(true);
       expect(alert?.classList.contains('border-danger-subtle')).toBe(true);
     });
 
@@ -182,7 +182,7 @@ describe('OlAlertComponent', () => {
       expect(alert?.classList.contains('bg-white')).toBe(true);
       expect(alert?.classList.contains('border-2')).toBe(true);
       expect(alert?.classList.contains('border-danger')).toBe(true);
-      expect(alert?.classList.contains('text-danger-strong')).toBe(true);
+      expect(alert?.classList.contains('text-fg-danger-strong')).toBe(true);
     });
 
     it('should render accent-left variant with border-l-4', () => {
@@ -232,7 +232,7 @@ describe('OlAlertComponent', () => {
         fixture.detectChanges();
         const cls = component.alertClasses();
         expect(cls).toContain('bg-warning-soft');
-        expect(cls).toContain('text-warning-strong');
+        expect(cls).toContain('text-fg-warning-strong');
         expect(cls).toContain('border-warning-subtle');
       }
     });
@@ -360,7 +360,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const iconClasses = component.iconClasses();
-      expect(iconClasses).toContain('text-success');
+      expect(iconClasses).toContain('text-fg-success');
     });
 
     it('should apply white icon color for solid variant', () => {
@@ -489,7 +489,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const classes = component.closeButtonClasses();
-      expect(classes).toContain('text-success');
+      expect(classes).toContain('text-fg-success');
       expect(classes).toContain('hover:bg-success-medium');
     });
 

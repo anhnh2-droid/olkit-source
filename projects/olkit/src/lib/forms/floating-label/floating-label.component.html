@@ -65,8 +65,8 @@
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
-        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
-        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
         [class.dark:text-gray-500]="isFloated() && disabled()"
         [class.top-1/2]="!isFloated()"
@@ -149,8 +149,8 @@
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
-        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
-        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
         [class.top-1/2]="!isFloated()"
         [class.-translate-y-1/2]="!isFloated()"
@@ -219,8 +219,8 @@
         [class.text-brand-700]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.dark:text-brand-400]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="isFloated() && !isFocused() && state() === 'default' && !disabled()"
-        [class.text-danger]="isFloated() && state() === 'error' && !disabled()"
-        [class.text-success]="isFloated() && state() === 'success' && !disabled()"
+        [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
+        [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
         [class.text-gray-400]="isFloated() && disabled()"
         [class.top-1/2]="!isFloated()"
         [class.-translate-y-1/2]="!isFloated()"
@@ -240,7 +240,7 @@
 
   <!-- Helper Text & Error Text -->
   @if (state() === 'error' && errorText()) {
-    <p class="mt-1.5 text-xs text-danger font-medium">{{ errorText() }}</p>
+    <p class="mt-1.5 text-xs text-fg-danger font-medium">{{ errorText() }}</p>
   } @else if (helperText()) {
     <p class="mt-1.5 text-xs text-body-subtle">{{ helperText() }}</p>
   }

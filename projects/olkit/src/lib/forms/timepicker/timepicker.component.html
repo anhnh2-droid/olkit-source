@@ -4,7 +4,7 @@
       <label [for]="inputId()" class="inline-flex items-center gap-1 text-sm font-medium text-heading">
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
-          <span class="text-danger font-bold">*</span>
+          <span class="text-fg-danger font-bold">*</span>
         }
       </label>
     </div>
@@ -309,7 +309,7 @@
 
   <!-- Helper Text & Error Text -->
   @if (state() === 'error' && errorText()) {
-    <p class="mt-1.5 text-xs text-danger">{{ errorText() }}</p>
+    <p class="mt-1.5 text-xs text-fg-danger">{{ errorText() }}</p>
   } @else if (helperText()) {
     <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }

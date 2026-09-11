@@ -4,7 +4,7 @@
       <label [for]="inputId()" class="inline-flex items-center gap-1 text-sm font-medium text-heading">
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
-          <span class="text-danger font-bold">*</span>
+          <span class="text-fg-danger font-bold">*</span>
         }
         @if (labelIcon()) {
           <span class="text-body-subtle hover:text-heading cursor-help inline-flex items-center" [title]="labelTooltip() || 'Trợ giúp'">
@@ -32,12 +32,12 @@
     [class.dark:focus-within:ring-brand-950]="state() === 'default' && !disabled() && !readonly()"
     [class.bg-success-soft]="state() === 'success' && !disabled()"
     [class.border-success]="state() === 'success' && !disabled()"
-    [class.focus-within:border-success-strong]="state() === 'success' && !disabled()"
+    [class.focus-within:border-success]="state() === 'success' && !disabled()"
     [class.focus-within:ring-2]="state() === 'success' && !disabled()"
     [class.focus-within:ring-green-100]="state() === 'success' && !disabled()"
     [class.bg-danger-soft]="state() === 'error' && !disabled()"
     [class.border-danger]="state() === 'error' && !disabled()"
-    [class.focus-within:border-danger-strong]="state() === 'error' && !disabled()"
+    [class.focus-within:border-danger]="state() === 'error' && !disabled()"
     [class.focus-within:ring-2]="state() === 'error' && !disabled()"
     [class.focus-within:ring-red-100]="state() === 'error' && !disabled()"
     [class.bg-disabled]="readonly() || disabled()"
@@ -82,8 +82,8 @@
       [class.text-sm]="size() === 'sm' || size() === 'md'"
       [class.text-base]="size() === 'lg' || size() === 'xl'"
       [class.text-heading]="state() === 'default' && !disabled() && !readonly()"
-      [class.text-success-strong]="state() === 'success' && !disabled()"
-      [class.text-danger-strong]="state() === 'error' && !disabled()"
+      [class.text-fg-success-strong]="state() === 'success' && !disabled()"
+      [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
       [class.text-heading]="readonly()"
       [class.cursor-default]="readonly()"
       [class.text-fg-disabled]="disabled()"
@@ -92,13 +92,13 @@
 
     <!-- Right Icon / Status Icon -->
     @if (state() === 'error') {
-      <div class="flex items-center pe-3 shrink-0 text-danger">
+      <div class="flex items-center pe-3 shrink-0 text-fg-danger">
         <svg class="w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
         </svg>
       </div>
     } @else if (state() === 'success') {
-      <div class="flex items-center pe-3 shrink-0 text-success">
+      <div class="flex items-center pe-3 shrink-0 text-fg-success">
         <svg class="w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
         </svg>
@@ -125,8 +125,8 @@
           [id]="helperId()"
           [attr.role]="state() === 'error' ? 'alert' : null"
           [class.text-body]="state() === 'default'"
-          [class.text-danger]="state() === 'error'"
-          [class.text-success]="state() === 'success'"
+          [class.text-fg-danger]="state() === 'error'"
+          [class.text-fg-success]="state() === 'success'"
         >
           {{ helperText() }}
         </p>

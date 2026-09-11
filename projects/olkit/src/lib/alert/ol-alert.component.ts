@@ -43,17 +43,17 @@ const ICON_MAC_DINH: Record<AlertType, string> = {
 
 /** Màu theo Figma: mọi Type dùng chung một bộ token, chỉ khác bố cục. */
 const MAU_SUBTLE: Record<AlertType, string[]> = {
-  success: ['bg-success-soft', 'text-success-strong', 'border-success-subtle'],
-  warning: ['bg-warning-soft', 'text-warning-strong', 'border-warning-subtle'],
-  danger: ['bg-danger-soft', 'text-danger-strong', 'border-danger-subtle'],
+  success: ['bg-success-soft', 'text-fg-success-strong', 'border-success-subtle'],
+  warning: ['bg-warning-soft', 'text-fg-warning-strong', 'border-warning-subtle'],
+  danger: ['bg-danger-soft', 'text-fg-danger-strong', 'border-danger-subtle'],
   info: ['bg-brand-softer', 'text-fg-brand-strong', 'border-brand-subtle'],
   neutral: ['bg-neutral-secondary-medium', 'text-heading', 'border-default-medium'],
 };
 
 const MAU_ICON: Record<AlertType, string> = {
-  success: 'text-success',
-  warning: 'text-warning',
-  danger: 'text-danger',
+  success: 'text-fg-success',
+  warning: 'text-fg-warning',
+  danger: 'text-fg-danger',
   info: 'text-fg-brand',
   neutral: 'text-body',
 };
@@ -182,11 +182,11 @@ export class OlAlertComponent {
     const base = 'text-xs font-semibold px-2.5 py-1 rounded-full me-3 shrink-0';
     switch (this.type()) {
       case 'success':
-        return `${base} bg-success-medium text-success-strong`;
+        return `${base} bg-success-medium text-fg-success-strong`;
       case 'warning':
-        return `${base} bg-warning-medium text-warning-strong`;
+        return `${base} bg-warning-medium text-fg-warning-strong`;
       case 'danger':
-        return `${base} bg-danger-medium text-danger-strong`;
+        return `${base} bg-danger-medium text-fg-danger-strong`;
       case 'info':
         return `${base} bg-brand-soft text-fg-brand-strong`;
       default:
@@ -204,11 +204,11 @@ export class OlAlertComponent {
 
     switch (this.type()) {
       case 'success':
-        return `${base} text-success hover:bg-success-medium focus:ring-success-subtle`;
+        return `${base} text-fg-success hover:bg-success-medium focus:ring-success-subtle`;
       case 'warning':
-        return `${base} text-warning hover:bg-warning-medium focus:ring-warning-subtle`;
+        return `${base} text-fg-warning hover:bg-warning-medium focus:ring-warning-subtle`;
       case 'danger':
-        return `${base} text-danger hover:bg-danger-medium focus:ring-danger-subtle`;
+        return `${base} text-fg-danger hover:bg-danger-medium focus:ring-danger-subtle`;
       case 'info':
         return `${base} text-fg-brand hover:bg-brand-soft focus:ring-brand-subtle`;
       case 'neutral':
@@ -258,13 +258,13 @@ export class OlAlertComponent {
 
     switch (t) {
       case 'success':
-        classes.push('text-success-strong', 'border-success');
+        classes.push('text-fg-success-strong', 'border-success');
         break;
       case 'warning':
-        classes.push('text-warning-strong', 'border-warning');
+        classes.push('text-fg-warning-strong', 'border-warning');
         break;
       case 'danger':
-        classes.push('text-danger-strong', 'border-danger');
+        classes.push('text-fg-danger-strong', 'border-danger');
         break;
       case 'info':
         classes.push('text-fg-brand-strong', 'border-brand');

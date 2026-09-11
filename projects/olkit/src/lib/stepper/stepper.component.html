@@ -82,7 +82,7 @@
                       : step.effectiveState() === 'completed'
                         ? 'font-semibold text-heading'
                         : step.effectiveState() === 'error'
-                          ? 'font-semibold text-danger'
+                          ? 'font-semibold text-fg-danger'
                           : 'font-medium text-body')
                   "
                 >
@@ -109,7 +109,7 @@
                   <span class="hidden sm:inline">Đang thực hiện</span>
                 </span>
               } @else if (step.effectiveState() === 'error') {
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-danger">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-fg-danger">
                   <ol-icon name="alert-circle" size="xs" color="danger"></ol-icon>
                   <span class="hidden sm:inline">Lỗi</span>
                 </span>
@@ -176,7 +176,7 @@
                     : step.effectiveState() === 'completed'
                       ? 'font-semibold text-heading'
                       : step.effectiveState() === 'error'
-                        ? 'font-semibold text-danger'
+                        ? 'font-semibold text-fg-danger'
                         : 'font-medium text-body-subtle')
                 "
               >
@@ -290,7 +290,7 @@
                         : step.effectiveState() === 'completed'
                           ? 'font-semibold text-heading'
                           : step.effectiveState() === 'error'
-                            ? 'font-semibold text-danger'
+                            ? 'font-semibold text-fg-danger'
                             : 'font-medium text-body-subtle')
                     "
                   >

@@ -66,18 +66,18 @@ describe('InputComponent', () => {
       expect(khung().classList.contains('border-default')).toBe(true);
     });
 
-    it('success — nền bg-success-soft, chữ text-success-strong', () => {
+    it('success — nền bg-success-soft, chữ text-fg-success-strong', () => {
       fixture.componentRef.setInput('state', 'success');
       fixture.detectChanges();
       expect(khung().classList.contains('bg-success-soft')).toBe(true);
-      expect(oNhap().classList.contains('text-success-strong')).toBe(true);
+      expect(oNhap().classList.contains('text-fg-success-strong')).toBe(true);
     });
 
-    it('error — nền bg-danger-soft, chữ text-danger-strong', () => {
+    it('error — nền bg-danger-soft, chữ text-fg-danger-strong', () => {
       fixture.componentRef.setInput('state', 'error');
       fixture.detectChanges();
       expect(khung().classList.contains('bg-danger-soft')).toBe(true);
-      expect(oNhap().classList.contains('text-danger-strong')).toBe(true);
+      expect(oNhap().classList.contains('text-fg-danger-strong')).toBe(true);
     });
 
     // NgModel đặt thuộc tính disabled qua microtask nên phải chờ whenStable();

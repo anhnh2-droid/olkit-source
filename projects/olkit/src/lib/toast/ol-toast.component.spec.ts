@@ -412,7 +412,7 @@ describe('OlToastComponent', () => {
 
       const classes = component.toastClasses();
       expect(classes).toContain('bg-success-soft');
-      expect(classes).toContain('text-success-strong');
+      expect(classes).toContain('text-fg-success-strong');
     });
 
     it('should apply danger classes', () => {
@@ -424,7 +424,7 @@ describe('OlToastComponent', () => {
 
       const classes = component.toastClasses();
       expect(classes).toContain('bg-danger-soft');
-      expect(classes).toContain('text-danger-strong');
+      expect(classes).toContain('text-fg-danger-strong');
     });
 
     it('should apply warning classes', () => {
@@ -436,7 +436,7 @@ describe('OlToastComponent', () => {
 
       const classes = component.toastClasses();
       expect(classes).toContain('bg-warning-soft');
-      expect(classes).toContain('text-warning');
+      expect(classes).toContain('text-fg-warning');
     });
 
     it('should apply info classes', () => {

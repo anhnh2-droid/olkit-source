@@ -21,9 +21,9 @@ import { Toast } from './ol-toast.interface';
  * khi Figma dùng orange (cam).
  */
 const TYPE_CLASSES: Record<string, string> = {
-  success: 'bg-success-soft text-success-strong border-success-subtle',
-  danger: 'bg-danger-soft text-danger-strong border-danger-subtle',
-  warning: 'bg-warning-soft text-warning border-warning-subtle',
+  success: 'bg-success-soft text-fg-success-strong border-success-subtle',
+  danger: 'bg-danger-soft text-fg-danger-strong border-danger-subtle',
+  warning: 'bg-warning-soft text-fg-warning border-warning-subtle',
   info: 'bg-brand-softer text-fg-brand-strong border-brand-subtle',
   neutral: 'bg-white text-heading border-default',
 };
