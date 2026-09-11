@@ -161,6 +161,35 @@
   </div>
 </app-doc-example>
 
+<!-- 2b. Alert Layout (Figma Type) -->
+<app-doc-example
+  title="2b. 4 Bố cục (Layout — Figma Type)"
+  description="Khớp property Type của Figma: Default · Small · Border top · Complex. Bốn bố cục dùng CHUNG một bảng màu, chỉ khác cách sắp xếp."
+  [htmlCode]="layoutHtml"
+  [tsCode]="layoutTs"
+>
+  <div class="space-y-4 w-full">
+    <ol-alert type="info" title="Thông tin kỳ thi">
+      Cổng thi thử mở từ 15/09 đến hết 20/09.
+    </ol-alert>
+
+    <ol-alert type="warning" layout="small" badge="Mới">
+      Còn 5 phút để nộp bài.
+    </ol-alert>
+
+    <ol-alert type="danger" layout="border-top" title="Mất kết nối">
+      Câu trả lời đang được lưu tạm trên thiết bị.
+    </ol-alert>
+
+    <ol-alert type="success" layout="complex" title="Đã nộp bài" [dismissible]="true">
+      Bài làm của bạn đã được ghi nhận lúc 14:32.
+      <div alertActions>
+        <ol-button size="xs" color="success">Xem kết quả</ol-button>
+      </div>
+    </ol-alert>
+  </div>
+</app-doc-example>
+
 <!-- 3. Alert Variants -->
 <app-doc-example
   title="3. 4 Biến thể hiển thị trực quan (Variants)"

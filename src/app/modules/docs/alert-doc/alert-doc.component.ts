@@ -101,6 +101,42 @@ import { OlAlertComponent } from '@edmicro/olkit';
 })
 export class AlertTypesDemoComponent {}`;
 
+  // 2b. Layout — khớp property Type của Figma
+  readonly layoutHtml = `<!-- Default: icon, tiêu đề và nội dung xếp ngang -->
+<ol-alert type="info" title="Thông tin kỳ thi">
+  Cổng thi thử mở từ 15/09 đến hết 20/09.
+</ol-alert>
+
+<!-- Small: dải hẹp một dòng, có nhãn tròn ở đầu -->
+<ol-alert type="warning" layout="small" badge="Mới">
+  Còn 5 phút để nộp bài.
+</ol-alert>
+
+<!-- Border top: viền dày ở cạnh trên -->
+<ol-alert type="danger" layout="border-top" title="Mất kết nối">
+  Câu trả lời đang được lưu tạm trên thiết bị.
+</ol-alert>
+
+<!-- Complex: tiêu đề, nội dung và hàng nút hành động -->
+<ol-alert type="success" layout="complex" title="Đã nộp bài" dismissible>
+  Bài làm của bạn đã được ghi nhận lúc 14:32.
+  <div alertActions>
+    <ol-button size="xs" color="success">Xem kết quả</ol-button>
+  </div>
+</ol-alert>`;
+
+  readonly layoutTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-alert-layout-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent, ButtonComponent],
+  templateUrl: './alert-layout-demo.html',
+})
+export class AlertLayoutDemoComponent {}`;
+
   // 3. Alert Variants
   readonly variantsHtml = `<!-- Subtle (Mặc định - Nền pastel dịu nhẹ) -->
 <ol-alert type="info" variant="subtle" title="Subtle Variant">
