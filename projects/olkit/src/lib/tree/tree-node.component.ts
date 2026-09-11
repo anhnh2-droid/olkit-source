@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
 import { IconComponent } from '../icon/icon.component';
 import { BadgeComponent } from '../badge/badge.component';
+import { CheckboxComponent } from '../forms/checkbox/checkbox.component';
 
 @Component({
   selector: 'ol-tree-node',
   standalone: true,
-  imports: [CommonModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, IconComponent, BadgeComponent, CheckboxComponent],
   templateUrl: './tree-node.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -33,9 +34,7 @@ export class TreeNodeComponent {
     }
   }
 
-  handleCheck(event: Event): void {
-    event.stopPropagation();
-    const checked = (event.target as HTMLInputElement).checked;
+  handleCheck(checked: boolean): void {
     this.nodeCheck.emit({ node: this.node(), checked });
   }
 }

@@ -70,7 +70,7 @@ export class NavbarDocComponent {
     <ol-navbar-item [active]="true" label="Trang chủ" icon="home"></ol-navbar-item>
 
     <ol-nav-dropdown label="Khóa học" icon="book-open">
-      <ol-dropdown-item icon="academic-cap">Luyện thi THPT Quốc Gia</ol-dropdown-item>
+      <ol-dropdown-item icon="graduation-cap">Luyện thi THPT Quốc Gia</ol-dropdown-item>
       <ol-dropdown-item icon="globe">Luyện thi IELTS & TOEIC</ol-dropdown-item>
       <ol-dropdown-item icon="bookmark">Chương trình THCS & Vào 10</ol-dropdown-item>
     </ol-nav-dropdown>
@@ -135,7 +135,7 @@ export class NavbarDocComponent {
       >
         <span>Khóa học trực tuyến</span>
         <ol-icon
-          name="angle-down"
+          name="chevron-down"
           size="xs"
           class="text-gray-400 transition-transform duration-200"
           [class.rotate-180]="isMobileCoursesExpanded()"
@@ -145,7 +145,7 @@ export class NavbarDocComponent {
       @if (isMobileCoursesExpanded()) {
         <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand-500/40 space-y-1.5 py-1">
           <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 text-left cursor-pointer">
-            <ol-icon name="academic-cap" size="xs" class="text-brand-600"></ol-icon>
+            <ol-icon name="graduation-cap" size="xs" class="text-brand-600"></ol-icon>
             <span>Luyện thi THPT Quốc Gia</span>
           </button>
           <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 text-left cursor-pointer">
@@ -262,7 +262,7 @@ export class NavbarStandardComponent {
       >
         <span>Bài tập</span>
         <ol-icon
-          name="angle-down"
+          name="chevron-down"
           size="xs"
           class="text-gray-400 transition-transform duration-200"
           [class.rotate-180]="isMobileExercisesExpanded()"
@@ -354,7 +354,7 @@ export class MobileMenuDefaultComponent {}`;
         <ol-icon name="home" size="sm" class="text-gray-400"></ol-icon>
         <span>Trang chủ</span>
       </div>
-      <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+      <ol-icon name="chevron-down" size="xs" class="text-gray-400"></ol-icon>
     </button>
 
     <div>
@@ -368,7 +368,7 @@ export class MobileMenuDefaultComponent {}`;
           <span>Khóa học</span>
         </div>
         <ol-icon
-          name="angle-down"
+          name="chevron-down"
           size="xs"
           class="text-gray-400 transition-transform duration-200"
           [class.rotate-180]="isMobileBorderedCoursesExpanded()"
@@ -393,7 +393,7 @@ export class MobileMenuDefaultComponent {}`;
         <ol-icon name="pencil" size="sm" class="text-brand-600 dark:text-blue-400"></ol-icon>
         <span>Ngân hàng đề thi</span>
       </div>
-      <ol-icon name="angle-down" size="xs" class="text-brand-600 dark:text-blue-400"></ol-icon>
+      <ol-icon name="chevron-down" size="xs" class="text-brand-600 dark:text-blue-400"></ol-icon>
     </button>
 
     <button type="button" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-sm font-medium text-gray-700 dark:text-gray-200 text-left cursor-pointer transition">
@@ -401,7 +401,7 @@ export class MobileMenuDefaultComponent {}`;
         <ol-icon name="users" size="sm" class="text-gray-400"></ol-icon>
         <span>Nhà trường</span>
       </div>
-      <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+      <ol-icon name="chevron-down" size="xs" class="text-gray-400"></ol-icon>
     </button>
   </div>
 
@@ -412,7 +412,7 @@ export class MobileMenuDefaultComponent {}`;
       <span>+12 345 67890</span>
     </div>
     <div class="flex items-center gap-1.5">
-      <ol-icon name="mail-box" size="xs" class="text-gray-400"></ol-icon>
+      <ol-icon name="inbox" size="xs" class="text-gray-400"></ol-icon>
       <span>giaovien@onluyen.vn</span>
     </div>
   </div>
@@ -451,7 +451,7 @@ export class MobileMenuBorderedComponent {
       <button type="button" class="px-2.5 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 rounded-lg cursor-pointer">Học liệu số</button>
       <div class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600 rounded-lg cursor-pointer">
         <span>Tính năng</span>
-        <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+        <ol-icon name="chevron-down" size="xs" class="text-gray-400"></ol-icon>
       </div>
     </div>
 
@@ -494,7 +494,7 @@ export class NavbarTabletComponent {}`;
       <button type="button" class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-brand-600 rounded-lg cursor-pointer">Trang chủ</button>
       <div class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-brand-600 rounded-lg cursor-pointer">
         <span>Khóa học</span>
-        <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+        <ol-icon name="chevron-down" size="xs" class="text-gray-400"></ol-icon>
       </div>
       <button type="button" class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-brand-600 rounded-lg cursor-pointer">Giáo viên</button>
       <button type="button" class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-brand-600 rounded-lg cursor-pointer">Liên hệ</button>
@@ -519,7 +519,7 @@ export class NavbarTabletComponent {}`;
         Nâng cấp PRO
       </button>
       <button type="button" class="xl:hidden p-2 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800">
-        <ol-icon name="bars" size="md"></ol-icon>
+        <ol-icon name="menu" size="md"></ol-icon>
       </button>
     </div>
   </div>
@@ -551,7 +551,7 @@ export class NavbarCenteredLogoComponent {}`;
       <div class="p-2 w-80 space-y-1">
         <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors text-left cursor-pointer">
           <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center shrink-0">
-            <ol-icon name="academic-cap" size="sm"></ol-icon>
+            <ol-icon name="graduation-cap" size="sm"></ol-icon>
           </div>
           <div>
             <div class="text-xs font-bold text-gray-900 dark:text-white">Luyện thi THPT Quốc Gia</div>

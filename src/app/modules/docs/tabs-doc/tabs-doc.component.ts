@@ -30,7 +30,7 @@ export class TabsDocComponent {
   <ol-tab-item label="Trang chủ" icon="home">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
   </ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+  <ol-tab-item label="Cài đặt" icon="cog">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
@@ -39,7 +39,7 @@ export class TabsDocComponent {
   <ol-tab-item label="Tệp tải về" icon="download">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
   </ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+  <ol-tab-item label="Hỗ trợ" icon="headphones">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
   </ol-tab-item>
 </ol-tabs>
@@ -47,10 +47,10 @@ export class TabsDocComponent {
 <!-- 1.2 Type = Border bottom, Mobile = False (Figma #1149:80543) -->
 <ol-tabs variant="border-bottom" [(selectedIndex)]="activeTab">
   <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="cog"></ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
 </ol-tabs>`;
 
   readonly defaultAndBorderBottomTs = `import { Component, signal } from '@angular/core';
@@ -73,7 +73,7 @@ export class DefaultTabsExampleComponent {
   <ol-tab-item label="Trang chủ" icon="home">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
   </ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+  <ol-tab-item label="Cài đặt" icon="cog">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt cấu hình...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
@@ -82,7 +82,7 @@ export class DefaultTabsExampleComponent {
   <ol-tab-item label="Tệp tải về" icon="download">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tài liệu...</div>
   </ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+  <ol-tab-item label="Hỗ trợ" icon="headphones">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Liên hệ trợ giúp...</div>
   </ol-tab-item>
 </ol-tabs>`;
@@ -107,7 +107,7 @@ export class PillsTabsExampleComponent {
   <ol-tab-item label="Trang chủ" icon="home">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Bảng điều khiển chính...</div>
   </ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+  <ol-tab-item label="Cài đặt" icon="cog">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tùy biến hiển thị...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
@@ -116,7 +116,7 @@ export class PillsTabsExampleComponent {
   <ol-tab-item label="Tệp tải về" icon="download">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Danh sách tệp tài liệu...</div>
   </ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset">
+  <ol-tab-item label="Hỗ trợ" icon="headphones">
     <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tổng đài giải đáp...</div>
   </ol-tab-item>
 </ol-tabs>
@@ -124,10 +124,10 @@ export class PillsTabsExampleComponent {
 <!-- 3.2 Type = Button group, Mobile = False (Figma #1149:80578) -->
 <ol-tabs variant="button-group" [(selectedIndex)]="activeButtonGroupTab">
   <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+  <ol-tab-item label="Cài đặt" icon="cog"></ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
 </ol-tabs>`;
 
   readonly buttonAndGroupTabsTs = `import { Component, signal } from '@angular/core';
@@ -154,7 +154,7 @@ export class ButtonTabsExampleComponent {
       <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
-  <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+  <ol-tab-item label="Cài đặt" icon="cog">
     <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
       <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Cài đặt</h3>
       <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
@@ -167,7 +167,7 @@ export class ButtonTabsExampleComponent {
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-  <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+  <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
 </ol-tabs>
 
 <!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
@@ -204,12 +204,12 @@ export class VerticalTabsExampleComponent {
 <div class="w-full max-w-sm">
   <ol-tabs variant="default" [mobile]="true" [(selectedIndex)]="activeMobileDropdownTab">
     <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
-    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal">
+    <ol-tab-item label="Cài đặt" icon="cog">
       <div class="py-3 text-sm text-gray-600 dark:text-gray-300">Đang chọn: Cài đặt</div>
     </ol-tab-item>
     <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
     <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
   </ol-tabs>
 </div>
 
@@ -217,10 +217,10 @@ export class VerticalTabsExampleComponent {
 <div class="w-full max-w-sm">
   <ol-tabs variant="button" [mobile]="true" [(selectedIndex)]="activeMobileButtonTab">
     <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
-    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+    <ol-tab-item label="Cài đặt" icon="cog"></ol-tab-item>
     <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
     <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
   </ol-tabs>
 </div>
 
@@ -228,10 +228,10 @@ export class VerticalTabsExampleComponent {
 <div class="w-full max-w-sm">
   <ol-tabs variant="button-group" [mobile]="true" [(selectedIndex)]="activeMobileButtonGroupTab">
     <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
-    <ol-tab-item label="Cài đặt" icon="adjustments-horizontal"></ol-tab-item>
+    <ol-tab-item label="Cài đặt" icon="cog"></ol-tab-item>
     <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
     <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
-    <ol-tab-item label="Hỗ trợ" icon="user-headset"></ol-tab-item>
+    <ol-tab-item label="Hỗ trợ" icon="headphones"></ol-tab-item>
   </ol-tabs>
 </div>`;
 

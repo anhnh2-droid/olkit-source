@@ -71,47 +71,46 @@ import { IconShapeComponent } from '@edmicro/olkit';
 export class LearningMaterialsDemoComponent {}`;
 
   readonly matrixCode = `<!-- Ma trận đầy đủ 6 kích thước x 7 màu sắc cho Circle & Square -->
-<ol-icon-shape type="circle" size="lg" color="green" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="red" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="brand" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="yellow" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="gray" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="dark" icon="fire" />
-<ol-icon-shape type="circle" size="lg" color="white" icon="fire" />
+<ol-icon-shape type="circle" size="lg" color="green" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="red" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="brand" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="yellow" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="gray" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="dark" icon="star" />
+<ol-icon-shape type="circle" size="lg" color="white" icon="star" />
 
-<ol-icon-shape type="square" size="lg" color="green" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="red" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="brand" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="yellow" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="gray" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="dark" icon="fire" />
-<ol-icon-shape type="square" size="lg" color="white" icon="fire" />`;
+<ol-icon-shape type="square" size="lg" color="green" icon="star" />
+<ol-icon-shape type="square" size="lg" color="red" icon="star" />
+<ol-icon-shape type="square" size="lg" color="brand" icon="star" />
+<ol-icon-shape type="square" size="lg" color="yellow" icon="star" />
+<ol-icon-shape type="square" size="lg" color="gray" icon="star" />
+<ol-icon-shape type="square" size="lg" color="dark" icon="star" />
+<ol-icon-shape type="square" size="lg" color="white" icon="star" />`;
 
   readonly sizesCode = `<!-- 6 kích cỡ chuẩn Figma: xs (16px), sm (24px), base (36px), lg (48px), xl (64px), 2xl (96px) -->
-<ol-icon-shape size="xs" icon="fire" color="brand" />   <!-- Khung 16px, icon 10px -->
-<ol-icon-shape size="sm" icon="fire" color="brand" />   <!-- Khung 24px, icon 16px -->
-<ol-icon-shape size="base" icon="fire" color="brand" /> <!-- Khung 36px, icon 20px -->
-<ol-icon-shape size="lg" icon="fire" color="brand" />   <!-- Khung 48px, icon 28px -->
-<ol-icon-shape size="xl" icon="fire" color="brand" />   <!-- Khung 64px, icon 36px -->
-<ol-icon-shape size="2xl" icon="fire" color="brand" />  <!-- Khung 96px, icon 56px -->`;
+<ol-icon-shape size="xs" icon="star" color="brand" />   <!-- Khung 16px, icon 10px -->
+<ol-icon-shape size="sm" icon="star" color="brand" />   <!-- Khung 24px, icon 16px -->
+<ol-icon-shape size="base" icon="star" color="brand" /> <!-- Khung 36px, icon 20px -->
+<ol-icon-shape size="lg" icon="star" color="brand" />   <!-- Khung 48px, icon 28px -->
+<ol-icon-shape size="xl" icon="star" color="brand" />   <!-- Khung 64px, icon 36px -->
+<ol-icon-shape size="2xl" icon="star" color="brand" />  <!-- Khung 96px, icon 56px -->`;
 
   readonly colorsCode = `<!-- 7 tông màu theo ngữ cảnh Figma -->
-<ol-icon-shape size="lg" icon="fire" color="green" />   <!-- Green: Thành công (#ECFDF5, icon #007A55) -->
-<ol-icon-shape size="lg" icon="fire" color="red" />     <!-- Red: Lỗi / Quá hạn (#FEF0F2, icon #C70036) -->
-<ol-icon-shape size="lg" icon="fire" color="brand" />   <!-- Brand: Thương hiệu (#F5F8FF, icon #2B4182) -->
-<ol-icon-shape size="lg" icon="fire" color="yellow" />  <!-- Yellow: Cảnh báo (#FFF8F1, icon #FF5A1F) -->
-<ol-icon-shape size="lg" icon="fire" color="gray" />    <!-- Gray: Trung tính (#F3F4F6, icon #4A5565) -->
-<ol-icon-shape size="lg" icon="fire" color="dark" />    <!-- Dark: Tối nổi bật (#1E2939, icon #FFFFFF) -->
-<ol-icon-shape size="lg" icon="fire" color="white" />   <!-- White: Trắng viền xám (#FFFFFF, viền #E5E7EB) -->`;
+<ol-icon-shape size="lg" icon="star" color="green" />   <!-- Green: Thành công (#ECFDF5, icon #007A55) -->
+<ol-icon-shape size="lg" icon="star" color="red" />     <!-- Red: Lỗi / Quá hạn (#FEF0F2, icon #C70036) -->
+<ol-icon-shape size="lg" icon="star" color="brand" />   <!-- Brand: Thương hiệu (#F5F8FF, icon #2B4182) -->
+<ol-icon-shape size="lg" icon="star" color="yellow" />  <!-- Yellow: Cảnh báo (#FFF8F1, icon #FF5A1F) -->
+<ol-icon-shape size="lg" icon="star" color="gray" />    <!-- Gray: Trung tính (#F3F4F6, icon #4A5565) -->
+<ol-icon-shape size="lg" icon="star" color="dark" />    <!-- Dark: Tối nổi bật (#1E2939, icon #FFFFFF) -->
+<ol-icon-shape size="lg" icon="star" color="white" />   <!-- White: Trắng viền xám (#FFFFFF, viền #E5E7EB) -->`;
 
   readonly typesCode = `<!-- 2 hình dạng: Circle (Tròn) & Square (Bo góc) -->
-<ol-icon-shape type="circle" size="lg" icon="fire" color="brand" />
-<ol-icon-shape type="square" size="lg" icon="fire" color="brand" />`;
+<ol-icon-shape type="circle" size="lg" icon="star" color="brand" />
+<ol-icon-shape type="square" size="lg" icon="star" color="brand" />`;
 
   readonly statCardsCode = `<!-- Thẻ thống kê giáo viên (Teacher Dashboard Stat Cards) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-  <!-- Thẻ 1: Tổng học sinh -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+<ol-card bgColor="#F5FAFF" class="relative">
+  <div class="flex flex-col gap-2">
     <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
     <div>
       <p class="text-xs text-gray-500 font-medium">Tổng học sinh</p>
@@ -150,7 +149,7 @@ export class LearningMaterialsDemoComponent {}`;
   readonly materialsCode = `<!-- Loại học liệu học tập (Learning Materials) -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
   <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
-    <ol-icon-shape size="base" type="square" color="red" icon="play" />
+    <ol-icon-shape size="base" type="square" color="red" icon="download" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Video bài giảng lý thuyết</div>
       <div class="text-xs text-gray-500">Thời lượng 24 phút · HD 1080p</div>
@@ -158,7 +157,7 @@ export class LearningMaterialsDemoComponent {}`;
   </div>
 
   <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
-    <ol-icon-shape size="base" type="square" color="brand" icon="file-lines" />
+    <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Đề thi thử THPT Quốc Gia</div>
       <div class="text-xs text-gray-500">50 câu trắc nghiệm · 90 phút</div>
