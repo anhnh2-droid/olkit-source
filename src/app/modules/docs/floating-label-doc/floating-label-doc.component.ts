@@ -124,9 +124,10 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
-      description: 'Cấp kích thước chiều cao và cỡ chữ: sm (36px), md (40px chuẩn), lg (48px).',
+      description:
+        'Cấp kích thước chiều cao, theo trục Size của Figma: sm (36px), base (40px chuẩn), lg (48px), xl (52px).',
     },
     {
       name: 'state',

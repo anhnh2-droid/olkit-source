@@ -12,7 +12,13 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
 import { IconComponent } from '../../icon/icon.component';
 
 export type FloatingLabelVariant = 'outlined' | 'filled' | 'standard';
-export type FloatingLabelSize = 'sm' | 'base' | 'lg';
+/**
+ * Figma `ol-floating-label` (#1149:50454) có `Size=[sm|base|lg|xl]`; code
+ * trước đây thiếu `xl`. Đo trên Figma, `xl` giống hệt `lg` trừ chiều cao
+ * (48 -> 52px) và padding dọc (12 -> 14px): cùng gap 8, cùng icon 20px,
+ * cùng cỡ chữ 16px, cùng bo góc 12px.
+ */
+export type FloatingLabelSize = 'sm' | 'base' | 'lg' | 'xl';
 export type FloatingLabelState = 'default' | 'error' | 'success';
 
 let uniqueFloatingId = 0;

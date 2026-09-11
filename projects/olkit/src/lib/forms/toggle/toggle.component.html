@@ -47,8 +47,14 @@
     [class.peer-checked:bg-red-600]="color() === 'red'"
   >
     <!-- Knob element -->
+    <!-- Figma `ol-toggle` Status=Disabled (cả 4 variant base/lg x Checked):
+         núm đổi sang `bg-neutral-secondary-soft` #F9FAFB. Hai nền phải LOẠI
+         TRỪ nhau: để `bg-white` tĩnh rồi chồng [class.X] thì cả hai cùng nằm
+         trên thẻ và trình duyệt chọn theo thứ tự luật CSS, không theo class. -->
     <div
-      class="absolute bg-white rounded-full transition-transform duration-200 shadow-sm top-0.5 inset-s-0.5"
+      class="absolute rounded-full transition-transform duration-200 shadow-sm top-0.5 inset-s-0.5"
+      [class.bg-white]="!disabled()"
+      [class.bg-neutral-secondary-soft]="disabled()"
       [class.w-4]="size() === 'base'"
       [class.h-4]="size() === 'base'"
       [class.translate-x-4]="size() === 'base' && checked()"

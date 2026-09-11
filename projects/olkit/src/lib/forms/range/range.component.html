@@ -1,3 +1,9 @@
+<!-- Núm kéo theo Figma `ol-range-thumb` (#1149:54373):
+     nền `bg-neutral-primary-medium`, KHÔNG phải `bg-white` — `bg-white` giữ
+     nguyên #FFFFFF ở chế độ tối nên núm chói trên rãnh tối, còn
+     `--bg-primary-medium` đổi sang gray-800. Viền theo trục State:
+     Initial `border-default-medium`, Active `border-brand`; code trước đây
+     dùng border-brand cho cả hai. -->
 <div class="w-full">
   @if (label() || showValue()) {
     <div class="flex items-center justify-between mb-2 text-sm font-medium">
@@ -42,7 +48,7 @@
           [ngModel]="minValue()"
           (ngModelChange)="onMinChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
 
         <!-- Max Input Thumb -->
@@ -54,7 +60,7 @@
           [ngModel]="maxValue()"
           (ngModelChange)="onMaxChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
       } @else {
         <!-- Single Active Fill Bar -->
@@ -72,7 +78,7 @@
           [ngModel]="value()"
           (ngModelChange)="onSingleChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none cursor-pointer [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-2 bg-transparent appearance-none cursor-pointer [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
 
         @if (showTooltip()) {

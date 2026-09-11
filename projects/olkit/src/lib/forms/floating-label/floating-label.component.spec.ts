@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   FloatingLabelComponent,
+  type FloatingLabelSize,
   type FloatingLabelState,
   type FloatingLabelVariant,
 } from './floating-label.component';
@@ -71,5 +72,56 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
         expect({ bienThe, trangThai, co }).toEqual({ bienThe, trangThai, co: [] });
       }
     }
+  });
+});
+
+/**
+ * Trục `Size` của Figma `ol-floating-label` (#1149:50454) là
+ * `[sm|base|lg|xl]`; code từng thiếu `xl`. Đo trên Figma: `xl` giống hệt
+ * `lg` trừ chiều cao (48 -> 52px, tức h-12 -> h-13) và padding dọc
+ * (12 -> 14px) — cùng gap 8, cùng icon 20px, cùng cỡ chữ 16px, cùng bo 12px.
+ */
+describe('FloatingLabelComponent — trục Size khớp Figma', () => {
+  let fixture: ComponentFixture<FloatingLabelComponent>;
+
+  const CAO: Record<FloatingLabelSize, string> = {
+    sm: 'h-9',
+    base: 'h-10',
+    lg: 'h-12',
+    xl: 'h-13',
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [FloatingLabelComponent] }).compileComponents();
+    fixture = TestBed.createComponent(FloatingLabelComponent);
+  });
+
+  const o = () => (fixture.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
+
+  for (const [size, cao] of Object.entries(CAO) as [FloatingLabelSize, string][]) {
+    it(`size=${size} -> ${cao}`, () => {
+      fixture.componentRef.setInput('size', size);
+      fixture.detectChanges();
+      expect(o().classList.contains(cao)).toBe(true);
+    });
+  }
+
+  it('mỗi size chỉ mang đúng MỘT class chiều cao', () => {
+    const tatCa = Object.values(CAO);
+    for (const size of Object.keys(CAO) as FloatingLabelSize[]) {
+      fixture.componentRef.setInput('size', size);
+      fixture.detectChanges();
+      const co = tatCa.filter((c) => o().classList.contains(c));
+      expect({ size, soCao: co.length }).toEqual({ size, soCao: 1 });
+    }
+  });
+
+  it('xl thừa hưởng mọi thứ của lg trừ chiều cao', () => {
+    const lay = (size: FloatingLabelSize) => {
+      fixture.componentRef.setInput('size', size);
+      fixture.detectChanges();
+      return [...o().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
+    };
+    expect(lay('xl')).toEqual(lay('lg'));
   });
 });

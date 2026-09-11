@@ -114,4 +114,41 @@ describe('RangeComponent', () => {
     expect(c.minValue()).toBe(10);
     expect(c.maxValue()).toBe(90);
   });
+
+  /**
+   * Núm kéo khoá theo Figma `ol-range-thumb` (#1149:54373).
+   * `bg-white` giữ nguyên #FFFFFF ở chế độ tối nên núm chói trên rãnh tối;
+   * `bg-neutral-primary-medium` đổi sang gray-800. Viền theo trục State:
+   * Initial `border-default-medium`, Active `border-brand`.
+   */
+  describe('núm kéo khớp Figma ol-range-thumb', () => {
+    const moiInput = () => [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('input[type=range]'),
+    ];
+
+    it('nền dùng bg-neutral-primary-medium, KHÔNG dùng bg-white', () => {
+      fixture.detectChanges();
+      const ins = moiInput();
+      expect(ins.length).toBeGreaterThan(0);
+      for (const i of ins) {
+        const c = i.className;
+        expect(c).toContain('[&::-webkit-slider-thumb]:bg-neutral-primary-medium');
+        expect(c).not.toContain('[&::-webkit-slider-thumb]:bg-white');
+      }
+    });
+
+    it('viền mặc định là border-default-medium, brand chỉ khi hover/focus/active', () => {
+      fixture.detectChanges();
+      for (const i of moiInput()) {
+        const c = i.className;
+        expect(c).toContain('[&::-webkit-slider-thumb]:border-default-medium');
+        // trạng thái Active của Figma
+        expect(c).toContain('[&:hover::-webkit-slider-thumb]:border-brand');
+        expect(c).toContain('[&:focus::-webkit-slider-thumb]:border-brand');
+        expect(c).toContain('[&:active::-webkit-slider-thumb]:border-brand');
+        // không còn viền brand vô điều kiện
+        expect(c).not.toContain('[&::-webkit-slider-thumb]:border-brand');
+      }
+    });
+  });
 });

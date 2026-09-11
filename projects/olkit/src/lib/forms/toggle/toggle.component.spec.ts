@@ -54,4 +54,45 @@ describe('ToggleComponent', () => {
     expect(cls.contains('peer-checked:bg-orange')).toBe(true);
     expect(cls.contains('peer-checked:bg-orange-400')).toBe(false);
   });
+
+  /**
+   * Figma `ol-toggle` Status=Disabled (cả 4 variant base/lg x Checked):
+   * núm đổi sang `bg-neutral-secondary-soft` #F9FAFB. Hai nền phải LOẠI TRỪ
+   * nhau — để `bg-white` tĩnh rồi chồng [class.X] thì cả hai cùng nằm trên
+   * thẻ và trình duyệt chọn theo thứ tự luật CSS chứ không theo thứ tự class.
+   */
+  describe('núm khi bị khoá, theo Figma Status=Disabled', () => {
+    const num = () =>
+      (fixture.nativeElement as HTMLElement).querySelector(
+        'div.absolute.rounded-full',
+      ) as HTMLElement;
+
+    it('bật — núm bg-white', () => {
+      fixture.componentRef.setInput('disabled', false);
+      fixture.detectChanges();
+      expect(num().classList.contains('bg-white')).toBe(true);
+      expect(num().classList.contains('bg-neutral-secondary-soft')).toBe(false);
+    });
+
+    it('khoá — núm bg-neutral-secondary-soft', () => {
+      fixture.componentRef.setInput('disabled', true);
+      fixture.detectChanges();
+      expect(num().classList.contains('bg-neutral-secondary-soft')).toBe(true);
+      expect(num().classList.contains('bg-white')).toBe(false);
+    });
+
+    it('không bao giờ mang hai class nền cùng lúc', () => {
+      for (const tat of [false, true]) {
+        for (const size of ['base', 'lg']) {
+          fixture.componentRef.setInput('disabled', tat);
+          fixture.componentRef.setInput('size', size);
+          fixture.detectChanges();
+          const co = ['bg-white', 'bg-neutral-secondary-soft'].filter((c) =>
+            num().classList.contains(c),
+          );
+          expect({ tat, size, soNen: co.length }).toEqual({ tat, size, soNen: 1 });
+        }
+      }
+    });
+  });
 });
