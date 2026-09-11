@@ -7,12 +7,19 @@ const fs = require('fs');
 const path = require('path');
 
 const ASSETS_ICONS_DIR = path.join(__dirname, '../src/assets/icons');
-const REGISTRY_PATH = path.join(__dirname, '../projects/olkit/src/lib/icon/icons.registry.ts');
+// icons.registry.ts đã xoá (gộp vào registries/<bộ>.registry.ts).
+// Đọc cả ba registry theo bộ thay thế.
+const REGISTRIES_DIR = path.join(__dirname, '..', 'projects/olkit/src/lib/icon/registries');
+const REGISTRY_CONTENT = ['olkit', 'solar', 'mynaui']
+  .map((bo) => path.join(REGISTRIES_DIR, `${bo}.registry.ts`))
+  .filter((f) => fs.existsSync(f))
+  .map((f) => fs.readFileSync(f, 'utf8'))
+  .join('\n');
 
 console.log('🔍 Scanning assets/icons directory...\n');
 
 // Đọc registry để lấy danh sách icons đã đăng ký
-const registryContent = fs.readFileSync(REGISTRY_PATH, 'utf8');
+const registryContent = REGISTRY_CONTENT;
 const registeredIcons = new Set();
 
 // Parse tất cả export constants từ registry

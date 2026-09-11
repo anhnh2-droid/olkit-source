@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This Angular workspace contains the documentation application in `src/` and the reusable OLKit library in `projects/olkit/`. Add documentation pages under `src/app/modules/docs/`; keep library components grouped by feature under `projects/olkit/src/lib/` and export public APIs through `projects/olkit/src/public-api.ts`. Static files belong in `src/assets/`; icon collection data uses `src/assets/iconify/<collection>/icons.json` and `catalog.json`. Build output in `dist/` is generated and should not be edited.
+This Angular workspace contains the documentation application in `src/` and the reusable OLKit library in `projects/olkit/`. Add documentation pages under `src/app/modules/docs/`; keep library components grouped by feature under `projects/olkit/src/lib/` and export public APIs through `projects/olkit/src/public-api.ts`. Static files belong in `src/assets/`; icon SVG nằm trong `projects/olkit/src/lib/icon/collections/<collection>/*.icons.ts`; `src/assets/iconify/<collection>/catalog.json` chỉ còn là danh mục cho trang /icons (`icons.json` đã xoá). Build output in `dist/` is generated and should not be edited.
 
 ## Build, Test, and Development Commands
 

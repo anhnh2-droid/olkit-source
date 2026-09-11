@@ -7,13 +7,20 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const PROJECT_ROOT = path.join(__dirname, '..');
-const REGISTRY_PATH = path.join(PROJECT_ROOT, 'projects/olkit/src/lib/icon/icons.registry.ts');
+// icons.registry.ts đã xoá (gộp vào registries/<bộ>.registry.ts).
+// Đọc cả ba registry theo bộ thay thế.
+const REGISTRIES_DIR = path.join(PROJECT_ROOT, 'projects/olkit/src/lib/icon/registries');
+const REGISTRY_CONTENT = ['olkit', 'solar', 'mynaui']
+  .map((bo) => path.join(REGISTRIES_DIR, `${bo}.registry.ts`))
+  .filter((f) => fs.existsSync(f))
+  .map((f) => fs.readFileSync(f, 'utf8'))
+  .join('\n');
 const SRC_APP = path.join(PROJECT_ROOT, 'src/app');
 
 console.log('🔍 Scanning project for icon usage...\n');
 
 // Read registry to get existing icons
-const registryContent = fs.readFileSync(REGISTRY_PATH, 'utf8');
+const registryContent = REGISTRY_CONTENT;
 const registeredIcons = new Set();
 
 const registryRegex = /'([^']+)':\s*\(\)\s*=>/g;
@@ -175,8 +182,8 @@ if (missingIcons.length > 0) {
   }
   
   console.log('\n\n💡 Next steps:');
-  console.log('   1. Add missing icons to icons.registry.ts');
-  console.log('   2. Run: node scripts/split-icons-registry-v2.js');
+  console.log('   1. Thêm icon thiếu vào registries/<bộ>.registry.ts');
+  console.log('   2. Chạy: node scripts/gen-used-icons.js để sinh lại used.registry.ts');
   console.log('   3. Icons will be available with tree-shaking!\n');
   
 } else {

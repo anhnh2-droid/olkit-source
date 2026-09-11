@@ -24,7 +24,7 @@
 ### ✅ Backward Compatibility Maintained
 - Icon service uses lazy-loaded registries per collection
 - No breaking changes to public API: `<ol-icon name="..." />`
-- Icons-doc component successfully uses ICON_METADATA
+- Icons-doc component đọc danh mục từ `src/assets/iconify/<bộ>/catalog.json` (KHÔNG import ICON_METADATA)
 
 ---
 
@@ -43,7 +43,7 @@ projects/olkit/src/lib/icon/
 │   ├── solar.registry.ts    (7,608 lazy getters)
 │   └── mynaui.registry.ts   (2,620 lazy getters)
 ├── icon-metadata.ts     (10,671 metadata entries)
-├── icons.registry.ts    (deprecated - kept for reference)
+├── (icons.registry.ts đã xoá — 10.860 import tĩnh, không ai tiêu thụ)
 └── icon.service.ts      (refactored with lazy-loaded registries)
 ```
 
@@ -207,7 +207,7 @@ import { IconComponent } from '@edmicro/olkit';
 - [x] Start dev server and verify icons render correctly
 - [x] Test icons-doc page displays all 3 collections
 - [x] Verify lazy loading: Solar (10.70 MB), Myna UI (1.66 MB), OLKit (514 KB)
-- [x] Confirm ICON_METADATA integration in icons-doc component
+- [x] icons-doc dùng catalog.json, không phụ thuộc ICON_METADATA
 - [x] Verify build success with tree-shakeable architecture
 - [ ] Test minimal app with 2-3 icons only (micro-benchmark)
 - [ ] Verify backward compatibility in production app
@@ -221,7 +221,7 @@ import { IconComponent } from '@edmicro/olkit';
 2. ✅ Created separate lazy-loaded registries
 3. ✅ Generated icon-metadata.ts for documentation
 4. ✅ Refactored icon.service.ts with lazy loading
-5. ✅ Updated icons-doc component to use ICON_METADATA
+5. ✅ icons-doc đọc catalog.json (icon-metadata.ts đã xoá: bản sinh hỏng, mất trường isMulticolor)
 
 ### ✅ Phase 2: Bundle Size Verification (2026-09-11)
 1. ✅ Build successful (29 seconds)
@@ -279,7 +279,9 @@ constructor(private iconService: OlIconService) {
 
 ### Tree-Shaking Benefits (Automatic):
 - ✅ Lazy-loaded registries: Only load collections you use
-- ✅ Tree-shaking within collections: Only bundle icons you use
+- ⚠️ Tree-shaking within collections: CHỈ đúng khi import thẳng hằng SVG.
+  Qua `SOLAR_ICONS_REGISTRY['check']()` thì kéo cả bộ — đo bằng esbuild:
+  274 byte (import thẳng) so với 10.665.638 byte (qua map).
 - ✅ No manual imports required
 - ✅ Massive bundle size reduction (~98% for typical use case)
 - ✅ 10,670+ icons available on-demand
