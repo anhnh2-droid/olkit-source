@@ -16,18 +16,18 @@ export class ClipboardComponent {
   copy(): void {
     // Trước đây thân hàm rỗng: bấm nút không sao chép gì và nhánh "Copied!"
     // trong template không bao giờ hiện, vì `copied` không ai đặt.
-    const noiDung = this.targetValue();
-    if (!noiDung) return;
+    const text = this.targetValue();
+    if (!text) return;
 
     // `navigator.clipboard` vắng mặt trong ngữ cảnh không bảo mật và trong
     // môi trường test; nuốt lỗi để nút không làm hỏng trang của người dùng.
     void navigator.clipboard
-      ?.writeText(noiDung)
-      .then(() => this.danhDauDaChep())
+      ?.writeText(text)
+      .then(() => this.markCopied())
       .catch(() => {});
   }
 
-  private danhDauDaChep(): void {
+  private markCopied(): void {
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), this.resetAfter());
   }
