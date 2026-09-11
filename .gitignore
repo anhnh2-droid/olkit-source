@@ -59,4 +59,5 @@ Thumbs.db
 .vercel
 .agents
 .claude
-CLAUDE.md.playwright-mcp/
+CLAUDE.md
+.playwright-mcp/
