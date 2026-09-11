@@ -56,7 +56,7 @@
       [progress]="courseProgress()"
       label="Tiến độ khóa học Luyện thi THPT"
       [showProgress]="true"
-      color="blue"
+      color="brand"
     />
   </div>
 </app-doc-example>
@@ -73,7 +73,7 @@
       [progress]="courseProgress()"
       label="Tiến độ ôn thi môn Toán 12"
       [showProgress]="true"
-      color="blue"
+      color="brand"
     />
 
     <div class="flex items-center gap-2 pt-2">
@@ -94,25 +94,25 @@
     <ol-progress
       [progress]="90"
       label="Màu xanh lá (Đã hoàn thành xuất sắc)"
-      color="green"
+      color="success"
       [showProgress]="true"
     />
     <ol-progress
       [progress]="68"
       label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)"
-      color="blue"
+      color="brand"
       [showProgress]="true"
     />
     <ol-progress
       [progress]="45"
       label="Màu vàng (Cảnh báo sắp hết hạn nộp)"
-      color="yellow"
+      color="warning"
       [showProgress]="true"
     />
     <ol-progress
       [progress]="20"
       label="Màu đỏ (Cần cải thiện tốc độ làm bài)"
-      color="red"
+      color="danger"
       [showProgress]="true"
     />
     <ol-progress
@@ -134,19 +134,19 @@
   <div class="space-y-6 max-w-xl py-2">
     <div>
       <span class="text-xs text-body font-mono block mb-1">Small (sm - 6px)</span>
-      <ol-progress [progress]="50" size="sm" color="blue" />
+      <ol-progress [progress]="50" size="sm" color="brand" />
     </div>
     <div>
       <span class="text-xs text-body font-mono block mb-1">Medium (md - 10px)</span>
-      <ol-progress [progress]="50" size="md" color="blue" />
+      <ol-progress [progress]="50" size="md" color="brand" />
     </div>
     <div>
       <span class="text-xs text-body font-mono block mb-1">Large (lg - 16px)</span>
-      <ol-progress [progress]="50" size="lg" color="blue" />
+      <ol-progress [progress]="50" size="lg" color="brand" />
     </div>
     <div>
       <span class="text-xs text-body font-mono block mb-1">Extra Large (xl - 24px)</span>
-      <ol-progress [progress]="50" size="xl" color="blue" />
+      <ol-progress [progress]="50" size="xl" color="brand" />
     </div>
   </div>
 </app-doc-example>
@@ -166,7 +166,7 @@
         <span class="font-bold text-sm text-heading">Toán Học</span>
         <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
       </div>
-      <ol-progress [progress]="85" color="green" size="sm" />
+      <ol-progress [progress]="85" color="success" size="sm" />
     </div>
 
     <div
@@ -176,7 +176,7 @@
         <span class="font-bold text-sm text-heading">Vật Lý</span>
         <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
       </div>
-      <ol-progress [progress]="72" color="blue" size="sm" />
+      <ol-progress [progress]="72" color="brand" size="sm" />
     </div>
 
     <div
@@ -186,7 +186,7 @@
         <span class="font-bold text-sm text-heading">Hóa Học</span>
         <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
       </div>
-      <ol-progress [progress]="60" color="yellow" size="sm" />
+      <ol-progress [progress]="60" color="warning" size="sm" />
     </div>
   </div>
 </app-doc-example>

@@ -1,24 +1,45 @@
-<div class="w-full">
-  @if (label() || showProgress()) {
+<!-- Figma bind nhãn vào colors/text/text-body #4A5565, KHÔNG phải text-heading. -->
+<div
+  class="w-full"
+  [class.flex]="labelPosition() === 'side'"
+  [class.items-center]="labelPosition() === 'side'"
+  [class.gap-3]="labelPosition() === 'side'"
+>
+  @if (hasLabel() && labelPosition() === 'top') {
     <div class="flex justify-between mb-1">
-      <span class="text-base font-medium text-heading">{{ label() }}</span>
+      <span class="text-base font-medium text-body">{{ label() }}</span>
       @if (showProgress()) {
-        <span class="text-sm font-medium text-heading">{{ progress() }}%</span>
+        <span class="text-sm font-medium text-body">{{ progress() }}%</span>
       }
     </div>
   }
-  <div class="w-full bg-neutral-quaternary rounded-full overflow-hidden" [class]="heightClass()">
-    <!-- purple/indigo KHÔNG có trong Figma nên giữ bậc số; ngược lại Figma có
-         Gray/Dark mà code chưa có — đã ghi vào mục cần Figma bổ sung. -->
+
+  @if (hasLabel() && labelPosition() === 'side') {
+    <span class="text-base font-medium text-body shrink-0">{{ label() }}</span>
+  }
+
+  <div
+    class="w-full bg-neutral-quaternary rounded-full overflow-hidden"
+    [class.flex-1]="labelPosition() === 'side'"
+    [class]="heightClass()"
+  >
     <div
       class="h-full rounded-full transition-all duration-300"
-      [class.bg-brand]="color() === 'blue'"
-      [class.bg-danger-surface]="color() === 'red'"
-      [class.bg-success-surface]="color() === 'green'"
-      [class.bg-warning-surface]="color() === 'yellow'"
-      [class.bg-purple-600]="color() === 'purple'"
-      [class.bg-indigo-600]="color() === 'indigo'"
+      [class]="barColorClass()"
       [style.width.%]="progress()"
     ></div>
   </div>
+
+  @if (showProgress() && labelPosition() === 'side') {
+    <span class="text-sm font-medium text-body shrink-0">{{ progress() }}%</span>
+  }
+
+  @if (hasLabel() && labelPosition() === 'bottom') {
+    <div class="flex justify-between mt-1">
+      <span class="text-base font-medium text-body">{{ label() }}</span>
+      @if (showProgress()) {
+        <span class="text-sm font-medium text-body">{{ progress() }}%</span>
+      }
+    </div>
+  }
 </div>

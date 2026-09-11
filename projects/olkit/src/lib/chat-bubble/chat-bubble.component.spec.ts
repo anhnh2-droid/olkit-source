@@ -7,9 +7,12 @@ import { ChatBubbleComponent, type ChatSender } from './chat-bubble.component';
  * Đã đo trên DOM: bóng người gửi nền #2B4182 (bg-brand) chữ trắng; bóng trợ lý
  * và giáo viên nền #F3F4F6 (bg-neutral-tertiary) chữ #4A5565.
  *
- * LỆCH FIGMA CÓ CHỦ ĐÍCH: Figma bind CẢ HAI hướng vào `bg-neutral-tertiary`,
- * tức không phân biệt ai gửi. Code giữ bóng người gửi màu brand và đã báo lại
- * để thiết kế bổ sung.
+ * ĐÃ HẾT LỆCH. Trước đây Figma bind CẢ HAI hướng vào `bg-neutral-tertiary`,
+ * tức không phân biệt ai gửi. Đã sửa trên Figma (component set #1149:35687,
+ * variant `Orientation=Right, Clean=False`): khung bóng sang
+ * `colors/background/bg-brand`, bốn text node bên trong sang
+ * `colors/text/text-white` — đổi nền mà không đổi chữ thì mất tương phản.
+ * Hai variant `Clean=True` không có nền nên giữ nguyên.
  */
 describe('ChatBubbleComponent', () => {
   let fixture: ComponentFixture<ChatBubbleComponent>;

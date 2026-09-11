@@ -42,7 +42,7 @@ export class ProgressDocComponent {
 
   // Code examples
   readonly basicProgressHtml = `<div class="space-y-6 max-w-xl py-2">
-  <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="blue" />
+  <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="brand" />
 </div>`;
 
   readonly basicProgressTs = `import { Component, signal } from '@angular/core';
@@ -59,7 +59,7 @@ export class ProgressBasicDemoComponent {
 }`;
 
   readonly interactiveProgressHtml = `<div class="space-y-4 max-w-xl py-2">
-  <ol-progress [progress]="courseProgress()" label="Tiến độ ôn thi môn Toán 12" [showProgress]="true" color="blue" />
+  <ol-progress [progress]="courseProgress()" label="Tiến độ ôn thi môn Toán 12" [showProgress]="true" color="brand" />
   
   <div class="flex items-center gap-2 pt-2">
     <ol-button color="secondary" size="xs" (click)="decreaseProgress()">- 10% Giảm</ol-button>
@@ -89,10 +89,10 @@ export class ProgressInteractiveDemoComponent {
 }`;
 
   readonly themeVariantsHtml = `<div class="space-y-5 max-w-xl py-2">
-  <ol-progress [progress]="90" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="green" [showProgress]="true" />
-  <ol-progress [progress]="68" label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)" color="blue" [showProgress]="true" />
-  <ol-progress [progress]="45" label="Màu vàng (Cảnh báo sắp hết hạn nộp)" color="yellow" [showProgress]="true" />
-  <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ làm bài)" color="red" [showProgress]="true" />
+  <ol-progress [progress]="90" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="success" [showProgress]="true" />
+  <ol-progress [progress]="68" label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)" color="brand" [showProgress]="true" />
+  <ol-progress [progress]="45" label="Màu vàng (Cảnh báo sắp hết hạn nộp)" color="warning" [showProgress]="true" />
+  <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ làm bài)" color="danger" [showProgress]="true" />
   <ol-progress [progress]="75" label="Màu tím (Đang chấm bài tự động AI)" color="purple" [showProgress]="true" />
 </div>`;
 
@@ -110,19 +110,19 @@ export class ProgressThemeDemoComponent {}`;
   readonly sizeVariantsHtml = `<div class="space-y-6 max-w-xl py-2">
   <div>
     <span class="text-xs text-body font-mono block mb-1">Small (sm - 6px)</span>
-    <ol-progress [progress]="50" size="sm" color="blue" />
+    <ol-progress [progress]="50" size="sm" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Medium (md - 10px)</span>
-    <ol-progress [progress]="50" size="md" color="blue" />
+    <ol-progress [progress]="50" size="md" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Large (lg - 16px)</span>
-    <ol-progress [progress]="50" size="lg" color="blue" />
+    <ol-progress [progress]="50" size="lg" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Extra Large (xl - 24px)</span>
-    <ol-progress [progress]="50" size="xl" color="blue" />
+    <ol-progress [progress]="50" size="xl" color="brand" />
   </div>
 </div>`;
 
@@ -143,7 +143,7 @@ export class ProgressSizeDemoComponent {}`;
       <span class="font-bold text-sm text-heading">Toán Học</span>
       <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="85" color="green" size="sm" />
+    <ol-progress [progress]="85" color="success" size="sm" />
   </div>
 
   <div class="p-4 rounded-xl border border-default bg-white dark:bg-gray-900 shadow-2xs space-y-3">
@@ -151,7 +151,7 @@ export class ProgressSizeDemoComponent {}`;
       <span class="font-bold text-sm text-heading">Vật Lý</span>
       <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="72" color="blue" size="sm" />
+    <ol-progress [progress]="72" color="brand" size="sm" />
   </div>
 
   <div class="p-4 rounded-xl border border-default bg-white dark:bg-gray-900 shadow-2xs space-y-3">
@@ -159,7 +159,7 @@ export class ProgressSizeDemoComponent {}`;
       <span class="font-bold text-sm text-heading">Hóa Học</span>
       <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="60" color="yellow" size="sm" />
+    <ol-progress [progress]="60" color="warning" size="sm" />
   </div>
 </div>`;
 
@@ -171,7 +171,7 @@ interface SubjectProgress {
   name: string;
   progress: number;
   badgeTheme: 'green' | 'brand' | 'yellow';
-  color: 'green' | 'blue' | 'yellow';
+  color: 'success' | 'brand' | 'warning';
 }
 
 @Component({
@@ -182,9 +182,9 @@ interface SubjectProgress {
 })
 export class ProgressMultiSubjectDemoComponent {
   readonly subjects: SubjectProgress[] = [
-    { name: 'Toán Học', progress: 85, badgeTheme: 'green', color: 'green' },
-    { name: 'Vật Lý', progress: 72, badgeTheme: 'brand', color: 'blue' },
-    { name: 'Hóa Học', progress: 60, badgeTheme: 'yellow', color: 'yellow' },
+    { name: 'Toán Học', progress: 85, badgeTheme: 'green', color: 'success' },
+    { name: 'Vật Lý', progress: 72, badgeTheme: 'brand', color: 'brand' },
+    { name: 'Hóa Học', progress: 60, badgeTheme: 'yellow', color: 'warning' },
   ];
 }`;
 
@@ -225,9 +225,16 @@ export class ProgressEmptyDemoComponent {}`;
     },
     {
       name: 'color',
-      type: "'blue' | 'red' | 'green' | 'yellow' | 'purple' | 'indigo'",
-      default: "'blue'",
-      description: 'Màu sắc thanh dải tiến độ theo ngữ cảnh.',
+      type: "'brand' | 'gray' | 'dark' | 'success' | 'danger' | 'warning' | 'purple' | 'indigo'",
+      default: "'brand'",
+      description:
+        'Màu thanh tiến độ. Sáu tên đầu là trục Color của Figma; purple và indigo nằm ngoài thiết kế.',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'side' | 'bottom'",
+      default: "'top'",
+      description: 'Vị trí nhãn so với thanh, theo trục Type của Figma.',
     },
     {
       name: 'size',

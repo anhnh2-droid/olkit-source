@@ -671,7 +671,7 @@ export class StripedTableComponent {
                 <div class="flex justify-between text-2xs font-semibold">
                   <span>{{ student.progress }}%</span>
                 </div>
-                <ol-progress [progress]="student.progress" [color]="student.progress >= 80 ? 'green' : 'blue'" size="sm"></ol-progress>
+                <ol-progress [progress]="student.progress" [color]="student.progress >= 80 ? 'success' : 'brand'" size="sm"></ol-progress>
               </div>
             </td>
             <td class="py-3 px-4">

@@ -66,12 +66,15 @@ describe('IconShapeComponent — token màu theo Figma', () => {
   });
 
   /**
-   * Figma bind `Color=Dark` vào biến `colors/brand/Onluyen - Prime` (#2B4182),
-   * tức chính màu brand — khiến biến thể `dark` trùng nền với `brand` và mất ý
-   * nghĩa riêng. Đã quyết GIỮ hướng xám đen của code (bg-dark #1E2939, đúng
-   * bằng gray-800 cũ nên diện mạo không đổi) và báo lại để Figma sửa binding.
+   * ĐÃ HẾT LỆCH. Trước đây Figma bind `Color=Dark` vào `colors/brand/Onluyen -
+   * Prime` (#2B4182) — tức chính màu brand, khiến biến thể `dark` trùng nền với
+   * `brand` và mất ý nghĩa riêng, trong khi sáu màu còn lại đều bind vào
+   * `colors/background/bg-*`. Đã sửa binding trên Figma (component set
+   * #1149:56578, cả 12 variant Color=Dark) sang `colors/background/bg-dark` =
+   * `colors/gray/800` = #1E2939, đúng bằng token `bg-dark` code vẫn dùng nên
+   * diện mạo không đổi.
    */
-  it('color=dark CỐ Ý lệch Figma: giữ bg-dark, không dùng bg-brand', () => {
+  it('color=dark dùng bg-dark, khớp binding Figma', () => {
     dat('dark');
     expect(cls()).toContain('bg-dark');
     expect(cls()).not.toContain('bg-brand');
