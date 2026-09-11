@@ -7,16 +7,13 @@
       }
     </div>
   }
-  <div
-    class="w-full bg-neutral-tertiary-medium rounded-full overflow-hidden"
-    [class]="heightClass()"
-  >
+  <div class="w-full bg-neutral-quaternary rounded-full overflow-hidden" [class]="heightClass()">
     <div
       class="h-full rounded-full transition-all duration-300"
-      [class.bg-brand-700]="color() === 'blue'"
-      [class.bg-red-600]="color() === 'red'"
-      [class.bg-green-600]="color() === 'green'"
-      [class.bg-yellow-400]="color() === 'yellow'"
+      [class.bg-brand]="color() === 'blue'"
+      [class.bg-danger-surface]="color() === 'red'"
+      [class.bg-success-surface]="color() === 'green'"
+      [class.bg-warning-surface]="color() === 'yellow'"
       [class.bg-purple-600]="color() === 'purple'"
       [class.bg-indigo-600]="color() === 'indigo'"
       [style.width.%]="progress()"

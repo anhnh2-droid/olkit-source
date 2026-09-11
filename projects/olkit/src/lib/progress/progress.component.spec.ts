@@ -24,9 +24,7 @@ describe('ProgressComponent', () => {
   });
 
   const thanh = () =>
-    (fixture.nativeElement as HTMLElement).querySelector(
-      'div.w-full.rounded-full'
-    ) as HTMLElement;
+    (fixture.nativeElement as HTMLElement).querySelector('div.w-full.rounded-full') as HTMLElement;
 
   for (const [size, cls] of Object.entries(CAO) as [ProgressSize, string][]) {
     it(`size=${size} -> ${cls}`, () => {
