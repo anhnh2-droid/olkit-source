@@ -243,6 +243,9 @@ export class ButtonComponent {
             'focus:ring-warning-subtle',
           );
           break;
+        // `purple` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
+        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
+        // cho tới khi thiết kế định nghĩa.
         case 'purple':
           classes.push(
             'text-purple-700',
@@ -317,8 +320,6 @@ export class ButtonComponent {
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-border-light',
-            'dark:text-gray-200',
-            'dark:hover:bg-gray-800',
           );
           break;
         case 'secondary':
@@ -335,29 +336,24 @@ export class ButtonComponent {
             'hover:text-heading',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-subtle',
-            'dark:bg-gray-800',
-            'dark:text-gray-200',
-            'dark:border-gray-700',
-            'dark:hover:bg-gray-700',
           );
           break;
         case 'tertiary':
           // Figma Tertiary: nền trắng, hover bg-secondary #F9FAFB.
           classes.push(
             'text-body',
-            'bg-white',
+            'bg-neutral-primary',
             'border',
             'border-default',
             'hover:bg-neutral-secondary',
             'hover:text-heading',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-subtle',
-            'dark:bg-gray-900',
-            'dark:text-gray-200',
-            'dark:border-gray-700',
-            'dark:hover:bg-gray-800',
           );
           break;
+        // `light` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
+        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
+        // cho tới khi thiết kế định nghĩa.
         case 'light':
           classes.push(
             'text-gray-900',
@@ -371,16 +367,17 @@ export class ButtonComponent {
             'dark:hover:bg-gray-700',
           );
           break;
+        // Figma Color=Dark, Outline=False: nền #1E2939 (bg-dark), hover
+        // #101828 (bg-dark-strong), chữ trắng. Bậc số cũ đúng hex nhưng sai
+        // tên; token tự đổi theo `.dark` nên bỏ được hai cặp dark: viết tay.
         case 'dark':
           classes.push(
             'text-white',
-            'bg-gray-800',
+            'bg-dark',
             'border-transparent',
-            'hover:bg-gray-900',
-            'active:bg-gray-950',
+            'hover:bg-dark-strong',
+            'active:bg-dark-strong',
             'focus:ring-border',
-            'dark:bg-gray-800',
-            'dark:hover:bg-gray-700',
           );
           break;
         case 'green':

@@ -55,7 +55,7 @@ describe('ButtonComponent', () => {
       { color: 'brand', expect: ['bg-brand', 'hover:bg-brand-strong'] },
       // Secondary nền #F9FAFB, khác Tertiary (nền trắng)
       { color: 'secondary', expect: ['bg-neutral-secondary', 'hover:bg-neutral-tertiary'] },
-      { color: 'tertiary', expect: ['bg-white', 'hover:bg-neutral-secondary'] },
+      { color: 'tertiary', expect: ['bg-neutral-primary', 'hover:bg-neutral-secondary'] },
       // Success: bg-success #007A55 / hover bg-success-strong #006045
       { color: 'success', expect: ['bg-success', 'hover:bg-success-strong'] },
       // Danger: bg-danger #EC003F / hover bg-danger-strong #A50036.
@@ -64,8 +64,8 @@ describe('ButtonComponent', () => {
       // Warning: bg-warning-strong #FFB000 / hover bg-warning-strongest #FFA000,
       // chữ tối (nền vàng tươi không dùng chữ trắng được — 1.64:1).
       { color: 'warning', expect: ['bg-warning-strong', 'hover:bg-warning-strongest'] },
-      // Dark #1E2939 / hover #101828
-      { color: 'dark', expect: ['bg-gray-800', 'hover:bg-gray-900'] },
+      // Dark #1E2939 / hover #101828 — bậc số cũ đúng hex nhưng sai tên token
+      { color: 'dark', expect: ['bg-dark', 'hover:bg-dark-strong'] },
       // Ghost: trong suốt, hover #F9FAFB
       { color: 'ghost', expect: ['bg-transparent', 'hover:bg-neutral-secondary'] },
     ];
@@ -79,8 +79,11 @@ describe('ButtonComponent', () => {
       });
     }
 
-    // Bốn màu Figma định nghĩa phải đi qua token, không dùng bậc primitive.
-    // (dark/light/purple Figma không có nên vẫn giữ bậc số — xem chú thích trong component)
+    // Bốn màu này phải đi qua token, không dùng bậc primitive.
+    // `dark` cũng có trong Figma và đã chuyển sang token (bg-dark/bg-dark-strong)
+    // nhưng không nằm trong vòng lặp vì bộ lọc bên dưới chỉ bắt họ màu brand/
+    // green/red/yellow. `light` và `purple` Figma KHÔNG có nên vẫn giữ bậc số —
+    // xem chú thích trong component.
     for (const color of ['brand', 'success', 'danger', 'warning']) {
       it(`color=${color} — không còn bậc số thô`, () => {
         fixture.componentRef.setInput('color', color);
