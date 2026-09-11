@@ -8,7 +8,7 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 @Component({
   selector: 'app-buttons-doc',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent, IconComponent],
+  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -111,75 +111,64 @@ export class InteractiveButtonDemoComponent {
 <ol-download-app-button store="googleplay" href="https://play.google.com" />`;
 
   // 2. White / Secondary Matrix Code Snippets
-  readonly whiteMatrixCode = `<!-- White / Secondary (Figma fill #FFFFFF / #F9FAFB, stroke #E5E7EB) -->
-<!-- Standard (rounded-xl 12px) & Pill (rounded-full) across 5 sizes: xs (32px), sm (36px), md (40px), lg (44px), xl (48px) -->
+  readonly whiteMatrixCode = `<!-- White / Secondary -->
 <ol-button [pill]="true" color="secondary" size="xs">
-  <svg leftIcon class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+  <ol-icon leftIcon name="arrow-left" />
   Button text
-  <svg rightIcon class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+  <ol-icon rightIcon name="arrow-right" />
 </ol-button>
 
-<ol-button [pill]="true" color="secondary" size="md">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-  Button text
-  <svg rightIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-</ol-button>
-
-<!-- Circle Icon Button ([pill]="true" [iconOnly]="true") -->
 <ol-button [pill]="true" [iconOnly]="true" size="md" color="secondary">
-  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+  <ol-icon name="heart" />
 </ol-button>`;
 
   // 3. Green / Success Matrix Code Snippets
-  readonly greenMatrixCode = `<!-- Green / Success (Figma fill #007A55, hover #006045, active #004D37) -->
-<ol-button [pill]="true" color="success" size="xs">Button text</ol-button>
-<ol-button [pill]="true" color="success" size="sm">Button text</ol-button>
-<ol-button [pill]="true" color="success" size="md">Button text</ol-button>
-<ol-button [pill]="true" color="success" size="lg">Button text</ol-button>
-<ol-button [pill]="true" color="success" size="xl">Button text</ol-button>`;
+  readonly greenMatrixCode = `<!-- Green / Success -->
+<ol-button [pill]="true" color="success" size="md">
+  <ol-icon leftIcon name="arrow-left" />
+  Button text
+</ol-button>
+
+<ol-button [pill]="true" [iconOnly]="true" size="md" color="success">
+  <ol-icon name="heart" />
+</ol-button>`;
 
   // 4. Crimson / Danger Matrix Code Snippets
-  readonly redMatrixCode = `<!-- Crimson Red / Danger (Figma fill #C70036, hover #A50036, active #85002C) -->
-<ol-button [pill]="true" color="danger" size="xs">Button text</ol-button>
-<ol-button [pill]="true" color="danger" size="sm">Button text</ol-button>
-<ol-button [pill]="true" color="danger" size="md">Button text</ol-button>
-<ol-button [pill]="true" color="danger" size="lg">Button text</ol-button>
-<ol-button [pill]="true" color="danger" size="xl">Button text</ol-button>`;
+  readonly redMatrixCode = `<!-- Crimson / Danger -->
+<ol-button [pill]="true" color="danger" size="md">
+  <ol-icon leftIcon name="arrow-left" />
+  Button text
+</ol-button>
+
+<ol-button [pill]="true" [iconOnly]="true" size="md" color="danger">
+  <ol-icon name="heart" />
+</ol-button>`;
 
   // 5. Orange / Warning Matrix Code Snippets
-  readonly orangeMatrixCode = `<!-- Orange / Warning (Figma fill #FF5A1F, hover #D03801, active #B43403) -->
-<ol-button [pill]="true" color="warning" size="xs">Button text</ol-button>
-<ol-button [pill]="true" color="warning" size="sm">Button text</ol-button>
-<ol-button [pill]="true" color="warning" size="md">Button text</ol-button>
-<ol-button [pill]="true" color="warning" size="lg">Button text</ol-button>
-<ol-button [pill]="true" color="warning" size="xl">Button text</ol-button>`;
+  readonly orangeMatrixCode = `<!-- Orange / Warning -->
+<ol-button [pill]="true" color="warning" size="md">
+  <ol-icon leftIcon name="arrow-left" />
+  Button text
+</ol-button>
+
+<ol-button [pill]="true" [iconOnly]="true" size="md" color="warning">
+  <ol-icon name="heart" />
+</ol-button>`;
 
   // 6. Brand Primary Blue Full Matrix Code Snippets
-  readonly brandMatrixCode = `<!-- Brand Primary Blue (Figma fill #2B4182 / brand-700) -->
-<!-- Row 1: Left + Right Icons across 5 sizes + Circle Icon -->
+  readonly brandMatrixCode = `<!-- Brand Primary Blue -->
 <ol-button [pill]="true" color="brand" size="md">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+  <ol-icon leftIcon name="arrow-left" />
   Button text
-  <svg rightIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+  <ol-icon rightIcon name="arrow-right" />
 </ol-button>
 
-<!-- Row 2: Left Icon Only -->
-<ol-button [pill]="true" color="brand" size="md">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-  Button text
+<ol-button [pill]="true" [iconOnly]="true" size="md" color="brand">
+  <ol-icon name="heart" />
 </ol-button>
 
-<!-- Row 3: Right Icon Only -->
-<ol-button [pill]="true" color="brand" size="md">
-  Button text
-  <svg rightIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-</ol-button>
-
-<!-- Row 4: Disabled State -->
 <ol-button [pill]="true" color="brand" size="md" [disabled]="true">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-  Button text
-  <svg rightIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+  Disabled
 </ol-button>`;
 
   // Frame 1, Frame 3 & Contextual Action Buttons

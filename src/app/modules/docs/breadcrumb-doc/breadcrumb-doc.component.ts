@@ -65,7 +65,7 @@ export class DefaultBreadcrumbExampleComponent {}`;
     >
       <ol-icon name="database" size="xs" />
       <span>Ôn Luyện</span>
-      <ol-icon name="angle-down" size="xs" />
+      <ol-icon name="chevron-down" size="xs" />
     </button>
   </li>
 </ol-breadcrumb>`;
@@ -86,12 +86,12 @@ export class BreadcrumbDropdownExampleComponent {}`;
   readonly withGroupButtonsCode = `<!-- Type = With group buttons (Figma #1148:31334) -->
 <div class="flex items-center gap-3">
   <!-- Điều hướng nút nhóm Trước / Sau -->
-  <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700">
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
-      <ol-icon name="angle-left" size="xs" />
+  <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-slate-700 overflow-hidden divide-x divide-gray-200 dark:divide-slate-700">
+    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+      <ol-icon name="chevron-left" size="xs" />
     </button>
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
-      <ol-icon name="angle-right" size="xs" />
+    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+      <ol-icon name="chevron-right" size="xs" />
     </button>
   </div>
 
@@ -122,11 +122,11 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
       type="button"
       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
     >
-      <ol-icon name="code-branch" size="xs" />
+      <ol-icon name="git-branch" size="xs" />
       <span>onluyen.vn</span>
-      <ol-icon name="angle-down" size="xs" />
+      <ol-icon name="chevron-down" size="xs" />
     </button>
-    <ol-icon name="angle-right" size="xs" class="text-gray-400" />
+    <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
   </li>
 
   <li class="inline-flex items-center">
@@ -136,7 +136,7 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
     >
       <ol-icon name="database" size="xs" />
       <span>Danh mục</span>
-      <ol-icon name="angle-down" size="xs" />
+      <ol-icon name="chevron-down" size="xs" />
     </button>
   </li>
 </ol-breadcrumb>`;
@@ -169,9 +169,9 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
       type="button"
       class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
     >
-      <ol-icon name="code-branch" size="xs" />
+      <ol-icon name="git-branch" size="xs" />
       <span>Sửa lỗi #6597</span>
-      <ol-icon name="angle-down" size="xs" />
+      <ol-icon name="chevron-down" size="xs" />
     </button>
   </li>
 </ol-breadcrumb>`;

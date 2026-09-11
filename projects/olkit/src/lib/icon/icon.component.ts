@@ -10,6 +10,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { OlIconService } from './icon.service';
+import { isMulticolorIcon } from './icon-metadata';
 
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number;
 export type IconColor =
@@ -149,21 +150,7 @@ export class IconComponent {
   });
 
   readonly isMulticolor = computed(() => {
-    const n = this.name().split(':').at(-1) ?? this.name();
-    return (
-      n.startsWith('file-') ||
-      n === 'docx' ||
-      n === 'pdf' ||
-      n === 'xlsx' ||
-      n === 'pptx' ||
-      n === 'audio' ||
-      n === 'video' ||
-      n === 'photo' ||
-      n === 'zip' ||
-      n === '3d' ||
-      n === 'onluyen-ai' ||
-      n === 'onluyen-logo'
-    );
+    return isMulticolorIcon(this.name());
   });
 
   readonly colorClasses = computed(() => {

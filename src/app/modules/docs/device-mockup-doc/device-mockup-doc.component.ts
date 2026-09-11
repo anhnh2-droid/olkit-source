@@ -44,8 +44,8 @@ export class DeviceMockupDocComponent {
   // Code examples
   readonly browserHtmlCode = `<div class="max-w-2xl">
   <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
-    <div class="p-8 bg-gray-50 dark:bg-gray-950 min-h-64 flex flex-col items-center justify-center text-center">
-      <ol-icon name="academic-cap" size="xl" class="text-brand-700 mb-3"></ol-icon>
+    <div class="p-8 bg-gray-50 dark:bg-slate-950 min-h-64 flex flex-col items-center justify-center text-center">
+      <ol-icon name="graduation-cap" size="xl" class="text-brand-600 mb-3"></ol-icon>
       <h4 class="font-bold text-base text-gray-900 dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
       <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 max-w-sm">
         Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.
@@ -141,9 +141,9 @@ import { DeviceMockupComponent, BadgeComponent } from '@edmicro/olkit';
 })
 export class TabletMockupDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-    <ol-icon name="desktop-computer" size="md" class="text-gray-400 dark:text-gray-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+    <ol-icon name="monitor" size="md" class="text-gray-400 dark:text-slate-500" />
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có bản xem trước</h3>
   <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">

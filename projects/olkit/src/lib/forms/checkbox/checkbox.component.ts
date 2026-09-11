@@ -39,6 +39,7 @@ export class CheckboxComponent implements ControlValueAccessor {
   readonly indeterminate = input<boolean>(false);
   readonly card = input<boolean>(false);
   readonly id = input<string>('');
+  readonly standalone = input<boolean>(false);
 
   @ViewChild('nativeInput') nativeInput?: ElementRef<HTMLInputElement>;
 

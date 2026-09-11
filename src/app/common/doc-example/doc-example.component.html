@@ -25,9 +25,7 @@
             [class.text-body-subtle]="viewport() !== 'desktop'"
             [class.hover:text-heading]="viewport() !== 'desktop'"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
+            <ol-icon name="solar:laptop-minimalistic-linear" size="sm" />
           </button>
           <button
             type="button"
@@ -40,9 +38,7 @@
             [class.text-body-subtle]="viewport() !== 'tablet'"
             [class.hover:text-heading]="viewport() !== 'tablet'"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
+            <ol-icon name="solar:tablet-linear" size="sm" />
           </button>
           <button
             type="button"
@@ -55,9 +51,7 @@
             [class.text-body-subtle]="viewport() !== 'mobile'"
             [class.hover:text-heading]="viewport() !== 'mobile'"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
+            <ol-icon name="solar:smartphone-linear" size="sm" />
           </button>
         </div>
       }
@@ -70,9 +64,7 @@
           [outline]="!showCode()"
           (btnClick)="toggleCode()"
         >
-          <svg class="w-3.5 h-3.5 me-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-          </svg>
+          <ol-icon name="code" size="sm" class="me-1" />
           <span>{{ showCode() ? 'Ẩn Code' : 'Xem Code' }}</span>
         </ol-button>
       }
@@ -130,14 +122,10 @@
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-xs text-gray-400 hover:text-white hover:bg-gray-800 cursor-pointer"
         >
           @if (copied()) {
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
+            <ol-icon name="check" size="sm" class="text-emerald-400" />
             <span class="text-emerald-400 font-medium">Đã chép!</span>
           } @else {
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
+            <ol-icon name="copy" size="sm" />
             <span>Sao chép toàn bộ</span>
           }
         </button>

@@ -2,7 +2,29 @@ import { Injectable, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
-import { OL_ICONS } from './icons.data';
+// Lazy-loaded registries by collection for better tree-shaking
+type IconRegistry = Record<string, () => string>;
+// import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
+
+interface IconifyIconData {
+  body: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyAliasData {
+  parent: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyCollectionData {
+  prefix: string;
+  width?: number;
+  height?: number;
+  icons: Record<string, IconifyIconData>;
+  aliases?: Record<string, IconifyAliasData>;
+}
 
 interface IconifyIconData {
   body: string;
@@ -31,10 +53,20 @@ export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();
   private readonly inFlight = new Map<string, Observable<SafeHtml | null>>();
+  private manifest: Record<string, IconManifestEntry> | null = null;
+  private manifestLoading$: Observable<Record<string, IconManifestEntry> | null> | null = null;
   private readonly iconifyCollections = new Map<string, IconifyCollectionData>();
-  private readonly iconifyCollectionLoading = new Map<string, Promise<IconifyCollectionData | null>>();
+  private readonly iconifyCollectionLoading = new Map<
+    string,
+    Promise<IconifyCollectionData | null>
+  >();
 
-  private basePath = 'icons';
+  // Lazy-loaded registries cache
+  private readonly loadedRegistries = new Map<string, IconRegistry>();
+  private readonly registryLoadingPromises = new Map<string, Promise<IconRegistry>>();
+
+  private basePath = 'assets/icons';
+  private iconifyBasePath = 'assets/iconify';
 
   constructor() {}
 
@@ -42,99 +74,180 @@ export class OlIconService {
     this.basePath = path.replace(/\/$/, '');
   }
 
+  /**
+   * Nạp danh mục chỉ mục manifest.json nếu có
+   */
+  private loadManifest(): Observable<Record<string, IconManifestEntry> | null> {
+    if (this.manifest) {
+      return of(this.manifest);
+    }
+    if (this.manifestLoading$) {
+      return this.manifestLoading$;
+    }
+
+    this.manifestLoading$ = from(
+      fetch(`${this.basePath}/manifest.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    ).pipe(
+      tap((data) => {
+        if (data) {
+          this.manifest = data;
+        }
+      }),
+      shareReplay(1),
+    );
+
+    return this.manifestLoading$;
+  }
 
   /**
-   * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ In-Memory Pre-bundled Registry (OL_ICONS)
-   * Tất cả icons được lưu trong OL_ICONS (icons.data.ts) - nguồn dữ liệu duy nhất, hỗ trợ tree-shaking.
+   * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
+   * Registries được lazy load theo collection để hỗ trợ tree-shaking tốt hơn.
+   * 
+   * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name'
    */
   getIconSync(name: string, variant: string = 'linear'): SafeHtml | null {
     const key = this.normalizeKey(name, variant);
+    
+    // Check cache first
     if (this.cache.has(key)) {
       return this.cache.get(key)!;
     }
 
-    const iconifyId = this.parseIconifyId(name);
-    if (iconifyId) {
-      const svg = this.resolveIconifySvg(iconifyId.prefix, iconifyId.name);
-      if (!svg) return null;
-      const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(svg));
-      this.cache.set(key, safe);
-      return safe;
-    }
-
-    const normVariant = (variant || 'linear').trim().toLowerCase();
     const normName = name.trim().toLowerCase();
     const resolvedName = this.aliasMap[normName] || normName;
 
-    const def =
-      OL_ICONS[resolvedName] ||
-      OL_ICONS[`${resolvedName}-${normVariant}`] ||
-      OL_ICONS[normName] ||
-      OL_ICONS[`${normName}-${normVariant}`];
-
-    if (def?.svg) {
-      const cleaned = this.cleanSvg(def.svg);
-      const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
-      this.cache.set(key, safe);
-      return safe;
+    // Try loaded registries (sync only - no async loading in getIconSync)
+    for (const registry of this.loadedRegistries.values()) {
+      const lazyGetter = registry[name] || registry[normName] || registry[resolvedName];
+      if (lazyGetter) {
+        try {
+          const svg = lazyGetter();
+          if (svg) {
+            const cleaned = this.cleanSvg(svg);
+            const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
+            this.cache.set(key, safe);
+            return safe;
+          }
+        } catch (e) {
+          console.warn(`[OlIcon] Failed to load icon: ${name}`, e);
+        }
+      }
     }
 
+    // Icon not found in loaded registries
     return null;
   }
 
   /**
-   * Lấy SVG SafeHtml cho icon theo tên và biến thể (Observable fallback)
+   * Lấy SVG SafeHtml cho icon theo tên và biến thể (Observable với lazy loading)
+   * Tự động lazy load registry collection nếu chưa có
    */
   getIcon(name: string, variant: string = 'linear'): Observable<SafeHtml | null> {
+    // Try sync first
     const sync = this.getIconSync(name, variant);
-    if (sync) {
-      return of(sync);
-    }
+    if (sync) return of(sync);
 
-    const key = this.normalizeKey(name, variant);
-    const iconifyId = this.parseIconifyId(name);
-
-    if (iconifyId) {
-      if (this.inFlight.has(key)) return this.inFlight.get(key)!;
-
-      const request$ = from(this.loadIconifyCollection(iconifyId.prefix)).pipe(
-        map(() => {
-          const svg = this.resolveIconifySvg(iconifyId.prefix, iconifyId.name);
-          if (!svg) return null;
-          const safe = this.sanitizer.bypassSecurityTrustHtml(this.cleanSvg(svg));
-          this.cache.set(key, safe);
-          return safe;
-        }),
-        catchError(() => of(null)),
-        tap(() => this.inFlight.delete(key)),
-        shareReplay(1)
+    // Determine collection from icon name
+    const collection = this.getCollectionFromName(name);
+    
+    if (collection) {
+      // Explicit collection specified
+      return from(this.loadRegistry(collection)).pipe(
+        map(() => this.getIconSync(name, variant)),
+        catchError(() => of(null))
       );
-
-      this.inFlight.set(key, request$);
-      return request$;
     }
-
-    // Tránh fetch trùng lặp nếu đang in-flight
-    if (this.inFlight.has(key)) {
-      return this.inFlight.get(key)!;
-    }
-
-    // Xử lý nạp on-demand fallback nếu icon chưa được bundle
-    const req$ = from(this.fetchIconSvg(name, variant)).pipe(
-      map((svgText) => {
-        if (!svgText) return null;
-        const cleaned = this.cleanSvg(svgText);
-        const safe = this.sanitizer.bypassSecurityTrustHtml(cleaned);
-        this.cache.set(key, safe);
-        return safe;
-      }),
-      catchError(() => of(null)),
-      tap(() => this.inFlight.delete(key)),
-      shareReplay(1)
+    
+    // No explicit collection - search all collections
+    return from(this.getIconFromAllCollections(name, variant)).pipe(
+      catchError(() => of(null))
     );
+  }
 
-    this.inFlight.set(key, req$);
-    return req$;
+  /**
+   * Preload icon registry for a collection
+   * Useful for eager loading icons that will be used
+   */
+  async preloadRegistry(collection: 'olkit' | 'solar' | 'mynaui'): Promise<void> {
+    await this.loadRegistry(collection);
+  }
+
+  private getCollectionFromName(name: string): 'olkit' | 'solar' | 'mynaui' | null {
+    const normName = name.trim().toLowerCase();
+    
+    // Check for explicit prefix
+    if (normName.startsWith('solar:')) return 'solar';
+    if (normName.startsWith('mynaui:')) return 'mynaui';
+    if (normName.startsWith('olkit:')) return 'olkit';
+    
+    // For icons without prefix, we need to check all registries
+    // Return null to trigger checking all collections
+    return null;
+  }
+
+  /**
+   * Get icon from all collections (tries olkit → solar → mynaui)
+   */
+  private async getIconFromAllCollections(name: string, variant: string): Promise<SafeHtml | null> {
+    const collections: Array<'olkit' | 'solar' | 'mynaui'> = ['olkit', 'solar', 'mynaui'];
+    
+    for (const collection of collections) {
+      await this.loadRegistry(collection);
+      const result = this.getIconSync(name, variant);
+      if (result) return result;
+    }
+    
+    return null;
+  }
+
+  private async loadRegistry(collection: 'olkit' | 'solar' | 'mynaui'): Promise<IconRegistry> {
+    // Return cached registry
+    if (this.loadedRegistries.has(collection)) {
+      return this.loadedRegistries.get(collection)!;
+    }
+
+    // Return in-flight promise
+    if (this.registryLoadingPromises.has(collection)) {
+      return this.registryLoadingPromises.get(collection)!;
+    }
+
+    // Lazy load registry module by collection
+    // Each registry uses named imports for proper tree-shaking
+    const promise = (async () => {
+      try {
+        let registry: IconRegistry;
+        
+        switch (collection) {
+          case 'olkit':
+            const olkitModule = await import('./registries/olkit.registry');
+            registry = olkitModule.OLKIT_ICONS_REGISTRY;
+            break;
+          case 'solar':
+            const solarModule = await import('./registries/solar.registry');
+            registry = solarModule.SOLAR_ICONS_REGISTRY;
+            break;
+          case 'mynaui':
+            const mynauiModule = await import('./registries/mynaui.registry');
+            registry = mynauiModule.MYNAUI_ICONS_REGISTRY;
+            break;
+          default:
+            throw new Error(`Unknown collection: ${collection}`);
+        }
+
+        this.loadedRegistries.set(collection, registry);
+        this.registryLoadingPromises.delete(collection);
+        return registry;
+      } catch (error) {
+        this.registryLoadingPromises.delete(collection);
+        console.error(`[OlIcon] Failed to load ${collection} registry:`, error);
+        throw error;
+      }
+    })();
+
+    this.registryLoadingPromises.set(collection, promise);
+    return promise;
   }
 
   private async fetchIconSvg(name: string, variant: string = 'linear'): Promise<string | null> {
@@ -203,33 +316,32 @@ export class OlIconService {
   }
 
   /**
-   * Alias map: ánh xạ tên icon thay thế sang tên chuẩn trong OL_ICONS.
-   * Các icons trong builtinSvgMap cũ đã được hợp nhất trực tiếp vào OL_ICONS (icons.data.ts)
-   * để chuẩn hoá về một nguồn dữ liệu duy nhất, hỗ trợ tree-shaking.
+   * Alias map: ánh xạ tên icon thay thế sang tên chuẩn trong ICONS_REGISTRY.
+   * Hỗ trợ tree-shaking - chỉ bundle icons thực sử dụng.
    */
   private readonly aliasMap: Record<string, string> = {
-    'share': 'share-2',
+    share: 'share-2',
     'share-nodes': 'share-2',
-    'print': 'printer',
+    print: 'printer',
     'file-copy': 'copy',
     'file-copy-alt': 'copy',
     'floppy-disk-alt': 'bookmark',
     'search-minimalistic': 'minimalistic-magnifer',
     'box-shadow': 'layers',
     'grid-ruler': 'widget',
-    'sparkles': 'star-shine',
+    sparkles: 'star-shine',
     'avatar-user': 'user-circle',
-    'pattern': 'three-squares',
-    'illustration': 'photo',
+    pattern: 'three-squares',
+    illustration: 'photo',
     'logo-wave': 'onluyen-logo',
-    'list': 'reorder',
-    'palette': 'palette',
-    'sun': 'sun',
-    'moon': 'moon',
-    'code': 'code-file',
-    'bars': 'menu',
-    'hamburger': 'menu',
-    'inbox': 'inbox-full',
+    list: 'reorder',
+    palette: 'palette',
+    sun: 'sun',
+    moon: 'moon',
+    code: 'code-file',
+    bars: 'menu',
+    hamburger: 'menu',
+    inbox: 'inbox-full',
   };
 
   private getCandidateUrls(name: string, variant: string = 'linear'): string[] {
@@ -238,31 +350,31 @@ export class OlIconService {
     const normName = name.trim().toLowerCase();
     const resolvedName = this.aliasMap[normName] || normName;
 
-    // 1. Kiểm tra trong static metadata `OL_ICONS`
-    const def =
-      OL_ICONS[resolvedName] ||
-      OL_ICONS[`${resolvedName}-${normVariant}`] ||
-      OL_ICONS[normName] ||
-      OL_ICONS[`${normName}-${normVariant}`];
-    if (def?.assetPath) {
-      urls.push(`${this.basePath}/${def.assetPath}`);
+    // 1. Kiểm tra trong `manifest.json` (Figma generated) - Optional HTTP fallback
+    if (this.manifest) {
+      for (const candidateKey of [
+        `${normVariant}:${resolvedName}`,
+        resolvedName,
+        `${normVariant}:${normName}`,
+        normName,
+      ]) {
+        const entry = this.manifest[candidateKey];
+        if (entry?.path) {
+          urls.push(`${this.basePath}/${entry.path}`);
+        }
+      }
     }
 
-
-    // 3. File types aliases
-    if (normName.startsWith('file-') || resolvedName.startsWith('file-')) {
-      const fileType = (normName.startsWith('file-') ? normName : resolvedName).replace('file-', '');
-      urls.push(`${this.basePath}/file-types/${fileType}.svg`);
-    }
-
-    const standardFileTypes = ['docx', 'pdf', 'xlsx', 'pptx', 'audio', 'video', 'photo', 'zip', '3d'];
-    if (standardFileTypes.includes(normName) || standardFileTypes.includes(resolvedName)) {
-      const target = standardFileTypes.includes(normName) ? normName : resolvedName;
-      urls.push(`${this.basePath}/file-types/${target}.svg`);
-    }
+    // File-types are now in registry (OLKIT_PDF, OLKIT_DOCX, etc.)
+    // No HTTP fallback needed
 
     // 4. Brand icons
-    if (normName === 'onluyen-ai' || normName === 'onluyen-logo' || resolvedName === 'onluyen-ai' || resolvedName === 'onluyen-logo') {
+    if (
+      normName === 'onluyen-ai' ||
+      normName === 'onluyen-logo' ||
+      resolvedName === 'onluyen-ai' ||
+      resolvedName === 'onluyen-logo'
+    ) {
       urls.push(`${this.basePath}/${resolvedName}.svg`);
     }
 
@@ -296,17 +408,85 @@ export class OlIconService {
       return `<svg ${newAttrs}>`;
     });
 
-    // 2. Chuyển đổi stroke cứng sang currentColor (trừ trường hợp file đặc biệt đa màu)
+    // 2. Chuyển đổi stroke và fill cứng sang currentColor
+    // Detect multicolor: gradient, url patterns, hoặc nhiều màu fill/stroke khác nhau
+    const fillColors = cleaned.match(/fill="#[0-9a-fA-F]{3,8}"/gi) || [];
+    const strokeColors = cleaned.match(/stroke="#[0-9a-fA-F]{3,8}"/gi) || [];
+    const uniqueFills = new Set(fillColors.map(f => f.toLowerCase()));
+    const uniqueStrokes = new Set(strokeColors.map(s => s.toLowerCase()));
+    
     const isSpecialMulticolor =
       cleaned.includes('url(#') ||
       cleaned.includes('linearGradient') ||
       cleaned.includes('radialGradient') ||
-      (cleaned.match(/fill="#[0-9a-fA-F]{3,8}"/gi) || []).length > 2;
+      uniqueFills.size > 1 || // Nhiều màu fill khác nhau
+      uniqueStrokes.size > 1; // Nhiều màu stroke khác nhau
 
     if (!isSpecialMulticolor) {
+      // Convert all stroke="#..." to stroke="currentColor"
       cleaned = cleaned.replace(/stroke="#[0-9a-fA-F]{3,8}"/gi, 'stroke="currentColor"');
+      // Convert all fill="#..." to fill="currentColor" (for monochrome icons)
+      cleaned = cleaned.replace(/fill="#[0-9a-fA-F]{3,8}"/gi, 'fill="currentColor"');
     }
 
     return cleaned;
+  }
+
+  /**
+   * Parse Iconify icon ID format (prefix:name)
+   */
+  private parseIconifyId(name: string): { prefix: string; name: string } | null {
+    const parts = name.split(':');
+    if (parts.length === 2) {
+      return { prefix: parts[0], name: parts[1] };
+    }
+    return null;
+  }
+
+  /**
+   * Load Iconify collection JSON từ assets
+   */
+  private async loadIconifyCollection(prefix: string): Promise<IconifyCollectionData | null> {
+    if (this.iconifyCollections.has(prefix)) {
+      return this.iconifyCollections.get(prefix)!;
+    }
+
+    if (this.iconifyCollectionLoading.has(prefix)) {
+      return this.iconifyCollectionLoading.get(prefix)!;
+    }
+
+    const promise = fetch(`${this.iconifyBasePath}/${prefix}/icons.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: IconifyCollectionData | null) => {
+        if (data) {
+          this.iconifyCollections.set(prefix, data);
+        }
+        return data;
+      })
+      .catch(() => null);
+
+    this.iconifyCollectionLoading.set(prefix, promise);
+    return promise;
+  }
+
+  /**
+   * Resolve SVG từ Iconify collection đã load
+   */
+  private resolveIconifySvg(prefix: string, iconName: string): string | null {
+    const collection = this.iconifyCollections.get(prefix);
+    if (!collection) return null;
+
+    let iconData = collection.icons[iconName];
+    if (!iconData && collection.aliases?.[iconName]) {
+      const alias = collection.aliases[iconName];
+      iconData = collection.icons[alias.parent];
+    }
+
+    if (!iconData) return null;
+
+    const width = iconData.width || collection.width || 24;
+    const height = iconData.height || collection.height || 24;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${iconData.body}</svg>`;
   }
 }
