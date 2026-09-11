@@ -9,16 +9,62 @@ import {
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
+/**
+ * Màu cảnh báo — khớp property `Color` của ol-alert trên Figma
+ * (node 1146:15151): Success · Info · Warning · Default · Danger.
+ * `neutral` ứng với `Default` bên Figma.
+ */
 export type AlertType = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+
+/**
+ * Bố cục — khớp property `Type` của Figma: Default · Complex · Small · Border top.
+ * Trước đây code không có trục này nên 3 trong 4 bố cục Figma không dựng được.
+ */
+export type AlertLayout = 'default' | 'complex' | 'small' | 'border-top';
+
+/**
+ * Kiểu tô màu. Figma chỉ dựng `subtle`; ba kiểu còn lại là mở rộng của code,
+ * giữ lại vì đã có nơi dùng và có test khoá.
+ */
 export type AlertVariant = 'subtle' | 'solid' | 'bordered' | 'accent-left';
+
 export type AlertRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
-const AUTO_ICONS: Record<AlertType, string> = {
+/** Giữ cho mã cũ import được. Dùng AlertType cho code mới. */
+export type AlertColor = AlertType;
+
+const ICON_MAC_DINH: Record<AlertType, string> = {
   info: 'info-circle',
   success: 'check-circle',
   warning: 'exclamation-circle',
   danger: 'exclamation-triangle',
   neutral: 'info-circle',
+};
+
+/** Màu theo Figma: mọi Type dùng chung một bộ token, chỉ khác bố cục. */
+const MAU_SUBTLE: Record<AlertType, string[]> = {
+  success: ['bg-success-soft', 'text-success-strong', 'border-success-subtle'],
+  warning: ['bg-warning-soft', 'text-warning-strong', 'border-warning-subtle'],
+  danger: ['bg-danger-soft', 'text-danger-strong', 'border-danger-subtle'],
+  info: ['bg-brand-softer', 'text-brand-strong', 'border-brand-subtle'],
+  neutral: ['bg-gray-50', 'text-gray-800', 'border-gray-200'],
+};
+
+const MAU_ICON: Record<AlertType, string> = {
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  info: 'text-brand',
+  neutral: 'text-body',
+};
+
+const RADIUS: Record<AlertRounded, string> = {
+  none: '',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  full: 'rounded-full',
 };
 
 @Component({
@@ -27,284 +73,222 @@ const AUTO_ICONS: Record<AlertType, string> = {
   imports: [CommonModule, IconComponent],
   templateUrl: './ol-alert.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class: 'block w-full',
-  },
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
 })
 export class OlAlertComponent {
-  // Inputs
   readonly type = input<AlertType>('info');
+  /** Bố cục theo Figma. Mặc định `default`. */
+  readonly layout = input<AlertLayout>('default');
   readonly variant = input<AlertVariant>('subtle');
   readonly title = input<string>('');
   readonly icon = input<string | boolean>(true);
   readonly dismissible = input<boolean>(false);
   readonly rounded = input<AlertRounded>('lg');
+  /** Nhãn tròn ở đầu, chỉ dùng cho layout `small` (Figma Type=Small). */
+  readonly badge = input<string>('');
 
-  // Outputs
   readonly onDismiss = output<void>();
 
-  // State
   readonly visible = signal(true);
 
-  // Computed: Show icon
-  readonly showIcon = computed(() => {
-    const iconValue = this.icon();
-    return iconValue !== false;
-  });
+  readonly showIcon = computed(() => this.icon() !== false);
 
-  // Computed: Icon name
   readonly iconName = computed(() => {
-    const iconValue = this.icon();
-    const alertType = this.type();
-
-    if (typeof iconValue === 'string') {
-      return iconValue;
-    }
-
-    if (iconValue === true) {
-      return AUTO_ICONS[alertType];
-    }
-
-    return AUTO_ICONS[alertType];
+    const v = this.icon();
+    return typeof v === 'string' && v ? v : ICON_MAC_DINH[this.type()];
   });
 
-  // Computed: Alert container classes
   readonly alertClasses = computed(() => {
-    const alertType = this.type();
-    const alertVariant = this.variant();
-    const roundedValue = this.rounded();
+    const t = this.type();
+    const v = this.variant();
+    const l = this.layout();
 
-    const classes: string[] = ['relative', 'p-4', 'border'];
+    const classes: string[] = ['relative', 'border'];
 
-    // Rounded classes
-    switch (roundedValue) {
-      case 'none':
+    // Bố cục theo Figma Type
+    switch (l) {
+      case 'small':
+        // Dải hẹp, bo tròn hoàn toàn, nội dung một dòng.
+        classes.push('inline-flex', 'items-center', 'p-1', 'pe-4', 'text-sm', 'rounded-full');
         break;
-      case 'sm':
-        classes.push('rounded-sm');
+      case 'border-top':
+        // Viền dày ở cạnh trên, góc dưới bo còn góc trên vuông.
+        classes.push('flex', 'flex-col', 'p-4', 'border-t-4', 'rounded-b-lg', 'rounded-t-none');
         break;
-      case 'md':
-        classes.push('rounded-md');
+      case 'complex':
+        // Có tiêu đề, nội dung và hàng nút hành động.
+        classes.push('flex', 'flex-col', 'gap-3', 'p-4', RADIUS[this.rounded()]);
         break;
-      case 'lg':
-        classes.push('rounded-lg');
-        break;
-      case 'xl':
-        classes.push('rounded-xl');
-        break;
-      case 'full':
-        classes.push('rounded-full');
+      default:
+        classes.push('p-4', RADIUS[this.rounded()]);
         break;
     }
 
-    // Variant-specific styling
-    if (alertVariant === 'accent-left') {
-      classes.push('border-l-4');
-    }
+    if (v === 'accent-left') classes.push('border-l-4');
+    if (v === 'solid') classes.push('shadow-sm');
 
-    if (alertVariant === 'solid') {
-      classes.push('shadow-sm');
-    }
+    this.apDungMau(classes, t, v);
 
-    // Type & Variant color mapping
-    this.applyColorClasses(classes, alertType, alertVariant);
-
-    return classes.join(' ');
+    return classes.filter(Boolean).join(' ');
   });
 
-  // Computed: Icon color classes
+  /**
+   * Bốn bố cục Figma đổi bằng class chứ không đổi cây DOM, vì ng-content chỉ
+   * nhận nội dung một lần lúc khởi tạo — đặt trong @if/@switch sẽ mất nội dung.
+   */
+  readonly hangDauClasses = computed(() => {
+    switch (this.layout()) {
+      case 'small':
+        return 'flex items-center gap-0 w-full';
+      case 'complex':
+        return 'flex items-center justify-between gap-3';
+      default:
+        return 'flex items-start gap-3';
+    }
+  });
+
+  /** Khối chứa tiêu đề và nội dung. */
+  readonly thanClasses = computed(() =>
+    this.layout() === 'small' ? 'flex-1 min-w-0 text-sm font-medium' : 'flex-1 min-w-0'
+  );
+
+  readonly noiDungClasses = computed(() =>
+    this.layout() === 'small' ? 'truncate' : 'text-sm leading-relaxed'
+  );
+
+  /** Hàng nút hành động: complex tách hẳn xuống dưới, small thì ẩn. */
+  readonly hangHanhDongClasses = computed(() => {
+    switch (this.layout()) {
+      case 'small':
+        return 'contents';
+      case 'complex':
+        return 'flex items-center gap-2';
+      default:
+        return 'flex items-center gap-2 empty:hidden mt-3';
+    }
+  });
+
   readonly iconClasses = computed(() => {
-    const alertType = this.type();
-    const alertVariant = this.variant();
-
-    const classes: string[] = ['shrink-0'];
-
-    if (alertVariant === 'solid') {
+    const classes = ['shrink-0'];
+    if (this.variant() === 'solid') {
       classes.push('text-white', 'dark:text-white');
       return classes.join(' ');
     }
-
-    // Icon colors for non-solid variants
-    switch (alertType) {
-      case 'success':
-        classes.push('text-emerald-600', 'dark:text-emerald-400');
-        break;
-      case 'warning':
-        classes.push('text-yellow-800', 'dark:text-yellow-300');
-        break;
-      case 'danger':
-        classes.push('text-rose-600', 'dark:text-rose-400');
-        break;
-      case 'info':
-        classes.push('text-brand-700', 'dark:text-brand-400');
-        break;
-      case 'neutral':
-        classes.push('text-gray-600', 'dark:text-gray-400');
-        break;
-    }
-
+    classes.push(MAU_ICON[this.type()]);
     return classes.join(' ');
   });
 
-  // Computed: Close button classes
-  readonly closeButtonClasses = computed(() => {
-    const alertType = this.type();
-    const alertVariant = this.variant();
-
-    const base =
-      'ms-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex items-center justify-center shrink-0 transition-colors focus:outline-none focus:ring-2';
-
-    if (alertVariant === 'solid') {
-      return `${base} text-white/80 hover:text-white hover:bg-white/20 focus:ring-white/50`;
-    }
-
-    switch (alertType) {
+  /** Nhãn tròn của layout `small`. */
+  readonly badgeClasses = computed(() => {
+    const base = 'text-xs font-semibold px-2.5 py-1 rounded-full me-3 shrink-0';
+    switch (this.type()) {
       case 'success':
-        return `${base} text-emerald-600 hover:bg-emerald-100 focus:ring-emerald-200 dark:text-emerald-400 dark:hover:bg-emerald-900/30 dark:focus:ring-emerald-800`;
+        return `${base} bg-success-medium text-success-strong`;
       case 'warning':
-        return `${base} text-yellow-800 hover:bg-yellow-100 focus:ring-yellow-200 dark:text-amber-400 dark:hover:bg-amber-900/30 dark:focus:ring-amber-800`;
+        return `${base} bg-warning-medium text-warning-strong`;
       case 'danger':
-        return `${base} text-rose-600 hover:bg-rose-100 focus:ring-rose-200 dark:text-rose-400 dark:hover:bg-rose-900/30 dark:focus:ring-rose-800`;
+        return `${base} bg-danger-medium text-danger-strong`;
       case 'info':
-        return `${base} text-brand-700 hover:bg-brand-100 focus:ring-brand-200 dark:text-brand-400 dark:hover:bg-brand-900/30 dark:focus:ring-brand-800`;
-      case 'neutral':
+        return `${base} bg-brand-soft text-brand-strong`;
       default:
-        return `${base} text-body hover:bg-gray-100 focus:ring-gray-200 dark:hover:bg-gray-700 dark:focus:ring-gray-600`;
+        return `${base} bg-neutral-quaternary text-heading`;
     }
   });
 
-  // Helper: Apply color classes based on type and variant
-  private applyColorClasses(
-    classes: string[],
-    alertType: AlertType,
-    alertVariant: AlertVariant
-  ): void {
-    if (alertVariant === 'solid') {
-      this.applySolidColors(classes, alertType);
-    } else if (alertVariant === 'bordered') {
-      this.applyBorderedColors(classes, alertType);
+  readonly closeButtonClasses = computed(() => {
+    const base =
+      'ms-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex items-center justify-center shrink-0 transition-colors focus:outline-hidden focus:ring-2 cursor-pointer';
+
+    if (this.variant() === 'solid') {
+      return `${base} text-white/80 hover:text-white hover:bg-white/20 focus:ring-white/50`;
+    }
+
+    switch (this.type()) {
+      case 'success':
+        return `${base} text-success hover:bg-success-medium focus:ring-success-subtle`;
+      case 'warning':
+        return `${base} text-warning hover:bg-warning-medium focus:ring-warning-subtle`;
+      case 'danger':
+        return `${base} text-danger hover:bg-danger-medium focus:ring-danger-subtle`;
+      case 'info':
+        return `${base} text-brand hover:bg-brand-soft focus:ring-brand-subtle`;
+      case 'neutral':
+      default:
+        return `${base} text-body hover:bg-gray-100 focus:ring-gray-200 dark:hover:bg-gray-700 dark:hover:text-white`;
+    }
+  });
+
+  private apDungMau(classes: string[], t: AlertType, v: AlertVariant): void {
+    if (v === 'solid') {
+      this.mauSolid(classes, t);
+    } else if (v === 'bordered') {
+      this.mauBordered(classes, t);
     } else {
-      // subtle and accent-left share same colors
-      this.applySubtleColors(classes, alertType);
+      // subtle và accent-left dùng chung bảng màu Figma
+      classes.push(...MAU_SUBTLE[t]);
+      if (t === 'neutral') {
+        classes.push('dark:bg-gray-800', 'dark:text-gray-100', 'dark:border-gray-700');
+      }
     }
   }
 
-  private applySubtleColors(classes: string[], alertType: AlertType): void {
-    switch (alertType) {
-      // Dùng token semantic thay bậc primitive: khớp đúng ol-alert trên Figma
-      // (bg-*-soft / text-fg-*-strong / border-*-subtle) và đổi được theo theme.
-      // Trước đây warning lấy thang amber (#FFFBEB vàng) trong khi Figma dùng
-      // orange (#FFF8F1 cam), nên cảnh báo lệch hẳn tông.
-      case 'success':
-        classes.push('bg-success-soft', 'text-success-strong', 'border-success-subtle');
-        break;
+  private mauSolid(classes: string[], t: AlertType): void {
+    const i = classes.indexOf('border');
+    if (i > -1) classes.splice(i, 1);
+    classes.push('border-transparent');
+
+    switch (t) {
       case 'warning':
-        classes.push('bg-warning-soft', 'text-warning-strong', 'border-warning-subtle');
+        // Nền vàng tươi nên chữ phải tối, không dùng trắng (1.64:1).
+        classes.push('text-black', 'bg-yellow-400', 'dark:bg-yellow-500');
+        break;
+      case 'success':
+        classes.push('text-white', 'bg-success-surface', 'dark:bg-success-surface');
         break;
       case 'danger':
-        classes.push('bg-danger-soft', 'text-danger-strong', 'border-danger-subtle');
+        classes.push('text-white', 'bg-danger-surface', 'dark:bg-danger-surface');
         break;
       case 'info':
-        classes.push('bg-brand-softer', 'text-brand-strong', 'border-brand-subtle');
+        classes.push('text-white', 'bg-brand-700', 'dark:bg-brand-600');
         break;
       case 'neutral':
-        classes.push(
-          'bg-gray-50',
-          'text-gray-800',
-          'border-gray-200',
-          'dark:bg-gray-800',
-          'dark:text-gray-100',
-          'dark:border-gray-700'
-        );
+        classes.push('text-white', 'bg-gray-600', 'dark:bg-gray-600');
         break;
     }
   }
 
-  private applySolidColors(classes: string[], alertType: AlertType): void {
-    // Remove default border class for solid
-    const borderIndex = classes.indexOf('border');
-    if (borderIndex > -1) {
-      classes.splice(borderIndex, 1);
-    }
-
-    classes.push('border-transparent', 'text-white');
-
-    switch (alertType) {
-      case 'success':
-        classes.push('bg-emerald-600', 'dark:bg-emerald-600');
-        break;
-      case 'warning':
-        classes.push('bg-yellow-400', 'dark:bg-yellow-500');
-        break;
-      case 'danger':
-        classes.push('bg-rose-600', 'dark:bg-rose-600');
-        break;
-      case 'info':
-        classes.push('bg-brand-700', 'dark:bg-brand-600');
-        break;
-      case 'neutral':
-        classes.push('bg-gray-600', 'dark:bg-gray-600');
-        break;
-    }
-  }
-
-  private applyBorderedColors(classes: string[], alertType: AlertType): void {
+  private mauBordered(classes: string[], t: AlertType): void {
     classes.push('bg-white', 'dark:bg-gray-900', 'border-2');
 
-    switch (alertType) {
+    switch (t) {
       case 'success':
-        classes.push(
-          'text-emerald-800',
-          'border-emerald-500',
-          'dark:text-emerald-300',
-          'dark:border-emerald-600'
-        );
+        classes.push('text-success-strong', 'border-success');
         break;
       case 'warning':
-        classes.push(
-          'text-yellow-800',
-          'border-yellow-400',
-          'dark:text-yellow-300',
-          'dark:border-yellow-500'
-        );
+        classes.push('text-warning-strong', 'border-warning');
         break;
       case 'danger':
-        classes.push(
-          'text-rose-800',
-          'border-rose-500',
-          'dark:text-rose-300',
-          'dark:border-rose-600'
-        );
+        classes.push('text-danger-strong', 'border-danger');
         break;
       case 'info':
-        classes.push(
-          'text-brand-800',
-          'border-brand-500',
-          'dark:text-brand-300',
-          'dark:border-brand-600'
-        );
+        classes.push('text-brand-strong', 'border-brand');
         break;
       case 'neutral':
-        classes.push(
-          'text-gray-800',
-          'border-gray-500',
-          'dark:text-gray-100',
-          'dark:border-gray-600'
-        );
+        classes.push('text-gray-800', 'border-gray-500', 'dark:text-gray-100', 'dark:border-gray-600');
         break;
     }
   }
 
-  // Methods
   dismiss(): void {
     this.visible.set(false);
+    // Chờ hiệu ứng biến mất chạy xong rồi mới báo ra ngoài.
+    setTimeout(() => this.onDismiss.emit(), 300);
+  }
 
-    // Emit after animation completes (300ms)
-    setTimeout(() => {
-      this.onDismiss.emit();
-    }, 300);
+  show(): void {
+    this.visible.set(true);
+  }
+
+  toggle(): void {
+    this.visible.update((v) => !v);
   }
 }

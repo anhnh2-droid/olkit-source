@@ -167,7 +167,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-emerald-600')).toBe(true);
+      expect(alert?.classList.contains('bg-success-surface')).toBe(true);
       expect(alert?.classList.contains('text-white')).toBe(true);
       expect(alert?.classList.contains('shadow-sm')).toBe(true);
       expect(alert?.classList.contains('border-transparent')).toBe(true);
@@ -181,8 +181,8 @@ describe('OlAlertComponent', () => {
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-white')).toBe(true);
       expect(alert?.classList.contains('border-2')).toBe(true);
-      expect(alert?.classList.contains('border-rose-500')).toBe(true);
-      expect(alert?.classList.contains('text-rose-800')).toBe(true);
+      expect(alert?.classList.contains('border-danger')).toBe(true);
+      expect(alert?.classList.contains('text-danger-strong')).toBe(true);
     });
 
     it('should render accent-left variant with border-l-4', () => {
@@ -191,6 +191,63 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('border-l-4')).toBe(true);
+    });
+  });
+
+  describe('Layout (Figma Type)', () => {
+    it('mặc định là default', () => {
+      expect(component.layout()).toBe('default');
+    });
+
+    it('small: dải hẹp, bo tròn hoàn toàn', () => {
+      fixture.componentRef.setInput('layout', 'small');
+      fixture.detectChanges();
+      const cls = component.alertClasses();
+      expect(cls).toContain('inline-flex');
+      expect(cls).toContain('rounded-full');
+      expect(cls).toContain('pe-4');
+    });
+
+    it('border-top: viền dày cạnh trên, góc trên vuông', () => {
+      fixture.componentRef.setInput('layout', 'border-top');
+      fixture.detectChanges();
+      const cls = component.alertClasses();
+      expect(cls).toContain('border-t-4');
+      expect(cls).toContain('rounded-t-none');
+      expect(cls).toContain('rounded-b-lg');
+    });
+
+    it('complex: xếp dọc, có khoảng cách giữa các khối', () => {
+      fixture.componentRef.setInput('layout', 'complex');
+      fixture.detectChanges();
+      const cls = component.alertClasses();
+      expect(cls).toContain('flex-col');
+      expect(cls).toContain('gap-3');
+    });
+
+    it('đổi layout KHÔNG đổi bảng màu — Figma dùng chung màu cho cả 4 Type', () => {
+      fixture.componentRef.setInput('type', 'warning');
+      for (const l of ['default', 'small', 'border-top', 'complex']) {
+        fixture.componentRef.setInput('layout', l);
+        fixture.detectChanges();
+        const cls = component.alertClasses();
+        expect(cls).toContain('bg-warning-soft');
+        expect(cls).toContain('text-warning-strong');
+        expect(cls).toContain('border-warning-subtle');
+      }
+    });
+
+    it('badge chỉ hiện ở layout small', () => {
+      fixture.componentRef.setInput('badge', 'Mới');
+      fixture.componentRef.setInput('layout', 'small');
+      fixture.detectChanges();
+      const span: HTMLElement | null =
+        fixture.nativeElement.querySelector('span[class*="rounded-full"]');
+      expect(span?.hidden).toBe(false);
+
+      fixture.componentRef.setInput('layout', 'default');
+      fixture.detectChanges();
+      expect(span?.hidden).toBe(true);
     });
   });
 
@@ -303,7 +360,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const iconClasses = component.iconClasses();
-      expect(iconClasses).toContain('text-emerald-600');
+      expect(iconClasses).toContain('text-success');
     });
 
     it('should apply white icon color for solid variant', () => {
@@ -432,8 +489,8 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const classes = component.closeButtonClasses();
-      expect(classes).toContain('text-emerald-600');
-      expect(classes).toContain('hover:bg-emerald-100');
+      expect(classes).toContain('text-success');
+      expect(classes).toContain('hover:bg-success-medium');
     });
 
     it('should apply correct close button classes for solid variant', () => {
@@ -523,7 +580,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-rose-600')).toBe(true);
+      expect(alert?.classList.contains('bg-danger-surface')).toBe(true);
       expect(alert?.classList.contains('text-white')).toBe(true);
       expect(alert?.classList.contains('shadow-sm')).toBe(true);
     });
@@ -536,7 +593,7 @@ describe('OlAlertComponent', () => {
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('bg-white')).toBe(true);
       expect(alert?.classList.contains('border-2')).toBe(true);
-      expect(alert?.classList.contains('border-brand-500')).toBe(true);
+      expect(alert?.classList.contains('border-brand')).toBe(true);
     });
   });
 

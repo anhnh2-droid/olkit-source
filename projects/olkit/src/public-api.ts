@@ -8,7 +8,6 @@ export * from './lib/accordion';
 
 // 2. Alert
 export * from './lib/alert';
-export { AlertComponent, type AlertColor } from './lib/alert/alert.component';
 
 // 3. Avatar
 export * from './lib/avatar/avatar.component';
