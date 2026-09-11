@@ -74,11 +74,26 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly selectedPeriod = signal<'AM' | 'PM'>('AM');
 
   readonly presetTimes = [
-    '08:00', '08:30', '09:00', '09:30',
-    '10:00', '10:30', '11:00', '11:30',
-    '13:30', '14:00', '14:30', '15:00',
-    '15:30', '16:00', '16:30', '17:00',
-    '19:00', '19:30', '20:00', '20:30',
+    '08:00',
+    '08:30',
+    '09:00',
+    '09:30',
+    '10:00',
+    '10:30',
+    '11:00',
+    '11:30',
+    '13:30',
+    '14:00',
+    '14:30',
+    '15:00',
+    '15:30',
+    '16:00',
+    '16:30',
+    '17:00',
+    '19:00',
+    '19:30',
+    '20:00',
+    '20:30',
   ];
 
   readonly hours24 = Array.from({ length: 24 }, (_, i) => i);
@@ -112,7 +127,15 @@ export class TimepickerComponent implements ControlValueAccessor {
       if (this.selectedPeriod() === 'PM' && hour24 < 12) hour24 += 12;
       if (this.selectedPeriod() === 'AM' && hour24 === 12) hour24 = 0;
     }
-    const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour24, this.selectedMinute(), 0, 0);
+    const targetDate = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      hour24,
+      this.selectedMinute(),
+      0,
+      0,
+    );
 
     this.timestampChange.emit(targetDate.getTime());
     this.isoChange.emit(targetDate.toISOString());
@@ -148,18 +171,24 @@ export class TimepickerComponent implements ControlValueAccessor {
     setTimeout(() => {
       const hourContainer = this.hourContainerRef()?.nativeElement;
       if (hourContainer) {
-        const activeBtn = hourContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        const activeBtn = hourContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {
           hourContainer.scrollTop =
-            activeBtn.offsetTop - hourContainer.offsetTop - hourContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+            activeBtn.offsetTop -
+            hourContainer.offsetTop -
+            hourContainer.clientHeight / 2 +
+            activeBtn.clientHeight / 2;
         }
       }
       const minuteContainer = this.minuteContainerRef()?.nativeElement;
       if (minuteContainer) {
-        const activeBtn = minuteContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        const activeBtn = minuteContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {
           minuteContainer.scrollTop =
-            activeBtn.offsetTop - minuteContainer.offsetTop - minuteContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+            activeBtn.offsetTop -
+            minuteContainer.offsetTop -
+            minuteContainer.clientHeight / 2 +
+            activeBtn.clientHeight / 2;
         }
       }
     }, 50);

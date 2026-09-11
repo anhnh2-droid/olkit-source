@@ -194,24 +194,25 @@ export class IconComponent {
         return 'text-heading';
       case 'secondary':
         return 'text-body';
+      // Token fg-* tự đổi theo chế độ sáng/tối nên không cần cặp `dark:` viết tay.
       case 'brand':
-        return 'text-brand-700 dark:text-brand-400';
+        return 'text-fg-brand';
       case 'muted':
         return 'text-fg-disabled';
       case 'success':
-        return 'text-green-600 dark:text-green-400';
+        return 'text-fg-success';
       case 'danger':
-        return 'text-red-600 dark:text-red-400';
+        return 'text-fg-danger';
       case 'warning':
-        return 'text-orange-500 dark:text-orange-400';
+        return 'text-fg-warning';
       case 'purple':
-        return 'text-purple-600 dark:text-purple-400';
+        return 'text-fg-purple';
       case 'pink':
-        return 'text-pink-500 dark:text-pink-400';
+        return 'text-fg-pink';
       case 'cyan':
-        return 'text-cyan-500 dark:text-cyan-400';
+        return 'text-fg-cyan';
       case 'indigo':
-        return 'text-indigo-600 dark:text-indigo-400';
+        return 'text-fg-indigo';
       default:
         return this.color().startsWith('text-') ? this.color() : 'text-current';
     }

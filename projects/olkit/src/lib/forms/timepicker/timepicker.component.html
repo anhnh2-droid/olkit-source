@@ -62,14 +62,15 @@
       [class.h-10]="size() === 'md'"
       [class.h-12]="size() === 'lg'"
       [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
-      [class.border-brand-700]="isOpen()"
+      [class.border-brand]="isOpen()"
       [class.ring-2]="isOpen()"
-      [class.ring-brand-100]="isOpen()"
-      [class.dark:ring-brand-950]="isOpen()"
-      [class.border-danger]="state() === 'error' && !disabled()"
+      [class.ring-brand-subtle]="isOpen()"
+      [class.border-danger-subtle]="state() === 'error' && !disabled()"
       [class.bg-danger-soft]="state() === 'error' && !disabled()"
-      [class.border-success]="state() === 'success' && !disabled()"
+      [class.text-fg-danger-strong]="state() === 'error' && !disabled()"
+      [class.border-success-subtle]="state() === 'success' && !disabled()"
       [class.bg-success-soft]="state() === 'success' && !disabled()"
+      [class.text-fg-success-strong]="state() === 'success' && !disabled()"
       [class.bg-disabled]="disabled() || readonly()"
       [class.cursor-not-allowed]="disabled()"
       [class.opacity-60]="disabled()"
@@ -104,7 +105,7 @@
           <button
             type="button"
             (click)="clear($event)"
-            class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center"
+            class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer flex items-center justify-center"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -173,9 +174,9 @@
               <button
                 type="button"
                 (click)="selectPreset(preset)"
-                class="px-2 py-1 text-xs rounded-md text-center hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors font-medium"
-                [class.bg-brand-50]="value() === preset"
-                [class.text-brand-700]="value() === preset"
+                class="px-2 py-1 text-xs rounded-md text-center hover:bg-neutral-tertiary transition-colors font-medium"
+                [class.bg-brand-softer]="value() === preset"
+                [class.text-fg-brand]="value() === preset"
                 [class.text-body]="value() !== preset"
               >
                 {{ preset }}
@@ -195,7 +196,7 @@
           >
             <!-- Top Fade Gradient -->
             <div
-              class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white dark:from-gray-800 to-transparent z-10"
+              class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-neutral-primary to-transparent z-10"
             ></div>
 
             <div
@@ -208,13 +209,12 @@
                     type="button"
                     (click)="selectHour(h)"
                     class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
-                    [class.bg-brand-700]="selectedHour() === h"
+                    [class.bg-brand]="selectedHour() === h"
                     [class.text-white]="selectedHour() === h"
                     [class.font-semibold]="selectedHour() === h"
                     [class.scale-105]="selectedHour() === h"
                     [class.shadow-xs]="selectedHour() === h"
-                    [class.hover:bg-gray-100]="selectedHour() !== h"
-                    [class.dark:hover:bg-gray-700]="selectedHour() !== h"
+                    [class.hover:bg-neutral-tertiary]="selectedHour() !== h"
                     [class.text-heading]="selectedHour() !== h"
                   >
                     {{ pad(h) }}
@@ -226,13 +226,12 @@
                     type="button"
                     (click)="selectHour(h)"
                     class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
-                    [class.bg-brand-700]="selectedHour() === h"
+                    [class.bg-brand]="selectedHour() === h"
                     [class.text-white]="selectedHour() === h"
                     [class.font-semibold]="selectedHour() === h"
                     [class.scale-105]="selectedHour() === h"
                     [class.shadow-xs]="selectedHour() === h"
-                    [class.hover:bg-gray-100]="selectedHour() !== h"
-                    [class.dark:hover:bg-gray-700]="selectedHour() !== h"
+                    [class.hover:bg-neutral-tertiary]="selectedHour() !== h"
                     [class.text-heading]="selectedHour() !== h"
                   >
                     {{ pad(h) }}
@@ -243,7 +242,7 @@
 
             <!-- Bottom Fade Gradient -->
             <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white dark:from-gray-800 to-transparent z-10"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-neutral-primary to-transparent z-10"
             ></div>
           </div>
         </div>
@@ -258,7 +257,7 @@
           >
             <!-- Top Fade Gradient -->
             <div
-              class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white dark:from-gray-800 to-transparent z-10"
+              class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-neutral-primary to-transparent z-10"
             ></div>
 
             <div
@@ -271,13 +270,12 @@
                     type="button"
                     (click)="selectMinute(m)"
                     class="w-full py-1 text-center text-sm rounded-md transition-all font-medium"
-                    [class.bg-brand-700]="selectedMinute() === m"
+                    [class.bg-brand]="selectedMinute() === m"
                     [class.text-white]="selectedMinute() === m"
                     [class.font-semibold]="selectedMinute() === m"
                     [class.scale-105]="selectedMinute() === m"
                     [class.shadow-xs]="selectedMinute() === m"
-                    [class.hover:bg-gray-100]="selectedMinute() !== m"
-                    [class.dark:hover:bg-gray-700]="selectedMinute() !== m"
+                    [class.hover:bg-neutral-tertiary]="selectedMinute() !== m"
                     [class.text-heading]="selectedMinute() !== m"
                   >
                     {{ pad(m) }}
@@ -288,7 +286,7 @@
 
             <!-- Bottom Fade Gradient -->
             <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white dark:from-gray-800 to-transparent z-10"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-neutral-primary to-transparent z-10"
             ></div>
           </div>
         </div>
@@ -304,10 +302,9 @@
                 type="button"
                 (click)="selectPeriod('AM')"
                 class="w-full py-2 text-center text-xs rounded-md transition-colors font-semibold"
-                [class.bg-brand-700]="selectedPeriod() === 'AM'"
+                [class.bg-brand]="selectedPeriod() === 'AM'"
                 [class.text-white]="selectedPeriod() === 'AM'"
-                [class.hover:bg-gray-100]="selectedPeriod() !== 'AM'"
-                [class.dark:hover:bg-gray-700]="selectedPeriod() !== 'AM'"
+                [class.hover:bg-neutral-tertiary]="selectedPeriod() !== 'AM'"
                 [class.text-heading]="selectedPeriod() !== 'AM'"
               >
                 AM
@@ -316,10 +313,9 @@
                 type="button"
                 (click)="selectPeriod('PM')"
                 class="w-full py-2 text-center text-xs rounded-md transition-colors font-semibold"
-                [class.bg-brand-700]="selectedPeriod() === 'PM'"
+                [class.bg-brand]="selectedPeriod() === 'PM'"
                 [class.text-white]="selectedPeriod() === 'PM'"
-                [class.hover:bg-gray-100]="selectedPeriod() !== 'PM'"
-                [class.dark:hover:bg-gray-700]="selectedPeriod() !== 'PM'"
+                [class.hover:bg-neutral-tertiary]="selectedPeriod() !== 'PM'"
                 [class.text-heading]="selectedPeriod() !== 'PM'"
               >
                 PM
@@ -334,14 +330,14 @@
         <button
           type="button"
           (click)="cancel()"
-          class="px-3 py-1.5 text-xs font-medium text-body hover:text-heading hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+          class="px-3 py-1.5 text-xs font-medium text-body hover:text-heading hover:bg-neutral-tertiary rounded-lg transition-colors"
         >
           Hủy
         </button>
         <button
           type="button"
           (click)="apply()"
-          class="px-3 py-1.5 text-xs font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-lg shadow-xs transition-colors"
+          class="px-3 py-1.5 text-xs font-medium text-white bg-brand hover:bg-brand-strong rounded-lg shadow-xs transition-colors"
         >
           Áp dụng
         </button>
