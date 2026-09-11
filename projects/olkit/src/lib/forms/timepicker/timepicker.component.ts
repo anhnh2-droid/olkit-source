@@ -15,7 +15,12 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type TimepickerFormat = '24h' | '12h';
-export type TimepickerSize = 'sm' | 'base' | 'lg';
+/**
+ * Figma `ol-timepicker` (#1149:52243) có `Size=[sm|base|lg|xl]`; code trước
+ * đây thiếu `xl`. Đo Figma: cao 36/40/48/52px, bo góc 12px ở CẢ BỐN size,
+ * cỡ chữ 14px cho sm+base và 16px cho lg+xl.
+ */
+export type TimepickerSize = 'sm' | 'base' | 'lg' | 'xl';
 export type TimepickerState = 'default' | 'error' | 'success';
 
 export interface TimeObject {

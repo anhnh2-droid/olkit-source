@@ -1,3 +1,6 @@
+<!-- Bo góc: Figma `ol-timepicker` (#1149:52243) dùng 12px cho CẢ BỐN size
+     (rounded-md). Code trước đây dùng rounded-lg 16px cho sm/base và
+     rounded-xl 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
 <div class="relative w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
@@ -17,12 +20,11 @@
   <div class="flex items-stretch w-full shadow-xs">
     @if (addonType() === 'left') {
       <div
-        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body-subtle shrink-0"
-        [class.rounded-s-lg]="size() === 'sm' || size() === 'base'"
-        [class.rounded-s-xl]="size() === 'lg'"
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body-subtle shrink-0 rounded-s-md"
         [class.h-9]="size() === 'sm'"
         [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"
+        [class.h-13]="size() === 'xl'"
       >
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>
@@ -53,15 +55,13 @@
       (keydown.space)="toggleDropdown(); $event.preventDefault()"
       class="relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none px-3.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
       [class.border-default]="!isOpen() && state() === 'default'"
-      [class.rounded-lg]="addonType() === 'none' && (size() === 'sm' || size() === 'base')"
-      [class.rounded-xl]="addonType() === 'none' && size() === 'lg'"
-      [class.rounded-e-lg]="addonType() === 'left' && (size() === 'sm' || size() === 'base')"
-      [class.rounded-e-xl]="addonType() === 'left' && size() === 'lg'"
-      [class.rounded-s-lg]="addonType() === 'right' && (size() === 'sm' || size() === 'base')"
-      [class.rounded-s-xl]="addonType() === 'right' && size() === 'lg'"
+      [class.rounded-md]="addonType() === 'none'"
+      [class.rounded-e-md]="addonType() === 'left'"
+      [class.rounded-s-md]="addonType() === 'right'"
       [class.h-9]="size() === 'sm'"
       [class.h-10]="size() === 'base'"
       [class.h-12]="size() === 'lg'"
+      [class.h-13]="size() === 'xl'"
       [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
       [class.border-brand]="isOpen() && state() === 'default'"
       [class.ring-2]="isOpen()"
@@ -92,7 +92,7 @@
         <span
           class="truncate font-normal"
           [class.text-sm]="size() === 'sm' || size() === 'base'"
-          [class.text-base]="size() === 'lg'"
+          [class.text-base]="size() === 'lg' || size() === 'xl'"
           [class.text-body-subtle]="!value()"
           [class.text-heading]="!!value()"
         >
@@ -136,12 +136,11 @@
 
     @if (addonType() === 'right') {
       <div
-        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body-subtle shrink-0"
-        [class.rounded-e-lg]="size() === 'sm' || size() === 'base'"
-        [class.rounded-e-xl]="size() === 'lg'"
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body-subtle shrink-0 rounded-e-md"
         [class.h-9]="size() === 'sm'"
         [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"
+        [class.h-13]="size() === 'xl'"
       >
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>

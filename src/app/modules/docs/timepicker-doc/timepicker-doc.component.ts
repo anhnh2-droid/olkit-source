@@ -182,9 +182,10 @@ export class MyTimeComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
-      description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
+      description:
+        'Kích cỡ ô nhập theo trục Size của Figma: sm (36px), base (40px), lg (48px), xl (52px).',
     },
     {
       name: 'state',
