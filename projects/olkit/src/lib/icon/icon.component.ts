@@ -11,6 +11,26 @@ import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { OlIconService } from './icon.service';
 
+/**
+ * Icon nhiều màu — không được áp class màu đè lên.
+ * Nguồn: src/assets/iconify/olkit/catalog.json (metadata.isMulticolor).
+ * Chỉ 11 icon nên nhúng thẳng, thay cho icon-metadata.ts 2,4 MB vốn sinh
+ * hỏng: 443 mục olkit có isMulticolor nhưng bản TS mất sạch (0/10.860).
+ */
+const MULTICOLOR_ICONS = new Set<string>([
+  '3d',
+  'audio',
+  'docx',
+  'onluyen-ai',
+  'onluyen-logo',
+  'pdf',
+  'photo',
+  'pptx',
+  'video',
+  'xlsx',
+  'zip',
+]);
+
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number;
 export type IconColor =
   | 'current'
@@ -152,9 +172,14 @@ export class IconComponent {
   });
 
   readonly isMulticolor = computed(() => {
-    // ICON_METADATA không có mục nào isMulticolor: true (0/10.860),
-    // nên hàm cũ luôn trả false. Bỏ import 2,4 MB metadata khỏi runtime.
-    return false;
+    const n = this.name();
+    if (!n) return false;
+    return MULTICOLOR_ICONS.has(
+      n
+        .trim()
+        .toLowerCase()
+        .replace(/^olkit:/, ''),
+    );
   });
 
   readonly colorClasses = computed(() => {

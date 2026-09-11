@@ -88,12 +88,12 @@ export class OlIconService {
   /**
    * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
    * Registries được lazy load theo collection để hỗ trợ tree-shaking tốt hơn.
-   * 
+   *
    * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name'
    */
   getIconSync(name: string, variant: string = 'linear'): SafeHtml | null {
     const key = this.normalizeKey(name, variant);
-    
+
     // Check cache first
     if (this.cache.has(key)) {
       return this.cache.get(key)!;
@@ -135,19 +135,17 @@ export class OlIconService {
 
     // Determine collection from icon name
     const collection = this.getCollectionFromName(name);
-    
+
     if (collection) {
       // Explicit collection specified
       return from(this.loadRegistry(collection)).pipe(
         map(() => this.getIconSync(name, variant)),
-        catchError(() => of(null))
+        catchError(() => of(null)),
       );
     }
-    
+
     // No explicit collection - search all collections
-    return from(this.getIconFromAllCollections(name, variant)).pipe(
-      catchError(() => of(null))
-    );
+    return from(this.getIconFromAllCollections(name, variant)).pipe(catchError(() => of(null)));
   }
 
   /**
@@ -160,12 +158,12 @@ export class OlIconService {
 
   private getCollectionFromName(name: string): 'olkit' | 'solar' | 'mynaui' | null {
     const normName = name.trim().toLowerCase();
-    
+
     // Check for explicit prefix
     if (normName.startsWith('solar:')) return 'solar';
     if (normName.startsWith('mynaui:')) return 'mynaui';
     if (normName.startsWith('olkit:')) return 'olkit';
-    
+
     // For icons without prefix, we need to check all registries
     // Return null to trigger checking all collections
     return null;
@@ -176,13 +174,13 @@ export class OlIconService {
    */
   private async getIconFromAllCollections(name: string, variant: string): Promise<SafeHtml | null> {
     const collections: Array<'olkit' | 'solar' | 'mynaui'> = ['olkit', 'solar', 'mynaui'];
-    
+
     for (const collection of collections) {
       await this.loadRegistry(collection);
       const result = this.getIconSync(name, variant);
       if (result) return result;
     }
-    
+
     return null;
   }
 
@@ -202,7 +200,7 @@ export class OlIconService {
     const promise = (async () => {
       try {
         let registry: IconRegistry;
-        
+
         switch (collection) {
           case 'olkit':
             const olkitModule = await import('./registries/olkit.registry');
@@ -397,9 +395,9 @@ export class OlIconService {
     // Detect multicolor: gradient, url patterns, hoặc nhiều màu fill/stroke khác nhau
     const fillColors = cleaned.match(/fill="#[0-9a-fA-F]{3,8}"/gi) || [];
     const strokeColors = cleaned.match(/stroke="#[0-9a-fA-F]{3,8}"/gi) || [];
-    const uniqueFills = new Set(fillColors.map(f => f.toLowerCase()));
-    const uniqueStrokes = new Set(strokeColors.map(s => s.toLowerCase()));
-    
+    const uniqueFills = new Set(fillColors.map((f) => f.toLowerCase()));
+    const uniqueStrokes = new Set(strokeColors.map((s) => s.toLowerCase()));
+
     const isSpecialMulticolor =
       cleaned.includes('url(#') ||
       cleaned.includes('linearGradient') ||
