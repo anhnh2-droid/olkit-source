@@ -18,7 +18,7 @@ const VARIANT_CLASSES: Record<BannerVariant, string> = {
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
   warning: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-900',
   dark: 'bg-gray-900 text-white dark:bg-gray-950',
-  subtle: 'bg-gray-50 text-gray-900 border-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700',
+  subtle: 'bg-gray-50 text-gray-900 border-default-medium dark:bg-gray-800 dark:text-gray-100',
 };
 
 const POSITION_CLASSES: Record<BannerPosition, string> = {

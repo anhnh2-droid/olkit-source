@@ -42,7 +42,7 @@ export class TooltipComponent {
 
   readonly tooltipThemeClasses = computed(() => {
     if (this.theme() === 'light') {
-      return 'bg-white text-gray-900 border border-gray-200 shadow-lg dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700';
+      return 'bg-white text-gray-900 border border-default-medium shadow-lg dark:bg-gray-800 dark:text-gray-100';
     }
     return 'bg-gray-900 text-white shadow-md dark:bg-gray-700';
   });
