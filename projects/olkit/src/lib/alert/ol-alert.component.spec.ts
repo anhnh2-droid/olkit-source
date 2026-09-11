@@ -561,7 +561,8 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-brand-600')).toBe(true);
+      // Figma: nền brand trạng thái đặc = bg-brand #2B4182 (brand-700)
+      expect(alert?.classList.contains('bg-brand-700')).toBe(true);
       expect(alert?.classList.contains('text-white')).toBe(true);
     });
 

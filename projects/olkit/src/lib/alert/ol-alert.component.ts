@@ -243,7 +243,7 @@ export class OlAlertComponent {
         classes.push('bg-rose-600', 'dark:bg-rose-600');
         break;
       case 'info':
-        classes.push('bg-brand-600', 'dark:bg-brand-600');
+        classes.push('bg-brand-700', 'dark:bg-brand-600');
         break;
       case 'neutral':
         classes.push('bg-gray-600', 'dark:bg-gray-600');

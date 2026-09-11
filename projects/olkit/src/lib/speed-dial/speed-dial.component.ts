@@ -23,7 +23,7 @@ import {
 
 const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   brand:
-    'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus:ring-brand-300 dark:bg-brand-500 dark:hover:bg-brand-600 dark:focus:ring-brand-800',
+    'bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900 focus:ring-brand-300 dark:bg-brand-500 dark:hover:bg-brand-600 dark:focus:ring-brand-800',
   neutral:
     'bg-gray-800 text-white hover:bg-gray-900 active:bg-black focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-800',
   success:
