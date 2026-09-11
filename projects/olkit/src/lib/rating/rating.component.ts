@@ -1,12 +1,70 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+
+/**
+ * Trục `Type` của Figma `ol-rating` (#1149:82444). Code trước đây chỉ làm
+ * được `Default`, hai kiểu kia Figma vẽ đủ mà code chưa có.
+ *
+ * - `default`     — dãy sao + chữ điểm ("5.0")
+ * - `with-badge`  — dãy sao + huy hiệu ("4,8 trên 5")
+ * - `radio-input` — nhãn hai đầu + dãy nút số 0..max dính liền nhau
+ *
+ * Figma KHÔNG có trục Size cho component này: sao đo 17×16px ở cả ba kiểu,
+ * đúng bằng `w-4 h-4` code đang dùng. Vì vậy không thêm input `size`.
+ */
+export type RatingType = 'default' | 'with-badge' | 'radio-input';
 
 @Component({
   selector: 'ol-rating',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RatingComponent {
   readonly rating = input<number>(5);
   readonly max = input<number>(5);
+  readonly type = input<RatingType>('default');
+
+  /** Chữ điểm cạnh dãy sao ở `default` — Figma hiển thị "5.0". */
+  readonly score = input<string>('');
+  /** Chữ trong huy hiệu ở `with-badge` — Figma hiển thị "4,8 trên 5". */
+  readonly badgeText = input<string>('');
+
+  /** Nhãn hai đầu ở `radio-input` — Figma: "Không hài lòng" / "Rất hài lòng". */
+  readonly minLabel = input<string>('');
+  readonly maxLabel = input<string>('');
+  /** Tên nhóm radio; tự sinh khi nơi gọi không truyền. */
+  readonly name = input<string>('');
+  /** Giá trị đang chọn ở `radio-input`; `null` là chưa chọn. */
+  readonly value = model<number | null>(null);
+
+  private readonly uid = `ol-rating-${++uniqueRatingId}`;
+  readonly groupName = computed(() => this.name() || this.uid);
+
+  readonly stars = computed(() => [...Array(this.max()).keys()]);
+  /** Figma vẽ 0..max, tức max + 1 nút. */
+  readonly radioValues = computed(() => [...Array(this.max() + 1).keys()]);
+
+  /**
+   * Gom lớp của một nút số vào MỘT chuỗi: nền và viền của trạng thái chọn /
+   * chưa chọn phải loại trừ nhau ngay từ chỗ sinh, nếu để class tĩnh rồi chồng
+   * `[class.X]` thì trình duyệt chọn theo thứ tự luật CSS, không theo class.
+   *
+   * Màu lấy từ Figma `ol-checkbox-radio-form` Type=Simple (#1149:54756/54787/54818):
+   * Initial nền `bg-neutral-primary-soft` viền `border-default`; Hover nền
+   * `bg-neutral-secondary-medium` viền `border-default-medium`; Checked nền
+   * `bg-brand-softer` viền `border-brand-subtle`.
+   */
+  radioClass(v: number): string {
+    return this.value() === v
+      ? 'bg-brand-softer border-brand-subtle text-fg-brand-strong'
+      : 'bg-neutral-primary-soft border-default text-heading hover:bg-neutral-secondary-medium hover:border-default-medium';
+  }
+
+  select(v: number): void {
+    this.value.set(v);
+  }
 }
+
+let uniqueRatingId = 0;
