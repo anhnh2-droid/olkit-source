@@ -73,7 +73,7 @@
         [class.text-lg]="size() === 'lg'"
         [class.w-14]="size() === 'xl'"
         [class.h-14]="size() === 'xl'"
-        [class.text-xl]="size() === 'xl'"
+        [class.text-2xl]="size() === 'xl'"
         [class.w-16]="size() === '2xl'"
         [class.h-16]="size() === '2xl'"
         [class.text-2xl]="size() === '2xl'"
@@ -210,9 +210,8 @@
       <span
         class="font-medium text-heading truncate"
         [class.text-xs]="size() === 'xs' || size() === 'sm'"
-        [class.text-sm]="size() === 'base' || size() === 'md'"
-        [class.text-base]="size() === 'lg'"
-        [class.text-lg]="size() === 'xl' || size() === '2xl'"
+        [class.text-base]="size() === 'base' || size() === 'md' || size() === 'lg'"
+        [class.text-xl]="size() === 'xl' || size() === '2xl'"
       >
         {{ name() }}
       </span>
@@ -221,8 +220,9 @@
           class="text-body truncate"
           [class.text-2xs]="size() === 'xs'"
           [class.text-xs]="size() === 'sm'"
-          [class.text-sm]="size() === 'base' || size() === 'md' || size() === 'lg'"
-          [class.text-base]="size() === 'xl' || size() === '2xl'"
+          [class.text-sm]="size() === 'base' || size() === 'md'"
+          [class.text-base]="size() === 'lg'"
+          [class.text-lg]="size() === 'xl' || size() === '2xl'"
         >
           {{ helper() }}
         </span>
