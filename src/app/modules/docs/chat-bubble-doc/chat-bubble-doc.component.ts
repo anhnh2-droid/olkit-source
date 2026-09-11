@@ -3,6 +3,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import {
   ChatBubbleComponent,
+  ChatContainerComponent,
   IconComponent,
   AvatarComponent,
   BadgeComponent,
@@ -31,6 +32,7 @@ export interface Message {
   imports: [
     CommonModule,
     ChatBubbleComponent,
+    ChatContainerComponent,
     IconComponent,
     AvatarComponent,
     BadgeComponent,
@@ -376,6 +378,59 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class ChatEmptyDemoComponent {}`;
 
+  readonly containerHtml = `<ol-chat-container title="Trợ lý AI Ôn Luyện" status="Đang hoạt động">
+  <ol-button slot="header-actions" color="light" size="xs">
+    <ol-icon name="sparkles" size="sm" />
+  </ol-button>
+
+  @for (msg of conversationHistory; track msg.id) {
+    <ol-chat-bubble
+      [sender]="msg.sender"
+      [senderName]="msg.senderName"
+      [time]="msg.timestamp"
+      [status]="msg.status"
+    >
+      {{ msg.content }}
+    </ol-chat-bubble>
+  }
+
+  <div slot="footer" class="flex items-center gap-2">
+    <input
+      type="text"
+      placeholder="Nhập câu hỏi của bạn…"
+      class="flex-1 px-3 py-2 text-xs rounded-xl bg-neutral-tertiary text-body border border-default outline-none"
+    />
+    <ol-button color="brand" size="xs">Gửi</ol-button>
+  </div>
+</ol-chat-container>`;
+
+  readonly containerTs = `import { Component } from '@angular/core';
+import {
+  ChatContainerComponent,
+  ChatBubbleComponent,
+  ButtonComponent,
+  IconComponent,
+} from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-container-demo',
+  standalone: true,
+  imports: [ChatContainerComponent, ChatBubbleComponent, ButtonComponent, IconComponent],
+  templateUrl: './chat-container-demo.component.html'
+})
+export class ChatContainerDemoComponent {
+  readonly conversationHistory = [
+    {
+      id: '1',
+      content: 'Chào bạn! Mình có thể giúp gì cho bạn hôm nay?',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:15',
+      status: 'sent'
+    }
+  ];
+}`;
+
   // API Properties cho ChatBubbleComponent
   readonly chatApiProperties: DocApiProperty[] = [
     {
@@ -407,6 +462,22 @@ export class ChatEmptyDemoComponent {}`;
       type: "'sending' | 'sent' | 'delivered' | 'read'",
       default: "'sent'",
       description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
+    },
+  ];
+
+  // API Properties cho ChatContainerComponent
+  readonly containerApiProperties: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "'Hội thoại trực tuyến'",
+      description: 'Tiêu đề hiển thị ở đầu khung hội thoại.',
+    },
+    {
+      name: 'status',
+      type: 'input<string>',
+      default: "'Đang hoạt động'",
+      description: 'Dòng trạng thái nhỏ dưới tiêu đề, dùng màu chữ thành công.',
     },
   ];
 }

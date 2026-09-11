@@ -246,9 +246,49 @@
   </div>
 </app-doc-example>
 
+<!-- 8. Khung hội thoại hoàn chỉnh -->
+<app-doc-example
+  title="8. Khung Hội Thoại (Chat Container)"
+  description="Vỏ khung hoàn chỉnh gồm đầu, thân cuộn và chân nhập liệu. Ba vùng nhận nội dung qua slot: [slot=header-actions], nội dung mặc định và [slot=footer]."
+  [htmlCode]="containerHtml"
+  [tsCode]="containerTs"
+>
+  <ol-chat-container title="Trợ lý AI Ôn Luyện" status="Đang hoạt động">
+    <ol-button slot="header-actions" color="light" size="xs">
+      <ol-icon name="sparkles" size="sm" />
+    </ol-button>
+
+    @for (msg of conversationHistory; track msg.id) {
+      <ol-chat-bubble
+        [sender]="msg.sender"
+        [senderName]="msg.senderName"
+        [time]="msg.timestamp"
+        [status]="msg.status"
+      >
+        {{ msg.content }}
+      </ol-chat-bubble>
+    }
+
+    <div slot="footer" class="flex items-center gap-2">
+      <input
+        type="text"
+        placeholder="Nhập câu hỏi của bạn…"
+        class="flex-1 px-3 py-2 text-xs rounded-xl bg-neutral-tertiary text-body border border-default outline-none"
+      />
+      <ol-button color="brand" size="xs">Gửi</ol-button>
+    </div>
+  </ol-chat-container>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-api-table
   title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)"
   [properties]="chatApiProperties"
+>
+</app-doc-api-table>
+
+<app-doc-api-table
+  title="Đặc Tả API ChatContainerComponent (ol-chat-container)"
+  [properties]="containerApiProperties"
 >
 </app-doc-api-table>
