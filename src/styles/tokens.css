@@ -392,6 +392,10 @@
   --border-warning: var(--color-orange-300);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-brand-300);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --bg-brand-softer: #F1F5F9;
+  --border-brand: #0F172A;
 }
 
 .dark[data-theme="minimal"],
@@ -469,6 +473,10 @@
   --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-900);
   --border-info: var(--color-brand-600);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --bg-brand-softer: #020617;
+  --border-brand: #38BDF8;
 }
 
 /* =============================================================================
@@ -548,6 +556,10 @@
   --border-warning: var(--color-orange-300);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-brand-300);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --bg-brand-softer: #EFF6FF;
+  --border-brand: #1E3A8A;
 }
 
 .dark[data-theme="enterprise"],
@@ -625,6 +637,10 @@
   --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-900);
   --border-info: var(--color-brand-600);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --bg-brand-softer: #0B1220;
+  --border-brand: #3B82F6;
 }
 
 /* =============================================================================
@@ -706,6 +722,9 @@
   --border-warning: var(--color-orange-300);
   --border-warning-subtle: var(--color-orange-200);
   --border-info: var(--color-purple-300);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --text-body-subtle: #A855F7;
 }
 
 .dark[data-theme="playful"],
@@ -785,6 +804,9 @@
   --border-warning: var(--color-orange-500);
   --border-warning-subtle: var(--color-orange-900);
   --border-info: var(--color-purple-600);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --text-body-subtle: #C084FC;
 }
 
 /* =============================================================================
@@ -866,6 +888,9 @@
   --border-warning: var(--color-gray-300);
   --border-warning-subtle: var(--color-gray-200);
   --border-info: var(--color-gray-300);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --text-body-subtle: #52525B;
 }
 
 .dark[data-theme="mono"],
@@ -945,4 +970,7 @@
   --border-warning: var(--color-gray-600);
   --border-warning-subtle: var(--color-gray-800);
   --border-info: var(--color-gray-600);
+
+  /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
+  --text-body-subtle: #A1A1AA;
 }
