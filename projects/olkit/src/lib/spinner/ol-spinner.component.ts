@@ -2,16 +2,16 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
 
 /**
  * OlSpinner - Loading spinner component
- * 
+ *
  * Hiển thị loading indicator với nhiều variants và sizes
- * 
+ *
  * @example
  * // Circle spinner (default)
  * <ol-spinner />
- * 
+ *
  * // Dots spinner
  * <ol-spinner variant="dots" size="lg" color="brand" />
- * 
+ *
  * // Pulse spinner
  * <ol-spinner variant="pulse" size="xl" color="success" />
  */
@@ -19,11 +19,33 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
   selector: 'ol-spinner',
   standalone: true,
   template: `
-    <div [class]="spinnerClasses()" role="status" aria-live="polite" [attr.aria-label]="ariaLabel()">
+    <div
+      [class]="spinnerClasses()"
+      role="status"
+      aria-live="polite"
+      [attr.aria-label]="ariaLabel()"
+    >
       @if (variant() === 'circle') {
-        <svg class="animate-spin" [class]="sizeClasses()" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        <svg
+          class="animate-spin"
+          [class]="sizeClasses()"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
         </svg>
       } @else if (variant() === 'dots') {
         <div [class]="'flex items-center gap-1 ' + sizeClasses()">
@@ -37,17 +59,20 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
       <span class="sr-only">Đang tải...</span>
     </div>
   `,
-  styles: [`
-    @keyframes ping {
-      75%, 100% {
-        transform: scale(1.5);
-        opacity: 0;
+  styles: [
+    `
+      @keyframes ping {
+        75%,
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
       }
-    }
-    .animate-ping {
-      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-  `],
+      .animate-ping {
+        animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlSpinnerComponent {
@@ -71,7 +96,7 @@ export class OlSpinnerComponent {
 
   /**
    * Màu sắc của spinner
-   * - brand: border-brand-700 (default)
+   * - brand: text-fg-brand (default, theo Figma ol-spinner)
    * - white: border-white
    * - success: border-emerald-600
    * - warning: border-yellow-500
@@ -90,12 +115,12 @@ export class OlSpinnerComponent {
    */
   spinnerClasses = computed(() => {
     const classes: string[] = ['inline-flex', 'items-center', 'justify-center'];
-    
+
     // Color classes
     const colorValue = this.color();
     switch (colorValue) {
       case 'brand':
-        classes.push('text-brand-700');
+        classes.push('text-fg-brand');
         break;
       case 'white':
         classes.push('text-white');
@@ -144,7 +169,7 @@ export class OlSpinnerComponent {
   dotClasses = computed(() => {
     const classes: string[] = ['rounded-full', 'bg-current'];
     const sizeValue = this.size();
-    
+
     switch (sizeValue) {
       case 'xs':
         classes.push('w-1 h-1');
@@ -172,7 +197,7 @@ export class OlSpinnerComponent {
   pulseClasses = computed(() => {
     const classes: string[] = ['rounded-full', 'bg-current', 'opacity-75'];
     const sizeValue = this.size();
-    
+
     switch (sizeValue) {
       case 'xs':
         classes.push('w-3 h-3');

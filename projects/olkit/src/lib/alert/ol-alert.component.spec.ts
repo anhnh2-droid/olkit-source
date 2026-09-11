@@ -179,7 +179,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-white')).toBe(true);
+      expect(alert?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(alert?.classList.contains('border-2')).toBe(true);
       expect(alert?.classList.contains('border-danger')).toBe(true);
       expect(alert?.classList.contains('text-fg-danger-strong')).toBe(true);
@@ -241,8 +241,9 @@ describe('OlAlertComponent', () => {
       fixture.componentRef.setInput('badge', 'Mới');
       fixture.componentRef.setInput('layout', 'small');
       fixture.detectChanges();
-      const span: HTMLElement | null =
-        fixture.nativeElement.querySelector('span[class*="rounded-full"]');
+      const span: HTMLElement | null = fixture.nativeElement.querySelector(
+        'span[class*="rounded-full"]',
+      );
       expect(span?.hidden).toBe(false);
 
       fixture.componentRef.setInput('layout', 'default');
@@ -591,7 +592,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('bg-white')).toBe(true);
+      expect(alert?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(alert?.classList.contains('border-2')).toBe(true);
       expect(alert?.classList.contains('border-brand')).toBe(true);
     });
@@ -619,7 +620,7 @@ describe('OlAlertComponent', () => {
 
       alert = compiled.querySelector('[role="alert"]');
       // Figma: nền brand trạng thái đặc = bg-brand #2B4182 (brand-700)
-      expect(alert?.classList.contains('bg-brand-700')).toBe(true);
+      expect(alert?.classList.contains('bg-brand')).toBe(true);
       expect(alert?.classList.contains('text-white')).toBe(true);
     });
 
@@ -659,7 +660,7 @@ describe('OlAlertComponent', () => {
       fixture.detectChanges();
 
       const classes = component.alertClasses();
-      expect(classes).toContain('dark:bg-gray-900');
+      expect(classes).toContain('bg-neutral-primary');
     });
   });
 });

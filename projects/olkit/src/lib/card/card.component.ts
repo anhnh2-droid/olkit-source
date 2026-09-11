@@ -26,4 +26,3 @@ export class CardComponent {
   readonly selected = input<boolean>(false);
   readonly disabled = input<boolean>(false);
 }
-

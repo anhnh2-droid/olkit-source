@@ -12,7 +12,6 @@
       </label>
     </div>
   }
-
   @if (!commentBox()) {
     <!-- Standard Textarea Input -->
     <div class="relative w-full">
@@ -62,10 +61,9 @@
         [(ngModel)]="value"
         class="block w-full p-3.5 text-sm text-body bg-transparent border-0 outline-none resize-none placeholder:text-body-subtle"
       ></textarea>
-
       <!-- Bottom Action Bar -->
       <div
-        class="flex items-center justify-between px-3 py-2 border-t border-default-medium bg-gray-50/50 dark:bg-gray-800/50"
+        class="flex items-center justify-between px-3 py-2 border-t border-default-medium bg-neutral-secondary-medium"
       >
         <div class="flex items-center gap-1 text-body-subtle">
           <button
@@ -112,12 +110,11 @@
             </svg>
           </button>
         </div>
-
         <button
           type="button"
           (click)="onSubmit()"
           [disabled]="disabled() || !value().trim()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-brand-700 hover:bg-brand-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-brand hover:bg-brand-strong disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-xs"
         >
           <span>Gửi</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -132,23 +129,19 @@
       </div>
     </div>
   }
-
   @if (helperText() || showCharCount()) {
     <div class="flex items-center justify-between mt-1.5 text-xs">
       @if (helperText()) {
         <p
           [class.text-body]="state() === 'default'"
-          [class.dark:text-gray-400]="state() === 'default'"
           [class.text-fg-danger-strong]="state() === 'error'"
-          [class.dark:text-red-400]="state() === 'error'"
           [class.text-fg-success-strong]="state() === 'success'"
-          [class.dark:text-green-400]="state() === 'success'"
         >
           {{ helperText() }}
         </p>
       }
       @if (showCharCount()) {
-        <span class="text-body-subtle dark:text-gray-400 ms-auto">
+        <span class="text-body-subtle ms-auto">
           {{ value().length }}{{ maxLength() ? '/' + maxLength() : '' }} ký tự
         </span>
       }

@@ -21,7 +21,7 @@
     </div>
 
     <!-- Screen Viewport Content -->
-    <div class="relative overflow-hidden bg-white dark:bg-gray-950">
+    <div class="relative overflow-hidden bg-neutral-primary">
       <ng-content></ng-content>
     </div>
   </div>
@@ -30,13 +30,13 @@
 <!-- 2. IPHONE MOBILE FRAME -->
 @if (device() === 'iphone') {
   <div
-    class="relative mx-auto border-gray-800 bg-gray-800 border-12 rounded-3xl h-140 w-70 sm:h-155 sm:w-77.5 shadow-2xl overflow-hidden"
+    class="relative mx-auto border-dark bg-dark border-12 rounded-3xl h-140 w-70 sm:h-155 sm:w-77.5 shadow-2xl overflow-hidden"
   >
     <!-- Dynamic Island Notch -->
     <div class="w-24 h-4 bg-black top-2 left-1/2 -translate-x-1/2 absolute rounded-full z-20"></div>
 
     <!-- Mobile Screen Content -->
-    <div class="rounded-2xl overflow-y-auto w-full h-full bg-white dark:bg-gray-950 pt-8 pb-4 px-2">
+    <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary pt-8 pb-4 px-2">
       <ng-content></ng-content>
     </div>
   </div>
@@ -45,7 +45,7 @@
 <!-- 3. TABLET FRAME -->
 @if (device() === 'tablet') {
   <div
-    class="relative mx-auto border-gray-800 bg-gray-800 border-14 rounded-3xl h-120 max-w-160 w-full shadow-2xl overflow-hidden"
+    class="relative mx-auto border-dark bg-dark border-14 rounded-3xl h-120 max-w-160 w-full shadow-2xl overflow-hidden"
   >
     <!-- Tablet Camera dot -->
     <div
@@ -53,7 +53,7 @@
     ></div>
 
     <!-- Tablet Screen Content -->
-    <div class="rounded-2xl overflow-y-auto w-full h-full bg-white dark:bg-gray-950 p-4">
+    <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary p-4">
       <ng-content></ng-content>
     </div>
   </div>

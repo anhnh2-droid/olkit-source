@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
@@ -148,11 +141,11 @@ export class OlAlertComponent {
 
   /** Khối chứa tiêu đề và nội dung. */
   readonly thanClasses = computed(() =>
-    this.layout() === 'small' ? 'flex-1 min-w-0 text-sm font-medium' : 'flex-1 min-w-0'
+    this.layout() === 'small' ? 'flex-1 min-w-0 text-sm font-medium' : 'flex-1 min-w-0',
   );
 
   readonly noiDungClasses = computed(() =>
-    this.layout() === 'small' ? 'truncate' : 'text-sm leading-relaxed'
+    this.layout() === 'small' ? 'truncate' : 'text-sm leading-relaxed',
   );
 
   /** Hàng nút hành động: complex tách hẳn xuống dưới, small thì ẩn. */
@@ -213,7 +206,7 @@ export class OlAlertComponent {
         return `${base} text-fg-brand hover:bg-brand-soft focus:ring-brand-subtle`;
       case 'neutral':
       default:
-        return `${base} text-body hover:bg-gray-100 focus:ring-gray-200 dark:hover:bg-gray-700 dark:hover:text-white`;
+        return `${base} text-body hover:bg-neutral-tertiary hover:text-heading`;
     }
   });
 
@@ -236,7 +229,7 @@ export class OlAlertComponent {
     switch (t) {
       case 'warning':
         // Nền vàng tươi nên chữ phải tối, không dùng trắng (1.64:1).
-        classes.push('text-black', 'bg-yellow-400', 'dark:bg-yellow-500');
+        classes.push('text-black', 'bg-warning-surface');
         break;
       case 'success':
         classes.push('text-white', 'bg-success-surface', 'dark:bg-success-surface');
@@ -245,16 +238,16 @@ export class OlAlertComponent {
         classes.push('text-white', 'bg-danger-surface', 'dark:bg-danger-surface');
         break;
       case 'info':
-        classes.push('text-white', 'bg-brand-700', 'dark:bg-brand-600');
+        classes.push('text-white', 'bg-brand');
         break;
       case 'neutral':
-        classes.push('text-white', 'bg-gray-600', 'dark:bg-gray-600');
+        classes.push('text-white', 'bg-dark');
         break;
     }
   }
 
   private mauBordered(classes: string[], t: AlertType): void {
-    classes.push('bg-white', 'dark:bg-gray-900', 'border-2');
+    classes.push('bg-neutral-primary', 'border-2');
 
     switch (t) {
       case 'success':
@@ -270,7 +263,7 @@ export class OlAlertComponent {
         classes.push('text-fg-brand-strong', 'border-brand');
         break;
       case 'neutral':
-        classes.push('text-gray-800', 'border-gray-500', 'dark:text-gray-100', 'dark:border-gray-600');
+        classes.push('text-heading', 'border-default-medium');
         break;
     }
   }
