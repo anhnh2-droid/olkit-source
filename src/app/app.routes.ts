@@ -9,219 +9,354 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
         path: 'dashboard',
-        loadComponent: () => import('./modules/docs/dashboard-doc/dashboard-doc.component').then((m) => m.DashboardDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/dashboard-doc/dashboard-doc.component').then(
+            (m) => m.DashboardDocComponent,
+          ),
       },
       {
         path: 'colors',
-        loadComponent: () => import('./modules/docs/colors-doc/colors-doc.component').then((m) => m.ColorsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/colors-doc/colors-doc.component').then(
+            (m) => m.ColorsDocComponent,
+          ),
       },
       {
         path: 'typography',
-        loadComponent: () => import('./modules/docs/typography-doc/typography-doc.component').then((m) => m.TypographyDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/typography-doc/typography-doc.component').then(
+            (m) => m.TypographyDocComponent,
+          ),
       },
       {
         path: 'spacing',
-        loadComponent: () => import('./modules/docs/spacing-doc/spacing-doc.component').then((m) => m.SpacingDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/spacing-doc/spacing-doc.component').then(
+            (m) => m.SpacingDocComponent,
+          ),
       },
       {
         path: 'radius-shadow',
-        loadComponent: () => import('./modules/docs/radius-shadow-doc/radius-shadow-doc.component').then((m) => m.RadiusShadowDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/radius-shadow-doc/radius-shadow-doc.component').then(
+            (m) => m.RadiusShadowDocComponent,
+          ),
       },
       {
         path: 'grid',
-        loadComponent: () => import('./modules/docs/grid-doc/grid-doc.component').then((m) => m.GridDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/grid-doc/grid-doc.component').then((m) => m.GridDocComponent),
       },
       {
         path: 'icons',
-        loadComponent: () => import('./modules/docs/icons-doc/icons-doc.component').then((m) => m.IconsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/icons-doc/icons-doc.component').then((m) => m.IconsDocComponent),
       },
       {
         path: 'patterns',
-        loadComponent: () => import('./modules/docs/patterns-doc/patterns-doc.component').then((m) => m.PatternsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/patterns-doc/patterns-doc.component').then(
+            (m) => m.PatternsDocComponent,
+          ),
       },
       {
         path: 'illustrations',
-        loadComponent: () => import('./modules/docs/illustrations-doc/illustrations-doc.component').then((m) => m.IllustrationsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/illustrations-doc/illustrations-doc.component').then(
+            (m) => m.IllustrationsDocComponent,
+          ),
       },
       {
         path: 'logo',
-        loadComponent: () => import('./modules/docs/logo-doc/logo-doc.component').then((m) => m.LogoDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/logo-doc/logo-doc.component').then((m) => m.LogoDocComponent),
       },
       {
         path: 'alerts',
-        loadChildren: () => import('./modules/docs/alert-doc/alert-doc.routes').then((m) => m.ALERT_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/alert-doc/alert-doc.routes').then((m) => m.ALERT_DOC_ROUTES),
       },
       {
         path: 'banner',
-        loadChildren: () => import('./modules/docs/banner-doc/banner-doc.routes').then((m) => m.BANNER_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/banner-doc/banner-doc.routes').then((m) => m.BANNER_DOC_ROUTES),
       },
       {
         path: 'accordion',
-        loadChildren: () => import('./modules/docs/accordion-doc/accordion-doc.routes').then((m) => m.ACCORDION_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/accordion-doc/accordion-doc.routes').then(
+            (m) => m.ACCORDION_DOC_ROUTES,
+          ),
       },
       {
         path: 'avatar',
-        loadComponent: () => import('./modules/docs/avatar-doc/avatar-doc.component').then((m) => m.AvatarDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/avatar-doc/avatar-doc.component').then(
+            (m) => m.AvatarDocComponent,
+          ),
       },
       {
         path: 'badge',
-        loadComponent: () => import('./modules/docs/badge-doc/badge-doc.component').then((m) => m.BadgeDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/badge-doc/badge-doc.component').then((m) => m.BadgeDocComponent),
       },
       {
         path: 'buttons',
-        loadComponent: () => import('./modules/docs/buttons-doc/buttons-doc.component').then((m) => m.ButtonsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/buttons-doc/buttons-doc.component').then(
+            (m) => m.ButtonsDocComponent,
+          ),
       },
       {
         path: 'button-group',
-        loadComponent: () => import('./modules/docs/button-group-doc/button-group-doc.component').then((m) => m.ButtonGroupDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/button-group-doc/button-group-doc.component').then(
+            (m) => m.ButtonGroupDocComponent,
+          ),
       },
       {
         path: 'breadcrumb',
-        loadComponent: () => import('./modules/docs/breadcrumb-doc/breadcrumb-doc.component').then((m) => m.BreadcrumbDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/breadcrumb-doc/breadcrumb-doc.component').then(
+            (m) => m.BreadcrumbDocComponent,
+          ),
       },
       {
         path: 'bottom-nav',
-        loadComponent: () => import('./modules/docs/bottom-nav-doc/bottom-nav-doc.component').then((m) => m.BottomNavDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/bottom-nav-doc/bottom-nav-doc.component').then(
+            (m) => m.BottomNavDocComponent,
+          ),
       },
       {
         path: 'card',
-        loadComponent: () => import('./modules/docs/card-doc/card-doc.component').then((m) => m.CardDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/card-doc/card-doc.component').then((m) => m.CardDocComponent),
       },
       {
         path: 'dropdown',
-        loadComponent: () => import('./modules/docs/dropdown-doc/dropdown-doc.component').then((m) => m.DropdownDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/dropdown-doc/dropdown-doc.component').then(
+            (m) => m.DropdownDocComponent,
+          ),
+      },
+      {
+        path: 'drawer',
+        loadComponent: () =>
+          import('./modules/docs/drawer-doc/drawer-doc.component').then(
+            (m) => m.DrawerDocComponent,
+          ),
       },
       {
         path: 'datepicker',
-        loadComponent: () => import('./modules/docs/datepicker-doc/datepicker-doc.component').then((m) => m.DatepickerDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/datepicker-doc/datepicker-doc.component').then(
+            (m) => m.DatepickerDocComponent,
+          ),
       },
       {
         path: 'forms',
-        loadComponent: () => import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
       },
       {
         path: 'floating-label',
-        loadComponent: () => import('./modules/docs/floating-label-doc/floating-label-doc.component').then((m) => m.FloatingLabelDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/floating-label-doc/floating-label-doc.component').then(
+            (m) => m.FloatingLabelDocComponent,
+          ),
       },
       {
         path: 'checkbox-radio',
-        loadComponent: () => import('./modules/docs/checkbox-radio-doc/checkbox-radio-doc.component').then((m) => m.CheckboxRadioDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/checkbox-radio-doc/checkbox-radio-doc.component').then(
+            (m) => m.CheckboxRadioDocComponent,
+          ),
       },
       {
         path: 'toggle',
-        loadComponent: () => import('./modules/docs/toggle-doc/toggle-doc.component').then((m) => m.ToggleDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/toggle-doc/toggle-doc.component').then(
+            (m) => m.ToggleDocComponent,
+          ),
       },
       {
         path: 'range-slider',
-        loadComponent: () => import('./modules/docs/range-slider-doc/range-slider-doc.component').then((m) => m.RangeSliderDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/range-slider-doc/range-slider-doc.component').then(
+            (m) => m.RangeSliderDocComponent,
+          ),
       },
       {
         path: 'timepicker',
-        loadComponent: () => import('./modules/docs/timepicker-doc/timepicker-doc.component').then((m) => m.TimepickerDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/timepicker-doc/timepicker-doc.component').then(
+            (m) => m.TimepickerDocComponent,
+          ),
       },
       {
         path: 'autocomplete',
-        loadComponent: () => import('./modules/docs/autocomplete-doc/autocomplete-doc.component').then((m) => m.AutocompleteDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/autocomplete-doc/autocomplete-doc.component').then(
+            (m) => m.AutocompleteDocComponent,
+          ),
       },
       {
         path: 'icon-shape',
-        loadComponent: () => import('./modules/docs/icon-shape-doc/icon-shape-doc.component').then((m) => m.IconShapeDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/icon-shape-doc/icon-shape-doc.component').then(
+            (m) => m.IconShapeDocComponent,
+          ),
       },
       {
         path: 'kbd',
-        loadComponent: () => import('./modules/docs/kbd-doc/kbd-doc.component').then((m) => m.KbdDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/kbd-doc/kbd-doc.component').then((m) => m.KbdDocComponent),
       },
       {
         path: 'modal',
-        loadComponent: () => import('./modules/docs/modal-doc/modal-doc.component').then((m) => m.ModalDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/modal-doc/modal-doc.component').then((m) => m.ModalDocComponent),
       },
       {
         path: 'navbar',
-        loadComponent: () => import('./modules/docs/navbar-doc/navbar-doc.component').then((m) => m.NavbarDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/navbar-doc/navbar-doc.component').then(
+            (m) => m.NavbarDocComponent,
+          ),
       },
       {
         path: 'pagination',
-        loadComponent: () => import('./modules/docs/pagination-doc/pagination-doc.component').then((m) => m.PaginationDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/pagination-doc/pagination-doc.component').then(
+            (m) => m.PaginationDocComponent,
+          ),
       },
       {
         path: 'progress',
-        loadComponent: () => import('./modules/docs/progress-doc/progress-doc.component').then((m) => m.ProgressDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/progress-doc/progress-doc.component').then(
+            (m) => m.ProgressDocComponent,
+          ),
       },
       {
         path: 'rating',
-        loadComponent: () => import('./modules/docs/rating-doc/rating-doc.component').then((m) => m.RatingDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/rating-doc/rating-doc.component').then(
+            (m) => m.RatingDocComponent,
+          ),
       },
       {
         path: 'sidebar',
-        loadComponent: () => import('./modules/docs/sidebar-doc/sidebar-doc.component').then((m) => m.SidebarDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/sidebar-doc/sidebar-doc.component').then(
+            (m) => m.SidebarDocComponent,
+          ),
       },
       {
         path: 'skeleton',
-        loadChildren: () => import('./modules/docs/skeleton-doc/skeleton-doc.routes').then((m) => m.SKELETON_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/skeleton-doc/skeleton-doc.routes').then(
+            (m) => m.SKELETON_DOC_ROUTES,
+          ),
       },
       {
         path: 'speed-dial',
-        loadChildren: () => import('./modules/docs/speed-dial-doc/speed-dial-doc.routes').then((m) => m.SPEED_DIAL_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/speed-dial-doc/speed-dial-doc.routes').then(
+            (m) => m.SPEED_DIAL_DOC_ROUTES,
+          ),
       },
       {
         path: 'spinner',
-        loadChildren: () => import('./modules/docs/spinner-doc/spinner-doc.routes').then((m) => m.SPINNER_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/spinner-doc/spinner-doc.routes').then((m) => m.SPINNER_DOC_ROUTES),
       },
       {
         path: 'stepper',
-        loadComponent: () => import('./modules/docs/stepper-doc/stepper-doc.component').then((m) => m.StepperDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/stepper-doc/stepper-doc.component').then(
+            (m) => m.StepperDocComponent,
+          ),
       },
       {
         path: 'tabs',
-        loadComponent: () => import('./modules/docs/tabs-doc/tabs-doc.component').then((m) => m.TabsDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/tabs-doc/tabs-doc.component').then((m) => m.TabsDocComponent),
       },
       {
         path: 'toast',
-        loadChildren: () => import('./modules/docs/toast-doc/toast-doc.routes').then((m) => m.TOAST_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/toast-doc/toast-doc.routes').then((m) => m.TOAST_DOC_ROUTES),
       },
       {
         path: 'tooltip',
-        loadChildren: () => import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
+        loadChildren: () =>
+          import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
       },
       {
         path: 'table',
-        loadComponent: () => import('./modules/docs/table-doc/table-doc.component').then((m) => m.TableDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/table-doc/table-doc.component').then((m) => m.TableDocComponent),
       },
       {
         path: 'chart',
-        loadComponent: () => import('./modules/docs/chart-doc/chart-doc.component').then((m) => m.ChartDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/chart-doc/chart-doc.component').then((m) => m.ChartDocComponent),
       },
       {
         path: 'list-group',
-        loadComponent: () => import('./modules/docs/list-group-doc/list-group-doc.component').then((m) => m.ListGroupDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/list-group-doc/list-group-doc.component').then(
+            (m) => m.ListGroupDocComponent,
+          ),
       },
       {
         path: 'tree',
-        loadComponent: () => import('./modules/docs/tree-doc/tree-doc.component').then((m) => m.TreeDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/tree-doc/tree-doc.component').then((m) => m.TreeDocComponent),
       },
       {
         path: 'timeline',
-        loadComponent: () => import('./modules/docs/timeline-doc/timeline-doc.component').then((m) => m.TimelineDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/timeline-doc/timeline-doc.component').then(
+            (m) => m.TimelineDocComponent,
+          ),
       },
       {
         path: 'gallery',
-        loadComponent: () => import('./modules/docs/gallery-doc/gallery-doc.component').then((m) => m.GalleryDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/gallery-doc/gallery-doc.component').then(
+            (m) => m.GalleryDocComponent,
+          ),
       },
       {
         path: 'carousel',
-        loadComponent: () => import('./modules/docs/carousel-doc/carousel-doc.component').then((m) => m.CarouselDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/carousel-doc/carousel-doc.component').then(
+            (m) => m.CarouselDocComponent,
+          ),
       },
       {
         path: 'jumbotron',
-        loadComponent: () => import('./modules/docs/jumbotron-doc/jumbotron-doc.component').then((m) => m.JumbotronDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/jumbotron-doc/jumbotron-doc.component').then(
+            (m) => m.JumbotronDocComponent,
+          ),
       },
       {
         path: 'device-mockup',
-        loadComponent: () => import('./modules/docs/device-mockup-doc/device-mockup-doc.component').then((m) => m.DeviceMockupDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/device-mockup-doc/device-mockup-doc.component').then(
+            (m) => m.DeviceMockupDocComponent,
+          ),
       },
       {
         path: 'chat-bubble',
-        loadComponent: () => import('./modules/docs/chat-bubble-doc/chat-bubble-doc.component').then((m) => m.ChatBubbleDocComponent),
+        loadComponent: () =>
+          import('./modules/docs/chat-bubble-doc/chat-bubble-doc.component').then(
+            (m) => m.ChatBubbleDocComponent,
+          ),
       },
     ],
   },

@@ -60,7 +60,12 @@ export class LayoutComponent {
     { id: 'icons', name: 'Icons (Biểu tượng)', path: '/icons', icon: 'star-shine' },
     { id: 'avatar', name: 'Avatar (Ảnh đại diện)', path: '/avatar', icon: 'user-circle' },
     { id: 'patterns', name: 'Patterns (Hoạ tiết)', path: '/patterns', icon: 'three-squares' },
-    { id: 'illustrations', name: 'Illustrations (Minh hoạ)', path: '/illustrations', icon: 'photo' },
+    {
+      id: 'illustrations',
+      name: 'Illustrations (Minh hoạ)',
+      path: '/illustrations',
+      icon: 'photo',
+    },
     { id: 'logo', name: 'Logo', path: '/logo', icon: 'onluyen-logo' },
   ];
 
@@ -120,11 +125,17 @@ export class LayoutComponent {
     { id: 'toast', name: '↳ Toasts (Thông báo)', path: '/toast', icon: 'message-circle' },
     { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'bullhorn' },
     { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
+    { id: 'drawer', name: '↳ Drawer (Ngăn kéo)', path: '/drawer', icon: 'minimize' },
     { id: 'tooltip', name: '↳ Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
     { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'spinner' },
     { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'square-dashed' },
     { id: 'accordion', name: '↳ Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
-    { id: 'speed-dial', name: '↳ Speed Dial (Hành động nhanh)', path: '/speed-dial', icon: 'plus-circle' },
+    {
+      id: 'speed-dial',
+      name: '↳ Speed Dial (Hành động nhanh)',
+      path: '/speed-dial',
+      icon: 'plus-circle',
+    },
   ];
 
   constructor() {
@@ -147,7 +158,7 @@ export class LayoutComponent {
     this.router.events
       .pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-        takeUntilDestroyed(this.destroyRef)
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((event) => {
         this.updateActiveSection(event.urlAfterRedirects || event.url);
@@ -160,8 +171,11 @@ export class LayoutComponent {
 
   private updateActiveSection(url: string): void {
     const cleanUrl = url.split('?')[0].split('#')[0];
-    
-    const isFoundation = this.foundationList.some((item) => cleanUrl.startsWith(item.path)) || cleanUrl === '/' || cleanUrl === '/dashboard';
+
+    const isFoundation =
+      this.foundationList.some((item) => cleanUrl.startsWith(item.path)) ||
+      cleanUrl === '/' ||
+      cleanUrl === '/dashboard';
     const isBasic = this.basicList.some((item) => cleanUrl.startsWith(item.path));
     const isForms = this.formsList.some((item) => cleanUrl.startsWith(item.path));
     const isNavigation = this.navigationList.some((item) => cleanUrl.startsWith(item.path));
@@ -244,4 +258,3 @@ export class LayoutComponent {
     this.sidebarOpen.set(false);
   }
 }
-
