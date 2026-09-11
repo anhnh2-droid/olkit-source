@@ -50,7 +50,7 @@
   /* Brand Text */
   --text-brand: var(--color-brand-700);
   --text-brand-strong: var(--color-brand-900);
-  --text-brand-subtle: var(--color-brand-200);
+  --text-brand-subtle: var(--color-brand-300);
 
   /* Status Text */
   --text-success: var(--color-green-700);
@@ -77,13 +77,13 @@
 
   --bg-secondary: #F9FAFB;
   --bg-secondary-soft: #F9FAFB;
-  --bg-secondary-medium: #F3F4F6;
-  --bg-secondary-strong: #E5E7EB;
+  --bg-secondary-medium: var(--color-gray-50);
+  --bg-secondary-strong: var(--color-gray-50);
 
   /* Tertiary & Quaternary — theo Figma colors/background/bg-neutral-tertiary|quaternary */
   --bg-tertiary: var(--color-gray-100);
-  --bg-tertiary-soft: var(--color-gray-50);
-  --bg-tertiary-medium: var(--color-gray-200);
+  --bg-tertiary-soft: var(--color-gray-100);
+  --bg-tertiary-medium: var(--color-gray-100);
   --bg-quaternary: var(--color-gray-200);
   --bg-quaternary-medium: var(--color-gray-300);
 
@@ -127,10 +127,10 @@
   --border-muted: var(--color-gray-50);
   --border-light-subtle: var(--color-gray-100);
   --border-light: var(--color-gray-100);
-  --border-default-subtle: var(--color-gray-100);
+  --border-default-subtle: var(--color-gray-200);
   --border-default: var(--color-gray-200);
-  --border-default-medium: var(--color-gray-300);
-  --border-default-strong: var(--color-gray-400);
+  --border-default-medium: var(--color-gray-200);
+  --border-default-strong: var(--color-gray-200);
 
   /* Brand & Status Borders */
   --border-brand: var(--color-brand-700);
@@ -216,7 +216,7 @@
 
   --text-brand: var(--color-brand-400);
   --text-brand-strong: var(--color-brand-300);
-  --text-brand-subtle: var(--color-brand-900);
+  --text-brand-subtle: var(--color-brand-300);
 
   --text-success: var(--color-green-400);
   --text-success-strong: var(--color-green-300);
@@ -281,7 +281,7 @@
   --border-focus: var(--color-brand-300);
   --bg-focus-ring: var(--color-brand-800);
   --border-brand-subtle: var(--color-brand-800);
-  --border-brand-light: var(--color-brand-400);
+  --border-brand-light: var(--color-brand-500);
   --border-success-subtle: var(--color-green-900);
   --border-danger-subtle: var(--color-red-900);
   --border-warning-subtle: var(--color-orange-900);
