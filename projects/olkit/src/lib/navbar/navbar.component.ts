@@ -39,9 +39,7 @@ export class NavbarComponent {
   private readonly elementRef = inject(ElementRef);
 
   readonly navbarClasses = computed(() => {
-    const classes = [
-      'w-full bg-neutral-primary transition-colors duration-200 z-sticky',
-    ];
+    const classes = ['w-full bg-neutral-primary transition-colors duration-200 z-sticky'];
     if (this.sticky()) {
       classes.push('sticky top-0');
     }
@@ -52,9 +50,7 @@ export class NavbarComponent {
   });
 
   readonly containerClasses = computed(() => {
-    return this.fluid()
-      ? 'w-full px-4 sm:px-6'
-      : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+    return this.fluid() ? 'w-full px-4 sm:px-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
   });
 
   toggleMobileMenu(): void {

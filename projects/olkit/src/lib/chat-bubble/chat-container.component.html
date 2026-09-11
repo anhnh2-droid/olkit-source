@@ -3,22 +3,22 @@
 >
   <!-- Chat Header -->
   <div
-    class="px-5 py-3.5 border-b border-default-subtle flex items-center justify-between bg-gray-50/70 dark:bg-gray-800/60"
+    class="px-5 py-3.5 border-b border-default flex items-center justify-between bg-neutral-tertiary"
   >
     <div class="flex items-center gap-2.5">
       <div class="relative">
         <div
-          class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs"
+          class="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center font-bold text-xs"
         >
           AI
         </div>
         <span
-          class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-buffer-medium rounded-full"
+          class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-success-surface border-2 border-buffer-medium rounded-full"
         ></span>
       </div>
       <div>
         <div class="text-xs font-bold text-heading leading-tight">{{ title() }}</div>
-        <div class="text-2xs text-emerald-600 dark:text-emerald-400 font-medium">
+        <div class="text-2xs text-fg-success font-medium">
           {{ status() }}
         </div>
       </div>
@@ -29,7 +29,7 @@
   </div>
 
   <!-- Chat Messages Body -->
-  <div class="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50/40 dark:bg-gray-950/40">
+  <div class="flex-1 p-4 overflow-y-auto space-y-4 bg-neutral-secondary">
     <ng-content></ng-content>
   </div>
 

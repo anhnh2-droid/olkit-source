@@ -221,8 +221,7 @@
           class="text-body truncate"
           [class.text-2xs]="size() === 'xs'"
           [class.text-xs]="size() === 'sm'"
-          [class.text-sm]="size() === 'base' || size() === 'md'"
-          [class.text-sm]="size() === 'lg'"
+          [class.text-sm]="size() === 'base' || size() === 'md' || size() === 'lg'"
           [class.text-base]="size() === 'xl' || size() === '2xl'"
         >
           {{ helper() }}

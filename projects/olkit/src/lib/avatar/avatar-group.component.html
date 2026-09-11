@@ -9,10 +9,9 @@
   @if (counter()) {
     <div
       class="inline-flex items-center justify-center font-medium bg-neutral-quaternary text-body ring-2 ring-buffer rounded-full shrink-0 z-0 select-none"
-      [class.text-2xs]="size() === 'xs'"
+      [class.text-2xs]="size() === 'xs' || size() === 'sm'"
       [class.w-6]="size() === 'sm'"
       [class.h-6]="size() === 'sm'"
-      [class.text-2xs]="size() === 'sm'"
       [class.w-8]="size() === 'base' || size() === 'md'"
       [class.h-8]="size() === 'base' || size() === 'md'"
       [class.text-xs]="size() === 'base' || size() === 'md'"

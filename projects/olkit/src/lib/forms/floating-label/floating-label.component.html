@@ -68,7 +68,7 @@
         [class.bg-neutral-tertiary]="isFloated() && disabled() && !labelBg()"
         [class.text-fg-brand]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="
-          isFloated() && !isFocused() && state() === 'default' && !disabled()
+          (isFloated() && !isFocused() && state() === 'default' && !disabled()) || !isFloated()
         "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
@@ -77,7 +77,6 @@
         [class.-translate-y-1/2]="!isFloated()"
         [class.scale-100]="!isFloated()"
         [class.bg-transparent]="!isFloated()"
-        [class.text-body-subtle]="!isFloated()"
         [ngClass]="isFloated() && labelBg() ? labelBg() : ''"
       >
         {{ label() }}
@@ -164,7 +163,7 @@
         [class.scale-75]="isFloated()"
         [class.text-fg-brand]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="
-          isFloated() && !isFocused() && state() === 'default' && !disabled()
+          (isFloated() && !isFocused() && state() === 'default' && !disabled()) || !isFloated()
         "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
@@ -172,7 +171,6 @@
         [class.top-1/2]="!isFloated()"
         [class.-translate-y-1/2]="!isFloated()"
         [class.scale-100]="!isFloated()"
-        [class.text-body-subtle]="!isFloated()"
       >
         {{ label() }}
       </label>
@@ -247,7 +245,7 @@
         [class.scale-75]="isFloated()"
         [class.text-fg-brand]="isFloated() && isFocused() && state() === 'default' && !disabled()"
         [class.text-body-subtle]="
-          isFloated() && !isFocused() && state() === 'default' && !disabled()
+          (isFloated() && !isFocused() && state() === 'default' && !disabled()) || !isFloated()
         "
         [class.text-fg-danger]="isFloated() && state() === 'error' && !disabled()"
         [class.text-fg-success]="isFloated() && state() === 'success' && !disabled()"
@@ -255,7 +253,6 @@
         [class.top-1/2]="!isFloated()"
         [class.-translate-y-1/2]="!isFloated()"
         [class.scale-100]="!isFloated()"
-        [class.text-body-subtle]="!isFloated()"
       >
         {{ label() }}
       </label>

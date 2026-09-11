@@ -26,10 +26,12 @@ export class SidebarItemComponent {
   readonly itemClasses = computed(() => {
     return [
       'group flex items-center justify-between gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-150',
-      'text-gray-600 hover:text-brand-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800',
-      '[&.active]:text-brand-700 [&.active]:bg-brand-50/80 [&.active]:font-semibold dark:[&.active]:text-brand-300 dark:[&.active]:bg-brand-950/60',
-      this.active() ? 'text-brand-700 bg-brand-50/80 font-semibold dark:text-brand-300 dark:bg-brand-950/60' : '',
+      'text-body hover:text-fg-brand hover:bg-neutral-secondary-medium',
+      '[&.active]:text-fg-brand [&.active]:bg-neutral-secondary-medium [&.active]:font-semibold',
+      this.active() ? 'text-fg-brand bg-neutral-secondary-medium font-semibold' : '',
       this.disabled() ? 'opacity-50 pointer-events-none' : 'cursor-pointer',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
   });
 }
