@@ -185,6 +185,33 @@
   --color-overlay-backdrop: var(--bg-overlay-backdrop, rgb(0 0 0 / 0.5));
   --color-disabled: var(--bg-disabled, #f3f4f6);
 
+  /* Bảy màu nền phụ: token nguồn đã có ở tokens.css nhưng thiếu cầu nối nên
+     class `bg-purple`, `bg-sky`… không sinh luật CSS. Cùng cảnh với
+     `--color-orange` phía trên. Tên class KHÔNG trùng thang số (`bg-purple` vs
+     `bg-purple-500`). */
+  --color-purple: var(--bg-purple, #ad46ff);
+  --color-sky: var(--bg-sky, #2684fc);
+  --color-teal: var(--bg-teal, #009689);
+  --color-pink: var(--bg-pink, #d93b84);
+  --color-cyan: var(--bg-cyan, #00b8db);
+  --color-fuchsia: var(--bg-fuchsia, #c800de);
+  --color-indigo: var(--bg-indigo, #544bd4);
+
+  /* Ba token còn thiếu cầu nối. `--text-white`/`--text-black` là cặp tuyệt đối
+     dùng cho chữ trên nền đặc; trước đây chỉ gọi được bằng `text-white` của
+     Tailwind chứ không qua token. */
+  --color-quaternary-medium: var(--bg-quaternary-medium, #e5e7eb);
+  --color-border-muted: var(--border-muted, #f9fafb);
+  --color-border-light-subtle: var(--border-light-subtle, #f3f4f6);
+  --color-fg-white: var(--text-white, #ffffff);
+  --color-fg-black: var(--text-black, #101828);
+
+  /* KHÔNG thêm token riêng cho `fill-*`/`stroke-*`: Tailwind v4 ở dự án này chỉ
+     sinh utility màu cho `bg-`/`text-`/`border-`/`ring-` từ `--color-*`, không
+     sinh `fill-`/`stroke-`. Đã đo: `fill-body`, `fill-heading`, `stroke-brand`
+     đều không có luật, trong khi `fill-current` + `text-*` chạy đúng. Vì vậy
+     SVG trong `ol-chart` dùng `fill="currentColor"` rồi đặt màu bằng `text-*`. */
+
   /* Status Colors
      Token KHÔNG hậu tố (--color-danger/success/warning) map về --text-* vì
      trong thư viện chúng chỉ được dùng qua class text-*; dùng --bg-* ở đây sẽ
