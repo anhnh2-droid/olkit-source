@@ -95,13 +95,20 @@ export class OlSpinnerComponent {
   size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
 
   /**
-   * Màu sắc của spinner
-   * - brand: text-fg-brand (default, theo Figma ol-spinner)
+   * Màu sắc của spinner.
+   *
+   * Figma `ol-spinner` (#1149:83311) chỉ có hai trục `Size=[xs|small|base|
+   * medium|large]` và `Track=[True|False]` — KHÔNG có trục màu nào. Vì vậy chỉ
+   * `brand` bám Figma và dùng token; bốn màu trạng thái bên dưới là biến thể
+   * ngoài Figma nên giữ nguyên bậc số cho tới khi thiết kế định nghĩa, cùng
+   * cách xử lý đã áp cho `ol-speed-dial` và `ol-banner`.
+   *
+   * - brand: text-fg-brand (theo Figma)
    * - white: border-white
-   * - success: border-emerald-600
-   * - warning: border-yellow-500
-   * - danger: border-rose-600
-   * - gray: border-gray-400
+   * - success: border-emerald-600  (ngoài Figma)
+   * - warning: border-yellow-500   (ngoài Figma)
+   * - danger: border-rose-600      (ngoài Figma)
+   * - gray: border-gray-400        (ngoài Figma)
    */
   color = input<'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'>('brand');
 

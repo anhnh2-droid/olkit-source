@@ -92,12 +92,12 @@
               (item.disabled() ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer ') +
               (mobile() && (variant() === 'button' || variant() === 'boxed')
                 ? i === currentIndex()
-                  ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                  ? 'bg-neutral-secondary-medium text-heading font-medium rounded-xl shadow-2xs'
+                  : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-xl'
                 : mobile() && variant() === 'button-group'
                   ? i === currentIndex()
-                    ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                    ? 'bg-neutral-secondary-medium text-heading font-medium'
+                    : 'text-body hover:text-heading hover:bg-neutral-secondary-medium'
                   : variant() === 'default'
                     ? i === currentIndex()
                       ? 'text-fg-brand font-semibold'
@@ -109,23 +109,23 @@
                       : variant() === 'pills'
                         ? i === currentIndex()
                           ? 'bg-brand text-white font-medium rounded-full shadow-xs'
-                          : 'text-gray-600 hover:bg-gray-100 rounded-full dark:text-gray-300 dark:hover:bg-gray-800'
+                          : 'text-body hover:bg-neutral-tertiary rounded-full'
                         : variant() === 'button' || variant() === 'boxed'
                           ? i === currentIndex()
-                            ? 'bg-gray-100 text-gray-900 font-medium rounded-xl shadow-2xs dark:bg-gray-800 dark:text-white'
-                            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                            ? 'bg-neutral-secondary-medium text-heading font-medium rounded-xl shadow-2xs'
+                            : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-xl'
                           : variant() === 'button-group'
                             ? i === currentIndex()
-                              ? 'bg-gray-100 text-gray-900 font-medium dark:bg-gray-800 dark:text-white'
-                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60'
+                              ? 'bg-neutral-secondary-medium text-heading font-medium'
+                              : 'text-body hover:text-heading hover:bg-neutral-secondary-medium'
                             : variant() === 'vertical-pills' || variant() === 'vertical'
                               ? i === currentIndex()
-                                ? 'bg-brand-700 text-white font-medium rounded-xl shadow-xs justify-start w-full'
-                                : 'text-gray-600 hover:bg-gray-100 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800 justify-start w-full'
+                                ? 'bg-brand text-white font-medium rounded-xl shadow-xs justify-start w-full'
+                                : 'text-body hover:bg-neutral-tertiary rounded-xl justify-start w-full'
                               : variant() === 'vertical-list'
                                 ? i === currentIndex()
-                                  ? 'bg-gray-50 text-brand-700 font-semibold rounded-xl dark:bg-gray-800 dark:text-brand-300 justify-between w-full'
-                                  : 'text-gray-700 hover:bg-gray-50 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800/60 justify-between w-full'
+                                  ? 'bg-neutral-secondary-medium text-fg-brand font-semibold rounded-xl justify-between w-full'
+                                  : 'text-body hover:bg-neutral-secondary-medium rounded-xl justify-between w-full'
                                 : '')
             "
           >
@@ -177,13 +177,13 @@
                 <ol-icon
                   name="check-circle"
                   size="xs"
-                  class="text-brand-700 shrink-0 ml-auto"
+                  class="text-fg-brand shrink-0 ml-auto"
                 ></ol-icon>
               } @else {
                 <ol-icon
                   name="alt-arrow-down"
                   size="xs"
-                  class="text-gray-400 shrink-0 -rotate-90 ml-auto"
+                  class="text-body-subtle shrink-0 -rotate-90 ml-auto"
                 ></ol-icon>
               }
             }
