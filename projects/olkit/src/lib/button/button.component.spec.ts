@@ -45,24 +45,25 @@ describe('ButtonComponent', () => {
     }
   });
 
-
   /**
    * Khoá bảng màu theo Figma ol-button (node 1146:24616), size base, solid.
    * Lệch bảng này nghĩa là code đã trôi khỏi thiết kế.
    */
   describe('bảng màu solid khớp Figma', () => {
     const CASES: { color: string; expect: string[] }[] = [
-      // Brand #2B4182 / hover #203165
-      { color: 'brand', expect: ['bg-brand-700', 'hover:bg-brand-800'] },
+      // Brand: bg-brand #2B4182 / hover bg-brand-strong #203165
+      { color: 'brand', expect: ['bg-brand', 'hover:bg-brand-strong'] },
       // Secondary nền #F9FAFB, khác Tertiary (nền trắng)
       { color: 'secondary', expect: ['bg-neutral-secondary', 'hover:bg-neutral-tertiary'] },
       { color: 'tertiary', expect: ['bg-white', 'hover:bg-neutral-secondary'] },
-      // Success #007A55 / hover #006045
-      { color: 'success', expect: ['bg-green-700', 'hover:bg-green-800'] },
-      // Danger #C70036 / hover #A50036
-      { color: 'danger', expect: ['bg-red-700', 'hover:bg-red-800'] },
-      // Warning nền vàng #FFC022 / hover #FFB000, chữ tối — bậc 700/800, không phải 500/600
-      { color: 'warning', expect: ['bg-yellow-400', 'hover:bg-yellow-500'] },
+      // Success: bg-success #007A55 / hover bg-success-strong #006045
+      { color: 'success', expect: ['bg-success', 'hover:bg-success-strong'] },
+      // Danger: bg-danger #EC003F / hover bg-danger-strong #A50036.
+      // Figma bind bg-danger = rose-600, KHÔNG phải red-700 #C70036 như trước.
+      { color: 'danger', expect: ['bg-danger', 'hover:bg-danger-strong'] },
+      // Warning: bg-warning-strong #FFB000 / hover bg-warning-strongest #FFA000,
+      // chữ tối (nền vàng tươi không dùng chữ trắng được — 1.64:1).
+      { color: 'warning', expect: ['bg-warning-strong', 'hover:bg-warning-strongest'] },
       // Dark #1E2939 / hover #101828
       { color: 'dark', expect: ['bg-gray-800', 'hover:bg-gray-900'] },
       // Ghost: trong suốt, hover #F9FAFB
@@ -75,6 +76,19 @@ describe('ButtonComponent', () => {
         fixture.detectChanges();
         const cls = fixture.componentInstance.buttonClasses();
         for (const w of wanted) expect(cls).toContain(w);
+      });
+    }
+
+    // Bốn màu Figma định nghĩa phải đi qua token, không dùng bậc primitive.
+    // (dark/light/purple Figma không có nên vẫn giữ bậc số — xem chú thích trong component)
+    for (const color of ['brand', 'success', 'danger', 'warning']) {
+      it(`color=${color} — không còn bậc số thô`, () => {
+        fixture.componentRef.setInput('color', color);
+        fixture.detectChanges();
+        const cls = fixture.componentInstance.buttonClasses();
+        expect(cls).not.toMatch(
+          /\b(?:bg|hover:bg|active:bg)-(?:brand|green|red|yellow|emerald|rose)-\d{3}\b/,
+        );
       });
     }
   });

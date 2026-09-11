@@ -190,15 +190,16 @@ export class ButtonComponent {
 
     // Disabled state (Figma exact match: #F3F4F6 bg, #99A1AF text)
     if (isDisabled) {
+      // Figma State=Disabled: fills=bg-disabled, strokes=border-default-medium,
+      // chữ text-fg-disabled. Token tự đổi theo chế độ nên bỏ 2 class dark:.
       classes.push(
-        'bg-gray-100',
-        'text-gray-400',
-        'border-transparent',
+        'bg-disabled',
+        'text-fg-disabled',
+        'border',
+        'border-default-medium',
         'shadow-none',
         'cursor-not-allowed',
         'pointer-events-none',
-        'dark:bg-gray-800',
-        'dark:text-gray-500',
       );
       return classes.join(' ');
     }
@@ -209,49 +210,37 @@ export class ButtonComponent {
         case 'green':
         case 'success':
           classes.push(
-            'text-green-700',
+            'text-fg-success',
             'border',
-            'border-green-700',
-            'hover:bg-green-700',
+            'border-success',
+            'hover:bg-success',
             'hover:text-white',
-            'active:bg-green-800',
+            'active:bg-success-strong',
             'focus:ring-success-subtle',
-            'dark:border-emerald-500',
-            'dark:text-emerald-400',
-            'dark:hover:bg-emerald-600',
-            'dark:hover:text-white',
           );
           break;
         case 'red':
         case 'danger':
           classes.push(
-            'text-red-700',
+            'text-fg-danger',
             'border',
-            'border-red-700',
-            'hover:bg-red-700',
+            'border-danger',
+            'hover:bg-danger',
             'hover:text-white',
-            'active:bg-red-800',
+            'active:bg-danger-strong',
             'focus:ring-danger-subtle',
-            'dark:border-rose-500',
-            'dark:text-rose-400',
-            'dark:hover:bg-rose-600',
-            'dark:hover:text-white',
           );
           break;
         case 'yellow':
         case 'warning':
           classes.push(
-            'text-yellow-800',
+            'text-fg-warning',
             'border',
-            'border-yellow-400',
-            'hover:bg-yellow-400',
+            'border-warning',
+            'hover:bg-warning-strong',
             'hover:text-black',
-            'active:bg-yellow-500',
+            'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-            'dark:border-yellow-500',
-            'dark:text-yellow-300',
-            'dark:hover:bg-yellow-500',
-            'dark:hover:text-black',
           );
           break;
         case 'purple':
@@ -292,7 +281,7 @@ export class ButtonComponent {
             'border-default',
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
+            'focus:ring-brand-subtle',
             'dark:bg-gray-900',
             'dark:border-gray-700',
             'dark:text-gray-200',
@@ -304,17 +293,13 @@ export class ButtonComponent {
         case 'default':
         default:
           classes.push(
-            'text-brand-700',
+            'text-fg-brand',
             'border',
-            'border-brand-700',
-            'hover:bg-brand-700',
+            'border-brand',
+            'hover:bg-brand',
             'hover:text-white',
-            'active:bg-brand-800',
-            'focus:ring-brand-200',
-            'dark:border-brand-400',
-            'dark:text-brand-400',
-            'dark:hover:bg-brand-700',
-            'dark:hover:text-white',
+            'active:bg-brand-strong',
+            'focus:ring-brand-subtle',
           );
           break;
       }
@@ -349,7 +334,7 @@ export class ButtonComponent {
             'hover:bg-neutral-tertiary',
             'hover:text-heading',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
+            'focus:ring-brand-subtle',
             'dark:bg-gray-800',
             'dark:text-gray-200',
             'dark:border-gray-700',
@@ -366,7 +351,7 @@ export class ButtonComponent {
             'hover:bg-neutral-secondary',
             'hover:text-heading',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
+            'focus:ring-brand-subtle',
             'dark:bg-gray-900',
             'dark:text-gray-200',
             'dark:border-gray-700',
@@ -404,13 +389,11 @@ export class ButtonComponent {
           // (truoc day active hardcode #004D37 — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-green-700',
+            'bg-success',
             'border-transparent',
-            'hover:bg-green-800',
-            'active:bg-green-900',
+            'hover:bg-success-strong',
+            'active:bg-success-strong',
             'focus:ring-success-subtle',
-            'dark:bg-emerald-600',
-            'dark:hover:bg-emerald-700',
           );
           break;
         case 'red':
@@ -419,13 +402,11 @@ export class ButtonComponent {
           // (truoc day active hardcode #85002C — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-red-700',
+            'bg-danger',
             'border-transparent',
-            'hover:bg-red-800',
-            'active:bg-red-900',
+            'hover:bg-danger-strong',
+            'active:bg-danger-strong',
             'focus:ring-danger-subtle',
-            'dark:bg-rose-600',
-            'dark:hover:bg-rose-700',
           );
           break;
         case 'yellow':
@@ -435,13 +416,11 @@ export class ButtonComponent {
           // #101828 — đạt 10.83:1 trên nền vàng.
           classes.push(
             'text-black',
-            'bg-yellow-400',
+            'bg-warning-strong',
             'border-transparent',
-            'hover:bg-yellow-500',
-            'active:bg-yellow-600',
+            'hover:bg-warning-strongest',
+            'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-            'dark:bg-yellow-500',
-            'dark:hover:bg-yellow-600',
           );
           break;
         case 'purple':
@@ -463,13 +442,11 @@ export class ButtonComponent {
           // Figma Brand Primary (Onluyen - Prime / Brand 700: #2B4182, hover 800: #203165, active 900: #152147)
           classes.push(
             'text-white',
-            'bg-brand-700',
+            'bg-brand',
             'border-transparent',
-            'hover:bg-brand-800',
-            'active:bg-brand-900',
-            'focus:ring-brand-200',
-            'dark:bg-brand-700',
-            'dark:hover:bg-brand-800',
+            'hover:bg-brand-strong',
+            'active:bg-brand-strong',
+            'focus:ring-brand-subtle',
           );
           break;
       }

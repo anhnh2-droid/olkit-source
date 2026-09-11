@@ -111,7 +111,8 @@
   --shadow-top: 0px -2px 6px 0px rgba(30, 41, 57, 0.08);
   /* Shadow thương hiệu — theo effect style Figma shadow-brand / shadow-brand-sm.
      Dùng brand-700 #2B4182 thay vì đen trung tính. */
-  --shadow-brand: 0px 4px 6px 0px rgba(43, 65, 130, 0.24), 0px 10px 15px -3px rgba(43, 65, 130, 0.18);
+  --shadow-brand:
+    0px 4px 6px 0px rgba(43, 65, 130, 0.24), 0px 10px 15px -3px rgba(43, 65, 130, 0.18);
   --shadow-brand-sm: 0px 2px 4px 0px rgba(43, 65, 130, 0.16);
 
   /* 5. Container Max Widths */
@@ -128,56 +129,56 @@
   --container-7xl: 80rem;
 
   /* Basic Colors */
-  --color-white: #FFFFFF;
+  --color-white: #ffffff;
   /* Đen của design system là gray-900 #101828, không phải #000 thuần
      (xem CLAUDE.md). Trỏ về token để đổi theo theme. */
 
   /* Brand Colors */
-  --color-brand-50: var(--color-brand-50, #F5F8FF);
-  --color-brand-100: var(--color-brand-100, #E3EAFF);
-  --color-brand-200: var(--color-brand-200, #D2DCFA);
-  --color-brand-300: var(--color-brand-300, #A3BAFF);
-  --color-brand-400: var(--color-brand-400, #8C9ED4);
-  --color-brand-500: var(--color-brand-500, #6D7FB3);
-  --color-brand-600: var(--color-brand-600, #5168AC);
-  --color-brand-700: var(--color-brand-700, #2B4182);
+  --color-brand-50: var(--color-brand-50, #f5f8ff);
+  --color-brand-100: var(--color-brand-100, #e3eaff);
+  --color-brand-200: var(--color-brand-200, #d2dcfa);
+  --color-brand-300: var(--color-brand-300, #a3baff);
+  --color-brand-400: var(--color-brand-400, #8c9ed4);
+  --color-brand-500: var(--color-brand-500, #6d7fb3);
+  --color-brand-600: var(--color-brand-600, #5168ac);
+  --color-brand-700: var(--color-brand-700, #2b4182);
   --color-brand-800: var(--color-brand-800, #203165);
   --color-brand-900: var(--color-brand-900, #152147);
-  --color-brand-850: var(--color-brand-850, #1C274C);
-  --color-brand-950: var(--color-brand-950, #0D142B);
+  --color-brand-850: var(--color-brand-850, #1c274c);
+  --color-brand-950: var(--color-brand-950, #0d142b);
 
   /* Semantic Theme Tokens - Dynamically mapped to CSS variables */
-  --color-neutral-primary: var(--bg-primary, #FFFFFF);
-  --color-neutral-primary-soft: var(--bg-primary-soft, #FFFFFF);
-  --color-neutral-primary-medium: var(--bg-primary-medium, #FFFFFF);
-  --color-neutral-primary-strong: var(--bg-primary-strong, #FFFFFF);
-  
-  --color-neutral-secondary: var(--bg-secondary, #F9FAFB);
-  --color-neutral-secondary-soft: var(--bg-secondary-soft, #F9FAFB);
-  --color-neutral-secondary-medium: var(--bg-secondary-medium, #F9FAFB);
-  --color-neutral-secondary-strong: var(--bg-secondary-strong, #E5E7EB);
+  --color-neutral-primary: var(--bg-primary, #ffffff);
+  --color-neutral-primary-soft: var(--bg-primary-soft, #ffffff);
+  --color-neutral-primary-medium: var(--bg-primary-medium, #ffffff);
+  --color-neutral-primary-strong: var(--bg-primary-strong, #ffffff);
+
+  --color-neutral-secondary: var(--bg-secondary, #f9fafb);
+  --color-neutral-secondary-soft: var(--bg-secondary-soft, #f9fafb);
+  --color-neutral-secondary-medium: var(--bg-secondary-medium, #f9fafb);
+  --color-neutral-secondary-strong: var(--bg-secondary-strong, #e5e7eb);
 
   /* Tertiary — theo Figma colors/background/bg-neutral-tertiary (gray/100).
      Trước đây thiếu khiến active state của ol-button không render. */
-  --color-neutral-tertiary: var(--bg-tertiary, #F3F4F6);
-  --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #E5E7EB);
-  --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #F9FAFB);
-  --color-neutral-quaternary: var(--bg-quaternary, #E5E7EB);
+  --color-neutral-tertiary: var(--bg-tertiary, #f3f4f6);
+  --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #e5e7eb);
+  --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #f9fafb);
+  --color-neutral-quaternary: var(--bg-quaternary, #e5e7eb);
 
-  --color-brand: var(--bg-brand, #2B4182);
+  --color-brand: var(--bg-brand, #2b4182);
   --color-brand-strong: var(--bg-brand-strong, #203165);
-  --color-brand-medium: var(--bg-brand-medium, #D2DCFA);
-  --color-brand-soft: var(--bg-brand-soft, #E3EAFF);
-  --color-brand-softer: var(--bg-brand-softer, #F5F8FF);
+  --color-brand-medium: var(--bg-brand-medium, #d2dcfa);
+  --color-brand-soft: var(--bg-brand-soft, #e3eaff);
+  --color-brand-softer: var(--bg-brand-softer, #f5f8ff);
 
-  --color-dark: var(--bg-dark, #1E2939);
+  --color-dark: var(--bg-dark, #1e2939);
   --color-dark-strong: var(--bg-dark-strong, #101828);
   --color-overlay-subtle: var(--bg-overlay-subtle, rgb(0 0 0 / 0.05));
-  --color-overlay-soft: var(--bg-overlay-soft, rgb(0 0 0 / 0.10));
-  --color-overlay-medium: var(--bg-overlay-medium, rgb(0 0 0 / 0.20));
-  --color-overlay-strong: var(--bg-overlay-strong, rgb(0 0 0 / 0.40));
-  --color-overlay-backdrop: var(--bg-overlay-backdrop, rgb(0 0 0 / 0.50));
-  --color-disabled: var(--bg-disabled, #F3F4F6);
+  --color-overlay-soft: var(--bg-overlay-soft, rgb(0 0 0 / 0.1));
+  --color-overlay-medium: var(--bg-overlay-medium, rgb(0 0 0 / 0.2));
+  --color-overlay-strong: var(--bg-overlay-strong, rgb(0 0 0 / 0.4));
+  --color-overlay-backdrop: var(--bg-overlay-backdrop, rgb(0 0 0 / 0.5));
+  --color-disabled: var(--bg-disabled, #f3f4f6);
 
   /* Status Colors
      Token KHÔNG hậu tố (--color-danger/success/warning) map về --text-* vì
@@ -185,82 +186,84 @@
      nhạt hơn một bậc và tụt contrast.
      Nền lấy các biến thể -soft/-medium/-strong/-surface, map về --bg-*.
      Đầy đủ hai kênh nên không còn phải chọn giữa chữ và nền. */
-  --color-warning: var(--border-warning, #FFC022);
-  --color-fg-warning-subtle: var(--text-warning-subtle, #D03801);
-  --color-warning-surface: var(--bg-warning, #FF5A1F);
-  --color-warning-soft: var(--bg-warning-soft, #FFF8F1);
-  --color-warning-medium: var(--bg-warning-medium, #FEECDC);
-  --color-warning-strongest: var(--bg-warning-strongest, #8A2C0D);
+  --color-warning: var(--border-warning, #ffc022);
+  --color-fg-warning-subtle: var(--text-warning-subtle, #d03801);
+  --color-warning-surface: var(--bg-warning, #ff5a1f);
+  --color-warning-soft: var(--bg-warning-soft, #fff8f1);
+  --color-warning-medium: var(--bg-warning-medium, #feecdc);
+  --color-warning-strongest: var(--bg-warning-strongest, #8a2c0d);
 
-  --color-success: var(--border-success, #007A55);
+  --color-success: var(--border-success, #007a55);
+  --color-success-strong: var(--bg-success-strong, #006045);
   --color-success-surface: var(--bg-success, #009966);
-  --color-success-soft: var(--bg-success-soft, #ECFDF5);
-  --color-success-medium: var(--bg-success-medium, #D0FAE5);
+  --color-success-soft: var(--bg-success-soft, #ecfdf5);
+  --color-success-medium: var(--bg-success-medium, #d0fae5);
 
-  --color-danger: var(--border-danger, #EC003F);
-  --color-danger-surface: var(--bg-danger, #EC003F);
-  --color-danger-soft: var(--bg-danger-soft, #FEF0F2);
-  --color-danger-medium: var(--bg-danger-medium, #FFE4E6);
+  --color-danger: var(--border-danger, #ec003f);
+  --color-danger-strong: var(--bg-danger-strong, #a50036);
+  --color-danger-surface: var(--bg-danger, #ec003f);
+  --color-danger-soft: var(--bg-danger-soft, #fef0f2);
+  --color-danger-medium: var(--bg-danger-medium, #ffe4e6);
 
-  --color-info: var(--border-info, #A3BAFF);
+  --color-info: var(--border-info, #a3baff);
 
   /* Typography & Text Tokens */
   --color-heading: var(--text-heading, #101828);
-  --color-body: var(--text-body, #4A5565);
-  --color-body-subtle: var(--text-body-subtle, #6A7282);
-  --color-fg-danger: var(--text-danger, #EC003F);
-  --color-fg-danger-strong: var(--text-danger-strong, #8B0836);
-  --color-fg-success: var(--text-success, #007A55);
-  --color-fg-success-strong: var(--text-success-strong, #004F3B);
-  --color-fg-warning: var(--text-warning, #8F5F00);
-  --color-fg-warning-strong: var(--text-warning-strong, #3D2900);
+  --color-body: var(--text-body, #4a5565);
+  --color-body-subtle: var(--text-body-subtle, #6a7282);
+  --color-fg-danger: var(--text-danger, #ec003f);
+  --color-fg-danger-strong: var(--text-danger-strong, #8b0836);
+  --color-fg-success: var(--text-success, #007a55);
+  --color-fg-success-strong: var(--text-success-strong, #004f3b);
+  --color-fg-warning: var(--text-warning, #8f5f00);
+  --color-fg-warning-strong: var(--text-warning-strong, #3d2900);
   --color-fg-info: var(--text-info, #152147);
   --color-fg-info-strong: var(--text-info-strong, #152147);
-  --color-fg-brand: var(--text-brand, #2B4182);
-  --color-fg-brand-subtle: var(--text-brand-subtle, #D2DCFA);
+  --color-fg-brand: var(--text-brand, #2b4182);
+  --color-fg-brand-subtle: var(--text-brand-subtle, #d2dcfa);
   --color-fg-brand-strong: var(--text-brand-strong, #152147);
-  --color-fg-disabled: var(--text-disabled, #99A1AF);
+  --color-fg-disabled: var(--text-disabled, #99a1af);
 
   /* Border Tokens */
-  --color-default: var(--border-default, #E5E7EB);
-  --color-default-subtle: var(--border-default-subtle, #F3F4F6);
-  --color-default-medium: var(--border-default-medium, #E5E7EB);
-  --color-default-strong: var(--border-default-strong, #99A1AF);
-  --color-border: var(--border-default, #E5E7EB);
-  --color-border-subtle: var(--border-default-subtle, #F3F4F6);
-  --color-border-light: var(--border-light, #F3F4F6);
-  --color-border-medium: var(--border-default-medium, #D1D5DC);
-  --color-border-strong: var(--border-default-strong, #99A1AF);
-  --color-border-brand: var(--border-brand, #2B4182);
-  --color-focus: var(--border-focus, #2B4182);
-  --color-focus-ring: var(--bg-focus-ring, #D2DCFA);
-  --color-brand-subtle: var(--border-brand-subtle, #D2DCFA);
-  --color-brand-light: var(--border-brand-light, #6D7FB3);
-  --color-success-subtle: var(--border-success-subtle, #A4F4CF);
-  --color-danger-subtle: var(--border-danger-subtle, #FFCCD3);
-  --color-warning-subtle: var(--border-warning-subtle, #FCD9BD);
+  --color-default: var(--border-default, #e5e7eb);
+  --color-default-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-default-medium: var(--border-default-medium, #e5e7eb);
+  --color-default-strong: var(--border-default-strong, #99a1af);
+  --color-border: var(--border-default, #e5e7eb);
+  --color-border-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-border-light: var(--border-light, #f3f4f6);
+  --color-border-medium: var(--border-default-medium, #d1d5dc);
+  --color-border-strong: var(--border-default-strong, #99a1af);
+  --color-border-brand: var(--border-brand, #2b4182);
+  --color-focus: var(--border-focus, #2b4182);
+  --color-focus-ring: var(--bg-focus-ring, #d2dcfa);
+  --color-brand-subtle: var(--border-brand-subtle, #d2dcfa);
+  --color-brand-light: var(--border-brand-light, #6d7fb3);
+  --color-success-subtle: var(--border-success-subtle, #a4f4cf);
+  --color-danger-subtle: var(--border-danger-subtle, #ffccd3);
+  --color-warning-subtle: var(--border-warning-subtle, #fcd9bd);
 
   /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
-  --color-white-surface: var(--bg-white, #FFFFFF);
-  --color-gray-surface: var(--bg-gray, #D1D5DB);
+  --color-white-surface: var(--bg-white, #ffffff);
+  --color-gray-surface: var(--bg-gray, #d1d5db);
 
-  --color-dark-line: var(--border-dark, #1E2939);
-  --color-dark-line-subtle: var(--border-dark-subtle, #1E2939);
-  --color-light-medium: var(--border-light-medium, #F3F4F6);
+  --color-dark-line: var(--border-dark, #1e2939);
+  --color-dark-line-subtle: var(--border-dark-subtle, #1e2939);
+  --color-light-medium: var(--border-light-medium, #f3f4f6);
   /* Viền đệm tách phần tử khỏi nền (avatar ring, chip chồng nhau). */
-  --color-buffer: var(--border-buffer, #FFFFFF);
-  --color-buffer-medium: var(--border-buffer-medium, #FFFFFF);
-  --color-buffer-strong: var(--border-buffer-strong, #FFFFFF);
-  --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #F9FAFB);
-  --color-orange-line: var(--border-orange, #FF8A4C);
-  --color-purple-line: var(--border-purple, #AD46FF);
+  --color-buffer: var(--border-buffer, #ffffff);
+  --color-buffer-medium: var(--border-buffer-medium, #ffffff);
+  --color-buffer-strong: var(--border-buffer-strong, #ffffff);
+  --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #f9fafb);
+  --color-orange-line: var(--border-orange, #ff8a4c);
+  --color-purple-line: var(--border-purple, #ad46ff);
 
-  --color-fg-cyan: var(--text-cyan, #0092B8);
-  --color-fg-indigo: var(--text-indigo, #544BD4);
-  --color-fg-lime: var(--text-lime, #5EA500);
-  --color-fg-pink: var(--text-pink, #D93B84);
-  --color-fg-purple: var(--text-purple, #9810FA);
-  --color-fg-yellow: var(--text-yellow, #FFC022);
+  --color-fg-cyan: var(--text-cyan, #0092b8);
+  --color-fg-indigo: var(--text-indigo, #544bd4);
+  --color-fg-lime: var(--text-lime, #5ea500);
+  --color-fg-pink: var(--text-pink, #d93b84);
+  --color-fg-purple: var(--text-purple, #9810fa);
+  --color-fg-yellow: var(--text-yellow, #ffc022);
 
   /* Thang xếp lớp — xem chú thích trong tokens.css */
   --z-index-base: var(--z-base, 0);
@@ -276,6 +279,6 @@
   --z-index-toast: var(--z-toast, 100);
 
   /* Surface Aliases */
-  --color-surface-raised: var(--bg-primary, #FFFFFF);
-  --color-surface-sunken: var(--bg-secondary, #F9FAFB);
+  --color-surface-raised: var(--bg-primary, #ffffff);
+  --color-surface-sunken: var(--bg-secondary, #f9fafb);
 }

@@ -70,13 +70,13 @@
   /* -------------------------------------------------------------------------
      2. COLORS / BACKGROUND (43 Tokens)
      ------------------------------------------------------------------------- */
-  --bg-primary: #FFFFFF;
-  --bg-primary-soft: #FFFFFF;
-  --bg-primary-medium: #FFFFFF;
-  --bg-primary-strong: #FFFFFF;
+  --bg-primary: #ffffff;
+  --bg-primary-soft: #ffffff;
+  --bg-primary-medium: #ffffff;
+  --bg-primary-strong: #ffffff;
 
-  --bg-secondary: #F9FAFB;
-  --bg-secondary-soft: #F9FAFB;
+  --bg-secondary: #f9fafb;
+  --bg-secondary-soft: #f9fafb;
   --bg-secondary-medium: var(--color-gray-50);
   --bg-secondary-strong: var(--color-gray-50);
 
@@ -201,11 +201,10 @@
      Dùng đen ở CẢ hai chế độ: lớp phủ làm tối, không đổi theo chủ đề.
      Khớp Figma colors/background/bg-overlay-* (Themes, 2 mode). */
   --bg-overlay-subtle: rgb(0 0 0 / 0.05);
-  --bg-overlay-soft: rgb(0 0 0 / 0.10);
-  --bg-overlay-medium: rgb(0 0 0 / 0.20);
-  --bg-overlay-strong: rgb(0 0 0 / 0.40);
-  --bg-overlay-backdrop: rgb(0 0 0 / 0.50);
-
+  --bg-overlay-soft: rgb(0 0 0 / 0.1);
+  --bg-overlay-medium: rgb(0 0 0 / 0.2);
+  --bg-overlay-strong: rgb(0 0 0 / 0.4);
+  --bg-overlay-backdrop: rgb(0 0 0 / 0.5);
 }
 
 /* =============================================================================
@@ -213,7 +212,7 @@
    ============================================================================= */
 .dark {
   /* 1. Colors / Text - Dark */
-  --text-white: #FFFFFF;
+  --text-white: #ffffff;
   /* Theo Figma colors/text/text-black: giữ gray/900 ở CẢ light lẫn dark.
      Đây là cặp token "tuyệt đối" cùng với --text-white — dùng khi cần đen/trắng
      bất kể theme (vd chữ trên nền ảnh). Trước đây code đảo thành #FFFFFF ở dark,
@@ -272,8 +271,10 @@
   --bg-warning-medium: var(--color-yellow-900);
   --bg-warning-strong: var(--color-yellow-600);
   --bg-success: var(--color-green-600);
+  --bg-success-strong: var(--color-green-700);
   --bg-success-soft: var(--color-green-950);
   --bg-danger: var(--color-red-700);
+  --bg-danger-strong: var(--color-red-800);
   --bg-danger-soft: var(--color-red-950);
 
   /* 3. Colors / Border - Dark */
@@ -327,7 +328,7 @@
 /* =============================================================================
    THEME MODE: MINIMAL (0px Sharp Radius, Slate Monochrome)
    ============================================================================= */
-[data-theme="minimal"] {
+[data-theme='minimal'] {
   --radius-xxs: 0px;
   --radius-xs: 0px;
   --radius-sm: 0px;
@@ -339,37 +340,37 @@
   --radius-2xl: 0px;
   --radius-3xl: 0px;
 
-  --text-heading: #0F172A;
+  --text-heading: #0f172a;
   --text-body: #475569;
-  --text-body-subtle: #64748B;
-  --bg-primary: #FFFFFF;
-  --bg-primary-soft: #F8FAFC;
-  --bg-secondary: #F1F5F9;
-  --bg-secondary-medium: #E2E8F0;
-  --border-default: #CBD5E1;
-  --bg-brand: #0F172A;
+  --text-body-subtle: #64748b;
+  --bg-primary: #ffffff;
+  --bg-primary-soft: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-secondary-medium: #e2e8f0;
+  --border-default: #cbd5e1;
+  --bg-brand: #0f172a;
   --bg-brand-strong: #020617;
-  --bg-brand-soft: #E2E8F0;
-  --text-brand: #0F172A;
+  --bg-brand-soft: #e2e8f0;
+  --text-brand: #0f172a;
 
   /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
-  --bg-primary-medium: #F8FAFC;
-  --bg-primary-strong: #F1F5F9;
-  --bg-secondary-soft: #F8FAFC;
-  --bg-secondary-strong: #CBD5E1;
-  --bg-tertiary: #F1F5F9;
-  --bg-tertiary-soft: #F8FAFC;
-  --bg-tertiary-medium: #E2E8F0;
-  --bg-quaternary: #E2E8F0;
-  --bg-quaternary-medium: #CBD5E1;
-  --bg-disabled: #F1F5F9;
-  --border-default-subtle: #E2E8F0;
-  --border-default-medium: #94A3B8;
-  --border-default-strong: #64748B;
-  --border-light: #E2E8F0;
-  --border-light-subtle: #F1F5F9;
-  --border-muted: #F8FAFC;
-  --text-disabled: #94A3B8;
+  --bg-primary-medium: #f8fafc;
+  --bg-primary-strong: #f1f5f9;
+  --bg-secondary-soft: #f8fafc;
+  --bg-secondary-strong: #cbd5e1;
+  --bg-tertiary: #f1f5f9;
+  --bg-tertiary-soft: #f8fafc;
+  --bg-tertiary-medium: #e2e8f0;
+  --bg-quaternary: #e2e8f0;
+  --bg-quaternary-medium: #cbd5e1;
+  --bg-disabled: #f1f5f9;
+  --border-default-subtle: #e2e8f0;
+  --border-default-medium: #94a3b8;
+  --border-default-strong: #64748b;
+  --border-light: #e2e8f0;
+  --border-light-subtle: #f1f5f9;
+  --border-muted: #f8fafc;
+  --text-disabled: #94a3b8;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-700);
@@ -403,12 +404,12 @@
   --border-info: var(--color-brand-300);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --bg-brand-softer: #F1F5F9;
-  --border-brand: #0F172A;
+  --bg-brand-softer: #f1f5f9;
+  --border-brand: #0f172a;
 }
 
-.dark[data-theme="minimal"],
-[data-theme="minimal"].dark {
+.dark[data-theme='minimal'],
+[data-theme='minimal'].dark {
   --radius-xxs: 0px;
   --radius-xs: 0px;
   --radius-sm: 0px;
@@ -420,37 +421,37 @@
   --radius-2xl: 0px;
   --radius-3xl: 0px;
 
-  --text-heading: #F8FAFC;
-  --text-body: #94A3B8;
-  --text-body-subtle: #64748B;
+  --text-heading: #f8fafc;
+  --text-body: #94a3b8;
+  --text-body-subtle: #64748b;
   --bg-primary: #020617;
-  --bg-primary-soft: #0B0F19;
-  --bg-secondary: #0F172A;
-  --bg-secondary-medium: #1E293B;
+  --bg-primary-soft: #0b0f19;
+  --bg-secondary: #0f172a;
+  --bg-secondary-medium: #1e293b;
   --border-default: #334155;
-  --bg-brand: #38BDF8;
-  --bg-brand-strong: #7DD3FC;
-  --bg-brand-soft: #082F49;
-  --text-brand: #38BDF8;
+  --bg-brand: #38bdf8;
+  --bg-brand-strong: #7dd3fc;
+  --bg-brand-soft: #082f49;
+  --text-brand: #38bdf8;
 
   /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
-  --bg-primary-medium: #0F172A;
-  --bg-primary-strong: #1E293B;
-  --bg-secondary-soft: #0B0F19;
+  --bg-primary-medium: #0f172a;
+  --bg-primary-strong: #1e293b;
+  --bg-secondary-soft: #0b0f19;
   --bg-secondary-strong: #334155;
-  --bg-tertiary: #1E293B;
-  --bg-tertiary-soft: #0F172A;
+  --bg-tertiary: #1e293b;
+  --bg-tertiary-soft: #0f172a;
   --bg-tertiary-medium: #334155;
   --bg-quaternary: #334155;
   --bg-quaternary-medium: #475569;
-  --bg-disabled: #1E293B;
-  --border-default-subtle: #1E293B;
+  --bg-disabled: #1e293b;
+  --border-default-subtle: #1e293b;
   --border-default-medium: #475569;
-  --border-default-strong: #64748B;
+  --border-default-strong: #64748b;
   --border-light: #334155;
-  --border-light-subtle: #1E293B;
-  --border-muted: #0F172A;
-  --text-disabled: #64748B;
+  --border-light-subtle: #1e293b;
+  --border-muted: #0f172a;
+  --text-disabled: #64748b;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-400);
@@ -485,13 +486,13 @@
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
   --bg-brand-softer: #020617;
-  --border-brand: #38BDF8;
+  --border-brand: #38bdf8;
 }
 
 /* =============================================================================
    THEME MODE: ENTERPRISE (Compact 4-6px Radius, Corporate Zinc)
    ============================================================================= */
-[data-theme="enterprise"] {
+[data-theme='enterprise'] {
   --radius-xxs: 1px;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -503,37 +504,37 @@
   --radius-2xl: 10px;
   --radius-3xl: 12px;
 
-  --text-heading: #18181B;
-  --text-body: #52525B;
-  --text-body-subtle: #71717A;
-  --bg-primary: #FFFFFF;
-  --bg-primary-soft: #FAFAFA;
-  --bg-secondary: #F4F4F5;
-  --bg-secondary-medium: #E4E4E7;
-  --border-default: #D4D4D8;
-  --bg-brand: #1E3A8A;
+  --text-heading: #18181b;
+  --text-body: #52525b;
+  --text-body-subtle: #71717a;
+  --bg-primary: #ffffff;
+  --bg-primary-soft: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-secondary-medium: #e4e4e7;
+  --border-default: #d4d4d8;
+  --bg-brand: #1e3a8a;
   --bg-brand-strong: #172554;
-  --bg-brand-soft: #DBEAFE;
-  --text-brand: #1E3A8A;
+  --bg-brand-soft: #dbeafe;
+  --text-brand: #1e3a8a;
 
   /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
-  --bg-primary-medium: #F8FAFC;
-  --bg-primary-strong: #F1F5F9;
-  --bg-secondary-soft: #F8FAFC;
-  --bg-secondary-strong: #CBD5E1;
-  --bg-tertiary: #F1F5F9;
-  --bg-tertiary-soft: #F8FAFC;
-  --bg-tertiary-medium: #E2E8F0;
-  --bg-quaternary: #E2E8F0;
-  --bg-quaternary-medium: #CBD5E1;
-  --bg-disabled: #F1F5F9;
-  --border-default-subtle: #E2E8F0;
-  --border-default-medium: #94A3B8;
-  --border-default-strong: #64748B;
-  --border-light: #E2E8F0;
-  --border-light-subtle: #F1F5F9;
-  --border-muted: #F8FAFC;
-  --text-disabled: #94A3B8;
+  --bg-primary-medium: #f8fafc;
+  --bg-primary-strong: #f1f5f9;
+  --bg-secondary-soft: #f8fafc;
+  --bg-secondary-strong: #cbd5e1;
+  --bg-tertiary: #f1f5f9;
+  --bg-tertiary-soft: #f8fafc;
+  --bg-tertiary-medium: #e2e8f0;
+  --bg-quaternary: #e2e8f0;
+  --bg-quaternary-medium: #cbd5e1;
+  --bg-disabled: #f1f5f9;
+  --border-default-subtle: #e2e8f0;
+  --border-default-medium: #94a3b8;
+  --border-default-strong: #64748b;
+  --border-light: #e2e8f0;
+  --border-light-subtle: #f1f5f9;
+  --border-muted: #f8fafc;
+  --text-disabled: #94a3b8;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-700);
@@ -567,12 +568,12 @@
   --border-info: var(--color-brand-300);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --bg-brand-softer: #EFF6FF;
-  --border-brand: #1E3A8A;
+  --bg-brand-softer: #eff6ff;
+  --border-brand: #1e3a8a;
 }
 
-.dark[data-theme="enterprise"],
-[data-theme="enterprise"].dark {
+.dark[data-theme='enterprise'],
+[data-theme='enterprise'].dark {
   --radius-xxs: 1px;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -584,37 +585,37 @@
   --radius-2xl: 10px;
   --radius-3xl: 12px;
 
-  --text-heading: #FAFAFA;
-  --text-body: #A1A1AA;
-  --text-body-subtle: #71717A;
-  --bg-primary: #09090B;
+  --text-heading: #fafafa;
+  --text-body: #a1a1aa;
+  --text-body-subtle: #71717a;
+  --bg-primary: #09090b;
   --bg-primary-soft: #121215;
-  --bg-secondary: #18181B;
-  --bg-secondary-medium: #27272A;
-  --border-default: #27272A;
-  --bg-brand: #3B82F6;
-  --bg-brand-strong: #60A5FA;
+  --bg-secondary: #18181b;
+  --bg-secondary-medium: #27272a;
+  --border-default: #27272a;
+  --bg-brand: #3b82f6;
+  --bg-brand-strong: #60a5fa;
   --bg-brand-soft: #172554;
-  --text-brand: #60A5FA;
+  --text-brand: #60a5fa;
 
   /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
-  --bg-primary-medium: #0F172A;
-  --bg-primary-strong: #1E293B;
-  --bg-secondary-soft: #0B0F19;
+  --bg-primary-medium: #0f172a;
+  --bg-primary-strong: #1e293b;
+  --bg-secondary-soft: #0b0f19;
   --bg-secondary-strong: #334155;
-  --bg-tertiary: #1E293B;
-  --bg-tertiary-soft: #0F172A;
+  --bg-tertiary: #1e293b;
+  --bg-tertiary-soft: #0f172a;
   --bg-tertiary-medium: #334155;
   --bg-quaternary: #334155;
   --bg-quaternary-medium: #475569;
-  --bg-disabled: #1E293B;
-  --border-default-subtle: #1E293B;
+  --bg-disabled: #1e293b;
+  --border-default-subtle: #1e293b;
   --border-default-medium: #475569;
-  --border-default-strong: #64748B;
+  --border-default-strong: #64748b;
   --border-light: #334155;
-  --border-light-subtle: #1E293B;
-  --border-muted: #0F172A;
-  --text-disabled: #64748B;
+  --border-light-subtle: #1e293b;
+  --border-muted: #0f172a;
+  --text-disabled: #64748b;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-400);
@@ -648,14 +649,14 @@
   --border-info: var(--color-brand-600);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --bg-brand-softer: #0B1220;
-  --border-brand: #3B82F6;
+  --bg-brand-softer: #0b1220;
+  --border-brand: #3b82f6;
 }
 
 /* =============================================================================
    THEME MODE: PLAYFUL (Super Rounded 16-32px, Vibrant Purple)
    ============================================================================= */
-[data-theme="playful"] {
+[data-theme='playful'] {
   --radius-xxs: 4px;
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -667,39 +668,39 @@
   --radius-2xl: 32px;
   --radius-3xl: 40px;
 
-  --bg-brand: #9333EA;
-  --bg-brand-strong: #7E22CE;
-  --bg-brand-soft: #F3E8FF;
-  --bg-brand-softer: #FAF5FF;
-  --text-brand: #7E22CE;
-  --border-brand: #C084FC;
+  --bg-brand: #9333ea;
+  --bg-brand-strong: #7e22ce;
+  --bg-brand-soft: #f3e8ff;
+  --bg-brand-softer: #faf5ff;
+  --text-brand: #7e22ce;
+  --border-brand: #c084fc;
 
-  --bg-primary: #FFFFFF;
-  --bg-primary-soft: #FAF5FF;
-  --bg-secondary: #F3E8FF;
-  --bg-secondary-medium: #E9D5FF;
-  --border-default: #E9D5FF;
-  --text-heading: #3B0764;
-  --text-body: #6B21A8;
+  --bg-primary: #ffffff;
+  --bg-primary-soft: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-secondary-medium: #e9d5ff;
+  --border-default: #e9d5ff;
+  --text-heading: #3b0764;
+  --text-body: #6b21a8;
 
   /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
-  --bg-primary-medium: #FAF5FF;
-  --bg-primary-strong: #F3E8FF;
-  --bg-secondary-soft: #FAF5FF;
-  --bg-secondary-strong: #E9D4FF;
-  --bg-tertiary: #F3E8FF;
-  --bg-tertiary-soft: #FAF5FF;
-  --bg-tertiary-medium: #E9D4FF;
-  --bg-quaternary: #E9D4FF;
-  --bg-quaternary-medium: #DAB2FF;
-  --bg-disabled: #F3E8FF;
-  --border-default-subtle: #F3E8FF;
-  --border-default-medium: #DAB2FF;
-  --border-default-strong: #C27AFF;
-  --border-light: #F3E8FF;
-  --border-light-subtle: #FAF5FF;
-  --border-muted: #FAF5FF;
-  --text-disabled: #C27AFF;
+  --bg-primary-medium: #faf5ff;
+  --bg-primary-strong: #f3e8ff;
+  --bg-secondary-soft: #faf5ff;
+  --bg-secondary-strong: #e9d4ff;
+  --bg-tertiary: #f3e8ff;
+  --bg-tertiary-soft: #faf5ff;
+  --bg-tertiary-medium: #e9d4ff;
+  --bg-quaternary: #e9d4ff;
+  --bg-quaternary-medium: #dab2ff;
+  --bg-disabled: #f3e8ff;
+  --border-default-subtle: #f3e8ff;
+  --border-default-medium: #dab2ff;
+  --border-default-strong: #c27aff;
+  --border-light: #f3e8ff;
+  --border-light-subtle: #faf5ff;
+  --border-muted: #faf5ff;
+  --text-disabled: #c27aff;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-600);
@@ -733,11 +734,11 @@
   --border-info: var(--color-purple-300);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --text-body-subtle: #A855F7;
+  --text-body-subtle: #a855f7;
 }
 
-.dark[data-theme="playful"],
-[data-theme="playful"].dark {
+.dark[data-theme='playful'],
+[data-theme='playful'].dark {
   --radius-xxs: 4px;
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -749,39 +750,39 @@
   --radius-2xl: 32px;
   --radius-3xl: 40px;
 
-  --bg-brand: #C084FC;
-  --bg-brand-strong: #D8B4FE;
-  --bg-brand-soft: #3B0764;
-  --bg-brand-softer: #2E1065;
-  --text-brand: #D8B4FE;
-  --border-brand: #9333EA;
+  --bg-brand: #c084fc;
+  --bg-brand-strong: #d8b4fe;
+  --bg-brand-soft: #3b0764;
+  --bg-brand-softer: #2e1065;
+  --text-brand: #d8b4fe;
+  --border-brand: #9333ea;
 
-  --bg-primary: #1E0B36;
+  --bg-primary: #1e0b36;
   --bg-primary-soft: #160728;
-  --bg-secondary: #2E1065;
-  --bg-secondary-medium: #3B0764;
-  --border-default: #581C87;
-  --text-heading: #FAF5FF;
-  --text-body: #D8B4FE;
+  --bg-secondary: #2e1065;
+  --bg-secondary-medium: #3b0764;
+  --border-default: #581c87;
+  --text-heading: #faf5ff;
+  --text-body: #d8b4fe;
 
   /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
-  --bg-primary-medium: #2E1065;
-  --bg-primary-strong: #3B0764;
-  --bg-secondary-soft: #1E0B36;
-  --bg-secondary-strong: #581C87;
-  --bg-tertiary: #3B0764;
-  --bg-tertiary-soft: #2E1065;
-  --bg-tertiary-medium: #581C87;
-  --bg-quaternary: #581C87;
-  --bg-quaternary-medium: #6B21A8;
-  --bg-disabled: #3B0764;
-  --border-default-subtle: #3B0764;
-  --border-default-medium: #6B21A8;
-  --border-default-strong: #9333EA;
-  --border-light: #581C87;
-  --border-light-subtle: #3B0764;
-  --border-muted: #2E1065;
-  --text-disabled: #9333EA;
+  --bg-primary-medium: #2e1065;
+  --bg-primary-strong: #3b0764;
+  --bg-secondary-soft: #1e0b36;
+  --bg-secondary-strong: #581c87;
+  --bg-tertiary: #3b0764;
+  --bg-tertiary-soft: #2e1065;
+  --bg-tertiary-medium: #581c87;
+  --bg-quaternary: #581c87;
+  --bg-quaternary-medium: #6b21a8;
+  --bg-disabled: #3b0764;
+  --border-default-subtle: #3b0764;
+  --border-default-medium: #6b21a8;
+  --border-default-strong: #9333ea;
+  --border-light: #581c87;
+  --border-light-subtle: #3b0764;
+  --border-muted: #2e1065;
+  --text-disabled: #9333ea;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-green-400);
@@ -815,13 +816,13 @@
   --border-info: var(--color-purple-600);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --text-body-subtle: #C084FC;
+  --text-body-subtle: #c084fc;
 }
 
 /* =============================================================================
    THEME MODE: MONO (Monochrome High Contrast)
    ============================================================================= */
-[data-theme="mono"] {
+[data-theme='mono'] {
   --radius-xxs: 2px;
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -833,39 +834,39 @@
   --radius-2xl: 22px;
   --radius-3xl: 28px;
 
-  --bg-brand: #09090B;
+  --bg-brand: #09090b;
   --bg-brand-strong: #000000;
-  --bg-brand-soft: #E4E4E7;
-  --bg-brand-softer: #F4F4F5;
-  --text-brand: #09090B;
-  --border-brand: #09090B;
+  --bg-brand-soft: #e4e4e7;
+  --bg-brand-softer: #f4f4f5;
+  --text-brand: #09090b;
+  --border-brand: #09090b;
 
-  --bg-primary: #FFFFFF;
-  --bg-primary-soft: #FAFAFA;
-  --bg-secondary: #F4F4F5;
-  --bg-secondary-medium: #E4E4E7;
-  --border-default: #71717A;
-  --text-heading: #09090B;
-  --text-body: #27272A;
+  --bg-primary: #ffffff;
+  --bg-primary-soft: #fafafa;
+  --bg-secondary: #f4f4f5;
+  --bg-secondary-medium: #e4e4e7;
+  --border-default: #71717a;
+  --text-heading: #09090b;
+  --text-body: #27272a;
 
   /* Bo sung dai trung tinh - truoc day thieu nen khong doi theo theme */
-  --bg-primary-medium: #F5F5F5;
-  --bg-primary-strong: #E5E5E5;
-  --bg-secondary-soft: #FAFAFA;
-  --bg-secondary-strong: #D4D4D4;
-  --bg-tertiary: #F5F5F5;
-  --bg-tertiary-soft: #FAFAFA;
-  --bg-tertiary-medium: #E5E5E5;
-  --bg-quaternary: #E5E5E5;
-  --bg-quaternary-medium: #D4D4D4;
-  --bg-disabled: #F5F5F5;
-  --border-default-subtle: #E5E5E5;
-  --border-default-medium: #A3A3A3;
+  --bg-primary-medium: #f5f5f5;
+  --bg-primary-strong: #e5e5e5;
+  --bg-secondary-soft: #fafafa;
+  --bg-secondary-strong: #d4d4d4;
+  --bg-tertiary: #f5f5f5;
+  --bg-tertiary-soft: #fafafa;
+  --bg-tertiary-medium: #e5e5e5;
+  --bg-quaternary: #e5e5e5;
+  --bg-quaternary-medium: #d4d4d4;
+  --bg-disabled: #f5f5f5;
+  --border-default-subtle: #e5e5e5;
+  --border-default-medium: #a3a3a3;
   --border-default-strong: #737373;
-  --border-light: #E5E5E5;
-  --border-light-subtle: #F5F5F5;
-  --border-muted: #FAFAFA;
-  --text-disabled: #A3A3A3;
+  --border-light: #e5e5e5;
+  --border-light-subtle: #f5f5f5;
+  --border-muted: #fafafa;
+  --text-disabled: #a3a3a3;
   /* Trạng thái — trước đây 4 theme phụ không override nhóm này nên alert,
      badge, toast vẫn ra đúng màu của theme Modern. */
   --text-success: var(--color-gray-700);
@@ -899,11 +900,11 @@
   --border-info: var(--color-gray-300);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --text-body-subtle: #52525B;
+  --text-body-subtle: #52525b;
 }
 
-.dark[data-theme="mono"],
-[data-theme="mono"].dark {
+.dark[data-theme='mono'],
+[data-theme='mono'].dark {
   --radius-xxs: 2px;
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -915,25 +916,25 @@
   --radius-2xl: 22px;
   --radius-3xl: 28px;
 
-  --bg-brand: #FAFAFA;
-  --bg-brand-strong: #FFFFFF;
-  --bg-brand-soft: #27272A;
-  --bg-brand-softer: #18181B;
-  --text-brand: #FAFAFA;
-  --border-brand: #FAFAFA;
+  --bg-brand: #fafafa;
+  --bg-brand-strong: #ffffff;
+  --bg-brand-soft: #27272a;
+  --bg-brand-softer: #18181b;
+  --text-brand: #fafafa;
+  --border-brand: #fafafa;
 
   --bg-primary: #000000;
-  --bg-primary-soft: #09090B;
-  --bg-secondary: #18181B;
-  --bg-secondary-medium: #27272A;
-  --border-default: #52525B;
-  --text-heading: #FFFFFF;
-  --text-body: #D4D4D8;
+  --bg-primary-soft: #09090b;
+  --bg-secondary: #18181b;
+  --bg-secondary-medium: #27272a;
+  --border-default: #52525b;
+  --text-heading: #ffffff;
+  --text-body: #d4d4d8;
 
   /* Bo sung dai trung tinh cho dark - truoc day roi ve gia tri LIGHT */
   --bg-primary-medium: #171717;
   --bg-primary-strong: #262626;
-  --bg-secondary-soft: #0A0A0A;
+  --bg-secondary-soft: #0a0a0a;
   --bg-secondary-strong: #404040;
   --bg-tertiary: #262626;
   --bg-tertiary-soft: #171717;
@@ -981,5 +982,5 @@
   --border-info: var(--color-gray-600);
 
   /* Bổ sung: token này có ở theme khác nhưng thiếu ở đây. */
-  --text-body-subtle: #A1A1AA;
+  --text-body-subtle: #a1a1aa;
 }
