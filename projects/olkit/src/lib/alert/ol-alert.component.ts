@@ -139,7 +139,7 @@ export class OlAlertComponent {
         classes.push('text-rose-600', 'dark:text-rose-400');
         break;
       case 'info':
-        classes.push('text-brand-600', 'dark:text-brand-400');
+        classes.push('text-brand-700', 'dark:text-brand-400');
         break;
       case 'neutral':
         classes.push('text-gray-600', 'dark:text-gray-400');
@@ -169,7 +169,7 @@ export class OlAlertComponent {
       case 'danger':
         return `${base} text-rose-600 hover:bg-rose-100 focus:ring-rose-200 dark:text-rose-400 dark:hover:bg-rose-900/30 dark:focus:ring-rose-800`;
       case 'info':
-        return `${base} text-brand-600 hover:bg-brand-100 focus:ring-brand-200 dark:text-brand-400 dark:hover:bg-brand-900/30 dark:focus:ring-brand-800`;
+        return `${base} text-brand-700 hover:bg-brand-100 focus:ring-brand-200 dark:text-brand-400 dark:hover:bg-brand-900/30 dark:focus:ring-brand-800`;
       case 'neutral':
       default:
         return `${base} text-body hover:bg-gray-100 focus:ring-gray-200 dark:hover:bg-gray-700 dark:focus:ring-gray-600`;

@@ -57,7 +57,7 @@ export class ToastComponent implements OnDestroy {
       case 'warning':
         return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300';
       case 'info':
-        return 'bg-brand-100 text-brand-600 dark:bg-brand-950 dark:text-brand-300';
+        return 'bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300';
       case 'default':
       default:
         return 'bg-gray-100 text-body dark:bg-gray-800';

@@ -179,7 +179,7 @@ export class IconComponent {
       case 'secondary':
         return 'text-body';
       case 'brand':
-        return 'text-brand-600 dark:text-brand-400';
+        return 'text-brand-700 dark:text-brand-400';
       case 'muted':
         return 'text-disabled';
       case 'success':

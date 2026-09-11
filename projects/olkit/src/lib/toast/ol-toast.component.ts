@@ -48,7 +48,7 @@ const ICON_CLASSES: Record<string, string> = {
   success: 'text-emerald-600 dark:text-emerald-400',
   danger: 'text-rose-600 dark:text-rose-400',
   warning: 'text-yellow-800 dark:text-yellow-300',
-  info: 'text-brand-600 dark:text-brand-400',
+  info: 'text-brand-700 dark:text-brand-400',
   neutral: 'text-body',
 };
 

@@ -19,7 +19,7 @@
 
       <!-- Message status icon -->
       @if (status()) {
-        <div class="flex items-center gap-1 text-2xs text-brand-600 dark:text-brand-400">
+        <div class="flex items-center gap-1 text-2xs text-brand-700 dark:text-brand-400">
           @if (status() === 'read') {
             <ol-icon name="check-circle" size="xs"></ol-icon>
           }
@@ -35,7 +35,7 @@
 <!-- 2. BOT / AI SENDER (Incoming Bubble - Left aligned) -->
 @if (sender() === 'bot') {
   <div class="flex items-start gap-2.5 max-w-lg mr-auto">
-    <div class="w-7 h-7 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 flex items-center justify-center shrink-0 mt-1">
+    <div class="w-7 h-7 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0 mt-1">
       <ol-icon name="sparkles" size="xs"></ol-icon>
     </div>
 

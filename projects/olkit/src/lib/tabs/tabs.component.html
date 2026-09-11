@@ -89,11 +89,11 @@
                         : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60')
                     : variant() === 'default'
                       ? (i === currentIndex()
-                          ? 'text-brand-600 dark:text-brand-400 font-semibold'
+                          ? 'text-brand-700 dark:text-brand-400 font-semibold'
                           : 'text-body hover:text-gray-900 dark:hover:text-white')
                       : variant() === 'border-bottom' || variant() === 'underline'
                         ? (i === currentIndex()
-                            ? 'border-b-2 border-brand-600 text-brand-600 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
+                            ? 'border-b-2 border-brand-600 text-brand-700 font-semibold dark:border-brand-400 dark:text-brand-300 pb-3 -mb-px'
                             : 'border-b-2 border-transparent text-body hover:text-gray-900 hover:border-gray-300 dark:hover:text-white pb-3 -mb-px')
                         : variant() === 'pills'
                           ? (i === currentIndex()
@@ -113,7 +113,7 @@
                                     : 'text-gray-600 hover:bg-gray-100 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800 justify-start w-full')
                                 : variant() === 'vertical-list'
                                   ? (i === currentIndex()
-                                      ? 'bg-gray-50 text-brand-600 font-semibold rounded-xl dark:bg-gray-800 dark:text-brand-300 justify-between w-full'
+                                      ? 'bg-gray-50 text-brand-700 font-semibold rounded-xl dark:bg-gray-800 dark:text-brand-300 justify-between w-full'
                                       : 'text-gray-700 hover:bg-gray-50 rounded-xl dark:text-gray-300 dark:hover:bg-gray-800/60 justify-between w-full')
                                   : ''
               )
@@ -152,7 +152,7 @@
 
             @if (variant() === 'vertical-list' && !item.avatar()) {
               @if (i === currentIndex()) {
-                <ol-icon name="check-circle" size="xs" class="text-brand-600 shrink-0 ml-auto"></ol-icon>
+                <ol-icon name="check-circle" size="xs" class="text-brand-700 shrink-0 ml-auto"></ol-icon>
               } @else {
                 <ol-icon name="angle-down" size="xs" class="text-gray-400 shrink-0 -rotate-90 ml-auto"></ol-icon>
               }

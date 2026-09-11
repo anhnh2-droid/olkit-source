@@ -5,7 +5,7 @@
       <!-- Mobile Layout -->
       <div class="p-4 rounded-xl bg-neutral-tertiary/80 border border-default">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+          <span class="text-xs font-semibold text-brand-700 dark:text-brand-400 uppercase tracking-wider">
             Bước {{ currentStep() + 1 }} / {{ steps().length }}
           </span>
           @if (steps()[currentStep()]; as activeStep) {
@@ -99,12 +99,12 @@
             <!-- Right Status Icon -->
             <div class="shrink-0 ml-3">
               @if (step.effectiveState() === 'completed') {
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 dark:text-brand-400">
                   <ol-icon name="check-circle" size="xs" color="brand"></ol-icon>
                   <span class="hidden sm:inline">Hoàn tất</span>
                 </span>
               } @else if (step.effectiveState() === 'active') {
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 dark:text-brand-400">
                   <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
                   <span class="hidden sm:inline">Đang thực hiện</span>
                 </span>
@@ -172,7 +172,7 @@
                 [class]="
                   'text-sm transition-colors ' +
                   (step.effectiveState() === 'active'
-                    ? 'font-bold text-brand-600 dark:text-brand-400'
+                    ? 'font-bold text-brand-700 dark:text-brand-400'
                     : step.effectiveState() === 'completed'
                       ? 'font-semibold text-heading'
                       : step.effectiveState() === 'error'
@@ -286,7 +286,7 @@
                     [class]="
                       'text-sm transition-colors ' +
                       (step.effectiveState() === 'active'
-                        ? 'font-bold text-brand-600 dark:text-brand-400'
+                        ? 'font-bold text-brand-700 dark:text-brand-400'
                         : step.effectiveState() === 'completed'
                           ? 'font-semibold text-heading'
                           : step.effectiveState() === 'error'

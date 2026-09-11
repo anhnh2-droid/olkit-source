@@ -48,7 +48,7 @@ export class DropdownItemComponent {
         ? 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50'
         : this.isItemActive()
           ? 'bg-brand-50 text-brand-700 font-semibold dark:bg-brand-950/50 dark:text-brand-300'
-          : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50 dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-800',
+          : 'text-gray-700 hover:text-brand-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-800',
       this.disabled() ? 'opacity-40 pointer-events-none cursor-not-allowed' : '',
     ].filter(Boolean).join(' ');
   });

@@ -36,7 +36,7 @@ import { SpeedDialType } from './ol-speed-dial.interface';
         (click)="handleClick($event)"
         [olTooltip]="tooltip() || label()"
         [tooltipPosition]="tooltipPosition()"
-        class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
+        class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-brand-700 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
         [class.rounded-xl]="type() === 'default'"
         [class.rounded-full]="type() === 'rounded'"
         [class]="customClass()"

@@ -29,9 +29,9 @@ export class BottomNavItemComponent {
     }
     return [
       'flex flex-col items-center justify-center flex-1 py-1 px-1 min-w-0 transition-colors duration-150',
-      'text-gray-500 hover:text-brand-600 dark:text-gray-400 dark:hover:text-white',
-      '[&.active]:text-brand-600 dark:[&.active]:text-brand-400 font-medium',
-      this.active() ? 'text-brand-600 dark:text-brand-400 font-medium' : '',
+      'text-gray-500 hover:text-brand-700 dark:text-gray-400 dark:hover:text-white',
+      '[&.active]:text-brand-700 dark:[&.active]:text-brand-400 font-medium',
+      this.active() ? 'text-brand-700 dark:text-brand-400 font-medium' : '',
     ].filter(Boolean).join(' ');
   });
 }
