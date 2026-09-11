@@ -27,7 +27,7 @@ export type BadgeType = 'default' | 'dot' | 'icon' | 'avatar' | 'loader' | 'seco
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'inline-flex align-middle max-w-full min-w-0',
+    class: 'inline-flex align-middle max-w-full min-w-0',
   },
 })
 export class BadgeComponent {
@@ -111,88 +111,51 @@ export class BadgeComponent {
     // Themes (Exact Figma color codes)
     switch (t) {
       case 'brand':
-        classes.push(
-          'bg-brand-50',
-          'border-brand-200',
-          'text-brand-900',
-          'dark:bg-brand-950/60',
-          'dark:border-brand-800',
-          'dark:text-brand-300'
-        );
+        classes.push('bg-brand-softer', 'border-brand-subtle', 'text-fg-brand-strong');
         break;
       case 'danger':
-        classes.push(
-          'bg-red-50',
-          'border-red-200',
-          'text-red-900',
-          'dark:bg-rose-950/60',
-          'dark:border-rose-900',
-          'dark:text-rose-300'
-        );
+        classes.push('bg-danger-soft', 'border-danger-subtle', 'text-fg-danger-strong');
         break;
       case 'warning':
-        classes.push(
-          'bg-yellow-50',
-          'border-yellow-200',
-          'text-yellow-800',
-          'dark:bg-yellow-950/60',
-          'dark:border-yellow-900',
-          'dark:text-yellow-300'
-        );
+        classes.push('bg-warning-soft', 'border-warning-subtle', 'text-fg-warning');
         break;
       case 'success':
-        classes.push(
-          'bg-green-50',
-          'border-green-200',
-          'text-green-900',
-          'dark:bg-emerald-950/60',
-          'dark:border-emerald-900',
-          'dark:text-emerald-300'
-        );
+        classes.push('bg-success-soft', 'border-success-subtle', 'text-fg-success-strong');
         break;
       case 'white':
-        classes.push(
-          'bg-white',
-          'border-default',
-          'text-heading',
-          'dark:bg-gray-900',
-          'dark:border-gray-700',
-          'dark:text-gray-200'
-        );
+        classes.push('bg-neutral-primary-soft', 'border-default', 'text-heading');
         break;
       case 'gray':
       default:
-        classes.push(
-          'bg-gray-50',
-          'border-default',
-          // Figma dùng text-heading (#101828); trước đây gray-600 (#4A5565) nhạt hơn
-          'text-heading',
-          'dark:bg-gray-800',
-          'dark:border-gray-700',
-          'dark:text-gray-300'
-        );
+        // Figma Theme=Gray: nền bg-neutral-secondary, viền border-default-medium
+        classes.push('bg-neutral-secondary', 'border-default-medium', 'text-heading');
         break;
     }
 
     return classes.join(' ');
   });
 
+  /**
+   * Chấm tròn của Type=With dot. Figma bind cho chấm ĐÚNG token màu chữ của
+   * theme đó (không phải một thang màu riêng) — trừ Success là ngoại lệ dùng
+   * bg-success-strong. Chấm cần kênh NỀN nên viết `bg-fg-*`: class đó lấy
+   * biến `--text-*` qua `--color-fg-*`, đúng giá trị Figma bind.
+   */
   readonly dotClasses = computed(() => {
     const t = this.normalizedTheme();
     switch (t) {
       case 'brand':
-        return 'bg-brand-700 dark:bg-brand-400';
+        return 'bg-fg-brand-strong';
       case 'danger':
-        return 'bg-red-700 dark:bg-rose-400';
+        return 'bg-fg-danger-strong';
       case 'warning':
-        return 'bg-yellow-400 dark:bg-yellow-500';
+        return 'bg-fg-warning';
       case 'success':
-        return 'bg-green-700 dark:bg-emerald-400';
+        return 'bg-success-strong';
       case 'white':
-        return 'bg-gray-700 dark:bg-gray-300';
       case 'gray':
       default:
-        return 'bg-gray-500 dark:bg-gray-400';
+        return 'bg-heading';
     }
   });
 
@@ -201,4 +164,3 @@ export class BadgeComponent {
     this.dismiss.emit(event);
   }
 }
-

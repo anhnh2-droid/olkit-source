@@ -7,17 +7,17 @@ import { BadgeComponent, BadgeTheme } from './badge.component';
  */
 const THEME_CLASSES: Record<string, string[]> = {
   // Theme=Brand: bg-brand-softer #F5F8FF, border-brand-subtle #D2DCFA, text-fg-brand-strong #152147
-  brand: ['bg-brand-50', 'border-brand-200', 'text-brand-900'],
+  brand: ['bg-brand-softer', 'border-brand-subtle', 'text-fg-brand-strong'],
   // Theme=Danger: bg-danger-soft #FEF0F2, border-danger-subtle #FFCCD3, text-fg-danger-strong #8B0836
-  danger: ['bg-red-50', 'border-red-200', 'text-red-900'],
-  // Theme=Warning dùng thang yellow: nền vàng nhạt, chữ vàng đậm (5.52:1)
-  warning: ['bg-yellow-50', 'border-yellow-200', 'text-yellow-800'],
-  // Theme=Success: bg-success-soft #ECFDF5, border-success-subtle #A4F4CF
-  success: ['bg-green-50', 'border-green-200', 'text-green-900'],
-  // Theme=Gray: chữ dùng text-heading #101828 (không phải gray-600 #4A5565)
-  gray: ['bg-gray-50', 'border-default', 'text-heading'],
-  // Theme=White: nền trắng, viền border-default
-  white: ['bg-white', 'border-default', 'text-heading'],
+  danger: ['bg-danger-soft', 'border-danger-subtle', 'text-fg-danger-strong'],
+  // Theme=Warning: bg-warning-soft #FFFBEB, border-warning-subtle #FFE79A, text-fg-warning #8F5F00
+  warning: ['bg-warning-soft', 'border-warning-subtle', 'text-fg-warning'],
+  // Theme=Success: bg-success-soft #ECFDF5, border-success-subtle #A4F4CF, text-fg-success-strong #004F3B
+  success: ['bg-success-soft', 'border-success-subtle', 'text-fg-success-strong'],
+  // Theme=Gray: bg-neutral-secondary #F9FAFB, border-default-medium #E5E7EB, text-heading #101828
+  gray: ['bg-neutral-secondary', 'border-default-medium', 'text-heading'],
+  // Theme=White: bg-neutral-primary-soft #FFFFFF, border-default #E5E7EB, text-heading
+  white: ['bg-neutral-primary-soft', 'border-default', 'text-heading'],
 };
 
 describe('BadgeComponent', () => {
@@ -82,13 +82,13 @@ describe('BadgeComponent', () => {
     it('red quy về danger', () => {
       fixture.componentRef.setInput('theme', 'red');
       fixture.detectChanges();
-      expect(fixture.componentInstance.badgeClasses()).toContain('bg-red-50');
+      expect(fixture.componentInstance.badgeClasses()).toContain('bg-danger-soft');
     });
 
     it('green quy về success', () => {
       fixture.componentRef.setInput('theme', 'green');
       fixture.detectChanges();
-      expect(fixture.componentInstance.badgeClasses()).toContain('bg-green-50');
+      expect(fixture.componentInstance.badgeClasses()).toContain('bg-success-soft');
     });
   });
 });
