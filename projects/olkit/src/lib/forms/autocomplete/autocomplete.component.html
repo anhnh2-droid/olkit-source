@@ -15,7 +15,8 @@
 
   <!-- Main Input Box Container -->
   <div
-    class="relative flex items-center flex-wrap gap-1.5 w-full border border-default shadow-xs"
+    class="relative flex items-center flex-wrap gap-1.5 w-full border shadow-xs"
+    [class.border-default]="!isOpen() && state() === 'default'"
     [class.rounded-lg]="size() === 'sm' || size() === 'md'"
     [class.rounded-xl]="size() === 'lg'"
     [class.min-h-9]="size() === 'sm'"

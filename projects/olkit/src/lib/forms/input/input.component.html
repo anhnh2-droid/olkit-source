@@ -31,7 +31,8 @@
 
   <!-- Main Unified Input Container (Sử dụng Semantic Token Classes 100%) -->
   <div
-    class="relative flex items-center w-full gap-2 border border-default-medium shadow-xs overflow-hidden rounded-md"
+    class="relative flex items-center w-full gap-2 border shadow-xs overflow-hidden rounded-md"
+    [class.border-default-medium]="state() === 'default' || disabled()"
     [class.h-9]="size() === 'sm'"
     [class.h-10]="size() === 'md'"
     [class.h-12]="size() === 'lg'"

@@ -1,5 +1,10 @@
+<!-- Ba class nền (bg-neutral-primary · bg-brand-softer · bg-neutral-secondary)
+     phải LOẠI TRỪ nhau: `disabled` và `selected` có thể cùng bật, nếu không
+     loại trừ thì hai class nền chồng nhau và trình duyệt chọn theo thứ tự luật
+     trong file CSS chứ không theo ý người viết. Thẻ đã tắt thì nền xám thắng.
+     Chú thích phải nằm NGOÀI thẻ mở — đặt giữa danh sách thuộc tính sẽ hỏng build. -->
 <div
-  class="relative border bg-neutral-primary text-heading"
+  class="relative border text-heading"
   [class.flex]="horizontal()"
   [class.flex-col]="!horizontal()"
   [class.md:flex-row]="horizontal()"
@@ -14,10 +19,15 @@
   [class.shadow-sm]="shadow() === 'sm'"
   [class.shadow-md]="shadow() === 'md'"
   [class.shadow-lg]="shadow() === 'lg'"
+  [class.bg-neutral-primary]="
+    variant() !== 'selected' && !selected() && !disabled() && variant() !== 'disabled'
+  "
   [class.border-default]="variant() !== 'selected' && !selected()"
   [class.border-brand]="variant() === 'selected' || selected()"
   [class.border-2]="variant() === 'selected' || selected()"
-  [class.bg-brand-softer]="variant() === 'selected' || selected()"
+  [class.bg-brand-softer]="
+    (variant() === 'selected' || selected()) && !disabled() && variant() !== 'disabled'
+  "
   [class.hover:border-brand-subtle]="interactive() || variant() === 'interactive'"
   [class.hover:shadow-md]="interactive() || variant() === 'interactive'"
   [class.hover:shadow-brand-600/10]="interactive() || variant() === 'interactive'"

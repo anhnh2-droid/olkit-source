@@ -7,7 +7,8 @@
 
   <div
     (click)="focusInput()"
-    class="flex flex-wrap items-center gap-1.5 min-h-10.5 p-2 bg-neutral-primary border border-default rounded-xl shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-600 cursor-text"
+    class="flex flex-wrap items-center gap-1.5 min-h-10.5 p-2 border border-default rounded-xl shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-600 cursor-text"
+    [class.bg-neutral-primary]="!disabled()"
     [class.bg-gray-100]="disabled()"
     [class.dark:bg-gray-800]="disabled()"
     [class.cursor-not-allowed]="disabled()"

@@ -198,9 +198,10 @@
       <div class="ms-2.5">
         @if (label()) {
           <span
-            class="font-medium text-heading block transition-colors group-hover:text-fg-brand"
+            class="font-medium block transition-colors group-hover:text-fg-brand"
             [class.text-sm]="size() === 'sm' || size() === 'md'"
             [class.text-base]="size() === 'lg'"
+            [class.text-heading]="!disabled()"
             [class.text-fg-disabled]="disabled()"
           >
             {{ label() }}
