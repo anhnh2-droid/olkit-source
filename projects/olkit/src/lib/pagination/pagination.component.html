@@ -10,7 +10,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
         aria-label="Trang trước"
       >
         <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
@@ -20,7 +20,7 @@
       @for (page of visiblePages(); track $index) {
         @if (page === 'ellipsis') {
           <span
-            class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+            class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
           >
             ...
           </span>
@@ -32,8 +32,8 @@
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
-                ? 'z-10 font-semibold border border-brand-700 bg-brand-700 text-white'
-                : 'font-medium border border-default bg-white text-body hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800')
+                ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
             "
           >
             {{ page }}
@@ -46,7 +46,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
         aria-label="Trang sau"
       >
         <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
@@ -64,7 +64,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
       >
         <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
       </button>
@@ -79,7 +79,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
       >
         <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
       </button>
@@ -103,7 +103,7 @@
         <ol-icon
           name="alt-arrow-down"
           size="xs"
-          class="pointer-events-none absolute right-2.5 text-gray-500"
+          class="pointer-events-none absolute right-2.5 text-body"
         />
       </div>
 
@@ -120,7 +120,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
         </button>
@@ -128,7 +128,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
         </button>
@@ -147,7 +147,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
       >
         Trang trước
       </button>
@@ -156,7 +156,7 @@
       @for (page of visiblePages(); track $index) {
         @if (page === 'ellipsis') {
           <span
-            class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+            class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
           >
             ...
           </span>
@@ -168,8 +168,8 @@
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
-                ? 'z-10 font-semibold border border-brand-700 bg-brand-700 text-white'
-                : 'font-medium border border-default bg-white text-body hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800')
+                ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
             "
           >
             {{ page }}
@@ -182,7 +182,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-gray-800 cursor-pointer bg-neutral-primary text-body hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
       >
         Trang sau
       </button>
@@ -196,7 +196,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-primary rounded-xl border border-default text-sm font-medium text-body shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-primary rounded-xl border border-default text-sm font-medium text-body shadow-2xs hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
       >
         <ol-icon name="arrow-left" size="xs" />
         <span>Trang trước</span>
@@ -206,7 +206,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-primary rounded-xl border border-default text-sm font-medium text-body shadow-2xs hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-primary rounded-xl border border-default text-sm font-medium text-body shadow-2xs hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
       >
         <span>Trang sau</span>
         <ol-icon name="arrow-right" size="xs" />
@@ -229,7 +229,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Trước
         </button>
@@ -237,7 +237,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Sau
         </button>
@@ -256,7 +256,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
@@ -264,7 +264,7 @@
         @for (page of visiblePages(); track $index) {
           @if (page === 'ellipsis') {
             <span
-              class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+              class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
             >
               ...
             </span>
@@ -276,8 +276,8 @@
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
-                  ? 'z-10 font-semibold border border-brand-700 bg-brand-700 text-white'
-                  : 'font-medium border border-default bg-white text-body hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800')
+                  ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                  : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
               "
             >
               {{ page }}
@@ -289,7 +289,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>
@@ -309,7 +309,7 @@
         <ol-icon
           name="alt-arrow-down"
           size="xs"
-          class="pointer-events-none absolute right-2.5 text-gray-500"
+          class="pointer-events-none absolute right-2.5 text-body"
         />
       </div>
     </div>
@@ -326,7 +326,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
@@ -334,7 +334,7 @@
         @for (page of visiblePages(); track $index) {
           @if (page === 'ellipsis') {
             <span
-              class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-gray-400 bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+              class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
             >
               ...
             </span>
@@ -346,8 +346,8 @@
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
-                  ? 'z-10 font-semibold border border-brand-700 bg-brand-700 text-white'
-                  : 'font-medium border border-default bg-white text-body hover:bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-800')
+                  ? 'z-10 font-semibold border border-brand bg-brand text-white'
+                  : 'font-medium border border-default bg-neutral-primary-soft text-body hover:bg-neutral-secondary-soft')
               "
             >
               {{ page }}
@@ -359,7 +359,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>
@@ -400,7 +400,7 @@
       <button
         type="button"
         (click)="handleJump()"
-        class="px-4 py-1.5 bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium rounded-xl shadow-xs cursor-pointer transition-colors whitespace-nowrap"
+        class="px-4 py-1.5 bg-brand hover:bg-brand-strong text-white text-sm font-medium rounded-xl shadow-xs cursor-pointer transition-colors whitespace-nowrap"
       >
         Đi
       </button>
