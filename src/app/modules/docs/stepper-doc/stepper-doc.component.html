@@ -67,7 +67,7 @@
         class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-800"
       >
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="defaultStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="defaultStep() === 0"
         >
@@ -75,7 +75,7 @@
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="defaultStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="defaultStep() === 3"
         >
@@ -105,14 +105,14 @@
         class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-800"
       >
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="iconTextStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="iconTextStep() === 0"
         >
           <span>← Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="iconTextStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="iconTextStep() === 3"
         >
@@ -141,14 +141,14 @@
         class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-800"
       >
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="onlyIconsStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="onlyIconsStep() === 0"
         >
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="onlyIconsStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="onlyIconsStep() === 3"
         >
@@ -177,14 +177,14 @@
         class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-800"
       >
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="withDotsStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="withDotsStep() === 0"
         >
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="withDotsStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="withDotsStep() === 3"
         >
@@ -241,14 +241,14 @@
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
             <ol-button
-              variant="outline"
+              [outline]="true"
               (click)="verticalStep.update((v) => (v > 0 ? v - 1 : v))"
               [disabled]="verticalStep() === 0"
             >
               <span>Quay lại</span>
             </ol-button>
             <ol-button
-              variant="primary"
+              color="brand"
               (click)="verticalStep.update((v) => (v < 3 ? v + 1 : v))"
               [disabled]="verticalStep() === 3"
             >
@@ -303,14 +303,14 @@
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
             <ol-button
-              variant="outline"
+              [outline]="true"
               (click)="cardsStep.update((v) => (v > 0 ? v - 1 : v))"
               [disabled]="cardsStep() === 0"
             >
               <span>Quay lại</span>
             </ol-button>
             <ol-button
-              variant="primary"
+              color="brand"
               (click)="cardsStep.update((v) => (v < 3 ? v + 1 : v))"
               [disabled]="cardsStep() === 3"
             >
@@ -352,7 +352,7 @@
         <div class="flex items-center justify-between">
           <ol-button
             size="sm"
-            variant="outline"
+            [outline]="true"
             (click)="mobileStep.update((v) => (v > 0 ? v - 1 : v))"
             [disabled]="mobileStep() === 0"
           >
@@ -360,7 +360,7 @@
           </ol-button>
           <ol-button
             size="sm"
-            variant="primary"
+            color="brand"
             (click)="mobileStep.update((v) => (v < 3 ? v + 1 : v))"
             [disabled]="mobileStep() === 3"
           >
@@ -464,7 +464,7 @@
               Nhập tên đề thi, khối lớp và thời lượng thi quy định.
             </p>
             <div class="flex justify-end">
-              <ol-button variant="primary" (click)="fullFlowStep.set(1)">
+              <ol-button color="brand" (click)="fullFlowStep.set(1)">
                 <span>Tiếp tục: Chọn câu hỏi</span>
                 <ol-icon name="chevron-right" size="xs" class="ml-1" />
               </ol-button>
@@ -484,8 +484,8 @@
               Chọn số lượng câu nhận biết, thông hiểu, vận dụng.
             </p>
             <div class="flex justify-between">
-              <ol-button variant="outline" (click)="fullFlowStep.set(0)">Quay lại</ol-button>
-              <ol-button variant="primary" (click)="fullFlowStep.set(2)">
+              <ol-button [outline]="true" (click)="fullFlowStep.set(0)">Quay lại</ol-button>
+              <ol-button color="brand" (click)="fullFlowStep.set(2)">
                 <span>Tiếp tục: Cài đặt ca thi</span>
                 <ol-icon name="chevron-right" size="xs" class="ml-1" />
               </ol-button>
@@ -505,8 +505,8 @@
               Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.
             </p>
             <div class="flex justify-between">
-              <ol-button variant="outline" (click)="fullFlowStep.set(1)">Quay lại</ol-button>
-              <ol-button variant="primary" (click)="fullFlowStep.set(3)">
+              <ol-button [outline]="true" (click)="fullFlowStep.set(1)">Quay lại</ol-button>
+              <ol-button color="brand" (click)="fullFlowStep.set(3)">
                 <span>Hoàn tất & Xuất bản</span>
                 <ol-icon name="check" size="xs" class="ml-1" />
               </ol-button>
@@ -530,7 +530,7 @@
             <p class="text-sm text-gray-500 mt-1 mb-4">
               Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.
             </p>
-            <ol-button variant="outline" (click)="fullFlowStep.set(0)">Tạo đề mới</ol-button>
+            <ol-button [outline]="true" (click)="fullFlowStep.set(0)">Tạo đề mới</ol-button>
           </div>
         </ol-step-item>
       </ol-stepper>

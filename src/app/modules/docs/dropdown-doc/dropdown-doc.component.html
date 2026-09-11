@@ -97,7 +97,7 @@
               </div>
             </div>
           </div>
-          <ol-badge variant="brand" size="sm">Cơ bản</ol-badge>
+          <ol-badge theme="brand" size="sm">Cơ bản</ol-badge>
         </div>
 
         <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
@@ -515,7 +515,7 @@
         <div
           class="p-2 border-t border-gray-100 dark:border-gray-800 sticky bottom-0 bg-white dark:bg-gray-900"
         >
-          <ol-button size="sm" variant="primary" class="w-full justify-center">
+          <ol-button size="sm" color="brand" class="w-full justify-center">
             <ol-icon name="plus" size="xs" class="mr-1" />
             <span>Thêm người dùng</span>
           </ol-button>
@@ -549,7 +549,7 @@
         </div>
 
         <div class="p-2 border-t border-gray-100 dark:border-gray-800 mt-1">
-          <ol-button size="sm" variant="outline" class="w-full justify-center">
+          <ol-button size="sm" [outline]="true" class="w-full justify-center">
             <ol-icon name="plus" size="xs" class="mr-1" />
             <span>Tạo bộ sưu tập mới</span>
           </ol-button>
@@ -610,7 +610,7 @@
                 </div>
               </div>
             </div>
-            <ol-badge variant="brand" size="sm">Online</ol-badge>
+            <ol-badge theme="brand" size="sm">Online</ol-badge>
           </div>
 
           <div
@@ -705,8 +705,8 @@
           </div>
 
           <div class="flex justify-end gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
-            <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-            <ol-button size="sm" variant="primary">Áp dụng</ol-button>
+            <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
+            <ol-button size="sm" color="brand">Áp dụng</ol-button>
           </div>
         </div>
       </ol-dropdown>
@@ -1135,8 +1135,8 @@
           <ol-select label="Niên khoá" [options]="yearOptions" [(value)]="selectedYear" size="sm" />
 
           <div class="pt-2 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
-            <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-            <ol-button size="sm" variant="primary">Lọc kết quả</ol-button>
+            <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
+            <ol-button size="sm" color="brand">Lọc kết quả</ol-button>
           </div>
         </div>
       </ol-dropdown>

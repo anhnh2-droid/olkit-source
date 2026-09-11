@@ -27,6 +27,9 @@ export class RatingDocComponent {
   readonly interactiveRating = signal<number>(0);
   readonly courseRating = signal<number>(4.5);
 
+  /** Kiểu `radio-input` vẽ 0..max nên thang 10 cho ra 11 nút. */
+  readonly mucHaiLong = signal<number | null>(null);
+
   // Sample data
   readonly readonlyRating = 4.0;
   readonly reviewCount = 128;
@@ -44,9 +47,9 @@ export class RatingDocComponent {
   }
 
   // Code examples & standalone TS components
-  readonly readonlyCode = `<!-- Read-only Rating Display -->
+  readonly readonlyCode = `<!-- Hiển thị điểm đánh giá -->
 <div class="flex items-center gap-2">
-  <ol-rating [rating]="4" [max]="5" [readonly]="true" />
+  <ol-rating [rating]="4" [max]="5" />
   <span class="text-sm font-semibold text-heading">
     4.0 / 5 sao (128 đánh giá)
   </span>
@@ -66,22 +69,14 @@ export class RatingReadonlyDemoComponent {
   readonly reviewCount = 128;
 }`;
 
-  readonly interactiveCode = `<!-- Interactive Rating (Clickable Stars) -->
+  readonly interactiveCode = `<!-- Điểm đánh giá lấy từ signal, đổi khi dữ liệu đổi -->
 <div class="space-y-2">
   <div class="flex items-center gap-2">
-    <ol-rating 
-      [rating]="interactiveRating()" 
-      [max]="5" 
-      [readonly]="false"
-      (ratingChange)="onRatingChange($event)"
-    />
+    <ol-rating [rating]="interactiveRating()" [max]="5" />
     <span class="text-sm text-body-subtle">
-      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chọn số sao' }}
+      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chưa có đánh giá' }}
     </span>
   </div>
-  <p class="text-xs text-body-subtle">
-    Nhấp vào sao để đánh giá chất lượng bài giảng
-  </p>
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
@@ -101,9 +96,9 @@ export class RatingInteractiveDemoComponent {
   }
 }`;
 
-  readonly halfStarCode = `<!-- Half-star Rating (4.5 stars) -->
+  readonly halfStarCode = `<!-- Điểm lẻ: 4.5 làm tròn xuống, bốn sao đầy -->
 <div class="flex items-center gap-2">
-  <ol-rating [rating]="4.5" [max]="5" [allowHalf]="true" />
+  <ol-rating [rating]="4.5" [max]="5" />
   <span class="text-sm font-semibold text-heading">4.5 / 5</span>
 </div>`;
 
@@ -120,87 +115,38 @@ export class RatingHalfStarDemoComponent {
   readonly ratingValue = 4.5;
 }`;
 
-  readonly sizeVariantsCode = `<!-- Size Variants -->
-<div class="space-y-3">
-  <!-- Extra Small -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="xs" />
-    <span class="text-xs text-body-subtle">Size: xs</span>
-  </div>
+  readonly typeVariantsCode = `<!-- Ba kiểu theo trục Type của Figma -->
+<ol-rating [rating]="5" [max]="5" score="5.0" />
 
-  <!-- Small -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="sm" />
-    <span class="text-xs text-body-subtle">Size: sm</span>
-  </div>
+<ol-rating [rating]="5" [max]="5" type="with-badge" badgeText="4,8 trên 5" />
 
-  <!-- Medium (Default) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="md" />
-    <span class="text-xs text-body-subtle">Size: md (default)</span>
-  </div>
+<ol-rating
+  type="radio-input"
+  [max]="10"
+  [(value)]="mucHaiLong"
+  minLabel="Không hài lòng"
+  maxLabel="Rất hài lòng"
+/>`;
 
-  <!-- Large -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="lg" />
-    <span class="text-xs text-body-subtle">Size: lg</span>
-  </div>
-
-  <!-- Extra Large -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="xl" />
-    <span class="text-xs text-body-subtle">Size: xl</span>
-  </div>
-</div>`;
-
-  readonly sizeVariantsTs = `import { Component } from '@angular/core';
+  readonly typeVariantsTs = `import { Component, signal } from '@angular/core';
 import { RatingComponent } from '@edmicro/olkit';
 
 @Component({
-  selector: 'app-rating-sizes-demo',
+  selector: 'app-rating-types-demo',
   standalone: true,
   imports: [RatingComponent],
-  templateUrl: './rating-sizes-demo.component.html',
+  templateUrl: './rating-types-demo.component.html',
 })
-export class RatingSizesDemoComponent {}`;
-
-  readonly colorVariantsCode = `<!-- Color Variants -->
-<div class="space-y-3">
-  <!-- Yellow (Default - Design System Standard) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="yellow" />
-    <span class="text-xs text-body-subtle">Yellow (standard)</span>
-  </div>
-
-  <!-- Brand Color -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="brand" />
-    <span class="text-xs text-body-subtle">Brand color</span>
-  </div>
-
-  <!-- Custom Color (text-amber-400) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="amber" />
-    <span class="text-xs text-body-subtle">Amber color</span>
-  </div>
-</div>`;
-
-  readonly colorVariantsTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-rating-colors-demo',
-  standalone: true,
-  imports: [RatingComponent],
-  templateUrl: './rating-colors-demo.component.html',
-})
-export class RatingColorsDemoComponent {}`;
+export class RatingTypesDemoComponent {
+  // radio-input vẽ 0..max nên thang 10 có 11 nút
+  readonly mucHaiLong = signal<number | null>(null);
+}`;
 
   readonly withCountCode = `<!-- Rating with Count/Reviews Text -->
 <div class="space-y-3">
   <!-- Compact format -->
   <div class="flex items-center gap-2">
-    <ol-rating [rating]="4.9" [max]="5" [allowHalf]="true" />
+    <ol-rating [rating]="4.9" [max]="5" />
     <span class="text-sm font-bold text-heading">4.9</span>
     <span class="text-sm text-body-subtle">(2,450 đánh giá)</span>
   </div>
@@ -213,7 +159,7 @@ export class RatingColorsDemoComponent {}`;
         <span class="text-xs text-body-subtle">/5</span>
       </div>
       <div class="flex items-center gap-1">
-        <ol-rating [rating]="4.9" [max]="5" size="sm" [allowHalf]="true" />
+        <ol-rating [rating]="4.9" [max]="5" />
       </div>
     </div>
     <div class="text-xs text-body-subtle">
@@ -292,7 +238,7 @@ export class EmojiRatingDemoComponent {
     </div>
   </div>
   <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="sm" />
+    <ol-rating [rating]="5" [max]="5" />
     <span class="text-xs text-emerald-600 font-medium">98% học sinh hài lòng</span>
   </div>
 </div>`;
@@ -312,52 +258,73 @@ export class CourseReviewCardDemoComponent {
   readonly score = 4.9;
 }`;
 
-  // API Properties
+  /**
+   * Bảng này trước đây khai bảy thuộc tính, năm cái KHÔNG tồn tại:
+   * `[readonly]`, `[size]`, `[color]`, `[allowHalf]`, `(ratingChange)`. Truyền
+   * chúng không báo lỗi — Angular coi thuộc tính tĩnh không khớp input là
+   * attribute HTML thường — nên trang vẫn dựng được và dạy sai một API không
+   * có thật. Kèm theo đó là hai mục demo "Size Variants" và "Color Variants"
+   * mà mọi biến thể hiển thị y hệt nhau.
+   *
+   * Figma `ol-rating` (#1149:82444) KHÔNG có trục Size: sao đo 17×16px ở cả ba
+   * kiểu, khớp `w-4 h-4` của component. Đừng thêm `[size]` lại.
+   */
   readonly ratingApiProperties: DocApiProperty[] = [
     {
       name: '[rating]',
       type: 'number',
-      default: '0',
-      description: 'Số điểm sao được đánh giá (ví dụ: 1, 2, 3, 4, 5 hoặc 4.5 nếu hỗ trợ nửa sao).',
+      default: '5',
+      description:
+        'Số sao được tô. Điểm lẻ làm tròn xuống — 4.5 tô bốn sao đầy, component không vẽ nửa sao.',
     },
     {
       name: '[max]',
       type: 'number',
       default: '5',
-      description: 'Số lượng sao tối đa của thang điểm (mặc định: 5 sao).',
+      description: 'Số lượng sao tối đa của thang điểm.',
     },
     {
-      name: '[readonly]',
-      type: 'boolean',
-      default: 'true',
+      name: '[type]',
+      type: "'default' | 'with-badge' | 'radio-input'",
+      default: "'default'",
+      description: 'Trục Type của Figma: dãy sao kèm điểm, kèm huy hiệu, hoặc dãy nút số 0..max.',
+    },
+    {
+      name: '[score]',
+      type: 'string',
+      default: "''",
+      description: 'Chữ điểm cạnh dãy sao ở kiểu default. Figma hiển thị "5.0". Rỗng thì ẩn.',
+    },
+    {
+      name: '[badgeText]',
+      type: 'string',
+      default: "''",
+      description: 'Chữ trong huy hiệu ở kiểu with-badge. Figma hiển thị "4,8 trên 5".',
+    },
+    {
+      name: '[minLabel]',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn đầu thang ở kiểu radio-input. Figma: "Không hài lòng".',
+    },
+    {
+      name: '[maxLabel]',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn cuối thang ở kiểu radio-input. Figma: "Rất hài lòng".',
+    },
+    {
+      name: '[name]',
+      type: 'string',
+      default: "''",
+      description: 'Tên nhóm radio ở kiểu radio-input. Bỏ trống thì component tự sinh tên riêng.',
+    },
+    {
+      name: '[(value)]',
+      type: 'number | null',
+      default: 'null',
       description:
-        'Chế độ chỉ hiển thị (không cho phép tương tác). Đặt thành false để cho phép người dùng nhấp chọn sao.',
-    },
-    {
-      name: '[size]',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Kích thước hiển thị của các ngôi sao.',
-    },
-    {
-      name: '[color]',
-      type: "'yellow' | 'amber' | 'brand' | string",
-      default: "'yellow'",
-      description:
-        'Màu sắc của các ngôi sao đã được đánh giá. Sử dụng "yellow" hoặc "amber" (text-amber-400) theo Design System.',
-    },
-    {
-      name: '[allowHalf]',
-      type: 'boolean',
-      default: 'false',
-      description: 'Cho phép hiển thị nửa sao (ví dụ: 4.5 sao) để đánh giá chính xác hơn.',
-    },
-    {
-      name: '(ratingChange)',
-      type: 'EventEmitter<number>',
-      default: '-',
-      description:
-        'Sự kiện phát ra khi người dùng nhấp chọn một số sao mới (chỉ hoạt động khi readonly=false).',
+        'Giá trị đang chọn ở kiểu radio-input, hai chiều. null là chưa chọn. Dãy nút chạy 0..max nên có max + 1 nút.',
     },
   ];
 }

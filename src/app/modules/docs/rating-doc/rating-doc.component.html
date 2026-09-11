@@ -89,77 +89,9 @@
   </div>
 </app-doc-example>
 
-<!-- 4. Size Variants -->
+<!-- 4. Rating with Count/Reviews -->
 <app-doc-example
-  title="4. Size Variants (Các kích thước)"
-  description="Các kích thước khác nhau: xs, sm, md (mặc định), lg, xl phù hợp với ngữ cảnh hiển thị."
-  [htmlCode]="sizeVariantsCode"
-  [tsCode]="interactiveTs"
->
-  <div class="space-y-3 py-2">
-    <!-- Extra Small -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" size="xs" />
-      <span class="text-xs text-body-subtle">Size: xs</span>
-    </div>
-
-    <!-- Small -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" size="sm" />
-      <span class="text-xs text-body-subtle">Size: sm</span>
-    </div>
-
-    <!-- Medium (Default) -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" size="md" />
-      <span class="text-xs text-body-subtle">Size: md (default)</span>
-    </div>
-
-    <!-- Large -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" size="lg" />
-      <span class="text-xs text-body-subtle">Size: lg</span>
-    </div>
-
-    <!-- Extra Large -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" size="xl" />
-      <span class="text-xs text-body-subtle">Size: xl</span>
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 5. Color Variants -->
-<app-doc-example
-  title="5. Color Variants (Màu sắc)"
-  description="Màu sắc ngôi sao: yellow (mặc định), brand, amber (text-amber-400 theo Design System)."
-  [htmlCode]="colorVariantsCode"
-  [tsCode]="interactiveTs"
->
-  <div class="space-y-3 py-2">
-    <!-- Yellow (Default) -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" color="yellow" />
-      <span class="text-xs text-body-subtle">Yellow (standard)</span>
-    </div>
-
-    <!-- Brand Color -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" color="brand" />
-      <span class="text-xs text-body-subtle">Brand color</span>
-    </div>
-
-    <!-- Amber Color (Design System) -->
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="5" [max]="5" color="amber" />
-      <span class="text-xs text-body-subtle">Amber color (text-amber-400)</span>
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 6. Rating with Count/Reviews -->
-<app-doc-example
-  title="6. Rating with Count/Reviews (Kèm số lượt đánh giá)"
+  title="4. Rating with Count/Reviews (Kèm số lượt đánh giá)"
   description="Hiển thị điểm đánh giá kèm tổng số lượt đánh giá và tỷ lệ phần trăm hài lòng."
   [htmlCode]="withCountCode"
   [tsCode]="readonlyTs"
@@ -191,9 +123,43 @@
   </div>
 </app-doc-example>
 
-<!-- 7. Emoji Rating -->
+<!-- 5. Ba kiểu theo trục Type của Figma -->
 <app-doc-example
-  title="7. Emoji Rating (Đánh giá bằng emoji)"
+  title="5. Ba kiểu theo trục Type"
+  description="Trục Type của Figma ol-rating: default (sao + điểm), with-badge (sao + huy hiệu), radio-input (dãy nút số 0..max kèm nhãn hai đầu)."
+  [htmlCode]="typeVariantsCode"
+  [tsCode]="typeVariantsTs"
+>
+  <div class="space-y-5 py-2">
+    <div class="flex items-center gap-3">
+      <ol-rating [rating]="5" [max]="5" score="5.0" />
+      <span class="text-xs text-body-subtle">type="default"</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <ol-rating [rating]="5" [max]="5" type="with-badge" badgeText="4,8 trên 5" />
+      <span class="text-xs text-body-subtle">type="with-badge"</span>
+    </div>
+
+    <div class="space-y-2">
+      <ol-rating
+        type="radio-input"
+        [max]="10"
+        [(value)]="mucHaiLong"
+        minLabel="Không hài lòng"
+        maxLabel="Rất hài lòng"
+      />
+      <p class="text-xs text-body-subtle">
+        Đang chọn:
+        <span class="font-semibold text-heading">{{ mucHaiLong() ?? 'chưa chọn' }}</span>
+      </p>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 6. Emoji Rating -->
+<app-doc-example
+  title="6. Emoji Rating (Đánh giá bằng emoji)"
   description="Phương án thay thế cho ngôi sao, sử dụng emoji để đánh giá mức độ khó hoặc cảm xúc."
   [htmlCode]="emojiRatingCode"
   [tsCode]="interactiveTs"
@@ -260,7 +226,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <ol-rating [rating]="5" [max]="5" size="sm" />
+        <ol-rating [rating]="5" [max]="5" />
         <span class="text-xs text-emerald-600 font-medium">98% học sinh hài lòng</span>
       </div>
     </div>

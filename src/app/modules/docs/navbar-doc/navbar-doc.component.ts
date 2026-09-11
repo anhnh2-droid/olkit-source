@@ -98,7 +98,7 @@ export class NavbarDocComponent {
 
     <ol-nav-dropdown [alignRight]="true">
       <div slot="trigger" class="flex items-center gap-2 cursor-pointer p-1 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
-        <ol-avatar text="HL" size="sm" color="brand"></ol-avatar>
+        <ol-avatar text="HL" size="sm"></ol-avatar>
         <div class="hidden sm:block text-left">
           <div class="text-xs font-bold text-gray-900 dark:text-white">Hoàng Long</div>
           <div class="text-2xs text-gray-400">Giáo viên Toán</div>
@@ -120,7 +120,7 @@ export class NavbarDocComponent {
 
   <!-- 4. Mobile Drawer Content -->
   <div slot="mobile-user" class="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
-    <ol-avatar text="HL" size="base" color="brand"></ol-avatar>
+    <ol-avatar text="HL" size="base"></ol-avatar>
     <div>
       <div class="text-sm font-semibold text-gray-900 dark:text-white">Hoàng Long</div>
       <div class="text-xs text-gray-400">long.nh@onluyen.vn (Giáo viên)</div>
@@ -229,7 +229,7 @@ export class NavbarStandardComponent {
 <div class="w-full max-w-95 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-xl space-y-4">
   <!-- 1. Avatar & User Profile -->
   <div class="flex items-center gap-3">
-    <ol-avatar text="MA" size="base" color="brand"></ol-avatar>
+    <ol-avatar text="MA" size="base"></ol-avatar>
     <div>
       <div class="text-sm font-semibold text-gray-900 dark:text-white">Nguyễn Minh Anh</div>
       <div class="text-xs text-gray-500">giaovien@onluyen.vn</div>
@@ -325,7 +325,7 @@ export class MobileMenuDefaultComponent {}`;
   <!-- 1. Header: Avatar + Action Buttons -->
   <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
     <div class="flex items-center gap-2.5">
-      <ol-avatar text="MA" size="sm" color="brand"></ol-avatar>
+      <ol-avatar text="MA" size="sm"></ol-avatar>
       <div>
         <div class="text-xs font-bold text-gray-900 dark:text-white leading-tight">Nguyễn Minh Anh</div>
         <div class="text-xs text-gray-400">giaovien@onluyen.vn</div>
@@ -469,7 +469,7 @@ export class MobileMenuBorderedComponent {
       <button type="button" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
         <ol-icon name="bell" size="sm"></ol-icon>
       </button>
-      <ol-avatar text="MA" size="xs" color="brand"></ol-avatar>
+      <ol-avatar text="MA" size="xs"></ol-avatar>
       <button type="button" class="hidden lg:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 text-white hover:bg-brand-700">
         Đăng nhập
       </button>

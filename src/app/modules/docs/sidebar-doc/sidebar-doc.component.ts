@@ -224,7 +224,7 @@ export class DefaultSidebarComponent {
     <!-- Footer: User Select Header Card (Figma #1149:82744) -->
     <div class="p-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/60 rounded-xl cursor-pointer transition-colors m-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+        <ol-avatar text="JM" size="sm"></ol-avatar>
         <div class="truncate">
           <div class="text-xs font-bold text-gray-900 dark:text-white truncate">Joseph McFall</div>
           <div class="text-2xs text-gray-400 truncate">Giáo viên Toán</div>
@@ -283,7 +283,7 @@ export class DoubleSidebarComponent {
 <!-- 3. Header Type: User Select (Figma #1149:82744) -->
 <div class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
   <div class="flex items-center gap-2.5">
-    <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+    <ol-avatar text="JM" size="sm"></ol-avatar>
     <div>
       <div class="text-xs font-bold text-gray-900 dark:text-white">Joseph McFall</div>
       <div class="text-2xs text-gray-400">Giáo viên Toán</div>

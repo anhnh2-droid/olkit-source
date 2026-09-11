@@ -207,7 +207,7 @@ export class ListExampleComponent {
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="5" size="xs"></ol-rating>
+          <ol-rating [rating]="5"></ol-rating>
           <ol-button color="brand" size="xs">Theo dõi</ol-button>
         </div>
       </div>
@@ -223,7 +223,7 @@ export class ListExampleComponent {
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="4.5" size="xs"></ol-rating>
+          <ol-rating [rating]="4.5"></ol-rating>
           <ol-button color="secondary" size="xs">Nhắn tin</ol-button>
         </div>
       </div>
@@ -239,7 +239,7 @@ export class ListExampleComponent {
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="4.8" size="xs"></ol-rating>
+          <ol-rating [rating]="4.8"></ol-rating>
           <ol-button color="brand" size="xs">Theo dõi</ol-button>
         </div>
       </div>

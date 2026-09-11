@@ -137,7 +137,7 @@ export class DefaultDropdownDemoComponent {
         <div class="text-xs text-gray-500 dark:text-gray-400 truncate">giaovien@onluyen.vn</div>
       </div>
     </div>
-    <ol-badge variant="brand" size="sm">Cơ bản</ol-badge>
+    <ol-badge theme="brand" size="sm">Cơ bản</ol-badge>
   </div>
 
   <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
@@ -489,7 +489,7 @@ export class UsersDropdownDemoComponent {}`;
 
   <!-- Sticky Footer -->
   <div class="p-2 border-t border-gray-100 dark:border-gray-800 sticky bottom-0 bg-white dark:bg-gray-900">
-    <ol-button size="sm" variant="primary" class="w-full justify-center">
+    <ol-button size="sm" color="brand" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Thêm người dùng</span>
     </ol-button>
@@ -523,7 +523,7 @@ export class ScrollDropdownDemoComponent {}`;
   </div>
 
   <div class="p-2 border-t border-gray-100 dark:border-gray-800 mt-1">
-    <ol-button size="sm" variant="outline" class="w-full justify-center">
+    ="true" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Tạo bộ sưu tập mới</span>
     </ol-button>
@@ -572,7 +572,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
           <div class="text-[11px] text-brand-600 dark:text-brand-400">Hoạt động 1 phút trước</div>
         </div>
       </div>
-      <ol-badge variant="brand" size="sm">Online</ol-badge>
+      <ol-badge theme="brand" size="sm">Online</ol-badge>
     </div>
 
     <div class="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer">
@@ -671,8 +671,8 @@ export class CounterDropdownDemoComponent {
     </div>
 
     <div class="flex justify-end gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
-      <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-      <ol-button size="sm" variant="primary">Áp dụng</ol-button>
+      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" color="brand">Áp dụng</ol-button>
     </div>
   </div>
 </ol-dropdown>`;
@@ -895,8 +895,8 @@ export class MenuPromoDropdownDemoComponent {}`;
     />
 
     <div class="pt-2 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2">
-      <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-      <ol-button size="sm" variant="primary">Lọc kết quả</ol-button>
+      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" color="brand">Lọc kết quả</ol-button>
     </div>
   </div>
 </ol-dropdown>`;
