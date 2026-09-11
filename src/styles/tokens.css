@@ -197,6 +197,15 @@
   --z-modal: 80;
   --z-tooltip: 90;
   --z-toast: 100;
+  /* Lớp phủ tối — che nội dung phía dưới (modal, drawer, backdrop).
+     Dùng đen ở CẢ hai chế độ: lớp phủ làm tối, không đổi theo chủ đề.
+     Khớp Figma colors/background/bg-overlay-* (Themes, 2 mode). */
+  --bg-overlay-subtle: rgb(0 0 0 / 0.05);
+  --bg-overlay-soft: rgb(0 0 0 / 0.10);
+  --bg-overlay-medium: rgb(0 0 0 / 0.20);
+  --bg-overlay-strong: rgb(0 0 0 / 0.40);
+  --bg-overlay-backdrop: rgb(0 0 0 / 0.50);
+
 }
 
 /* =============================================================================

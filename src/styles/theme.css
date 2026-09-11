@@ -172,6 +172,11 @@
 
   --color-dark: var(--bg-dark, #1E2939);
   --color-dark-strong: var(--bg-dark-strong, #101828);
+  --color-overlay-subtle: var(--bg-overlay-subtle, rgb(0 0 0 / 0.05));
+  --color-overlay-soft: var(--bg-overlay-soft, rgb(0 0 0 / 0.10));
+  --color-overlay-medium: var(--bg-overlay-medium, rgb(0 0 0 / 0.20));
+  --color-overlay-strong: var(--bg-overlay-strong, rgb(0 0 0 / 0.40));
+  --color-overlay-backdrop: var(--bg-overlay-backdrop, rgb(0 0 0 / 0.50));
   --color-disabled: var(--bg-disabled, #F3F4F6);
 
   /* Status Colors
