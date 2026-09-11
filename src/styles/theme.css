@@ -129,7 +129,9 @@
 
   /* Basic Colors */
   --color-white: #FFFFFF;
-  --color-black: #000000;
+  /* Đen của design system là gray-900 #101828, không phải #000 thuần
+     (xem CLAUDE.md). Trỏ về token để đổi theo theme. */
+  --color-black: var(--text-black, #101828);
 
   /* Brand Colors */
   --color-brand-50: var(--color-brand-50, #F5F8FF);
