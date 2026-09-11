@@ -136,7 +136,6 @@ export * from './lib/timeline/timeline-item.component';
 export * from './lib/toast';
 
 // 34. Tooltip
-export * from './lib/tooltip/tooltip.component';
 export * from './lib/tooltip';
 
 // 35. Icon & Vector Asset System
