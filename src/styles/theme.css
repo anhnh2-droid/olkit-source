@@ -173,6 +173,11 @@
 
   --color-dark: var(--bg-dark, #1e2939);
   --color-dark-strong: var(--bg-dark-strong, #101828);
+  /* Figma ol-toggle Status=Medium bind `bg-orange`. Token nguồn --bg-orange đã
+     có ở tokens.css nhưng thiếu cầu nối này nên class `bg-orange` không sinh
+     luật CSS. Lưu ý: --bg-orange mới chỉ khai ở :root, chưa có giá trị cho
+     chế độ tối — cần Figma bổ sung. */
+  --color-orange: var(--bg-orange, #ff8a4c);
   --color-overlay-subtle: var(--bg-overlay-subtle, rgb(0 0 0 / 0.05));
   --color-overlay-soft: var(--bg-overlay-soft, rgb(0 0 0 / 0.1));
   --color-overlay-medium: var(--bg-overlay-medium, rgb(0 0 0 / 0.2));

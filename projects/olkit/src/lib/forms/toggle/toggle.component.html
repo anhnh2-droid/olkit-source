@@ -36,15 +36,15 @@
 
   <!-- Track and Knob -->
   <div
-    class="relative bg-neutral-tertiary-medium peer-focus:outline-hidden peer-focus:ring-2 peer-focus:ring-brand-200 dark:peer-focus:ring-brand-900 rounded-full peer transition-colors duration-200 shadow-xs shrink-0"
+    class="relative bg-neutral-tertiary-medium peer-focus:outline-hidden peer-focus:ring-2 peer-focus:ring-brand-subtle rounded-full peer transition-colors duration-200 shadow-xs shrink-0"
     [class.w-9]="size() === 'sm'"
     [class.h-5]="size() === 'sm'"
     [class.w-11]="size() === 'md'"
     [class.h-6]="size() === 'md'"
     [class.w-14]="size() === 'lg'"
     [class.h-7]="size() === 'lg'"
-    [class.peer-checked:bg-brand-700]="color() === 'brand'"
-    [class.peer-checked:bg-orange-400]="color() === 'orange'"
+    [class.peer-checked:bg-brand]="color() === 'brand'"
+    [class.peer-checked:bg-orange]="color() === 'orange'"
     [class.peer-checked:bg-green-600]="color() === 'green'"
     [class.peer-checked:bg-red-600]="color() === 'red'"
   >

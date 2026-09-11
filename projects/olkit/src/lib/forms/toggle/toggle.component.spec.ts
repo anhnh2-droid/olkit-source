@@ -17,7 +17,9 @@ describe('ToggleComponent', () => {
   });
 
   const ray = () =>
-    (fixture.nativeElement as HTMLElement).querySelector('div.relative.rounded-full') as HTMLElement;
+    (fixture.nativeElement as HTMLElement).querySelector(
+      'div.relative.rounded-full',
+    ) as HTMLElement;
 
   it('sm — 36×20px như Figma "base"', () => {
     fixture.componentRef.setInput('size', 'sm');
@@ -40,16 +42,16 @@ describe('ToggleComponent', () => {
     expect(ray().classList.contains('bg-neutral-tertiary-medium')).toBe(true);
   });
 
-  it('bật màu brand -> #2B4182', () => {
+  it('bật màu brand dùng token bg-brand theo Figma Checked=True', () => {
     fixture.detectChanges();
-    expect(ray().classList.contains('peer-checked:bg-brand-700')).toBe(true);
+    expect(ray().classList.contains('peer-checked:bg-brand')).toBe(true);
   });
 
-  it('bật màu orange -> orange-400 (#FF8A4C), không phải orange-500', () => {
+  it('bật màu orange dùng token bg-orange theo Figma Status=Medium', () => {
     fixture.componentRef.setInput('color', 'orange');
     fixture.detectChanges();
     const cls = ray().classList;
-    expect(cls.contains('peer-checked:bg-orange-400')).toBe(true);
-    expect(cls.contains('peer-checked:bg-orange-500')).toBe(false);
+    expect(cls.contains('peer-checked:bg-orange')).toBe(true);
+    expect(cls.contains('peer-checked:bg-orange-400')).toBe(false);
   });
 });
