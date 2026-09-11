@@ -637,7 +637,7 @@ describe('OlAlertComponent', () => {
 
   describe('Dark Mode Classes', () => {
     /**
-     * Variant subtle nay dùng token semantic (bg-brand-softer, text-brand-strong,
+     * Variant subtle nay dùng token semantic (bg-brand-softer, text-fg-brand-strong,
      * border-brand-subtle) — token tự đổi giá trị ở .dark nên KHÔNG cần class
      * dark:* viết tay nữa. Nhờ vậy màu còn đổi theo cả 4 theme phụ, việc mà
      * class dark:bg-brand-950 cứng không làm được.
