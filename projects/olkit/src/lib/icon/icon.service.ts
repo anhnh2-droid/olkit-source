@@ -6,30 +6,6 @@ import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 type IconRegistry = Record<string, () => string>;
 // import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
 
-interface IconifyIconData {
-  body: string;
-  width?: number;
-  height?: number;
-}
-
-interface IconifyAliasData {
-  parent: string;
-  width?: number;
-  height?: number;
-}
-
-interface IconifyCollectionData {
-  prefix: string;
-  width?: number;
-  height?: number;
-  icons: Record<string, IconifyIconData>;
-  aliases?: Record<string, IconifyAliasData>;
-}
-
-interface IconManifestEntry {
-  path: string;
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -37,53 +13,12 @@ export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();
   private readonly inFlight = new Map<string, Observable<SafeHtml | null>>();
-  private manifest: Record<string, IconManifestEntry> | null = null;
-  private manifestLoading$: Observable<Record<string, IconManifestEntry> | null> | null = null;
-  private readonly iconifyCollections = new Map<string, IconifyCollectionData>();
-  private readonly iconifyCollectionLoading = new Map<
-    string,
-    Promise<IconifyCollectionData | null>
-  >();
 
   // Lazy-loaded registries cache
   private readonly loadedRegistries = new Map<string, IconRegistry>();
   private readonly registryLoadingPromises = new Map<string, Promise<IconRegistry>>();
 
-  private basePath = 'assets/icons';
-  private iconifyBasePath = 'assets/iconify';
-
   constructor() {}
-
-  setBasePath(path: string) {
-    this.basePath = path.replace(/\/$/, '');
-  }
-
-  /**
-   * Nạp danh mục chỉ mục manifest.json nếu có
-   */
-  private loadManifest(): Observable<Record<string, IconManifestEntry> | null> {
-    if (this.manifest) {
-      return of(this.manifest);
-    }
-    if (this.manifestLoading$) {
-      return this.manifestLoading$;
-    }
-
-    this.manifestLoading$ = from(
-      fetch(`${this.basePath}/manifest.json`)
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-    ).pipe(
-      tap((data) => {
-        if (data) {
-          this.manifest = data;
-        }
-      }),
-      shareReplay(1),
-    );
-
-    return this.manifestLoading$;
-  }
 
   /**
    * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
@@ -232,71 +167,6 @@ export class OlIconService {
     return promise;
   }
 
-  private async fetchIconSvg(name: string, variant: string = 'linear'): Promise<string | null> {
-    // Tìm danh sách URL ứng viên cần thử
-    const candidateUrls = this.getCandidateUrls(name, variant);
-
-    for (const url of candidateUrls) {
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          return await res.text();
-        }
-      } catch {}
-    }
-
-    return null;
-  }
-
-  private parseIconifyId(name: string): { prefix: string; name: string } | null {
-    const parts = name.split(':');
-    if (parts.length === 2) {
-      return { prefix: parts[0], name: parts[1] };
-    }
-    return null;
-  }
-
-  private async loadIconifyCollection(prefix: string): Promise<IconifyCollectionData | null> {
-    if (this.iconifyCollections.has(prefix)) {
-      return this.iconifyCollections.get(prefix)!;
-    }
-
-    if (this.iconifyCollectionLoading.has(prefix)) {
-      return this.iconifyCollectionLoading.get(prefix)!;
-    }
-
-    const promise = fetch(`${this.iconifyBasePath}/${prefix}/icons.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: IconifyCollectionData | null) => {
-        if (data) {
-          this.iconifyCollections.set(prefix, data);
-        }
-        return data;
-      })
-      .catch(() => null);
-
-    this.iconifyCollectionLoading.set(prefix, promise);
-    return promise;
-  }
-
-  private resolveIconifySvg(prefix: string, iconName: string): string | null {
-    const collection = this.iconifyCollections.get(prefix);
-    if (!collection) return null;
-
-    let iconData = collection.icons[iconName];
-    if (!iconData && collection.aliases?.[iconName]) {
-      const alias = collection.aliases[iconName];
-      iconData = collection.icons[alias.parent];
-    }
-
-    if (!iconData) return null;
-
-    const width = iconData.width || collection.width || 24;
-    const height = iconData.height || collection.height || 24;
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${iconData.body}</svg>`;
-  }
-
   /**
    * Alias map: ánh xạ tên icon thay thế sang tên chuẩn trong ICONS_REGISTRY.
    * Hỗ trợ tree-shaking - chỉ bundle icons thực sử dụng.
@@ -326,43 +196,6 @@ export class OlIconService {
     'hamburger-menu': 'menu',
     'inbox-full': 'inbox',
   };
-
-  private getCandidateUrls(name: string, variant: string = 'linear'): string[] {
-    const urls: string[] = [];
-    const normVariant = (variant || 'linear').trim().toLowerCase();
-    const normName = name.trim().toLowerCase();
-    const resolvedName = this.aliasMap[normName] || normName;
-
-    // 1. Kiểm tra trong `manifest.json` (Figma generated) - Optional HTTP fallback
-    if (this.manifest) {
-      for (const candidateKey of [
-        `${normVariant}:${resolvedName}`,
-        resolvedName,
-        `${normVariant}:${normName}`,
-        normName,
-      ]) {
-        const entry = this.manifest[candidateKey];
-        if (entry?.path) {
-          urls.push(`${this.basePath}/${entry.path}`);
-        }
-      }
-    }
-
-    // File-types are now in registry (OLKIT_PDF, OLKIT_DOCX, etc.)
-    // No HTTP fallback needed
-
-    // 4. Brand icons
-    if (
-      normName === 'onluyen-ai' ||
-      normName === 'onluyen-logo' ||
-      resolvedName === 'onluyen-ai' ||
-      resolvedName === 'onluyen-logo'
-    ) {
-      urls.push(`${this.basePath}/${resolvedName}.svg`);
-    }
-
-    return Array.from(new Set(urls));
-  }
 
   private normalizeKey(name: string, variant?: string): string {
     const v = variant || 'linear';
