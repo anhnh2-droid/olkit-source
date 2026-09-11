@@ -60,9 +60,9 @@
   /* Cảnh báo — theo Figma colors/text/text-fg-warning*. Trước đây warning
      lấy orange-600 (trùng bậc với -subtle) và -strong lấy orange-700 (trùng
      luôn với nền bg-warning-strong), nên chữ chìm vào nền. */
-  --text-warning: var(--color-orange-600);
-  --text-warning-strong: var(--color-orange-950);
-  --text-warning-subtle: var(--color-orange-600);
+  --text-warning: var(--color-yellow-800);
+  --text-warning-strong: var(--color-yellow-950);
+  --text-warning-subtle: var(--color-yellow-700);
   --text-info: var(--color-brand-900);
   --text-info-strong: var(--color-brand-900);
   --text-disabled: var(--color-gray-400);
@@ -100,9 +100,9 @@
   --bg-disabled: var(--color-gray-100);
 
   /* Status Backgrounds */
-  --bg-warning: var(--color-orange-500);
-  --bg-warning-medium: var(--color-orange-100);
-  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning: var(--color-yellow-400);
+  --bg-warning-medium: var(--color-yellow-100);
+  --bg-warning-strong: var(--color-yellow-500);
   --bg-success: var(--color-green-700);
   --bg-success-soft: var(--color-green-50);
   --bg-success-strong: var(--color-green-800);
@@ -147,10 +147,10 @@
      và ra sai màu so với thiết kế. */
   --border-success-subtle: var(--color-green-200);
   --border-danger-subtle: var(--color-red-200);
-  --border-warning-subtle: var(--color-orange-200);
+  --border-warning-subtle: var(--color-yellow-200);
   --border-success: var(--color-green-700);
   --border-danger: var(--color-red-600);
-  --border-warning: var(--color-orange-500);
+  --border-warning: var(--color-yellow-400);
   --border-info: var(--color-brand-300);
 
   /* ---- Bổ sung 20 token Figma có mà code thiếu (đối chiếu 2026-09-11) ----
@@ -159,8 +159,8 @@
   --bg-gray: var(--color-gray-300);
   --bg-danger-medium: var(--color-red-100);
   --bg-success-medium: var(--color-green-100);
-  --bg-warning-soft: var(--color-orange-50);
-  --bg-warning-strongest: var(--color-orange-800);
+  --bg-warning-soft: var(--color-yellow-50);
+  --bg-warning-strongest: var(--color-yellow-600);
 
   --border-dark: var(--color-gray-800);
   --border-dark-subtle: var(--color-gray-800);
@@ -222,9 +222,9 @@
   --text-success-strong: var(--color-green-300);
   --text-danger: var(--color-red-500);
   --text-danger-strong: var(--color-red-300);
-  --text-warning: var(--color-orange-300);
-  --text-warning-strong: var(--color-orange-200);
-  --text-warning-subtle: var(--color-orange-500);
+  --text-warning: var(--color-yellow-300);
+  --text-warning-strong: var(--color-yellow-200);
+  --text-warning-subtle: var(--color-yellow-400);
   --text-info: var(--color-brand-300);
   /* Trước đây dark mode thiếu hẳn token này nên rơi về brand-900 của :root
      — gần như đen trên nền tối. */
@@ -259,9 +259,9 @@
   --bg-dark-strong: var(--color-gray-700);
   --bg-disabled: var(--color-gray-800);
 
-  --bg-warning: var(--color-orange-600);
-  --bg-warning-medium: var(--color-orange-900);
-  --bg-warning-strong: var(--color-orange-700);
+  --bg-warning: var(--color-yellow-500);
+  --bg-warning-medium: var(--color-yellow-900);
+  --bg-warning-strong: var(--color-yellow-600);
   --bg-success: var(--color-green-600);
   --bg-success-soft: var(--color-green-950);
   --bg-danger: var(--color-red-700);
@@ -284,10 +284,10 @@
   --border-brand-light: var(--color-brand-500);
   --border-success-subtle: var(--color-green-900);
   --border-danger-subtle: var(--color-red-900);
-  --border-warning-subtle: var(--color-orange-900);
+  --border-warning-subtle: var(--color-yellow-900);
   --border-success: var(--color-green-600);
   --border-danger: var(--color-red-600);
-  --border-warning: var(--color-orange-500);
+  --border-warning: var(--color-yellow-500);
   --border-info: var(--color-brand-600);
 
   /* 20 token bổ sung — giá trị mode Modern (dark) của Figma */
@@ -295,8 +295,8 @@
   --bg-gray: var(--color-gray-600);
   --bg-danger-medium: var(--color-red-900);
   --bg-success-medium: var(--color-green-900);
-  --bg-warning-soft: var(--color-orange-950);
-  --bg-warning-strongest: var(--color-orange-800);
+  --bg-warning-soft: var(--color-yellow-950);
+  --bg-warning-strongest: var(--color-yellow-700);
 
   --border-dark: var(--color-gray-600);
   --border-dark-subtle: var(--color-gray-700);
