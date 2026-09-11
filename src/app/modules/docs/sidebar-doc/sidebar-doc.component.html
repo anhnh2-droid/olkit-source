@@ -48,7 +48,7 @@
 
     <div class="space-y-1">
       <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
-        <ol-icon name="alert-circle" size="xs" class="text-amber-600" />
+        <ol-icon name="info" size="xs" class="text-amber-600" />
         <span>Lưu ý khi dùng</span>
       </div>
       <p class="text-xs text-body leading-relaxed">
@@ -120,7 +120,7 @@
           <!-- 2. Navigation List Items (Figma Component Set #1149:82699) -->
           <ol-sidebar-group [title]="isSidebarCollapsed() ? '' : 'QUẢN LÝ HỆ THỐNG'">
             <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-            <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+            <ol-sidebar-item icon="bookmark">Lớp học số</ol-sidebar-item>
 
             <!-- Submenu Accordion: Bài tập -->
             <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="isSubmenuOpen()">
@@ -130,11 +130,11 @@
               <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
             </ol-sidebar-submenu>
 
-            <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger"
+            <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger"
               >Tin nhắn</ol-sidebar-item
             >
             <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
-            <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+            <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
           </ol-sidebar-group>
 
           <!-- 3. Footer: Utility Action Buttons (Figma #1149:82654) -->
@@ -160,7 +160,7 @@
                   class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl cursor-pointer"
                   title="Tuỳ chỉnh"
                 >
-                  <ol-icon name="adjustments-vertical" size="sm"></ol-icon>
+                  <ol-icon name="cog" size="sm"></ol-icon>
                 </button>
               </div>
             } @else {
@@ -272,7 +272,7 @@
               "
               title="Giao dịch"
             >
-              <ol-icon name="cash-register" size="md"></ol-icon>
+              <ol-icon name="calculator" size="md"></ol-icon>
             </button>
             <button
               type="button"
@@ -367,18 +367,18 @@
             <!-- Navigation List Items -->
             <div class="space-y-1">
               <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-              <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+              <ol-sidebar-item icon="bookmark">Lớp học số</ol-sidebar-item>
               <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
                 <ol-sidebar-item [dot]="true">Học liệu số</ol-sidebar-item>
                 <ol-sidebar-item [dot]="true">Kiểm tra đánh giá</ol-sidebar-item>
                 <ol-sidebar-item [dot]="true">Báo cáo</ol-sidebar-item>
                 <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
               </ol-sidebar-submenu>
-              <ol-sidebar-item icon="inbox-full" [badge]="'4'" badgeTheme="danger"
+              <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger"
                 >Tin nhắn</ol-sidebar-item
               >
               <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
-              <ol-sidebar-item icon="user-headset">Hỗ trợ trực tuyến</ol-sidebar-item>
+              <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
             </div>
           </div>
 
@@ -395,7 +395,7 @@
                 <div class="text-2xs text-gray-400 truncate">Giáo viên Toán</div>
               </div>
             </div>
-            <ol-icon name="chevron-sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
+            <ol-icon name="sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
           </div>
         </div>
 
@@ -477,7 +477,7 @@
                 <div class="text-2xs text-gray-400">Giáo viên Toán</div>
               </div>
             </div>
-            <ol-icon name="chevron-sort" size="xs" class="text-gray-400"></ol-icon>
+            <ol-icon name="sort" size="xs" class="text-gray-400"></ol-icon>
           </div>
           <p class="text-2xs text-gray-400">Card người dùng chuyển đổi tài khoản</p>
         </div>
@@ -506,7 +506,7 @@
               <ol-icon name="check-circle" size="sm" class="text-gray-400"></ol-icon>
               <span class="text-sm font-medium">Trang chủ</span>
             </div>
-            <ol-icon name="angle-down" size="xs" class="text-gray-400"></ol-icon>
+            <ol-icon name="chevron-down" size="xs" class="text-gray-400"></ol-icon>
           </div>
         </div>
 
@@ -522,7 +522,7 @@
               <ol-icon name="check-circle" size="sm" class="text-brand-700"></ol-icon>
               <span class="text-sm">Bài tập</span>
             </div>
-            <ol-icon name="angle-down" size="xs" class="text-brand-700"></ol-icon>
+            <ol-icon name="chevron-down" size="xs" class="text-brand-700"></ol-icon>
           </div>
         </div>
 

@@ -98,7 +98,7 @@ export class BannerDocComponent {
   variant="gradient"
   [showBadge]="true"
   badgeText="Hot"
-  icon="bullhorn">
+  icon="megaphone">
   Flash Sale 50% - Chỉ còn 2 giờ!
 </ol-banner>`;
 
@@ -188,7 +188,7 @@ import { OlBannerComponent } from '@edmicro/olkit';
       variant="gradient"
       [showBadge]="true"
       badgeText="Hot"
-      icon="bullhorn">
+      icon="megaphone">
       Flash Sale 50% - Chỉ còn 2 giờ!
     </ol-banner>
   \`,

@@ -133,10 +133,10 @@ export class FilterGroupDemoComponent {
 
   readonly navigationTwoButtonsCode = `<ol-button-group size="sm">
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="angle-left" size="xs" />
+    <ol-icon name="chevron-left" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="angle-right" size="xs" />
+    <ol-icon name="chevron-right" size="xs" />
   </button>
 </ol-button-group>`;
 
@@ -170,24 +170,24 @@ export class FilterGroupDemoComponent {
     <span>Tải xuống</span>
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:bg-neutral-secondary">
-    <ol-icon name="dots-horizontal" size="xs" />
+    <ol-icon name="more-horizontal" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly withBadgeCode = `<ol-button-group size="sm">
   <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
-    <ol-icon name="envelope" size="xs" />
+    <ol-icon name="mail" size="xs" />
     <span>Tin nhắn</span>
     <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="angle-down" size="xs" />
+    <ol-icon name="chevron-down" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly numbersPaginationCode = `<ol-button-group size="sm">
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="angle-left" size="xs" />
+    <ol-icon name="chevron-left" size="xs" />
   </button>
   @for (p of [2, 3, 4, 5, 6, 7, 8, 9, 10]; track p) {
     <button
@@ -201,7 +201,7 @@ export class FilterGroupDemoComponent {
     </button>
   }
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="angle-right" size="xs" />
+    <ol-icon name="chevron-right" size="xs" />
   </button>
 </ol-button-group>`;
 
@@ -231,10 +231,10 @@ export class FilterGroupDemoComponent {
     <ol-icon name="align-left" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="align-center" size="xs" />
+    <ol-icon name="text-align-center" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="align-justify" size="xs" />
+    <ol-icon name="text-align-justify" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
@@ -254,16 +254,16 @@ export class FilterGroupDemoComponent {
     <ol-icon name="align-left" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="align-center" size="xs" />
+    <ol-icon name="text-align-center" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="align-justify" size="xs" />
+    <ol-icon name="text-align-justify" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
-    <ol-icon name="dots-horizontal" size="xs" />
+    <ol-icon name="more-horizontal" size="xs" />
   </button>
 </ol-button-group>`;
 

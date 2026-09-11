@@ -176,7 +176,7 @@ export class SpeedDialBasicDemoComponent {
   readonly customTemplateCode = `<ol-speed-dial color="brand" direction="top">
   <ol-speed-dial-item 
     label="Chia sẻ" 
-    icon="share-2" 
+    icon="share" 
     (onClick)="onAction('Chia sẻ')"
   ></ol-speed-dial-item>
   <ol-speed-dial-item 
