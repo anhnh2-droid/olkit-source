@@ -140,7 +140,12 @@
       </div>
     }
 
-    <!-- Status Dot -->
+    <!-- Status Dot
+         Figma `ol-avatar-dot` (#1146:5625) có trục Status=[Online|Offline|
+         Alternative]: Online #007A55 (bg-success-surface), Offline #EC003F
+         (bg-danger-surface). `busy` và `away` KHÔNG có trong Figma nên giữ
+         bậc số cho tới khi thiết kế định nghĩa, cùng cách đã áp cho
+         ol-speed-dial và ol-spinner. -->
     @if (status()) {
       <span
         class="absolute rounded-full ring-2 ring-buffer shrink-0"
@@ -153,8 +158,8 @@
         [class.h-3]="size() === 'lg'"
         [class.w-4]="size() === 'xl' || size() === '2xl'"
         [class.h-4]="size() === 'xl' || size() === '2xl'"
-        [class.bg-green-700]="status() === 'online'"
-        [class.bg-red-700]="status() === 'offline'"
+        [class.bg-success-surface]="status() === 'online'"
+        [class.bg-danger-surface]="status() === 'offline'"
         [class.bg-gray-surface]="status() === 'alternative'"
         [class.bg-red-500]="status() === 'busy'"
         [class.bg-amber-400]="status() === 'away'"

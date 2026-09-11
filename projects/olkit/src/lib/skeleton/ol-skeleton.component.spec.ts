@@ -216,8 +216,10 @@ describe('OlSkeletonComponent', () => {
   describe('Base classes', () => {
     it('should always have base background classes', () => {
       const div = compiled.querySelector('div');
-      expect(div?.classList.contains('bg-gray-200')).toBe(true);
-      expect(div?.classList.contains('dark:bg-gray-700')).toBe(true);
+      // Token `bg-neutral-quaternary` (#E5E7EB sáng) tự đổi theo chế độ tối nên
+      // không còn cặp `dark:` viết tay như trước.
+      expect(div?.classList.contains('bg-neutral-quaternary')).toBe(true);
+      expect(div?.classList.contains('bg-gray-200')).toBe(false);
     });
 
     it('should have inline-block display', () => {

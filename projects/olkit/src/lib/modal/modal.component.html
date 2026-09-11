@@ -1,7 +1,7 @@
 @if (isOpen()) {
   <div
     (click)="onBackdropClick($event)"
-    class="fixed inset-0 z-modal overflow-y-auto overflow-x-hidden flex w-full h-full bg-gray-900/60 dark:bg-gray-950/80 backdrop-blur-xs transition-opacity duration-200"
+    class="fixed inset-0 z-modal overflow-y-auto overflow-x-hidden flex w-full h-full bg-overlay-backdrop backdrop-blur-xs transition-opacity duration-200"
     [class]="placementClasses()"
   >
     <div

@@ -2,9 +2,8 @@
   @for (star of [].constructor(max()); track $index) {
     <svg
       class="w-4 h-4 ms-1"
-      [class.text-yellow-300]="$index < rating()"
-      [class.text-gray-300]="$index >= rating()"
-      [class.dark:text-gray-500]="$index >= rating()"
+      [class.text-warning]="$index < rating()"
+      [class.text-fg-disabled]="$index >= rating()"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
