@@ -345,10 +345,10 @@ export class BottomNavVariantsComponent {
     >
       <ol-icon name="video" size="sm"></ol-icon>
     </button>
-    <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Cảm xúc">
+    <button type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Cảm xúc">
       <ol-icon name="file-smile" size="sm"></ol-icon>
     </button>
-    <button type="button" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tuỳ chỉnh">
+    <button type="button" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" title="Tuỳ chỉnh">
       <ol-icon name="cog" size="sm"></ol-icon>
     </button>
 

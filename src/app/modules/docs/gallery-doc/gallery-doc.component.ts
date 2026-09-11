@@ -162,7 +162,7 @@ export class GalleryPortraitDemoComponent {}`;
     ></ol-gallery-item>
   </ol-gallery>
 
-  <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
+  <div class="text-xs text-brand-600 dark:text-brand-400 font-medium">
     Ảnh đang chọn: {{ selectedItemTitle() }}
   </div>
 </div>`;
@@ -184,21 +184,21 @@ export class GalleryInteractiveDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="photo" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <ol-icon name="photo" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
   <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
     Tài liệu và hình ảnh hoạt động sẽ hiển thị ở đây khi được tải lên.
   </p>
   <ol-button color="brand" size="sm">Tải ảnh lên ngay</ol-button>
 </div>`;
 
   readonly skeletonStateHtml = `<div class="grid grid-cols-3 gap-4 max-w-2xl animate-pulse">
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
 </div>`;
 
   readonly galleryApiProperties: DocApiProperty[] = [

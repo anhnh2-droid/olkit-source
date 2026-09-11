@@ -87,11 +87,11 @@ export class BreadcrumbDropdownExampleComponent {}`;
   readonly withGroupButtonsCode = `<!-- Type = With group buttons (Figma #1148:31334) -->
 <div class="flex items-center gap-3">
   <!-- Điều hướng nút nhóm Trước / Sau -->
-  <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-slate-700 overflow-hidden divide-x divide-gray-200 dark:divide-slate-700">
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+  <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700">
+    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
       <ol-icon name="chevron-left" size="xs" />
     </button>
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
       <ol-icon name="chevron-right" size="xs" />
     </button>
   </div>
