@@ -19,6 +19,8 @@ import { DatepickerPopupComponent } from './components/datepicker-popup/datepick
 import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
+let uniqueDatepickerId = 0;
+
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
@@ -41,6 +43,17 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 export class DatepickerComponent implements ControlValueAccessor {
   readonly state = inject(DatepickerStateService);
   private readonly hostEl = inject(ElementRef);
+
+  /** Id do nơi gọi truyền; trống thì dùng id tự sinh bên dưới. */
+  readonly id = input<string>('');
+
+  /**
+   * Id thực dùng cho ô nhập. Trước đây `ol-datepicker` là component form DUY
+   * NHẤT không có id: nhãn `<label>` không có `for` nên trình đọc màn hình
+   * không nối được nhãn với ô, và bấm vào nhãn cũng không focus.
+   */
+  private readonly generatedId = `ol-datepicker-${++uniqueDatepickerId}`;
+  readonly inputId = computed(() => this.id() || this.generatedId);
 
   // Inputs & Models
   readonly value = model<Date | null>(null);
