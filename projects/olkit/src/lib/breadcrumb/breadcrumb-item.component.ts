@@ -31,15 +31,22 @@ export class BreadcrumbItemComponent {
   readonly showSeparator = input<boolean>(true);
   readonly separator = input<BreadcrumbSeparator | null>(null);
 
-  private readonly parentBreadcrumb = inject(forwardRef(() => BreadcrumbComponent), {
-    optional: true,
-  });
+  private readonly parentBreadcrumb = inject(
+    forwardRef(() => BreadcrumbComponent),
+    {
+      optional: true,
+    },
+  );
 
-  readonly isCurrent = computed(() => this.current() || this.active() || this.status() === 'active');
+  readonly isCurrent = computed(
+    () => this.current() || this.active() || this.status() === 'active',
+  );
 
   readonly effectiveSeparator = computed<BreadcrumbSeparator>(() => {
     return this.separator() || this.parentBreadcrumb?.separator() || 'chevron';
   });
 
-  readonly isLink = computed(() => !this.isCurrent() && (this.routerLink() !== null || this.href() !== null));
+  readonly isLink = computed(
+    () => !this.isCurrent() && (this.routerLink() !== null || this.href() !== null),
+  );
 }

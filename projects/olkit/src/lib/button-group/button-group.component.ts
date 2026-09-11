@@ -13,7 +13,7 @@ export type ButtonGroupColor = 'gray' | 'white' | 'brand';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'containerClasses()',
-    'role': 'group',
+    role: 'group',
   },
 })
 export class ButtonGroupComponent {
@@ -50,7 +50,7 @@ export class ButtonGroupComponent {
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
         '[&>*:only-child]:rounded-xl',
-        '[&>*:only-child_button]:rounded-xl'
+        '[&>*:only-child_button]:rounded-xl',
       );
     } else {
       // Horizontal corner radiuses
@@ -62,7 +62,7 @@ export class ButtonGroupComponent {
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
         '[&>*:only-child]:rounded-xl',
-        '[&>*:only-child_button]:rounded-xl'
+        '[&>*:only-child_button]:rounded-xl',
       );
     }
 
@@ -71,10 +71,9 @@ export class ButtonGroupComponent {
       '[&>*]:hover:z-10',
       '[&>*]:focus-within:z-20',
       '[&>*_button]:hover:z-10',
-      '[&>*_button]:focus:z-20'
+      '[&>*_button]:focus:z-20',
     );
 
     return classes.join(' ');
   });
 }
-

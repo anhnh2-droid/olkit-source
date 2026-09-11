@@ -1,18 +1,8 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type BreadcrumbVariant =
-  | 'default'
-  | 'background'
-  | 'with-dropdown'
-  | 'with-group-buttons'
-  | 'only-buttons'
-  | 'with-badge';
+  'default' | 'background' | 'with-dropdown' | 'with-group-buttons' | 'only-buttons' | 'with-badge';
 export type BreadcrumbSeparator = 'chevron' | 'slash' | 'arrow' | 'dot';
 
 @Component({
@@ -30,9 +20,7 @@ export class BreadcrumbComponent {
   readonly separator = input<BreadcrumbSeparator>('chevron');
   readonly contained = input<boolean>(false); // alias for variant="background"
 
-  readonly isBackground = computed(
-    () => this.variant() === 'background' || this.contained()
-  );
+  readonly isBackground = computed(() => this.variant() === 'background' || this.contained());
 
   readonly navClasses = computed(() => {
     const base = 'flex items-center text-sm font-medium';
