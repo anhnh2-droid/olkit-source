@@ -86,7 +86,7 @@ export class DropdownComponent {
         reference,
         floating,
         (coordinates) => this.positioning.applyPosition(floating, coordinates),
-        options
+        options,
       );
     });
 
@@ -126,7 +126,11 @@ export class DropdownComponent {
     if (ac === true || ac === 'inside') {
       const target = event.target as HTMLElement | null;
       const menuEl = this.menuRef()?.nativeElement;
-      if (target && menuEl?.contains(target) && target.closest('ol-dropdown-item, [role="menuitem"]')) {
+      if (
+        target &&
+        menuEl?.contains(target) &&
+        target.closest('ol-dropdown-item, [role="menuitem"]')
+      ) {
         this.hide();
       }
     }

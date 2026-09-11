@@ -7,9 +7,9 @@
     <div class="flex items-center gap-1.5 text-xs text-body w-full sm:w-auto">
       <div
         class="w-2 h-2 rounded-full"
-        [class.bg-emerald-500]="canApply()"
+        [class.bg-success-surface]="canApply()"
         [class.bg-amber-500]="!canApply() && state.rangeStart()"
-        [class.bg-gray-300]="!state.rangeStart()"
+        [class.bg-neutral-quaternary]="!state.rangeStart()"
       ></div>
       <span class="font-medium truncate select-none">{{ rangeSummaryText() }}</span>
     </div>
@@ -36,7 +36,7 @@
         type="button"
         [disabled]="!canApply()"
         (click)="onApply()"
-        class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold text-white bg-brand-700 hover:bg-brand-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-all cursor-pointer select-none"
+        class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-semibold text-white bg-brand hover:bg-brand-strong disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-all cursor-pointer select-none"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -66,7 +66,7 @@
     <button
       type="button"
       (click)="onToday()"
-      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-brand-700 rounded-xl hover:bg-brand-800 focus:outline-hidden focus:ring-2 focus:ring-brand-200 transition-colors cursor-pointer text-center select-none shadow-xs"
+      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-white bg-brand rounded-xl hover:bg-brand-800 focus:outline-hidden focus:ring-2 focus:ring-brand-200 transition-colors cursor-pointer text-center select-none shadow-xs"
     >
       <svg
         class="w-4 h-4"
