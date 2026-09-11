@@ -82,6 +82,13 @@
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
   --text-6xl: 3.75rem;
+  /* Ba cỡ lớn nhất — Figma có 27 text style dùng chúng (text-7xl/8xl/9xl ×
+     9 weight) và biến typography/font-size/text-7xl|8xl|9xl alias tới
+     font/size/7xl|8xl|9xl. Code trước đây dừng ở 6xl nên rơi về mặc định
+     Tailwind, không ai kiểm được. */
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+  --text-9xl: 8rem;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
