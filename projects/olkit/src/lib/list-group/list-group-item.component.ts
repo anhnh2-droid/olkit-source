@@ -14,6 +14,10 @@ export class ListGroupItemComponent {
   readonly itemClick = output<MouseEvent>();
 
   handleClick(event: MouseEvent): void {
-    // Logic to be implemented
+    // Trước đây thân hàm rỗng nên `itemClick` không bao giờ phát, dù docs đã
+    // bind ở ba chỗ và bảng API vẫn hứa "phát ra khi người dùng bấm".
+    // Cùng khuôn với `ol-dropdown-item`: mục bị khoá thì nuốt sự kiện.
+    if (this.disabled()) return;
+    this.itemClick.emit(event);
   }
 }
