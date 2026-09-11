@@ -68,4 +68,59 @@ describe('CheckboxComponent', () => {
     fixture.detectChanges();
     expect(o().classList.contains('bg-brand')).toBe(true);
   });
+
+  /**
+   * `text-heading` từng nằm trong chuỗi `class` TĨNH của nhãn còn
+   * `text-fg-disabled` gắn qua `[class.X]`, nên khi `disabled` cả hai cùng nằm
+   * trên thẻ và trình duyệt chọn theo THỨ TỰ LUẬT trong file CSS — nhãn của ô
+   * bị khoá vẫn đen như thường. Hai class phải LOẠI TRỪ nhau.
+   */
+  describe('màu chữ nhãn loại trừ theo disabled', () => {
+    const MAU = ['text-heading', 'text-fg-disabled'] as const;
+
+    const nhan = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('span.font-medium') as HTMLElement;
+
+    const mauDangCo = () => {
+      const co = [...nhan().classList];
+      return MAU.filter((m) => co.includes(m));
+    };
+
+    /**
+     * Template có HAI nhánh nhãn — `card()` và nhánh mặc định — nên phải kiểm
+     * cả hai. Nhánh `card` từng bị bỏ sót: nhãn thẻ kiểu card vẫn đen khi ô đã
+     * bị khoá, dù nền và viền đều đã chuyển sang trạng thái tắt.
+     */
+    for (const card of [false, true]) {
+      it(`card=${card} · không disabled — nhãn dùng text-heading`, () => {
+        fixture.componentRef.setInput('card', card);
+        fixture.componentRef.setInput('label', 'Đồng ý điều khoản');
+        fixture.detectChanges();
+
+        expect({ card, mau: mauDangCo() }).toEqual({ card, mau: ['text-heading'] });
+      });
+
+      it(`card=${card} · disabled — nhãn dùng text-fg-disabled`, () => {
+        fixture.componentRef.setInput('card', card);
+        fixture.componentRef.setInput('label', 'Đồng ý điều khoản');
+        fixture.componentRef.setInput('disabled', true);
+        fixture.detectChanges();
+
+        expect({ card, mau: mauDangCo() }).toEqual({ card, mau: ['text-fg-disabled'] });
+      });
+    }
+
+    it('không bao giờ có hai class màu chữ cùng lúc ở mọi tổ hợp', () => {
+      for (const card of [false, true]) {
+        for (const tat of [false, true]) {
+          fixture.componentRef.setInput('card', card);
+          fixture.componentRef.setInput('label', 'Đồng ý điều khoản');
+          fixture.componentRef.setInput('disabled', tat);
+          fixture.detectChanges();
+
+          expect({ card, tat, soMau: mauDangCo().length }).toEqual({ card, tat, soMau: 1 });
+        }
+      }
+    });
+  });
 });

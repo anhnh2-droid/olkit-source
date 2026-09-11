@@ -102,6 +102,52 @@ describe('InputComponent', () => {
     });
   });
 
+  /**
+   * `border-default-medium` từng nằm trong chuỗi `class` TĨNH còn hai class
+   * kia gắn qua `[class.X]`, nên cả hai cùng nằm trên thẻ và trình duyệt chọn
+   * theo THỨ TỰ LUẬT trong file CSS chứ không theo thứ tự class — trạng thái
+   * `error` mất viền đỏ. Ba class viền phải LOẠI TRỪ nhau.
+   */
+  describe('viền loại trừ theo state', () => {
+    const VIEN = ['border-default-medium', 'border-danger', 'border-success'] as const;
+
+    const vienDangCo = () => {
+      const co = [...khung().classList];
+      return VIEN.filter((v) => co.includes(v));
+    };
+
+    const BANG: Record<string, string> = {
+      default: 'border-default-medium',
+      error: 'border-danger',
+      success: 'border-success',
+    };
+
+    for (const [trangThai, mong] of Object.entries(BANG)) {
+      it(`state=${trangThai} mang đúng MỘT class viền: ${mong}`, () => {
+        fixture.componentRef.setInput('state', trangThai);
+        fixture.detectChanges();
+
+        expect({ trangThai, vien: vienDangCo() }).toEqual({ trangThai, vien: [mong] });
+      });
+    }
+
+    it('không bao giờ có hai class viền cùng lúc ở mọi tổ hợp', () => {
+      for (const trangThai of Object.keys(BANG)) {
+        for (const tat of [false, true]) {
+          fixture.componentRef.setInput('state', trangThai);
+          fixture.componentRef.setInput('disabled', tat);
+          fixture.detectChanges();
+
+          expect({ trangThai, tat, soVien: vienDangCo().length }).toEqual({
+            trangThai,
+            tat,
+            soVien: 1,
+          });
+        }
+      }
+    });
+  });
+
   describe('trợ năng', () => {
     it('không khai trùng binding aria trên cùng thẻ', () => {
       fixture.componentRef.setInput('state', 'error');

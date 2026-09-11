@@ -56,9 +56,11 @@
       <ng-content />
       @if (label()) {
         <span
-          class="font-medium text-heading block select-none"
+          class="font-medium block select-none"
           [class.text-sm]="size() === 'sm' || size() === 'md'"
           [class.text-base]="size() === 'lg'"
+          [class.text-heading]="!disabled()"
+          [class.text-fg-disabled]="disabled()"
         >
           {{ label() }}
         </span>
