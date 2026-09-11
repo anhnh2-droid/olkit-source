@@ -7,7 +7,8 @@
 
   <div
     (click)="focusInput()"
-    class="flex flex-wrap items-center gap-1.5 min-h-10.5 p-2 border border-default rounded-xl shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-600 cursor-text"
+    class="flex flex-wrap items-center gap-1.5 border border-default rounded-md shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand-600 cursor-text"
+    [class]="boxSizeClass()"
     [class.bg-neutral-primary]="!disabled()"
     [class.bg-gray-100]="disabled()"
     [class.dark:bg-gray-800]="disabled()"
@@ -49,7 +50,8 @@
       [ngModel]="inputValue()"
       (ngModelChange)="inputValue.set($event)"
       (keydown)="onKeyDown($event)"
-      class="flex-1 min-w-30 bg-transparent border-0 text-sm text-heading outline-hidden py-1 px-1 placeholder:text-body-subtle"
+      class="flex-1 min-w-30 bg-transparent border-0 text-heading outline-hidden py-1 px-1 placeholder:text-body-subtle"
+      [class]="fieldTextClass()"
     />
   </div>
 

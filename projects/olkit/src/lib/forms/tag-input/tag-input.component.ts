@@ -1,8 +1,25 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, computed, input, model, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewChild,
+  computed,
+  input,
+  model,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 let nextTagInputId = 0;
+
+/**
+ * Trục `Size` của Figma `ol-tag-input` (#1149:49173): `[sm|base|lg|xl]`.
+ * Đo Figma — cao 36/40/48/52px, padding 8/10/12/14px, bo góc **12px ở cả bốn
+ * size**, chữ 14px cho sm+base và 16px cho lg+xl. Code trước đây không có
+ * trục size nào và dùng `rounded-xl` (24px).
+ */
+export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 
 @Component({
   selector: 'ol-tag-input',
@@ -28,6 +45,29 @@ export class TagInputComponent {
   readonly helperText = input<string>('');
   readonly maxTags = input<number | undefined>(undefined);
   readonly id = input<string>('');
+  readonly size = input<TagInputSize>('base');
+
+  /**
+   * Gom chiều cao + padding vào MỘT chuỗi thay vì nhiều `[class.X]`: hai class
+   * cùng thuộc tính đều nằm trên thẻ thì trình duyệt chọn theo thứ tự luật CSS
+   * chứ không theo thứ tự class, nên các nhánh phải loại trừ nhau từ chỗ sinh.
+   */
+  readonly boxSizeClass = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'min-h-9 p-2';
+      case 'lg':
+        return 'min-h-12 p-3';
+      case 'xl':
+        return 'min-h-13 p-3.5';
+      default:
+        return 'min-h-10 p-2.5';
+    }
+  });
+
+  readonly fieldTextClass = computed(() =>
+    this.size() === 'lg' || this.size() === 'xl' ? 'text-base' : 'text-sm',
+  );
 
   readonly inputValue = signal<string>('');
 
