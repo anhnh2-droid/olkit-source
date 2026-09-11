@@ -8,7 +8,7 @@ import { DocPlaygroundComponent, PlaygroundControl } from '../../../common/doc-p
 @Component({
   selector: 'app-buttons-doc',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [CommonModule, ButtonComponent, DownloadAppButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent, DocPlaygroundComponent],
   templateUrl: './buttons-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
