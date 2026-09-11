@@ -237,6 +237,8 @@
   --color-dark-line: var(--border-dark, #1E2939);
   --color-dark-line-subtle: var(--border-dark-subtle, #1E2939);
   --color-light-medium: var(--border-light-medium, #F3F4F6);
+  /* Viền đệm tách phần tử khỏi nền (avatar ring, chip chồng nhau). */
+  --color-buffer: var(--border-buffer, #FFFFFF);
   --color-buffer-medium: var(--border-buffer-medium, #FFFFFF);
   --color-buffer-strong: var(--border-buffer-strong, #FFFFFF);
   --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #F9FAFB);

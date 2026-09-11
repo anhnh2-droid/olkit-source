@@ -23,12 +23,12 @@
         [class.h-16]="size() === '2xl'"
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
-        [class.dark:ring-neutral-900]="bordered()"
+        [class.ring-buffer]="bordered()"
         [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
       />
     } @else if (initials() || text()) {
       <div
-        class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-300 font-semibold uppercase"
+        class="relative inline-flex items-center justify-center overflow-hidden bg-neutral-tertiary text-body font-semibold uppercase"
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
@@ -51,14 +51,14 @@
         [class.text-2xl]="size() === '2xl'"
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
-        [class.dark:ring-neutral-900]="bordered()"
+        [class.ring-buffer]="bordered()"
         [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
       >
         {{ initials() || text() }}
       </div>
     } @else {
       <div
-        class="relative inline-flex items-center justify-center overflow-hidden bg-gray-100 dark:bg-neutral-800 text-gray-600 dark:text-neutral-400 font-semibold"
+        class="relative inline-flex items-center justify-center overflow-hidden bg-neutral-tertiary text-body font-semibold"
         [class.rounded-full]="shape() === 'circle'"
         [class.rounded-lg]="shape() === 'rounded' && (size() === 'lg' || size() === 'xl' || size() === '2xl')"
         [class.rounded-md]="shape() === 'rounded' && (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md')"
@@ -74,7 +74,7 @@
         [class.h-16]="size() === '2xl'"
         [class.ring-2]="bordered()"
         [class.ring-white]="bordered()"
-        [class.dark:ring-neutral-900]="bordered()"
+        [class.ring-buffer]="bordered()"
         [ngClass]="{'w-4.5': size() === 'xs', 'h-4.5': size() === 'xs', 'w-3.5': size() === '2xs', 'h-3.5': size() === '2xs'}"
       >
         <ng-content>
@@ -97,7 +97,7 @@
     <!-- Status Dot -->
     @if (status()) {
       <span
-        class="absolute rounded-full ring-2 ring-white dark:ring-neutral-900 shrink-0"
+        class="absolute rounded-full ring-2 ring-buffer shrink-0"
         [class.bottom-0]="statusPosition() === 'bottom-right'"
         [class.right-0]="statusPosition() === 'bottom-right'"
         [class.top-0]="statusPosition() === 'top-right'"
@@ -109,8 +109,7 @@
         [class.h-4]="size() === 'xl' || size() === '2xl'"
         [class.bg-green-700]="status() === 'online'"
         [class.bg-red-700]="status() === 'offline'"
-        [class.bg-gray-300]="status() === 'alternative'"
-        [class.dark:bg-neutral-500]="status() === 'alternative'"
+        [class.bg-gray-surface]="status() === 'alternative'"
         [class.bg-red-500]="status() === 'busy'"
         [class.bg-amber-400]="status() === 'away'"
       [ngClass]="{'w-1.5': size() === 'xs', 'h-1.5': size() === 'xs', 'w-2.5': size() === 'sm', 'h-2.5': size() === 'sm'}"
@@ -122,7 +121,7 @@
       <button
         type="button"
         (click)="onRemoveClick($event)"
-        class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-neutral-200 dark:bg-neutral-700 dark:hover:bg-neutral-600 text-gray-600 dark:text-neutral-200 shadow-sm border border-white dark:border-neutral-900 cursor-pointer transition-transform active:scale-95"
+        class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center rounded-full bg-neutral-tertiary-medium hover:bg-neutral-quaternary text-body shadow-sm border border-buffer cursor-pointer transition-transform active:scale-95"
         [class.w-3]="size() === 'xs'"
         [class.h-3]="size() === 'xs'"
         [class.w-4]="size() === 'base' || size() === 'md'"
@@ -164,7 +163,7 @@
       </span>
       @if (helper() && showHelper()) {
         <span
-          class="text-gray-600 dark:text-neutral-400 truncate"
+          class="text-body truncate"
           [class.text-2xs]="size() === 'xs'"
           [class.text-xs]="size() === 'sm'"
           [class.text-sm]="size() === 'base' || size() === 'md'"
