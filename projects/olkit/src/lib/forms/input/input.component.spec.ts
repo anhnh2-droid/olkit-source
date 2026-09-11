@@ -60,10 +60,19 @@ describe('InputComponent', () => {
   });
 
   describe('trạng thái dùng token semantic', () => {
-    it('mặc định — nền bg-neutral-secondary, viền border-default', () => {
+    it('mặc định — nền bg-neutral-secondary-medium, viền border-default-medium', () => {
       fixture.detectChanges();
-      expect(khung().classList.contains('bg-neutral-secondary')).toBe(true);
-      expect(khung().classList.contains('border-default')).toBe(true);
+      expect(khung().classList.contains('bg-neutral-secondary-medium')).toBe(true);
+      expect(khung().classList.contains('border-default-medium')).toBe(true);
+    });
+
+    // Khoá theo TOKEN chứ không theo hex: hex thuộc về token, đổi token thì
+    // component phải đổi theo mà không cần sửa test.
+    it('không còn palette thô — mọi màu đi qua token semantic', () => {
+      fixture.detectChanges();
+      const html = (fixture.nativeElement as HTMLElement).innerHTML;
+      expect(html).not.toMatch(/\b(?:bg|text|border|ring|placeholder)-gray-\d{2,3}\b/);
+      expect(html).not.toMatch(/\bbg-gray-\d+\/\d+\b/);
     });
 
     it('success — nền bg-success-soft, chữ text-fg-success-strong', () => {
