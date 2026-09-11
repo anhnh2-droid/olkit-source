@@ -68,7 +68,7 @@ export class MyFormComponent {
 
   readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
 <ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />
-<ol-floating-label size="md" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
+<ol-floating-label size="base" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
 <ol-floating-label size="lg" label="Kích thước lớn (Large)" [(value)]="valLg" />`;
 
   readonly statesHtml = `<!-- Trạng thái Validation & Disabled -->
@@ -124,8 +124,8 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Cấp kích thước chiều cao và cỡ chữ: sm (36px), md (40px chuẩn), lg (48px).',
     },
     {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-export type InputSize = 'sm' | 'md' | 'lg' | 'xl';
+export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
 export type InputState = 'default' | 'error' | 'success' | 'warning';
 
 let nextInputId = 0;
@@ -25,7 +25,7 @@ export class InputComponent {
   readonly helperText = input<string>('');
   readonly disabled = input<boolean>(false);
   readonly readonly = input<boolean>(false);
-  readonly size = input<InputSize>('md');
+  readonly size = input<InputSize>('base');
   readonly state = input<InputState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
@@ -44,9 +44,7 @@ export class InputComponent {
   readonly helperId = computed(() => `${this.inputId()}-helper`);
 
   /** Nối ô nhập với dòng gợi ý/lỗi cho trình đọc màn hình. */
-  readonly describedBy = computed(() =>
-    this.helperText() ? this.helperId() : null
-  );
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
 
   /** Báo trạng thái lỗi cho công nghệ trợ giúp. */
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
@@ -61,8 +59,7 @@ export class InputComponent {
    */
   readonly paddingClasses = computed(() => {
     const coIconTrai = this.leftIcon() && !this.addOnIcon();
-    const coIconPhai =
-      this.rightIcon() || this.state() === 'error' || this.state() === 'success';
+    const coIconPhai = this.rightIcon() || this.state() === 'error' || this.state() === 'success';
 
     const classes: string[] = [];
     if (!coIconTrai) {
@@ -87,5 +84,3 @@ export class InputComponent {
     return classes.join(' ');
   });
 }
-
-

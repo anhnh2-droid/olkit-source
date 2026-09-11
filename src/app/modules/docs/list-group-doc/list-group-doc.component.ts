@@ -200,7 +200,7 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="NL" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="NL" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-gray-900 dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
             <div class="text-xs text-gray-400 truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
@@ -216,7 +216,7 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="MA" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-gray-900 dark:text-white truncate">Cô Trần Minh Anh</div>
             <div class="text-xs text-gray-400 truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
@@ -232,7 +232,7 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="HT" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-gray-900 dark:text-white truncate">Thầy Lê Hải Triều</div>
             <div class="text-xs text-gray-400 truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>

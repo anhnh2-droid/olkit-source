@@ -120,7 +120,7 @@ export class NavbarDocComponent {
 
   <!-- 4. Mobile Drawer Content -->
   <div slot="mobile-user" class="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
-    <ol-avatar text="HL" size="md" color="brand"></ol-avatar>
+    <ol-avatar text="HL" size="base" color="brand"></ol-avatar>
     <div>
       <div class="text-sm font-semibold text-gray-900 dark:text-white">Hoàng Long</div>
       <div class="text-xs text-gray-400">long.nh@onluyen.vn (Giáo viên)</div>
@@ -229,7 +229,7 @@ export class NavbarStandardComponent {
 <div class="w-full max-w-95 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-xl space-y-4">
   <!-- 1. Avatar & User Profile -->
   <div class="flex items-center gap-3">
-    <ol-avatar text="MA" size="md" color="brand"></ol-avatar>
+    <ol-avatar text="MA" size="base" color="brand"></ol-avatar>
     <div>
       <div class="text-sm font-semibold text-gray-900 dark:text-white">Nguyễn Minh Anh</div>
       <div class="text-xs text-gray-500">giaovien@onluyen.vn</div>

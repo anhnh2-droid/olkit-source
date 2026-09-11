@@ -5,7 +5,7 @@ import { ButtonComponent, ButtonSize } from './button.component';
 const ICON_PX_WITH_TEXT: Record<ButtonSize, number> = {
   xs: 14,
   sm: 16,
-  md: 16,
+  base: 16,
   lg: 16,
   xl: 20,
 };
@@ -13,7 +13,7 @@ const ICON_PX_WITH_TEXT: Record<ButtonSize, number> = {
 const ICON_PX_ICON_ONLY: Record<ButtonSize, number> = {
   xs: 14,
   sm: 16,
-  md: 20,
+  base: 20,
   lg: 20,
   xl: 20,
 };

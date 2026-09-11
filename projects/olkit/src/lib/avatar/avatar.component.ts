@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl';
+export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type AvatarShape = 'rounded' | 'circle';
 export type AvatarStatus = 'online' | 'offline' | 'alternative' | 'busy' | 'away';
 
@@ -36,4 +36,3 @@ export class AvatarComponent {
     this.remove.emit(event);
   }
 }
-

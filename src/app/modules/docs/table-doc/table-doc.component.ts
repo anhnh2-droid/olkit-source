@@ -802,7 +802,7 @@ export class LoadingSkeletonTableComponent {
     Bấm "Giao bài mới" để tạo bài tập đầu tiên cho lớp học của bạn.
   </p>
   <div class="mt-4">
-    <ol-button color="brand" size="md">
+    <ol-button color="brand" size="base">
       <ol-icon name="plus" size="xs" class="mr-1.5"></ol-icon>
       <span>Giao bài mới</span>
     </ol-button>

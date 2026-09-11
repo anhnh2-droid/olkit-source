@@ -10,7 +10,7 @@ const SIZE_SPEC: Record<InputSize, { cao: string; padding: string; chu: string }
   // Figma: sm cao 36px, padding ngang 10px, chữ 14px
   sm: { cao: 'h-9', padding: 'px-2.5', chu: 'text-sm' },
   // Figma gọi là "base": cao 40px, padding 12px, chữ 14px
-  md: { cao: 'h-10', padding: 'px-3', chu: 'text-sm' },
+  base: { cao: 'h-10', padding: 'px-3', chu: 'text-sm' },
   // Figma: lg cao 48px, padding 14px, chữ 16px
   lg: { cao: 'h-12', padding: 'px-3.5', chu: 'text-base' },
   // Figma: xl cao 52px, padding 16px, chữ 16px

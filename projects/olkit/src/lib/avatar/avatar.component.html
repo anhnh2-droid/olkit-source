@@ -1,6 +1,6 @@
 <div
   class="inline-flex items-center"
-  [class.gap-2]="size() === 'xs' || size() === 'sm' || size() === 'base' || size() === 'md'"
+  [class.gap-2]="size() === 'xs' || size() === 'sm' || size() === 'base'"
   [ngClass]="{
     'gap-1.5': size() === '2xs',
     'gap-2.5': size() === 'lg' || size() === 'xl' || size() === '2xl',
@@ -19,16 +19,12 @@
         "
         [class.rounded-md]="
           shape() === 'rounded' &&
-          (size() === '2xs' ||
-            size() === 'xs' ||
-            size() === 'sm' ||
-            size() === 'base' ||
-            size() === 'md')
+          (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base')
         "
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
-        [class.w-8]="size() === 'base' || size() === 'md'"
-        [class.h-8]="size() === 'base' || size() === 'md'"
+        [class.w-8]="size() === 'base'"
+        [class.h-8]="size() === 'base'"
         [class.w-11]="size() === 'lg'"
         [class.h-11]="size() === 'lg'"
         [class.w-14]="size() === 'xl'"
@@ -54,20 +50,16 @@
         "
         [class.rounded-md]="
           shape() === 'rounded' &&
-          (size() === '2xs' ||
-            size() === 'xs' ||
-            size() === 'sm' ||
-            size() === 'base' ||
-            size() === 'md')
+          (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base')
         "
         [class.text-[8px]]="size() === '2xs'"
         [class.text-[9px]]="size() === 'xs'"
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
         [class.text-xs]="size() === 'sm'"
-        [class.w-8]="size() === 'base' || size() === 'md'"
-        [class.h-8]="size() === 'base' || size() === 'md'"
-        [class.text-sm]="size() === 'base' || size() === 'md'"
+        [class.w-8]="size() === 'base'"
+        [class.h-8]="size() === 'base'"
+        [class.text-sm]="size() === 'base'"
         [class.w-11]="size() === 'lg'"
         [class.h-11]="size() === 'lg'"
         [class.text-lg]="size() === 'lg'"
@@ -97,16 +89,12 @@
         "
         [class.rounded-md]="
           shape() === 'rounded' &&
-          (size() === '2xs' ||
-            size() === 'xs' ||
-            size() === 'sm' ||
-            size() === 'base' ||
-            size() === 'md')
+          (size() === '2xs' || size() === 'xs' || size() === 'sm' || size() === 'base')
         "
         [class.w-6]="size() === 'sm'"
         [class.h-6]="size() === 'sm'"
-        [class.w-8]="size() === 'base' || size() === 'md'"
-        [class.h-8]="size() === 'base' || size() === 'md'"
+        [class.w-8]="size() === 'base'"
+        [class.h-8]="size() === 'base'"
         [class.w-11]="size() === 'lg'"
         [class.h-11]="size() === 'lg'"
         [class.w-14]="size() === 'xl'"
@@ -152,8 +140,8 @@
         [class.bottom-0]="statusPosition() === 'bottom-right'"
         [class.right-0]="statusPosition() === 'bottom-right'"
         [class.top-0]="statusPosition() === 'top-right'"
-        [class.w-2]="size() === 'base' || size() === 'md'"
-        [class.h-2]="size() === 'base' || size() === 'md'"
+        [class.w-2]="size() === 'base'"
+        [class.h-2]="size() === 'base'"
         [class.w-3]="size() === 'lg'"
         [class.h-3]="size() === 'lg'"
         [class.w-4]="size() === 'xl' || size() === '2xl'"
@@ -180,8 +168,8 @@
         class="absolute -top-1 -right-1 z-10 inline-flex items-center justify-center rounded-full bg-neutral-tertiary-medium hover:bg-neutral-quaternary text-body shadow-sm border border-buffer cursor-pointer transition-transform active:scale-95"
         [class.w-3]="size() === 'xs'"
         [class.h-3]="size() === 'xs'"
-        [class.w-4]="size() === 'base' || size() === 'md'"
-        [class.h-4]="size() === 'base' || size() === 'md'"
+        [class.w-4]="size() === 'base'"
+        [class.h-4]="size() === 'base'"
         [class.w-5]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
         [class.h-5]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
         aria-label="Remove avatar"
@@ -198,8 +186,8 @@
           viewBox="0 0 24 24"
           stroke-width="2.5"
           [ngClass]="{
-            'w-2.5': size() === 'base' || size() === 'md',
-            'h-2.5': size() === 'base' || size() === 'md',
+            'w-2.5': size() === 'base',
+            'h-2.5': size() === 'base',
           }"
         >
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -214,7 +202,7 @@
       <span
         class="font-medium text-heading truncate"
         [class.text-xs]="size() === 'xs' || size() === 'sm'"
-        [class.text-base]="size() === 'base' || size() === 'md' || size() === 'lg'"
+        [class.text-base]="size() === 'base' || size() === 'lg'"
         [class.text-xl]="size() === 'xl' || size() === '2xl'"
       >
         {{ name() }}
@@ -224,7 +212,7 @@
           class="text-body truncate"
           [class.text-2xs]="size() === 'xs'"
           [class.text-xs]="size() === 'sm'"
-          [class.text-sm]="size() === 'base' || size() === 'md'"
+          [class.text-sm]="size() === 'base'"
           [class.text-base]="size() === 'lg'"
           [class.text-lg]="size() === 'xl' || size() === '2xl'"
         >

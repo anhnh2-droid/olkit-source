@@ -2,7 +2,7 @@
   class="flex items-center rtl:space-x-reverse"
   [class.-space-x-2]="size() === 'xs' || size() === 'sm'"
   [class.-space-x-4]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
-  [ngClass]="{ '-space-x-3.5': size() === 'base' || size() === 'md' }"
+  [ngClass]="{ '-space-x-3.5': size() === 'base' }"
 >
   <ng-content />
 
@@ -12,9 +12,9 @@
       [class.text-2xs]="size() === 'xs' || size() === 'sm'"
       [class.w-6]="size() === 'sm'"
       [class.h-6]="size() === 'sm'"
-      [class.w-8]="size() === 'base' || size() === 'md'"
-      [class.h-8]="size() === 'base' || size() === 'md'"
-      [class.text-xs]="size() === 'base' || size() === 'md'"
+      [class.w-8]="size() === 'base'"
+      [class.h-8]="size() === 'base'"
+      [class.text-xs]="size() === 'base'"
       [class.w-11]="size() === 'lg'"
       [class.h-11]="size() === 'lg'"
       [class.text-sm]="size() === 'lg'"

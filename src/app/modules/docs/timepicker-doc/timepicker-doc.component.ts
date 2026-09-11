@@ -102,7 +102,7 @@ export class MyTimeComponent {
 
   readonly sizesHtml = `<!-- 3 Kích thước Timepicker -->
 <ol-timepicker size="sm" label="Small (32px)" [(value)]="smTime" />
-<ol-timepicker size="md" label="Medium (40px)" [(value)]="mdTime" />
+<ol-timepicker size="base" label="Medium (40px)" [(value)]="mdTime" />
 <ol-timepicker size="lg" label="Large (48px)" [(value)]="lgTime" />`;
 
   readonly addonHtml = `<!-- Khối Add-on Icon & Chữ (Figma Type=Left add-on / Right add-on) -->
@@ -182,8 +182,8 @@ export class MyTimeComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
     },
     {

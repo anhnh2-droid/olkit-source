@@ -19,7 +19,7 @@ export type ButtonColor =
   | 'dark'
   | 'light';
 
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
 
 @Component({
   selector: 'ol-button',
@@ -78,7 +78,7 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 })
 export class ButtonComponent {
   readonly color = input<ButtonColor>('brand');
-  readonly size = input<ButtonSize>('md');
+  readonly size = input<ButtonSize>('base');
   readonly pill = input<boolean>(false);
   readonly outline = input<boolean>(false);
   readonly iconOnly = input<boolean>(false);
@@ -153,7 +153,7 @@ export class ButtonComponent {
         case 'xl':
           classes.push('w-13', 'h-13', 'p-3.5', 'text-base');
           break;
-        case 'md':
+        case 'base':
         default:
           classes.push('w-10', 'h-10', 'p-2', 'text-sm');
           break;
@@ -172,7 +172,7 @@ export class ButtonComponent {
         case 'xl':
           classes.push('px-6.5', 'py-3.5', 'text-base', 'h-13');
           break;
-        case 'md':
+        case 'base':
         default:
           classes.push('px-4.5', 'py-2.5', 'text-sm', 'h-10');
           break;

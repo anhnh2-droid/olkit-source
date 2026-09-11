@@ -33,8 +33,8 @@ export class JumbotronDocComponent {
     variant="gradient"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
-      <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+      <ol-button color="brand" size="base">Luyện thi miễn phí ngay</ol-button>
+      <ol-button color="secondary" size="base">Xem lộ trình học</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -59,8 +59,8 @@ export class JumbotronGradientDemoComponent {}`;
     variant="brand"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="light" size="md">Tham gia ngay</ol-button>
-      <ol-button color="secondary" size="md">Tìm hiểu thêm</ol-button>
+      <ol-button color="light" size="base">Tham gia ngay</ol-button>
+      <ol-button color="secondary" size="base">Tìm hiểu thêm</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -85,8 +85,8 @@ export class JumbotronBrandDemoComponent {}`;
     variant="light"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Đăng ký miễn phí</ol-button>
-      <ol-button color="secondary" size="md">Xem bảng giá</ol-button>
+      <ol-button color="brand" size="base">Đăng ký miễn phí</ol-button>
+      <ol-button color="secondary" size="base">Xem bảng giá</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -111,7 +111,7 @@ export class JumbotronLightDemoComponent {}`;
     variant="dark"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Vào phòng thi</ol-button>
+      <ol-button color="brand" size="base">Vào phòng thi</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;

@@ -71,7 +71,7 @@ import { OlSpinnerComponent, ButtonComponent } from '@edmicro/olkit';
   standalone: true,
   imports: [OlSpinnerComponent, ButtonComponent],
   template: \`
-    <ol-button color="brand" size="md" [disabled]="loading()" (btnClick)="submit()">
+    <ol-button color="brand" size="base" [disabled]="loading()" (btnClick)="submit()">
       @if (loading()) {
         <ol-spinner size="sm" color="white" class="me-2 inline" />
       }
@@ -103,7 +103,7 @@ export class ButtonLoadingDemoComponent {
 <ol-spinner size="md" color="gray" />`;
 
   readonly buttonLoadingCode = `<!-- Spinner lồng ghép bên trong nút bấm gửi dữ liệu -->
-<ol-button color="brand" size="md">
+<ol-button color="brand" size="base">
   <ol-spinner size="sm" color="white" class="me-2 inline" />
   <span>Đang lưu bài làm...</span>
 </ol-button>`;

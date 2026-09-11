@@ -232,7 +232,7 @@ export class FormsDocComponent {
 <ol-input size="sm" label="Tên người dùng (Small)" placeholder="Nhập tên..." />
 
 <!-- Medium (md - 40px - Default) -->
-<ol-input size="md" label="Địa chỉ Email (Medium)" placeholder="name@company.com" [required]="true" />
+<ol-input size="base" label="Địa chỉ Email (Medium)" placeholder="name@company.com" [required]="true" />
 
 <!-- Large (lg - 48px) -->
 <ol-input size="lg" label="Tiêu đề thảo luận (Large)" placeholder="Nhập tiêu đề..." />
@@ -415,7 +415,7 @@ export class MyComponent {
   <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
     <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
   </ol-input>
-  <ol-button color="brand" size="md">Tìm kiếm</ol-button>
+  <ol-button color="brand" size="base">Tìm kiếm</ol-button>
 </div>`;
 
   readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
@@ -450,7 +450,7 @@ export class MyComponent {
 <!-- Clipboard Copy Input -->
 <div class="flex items-center gap-2">
   <ol-input [readonly]="true" [value]="inviteUrl()" class="w-full" />
-  <ol-button [color]="isCopied() ? 'success' : 'secondary'" size="md" (btnClick)="copyInviteLink()">
+  <ol-button [color]="isCopied() ? 'success' : 'secondary'" size="base" (btnClick)="copyInviteLink()">
     <span>{{ isCopied() ? 'Đã chép!' : 'Sao chép' }}</span>
   </ol-button>
 </div>`;
@@ -794,9 +794,9 @@ export class MyComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px), xl (52px).',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description: 'Kích cỡ ô nhập: sm (32px), base (40px), lg (48px), xl (52px).',
     },
     {
       name: 'state',

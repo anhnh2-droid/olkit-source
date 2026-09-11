@@ -18,10 +18,10 @@
     @if (addonType() === 'left') {
       <div
         class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body-subtle shrink-0"
-        [class.rounded-s-lg]="size() === 'sm' || size() === 'md'"
+        [class.rounded-s-lg]="size() === 'sm' || size() === 'base'"
         [class.rounded-s-xl]="size() === 'lg'"
         [class.h-9]="size() === 'sm'"
-        [class.h-10]="size() === 'md'"
+        [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"
       >
         @if (addonText()) {
@@ -53,14 +53,14 @@
       (keydown.space)="toggleDropdown(); $event.preventDefault()"
       class="relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none px-3.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
       [class.border-default]="!isOpen() && state() === 'default'"
-      [class.rounded-lg]="addonType() === 'none' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-lg]="addonType() === 'none' && (size() === 'sm' || size() === 'base')"
       [class.rounded-xl]="addonType() === 'none' && size() === 'lg'"
-      [class.rounded-e-lg]="addonType() === 'left' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-e-lg]="addonType() === 'left' && (size() === 'sm' || size() === 'base')"
       [class.rounded-e-xl]="addonType() === 'left' && size() === 'lg'"
-      [class.rounded-s-lg]="addonType() === 'right' && (size() === 'sm' || size() === 'md')"
+      [class.rounded-s-lg]="addonType() === 'right' && (size() === 'sm' || size() === 'base')"
       [class.rounded-s-xl]="addonType() === 'right' && size() === 'lg'"
       [class.h-9]="size() === 'sm'"
-      [class.h-10]="size() === 'md'"
+      [class.h-10]="size() === 'base'"
       [class.h-12]="size() === 'lg'"
       [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
       [class.border-brand]="isOpen() && state() === 'default'"
@@ -91,7 +91,7 @@
         }
         <span
           class="truncate font-normal"
-          [class.text-sm]="size() === 'sm' || size() === 'md'"
+          [class.text-sm]="size() === 'sm' || size() === 'base'"
           [class.text-base]="size() === 'lg'"
           [class.text-body-subtle]="!value()"
           [class.text-heading]="!!value()"
@@ -137,10 +137,10 @@
     @if (addonType() === 'right') {
       <div
         class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body-subtle shrink-0"
-        [class.rounded-e-lg]="size() === 'sm' || size() === 'md'"
+        [class.rounded-e-lg]="size() === 'sm' || size() === 'base'"
         [class.rounded-e-xl]="size() === 'lg'"
         [class.h-9]="size() === 'sm'"
-        [class.h-10]="size() === 'md'"
+        [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"
       >
         @if (addonText()) {

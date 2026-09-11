@@ -15,7 +15,7 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type TimepickerFormat = '24h' | '12h';
-export type TimepickerSize = 'sm' | 'md' | 'lg';
+export type TimepickerSize = 'sm' | 'base' | 'lg';
 export type TimepickerState = 'default' | 'error' | 'success';
 
 export interface TimeObject {
@@ -46,7 +46,7 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly label = input<string>('');
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
-  readonly size = input<TimepickerSize>('md');
+  readonly size = input<TimepickerSize>('base');
   readonly state = input<TimepickerState>('default');
   /**
    * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:

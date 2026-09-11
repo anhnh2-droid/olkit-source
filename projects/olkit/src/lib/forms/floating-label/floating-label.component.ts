@@ -12,7 +12,7 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
 import { IconComponent } from '../../icon/icon.component';
 
 export type FloatingLabelVariant = 'outlined' | 'filled' | 'standard';
-export type FloatingLabelSize = 'sm' | 'md' | 'lg';
+export type FloatingLabelSize = 'sm' | 'base' | 'lg';
 export type FloatingLabelState = 'default' | 'error' | 'success';
 
 let uniqueFloatingId = 0;
@@ -36,7 +36,7 @@ export class FloatingLabelComponent implements ControlValueAccessor {
   readonly label = input<string>('Floating label');
   readonly type = input<string>('text');
   readonly variant = input<FloatingLabelVariant>('outlined');
-  readonly size = input<FloatingLabelSize>('md');
+  readonly size = input<FloatingLabelSize>('base');
   readonly state = input<FloatingLabelState>('default');
   /**
    * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
