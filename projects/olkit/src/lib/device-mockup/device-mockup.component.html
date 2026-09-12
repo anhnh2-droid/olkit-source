@@ -1,3 +1,14 @@
+<!--
+  MỘT `<ng-content>` duy nhất cho cả ba khung.
+
+  Bản đầu khai ba `<ng-content>` không `select`, mỗi nhánh `@if` một cái. Angular
+  chỉ chiếu nội dung lồng vào MỘT chỗ trong một component, nên phần ruột của cả
+  ba khung đều rỗng — build xanh, không cảnh báo, khung vẫn vẽ đủ, chỉ nội dung
+  biến mất. Gói nội dung vào một `ng-template` rồi mỗi nhánh chiếu lại bằng
+  `ngTemplateOutlet` thì cả ba nhánh dùng chung được.
+-->
+<ng-template #noiDung><ng-content /></ng-template>
+
 <!-- 1. BROWSER SAFARI FRAME -->
 @if (device() === 'browser') {
   <div
@@ -24,7 +35,7 @@
 
     <!-- Screen Viewport Content -->
     <div class="relative overflow-hidden bg-neutral-primary">
-      <ng-content></ng-content>
+      <ng-container [ngTemplateOutlet]="noiDung" />
     </div>
   </div>
 }
@@ -39,7 +50,7 @@
 
     <!-- Mobile Screen Content -->
     <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary pt-8 pb-4 px-2">
-      <ng-content></ng-content>
+      <ng-container [ngTemplateOutlet]="noiDung" />
     </div>
   </div>
 }
@@ -56,7 +67,7 @@
 
     <!-- Tablet Screen Content -->
     <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary p-4">
-      <ng-content></ng-content>
+      <ng-container [ngTemplateOutlet]="noiDung" />
     </div>
   </div>
 }

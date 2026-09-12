@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DeviceMockupComponent, type DeviceType } from './device-mockup.component';
 
@@ -59,5 +60,35 @@ describe('DeviceMockupComponent', () => {
     expect(html).toContain('bg-red-500');
     expect(html).toContain('bg-amber-500');
     expect(html).toContain('bg-emerald-500');
+  });
+
+  /**
+   * Nội dung lồng phải lọt vào khung ở CẢ BA kiểu.
+   *
+   * Bản đầu khai ba `<ng-content>` không `select`, mỗi nhánh `@if` một cái.
+   * Angular chỉ chiếu nội dung vào MỘT chỗ duy nhất trong một component, nên
+   * hai nhánh sau nhận rỗng — và cả nhánh đầu cũng mất nốt. Hỏng kiểu này im
+   * lặng hoàn toàn: build xanh, không cảnh báo, khung vẫn vẽ đủ, chỉ phần ruột
+   * trống. Dùng một `<ng-content>` đặt ngoài ba nhánh thì hết.
+   */
+  it('nội dung lồng lọt vào khung ở cả ba kiểu', async () => {
+    @Component({
+      standalone: true,
+      imports: [DeviceMockupComponent],
+      template: `<ol-device-mockup [device]="device">
+        <p class="noi-dung">Lớp 12A1</p>
+      </ol-device-mockup>`,
+    })
+    class HostComponent {
+      device: DeviceType = 'browser';
+    }
+
+    for (const device of ['browser', 'iphone', 'tablet'] as DeviceType[]) {
+      const host = TestBed.createComponent(HostComponent);
+      host.componentInstance.device = device;
+      host.detectChanges();
+      const noiDung = (host.nativeElement as HTMLElement).querySelectorAll('.noi-dung');
+      expect({ device, so: noiDung.length }).toEqual({ device, so: 1 });
+    }
   });
 });
