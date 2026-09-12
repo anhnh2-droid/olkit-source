@@ -10,7 +10,7 @@ import { KbdComponent } from './kbd.component';
 describe('KbdComponent', () => {
   let fixture: ComponentFixture<KbdComponent>;
 
-  const the = () => (fixture.nativeElement as HTMLElement).querySelector('kbd') as HTMLElement;
+  const element = () => (fixture.nativeElement as HTMLElement).querySelector('kbd') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [KbdComponent] }).compileComponents();
@@ -19,24 +19,24 @@ describe('KbdComponent', () => {
   });
 
   it('dùng token cho nền, chữ và viền', () => {
-    const cls = [...the().classList];
-    expect(cls).toEqual(
+    const classes = [...element().classList];
+    expect(classes).toEqual(
       expect.arrayContaining(['bg-neutral-tertiary', 'text-heading', 'border-default-medium']),
     );
   });
 
   it('giữ chữ đơn cách và bo góc theo thang token', () => {
-    const cls = [...the().classList];
-    expect(cls).toContain('font-mono');
-    expect(cls).toContain('rounded-base');
+    const classes = [...element().classList];
+    expect(classes).toContain('font-mono');
+    expect(classes).toContain('rounded-base');
   });
 
   it('không còn tên màu thô', () => {
-    const tho = [...the().classList].filter((c) =>
+    const rawColors = [...element().classList].filter((c) =>
       /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
         c,
       ),
     );
-    expect(tho).toEqual([]);
+    expect(rawColors).toEqual([]);
   });
 });

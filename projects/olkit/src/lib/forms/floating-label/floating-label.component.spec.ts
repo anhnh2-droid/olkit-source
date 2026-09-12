@@ -22,16 +22,16 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
   let fixture: ComponentFixture<FloatingLabelComponent>;
   let el: HTMLElement;
 
-  const VIEN = ['border-default', 'border-danger', 'border-success'] as const;
+  const BORDERS = ['border-default', 'border-danger', 'border-success'] as const;
 
-  const o = () => el.querySelector('input') as HTMLInputElement;
+  const control = () => el.querySelector('input') as HTMLInputElement;
 
-  const vienDangCo = () => {
-    const co = [...o().classList];
-    return VIEN.filter((v) => co.includes(v));
+  const currentBorders = () => {
+    const found = [...control().classList];
+    return BORDERS.filter((v) => found.includes(v));
   };
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -43,33 +43,33 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
     fixture.detectChanges();
   });
 
-  const BANG: Record<FloatingLabelState, string> = {
+  const EXPECTED: Record<FloatingLabelState, string> = {
     default: 'border-default',
     error: 'border-danger',
     success: 'border-success',
   };
 
-  const BIEN_THE: FloatingLabelVariant[] = ['outlined', 'filled', 'standard'];
+  const VARIANTS: FloatingLabelVariant[] = ['outlined', 'filled', 'standard'];
 
-  for (const bienThe of BIEN_THE) {
-    for (const [trangThai, mong] of Object.entries(BANG) as [FloatingLabelState, string][]) {
-      it(`variant=${bienThe} state=${trangThai} mang đúng MỘT class viền: ${mong}`, () => {
-        dat({ variant: bienThe, state: trangThai });
-        expect({ bienThe, trangThai, vien: vienDangCo() }).toEqual({
-          bienThe,
-          trangThai,
-          vien: [mong],
+  for (const variant of VARIANTS) {
+    for (const [state, expected] of Object.entries(EXPECTED) as [FloatingLabelState, string][]) {
+      it(`variant=${variant} state=${state} mang đúng MỘT class viền: ${expected}`, () => {
+        setInputs({ variant: variant, state: state });
+        expect({ variant, state, vien: currentBorders() }).toEqual({
+          variant,
+          state,
+          vien: [expected],
         });
       });
     }
   }
 
   it('disabled thì không mang viền trạng thái ở bất kỳ biến thể nào', () => {
-    for (const bienThe of BIEN_THE) {
-      for (const trangThai of Object.keys(BANG) as FloatingLabelState[]) {
-        dat({ variant: bienThe, state: trangThai, disabled: true });
-        const co = vienDangCo();
-        expect({ bienThe, trangThai, co }).toEqual({ bienThe, trangThai, co: [] });
+    for (const variant of VARIANTS) {
+      for (const state of Object.keys(EXPECTED) as FloatingLabelState[]) {
+        setInputs({ variant: variant, state: state, disabled: true });
+        const found = currentBorders();
+        expect({ variant, state, found }).toEqual({ variant, state, found: [] });
       }
     }
   });
@@ -84,7 +84,7 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
 describe('FloatingLabelComponent — trục Size khớp Figma', () => {
   let fixture: ComponentFixture<FloatingLabelComponent>;
 
-  const CAO: Record<FloatingLabelSize, string> = {
+  const HEIGHTS: Record<FloatingLabelSize, string> = {
     sm: 'h-9',
     base: 'h-10',
     lg: 'h-12',
@@ -96,32 +96,33 @@ describe('FloatingLabelComponent — trục Size khớp Figma', () => {
     fixture = TestBed.createComponent(FloatingLabelComponent);
   });
 
-  const o = () => (fixture.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
+  const control = () =>
+    (fixture.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
 
-  for (const [size, cao] of Object.entries(CAO) as [FloatingLabelSize, string][]) {
+  for (const [size, cao] of Object.entries(HEIGHTS) as [FloatingLabelSize, string][]) {
     it(`size=${size} -> ${cao}`, () => {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
-      expect(o().classList.contains(cao)).toBe(true);
+      expect(control().classList.contains(cao)).toBe(true);
     });
   }
 
   it('mỗi size chỉ mang đúng MỘT class chiều cao', () => {
-    const tatCa = Object.values(CAO);
-    for (const size of Object.keys(CAO) as FloatingLabelSize[]) {
+    const all = Object.values(HEIGHTS);
+    for (const size of Object.keys(HEIGHTS) as FloatingLabelSize[]) {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
-      const co = tatCa.filter((c) => o().classList.contains(c));
-      expect({ size, soCao: co.length }).toEqual({ size, soCao: 1 });
+      const found = all.filter((c) => control().classList.contains(c));
+      expect({ size, soCao: found.length }).toEqual({ size, soCao: 1 });
     }
   });
 
   it('xl thừa hưởng mọi thứ của lg trừ chiều cao', () => {
-    const lay = (size: FloatingLabelSize) => {
+    const get = (size: FloatingLabelSize) => {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
-      return [...o().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
+      return [...control().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
     };
-    expect(lay('xl')).toEqual(lay('lg'));
+    expect(get('xl')).toEqual(get('lg'));
   });
 });

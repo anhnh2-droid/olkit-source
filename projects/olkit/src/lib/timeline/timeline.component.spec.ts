@@ -25,19 +25,19 @@ describe('TimelineComponent', () => {
     const f = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
     f.detectChanges();
 
-    const ol = (f.nativeElement as HTMLElement).querySelector('ol') as HTMLElement;
-    expect([...ol.classList]).toEqual(expect.arrayContaining(['border-s', 'border-default']));
+    const list = (f.nativeElement as HTMLElement).querySelector('ol') as HTMLElement;
+    expect([...list.classList]).toEqual(expect.arrayContaining(['border-s', 'border-default']));
   });
 
   it('mỗi mốc có chấm tròn dùng token, có vòng đệm', () => {
     const f = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
     f.detectChanges();
 
-    const cham = [
+    const dots = [
       ...(f.nativeElement as HTMLElement).querySelectorAll('li > div'),
     ] as HTMLElement[];
-    expect(cham.length).toBe(2);
-    for (const c of cham) {
+    expect(dots.length).toBe(2);
+    for (const c of dots) {
       expect([...c.classList]).toEqual(
         expect.arrayContaining(['bg-neutral-quaternary', 'rounded-full', 'border-buffer-medium']),
       );
@@ -48,13 +48,13 @@ describe('TimelineComponent', () => {
     const f = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
     f.detectChanges();
 
-    const tho = [...(f.nativeElement as HTMLElement).querySelectorAll('*')]
+    const rawColors = [...(f.nativeElement as HTMLElement).querySelectorAll('*')]
       .flatMap((n) => [...n.classList])
       .filter((c) =>
         /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
           c,
         ),
       );
-    expect([...new Set(tho)]).toEqual([]);
+    expect([...new Set(rawColors)]).toEqual([]);
   });
 });

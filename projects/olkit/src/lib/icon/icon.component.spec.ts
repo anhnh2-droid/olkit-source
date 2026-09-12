@@ -10,7 +10,7 @@ describe('IconComponent — icon nhiều màu', () => {
   });
 
   // 11 icon theo catalog.json olkit (metadata.isMulticolor)
-  const NHIEU_MAU = [
+  const MULTICOLOR = [
     '3d',
     'audio',
     'docx',
@@ -24,9 +24,9 @@ describe('IconComponent — icon nhiều màu', () => {
     'zip',
   ];
 
-  for (const ten of NHIEU_MAU) {
-    it(`${ten} — giữ nhiều màu, KHÔNG bị class text-* ép`, () => {
-      fixture.componentRef.setInput('name', ten);
+  for (const name of MULTICOLOR) {
+    it(`${name} — giữ nhiều màu, KHÔNG bị class text-* ép`, () => {
+      fixture.componentRef.setInput('name', name);
       fixture.detectChanges();
       const c = fixture.componentInstance;
       expect(c.isMulticolor()).toBe(true);

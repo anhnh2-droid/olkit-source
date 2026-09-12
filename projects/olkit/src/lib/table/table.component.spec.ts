@@ -17,23 +17,23 @@ describe('TableComponent', () => {
   });
 
   it('vỏ cho phép cuộn ngang để bảng rộng không vỡ bố cục', () => {
-    const vo = el.firstElementChild as HTMLElement;
-    expect([...vo.classList]).toContain('overflow-x-auto');
+    const wrapper = el.firstElementChild as HTMLElement;
+    expect([...wrapper.classList]).toContain('overflow-x-auto');
   });
 
   it('chữ trong bảng đi qua token', () => {
-    const bang = el.querySelector('table') as HTMLElement;
-    expect([...bang.classList]).toContain('text-body-subtle');
+    const table = el.querySelector('table') as HTMLElement;
+    expect([...table.classList]).toContain('text-body-subtle');
   });
 
   it('không còn tên màu thô', () => {
-    const tho = [...el.querySelectorAll('*')]
+    const rawColors = [...el.querySelectorAll('*')]
       .flatMap((n) => [...n.classList])
       .filter((c) =>
         /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
           c,
         ),
       );
-    expect([...new Set(tho)]).toEqual([]);
+    expect([...new Set(rawColors)]).toEqual([]);
   });
 });

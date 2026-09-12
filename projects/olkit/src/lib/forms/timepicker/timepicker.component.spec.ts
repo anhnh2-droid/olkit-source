@@ -21,7 +21,7 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
   let fixture: ComponentFixture<TimepickerComponent>;
   let el: HTMLElement;
 
-  const VIEN = [
+  const BORDERS = [
     'border-default',
     'border-brand',
     'border-danger-subtle',
@@ -29,14 +29,14 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
   ] as const;
 
   /** Thẻ combobox mang viền. */
-  const khung = () => el.querySelector('[role=combobox]') as HTMLElement;
+  const box = () => el.querySelector('[role=combobox]') as HTMLElement;
 
-  const vienDangCo = () => {
-    const co = [...khung().classList];
-    return VIEN.filter((v) => co.includes(v));
+  const currentBorders = () => {
+    const found = [...box().classList];
+    return BORDERS.filter((v) => found.includes(v));
   };
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -48,16 +48,16 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
     fixture.detectChanges();
   });
 
-  const BANG: Record<TimepickerState, string> = {
+  const EXPECTED: Record<TimepickerState, string> = {
     default: 'border-default',
     error: 'border-danger-subtle',
     success: 'border-success-subtle',
   };
 
-  for (const [trangThai, mong] of Object.entries(BANG) as [TimepickerState, string][]) {
-    it(`state=${trangThai} (đóng) mang đúng MỘT class viền: ${mong}`, () => {
-      dat({ state: trangThai });
-      expect({ trangThai, vien: vienDangCo() }).toEqual({ trangThai, vien: [mong] });
+  for (const [state, expected] of Object.entries(EXPECTED) as [TimepickerState, string][]) {
+    it(`state=${state} (đóng) mang đúng MỘT class viền: ${expected}`, () => {
+      setInputs({ state: state });
+      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
     });
   }
 
@@ -65,21 +65,21 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
     fixture.componentInstance.isOpen.set(true);
     fixture.detectChanges();
 
-    const co = vienDangCo();
-    expect(co).toContain('border-brand');
-    expect(co).not.toContain('border-default');
+    const found = currentBorders();
+    expect(found).toContain('border-brand');
+    expect(found).not.toContain('border-default');
   });
 
   it('không bao giờ có hai class viền cùng lúc ở mọi tổ hợp', () => {
-    for (const trangThai of Object.keys(BANG) as TimepickerState[]) {
-      for (const mo of [false, true]) {
-        dat({ state: trangThai });
-        fixture.componentInstance.isOpen.set(mo);
+    for (const state of Object.keys(EXPECTED) as TimepickerState[]) {
+      for (const open of [false, true]) {
+        setInputs({ state: state });
+        fixture.componentInstance.isOpen.set(open);
         fixture.detectChanges();
 
-        expect({ trangThai, mo, soVien: vienDangCo().length }).toEqual({
-          trangThai,
-          mo,
+        expect({ state, open, soVien: currentBorders().length }).toEqual({
+          state,
+          open,
           soVien: 1,
         });
       }
@@ -96,7 +96,7 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
 describe('TimepickerComponent — trục Size khớp Figma', () => {
   let fixture: ComponentFixture<TimepickerComponent>;
 
-  const CAO: Record<TimepickerSize, string> = {
+  const HEIGHTS: Record<TimepickerSize, string> = {
     sm: 'h-9',
     base: 'h-10',
     lg: 'h-12',
@@ -108,36 +108,36 @@ describe('TimepickerComponent — trục Size khớp Figma', () => {
     fixture = TestBed.createComponent(TimepickerComponent);
   });
 
-  const oKichHoat = () =>
+  const trigger = () =>
     (fixture.nativeElement as HTMLElement).querySelector(
       'div.relative.flex.items-center.justify-between',
     ) as HTMLElement;
 
-  const dat = (size: TimepickerSize) => {
+  const setInputs = (size: TimepickerSize) => {
     fixture.componentRef.setInput('size', size);
     fixture.detectChanges();
   };
 
-  for (const [size, cao] of Object.entries(CAO) as [TimepickerSize, string][]) {
+  for (const [size, cao] of Object.entries(HEIGHTS) as [TimepickerSize, string][]) {
     it(`size=${size} -> ${cao}`, () => {
-      dat(size);
-      expect(oKichHoat().classList.contains(cao)).toBe(true);
+      setInputs(size);
+      expect(trigger().classList.contains(cao)).toBe(true);
     });
   }
 
   it('mỗi size chỉ mang đúng MỘT class chiều cao', () => {
-    const tatCa = Object.values(CAO);
-    for (const size of Object.keys(CAO) as TimepickerSize[]) {
-      dat(size);
-      const co = tatCa.filter((c) => oKichHoat().classList.contains(c));
-      expect({ size, soCao: co.length }).toEqual({ size, soCao: 1 });
+    const all = Object.values(HEIGHTS);
+    for (const size of Object.keys(HEIGHTS) as TimepickerSize[]) {
+      setInputs(size);
+      const found = all.filter((c) => trigger().classList.contains(c));
+      expect({ size, soCao: found.length }).toEqual({ size, soCao: 1 });
     }
   });
 
   it('bo góc 12px (rounded-md) ở cả bốn size, không còn lg/xl', () => {
-    for (const size of Object.keys(CAO) as TimepickerSize[]) {
-      dat(size);
-      const c = oKichHoat().classList;
+    for (const size of Object.keys(HEIGHTS) as TimepickerSize[]) {
+      setInputs(size);
+      const c = trigger().classList;
       expect({ size, md: c.contains('rounded-md') }).toEqual({ size, md: true });
       expect({
         size,
@@ -152,10 +152,10 @@ describe('TimepickerComponent — trục Size khớp Figma', () => {
    * nơi `xl` mất `text-base` vì một lookahead regex chặn nhầm.
    */
   it('xl thừa hưởng mọi thứ của lg trừ chiều cao', () => {
-    const lay = (size: TimepickerSize) => {
-      dat(size);
-      return [...oKichHoat().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
+    const get = (size: TimepickerSize) => {
+      setInputs(size);
+      return [...trigger().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
     };
-    expect(lay('xl')).toEqual(lay('lg'));
+    expect(get('xl')).toEqual(get('lg'));
   });
 });

@@ -18,10 +18,10 @@ describe('BottomNavItemComponent — class trạng thái', () => {
   let fixture: ComponentFixture<BottomNavItemComponent>;
   let el: HTMLElement;
 
-  const the = () => el.querySelector('a, button') as HTMLElement;
-  const cls = () => [...the().classList];
+  const link = () => el.querySelector('a, button') as HTMLElement;
+  const classes = () => [...link().classList];
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -37,39 +37,39 @@ describe('BottomNavItemComponent — class trạng thái', () => {
   });
 
   it('mặc định — chữ text-body, chưa có màu brand', () => {
-    expect(cls()).toContain('text-body');
-    expect(cls()).not.toContain('text-fg-brand');
+    expect(classes()).toContain('text-body');
+    expect(classes()).not.toContain('text-fg-brand');
   });
 
   it('active — thêm text-fg-brand theo Figma', () => {
-    dat({ active: true });
+    setInputs({ active: true });
 
-    expect(cls()).toContain('text-fg-brand');
+    expect(classes()).toContain('text-fg-brand');
   });
 
   it('giữ luật [&.active] cho routerLinkActive', () => {
     // Tailwind sinh luật từ chính chuỗi này; mất nó thì điều hướng router
     // không còn tô sáng mục đang mở.
-    expect(cls()).toContain('[&.active]:text-fg-brand');
+    expect(classes()).toContain('[&.active]:text-fg-brand');
   });
 
   it('nút hành động giữa dùng bố cục nổi riêng, không mang class màu chung', () => {
-    dat({ isCenterAction: true });
+    setInputs({ isCenterAction: true });
 
-    expect(cls()).toContain('-top-5');
-    expect(cls()).not.toContain('text-body');
+    expect(classes()).toContain('-top-5');
+    expect(classes()).not.toContain('text-body');
   });
 
   it('không còn tên màu thô ở mọi tổ hợp', () => {
     for (const active of [false, true]) {
       for (const isCenterAction of [false, true]) {
-        dat({ active, isCenterAction });
-        const tho = cls().filter((c) =>
+        setInputs({ active, isCenterAction });
+        const rawColors = classes().filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-        expect({ active, isCenterAction, mauTho: tho }).toEqual({
+        expect({ active, isCenterAction, mauTho: rawColors }).toEqual({
           active,
           isCenterAction,
           mauTho: [],

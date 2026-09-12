@@ -12,12 +12,12 @@ describe('CarouselComponent', () => {
   let fixture: ComponentFixture<CarouselComponent>;
   let el: HTMLElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
 
-  const chiBao = () => [...el.querySelectorAll('[aria-current]')] as HTMLElement[];
+  const indicators = () => [...el.querySelectorAll('[aria-current]')] as HTMLElement[];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [CarouselComponent] }).compileComponents();
@@ -27,43 +27,43 @@ describe('CarouselComponent', () => {
   });
 
   it('số chỉ báo bằng số slide', () => {
-    dat({ slideCount: 4 });
-    expect(chiBao().length).toBe(4);
+    setInputs({ slideCount: 4 });
+    expect(indicators().length).toBe(4);
   });
 
   it('đúng một chỉ báo được đánh dấu đang xem', () => {
-    dat({ slideCount: 4, activeIndex: 2 });
-    const dang = chiBao().filter((n) => n.getAttribute('aria-current') === 'true');
+    setInputs({ slideCount: 4, activeIndex: 2 });
+    const active = indicators().filter((n) => n.getAttribute('aria-current') === 'true');
 
-    expect(dang.length).toBe(1);
-    expect(chiBao().indexOf(dang[0])).toBe(2);
+    expect(active.length).toBe(1);
+    expect(indicators().indexOf(active[0])).toBe(2);
   });
 
   it('chỉ báo đang xem đậm hơn chỉ báo còn lại', () => {
-    dat({ slideCount: 3, activeIndex: 0 });
-    const [dau, ...con] = chiBao();
+    setInputs({ slideCount: 3, activeIndex: 0 });
+    const [dau, ...rest] = indicators();
 
     expect([...dau.classList]).toContain('bg-white');
-    for (const n of con) expect([...n.classList]).toContain('bg-white/50');
+    for (const n of rest) expect([...n.classList]).toContain('bg-white/50');
   });
 
   it('indicators=false thì không dựng chỉ báo', () => {
-    dat({ slideCount: 3, indicators: false });
-    expect(chiBao().length).toBe(0);
+    setInputs({ slideCount: 3, indicators: false });
+    expect(indicators().length).toBe(0);
   });
 
   /** Chỉ báo CŨNG là <button>, nên đếm button thô sẽ đếm nhầm. Nút điều hướng
    *  là hai nút phủ toàn chiều cao ở hai mép (class `absolute`). */
-  const nutDieuHuong = () => [...el.querySelectorAll('button.absolute')] as HTMLElement[];
+  const navButtons = () => [...el.querySelectorAll('button.absolute')] as HTMLElement[];
 
   it('controls=true dựng đúng hai nút trước/sau', () => {
-    dat({ slideCount: 3, controls: true });
-    expect(nutDieuHuong().length).toBe(2);
+    setInputs({ slideCount: 3, controls: true });
+    expect(navButtons().length).toBe(2);
   });
 
   it('controls=false thì không dựng nút điều hướng, chỉ báo vẫn còn', () => {
-    dat({ slideCount: 3, controls: false });
-    expect(nutDieuHuong().length).toBe(0);
-    expect(chiBao().length).toBe(3);
+    setInputs({ slideCount: 3, controls: false });
+    expect(navButtons().length).toBe(0);
+    expect(indicators().length).toBe(3);
   });
 });

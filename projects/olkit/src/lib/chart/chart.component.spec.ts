@@ -19,7 +19,7 @@ describe('ChartComponent', () => {
   let fixture: ComponentFixture<ChartComponent>;
   let el: HTMLElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -32,15 +32,15 @@ describe('ChartComponent', () => {
   });
 
   it('hiện tiêu đề và phụ đề', () => {
-    dat({ title: 'Điểm trung bình', subtitle: 'Theo tháng' });
+    setInputs({ title: 'Điểm trung bình', subtitle: 'Theo tháng' });
     expect(el.textContent).toContain('Điểm trung bình');
     expect(el.textContent).toContain('Theo tháng');
   });
 
   it('mỗi kiểu dựng được mà không nổ', () => {
-    const KIEU: ChartType[] = ['bar', 'line', 'pie'];
-    for (const type of KIEU) {
-      dat({
+    const TYPES: ChartType[] = ['bar', 'line', 'pie'];
+    for (const type of TYPES) {
+      setInputs({
         type,
         categories: ['T1', 'T2', 'T3'],
         series: [{ name: 'Lớp A', data: [5, 7, 9] }],
@@ -51,7 +51,7 @@ describe('ChartComponent', () => {
 
   it('màu chuỗi dữ liệu đi qua biến CSS, không hex cứng trong .ts', () => {
     // chart.component.ts khai bảng màu series bằng var(--color-brand-*)
-    const ma = ChartComponent.toString();
-    expect(ma).not.toMatch(/#[0-9a-fA-F]{6}/);
+    const source = ChartComponent.toString();
+    expect(source).not.toMatch(/#[0-9a-fA-F]{6}/);
   });
 });

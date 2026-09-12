@@ -18,11 +18,11 @@ import { IconShapeComponent, type IconShapeColor } from './icon-shape.component'
 describe('IconShapeComponent — token màu theo Figma', () => {
   let fixture: ComponentFixture<IconShapeComponent>;
 
-  const cls = () =>
+  const classes = () =>
     (fixture.nativeElement.firstElementChild?.getAttribute('class') ?? '') as string;
 
-  const dat = (mau: IconShapeColor) => {
-    fixture.componentRef.setInput('color', mau);
+  const setInputs = (color: IconShapeColor) => {
+    fixture.componentRef.setInput('color', color);
     fixture.detectChanges();
   };
 
@@ -32,7 +32,7 @@ describe('IconShapeComponent — token màu theo Figma', () => {
     fixture.detectChanges();
   });
 
-  const BANG: Record<string, string[]> = {
+  const EXPECTED: Record<string, string[]> = {
     brand: ['bg-brand-softer', 'text-fg-brand'],
     red: ['bg-danger-soft', 'text-fg-danger-strong'],
     green: ['bg-success-soft', 'text-fg-success-strong'],
@@ -41,27 +41,27 @@ describe('IconShapeComponent — token màu theo Figma', () => {
     white: ['bg-neutral-primary-medium', 'text-body', 'border-default-medium'],
   };
 
-  for (const [mau, mong] of Object.entries(BANG)) {
-    it(`color=${mau} dùng đúng token Figma`, () => {
-      dat(mau as IconShapeColor);
-      for (const m of mong) expect(cls()).toContain(m);
+  for (const [color, expected] of Object.entries(EXPECTED)) {
+    it(`color=${color} dùng đúng token Figma`, () => {
+      setInputs(color as IconShapeColor);
+      for (const m of expected) expect(classes()).toContain(m);
     });
   }
 
   it('không còn tên màu thô ở bất kỳ màu nào', () => {
-    for (const mau of Object.keys(BANG).concat('dark')) {
-      dat(mau as IconShapeColor);
-      const tho = cls().match(
+    for (const color of Object.keys(EXPECTED).concat('dark')) {
+      setInputs(color as IconShapeColor);
+      const rawColors = classes().match(
         /(?<![a-z0-9-])(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|brand)-\d{2,3}(?![a-z0-9-])/g,
       );
-      expect({ mau, mauTho: tho ?? [] }).toEqual({ mau, mauTho: [] });
+      expect({ color, mauTho: rawColors ?? [] }).toEqual({ color, mauTho: [] });
     }
   });
 
   it('không còn cặp dark: viết tay (token tự đổi theo chế độ)', () => {
-    for (const mau of Object.keys(BANG).concat('dark')) {
-      dat(mau as IconShapeColor);
-      expect({ mau, coDark: /(?:^|\s)dark:/.test(cls()) }).toEqual({ mau, coDark: false });
+    for (const color of Object.keys(EXPECTED).concat('dark')) {
+      setInputs(color as IconShapeColor);
+      expect({ color, coDark: /(?:^|\s)dark:/.test(classes()) }).toEqual({ color, coDark: false });
     }
   });
 
@@ -75,9 +75,9 @@ describe('IconShapeComponent — token màu theo Figma', () => {
    * diện mạo không đổi.
    */
   it('color=dark dùng bg-dark, khớp binding Figma', () => {
-    dat('dark');
-    expect(cls()).toContain('bg-dark');
-    expect(cls()).not.toContain('bg-brand');
-    expect(cls()).toContain('text-white');
+    setInputs('dark');
+    expect(classes()).toContain('bg-dark');
+    expect(classes()).not.toContain('bg-brand');
+    expect(classes()).toContain('text-white');
   });
 });

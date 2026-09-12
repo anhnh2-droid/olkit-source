@@ -13,7 +13,7 @@ describe('FileInputComponent', () => {
   let fixture: ComponentFixture<FileInputComponent>;
   let el: HTMLElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -26,36 +26,36 @@ describe('FileInputComponent', () => {
   });
 
   it('nút chọn tệp dùng token, không dùng bậc số', () => {
-    const o = el.querySelector('input[type=file]') as HTMLInputElement;
-    const c = [...o.classList];
+    const control = el.querySelector('input[type=file]') as HTMLInputElement;
+    const c = [...control.classList];
 
     expect(c).toContain('file:bg-neutral-tertiary');
     expect(c).toContain('hover:file:bg-neutral-tertiary-medium');
   });
 
   it('disabled khoá được ô chọn tệp', () => {
-    dat({ disabled: true });
-    const o = el.querySelector('input[type=file]') as HTMLInputElement;
-    expect(o.disabled).toBe(true);
+    setInputs({ disabled: true });
+    const control = el.querySelector('input[type=file]') as HTMLInputElement;
+    expect(control.disabled).toBe(true);
   });
 
   it('dropzone dựng vùng kéo thả dùng token nền', () => {
-    dat({ dropzone: true });
-    const vung = el.querySelector('label[class*="border-dashed"], div[class*="border-dashed"]');
-    expect(vung).toBeTruthy();
+    setInputs({ dropzone: true });
+    const dropZone = el.querySelector('label[class*="border-dashed"], div[class*="border-dashed"]');
+    expect(dropZone).toBeTruthy();
   });
 
   it('không còn tên màu thô ở mọi chế độ', () => {
     for (const dropzone of [false, true]) {
-      dat({ dropzone });
-      const tho = [...el.querySelectorAll('*')]
+      setInputs({ dropzone });
+      const rawColors = [...el.querySelectorAll('*')]
         .flatMap((n) => [...n.classList])
         .filter((c) =>
           /^(?:(?:dark|hover|focus|file|disabled):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-      expect({ dropzone, mauTho: [...new Set(tho)] }).toEqual({ dropzone, mauTho: [] });
+      expect({ dropzone, mauTho: [...new Set(rawColors)] }).toEqual({ dropzone, mauTho: [] });
     }
   });
 });

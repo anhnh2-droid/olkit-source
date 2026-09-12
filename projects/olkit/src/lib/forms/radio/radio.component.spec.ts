@@ -16,24 +16,24 @@ describe('RadioComponent', () => {
   });
 
   /** Vòng tròn chọn (không phải khung bọc ngoài). */
-  const o = () =>
+  const control = () =>
     (fixture.nativeElement as HTMLElement).querySelector(
       'div.rounded-full.border.flex.items-center.justify-center',
     ) as HTMLElement;
 
   it('kích thước 16px và bo tròn hoàn toàn', () => {
     fixture.detectChanges();
-    const cls = o().classList;
-    expect(cls.contains('w-4')).toBe(true);
-    expect(cls.contains('h-4')).toBe(true);
-    expect(cls.contains('rounded-full')).toBe(true);
+    const classes = control().classList;
+    expect(classes.contains('w-4')).toBe(true);
+    expect(classes.contains('h-4')).toBe(true);
+    expect(classes.contains('rounded-full')).toBe(true);
   });
 
   it('chưa chọn — viền token border-default-strong', () => {
     fixture.detectChanges();
-    const cls = o().classList;
-    expect(cls.contains('border-default-strong')).toBe(true);
-    expect(cls.contains('border-gray-300')).toBe(false);
+    const classes = control().classList;
+    expect(classes.contains('border-default-strong')).toBe(true);
+    expect(classes.contains('border-gray-300')).toBe(false);
   });
 
   it('chưa chọn gì thì KHÔNG tự hiện như đã chọn', () => {
@@ -41,21 +41,21 @@ describe('RadioComponent', () => {
     // (vừa dựng, chưa gán value) thì null === null cho ra true.
     fixture.detectChanges();
     expect(fixture.componentInstance.isChecked).toBe(false);
-    expect(o().classList.contains('border-brand')).toBe(false);
+    expect(control().classList.contains('border-brand')).toBe(false);
   });
 
   it('đã chọn — viền token border-brand', () => {
     fixture.componentRef.setInput('checked', true);
     fixture.detectChanges();
-    expect(o().classList.contains('border-brand')).toBe(true);
+    expect(control().classList.contains('border-brand')).toBe(true);
   });
 
   it('vô hiệu hoá — token bg-neutral-secondary-strong + border-border-light', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
-    const cls = o().classList;
-    expect(cls.contains('bg-neutral-secondary-strong')).toBe(true);
-    expect(cls.contains('border-border-light')).toBe(true);
+    const classes = control().classList;
+    expect(classes.contains('bg-neutral-secondary-strong')).toBe(true);
+    expect(classes.contains('border-border-light')).toBe(true);
   });
 
   /**
@@ -65,14 +65,14 @@ describe('RadioComponent', () => {
    * nút bị khoá vẫn đen như thường. Hai class phải LOẠI TRỪ nhau.
    */
   describe('màu chữ nhãn loại trừ theo disabled', () => {
-    const MAU = ['text-heading', 'text-fg-disabled'] as const;
+    const COLORS = ['text-heading', 'text-fg-disabled'] as const;
 
-    const nhan = () =>
+    const label = () =>
       (fixture.nativeElement as HTMLElement).querySelector('span.font-medium') as HTMLElement;
 
-    const mauDangCo = () => {
-      const co = [...nhan().classList];
-      return MAU.filter((m) => co.includes(m));
+    const currentColors = () => {
+      const found = [...label().classList];
+      return COLORS.filter((m) => found.includes(m));
     };
 
     /**
@@ -86,7 +86,7 @@ describe('RadioComponent', () => {
         fixture.componentRef.setInput('label', 'Chọn phương án A');
         fixture.detectChanges();
 
-        expect({ card, mau: mauDangCo() }).toEqual({ card, mau: ['text-heading'] });
+        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-heading'] });
       });
 
       it(`card=${card} · disabled — nhãn dùng text-fg-disabled`, () => {
@@ -95,19 +95,19 @@ describe('RadioComponent', () => {
         fixture.componentRef.setInput('disabled', true);
         fixture.detectChanges();
 
-        expect({ card, mau: mauDangCo() }).toEqual({ card, mau: ['text-fg-disabled'] });
+        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-fg-disabled'] });
       });
     }
 
     it('không bao giờ có hai class màu chữ cùng lúc ở mọi tổ hợp', () => {
       for (const card of [false, true]) {
-        for (const tat of [false, true]) {
+        for (const off of [false, true]) {
           fixture.componentRef.setInput('card', card);
           fixture.componentRef.setInput('label', 'Chọn phương án A');
-          fixture.componentRef.setInput('disabled', tat);
+          fixture.componentRef.setInput('disabled', off);
           fixture.detectChanges();
 
-          expect({ card, tat, soMau: mauDangCo().length }).toEqual({ card, tat, soMau: 1 });
+          expect({ card, off, soMau: currentColors().length }).toEqual({ card, off, soMau: 1 });
         }
       }
     });

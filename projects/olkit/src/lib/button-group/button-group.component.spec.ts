@@ -15,9 +15,9 @@ import { ButtonGroupComponent } from './button-group.component';
 describe('ButtonGroupComponent', () => {
   let fixture: ComponentFixture<ButtonGroupComponent>;
 
-  const cls = () => fixture.componentInstance.containerClasses().split(/\s+/);
+  const classes = () => fixture.componentInstance.containerClasses().split(/\s+/);
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -29,14 +29,14 @@ describe('ButtonGroupComponent', () => {
   });
 
   it('mặc định — nằm ngang, các nút chồng mép, có đổ bóng', () => {
-    expect(cls()).toEqual(
+    expect(classes()).toEqual(
       expect.arrayContaining(['inline-flex', 'flex-row', '-space-x-px', 'rounded-xl', 'shadow-xs']),
     );
   });
 
   it('orientation=vertical — đổi trục và đảo bảng bo góc', () => {
-    dat({ orientation: 'vertical' });
-    const c = cls();
+    setInputs({ orientation: 'vertical' });
+    const c = classes();
 
     expect(c).toEqual(expect.arrayContaining(['flex-col', '-space-y-px']));
     expect(c).toContain('[&>*:first-child]:rounded-t-xl');
@@ -47,8 +47,8 @@ describe('ButtonGroupComponent', () => {
 
   it('nút giữa luôn vuông, nút đơn lẻ bo cả bốn góc', () => {
     for (const orientation of ['horizontal', 'vertical']) {
-      dat({ orientation });
-      const c = cls();
+      setInputs({ orientation });
+      const c = classes();
       expect({
         orientation,
         giua: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
@@ -61,13 +61,13 @@ describe('ButtonGroupComponent', () => {
   });
 
   it('shadow=false thì bỏ đổ bóng', () => {
-    dat({ shadow: false });
-    expect(cls()).not.toContain('shadow-xs');
+    setInputs({ shadow: false });
+    expect(classes()).not.toContain('shadow-xs');
   });
 
   it('fullWidth=true đổi từ inline-flex sang flex chiếm hết bề ngang', () => {
-    dat({ fullWidth: true });
-    const c = cls();
+    setInputs({ fullWidth: true });
+    const c = classes();
     expect(c).toEqual(expect.arrayContaining(['flex', 'w-full']));
     expect(c).not.toContain('inline-flex');
   });
@@ -75,13 +75,13 @@ describe('ButtonGroupComponent', () => {
   it('không tổ hợp nào còn tên màu thô', () => {
     for (const orientation of ['horizontal', 'vertical']) {
       for (const fullWidth of [false, true]) {
-        dat({ orientation, fullWidth });
-        const tho = cls().filter((c) =>
+        setInputs({ orientation, fullWidth });
+        const rawColors = classes().filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-        expect({ orientation, fullWidth, mauTho: tho }).toEqual({
+        expect({ orientation, fullWidth, mauTho: rawColors }).toEqual({
           orientation,
           fullWidth,
           mauTho: [],

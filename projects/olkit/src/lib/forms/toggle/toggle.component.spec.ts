@@ -16,7 +16,7 @@ describe('ToggleComponent', () => {
     fixture = TestBed.createComponent(ToggleComponent);
   });
 
-  const ray = () =>
+  const track = () =>
     (fixture.nativeElement as HTMLElement).querySelector(
       'div.relative.rounded-full',
     ) as HTMLElement;
@@ -24,35 +24,35 @@ describe('ToggleComponent', () => {
   it('base — 36×20px theo Figma', () => {
     fixture.componentRef.setInput('size', 'base');
     fixture.detectChanges();
-    const cls = ray().classList;
-    expect(cls.contains('w-9')).toBe(true);
-    expect(cls.contains('h-5')).toBe(true);
+    const classes = track().classList;
+    expect(classes.contains('w-9')).toBe(true);
+    expect(classes.contains('h-5')).toBe(true);
   });
 
   it('lg — 44×24px theo Figma', () => {
     fixture.componentRef.setInput('size', 'lg');
     fixture.detectChanges();
-    const cls = ray().classList;
-    expect(cls.contains('w-11')).toBe(true);
-    expect(cls.contains('h-6')).toBe(true);
+    const classes = track().classList;
+    expect(classes.contains('w-11')).toBe(true);
+    expect(classes.contains('h-6')).toBe(true);
   });
 
   it('nền lúc tắt dùng token bg-neutral-tertiary-medium', () => {
     fixture.detectChanges();
-    expect(ray().classList.contains('bg-neutral-tertiary-medium')).toBe(true);
+    expect(track().classList.contains('bg-neutral-tertiary-medium')).toBe(true);
   });
 
   it('bật màu brand dùng token bg-brand theo Figma Checked=True', () => {
     fixture.detectChanges();
-    expect(ray().classList.contains('peer-checked:bg-brand')).toBe(true);
+    expect(track().classList.contains('peer-checked:bg-brand')).toBe(true);
   });
 
   it('bật màu orange dùng token bg-orange theo Figma Status=Medium', () => {
     fixture.componentRef.setInput('color', 'orange');
     fixture.detectChanges();
-    const cls = ray().classList;
-    expect(cls.contains('peer-checked:bg-orange')).toBe(true);
-    expect(cls.contains('peer-checked:bg-orange-400')).toBe(false);
+    const classes = track().classList;
+    expect(classes.contains('peer-checked:bg-orange')).toBe(true);
+    expect(classes.contains('peer-checked:bg-orange-400')).toBe(false);
   });
 
   /**
@@ -62,7 +62,7 @@ describe('ToggleComponent', () => {
    * thẻ và trình duyệt chọn theo thứ tự luật CSS chứ không theo thứ tự class.
    */
   describe('núm khi bị khoá, theo Figma Status=Disabled', () => {
-    const num = () =>
+    const knob = () =>
       (fixture.nativeElement as HTMLElement).querySelector(
         'div.absolute.rounded-full',
       ) as HTMLElement;
@@ -70,27 +70,27 @@ describe('ToggleComponent', () => {
     it('bật — núm bg-white', () => {
       fixture.componentRef.setInput('disabled', false);
       fixture.detectChanges();
-      expect(num().classList.contains('bg-white')).toBe(true);
-      expect(num().classList.contains('bg-neutral-secondary-soft')).toBe(false);
+      expect(knob().classList.contains('bg-white')).toBe(true);
+      expect(knob().classList.contains('bg-neutral-secondary-soft')).toBe(false);
     });
 
     it('khoá — núm bg-neutral-secondary-soft', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      expect(num().classList.contains('bg-neutral-secondary-soft')).toBe(true);
-      expect(num().classList.contains('bg-white')).toBe(false);
+      expect(knob().classList.contains('bg-neutral-secondary-soft')).toBe(true);
+      expect(knob().classList.contains('bg-white')).toBe(false);
     });
 
     it('không bao giờ mang hai class nền cùng lúc', () => {
-      for (const tat of [false, true]) {
+      for (const off of [false, true]) {
         for (const size of ['base', 'lg']) {
-          fixture.componentRef.setInput('disabled', tat);
+          fixture.componentRef.setInput('disabled', off);
           fixture.componentRef.setInput('size', size);
           fixture.detectChanges();
-          const co = ['bg-white', 'bg-neutral-secondary-soft'].filter((c) =>
-            num().classList.contains(c),
+          const found = ['bg-white', 'bg-neutral-secondary-soft'].filter((c) =>
+            knob().classList.contains(c),
           );
-          expect({ tat, size, soNen: co.length }).toEqual({ tat, size, soNen: 1 });
+          expect({ off, size, soNen: found.length }).toEqual({ off, size, soNen: 1 });
         }
       }
     });

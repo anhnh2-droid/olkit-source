@@ -11,9 +11,9 @@ import { JumbotronComponent, type JumbotronVariant } from './jumbotron.component
 describe('JumbotronComponent', () => {
   let fixture: ComponentFixture<JumbotronComponent>;
 
-  const vo = () => (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
+  const wrapper = () => (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
 
-  const dat = (variant: JumbotronVariant) => {
+  const setInputs = (variant: JumbotronVariant) => {
     fixture.componentRef.setInput('variant', variant);
     fixture.detectChanges();
   };
@@ -26,19 +26,19 @@ describe('JumbotronComponent', () => {
 
   it('mỗi biến thể dựng đúng một vỏ', () => {
     for (const variant of ['brand', 'dark', 'gradient', 'light'] as JumbotronVariant[]) {
-      dat(variant);
-      expect({ variant, co: !!vo() }).toEqual({ variant, co: true });
+      setInputs(variant);
+      expect({ variant, co: !!wrapper() }).toEqual({ variant, co: true });
     }
   });
 
   it('biến thể brand đi qua token, không dùng bậc số', () => {
-    dat('brand');
-    const tho = [...vo().classList].filter((c) =>
+    setInputs('brand');
+    const rawColors = [...wrapper().classList].filter((c) =>
       /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
         c,
       ),
     );
-    expect(tho).toEqual([]);
+    expect(rawColors).toEqual([]);
   });
 
   it('tiêu đề và phụ đề hiện đúng nội dung', () => {

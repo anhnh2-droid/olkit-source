@@ -13,7 +13,7 @@ describe('TreeComponent', () => {
   let fixture: ComponentFixture<TreeComponent>;
   let el: HTMLElement;
 
-  const DU_LIEU: OlTreeNode[] = [
+  const DATA: OlTreeNode[] = [
     {
       id: 'toan',
       label: 'Toán',
@@ -32,7 +32,7 @@ describe('TreeComponent', () => {
     { id: 'hoa', label: 'Hoá học', disabled: true },
   ];
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -41,13 +41,13 @@ describe('TreeComponent', () => {
     await TestBed.configureTestingModule({ imports: [TreeComponent] }).compileComponents();
     fixture = TestBed.createComponent(TreeComponent);
     el = fixture.nativeElement as HTMLElement;
-    fixture.componentRef.setInput('nodes', DU_LIEU);
+    fixture.componentRef.setInput('nodes', DATA);
     fixture.detectChanges();
   });
 
   it('dựng đúng một nút cho mỗi mục gốc', () => {
-    const goc = el.querySelectorAll(':scope > div > ol-tree-node');
-    expect(goc.length).toBe(3);
+    const roots = el.querySelectorAll(':scope > div > ol-tree-node');
+    expect(roots.length).toBe(3);
   });
 
   it('nhánh con chỉ dựng khi mục cha đang mở', () => {
@@ -56,35 +56,35 @@ describe('TreeComponent', () => {
   });
 
   it('nhãn của mọi mục đều hiện ra', () => {
-    const chu = el.textContent ?? '';
-    expect(chu).toContain('Toán');
-    expect(chu).toContain('Đại số');
-    expect(chu).toContain('Hoá học');
+    const text = el.textContent ?? '';
+    expect(text).toContain('Toán');
+    expect(text).toContain('Đại số');
+    expect(text).toContain('Hoá học');
     // Cơ học nằm trong nhánh đang đóng
-    expect(chu).not.toContain('Cơ học');
+    expect(text).not.toContain('Cơ học');
   });
 
   it('bordered=true dựng vỏ khung đi qua token', () => {
-    dat({ bordered: true });
-    const vo = el.querySelector('div') as HTMLElement;
-    const cls = [...vo.classList];
+    setInputs({ bordered: true });
+    const wrapper = el.querySelector('div') as HTMLElement;
+    const classes = [...wrapper.classList];
 
-    expect(cls).toContain('border-default');
-    expect(cls).toContain('rounded-2xl');
+    expect(classes).toContain('border-default');
+    expect(classes).toContain('rounded-2xl');
   });
 
   it('bordered=false thì không dựng vỏ khung', () => {
-    const cls = [...(el.querySelector('div') as HTMLElement).classList];
-    expect(cls).not.toContain('border-default');
+    const classes = [...(el.querySelector('div') as HTMLElement).classList];
+    expect(classes).not.toContain('border-default');
   });
 
   it('không còn tên màu thô', () => {
     for (const bordered of [false, true]) {
-      dat({ bordered });
-      const tho = el.innerHTML.match(
+      setInputs({ bordered });
+      const rawColors = el.innerHTML.match(
         /\b(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}\b/g,
       );
-      expect({ bordered, mauTho: tho ?? [] }).toEqual({ bordered, mauTho: [] });
+      expect({ bordered, mauTho: rawColors ?? [] }).toEqual({ bordered, mauTho: [] });
     }
   });
 });

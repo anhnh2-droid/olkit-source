@@ -18,9 +18,9 @@ describe('ChatBubbleComponent', () => {
   let fixture: ComponentFixture<ChatBubbleComponent>;
   let el: HTMLElement;
 
-  const bong = () => el.querySelector('[class*="rounded-2xl"]') as HTMLElement;
+  const bubble = () => el.querySelector('[class*="rounded-2xl"]') as HTMLElement;
 
-  const dat = (sender: ChatSender) => {
+  const setInputs = (sender: ChatSender) => {
     fixture.componentRef.setInput('sender', sender);
     fixture.detectChanges();
   };
@@ -33,16 +33,16 @@ describe('ChatBubbleComponent', () => {
   });
 
   it('người gửi — nền brand, chữ trắng, bo góc lệch về phải', () => {
-    dat('user');
-    const c = [...bong().classList];
+    setInputs('user');
+    const c = [...bubble().classList];
 
     expect(c).toEqual(expect.arrayContaining(['bg-brand', 'text-white', 'rounded-tr-xs']));
   });
 
   it('trợ lý và giáo viên — nền trung tính, chữ body, bo góc lệch về trái', () => {
     for (const sender of ['bot', 'other'] as ChatSender[]) {
-      dat(sender);
-      const c = [...bong().classList];
+      setInputs(sender);
+      const c = [...bubble().classList];
       expect({
         sender,
         nen: c.includes('bg-neutral-tertiary'),
@@ -54,15 +54,15 @@ describe('ChatBubbleComponent', () => {
 
   it('không hướng nào còn tên màu thô', () => {
     for (const sender of ['user', 'bot', 'other'] as ChatSender[]) {
-      dat(sender);
-      const tho = [...el.querySelectorAll('*')]
+      setInputs(sender);
+      const rawColors = [...el.querySelectorAll('*')]
         .flatMap((n) => [...n.classList])
         .filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-      expect({ sender, mauTho: [...new Set(tho)] }).toEqual({ sender, mauTho: [] });
+      expect({ sender, mauTho: [...new Set(rawColors)] }).toEqual({ sender, mauTho: [] });
     }
   });
 });

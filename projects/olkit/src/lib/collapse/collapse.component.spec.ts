@@ -13,7 +13,7 @@ describe('CollapseComponent — gập mở', () => {
   let fixture: ComponentFixture<CollapseComponent>;
   let el: HTMLElement;
 
-  const khung = () => el.querySelector('div') as HTMLElement;
+  const box = () => el.querySelector('div') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [CollapseComponent] }).compileComponents();
@@ -24,7 +24,7 @@ describe('CollapseComponent — gập mở', () => {
 
   it('mặc định đang gập — nội dung bị ẩn', () => {
     expect(fixture.componentInstance.collapsed()).toBe(true);
-    expect(khung().classList.contains('hidden')).toBe(true);
+    expect(box().classList.contains('hidden')).toBe(true);
   });
 
   it('toggle mở ra — nội dung hiện', () => {
@@ -32,7 +32,7 @@ describe('CollapseComponent — gập mở', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.collapsed()).toBe(false);
-    expect(khung().classList.contains('hidden')).toBe(false);
+    expect(box().classList.contains('hidden')).toBe(false);
   });
 
   it('toggle hai lần quay lại trạng thái đầu', () => {
@@ -41,13 +41,13 @@ describe('CollapseComponent — gập mở', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.collapsed()).toBe(true);
-    expect(khung().classList.contains('hidden')).toBe(true);
+    expect(box().classList.contains('hidden')).toBe(true);
   });
 
   it('đặt collapsed từ ngoài cũng đổi được hiển thị', () => {
     fixture.componentRef.setInput('collapsed', false);
     fixture.detectChanges();
 
-    expect(khung().classList.contains('hidden')).toBe(false);
+    expect(box().classList.contains('hidden')).toBe(false);
   });
 });

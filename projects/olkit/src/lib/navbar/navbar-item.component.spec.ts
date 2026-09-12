@@ -20,10 +20,10 @@ describe('NavbarItemComponent — class trạng thái', () => {
   let fixture: ComponentFixture<NavbarItemComponent>;
   let el: HTMLElement;
 
-  const the = () => el.querySelector('a') as HTMLAnchorElement;
-  const cls = () => [...the().classList];
+  const link = () => el.querySelector('a') as HTMLAnchorElement;
+  const classes = () => [...link().classList];
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -39,46 +39,46 @@ describe('NavbarItemComponent — class trạng thái', () => {
   });
 
   it('mặc định — chữ text-body, không có class của trạng thái active', () => {
-    expect(cls()).toContain('text-body');
-    expect(cls()).not.toContain('font-semibold');
-    expect(cls()).toContain('cursor-pointer');
+    expect(classes()).toContain('text-body');
+    expect(classes()).not.toContain('font-semibold');
+    expect(classes()).toContain('cursor-pointer');
   });
 
   it('active — thêm text-fg-brand, nền và chữ đậm theo Figma', () => {
-    dat({ active: true });
+    setInputs({ active: true });
 
-    expect(cls()).toContain('text-fg-brand');
-    expect(cls()).toContain('bg-neutral-secondary-medium');
-    expect(cls()).toContain('font-semibold');
+    expect(classes()).toContain('text-fg-brand');
+    expect(classes()).toContain('bg-neutral-secondary-medium');
+    expect(classes()).toContain('font-semibold');
   });
 
   it('disabled — mờ đi và chặn tương tác, không còn cursor-pointer', () => {
-    dat({ disabled: true });
+    setInputs({ disabled: true });
 
-    expect(cls()).toContain('opacity-50');
-    expect(cls()).toContain('pointer-events-none');
-    expect(cls()).not.toContain('cursor-pointer');
-    expect(the().getAttribute('aria-disabled')).toBe('true');
+    expect(classes()).toContain('opacity-50');
+    expect(classes()).toContain('pointer-events-none');
+    expect(classes()).not.toContain('cursor-pointer');
+    expect(link().getAttribute('aria-disabled')).toBe('true');
   });
 
   it('giữ luật [&.active] cho routerLinkActive', () => {
     // Tailwind sinh luật từ chính chuỗi này; mất nó thì điều hướng router
     // không còn tô sáng mục đang mở.
-    expect(cls()).toContain('[&.active]:text-fg-brand');
-    expect(cls()).toContain('[&.active]:bg-neutral-secondary-medium');
-    expect(cls()).toContain('[&.active]:font-semibold');
+    expect(classes()).toContain('[&.active]:text-fg-brand');
+    expect(classes()).toContain('[&.active]:bg-neutral-secondary-medium');
+    expect(classes()).toContain('[&.active]:font-semibold');
   });
 
   it('không còn tên màu thô ở mọi tổ hợp', () => {
     for (const active of [false, true]) {
       for (const disabled of [false, true]) {
-        dat({ active, disabled });
-        const tho = cls().filter((c) =>
+        setInputs({ active, disabled });
+        const rawColors = classes().filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-        expect({ active, disabled, mauTho: tho }).toEqual({ active, disabled, mauTho: [] });
+        expect({ active, disabled, mauTho: rawColors }).toEqual({ active, disabled, mauTho: [] });
       }
     }
   });

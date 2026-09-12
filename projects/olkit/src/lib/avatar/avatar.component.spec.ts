@@ -9,7 +9,7 @@ import { AvatarComponent, AvatarSize } from './avatar.component';
  * phải w-4 (16px). Class có dấu chấm nên đi qua [ngClass] — nếu viết
  * [class.w-4.5] Angular sẽ cắt thành "w-4" và lệch 2px.
  */
-const KICH_THUOC: Partial<Record<AvatarSize, string>> = {
+const SIZES: Partial<Record<AvatarSize, string>> = {
   xs: 'w-4.5',
   sm: 'w-6',
   base: 'w-8',
@@ -26,14 +26,14 @@ const KICH_THUOC: Partial<Record<AvatarSize, string>> = {
  * Có bảng này vì hai `[class.text-2xl]` khai trùng trên cùng một thẻ từng làm
  * cỡ `xl` mất hẳn class cỡ chữ mà không lộ ra ở bất kỳ test nào.
  */
-const CO_CHU_TEN: Partial<Record<AvatarSize, string>> = {
+const NAME_SIZES: Partial<Record<AvatarSize, string>> = {
   sm: 'text-xs',
   base: 'text-base',
   lg: 'text-base',
   xl: 'text-xl',
 };
 
-const CO_CHU_VIET_TAT: Partial<Record<AvatarSize, string>> = {
+const INITIALS_SIZES: Partial<Record<AvatarSize, string>> = {
   sm: 'text-xs',
   base: 'text-sm',
   lg: 'text-lg',
@@ -50,19 +50,19 @@ describe('AvatarComponent', () => {
   });
 
   /** Ô vuông chứa ảnh/chữ cái — phần tử mang class kích thước. */
-  const o = () => {
+  const control = () => {
     const el = fixture.nativeElement as HTMLElement;
     return (el.querySelector('img') ?? el.querySelector('div.relative.inline-flex')) as HTMLElement;
   };
 
   describe('kích thước khớp Figma', () => {
-    for (const [size, cls] of Object.entries(KICH_THUOC) as [AvatarSize, string][]) {
-      it(`size=${size} -> ${cls}`, () => {
+    for (const [size, classes] of Object.entries(SIZES) as [AvatarSize, string][]) {
+      it(`size=${size} -> ${classes}`, () => {
         fixture.componentRef.setInput('initials', 'AB');
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
 
-        expect(o().classList.contains(cls)).toBe(true);
+        expect(control().classList.contains(classes)).toBe(true);
       });
     }
   });
@@ -72,43 +72,43 @@ describe('AvatarComponent', () => {
     fixture.componentRef.setInput('size', 'xs');
     fixture.detectChanges();
 
-    const cls = o().classList;
-    expect(cls.contains('w-4.5')).toBe(true);
-    expect(cls.contains('h-4.5')).toBe(true);
-    expect(cls.contains('w-4')).toBe(false);
+    const classes = control().classList;
+    expect(classes.contains('w-4.5')).toBe(true);
+    expect(classes.contains('h-4.5')).toBe(true);
+    expect(classes.contains('w-4')).toBe(false);
   });
 
   it('mặc định bo tròn hoàn toàn (Figma radius 100)', () => {
     fixture.componentRef.setInput('initials', 'AB');
     fixture.detectChanges();
-    expect(o().classList.contains('rounded-full')).toBe(true);
+    expect(control().classList.contains('rounded-full')).toBe(true);
   });
 
   it('shape=rounded dùng bo góc vuông thay vì tròn', () => {
     fixture.componentRef.setInput('initials', 'AB');
     fixture.componentRef.setInput('shape', 'rounded');
     fixture.detectChanges();
-    expect(o().classList.contains('rounded-full')).toBe(false);
+    expect(control().classList.contains('rounded-full')).toBe(false);
   });
 
   describe('cỡ chữ khớp Figma', () => {
-    for (const [size, cls] of Object.entries(CO_CHU_VIET_TAT) as [AvatarSize, string][]) {
-      it(`chữ viết tắt size=${size} -> ${cls}`, () => {
+    for (const [size, classes] of Object.entries(INITIALS_SIZES) as [AvatarSize, string][]) {
+      it(`chữ viết tắt size=${size} -> ${classes}`, () => {
         fixture.componentRef.setInput('initials', 'AB');
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
-        expect(o().classList.contains(cls)).toBe(true);
+        expect(control().classList.contains(classes)).toBe(true);
       });
     }
 
-    for (const [size, cls] of Object.entries(CO_CHU_TEN) as [AvatarSize, string][]) {
-      it(`tên size=${size} -> ${cls}`, () => {
+    for (const [size, classes] of Object.entries(NAME_SIZES) as [AvatarSize, string][]) {
+      it(`tên size=${size} -> ${classes}`, () => {
         fixture.componentRef.setInput('initials', 'AB');
         fixture.componentRef.setInput('name', 'Ngô Hoàng Giang');
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
-        const ten = (fixture.nativeElement as HTMLElement).querySelector('span.text-heading');
-        expect(ten?.classList.contains(cls)).toBe(true);
+        const nameEl = (fixture.nativeElement as HTMLElement).querySelector('span.text-heading');
+        expect(nameEl?.classList.contains(classes)).toBe(true);
       });
     }
   });

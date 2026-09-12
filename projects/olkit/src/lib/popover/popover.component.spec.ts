@@ -13,9 +13,9 @@ describe('PopoverComponent', () => {
   let fixture: ComponentFixture<PopoverComponent>;
   let el: HTMLElement;
 
-  const nut = () => el.querySelector('button') as HTMLButtonElement;
+  const button = () => el.querySelector('button') as HTMLButtonElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -28,10 +28,10 @@ describe('PopoverComponent', () => {
   });
 
   it('nút mở là <button> thật và khai đúng vai trò trợ năng', () => {
-    expect(nut()).toBeTruthy();
-    expect(nut().type).toBe('button');
-    expect(nut().getAttribute('aria-haspopup')).toBe('dialog');
-    expect(nut().getAttribute('aria-expanded')).toBe('false');
+    expect(button()).toBeTruthy();
+    expect(button().type).toBe('button');
+    expect(button().getAttribute('aria-haspopup')).toBe('dialog');
+    expect(button().getAttribute('aria-expanded')).toBe('false');
   });
 
   it('đóng thì không dựng bảng nổi', () => {
@@ -43,7 +43,7 @@ describe('PopoverComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.isOpen()).toBe(true);
-    expect(nut().getAttribute('aria-expanded')).toBe('true');
+    expect(button().getAttribute('aria-expanded')).toBe('true');
   });
 
   it('toggle() lật qua lại, close() đóng hẳn', () => {
@@ -64,8 +64,8 @@ describe('PopoverComponent', () => {
   });
 
   it('bấm nút mở ở chế độ click', () => {
-    dat({ trigger: 'click' as PopoverTrigger });
-    nut().click();
+    setInputs({ trigger: 'click' as PopoverTrigger });
+    button().click();
     fixture.detectChanges();
 
     expect(fixture.componentInstance.isOpen()).toBe(true);
@@ -73,15 +73,15 @@ describe('PopoverComponent', () => {
 
   it('không còn tên màu thô ở mọi hướng đặt', () => {
     for (const placement of ['top', 'bottom', 'left', 'right']) {
-      dat({ placement, isOpen: true });
-      const tho = [...el.querySelectorAll('*')]
+      setInputs({ placement, isOpen: true });
+      const rawColors = [...el.querySelectorAll('*')]
         .flatMap((n) => [...n.classList])
         .filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-      expect({ placement, mauTho: [...new Set(tho)] }).toEqual({ placement, mauTho: [] });
+      expect({ placement, mauTho: [...new Set(rawColors)] }).toEqual({ placement, mauTho: [] });
     }
   });
 });

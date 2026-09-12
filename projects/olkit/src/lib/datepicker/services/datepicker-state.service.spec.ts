@@ -139,10 +139,10 @@ describe('DatepickerStateService', () => {
     beforeEach(() => s.initSingle(null));
 
     it('chọn xong ngay lần đầu', () => {
-      const kq = s.selectDay(d(2026, 3, 15));
+      const result = s.selectDay(d(2026, 3, 15));
 
-      expect(kq.completed).toBe(true);
-      expect(isSameDay(kq.value as Date, d(2026, 3, 15))).toBe(true);
+      expect(result.completed).toBe(true);
+      expect(isSameDay(result.value as Date, d(2026, 3, 15))).toBe(true);
       expect(isSameDay(s.selectedDate(), d(2026, 3, 15))).toBe(true);
     });
 
@@ -164,18 +164,18 @@ describe('DatepickerStateService', () => {
     beforeEach(() => s.initRange(null));
 
     it('lần chọn đầu mở dải, chưa hoàn tất', () => {
-      const kq = s.selectDay(d(2026, 3, 10));
+      const result = s.selectDay(d(2026, 3, 10));
 
-      expect(kq.completed).toBe(false);
-      expect(kq.value).toEqual([s.rangeStart(), null]);
+      expect(result.completed).toBe(false);
+      expect(result.value).toEqual([s.rangeStart(), null]);
       expect(s.rangeEnd()).toBeNull();
     });
 
     it('lần chọn thứ hai chốt dải', () => {
       s.selectDay(d(2026, 3, 10));
-      const kq = s.selectDay(d(2026, 3, 20));
+      const result = s.selectDay(d(2026, 3, 20));
 
-      expect(kq.completed).toBe(true);
+      expect(result.completed).toBe(true);
       expect(isSameDay(s.rangeStart(), d(2026, 3, 10))).toBe(true);
       expect(isSameDay(s.rangeEnd(), d(2026, 3, 20))).toBe(true);
     });
@@ -183,19 +183,19 @@ describe('DatepickerStateService', () => {
     /** Người dùng hay bấm ngày cuối trước — service tự xếp lại cho đúng chiều. */
     it('chọn ngược thứ tự thì tự hoán đổi hai đầu', () => {
       s.selectDay(d(2026, 3, 20));
-      const kq = s.selectDay(d(2026, 3, 10));
+      const result = s.selectDay(d(2026, 3, 10));
 
-      expect(kq.completed).toBe(true);
+      expect(result.completed).toBe(true);
       expect(isSameDay(s.rangeStart(), d(2026, 3, 10))).toBe(true);
       expect(isSameDay(s.rangeEnd(), d(2026, 3, 20))).toBe(true);
-      expect(kq.value).toEqual([s.rangeStart(), s.rangeEnd()]);
+      expect(result.value).toEqual([s.rangeStart(), s.rangeEnd()]);
     });
 
     it('chọn cùng một ngày hai lần ra dải một ngày', () => {
       s.selectDay(d(2026, 3, 15));
-      const kq = s.selectDay(d(2026, 3, 15));
+      const result = s.selectDay(d(2026, 3, 15));
 
-      expect(kq.completed).toBe(true);
+      expect(result.completed).toBe(true);
       expect(isSameDay(s.rangeStart(), s.rangeEnd())).toBe(true);
     });
 
@@ -204,9 +204,9 @@ describe('DatepickerStateService', () => {
       s.selectDay(d(2026, 3, 10));
       s.selectDay(d(2026, 3, 20));
 
-      const kq = s.selectDay(d(2026, 4, 5));
+      const result = s.selectDay(d(2026, 4, 5));
 
-      expect(kq.completed).toBe(false);
+      expect(result.completed).toBe(false);
       expect(isSameDay(s.rangeStart(), d(2026, 4, 5))).toBe(true);
       expect(s.rangeEnd()).toBeNull();
     });
@@ -241,9 +241,9 @@ describe('DatepickerStateService', () => {
       s.initSingle(null);
       s.setViewMode('year');
 
-      const kq = s.selectToday();
+      const result = s.selectToday();
 
-      expect(kq.completed).toBe(true);
+      expect(result.completed).toBe(true);
       expect(s.viewMode()).toBe('day');
       expect(isSameDay(s.selectedDate(), new Date())).toBe(true);
     });
@@ -252,9 +252,9 @@ describe('DatepickerStateService', () => {
     it('chế độ dải: hôm nay đặt cả hai đầu', () => {
       s.initRange(null);
 
-      const kq = s.selectToday();
+      const result = s.selectToday();
 
-      expect(kq.completed).toBe(true);
+      expect(result.completed).toBe(true);
       expect(isSameDay(s.rangeStart(), new Date())).toBe(true);
       expect(isSameDay(s.rangeEnd(), new Date())).toBe(true);
     });
@@ -276,36 +276,36 @@ describe('DatepickerStateService', () => {
     beforeEach(() => s.viewDate.set(d(2026, 3, 15)));
 
     it('dayMatrix là lưới 6×7 của tháng đang xem', () => {
-      const luoi = s.dayMatrix();
+      const grid = s.dayMatrix();
 
-      expect(luoi.length).toBe(6);
-      expect(luoi.every((tuan) => tuan.length === 7)).toBe(true);
-      expect(luoi.flat().filter((o) => o.isCurrentMonth).length).toBe(31);
+      expect(grid.length).toBe(6);
+      expect(grid.every((tuan) => tuan.length === 7)).toBe(true);
+      expect(grid.flat().filter((control) => control.isCurrentMonth).length).toBe(31);
     });
 
     it('dayMatrix cập nhật khi đổi viewDate', () => {
-      const truoc = s
+      const before = s
         .dayMatrix()
         .flat()
-        .filter((o) => o.isCurrentMonth).length;
+        .filter((control) => control.isCurrentMonth).length;
       s.viewDate.set(d(2026, 2, 15));
-      const sau = s
+      const after = s
         .dayMatrix()
         .flat()
-        .filter((o) => o.isCurrentMonth).length;
+        .filter((control) => control.isCurrentMonth).length;
 
-      expect(truoc).toBe(31); // tháng 3
-      expect(sau).toBe(28); // tháng 2/2026 không nhuận
+      expect(before).toBe(31); // tháng 3
+      expect(after).toBe(28); // tháng 2/2026 không nhuận
     });
 
     it('dayMatrix nhận ràng buộc từ signal min/max', () => {
       s.minDate.set(d(2026, 3, 10));
-      const o = s
+      const control = s
         .dayMatrix()
         .flat()
         .find((c) => isSameDay(c.date, d(2026, 3, 5)));
 
-      expect(o?.isDisabled).toBe(true);
+      expect(control?.isDisabled).toBe(true);
     });
 
     it('monthMatrix 4×3 và yearDecadeData 12 năm', () => {
@@ -327,18 +327,18 @@ describe('DatepickerStateService', () => {
     });
 
     /** Bản dải hai tháng cần lưới tháng kế tiếp để hiện song song. */
-    it('viewDateNextMonth và lưới kèm theo trỏ đúng tháng sau', () => {
+    it('viewDateNextMonth và lưới kèm theo trỏ đúng tháng after', () => {
       expect(s.viewDateNextMonth().getMonth()).toBe(3);
       expect(
         s
           .dayMatrixNextMonth()
           .flat()
-          .filter((o) => o.isCurrentMonth).length,
+          .filter((control) => control.isCurrentMonth).length,
       ).toBe(30);
       expect(s.headerTitleNextMonth()).toContain('2026');
     });
 
-    it('tháng 12 thì tháng kế tiếp sang năm sau', () => {
+    it('tháng 12 thì tháng kế tiếp sang năm after', () => {
       s.viewDate.set(d(2026, 12, 15));
 
       expect(s.viewDateNextMonth().getMonth()).toBe(0);

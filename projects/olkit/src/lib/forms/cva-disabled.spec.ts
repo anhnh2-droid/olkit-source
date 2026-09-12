@@ -69,7 +69,7 @@ class HostKhoaSan {
 
 describe('Forms CVA — control.disable() phải khoá được component', () => {
   /** Chín selector khai ControlValueAccessor và từng có setDisabledState rỗng. */
-  const TEN = [
+  const SELECTORS = [
     'ol-toggle',
     'ol-range',
     'ol-checkbox',
@@ -86,26 +86,26 @@ describe('Forms CVA — control.disable() phải khoá được component', () =
     f.detectChanges();
     await f.whenStable();
 
-    const doc = () =>
-      TEN.map((ten) => {
-        const con = f.debugElement.query((d) => d.name === ten);
-        const inst = con?.componentInstance as { disabled?: () => boolean } | undefined;
-        return { ten, disabled: inst?.disabled?.() };
+    const read = () =>
+      SELECTORS.map((selector) => {
+        const child = f.debugElement.query((d) => d.name === selector);
+        const inst = child?.componentInstance as { disabled?: () => boolean } | undefined;
+        return { selector, disabled: inst?.disabled?.() };
       });
 
-    expect(doc()).toEqual(TEN.map((ten) => ({ ten, disabled: false })));
+    expect(read()).toEqual(SELECTORS.map((selector) => ({ selector, disabled: false })));
 
     f.componentInstance.c.disable();
     f.detectChanges();
     await f.whenStable();
 
-    expect(doc()).toEqual(TEN.map((ten) => ({ ten, disabled: true })));
+    expect(read()).toEqual(SELECTORS.map((selector) => ({ selector, disabled: true })));
 
     f.componentInstance.c.enable();
     f.detectChanges();
     await f.whenStable();
 
-    expect(doc()).toEqual(TEN.map((ten) => ({ ten, disabled: false })));
+    expect(read()).toEqual(SELECTORS.map((selector) => ({ selector, disabled: false })));
   });
 
   it('FormControl khởi tạo sẵn trạng thái khoá cũng có tác dụng', async () => {
@@ -115,8 +115,8 @@ describe('Forms CVA — control.disable() phải khoá được component', () =
     f.detectChanges();
     await f.whenStable();
 
-    const con = f.debugElement.query((d) => d.name === 'ol-toggle');
-    const inst = con.componentInstance as { disabled: () => boolean };
+    const child = f.debugElement.query((d) => d.name === 'ol-toggle');
+    const inst = child.componentInstance as { disabled: () => boolean };
     expect(inst.disabled()).toBe(true);
   });
 });

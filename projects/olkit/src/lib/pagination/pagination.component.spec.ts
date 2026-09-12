@@ -17,7 +17,7 @@ import { PaginationComponent } from './pagination.component';
 describe('PaginationComponent — token màu theo Figma', () => {
   let fixture: ComponentFixture<PaginationComponent>;
 
-  const dungHtml = () => fixture.nativeElement.innerHTML as string;
+  const renderedHtml = () => fixture.nativeElement.innerHTML as string;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -32,29 +32,29 @@ describe('PaginationComponent — token màu theo Figma', () => {
   });
 
   it('nút số trang thường dùng token nền của Figma, không dùng bg-white thô', () => {
-    const html = dungHtml();
+    const html = renderedHtml();
     expect(html).toContain('bg-neutral-primary-soft');
     expect(html).not.toMatch(/(?<![a-z0-9-])bg-white(?![a-z0-9-])/);
     expect(html).not.toMatch(/dark:bg-gray-900/);
   });
 
   it('trang đang chọn dùng bg-brand, không dùng brand bậc số', () => {
-    const daChon = fixture.nativeElement.querySelector('[aria-current="page"]');
-    expect(daChon).toBeTruthy();
-    expect(daChon.className).toContain('bg-brand');
-    expect(daChon.className).not.toMatch(/bg-brand-\d/);
-    expect(daChon.className).not.toMatch(/border-brand-\d/);
+    const selected = fixture.nativeElement.querySelector('[aria-current="page"]');
+    expect(selected).toBeTruthy();
+    expect(selected.className).toContain('bg-brand');
+    expect(selected.className).not.toMatch(/bg-brand-\d/);
+    expect(selected.className).not.toMatch(/border-brand-\d/);
   });
 
   it('nền hover dùng token, không dùng gray bậc số', () => {
-    const html = dungHtml();
+    const html = renderedHtml();
     expect(html).toContain('hover:bg-neutral-secondary-soft');
     expect(html).not.toMatch(/hover:bg-gray-\d/);
     expect(html).not.toMatch(/dark:hover:bg-gray-\d/);
   });
 
   it('nút bị tắt dùng bg-disabled theo Figma', () => {
-    const html = dungHtml();
+    const html = renderedHtml();
     expect(html).toContain('disabled:bg-disabled');
     expect(html).not.toMatch(/disabled:bg-gray-\d/);
   });
@@ -64,7 +64,7 @@ describe('PaginationComponent — token màu theo Figma', () => {
     fixture.componentRef.setInput('total', 500);
     fixture.detectChanges();
 
-    const html = dungHtml();
+    const html = renderedHtml();
     expect(html).toContain('...');
     expect(html).toContain('text-fg-disabled');
     expect(html).not.toMatch(/text-gray-400/);
@@ -72,10 +72,10 @@ describe('PaginationComponent — token màu theo Figma', () => {
 
   it('không còn tên màu thô nào ở kênh nền/viền/chữ', () => {
     // focus:ring-* được miễn: Figma không định nghĩa focus ring cho pagination
-    const html = dungHtml().replace(/focus:ring-[a-z]+-\d+/g, '');
-    const tho = html.match(
+    const html = renderedHtml().replace(/focus:ring-[a-z]+-\d+/g, '');
+    const rawColors = html.match(
       /(?<![a-z0-9-])(?:(?:dark|hover|focus|disabled|dark:hover|dark:disabled):)*(?:bg|text|border)-(?:gray|brand|red|green|blue|yellow)-\d{2,3}(?![a-z0-9-])/g,
     );
-    expect(tho ?? []).toEqual([]);
+    expect(rawColors ?? []).toEqual([]);
   });
 });

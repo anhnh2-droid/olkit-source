@@ -202,27 +202,27 @@ describe('OlAlertComponent', () => {
     it('small: dải hẹp, bo tròn hoàn toàn', () => {
       fixture.componentRef.setInput('layout', 'small');
       fixture.detectChanges();
-      const cls = component.alertClasses();
-      expect(cls).toContain('inline-flex');
-      expect(cls).toContain('rounded-full');
-      expect(cls).toContain('pe-4');
+      const classes = component.alertClasses();
+      expect(classes).toContain('inline-flex');
+      expect(classes).toContain('rounded-full');
+      expect(classes).toContain('pe-4');
     });
 
     it('border-top: viền dày cạnh trên, góc trên vuông', () => {
       fixture.componentRef.setInput('layout', 'border-top');
       fixture.detectChanges();
-      const cls = component.alertClasses();
-      expect(cls).toContain('border-t-4');
-      expect(cls).toContain('rounded-t-none');
-      expect(cls).toContain('rounded-b-lg');
+      const classes = component.alertClasses();
+      expect(classes).toContain('border-t-4');
+      expect(classes).toContain('rounded-t-none');
+      expect(classes).toContain('rounded-b-lg');
     });
 
     it('complex: xếp dọc, có khoảng cách giữa các khối', () => {
       fixture.componentRef.setInput('layout', 'complex');
       fixture.detectChanges();
-      const cls = component.alertClasses();
-      expect(cls).toContain('flex-col');
-      expect(cls).toContain('gap-3');
+      const classes = component.alertClasses();
+      expect(classes).toContain('flex-col');
+      expect(classes).toContain('gap-3');
     });
 
     it('đổi layout KHÔNG đổi bảng màu — Figma dùng chung màu cho cả 4 Type', () => {
@@ -230,10 +230,10 @@ describe('OlAlertComponent', () => {
       for (const l of ['default', 'small', 'border-top', 'complex']) {
         fixture.componentRef.setInput('layout', l);
         fixture.detectChanges();
-        const cls = component.alertClasses();
-        expect(cls).toContain('bg-warning-soft');
-        expect(cls).toContain('text-fg-warning-strong');
-        expect(cls).toContain('border-warning-subtle');
+        const classes = component.alertClasses();
+        expect(classes).toContain('bg-warning-soft');
+        expect(classes).toContain('text-fg-warning-strong');
+        expect(classes).toContain('border-warning-subtle');
       }
     });
 

@@ -12,7 +12,7 @@ describe('RangeComponent', () => {
   let el: HTMLElement;
   let c: RangeComponent;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -27,25 +27,25 @@ describe('RangeComponent', () => {
 
   describe('phần trăm một đầu', () => {
     it('giữa dải cho đúng 50%', () => {
-      dat({ value: 50, min: 0, max: 100 });
+      setInputs({ value: 50, min: 0, max: 100 });
       expect(c.singlePercentage()).toBe(50);
     });
 
     it('dải lệch gốc vẫn tính đúng', () => {
-      dat({ value: 30, min: 20, max: 40 });
+      setInputs({ value: 30, min: 20, max: 40 });
       expect(c.singlePercentage()).toBe(50);
     });
 
     it('vượt biên bị kẹp trong 0–100', () => {
-      dat({ value: 999, min: 0, max: 100 });
+      setInputs({ value: 999, min: 0, max: 100 });
       expect(c.singlePercentage()).toBe(100);
 
-      dat({ value: -999 });
+      setInputs({ value: -999 });
       expect(c.singlePercentage()).toBe(0);
     });
 
     it('dải suy biến (max <= min) cho 0 thay vì chia cho 0', () => {
-      dat({ value: 50, min: 100, max: 100 });
+      setInputs({ value: 50, min: 100, max: 100 });
       expect(c.singlePercentage()).toBe(0);
       expect(Number.isNaN(c.singlePercentage())).toBe(false);
     });
@@ -53,7 +53,7 @@ describe('RangeComponent', () => {
 
   describe('chế độ hai đầu', () => {
     it('kéo đầu nhỏ vượt đầu lớn thì bị kẹp, không đảo nhau', () => {
-      dat({ dualRange: true, min: 0, max: 100, minValue: 20, maxValue: 80 });
+      setInputs({ dualRange: true, min: 0, max: 100, minValue: 20, maxValue: 80 });
       c.onMinChange(95);
 
       expect(c.minValue()).toBe(80);
@@ -61,7 +61,7 @@ describe('RangeComponent', () => {
     });
 
     it('kéo đầu lớn xuống dưới đầu nhỏ thì bị kẹp, không đảo nhau', () => {
-      dat({ dualRange: true, min: 0, max: 100, minValue: 20, maxValue: 80 });
+      setInputs({ dualRange: true, min: 0, max: 100, minValue: 20, maxValue: 80 });
       c.onMaxChange(5);
 
       expect(c.maxValue()).toBe(20);
@@ -69,7 +69,7 @@ describe('RangeComponent', () => {
     });
 
     it('dải suy biến cho đầu lớn 100% thay vì chia cho 0', () => {
-      dat({ dualRange: true, min: 100, max: 100 });
+      setInputs({ dualRange: true, min: 100, max: 100 });
       expect(c.dualMaxPercentage()).toBe(100);
       expect(c.dualMinPercentage()).toBe(0);
     });
@@ -79,29 +79,29 @@ describe('RangeComponent', () => {
     // NgModel đặt thuộc tính disabled qua microtask nên phải chờ whenStable();
     // detectChanges() một lần là chưa đủ (cùng bẫy đã ghi ở input.component.spec).
     it('disabled khoá thanh trượt', async () => {
-      dat({ disabled: true });
+      setInputs({ disabled: true });
       await fixture.whenStable();
       fixture.detectChanges();
 
-      const o = el.querySelector('input[type=range]') as HTMLInputElement;
-      expect(o.disabled).toBe(true);
+      const control = el.querySelector('input[type=range]') as HTMLInputElement;
+      expect(control.disabled).toBe(true);
     });
 
     it('label nối với thanh trượt qua id tự sinh', () => {
-      dat({ label: 'Âm lượng' });
+      setInputs({ label: 'Âm lượng' });
       const label = el.querySelector('label') as HTMLLabelElement;
-      const o = el.querySelector('input[type=range]') as HTMLInputElement;
+      const control = el.querySelector('input[type=range]') as HTMLInputElement;
 
-      expect(label.getAttribute('for')).toBe(o.id);
-      expect(o.id).toBeTruthy();
+      expect(label.getAttribute('for')).toBe(control.id);
+      expect(control.id).toBeTruthy();
     });
 
     it('aria-describedby chỉ trỏ tới helper khi có helperText', () => {
-      const o = () => el.querySelector('input[type=range]') as HTMLInputElement;
-      expect(o().getAttribute('aria-describedby')).toBeNull();
+      const control = () => el.querySelector('input[type=range]') as HTMLInputElement;
+      expect(control().getAttribute('aria-describedby')).toBeNull();
 
-      dat({ helperText: 'Kéo để chỉnh' });
-      expect(o().getAttribute('aria-describedby')).toContain('-helper');
+      setInputs({ helperText: 'Kéo để chỉnh' });
+      expect(control().getAttribute('aria-describedby')).toContain('-helper');
     });
   });
 
@@ -109,7 +109,7 @@ describe('RangeComponent', () => {
     c.writeValue(42);
     expect(c.value()).toBe(42);
 
-    dat({ dualRange: true });
+    setInputs({ dualRange: true });
     c.writeValue([10, 90]);
     expect(c.minValue()).toBe(10);
     expect(c.maxValue()).toBe(90);
@@ -122,15 +122,15 @@ describe('RangeComponent', () => {
    * Initial `border-default-medium`, Active `border-brand`.
    */
   describe('núm kéo khớp Figma ol-range-thumb', () => {
-    const moiInput = () => [
+    const allInputs = () => [
       ...(fixture.nativeElement as HTMLElement).querySelectorAll('input[type=range]'),
     ];
 
     it('nền dùng bg-neutral-primary-medium, KHÔNG dùng bg-white', () => {
       fixture.detectChanges();
-      const ins = moiInput();
-      expect(ins.length).toBeGreaterThan(0);
-      for (const i of ins) {
+      const inputs = allInputs();
+      expect(inputs.length).toBeGreaterThan(0);
+      for (const i of inputs) {
         const c = i.className;
         expect(c).toContain('[&::-webkit-slider-thumb]:bg-neutral-primary-medium');
         expect(c).not.toContain('[&::-webkit-slider-thumb]:bg-white');
@@ -139,7 +139,7 @@ describe('RangeComponent', () => {
 
     it('viền mặc định là border-default-medium, brand chỉ khi hover/focus/active', () => {
       fixture.detectChanges();
-      for (const i of moiInput()) {
+      for (const i of allInputs()) {
         const c = i.className;
         expect(c).toContain('[&::-webkit-slider-thumb]:border-default-medium');
         // trạng thái Active của Figma

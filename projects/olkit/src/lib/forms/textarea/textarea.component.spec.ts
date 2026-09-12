@@ -16,16 +16,16 @@ describe('TextareaComponent — viền loại trừ theo state', () => {
   let fixture: ComponentFixture<TextareaComponent>;
   let el: HTMLElement;
 
-  const VIEN = ['border-default-medium', 'border-danger', 'border-success'] as const;
+  const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
 
-  const o = () => el.querySelector('textarea') as HTMLTextAreaElement;
+  const control = () => el.querySelector('textarea') as HTMLTextAreaElement;
 
-  const vienDangCo = () => {
-    const co = [...o().classList];
-    return VIEN.filter((v) => co.includes(v));
+  const currentBorders = () => {
+    const found = [...control().classList];
+    return BORDERS.filter((v) => found.includes(v));
   };
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -37,36 +37,36 @@ describe('TextareaComponent — viền loại trừ theo state', () => {
     fixture.detectChanges();
   });
 
-  const BANG: Record<TextareaState, string> = {
+  const EXPECTED: Record<TextareaState, string> = {
     default: 'border-default-medium',
     error: 'border-danger',
     success: 'border-success',
   };
 
-  for (const [trangThai, mong] of Object.entries(BANG) as [TextareaState, string][]) {
-    it(`state=${trangThai} mang đúng MỘT class viền: ${mong}`, () => {
-      dat({ state: trangThai });
-      expect({ trangThai, vien: vienDangCo() }).toEqual({ trangThai, vien: [mong] });
+  for (const [state, expected] of Object.entries(EXPECTED) as [TextareaState, string][]) {
+    it(`state=${state} mang đúng MỘT class viền: ${expected}`, () => {
+      setInputs({ state: state });
+      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
     });
   }
 
   it('disabled luôn về viền mặc định, không mang viền trạng thái', () => {
-    for (const trangThai of Object.keys(BANG) as TextareaState[]) {
-      dat({ state: trangThai, disabled: true });
-      expect({ trangThai, vien: vienDangCo() }).toEqual({
-        trangThai,
+    for (const state of Object.keys(EXPECTED) as TextareaState[]) {
+      setInputs({ state: state, disabled: true });
+      expect({ state, vien: currentBorders() }).toEqual({
+        state,
         vien: ['border-default-medium'],
       });
     }
   });
 
   it('không bao giờ có hai class viền cùng lúc ở mọi tổ hợp', () => {
-    for (const trangThai of Object.keys(BANG) as TextareaState[]) {
-      for (const tat of [false, true]) {
-        dat({ state: trangThai, disabled: tat });
-        expect({ trangThai, tat, soVien: vienDangCo().length }).toEqual({
-          trangThai,
-          tat,
+    for (const state of Object.keys(EXPECTED) as TextareaState[]) {
+      for (const off of [false, true]) {
+        setInputs({ state: state, disabled: off });
+        expect({ state, off, soVien: currentBorders().length }).toEqual({
+          state,
+          off,
           soVien: 1,
         });
       }

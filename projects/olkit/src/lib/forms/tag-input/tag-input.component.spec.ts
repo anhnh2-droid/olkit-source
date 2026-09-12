@@ -16,14 +16,14 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
   let fixture: ComponentFixture<TagInputComponent>;
   let el: HTMLElement;
 
-  const NEN = ['bg-neutral-primary', 'bg-gray-100'] as const;
+  const BACKGROUNDS = ['bg-neutral-primary', 'bg-gray-100'] as const;
 
   /** Khung ô nhập thẻ (div bọc ngoài, thẻ mang nền). */
-  const khung = () => el.querySelector('div.flex.flex-wrap') as HTMLElement;
+  const box = () => el.querySelector('div.flex.flex-wrap') as HTMLElement;
 
-  const nenDangCo = () => {
-    const co = [...khung().classList];
-    return NEN.filter((n) => co.includes(n));
+  const currentBackgrounds = () => {
+    const found = [...box().classList];
+    return BACKGROUNDS.filter((n) => found.includes(n));
   };
 
   beforeEach(async () => {
@@ -34,22 +34,22 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
   });
 
   it('không disabled thì nền trắng', () => {
-    expect(nenDangCo()).toEqual(['bg-neutral-primary']);
+    expect(currentBackgrounds()).toEqual(['bg-neutral-primary']);
   });
 
   it('disabled thì nền xám, không còn nền trắng', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
 
-    expect(nenDangCo()).toEqual(['bg-gray-100']);
+    expect(currentBackgrounds()).toEqual(['bg-gray-100']);
   });
 
   it('không bao giờ có hai class nền cùng lúc', () => {
-    for (const tat of [false, true]) {
-      fixture.componentRef.setInput('disabled', tat);
+    for (const off of [false, true]) {
+      fixture.componentRef.setInput('disabled', off);
       fixture.detectChanges();
 
-      expect({ tat, soNen: nenDangCo().length }).toEqual({ tat, soNen: 1 });
+      expect({ off, soNen: currentBackgrounds().length }).toEqual({ off, soNen: 1 });
     }
   });
 });
@@ -65,13 +65,13 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
 describe('TagInputComponent — trục Size khớp Figma', () => {
   let fixture: ComponentFixture<TagInputComponent>;
 
-  const VO: Record<TagInputSize, string[]> = {
+  const WRAPPER_CLASSES: Record<TagInputSize, string[]> = {
     sm: ['min-h-9', 'p-2'],
     base: ['min-h-10', 'p-2.5'],
     lg: ['min-h-12', 'p-3'],
     xl: ['min-h-13', 'p-3.5'],
   };
-  const CHU: Record<TagInputSize, string> = {
+  const TEXT_SIZES: Record<TagInputSize, string> = {
     sm: 'text-sm',
     base: 'text-sm',
     lg: 'text-base',
@@ -84,26 +84,26 @@ describe('TagInputComponent — trục Size khớp Figma', () => {
   });
 
   const el = () => fixture.nativeElement as HTMLElement;
-  const vo = () => el().querySelector('div.flex.flex-wrap') as HTMLElement;
-  const oNhap = () => el().querySelector('input') as HTMLInputElement;
+  const wrapper = () => el().querySelector('div.flex.flex-wrap') as HTMLElement;
+  const input = () => el().querySelector('input') as HTMLInputElement;
 
-  const dat = (size: TagInputSize) => {
+  const setInputs = (size: TagInputSize) => {
     fixture.componentRef.setInput('size', size);
     fixture.detectChanges();
   };
 
-  for (const [size, mong] of Object.entries(VO) as [TagInputSize, string[]][]) {
-    it(`size=${size} -> vỏ ${mong.join(' ')}, chữ ${CHU[size]}`, () => {
-      dat(size);
-      for (const c of mong) expect(vo().classList.contains(c)).toBe(true);
-      expect(oNhap().classList.contains(CHU[size])).toBe(true);
+  for (const [size, expected] of Object.entries(WRAPPER_CLASSES) as [TagInputSize, string[]][]) {
+    it(`size=${size} -> vỏ ${expected.join(' ')}, chữ ${TEXT_SIZES[size]}`, () => {
+      setInputs(size);
+      for (const c of expected) expect(wrapper().classList.contains(c)).toBe(true);
+      expect(input().classList.contains(TEXT_SIZES[size])).toBe(true);
     });
   }
 
   it('bo góc 12px (rounded-md), không còn rounded-xl và min-h-10.5', () => {
-    for (const size of Object.keys(VO) as TagInputSize[]) {
-      dat(size);
-      const c = vo().classList;
+    for (const size of Object.keys(WRAPPER_CLASSES) as TagInputSize[]) {
+      setInputs(size);
+      const c = wrapper().classList;
       expect({
         size,
         md: c.contains('rounded-md'),
@@ -113,17 +113,17 @@ describe('TagInputComponent — trục Size khớp Figma', () => {
   });
 
   it('mỗi size chỉ mang đúng MỘT chiều cao, MỘT padding, MỘT cỡ chữ', () => {
-    const moiCao = ['min-h-9', 'min-h-10', 'min-h-12', 'min-h-13'];
-    const moiPad = ['p-2', 'p-2.5', 'p-3', 'p-3.5'];
-    for (const size of Object.keys(VO) as TagInputSize[]) {
-      dat(size);
-      const c = vo().classList;
-      const cChu = oNhap().classList;
+    const allMinHeights = ['min-h-9', 'min-h-10', 'min-h-12', 'min-h-13'];
+    const allPaddings = ['p-2', 'p-2.5', 'p-3', 'p-3.5'];
+    for (const size of Object.keys(WRAPPER_CLASSES) as TagInputSize[]) {
+      setInputs(size);
+      const c = wrapper().classList;
+      const inputClasses = input().classList;
       expect({
         size,
-        soCao: moiCao.filter((x) => c.contains(x)).length,
-        soPad: moiPad.filter((x) => c.contains(x)).length,
-        soChu: ['text-sm', 'text-base'].filter((x) => cChu.contains(x)).length,
+        soCao: allMinHeights.filter((x) => c.contains(x)).length,
+        soPad: allPaddings.filter((x) => c.contains(x)).length,
+        soChu: ['text-sm', 'text-base'].filter((x) => inputClasses.contains(x)).length,
       }).toEqual({ size, soCao: 1, soPad: 1, soChu: 1 });
     }
   });

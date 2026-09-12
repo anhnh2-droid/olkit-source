@@ -27,8 +27,8 @@ describe('InputComponent', () => {
     el = fixture.nativeElement as HTMLElement;
   });
 
-  const khung = () => el.querySelector('div.relative.flex.items-center') as HTMLElement;
-  const oNhap = () => el.querySelector('input') as HTMLInputElement;
+  const box = () => el.querySelector('div.relative.flex.items-center') as HTMLElement;
+  const input = () => el.querySelector('input') as HTMLInputElement;
 
   describe('kích thước khớp Figma', () => {
     for (const [size, spec] of Object.entries(SIZE_SPEC) as [InputSize, typeof SIZE_SPEC.sm][]) {
@@ -36,9 +36,9 @@ describe('InputComponent', () => {
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
 
-        expect(khung().classList.contains(spec.cao)).toBe(true);
-        expect(oNhap().classList.contains(spec.padding)).toBe(true);
-        expect(oNhap().classList.contains(spec.chu)).toBe(true);
+        expect(box().classList.contains(spec.cao)).toBe(true);
+        expect(input().classList.contains(spec.padding)).toBe(true);
+        expect(input().classList.contains(spec.chu)).toBe(true);
       });
     }
   });
@@ -51,10 +51,10 @@ describe('InputComponent', () => {
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
 
-        const cls = khung().classList;
-        expect(cls.contains('rounded-md')).toBe(true);
-        expect(cls.contains('rounded-lg')).toBe(false);
-        expect(cls.contains('rounded-xl')).toBe(false);
+        const classes = box().classList;
+        expect(classes.contains('rounded-md')).toBe(true);
+        expect(classes.contains('rounded-lg')).toBe(false);
+        expect(classes.contains('rounded-xl')).toBe(false);
       });
     }
   });
@@ -62,8 +62,8 @@ describe('InputComponent', () => {
   describe('trạng thái dùng token semantic', () => {
     it('mặc định — nền bg-neutral-secondary-medium, viền border-default-medium', () => {
       fixture.detectChanges();
-      expect(khung().classList.contains('bg-neutral-secondary-medium')).toBe(true);
-      expect(khung().classList.contains('border-default-medium')).toBe(true);
+      expect(box().classList.contains('bg-neutral-secondary-medium')).toBe(true);
+      expect(box().classList.contains('border-default-medium')).toBe(true);
     });
 
     // Khoá theo TOKEN chứ không theo hex: hex thuộc về token, đổi token thì
@@ -78,15 +78,15 @@ describe('InputComponent', () => {
     it('success — nền bg-success-soft, chữ text-fg-success-strong', () => {
       fixture.componentRef.setInput('state', 'success');
       fixture.detectChanges();
-      expect(khung().classList.contains('bg-success-soft')).toBe(true);
-      expect(oNhap().classList.contains('text-fg-success-strong')).toBe(true);
+      expect(box().classList.contains('bg-success-soft')).toBe(true);
+      expect(input().classList.contains('text-fg-success-strong')).toBe(true);
     });
 
     it('error — nền bg-danger-soft, chữ text-fg-danger-strong', () => {
       fixture.componentRef.setInput('state', 'error');
       fixture.detectChanges();
-      expect(khung().classList.contains('bg-danger-soft')).toBe(true);
-      expect(oNhap().classList.contains('text-fg-danger-strong')).toBe(true);
+      expect(box().classList.contains('bg-danger-soft')).toBe(true);
+      expect(input().classList.contains('text-fg-danger-strong')).toBe(true);
     });
 
     // NgModel đặt thuộc tính disabled qua microtask nên phải chờ whenStable();
@@ -97,8 +97,8 @@ describe('InputComponent', () => {
       await fixture.whenStable();
       fixture.detectChanges();
 
-      expect(oNhap().classList.contains('text-fg-disabled')).toBe(true);
-      expect(oNhap().disabled).toBe(true);
+      expect(input().classList.contains('text-fg-disabled')).toBe(true);
+      expect(input().disabled).toBe(true);
     });
   });
 
@@ -109,38 +109,38 @@ describe('InputComponent', () => {
    * `error` mất viền đỏ. Ba class viền phải LOẠI TRỪ nhau.
    */
   describe('viền loại trừ theo state', () => {
-    const VIEN = ['border-default-medium', 'border-danger', 'border-success'] as const;
+    const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
 
-    const vienDangCo = () => {
-      const co = [...khung().classList];
-      return VIEN.filter((v) => co.includes(v));
+    const currentBorders = () => {
+      const found = [...box().classList];
+      return BORDERS.filter((v) => found.includes(v));
     };
 
-    const BANG: Record<string, string> = {
+    const EXPECTED: Record<string, string> = {
       default: 'border-default-medium',
       error: 'border-danger',
       success: 'border-success',
     };
 
-    for (const [trangThai, mong] of Object.entries(BANG)) {
-      it(`state=${trangThai} mang đúng MỘT class viền: ${mong}`, () => {
-        fixture.componentRef.setInput('state', trangThai);
+    for (const [state, expected] of Object.entries(EXPECTED)) {
+      it(`state=${state} mang đúng MỘT class viền: ${expected}`, () => {
+        fixture.componentRef.setInput('state', state);
         fixture.detectChanges();
 
-        expect({ trangThai, vien: vienDangCo() }).toEqual({ trangThai, vien: [mong] });
+        expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
       });
     }
 
     it('không bao giờ có hai class viền cùng lúc ở mọi tổ hợp', () => {
-      for (const trangThai of Object.keys(BANG)) {
-        for (const tat of [false, true]) {
-          fixture.componentRef.setInput('state', trangThai);
-          fixture.componentRef.setInput('disabled', tat);
+      for (const state of Object.keys(EXPECTED)) {
+        for (const off of [false, true]) {
+          fixture.componentRef.setInput('state', state);
+          fixture.componentRef.setInput('disabled', off);
           fixture.detectChanges();
 
-          expect({ trangThai, tat, soVien: vienDangCo().length }).toEqual({
-            trangThai,
-            tat,
+          expect({ state, off, soVien: currentBorders().length }).toEqual({
+            state,
+            off,
             soVien: 1,
           });
         }
@@ -156,17 +156,17 @@ describe('InputComponent', () => {
 
       // Trước đây template khai [attr.aria-invalid] và [attr.aria-describedby]
       // hai lần trên cùng thẻ input.
-      expect(oNhap().getAttribute('aria-invalid')).toBe('true');
-      expect(oNhap().getAttribute('aria-describedby')).toContain('-helper');
+      expect(input().getAttribute('aria-invalid')).toBe('true');
+      expect(input().getAttribute('aria-describedby')).toContain('-helper');
     });
 
     it('aria-invalid chỉ bật khi state=error', () => {
       fixture.detectChanges();
-      expect(oNhap().getAttribute('aria-invalid')).toBeNull();
+      expect(input().getAttribute('aria-invalid')).toBeNull();
 
       fixture.componentRef.setInput('state', 'error');
       fixture.detectChanges();
-      expect(oNhap().getAttribute('aria-invalid')).toBe('true');
+      expect(input().getAttribute('aria-invalid')).toBe('true');
     });
 
     it('label nối với ô nhập qua id tự sinh', () => {
@@ -174,8 +174,8 @@ describe('InputComponent', () => {
       fixture.detectChanges();
 
       const label = el.querySelector('label') as HTMLLabelElement;
-      expect(label.getAttribute('for')).toBe(oNhap().id);
-      expect(oNhap().id).toBeTruthy();
+      expect(label.getAttribute('for')).toBe(input().id);
+      expect(input().id).toBeTruthy();
     });
   });
 });

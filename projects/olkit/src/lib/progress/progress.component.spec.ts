@@ -7,13 +7,13 @@ import {
 } from './progress.component';
 
 /**
- * Khoá chiều cao thanh tiến trình.
+ * Khoá chiều cao bar tiến trình.
  *
  * Trước đây template dùng [class.h-1.5] / [class.h-2.5]; Angular cắt phần
  * sau dấu chấm nên chúng render ra "h-1" (4px) và "h-2" (8px) — lệch 2px
  * so với thiết kế. Test này giữ cho lỗi đó không quay lại.
  */
-const CAO: Record<ProgressSize, string> = {
+const HEIGHTS: Record<ProgressSize, string> = {
   sm: 'h-1.5',
   md: 'h-2.5',
   lg: 'h-4',
@@ -28,21 +28,21 @@ describe('ProgressComponent', () => {
     fixture = TestBed.createComponent(ProgressComponent);
   });
 
-  const thanh = () =>
+  const bar = () =>
     (fixture.nativeElement as HTMLElement).querySelector('div.w-full.rounded-full') as HTMLElement;
 
   /** Thanh màu bên trong máng — nơi mang class màu. */
-  const thanhMau = () =>
+  const barColors = () =>
     (fixture.nativeElement as HTMLElement).querySelector('div.h-full.rounded-full') as HTMLElement;
 
-  for (const [size, cls] of Object.entries(CAO) as [ProgressSize, string][]) {
-    it(`size=${size} -> ${cls}`, () => {
+  for (const [size, classes] of Object.entries(HEIGHTS) as [ProgressSize, string][]) {
+    it(`size=${size} -> ${classes}`, () => {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
 
-      expect(fixture.componentInstance.heightClass()).toBe(cls);
+      expect(fixture.componentInstance.heightClass()).toBe(classes);
       // và class phải thật sự có mặt trong DOM, đủ cả phần ".5"
-      expect(thanh().classList.contains(cls)).toBe(true);
+      expect(bar().classList.contains(classes)).toBe(true);
     });
   }
 
@@ -50,9 +50,9 @@ describe('ProgressComponent', () => {
     fixture.componentRef.setInput('size', 'sm');
     fixture.detectChanges();
 
-    const cls = thanh().classList;
-    expect(cls.contains('h-1.5')).toBe(true);
-    expect(cls.contains('h-1')).toBe(false);
+    const classes = bar().classList;
+    expect(classes.contains('h-1.5')).toBe(true);
+    expect(classes.contains('h-1')).toBe(false);
   });
 
   /**
@@ -62,7 +62,7 @@ describe('ProgressComponent', () => {
    * đặt tên theo BẢNG MÀU (blue/red/green/yellow) và thiếu hẳn gray/dark.
    */
   describe('trục màu khớp Figma', () => {
-    const MAU: Record<ProgressColor, string> = {
+    const COLORS: Record<ProgressColor, string> = {
       brand: 'bg-brand',
       gray: 'bg-gray-surface',
       dark: 'bg-dark',
@@ -74,11 +74,11 @@ describe('ProgressComponent', () => {
       indigo: 'bg-indigo-600',
     };
 
-    for (const [color, cls] of Object.entries(MAU) as [ProgressColor, string][]) {
-      it(`color=${color} -> ${cls}`, () => {
+    for (const [color, classes] of Object.entries(COLORS) as [ProgressColor, string][]) {
+      it(`color=${color} -> ${classes}`, () => {
         fixture.componentRef.setInput('color', color);
         fixture.detectChanges();
-        expect(thanhMau().classList.contains(cls)).toBe(true);
+        expect(barColors().classList.contains(classes)).toBe(true);
       });
     }
 
@@ -93,57 +93,60 @@ describe('ProgressComponent', () => {
      * loại trừ nhau ngay từ chỗ sinh chuỗi.
      */
     it('mọi màu chỉ sinh đúng MỘT class nền', () => {
-      const tatCa = Object.values(MAU);
-      for (const color of Object.keys(MAU) as ProgressColor[]) {
+      const all = Object.values(COLORS);
+      for (const color of Object.keys(COLORS) as ProgressColor[]) {
         fixture.componentRef.setInput('color', color);
         fixture.detectChanges();
-        const co = tatCa.filter((c) => thanhMau().classList.contains(c));
-        expect({ color, soNen: co.length }).toEqual({ color, soNen: 1 });
+        const found = all.filter((c) => barColors().classList.contains(c));
+        expect({ color, soNen: found.length }).toEqual({ color, soNen: 1 });
       }
     });
   });
 
   /** Trục `Type=[Top label|Side label|Bottom label]` của Figma. */
   describe('vị trí nhãn theo trục Type', () => {
-    const dat = (viTri: ProgressLabelPosition) => {
+    const setInputs = (position: ProgressLabelPosition) => {
       fixture.componentRef.setInput('label', 'Tiến độ');
       fixture.componentRef.setInput('showProgress', true);
-      fixture.componentRef.setInput('labelPosition', viTri);
+      fixture.componentRef.setInput('labelPosition', position);
       fixture.detectChanges();
     };
     const el = () => fixture.nativeElement as HTMLElement;
 
-    it('top — hàng nhãn nằm TRƯỚC thanh', () => {
-      dat('top');
-      const hang = el().querySelector('div.justify-between') as HTMLElement;
-      expect(hang.classList.contains('mb-1')).toBe(true);
+    it('top — hàng nhãn nằm TRƯỚC bar', () => {
+      setInputs('top');
+      const row = el().querySelector('div.justify-between') as HTMLElement;
+      expect(row.classList.contains('mb-1')).toBe(true);
       expect(
-        hang.compareDocumentPosition(thanhMau()) & Node.DOCUMENT_POSITION_FOLLOWING,
+        row.compareDocumentPosition(barColors()) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     });
 
-    it('bottom — hàng nhãn nằm SAU thanh', () => {
-      dat('bottom');
-      const hang = el().querySelector('div.justify-between') as HTMLElement;
-      expect(hang.classList.contains('mt-1')).toBe(true);
+    it('bottom — hàng nhãn nằm SAU bar', () => {
+      setInputs('bottom');
+      const row = el().querySelector('div.justify-between') as HTMLElement;
+      expect(row.classList.contains('mt-1')).toBe(true);
       expect(
-        hang.compareDocumentPosition(thanhMau()) & Node.DOCUMENT_POSITION_PRECEDING,
+        row.compareDocumentPosition(barColors()) & Node.DOCUMENT_POSITION_PRECEDING,
       ).toBeTruthy();
     });
 
-    it('side — nhãn cùng hàng với thanh, không có hàng justify-between', () => {
-      dat('side');
+    it('side — nhãn cùng hàng với bar, không có hàng justify-between', () => {
+      setInputs('side');
       expect(el().querySelector('div.justify-between')).toBeNull();
       expect((el().firstElementChild as HTMLElement).classList.contains('flex')).toBe(true);
     });
 
     it('không có nhãn thì không render hàng nhãn ở mọi vị trí', () => {
-      for (const viTri of ['top', 'side', 'bottom'] as ProgressLabelPosition[]) {
+      for (const position of ['top', 'side', 'bottom'] as ProgressLabelPosition[]) {
         fixture.componentRef.setInput('label', '');
         fixture.componentRef.setInput('showProgress', false);
-        fixture.componentRef.setInput('labelPosition', viTri);
+        fixture.componentRef.setInput('labelPosition', position);
         fixture.detectChanges();
-        expect({ viTri, span: el().querySelectorAll('span').length }).toEqual({ viTri, span: 0 });
+        expect({ position, span: el().querySelectorAll('span').length }).toEqual({
+          position,
+          span: 0,
+        });
       }
     });
   });

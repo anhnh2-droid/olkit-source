@@ -14,7 +14,7 @@ describe('DatepickerComponent', () => {
   let fixture: ComponentFixture<DatepickerComponent>;
   let el: HTMLElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -27,9 +27,9 @@ describe('DatepickerComponent', () => {
   });
 
   it('hiện gợi ý khi chưa chọn ngày', () => {
-    dat({ placeholder: 'Chọn ngày thi' });
-    const o = el.querySelector('input') as HTMLInputElement;
-    expect(o.placeholder).toBe('Chọn ngày thi');
+    setInputs({ placeholder: 'Chọn ngày thi' });
+    const control = el.querySelector('input') as HTMLInputElement;
+    expect(control.placeholder).toBe('Chọn ngày thi');
   });
 
   /**
@@ -38,31 +38,31 @@ describe('DatepickerComponent', () => {
    * nhãn cũng không focus. Khoá lại để không tái phát.
    */
   it('nhãn nối với ô qua id tự sinh', () => {
-    dat({ label: 'Ngày sinh' });
-    const nhan = el.querySelector('label') as HTMLLabelElement;
-    const o = el.querySelector('input') as HTMLInputElement;
+    setInputs({ label: 'Ngày sinh' });
+    const label = el.querySelector('label') as HTMLLabelElement;
+    const control = el.querySelector('input') as HTMLInputElement;
 
-    expect(nhan).toBeTruthy();
-    expect(o.id).toBeTruthy();
-    expect(nhan.getAttribute('for')).toBe(o.id);
+    expect(label).toBeTruthy();
+    expect(control.id).toBeTruthy();
+    expect(label.getAttribute('for')).toBe(control.id);
   });
 
   it('disabled đặt được từ ngoài và phản ánh vào DOM', () => {
-    dat({ disabled: true });
+    setInputs({ disabled: true });
     expect(fixture.componentInstance.disabled()).toBe(true);
   });
 
   it('màu thô còn lại chỉ thuộc vòng focus', () => {
-    const tho = [...el.querySelectorAll('*')]
+    const rawColors = [...el.querySelectorAll('*')]
       .flatMap((n) => [...n.classList])
       .filter((c) =>
         /^(?:[a-z-]+:)*(?:bg|text|border|ring)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo|brand)-\d{2,3}$/.test(
           c,
         ),
       );
-    const ngoaiFocus = [...new Set(tho)].filter(
+    const outsideFocus = [...new Set(rawColors)].filter(
       (c) => !/(?:^|:)(?:focus|focus-within)[:-]|ring-/.test(c),
     );
-    expect(ngoaiFocus).toEqual([]);
+    expect(outsideFocus).toEqual([]);
   });
 });

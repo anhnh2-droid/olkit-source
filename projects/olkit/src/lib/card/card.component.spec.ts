@@ -18,20 +18,20 @@ import { CardComponent, type CardVariant } from './card.component';
 describe('CardComponent — nền loại trừ theo biến thể', () => {
   let fixture: ComponentFixture<CardComponent>;
 
-  const cls = () =>
+  const classes = () =>
     (fixture.nativeElement.firstElementChild?.getAttribute('class') ?? '') as string;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
 
   /** Mọi class nền mà template có thể gắn — dùng để kiểm tính loại trừ. */
-  const NEN = ['bg-neutral-primary', 'bg-brand-softer', 'bg-neutral-secondary'] as const;
+  const BACKGROUNDS = ['bg-neutral-primary', 'bg-brand-softer', 'bg-neutral-secondary'] as const;
 
-  const nenDangCo = () => {
-    const co = cls().split(/\s+/);
-    return NEN.filter((n) => co.includes(n));
+  const currentBackgrounds = () => {
+    const found = classes().split(/\s+/);
+    return BACKGROUNDS.filter((n) => found.includes(n));
   };
 
   beforeEach(async () => {
@@ -40,7 +40,7 @@ describe('CardComponent — nền loại trừ theo biến thể', () => {
     fixture.detectChanges();
   });
 
-  const BANG: Record<string, string> = {
+  const EXPECTED: Record<string, string> = {
     default: 'bg-neutral-primary',
     flat: 'bg-neutral-primary',
     outline: 'bg-neutral-primary',
@@ -49,25 +49,25 @@ describe('CardComponent — nền loại trừ theo biến thể', () => {
     disabled: 'bg-neutral-secondary',
   };
 
-  for (const [bienThe, mong] of Object.entries(BANG)) {
-    it(`variant=${bienThe} mang đúng MỘT class nền: ${mong}`, () => {
-      dat({ variant: bienThe as CardVariant });
-      expect({ bienThe, nen: nenDangCo() }).toEqual({ bienThe, nen: [mong] });
+  for (const [variants, expected] of Object.entries(EXPECTED)) {
+    it(`variant=${variants} mang đúng MỘT class nền: ${expected}`, () => {
+      setInputs({ variant: variants as CardVariant });
+      expect({ variants, nen: currentBackgrounds() }).toEqual({ variants, nen: [expected] });
     });
   }
 
   it('input selected=true cho nền brand giống variant="selected"', () => {
-    dat({ selected: true });
-    expect({ nen: nenDangCo() }).toEqual({ nen: ['bg-brand-softer'] });
+    setInputs({ selected: true });
+    expect({ nen: currentBackgrounds() }).toEqual({ nen: ['bg-brand-softer'] });
   });
 
   it('input disabled=true cho nền xám giống variant="disabled"', () => {
-    dat({ disabled: true });
-    expect({ nen: nenDangCo() }).toEqual({ nen: ['bg-neutral-secondary'] });
+    setInputs({ disabled: true });
+    expect({ nen: currentBackgrounds() }).toEqual({ nen: ['bg-neutral-secondary'] });
   });
 
   it('không bao giờ có hai class nền cùng lúc ở mọi tổ hợp', () => {
-    const bienThe: CardVariant[] = [
+    const variants: CardVariant[] = [
       'default',
       'flat',
       'outline',
@@ -75,24 +75,24 @@ describe('CardComponent — nền loại trừ theo biến thể', () => {
       'selected',
       'disabled',
     ];
-    for (const v of bienThe) {
-      for (const chon of [false, true]) {
-        for (const tat of [false, true]) {
-          dat({ variant: v, selected: chon, disabled: tat });
-          const co = nenDangCo();
-          expect({ v, chon, tat, soNen: co.length }).toEqual({ v, chon, tat, soNen: 1 });
+    for (const v of variants) {
+      for (const selected of [false, true]) {
+        for (const off of [false, true]) {
+          setInputs({ variant: v, selected: selected, disabled: off });
+          const found = currentBackgrounds();
+          expect({ v, selected, off, soNen: found.length }).toEqual({ v, selected, off, soNen: 1 });
         }
       }
     }
   });
 
   it('không còn tên màu thô ở mọi biến thể', () => {
-    for (const v of Object.keys(BANG)) {
-      dat({ variant: v as CardVariant });
-      const tho = cls().match(
+    for (const v of Object.keys(EXPECTED)) {
+      setInputs({ variant: v as CardVariant });
+      const rawColors = classes().match(
         /(?<![a-z0-9-])(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}(?![a-z0-9-])/g,
       );
-      expect({ v, mauTho: tho ?? [] }).toEqual({ v, mauTho: [] });
+      expect({ v, mauTho: rawColors ?? [] }).toEqual({ v, mauTho: [] });
     }
   });
 });

@@ -23,14 +23,15 @@ describe('DropdownItemComponent — class trạng thái', () => {
   let el: HTMLElement;
 
   /** Ba class màu chữ của ba nhánh — chỉ được có đúng một. */
-  const MAU_CHU = ['text-fg-danger', 'text-fg-brand-strong', 'text-body'] as const;
+  const TEXT_COLORS = ['text-fg-danger', 'text-fg-brand-strong', 'text-body'] as const;
 
-  const the = () => el.querySelector('a') as HTMLAnchorElement;
-  const cls = () => [...the().classList];
+  const link = () => el.querySelector('a') as HTMLAnchorElement;
+  const classes = () => [...link().classList];
 
-  const mauChuDangCo = () => cls().filter((c) => (MAU_CHU as readonly string[]).includes(c));
+  const currentTextColors = () =>
+    classes().filter((c) => (TEXT_COLORS as readonly string[]).includes(c));
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -46,49 +47,49 @@ describe('DropdownItemComponent — class trạng thái', () => {
   });
 
   it('thường — chữ text-body', () => {
-    expect(mauChuDangCo()).toEqual(['text-body']);
-    expect(cls()).toContain('hover:bg-neutral-tertiary-medium');
+    expect(currentTextColors()).toEqual(['text-body']);
+    expect(classes()).toContain('hover:bg-neutral-tertiary-medium');
   });
 
   it('selected — nền brand nhạt, chữ brand đậm', () => {
-    dat({ selected: true });
+    setInputs({ selected: true });
 
-    expect(mauChuDangCo()).toEqual(['text-fg-brand-strong']);
-    expect(cls()).toContain('bg-brand-softer');
-    expect(cls()).toContain('font-semibold');
+    expect(currentTextColors()).toEqual(['text-fg-brand-strong']);
+    expect(classes()).toContain('bg-brand-softer');
+    expect(classes()).toContain('font-semibold');
   });
 
   it('active cho kết quả giống selected', () => {
-    dat({ active: true });
+    setInputs({ active: true });
 
-    expect(mauChuDangCo()).toEqual(['text-fg-brand-strong']);
-    expect(cls()).toContain('bg-brand-softer');
+    expect(currentTextColors()).toEqual(['text-fg-brand-strong']);
+    expect(classes()).toContain('bg-brand-softer');
   });
 
   it('danger — chữ đỏ, thắng cả trạng thái đang chọn', () => {
-    dat({ danger: true, selected: true });
+    setInputs({ danger: true, selected: true });
 
-    expect(mauChuDangCo()).toEqual(['text-fg-danger']);
-    expect(cls()).toContain('hover:bg-danger-soft');
-    expect(cls()).not.toContain('bg-brand-softer');
+    expect(currentTextColors()).toEqual(['text-fg-danger']);
+    expect(classes()).toContain('hover:bg-danger-soft');
+    expect(classes()).not.toContain('bg-brand-softer');
   });
 
   it('disabled — mờ đi, chặn tương tác, bỏ khỏi thứ tự tab', () => {
-    dat({ disabled: true });
+    setInputs({ disabled: true });
 
-    expect(cls()).toContain('opacity-40');
-    expect(cls()).toContain('pointer-events-none');
-    expect(cls()).toContain('cursor-not-allowed');
-    expect(the().getAttribute('aria-disabled')).toBe('true');
-    expect(the().getAttribute('tabindex')).toBe('-1');
+    expect(classes()).toContain('opacity-40');
+    expect(classes()).toContain('pointer-events-none');
+    expect(classes()).toContain('cursor-not-allowed');
+    expect(link().getAttribute('aria-disabled')).toBe('true');
+    expect(link().getAttribute('tabindex')).toBe('-1');
   });
 
   it('không bao giờ có hai class màu chữ cùng lúc ở mọi tổ hợp', () => {
     for (const danger of [false, true]) {
       for (const selected of [false, true]) {
         for (const disabled of [false, true]) {
-          dat({ danger, selected, disabled });
-          expect({ danger, selected, disabled, soMau: mauChuDangCo().length }).toEqual({
+          setInputs({ danger, selected, disabled });
+          expect({ danger, selected, disabled, soMau: currentTextColors().length }).toEqual({
             danger,
             selected,
             disabled,
@@ -102,13 +103,13 @@ describe('DropdownItemComponent — class trạng thái', () => {
   it('không còn tên màu thô ở mọi tổ hợp', () => {
     for (const danger of [false, true]) {
       for (const selected of [false, true]) {
-        dat({ danger, selected });
-        const tho = cls().filter((c) =>
+        setInputs({ danger, selected });
+        const rawColors = classes().filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-        expect({ danger, selected, mauTho: tho }).toEqual({ danger, selected, mauTho: [] });
+        expect({ danger, selected, mauTho: rawColors }).toEqual({ danger, selected, mauTho: [] });
       }
     }
   });

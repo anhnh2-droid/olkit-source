@@ -12,7 +12,7 @@ describe('ModalComponent', () => {
   let fixture: ComponentFixture<ModalComponent>;
   let el: HTMLElement;
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -29,16 +29,18 @@ describe('ModalComponent', () => {
   });
 
   it('mở thì lớp phủ dùng token overlay, không dùng bậc số', () => {
-    dat({ isOpen: true });
-    const phu = el.querySelector('div') as HTMLElement;
+    setInputs({ isOpen: true });
+    const backdrop = el.querySelector('div') as HTMLElement;
 
-    expect([...phu.classList]).toContain('bg-overlay-backdrop');
-    const tho = [...phu.classList].filter((c) => /-(?:gray|slate|zinc)-\d{2,3}(?:\/\d+)?$/.test(c));
-    expect(tho).toEqual([]);
+    expect([...backdrop.classList]).toContain('bg-overlay-backdrop');
+    const rawColors = [...backdrop.classList].filter((c) =>
+      /-(?:gray|slate|zinc)-\d{2,3}(?:\/\d+)?$/.test(c),
+    );
+    expect(rawColors).toEqual([]);
   });
 
   describe('bề rộng theo size', () => {
-    const BANG: Record<ModalSize, string> = {
+    const EXPECTED: Record<ModalSize, string> = {
       sm: 'max-w-md',
       md: 'max-w-2xl',
       lg: 'max-w-4xl',
@@ -46,16 +48,16 @@ describe('ModalComponent', () => {
       '2xl': 'max-w-7xl',
     };
 
-    for (const [size, mong] of Object.entries(BANG) as [ModalSize, string][]) {
-      it(`size=${size} -> ${mong}`, () => {
-        dat({ isOpen: true, size });
-        expect(fixture.componentInstance.sizeClasses()).toBe(mong);
+    for (const [size, expected] of Object.entries(EXPECTED) as [ModalSize, string][]) {
+      it(`size=${size} -> ${expected}`, () => {
+        setInputs({ isOpen: true, size });
+        expect(fixture.componentInstance.sizeClasses()).toBe(expected);
       });
     }
   });
 
   describe('vị trí theo placement', () => {
-    const BANG: Record<ModalPlacement, string[]> = {
+    const EXPECTED: Record<ModalPlacement, string[]> = {
       center: ['items-center', 'justify-center'],
       'top-left': ['items-start', 'justify-start'],
       'top-center': ['items-start', 'justify-center'],
@@ -65,11 +67,14 @@ describe('ModalComponent', () => {
       'bottom-right': ['items-end', 'justify-end'],
     };
 
-    for (const [placement, mong] of Object.entries(BANG) as [ModalPlacement, string[]][]) {
+    for (const [placement, expected] of Object.entries(EXPECTED) as [ModalPlacement, string[]][]) {
       it(`placement=${placement}`, () => {
-        dat({ isOpen: true, placement });
+        setInputs({ isOpen: true, placement });
         const c = fixture.componentInstance.placementClasses().split(/\s+/);
-        expect({ placement, c: mong.filter((m) => c.includes(m)) }).toEqual({ placement, c: mong });
+        expect({ placement, c: expected.filter((m) => c.includes(m)) }).toEqual({
+          placement,
+          c: expected,
+        });
       });
     }
   });

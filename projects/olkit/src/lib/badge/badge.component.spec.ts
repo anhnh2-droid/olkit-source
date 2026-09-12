@@ -33,8 +33,8 @@ describe('BadgeComponent', () => {
       it(`theme=${theme}`, () => {
         fixture.componentRef.setInput('theme', theme as BadgeTheme);
         fixture.detectChanges();
-        const cls = fixture.componentInstance.badgeClasses();
-        for (const w of wanted) expect(cls).toContain(w);
+        const classes = fixture.componentInstance.badgeClasses();
+        for (const w of wanted) expect(classes).toContain(w);
       });
     }
   });
@@ -44,24 +44,24 @@ describe('BadgeComponent', () => {
     it('sm — cao 20px, padding 6/2', () => {
       fixture.componentRef.setInput('size', 'sm');
       fixture.detectChanges();
-      const cls = fixture.componentInstance.badgeClasses();
-      expect(cls).toContain('h-5');
-      expect(cls).toContain('px-1.5');
-      expect(cls).toContain('py-0.5');
-      expect(cls).toContain('gap-1');
-      expect(cls).toContain('text-xs');
+      const classes = fixture.componentInstance.badgeClasses();
+      expect(classes).toContain('h-5');
+      expect(classes).toContain('px-1.5');
+      expect(classes).toContain('py-0.5');
+      expect(classes).toContain('gap-1');
+      expect(classes).toContain('text-xs');
     });
 
     // Figma lg: cao 28px, padding 6/4px, gap 6px, chữ 14px
     it('lg — cao 28px, padding ngang vẫn 6px', () => {
       fixture.componentRef.setInput('size', 'lg');
       fixture.detectChanges();
-      const cls = fixture.componentInstance.badgeClasses();
-      expect(cls).toContain('h-7');
-      expect(cls).toContain('px-1.5');
-      expect(cls).toContain('py-1');
-      expect(cls).toContain('gap-1.5');
-      expect(cls).toContain('text-sm');
+      const classes = fixture.componentInstance.badgeClasses();
+      expect(classes).toContain('h-7');
+      expect(classes).toContain('px-1.5');
+      expect(classes).toContain('py-1');
+      expect(classes).toContain('gap-1.5');
+      expect(classes).toContain('text-sm');
     });
   });
 

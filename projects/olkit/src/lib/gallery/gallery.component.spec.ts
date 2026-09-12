@@ -11,11 +11,11 @@ import { GalleryComponent } from './gallery.component';
 describe('GalleryComponent', () => {
   let fixture: ComponentFixture<GalleryComponent>;
 
-  const cls = () => [
+  const classes = () => [
     ...((fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement).classList,
   ];
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -27,22 +27,22 @@ describe('GalleryComponent', () => {
   });
 
   it('mặc định 3 cột — một cột ở khổ nhỏ, tăng dần theo điểm dừng', () => {
-    expect(cls()).toEqual(
+    expect(classes()).toEqual(
       expect.arrayContaining(['grid', 'grid-cols-1', 'sm:grid-cols-2', 'md:grid-cols-3']),
     );
-    expect(cls()).not.toContain('lg:grid-cols-4');
+    expect(classes()).not.toContain('lg:grid-cols-4');
   });
 
   it('cols=2 — hai cột ngay từ khổ nhỏ, không dùng điểm dừng', () => {
-    dat({ cols: 2 });
-    expect(cls()).toContain('grid-cols-2');
-    expect(cls()).not.toContain('grid-cols-1');
-    expect(cls()).not.toContain('md:grid-cols-3');
+    setInputs({ cols: 2 });
+    expect(classes()).toContain('grid-cols-2');
+    expect(classes()).not.toContain('grid-cols-1');
+    expect(classes()).not.toContain('md:grid-cols-3');
   });
 
   it('cols=5 — mở đủ bốn bậc điểm dừng', () => {
-    dat({ cols: 5 });
-    expect(cls()).toEqual(
+    setInputs({ cols: 5 });
+    expect(classes()).toEqual(
       expect.arrayContaining([
         'sm:grid-cols-2',
         'md:grid-cols-3',
@@ -53,11 +53,11 @@ describe('GalleryComponent', () => {
   });
 
   it('khoảng cách chỉ nhận đúng một giá trị', () => {
-    const BANG = { sm: 'gap-2', md: 'gap-4', lg: 'gap-6' } as const;
-    for (const [gap, mong] of Object.entries(BANG)) {
-      dat({ gap });
-      const co = Object.values(BANG).filter((g) => cls().includes(g));
-      expect({ gap, co }).toEqual({ gap, co: [mong] });
+    const EXPECTED = { sm: 'gap-2', md: 'gap-4', lg: 'gap-6' } as const;
+    for (const [gap, expected] of Object.entries(EXPECTED)) {
+      setInputs({ gap });
+      const found = Object.values(EXPECTED).filter((g) => classes().includes(g));
+      expect({ gap, found }).toEqual({ gap, found: [expected] });
     }
   });
 });

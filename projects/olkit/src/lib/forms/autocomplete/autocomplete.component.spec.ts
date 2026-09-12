@@ -17,17 +17,17 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
   let fixture: ComponentFixture<AutocompleteComponent>;
   let el: HTMLElement;
 
-  const VIEN = ['border-default', 'border-brand', 'border-danger', 'border-success'] as const;
+  const BORDERS = ['border-default', 'border-brand', 'border-danger', 'border-success'] as const;
 
-  /** Thẻ khung mang viền (div ngoài cùng của ô nhập). */
-  const khung = () => el.querySelector('div.relative.flex.items-center') as HTMLElement;
+  /** Thẻ box mang viền (div ngoài cùng của ô nhập). */
+  const box = () => el.querySelector('div.relative.flex.items-center') as HTMLElement;
 
-  const vienDangCo = () => {
-    const co = [...khung().classList];
-    return VIEN.filter((v) => co.includes(v));
+  const currentBorders = () => {
+    const found = [...box().classList];
+    return BORDERS.filter((v) => found.includes(v));
   };
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -39,16 +39,16 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
     fixture.detectChanges();
   });
 
-  const BANG: Record<AutocompleteState, string> = {
+  const EXPECTED: Record<AutocompleteState, string> = {
     default: 'border-default',
     error: 'border-danger',
     success: 'border-success',
   };
 
-  for (const [trangThai, mong] of Object.entries(BANG) as [AutocompleteState, string][]) {
-    it(`state=${trangThai} (đóng) mang đúng MỘT class viền: ${mong}`, () => {
-      dat({ state: trangThai });
-      expect({ trangThai, vien: vienDangCo() }).toEqual({ trangThai, vien: [mong] });
+  for (const [state, expected] of Object.entries(EXPECTED) as [AutocompleteState, string][]) {
+    it(`state=${state} (đóng) mang đúng MỘT class viền: ${expected}`, () => {
+      setInputs({ state: state });
+      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
     });
   }
 
@@ -56,21 +56,21 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
     fixture.componentInstance.isOpen.set(true);
     fixture.detectChanges();
 
-    const co = vienDangCo();
-    expect(co).toContain('border-brand');
-    expect(co).not.toContain('border-default');
+    const found = currentBorders();
+    expect(found).toContain('border-brand');
+    expect(found).not.toContain('border-default');
   });
 
   it('không bao giờ có hai class viền cùng lúc ở mọi tổ hợp', () => {
-    for (const trangThai of Object.keys(BANG) as AutocompleteState[]) {
-      for (const mo of [false, true]) {
-        dat({ state: trangThai });
-        fixture.componentInstance.isOpen.set(mo);
+    for (const state of Object.keys(EXPECTED) as AutocompleteState[]) {
+      for (const open of [false, true]) {
+        setInputs({ state: state });
+        fixture.componentInstance.isOpen.set(open);
         fixture.detectChanges();
 
-        expect({ trangThai, mo, soVien: vienDangCo().length }).toEqual({
-          trangThai,
-          mo,
+        expect({ state, open, soVien: currentBorders().length }).toEqual({
+          state,
+          open,
           soVien: 1,
         });
       }

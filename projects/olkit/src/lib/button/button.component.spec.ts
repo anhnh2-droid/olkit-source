@@ -74,8 +74,8 @@ describe('ButtonComponent', () => {
       it(`color=${color}`, () => {
         fixture.componentRef.setInput('color', color);
         fixture.detectChanges();
-        const cls = fixture.componentInstance.buttonClasses();
-        for (const w of wanted) expect(cls).toContain(w);
+        const classes = fixture.componentInstance.buttonClasses();
+        for (const w of wanted) expect(classes).toContain(w);
       });
     }
 
@@ -88,8 +88,8 @@ describe('ButtonComponent', () => {
       it(`color=${color} — không còn bậc số thô`, () => {
         fixture.componentRef.setInput('color', color);
         fixture.detectChanges();
-        const cls = fixture.componentInstance.buttonClasses();
-        expect(cls).not.toMatch(
+        const classes = fixture.componentInstance.buttonClasses();
+        expect(classes).not.toMatch(
           /\b(?:bg|hover:bg|active:bg)-(?:brand|green|red|yellow|emerald|rose)-\d{3}\b/,
         );
       });

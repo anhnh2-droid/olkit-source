@@ -14,10 +14,10 @@ describe('SidebarSubmenuComponent — class trạng thái của nút mở nhóm'
   let fixture: ComponentFixture<SidebarSubmenuComponent>;
   let el: HTMLElement;
 
-  const nut = () => el.querySelector('button') as HTMLButtonElement;
-  const cls = () => [...nut().classList];
+  const button = () => el.querySelector('button') as HTMLButtonElement;
+  const classes = () => [...button().classList];
 
-  const dat = (props: Record<string, unknown>) => {
+  const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -33,41 +33,41 @@ describe('SidebarSubmenuComponent — class trạng thái của nút mở nhóm'
   });
 
   it('đóng và không active — chữ text-body, chưa đậm', () => {
-    expect(cls()).toContain('text-body');
-    expect(cls()).not.toContain('font-semibold');
+    expect(classes()).toContain('text-body');
+    expect(classes()).not.toContain('font-semibold');
   });
 
   it('active — sáng lên dù nhóm đang đóng', () => {
-    dat({ active: true });
+    setInputs({ active: true });
 
-    expect(cls()).toContain('text-fg-brand');
-    expect(cls()).toContain('font-semibold');
+    expect(classes()).toContain('text-fg-brand');
+    expect(classes()).toContain('font-semibold');
   });
 
   it('đang mở — cũng sáng lên dù không active', () => {
-    dat({ isOpen: true });
+    setInputs({ isOpen: true });
 
-    expect(cls()).toContain('text-fg-brand');
-    expect(cls()).toContain('font-semibold');
+    expect(classes()).toContain('text-fg-brand');
+    expect(classes()).toContain('font-semibold');
   });
 
   it('aria-expanded phản ánh đúng trạng thái mở', () => {
-    expect(nut().getAttribute('aria-expanded')).toBe('false');
+    expect(button().getAttribute('aria-expanded')).toBe('false');
 
-    dat({ isOpen: true });
-    expect(nut().getAttribute('aria-expanded')).toBe('true');
+    setInputs({ isOpen: true });
+    expect(button().getAttribute('aria-expanded')).toBe('true');
   });
 
   it('không còn tên màu thô ở mọi tổ hợp', () => {
     for (const active of [false, true]) {
       for (const isOpen of [false, true]) {
-        dat({ active, isOpen });
-        const tho = cls().filter((c) =>
+        setInputs({ active, isOpen });
+        const rawColors = classes().filter((c) =>
           /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
             c,
           ),
         );
-        expect({ active, isOpen, mauTho: tho }).toEqual({ active, isOpen, mauTho: [] });
+        expect({ active, isOpen, mauTho: rawColors }).toEqual({ active, isOpen, mauTho: [] });
       }
     }
   });

@@ -22,18 +22,18 @@ import { StepperComponent, type StepperVariant } from './stepper.component';
   standalone: true,
   imports: [StepperComponent, StepItemComponent],
   template: `
-    <ol-stepper [currentStep]="buoc()" [variant]="bienThe()">
-      <ol-step-item title="Một" [state]="tt1()" />
-      <ol-step-item title="Hai" [state]="tt2()" />
+    <ol-stepper [currentStep]="step()" [variant]="variant()">
+      <ol-step-item title="Một" [state]="state1()" />
+      <ol-step-item title="Hai" [state]="state2()" />
       <ol-step-item title="Ba" />
     </ol-stepper>
   `,
 })
 class HostTest {
-  readonly buoc = signal(1);
-  readonly bienThe = signal<StepperVariant>('default');
-  readonly tt1 = signal<StepState | null>(null);
-  readonly tt2 = signal<StepState | null>(null);
+  readonly step = signal(1);
+  readonly variant = signal<StepperVariant>('default');
+  readonly state1 = signal<StepState | null>(null);
+  readonly state2 = signal<StepState | null>(null);
 }
 
 describe('StepperComponent — token màu theo Figma', () => {
@@ -47,7 +47,7 @@ describe('StepperComponent — token màu theo Figma', () => {
    * `ol-icon` tự đặt bảng màu của nó (`color="danger"` -> `text-red-600`), là
    * chuyện của component icon, không phải của stepper.
    */
-  const classStepper = () => {
+  const stepperClasses = () => {
     const el = fixture.nativeElement as HTMLElement;
     return [...el.querySelectorAll('*')]
       .filter((n) => !n.closest('ol-icon'))
@@ -71,31 +71,31 @@ describe('StepperComponent — token màu theo Figma', () => {
       'vertical',
       'cards',
     ] as const) {
-      host.bienThe.set(v);
+      host.variant.set(v);
       fixture.detectChanges();
 
-      const tho = classStepper().match(
+      const rawColors = stepperClasses().match(
         /(?<![a-z0-9-])(?:(?:dark|hover|focus|disabled|dark:hover):)*(?:bg|text|border|ring)-(?:gray|red|green|blue|yellow|brand|slate|zinc)-\d{2,3}(?:\/\d+)?(?![a-z0-9-])/g,
       );
       // gắn tên biến thể vào chính giá trị so sánh: Vitest không có withContext
-      expect({ bienThe: v, mauTho: tho ?? [] }).toEqual({ bienThe: v, mauTho: [] });
+      expect({ variant: v, mauTho: rawColors ?? [] }).toEqual({ variant: v, mauTho: [] });
     }
   });
 
   it('bước đang làm dùng bg-brand-softer + text-fg-brand theo Figma', () => {
-    host.tt2.set('active');
+    host.state2.set('active');
     fixture.detectChanges();
 
-    expect(classStepper()).toContain('bg-brand-softer');
-    expect(classStepper()).toContain('text-fg-brand');
-    expect(classStepper()).not.toMatch(/bg-brand-\d/);
+    expect(stepperClasses()).toContain('bg-brand-softer');
+    expect(stepperClasses()).toContain('text-fg-brand');
+    expect(stepperClasses()).not.toMatch(/bg-brand-\d/);
   });
 
   it('trạng thái lỗi dùng nhóm token danger, không dùng red bậc số', () => {
-    host.tt1.set('error');
+    host.state1.set('error');
     fixture.detectChanges();
 
-    const h = classStepper();
+    const h = stepperClasses();
     expect(h).toContain('bg-danger-soft');
     expect(h).toContain('border-danger');
     expect(h).toContain('text-fg-danger-strong');
@@ -103,7 +103,7 @@ describe('StepperComponent — token màu theo Figma', () => {
   });
 
   it('bước bị tắt dùng text-fg-disabled ở mọi biến thể, không bị nhánh sau đè', () => {
-    host.tt1.set('disabled');
+    host.state1.set('disabled');
 
     for (const v of [
       'default',
@@ -113,12 +113,12 @@ describe('StepperComponent — token màu theo Figma', () => {
       'vertical',
       'cards',
     ] as const) {
-      host.bienThe.set(v);
+      host.variant.set(v);
       fixture.detectChanges();
 
-      const h = classStepper();
-      expect({ bienThe: v, coDisabled: h.includes('text-fg-disabled') }).toEqual({
-        bienThe: v,
+      const h = stepperClasses();
+      expect({ variant: v, coDisabled: h.includes('text-fg-disabled') }).toEqual({
+        variant: v,
         coDisabled: true,
       });
       expect(h).not.toMatch(/text-gray-\d/);
@@ -126,12 +126,12 @@ describe('StepperComponent — token màu theo Figma', () => {
   });
 
   it('biến thể with-dots: chấm hoàn tất dùng bg-brand đặc, chấm lỗi dùng bg-danger-surface', () => {
-    host.bienThe.set('with-dots');
-    host.tt1.set('completed');
-    host.tt2.set('error');
+    host.variant.set('with-dots');
+    host.state1.set('completed');
+    host.state2.set('error');
     fixture.detectChanges();
 
-    const h = classStepper();
+    const h = stepperClasses();
     expect(h).toContain('bg-brand ');
     expect(h).toContain('bg-danger-surface');
     // bg-danger trỏ kênh viền — dùng cho nền là sai kênh
@@ -139,21 +139,21 @@ describe('StepperComponent — token màu theo Figma', () => {
   });
 
   it('biến thể cards: thẻ chưa tới dùng nền/viền neutral của Figma', () => {
-    host.bienThe.set('cards');
+    host.variant.set('cards');
     fixture.detectChanges();
 
-    const h = classStepper();
+    const h = stepperClasses();
     expect(h).toContain('bg-neutral-secondary-medium');
     expect(h).toContain('border-default-medium');
   });
 
   it('đường nối dùng token, không dùng gray bậc số', () => {
-    host.bienThe.set('vertical');
+    host.variant.set('vertical');
     fixture.detectChanges();
-    expect(classStepper()).not.toMatch(/bg-gray-\d/);
+    expect(stepperClasses()).not.toMatch(/bg-gray-\d/);
 
-    host.bienThe.set('default');
+    host.variant.set('default');
     fixture.detectChanges();
-    expect(classStepper()).toContain('bg-brand');
+    expect(stepperClasses()).toContain('bg-brand');
   });
 });

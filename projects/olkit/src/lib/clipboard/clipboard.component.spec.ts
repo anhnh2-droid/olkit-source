@@ -11,18 +11,18 @@ import { ClipboardComponent } from './clipboard.component';
 describe('ClipboardComponent — sao chép', () => {
   let fixture: ComponentFixture<ClipboardComponent>;
   let el: HTMLElement;
-  let daGhi: string[];
+  let written: string[];
 
-  const nut = () => el.querySelector('button') as HTMLButtonElement;
+  const button = () => el.querySelector('button') as HTMLButtonElement;
 
   beforeEach(async () => {
-    daGhi = [];
+    written = [];
     // navigator.clipboard vắng mặt trong môi trường test — dựng bản giả.
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
         writeText: (s: string) => {
-          daGhi.push(s);
+          written.push(s);
           return Promise.resolve();
         },
       },
@@ -36,36 +36,36 @@ describe('ClipboardComponent — sao chép', () => {
 
   it('chưa bấm thì chưa ở trạng thái đã chép', () => {
     expect(fixture.componentInstance.copied()).toBe(false);
-    expect(nut().textContent).not.toContain('Copied');
+    expect(button().textContent).not.toContain('Copied');
   });
 
   it('bấm nút ghi đúng nội dung vào clipboard', async () => {
     fixture.componentRef.setInput('targetValue', 'npm i @edmicro/olkit');
     fixture.detectChanges();
 
-    nut().click();
+    button().click();
     await fixture.whenStable();
 
-    expect(daGhi).toEqual(['npm i @edmicro/olkit']);
+    expect(written).toEqual(['npm i @edmicro/olkit']);
   });
 
   it('sau khi chép thì hiện trạng thái đã chép', async () => {
     fixture.componentRef.setInput('targetValue', 'xin chào');
     fixture.detectChanges();
 
-    nut().click();
+    button().click();
     await fixture.whenStable();
     fixture.detectChanges();
 
     expect(fixture.componentInstance.copied()).toBe(true);
-    expect(nut().textContent).toContain('Copied');
+    expect(button().textContent).toContain('Copied');
   });
 
   it('targetValue rỗng thì không gọi clipboard', async () => {
-    nut().click();
+    button().click();
     await fixture.whenStable();
 
-    expect(daGhi).toEqual([]);
+    expect(written).toEqual([]);
     expect(fixture.componentInstance.copied()).toBe(false);
   });
 });
