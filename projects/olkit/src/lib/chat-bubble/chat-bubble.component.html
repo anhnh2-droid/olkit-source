@@ -1,3 +1,13 @@
+<!--
+  MỘT `<ng-content>` duy nhất cho mọi nhánh.
+
+  Khai nhiều `<ng-content>` không `select` — kể cả ở các nhánh `@if` loại trừ
+  nhau — thì Angular chỉ chiếu nội dung lồng vào MỘT chỗ, và thực tế là mất ở
+  mọi nhánh. Hỏng im lặng: build xanh, khung vẫn vẽ, chỉ ruột trống. Gói vào một
+  `ng-template` rồi mỗi nhánh chiếu lại bằng `ngTemplateOutlet`.
+-->
+<ng-template #noiDungLong><ng-content /></ng-template>
+
 <!-- 1. USER SENDER (Outgoing Bubble - Right aligned) -->
 @if (sender() === 'user') {
   <div class="flex items-start justify-end gap-2.5 max-w-lg ml-auto">
@@ -16,7 +26,7 @@
       <div
         class="p-3.5 rounded-2xl rounded-tr-xs bg-brand text-white text-xs leading-relaxed text-left shadow-xs max-w-md"
       >
-        <ng-content></ng-content>
+        <ng-container [ngTemplateOutlet]="noiDungLong" />
       </div>
 
       <!-- Message status icon -->
@@ -60,7 +70,7 @@
       <div
         class="p-3.5 rounded-2xl rounded-tl-xs bg-neutral-tertiary text-body text-xs leading-relaxed shadow-xs max-w-md border border-default"
       >
-        <ng-content></ng-content>
+        <ng-container [ngTemplateOutlet]="noiDungLong" />
       </div>
     </div>
   </div>
@@ -88,7 +98,7 @@
       <div
         class="p-3.5 rounded-2xl rounded-tl-xs bg-neutral-tertiary text-body text-xs leading-relaxed shadow-xs max-w-md"
       >
-        <ng-content></ng-content>
+        <ng-container [ngTemplateOutlet]="noiDungLong" />
       </div>
     </div>
   </div>

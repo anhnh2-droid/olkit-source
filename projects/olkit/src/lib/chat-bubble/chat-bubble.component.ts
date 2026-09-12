@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { AvatarComponent } from '../avatar/avatar.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -8,7 +8,7 @@ export type ChatSender = 'user' | 'bot' | 'other';
 @Component({
   selector: 'ol-chat-bubble',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, IconComponent],
+  imports: [CommonModule, AvatarComponent, IconComponent, NgTemplateOutlet],
   templateUrl: './chat-bubble.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

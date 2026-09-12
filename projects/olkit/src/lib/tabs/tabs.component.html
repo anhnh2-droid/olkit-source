@@ -1,3 +1,13 @@
+<!--
+  MỘT `<ng-content>` duy nhất cho mọi nhánh.
+
+  Khai nhiều `<ng-content>` không `select` — kể cả ở các nhánh `@if` loại trừ
+  nhau — thì Angular chỉ chiếu nội dung lồng vào MỘT chỗ, và thực tế là mất ở
+  mọi nhánh. Hỏng im lặng: build xanh, khung vẫn vẽ, chỉ ruột trống. Gói vào một
+  `ng-template` rồi mỗi nhánh chiếu lại bằng `ngTemplateOutlet`.
+-->
+<ng-template #noiDungLong><ng-content /></ng-template>
+
 <!-- 1. Mobile Dropdown View (Type=Default / Pills / Border bottom, Mobile=True - Figma #1149:80537, #1149:80539, #1149:80541) -->
 @if (isMobileDropdown()) {
   <div class="w-full max-w-md">
@@ -22,7 +32,7 @@
 
     <!-- Tab Content Area -->
     <div class="pt-4 w-full">
-      <ng-content />
+      <ng-container [ngTemplateOutlet]="noiDungLong" />
     </div>
   </div>
 } @else {
@@ -196,7 +206,7 @@
     <div
       [class]="isVertical() ? 'flex-1 min-w-0 w-full' : 'flex min-h-0 flex-1 flex-col pt-4 w-full'"
     >
-      <ng-content />
+      <ng-container [ngTemplateOutlet]="noiDungLong" />
     </div>
   </div>
 }

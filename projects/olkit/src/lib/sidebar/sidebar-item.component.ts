@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { IconComponent } from '../icon/icon.component';
 import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
@@ -7,7 +7,7 @@ import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
 @Component({
   selector: 'ol-sidebar-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent, NgTemplateOutlet],
   templateUrl: './sidebar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

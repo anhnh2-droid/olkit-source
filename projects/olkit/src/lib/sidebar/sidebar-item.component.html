@@ -1,3 +1,13 @@
+<!--
+  MỘT `<ng-content>` duy nhất cho mọi nhánh.
+
+  Khai nhiều `<ng-content>` không `select` — kể cả ở các nhánh `@if` loại trừ
+  nhau — thì Angular chỉ chiếu nội dung lồng vào MỘT chỗ, và thực tế là mất ở
+  mọi nhánh. Hỏng im lặng: build xanh, khung vẫn vẽ, chỉ ruột trống. Gói vào một
+  `ng-template` rồi mỗi nhánh chiếu lại bằng `ngTemplateOutlet`.
+-->
+<ng-template #noiDungLong><ng-content /></ng-template>
+
 @if (routerLink()) {
   <a
     [routerLink]="routerLink()"
@@ -12,7 +22,7 @@
       } @else if (icon()) {
         <ol-icon [name]="icon()!" size="md" class="shrink-0 transition-colors"></ol-icon>
       }
-      <span class="truncate"><ng-content /></span>
+      <span class="truncate"><ng-container [ngTemplateOutlet]="noiDungLong" /></span>
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
@@ -27,7 +37,7 @@
       } @else if (icon()) {
         <ol-icon [name]="icon()!" size="md" class="shrink-0 transition-colors"></ol-icon>
       }
-      <span class="truncate"><ng-content /></span>
+      <span class="truncate"><ng-container [ngTemplateOutlet]="noiDungLong" /></span>
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
@@ -42,7 +52,7 @@
       } @else if (icon()) {
         <ol-icon [name]="icon()!" size="md" class="shrink-0 transition-colors"></ol-icon>
       }
-      <span class="truncate"><ng-content /></span>
+      <span class="truncate"><ng-container [ngTemplateOutlet]="noiDungLong" /></span>
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
