@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
 
-type IconCollectionId = 'solar' | 'mynaui' | 'olkit';
+type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
 interface BrowserIcon {
   id: string;
@@ -420,6 +420,14 @@ export class IconsDocComponent {
       count: '2.620',
       styles: 'Regular · Solid',
       license: 'Praveen Juge · MIT',
+    },
+    {
+      id: 'lucide',
+      label: 'Lucide',
+      description: 'Nét stroke 24px, bù 1.347 tên ba bộ kia không có',
+      count: '1.829',
+      styles: '1 kiểu',
+      license: 'Lucide Contributors · ISC',
     },
     {
       id: 'olkit',

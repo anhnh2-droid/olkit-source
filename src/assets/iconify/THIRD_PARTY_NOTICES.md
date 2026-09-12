@@ -13,3 +13,10 @@ The icon data in this directory is sourced from Iconify JSON packages and retain
 - Creator: [Praveen Juge](https://github.com/praveenjuge/mynaui-icons)
 - Source: `@iconify-json/mynaui` 1.2.19
 - License: [MIT](https://github.com/praveenjuge/mynaui-icons/blob/main/LICENSE)
+
+## Lucide
+
+- Creator: [Lucide Contributors](https://github.com/lucide-icons/lucide)
+- Source: `@iconify-json/lucide` 1.2.131
+- License: [ISC](https://github.com/lucide-icons/lucide/blob/main/LICENSE)
+  (phần kế thừa từ Feather của Cole Bemis giữ giấy phép MIT)

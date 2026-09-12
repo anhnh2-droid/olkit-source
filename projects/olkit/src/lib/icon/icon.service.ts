@@ -24,7 +24,7 @@ export class OlIconService {
    * Lấy SVG SafeHtml tức thì đồng bộ 0ms từ Lazy-Loaded Registries
    * Registries được lazy load theo collection để hỗ trợ tree-shaking tốt hơn.
    *
-   * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name'
+   * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name', 'lucide:icon-name'
    */
   getIconSync(name: string, variant: string = 'linear'): SafeHtml | null {
     const key = this.normalizeKey(name, variant);
@@ -108,7 +108,15 @@ export class OlIconService {
    * Get icon from all collections (tries olkit → solar → mynaui)
    */
   private async getIconFromAllCollections(name: string, variant: string): Promise<SafeHtml | null> {
-    const collections: Array<'olkit' | 'solar' | 'mynaui'> = ['olkit', 'solar', 'mynaui'];
+    // Lucide đứng CUỐI: khoá của nó đều mang tiền tố `lucide:` nên không
+    // tranh chấp với tên trần, nhưng để cuối thì ba bộ cũ vẫn được tra trước
+    // và không phải tải thêm chunk 646 KB cho những lượt gọi tên trần.
+    const collections: Array<'olkit' | 'solar' | 'mynaui' | 'lucide'> = [
+      'olkit',
+      'solar',
+      'mynaui',
+      'lucide',
+    ];
 
     for (const collection of collections) {
       await this.loadRegistry(collection);
@@ -119,7 +127,9 @@ export class OlIconService {
     return null;
   }
 
-  private async loadRegistry(collection: 'olkit' | 'solar' | 'mynaui'): Promise<IconRegistry> {
+  private async loadRegistry(
+    collection: 'olkit' | 'solar' | 'mynaui' | 'lucide',
+  ): Promise<IconRegistry> {
     // Return cached registry
     if (this.loadedRegistries.has(collection)) {
       return this.loadedRegistries.get(collection)!;
@@ -148,6 +158,10 @@ export class OlIconService {
           case 'mynaui':
             const mynauiModule = await import('./registries/mynaui.registry');
             registry = mynauiModule.MYNAUI_ICONS_REGISTRY;
+            break;
+          case 'lucide':
+            const lucideModule = await import('./registries/lucide.registry');
+            registry = lucideModule.LUCIDE_ICONS_REGISTRY;
             break;
           default:
             throw new Error(`Unknown collection: ${collection}`);
