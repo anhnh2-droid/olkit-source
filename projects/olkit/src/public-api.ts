@@ -60,6 +60,8 @@ export * from './lib/dropdown/dropdown-header.component';
 export * from './lib/footer/footer.component';
 
 // 17. Forms
+export * from './lib/forms/label/label.component';
+export * from './lib/forms/helper/helper.component';
 export * from './lib/forms/input/input.component';
 export * from './lib/forms/textarea/textarea.component';
 export * from './lib/forms/select/select.component';

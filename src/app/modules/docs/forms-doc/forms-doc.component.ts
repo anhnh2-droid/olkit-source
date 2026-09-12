@@ -9,6 +9,9 @@ import {
   CheckboxComponent,
   ButtonComponent,
   IconComponent,
+  LabelComponent,
+  HelperComponent,
+  type HelperRule,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -28,6 +31,8 @@ import {
     CheckboxComponent,
     ButtonComponent,
     IconComponent,
+    LabelComponent,
+    HelperComponent,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -879,6 +884,200 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.',
+    },
+  ];
+
+  // ——— ol-label & ol-helper (Figma #1149:94727 và #1149:94741) ———
+
+  /** Mật khẩu demo cho variant `strength` của ol-helper. */
+  readonly demoPassword = signal<string>('abc');
+
+  readonly passwordRules = (): HelperRule[] => {
+    const v = this.demoPassword();
+    return [
+      { text: 'Ít nhất 10 ký tự', met: v.length >= 10 },
+      { text: 'Ít nhất một chữ số', met: /\d/.test(v) },
+      { text: 'Ít nhất một chữ thường', met: /[a-z]/.test(v) },
+      { text: 'Ít nhất một chữ hoa', met: /[A-Z]/.test(v) },
+      { text: 'Ít nhất một ký tự đặc biệt', met: /[^A-Za-z0-9]/.test(v) },
+    ];
+  };
+
+  readonly passwordProgress = (): number => {
+    const rules = this.passwordRules();
+    return Math.round((rules.filter((r) => r.met).length / rules.length) * 100);
+  };
+
+  readonly labelCode = `<!-- Type=Default -->
+<ol-label label="Họ và tên" for="ho-ten" />
+
+<!-- Type=Required & icon -->
+<ol-label
+  label="Họ và tên"
+  for="ho-ten"
+  [required]="true"
+  [labelIcon]="true"
+  labelTooltip="Ghi đúng như trên giấy tờ tuỳ thân"
+/>
+
+<!-- Type=Two texts -->
+<ol-label label="Họ và tên" [required]="true" [labelIcon]="true" hint="Văn bản gợi ý" />`;
+
+  readonly helperCode = `<!-- Type=Default -->
+<ol-helper text="Mật khẩu cần ít nhất 10 ký tự." />
+<ol-helper text="Email không hợp lệ." state="error" />
+<ol-helper text="Tên đăng nhập dùng được." state="success" />
+
+<!-- Type=Left & Right text -->
+<ol-helper
+  type="action"
+  text="Mã xác thực đã gửi tới số điện thoại của bạn."
+  actionText="Làm mới"
+  (action)="guiLaiMa()"
+/>
+
+<!-- Type=Progress bar -->
+<ol-helper
+  type="strength"
+  heading="Mật khẩu yếu. Cần có:"
+  [progress]="passwordProgress()"
+  [rules]="passwordRules()"
+/>
+
+<!-- Type=Tags — nơi gọi tự đặt ol-badge -->
+<ol-helper type="tags">
+  <ol-badge tags theme="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
+  <ol-badge tags theme="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
+</ol-helper>
+
+<!-- Type=features -->
+<ol-helper
+  type="features"
+  [features]="[
+    { icon: 'star', text: '1.456+ đánh giá', strong: true },
+    { icon: 'credit-card', text: 'Không cần thẻ tín dụng' }
+  ]"
+/>`;
+
+  readonly labelApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ chính. Rỗng và không có hint thì không render gì.',
+    },
+    {
+      name: 'for',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id ô nhập, đổ vào thuộc tính for để bấm nhãn là focus được ô.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật dấu sao đỏ. Mang nghĩa ràng buộc dữ liệu.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cũng bật dấu sao nhưng chỉ để hiển thị. Giữ cả hai vì mã cũ dùng lẫn lộn.',
+    },
+    {
+      name: 'labelIcon',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện icon dấu hỏi cuối nhãn (Figma: question-circle 14px).',
+    },
+    {
+      name: 'labelIconName',
+      type: 'input<string>',
+      default: "'question-circle'",
+      description:
+        'Tên icon, đổi được. Figma có property Label icon style dạng INSTANCE_SWAP nên icon không cố định.',
+    },
+    {
+      name: 'labelTooltip',
+      type: 'input<string>',
+      default: "'Trợ giúp'",
+      description: 'Chữ hiện khi rê chuột lên icon.',
+    },
+    {
+      name: 'hint',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ gợi ý bên phải, cỡ 12px màu nhạt — Figma variant Two texts.',
+    },
+  ];
+
+  readonly helperApiProperties: DocApiProperty[] = [
+    {
+      name: 'type',
+      type: "input<'default' | 'action' | 'strength' | 'tags' | 'features'>",
+      default: "'default'",
+      description: 'Chọn bố cục, tương ứng trục Type của Figma.',
+    },
+    {
+      name: 'text',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ gợi ý chính — dùng ở default và action.',
+    },
+    {
+      name: 'state',
+      type: "input<'default' | 'error' | 'success'>",
+      default: "'default'",
+      description: 'Màu chữ, cùng bảng với ol-input. Lỗi thì gắn thêm role=alert.',
+    },
+    {
+      name: 'helperId',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id để ô nhập trỏ tới bằng aria-describedby.',
+    },
+    {
+      name: 'actionText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ nút bên phải — variant action. Rỗng thì không render nút.',
+    },
+    {
+      name: 'actionIcon',
+      type: 'input<string>',
+      default: "'refresh'",
+      description: 'Icon của nút bên phải, cỡ 12px.',
+    },
+    {
+      name: 'progress',
+      type: 'input<number>',
+      default: '0',
+      description: 'Phần trăm thanh — variant strength. Màu tự đổi: <50 danger, <100 warning.',
+    },
+    {
+      name: 'heading',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề danh sách điều kiện — variant strength.',
+    },
+    {
+      name: 'rules',
+      type: 'input<HelperRule[]>',
+      default: '[]',
+      description:
+        'Danh sách điều kiện { text, met }. Đạt thì dùng icon check và chữ xanh, chưa đạt dùng close-circle và chữ xám.',
+    },
+    {
+      name: 'features',
+      type: 'input<HelperFeature[]>',
+      default: '[]',
+      description: 'Danh sách { icon, text, strong } — variant features, ngăn nhau bằng kẻ dọc.',
+    },
+    {
+      name: 'action',
+      type: 'output<MouseEvent>',
+      default: '-',
+      description: 'Phát khi bấm nút bên phải ở variant action.',
     },
   ];
 }

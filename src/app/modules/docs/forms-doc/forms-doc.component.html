@@ -484,6 +484,96 @@
   </div>
 </app-doc-example>
 
+<!-- 7. Nhãn ô nhập (ol-label) -->
+<app-doc-example
+  title="7. Nhãn ô nhập (ol-label)"
+  description="Ba variant của Figma ol-label: chỉ chữ · thêm dấu sao và icon trợ giúp · thêm chữ gợi ý bên phải. Chữ chính 14px Medium text-heading, dấu sao text-fg-danger, chữ gợi ý 12px text-body-subtle."
+  [htmlCode]="labelCode"
+>
+  <div class="flex flex-col gap-4 py-2">
+    <div>
+      <ol-label label="Họ và tên" for="demo-ho-ten" />
+      <span class="ms-3 text-xs text-body-subtle">Type=Default</span>
+    </div>
+
+    <div>
+      <ol-label
+        label="Họ và tên"
+        for="demo-ho-ten-2"
+        [required]="true"
+        [labelIcon]="true"
+        labelTooltip="Ghi đúng như trên giấy tờ tuỳ thân"
+      />
+      <span class="ms-3 text-xs text-body-subtle">Type=Required &amp; icon</span>
+    </div>
+
+    <div>
+      <ol-label label="Họ và tên" [required]="true" [labelIcon]="true" hint="Văn bản gợi ý" />
+      <span class="ms-3 text-xs text-body-subtle">Type=Two texts</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 8. Chữ gợi ý dưới ô nhập (ol-helper) -->
+<app-doc-example
+  title="8. Chữ gợi ý dưới ô nhập (ol-helper)"
+  description="Năm variant của Figma ol-helper là năm bố cục khác nhau: chữ đơn · chữ kèm nút hành động · thanh sức mạnh mật khẩu kèm danh sách điều kiện · dãy thẻ · dãy đặc điểm ngăn bằng kẻ dọc."
+  [htmlCode]="helperCode"
+>
+  <div class="flex flex-col gap-6 py-2">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Default — ba trạng thái
+      </span>
+      <ol-helper text="Mật khẩu cần ít nhất 10 ký tự." />
+      <ol-helper text="Email không hợp lệ." state="error" />
+      <ol-helper text="Tên đăng nhập dùng được." state="success" />
+    </div>
+
+    <div class="flex flex-col gap-1.5 max-w-lg">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Left &amp; Right text
+      </span>
+      <ol-helper
+        type="action"
+        text="Mã xác thực đã gửi tới số điện thoại của bạn."
+        actionText="Làm mới"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2 max-w-lg">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Progress bar — gõ thử để thấy thanh đổi màu
+      </span>
+      <ol-input
+        label="Mật khẩu"
+        type="text"
+        placeholder="Gõ thử mật khẩu"
+        [(value)]="demoPassword"
+      />
+      <ol-helper
+        type="strength"
+        heading="Mật khẩu yếu. Cần có:"
+        [progress]="passwordProgress()"
+        [rules]="passwordRules()"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=features
+      </span>
+      <ol-helper
+        type="features"
+        [features]="[
+          { icon: 'star', text: '1.456+ đánh giá', strong: true },
+          { icon: 'credit-card', text: 'Không cần thẻ tín dụng' },
+        ]"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 17. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
@@ -507,6 +597,22 @@
     <app-doc-api-table
       componentName="TextareaComponent (ol-textarea)"
       [properties]="textareaApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Label API Reference</h2>
+    <app-doc-api-table
+      componentName="LabelComponent (ol-label)"
+      [properties]="labelApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Helper API Reference</h2>
+    <app-doc-api-table
+      componentName="HelperComponent (ol-helper)"
+      [properties]="helperApiProperties"
     />
   </div>
 </div>
