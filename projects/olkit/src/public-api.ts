@@ -10,6 +10,9 @@ export * from './lib/accordion';
 export * from './lib/alert';
 
 // 3. Avatar
+export * from './lib/separator/separator.component';
+export * from './lib/aspect-ratio/aspect-ratio.component';
+export * from './lib/empty/empty.component';
 export * from './lib/avatar/avatar.component';
 export * from './lib/avatar/avatar-group.component';
 

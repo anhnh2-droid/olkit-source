@@ -119,6 +119,7 @@ export class LayoutComponent {
     { id: 'device-mockup', name: '↳ Khung thiết bị (Device mockups)', path: '/device-mockup' },
     { id: 'rating', name: '↳ Đánh giá sao (Rating)', path: '/rating' },
     { id: 'chat-bubble', name: '↳ Bong bóng chat (Chat bubble)', path: '/chat-bubble' },
+    { id: 'utilities', name: '↳ Tiện ích (Utilities)', path: '/utilities' },
   ];
 
   // —————— PHẢN HỒI —————— (Feedback - Dưới cùng theo chuẩn Figma)

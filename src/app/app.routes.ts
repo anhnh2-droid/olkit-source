@@ -268,6 +268,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'utilities',
+        loadComponent: () =>
+          import('./modules/docs/utilities-doc/utilities-doc.component').then(
+            (m) => m.UtilitiesDocComponent,
+          ),
+      },
+      {
         path: 'rating',
         loadComponent: () =>
           import('./modules/docs/rating-doc/rating-doc.component').then(

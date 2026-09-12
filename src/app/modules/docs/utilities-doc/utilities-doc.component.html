@@ -1,0 +1,174 @@
+<header class="mb-8">
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading mb-2">Tiện ích (Utilities)</h1>
+  <p class="text-base text-body leading-relaxed">
+    Ba component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, và trạng thái rỗng.
+  </p>
+</header>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>About / Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nhóm tiện ích không mang ý nghĩa riêng: chúng chỉ tạo khoảng ngăn, giữ khung, hoặc lấp chỗ
+      trống khi chưa có dữ liệu.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Đường ngăn dùng trong thẻ và bảng thả xuống. Khung tỉ lệ dùng cho ảnh bài giảng và video
+      nhúng. Trạng thái rỗng dùng ở danh sách bài tập, kết quả tìm kiếm.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="danger-triangle" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Chưa có node Figma cho ba component này — hình dạng rút từ mã đang chạy, không phải từ thiết
+      kế. Sẽ vẽ Figma sau, khi vẽ xong thì gắn app-figma-link vào trang này.
+    </p>
+  </div>
+</div>
+
+<!-- 1. ol-separator -->
+<app-doc-example
+  title="Đường ngăn (ol-separator)"
+  description="Trước khi có component này, thư viện không dùng thẻ hr nào, còn đường kẻ dọc thì dựng tay ở bốn chỗ với ba token khác nhau. Ở đây chốt một token bg-default cho mọi hướng."
+  [code]="separatorCode"
+>
+  <div class="flex flex-col gap-6 max-w-md">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">Ngang</span>
+      <ol-separator />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Ngang, có chữ
+      </span>
+      <ol-separator label="hoặc" />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">Dọc</span>
+      <div class="flex items-center gap-3 text-sm text-body">
+        <span>Bài giảng</span>
+        <ol-separator orientation="vertical" />
+        <span>Bài tập</span>
+        <ol-separator orientation="vertical" />
+        <span>Kiểm tra</span>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 2. ol-aspect-ratio -->
+<app-doc-example
+  title="Khung giữ tỉ lệ (ol-aspect-ratio)"
+  description="Dùng thuộc tính CSS aspect-ratio thật, không dùng mẹo padding-bottom phần trăm. Biến thể *: của Tailwind v4 ép mọi con lấp đầy khung, nên chỉ việc đặt ảnh vào."
+  [code]="aspectRatioCode"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">16 / 9</span>
+      <ol-aspect-ratio
+        [ratio]="16 / 9"
+        class="block rounded-md overflow-hidden border border-default"
+      >
+        <div class="bg-brand-softer flex items-center justify-center text-xs text-fg-brand">
+          16 / 9
+        </div>
+      </ol-aspect-ratio>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">1 / 1</span>
+      <ol-aspect-ratio [ratio]="1" class="block rounded-md overflow-hidden border border-default">
+        <div class="bg-brand-softer flex items-center justify-center text-xs text-fg-brand">
+          1 / 1
+        </div>
+      </ol-aspect-ratio>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">4 / 3</span>
+      <ol-aspect-ratio
+        [ratio]="4 / 3"
+        class="block rounded-md overflow-hidden border border-default"
+      >
+        <div class="bg-brand-softer flex items-center justify-center text-xs text-fg-brand">
+          4 / 3
+        </div>
+      </ol-aspect-ratio>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 3. ol-empty -->
+<app-doc-example
+  title="Trạng thái rỗng (ol-empty)"
+  description="Hình dạng rút từ chỗ duy nhất trong thư viện đang tự dựng trạng thái rỗng là ol-autocomplete. Bản sm chính là bản đó, dùng bên trong bảng thả xuống; bản base là cho giữa trang."
+  [code]="emptyCode"
+>
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        size=base — giữa trang
+      </span>
+      <div class="rounded-md border border-default">
+        <ol-empty
+          icon="inbox"
+          title="Chưa có bài tập nào"
+          description="Bài tập giáo viên giao sẽ hiện ở đây."
+        >
+          <ol-button actions color="brand" size="sm">Tạo bài tập</ol-button>
+        </ol-empty>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5 max-w-xs">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        size=sm — trong bảng thả xuống
+      </span>
+      <div class="rounded-md border border-default">
+        <ol-empty size="sm" title="Không tìm thấy kết quả" />
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Separator API Reference</h2>
+    <app-doc-api-table
+      componentName="SeparatorComponent (ol-separator)"
+      [properties]="separatorApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Aspect ratio API Reference</h2>
+    <app-doc-api-table
+      componentName="AspectRatioComponent (ol-aspect-ratio)"
+      [properties]="aspectRatioApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Empty API Reference</h2>
+    <app-doc-api-table
+      componentName="EmptyComponent (ol-empty)"
+      [properties]="emptyApiProperties"
+    />
+  </div>
+</div>
