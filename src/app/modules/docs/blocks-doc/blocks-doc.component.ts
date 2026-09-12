@@ -11,11 +11,15 @@ import {
   ButtonComponent,
   ButtonGroupComponent,
   CardComponent,
+  DeviceMockupComponent,
+  DropdownComponent,
+  DropdownItemComponent,
   EmptyComponent,
   HelperComponent,
   IconComponent,
   IconShapeComponent,
   InputComponent,
+  OlAlertComponent,
   SelectComponent,
   SeparatorComponent,
   TextareaComponent,
@@ -55,11 +59,15 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     ButtonComponent,
     ButtonGroupComponent,
     CardComponent,
+    DeviceMockupComponent,
+    DropdownComponent,
+    DropdownItemComponent,
     EmptyComponent,
     HelperComponent,
     IconComponent,
     IconShapeComponent,
     InputComponent,
+    OlAlertComponent,
     SelectComponent,
     SeparatorComponent,
     TextareaComponent,
@@ -221,4 +229,83 @@ export class BlocksDocComponent {
     </ol-card>
   }
 </div>`;
+
+  // ── 9. Thẻ hồ sơ ──────────────────────────────────────────────────────────
+  readonly profileHtml = `<ol-card padding="lg">
+  <div class="flex items-start gap-3">
+    <ol-avatar size="lg" text="NA" />
+    <div class="min-w-0 flex-1">
+      <p class="font-semibold text-heading">Nguyễn Minh Anh</p>
+      <p class="text-sm text-body">Giáo viên Toán · THPT Chu Văn An</p>
+    </div>
+    <ol-dropdown placement="bottom-end">
+      <ol-button trigger color="ghost"><ol-icon name="menu-dots" size="sm" /></ol-button>
+      <ol-dropdown-item>Xem hồ sơ</ol-dropdown-item>
+      <ol-dropdown-item>Nhắn tin</ol-dropdown-item>
+    </ol-dropdown>
+  </div>
+  <ol-separator class="my-4" />
+  <div class="flex gap-6">
+    <div><p class="text-lg font-bold text-heading">128</p><p class="text-xs text-body">Đề đã soạn</p></div>
+    <div><p class="text-lg font-bold text-heading">6</p><p class="text-xs text-body">Lớp đang dạy</p></div>
+  </div>
+</ol-card>`;
+
+  // ── 10. Thẻ gói cước ──────────────────────────────────────────────────────
+  readonly plans = signal([
+    {
+      name: 'Miễn phí',
+      price: '0đ',
+      note: 'Dùng thử đủ tính năng cơ bản',
+      features: ['500 đề cơ bản', '1 lớp học', 'Chấm trắc nghiệm'],
+      highlight: false,
+    },
+    {
+      name: 'Ôn Luyện Pro',
+      price: '199.000đ',
+      note: 'Mỗi tháng, huỷ bất cứ lúc nào',
+      features: ['10.000+ đề chuyên sâu', 'Không giới hạn lớp', 'Thống kê theo chuyên đề'],
+      highlight: true,
+    },
+  ]);
+
+  readonly pricingHtml = `<div class="grid gap-4 md:grid-cols-2">
+  @for (p of plans(); track p.name) {
+    <ol-card padding="lg" [variant]="p.highlight ? 'selected' : 'default'">
+      @if (p.highlight) { <ol-badge theme="brand" shape="pill">Phổ biến nhất</ol-badge> }
+      <p class="mt-2 font-semibold text-heading">{{ p.name }}</p>
+      <p class="text-3xl font-bold text-heading">{{ p.price }}</p>
+      <p class="text-sm text-body-subtle">{{ p.note }}</p>
+      <ol-separator class="my-4" />
+      @for (f of p.features; track f) {
+        <p class="flex items-center gap-2 py-1 text-sm text-body">
+          <ol-icon name="check-circle" size="sm" class="text-fg-success" />{{ f }}
+        </p>
+      }
+      <ol-button class="mt-4" [color]="p.highlight ? 'brand' : 'alternative'">Chọn gói</ol-button>
+    </ol-card>
+  }
+</div>`;
+
+  // ── 11. Đăng nhập ─────────────────────────────────────────────────────────
+  readonly loginEmail = signal<string>('');
+  readonly loginPassword = signal<string>('');
+
+  readonly loginHtml = `<ol-card padding="lg">
+  <h3 class="text-xl font-bold text-heading">Đăng nhập</h3>
+  <p class="mt-1 text-sm text-body">Dùng tài khoản trường cấp hoặc email cá nhân.</p>
+  <ol-input class="mt-4" label="Email" type="email" [required]="true" [(value)]="loginEmail" />
+  <ol-input class="mt-3" label="Mật khẩu" type="password" [required]="true" [(value)]="loginPassword" />
+  <ol-button class="mt-4" color="brand">Đăng nhập</ol-button>
+  <ol-separator class="my-4" label="hoặc" />
+  <ol-button color="alternative">Tiếp tục với tài khoản trường</ol-button>
+</ol-card>`;
+
+  // ── 12. Khung trình duyệt ─────────────────────────────────────────────────
+  readonly mockupHtml = `<ol-device-mockup device="browser" url="https://onluyen.vn/lop/12a1">
+  <div class="p-6">
+    <p class="font-semibold text-heading">Lớp 12A1</p>
+    <p class="text-sm text-body">32 học sinh · 4 đề đang mở</p>
+  </div>
+</ol-device-mockup>`;
 }
