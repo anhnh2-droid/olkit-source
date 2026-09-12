@@ -79,4 +79,17 @@ describe('SidebarItemComponent — class trạng thái', () => {
       }
     }
   });
+
+  /**
+   * Figma `ol-sidebar-item` (#1149:82699) để `cornerRadius: 12` ở 7/8 variant
+   * (riêng `Collapsed` là 0 vì đó là khung gộp, không phải một mục). Thang bo
+   * góc: `--radius-md` là 12px, `--radius-xl` là **24px** — `rounded-xl` gấp
+   * đôi thiết kế.
+   */
+  it('bo 12px — rounded-md, KHÔNG phải rounded-xl (24px)', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const muc = el.querySelector('a, button, div') as HTMLElement;
+    expect([...muc.classList]).toContain('rounded-md');
+    expect([...muc.classList]).not.toContain('rounded-xl');
+  });
 });

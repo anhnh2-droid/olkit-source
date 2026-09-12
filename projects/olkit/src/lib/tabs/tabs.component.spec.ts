@@ -111,4 +111,32 @@ describe('TabsComponent — bảng màu theo Figma', () => {
       });
     }
   });
+
+  /**
+   * Figma `ol-tab-item` (#1149:80596) khai bo theo `Type`: `Border bottom` 0px,
+   * `Default` 6px, `Pill` và `User select` **12px**. Không variant nào 24px,
+   * nên `rounded-xl` ở nhánh button/boxed/vertical là sai gấp đôi.
+   */
+  it('không variant nào dùng rounded-xl (24px) — Figma cao nhất là 12px', () => {
+    const variants: TabsVariant[] = [
+      'default',
+      'underline',
+      'border-bottom',
+      'pills',
+      'button',
+      'boxed',
+      'button-group',
+      'vertical',
+      'vertical-pills',
+      'vertical-list',
+      'card',
+    ];
+    const hong = variants.filter((v) => {
+      const f = TestBed.createComponent(Host);
+      f.componentInstance.variant.set(v);
+      f.detectChanges();
+      return (f.nativeElement as HTMLElement).innerHTML.includes('rounded-xl');
+    });
+    expect(hong).toEqual([]);
+  });
 });

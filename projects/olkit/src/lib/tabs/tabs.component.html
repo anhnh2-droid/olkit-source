@@ -102,8 +102,8 @@
               (item.disabled() ? 'opacity-40 cursor-not-allowed ' : 'cursor-pointer ') +
               (mobile() && (variant() === 'button' || variant() === 'boxed')
                 ? i === currentIndex()
-                  ? 'bg-neutral-secondary-medium text-heading font-medium rounded-xl shadow-2xs'
-                  : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-xl'
+                  ? 'bg-neutral-secondary-medium text-heading font-medium rounded-md shadow-2xs'
+                  : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-md'
                 : mobile() && variant() === 'button-group'
                   ? i === currentIndex()
                     ? 'bg-neutral-secondary-medium text-heading font-medium'
@@ -122,20 +122,20 @@
                           : 'text-body hover:bg-neutral-tertiary rounded-full'
                         : variant() === 'button' || variant() === 'boxed'
                           ? i === currentIndex()
-                            ? 'bg-neutral-secondary-medium text-heading font-medium rounded-xl shadow-2xs'
-                            : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-xl'
+                            ? 'bg-neutral-secondary-medium text-heading font-medium rounded-md shadow-2xs'
+                            : 'text-body hover:text-heading hover:bg-neutral-secondary-medium rounded-md'
                           : variant() === 'button-group'
                             ? i === currentIndex()
                               ? 'bg-neutral-secondary-medium text-heading font-medium'
                               : 'text-body hover:text-heading hover:bg-neutral-secondary-medium'
                             : variant() === 'vertical-pills' || variant() === 'vertical'
                               ? i === currentIndex()
-                                ? 'bg-brand text-white font-medium rounded-xl shadow-xs justify-start w-full'
-                                : 'text-body hover:bg-neutral-tertiary rounded-xl justify-start w-full'
+                                ? 'bg-brand text-white font-medium rounded-md shadow-xs justify-start w-full'
+                                : 'text-body hover:bg-neutral-tertiary rounded-md justify-start w-full'
                               : variant() === 'vertical-list'
                                 ? i === currentIndex()
-                                  ? 'bg-neutral-secondary-medium text-fg-brand font-semibold rounded-xl justify-between w-full'
-                                  : 'text-body hover:bg-neutral-secondary-medium rounded-xl justify-between w-full'
+                                  ? 'bg-neutral-secondary-medium text-fg-brand font-semibold rounded-md justify-between w-full'
+                                  : 'text-body hover:bg-neutral-secondary-medium rounded-md justify-between w-full'
                                 : '')
             "
           >
