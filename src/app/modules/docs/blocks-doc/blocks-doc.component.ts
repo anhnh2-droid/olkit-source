@@ -19,9 +19,18 @@ import {
   IconComponent,
   IconShapeComponent,
   InputComponent,
+  NavbarComponent,
+  NavbarItemComponent,
   OlAlertComponent,
   SelectComponent,
   SeparatorComponent,
+  SidebarComponent,
+  SidebarGroupComponent,
+  SidebarItemComponent,
+  TabItemComponent,
+  TabsComponent,
+  ToggleGroupComponent,
+  ToggleInputComponent,
   TextareaComponent,
 } from '@edmicro/olkit';
 import type { SelectOption } from '@edmicro/olkit';
@@ -67,9 +76,18 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     IconComponent,
     IconShapeComponent,
     InputComponent,
+    NavbarComponent,
+    NavbarItemComponent,
     OlAlertComponent,
     SelectComponent,
     SeparatorComponent,
+    SidebarComponent,
+    SidebarGroupComponent,
+    SidebarItemComponent,
+    TabItemComponent,
+    TabsComponent,
+    ToggleGroupComponent,
+    ToggleInputComponent,
     TextareaComponent,
     DocExampleComponent,
   ],
@@ -308,4 +326,62 @@ export class BlocksDocComponent {
     <p class="text-sm text-body">32 học sinh · 4 đề đang mở</p>
   </div>
 </ol-device-mockup>`;
+
+  // ── 13. Thanh điều hướng ──────────────────────────────────────────────────
+  readonly navbarHtml = `<ol-navbar brandName="Ôn Luyện" [showSearch]="true">
+  <ol-navbar-item label="Lớp học" icon="users-group-rounded" [active]="true" />
+  <ol-navbar-item label="Kho đề" icon="document-text" />
+  <ol-navbar-item label="Báo cáo" icon="chart-bar" />
+</ol-navbar>`;
+
+  // ── 14. Khung ứng dụng ────────────────────────────────────────────────────
+  readonly appShellHtml = `<div class="flex">
+  <ol-sidebar [collapsible]="false" width="220px">
+    <ol-sidebar-group title="Giảng dạy">
+      <ol-sidebar-item icon="users-group-rounded" [active]="true">Lớp học</ol-sidebar-item>
+      <ol-sidebar-item icon="document-text" badge="4">Đề đang mở</ol-sidebar-item>
+    </ol-sidebar-group>
+  </ol-sidebar>
+
+  <div class="flex-1 p-6">
+    <ol-breadcrumb>
+      <ol-breadcrumb-item label="Lớp học" href="#" />
+      <ol-breadcrumb-item label="12A1" [current]="true" />
+    </ol-breadcrumb>
+    <ol-tabs class="mt-4">
+      <ol-tab-item label="Tổng quan">…</ol-tab-item>
+      <ol-tab-item label="Học sinh" badge="32">…</ol-tab-item>
+    </ol-tabs>
+  </div>
+</div>`;
+
+  // ── 15. Trang cài đặt ─────────────────────────────────────────────────────
+  readonly notifyExam = signal<boolean>(true);
+  readonly notifySubmit = signal<boolean>(false);
+  readonly notifyWeekly = signal<boolean>(true);
+  readonly settingLanguage = signal<string | null>('vi');
+
+  readonly languages: SelectOption[] = [
+    { label: 'Tiếng Việt', value: 'vi' },
+    { label: 'English', value: 'en' },
+  ];
+
+  readonly settingsHtml = `<ol-card padding="lg">
+  <p class="font-semibold text-heading">Thông báo</p>
+  <ol-separator class="my-4" />
+  <ol-toggle-group>
+    <ol-toggle-input
+      label="Có đề mới trong kho"
+      helper="Báo khi kho đề bổ sung nội dung môn bạn dạy."
+      [(checked)]="notifyExam"
+    />
+    <ol-toggle-input
+      label="Học sinh nộp bài"
+      helper="Gửi ngay khi có bài nộp."
+      [(checked)]="notifySubmit"
+    />
+  </ol-toggle-group>
+  <ol-separator class="my-4" />
+  <ol-select label="Ngôn ngữ hiển thị" [options]="languages" [(value)]="settingLanguage" />
+</ol-card>`;
 }

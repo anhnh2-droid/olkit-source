@@ -372,3 +372,99 @@
     </ol-device-mockup>
   </div>
 </app-doc-example>
+
+<!-- 13. Thanh điều hướng -->
+<app-doc-example
+  title="13. Thanh điều hướng (Navbar)"
+  description="ol-navbar nhận mục điều hướng qua slot; ol-navbar-item tự khớp vào đó. Chỉ một mục được [active] — đánh dấu hai mục là mất nghĩa."
+  [htmlCode]="navbarHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-4">
+    <ol-navbar brandName="Ôn Luyện" [sticky]="false" [showSearch]="true">
+      <ol-navbar-item label="Lớp học" icon="users-group-rounded" [active]="true" />
+      <ol-navbar-item label="Kho đề" icon="document-text" />
+      <ol-navbar-item label="Báo cáo" icon="chart-bar" />
+    </ol-navbar>
+  </div>
+</app-doc-example>
+
+<!-- 14. Khung ứng dụng -->
+<app-doc-example
+  title="14. Khung ứng dụng (App shell)"
+  description="Cột trái cố định, cột phải là nội dung. Breadcrumb cho biết đang ở đâu, tabs chia phần bên trong một trang — đừng dùng tabs thay cho điều hướng cấp trang."
+  [htmlCode]="appShellHtml"
+  [tsCode]="commonTs"
+>
+  <div class="overflow-hidden rounded-md border border-default py-0">
+    <div class="flex min-h-80">
+      <ol-sidebar [collapsible]="false" width="220px">
+        <ol-sidebar-group title="Giảng dạy">
+          <ol-sidebar-item icon="users-group-rounded" [active]="true">Lớp học</ol-sidebar-item>
+          <ol-sidebar-item icon="document-text" badge="4">Đề đang mở</ol-sidebar-item>
+          <ol-sidebar-item icon="chart-bar">Báo cáo</ol-sidebar-item>
+        </ol-sidebar-group>
+      </ol-sidebar>
+
+      <div class="min-w-0 flex-1 p-6">
+        <ol-breadcrumb>
+          <ol-breadcrumb-item label="Lớp học" href="#" />
+          <ol-breadcrumb-item label="12A1" [current]="true" />
+        </ol-breadcrumb>
+
+        <h3 class="mt-3 text-xl font-bold text-heading">Lớp 12A1</h3>
+
+        <ol-tabs class="mt-4">
+          <ol-tab-item label="Tổng quan">
+            <p class="text-sm text-body">32 học sinh · 4 đề đang mở · điểm trung bình 7,8.</p>
+          </ol-tab-item>
+          <ol-tab-item label="Học sinh" badge="32">
+            <p class="text-sm text-body">Danh sách học sinh và tình trạng nộp bài.</p>
+          </ol-tab-item>
+          <ol-tab-item label="Đề đã giao" badge="4">
+            <p class="text-sm text-body">Bốn đề đang mở, hạn nộp gần nhất 20/9.</p>
+          </ol-tab-item>
+        </ol-tabs>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 15. Trang cài đặt -->
+<app-doc-example
+  title="15. Trang cài đặt (Settings)"
+  description="Mỗi dòng một công tắc kèm câu giải thích hậu quả. Công tắc không có lời giải thích thì người dùng không biết bật ra sao."
+  [htmlCode]="settingsHtml"
+  [tsCode]="commonTs"
+>
+  <div class="max-w-2xl py-4">
+    <ol-card padding="lg">
+      <p class="font-semibold text-heading">Thông báo</p>
+      <p class="mt-1 text-sm text-body-subtle">Chọn việc nào cần báo cho bạn.</p>
+
+      <ol-separator class="my-4" />
+
+      <ol-toggle-group>
+        <ol-toggle-input
+          label="Có đề mới trong kho"
+          helper="Báo khi kho đề bổ sung nội dung môn bạn dạy."
+          [(checked)]="notifyExam"
+        />
+        <ol-toggle-input
+          label="Học sinh nộp bài"
+          helper="Gửi ngay khi có bài nộp, kể cả ngoài giờ."
+          [(checked)]="notifySubmit"
+        />
+        <ol-toggle-input
+          label="Báo cáo hằng tuần"
+          helper="Tổng hợp kết quả các lớp, gửi sáng thứ Hai."
+          [(checked)]="notifyWeekly"
+        />
+      </ol-toggle-group>
+
+      <ol-separator class="my-4" />
+
+      <ol-select label="Ngôn ngữ hiển thị" [options]="languages" [(value)]="settingLanguage" />
+    </ol-card>
+  </div>
+</app-doc-example>
