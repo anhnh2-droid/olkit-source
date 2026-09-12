@@ -401,7 +401,139 @@
   </div>
 </app-doc-example>
 
-<!-- 7. API Reference -->
+<!-- 7. ol-checkbox-radio-form -->
+<app-doc-example
+  title="7. Thẻ lựa chọn ol-checkbox-radio-form (Figma Node 1149:54726)"
+  description="Figma khai 53 variant, thật ra là 18 Type × 3 Status — Status chỉ là ba trạng thái CSS. 18 kiểu ấy tách thành bốn trục độc lập: control, controlPosition, layout, shape."
+  [htmlCode]="choiceHtml"
+  [tsCode]="commonTs"
+>
+  <div class="space-y-6 py-2">
+    <div>
+      <span class="block text-sm font-semibold text-heading mb-3">Thẻ chữ, ô đứng trước</span>
+      <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-4">
+        <ol-checkbox-radio-form
+          inputId="choice-news"
+          label="Bản tin hằng tuần"
+          helper="Gửi vào hộp thư mỗi sáng thứ Hai."
+          [(checked)]="choiceNews"
+        />
+        <ol-checkbox-radio-form
+          inputId="choice-product"
+          label="Sản phẩm mới"
+          helper="Báo khi có khoá học vừa lên kệ."
+          [number]="3"
+          [(checked)]="choiceProduct"
+        />
+      </div>
+    </div>
+
+    <div>
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Ô tròn, icon bọc dẫn đầu, ô đứng sau</span
+      >
+      <div class="grid grid-cols-1 @2xl:grid-cols-2 gap-4">
+        <ol-checkbox-radio-form
+          control="radio"
+          controlPosition="end"
+          name="shipping"
+          value="home"
+          icon="mynaui:box"
+          [iconBoxed]="true"
+          label="Giao tận nhà"
+          helper="Giao hàng tận cửa nhà bạn."
+          [checked]="choiceShipping() === 'home'"
+          (changed)="choiceShipping.set('home')"
+        />
+        <ol-checkbox-radio-form
+          control="radio"
+          controlPosition="end"
+          name="shipping"
+          value="store"
+          icon="mynaui:store"
+          [iconBoxed]="true"
+          label="Nhận tại cửa hàng"
+          helper="Giữ hàng trong 7 ngày."
+          [checked]="choiceShipping() === 'store'"
+          (changed)="choiceShipping.set('store')"
+        />
+      </div>
+    </div>
+
+    <div>
+      <span class="block text-sm font-semibold text-heading mb-3"
+        >Xếp dọc (layout=vertical) và chip không ô (control=none)</span
+      >
+      <div class="flex flex-wrap items-start gap-4">
+        <ol-checkbox-radio-form
+          class="w-56"
+          control="radio"
+          controlPosition="end"
+          layout="vertical"
+          name="subject-card"
+          value="math"
+          icon="ruler"
+          label="Giãn cách và lưới"
+          helper="Tuỳ chỉnh giãn cách và lưới."
+          [checked]="choiceSubject() === 'math'"
+          (changed)="choiceSubject.set('math')"
+        />
+        <ol-checkbox-radio-form
+          control="none"
+          shape="chip"
+          label="Ngữ văn"
+          [checked]="choiceSubject() === 'literature'"
+          (changed)="choiceSubject.set('literature')"
+        />
+        <ol-checkbox-radio-form
+          control="none"
+          shape="pill"
+          icon="star"
+          [checked]="choiceSubject() === 'star'"
+          (changed)="choiceSubject.set('star')"
+        />
+        <ol-checkbox-radio-form
+          shape="bare"
+          label="Không khung (shape=bare)"
+          helper="Dùng khi đã có khung bao ngoài."
+        />
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 8. ol-checkbox-radio-group -->
+<app-doc-example
+  title="8. Khung nhóm ol-checkbox-radio-group (Figma Node 1149:55022)"
+  description="Figma khai đúng một trục Type và không property nào khác — đây là khung trưng bày, không phải API. Mười giá trị của trục ấy chỉ khác nhau ở cách xếp, nên component chỉ giữ hướng xếp, số cột và vai trò nhóm."
+  [htmlCode]="groupHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-2">
+    <ol-checkbox-radio-group label="Chọn môn học" layout="grid" [columns]="2" role="radiogroup">
+      <ol-checkbox-radio-form
+        control="radio"
+        name="mon-hoc"
+        value="math"
+        label="Toán 12"
+        helper="Đại số và hình học không gian."
+        [checked]="choiceSubject() === 'math'"
+        (changed)="choiceSubject.set('math')"
+      />
+      <ol-checkbox-radio-form
+        control="radio"
+        name="mon-hoc"
+        value="literature"
+        label="Ngữ văn 12"
+        helper="Nghị luận xã hội và văn học."
+        [checked]="choiceSubject() === 'literature'"
+        (changed)="choiceSubject.set('literature')"
+      />
+    </ol-checkbox-radio-group>
+  </div>
+</app-doc-example>
+
+<!-- 9. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Checkbox API Reference</h2>
@@ -416,6 +548,22 @@
     <app-doc-api-table
       componentName="RadioComponent (ol-radio)"
       [properties]="radioApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Choice Form API Reference</h2>
+    <app-doc-api-table
+      componentName="CheckboxRadioFormComponent (ol-checkbox-radio-form)"
+      [properties]="choiceApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Choice Group API Reference</h2>
+    <app-doc-api-table
+      componentName="CheckboxRadioGroupComponent (ol-checkbox-radio-group)"
+      [properties]="choiceGroupApiProperties"
     />
   </div>
 </div>

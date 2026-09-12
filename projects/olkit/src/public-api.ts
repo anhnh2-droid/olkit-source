@@ -68,6 +68,8 @@ export * from './lib/footer/footer.component';
 // 17. Forms
 export * from './lib/forms/label/label.component';
 export * from './lib/forms/helper/helper.component';
+export * from './lib/forms/checkbox-radio-form/checkbox-radio-form.component';
+export * from './lib/forms/checkbox-radio-group/checkbox-radio-group.component';
 export * from './lib/forms/input/input.component';
 export * from './lib/forms/textarea/textarea.component';
 export * from './lib/forms/select/select.component';
