@@ -7,6 +7,7 @@ import {
   ButtonComponent,
   IconComponent,
 } from '@edmicro/olkit';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -18,8 +19,10 @@ import {
  * `ol-empty`. Gom một trang vì cả ba đều nhỏ và đều là thứ dùng ghép vào chỗ
  * khác chứ không đứng riêng.
  *
- * Trang này KHÔNG có `app-figma-link`: chưa có node để trỏ tới. Khi vẽ Figma
- * xong thì thêm vào.
+ * Figma được vẽ SAU khi code xong, theo đúng những gì đã code — ngược chiều với
+ * phần còn lại của thư viện. Node đã tạo: `ol-separator` #5890:195,
+ * `ol-aspect-ratio` #5891:9, `ol-empty` #5891:23, trên trang
+ * "⤷ Tiện ích (Utilities)" #5890:188.
  */
 @Component({
   selector: 'app-utilities-doc',
@@ -31,6 +34,7 @@ import {
     EmptyComponent,
     ButtonComponent,
     IconComponent,
+    FigmaLinkComponent,
     DocExampleComponent,
     DocApiTableComponent,
   ],

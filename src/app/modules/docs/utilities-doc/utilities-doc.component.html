@@ -1,8 +1,13 @@
 <header class="mb-8">
   <h1 class="text-3xl font-extrabold tracking-tight text-heading mb-2">Tiện ích (Utilities)</h1>
-  <p class="text-base text-body leading-relaxed">
+  <p class="text-base text-body leading-relaxed mb-3">
     Ba component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, và trạng thái rỗng.
   </p>
+  <div class="flex flex-wrap items-center gap-2">
+    <app-figma-link nodeId="5890:195" label="ol-separator" />
+    <app-figma-link nodeId="5891:9" label="ol-aspect-ratio" />
+    <app-figma-link nodeId="5891:23" label="ol-empty" />
+  </div>
 </header>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -34,8 +39,9 @@
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Chưa có node Figma cho ba component này — hình dạng rút từ mã đang chạy, không phải từ thiết
-      kế. Sẽ vẽ Figma sau, khi vẽ xong thì gắn app-figma-link vào trang này.
+      Ba component này ra đời từ mã đang chạy chứ không từ thiết kế — Figma được vẽ SAU, theo đúng
+      những gì đã code. Nghĩa là chiều đối chiếu ngược với phần còn lại của thư viện: ở đây mã là
+      nguồn, Figma là bản chép lại.
     </p>
   </div>
 </div>
