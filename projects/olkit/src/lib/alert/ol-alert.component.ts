@@ -26,7 +26,7 @@ export type AlertRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
 /** Giữ cho mã cũ import được. Dùng AlertType cho code mới. */
 export type AlertColor = AlertType;
 
-const ICON_MAC_DINH: Record<AlertType, string> = {
+const DEFAULT_ICONS: Record<AlertType, string> = {
   info: 'info-circle',
   success: 'check-circle',
   warning: 'exclamation-circle',
@@ -35,7 +35,7 @@ const ICON_MAC_DINH: Record<AlertType, string> = {
 };
 
 /** Màu theo Figma: mọi Type dùng chung một bộ token, chỉ khác bố cục. */
-const MAU_SUBTLE: Record<AlertType, string[]> = {
+const SUBTLE_COLORS: Record<AlertType, string[]> = {
   success: ['bg-success-soft', 'text-fg-success-strong', 'border-success-subtle'],
   warning: ['bg-warning-soft', 'text-fg-warning-strong', 'border-warning-subtle'],
   danger: ['bg-danger-soft', 'text-fg-danger-strong', 'border-danger-subtle'],
@@ -43,7 +43,7 @@ const MAU_SUBTLE: Record<AlertType, string[]> = {
   neutral: ['bg-neutral-secondary-medium', 'text-heading', 'border-default-medium'],
 };
 
-const MAU_ICON: Record<AlertType, string> = {
+const ICON_COLORS: Record<AlertType, string> = {
   success: 'text-fg-success',
   warning: 'text-fg-warning',
   danger: 'text-fg-danger',
@@ -87,7 +87,7 @@ export class OlAlertComponent {
 
   readonly iconName = computed(() => {
     const v = this.icon();
-    return typeof v === 'string' && v ? v : ICON_MAC_DINH[this.type()];
+    return typeof v === 'string' && v ? v : DEFAULT_ICONS[this.type()];
   });
 
   readonly alertClasses = computed(() => {
@@ -119,7 +119,7 @@ export class OlAlertComponent {
     if (v === 'accent-left') classes.push('border-l-4');
     if (v === 'solid') classes.push('shadow-sm');
 
-    this.apDungMau(classes, t, v);
+    this.applyColors(classes, t, v);
 
     return classes.filter(Boolean).join(' ');
   });
@@ -128,7 +128,7 @@ export class OlAlertComponent {
    * Bốn bố cục Figma đổi bằng class chứ không đổi cây DOM, vì ng-content chỉ
    * nhận nội dung một lần lúc khởi tạo — đặt trong @if/@switch sẽ mất nội dung.
    */
-  readonly hangDauClasses = computed(() => {
+  readonly headerRowClasses = computed(() => {
     switch (this.layout()) {
       case 'small':
         return 'flex items-center gap-0 w-full';
@@ -140,16 +140,16 @@ export class OlAlertComponent {
   });
 
   /** Khối chứa tiêu đề và nội dung. */
-  readonly thanClasses = computed(() =>
+  readonly bodyClasses = computed(() =>
     this.layout() === 'small' ? 'flex-1 min-w-0 text-sm font-medium' : 'flex-1 min-w-0',
   );
 
-  readonly noiDungClasses = computed(() =>
+  readonly contentClasses = computed(() =>
     this.layout() === 'small' ? 'truncate' : 'text-sm leading-relaxed',
   );
 
   /** Hàng nút hành động: complex tách hẳn xuống dưới, small thì ẩn. */
-  readonly hangHanhDongClasses = computed(() => {
+  readonly actionRowClasses = computed(() => {
     switch (this.layout()) {
       case 'small':
         return 'contents';
@@ -166,7 +166,7 @@ export class OlAlertComponent {
       classes.push('text-white');
       return classes.join(' ');
     }
-    classes.push(MAU_ICON[this.type()]);
+    classes.push(ICON_COLORS[this.type()]);
     return classes.join(' ');
   });
 
@@ -210,18 +210,18 @@ export class OlAlertComponent {
     }
   });
 
-  private apDungMau(classes: string[], t: AlertType, v: AlertVariant): void {
+  private applyColors(classes: string[], t: AlertType, v: AlertVariant): void {
     if (v === 'solid') {
-      this.mauSolid(classes, t);
+      this.applySolidColors(classes, t);
     } else if (v === 'bordered') {
-      this.mauBordered(classes, t);
+      this.applyBorderedColors(classes, t);
     } else {
       // subtle và accent-left dùng chung bảng màu Figma
-      classes.push(...MAU_SUBTLE[t]);
+      classes.push(...SUBTLE_COLORS[t]);
     }
   }
 
-  private mauSolid(classes: string[], t: AlertType): void {
+  private applySolidColors(classes: string[], t: AlertType): void {
     const i = classes.indexOf('border');
     if (i > -1) classes.splice(i, 1);
     classes.push('border-transparent');
@@ -246,7 +246,7 @@ export class OlAlertComponent {
     }
   }
 
-  private mauBordered(classes: string[], t: AlertType): void {
+  private applyBorderedColors(classes: string[], t: AlertType): void {
     classes.push('bg-neutral-primary', 'border-2');
 
     switch (t) {

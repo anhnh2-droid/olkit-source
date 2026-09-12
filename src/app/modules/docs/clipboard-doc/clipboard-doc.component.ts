@@ -24,9 +24,9 @@ export class ClipboardDocComponent {
   readonly maCaiDat = 'npm i @edmicro/olkit';
   readonly maIcon = '<ol-icon name="check-circle" size="sm" />';
 
-  readonly coBanHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
+  readonly basicHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
 
-  readonly coBanTs = `import { Component } from '@angular/core';
+  readonly basicTs = `import { Component } from '@angular/core';
 import { ClipboardComponent } from '@edmicro/olkit';
 
 @Component({

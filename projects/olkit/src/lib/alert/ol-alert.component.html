@@ -11,7 +11,7 @@
          bằng class, không đổi cây DOM. -->
 
     <!-- Hàng đầu: nhãn tròn (small) · icon · tiêu đề · nội dung · nút đóng -->
-    <div [class]="hangDauClasses()">
+    <div [class]="headerRowClasses()">
       <!-- Nhãn tròn: luôn có mặt để nhận nội dung chiếu, ẩn bằng [hidden]
            thay vì @if — ng-content trong khối điều kiện sẽ mất nội dung khi
            layout đổi sau lúc khởi tạo. -->
@@ -23,7 +23,7 @@
         <ol-icon [name]="iconName()" [class]="iconClasses()" [size]="20" />
       }
 
-      <div [class]="thanClasses()">
+      <div [class]="bodyClasses()">
         @if (title()) {
           @if (layout() === 'complex') {
             <h3 class="text-base font-semibold">{{ title() }}</h3>
@@ -32,7 +32,7 @@
           }
         }
 
-        <div [class]="noiDungClasses()">
+        <div [class]="contentClasses()">
           <ng-content />
         </div>
       </div>
@@ -51,7 +51,7 @@
     </div>
 
     <!-- Hàng nút hành động — luôn có mặt để nhận nội dung chiếu -->
-    <div [class]="hangHanhDongClasses()">
+    <div [class]="actionRowClasses()">
       <ng-content select="[alertActions]" />
     </div>
   </div>

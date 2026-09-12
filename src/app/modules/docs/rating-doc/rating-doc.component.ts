@@ -28,7 +28,7 @@ export class RatingDocComponent {
   readonly courseRating = signal<number>(4.5);
 
   /** Kiểu `radio-input` vẽ 0..max nên thang 10 cho ra 11 nút. */
-  readonly mucHaiLong = signal<number | null>(null);
+  readonly satisfaction = signal<number | null>(null);
 
   // Sample data
   readonly readonlyRating = 4.0;
@@ -123,7 +123,7 @@ export class RatingHalfStarDemoComponent {
 <ol-rating
   type="radio-input"
   [max]="10"
-  [(value)]="mucHaiLong"
+  [(value)]="satisfaction"
   minLabel="Không hài lòng"
   maxLabel="Rất hài lòng"
 />`;
@@ -139,7 +139,7 @@ import { RatingComponent } from '@edmicro/olkit';
 })
 export class RatingTypesDemoComponent {
   // radio-input vẽ 0..max nên thang 10 có 11 nút
-  readonly mucHaiLong = signal<number | null>(null);
+  readonly satisfaction = signal<number | null>(null);
 }`;
 
   readonly withCountCode = `<!-- Rating with Count/Reviews Text -->

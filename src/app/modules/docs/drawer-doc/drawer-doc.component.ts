@@ -34,26 +34,26 @@ import {
 })
 export class DrawerDocComponent {
   /** Mỗi demo một cờ riêng để mở nhiều ngăn kéo không đè nhau. */
-  readonly moCoBan = signal(false);
-  readonly moHuong = signal(false);
-  readonly huongDangXem = signal<DrawerPlacement>('left');
-  readonly moDayDu = signal(false);
+  readonly basicOpen = signal(false);
+  readonly placementOpen = signal(false);
+  readonly currentPlacement = signal<DrawerPlacement>('left');
+  readonly fullOpen = signal(false);
 
-  readonly HUONG: DrawerPlacement[] = ['left', 'right', 'top', 'bottom'];
+  readonly PLACEMENTS: DrawerPlacement[] = ['left', 'right', 'top', 'bottom'];
 
   moTheoHuong(huong: DrawerPlacement): void {
-    this.huongDangXem.set(huong);
-    this.moHuong.set(true);
+    this.currentPlacement.set(huong);
+    this.placementOpen.set(true);
   }
 
-  readonly coBanHtml = `<ol-button (btnClick)="mo.set(true)">Mở ngăn kéo</ol-button>
+  readonly basicHtml = `<ol-button (btnClick)="mo.set(true)">Mở ngăn kéo</ol-button>
 
 <ol-drawer [(isOpen)]="mo" ariaLabel="Bộ lọc đề thi">
   <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
   <p class="text-sm text-body">Nội dung ngăn kéo đặt ở đây.</p>
 </ol-drawer>`;
 
-  readonly coBanTs = `import { Component, signal } from '@angular/core';
+  readonly basicTs = `import { Component, signal } from '@angular/core';
 import { DrawerComponent, DrawerHeaderComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
@@ -65,7 +65,7 @@ export class DemoComponent {
   readonly mo = signal(false);
 }`;
 
-  readonly huongHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="md">
+  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="md">
   <ol-drawer-header heading="Ngăn kéo" />
   <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
 </ol-drawer>`;

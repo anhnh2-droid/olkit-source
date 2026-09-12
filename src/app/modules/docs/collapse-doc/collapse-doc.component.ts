@@ -24,18 +24,18 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollapseDocComponent {
-  readonly gapCoBan = signal(true);
-  readonly gapDieuKhien = signal(false);
+  readonly basicCollapsed = signal(true);
+  readonly controlledCollapsed = signal(false);
 
-  readonly coBanHtml = `<ol-button (btnClick)="gap.set(!gap())">
-  {{ gap() ? 'Mở ra' : 'Thu gọn' }}
+  readonly basicHtml = `<ol-button (btnClick)="collapsed.set(!collapsed())">
+  {{ collapsed() ? 'Mở ra' : 'Thu gọn' }}
 </ol-button>
 
-<ol-collapse [(collapsed)]="gap">
+<ol-collapse [(collapsed)]="collapsed">
   <p class="text-sm text-body">Nội dung ẩn hiện theo trạng thái gập.</p>
 </ol-collapse>`;
 
-  readonly coBanTs = `import { Component, signal } from '@angular/core';
+  readonly basicTs = `import { Component, signal } from '@angular/core';
 import { CollapseComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
@@ -44,7 +44,7 @@ import { CollapseComponent, ButtonComponent } from '@edmicro/olkit';
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {
-  readonly gap = signal(true);
+  readonly collapsed = signal(true);
 }`;
 
   readonly apiProperties: DocApiProperty[] = [

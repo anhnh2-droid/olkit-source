@@ -23,7 +23,7 @@ import {
 export class FooterDocComponent {
   readonly namNay = new Date().getFullYear();
 
-  readonly coBanHtml = `<ol-footer>
+  readonly basicHtml = `<ol-footer>
   <span class="text-sm text-body">© 2026 Ôn Luyện. Bảo lưu mọi quyền.</span>
   <ul class="flex flex-wrap items-center gap-4 text-sm text-body">
     <li><a href="#" class="hover:underline">Giới thiệu</a></li>
@@ -32,7 +32,7 @@ export class FooterDocComponent {
   </ul>
 </ol-footer>`;
 
-  readonly coBanTs = `import { Component } from '@angular/core';
+  readonly basicTs = `import { Component } from '@angular/core';
 import { FooterComponent } from '@edmicro/olkit';
 
 @Component({

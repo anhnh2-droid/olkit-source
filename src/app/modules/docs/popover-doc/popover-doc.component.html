@@ -49,8 +49,8 @@
 <app-doc-example
   title="1. Dùng cơ bản"
   description="Nút kích hoạt đặt vào slot [trigger], nội dung đặt ở slot mặc định."
-  [htmlCode]="coBanHtml"
-  [tsCode]="coBanTs"
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
 >
   <ol-popover title="Mẹo làm bài">
     <ol-button trigger color="tertiary">Xem mẹo</ol-button>
@@ -62,10 +62,10 @@
 <app-doc-example
   title="2. Bốn hướng mở"
   description="Trục Position của Figma: trên · dưới · trái · phải."
-  [htmlCode]="huongHtml"
+  [htmlCode]="placementHtml"
 >
   <div class="flex flex-wrap items-center gap-8 py-10">
-    @for (huong of HUONG; track huong) {
+    @for (huong of PLACEMENTS; track huong) {
       <ol-popover [placement]="huong" [title]="'Hướng ' + huong">
         <ol-button trigger color="tertiary">{{ huong }}</ol-button>
         <p class="text-sm text-body">Bảng nổi mở về phía {{ huong }} của nút.</p>
@@ -90,7 +90,7 @@
 <app-doc-example
   title="4. Nội dung có cấu trúc"
   description="ol-popover-content chia sẵn phần tiêu đề, thân và chân theo Figma ol-popover-content."
-  [htmlCode]="noiDungHtml"
+  [htmlCode]="structuredHtml"
 >
   <ol-popover title="Hồ sơ giáo viên">
     <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>

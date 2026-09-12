@@ -49,12 +49,12 @@
 <app-doc-example
   title="1. Dùng cơ bản"
   description="Mở bằng nút, đóng bằng nút đóng, lớp phủ hoặc phím Esc."
-  [htmlCode]="coBanHtml"
-  [tsCode]="coBanTs"
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
 >
-  <ol-button (btnClick)="moCoBan.set(true)">Mở ngăn kéo</ol-button>
+  <ol-button (btnClick)="basicOpen.set(true)">Mở ngăn kéo</ol-button>
 
-  <ol-drawer [(isOpen)]="moCoBan" ariaLabel="Bộ lọc đề thi">
+  <ol-drawer [(isOpen)]="basicOpen" ariaLabel="Bộ lọc đề thi">
     <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
     <p class="mt-4 text-sm text-body">
       Nội dung ngăn kéo đặt ở đây. Phần thân cuộn được khi nội dung dài hơn màn hình.
@@ -66,17 +66,22 @@
 <app-doc-example
   title="2. Bốn hướng mở"
   description="Trục placement của Figma: trái · phải · trên · dưới."
-  [htmlCode]="huongHtml"
+  [htmlCode]="placementHtml"
 >
   <div class="flex flex-wrap gap-2">
-    @for (huong of HUONG; track huong) {
+    @for (huong of PLACEMENTS; track huong) {
       <ol-button color="tertiary" (btnClick)="moTheoHuong(huong)">{{ huong }}</ol-button>
     }
   </div>
 
-  <ol-drawer [(isOpen)]="moHuong" [placement]="huongDangXem()" size="md" ariaLabel="Ngăn kéo demo">
-    <ol-drawer-header [heading]="'Mở từ ' + huongDangXem()" />
-    <p class="mt-4 text-sm text-body">Ngăn kéo bám cạnh {{ huongDangXem() }} của màn hình.</p>
+  <ol-drawer
+    [(isOpen)]="placementOpen"
+    [placement]="currentPlacement()"
+    size="md"
+    ariaLabel="Ngăn kéo demo"
+  >
+    <ol-drawer-header [heading]="'Mở từ ' + currentPlacement()" />
+    <p class="mt-4 text-sm text-body">Ngăn kéo bám cạnh {{ currentPlacement() }} của màn hình.</p>
   </ol-drawer>
 </app-doc-example>
 
@@ -86,9 +91,9 @@
   description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma."
   [htmlCode]="dayDuHtml"
 >
-  <ol-button color="brand" (btnClick)="moDayDu.set(true)">Giao bài tập</ol-button>
+  <ol-button color="brand" (btnClick)="fullOpen.set(true)">Giao bài tập</ol-button>
 
-  <ol-drawer [(isOpen)]="moDayDu" placement="right" size="lg" ariaLabel="Giao bài tập">
+  <ol-drawer [(isOpen)]="fullOpen" placement="right" size="lg" ariaLabel="Giao bài tập">
     <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
 
     <div class="flex-1 space-y-3 py-4 text-sm text-body">
@@ -97,8 +102,8 @@
     </div>
 
     <ol-drawer-footer layout="two-buttons">
-      <ol-button color="tertiary" (btnClick)="moDayDu.set(false)">Huỷ</ol-button>
-      <ol-button color="brand" (btnClick)="moDayDu.set(false)">Giao bài</ol-button>
+      <ol-button color="tertiary" (btnClick)="fullOpen.set(false)">Huỷ</ol-button>
+      <ol-button color="brand" (btnClick)="fullOpen.set(false)">Giao bài</ol-button>
     </ol-drawer-footer>
   </ol-drawer>
 </app-doc-example>

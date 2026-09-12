@@ -145,13 +145,13 @@
       <ol-rating
         type="radio-input"
         [max]="10"
-        [(value)]="mucHaiLong"
+        [(value)]="satisfaction"
         minLabel="Không hài lòng"
         maxLabel="Rất hài lòng"
       />
       <p class="text-xs text-body-subtle">
         Đang chọn:
-        <span class="font-semibold text-heading">{{ mucHaiLong() ?? 'chưa chọn' }}</span>
+        <span class="font-semibold text-heading">{{ satisfaction() ?? 'chưa chọn' }}</span>
       </p>
     </div>
   </div>

@@ -49,19 +49,19 @@
 <app-doc-example
   title="1. Dùng cơ bản"
   description="Cờ collapsed dùng hai chiều, nút mở nằm ngoài component."
-  [htmlCode]="coBanHtml"
-  [tsCode]="coBanTs"
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
 >
   <div class="space-y-3">
     <ol-button
       color="tertiary"
-      [attr.aria-expanded]="!gapCoBan()"
-      (btnClick)="gapCoBan.set(!gapCoBan())"
+      [attr.aria-expanded]="!basicCollapsed()"
+      (btnClick)="basicCollapsed.set(!basicCollapsed())"
     >
-      {{ gapCoBan() ? 'Mở ra' : 'Thu gọn' }}
+      {{ basicCollapsed() ? 'Mở ra' : 'Thu gọn' }}
     </ol-button>
 
-    <ol-collapse [(collapsed)]="gapCoBan">
+    <ol-collapse [(collapsed)]="basicCollapsed">
       <div class="rounded-xl border border-default bg-neutral-secondary-medium p-4">
         <p class="text-sm text-body">
           Nội dung ẩn hiện theo trạng thái gập. Khối này vẫn nằm trong DOM khi bị ẩn.
@@ -74,18 +74,18 @@
 <app-doc-example
   title="2. Mở sẵn từ đầu"
   description="Đặt collapsed bằng false để nội dung hiện ngay khi trang tải."
-  [htmlCode]="coBanHtml"
+  [htmlCode]="basicHtml"
 >
   <div class="space-y-3">
     <ol-button
       color="tertiary"
-      [attr.aria-expanded]="!gapDieuKhien()"
-      (btnClick)="gapDieuKhien.set(!gapDieuKhien())"
+      [attr.aria-expanded]="!controlledCollapsed()"
+      (btnClick)="controlledCollapsed.set(!controlledCollapsed())"
     >
-      {{ gapDieuKhien() ? 'Mở ra' : 'Thu gọn' }}
+      {{ controlledCollapsed() ? 'Mở ra' : 'Thu gọn' }}
     </ol-button>
 
-    <ol-collapse [(collapsed)]="gapDieuKhien">
+    <ol-collapse [(collapsed)]="controlledCollapsed">
       <div class="rounded-xl border border-default bg-neutral-secondary-medium p-4">
         <p class="text-sm text-body">Khối này mở sẵn vì cờ khởi tạo bằng false.</p>
       </div>

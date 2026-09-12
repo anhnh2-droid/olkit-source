@@ -31,14 +31,14 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverDocComponent {
-  readonly HUONG: PopoverPlacement[] = ['top', 'bottom', 'left', 'right'];
+  readonly PLACEMENTS: PopoverPlacement[] = ['top', 'bottom', 'left', 'right'];
 
-  readonly coBanHtml = `<ol-popover title="Mẹo làm bài">
+  readonly basicHtml = `<ol-popover title="Mẹo làm bài">
   <ol-button trigger color="tertiary">Xem mẹo</ol-button>
   <p class="text-sm text-body">Đọc kỹ đề trước khi chọn đáp án.</p>
 </ol-popover>`;
 
-  readonly coBanTs = `import { Component } from '@angular/core';
+  readonly basicTs = `import { Component } from '@angular/core';
 import { PopoverComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
@@ -48,7 +48,7 @@ import { PopoverComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class DemoComponent {}`;
 
-  readonly huongHtml = `<ol-popover [placement]="'top'" title="Phía trên">
+  readonly placementHtml = `<ol-popover [placement]="'top'" title="Phía trên">
   <ol-button trigger color="tertiary">Trên</ol-button>
   <p class="text-sm text-body">Bảng nổi mở lên phía trên nút.</p>
 </ol-popover>`;
@@ -58,7 +58,7 @@ export class DemoComponent {}`;
   <p class="text-sm text-body">Bảng đóng lại khi chuột rời khỏi cả nút lẫn bảng.</p>
 </ol-popover>`;
 
-  readonly noiDungHtml = `<ol-popover title="Hồ sơ giáo viên">
+  readonly structuredHtml = `<ol-popover title="Hồ sơ giáo viên">
   <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
 
   <ol-popover-content heading="Nguyễn Văn A" [hasFooter]="true">
