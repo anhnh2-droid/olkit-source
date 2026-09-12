@@ -574,6 +574,73 @@
   </div>
 </app-doc-example>
 
+<!-- 9. ol-label: hai variant của ol-label-choice -->
+<app-doc-example
+  title="Nhãn có số và có ảnh đại diện"
+  description="Figma tách riêng component set ol-label-choice (#1149:55119) cho checkbox/radio/toggle, nhưng đo ra nó trùng ol-label ở mọi token và khoảng cách — khác đúng hai variant. Gộp vào đây: con số đi qua input number, ảnh đại diện đi qua slot [avatar]."
+>
+  <div class="flex flex-col gap-4 max-w-sm">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=With number
+      </span>
+      <ol-label label="Bài đã nộp" [number]="3" />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=With avatar
+      </span>
+      <ol-label label="Nguyễn Văn An">
+        <ol-avatar avatar size="2xs" initials="NA" />
+      </ol-label>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        ol-helper size=base (14px, dùng cạnh ô lựa chọn)
+      </span>
+      <ol-helper text="Nhập gợi ý tại đây" size="base" />
+      <ol-helper text="Nhập gợi ý tại đây" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 10. ol-toggle-input + ol-toggle-group -->
+<app-doc-example
+  title="Hàng công tắc và nhóm công tắc"
+  description="ol-toggle-input (Figma #1149:54457) là thẻ một hàng: đệm 16px, bo 12px, viền border-default. Ba variant Figma khác nhau ở chỗ đặt công tắc và phần dẫn đầu, nên tách thành hai trục togglePosition và align thay vì một trục type. ol-toggle-group (#1149:54513) chỉ xếp dọc cách 16px — trong Figma nó khai đúng một trục Type và không property nào khác, tức là khung trưng bày chứ không phải API."
+  [code]="toggleInputCode"
+>
+  <div class="max-w-2xl">
+    <ol-toggle-group label="Thông báo">
+      <ol-toggle-input
+        inputId="tg-newsletter"
+        label="Bản tin hàng tuần"
+        helper="Bật công tắc để nhận thông báo"
+        [(checked)]="demoNewsletter"
+      />
+
+      <ol-toggle-input
+        inputId="tg-community"
+        label="Cộng đồng giáo viên"
+        helper="Nhận thông báo hoạt động của nhóm"
+        [(checked)]="demoCommunity"
+      />
+
+      <ol-toggle-input
+        inputId="tg-remember"
+        icon="document-text"
+        label="Ghi nhớ đăng nhập"
+        helper="Ghi nhớ đăng nhập cho lần sau."
+        togglePosition="end"
+        align="center"
+        [(checked)]="demoRemember"
+      />
+    </ol-toggle-group>
+  </div>
+</app-doc-example>
+
 <!-- 17. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
@@ -613,6 +680,21 @@
     <app-doc-api-table
       componentName="HelperComponent (ol-helper)"
       [properties]="helperApiProperties"
+    />
+  </div>
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Toggle input API Reference</h2>
+    <app-doc-api-table
+      componentName="ToggleInputComponent (ol-toggle-input)"
+      [properties]="toggleInputApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Toggle group API Reference</h2>
+    <app-doc-api-table
+      componentName="ToggleGroupComponent (ol-toggle-group)"
+      [properties]="toggleGroupApiProperties"
     />
   </div>
 </div>

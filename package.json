@@ -11,7 +11,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test olkit",
     "check:tokens": "node scripts/check-tokens.js",
-    "check:api": "node scripts/check-docs-api.js"
+    "check:api": "node scripts/check-docs-api.js",
+    "check:icons": "node scripts/check-icons.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

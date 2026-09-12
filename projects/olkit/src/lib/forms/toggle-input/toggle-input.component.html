@@ -1,0 +1,36 @@
+<div [class]="cardClasses()">
+  @if (togglePosition() === 'start') {
+    <ol-toggle
+      [id]="inputId()"
+      [checked]="checked()"
+      (checkedChange)="checked.set($event)"
+      [disabled]="disabled()"
+      class="shrink-0"
+    />
+  }
+
+  <div class="flex min-w-0 flex-1 flex-col gap-2">
+    <ng-content select="[logo]" />
+
+    <div class="flex items-center gap-2.5">
+      @if (icon()) {
+        <ol-icon-shape [icon]="icon()" size="base" class="shrink-0" />
+      }
+
+      <div class="flex min-w-0 flex-col gap-1">
+        <ol-label [label]="label()" [for]="inputId()" />
+        <ol-helper [text]="helper()" size="base" />
+      </div>
+    </div>
+  </div>
+
+  @if (togglePosition() === 'end') {
+    <ol-toggle
+      [id]="inputId()"
+      [checked]="checked()"
+      (checkedChange)="checked.set($event)"
+      [disabled]="disabled()"
+      class="shrink-0"
+    />
+  }
+</div>

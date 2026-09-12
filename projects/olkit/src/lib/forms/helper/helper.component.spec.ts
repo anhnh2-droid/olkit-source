@@ -28,6 +28,36 @@ describe('HelperComponent — Figma ol-helper', () => {
     fixture.detectChanges();
   });
 
+  /**
+   * `ol-helper-choice` (#1149:55133) là component set thứ hai của Figma, dùng
+   * cạnh checkbox/radio/toggle. Nó chỉ khác `ol-helper` ở cỡ chữ, nên phủ bằng
+   * trục `size` chứ không dựng component riêng. Khoá lại để không ai tách đôi.
+   */
+  describe('trục size — phủ luôn ol-helper-choice', () => {
+    it('mặc định là sm (12px) của biểu mẫu', () => {
+      setInputs({ text: 'Nhập gợi ý tại đây' });
+      expect([...(el.querySelector('p') as HTMLElement).classList]).toContain('text-xs');
+    });
+
+    it('size=base cho 14px của nhãn lựa chọn, vẫn giữ token text-body', () => {
+      setInputs({ text: 'Nhập gợi ý tại đây', size: 'base' });
+
+      const classes = [...(el.querySelector('p') as HTMLElement).classList];
+      expect(classes).toEqual(expect.arrayContaining(['text-sm', 'text-body']));
+      expect(classes).not.toContain('text-xs');
+    });
+
+    it('variant action cũng đổi cỡ theo size', () => {
+      setInputs({ type: 'action', text: 'Gợi ý', actionText: 'Tạo lại', size: 'base' });
+
+      const wrapper = el.querySelector('div') as HTMLElement;
+      expect([...wrapper.classList]).toContain('text-sm');
+      expect([...wrapper.classList]).toEqual(
+        expect.arrayContaining(['flex', 'items-center', 'justify-between']),
+      );
+    });
+  });
+
   describe('Type=Default', () => {
     it('không có chữ thì không render gì', () => {
       expect(el.querySelector('p')).toBeNull();

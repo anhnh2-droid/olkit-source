@@ -1,7 +1,7 @@
 @switch (type()) {
   <!-- Figma Type=Left & Right text: chữ gợi ý bên trái, hành động bên phải -->
   @case ('action') {
-    <div class="flex items-center justify-between gap-3 text-xs">
+    <div [class]="'flex items-center justify-between gap-3 ' + textSizeClass()">
       <p [attr.id]="helperId() || null" [class]="textClass()">{{ text() }}</p>
 
       @if (actionText()) {
@@ -73,7 +73,7 @@
       <p
         [attr.id]="helperId() || null"
         [attr.role]="state() === 'error' ? 'alert' : null"
-        [class]="'text-xs ' + textClass()"
+        [class]="textSizeClass() + ' ' + textClass()"
       >
         {{ text() }}
       </p>

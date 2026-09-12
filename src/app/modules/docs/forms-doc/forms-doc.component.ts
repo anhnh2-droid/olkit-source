@@ -11,6 +11,9 @@ import {
   IconComponent,
   LabelComponent,
   HelperComponent,
+  AvatarComponent,
+  ToggleInputComponent,
+  ToggleGroupComponent,
   type HelperRule,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -33,6 +36,9 @@ import {
     IconComponent,
     LabelComponent,
     HelperComponent,
+    AvatarComponent,
+    ToggleInputComponent,
+    ToggleGroupComponent,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -1009,6 +1015,20 @@ export class MyComponent {
       default: "''",
       description: 'Chữ gợi ý bên phải, cỡ 12px màu nhạt — Figma variant Two texts.',
     },
+    {
+      name: 'number',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description:
+        'Con số dạt phải — Figma ol-label-choice variant With number. Có số thì nhãn giãn hết bề ngang. Số 0 vẫn hiện.',
+    },
+    {
+      name: '[avatar]',
+      type: 'slot',
+      default: '-',
+      description:
+        'Ảnh đại diện đặt trước nhãn, cách 10px — Figma variant With avatar. Dùng slot để khỏi nhân bản API của ol-avatar.',
+    },
   ];
 
   readonly helperApiProperties: DocApiProperty[] = [
@@ -1029,6 +1049,13 @@ export class MyComponent {
       type: "input<'default' | 'error' | 'success'>",
       default: "'default'",
       description: 'Màu chữ, cùng bảng với ol-input. Lỗi thì gắn thêm role=alert.',
+    },
+    {
+      name: 'size',
+      type: "input<'sm' | 'base'>",
+      default: "'sm'",
+      description:
+        'Cỡ chữ. sm là 12px của ol-helper, base là 14px của ol-helper-choice — một trục phủ cả hai component set Figma.',
     },
     {
       name: 'helperId',
@@ -1078,6 +1105,96 @@ export class MyComponent {
       type: 'output<MouseEvent>',
       default: '-',
       description: 'Phát khi bấm nút bên phải ở variant action.',
+    },
+  ];
+
+  readonly demoNewsletter = signal(true);
+  readonly demoCommunity = signal(false);
+  readonly demoRemember = signal(true);
+
+  readonly toggleInputCode = `<ol-toggle-group label="Thông báo">
+  <ol-toggle-input
+    label="Bản tin hàng tuần"
+    helper="Bật công tắc để nhận thông báo"
+    [(checked)]="newsletter"
+  />
+
+  <!-- Figma Type=Settings: icon dẫn đầu, công tắc dạt phải, canh giữa -->
+  <ol-toggle-input
+    icon="document-text"
+    label="Ghi nhớ đăng nhập"
+    helper="Ghi nhớ đăng nhập cho lần sau."
+    togglePosition="end"
+    align="center"
+    [(checked)]="remember"
+  />
+</ol-toggle-group>`;
+
+  readonly toggleInputApiProperties: DocApiProperty[] = [
+    {
+      name: 'checked',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái bật/tắt, hai chiều.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Khoá hàng. Truyền thẳng xuống ô đánh dấu bên trong.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn hàng — render qua ol-label, 14px Medium.',
+    },
+    {
+      name: 'helper',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ mô tả — render qua ol-helper size=base, 14px.',
+    },
+    {
+      name: 'inputId',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id của ô đánh dấu, để nhãn trỏ for tới.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Icon dẫn đầu, bọc trong ol-icon-shape 36px. Rỗng thì không render.',
+    },
+    {
+      name: 'togglePosition',
+      type: "input<'start' | 'end'>",
+      default: "'start'",
+      description:
+        'Công tắc đứng bên nào. start cách chữ 10px (Figma Default), end cách 64px (Integration, Settings).',
+    },
+    {
+      name: 'align',
+      type: "input<'start' | 'center'>",
+      default: "'start'",
+      description: 'Canh dọc trong thẻ. Figma variant Settings dùng center.',
+    },
+    {
+      name: '[logo]',
+      type: 'slot',
+      default: '-',
+      description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',
+    },
+  ];
+
+  readonly toggleGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tiêu đề nhóm, đồng thời đổ vào aria-label. Rỗng thì không render chữ nhưng vẫn giữ role=group.',
     },
   ];
 }

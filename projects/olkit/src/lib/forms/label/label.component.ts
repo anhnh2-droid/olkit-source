@@ -17,6 +17,15 @@ import { IconComponent } from '../../icon/icon.component';
  *   Default           chỉ `label`
  *   Required & icon   thêm `required`/`showAsterisk` và `labelIcon`
  *   Two texts         thêm `hint`
+ *
+ * Figma còn một component set thứ hai, `ol-label-choice` (#1149:55119), dùng
+ * cho checkbox/radio/toggle. Đo ra thì nó KHÔNG phải họ nhãn khác: cùng token,
+ * cùng cỡ chữ, cùng khoảng cách (4px giữa nhóm chữ và icon, 2px giữa nhãn và
+ * dấu sao). Khác đúng hai chỗ — không có `hint`, và thêm hai variant
+ * `With number` / `With avatar`. Nên gộp vào đây thay vì dựng component mới:
+ * con số đi qua input `number`, ảnh đại diện đi qua slot `[avatar]` để khỏi
+ * nhân bản 12 input của `ol-avatar` (cùng lối với slot `[tags]` của
+ * `ol-helper`). Figma đặt ảnh 18px, cách nhãn 10px.
  */
 @Component({
   selector: 'ol-label',
@@ -53,5 +62,15 @@ export class LabelComponent {
   /** Chữ gợi ý bên phải — Figma variant `Two texts`, 12px, màu nhạt hơn. */
   readonly hint = input<string>('');
 
+  /**
+   * Con số bên phải — Figma `ol-label-choice` variant `With number` (14px
+   * Regular `text-body`). Khung ở đó là `SPACE_BETWEEN` chứ không phải cách
+   * nhau một khoảng cố định, nên có số thì nhãn giãn hết bề ngang.
+   *
+   * Nhận cả chuỗi lẫn số; `null` là không có. Dùng `!= null` để số 0 vẫn hiện.
+   */
+  readonly number = input<string | number | null>(null);
+
   readonly showAsteriskComputed = computed(() => this.required() || this.showAsterisk());
+  readonly hasNumber = computed(() => this.number() != null && this.number() !== '');
 }

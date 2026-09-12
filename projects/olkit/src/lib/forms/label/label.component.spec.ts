@@ -111,6 +111,46 @@ describe('LabelComponent — Figma ol-label', () => {
     expect(el.textContent).toContain('Văn bản gợi ý');
   });
 
+  /**
+   * Gộp `ol-label-choice` (#1149:55119) vào đây thay vì dựng component mới —
+   * hai variant riêng của nó là `With number` và `With avatar`.
+   */
+  it('Type=With number — số dạt phải, nhãn giãn hết bề ngang', () => {
+    setInputs({ label: 'Môn học' });
+    const wrapper = () => el.querySelector('div') as HTMLElement;
+    expect([...wrapper().classList]).not.toContain('justify-between');
+
+    setInputs({ number: 3 });
+    expect([...wrapper().classList]).toEqual(expect.arrayContaining(['w-full', 'justify-between']));
+
+    const numberEl = [...el.querySelectorAll('span')].find((s) => s.textContent?.trim() === '3');
+    expect(numberEl).toBeTruthy();
+    expect([...numberEl!.classList]).toEqual(expect.arrayContaining(['text-sm', 'text-body']));
+  });
+
+  it('số 0 vẫn hiện, chuỗi rỗng và null thì không', () => {
+    setInputs({ label: 'Môn học', number: 0 });
+    expect(fixture.componentInstance.hasNumber()).toBe(true);
+
+    setInputs({ number: '' });
+    expect(fixture.componentInstance.hasNumber()).toBe(false);
+
+    setInputs({ number: null });
+    expect(fixture.componentInstance.hasNumber()).toBe(false);
+  });
+
+  it('chỉ có number, không có label — vẫn render', () => {
+    setInputs({ number: 7 });
+    expect(el.querySelector('div')).not.toBeNull();
+  });
+
+  it('Type=With avatar — có slot [avatar] cách nhãn 10px', () => {
+    setInputs({ label: 'Môn học' });
+    const slot = el.querySelector('.gap-2\\.5');
+    expect(slot).not.toBeNull();
+    expect(slot!.querySelector('label')).not.toBeNull();
+  });
+
   it('không còn tên màu thô', () => {
     setInputs({ label: 'Họ và tên', required: true, labelIcon: true, hint: 'Gợi ý' });
 

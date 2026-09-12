@@ -68,6 +68,8 @@ export * from './lib/forms/select/select.component';
 export * from './lib/forms/checkbox/checkbox.component';
 export * from './lib/forms/radio/radio.component';
 export * from './lib/forms/toggle/toggle.component';
+export * from './lib/forms/toggle-input/toggle-input.component';
+export * from './lib/forms/toggle-group/toggle-group.component';
 export * from './lib/forms/file-input/file-input.component';
 export * from './lib/forms/range/range.component';
 export * from './lib/forms/floating-label/floating-label.component';

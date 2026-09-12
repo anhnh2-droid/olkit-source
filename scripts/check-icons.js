@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+/**
+ * Chặn "icon ma": tên icon được gọi trong mã nhưng KHÔNG có trong registry nào.
+ *
+ * Vì sao cần: gọi sai tên icon không báo lỗi gì cả — không cảnh báo biên dịch,
+ * không lỗi lúc chạy, chỉ là một ô trống. Đã bắt được ba lần theo cách thủ công
+ * (`close` ở ol-helper, `newspaper` ở docs toggle, `gift`/`cookie` ở banner).
+ *
+ * Tra trong `registries/` chứ KHÔNG phải `collections/`: collections khai hằng
+ * SVG viết hoa, registry mới là bảng tra tên thật mà OlIconService dùng.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const GOC = path.join(__dirname, '..');
+const THU_MUC_REGISTRY = path.join(GOC, 'projects/olkit/src/lib/icon/registries');
+const DICH_VU_ICON = path.join(GOC, 'projects/olkit/src/lib/icon/icon.service.ts');
+
+/** Mọi khoá tra được: khoá trần lẫn khoá có tiền tố bộ. */
+function docKhoaRegistry() {
+  const khoa = new Set();
+  for (const ten of fs.readdirSync(THU_MUC_REGISTRY)) {
+    if (!ten.endsWith('.registry.ts')) continue;
+    const noiDung = fs.readFileSync(path.join(THU_MUC_REGISTRY, ten), 'utf8');
+    for (const dong of noiDung.split('\n')) {
+      const m = dong.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$-]*)):\s*\(\)\s*=>/);
+      if (m) khoa.add(m[1] ?? m[2]);
+    }
+  }
+  return khoa;
+}
+
+/** Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ. */
+function docBiDanh() {
+  const biDanh = new Set();
+  const noiDung = fs.readFileSync(DICH_VU_ICON, 'utf8');
+  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\}/);
+  if (!khoi) return biDanh;
+  for (const m of khoi[1].matchAll(/'([^']+)'\s*:/g)) biDanh.add(m[1]);
+  return biDanh;
+}
+
+/**
+ * Khoanh vùng nơi một tên icon có thể nằm. Quét `name:` trần là SAI: mảng
+ * `DocApiProperty` của docs đầy `{ name: 'variant' }` — bản đầu báo 160 tên ma
+ * mà gần hết là tên thuộc tính API.
+ *
+ * Với HTML phải cắt theo thẻ chứ không regex thẳng `<ol-icon[^>]*>`: chuỗi
+ * binding có thể chứa dấu `>` làm mẫu đứt giữa chừng.
+ */
+const THE_ICON = ['ol-icon', 'ol-icon-shape'];
+/**
+ * `name` chỉ là tên icon khi nằm trên `<ol-icon>` — chỗ khác nó là tên trường
+ * biểu mẫu. Còn `icon` thì ở thẻ nào cũng là tên icon: `ol-banner`,
+ * `ol-toggle-input`, `ol-alert`… đều chuyển thẳng xuống `ol-icon`.
+ */
+const TEN_TRONG_THE_ICON = /\bname="([a-z0-9][a-z0-9:-]*)"/g;
+const TEN_TRONG_THE_ICON_BINDING = /\[name\]="'([a-z0-9][a-z0-9:-]*)'"/g;
+const ICON_MOI_THE = /\bicon="([a-z0-9][a-z0-9:-]*)"/g;
+const ICON_MOI_THE_BINDING = /\[icon\]="'([a-z0-9][a-z0-9:-]*)'"/g;
+/** Khoá đối tượng: chỉ những khoá CHẮC CHẮN là icon, không lấy `name`. */
+const KHOA_TS =
+  /\b(?:icon|iconName|labelIconName|actionIcon|leftIcon|rightIcon)\s*:\s*'([a-z0-9][a-z0-9:-]*)'/g;
+
+function quetTheIcon(noiDung, file, ketQua) {
+  // cắt theo '<' rồi tự dò tới '>' đầu tiên — không dùng [^>]* xuyên chuỗi
+  for (const manh of noiDung.split('<')) {
+    const ten = manh.match(/^([a-z-]+)/);
+    if (!ten || !THE_ICON.includes(ten[1])) continue;
+    const het = manh.indexOf('>');
+    const thuocTinh = het === -1 ? manh : manh.slice(0, het);
+    for (const mau of [TEN_TRONG_THE_ICON, TEN_TRONG_THE_ICON_BINDING]) {
+      for (const m of thuocTinh.matchAll(mau)) ketQua.push({ ten: m[1], file, dong: null });
+    }
+  }
+}
+
+function quet(thuMuc, ketQua) {
+  for (const muc of fs.readdirSync(thuMuc, { withFileTypes: true })) {
+    const duongDan = path.join(thuMuc, muc.name);
+    if (muc.isDirectory()) {
+      if (['node_modules', 'dist', '.git', 'collections', 'registries'].includes(muc.name))
+        continue;
+      quet(duongDan, ketQua);
+      continue;
+    }
+    if (!/\.(ts|html)$/.test(muc.name)) continue;
+    if (/\.(registry|icons)\.ts$/.test(muc.name)) continue;
+    // spec cố tình dùng tên giả (`custom-icon`) để kiểm nhánh icon tuỳ chọn
+    if (/\.spec\.ts$/.test(muc.name)) continue;
+    const noiDung = fs.readFileSync(duongDan, 'utf8');
+    const file = path.relative(GOC, duongDan);
+    quetTheIcon(noiDung, file, ketQua);
+    for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING]) {
+      for (const m of noiDung.matchAll(mau)) {
+        ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
+      }
+    }
+    for (const m of noiDung.matchAll(KHOA_TS)) {
+      ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
+    }
+  }
+}
+
+const hopLe = docKhoaRegistry();
+for (const b of docBiDanh()) hopLe.add(b);
+
+/**
+ * ĐỐI CHỨNG DƯƠNG. Không có nó thì registry đọc hỏng (0 khoá) và script sẽ
+ * báo "mọi icon đều ma" — hoặc tệ hơn, mẫu quét hỏng và script báo "sạch".
+ */
+const DOI_CHUNG_CO = ['star', 'check', 'close-circle', 'document-text'];
+const thieu = DOI_CHUNG_CO.filter((t) => !hopLe.has(t));
+if (thieu.length) {
+  console.error(`SCRIPT HỎNG — đối chứng dương thất bại, registry đọc được ${hopLe.size} khoá.`);
+  console.error(`  không tra được: ${thieu.join(', ')}`);
+  process.exit(2);
+}
+
+/**
+ * Đối chứng dương thứ hai, cho ĐƯỜNG PHÁT HIỆN. Đọc registry đúng mà mẫu quét
+ * hỏng thì script vẫn in "ĐẠT" — hai lỗi khác nhau, phải chặn riêng.
+ */
+const MAU_THU = `
+  <ol-icon name="ten-icon-khong-co-that-a" />
+  <ol-banner icon="ten-icon-khong-co-that-b">x</ol-banner>
+  const x = { icon: 'ten-icon-khong-co-that-c' };
+`;
+const thuKetQua = [];
+{
+  quetTheIcon(MAU_THU, '(mẫu thử)', thuKetQua);
+  for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING, KHOA_TS]) {
+    for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
+  }
+}
+const batDuoc = new Set(thuKetQua.map((g) => g.ten));
+const sotMauThu = ['a', 'b', 'c'].filter((h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`));
+if (sotMauThu.length) {
+  console.error(`SCRIPT HỎNG — mẫu quét bỏ sót nhánh: ${sotMauThu.join(', ')}`);
+  process.exit(2);
+}
+
+const luotGoi = [];
+quet(path.join(GOC, 'projects/olkit/src'), luotGoi);
+quet(path.join(GOC, 'src/app'), luotGoi);
+
+if (!luotGoi.length) {
+  console.error('SCRIPT HỎNG — quét không ra lượt gọi icon nào, mẫu quét sai.');
+  process.exit(2);
+}
+
+const ma = luotGoi.filter((g) => !hopLe.has(g.ten));
+const tenMa = [...new Set(ma.map((g) => g.ten))].sort();
+
+console.log(`Registry ${hopLe.size} khoá · quét ${luotGoi.length} lượt gọi icon`);
+
+if (!tenMa.length) {
+  console.log('ĐẠT: không có icon ma.');
+  process.exit(0);
+}
+
+console.error(`HỎNG: ${tenMa.length} tên icon không tra được (${ma.length} lượt gọi).`);
+for (const ten of tenMa) {
+  console.error(`  ${ten}`);
+  for (const g of ma.filter((x) => x.ten === ten)) console.error(`      ${g.file}:${g.dong}`);
+}
+process.exit(1);

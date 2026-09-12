@@ -8,6 +8,9 @@ import { ProgressComponent } from '../../progress/progress.component';
  */
 export type HelperState = 'default' | 'error' | 'success';
 
+/** Trục cỡ chữ — `sm` là 12px của biểu mẫu, `base` là 14px của nhãn lựa chọn. */
+export type HelperSize = 'sm' | 'base';
+
 /**
  * Một dòng điều kiện trong variant `strength` (Figma: "Ít nhất 10 ký tự").
  * `met` quyết định icon và màu chữ.
@@ -39,6 +42,11 @@ export interface HelperFeature {
  * trình cao 6px (`ol-progress size="sm"`); tiêu đề danh sách 14px Medium
  * `text-heading`, mỗi dòng điều kiện 14px Regular, icon 14px, cách nhau 6px.
  *
+ * Figma có component set thứ hai `ol-helper-choice` (#1149:55133) dùng cạnh
+ * checkbox/radio/toggle: đúng một variant, chữ trơn, cùng token `text-body`,
+ * khác mỗi cỡ chữ (14px thay vì 12px). Phủ bằng trục `size` chứ không dựng
+ * component riêng.
+ *
  * Icon: Figma dùng `close` cho điều kiện chưa đạt, nhưng registry KHÔNG có tên
  * đó (cả ba bộ đều 0, aliasMap cũng không) — dùng `close-circle` thay.
  */
@@ -56,6 +64,14 @@ export class HelperComponent {
   readonly text = input<string>('');
   readonly state = input<HelperState>('default');
 
+  /**
+   * Cỡ chữ. Hai component set Figma lệch nhau thật: `ol-helper` (#1149:94741)
+   * dùng ở biểu mẫu là 12px, còn `ol-helper-choice` (#1149:55133) dùng cạnh
+   * checkbox/radio/toggle là 14px — cùng token `text-body`, chỉ khác cỡ. Một
+   * trục `size` phủ được cả hai, khỏi dựng component thứ hai.
+   */
+  readonly size = input<HelperSize>('sm');
+
   /** Id để ô nhập trỏ tới bằng `aria-describedby`. */
   readonly helperId = input<string>('');
 
@@ -72,6 +88,9 @@ export class HelperComponent {
   readonly features = input<HelperFeature[]>([]);
 
   readonly action = output<MouseEvent>();
+
+  /** 12px cho biểu mẫu, 14px cho nhãn lựa chọn. */
+  readonly textSizeClass = computed(() => (this.size() === 'base' ? 'text-sm' : 'text-xs'));
 
   /** Màu chữ theo trạng thái — cùng bảng với `ol-input`. */
   readonly textClass = computed(() => {
