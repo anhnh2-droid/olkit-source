@@ -123,4 +123,18 @@ describe('CheckboxComponent', () => {
       }
     });
   });
+
+  /**
+   * Thẻ chọn (`card=true`) bo 12px theo Figma `ol-checkbox-radio-form`
+   * (#1149:54726) — mọi variant thẻ đều `cornerRadius: 12`. Thang bo góc của
+   * thư viện: `--radius-md` là 12px, `--radius-xl` là **24px**. Bản trước dùng
+   * `rounded-xl`, tức gấp đôi thiết kế.
+   */
+  it('thẻ chọn bo 12px — rounded-md, KHÔNG phải rounded-xl (24px)', () => {
+    fixture.componentRef.setInput('card', true);
+    fixture.detectChanges();
+    const the = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
+    expect([...the.classList]).toContain('rounded-md');
+    expect([...the.classList]).not.toContain('rounded-xl');
+  });
 });
