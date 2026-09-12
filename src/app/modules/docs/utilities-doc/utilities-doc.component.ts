@@ -27,7 +27,8 @@ import {
  * Figma được vẽ SAU khi code xong, theo đúng những gì đã code — ngược chiều với
  * phần còn lại của thư viện. Node đã tạo: `ol-separator` #5890:195,
  * `ol-aspect-ratio` #5891:9, `ol-empty` #5891:23, trên trang
- * "⤷ Tiện ích (Utilities)" #5890:188.
+ * "⤷ Tiện ích (Utilities)" #5890:188, `ol-command` #5899:35,
+ * `ol-scroll-area` #5899:86.
  */
 @Component({
   selector: 'app-utilities-doc',
