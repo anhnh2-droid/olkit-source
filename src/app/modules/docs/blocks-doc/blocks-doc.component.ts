@@ -2,17 +2,25 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   OlAccordionComponent,
   OlAccordionItemComponent,
+  AspectRatioComponent,
   AvatarComponent,
   AvatarGroupComponent,
   BadgeComponent,
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
   ButtonComponent,
   ButtonGroupComponent,
   CardComponent,
   EmptyComponent,
+  HelperComponent,
   IconComponent,
   IconShapeComponent,
+  InputComponent,
+  SelectComponent,
   SeparatorComponent,
+  TextareaComponent,
 } from '@edmicro/olkit';
+import type { SelectOption } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 /**
@@ -38,16 +46,23 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   imports: [
     OlAccordionComponent,
     OlAccordionItemComponent,
+    AspectRatioComponent,
     AvatarComponent,
     AvatarGroupComponent,
     BadgeComponent,
+    BreadcrumbComponent,
+    BreadcrumbItemComponent,
     ButtonComponent,
     ButtonGroupComponent,
     CardComponent,
     EmptyComponent,
+    HelperComponent,
     IconComponent,
     IconShapeComponent,
+    InputComponent,
+    SelectComponent,
     SeparatorComponent,
+    TextareaComponent,
     DocExampleComponent,
   ],
   templateUrl: './blocks-doc.component.html',
@@ -115,6 +130,94 @@ export class BlocksDocComponent {
       <p class="mt-3 text-sm text-body">{{ o.label }}</p>
       <p class="text-2xl font-bold text-heading">{{ o.value }}</p>
       <p class="text-xs text-fg-success">{{ o.delta }}</p>
+    </ol-card>
+  }
+</div>`;
+
+  // ── 6. Lời kêu gọi (CTA) ──────────────────────────────────────────────────
+  readonly ctaEmail = signal<string>('');
+
+  readonly ctaHtml = `<ol-card padding="lg">
+  <div class="flex flex-col items-center gap-4 text-center">
+    <ol-badge theme="brand" shape="pill">Miễn phí 14 ngày</ol-badge>
+    <h3 class="text-2xl font-bold text-heading">Nhận đề mới mỗi tuần</h3>
+    <p class="max-w-md text-body">Để lại email, chúng tôi gửi bộ đề mới nhất.</p>
+    <div class="flex w-full max-w-md gap-2">
+      <ol-input class="flex-1" type="email" placeholder="ten@truong.edu.vn" [(value)]="ctaEmail" />
+      <ol-button color="brand">Đăng ký</ol-button>
+    </div>
+  </div>
+</ol-card>`;
+
+  // ── 7. Biểu mẫu liên hệ ───────────────────────────────────────────────────
+  readonly contactName = signal<string>('');
+  readonly contactEmail = signal<string>('');
+  readonly contactTopic = signal<string | null>(null);
+  readonly contactMessage = signal<string>('');
+
+  readonly contactTopics: SelectOption[] = [
+    { label: 'Hỏi về gói học', value: 'pricing' },
+    { label: 'Báo lỗi nội dung đề', value: 'bug' },
+    { label: 'Hợp tác với nhà trường', value: 'partner' },
+  ];
+
+  readonly contactHtml = `<ol-card padding="lg">
+  <div class="grid gap-4 md:grid-cols-2">
+    <ol-input label="Họ và tên" [required]="true" [(value)]="contactName" />
+    <ol-input label="Email" type="email" [required]="true" [(value)]="contactEmail" />
+  </div>
+  <ol-select class="mt-4" label="Nội dung cần hỗ trợ" [options]="contactTopics" [(value)]="contactTopic" />
+  <ol-textarea class="mt-4" label="Mô tả" [rows]="4" [(value)]="contactMessage" />
+  <ol-button class="mt-4" color="brand">Gửi yêu cầu</ol-button>
+</ol-card>`;
+
+  // ── 8. Thẻ bài viết ───────────────────────────────────────────────────────
+  readonly posts = signal([
+    {
+      tag: 'Hướng dẫn',
+      title: 'Cách xây lộ trình ôn thi 12 tuần',
+      excerpt: 'Chia giai đoạn theo mức độ nắm kiến thức thay vì theo chương sách.',
+      author: 'Nguyễn Minh Anh',
+      initials: 'NA',
+      date: '12 tháng 9',
+    },
+    {
+      tag: 'Kinh nghiệm',
+      title: 'Chấm tự luận nhanh mà vẫn kỹ',
+      excerpt: 'Ba mẫu nhận xét dùng lại được cho phần lớn lỗi thường gặp.',
+      author: 'Trần Thu Hà',
+      initials: 'TH',
+      date: '8 tháng 9',
+    },
+    {
+      tag: 'Sản phẩm',
+      title: 'Thống kê theo chuyên đề đã có',
+      excerpt: 'Xem lớp yếu phần nào trước khi soạn đề tiếp theo.',
+      author: 'Mai Khánh',
+      initials: 'MK',
+      date: '2 tháng 9',
+    },
+  ]);
+
+  readonly blogHtml = `<div class="grid gap-4 md:grid-cols-3">
+  @for (p of posts(); track p.title) {
+    <ol-card padding="none">
+      <ol-aspect-ratio [ratio]="16 / 9">
+        <div class="flex h-full items-center justify-center bg-neutral-secondary-medium">
+          <ol-icon name="photo" size="xl" />
+        </div>
+      </ol-aspect-ratio>
+      <div class="p-4">
+        <ol-badge theme="gray" shape="pill">{{ p.tag }}</ol-badge>
+        <h4 class="mt-2 font-semibold text-heading">{{ p.title }}</h4>
+        <p class="mt-1 text-sm text-body">{{ p.excerpt }}</p>
+        <ol-separator class="my-3" />
+        <div class="flex items-center gap-2">
+          <ol-avatar size="xs" [text]="p.initials" />
+          <span class="text-xs text-body">{{ p.author }}</span>
+          <span class="ms-auto text-xs text-body-subtle">{{ p.date }}</span>
+        </div>
+      </div>
     </ol-card>
   }
 </div>`;
