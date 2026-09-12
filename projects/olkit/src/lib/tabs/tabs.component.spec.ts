@@ -117,7 +117,7 @@ describe('TabsComponent — bảng màu theo Figma', () => {
    * `Default` 6px, `Pill` và `User select` **12px**. Không variant nào 24px,
    * nên `rounded-xl` ở nhánh button/boxed/vertical là sai gấp đôi.
    */
-  it('không variant nào dùng rounded-xl (24px) — Figma cao nhất là 12px', () => {
+  it('không variant nào dùng rounded-xl/2xl (24px) — Figma cao nhất là 12px', () => {
     const variants: TabsVariant[] = [
       'default',
       'underline',
@@ -135,7 +135,8 @@ describe('TabsComponent — bảng màu theo Figma', () => {
       const f = TestBed.createComponent(Host);
       f.componentInstance.variant.set(v);
       f.detectChanges();
-      return (f.nativeElement as HTMLElement).innerHTML.includes('rounded-xl');
+      const html = (f.nativeElement as HTMLElement).innerHTML;
+      return html.includes('rounded-xl') || html.includes('rounded-2xl');
     });
     expect(hong).toEqual([]);
   });

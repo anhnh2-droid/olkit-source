@@ -48,17 +48,17 @@
     <div
       [class]="
         mobile() && (variant() === 'button' || variant() === 'boxed')
-          ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs w-full max-w-md'
+          ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs w-full max-w-md'
           : mobile() && variant() === 'button-group'
-            ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs divide-y divide-default overflow-hidden w-full max-w-md'
+            ? 'bg-neutral-primary rounded-md border border-default shadow-xs divide-y divide-default overflow-hidden w-full max-w-md'
             : isVertical()
               ? variant() === 'vertical-list'
                 ? 'w-full md:w-64 shrink-0'
                 : 'w-full md:w-44 shrink-0'
               : variant() === 'button' || variant() === 'boxed'
-                ? 'p-3 bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
+                ? 'p-3 bg-neutral-primary rounded-md border border-default shadow-xs inline-flex max-w-full overflow-x-auto'
                 : variant() === 'button-group'
-                  ? 'bg-neutral-primary rounded-2xl border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
+                  ? 'bg-neutral-primary rounded-md border border-default shadow-xs inline-flex divide-x divide-default overflow-hidden max-w-full overflow-x-auto'
                   : variant() === 'border-bottom' || variant() === 'underline'
                     ? 'border-b border-default w-full'
                     : 'w-full'
@@ -72,7 +72,7 @@
               ? 'flex flex-col w-full'
               : isVertical()
                 ? variant() === 'vertical-list'
-                  ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-2xl border border-default shadow-xs'
+                  ? 'flex flex-col gap-1 p-2 bg-neutral-primary rounded-md border border-default shadow-xs'
                   : 'flex flex-col gap-2.5'
                 : variant() === 'button' || variant() === 'boxed'
                   ? 'flex items-center gap-1 ' + (fullWidth() ? 'w-full' : '')
