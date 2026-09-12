@@ -129,6 +129,7 @@ export class LayoutComponent {
 
   // —————— CƠ BẢN —————— (Base Components)
   readonly basicList: ComponentMenuItem[] = [
+    { id: 'blocks', name: 'Blocks (Mảng giao diện)', path: '/blocks', icon: 'widget' },
     { id: 'buttons', name: '↳ Buttons (Nút)', path: '/buttons' },
     { id: 'button-group', name: '↳ Button Group (Nhóm nút)', path: '/button-group' },
     { id: 'badge', name: '↳ Badges (Huy hiệu)', path: '/badge' },

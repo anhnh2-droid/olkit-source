@@ -188,6 +188,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'blocks',
+        loadChildren: () =>
+          import('./modules/docs/blocks-doc/blocks-doc.routes').then((m) => m.BLOCKS_DOC_ROUTES),
+      },
+      {
         path: 'checkbox-radio',
         loadComponent: () =>
           import('./modules/docs/checkbox-radio-doc/checkbox-radio-doc.component').then(

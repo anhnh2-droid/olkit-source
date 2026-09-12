@@ -1,0 +1,133 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-heading">Blocks (Mảng giao diện)</h1>
+  <p class="mt-2 max-w-3xl text-body">
+    Các mảng giao diện ghép sẵn từ component của thư viện. Trang component trả lời
+    <em>"cái này có thuộc tính gì"</em>; trang này trả lời
+    <em>"ghép chúng lại thì ra màn hình nào"</em>. Sao chép mã rồi thay chữ và dữ liệu.
+  </p>
+  <p class="mt-2 max-w-3xl text-sm text-body-subtle">
+    Danh mục và bố cục tham chiếu reui.io (giấy phép MIT) — không lấy mã React, không lấy màu. Mọi
+    màu và khoảng cách ở đây đều là token của Ôn Luyện.
+  </p>
+</div>
+
+<!-- 1. Trạng thái rỗng -->
+<app-doc-example
+  title="1. Trạng thái rỗng (Empty state)"
+  description="Dùng khi danh sách chưa có dữ liệu. Luôn kèm một hành động tiếp theo — màn hình rỗng mà không có lối đi tiếp là ngõ cụt."
+  [htmlCode]="emptyBasicHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-4">
+    <ol-empty
+      icon="folder"
+      title="Chưa có đề thi nào"
+      description="Tạo đề đầu tiên để bắt đầu giao bài cho lớp."
+    >
+      <ol-button actions color="brand">Tạo đề thi</ol-button>
+    </ol-empty>
+  </div>
+</app-doc-example>
+
+<!-- 2. Trạng thái rỗng trong thẻ -->
+<app-doc-example
+  title="2. Trạng thái rỗng trong thẻ, hai hành động"
+  description="Cùng khối trên nhưng đặt trong ol-card, thêm hành động phụ. Dùng khi khối rỗng nằm chung trang với khối khác và cần đường viền để tách."
+  [htmlCode]="emptyCardHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-4">
+    <ol-card padding="lg">
+      <ol-empty
+        icon="users-group-rounded"
+        title="Lớp chưa có học sinh"
+        description="Mời học sinh bằng mã lớp hoặc gửi đường dẫn tham gia."
+      >
+        <ol-button-group actions>
+          <ol-button color="brand">Mời học sinh</ol-button>
+          <ol-button color="alternative">Sao chép mã lớp</ol-button>
+        </ol-button-group>
+      </ol-empty>
+    </ol-card>
+  </div>
+</app-doc-example>
+
+<!-- 3. Câu hỏi thường gặp -->
+<app-doc-example
+  title="3. Câu hỏi thường gặp (FAQ)"
+  description="ol-accordion biến thể separated. Mỗi câu là một ol-accordion-item; mặc định chỉ mở một câu, đặt [multiple]=true nếu muốn mở nhiều."
+  [htmlCode]="faqHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-4">
+    <ol-accordion variant="separated">
+      <ol-accordion-item title="Ôn Luyện dùng được cho khối lớp nào?">
+        Hiện có kho đề từ lớp 6 đến lớp 12, đầy đủ chín môn thi tốt nghiệp. Đề bám sát chương trình
+        giáo dục phổ thông 2018.
+      </ol-accordion-item>
+      <ol-accordion-item title="Bài làm của học sinh chấm thế nào?">
+        Phần trắc nghiệm chấm ngay khi nộp. Phần tự luận giáo viên chấm tay, có chỗ ghi nhận xét cho
+        từng câu.
+      </ol-accordion-item>
+      <ol-accordion-item title="Một tài khoản dùng được mấy lớp?">
+        Không giới hạn số lớp. Mỗi lớp có mã riêng để học sinh tự tham gia.
+      </ol-accordion-item>
+    </ol-accordion>
+  </div>
+</app-doc-example>
+
+<!-- 4. Mở đầu trang -->
+<app-doc-example
+  title="4. Mở đầu trang (Hero)"
+  description="Nhãn nhỏ, tiêu đề, một câu dẫn, hai nút. Nút chính nhận màu brand, nút phụ màu white — đừng để hai nút cùng nổi như nhau."
+  [htmlCode]="heroHtml"
+  [tsCode]="commonTs"
+>
+  <div class="py-8 text-center">
+    <ol-badge theme="brand" shape="pill">Năm học 2025–2026</ol-badge>
+    <h2 class="mt-4 text-4xl font-bold text-heading">Ôn thi có lộ trình</h2>
+    <p class="mx-auto mt-3 max-w-xl text-body">
+      Hơn 10.000 đề bám sát chương trình mới, chấm ngay khi nộp, có thống kê theo từng chuyên đề để
+      biết chỗ nào còn yếu.
+    </p>
+    <div class="mt-6 flex justify-center">
+      <ol-button-group>
+        <ol-button color="brand">Bắt đầu học</ol-button>
+        <ol-button color="alternative">Xem thử một đề</ol-button>
+      </ol-button-group>
+    </div>
+
+    <ol-separator class="my-8" label="Đang được dùng tại" />
+
+    <div class="flex items-center justify-center gap-3">
+      <ol-avatar-group size="sm" [counter]="128">
+        <ol-avatar text="NA" />
+        <ol-avatar text="TH" />
+        <ol-avatar text="MK" />
+      </ol-avatar-group>
+      <span class="text-sm text-body-subtle">giáo viên trên cả nước</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 5. Dãy số liệu -->
+<app-doc-example
+  title="5. Dãy số liệu (Stats)"
+  description="Ba thẻ ngang nhau, mỗi thẻ một chỉ số. Con số phải to hơn nhãn — người đọc quét số trước, đọc nhãn sau."
+  [htmlCode]="statsHtml"
+  [tsCode]="commonTs"
+>
+  <div class="grid gap-4 py-4 md:grid-cols-3">
+    @for (o of stats(); track o.label) {
+      <ol-card padding="lg">
+        <ol-icon-shape [icon]="o.icon" size="base" type="square" />
+        <p class="mt-3 text-sm text-body">{{ o.label }}</p>
+        <p class="text-2xl font-bold text-heading">{{ o.value }}</p>
+        <p class="mt-1 flex items-center gap-1 text-xs text-fg-success">
+          <ol-icon name="arrow-up" size="xs" />
+          {{ o.delta }}
+        </p>
+      </ol-card>
+    }
+  </div>
+</app-doc-example>
