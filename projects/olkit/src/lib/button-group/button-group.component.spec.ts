@@ -30,7 +30,7 @@ describe('ButtonGroupComponent', () => {
 
   it('mặc định — nằm ngang, các nút chồng mép, có đổ bóng', () => {
     expect(classes()).toEqual(
-      expect.arrayContaining(['inline-flex', 'flex-row', '-space-x-px', 'rounded-xl', 'shadow-xs']),
+      expect.arrayContaining(['inline-flex', 'flex-row', '-space-x-px', 'rounded-md', 'shadow-xs']),
     );
   });
 
@@ -39,10 +39,10 @@ describe('ButtonGroupComponent', () => {
     const c = classes();
 
     expect(c).toEqual(expect.arrayContaining(['flex-col', '-space-y-px']));
-    expect(c).toContain('[&>*:first-child]:rounded-t-xl');
-    expect(c).toContain('[&>*:last-child]:rounded-b-xl');
+    expect(c).toContain('[&>*:first-child]:rounded-t-md');
+    expect(c).toContain('[&>*:last-child]:rounded-b-md');
     // bảng ngang phải biến mất, nếu không hai bảng chồng nhau
-    expect(c).not.toContain('[&>*:first-child]:rounded-s-xl');
+    expect(c).not.toContain('[&>*:first-child]:rounded-s-md');
   });
 
   it('nút giữa luôn vuông, nút đơn lẻ bo cả bốn góc', () => {
@@ -53,7 +53,7 @@ describe('ButtonGroupComponent', () => {
         orientation,
         giua: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
       }).toEqual({ orientation, giua: true });
-      expect({ orientation, donLe: c.includes('[&>*:only-child]:rounded-xl') }).toEqual({
+      expect({ orientation, donLe: c.includes('[&>*:only-child]:rounded-md') }).toEqual({
         orientation,
         donLe: true,
       });

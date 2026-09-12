@@ -163,6 +163,6 @@ ol-download-app-button .py-3 {
   padding-top: 0.75rem !important;
   padding-bottom: 0.75rem !important;
 }
-ol-download-app-button .rounded-2xl {
-  border-radius: var(--radius-2xl, 24px) !important;
+ol-download-app-button .rounded-md {
+  border-radius: var(--radius-md, 12px) !important;
 }

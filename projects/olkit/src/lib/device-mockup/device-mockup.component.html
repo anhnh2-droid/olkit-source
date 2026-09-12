@@ -12,7 +12,7 @@
 <!-- 1. BROWSER SAFARI FRAME -->
 @if (device() === 'browser') {
   <div
-    class="w-full max-w-4xl mx-auto rounded-2xl border border-default-medium bg-neutral-primary shadow-xl overflow-hidden"
+    class="w-full max-w-4xl mx-auto rounded-lg border border-default-medium bg-neutral-primary shadow-xl overflow-hidden"
   >
     <!-- Safari Top Bar -->
     <div
@@ -49,7 +49,7 @@
     <div class="w-24 h-4 bg-black top-2 left-1/2 -translate-x-1/2 absolute rounded-full z-20"></div>
 
     <!-- Mobile Screen Content -->
-    <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary pt-8 pb-4 px-2">
+    <div class="rounded-lg overflow-y-auto w-full h-full bg-neutral-primary pt-8 pb-4 px-2">
       <ng-container [ngTemplateOutlet]="noiDung" />
     </div>
   </div>
@@ -66,7 +66,7 @@
     ></div>
 
     <!-- Tablet Screen Content -->
-    <div class="rounded-2xl overflow-y-auto w-full h-full bg-neutral-primary p-4">
+    <div class="rounded-lg overflow-y-auto w-full h-full bg-neutral-primary p-4">
       <ng-container [ngTemplateOutlet]="noiDung" />
     </div>
   </div>

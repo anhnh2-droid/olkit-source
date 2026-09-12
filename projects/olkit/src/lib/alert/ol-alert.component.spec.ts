@@ -282,12 +282,12 @@ describe('OlAlertComponent', () => {
       expect(alert?.classList.contains('rounded-md')).toBe(true);
     });
 
-    it('should apply rounded-xl', () => {
+    it('should apply rounded-md (12px theo Figma ol-alert)', () => {
       fixture.componentRef.setInput('rounded', 'xl');
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
-      expect(alert?.classList.contains('rounded-xl')).toBe(true);
+      expect(alert?.classList.contains('rounded-md')).toBe(true);
     });
 
     it('should apply rounded-full', () => {
@@ -562,7 +562,7 @@ describe('OlAlertComponent', () => {
 
       const alert = compiled.querySelector('[role="alert"]');
       expect(alert?.classList.contains('border-l-4')).toBe(true);
-      expect(alert?.classList.contains('rounded-xl')).toBe(true);
+      expect(alert?.classList.contains('rounded-md')).toBe(true);
       expect(alert?.classList.contains('bg-warning-soft')).toBe(true);
 
       const title = compiled.querySelector('h4');

@@ -35,7 +35,7 @@ describe('BreadcrumbComponent', () => {
         'bg-neutral-tertiary/80',
         'border',
         'border-default/80',
-        'rounded-xl',
+        'rounded-md',
       ]),
     );
   });

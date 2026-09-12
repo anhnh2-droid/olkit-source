@@ -30,7 +30,7 @@ export class DownloadAppButtonComponent {
       'gap-3.5',
       'px-5',
       'py-3',
-      'rounded-2xl',
+      'rounded-md',
       'border',
       'cursor-pointer',
       'select-none',

@@ -70,7 +70,8 @@ describe('TreeComponent', () => {
     const classes = [...wrapper.classList];
 
     expect(classes).toContain('border-default');
-    expect(classes).toContain('rounded-2xl');
+    // Figma `ol-tree` (#…) bo 6px = `--radius-sm`; `rounded-2xl` là 24px.
+    expect(classes).toContain('rounded-sm');
   });
 
   it('bordered=false thì không dựng vỏ khung', () => {

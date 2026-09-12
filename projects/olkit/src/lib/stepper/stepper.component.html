@@ -3,7 +3,7 @@
   <div [class]="isVertical() ? 'w-full md:w-80 shrink-0' : 'w-full mb-6'">
     @if (isMobile()) {
       <!-- Mobile Layout -->
-      <div class="p-4 rounded-xl bg-neutral-tertiary/80 border border-default">
+      <div class="p-4 rounded-md bg-neutral-tertiary/80 border border-default">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-fg-brand uppercase tracking-wider">
             Bước {{ currentStep() + 1 }} / {{ steps().length }}
@@ -34,7 +34,7 @@
           <div
             (click)="goToStep(i)"
             [class]="
-              'flex items-center justify-between p-4 rounded-xl border transition-all duration-200 text-left ' +
+              'flex items-center justify-between p-4 rounded-md border transition-all duration-200 text-left ' +
               (step.effectiveState() === 'disabled'
                 ? 'opacity-50 cursor-not-allowed bg-neutral-secondary-soft border-default text-fg-disabled'
                 : step.effectiveState() === 'active'

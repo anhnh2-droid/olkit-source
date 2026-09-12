@@ -35,13 +35,13 @@ export class OlAccordionComponent {
     const v = this.variant();
     switch (v) {
       case 'bordered':
-        return 'border border-default rounded-xl overflow-hidden bg-neutral-primary shadow-2xs divide-y divide-default';
+        return 'border border-default rounded-md overflow-hidden bg-neutral-primary shadow-2xs divide-y divide-default';
       case 'flush':
         return 'border-b border-default divide-y divide-default bg-transparent';
       case 'separated':
         return 'space-y-3';
       default:
-        return 'border border-default rounded-xl overflow-hidden bg-neutral-primary shadow-2xs divide-y divide-default';
+        return 'border border-default rounded-md overflow-hidden bg-neutral-primary shadow-2xs divide-y divide-default';
     }
   });
   handleItemOpened(openedItem: OlAccordionItemComponent): void {

@@ -121,10 +121,10 @@ export class DatepickerComponent implements ControlValueAccessor {
       case 'sm':
         return 'py-2 px-3 ps-9 text-xs rounded-lg';
       case 'lg':
-        return 'py-3.5 px-4 ps-11 text-base rounded-xl';
+        return 'py-3.5 px-4 ps-11 text-base rounded-md';
       case 'md':
       default:
-        return 'py-2.5 px-3.5 ps-10 text-sm rounded-xl';
+        return 'py-2.5 px-3.5 ps-10 text-sm rounded-md';
     }
   });
 

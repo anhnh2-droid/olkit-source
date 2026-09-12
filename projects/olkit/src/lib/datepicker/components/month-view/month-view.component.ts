@@ -26,7 +26,7 @@ export class MonthViewComponent {
       'justify-center',
       'text-xs',
       'font-semibold',
-      'rounded-xl',
+      'rounded-md',
       'select-none',
       'px-2',
     ];

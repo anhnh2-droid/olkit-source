@@ -46,7 +46,7 @@
               [olTooltip]="action.tooltip || action.label"
               [tooltipPosition]="tooltipPositionForItems()"
               class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-neutral-tertiary hover:text-fg-brand focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative cursor-pointer"
-              [class.rounded-xl]="type() === 'default'"
+              [class.rounded-md]="type() === 'default'"
               [class.rounded-full]="type() === 'rounded'"
               [class]="action.class || ''"
               [attr.aria-label]="action.label"

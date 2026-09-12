@@ -10,7 +10,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
         aria-label="Trang trước"
       >
         <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
@@ -46,7 +46,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
         aria-label="Trang sau"
       >
         <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
@@ -64,7 +64,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
       >
         <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
       </button>
@@ -79,7 +79,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
       >
         <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
       </button>
@@ -120,7 +120,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-xl border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
         </button>
@@ -128,7 +128,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-xl border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
         >
           <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
         </button>
@@ -147,7 +147,7 @@
         type="button"
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-md text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
       >
         Trang trước
       </button>
@@ -182,7 +182,7 @@
         type="button"
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
+        class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-md text-sm font-medium border border-default disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft whitespace-nowrap shrink-0"
       >
         Trang sau
       </button>
@@ -229,7 +229,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-l-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Trước
         </button>
@@ -237,7 +237,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          class="relative inline-flex items-center justify-center px-4 h-9 rounded-r-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
         >
           Sau
         </button>
@@ -256,7 +256,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
@@ -289,7 +289,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>
@@ -326,7 +326,7 @@
           type="button"
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-l-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang trước
         </button>
@@ -359,7 +359,7 @@
           type="button"
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
-          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-xl text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+          class="relative inline-flex items-center justify-center px-3.5 h-9 rounded-r-md text-sm font-medium border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
         >
           Trang sau
         </button>

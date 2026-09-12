@@ -18,7 +18,9 @@ describe('ChatBubbleComponent', () => {
   let fixture: ComponentFixture<ChatBubbleComponent>;
   let el: HTMLElement;
 
-  const bubble = () => el.querySelector('[class*="rounded-2xl"]') as HTMLElement;
+  // Neo theo `p-3.5` — lớp riêng của bong bóng. Neo theo `rounded-md` thì ở
+  // nhánh `bot` sẽ bắt nhầm ảnh đại diện đứng trước, vì nó cũng bo 12px.
+  const bubble = () => el.querySelector('.p-3\\.5') as HTMLElement;
 
   const setInputs = (sender: ChatSender) => {
     fixture.componentRef.setInput('sender', sender);

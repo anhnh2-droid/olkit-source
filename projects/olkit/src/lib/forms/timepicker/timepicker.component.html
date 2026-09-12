@@ -1,6 +1,6 @@
 <!-- Bo góc: Figma `ol-timepicker` (#1149:52243) dùng 12px cho CẢ BỐN size
      (rounded-md). Code trước đây dùng rounded-lg 16px cho sm/base và
-     rounded-xl 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
+     rounded-md 24px cho lg — cùng lỗi đã sửa ở `ol-input`. -->
 <div class="relative w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
@@ -162,7 +162,7 @@
   <!-- Popover Panel -->
   @if (isOpen()) {
     <div
-      class="absolute z-dropdown mt-1 bg-neutral-primary border border-default rounded-xl shadow-lg p-3 min-w-70 select-none animate-in fade-in zoom-in-95 duration-150"
+      class="absolute z-dropdown mt-1 bg-neutral-primary border border-default rounded-md shadow-lg p-3 min-w-70 select-none animate-in fade-in zoom-in-95 duration-150"
     >
       @if (showPresets()) {
         <!-- Preset quick times -->

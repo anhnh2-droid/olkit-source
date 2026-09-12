@@ -151,7 +151,8 @@ describe('OlBannerComponent', () => {
       const classes = component.bannerClasses();
       expect(classes).toContain('fixed');
       expect(classes).toContain('bottom-4');
-      expect(classes).toContain('rounded-xl');
+      // Figma `ol-banner` bo 12px = `--radius-md`.
+      expect(classes).toContain('rounded-md');
       expect(classes).toContain('shadow-lg');
     });
   });

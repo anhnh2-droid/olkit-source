@@ -56,7 +56,7 @@ const RADIUS: Record<AlertRounded, string> = {
   sm: 'rounded-sm',
   md: 'rounded-md',
   lg: 'rounded-lg',
-  xl: 'rounded-xl',
+  xl: 'rounded-md',
   full: 'rounded-full',
 };
 

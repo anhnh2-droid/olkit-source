@@ -25,7 +25,7 @@ export class BreadcrumbComponent {
   readonly navClasses = computed(() => {
     const base = 'flex items-center text-sm font-medium';
     if (this.isBackground()) {
-      return `${base} px-3 py-2 bg-neutral-tertiary/80 rounded-xl border border-default/80 shadow-xs w-fit max-w-full overflow-x-auto`;
+      return `${base} px-3 py-2 bg-neutral-tertiary/80 rounded-md border border-default/80 shadow-xs w-fit max-w-full overflow-x-auto`;
     }
     return `${base} w-full overflow-x-auto`;
   });

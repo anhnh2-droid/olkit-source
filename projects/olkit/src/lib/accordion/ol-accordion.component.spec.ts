@@ -47,7 +47,8 @@ describe('OlAccordionComponent', () => {
       const classes = component.accordionClasses();
 
       expect(classes).toContain('border');
-      expect(classes).toContain('rounded-xl');
+      // Figma `ol-accordion` bo 12px = `--radius-md`; `rounded-xl` là 24px.
+      expect(classes).toContain('rounded-md');
       expect(classes).toContain('overflow-hidden');
     });
 

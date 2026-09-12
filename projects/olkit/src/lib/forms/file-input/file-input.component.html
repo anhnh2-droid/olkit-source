@@ -16,7 +16,7 @@
       [accept]="accept()"
       [multiple]="multiple()"
       (change)="onFileSelected($event)"
-      class="block w-full text-sm text-heading border border-default rounded-xl cursor-pointer bg-neutral-primary focus:outline-hidden focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-950 file:me-4 file:py-2.5 file:px-4 file:rounded-s-xl file:border-0 file:text-sm file:font-medium file:bg-neutral-tertiary file:text-heading hover:file:bg-neutral-tertiary-medium"
+      class="block w-full text-sm text-heading border border-default rounded-md cursor-pointer bg-neutral-primary focus:outline-hidden focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-950 file:me-4 file:py-2.5 file:px-4 file:rounded-s-md file:border-0 file:text-sm file:font-medium file:bg-neutral-tertiary file:text-heading hover:file:bg-neutral-tertiary-medium"
       [class]="paddingClass()"
     />
 
@@ -35,7 +35,7 @@
       (dragover)="onDragOver($event)"
       (dragleave)="onDragLeave($event)"
       (drop)="onDrop($event)"
-      class="relative flex flex-col items-center justify-center w-full min-h-40 border-2 border-dashed rounded-xl cursor-pointer p-6 text-center"
+      class="relative flex flex-col items-center justify-center w-full min-h-40 border-2 border-dashed rounded-md cursor-pointer p-6 text-center"
       [class.border-brand-500]="isDragging()"
       [class.bg-brand-50]="isDragging()"
       [class.dark:bg-brand-950/20]="isDragging()"

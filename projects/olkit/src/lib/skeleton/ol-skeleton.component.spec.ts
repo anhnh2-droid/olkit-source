@@ -159,12 +159,12 @@ describe('OlSkeletonComponent', () => {
       expect(div?.classList.contains('rounded-lg')).toBe(true);
     });
 
-    it('should apply rounded-xl', () => {
+    it('should apply rounded-md (12px theo Figma ol-skeleton)', () => {
       fixture.componentRef.setInput('rounded', 'xl');
       fixture.detectChanges();
 
       const div = compiled.querySelector('div');
-      expect(div?.classList.contains('rounded-xl')).toBe(true);
+      expect(div?.classList.contains('rounded-md')).toBe(true);
     });
 
     it('should apply rounded-full', () => {

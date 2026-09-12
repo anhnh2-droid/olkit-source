@@ -12,8 +12,8 @@
   [class.rounded-sm]="rounded() === 'sm'"
   [class.rounded-md]="rounded() === 'md'"
   [class.rounded-lg]="rounded() === 'lg'"
-  [class.rounded-xl]="rounded() === 'xl'"
-  [class.rounded-2xl]="rounded() === '2xl'"
+  [class.rounded-md]="rounded() === 'xl'"
+  [class.rounded-md]="rounded() === '2xl'"
   [class.shadow-none]="shadow() === 'none'"
   [class.shadow-xs]="shadow() === 'xs'"
   [class.shadow-sm]="shadow() === 'sm'"
@@ -41,8 +41,8 @@
       class="shrink-0 overflow-hidden"
       [class.w-full]="!horizontal()"
       [class.md:w-48]="horizontal()"
-      [class.rounded-t-xl]="!horizontal() && rounded() === 'xl'"
-      [class.md:rounded-l-xl]="horizontal() && rounded() === 'xl'"
+      [class.rounded-t-md]="!horizontal() && rounded() === 'xl'"
+      [class.md:rounded-l-md]="horizontal() && rounded() === 'xl'"
       [class.md:rounded-r-none]="horizontal()"
     >
       <img class="w-full h-full object-cover" [src]="imgSrc()" [alt]="imgAlt()" />

@@ -34,7 +34,7 @@ const POSITION_CLASSES: Record<BannerPosition, string> = {
   'top-sticky': 'sticky top-0 z-sticky',
   inline: 'relative',
   'bottom-floating':
-    'fixed bottom-4 left-4 right-4 z-toast rounded-xl shadow-lg max-w-screen-xl mx-auto',
+    'fixed bottom-4 left-4 right-4 z-toast rounded-md shadow-lg max-w-screen-xl mx-auto',
 };
 
 const BADGE_CLASSES: Record<BannerVariant, string> = {

@@ -46,7 +46,7 @@ export class DropdownItemComponent {
 
   readonly itemClasses = computed(() => {
     return [
-      'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium rounded-xl transition-colors cursor-pointer text-left whitespace-nowrap shrink-0',
+      'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer text-left whitespace-nowrap shrink-0',
       this.danger()
         ? 'text-fg-danger hover:bg-danger-soft'
         : this.isItemActive()

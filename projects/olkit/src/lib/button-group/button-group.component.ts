@@ -33,7 +33,7 @@ export class ButtonGroupComponent {
       'isolate',
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
-      'rounded-xl',
+      'rounded-md',
     ];
 
     if (hasShadow) {
@@ -43,26 +43,26 @@ export class ButtonGroupComponent {
     if (isVertical) {
       // Vertical corner radiuses
       classes.push(
-        '[&>*:first-child]:rounded-t-xl [&>*:first-child]:rounded-b-none',
-        '[&>*:first-child_button]:rounded-t-xl [&>*:first-child_button]:rounded-b-none',
-        '[&>*:last-child]:rounded-b-xl [&>*:last-child]:rounded-t-none',
-        '[&>*:last-child_button]:rounded-b-xl [&>*:last-child_button]:rounded-t-none',
+        '[&>*:first-child]:rounded-t-md [&>*:first-child]:rounded-b-none',
+        '[&>*:first-child_button]:rounded-t-md [&>*:first-child_button]:rounded-b-none',
+        '[&>*:last-child]:rounded-b-md [&>*:last-child]:rounded-t-none',
+        '[&>*:last-child_button]:rounded-b-md [&>*:last-child_button]:rounded-t-none',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
-        '[&>*:only-child]:rounded-xl',
-        '[&>*:only-child_button]:rounded-xl',
+        '[&>*:only-child]:rounded-md',
+        '[&>*:only-child_button]:rounded-md',
       );
     } else {
       // Horizontal corner radiuses
       classes.push(
-        '[&>*:first-child]:rounded-s-xl [&>*:first-child]:rounded-e-none',
-        '[&>*:first-child_button]:rounded-s-xl [&>*:first-child_button]:rounded-e-none',
-        '[&>*:last-child]:rounded-e-xl [&>*:last-child]:rounded-s-none',
-        '[&>*:last-child_button]:rounded-e-xl [&>*:last-child_button]:rounded-s-none',
+        '[&>*:first-child]:rounded-s-md [&>*:first-child]:rounded-e-none',
+        '[&>*:first-child_button]:rounded-s-md [&>*:first-child_button]:rounded-e-none',
+        '[&>*:last-child]:rounded-e-md [&>*:last-child]:rounded-s-none',
+        '[&>*:last-child_button]:rounded-e-md [&>*:last-child_button]:rounded-s-none',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
         '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
-        '[&>*:only-child]:rounded-xl',
-        '[&>*:only-child_button]:rounded-xl',
+        '[&>*:only-child]:rounded-md',
+        '[&>*:only-child_button]:rounded-md',
       );
     }
 

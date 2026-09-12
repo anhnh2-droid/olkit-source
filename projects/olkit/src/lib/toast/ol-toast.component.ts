@@ -79,7 +79,7 @@ export class OlToastComponent implements OnInit, OnDestroy {
   toastClasses = computed(() => {
     const type = this.config().type || 'neutral';
     const baseClasses =
-      'relative overflow-hidden rounded-xl border shadow-lg min-w-[320px] max-w-md';
+      'relative overflow-hidden rounded-md border shadow-lg min-w-[320px] max-w-md';
     return `${baseClasses} ${TYPE_CLASSES[type]}`;
   });
 

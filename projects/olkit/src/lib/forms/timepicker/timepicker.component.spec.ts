@@ -141,7 +141,7 @@ describe('TimepickerComponent — trục Size khớp Figma', () => {
       expect({ size, md: c.contains('rounded-md') }).toEqual({ size, md: true });
       expect({
         size,
-        thua: ['rounded-lg', 'rounded-xl'].filter((x) => c.contains(x)),
+        thua: ['rounded-lg', 'rounded-xl', 'rounded-2xl'].filter((x) => c.contains(x)),
       }).toEqual({ size, thua: [] });
     }
   });

@@ -196,7 +196,7 @@ export class OlSkeletonComponent {
       case 'lg':
         return 'rounded-lg';
       case 'xl':
-        return 'rounded-xl';
+        return 'rounded-md';
       case 'full':
         return 'rounded-full';
       default:

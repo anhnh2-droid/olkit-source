@@ -47,7 +47,7 @@
               (input)="handleSearchInput($event)"
               (keydown.enter)="handleSearchSubmit()"
               [placeholder]="searchPlaceholder()"
-              class="w-full pl-9 pr-14 py-2 text-sm bg-neutral-tertiary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 transition"
+              class="w-full pl-9 pr-14 py-2 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 transition"
             />
             <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none">
               <kbd
@@ -67,7 +67,7 @@
         <button
           type="button"
           (click)="toggleMobileMenu()"
-          class="xl:hidden p-2 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+          class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
           [attr.aria-expanded]="!isCollapsed()"
           aria-label="Đóng/Mở menu"
         >
@@ -102,7 +102,7 @@
             [value]="searchQuery"
             (input)="handleSearchInput($event)"
             [placeholder]="searchPlaceholder()"
-            class="w-full pl-9 pr-3 py-2.5 text-sm bg-neutral-tertiary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+            class="w-full pl-9 pr-3 py-2.5 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
       }

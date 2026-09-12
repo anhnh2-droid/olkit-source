@@ -110,7 +110,7 @@ export class OlSpeedDialComponent {
           originClass = 'origin-left';
           break;
       }
-      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-dropdown pointer-events-auto`;
+      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-md shadow-xl flex flex-col gap-1 min-w-[150px] z-dropdown pointer-events-auto`;
     }
 
     switch (dir) {
@@ -141,7 +141,7 @@ export class OlSpeedDialComponent {
 
   triggerButtonClasses = computed(() => {
     const colorClasses = TRIGGER_COLOR_CLASSES[this.color()] || TRIGGER_COLOR_CLASSES.brand;
-    const roundedClass = this.type() === 'rounded' ? 'rounded-full' : 'rounded-xl';
+    const roundedClass = this.type() === 'rounded' ? 'rounded-full' : 'rounded-md';
 
     return `flex items-center justify-center w-12 h-12 shadow-md focus:outline-none focus:ring-4 transition-all duration-200 z-10 disabled:opacity-50 disabled:cursor-not-allowed ${roundedClass} ${colorClasses}`;
   });
