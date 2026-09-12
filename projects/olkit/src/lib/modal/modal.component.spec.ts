@@ -78,4 +78,17 @@ describe('ModalComponent', () => {
       });
     }
   });
+
+  /**
+   * Figma `ol-modal` (#1149:71305) để `cornerRadius: 12` ở cả 11 variant. Thang
+   * bo góc: `--radius-md` 12px, `--radius-xl` và `--radius-2xl` đều **24px** —
+   * `rounded-2xl` ở khung và `rounded-xl` ở nút đều gấp đôi thiết kế.
+   */
+  it('bo 12px ở khung và nút — không dùng rounded-xl/2xl (24px)', () => {
+    setInputs({ isOpen: true });
+    const html = el.innerHTML;
+    expect(html).not.toContain('rounded-2xl');
+    expect(html).not.toContain('rounded-xl');
+    expect(html).toContain('rounded-md');
+  });
 });

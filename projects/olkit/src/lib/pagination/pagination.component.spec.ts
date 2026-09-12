@@ -78,4 +78,14 @@ describe('PaginationComponent — token màu theo Figma', () => {
     );
     expect(rawColors ?? []).toEqual([]);
   });
+
+  /**
+   * Figma `ol-pagination` (#1149:81850): nút đầu và cuối bo **12** ở hai góc
+   * ngoài, nút giữa bo 0 — đúng cách `-space-x-px` của code. Khung bọc dùng
+   * `rounded-xl` là 24px, gấp đôi.
+   */
+  it('không dùng rounded-xl (24px) — Figma là 12px', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.innerHTML).not.toContain('rounded-xl');
+  });
 });
