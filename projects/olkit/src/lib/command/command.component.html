@@ -1,0 +1,76 @@
+@if (isOpen()) {
+  <div
+    (click)="onBackdropClick($event)"
+    class="fixed inset-0 z-modal flex items-start justify-center overflow-y-auto bg-overlay-backdrop p-4 pt-[12vh] backdrop-blur-xs"
+  >
+    <div
+      #panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="Bảng lệnh"
+      tabindex="-1"
+      class="w-full max-w-xl overflow-hidden rounded-2xl border border-default bg-neutral-primary shadow-2xl"
+      (keydown)="onKeydown($event)"
+    >
+      <div class="flex items-center gap-2.5 border-b border-default-subtle px-4 py-3">
+        <ol-icon name="magnifer" size="sm" class="shrink-0 text-body-subtle" />
+
+        <input
+          #searchInput
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="ol-command-list"
+          [attr.aria-activedescendant]="activeId() ? 'ol-command-' + activeId() : null"
+          autocomplete="off"
+          [placeholder]="placeholder()"
+          [value]="query()"
+          (input)="onQueryInput($event)"
+          class="w-full bg-transparent text-sm text-heading placeholder:text-body-subtle focus:outline-hidden"
+        />
+
+        <kbd
+          class="shrink-0 rounded-xs border border-default bg-neutral-secondary px-1.5 py-0.5 text-xs text-body-subtle"
+        >
+          Esc
+        </kbd>
+      </div>
+
+      <div id="ol-command-list" role="listbox" class="max-h-80 overflow-y-auto p-2">
+        @for (group of filteredGroups(); track group.label) {
+          <p class="px-2 pb-1 pt-2 text-xs font-medium text-body-subtle">{{ group.label }}</p>
+
+          @for (item of group.items; track item.id) {
+            <button
+              type="button"
+              role="option"
+              [id]="'ol-command-' + item.id"
+              [attr.aria-selected]="activeId() === item.id"
+              [disabled]="item.disabled"
+              (click)="onSelect(item)"
+              (mouseenter)="onItemHover(item)"
+              [class]="
+                'flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ' +
+                (activeId() === item.id ? 'bg-neutral-tertiary text-heading' : 'text-body')
+              "
+            >
+              @if (item.icon) {
+                <ol-icon [name]="item.icon" size="sm" class="shrink-0 text-body-subtle" />
+              }
+
+              <span class="flex-1 truncate">{{ item.label }}</span>
+
+              @if (item.hint) {
+                <span class="shrink-0 text-xs text-body-subtle">{{ item.hint }}</span>
+              }
+            </button>
+          }
+        }
+
+        @if (flatItems().length === 0) {
+          <ol-empty size="sm" [title]="emptyText()" />
+        }
+      </div>
+    </div>
+  </div>
+}

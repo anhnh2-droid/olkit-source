@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ScrollAreaComponent } from '../../scroll-area/scroll-area.component';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -35,7 +36,7 @@ let uniqueTimepickerId = 0;
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ScrollAreaComponent],
   templateUrl: './timepicker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
@@ -110,8 +111,13 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly hours12 = Array.from({ length: 12 }, (_, i) => (i === 0 ? 12 : i));
   readonly minutes = Array.from({ length: 60 }, (_, i) => i);
 
-  readonly hourContainerRef = viewChild<ElementRef<HTMLElement>>('hourContainer');
-  readonly minuteContainerRef = viewChild<ElementRef<HTMLElement>>('minuteContainer');
+  /**
+   * Trỏ tới `ol-scroll-area` chứ không tới `<div>` nữa: hai cột giờ/phút trước
+   * đây lặp nguyên chuỗi `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`.
+   * Phần tử cuộn thật lấy qua `viewportElement`.
+   */
+  readonly hourAreaRef = viewChild<ScrollAreaComponent>('hourArea');
+  readonly minuteAreaRef = viewChild<ScrollAreaComponent>('minuteArea');
 
   // Outputs for multiple data formats
   readonly timeChange = output<string>();
@@ -179,7 +185,7 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   private scrollToSelected(): void {
     setTimeout(() => {
-      const hourContainer = this.hourContainerRef()?.nativeElement;
+      const hourContainer = this.hourAreaRef()?.viewportElement;
       if (hourContainer) {
         const activeBtn = hourContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {
@@ -190,7 +196,7 @@ export class TimepickerComponent implements ControlValueAccessor {
             activeBtn.clientHeight / 2;
         }
       }
-      const minuteContainer = this.minuteContainerRef()?.nativeElement;
+      const minuteContainer = this.minuteAreaRef()?.viewportElement;
       if (minuteContainer) {
         const activeBtn = minuteContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {

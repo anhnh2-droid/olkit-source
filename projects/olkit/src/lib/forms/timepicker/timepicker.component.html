@@ -199,9 +199,11 @@
               class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-neutral-primary to-transparent z-10"
             ></div>
 
-            <div
-              #hourContainer
-              class="h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-1 py-4 space-y-1 scroll-smooth"
+            <ol-scroll-area
+              #hourArea
+              scrollbar="hidden"
+              [smooth]="true"
+              innerClass="p-1 py-4 space-y-1"
             >
               @if (format() === '12h') {
                 @for (h of hours12; track h) {
@@ -238,7 +240,7 @@
                   </button>
                 }
               }
-            </div>
+            </ol-scroll-area>
 
             <!-- Bottom Fade Gradient -->
             <div
@@ -260,9 +262,11 @@
               class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-neutral-primary to-transparent z-10"
             ></div>
 
-            <div
-              #minuteContainer
-              class="h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-1 py-4 space-y-1 scroll-smooth"
+            <ol-scroll-area
+              #minuteArea
+              scrollbar="hidden"
+              [smooth]="true"
+              innerClass="p-1 py-4 space-y-1"
             >
               @for (m of minutes; track m) {
                 @if (m % minuteStep() === 0) {
@@ -282,7 +286,7 @@
                   </button>
                 }
               }
-            </div>
+            </ol-scroll-area>
 
             <!-- Bottom Fade Gradient -->
             <div

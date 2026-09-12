@@ -1,10 +1,22 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { IconComponent } from '../../../../projects/olkit/src/lib/icon/icon.component';
+import {
+  CommandComponent,
+  type CommandGroup,
+  type CommandItem,
+} from '../../../../projects/olkit/src/lib/command/command.component';
 
 export interface ComponentMenuItem {
   id: string;
@@ -23,12 +35,58 @@ export interface ThemeOption {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, IconComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    IconComponent,
+    CommandComponent,
+  ],
   templateUrl: './layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutComponent {
   private readonly router = inject(Router);
+
+  /**
+   * Bảng lệnh ⌘K.
+   *
+   * Trước đây thanh đầu trang có một ô tìm kiếm kèm nhãn ⌘K, nhưng chú thích
+   * trong mã ghi thẳng "Search bar mockup": ô đó KHÔNG có một binding nào và
+   * phím ⌘K không làm gì. Giao diện hứa một thứ không tồn tại — cùng loại lỗi
+   * với trang /icons từng hứa mã `olkit:*` mà registry không có.
+   *
+   * Nhóm lệnh dựng thẳng từ sáu danh sách sidebar, nên thêm trang docs mới là
+   * bảng lệnh tự có, không phải khai lại lần nữa.
+   */
+  readonly commandOpen = signal(false);
+
+  readonly commandGroups = computed<CommandGroup[]>(() =>
+    (
+      [
+        ['Nền tảng', this.foundationList],
+        ['Cơ bản', this.basicList],
+        ['Biểu mẫu', this.formsList],
+        ['Điều hướng', this.navigationList],
+        ['Hiển thị', this.displayList],
+        ['Phản hồi', this.feedbackList],
+      ] as const
+    ).map(([label, list]) => ({
+      label,
+      items: list.map((m) => ({
+        id: m.id,
+        // bỏ mũi tên trang trí ở đầu tên để chữ tìm kiếm sạch
+        label: m.name.replace(/^↳\s*/, ''),
+        icon: m.icon,
+        hint: m.path,
+      })),
+    })),
+  );
+
+  onCommandSelect(item: CommandItem): void {
+    if (item.hint) void this.router.navigateByUrl(item.hint);
+  }
   private readonly destroyRef = inject(DestroyRef);
 
   readonly isDarkMode = signal<boolean>(false);

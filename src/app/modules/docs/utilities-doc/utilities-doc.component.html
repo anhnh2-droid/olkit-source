@@ -1,7 +1,8 @@
 <header class="mb-8">
   <h1 class="text-3xl font-extrabold tracking-tight text-heading mb-2">Tiện ích (Utilities)</h1>
   <p class="text-base text-body leading-relaxed mb-3">
-    Ba component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, và trạng thái rỗng.
+    Năm component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, trạng thái rỗng, bảng
+    lệnh ⌘K và vùng cuộn.
   </p>
   <div class="flex flex-wrap items-center gap-2">
     <app-figma-link nodeId="5890:195" label="ol-separator" />
@@ -153,7 +154,71 @@
   </div>
 </app-doc-example>
 
+<!-- 4. ol-command -->
+<app-doc-example
+  title="Bảng lệnh ⌘K (ol-command)"
+  description="Gõ để tìm rồi nhảy thẳng tới nơi cần. Lọc theo chữ ĐÃ BỎ DẤU cả hai phía nên gõ 'dang nhap' vẫn ra 'Đăng nhập'. Thanh đầu trang của chính docs này đang dùng nó — trước đây chỗ đó là một ô input giả, chú thích trong mã ghi thẳng 'mockup' và phím ⌘K không làm gì."
+  [code]="commandCode"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" size="sm" (click)="commandOpen.set(true)">Mở bảng lệnh</ol-button>
+    <span class="text-sm text-body-subtle">hoặc bấm ⌘K / Ctrl+K</span>
+
+    @if (commandChosen()) {
+      <span class="text-sm text-body">Đã chọn: {{ commandChosen() }}</span>
+    }
+  </div>
+
+  <ol-command
+    [(isOpen)]="commandOpen"
+    [groups]="commandDemoGroups"
+    (select)="onCommandDemo($event)"
+  />
+</app-doc-example>
+
+<!-- 5. ol-scroll-area -->
+<app-doc-example
+  title="Vùng cuộn (ol-scroll-area)"
+  description="Gom lại chuỗi [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mà ol-timepicker đang lặp ở hai chỗ, và đặt tên cho ý định thay vì để chuỗi biến thể tuỳ ý nằm rải rác. ol-timepicker nay dùng chính nó."
+  [code]="scrollAreaCode"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+    @for (kieu of scrollbarKinds; track kieu) {
+      <div class="flex flex-col gap-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+          scrollbar={{ kieu }}
+        </span>
+        <div class="h-40 rounded-md border border-default">
+          <ol-scroll-area [scrollbar]="kieu" innerClass="p-2 space-y-1">
+            @for (m of demoRows; track m) {
+              <div class="rounded-xs px-2 py-1 text-sm text-body hover:bg-neutral-tertiary">
+                {{ m }}
+              </div>
+            }
+          </ol-scroll-area>
+        </div>
+      </div>
+    }
+  </div>
+</app-doc-example>
+
 <div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Command API Reference</h2>
+    <app-doc-api-table
+      componentName="CommandComponent (ol-command)"
+      [properties]="commandApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Scroll area API Reference</h2>
+    <app-doc-api-table
+      componentName="ScrollAreaComponent (ol-scroll-area)"
+      [properties]="scrollAreaApiProperties"
+    />
+  </div>
+
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Separator API Reference</h2>
     <app-doc-api-table

@@ -1,11 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   SeparatorComponent,
   AspectRatioComponent,
   EmptyComponent,
+  CommandComponent,
+  ScrollAreaComponent,
   ButtonComponent,
   IconComponent,
+  type CommandGroup,
+  type ScrollAreaScrollbar,
+  type CommandItem,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -32,6 +37,8 @@ import {
     SeparatorComponent,
     AspectRatioComponent,
     EmptyComponent,
+    CommandComponent,
+    ScrollAreaComponent,
     ButtonComponent,
     IconComponent,
     FigmaLinkComponent,
@@ -75,6 +82,139 @@ export class UtilitiesDocComponent {
 
 <!-- Bên trong bảng thả xuống -->
 <ol-empty size="sm" title="Không tìm thấy kết quả" />`;
+
+  readonly commandOpen = signal(false);
+  readonly commandChosen = signal('');
+
+  readonly commandDemoGroups: CommandGroup[] = [
+    {
+      label: 'Điều hướng',
+      items: [
+        { id: 'login', label: 'Đăng nhập', icon: 'user', hint: '/login' },
+        { id: 'home', label: 'Trang chủ', icon: 'home', hint: '/', keywords: ['main'] },
+        { id: 'report', label: 'Báo cáo học tập', icon: 'chart-pie', hint: '/report' },
+      ],
+    },
+    {
+      label: 'Thiết lập',
+      items: [
+        { id: 'theme', label: 'Đổi giao diện', icon: 'palette' },
+        { id: 'lang', label: 'Đổi ngôn ngữ', icon: 'globe', disabled: true },
+      ],
+    },
+  ];
+
+  onCommandDemo(item: CommandItem): void {
+    this.commandChosen.set(item.label);
+  }
+
+  readonly commandCode = `<ol-command
+  [(isOpen)]="open"
+  [groups]="groups"
+  (select)="chay($event)"
+/>
+
+// groups: CommandGroup[]
+[
+  {
+    label: 'Điều hướng',
+    items: [
+      { id: 'login', label: 'Đăng nhập', icon: 'user', hint: '/login' },
+      { id: 'home',  label: 'Trang chủ', keywords: ['main'] },
+    ],
+  },
+]`;
+
+  readonly scrollAreaCode = `<ol-scroll-area
+  scrollbar="hidden"
+  [smooth]="true"
+  innerClass="p-1 space-y-1"
+  class="block h-40"
+>
+  @for (m of muc; track m) {
+    <div>{{ m }}</div>
+  }
+</ol-scroll-area>`;
+
+  readonly demoRows = Array.from({ length: 30 }, (_, i) => 'Bài ' + (i + 1));
+
+  /** Khai kiểu rõ ràng: `@for` trên mảng chữ trần suy ra `string`, không khớp union. */
+  readonly scrollbarKinds: ScrollAreaScrollbar[] = ['thin', 'hidden', 'auto'];
+
+  readonly commandApiProperties: DocApiProperty[] = [
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Đóng mở, hai chiều.',
+    },
+    {
+      name: 'groups',
+      type: 'input<CommandGroup[]>',
+      default: '[]',
+      description:
+        'Danh sách nhóm { label, items }. Mỗi lệnh là { id, label, icon?, hint?, keywords?, disabled? }.',
+    },
+    {
+      name: 'hotkey',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Tự bắt ⌘K và Ctrl+K. Tắt đi nếu nơi gọi tự quản phím tắt.',
+    },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "'Tìm lệnh, trang, thiết lập…'",
+      description: 'Chữ mờ trong ô nhập.',
+    },
+    {
+      name: 'emptyText',
+      type: 'input<string>',
+      default: "'Không tìm thấy kết quả'",
+      description: 'Chữ khi không khớp gì, render qua ol-empty size=sm.',
+    },
+    {
+      name: 'select',
+      type: 'output<CommandItem>',
+      default: '-',
+      description: 'Phát lệnh được chọn; bảng tự đóng sau đó.',
+    },
+  ];
+
+  readonly scrollAreaApiProperties: DocApiProperty[] = [
+    {
+      name: 'scrollbar',
+      type: "input<'hidden' | 'thin' | 'auto'>",
+      default: "'thin'",
+      description:
+        'hidden giấu thanh cuộn ở cả Firefox lẫn WebKit. thin dùng scrollbar-width:thin, trình duyệt cũ rơi về thanh thường chứ không vỡ bố cục.',
+    },
+    {
+      name: 'axis',
+      type: "input<'vertical' | 'horizontal' | 'both'>",
+      default: "'vertical'",
+      description: 'Trục cuộn.',
+    },
+    {
+      name: 'smooth',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cuộn mượt khi nhảy tới một mục bằng mã.',
+    },
+    {
+      name: 'innerClass',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Class cho chính khung cuộn — đệm, khoảng cách. Đặt trên thẻ ngoài thì mục đầu và cuối sẽ dính mép vì đệm nằm ngoài vùng cuộn.',
+    },
+    {
+      name: 'viewportElement',
+      type: 'get(): HTMLElement | null',
+      default: '-',
+      description: 'Phần tử cuộn thật, để đặt scrollTop hay đo clientHeight.',
+    },
+  ];
 
   readonly separatorApiProperties: DocApiProperty[] = [
     {
