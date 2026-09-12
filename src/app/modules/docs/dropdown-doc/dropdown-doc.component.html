@@ -1318,6 +1318,27 @@
   </app-doc-example>
 </div>
 
+<!-- Menu chuột phải -->
+<app-doc-example
+  title="Menu chuột phải (trigger=context)"
+  description="Bấm chuột phải vào vùng dưới đây. Khác hai kiểu kia ở chỗ neo: menu bám theo con trỏ chứ không bám nút, nhờ một mốc ẩn 0×0 di chuyển theo chuột — PositioningService nhận HTMLElement chứ không nhận toạ độ. Chuột trái không mở menu này."
+  [htmlCode]="contextHtml"
+>
+  <ol-dropdown trigger="context" menuClass="w-56">
+    <div
+      trigger
+      class="flex h-32 items-center justify-center rounded-md border border-dashed border-default-strong bg-neutral-secondary text-sm text-body-subtle select-none"
+    >
+      Bấm chuột phải vào đây
+    </div>
+
+    <ol-dropdown-item icon="pen" label="Sửa bài tập" />
+    <ol-dropdown-item icon="layers" label="Nhân bản" />
+    <ol-dropdown-item icon="export" label="Chia sẻ" />
+    <ol-dropdown-item icon="trash" label="Xoá" [danger]="true" />
+  </ol-dropdown>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
   <div>

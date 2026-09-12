@@ -159,6 +159,33 @@
   </div>
 </app-doc-example>
 
+<!-- ol-alert-dialog -->
+<app-doc-example
+  title="Hộp thoại bắt buộc trả lời (ol-alert-dialog)"
+  description="Dựng trên ol-modal chứ không viết lại lớp phủ hay bẫy focus. Khác ba chỗ: role=alertdialog để bộ đọc màn hình đọc luôn phần mô tả; không đóng được bằng bấm ra ngoài và không có nút X; bố cục cố định hai nút. Cần nội dung tự do thì dùng thẳng ol-modal."
+  [code]="alertDialogCode"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="danger" size="sm" (click)="moAlertDialog('danger')">Xoá bài tập</ol-button>
+    <ol-button color="warning" size="sm" (click)="moAlertDialog('warning')">Rời trang</ol-button>
+    <ol-button color="brand" size="sm" (click)="moAlertDialog('brand')">Nộp bài</ol-button>
+
+    @if (alertDialogKetQua()) {
+      <span class="text-sm text-body">Đã chọn: {{ alertDialogKetQua() }}</span>
+    }
+  </div>
+
+  <ol-alert-dialog
+    [(isOpen)]="alertDialogOpen"
+    [tone]="alertDialogTone()"
+    heading="Xác nhận thao tác"
+    description="Thao tác này không hoàn tác được. Bạn chắc chứ?"
+    confirmText="Đồng ý"
+    (confirm)="alertDialogKetQua.set('Đồng ý')"
+    (cancel)="alertDialogKetQua.set('Huỷ')"
+  />
+</app-doc-example>
+
 <!-- API Reference -->
 <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
   <div class="mb-6">
@@ -177,5 +204,13 @@
     [properties]="modalProperties"
     [events]="modalEvents"
     [methods]="modalMethods"
+  />
+</div>
+
+<div class="mt-8">
+  <h2 class="text-xl font-bold text-heading mb-4">Alert dialog API Reference</h2>
+  <app-doc-api-table
+    componentName="AlertDialogComponent (ol-alert-dialog)"
+    [properties]="alertDialogProperties"
   />
 </div>

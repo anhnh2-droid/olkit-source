@@ -86,7 +86,26 @@
   </ol-popover>
 </app-doc-example>
 
-<!-- 5. Nội dung có cấu trúc -->
+<!-- 5. Hover có độ trễ -->
+<app-doc-example
+  title="4. Hover có độ trễ (hover-card)"
+  description="Không có độ trễ thì bảng bật tắt liên tục khi con trỏ đi ngang qua, và không kịp rê từ nút sang nội dung. Đặt openDelay/closeDelay là thành một hover-card đúng nghĩa — đó là toàn bộ khác biệt, không cần component riêng."
+  [htmlCode]="delayHtml"
+>
+  <div class="flex flex-wrap items-center gap-8">
+    <ol-popover trigger="hover" title="Không độ trễ">
+      <ol-button trigger color="tertiary">Rê nhanh qua đây</ol-button>
+      <p class="text-sm text-body">Mở và đóng ngay lập tức.</p>
+    </ol-popover>
+
+    <ol-popover trigger="hover" [openDelay]="200" [closeDelay]="150" title="Có độ trễ">
+      <ol-button trigger color="brand">Rê nhanh qua đây</ol-button>
+      <p class="text-sm text-body">Chờ 200ms mới mở, rời đi thì chờ 150ms mới đóng.</p>
+    </ol-popover>
+  </div>
+</app-doc-example>
+
+<!-- 6. Nội dung có cấu trúc -->
 <app-doc-example
   title="4. Nội dung có cấu trúc"
   description="ol-popover-content chia sẵn phần tiêu đề, thân và chân theo Figma ol-popover-content."

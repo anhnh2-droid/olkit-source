@@ -1,0 +1,142 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  computed,
+  input,
+  model,
+  output,
+} from '@angular/core';
+import { ButtonComponent, type ButtonColor } from '../button/button.component';
+import { IconShapeComponent, type IconShapeColor } from '../icon-shape/icon-shape.component';
+import { ModalComponent } from '../modal/modal.component';
+
+/** Mức độ nặng nhẹ của việc sắp làm — quyết định màu icon và màu nút xác nhận. */
+export type AlertDialogTone = 'danger' | 'warning' | 'brand';
+
+/**
+ * Hộp thoại bắt buộc trả lời: xoá, huỷ, rời trang khi chưa lưu.
+ *
+ * Chưa có node Figma — dựng từ `ol-modal` đang có chứ không viết lại lớp phủ,
+ * bẫy focus hay phím Esc. Khác `ol-modal` ở ba điểm, và đó là lý do nó đáng
+ * tồn tại riêng thay vì chỉ là một `ol-modal` cấu hình sẵn:
+ *
+ *   1. `role="alertdialog"` — bộ đọc màn hình đọc luôn phần mô tả, không cho
+ *      lướt qua như hộp thoại thường.
+ *   2. Không đóng được bằng bấm ra ngoài (`backdrop="static"`) và không có nút
+ *      X. Người dùng buộc phải chọn một trong hai.
+ *   3. Bố cục cố định: icon, tiêu đề, mô tả, hai nút. Không có slot nội dung
+ *      tự do — nếu cần tự do thì dùng thẳng `ol-modal`.
+ *
+ * Nút huỷ đứng trước nút xác nhận để thao tác an toàn nằm gần tay hơn, và tô
+ * màu trung tính (`tertiary`) để không tranh chấp sự chú ý với nút xác nhận —
+ * chỉ một nút được phép nổi bật, nếu không người dùng phải dừng lại đọc.
+ *
+ * `[role]` phải viết dạng binding chứ không phải `role="alertdialog"` tĩnh:
+ * thuộc tính tĩnh vừa gán vào input CỦA `ol-modal`, vừa nằm lại trên chính thẻ
+ * `<ol-modal>` trong DOM — thành hai phần tử lồng nhau cùng khai `alertdialog`.
+ * Build vẫn xanh, chỉ bộ đọc màn hình là đọc sai.
+ */
+@Component({
+  selector: 'ol-alert-dialog',
+  standalone: true,
+  imports: [ModalComponent, ButtonComponent, IconShapeComponent],
+  template: `
+    <ol-modal
+      [isOpen]="isOpen()"
+      (isOpenChange)="isOpen.set($event)"
+      [role]="'alertdialog'"
+      size="sm"
+      [dismissible]="false"
+      backdrop="static"
+      (closed)="closed.emit()"
+    >
+      <div class="flex flex-col items-center gap-3 text-center">
+        @if (icon()) {
+          <ol-icon-shape [icon]="icon()" [color]="iconColor()" size="lg" type="circle" />
+        }
+
+        @if (heading()) {
+          <p class="text-base font-semibold text-heading">{{ heading() }}</p>
+        }
+
+        @if (description()) {
+          <p class="text-sm text-body">{{ description() }}</p>
+        }
+      </div>
+
+      <div footer class="flex items-center justify-end gap-3">
+        <ol-button color="tertiary" size="sm" (click)="onCancel()">{{ cancelText() }}</ol-button>
+        <ol-button [color]="confirmColor()" size="sm" (click)="onConfirm()">
+          {{ confirmText() }}
+        </ol-button>
+      </div>
+    </ol-modal>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AlertDialogComponent {
+  readonly isOpen = model<boolean>(false);
+
+  /**
+   * `heading` chứ không phải `title`: `title` là thuộc tính HTML có sẵn, đặt
+   * trùng tên thì Angular vẫn chạy nhưng trình duyệt hiện thêm tooltip.
+   */
+  readonly heading = input<string>('');
+  readonly description = input<string>('');
+
+  readonly icon = input<string>('danger-triangle');
+  readonly tone = input<AlertDialogTone>('danger');
+
+  readonly confirmText = input<string>('Xác nhận');
+  readonly cancelText = input<string>('Huỷ');
+
+  readonly confirm = output<void>();
+  readonly cancel = output<void>();
+  readonly closed = output<void>();
+
+  readonly iconColor = computed<IconShapeColor>(() => {
+    switch (this.tone()) {
+      case 'warning':
+        return 'yellow';
+      case 'brand':
+        return 'brand';
+      default:
+        return 'red';
+    }
+  });
+
+  readonly confirmColor = computed<ButtonColor>(() => {
+    switch (this.tone()) {
+      case 'warning':
+        return 'warning';
+      case 'brand':
+        return 'brand';
+      default:
+        return 'danger';
+    }
+  });
+
+  /**
+   * Esc tương đương nút Huỷ.
+   *
+   * `ol-modal` chỉ nghe Esc khi `dismissible` bật, mà ở đây nó tắt để chặn bấm
+   * ra ngoài — hệ quả là hộp thoại không thoát được bằng bàn phím. WAI-ARIA
+   * đòi `alertdialog` phải đóng được bằng Esc, nên xử lý ở đây, và cho nó rơi
+   * vào nhánh AN TOÀN chứ không phải nhánh xác nhận.
+   */
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isOpen()) this.onCancel();
+  }
+
+  onConfirm(): void {
+    this.confirm.emit();
+    this.isOpen.set(false);
+  }
+
+  onCancel(): void {
+    this.cancel.emit();
+    this.isOpen.set(false);
+  }
+}

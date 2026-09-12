@@ -27,6 +27,8 @@ export class PopoverComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
 
+  private hoverTimer: ReturnType<typeof setTimeout> | null = null;
+
   private readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerEl');
   private readonly panelRef = viewChild<ElementRef<HTMLElement>>('panel');
 
@@ -37,6 +39,13 @@ export class PopoverComponent {
   readonly closeOnOutsideClick = input<boolean>(true);
   readonly closeOnEscape = input<boolean>(true);
   readonly isOpen = model<boolean>(false);
+
+  /**
+   * Độ trễ mở/đóng khi `trigger="hover"`, tính bằng mili giây. Mặc định 0 để
+   * giữ nguyên nết cũ; đặt 200/150 là được một hover-card đúng nghĩa.
+   */
+  readonly openDelay = input<number>(0);
+  readonly closeDelay = input<number>(0);
 
   readonly opened = output<void>();
   readonly closed = output<void>();
@@ -69,7 +78,7 @@ export class PopoverComponent {
         reference,
         floating,
         (coordinates) => this.positioning.applyPosition(floating, coordinates),
-        options
+        options,
       );
     });
 
@@ -98,7 +107,10 @@ export class PopoverComponent {
       onCleanup(() => document.removeEventListener('pointerdown', onPointerDown, true));
     });
 
-    this.destroyRef.onDestroy(() => this.stopAutoUpdate());
+    this.destroyRef.onDestroy(() => {
+      this.stopAutoUpdate();
+      this.clearHoverTimer();
+    });
   }
 
   toggle(): void {
@@ -117,12 +129,40 @@ export class PopoverComponent {
     this.closed.emit();
   }
 
+  /**
+   * Hover có độ trễ. Không có nó thì bảng nổi bật tắt liên tục khi con trỏ đi
+   * ngang qua, và không kịp rê từ nút sang nội dung — đó là khoảng cách duy
+   * nhất giữa `ol-popover trigger="hover"` và cái mà reui gọi là `hover-card`.
+   *
+   * Dùng CHUNG một hẹn giờ cho cả mở lẫn đóng: quay lại thì huỷ lệnh đóng đang
+   * chờ, rời đi thì huỷ lệnh mở đang chờ. Hai hẹn giờ riêng sẽ chạy đua nhau.
+   */
   onTriggerEnter(): void {
-    if (this.trigger() === 'hover') this.open();
+    if (this.trigger() !== 'hover') return;
+    this.scheduleHover(() => this.open(), this.openDelay());
   }
 
   onTriggerLeave(): void {
-    if (this.trigger() === 'hover') this.close();
+    if (this.trigger() !== 'hover') return;
+    this.scheduleHover(() => this.close(), this.closeDelay());
+  }
+
+  private scheduleHover(hanhDong: () => void, delay: number): void {
+    this.clearHoverTimer();
+    if (delay <= 0) {
+      hanhDong();
+      return;
+    }
+    this.hoverTimer = setTimeout(() => {
+      this.hoverTimer = null;
+      hanhDong();
+    }, delay);
+  }
+
+  private clearHoverTimer(): void {
+    if (this.hoverTimer === null) return;
+    clearTimeout(this.hoverTimer);
+    this.hoverTimer = null;
   }
 
   onTriggerClick(): void {

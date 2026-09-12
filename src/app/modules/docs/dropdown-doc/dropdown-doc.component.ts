@@ -1086,6 +1086,13 @@ import { IconComponent } from '@edmicro/olkit';
 export class SystemStatesDemoComponent {}`;
 
   // API Tables
+  readonly contextHtml = `<ol-dropdown trigger="context" menuClass="w-56">
+  <div trigger class="h-32 border border-dashed rounded-md">Bấm chuột phải vào đây</div>
+
+  <ol-dropdown-item icon="pen" label="Sửa bài tập" />
+  <ol-dropdown-item icon="trash" label="Xoá" [danger]="true" />
+</ol-dropdown>`;
+
   readonly dropdownProperties: DocApiProperty[] = [
     {
       name: 'label',
@@ -1108,9 +1115,10 @@ export class SystemStatesDemoComponent {}`;
     },
     {
       name: 'trigger',
-      type: "'click' | 'hover'",
+      type: "'click' | 'hover' | 'context'",
       default: "'click'",
-      description: 'Phương thức mở menu: nhấp chuột (click) hoặc di chuột qua (hover).',
+      description:
+        'Cách mở menu: click, hover, hoặc context (chuột phải). Kiểu context neo menu vào con trỏ chứ không vào nút, và chuột trái không mở nó.',
     },
     {
       name: 'autoClose',

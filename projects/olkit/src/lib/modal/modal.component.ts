@@ -17,7 +17,14 @@ import { CommonModule } from '@angular/common';
 import { FocusTrapService } from '../shared/services/focus-trap.service';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-export type ModalPlacement = 'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+export type ModalPlacement =
+  | 'center'
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
 
 @Component({
   selector: 'ol-modal',
@@ -38,6 +45,13 @@ export class ModalComponent {
   readonly dismissible = input<boolean>(true);
   readonly backdrop = input<'static' | 'dynamic'>('dynamic');
   readonly placement = input<ModalPlacement>('center');
+
+  /**
+   * Vai trò ARIA. `alertdialog` dành cho hộp thoại BẮT BUỘC trả lời — bộ đọc
+   * màn hình đọc luôn phần mô tả và không cho lướt qua như `dialog` thường.
+   * `ol-alert-dialog` đặt giá trị này; nơi khác cứ để mặc định.
+   */
+  readonly role = input<'dialog' | 'alertdialog'>('dialog');
 
   readonly opened = output<void>();
   readonly closed = output<void>();
@@ -102,7 +116,11 @@ export class ModalComponent {
   }
 
   onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget && this.backdrop() === 'dynamic' && this.dismissible()) {
+    if (
+      event.target === event.currentTarget &&
+      this.backdrop() === 'dynamic' &&
+      this.dismissible()
+    ) {
       this.hide();
     }
   }

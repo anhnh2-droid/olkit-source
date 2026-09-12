@@ -61,6 +61,13 @@ const ICON_MOI_THE_BINDING = /\[icon\]="'([a-z0-9][a-z0-9:-]*)'"/g;
 /** Khoá đối tượng: chỉ những khoá CHẮC CHẮN là icon, không lấy `name`. */
 const KHOA_TS =
   /\b(?:icon|iconName|labelIconName|actionIcon|leftIcon|rightIcon)\s*:\s*'([a-z0-9][a-z0-9:-]*)'/g;
+/**
+ * Giá trị MẶC ĐỊNH của một input tên icon. Nhánh này lọt lưới ở bản trước:
+ * `ol-alert-dialog` khai `icon = input<string>('danger-triangle')` mà guard vẫn
+ * in ĐẠT, vì tên icon nằm trong lời khai input chứ không ở thẻ hay khoá.
+ */
+const MAC_DINH_INPUT =
+  /\b[a-zA-Z]*[iI]con[a-zA-Z]*\s*=\s*input(?:\.required)?<string>\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
 
 function quetTheIcon(noiDung, file, ketQua) {
   // cắt theo '<' rồi tự dò tới '>' đầu tiên — không dùng [^>]* xuyên chuỗi
@@ -96,8 +103,10 @@ function quet(thuMuc, ketQua) {
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
     }
-    for (const m of noiDung.matchAll(KHOA_TS)) {
-      ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
+    for (const mau of [KHOA_TS, MAC_DINH_INPUT]) {
+      for (const m of noiDung.matchAll(mau)) {
+        ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
+      }
     }
   }
 }
@@ -125,16 +134,17 @@ const MAU_THU = `
   <ol-icon name="ten-icon-khong-co-that-a" />
   <ol-banner icon="ten-icon-khong-co-that-b">x</ol-banner>
   const x = { icon: 'ten-icon-khong-co-that-c' };
+  readonly icon = input<string>('ten-icon-khong-co-that-d');
 `;
 const thuKetQua = [];
 {
   quetTheIcon(MAU_THU, '(mẫu thử)', thuKetQua);
-  for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING, KHOA_TS]) {
+  for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING, KHOA_TS, MAC_DINH_INPUT]) {
     for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c'].filter((h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`));
+const sotMauThu = ['a', 'b', 'c', 'd'].filter((h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`));
 if (sotMauThu.length) {
   console.error(`SCRIPT HỎNG — mẫu quét bỏ sót nhánh: ${sotMauThu.join(', ')}`);
   process.exit(2);

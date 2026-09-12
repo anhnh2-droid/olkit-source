@@ -6,7 +6,7 @@
   >
     <div
       #panel
-      role="dialog"
+      [attr.role]="role()"
       aria-modal="true"
       [attr.aria-label]="title() || 'Hộp thoại'"
       tabindex="-1"

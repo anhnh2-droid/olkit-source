@@ -66,6 +66,18 @@ export class DemoComponent {}`;
   </ol-popover-content>
 </ol-popover>`;
 
+  readonly delayHtml = `<!-- Bật tắt liên tục khi con trỏ đi ngang -->
+<ol-popover trigger="hover" title="Không độ trễ">
+  <ol-button trigger color="tertiary">Rê chuột</ol-button>
+  <p>Mở và đóng ngay lập tức.</p>
+</ol-popover>
+
+<!-- hover-card: chờ 200ms mới mở, rời đi chờ 150ms mới đóng -->
+<ol-popover trigger="hover" [openDelay]="200" [closeDelay]="150" title="Có độ trễ">
+  <ol-button trigger color="brand">Rê chuột</ol-button>
+  <p>Rê được từ nút sang nội dung mà bảng không đóng.</p>
+</ol-popover>`;
+
   readonly popoverApi: DocApiProperty[] = [
     {
       name: 'title',
@@ -84,6 +96,19 @@ export class DemoComponent {}`;
       type: "input<'click' | 'hover'>",
       default: "'click'",
       description: 'Mở bằng cú bấm hay khi rê chuột vào.',
+    },
+    {
+      name: 'openDelay',
+      type: 'input<number>',
+      default: '0',
+      description: 'Độ trễ mở khi trigger=hover, tính bằng mili giây. 0 là mở ngay như cũ.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'input<number>',
+      default: '0',
+      description:
+        'Độ trễ đóng khi trigger=hover. Quay lại trước khi hết giờ thì huỷ lệnh đóng, nhờ vậy rê được từ nút sang nội dung.',
     },
     {
       name: 'offset',

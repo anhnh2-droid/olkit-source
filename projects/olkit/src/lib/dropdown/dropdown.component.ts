@@ -9,6 +9,7 @@ import {
   input,
   model,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -17,7 +18,11 @@ import { PositioningService } from '../shared/services/positioning.service';
 
 export type DropdownPlacement =
   'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
-export type DropdownTrigger = 'click' | 'hover';
+/**
+ * `context` là menu chuột phải. Nó KHÔNG neo vào nút trigger như hai kiểu kia
+ * mà neo vào chỗ con trỏ — nên có thêm một mốc ẩn 0×0 di chuyển theo chuột.
+ */
+export type DropdownTrigger = 'click' | 'hover' | 'context';
 export type DropdownAutoClose = boolean | 'inside' | 'outside';
 
 let nextDropdownId = 0;
@@ -44,6 +49,7 @@ export class DropdownComponent {
 
   private readonly triggerButtonRef = viewChild<ElementRef<HTMLButtonElement>>('triggerButton');
   private readonly menuRef = viewChild<ElementRef<HTMLElement>>('menu');
+  private readonly cursorAnchorRef = viewChild<ElementRef<HTMLElement>>('cursorAnchor');
 
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
   private cleanupAutoUpdate: (() => void) | null = null;
@@ -96,8 +102,19 @@ export class DropdownComponent {
     });
   }
 
-  /** Neo để đo vị trí: nút trigger nếu có, không thì chính host. */
+  /**
+   * Neo để đo vị trí: với menu chuột phải là mốc ẩn đặt tại con trỏ, còn lại là
+   * nút trigger, không có nút thì chính host.
+   *
+   * Phải là HTMLElement thật vì `PositioningService.computeAndApply` nhận
+   * HTMLElement chứ không nhận toạ độ. Dựng mốc ẩn ở đây gọn hơn và không đụng
+   * vào service mà năm component khác đang dùng chung.
+   */
   private anchorElement(): HTMLElement {
+    if (this.trigger() === 'context') {
+      const cursor = this.cursorAnchorRef()?.nativeElement;
+      if (cursor) return cursor;
+    }
     return this.triggerButtonRef()?.nativeElement ?? this.elementRef.nativeElement;
   }
 
@@ -142,6 +159,33 @@ export class DropdownComponent {
       this.hide();
       this.triggerButtonRef()?.nativeElement.focus();
     }
+  }
+
+  /** Toạ độ con trỏ lần bấm chuột phải gần nhất, đổ vào mốc ẩn. */
+  readonly cursorX = signal(0);
+  readonly cursorY = signal(0);
+
+  onContextMenu(event: MouseEvent): void {
+    if (this.trigger() !== 'context' || this.disabled()) return;
+
+    // Chặn menu mặc định của trình duyệt, nếu không hai menu chồng lên nhau.
+    event.preventDefault();
+
+    this.cursorX.set(event.clientX);
+    this.cursorY.set(event.clientY);
+
+    // Đang mở sẵn mà bấm chỗ khác thì phải nhảy sang chỗ mới, không phải đóng.
+    if (this.isOpen()) this.hide();
+    this.show();
+  }
+
+  /**
+   * Chuột trái không mở menu chuột phải. Trước đây template gọi thẳng
+   * `toggle()`, nên nếu không chặn thì kiểu `context` sẽ mở bằng cả hai nút.
+   */
+  onTriggerClick(): void {
+    if (this.trigger() === 'context') return;
+    this.toggle();
   }
 
   onMouseEnter(): void {

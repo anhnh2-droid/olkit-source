@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { ModalComponent, ModalPlacement, ModalSize, ButtonComponent } from '@edmicro/olkit';
+import {
+  ModalComponent,
+  ModalPlacement,
+  ModalSize,
+  ButtonComponent,
+  AlertDialogComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -16,6 +22,7 @@ import {
   imports: [
     CommonModule,
     ModalComponent,
+    AlertDialogComponent,
     ButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
@@ -25,6 +32,72 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalDocComponent {
+  readonly alertDialogOpen = signal<boolean>(false);
+  readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
+  readonly alertDialogKetQua = signal<string>('');
+
+  readonly alertDialogCode = `<ol-alert-dialog
+  [(isOpen)]="open"
+  tone="danger"
+  icon="trash"
+  heading="Xoá bài tập?"
+  description="Thao tác này không hoàn tác được."
+  confirmText="Xoá"
+  (confirm)="xoaThat()"
+/>`;
+
+  moAlertDialog(tone: 'danger' | 'warning' | 'brand'): void {
+    this.alertDialogTone.set(tone);
+    this.alertDialogKetQua.set('');
+    this.alertDialogOpen.set(true);
+  }
+
+  readonly alertDialogProperties: DocApiProperty[] = [
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Đóng mở, hai chiều.',
+    },
+    {
+      name: 'heading',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Câu hỏi chính. Đặt tên heading chứ không phải title vì title là thuộc tính HTML có sẵn, trùng tên thì trình duyệt hiện thêm tooltip.',
+    },
+    {
+      name: 'description',
+      type: 'input<string>',
+      default: "''",
+      description: 'Giải thích hậu quả. role=alertdialog khiến bộ đọc màn hình đọc luôn phần này.',
+    },
+    {
+      name: 'tone',
+      type: "input<'danger' | 'warning' | 'brand'>",
+      default: "'danger'",
+      description: 'Đổi cùng lúc màu icon và màu nút xác nhận.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "'danger-triangle'",
+      description: 'Icon trong ol-icon-shape. Để rỗng thì không render.',
+    },
+    {
+      name: 'confirmText / cancelText',
+      type: 'input<string>',
+      default: "'Xác nhận' / 'Huỷ'",
+      description: 'Chữ hai nút. Nút huỷ đứng trước để thao tác an toàn nằm gần tay hơn.',
+    },
+    {
+      name: 'confirm / cancel',
+      type: 'output<void>',
+      default: '-',
+      description: 'Phát khi bấm nút tương ứng; hộp thoại tự đóng sau đó.',
+    },
+  ];
+
   readonly defaultModalOpen = signal<boolean>(false);
   readonly staticModalOpen = signal<boolean>(false);
   readonly sizeModalOpen = signal<boolean>(false);

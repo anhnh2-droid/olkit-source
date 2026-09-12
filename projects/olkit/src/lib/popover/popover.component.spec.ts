@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, vi } from 'vitest';
 import { PopoverComponent, type PopoverTrigger } from './popover.component';
 
 /**
@@ -83,5 +84,76 @@ describe('PopoverComponent', () => {
         );
       expect({ placement, mauTho: [...new Set(rawColors)] }).toEqual({ placement, mauTho: [] });
     }
+  });
+
+  /**
+   * Độ trễ hover là khoảng cách duy nhất giữa `trigger="hover"` và cái mà reui
+   * gọi là `hover-card`. Không có nó thì bảng nổi bật tắt khi con trỏ đi ngang
+   * qua, và không kịp rê từ nút sang nội dung.
+   *
+   * Mặc định 0 nên nết cũ KHÔNG đổi — khoá luôn điều đó, vì đây là thay đổi
+   * trên component đang có người dùng.
+   */
+  describe('độ trễ hover', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('mặc định 0 — mở và đóng ngay, giữ nguyên nết cũ', () => {
+      setInputs({ trigger: 'hover' as PopoverTrigger });
+
+      fixture.componentInstance.onTriggerEnter();
+      expect(fixture.componentInstance.isOpen()).toBe(true);
+
+      fixture.componentInstance.onTriggerLeave();
+      expect(fixture.componentInstance.isOpen()).toBe(false);
+    });
+
+    it('openDelay giữ đóng cho tới khi hết giờ', () => {
+      vi.useFakeTimers();
+      setInputs({ trigger: 'hover' as PopoverTrigger, openDelay: 200 });
+
+      fixture.componentInstance.onTriggerEnter();
+      expect(fixture.componentInstance.isOpen()).toBe(false);
+
+      vi.advanceTimersByTime(199);
+      expect(fixture.componentInstance.isOpen()).toBe(false);
+
+      vi.advanceTimersByTime(1);
+      expect(fixture.componentInstance.isOpen()).toBe(true);
+    });
+
+    it('rời đi trước khi hết giờ thì KHÔNG mở nữa', () => {
+      vi.useFakeTimers();
+      setInputs({ trigger: 'hover' as PopoverTrigger, openDelay: 200 });
+
+      fixture.componentInstance.onTriggerEnter();
+      fixture.componentInstance.onTriggerLeave();
+      vi.advanceTimersByTime(1000);
+
+      expect(fixture.componentInstance.isOpen()).toBe(false);
+    });
+
+    it('quay lại trước khi hết closeDelay thì huỷ lệnh đóng — đây là điểm cốt lõi', () => {
+      vi.useFakeTimers();
+      setInputs({ trigger: 'hover' as PopoverTrigger, closeDelay: 150 });
+      fixture.componentInstance.open();
+
+      fixture.componentInstance.onTriggerLeave();
+      vi.advanceTimersByTime(100);
+      expect(fixture.componentInstance.isOpen()).toBe(true);
+
+      fixture.componentInstance.onTriggerEnter();
+      vi.advanceTimersByTime(1000);
+      expect(fixture.componentInstance.isOpen()).toBe(true);
+    });
+
+    it('kiểu click bỏ qua hover, độ trễ không có tác dụng', () => {
+      vi.useFakeTimers();
+      setInputs({ trigger: 'click' as PopoverTrigger, openDelay: 10 });
+
+      fixture.componentInstance.onTriggerEnter();
+      vi.advanceTimersByTime(1000);
+
+      expect(fixture.componentInstance.isOpen()).toBe(false);
+    });
   });
 });
