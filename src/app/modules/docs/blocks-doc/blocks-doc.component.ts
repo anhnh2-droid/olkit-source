@@ -35,6 +35,10 @@ import {
 } from '@edmicro/olkit';
 import type { SelectOption } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocBlockIndexComponent,
+  type DocBlockEntry,
+} from '../../../common/doc-block-index/doc-block-index.component';
 
 /**
  * Block — các mảng giao diện ghép sẵn từ component của thư viện.
@@ -90,6 +94,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     ToggleInputComponent,
     TextareaComponent,
     DocExampleComponent,
+    DocBlockIndexComponent,
   ],
   templateUrl: './blocks-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -384,4 +389,27 @@ export class BlocksDocComponent {
   <ol-separator class="my-4" />
   <ol-select label="Ngôn ngữ hiển thị" [options]="languages" [(value)]="settingLanguage" />
 </ol-card>`;
+
+  /**
+   * Mục lục 15 khối. `id` phải trùng thuộc tính neo bọc ngoài từng
+   * `app-doc-example` trong template — lệch một chữ là liên kết chết mà build
+   * vẫn xanh, nên có spec đối chiếu hai chiều.
+   */
+  readonly blockIndex: DocBlockEntry[] = [
+    { id: 'empty-state', nhom: 'Trạng thái', ten: 'Trạng thái rỗng', icon: 'folder' },
+    { id: 'empty-card', nhom: 'Trạng thái', ten: 'Rỗng trong thẻ', icon: 'folder' },
+    { id: 'faq', nhom: 'Nội dung', ten: 'Câu hỏi thường gặp', icon: 'question-circle' },
+    { id: 'hero', nhom: 'Tiếp thị', ten: 'Mở đầu trang', icon: 'star' },
+    { id: 'stats', nhom: 'Dữ liệu', ten: 'Dãy số liệu', icon: 'chart-bar' },
+    { id: 'cta', nhom: 'Tiếp thị', ten: 'Lời kêu gọi', icon: 'letter' },
+    { id: 'contact', nhom: 'Biểu mẫu', ten: 'Biểu mẫu liên hệ', icon: 'document-text' },
+    { id: 'blog', nhom: 'Nội dung', ten: 'Thẻ bài viết', icon: 'photo' },
+    { id: 'profile', nhom: 'Thẻ', ten: 'Thẻ hồ sơ', icon: 'user-circle' },
+    { id: 'pricing', nhom: 'Thẻ', ten: 'Thẻ gói cước', icon: 'check-circle' },
+    { id: 'auth', nhom: 'Biểu mẫu', ten: 'Đăng nhập', icon: 'lock' },
+    { id: 'mockup', nhom: 'Trình bày', ten: 'Khung trình duyệt', icon: 'widget' },
+    { id: 'navbar', nhom: 'Khung', ten: 'Thanh điều hướng', icon: 'menu' },
+    { id: 'app-shell', nhom: 'Khung', ten: 'Khung ứng dụng', icon: 'widget' },
+    { id: 'settings', nhom: 'Khung', ten: 'Trang cài đặt', icon: 'settings' },
+  ];
 }
