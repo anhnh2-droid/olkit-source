@@ -9,14 +9,14 @@ hoặc DOM thật, không suy từ tên.
 
 ### Số liệu
 
-| | |
-|---|---|
-| Nhóm sidebar | **6** |
-| Mục sidebar | **60** |
-| Route docs | **61** |
-| Thư mục `*-doc` | **61** |
-| Component chung trong `src/app/common/` | **4** |
-| File spec trong `src/` | **0** |
+|                                         |        |
+| --------------------------------------- | ------ |
+| Nhóm sidebar                            | **6**  |
+| Mục sidebar                             | **60** |
+| Route docs                              | **61** |
+| Thư mục `*-doc`                         | **61** |
+| Component chung trong `src/app/common/` | **4**  |
+| File spec trong `src/`                  | **0**  |
 
 Sáu nhóm và số mục: `foundationList` 10 · `basicList` 9 · `formsList` 8 ·
 `navigationList` 8 · `displayList` 13 · `feedbackList` 12.
@@ -25,17 +25,17 @@ Tên hiển thị: NỀN TẢNG · CƠ BẢN · BIỂU MẪU · ĐIỀU HƯỚNG
 
 ### Đối chiếu ba chỗ — KHÔNG LỆCH
 
-| chiều kiểm | kết quả |
-|---|---|
-| sidebar có, route không | **không có** |
+| chiều kiểm              | kết quả              |
+| ----------------------- | -------------------- |
+| sidebar có, route không | **không có**         |
 | route có, sidebar không | **1 — `/dashboard`** |
-| thư mục `*-doc` mồ côi | **không có** |
+| thư mục `*-doc` mồ côi  | **không có**         |
 
 `/dashboard` **không phải lỗi**: là trang chủ, đích của redirect `''` và
 wildcard `**`, được link từ logo. 61 thư mục ↔ 61 import, hiệu tập hợp rỗng cả
 hai chiều.
 
-*Cách kiểm*: đọc trọn `layout.ts` (325 dòng) và `app.routes.ts` (407 dòng), trích
+_Cách kiểm_: đọc trọn `layout.ts` (325 dòng) và `app.routes.ts` (407 dòng), trích
 bằng script Python rồi lấy hiệu tập hợp, có đối chứng dương trong script. Đọc
 thêm cả 9 file `*-doc.routes.ts` để chắc `loadChildren` không giấu route con.
 
@@ -62,12 +62,12 @@ chỗ: mảng TS + signal `*Expanded` + khối HTML. Trong khi `commandGroups`
 
 ### `src/app/common/` — 4 component, 0 test
 
-| component | selector | dùng ở |
-|---|---|---|
-| `doc-example` | `app-doc-example` | 51 file |
-| `doc-api-table` | `app-doc-api-table` | 50 file |
-| `doc-playground` | `app-doc-playground` | 5 file |
-| `figma-link` | `app-figma-link` | 55 file |
+| component        | selector             | dùng ở  |
+| ---------------- | -------------------- | ------- |
+| `doc-example`    | `app-doc-example`    | 51 file |
+| `doc-api-table`  | `app-doc-api-table`  | 50 file |
+| `doc-playground` | `app-doc-playground` | 5 file  |
+| `figma-link`     | `app-figma-link`     | 55 file |
 
 **`doc-example` đã có**: khung preview riêng · 3 mức viewport
 (desktop/tablet/mobile) · tab HTML ↔ TypeScript trong khối code · nút copy
@@ -104,11 +104,11 @@ không có tác dụng. Cùng họ lỗi `ol-footer.container` đã sửa ở l�
 
 - **KHÔNG có bảng API** — đo được **0** thẻ `<table>`.
 - **KHÔNG có mục lục** — 0 link `#`.
-- Cấu trúc: H1 tên → H2 mô tả SEO → H3 *What is / Why Use / Features* → H2
-  *Integrating with Other Components* → H2 **FAQ** (6 câu) → H2 CTA bán Pro.
+- Cấu trúc: H1 tên → H2 mô tả SEO → H3 _What is / Why Use / Features_ → H2
+  _Integrating with Other Components_ → H2 **FAQ** (6 câu) → H2 CTA bán Pro.
 - Mỗi khối demo có bốn nút: **Customize preview · Copy registry URL · View code**,
   toàn trang có **Toggle light or dark mode**.
-- 0 thẻ `<pre>`/`<code>` lúc tải → code chỉ hiện sau khi bấm *View code*.
+- 0 thẻ `<pre>`/`<code>` lúc tải → code chỉ hiện sau khi bấm _View code_.
 
 > **Kết luận ngược với giả định ban đầu**: trang component của reui thiên về
 > **marketing/SEO**, không phải tài liệu kỹ thuật. Nó **không có** bảng API và
@@ -141,11 +141,11 @@ không có tác dụng. Cùng họ lỗi `ol-footer.container` đã sửa ở l�
 
 ### Đối chiếu danh mục
 
-| | |
-|---|---|
+|                                 |             |
+| ------------------------------- | ----------- |
 | reui có → olkit **đã có** trang | **61 / 74** |
-| reui có → olkit **chưa có** | **13** |
-| olkit có → reui **không có** | **22** |
+| reui có → olkit **chưa có**     | **13**      |
+| olkit có → reui **không có**    | **22**      |
 
 **13 cái reui có mà olkit chưa** — tất cả đều đã bị hoãn ở vòng trước vì cần
 thư viện ngoài hoặc chưa có thiết kế Figma. **Ghi vào danh sách chờ, KHÔNG tự
@@ -171,13 +171,13 @@ speed-dial · timepicker
 Giữ **6 nhóm hiện có** — chúng đã hợp lý và bám design system, trong khi reui
 chỉ là một danh sách phẳng. Thay đổi thật sự cần làm:
 
-| việc | từ → đến |
-|---|---|
-| Tách **Blocks** khỏi nhóm CƠ BẢN | `basicList` 9 → 8 mục; Blocks thành **mục cấp cao riêng**, đặt trên cùng |
-| Bỏ **10 badge mã node Figma** | badge chỉ còn dùng cho `New` |
-| Thêm **số đếm ví dụ** mỗi mục | như reui: "Buttons 12" |
-| Render **icon cho cả 6 nhóm** | hiện chỉ nhóm 1; hoặc bỏ hẳn 13 icon chết |
-| Gộp 6 khối HTML lặp thành **một vòng lặp** | 498 dòng → khoảng 150 |
+| việc                                       | từ → đến                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| Tách **Blocks** khỏi nhóm CƠ BẢN           | `basicList` 9 → 8 mục; Blocks thành **mục cấp cao riêng**, đặt trên cùng |
+| Bỏ **10 badge mã node Figma**              | badge chỉ còn dùng cho `New`                                             |
+| Thêm **số đếm ví dụ** mỗi mục              | như reui: "Buttons 12"                                                   |
+| Render **icon cho cả 6 nhóm**              | hiện chỉ nhóm 1; hoặc bỏ hẳn 13 icon chết                                |
+| Gộp 6 khối HTML lặp thành **một vòng lặp** | 498 dòng → khoảng 150                                                    |
 
 ### Cấu trúc trang docs mới
 
@@ -185,19 +185,19 @@ Thứ tự từng phần, gộp cái tốt của cả hai bên:
 
 1. **Tiêu đề** + mô tả một câu + `app-figma-link`
 2. **Playground** (nếu có) — olkit đã có `doc-playground`
-3. **Ví dụ** theo `app-doc-example` — *cần thêm*: toggle sáng/tối trong preview
-4. **Ma trận variant** — *cần component mới* `app-doc-variant-matrix`
-5. **Bảng API** theo `app-doc-api-table` — *cần sửa*: dead input `title`
+3. **Ví dụ** theo `app-doc-example` — _cần thêm_: toggle sáng/tối trong preview
+4. **Ma trận variant** — _cần component mới_ `app-doc-variant-matrix`
+5. **Bảng API** theo `app-doc-api-table` — _cần sửa_: dead input `title`
 6. **Lưu ý khi dùng** — phần "What Not To Do" học từ reui
 
 ### Component chung cần làm ở Giai đoạn 2
 
-| component | trạng thái | việc |
-|---|---|---|
-| `doc-example` | có | thêm toggle sáng/tối trong preview; thêm spec |
-| `doc-api-table` | có | sửa dead input `title`; thêm spec |
-| `doc-variant-matrix` | **chưa có** | dựng mới — bảng size × color sinh từ dữ liệu |
-| `doc-block-card` | **chưa có** | dựng mới — thumbnail + lọc nhóm cho trang blocks |
+| component            | trạng thái  | việc                                             |
+| -------------------- | ----------- | ------------------------------------------------ |
+| `doc-example`        | có          | thêm toggle sáng/tối trong preview; thêm spec    |
+| `doc-api-table`      | có          | sửa dead input `title`; thêm spec                |
+| `doc-variant-matrix` | **chưa có** | dựng mới — bảng size × color sinh từ dữ liệu     |
+| `doc-block-card`     | **chưa có** | dựng mới — thumbnail + lọc nhóm cho trang blocks |
 
 **Cả bốn phải có spec Vitest.** Hiện `src/` có **0 spec** — sẽ phải cấu hình
 target test cho docs app, vì target hiện tại chỉ nhắm `projects/olkit`.
@@ -214,10 +214,8 @@ Nhiệm vụ giới hạn ở `src/`. Ghi lại đây để xử lý riêng:
 13–16 khai **ba** binding trùng tên:
 
 ```html
-[class.rounded-md]="rounded() === 'md'"
-[class.rounded-lg]="rounded() === 'lg'"
-[class.rounded-md]="rounded() === 'xl'"
-[class.rounded-md]="rounded() === '2xl'"
+[class.rounded-md]="rounded() === 'md'" [class.rounded-lg]="rounded() === 'lg'"
+[class.rounded-md]="rounded() === 'xl'" [class.rounded-md]="rounded() === '2xl'"
 ```
 
 Angular gộp `[class.X]` trùng tên, **cái sau thắng, cái trước mất im lặng**
@@ -247,8 +245,55 @@ xạ theo Figma: `xl`/`2xl` (24px) không có node nào dùng → về 12px như
 
 ## Ghi nhận: cảnh báo trong nhiệm vụ đã lạc hậu
 
-Nhiệm vụ ghi *"target test đang hỏng — tsconfig.spec.json không include
-projects/olkit/src nên runner tìm 0 test"*. **Không còn đúng**: `tsconfig.spec.json`
+Nhiệm vụ ghi _"target test đang hỏng — tsconfig.spec.json không include
+projects/olkit/src nên runner tìm 0 test"_. **Không còn đúng**: `tsconfig.spec.json`
 nằm trong `projects/olkit/` nên `src/**/*.spec.ts` là đường dẫn tương đối, trỏ
 đúng chỗ. Chạy thật: **81 file spec trên đĩa = 81 file runner tìm thấy**,
 1073 test xanh. `CLAUDE.md` còn ghi cảnh báo cũ này, nên sửa.
+
+---
+
+## Giai đoạn 5 — Figma: trang "⤷ Bố cục trang tài liệu (Docs)"
+
+Trang mới `5913:2035`, đặt ngay sau "⤷ Tiện ích (Utilities)". **Bốn frame**, dựng
+sau khi mã xong và test xanh, đúng thứ tự nhiệm vụ yêu cầu.
+
+| frame                      | id          | khổ       | nội dung                        |
+| -------------------------- | ----------- | --------- | ------------------------------- |
+| Bố cục 1 · Trang component | `5913:2036` | 1440×1440 | sidebar 280 + 5 khối nội dung   |
+| Bố cục 2 · Trang Blocks    | `5918:3`    | 1440×1126 | lưới 15 thẻ + 9 nút lọc         |
+| Bố cục 3 · chế độ tối      | `5920:3`    | 1440×1440 | y hệt bố cục 1, đổi mode biến   |
+| Bố cục 4 · Mobile          | `5921:3`    | 390×900   | một cột, ☰, ma trận cuộn ngang |
+
+Năm khối của trang component khớp đúng thứ tự đã chốt ở mục "Cấu trúc trang docs
+mới": tiêu đề + `app-figma-link` → `app-doc-playground` → `app-doc-example`
+(thanh công cụ · xem trước · khối code) → `app-doc-variant-matrix` → ba bảng của
+`app-doc-api-table`.
+
+**Mọi con số đọc từ mã, không bịa.** Sidebar 6 nhóm với số đếm thật lấy từ
+`layout.ts` (10 · 8 · 8 · 8 · 13 · 12 = 59, cộng Blocks = 60). Bản vẽ đầu tôi lấy
+tên nhóm blocks từ reui (`empty-state`, `faq`, `hero`) — **sai**; đọc
+`blocks-doc.component.ts` mới ra 8 nhóm tiếng Việt thật (Trạng thái · Nội dung ·
+Tiếp thị · Dữ liệu · Biểu mẫu · Thẻ · Trình bày · Khung) và đủ **15** block, đã
+vẽ lại.
+
+**Chế độ tối không sửa layer nào** — chỉ
+`setExplicitVariableModeForCollection(Themes, 'Modern (dark)')` trên frame. Ảnh
+chụp xác nhận toàn bộ nền, chữ, viền lật.
+
+### Nghiệm thu
+
+- **399/405 fill bound biến**; 6 fill hex chết.
+- 4 trong 6 là khối code nền tối (`#0B0F19`/`#E5E7EB`) — chủ đích, khớp
+  `doc-example.component.html:104,107`.
+- 2 còn lại là **lỗi thật**: `createAutoLayout` đặt fill trắng mặc định cho frame
+  `Nút công cụ` mà tôi quên xoá. Trắng cứng **không lật** ở mode tối — ảnh bố cục 3
+  cho thấy vệt sáng giữa nền tối. Đã xoá, chụp lại xác nhận.
+- Đối chứng dương nằm trong phép đo: tổng fill phải > 200, đo được 405.
+
+> **Phép đo sai thứ mười ba — đọc ảnh đã co.** Tôi báo hai lỗi từ thumbnail
+> 1200px của frame 1440: "khối code tràn khỏi khung" và "sidebar không có nền".
+> Đo số: `tranPhai: 0`, `clipsContent: true`, sidebar **có** bind
+> `bg-neutral-secondary`. Cả hai đều sai — ở tỉ lệ co, viền 1px và bo 12px biến
+> mất. Chụp riêng node ở `scale: 1` mới thấy đúng. **Ảnh thu nhỏ không đủ để kết
+> luận lỗi hình học; phải đo số hoặc chụp đúng tỉ lệ.**
