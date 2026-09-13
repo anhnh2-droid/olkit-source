@@ -24,6 +24,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Khung xám mô phỏng hình dạng nội dung sắp hiện ra."
+  [nenDung]="[
+    'Tải danh sách, thẻ, bảng — biết trước bố cục',
+    'Muốn tránh nội dung nhảy khi tải xong',
+    'Chờ lâu hơn một giây',
+  ]"
+  [khongNen]="[
+    'Chỉ chờ một nút phản hồi',
+    'Không biết nội dung sắp hiện có hình dạng thế nào',
+    'Việc chạy ngầm, người dùng không đợi',
+  ]"
+  [dungThay]="[
+    { ten: 'Spinner', duong: '/spinner', vi: 'chờ một thao tác nhỏ' },
+    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

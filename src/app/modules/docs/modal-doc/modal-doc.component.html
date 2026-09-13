@@ -30,6 +30,25 @@
   </ol-modal>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Lớp phủ toàn màn, chặn thao tác phía sau cho tới khi người dùng trả lời."
+  [nenDung]="[
+    'Cần xác nhận trước một hành động không lùi được',
+    'Biểu mẫu ngắn phải điền xong mới đi tiếp',
+    'Nội dung quan trọng hơn trang đang xem',
+  ]"
+  [khongNen]="[
+    'Chỉ báo kết quả một thao tác vừa xong',
+    'Nội dung dài, nhiều trường, cuộn nhiều',
+    'Thông tin phụ trợ cho một phần tử cụ thể',
+  ]"
+  [dungThay]="[
+    { ten: 'Toast', duong: '/toast', vi: 'báo kết quả, tự tắt, không chặn' },
+    { ten: 'Drawer', duong: '/drawer', vi: 'nội dung dài, trượt từ cạnh màn hình' },
+    { ten: 'Popover', duong: '/popover', vi: 'chú thích neo vào một phần tử' },
+  ]"
+/>
+
 <!-- 1. Default Modal -->
 <app-doc-example
   title="1. Default Modal"

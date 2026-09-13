@@ -1,0 +1,59 @@
+<section class="mb-10 rounded-md border border-default bg-neutral-secondary p-6">
+  <h2 class="mb-2 text-xl font-bold text-heading">Khi nào dùng</h2>
+  @if (tomTat()) {
+    <p class="mb-5 max-w-3xl text-sm leading-relaxed text-body">{{ tomTat() }}</p>
+  }
+
+  <div class="grid gap-5 md:grid-cols-2">
+    @if (nenDung().length) {
+      <div>
+        <p class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-fg-success-strong">
+          <ol-icon name="check-circle" size="sm" />
+          Nên dùng khi
+        </p>
+        <ul class="space-y-1.5">
+          @for (m of nenDung(); track m) {
+            <li class="flex gap-2 text-sm text-body">
+              <span class="mt-1.5 size-1 shrink-0 rounded-full bg-success-surface"></span>
+              <span>{{ m }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (khongNen().length) {
+      <div>
+        <p class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-fg-danger-strong">
+          <ol-icon name="close-circle" size="sm" />
+          Không nên dùng khi
+        </p>
+        <ul class="space-y-1.5">
+          @for (m of khongNen(); track m) {
+            <li class="flex gap-2 text-sm text-body">
+              <span class="mt-1.5 size-1 shrink-0 rounded-full bg-danger-surface"></span>
+              <span>{{ m }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  @if (dungThay().length) {
+    <div class="mt-5 border-t border-default pt-4">
+      <p class="mb-2 text-sm font-semibold text-heading">Dùng thay bằng</p>
+      <div class="flex flex-wrap gap-2">
+        @for (t of dungThay(); track t.duong) {
+          <a
+            [routerLink]="t.duong"
+            class="inline-flex items-center gap-1.5 rounded-md border border-default bg-neutral-primary px-3 py-1.5 text-sm transition-colors hover:border-brand-subtle"
+          >
+            <span class="font-medium text-fg-brand">{{ t.ten }}</span>
+            <span class="text-body-subtle">— {{ t.vi }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  }
+</section>

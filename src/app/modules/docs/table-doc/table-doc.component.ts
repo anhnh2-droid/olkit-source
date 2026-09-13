@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -66,6 +67,7 @@ export interface StudentScoreRecord {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     TableComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

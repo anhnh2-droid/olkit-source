@@ -37,6 +37,24 @@
   </ol-tabs>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Chuyển qua lại giữa vài nhóm nội dung ngang hàng, mỗi lúc chỉ xem một nhóm."
+  [nenDung]="[
+    'Hai đến bảy nhóm nội dung ngang hàng nhau',
+    'Người dùng chỉ cần xem một nhóm mỗi lúc',
+    'Chuyển nhóm không làm mất dữ liệu đang nhập',
+  ]"
+  [khongNen]="[
+    'Các phần có thứ tự bắt buộc, phải làm xong bước trước',
+    'Quá nhiều nhóm khiến thanh tab phải cuộn ngang',
+    'Người dùng cần so sánh nội dung giữa các nhóm',
+  ]"
+  [dungThay]="[
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước có thứ tự và trạng thái' },
+    { ten: 'Accordion', duong: '/accordion', vi: 'nhiều mục, có thể mở cùng lúc' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5248:3534) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

@@ -13,6 +13,24 @@
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — chỉ lo phần đóng mở, không lo tiêu đề hay quản lý nhóm."
+  [nenDung]="[
+    'Cần ẩn hiện đúng một khối nội dung',
+    'Tự dựng tiêu đề và nút bấm riêng',
+    'Nhiều khối mở cùng lúc, không loại trừ nhau',
+  ]"
+  [khongNen]="[
+    'Có nhiều mục gập kèm tiêu đề sẵn',
+    'Cần mở một mục thì tự đóng mục khác',
+    'Chỉ muốn giấu nội dung phụ sau một dòng chữ ngắn',
+  ]"
+  [dungThay]="[
+    { ten: 'Accordion', duong: '/accordion', vi: 'nhiều mục kèm tiêu đề, quản lý nhóm' },
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn hiện nổi khi bấm' },
+  ]"
+/>
+
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">

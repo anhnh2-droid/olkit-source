@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -40,6 +41,7 @@ export interface TimelineEvent {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

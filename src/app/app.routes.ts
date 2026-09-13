@@ -8,6 +8,13 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
+        path: 'bat-dau',
+        loadComponent: () =>
+          import('./modules/docs/bat-dau-doc/bat-dau-doc.component').then(
+            (m) => m.BatDauDocComponent,
+          ),
+      },
+      {
         path: 'dashboard',
         loadComponent: () =>
           import('./modules/docs/dashboard-doc/dashboard-doc.component').then(

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import {
   PopoverComponent,
@@ -33,6 +34,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './popover-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

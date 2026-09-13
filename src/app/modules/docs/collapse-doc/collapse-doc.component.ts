@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CollapseComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
@@ -19,6 +20,7 @@ import {
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './collapse-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

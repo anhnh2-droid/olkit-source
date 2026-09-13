@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+  ElementRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ButtonComponent, IconComponent } from '@edmicro/olkit';
@@ -27,6 +36,69 @@ export class DocExampleComponent {
 
   readonly enableViewport = input<boolean>(true);
   readonly viewport = signal<'desktop' | 'tablet' | 'mobile'>('desktop');
+
+  /**
+   * Khung nội dung thật, để đọc HTML đã render mà đổ sang iframe.
+   *
+   * BUG-003: `@container` không làm gì vì thư viện dùng media query (`md:`,
+   * `lg:`) — media query tính theo bề rộng CỬA SỔ, không theo container. Nên
+   * bấm Mobile chỉ bóp khung: đo được `ol-card` giữ `flex-direction: row` trong
+   * khung 375px.
+   *
+   * Cách sửa: ở chế độ Tablet/Mobile, chụp `innerHTML` của khung rồi đổ vào một
+   * `<iframe>` rộng đúng 375/768px kèm chính stylesheet của trang. Iframe có
+   * viewport riêng nên media query chạy đúng.
+   */
+  readonly khungNoiDung = viewChild<ElementRef<HTMLElement>>('khungNoiDung');
+
+  /** HTML đổ vào iframe; rỗng nghĩa là đang ở chế độ Desktop (không dùng iframe). */
+  readonly srcdoc = signal<string>('');
+
+  /**
+   * CSS của trang, để iframe có đúng stylesheet olkit.
+   *
+   * Phải lấy CẢ HAI dạng: bản build dùng `<link rel=stylesheet>`, còn dev server
+   * nhúng thẳng `<style>` — lượt đo đầu chỉ lấy `<link>` nên iframe có **0
+   * stylesheet**, media query không kích hoạt và card vẫn `flex-direction: row`.
+   */
+  private cssCuaTrang(): string {
+    const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map(
+      (l) => `<link rel="stylesheet" href="${l.href}">`,
+    );
+    const styles = [...document.querySelectorAll('style')].map(
+      (s) => `<style>${s.textContent}</style>`,
+    );
+    return [...links, ...styles].join('\n');
+  }
+
+  /** Dựng lại srcdoc từ nội dung đang render. */
+  private dungSrcdoc(): void {
+    const el = this.khungNoiDung()?.nativeElement;
+    if (!el || this.viewport() === 'desktop') {
+      this.srcdoc.set('');
+      return;
+    }
+    const toi = this.previewDark() ? ' class="dark"' : '';
+    const doc =
+      `<!doctype html><html${toi}><head><meta charset="utf-8">${this.cssCuaTrang()}` +
+      `<style>body{margin:0;padding:16px;background:transparent}</style></head>` +
+      `<body>${el.innerHTML}</body></html>`;
+
+    // Cờ để template vẽ thẻ <iframe>; nội dung KHÔNG đi qua binding.
+    this.srcdoc.set(doc);
+
+    // Angular sanitize `[srcdoc]` và **lọc sạch cả `<link>` lẫn `<style>`** —
+    // đo được srcdoc dài 1459 ký tự mà 0 thẻ link, 0 thẻ style, nên iframe có 0
+    // stylesheet và media query không kích hoạt. Ghi thẳng vào thuộc tính DOM
+    // sau khi template đã vẽ xong thẻ.
+    setTimeout(() => {
+      const fr = this.khungIframe()?.nativeElement;
+      if (fr) fr.srcdoc = doc;
+    }, 0);
+  }
+
+  /** Thẻ iframe, để ghi `srcdoc` thẳng vào DOM (bỏ qua sanitizer). */
+  readonly khungIframe = viewChild<ElementRef<HTMLIFrameElement>>('khungIframe');
   readonly showCode = signal<boolean>(false);
   readonly activeTab = signal<'html' | 'ts'>('html');
   readonly copied = signal<boolean>(false);
@@ -83,6 +155,8 @@ export class DocExampleComponent {
 
   setViewport(mode: 'desktop' | 'tablet' | 'mobile'): void {
     this.viewport.set(mode);
+    // Chờ Angular vẽ xong khung mới chụp nội dung.
+    setTimeout(() => this.dungSrcdoc(), 0);
   }
 
   readonly effectiveTsCode = computed<string>(() => {

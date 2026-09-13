@@ -38,6 +38,24 @@
   </div>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Chú thích một dòng, hiện khi rê chuột hoặc focus bàn phím."
+  [nenDung]="[
+    'Giải thích nút chỉ có icon',
+    'Nói rõ nghĩa một nhãn viết tắt',
+    'Bổ sung thông tin không bắt buộc đọc',
+  ]"
+  [khongNen]="[
+    'Nội dung có nút bấm hoặc liên kết',
+    'Thông tin bắt buộc phải đọc mới thao tác đúng',
+    'Trên thiết bị cảm ứng — không có thao tác rê chuột',
+  ]"
+  [dungThay]="[
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung dài, có thể tương tác' },
+    { ten: 'Helper', duong: '/forms', vi: 'chú thích luôn hiện dưới ô nhập' },
+  ]"
+/>
+
 <!-- 1. Basic Tooltip -->
 <app-doc-example
   title="1. Tooltip cơ bản (Basic Tooltip)"

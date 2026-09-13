@@ -40,6 +40,25 @@
   </ol-button>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Nút bấm để thực hiện một hành động — không phải để đi tới trang khác."
+  [nenDung]="[
+    'Gửi biểu mẫu, lưu, xoá, mở hộp thoại',
+    'Hành động xảy ra ngay trên trang hiện tại',
+    'Cần nhấn mạnh hành động chính bằng màu brand',
+  ]"
+  [khongNen]="[
+    'Thực chất là điều hướng sang trang khác',
+    'Có quá ba nút chính cạnh nhau trên một vùng',
+    'Chỉ để chuyển trạng thái bật/tắt',
+  ]"
+  [dungThay]="[
+    { ten: 'Breadcrumb', duong: '/breadcrumb', vi: 'điều hướng theo cấp' },
+    { ten: 'Toggle', duong: '/toggle', vi: 'bật/tắt một trạng thái' },
+    { ten: 'Button group', duong: '/button-group', vi: 'nhóm nút liên quan dính liền' },
+  ]"
+/>
+
 <!-- 1. Download App Buttons (Figma 1146:24595) -->
 <app-doc-example
   title="1. Download App Buttons (Figma Node 1146:24595)"

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { BadgeComponent, IconComponent } from '@edmicro/olkit';
@@ -26,6 +27,7 @@ import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/do
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

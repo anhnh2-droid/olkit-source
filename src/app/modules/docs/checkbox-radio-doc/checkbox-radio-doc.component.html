@@ -33,6 +33,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Ô chọn trong biểu mẫu: checkbox chọn nhiều, radio chọn một."
+  [nenDung]="[
+    'Người dùng chọn xong rồi mới bấm Lưu hoặc Gửi',
+    'Cần chọn nhiều mục cùng lúc (checkbox)',
+    'Chọn đúng một trong vài lựa chọn thấy hết (radio)',
+  ]"
+  [khongNen]="[
+    'Thay đổi có hiệu lực ngay khi bấm',
+    'Danh sách lựa chọn quá dài để hiện hết',
+    'Chỉ bật/tắt một tính năng',
+  ]"
+  [dungThay]="[
+    { ten: 'Toggle', duong: '/toggle', vi: 'có hiệu lực ngay' },
+    { ten: 'Select', duong: '/forms', vi: 'danh sách dài, chọn một' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

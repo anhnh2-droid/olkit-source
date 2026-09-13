@@ -25,6 +25,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Vòng xoay báo đang xử lý, không biết trước bao lâu."
+  [nenDung]="[
+    'Gửi biểu mẫu, chờ máy chủ trả lời',
+    'Việc ngắn, dưới vài giây',
+    'Chỉ một vùng nhỏ đang chờ, phần còn lại vẫn dùng được',
+  ]"
+  [khongNen]="[
+    'Biết trước phần trăm hoàn thành',
+    'Chờ tải cả một trang nội dung',
+    'Chờ lâu mà không có phản hồi gì thêm',
+  ]"
+  [dungThay]="[
+    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
+    { ten: 'Skeleton', duong: '/skeleton', vi: 'chờ tải cả khối nội dung' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

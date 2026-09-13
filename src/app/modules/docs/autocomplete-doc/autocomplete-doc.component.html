@@ -38,6 +38,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Ô nhập kèm gợi ý lọc theo chữ đang gõ."
+  [nenDung]="[
+    'Danh sách dài, người dùng nhớ một phần tên',
+    'Chọn tỉnh thành, trường học, môn học',
+    'Cho phép nhập giá trị chưa có trong danh sách',
+  ]"
+  [khongNen]="[
+    'Chỉ vài lựa chọn cố định',
+    'Người dùng không biết trước có những gì để gõ',
+    'Cần chọn nhiều giá trị cùng lúc theo nhóm',
+  ]"
+  [dungThay]="[
+    { ten: 'Select', duong: '/forms', vi: 'ít lựa chọn, cố định' },
+    { ten: 'Tag input', duong: '/forms', vi: 'nhập nhiều giá trị dạng thẻ' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

@@ -33,6 +33,25 @@
   </ol-banner>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Dải thông báo cấp trang, thường ở sát mép trên hoặc dưới."
+  [nenDung]="[
+    'Thông báo áp cho cả trang: bảo trì, phiên bản mới',
+    'Cần người dùng thấy dù đang ở phần nào của trang',
+    'Có thể đóng và không hiện lại',
+  ]"
+  [khongNen]="[
+    'Thông báo chỉ liên quan tới một vùng nội dung',
+    'Báo kết quả một thao tác vừa xong',
+    'Buộc người dùng trả lời mới đi tiếp',
+  ]"
+  [dungThay]="[
+    { ten: 'Alert', duong: '/alerts', vi: 'cảnh báo trong dòng nội dung' },
+    { ten: 'Toast', duong: '/toast', vi: 'báo kết quả, tự tắt' },
+    { ten: 'Modal', duong: '/modal', vi: 'buộc trả lời' },
+  ]"
+/>
+
 <!-- 1. Basic Usage -->
 <app-doc-example
   title="1. Basic Usage"

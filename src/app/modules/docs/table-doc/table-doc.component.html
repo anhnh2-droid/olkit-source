@@ -46,6 +46,24 @@
   </ol-table>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Bảng dữ liệu nhiều dòng nhiều cột, so sánh theo hàng và theo cột."
+  [nenDung]="[
+    'Dữ liệu có nhiều thuộc tính cần so sánh',
+    'Người dùng cần sắp xếp hoặc quét nhanh theo cột',
+    'Danh sách điểm, danh sách học sinh, báo cáo',
+  ]"
+  [khongNen]="[
+    'Mỗi mục chỉ có một hai thông tin',
+    'Nội dung chủ yếu là hình ảnh',
+    'Trên màn hình hẹp mà bảng có nhiều hơn ba cột',
+  ]"
+  [dungThay]="[
+    { ten: 'List group', duong: '/list-group', vi: 'danh sách đơn giản, một dòng một mục' },
+    { ten: 'Card', duong: '/card', vi: 'mỗi mục là một khối có ảnh và mô tả' },
+  ]"
+/>
+
 <!-- 1. INTERACTIVE TABLE WITH TOOLBAR, FILTERS & PAGINATION -->
 <app-doc-example
   title="1. Bảng Quản Lý Bài Tập & Điểm Số (Interactive Table)"

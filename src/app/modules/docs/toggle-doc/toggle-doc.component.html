@@ -29,6 +29,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Công tắc bật/tắt, thay đổi có hiệu lực ngay lập tức."
+  [nenDung]="[
+    'Bật/tắt thông báo, chế độ tối, quyền riêng tư',
+    'Thay đổi áp dụng ngay, không cần bấm Lưu',
+    'Chỉ có đúng hai trạng thái',
+  ]"
+  [khongNen]="[
+    'Thay đổi chỉ có hiệu lực sau khi bấm Lưu',
+    'Chọn nhiều mục trong một danh sách',
+    'Có ba trạng thái trở lên',
+  ]"
+  [dungThay]="[
+    { ten: 'Checkbox', duong: '/checkbox-radio', vi: 'chọn trong biểu mẫu, cần bấm Lưu' },
+    { ten: 'Radio', duong: '/checkbox-radio', vi: 'chọn một trong nhiều' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

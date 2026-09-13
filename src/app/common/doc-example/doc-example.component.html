@@ -94,23 +94,46 @@
 
   <!-- Live Preview Area -->
   <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
-    <!-- Cảnh báo phải nằm TRONG khung, ngay trên nội dung: người bấm Tablet /
-         Mobile cần biết ngay rằng khung chỉ hẹp lại, breakpoint không đổi. -->
+    <!-- Không còn cảnh báo "khung chỉ thu hẹp bề rộng": iframe bên dưới có
+         viewport riêng nên breakpoint md:/lg: chạy đúng. Giữ một dòng ghi khổ
+         đang xem để người đọc biết mình đang ở đâu. -->
     @if (viewport() !== 'desktop') {
-      <p
-        class="mx-auto mb-3 flex max-w-[768px] items-start gap-2 rounded-md border border-warning-subtle bg-warning-soft px-3 py-2 text-xs text-fg-warning-strong"
-      >
-        <ol-icon name="danger-circle" size="xs" class="mt-0.5 shrink-0" />
-        <span>
-          Khung chỉ <strong>thu hẹp bề rộng</strong>. Component olkit dùng media query
-          (<code>md:</code>, <code>lg:</code>) nên breakpoint vẫn tính theo bề rộng cửa sổ thật —
-          muốn xem bố cục responsive đúng thì thu nhỏ cửa sổ trình duyệt.
-        </span>
+      <p class="mb-3 text-center text-xs text-body-subtle">
+        Đang xem ở khổ
+        <strong class="text-heading">{{ viewport() === 'mobile' ? '375px' : '768px' }}</strong> —
+        breakpoint của component tính theo khổ này.
       </p>
     }
-    <div [class]="previewContainerClass()" [style]="previewStyle()">
+    <!-- Nội dung THẬT. Ở chế độ Tablet/Mobile nó bị ẩn khỏi tầm nhìn nhưng
+         PHẢI còn trong DOM: iframe đọc `innerHTML` của chính khối này. Dùng
+         `absolute + invisible` chứ không `display:none` — `display:none` thì
+         component con không render và `innerHTML` sẽ rỗng. -->
+    <div
+      #khungNoiDung
+      [class]="previewContainerClass()"
+      [style]="previewStyle()"
+      [class.pointer-events-none]="!!srcdoc()"
+      [class.absolute]="!!srcdoc()"
+      [class.invisible]="!!srcdoc()"
+      [attr.aria-hidden]="!!srcdoc() || null"
+    >
       <ng-content />
     </div>
+
+    @if (srcdoc(); as doc) {
+      <!-- Iframe có VIEWPORT RIÊNG nên media query `md:`/`lg:` của thư viện
+           chạy đúng theo 375/768px, thay vì theo bề rộng cửa sổ thật.
+
+           `box-content` là bắt buộc: mặc định `border-box` khiến viền 1px mỗi
+           bên ăn vào bề rộng, viewport bên trong chỉ còn **766px** — thiếu 2px
+           so với ngưỡng `md` (768px) nên breakpoint tablet không kích hoạt. -->
+      <iframe
+        #khungIframe
+        [style.width.px]="viewport() === 'mobile' ? 375 : 768"
+        class="mx-auto block h-[32rem] max-w-full rounded-lg border border-default bg-neutral-secondary shadow-md transition-all duration-300 box-content"
+        title="Xem trước ở khổ {{ viewport() === 'mobile' ? '375px' : '768px' }}"
+      ></iframe>
+    }
   </div>
 
   <!-- Code Block Section (Expandable with Line-by-line selection) -->

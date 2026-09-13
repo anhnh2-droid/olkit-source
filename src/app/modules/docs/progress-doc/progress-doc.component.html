@@ -26,6 +26,25 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Thanh thể hiện phần trăm hoàn thành của một việc đang chạy."
+  [nenDung]="[
+    'Biết trước tổng khối lượng: tải lên, chấm bài, đồng bộ',
+    'Việc chạy lâu, người dùng cần biết còn bao nhiêu',
+    'Thể hiện mức độ hoàn thành một mục tiêu',
+  ]"
+  [khongNen]="[
+    'Không biết việc kéo dài bao lâu',
+    'Việc xong trong dưới một giây',
+    'Đang thể hiện các bước rời rạc, không phải phần trăm',
+  ]"
+  [dungThay]="[
+    { ten: 'Spinner', duong: '/spinner', vi: 'không biết trước thời gian' },
+    { ten: 'Skeleton', duong: '/skeleton', vi: 'chờ tải nội dung trang' },
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước rời rạc' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

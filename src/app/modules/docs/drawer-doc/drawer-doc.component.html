@@ -31,6 +31,24 @@
   </ol-drawer>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Ngăn kéo trượt từ một cạnh màn hình, phủ lên nội dung nhưng giữ ngữ cảnh phía sau."
+  [nenDung]="[
+    'Bộ lọc, cài đặt, giỏ hàng — nội dung dài cần cuộn',
+    'Menu điều hướng trên màn hình hẹp',
+    'Xem chi tiết một mục mà không rời danh sách',
+  ]"
+  [khongNen]="[
+    'Chỉ cần một câu hỏi có/không',
+    'Nội dung rất ngắn, một hai dòng',
+    'Người dùng cần so sánh với nội dung phía sau',
+  ]"
+  [dungThay]="[
+    { ten: 'Modal', duong: '/modal', vi: 'xác nhận ngắn, buộc trả lời' },
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn neo vào phần tử' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & quy chuẩn -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

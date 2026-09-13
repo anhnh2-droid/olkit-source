@@ -33,6 +33,24 @@
   >
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Nhãn nhỏ gắn kèm nội dung khác để chỉ trạng thái hoặc phân loại."
+  [nenDung]="[
+    'Trạng thái ngắn: Mới, Đã nộp, Hết hạn',
+    'Đếm số chưa đọc trên icon',
+    'Phân loại một mục trong danh sách',
+  ]"
+  [khongNen]="[
+    'Chữ dài hơn hai ba từ',
+    'Cần bấm để mở một hành động',
+    'Là thông báo độc lập, không gắn với nội dung nào',
+  ]"
+  [dungThay]="[
+    { ten: 'Button', duong: '/buttons', vi: 'cần bấm để làm gì đó' },
+    { ten: 'Alert', duong: '/alerts', vi: 'thông báo độc lập' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

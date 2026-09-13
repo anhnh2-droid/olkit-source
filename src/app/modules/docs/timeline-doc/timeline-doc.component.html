@@ -28,6 +28,24 @@
   </ol-timeline>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Chuỗi sự kiện theo thời gian, mỗi mốc có ngày và mô tả."
+  [nenDung]="[
+    'Lịch sử hoạt động, nhật ký thay đổi',
+    'Các mốc đã xảy ra, xếp theo thời gian',
+    'Người dùng cần thấy trình tự trước sau',
+  ]"
+  [khongNen]="[
+    'Các bước người dùng phải làm theo thứ tự',
+    'Danh sách không có yếu tố thời gian',
+    'Chỉ có hai ba mốc',
+  ]"
+  [dungThay]="[
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước cần làm, có trạng thái' },
+    { ten: 'List group', duong: '/list-group', vi: 'danh sách không theo thời gian' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

@@ -42,7 +42,7 @@ describe('LayoutComponent — sidebar', () => {
       'HIỂN THỊ',
       'PHẢN HỒI',
     ]);
-    expect(nhom.map((n) => n.items.length)).toEqual([10, 8, 8, 8, 13, 12]);
+    expect(nhom.map((n) => n.items.length)).toEqual([11, 8, 8, 8, 13, 12]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */

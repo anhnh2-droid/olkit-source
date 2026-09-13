@@ -31,6 +31,24 @@
   </ol-stepper>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Quy trình nhiều bước theo thứ tự, mỗi bước có trạng thái chưa làm / đang làm / xong."
+  [nenDung]="[
+    'Đăng ký, thanh toán, nộp hồ sơ nhiều bước',
+    'Người dùng cần biết còn bao nhiêu bước nữa',
+    'Bước sau phụ thuộc dữ liệu bước trước',
+  ]"
+  [khongNen]="[
+    'Các phần ngang hàng, xem theo thứ tự nào cũng được',
+    'Chỉ có hai bước — dùng một biểu mẫu là đủ',
+    'Không có khái niệm hoàn thành từng phần',
+  ]"
+  [dungThay]="[
+    { ten: 'Tabs', duong: '/tabs', vi: 'nhóm ngang hàng, không có thứ tự' },
+    { ten: 'Progress', duong: '/progress', vi: 'chỉ hiển thị phần trăm tiến độ' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

@@ -34,6 +34,24 @@
   </ol-list-group>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Danh sách các mục ngang hàng, mỗi mục một dòng."
+  [nenDung]="[
+    'Danh sách gọn: chương, mục lục, cài đặt',
+    'Mỗi mục chỉ cần một hai dòng chữ',
+    'Mục có thể bấm để đi tới hoặc chọn',
+  ]"
+  [khongNen]="[
+    'Mỗi mục có ảnh và nhiều thông tin',
+    'Cần so sánh nhiều thuộc tính giữa các mục',
+    'Danh sách rất dài cần phân trang',
+  ]"
+  [dungThay]="[
+    { ten: 'Card', duong: '/card', vi: 'mục có ảnh và mô tả' },
+    { ten: 'Table', duong: '/table', vi: 'so sánh nhiều cột' },
+  ]"
+/>
+
 <!-- 1. INTERACTIVE LIST WITH ACTIVE/DISABLED STATES -->
 <app-doc-example
   title="1. Danh Sách Tương Tác (Interactive List)"

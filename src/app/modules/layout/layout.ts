@@ -126,6 +126,7 @@ export class LayoutComponent {
 
   // NỀN TẢNG (Foundation)
   readonly foundationList: ComponentMenuItem[] = [
+    { id: 'bat-dau', name: 'Bắt đầu (Getting started)', path: '/bat-dau', icon: 'rocket' },
     { id: 'colors', name: 'Colors (Màu sắc)', path: '/colors', icon: 'palette' },
     { id: 'typography', name: 'Typography (Kiểu chữ)', path: '/typography', icon: 'book' },
     { id: 'spacing', name: 'Spacing (Khoảng cách)', path: '/spacing', icon: 'ruler' },

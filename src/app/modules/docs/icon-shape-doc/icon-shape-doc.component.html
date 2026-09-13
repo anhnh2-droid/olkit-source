@@ -92,6 +92,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Khung tròn hoặc vuông bọc quanh một icon, có màu nền theo ngữ nghĩa."
+  [nenDung]="[
+    'Nhấn mạnh icon trong danh sách tính năng',
+    'Icon cần nền màu để phân loại theo trạng thái',
+    'Ô đầu của một mục danh sách',
+  ]"
+  [khongNen]="[
+    'Icon chỉ là trang trí trong dòng chữ',
+    'Đại diện cho một người',
+    'Icon nằm bên trong nút',
+  ]"
+  [dungThay]="[
+    { ten: 'Icon', duong: '/icons', vi: 'icon trần, không khung' },
+    { ten: 'Avatar', duong: '/avatar', vi: 'đại diện cho người' },
+  ]"
+/>
+
 <!-- 1. LIVE INTERACTIVE PLAYGROUND -->
 <app-doc-example
   title="1. Trình thử nghiệm trực quan (Interactive Playground)"

@@ -9,6 +9,11 @@
      lại và chỉ cái CUỐI sống, hai cái trước mất im lặng: đo được `rounded="xl"`
      ra 0px, mà `xl` chính là mặc định của component.
 
+     `flex-col` phải bật LUÔN, không chỉ khi dọc: `flex` mặc định đã là `row`,
+     nên `flex md:flex-row` cho ra thẻ NGANG ở mọi khổ và `md:` thành thừa. Ý đồ
+     là dọc trên điện thoại, ngang từ md trở lên — đo trong iframe 375px xác
+     nhận trước khi sửa: `flex-direction` vẫn `row`.
+
      `flat` và `outline` KHÔNG có nguồn Figma — `ol-card` #1149:34153 chỉ có
      trục `Type` là 16 bố cục, không có trục kiểu tô. Chúng là quy ước của code,
      đặc tả duy nhất là chữ trong bảng API docs: flat "không bóng, không viền",
@@ -18,7 +23,7 @@
   [class.border]="variant() !== 'flat'"
   [class.border-0]="variant() === 'flat'"
   [class.flex]="horizontal()"
-  [class.flex-col]="!horizontal()"
+  [class.flex-col]="true"
   [class.md:flex-row]="horizontal()"
   [class.rounded-none]="rounded() === 'none'"
   [class.rounded-sm]="rounded() === 'sm'"
