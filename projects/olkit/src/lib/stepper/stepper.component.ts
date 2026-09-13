@@ -12,12 +12,7 @@ import { StepItemComponent } from './step-item.component';
 import { IconComponent } from '../icon/icon.component';
 
 export type StepperVariant =
-  | 'default'
-  | 'only-icons'
-  | 'icons-text'
-  | 'with-dots'
-  | 'vertical'
-  | 'cards';
+  'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 export type StepperBreakpoint = 'desktop' | 'mobile';
@@ -42,7 +37,11 @@ export class StepperComponent {
   readonly steps = contentChildren(StepItemComponent);
 
   readonly isVertical = computed(() => {
-    return this.orientation() === 'vertical' || this.variant() === 'vertical' || this.variant() === 'cards';
+    return (
+      this.orientation() === 'vertical' ||
+      this.variant() === 'vertical' ||
+      this.variant() === 'cards'
+    );
   });
 
   readonly isHorizontal = computed(() => !this.isVertical());
@@ -86,4 +85,3 @@ export class StepperComponent {
     }
   }
 }
-

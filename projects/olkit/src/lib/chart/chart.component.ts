@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   ChartType,
@@ -212,7 +206,8 @@ export class ChartComponent {
       const sIdx = this.series().findIndex((orig) => orig.name === s.name);
       const points = s.data.map((val, i) => {
         const x = this.padding.left + (count > 1 ? i * dx : this.innerWidth() / 2);
-        const y = this.padding.top + this.innerHeight() - ((val - min) / range) * this.innerHeight();
+        const y =
+          this.padding.top + this.innerHeight() - ((val - min) / range) * this.innerHeight();
         return { x, y, value: val, category: cats[i] || `Mục ${i + 1}` };
       });
 
@@ -236,7 +231,7 @@ export class ChartComponent {
       } else {
         linePathD = points.reduce(
           (acc, p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `${acc} L ${p.x} ${p.y}`),
-          ''
+          '',
         );
       }
 
@@ -612,8 +607,7 @@ export class ChartComponent {
       const color = s.color || this.defaultPalette[sIdx % this.defaultPalette.length];
       const points = s.data.map((p) => {
         const cx = this.padding.left + (p.x / xMax) * this.innerWidth();
-        const cy =
-          this.padding.top + this.innerHeight() - (p.y / yMax) * this.innerHeight();
+        const cy = this.padding.top + this.innerHeight() - (p.y / yMax) * this.innerHeight();
         return {
           ...p,
           cx,
@@ -671,7 +665,7 @@ export class ChartComponent {
             ratio,
             opacity: 0.15 + ratio * 0.85,
           };
-        })
+        }),
       ),
     };
   });
@@ -767,4 +761,3 @@ export class ChartComponent {
     });
   });
 }
-

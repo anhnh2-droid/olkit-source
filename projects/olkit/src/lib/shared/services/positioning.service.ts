@@ -55,7 +55,7 @@ export class PositioningService {
   public async computePosition(
     reference: HTMLElement,
     floating: HTMLElement,
-    options: PositioningOptions = {}
+    options: PositioningOptions = {},
   ): Promise<PositionedCoordinates> {
     const {
       placement = 'bottom',
@@ -82,7 +82,7 @@ export class PositioningService {
       middlewares.push(
         shift({
           padding: 8,
-        })
+        }),
       );
     }
 
@@ -92,7 +92,7 @@ export class PositioningService {
         arrow({
           element: arrowElement,
           padding: 8,
-        })
+        }),
       );
     }
 
@@ -107,11 +107,7 @@ export class PositioningService {
       strategy: 'absolute',
     };
 
-    const result: ComputePositionReturn = await computePosition(
-      reference,
-      floating,
-      config
-    );
+    const result: ComputePositionReturn = await computePosition(reference, floating, config);
 
     return {
       x: result.x,
@@ -135,14 +131,10 @@ export class PositioningService {
     reference: HTMLElement,
     floating: HTMLElement,
     updateCallback: (coordinates: PositionedCoordinates) => void,
-    options: PositioningOptions = {}
+    options: PositioningOptions = {},
   ): () => void {
     return autoUpdate(reference, floating, async () => {
-      const coordinates = await this.computePosition(
-        reference,
-        floating,
-        options
-      );
+      const coordinates = await this.computePosition(reference, floating, options);
       updateCallback(coordinates);
     });
   }
@@ -152,10 +144,7 @@ export class PositioningService {
    * @param floating Floating element
    * @param coordinates Positioned coordinates
    */
-  public applyPosition(
-    floating: HTMLElement,
-    coordinates: PositionedCoordinates
-  ): void {
+  public applyPosition(floating: HTMLElement, coordinates: PositionedCoordinates): void {
     Object.assign(floating.style, {
       position: coordinates.strategy,
       left: `${coordinates.x}px`,
@@ -172,7 +161,7 @@ export class PositioningService {
   public applyArrowPosition(
     arrowElement: HTMLElement,
     middlewareData: Record<string, any>,
-    placement: Placement
+    placement: Placement,
   ): void {
     if (!middlewareData['arrow']) return;
 
@@ -223,18 +212,14 @@ export class PositioningService {
   public async computeAndApply(
     reference: HTMLElement,
     floating: HTMLElement,
-    options: PositioningOptions = {}
+    options: PositioningOptions = {},
   ): Promise<PositionedCoordinates> {
     const coordinates = await this.computePosition(reference, floating, options);
     this.applyPosition(floating, coordinates);
 
     // Apply arrow position nếu có
     if (options.arrow && coordinates.middlewareData['arrow']) {
-      this.applyArrowPosition(
-        options.arrow,
-        coordinates.middlewareData,
-        coordinates.placement
-      );
+      this.applyArrowPosition(options.arrow, coordinates.middlewareData, coordinates.placement);
     }
 
     return coordinates;

@@ -2,7 +2,7 @@
  * SOLAR Icons Registry
  * Tree-shakeable with named imports
  * Auto-generated: 2026-09-11T03:16:19.939Z
- * 
+ *
  * When users only use specific icons, bundlers will tree-shake unused imports.
  */
 
@@ -7793,31 +7793,31 @@ import {
 } from '../collections/solar/weather.icons';
 
 export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
-  'chat': () => SOLAR_CHAT_ROUND_LINEAR,
-  'check': () => SOLAR_CHECK_CIRCLE_LINEAR,
-  'clock': () => SOLAR_CLOCK_CIRCLE_LINEAR,
-  'database': () => SOLAR_DATABASE_LINEAR,
+  chat: () => SOLAR_CHAT_ROUND_LINEAR,
+  check: () => SOLAR_CHECK_CIRCLE_LINEAR,
+  clock: () => SOLAR_CLOCK_CIRCLE_LINEAR,
+  database: () => SOLAR_DATABASE_LINEAR,
   'document-text': () => SOLAR_DOCUMENT_TEXT_LINEAR,
-  'filter': () => SOLAR_FILTER_LINEAR,
-  'globe': () => SOLAR_GLOBE_LINEAR,
-  'headphones': () => SOLAR_HEADPHONES_ROUND_SOUND_LINEAR,
-  'info': () => SOLAR_INFO_CIRCLE_LINEAR,
+  filter: () => SOLAR_FILTER_LINEAR,
+  globe: () => SOLAR_GLOBE_LINEAR,
+  headphones: () => SOLAR_HEADPHONES_ROUND_SOUND_LINEAR,
+  info: () => SOLAR_INFO_CIRCLE_LINEAR,
   'letter-bold': () => SOLAR_TEXT_BOLD_LINEAR,
-  'link': () => SOLAR_LINK_LINEAR,
-  'list': () => SOLAR_LIST_LINEAR,
-  'menu': () => SOLAR_HAMBURGER_MENU_LINEAR,
-  'microphone': () => SOLAR_MICROPHONE_LINEAR,
-  'minus': () => SOLAR_MINUS_CIRCLE_LINEAR,
-  'monitor': () => SOLAR_MONITOR_LINEAR,
-  'paint': () => SOLAR_PALETTE_LINEAR,
-  'phone': () => SOLAR_PHONE_LINEAR,
-  'play': () => SOLAR_PLAY_LINEAR,
-  'plus': () => SOLAR_ADD_CIRCLE_LINEAR,
-  'printer': () => SOLAR_PRINTER_LINEAR,
+  link: () => SOLAR_LINK_LINEAR,
+  list: () => SOLAR_LIST_LINEAR,
+  menu: () => SOLAR_HAMBURGER_MENU_LINEAR,
+  microphone: () => SOLAR_MICROPHONE_LINEAR,
+  minus: () => SOLAR_MINUS_CIRCLE_LINEAR,
+  monitor: () => SOLAR_MONITOR_LINEAR,
+  paint: () => SOLAR_PALETTE_LINEAR,
+  phone: () => SOLAR_PHONE_LINEAR,
+  play: () => SOLAR_PLAY_LINEAR,
+  plus: () => SOLAR_ADD_CIRCLE_LINEAR,
+  printer: () => SOLAR_PRINTER_LINEAR,
   'qr-code': () => SOLAR_QR_CODE_LINEAR,
-  'rocket': () => SOLAR_ROCKET_LINEAR,
+  rocket: () => SOLAR_ROCKET_LINEAR,
   'shield-check': () => SOLAR_SHIELD_CHECK_LINEAR,
-  'shuffle': () => SOLAR_SHUFFLE_LINEAR,
+  shuffle: () => SOLAR_SHUFFLE_LINEAR,
   'solar:4k-bold-duotone': () => SOLAR_4K_BOLD_DUOTONE,
   'solar:4k-broken': () => SOLAR_4K_BROKEN,
   'solar:4k-line-duotone': () => SOLAR_4K_LINE_DUOTONE,
@@ -7881,9 +7881,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:airbuds-case-line-duotone': () => SOLAR_AIRBUDS_CASE_LINE_DUOTONE,
   'solar:airbuds-case-linear': () => SOLAR_AIRBUDS_CASE_LINEAR,
   'solar:airbuds-case-minimalistic-bold': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_BOLD,
-  'solar:airbuds-case-minimalistic-bold-duotone': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:airbuds-case-minimalistic-bold-duotone': () =>
+    SOLAR_AIRBUDS_CASE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:airbuds-case-minimalistic-broken': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_BROKEN,
-  'solar:airbuds-case-minimalistic-line-duotone': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:airbuds-case-minimalistic-line-duotone': () =>
+    SOLAR_AIRBUDS_CASE_MINIMALISTIC_LINE_DUOTONE,
   'solar:airbuds-case-minimalistic-linear': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_LINEAR,
   'solar:airbuds-case-minimalistic-outline': () => SOLAR_AIRBUDS_CASE_MINIMALISTIC_OUTLINE,
   'solar:airbuds-case-open-bold': () => SOLAR_AIRBUDS_CASE_OPEN_BOLD,
@@ -8063,9 +8065,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:archive-down-line-duotone': () => SOLAR_ARCHIVE_DOWN_LINE_DUOTONE,
   'solar:archive-down-linear': () => SOLAR_ARCHIVE_DOWN_LINEAR,
   'solar:archive-down-minimalistic-bold': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_BOLD,
-  'solar:archive-down-minimalistic-bold-duotone': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:archive-down-minimalistic-bold-duotone': () =>
+    SOLAR_ARCHIVE_DOWN_MINIMALISTIC_BOLD_DUOTONE,
   'solar:archive-down-minimalistic-broken': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_BROKEN,
-  'solar:archive-down-minimalistic-line-duotone': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_LINE_DUOTONE,
+  'solar:archive-down-minimalistic-line-duotone': () =>
+    SOLAR_ARCHIVE_DOWN_MINIMALISTIC_LINE_DUOTONE,
   'solar:archive-down-minimalistic-linear': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_LINEAR,
   'solar:archive-down-minimalistic-outline': () => SOLAR_ARCHIVE_DOWN_MINIMALISTIC_OUTLINE,
   'solar:archive-down-minimlistic-bold': () => SOLAR_ARCHIVE_DOWN_MINIMLISTIC_BOLD,
@@ -8348,9 +8352,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:battery-charge-line-duotone': () => SOLAR_BATTERY_CHARGE_LINE_DUOTONE,
   'solar:battery-charge-linear': () => SOLAR_BATTERY_CHARGE_LINEAR,
   'solar:battery-charge-minimalistic-bold': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_BOLD,
-  'solar:battery-charge-minimalistic-bold-duotone': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:battery-charge-minimalistic-bold-duotone': () =>
+    SOLAR_BATTERY_CHARGE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:battery-charge-minimalistic-broken': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_BROKEN,
-  'solar:battery-charge-minimalistic-line-duotone': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:battery-charge-minimalistic-line-duotone': () =>
+    SOLAR_BATTERY_CHARGE_MINIMALISTIC_LINE_DUOTONE,
   'solar:battery-charge-minimalistic-linear': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_LINEAR,
   'solar:battery-charge-minimalistic-outline': () => SOLAR_BATTERY_CHARGE_MINIMALISTIC_OUTLINE,
   'solar:battery-charge-outline': () => SOLAR_BATTERY_CHARGE_OUTLINE,
@@ -8360,9 +8366,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:battery-full-line-duotone': () => SOLAR_BATTERY_FULL_LINE_DUOTONE,
   'solar:battery-full-linear': () => SOLAR_BATTERY_FULL_LINEAR,
   'solar:battery-full-minimalistic-bold': () => SOLAR_BATTERY_FULL_MINIMALISTIC_BOLD,
-  'solar:battery-full-minimalistic-bold-duotone': () => SOLAR_BATTERY_FULL_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:battery-full-minimalistic-bold-duotone': () =>
+    SOLAR_BATTERY_FULL_MINIMALISTIC_BOLD_DUOTONE,
   'solar:battery-full-minimalistic-broken': () => SOLAR_BATTERY_FULL_MINIMALISTIC_BROKEN,
-  'solar:battery-full-minimalistic-line-duotone': () => SOLAR_BATTERY_FULL_MINIMALISTIC_LINE_DUOTONE,
+  'solar:battery-full-minimalistic-line-duotone': () =>
+    SOLAR_BATTERY_FULL_MINIMALISTIC_LINE_DUOTONE,
   'solar:battery-full-minimalistic-linear': () => SOLAR_BATTERY_FULL_MINIMALISTIC_LINEAR,
   'solar:battery-full-minimalistic-outline': () => SOLAR_BATTERY_FULL_MINIMALISTIC_OUTLINE,
   'solar:battery-full-outline': () => SOLAR_BATTERY_FULL_OUTLINE,
@@ -8372,9 +8380,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:battery-half-line-duotone': () => SOLAR_BATTERY_HALF_LINE_DUOTONE,
   'solar:battery-half-linear': () => SOLAR_BATTERY_HALF_LINEAR,
   'solar:battery-half-minimalistic-bold': () => SOLAR_BATTERY_HALF_MINIMALISTIC_BOLD,
-  'solar:battery-half-minimalistic-bold-duotone': () => SOLAR_BATTERY_HALF_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:battery-half-minimalistic-bold-duotone': () =>
+    SOLAR_BATTERY_HALF_MINIMALISTIC_BOLD_DUOTONE,
   'solar:battery-half-minimalistic-broken': () => SOLAR_BATTERY_HALF_MINIMALISTIC_BROKEN,
-  'solar:battery-half-minimalistic-line-duotone': () => SOLAR_BATTERY_HALF_MINIMALISTIC_LINE_DUOTONE,
+  'solar:battery-half-minimalistic-line-duotone': () =>
+    SOLAR_BATTERY_HALF_MINIMALISTIC_LINE_DUOTONE,
   'solar:battery-half-minimalistic-linear': () => SOLAR_BATTERY_HALF_MINIMALISTIC_LINEAR,
   'solar:battery-half-minimalistic-outline': () => SOLAR_BATTERY_HALF_MINIMALISTIC_OUTLINE,
   'solar:battery-half-outline': () => SOLAR_BATTERY_HALF_OUTLINE,
@@ -8631,9 +8641,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:book-bookmark-line-duotone': () => SOLAR_BOOK_BOOKMARK_LINE_DUOTONE,
   'solar:book-bookmark-linear': () => SOLAR_BOOK_BOOKMARK_LINEAR,
   'solar:book-bookmark-minimalistic-bold': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_BOLD,
-  'solar:book-bookmark-minimalistic-bold-duotone': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:book-bookmark-minimalistic-bold-duotone': () =>
+    SOLAR_BOOK_BOOKMARK_MINIMALISTIC_BOLD_DUOTONE,
   'solar:book-bookmark-minimalistic-broken': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_BROKEN,
-  'solar:book-bookmark-minimalistic-line-duotone': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_LINE_DUOTONE,
+  'solar:book-bookmark-minimalistic-line-duotone': () =>
+    SOLAR_BOOK_BOOKMARK_MINIMALISTIC_LINE_DUOTONE,
   'solar:book-bookmark-minimalistic-linear': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_LINEAR,
   'solar:book-bookmark-minimalistic-outline': () => SOLAR_BOOK_BOOKMARK_MINIMALISTIC_OUTLINE,
   'solar:book-bookmark-outline': () => SOLAR_BOOK_BOOKMARK_OUTLINE,
@@ -8671,9 +8683,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:bookmark-square-line-duotone': () => SOLAR_BOOKMARK_SQUARE_LINE_DUOTONE,
   'solar:bookmark-square-linear': () => SOLAR_BOOKMARK_SQUARE_LINEAR,
   'solar:bookmark-square-minimalistic-bold': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_BOLD,
-  'solar:bookmark-square-minimalistic-bold-duotone': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:bookmark-square-minimalistic-bold-duotone': () =>
+    SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:bookmark-square-minimalistic-broken': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_BROKEN,
-  'solar:bookmark-square-minimalistic-line-duotone': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:bookmark-square-minimalistic-line-duotone': () =>
+    SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_LINE_DUOTONE,
   'solar:bookmark-square-minimalistic-linear': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_LINEAR,
   'solar:bookmark-square-minimalistic-outline': () => SOLAR_BOOKMARK_SQUARE_MINIMALISTIC_OUTLINE,
   'solar:bookmark-square-outline': () => SOLAR_BOOKMARK_SQUARE_OUTLINE,
@@ -9492,9 +9506,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:cloud-snowfall-line-duotone': () => SOLAR_CLOUD_SNOWFALL_LINE_DUOTONE,
   'solar:cloud-snowfall-linear': () => SOLAR_CLOUD_SNOWFALL_LINEAR,
   'solar:cloud-snowfall-minimalistic-bold': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_BOLD,
-  'solar:cloud-snowfall-minimalistic-bold-duotone': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:cloud-snowfall-minimalistic-bold-duotone': () =>
+    SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_BOLD_DUOTONE,
   'solar:cloud-snowfall-minimalistic-broken': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_BROKEN,
-  'solar:cloud-snowfall-minimalistic-line-duotone': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_LINE_DUOTONE,
+  'solar:cloud-snowfall-minimalistic-line-duotone': () =>
+    SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_LINE_DUOTONE,
   'solar:cloud-snowfall-minimalistic-linear': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_LINEAR,
   'solar:cloud-snowfall-minimalistic-outline': () => SOLAR_CLOUD_SNOWFALL_MINIMALISTIC_OUTLINE,
   'solar:cloud-snowfall-outline': () => SOLAR_CLOUD_SNOWFALL_OUTLINE,
@@ -10053,9 +10069,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:dumbbell-large-line-duotone': () => SOLAR_DUMBBELL_LARGE_LINE_DUOTONE,
   'solar:dumbbell-large-linear': () => SOLAR_DUMBBELL_LARGE_LINEAR,
   'solar:dumbbell-large-minimalistic-bold': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_BOLD,
-  'solar:dumbbell-large-minimalistic-bold-duotone': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:dumbbell-large-minimalistic-bold-duotone': () =>
+    SOLAR_DUMBBELL_LARGE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:dumbbell-large-minimalistic-broken': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_BROKEN,
-  'solar:dumbbell-large-minimalistic-line-duotone': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:dumbbell-large-minimalistic-line-duotone': () =>
+    SOLAR_DUMBBELL_LARGE_MINIMALISTIC_LINE_DUOTONE,
   'solar:dumbbell-large-minimalistic-linear': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_LINEAR,
   'solar:dumbbell-large-minimalistic-outline': () => SOLAR_DUMBBELL_LARGE_MINIMALISTIC_OUTLINE,
   'solar:dumbbell-large-outline': () => SOLAR_DUMBBELL_LARGE_OUTLINE,
@@ -10449,7 +10467,8 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:folder-favorite-star-linear': () => SOLAR_FOLDER_FAVORITE_STAR_LINEAR,
   'solar:folder-favorite-star-outline': () => SOLAR_FOLDER_FAVORITE_STAR_OUTLINE,
   'solar:folder-favourite-bookmark-bold': () => SOLAR_FOLDER_FAVOURITE_BOOKMARK_BOLD,
-  'solar:folder-favourite-bookmark-bold-duotone': () => SOLAR_FOLDER_FAVOURITE_BOOKMARK_BOLD_DUOTONE,
+  'solar:folder-favourite-bookmark-bold-duotone': () =>
+    SOLAR_FOLDER_FAVOURITE_BOOKMARK_BOLD_DUOTONE,
   'solar:folder-favourite-star-bold-duotone': () => SOLAR_FOLDER_FAVOURITE_STAR_BOLD_DUOTONE,
   'solar:folder-line-duotone': () => SOLAR_FOLDER_LINE_DUOTONE,
   'solar:folder-linear': () => SOLAR_FOLDER_LINEAR,
@@ -11178,15 +11197,19 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:key-minimalistic-linear': () => SOLAR_KEY_MINIMALISTIC_LINEAR,
   'solar:key-minimalistic-outline': () => SOLAR_KEY_MINIMALISTIC_OUTLINE,
   'solar:key-minimalistic-square-2-bold': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_BOLD,
-  'solar:key-minimalistic-square-2-bold-duotone': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_BOLD_DUOTONE,
+  'solar:key-minimalistic-square-2-bold-duotone': () =>
+    SOLAR_KEY_MINIMALISTIC_SQUARE_2_BOLD_DUOTONE,
   'solar:key-minimalistic-square-2-broken': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_BROKEN,
-  'solar:key-minimalistic-square-2-line-duotone': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_LINE_DUOTONE,
+  'solar:key-minimalistic-square-2-line-duotone': () =>
+    SOLAR_KEY_MINIMALISTIC_SQUARE_2_LINE_DUOTONE,
   'solar:key-minimalistic-square-2-linear': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_LINEAR,
   'solar:key-minimalistic-square-2-outline': () => SOLAR_KEY_MINIMALISTIC_SQUARE_2_OUTLINE,
   'solar:key-minimalistic-square-3-bold': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_BOLD,
-  'solar:key-minimalistic-square-3-bold-duotone': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_BOLD_DUOTONE,
+  'solar:key-minimalistic-square-3-bold-duotone': () =>
+    SOLAR_KEY_MINIMALISTIC_SQUARE_3_BOLD_DUOTONE,
   'solar:key-minimalistic-square-3-broken': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_BROKEN,
-  'solar:key-minimalistic-square-3-line-duotone': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_LINE_DUOTONE,
+  'solar:key-minimalistic-square-3-line-duotone': () =>
+    SOLAR_KEY_MINIMALISTIC_SQUARE_3_LINE_DUOTONE,
   'solar:key-minimalistic-square-3-linear': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_LINEAR,
   'solar:key-minimalistic-square-3-outline': () => SOLAR_KEY_MINIMALISTIC_SQUARE_3_OUTLINE,
   'solar:key-minimalistic-square-bold': () => SOLAR_KEY_MINIMALISTIC_SQUARE_BOLD,
@@ -11378,9 +11401,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:list-arrow-down-line-duotone': () => SOLAR_LIST_ARROW_DOWN_LINE_DUOTONE,
   'solar:list-arrow-down-linear': () => SOLAR_LIST_ARROW_DOWN_LINEAR,
   'solar:list-arrow-down-minimalistic-bold': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_BOLD,
-  'solar:list-arrow-down-minimalistic-bold-duotone': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:list-arrow-down-minimalistic-bold-duotone': () =>
+    SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_BOLD_DUOTONE,
   'solar:list-arrow-down-minimalistic-broken': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_BROKEN,
-  'solar:list-arrow-down-minimalistic-line-duotone': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_LINE_DUOTONE,
+  'solar:list-arrow-down-minimalistic-line-duotone': () =>
+    SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_LINE_DUOTONE,
   'solar:list-arrow-down-minimalistic-linear': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_LINEAR,
   'solar:list-arrow-down-minimalistic-outline': () => SOLAR_LIST_ARROW_DOWN_MINIMALISTIC_OUTLINE,
   'solar:list-arrow-down-outline': () => SOLAR_LIST_ARROW_DOWN_OUTLINE,
@@ -11390,9 +11415,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:list-arrow-up-line-duotone': () => SOLAR_LIST_ARROW_UP_LINE_DUOTONE,
   'solar:list-arrow-up-linear': () => SOLAR_LIST_ARROW_UP_LINEAR,
   'solar:list-arrow-up-minimalistic-bold': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_BOLD,
-  'solar:list-arrow-up-minimalistic-bold-duotone': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:list-arrow-up-minimalistic-bold-duotone': () =>
+    SOLAR_LIST_ARROW_UP_MINIMALISTIC_BOLD_DUOTONE,
   'solar:list-arrow-up-minimalistic-broken': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_BROKEN,
-  'solar:list-arrow-up-minimalistic-line-duotone': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_LINE_DUOTONE,
+  'solar:list-arrow-up-minimalistic-line-duotone': () =>
+    SOLAR_LIST_ARROW_UP_MINIMALISTIC_LINE_DUOTONE,
   'solar:list-arrow-up-minimalistic-linear': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_LINEAR,
   'solar:list-arrow-up-minimalistic-outline': () => SOLAR_LIST_ARROW_UP_MINIMALISTIC_OUTLINE,
   'solar:list-arrow-up-outline': () => SOLAR_LIST_ARROW_UP_OUTLINE,
@@ -11477,17 +11504,25 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:lock-keyhole-line-duotone': () => SOLAR_LOCK_KEYHOLE_LINE_DUOTONE,
   'solar:lock-keyhole-linear': () => SOLAR_LOCK_KEYHOLE_LINEAR,
   'solar:lock-keyhole-minimalistic-bold': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_BOLD,
-  'solar:lock-keyhole-minimalistic-bold-duotone': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:lock-keyhole-minimalistic-bold-duotone': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:lock-keyhole-minimalistic-broken': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_BROKEN,
-  'solar:lock-keyhole-minimalistic-line-duotone': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:lock-keyhole-minimalistic-line-duotone': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_LINE_DUOTONE,
   'solar:lock-keyhole-minimalistic-linear': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_LINEAR,
   'solar:lock-keyhole-minimalistic-outline': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_OUTLINE,
-  'solar:lock-keyhole-minimalistic-unlocked-bold': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BOLD,
-  'solar:lock-keyhole-minimalistic-unlocked-bold-duotone': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BOLD_DUOTONE,
-  'solar:lock-keyhole-minimalistic-unlocked-broken': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BROKEN,
-  'solar:lock-keyhole-minimalistic-unlocked-line-duotone': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_LINE_DUOTONE,
-  'solar:lock-keyhole-minimalistic-unlocked-linear': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_LINEAR,
-  'solar:lock-keyhole-minimalistic-unlocked-outline': () => SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_OUTLINE,
+  'solar:lock-keyhole-minimalistic-unlocked-bold': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BOLD,
+  'solar:lock-keyhole-minimalistic-unlocked-bold-duotone': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BOLD_DUOTONE,
+  'solar:lock-keyhole-minimalistic-unlocked-broken': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_BROKEN,
+  'solar:lock-keyhole-minimalistic-unlocked-line-duotone': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_LINE_DUOTONE,
+  'solar:lock-keyhole-minimalistic-unlocked-linear': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_LINEAR,
+  'solar:lock-keyhole-minimalistic-unlocked-outline': () =>
+    SOLAR_LOCK_KEYHOLE_MINIMALISTIC_UNLOCKED_OUTLINE,
   'solar:lock-keyhole-outline': () => SOLAR_LOCK_KEYHOLE_OUTLINE,
   'solar:lock-keyhole-unlocked-bold': () => SOLAR_LOCK_KEYHOLE_UNLOCKED_BOLD,
   'solar:lock-keyhole-unlocked-bold-duotone': () => SOLAR_LOCK_KEYHOLE_UNLOCKED_BOLD_DUOTONE,
@@ -11767,9 +11802,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:maximize-square-line-duotone': () => SOLAR_MAXIMIZE_SQUARE_LINE_DUOTONE,
   'solar:maximize-square-linear': () => SOLAR_MAXIMIZE_SQUARE_LINEAR,
   'solar:maximize-square-minimalistic-bold': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_BOLD,
-  'solar:maximize-square-minimalistic-bold-duotone': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:maximize-square-minimalistic-bold-duotone': () =>
+    SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:maximize-square-minimalistic-broken': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_BROKEN,
-  'solar:maximize-square-minimalistic-line-duotone': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:maximize-square-minimalistic-line-duotone': () =>
+    SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_LINE_DUOTONE,
   'solar:maximize-square-minimalistic-linear': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_LINEAR,
   'solar:maximize-square-minimalistic-outline': () => SOLAR_MAXIMIZE_SQUARE_MINIMALISTIC_OUTLINE,
   'solar:maximize-square-outline': () => SOLAR_MAXIMIZE_SQUARE_OUTLINE,
@@ -11889,39 +11926,55 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:microphone-outline': () => SOLAR_MICROPHONE_OUTLINE,
   'solar:minimalistic-magnifer-bold': () => SOLAR_MINIMALISTIC_MAGNIFER_BOLD,
   'solar:minimalistic-magnifer-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_BOLD_DUOTONE,
-  'solar:minimalistic-magnifer-bug-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_BUG_BOLD_DUOTONE,
-  'solar:minimalistic-magnifer-bug-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_BUG_LINE_DUOTONE,
+  'solar:minimalistic-magnifer-bug-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_BUG_BOLD_DUOTONE,
+  'solar:minimalistic-magnifer-bug-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_BUG_LINE_DUOTONE,
   'solar:minimalistic-magnifer-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_LINE_DUOTONE,
   'solar:minimalistic-magnifer-zoom-in-bold': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_IN_BOLD,
-  'solar:minimalistic-magnifer-zoom-in-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_IN_BOLD_DUOTONE,
-  'solar:minimalistic-magnifer-zoom-in-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_IN_LINE_DUOTONE,
+  'solar:minimalistic-magnifer-zoom-in-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_IN_BOLD_DUOTONE,
+  'solar:minimalistic-magnifer-zoom-in-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_IN_LINE_DUOTONE,
   'solar:minimalistic-magnifer-zoom-out-bold': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_BOLD,
-  'solar:minimalistic-magnifer-zoom-out-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_BOLD_DUOTONE,
-  'solar:minimalistic-magnifer-zoom-out-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_LINE_DUOTONE,
+  'solar:minimalistic-magnifer-zoom-out-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_BOLD_DUOTONE,
+  'solar:minimalistic-magnifer-zoom-out-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFER_ZOOM_OUT_LINE_DUOTONE,
   'solar:minimalistic-magnifier-bold': () => SOLAR_MINIMALISTIC_MAGNIFIER_BOLD,
   'solar:minimalistic-magnifier-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_BOLD_DUOTONE,
   'solar:minimalistic-magnifier-broken': () => SOLAR_MINIMALISTIC_MAGNIFIER_BROKEN,
   'solar:minimalistic-magnifier-bug-bold': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_BOLD,
-  'solar:minimalistic-magnifier-bug-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_BOLD_DUOTONE,
+  'solar:minimalistic-magnifier-bug-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_BUG_BOLD_DUOTONE,
   'solar:minimalistic-magnifier-bug-broken': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_BROKEN,
-  'solar:minimalistic-magnifier-bug-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_LINE_DUOTONE,
+  'solar:minimalistic-magnifier-bug-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_BUG_LINE_DUOTONE,
   'solar:minimalistic-magnifier-bug-linear': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_LINEAR,
   'solar:minimalistic-magnifier-bug-outline': () => SOLAR_MINIMALISTIC_MAGNIFIER_BUG_OUTLINE,
   'solar:minimalistic-magnifier-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_LINE_DUOTONE,
   'solar:minimalistic-magnifier-linear': () => SOLAR_MINIMALISTIC_MAGNIFIER_LINEAR,
   'solar:minimalistic-magnifier-outline': () => SOLAR_MINIMALISTIC_MAGNIFIER_OUTLINE,
   'solar:minimalistic-magnifier-zoom-in-bold': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_BOLD,
-  'solar:minimalistic-magnifier-zoom-in-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_BOLD_DUOTONE,
+  'solar:minimalistic-magnifier-zoom-in-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_BOLD_DUOTONE,
   'solar:minimalistic-magnifier-zoom-in-broken': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_BROKEN,
-  'solar:minimalistic-magnifier-zoom-in-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_LINE_DUOTONE,
+  'solar:minimalistic-magnifier-zoom-in-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_LINE_DUOTONE,
   'solar:minimalistic-magnifier-zoom-in-linear': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_LINEAR,
-  'solar:minimalistic-magnifier-zoom-in-outline': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_OUTLINE,
+  'solar:minimalistic-magnifier-zoom-in-outline': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_IN_OUTLINE,
   'solar:minimalistic-magnifier-zoom-out-bold': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_BOLD,
-  'solar:minimalistic-magnifier-zoom-out-bold-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_BOLD_DUOTONE,
-  'solar:minimalistic-magnifier-zoom-out-broken': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_BROKEN,
-  'solar:minimalistic-magnifier-zoom-out-line-duotone': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_LINE_DUOTONE,
-  'solar:minimalistic-magnifier-zoom-out-linear': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_LINEAR,
-  'solar:minimalistic-magnifier-zoom-out-outline': () => SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_OUTLINE,
+  'solar:minimalistic-magnifier-zoom-out-bold-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_BOLD_DUOTONE,
+  'solar:minimalistic-magnifier-zoom-out-broken': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_BROKEN,
+  'solar:minimalistic-magnifier-zoom-out-line-duotone': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_LINE_DUOTONE,
+  'solar:minimalistic-magnifier-zoom-out-linear': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_LINEAR,
+  'solar:minimalistic-magnifier-zoom-out-outline': () =>
+    SOLAR_MINIMALISTIC_MAGNIFIER_ZOOM_OUT_OUTLINE,
   'solar:minimize-bold': () => SOLAR_MINIMIZE_BOLD,
   'solar:minimize-bold-duotone': () => SOLAR_MINIMIZE_BOLD_DUOTONE,
   'solar:minimize-broken': () => SOLAR_MINIMIZE_BROKEN,
@@ -11946,9 +11999,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:minimize-square-line-duotone': () => SOLAR_MINIMIZE_SQUARE_LINE_DUOTONE,
   'solar:minimize-square-linear': () => SOLAR_MINIMIZE_SQUARE_LINEAR,
   'solar:minimize-square-minimalistic-bold': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_BOLD,
-  'solar:minimize-square-minimalistic-bold-duotone': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:minimize-square-minimalistic-bold-duotone': () =>
+    SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:minimize-square-minimalistic-broken': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_BROKEN,
-  'solar:minimize-square-minimalistic-line-duotone': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:minimize-square-minimalistic-line-duotone': () =>
+    SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_LINE_DUOTONE,
   'solar:minimize-square-minimalistic-linear': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_LINEAR,
   'solar:minimize-square-minimalistic-outline': () => SOLAR_MINIMIZE_SQUARE_MINIMALISTIC_OUTLINE,
   'solar:minimize-square-outline': () => SOLAR_MINIMIZE_SQUARE_OUTLINE,
@@ -12193,9 +12248,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:notes-minimalistic-outline': () => SOLAR_NOTES_MINIMALISTIC_OUTLINE,
   'solar:notes-outline': () => SOLAR_NOTES_OUTLINE,
   'solar:notification-lines-remove-bold': () => SOLAR_NOTIFICATION_LINES_REMOVE_BOLD,
-  'solar:notification-lines-remove-bold-duotone': () => SOLAR_NOTIFICATION_LINES_REMOVE_BOLD_DUOTONE,
+  'solar:notification-lines-remove-bold-duotone': () =>
+    SOLAR_NOTIFICATION_LINES_REMOVE_BOLD_DUOTONE,
   'solar:notification-lines-remove-broken': () => SOLAR_NOTIFICATION_LINES_REMOVE_BROKEN,
-  'solar:notification-lines-remove-line-duotone': () => SOLAR_NOTIFICATION_LINES_REMOVE_LINE_DUOTONE,
+  'solar:notification-lines-remove-line-duotone': () =>
+    SOLAR_NOTIFICATION_LINES_REMOVE_LINE_DUOTONE,
   'solar:notification-lines-remove-linear': () => SOLAR_NOTIFICATION_LINES_REMOVE_LINEAR,
   'solar:notification-lines-remove-outline': () => SOLAR_NOTIFICATION_LINES_REMOVE_OUTLINE,
   'solar:notification-remove-bold': () => SOLAR_NOTIFICATION_REMOVE_BOLD,
@@ -12210,9 +12267,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:notification-unread-line-duotone': () => SOLAR_NOTIFICATION_UNREAD_LINE_DUOTONE,
   'solar:notification-unread-linear': () => SOLAR_NOTIFICATION_UNREAD_LINEAR,
   'solar:notification-unread-lines-bold': () => SOLAR_NOTIFICATION_UNREAD_LINES_BOLD,
-  'solar:notification-unread-lines-bold-duotone': () => SOLAR_NOTIFICATION_UNREAD_LINES_BOLD_DUOTONE,
+  'solar:notification-unread-lines-bold-duotone': () =>
+    SOLAR_NOTIFICATION_UNREAD_LINES_BOLD_DUOTONE,
   'solar:notification-unread-lines-broken': () => SOLAR_NOTIFICATION_UNREAD_LINES_BROKEN,
-  'solar:notification-unread-lines-line-duotone': () => SOLAR_NOTIFICATION_UNREAD_LINES_LINE_DUOTONE,
+  'solar:notification-unread-lines-line-duotone': () =>
+    SOLAR_NOTIFICATION_UNREAD_LINES_LINE_DUOTONE,
   'solar:notification-unread-lines-linear': () => SOLAR_NOTIFICATION_UNREAD_LINES_LINEAR,
   'solar:notification-unread-lines-outline': () => SOLAR_NOTIFICATION_UNREAD_LINES_OUTLINE,
   'solar:notification-unread-outline': () => SOLAR_NOTIFICATION_UNREAD_OUTLINE,
@@ -12341,9 +12400,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:password-minimalistic-bold-duotone': () => SOLAR_PASSWORD_MINIMALISTIC_BOLD_DUOTONE,
   'solar:password-minimalistic-broken': () => SOLAR_PASSWORD_MINIMALISTIC_BROKEN,
   'solar:password-minimalistic-input-bold': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_BOLD,
-  'solar:password-minimalistic-input-bold-duotone': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_BOLD_DUOTONE,
+  'solar:password-minimalistic-input-bold-duotone': () =>
+    SOLAR_PASSWORD_MINIMALISTIC_INPUT_BOLD_DUOTONE,
   'solar:password-minimalistic-input-broken': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_BROKEN,
-  'solar:password-minimalistic-input-line-duotone': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_LINE_DUOTONE,
+  'solar:password-minimalistic-input-line-duotone': () =>
+    SOLAR_PASSWORD_MINIMALISTIC_INPUT_LINE_DUOTONE,
   'solar:password-minimalistic-input-linear': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_LINEAR,
   'solar:password-minimalistic-input-outline': () => SOLAR_PASSWORD_MINIMALISTIC_INPUT_OUTLINE,
   'solar:password-minimalistic-line-duotone': () => SOLAR_PASSWORD_MINIMALISTIC_LINE_DUOTONE,
@@ -12647,9 +12708,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:point-on-map-perspective-linear': () => SOLAR_POINT_ON_MAP_PERSPECTIVE_LINEAR,
   'solar:point-on-map-perspective-outline': () => SOLAR_POINT_ON_MAP_PERSPECTIVE_OUTLINE,
   'solar:posts-carousel-horizontal-bold': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_BOLD,
-  'solar:posts-carousel-horizontal-bold-duotone': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_BOLD_DUOTONE,
+  'solar:posts-carousel-horizontal-bold-duotone': () =>
+    SOLAR_POSTS_CAROUSEL_HORIZONTAL_BOLD_DUOTONE,
   'solar:posts-carousel-horizontal-broken': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_BROKEN,
-  'solar:posts-carousel-horizontal-line-duotone': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_LINE_DUOTONE,
+  'solar:posts-carousel-horizontal-line-duotone': () =>
+    SOLAR_POSTS_CAROUSEL_HORIZONTAL_LINE_DUOTONE,
   'solar:posts-carousel-horizontal-linear': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_LINEAR,
   'solar:posts-carousel-horizontal-outline': () => SOLAR_POSTS_CAROUSEL_HORIZONTAL_OUTLINE,
   'solar:posts-carousel-vertical-bold': () => SOLAR_POSTS_CAROUSEL_VERTICAL_BOLD,
@@ -12890,11 +12953,14 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:remote-controller-line-duotone': () => SOLAR_REMOTE_CONTROLLER_LINE_DUOTONE,
   'solar:remote-controller-linear': () => SOLAR_REMOTE_CONTROLLER_LINEAR,
   'solar:remote-controller-minimalistic-bold': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_BOLD,
-  'solar:remote-controller-minimalistic-bold-duotone': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:remote-controller-minimalistic-bold-duotone': () =>
+    SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_BOLD_DUOTONE,
   'solar:remote-controller-minimalistic-broken': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_BROKEN,
-  'solar:remote-controller-minimalistic-line-duotone': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_LINE_DUOTONE,
+  'solar:remote-controller-minimalistic-line-duotone': () =>
+    SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_LINE_DUOTONE,
   'solar:remote-controller-minimalistic-linear': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_LINEAR,
-  'solar:remote-controller-minimalistic-outline': () => SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_OUTLINE,
+  'solar:remote-controller-minimalistic-outline': () =>
+    SOLAR_REMOTE_CONTROLLER_MINIMALISTIC_OUTLINE,
   'solar:remote-controller-outline': () => SOLAR_REMOTE_CONTROLLER_OUTLINE,
   'solar:remove-folder-bold': () => SOLAR_REMOVE_FOLDER_BOLD,
   'solar:remove-folder-bold-duotone': () => SOLAR_REMOVE_FOLDER_BOLD_DUOTONE,
@@ -12975,9 +13041,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:rewind-10-seconds-back-linear': () => SOLAR_REWIND_10_SECONDS_BACK_LINEAR,
   'solar:rewind-10-seconds-back-outline': () => SOLAR_REWIND_10_SECONDS_BACK_OUTLINE,
   'solar:rewind-10-seconds-forward-bold': () => SOLAR_REWIND_10_SECONDS_FORWARD_BOLD,
-  'solar:rewind-10-seconds-forward-bold-duotone': () => SOLAR_REWIND_10_SECONDS_FORWARD_BOLD_DUOTONE,
+  'solar:rewind-10-seconds-forward-bold-duotone': () =>
+    SOLAR_REWIND_10_SECONDS_FORWARD_BOLD_DUOTONE,
   'solar:rewind-10-seconds-forward-broken': () => SOLAR_REWIND_10_SECONDS_FORWARD_BROKEN,
-  'solar:rewind-10-seconds-forward-line-duotone': () => SOLAR_REWIND_10_SECONDS_FORWARD_LINE_DUOTONE,
+  'solar:rewind-10-seconds-forward-line-duotone': () =>
+    SOLAR_REWIND_10_SECONDS_FORWARD_LINE_DUOTONE,
   'solar:rewind-10-seconds-forward-linear': () => SOLAR_REWIND_10_SECONDS_FORWARD_LINEAR,
   'solar:rewind-10-seconds-forward-outline': () => SOLAR_REWIND_10_SECONDS_FORWARD_OUTLINE,
   'solar:rewind-15-seconds-back-bold': () => SOLAR_REWIND_15_SECONDS_BACK_BOLD,
@@ -12987,9 +13055,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:rewind-15-seconds-back-linear': () => SOLAR_REWIND_15_SECONDS_BACK_LINEAR,
   'solar:rewind-15-seconds-back-outline': () => SOLAR_REWIND_15_SECONDS_BACK_OUTLINE,
   'solar:rewind-15-seconds-forward-bold': () => SOLAR_REWIND_15_SECONDS_FORWARD_BOLD,
-  'solar:rewind-15-seconds-forward-bold-duotone': () => SOLAR_REWIND_15_SECONDS_FORWARD_BOLD_DUOTONE,
+  'solar:rewind-15-seconds-forward-bold-duotone': () =>
+    SOLAR_REWIND_15_SECONDS_FORWARD_BOLD_DUOTONE,
   'solar:rewind-15-seconds-forward-broken': () => SOLAR_REWIND_15_SECONDS_FORWARD_BROKEN,
-  'solar:rewind-15-seconds-forward-line-duotone': () => SOLAR_REWIND_15_SECONDS_FORWARD_LINE_DUOTONE,
+  'solar:rewind-15-seconds-forward-line-duotone': () =>
+    SOLAR_REWIND_15_SECONDS_FORWARD_LINE_DUOTONE,
   'solar:rewind-15-seconds-forward-linear': () => SOLAR_REWIND_15_SECONDS_FORWARD_LINEAR,
   'solar:rewind-15-seconds-forward-outline': () => SOLAR_REWIND_15_SECONDS_FORWARD_OUTLINE,
   'solar:rewind-5-seconds-back-bold': () => SOLAR_REWIND_5_SECONDS_BACK_BOLD,
@@ -13119,27 +13189,35 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:round-arrow-up-linear': () => SOLAR_ROUND_ARROW_UP_LINEAR,
   'solar:round-arrow-up-outline': () => SOLAR_ROUND_ARROW_UP_OUTLINE,
   'solar:round-double-alt-arrow-down-bold': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_BOLD,
-  'solar:round-double-alt-arrow-down-bold-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_BOLD_DUOTONE,
+  'solar:round-double-alt-arrow-down-bold-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_BOLD_DUOTONE,
   'solar:round-double-alt-arrow-down-broken': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_BROKEN,
-  'solar:round-double-alt-arrow-down-line-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_LINE_DUOTONE,
+  'solar:round-double-alt-arrow-down-line-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_LINE_DUOTONE,
   'solar:round-double-alt-arrow-down-linear': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_LINEAR,
   'solar:round-double-alt-arrow-down-outline': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_DOWN_OUTLINE,
   'solar:round-double-alt-arrow-left-bold': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_BOLD,
-  'solar:round-double-alt-arrow-left-bold-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_BOLD_DUOTONE,
+  'solar:round-double-alt-arrow-left-bold-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_BOLD_DUOTONE,
   'solar:round-double-alt-arrow-left-broken': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_BROKEN,
-  'solar:round-double-alt-arrow-left-line-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_LINE_DUOTONE,
+  'solar:round-double-alt-arrow-left-line-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_LINE_DUOTONE,
   'solar:round-double-alt-arrow-left-linear': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_LINEAR,
   'solar:round-double-alt-arrow-left-outline': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_LEFT_OUTLINE,
   'solar:round-double-alt-arrow-right-bold': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_BOLD,
-  'solar:round-double-alt-arrow-right-bold-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_BOLD_DUOTONE,
+  'solar:round-double-alt-arrow-right-bold-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_BOLD_DUOTONE,
   'solar:round-double-alt-arrow-right-broken': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_BROKEN,
-  'solar:round-double-alt-arrow-right-line-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_LINE_DUOTONE,
+  'solar:round-double-alt-arrow-right-line-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_LINE_DUOTONE,
   'solar:round-double-alt-arrow-right-linear': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_LINEAR,
   'solar:round-double-alt-arrow-right-outline': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_RIGHT_OUTLINE,
   'solar:round-double-alt-arrow-up-bold': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_BOLD,
-  'solar:round-double-alt-arrow-up-bold-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_BOLD_DUOTONE,
+  'solar:round-double-alt-arrow-up-bold-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_BOLD_DUOTONE,
   'solar:round-double-alt-arrow-up-broken': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_BROKEN,
-  'solar:round-double-alt-arrow-up-line-duotone': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_LINE_DUOTONE,
+  'solar:round-double-alt-arrow-up-line-duotone': () =>
+    SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_LINE_DUOTONE,
   'solar:round-double-alt-arrow-up-linear': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_LINEAR,
   'solar:round-double-alt-arrow-up-outline': () => SOLAR_ROUND_DOUBLE_ALT_ARROW_UP_OUTLINE,
   'solar:round-graph-bold': () => SOLAR_ROUND_GRAPH_BOLD,
@@ -13167,9 +13245,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:round-transfer-diagonal-linear': () => SOLAR_ROUND_TRANSFER_DIAGONAL_LINEAR,
   'solar:round-transfer-diagonal-outline': () => SOLAR_ROUND_TRANSFER_DIAGONAL_OUTLINE,
   'solar:round-transfer-horizontal-bold': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_BOLD,
-  'solar:round-transfer-horizontal-bold-duotone': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_BOLD_DUOTONE,
+  'solar:round-transfer-horizontal-bold-duotone': () =>
+    SOLAR_ROUND_TRANSFER_HORIZONTAL_BOLD_DUOTONE,
   'solar:round-transfer-horizontal-broken': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_BROKEN,
-  'solar:round-transfer-horizontal-line-duotone': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_LINE_DUOTONE,
+  'solar:round-transfer-horizontal-line-duotone': () =>
+    SOLAR_ROUND_TRANSFER_HORIZONTAL_LINE_DUOTONE,
   'solar:round-transfer-horizontal-linear': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_LINEAR,
   'solar:round-transfer-horizontal-outline': () => SOLAR_ROUND_TRANSFER_HORIZONTAL_OUTLINE,
   'solar:round-transfer-vertical-bold': () => SOLAR_ROUND_TRANSFER_VERTICAL_BOLD,
@@ -13188,8 +13268,10 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:rounded-magnifer-zoom-in-bold-duotone': () => SOLAR_ROUNDED_MAGNIFER_ZOOM_IN_BOLD_DUOTONE,
   'solar:rounded-magnifer-zoom-in-line-duotone': () => SOLAR_ROUNDED_MAGNIFER_ZOOM_IN_LINE_DUOTONE,
   'solar:rounded-magnifer-zoom-out-bold': () => SOLAR_ROUNDED_MAGNIFER_ZOOM_OUT_BOLD,
-  'solar:rounded-magnifer-zoom-out-bold-duotone': () => SOLAR_ROUNDED_MAGNIFER_ZOOM_OUT_BOLD_DUOTONE,
-  'solar:rounded-magnifer-zoom-out-line-duotone': () => SOLAR_ROUNDED_MAGNIFER_ZOOM_OUT_LINE_DUOTONE,
+  'solar:rounded-magnifer-zoom-out-bold-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFER_ZOOM_OUT_BOLD_DUOTONE,
+  'solar:rounded-magnifer-zoom-out-line-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFER_ZOOM_OUT_LINE_DUOTONE,
   'solar:rounded-magnifier-bold': () => SOLAR_ROUNDED_MAGNIFIER_BOLD,
   'solar:rounded-magnifier-bold-duotone': () => SOLAR_ROUNDED_MAGNIFIER_BOLD_DUOTONE,
   'solar:rounded-magnifier-broken': () => SOLAR_ROUNDED_MAGNIFIER_BROKEN,
@@ -13203,15 +13285,19 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:rounded-magnifier-linear': () => SOLAR_ROUNDED_MAGNIFIER_LINEAR,
   'solar:rounded-magnifier-outline': () => SOLAR_ROUNDED_MAGNIFIER_OUTLINE,
   'solar:rounded-magnifier-zoom-in-bold': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_BOLD,
-  'solar:rounded-magnifier-zoom-in-bold-duotone': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_BOLD_DUOTONE,
+  'solar:rounded-magnifier-zoom-in-bold-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_BOLD_DUOTONE,
   'solar:rounded-magnifier-zoom-in-broken': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_BROKEN,
-  'solar:rounded-magnifier-zoom-in-line-duotone': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_LINE_DUOTONE,
+  'solar:rounded-magnifier-zoom-in-line-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_LINE_DUOTONE,
   'solar:rounded-magnifier-zoom-in-linear': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_LINEAR,
   'solar:rounded-magnifier-zoom-in-outline': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_IN_OUTLINE,
   'solar:rounded-magnifier-zoom-out-bold': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_BOLD,
-  'solar:rounded-magnifier-zoom-out-bold-duotone': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_BOLD_DUOTONE,
+  'solar:rounded-magnifier-zoom-out-bold-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_BOLD_DUOTONE,
   'solar:rounded-magnifier-zoom-out-broken': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_BROKEN,
-  'solar:rounded-magnifier-zoom-out-line-duotone': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_LINE_DUOTONE,
+  'solar:rounded-magnifier-zoom-out-line-duotone': () =>
+    SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_LINE_DUOTONE,
   'solar:rounded-magnifier-zoom-out-linear': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_LINEAR,
   'solar:rounded-magnifier-zoom-out-outline': () => SOLAR_ROUNDED_MAGNIFIER_ZOOM_OUT_OUTLINE,
   'solar:route-bold': () => SOLAR_ROUTE_BOLD,
@@ -13505,9 +13591,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:shield-keyhole-line-duotone': () => SOLAR_SHIELD_KEYHOLE_LINE_DUOTONE,
   'solar:shield-keyhole-linear': () => SOLAR_SHIELD_KEYHOLE_LINEAR,
   'solar:shield-keyhole-minimalistic-bold': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_BOLD,
-  'solar:shield-keyhole-minimalistic-bold-duotone': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:shield-keyhole-minimalistic-bold-duotone': () =>
+    SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:shield-keyhole-minimalistic-broken': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_BROKEN,
-  'solar:shield-keyhole-minimalistic-line-duotone': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:shield-keyhole-minimalistic-line-duotone': () =>
+    SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_LINE_DUOTONE,
   'solar:shield-keyhole-minimalistic-linear': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_LINEAR,
   'solar:shield-keyhole-minimalistic-outline': () => SOLAR_SHIELD_KEYHOLE_MINIMALISTIC_OUTLINE,
   'solar:shield-keyhole-outline': () => SOLAR_SHIELD_KEYHOLE_OUTLINE,
@@ -13734,20 +13822,25 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:slider-horizontal-linear': () => SOLAR_SLIDER_HORIZONTAL_LINEAR,
   'solar:slider-horizontal-outline': () => SOLAR_SLIDER_HORIZONTAL_OUTLINE,
   'solar:slider-minimalistic-horizontal-bold': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_BOLD,
-  'solar:slider-minimalistic-horizontal-bold-duotone': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_BOLD_DUOTONE,
+  'solar:slider-minimalistic-horizontal-bold-duotone': () =>
+    SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_BOLD_DUOTONE,
   'solar:slider-minimalistic-horizontal-broken': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_BROKEN,
-  'solar:slider-minimalistic-horizontal-line-duotone': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_LINE_DUOTONE,
+  'solar:slider-minimalistic-horizontal-line-duotone': () =>
+    SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_LINE_DUOTONE,
   'solar:slider-minimalistic-horizontal-linear': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_LINEAR,
-  'solar:slider-minimalistic-horizontal-outline': () => SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_OUTLINE,
+  'solar:slider-minimalistic-horizontal-outline': () =>
+    SOLAR_SLIDER_MINIMALISTIC_HORIZONTAL_OUTLINE,
   'solar:slider-vertical-bold': () => SOLAR_SLIDER_VERTICAL_BOLD,
   'solar:slider-vertical-bold-duotone': () => SOLAR_SLIDER_VERTICAL_BOLD_DUOTONE,
   'solar:slider-vertical-broken': () => SOLAR_SLIDER_VERTICAL_BROKEN,
   'solar:slider-vertical-line-duotone': () => SOLAR_SLIDER_VERTICAL_LINE_DUOTONE,
   'solar:slider-vertical-linear': () => SOLAR_SLIDER_VERTICAL_LINEAR,
   'solar:slider-vertical-minimalistic-bold': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_BOLD,
-  'solar:slider-vertical-minimalistic-bold-duotone': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:slider-vertical-minimalistic-bold-duotone': () =>
+    SOLAR_SLIDER_VERTICAL_MINIMALISTIC_BOLD_DUOTONE,
   'solar:slider-vertical-minimalistic-broken': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_BROKEN,
-  'solar:slider-vertical-minimalistic-line-duotone': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_LINE_DUOTONE,
+  'solar:slider-vertical-minimalistic-line-duotone': () =>
+    SOLAR_SLIDER_VERTICAL_MINIMALISTIC_LINE_DUOTONE,
   'solar:slider-vertical-minimalistic-linear': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_LINEAR,
   'solar:slider-vertical-minimalistic-outline': () => SOLAR_SLIDER_VERTICAL_MINIMALISTIC_OUTLINE,
   'solar:slider-vertical-outline': () => SOLAR_SLIDER_VERTICAL_OUTLINE,
@@ -13775,9 +13868,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:smart-speaker-line-duotone': () => SOLAR_SMART_SPEAKER_LINE_DUOTONE,
   'solar:smart-speaker-linear': () => SOLAR_SMART_SPEAKER_LINEAR,
   'solar:smart-speaker-minimalistic-bold': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_BOLD,
-  'solar:smart-speaker-minimalistic-bold-duotone': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:smart-speaker-minimalistic-bold-duotone': () =>
+    SOLAR_SMART_SPEAKER_MINIMALISTIC_BOLD_DUOTONE,
   'solar:smart-speaker-minimalistic-broken': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_BROKEN,
-  'solar:smart-speaker-minimalistic-line-duotone': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_LINE_DUOTONE,
+  'solar:smart-speaker-minimalistic-line-duotone': () =>
+    SOLAR_SMART_SPEAKER_MINIMALISTIC_LINE_DUOTONE,
   'solar:smart-speaker-minimalistic-linear': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_LINEAR,
   'solar:smart-speaker-minimalistic-outline': () => SOLAR_SMART_SPEAKER_MINIMALISTIC_OUTLINE,
   'solar:smart-speaker-outline': () => SOLAR_SMART_SPEAKER_OUTLINE,
@@ -13818,9 +13913,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:smartphone-rotate-angle-linear': () => SOLAR_SMARTPHONE_ROTATE_ANGLE_LINEAR,
   'solar:smartphone-rotate-angle-outline': () => SOLAR_SMARTPHONE_ROTATE_ANGLE_OUTLINE,
   'solar:smartphone-rotate-orientation-bold': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_BOLD,
-  'solar:smartphone-rotate-orientation-bold-duotone': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_BOLD_DUOTONE,
+  'solar:smartphone-rotate-orientation-bold-duotone': () =>
+    SOLAR_SMARTPHONE_ROTATE_ORIENTATION_BOLD_DUOTONE,
   'solar:smartphone-rotate-orientation-broken': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_BROKEN,
-  'solar:smartphone-rotate-orientation-line-duotone': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_LINE_DUOTONE,
+  'solar:smartphone-rotate-orientation-line-duotone': () =>
+    SOLAR_SMARTPHONE_ROTATE_ORIENTATION_LINE_DUOTONE,
   'solar:smartphone-rotate-orientation-linear': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_LINEAR,
   'solar:smartphone-rotate-orientation-outline': () => SOLAR_SMARTPHONE_ROTATE_ORIENTATION_OUTLINE,
   'solar:smartphone-update-bold': () => SOLAR_SMARTPHONE_UPDATE_BOLD,
@@ -14076,27 +14173,35 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:square-bottom-up-linear': () => SOLAR_SQUARE_BOTTOM_UP_LINEAR,
   'solar:square-bottom-up-outline': () => SOLAR_SQUARE_BOTTOM_UP_OUTLINE,
   'solar:square-double-alt-arrow-down-bold': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_BOLD,
-  'solar:square-double-alt-arrow-down-bold-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_BOLD_DUOTONE,
+  'solar:square-double-alt-arrow-down-bold-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_BOLD_DUOTONE,
   'solar:square-double-alt-arrow-down-broken': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_BROKEN,
-  'solar:square-double-alt-arrow-down-line-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_LINE_DUOTONE,
+  'solar:square-double-alt-arrow-down-line-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_LINE_DUOTONE,
   'solar:square-double-alt-arrow-down-linear': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_LINEAR,
   'solar:square-double-alt-arrow-down-outline': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_DOWN_OUTLINE,
   'solar:square-double-alt-arrow-left-bold': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_BOLD,
-  'solar:square-double-alt-arrow-left-bold-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_BOLD_DUOTONE,
+  'solar:square-double-alt-arrow-left-bold-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_BOLD_DUOTONE,
   'solar:square-double-alt-arrow-left-broken': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_BROKEN,
-  'solar:square-double-alt-arrow-left-line-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_LINE_DUOTONE,
+  'solar:square-double-alt-arrow-left-line-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_LINE_DUOTONE,
   'solar:square-double-alt-arrow-left-linear': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_LINEAR,
   'solar:square-double-alt-arrow-left-outline': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_LEFT_OUTLINE,
   'solar:square-double-alt-arrow-right-bold': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_BOLD,
-  'solar:square-double-alt-arrow-right-bold-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_BOLD_DUOTONE,
+  'solar:square-double-alt-arrow-right-bold-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_BOLD_DUOTONE,
   'solar:square-double-alt-arrow-right-broken': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_BROKEN,
-  'solar:square-double-alt-arrow-right-line-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_LINE_DUOTONE,
+  'solar:square-double-alt-arrow-right-line-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_LINE_DUOTONE,
   'solar:square-double-alt-arrow-right-linear': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_LINEAR,
   'solar:square-double-alt-arrow-right-outline': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_RIGHT_OUTLINE,
   'solar:square-double-alt-arrow-up-bold': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_BOLD,
-  'solar:square-double-alt-arrow-up-bold-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_BOLD_DUOTONE,
+  'solar:square-double-alt-arrow-up-bold-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_BOLD_DUOTONE,
   'solar:square-double-alt-arrow-up-broken': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_BROKEN,
-  'solar:square-double-alt-arrow-up-line-duotone': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_LINE_DUOTONE,
+  'solar:square-double-alt-arrow-up-line-duotone': () =>
+    SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_LINE_DUOTONE,
   'solar:square-double-alt-arrow-up-linear': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_LINEAR,
   'solar:square-double-alt-arrow-up-outline': () => SOLAR_SQUARE_DOUBLE_ALT_ARROW_UP_OUTLINE,
   'solar:square-forward-bold': () => SOLAR_SQUARE_FORWARD_BOLD,
@@ -14136,9 +14241,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:square-top-up-linear': () => SOLAR_SQUARE_TOP_UP_LINEAR,
   'solar:square-top-up-outline': () => SOLAR_SQUARE_TOP_UP_OUTLINE,
   'solar:square-transfer-horizontal-bold': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_BOLD,
-  'solar:square-transfer-horizontal-bold-duotone': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_BOLD_DUOTONE,
+  'solar:square-transfer-horizontal-bold-duotone': () =>
+    SOLAR_SQUARE_TRANSFER_HORIZONTAL_BOLD_DUOTONE,
   'solar:square-transfer-horizontal-broken': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_BROKEN,
-  'solar:square-transfer-horizontal-line-duotone': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_LINE_DUOTONE,
+  'solar:square-transfer-horizontal-line-duotone': () =>
+    SOLAR_SQUARE_TRANSFER_HORIZONTAL_LINE_DUOTONE,
   'solar:square-transfer-horizontal-linear': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_LINEAR,
   'solar:square-transfer-horizontal-outline': () => SOLAR_SQUARE_TRANSFER_HORIZONTAL_OUTLINE,
   'solar:square-transfer-vertical-bold': () => SOLAR_SQUARE_TRANSFER_VERTICAL_BOLD,
@@ -15180,15 +15287,19 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:video-frame-linear': () => SOLAR_VIDEO_FRAME_LINEAR,
   'solar:video-frame-outline': () => SOLAR_VIDEO_FRAME_OUTLINE,
   'solar:video-frame-play-horizontal-bold': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_BOLD,
-  'solar:video-frame-play-horizontal-bold-duotone': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_BOLD_DUOTONE,
+  'solar:video-frame-play-horizontal-bold-duotone': () =>
+    SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_BOLD_DUOTONE,
   'solar:video-frame-play-horizontal-broken': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_BROKEN,
-  'solar:video-frame-play-horizontal-line-duotone': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_LINE_DUOTONE,
+  'solar:video-frame-play-horizontal-line-duotone': () =>
+    SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_LINE_DUOTONE,
   'solar:video-frame-play-horizontal-linear': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_LINEAR,
   'solar:video-frame-play-horizontal-outline': () => SOLAR_VIDEO_FRAME_PLAY_HORIZONTAL_OUTLINE,
   'solar:video-frame-play-vertical-bold': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_BOLD,
-  'solar:video-frame-play-vertical-bold-duotone': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_BOLD_DUOTONE,
+  'solar:video-frame-play-vertical-bold-duotone': () =>
+    SOLAR_VIDEO_FRAME_PLAY_VERTICAL_BOLD_DUOTONE,
   'solar:video-frame-play-vertical-broken': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_BROKEN,
-  'solar:video-frame-play-vertical-line-duotone': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_LINE_DUOTONE,
+  'solar:video-frame-play-vertical-line-duotone': () =>
+    SOLAR_VIDEO_FRAME_PLAY_VERTICAL_LINE_DUOTONE,
   'solar:video-frame-play-vertical-linear': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_LINEAR,
   'solar:video-frame-play-vertical-outline': () => SOLAR_VIDEO_FRAME_PLAY_VERTICAL_OUTLINE,
   'solar:video-frame-replace-bold': () => SOLAR_VIDEO_FRAME_REPLACE_BOLD,
@@ -15330,9 +15441,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:washing-machine-line-duotone': () => SOLAR_WASHING_MACHINE_LINE_DUOTONE,
   'solar:washing-machine-linear': () => SOLAR_WASHING_MACHINE_LINEAR,
   'solar:washing-machine-minimalistic-bold': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_BOLD,
-  'solar:washing-machine-minimalistic-bold-duotone': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:washing-machine-minimalistic-bold-duotone': () =>
+    SOLAR_WASHING_MACHINE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:washing-machine-minimalistic-broken': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_BROKEN,
-  'solar:washing-machine-minimalistic-line-duotone': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:washing-machine-minimalistic-line-duotone': () =>
+    SOLAR_WASHING_MACHINE_MINIMALISTIC_LINE_DUOTONE,
   'solar:washing-machine-minimalistic-linear': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_LINEAR,
   'solar:washing-machine-minimalistic-outline': () => SOLAR_WASHING_MACHINE_MINIMALISTIC_OUTLINE,
   'solar:washing-machine-outline': () => SOLAR_WASHING_MACHINE_OUTLINE,
@@ -15348,15 +15461,22 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:watch-square-line-duotone': () => SOLAR_WATCH_SQUARE_LINE_DUOTONE,
   'solar:watch-square-linear': () => SOLAR_WATCH_SQUARE_LINEAR,
   'solar:watch-square-minimalistic-bold': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_BOLD,
-  'solar:watch-square-minimalistic-bold-duotone': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:watch-square-minimalistic-bold-duotone': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_BOLD_DUOTONE,
   'solar:watch-square-minimalistic-broken': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_BROKEN,
   'solar:watch-square-minimalistic-charge-bold': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_BOLD,
-  'solar:watch-square-minimalistic-charge-bold-duotone': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_BOLD_DUOTONE,
-  'solar:watch-square-minimalistic-charge-broken': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_BROKEN,
-  'solar:watch-square-minimalistic-charge-line-duotone': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_LINE_DUOTONE,
-  'solar:watch-square-minimalistic-charge-linear': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_LINEAR,
-  'solar:watch-square-minimalistic-charge-outline': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_OUTLINE,
-  'solar:watch-square-minimalistic-line-duotone': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_LINE_DUOTONE,
+  'solar:watch-square-minimalistic-charge-bold-duotone': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_BOLD_DUOTONE,
+  'solar:watch-square-minimalistic-charge-broken': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_BROKEN,
+  'solar:watch-square-minimalistic-charge-line-duotone': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_LINE_DUOTONE,
+  'solar:watch-square-minimalistic-charge-linear': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_LINEAR,
+  'solar:watch-square-minimalistic-charge-outline': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_CHARGE_OUTLINE,
+  'solar:watch-square-minimalistic-line-duotone': () =>
+    SOLAR_WATCH_SQUARE_MINIMALISTIC_LINE_DUOTONE,
   'solar:watch-square-minimalistic-linear': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_LINEAR,
   'solar:watch-square-minimalistic-outline': () => SOLAR_WATCH_SQUARE_MINIMALISTIC_OUTLINE,
   'solar:watch-square-outline': () => SOLAR_WATCH_SQUARE_OUTLINE,
@@ -15463,9 +15583,11 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:wi-fi-router-line-duotone': () => SOLAR_WI_FI_ROUTER_LINE_DUOTONE,
   'solar:wi-fi-router-linear': () => SOLAR_WI_FI_ROUTER_LINEAR,
   'solar:wi-fi-router-minimalistic-bold': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_BOLD,
-  'solar:wi-fi-router-minimalistic-bold-duotone': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_BOLD_DUOTONE,
+  'solar:wi-fi-router-minimalistic-bold-duotone': () =>
+    SOLAR_WI_FI_ROUTER_MINIMALISTIC_BOLD_DUOTONE,
   'solar:wi-fi-router-minimalistic-broken': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_BROKEN,
-  'solar:wi-fi-router-minimalistic-line-duotone': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_LINE_DUOTONE,
+  'solar:wi-fi-router-minimalistic-line-duotone': () =>
+    SOLAR_WI_FI_ROUTER_MINIMALISTIC_LINE_DUOTONE,
   'solar:wi-fi-router-minimalistic-linear': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_LINEAR,
   'solar:wi-fi-router-minimalistic-outline': () => SOLAR_WI_FI_ROUTER_MINIMALISTIC_OUTLINE,
   'solar:wi-fi-router-outline': () => SOLAR_WI_FI_ROUTER_OUTLINE,
@@ -15577,9 +15699,9 @@ export const SOLAR_ICONS_REGISTRY: Record<string, () => string> = {
   'solar:zip-file-line-duotone': () => SOLAR_ZIP_FILE_LINE_DUOTONE,
   'solar:zip-file-linear': () => SOLAR_ZIP_FILE_LINEAR,
   'solar:zip-file-outline': () => SOLAR_ZIP_FILE_OUTLINE,
-  'sort': () => SOLAR_SORT_LINEAR,
-  'trash': () => SOLAR_TRASH_BIN_TRASH_LINEAR,
-  'users': () => SOLAR_USERS_GROUP_ROUNDED_LINEAR,
+  sort: () => SOLAR_SORT_LINEAR,
+  trash: () => SOLAR_TRASH_BIN_TRASH_LINEAR,
+  users: () => SOLAR_USERS_GROUP_ROUNDED_LINEAR,
   'users-group': () => SOLAR_USERS_GROUP_ROUNDED_LINEAR,
-  'wallet': () => SOLAR_WALLET_LINEAR,
+  wallet: () => SOLAR_WALLET_LINEAR,
 };

@@ -30,7 +30,7 @@
         [class.text-body]="state() === 'default' && !disabled()"
         [class.focus:border-brand]="state() === 'default' && !disabled()"
         [class.focus:ring-2]="!disabled()"
-        [class.focus:ring-brand-100]="state() === 'default' && !disabled()"
+        [class.focus:ring-brand-subtle]="state() === 'default' && !disabled()"
         [class.dark:focus:ring-brand-950]="state() === 'default' && !disabled()"
         [class.bg-danger-soft]="state() === 'error' && !disabled()"
         [class.border-danger]="state() === 'error' && !disabled()"
@@ -50,7 +50,7 @@
   } @else {
     <!-- Figma Ready-to-use Comment / Reply Textarea Card -->
     <div
-      class="border border-default-medium rounded-lg bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-100 dark:focus-within:ring-brand-950 focus-within:border-brand"
+      class="border border-default-medium rounded-lg bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand"
     >
       <textarea
         [id]="inputId()"

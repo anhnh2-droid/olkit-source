@@ -44,7 +44,7 @@
       (state() === 'success' && !disabled()) ||
       (state() === 'error' && !disabled())
     "
-    [class.focus-within:ring-brand-100]="state() === 'default' && !disabled() && !readonly()"
+    [class.focus-within:ring-brand-subtle]="state() === 'default' && !disabled() && !readonly()"
     [class.dark:focus-within:ring-brand-950]="state() === 'default' && !disabled() && !readonly()"
     [class.bg-success-soft]="state() === 'success' && !disabled()"
     [class.border-success]="state() === 'success' && !disabled()"

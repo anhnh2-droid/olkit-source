@@ -2,7 +2,7 @@
  * MYNAUI Icons Registry
  * Tree-shakeable with named imports
  * Auto-generated: 2026-09-11T03:16:19.986Z
- * 
+ *
  * When users only use specific icons, bundlers will tree-shake unused imports.
  */
 
@@ -2676,11 +2676,11 @@ export const MYNAUI_ICONS_REGISTRY: Record<string, () => string> = {
   'chevron-down': () => MYNAUI_CHEVRON_DOWN,
   'chevron-left': () => MYNAUI_CHEVRON_LEFT,
   'chevron-right': () => MYNAUI_CHEVRON_RIGHT,
-  'cog': () => MYNAUI_COG,
+  cog: () => MYNAUI_COG,
   'credit-card': () => MYNAUI_CREDIT_CARD,
   'dots-vertical': () => MYNAUI_DOTS_VERTICAL,
-  'edit': () => MYNAUI_EDIT,
-  'mail': () => MYNAUI_MAIL,
+  edit: () => MYNAUI_EDIT,
+  mail: () => MYNAUI_MAIL,
   'mynaui:a-arrow-down': () => MYNAUI_A_ARROW_DOWN,
   'mynaui:a-arrow-down-solid': () => MYNAUI_A_ARROW_DOWN_SOLID,
   'mynaui:a-arrow-up': () => MYNAUI_A_ARROW_UP,
@@ -3111,9 +3111,11 @@ export const MYNAUI_ICONS_REGISTRY: Record<string, () => string> = {
   'mynaui:chart-network-solid': () => MYNAUI_CHART_NETWORK_SOLID,
   'mynaui:chart-no-axes-column': () => MYNAUI_CHART_NO_AXES_COLUMN,
   'mynaui:chart-no-axes-column-decreasing': () => MYNAUI_CHART_NO_AXES_COLUMN_DECREASING,
-  'mynaui:chart-no-axes-column-decreasing-solid': () => MYNAUI_CHART_NO_AXES_COLUMN_DECREASING_SOLID,
+  'mynaui:chart-no-axes-column-decreasing-solid': () =>
+    MYNAUI_CHART_NO_AXES_COLUMN_DECREASING_SOLID,
   'mynaui:chart-no-axes-column-increasing': () => MYNAUI_CHART_NO_AXES_COLUMN_INCREASING,
-  'mynaui:chart-no-axes-column-increasing-solid': () => MYNAUI_CHART_NO_AXES_COLUMN_INCREASING_SOLID,
+  'mynaui:chart-no-axes-column-increasing-solid': () =>
+    MYNAUI_CHART_NO_AXES_COLUMN_INCREASING_SOLID,
   'mynaui:chart-no-axes-column-solid': () => MYNAUI_CHART_NO_AXES_COLUMN_SOLID,
   'mynaui:chart-no-axes-combined': () => MYNAUI_CHART_NO_AXES_COMBINED,
   'mynaui:chart-no-axes-combined-solid': () => MYNAUI_CHART_NO_AXES_COMBINED_SOLID,
@@ -5339,10 +5341,10 @@ export const MYNAUI_ICONS_REGISTRY: Record<string, () => string> = {
   'mynaui:zero-square-solid': () => MYNAUI_ZERO_SQUARE_SOLID,
   'mynaui:zero-waves': () => MYNAUI_ZERO_WAVES,
   'mynaui:zero-waves-solid': () => MYNAUI_ZERO_WAVES_SOLID,
-  'pencil': () => MYNAUI_PENCIL,
-  'search': () => MYNAUI_SEARCH,
+  pencil: () => MYNAUI_PENCIL,
+  search: () => MYNAUI_SEARCH,
   'shopping-bag': () => MYNAUI_SHOPPING_BAG,
-  'sparkles': () => MYNAUI_SPARKLES,
-  'store': () => MYNAUI_STORE,
-  'x': () => MYNAUI_X,
+  sparkles: () => MYNAUI_SPARKLES,
+  store: () => MYNAUI_STORE,
+  x: () => MYNAUI_X,
 };

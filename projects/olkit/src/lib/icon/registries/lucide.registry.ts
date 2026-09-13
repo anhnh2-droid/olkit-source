@@ -3560,7 +3560,8 @@ export const LUCIDE_ICONS_REGISTRY: Record<string, () => string> = {
   'lucide:triangle-alert': () => LUCIDE_TRIANGLE_ALERT,
   'lucide:triangle-dashed': () => LUCIDE_TRIANGLE_DASHED,
   'lucide:triangle-right': () => LUCIDE_TRIANGLE_RIGHT,
-  'lucide:triangles-centerline-dashed-horizontal': () => LUCIDE_TRIANGLES_CENTERLINE_DASHED_HORIZONTAL,
+  'lucide:triangles-centerline-dashed-horizontal': () =>
+    LUCIDE_TRIANGLES_CENTERLINE_DASHED_HORIZONTAL,
   'lucide:triangles-centerline-dashed-vertical': () => LUCIDE_TRIANGLES_CENTERLINE_DASHED_VERTICAL,
   'lucide:trophy': () => LUCIDE_TROPHY,
   'lucide:truck': () => LUCIDE_TRUCK,

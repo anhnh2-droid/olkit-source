@@ -86,7 +86,7 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-brand-700')).toBe(true);
+      expect(tooltip?.classList.contains('bg-brand')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
       expect(tooltip?.classList.contains('shadow-lg')).toBe(true);
     });
@@ -146,7 +146,7 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
-      expect(arrow?.classList.contains('bg-brand-700')).toBe(true);
+      expect(arrow?.classList.contains('bg-brand')).toBe(true);
     });
   });
 
@@ -200,7 +200,7 @@ describe('OlTooltipComponent', () => {
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-brand-700')).toBe(true);
+      expect(tooltip?.classList.contains('bg-brand')).toBe(true);
     });
   });
 

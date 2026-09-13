@@ -54,7 +54,7 @@ export class OlTooltipComponent {
       dark: 'bg-dark text-white shadow-lg',
       light:
         'bg-white dark:bg-gray-100 text-gray-900 dark:text-gray-800 border border-gray-200 shadow-md',
-      brand: 'bg-brand-700 text-white shadow-lg',
+      brand: 'bg-brand text-white shadow-lg',
     };
 
     return `${baseClasses} ${themeClasses[this.theme()]}`;
@@ -69,7 +69,7 @@ export class OlTooltipComponent {
     const themeClasses = {
       dark: 'bg-dark',
       light: 'bg-white dark:bg-gray-100 border border-gray-200',
-      brand: 'bg-brand-700',
+      brand: 'bg-brand',
     };
 
     return `${baseClasses} ${themeClasses[this.theme()]}`;

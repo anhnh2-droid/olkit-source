@@ -32,7 +32,10 @@ export class StepItemComponent {
   readonly disabled = input<boolean>(false);
   readonly badge = input<string | null>(null);
 
-  private readonly parentStepper = inject(forwardRef(() => StepperComponent), { optional: true });
+  private readonly parentStepper = inject(
+    forwardRef(() => StepperComponent),
+    { optional: true },
+  );
 
   readonly stepIndex = computed(() => {
     if (!this.parentStepper) return 0;
@@ -61,4 +64,3 @@ export class StepItemComponent {
     return this.subtitle() || this.description();
   });
 }
-

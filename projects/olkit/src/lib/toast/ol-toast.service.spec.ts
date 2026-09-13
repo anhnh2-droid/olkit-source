@@ -201,9 +201,7 @@ describe('OlToastService', () => {
       service.clear('top-right');
 
       expect(service.toasts$().length).toBe(2);
-      expect(
-        service.toasts$().every(t => t.position === 'bottom-left')
-      ).toBe(true);
+      expect(service.toasts$().every((t) => t.position === 'bottom-left')).toBe(true);
     });
 
     it('should not affect other positions', () => {
@@ -211,7 +209,7 @@ describe('OlToastService', () => {
 
       const remaining = service.toasts$();
       expect(remaining.length).toBe(2);
-      expect(remaining.every(t => t.position === 'top-right')).toBe(true);
+      expect(remaining.every((t) => t.position === 'top-right')).toBe(true);
     });
   });
 
@@ -246,12 +244,8 @@ describe('OlToastService', () => {
       // Should still be 10 total (5 per position)
       expect(service.toasts$().length).toBe(10);
 
-      const topToasts = service
-        .toasts$()
-        .filter(t => t.position === 'top-right');
-      const bottomToasts = service
-        .toasts$()
-        .filter(t => t.position === 'bottom-left');
+      const topToasts = service.toasts$().filter((t) => t.position === 'top-right');
+      const bottomToasts = service.toasts$().filter((t) => t.position === 'bottom-left');
 
       expect(topToasts.length).toBe(5);
       expect(bottomToasts.length).toBe(5);
@@ -269,10 +263,10 @@ describe('OlToastService', () => {
       const newId = service.show({ message: 'Toast 5', position: 'top-right' });
 
       // First toast should be removed
-      expect(service.toasts$().find(t => t.id === ids[0])).toBeUndefined();
+      expect(service.toasts$().find((t) => t.id === ids[0])).toBeUndefined();
 
       // New toast should be present
-      expect(service.toasts$().find(t => t.id === newId)).toBeDefined();
+      expect(service.toasts$().find((t) => t.id === newId)).toBeDefined();
     });
   });
 

@@ -15,7 +15,7 @@ import { SpeedDialType } from './ol-speed-dial.interface';
         type="button"
         [disabled]="disabled()"
         (click)="handleClick($event)"
-        class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-body rounded-lg hover:bg-neutral-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-left"
+        class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-body rounded-lg hover:bg-neutral-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-subtle disabled:opacity-50 disabled:cursor-not-allowed text-left"
         [class]="customClass()"
       >
         @if (icon()) {
@@ -30,7 +30,7 @@ import { SpeedDialType } from './ol-speed-dial.interface';
         (click)="handleClick($event)"
         [olTooltip]="tooltip() || label()"
         [tooltipPosition]="tooltipPosition()"
-        class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-neutral-tertiary hover:text-fg-brand focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
+        class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-neutral-tertiary hover:text-fg-brand focus:outline-none focus:ring-2 focus:ring-brand-subtle transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative"
         [class.rounded-md]="type() === 'default'"
         [class.rounded-full]="type() === 'rounded'"
         [class]="customClass()"

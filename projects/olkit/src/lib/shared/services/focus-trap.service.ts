@@ -59,10 +59,7 @@ export class FocusTrapService {
     document.removeEventListener('keydown', this.handleKeyDown);
 
     // Restore focus về element trước đó
-    if (
-      this.previousActiveElement &&
-      typeof this.previousActiveElement.focus === 'function'
-    ) {
+    if (this.previousActiveElement && typeof this.previousActiveElement.focus === 'function') {
       this.previousActiveElement.focus();
     }
 
@@ -79,7 +76,7 @@ export class FocusTrapService {
     if (!this.trapElement) return;
 
     const elements = Array.from(
-      this.trapElement.querySelectorAll(this.focusableSelector)
+      this.trapElement.querySelectorAll(this.focusableSelector),
     ) as HTMLElement[];
 
     // Filter các elements thực sự visible và có thể interact
@@ -106,8 +103,7 @@ export class FocusTrapService {
     }
 
     const firstElement = this.focusableElements[0];
-    const lastElement =
-      this.focusableElements[this.focusableElements.length - 1];
+    const lastElement = this.focusableElements[this.focusableElements.length - 1];
     const activeElement = document.activeElement as HTMLElement;
 
     // Shift + Tab (backwards)
@@ -137,9 +133,7 @@ export class FocusTrapService {
    * Get element đầu tiên có thể focus trong trap
    */
   public getFirstFocusableElement(): HTMLElement | null {
-    return this.focusableElements.length > 0
-      ? this.focusableElements[0]
-      : null;
+    return this.focusableElements.length > 0 ? this.focusableElements[0] : null;
   }
 
   /**

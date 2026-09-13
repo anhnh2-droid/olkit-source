@@ -12,9 +12,7 @@ import { ToastPosition } from './ol-toast.interface';
     @for (position of positions; track position) {
       <div [class]="getContainerClasses(position)">
         @for (toast of getToastsByPosition(position); track toast.id) {
-          <ol-toast
-            [config]="toast"
-            (dismiss)="toastService.dismiss(toast.id)" />
+          <ol-toast [config]="toast" (dismiss)="toastService.dismiss(toast.id)" />
         }
       </div>
     }
@@ -43,7 +41,7 @@ export class OlToastContainerComponent {
   ];
 
   getToastsByPosition(position: ToastPosition) {
-    return this.toastService.toasts$().filter(t => t.position === position);
+    return this.toastService.toasts$().filter((t) => t.position === position);
   }
 
   getContainerClasses(position: ToastPosition): string {

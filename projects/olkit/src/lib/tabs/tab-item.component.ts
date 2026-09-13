@@ -38,10 +38,13 @@ export class TabItemComponent {
   readonly displaySubtitle = computed(() => this.subtitle() || this.helper() || '');
 
   protected readonly hostClass = computed(() =>
-    this.isActive() ? 'flex min-h-0 w-full flex-1 flex-col' : 'contents'
+    this.isActive() ? 'flex min-h-0 w-full flex-1 flex-col' : 'contents',
   );
 
-  private readonly parentTabs = inject(forwardRef(() => TabsComponent), { optional: true });
+  private readonly parentTabs = inject(
+    forwardRef(() => TabsComponent),
+    { optional: true },
+  );
 
   readonly isActive = computed(() => {
     if (!this.parentTabs) return false;

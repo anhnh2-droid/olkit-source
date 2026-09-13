@@ -315,7 +315,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-brand-700')).toBe(true);
+      expect(tooltip?.classList.contains('bg-brand')).toBe(true);
       expect(tooltip?.classList.contains('text-white')).toBe(true);
     });
   });
