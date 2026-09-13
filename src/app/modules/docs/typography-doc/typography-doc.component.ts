@@ -26,7 +26,7 @@ interface TypeScaleItem {
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="book-open" size="xl" class="text-fg-brand" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">Kiểu chữ (Typography)</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-heading">Kiểu chữ (Typography)</h1>
           <app-figma-link nodeId="2701:21012" />
         </div>
         <p class="mt-2 text-sm text-body">

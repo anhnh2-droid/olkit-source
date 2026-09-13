@@ -17,7 +17,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="onluyen-logo" size="xl" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">
+          <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Biểu trưng & Logo (Brand Identity)
           </h1>
           <app-figma-link nodeId="3279:21066" />

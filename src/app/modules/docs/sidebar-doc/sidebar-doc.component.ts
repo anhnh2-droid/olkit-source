@@ -50,7 +50,7 @@ export class SidebarDocComponent {
     this.selectedRailItem.set(id);
   }
 
-  // 1. Default Sidebar Code (Figma #1149:82613 Type=Default)
+  // 1. Default Sidebar Code (Figma #1149:82699 Type=With icon)
   readonly defaultSidebarCode = `<ol-sidebar [collapsed]="isSidebarCollapsed()">
   <!-- 1. Header: Logo Slot -->
   <div slot="header" class="flex items-center justify-between p-4 border-b border-default">
@@ -94,7 +94,7 @@ export class SidebarDocComponent {
     <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
   </ol-sidebar-group>
 
-  <!-- 3. Footer: Action Buttons (Figma #1149:82654) -->
+  <!-- 3. Footer: Action Buttons (bố cục tự dựng — Figma chưa vẽ node cho khối này) -->
   <div slot="footer" class="p-3 border-t border-default">
     <div class="flex items-center justify-center gap-2">
       <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Cài đặt">
@@ -144,7 +144,7 @@ export class DefaultSidebarComponent {
   }
 }`;
 
-  // 2. Double Sidebar Code (Figma #1149:82672 Type=Double sidebar)
+  // 2. Double Sidebar Code (bố cục tự dựng — Figma chưa vẽ node Double sidebar)
   readonly doubleSidebarCode = `<!-- Double Sidebar Chuẩn Figma 3279:34616 -->
 <div class="flex h-130 rounded-md border border-default overflow-hidden bg-neutral-primary shadow-sm">
   <!-- Left Thin Icon Rail (Width 64px) -->

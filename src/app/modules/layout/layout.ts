@@ -89,8 +89,7 @@ export class LayoutComponent {
       label,
       items: list.map((m) => ({
         id: m.id,
-        // bỏ mũi tên trang trí ở đầu tên để chữ tìm kiếm sạch
-        label: m.name.replace(/^↳\s*/, ''),
+        label: m.name,
         icon: m.icon,
         hint: m.path,
       })),
@@ -106,12 +105,16 @@ export class LayoutComponent {
   readonly sidebarOpen = signal<boolean>(false);
   readonly selectedTheme = signal<string>('default');
 
-  readonly foundationExpanded = signal<boolean>(false);
-  readonly basicExpanded = signal<boolean>(false);
-  readonly formsExpanded = signal<boolean>(false);
-  readonly navigationExpanded = signal<boolean>(false);
-  readonly displayExpanded = signal<boolean>(false);
-  readonly feedbackExpanded = signal<boolean>(false);
+  // Mở sẵn cả sáu. Đóng hết thì sidebar chỉ còn 6 dòng tiêu đề và 1 mục Blocks —
+  // người đọc không thấy được phân cấp, phải bấm từng nhóm mới biết có gì bên
+  // trong. Đo DOM trước khi sửa: 6 nhóm nhưng chỉ **9 liên kết** hiện ra trên
+  // tổng 60 mục.
+  readonly foundationExpanded = signal<boolean>(true);
+  readonly basicExpanded = signal<boolean>(true);
+  readonly formsExpanded = signal<boolean>(true);
+  readonly navigationExpanded = signal<boolean>(true);
+  readonly displayExpanded = signal<boolean>(true);
+  readonly feedbackExpanded = signal<boolean>(true);
 
   readonly themes: ThemeOption[] = [
     { id: 'default', name: 'Default (Figma)', icon: 'palette' },
@@ -144,73 +147,73 @@ export class LayoutComponent {
   readonly basicList: ComponentMenuItem[] = [
     {
       id: 'buttons',
-      name: '↳ Buttons (Nút)',
+      name: 'Buttons (Nút)',
       path: '/buttons',
       icon: 'lucide:mouse-pointer-click',
     },
     {
       id: 'button-group',
-      name: '↳ Button Group (Nhóm nút)',
+      name: 'Button Group (Nhóm nút)',
       path: '/button-group',
       icon: 'lucide:group',
     },
-    { id: 'badge', name: '↳ Badges (Huy hiệu)', path: '/badge', icon: 'lucide:badge-check' },
+    { id: 'badge', name: 'Badges (Huy hiệu)', path: '/badge', icon: 'lucide:badge-check' },
     {
       id: 'icon-shape',
-      name: '↳ Icon Shape (Khung icon)',
+      name: 'Icon Shape (Khung icon)',
       path: '/icon-shape',
       badge: 'New',
       icon: 'lucide:shapes',
     },
-    { id: 'kbd', name: '↳ KBD (Phím tắt)', path: '/kbd', icon: 'lucide:keyboard' },
-    { id: 'card', name: '↳ Cards (Thẻ)', path: '/card', icon: 'lucide:credit-card' },
+    { id: 'kbd', name: 'KBD (Phím tắt)', path: '/kbd', icon: 'lucide:keyboard' },
+    { id: 'card', name: 'Cards (Thẻ)', path: '/card', icon: 'lucide:credit-card' },
     {
       id: 'clipboard',
-      name: '↳ Clipboard (Sao chép)',
+      name: 'Clipboard (Sao chép)',
       path: '/clipboard',
       icon: 'lucide:clipboard',
     },
-    { id: 'footer', name: '↳ Footer (Chân trang)', path: '/footer', icon: 'lucide:panel-bottom' },
+    { id: 'footer', name: 'Footer (Chân trang)', path: '/footer', icon: 'lucide:panel-bottom' },
   ];
 
   // —————— BIỂU MẪU —————— (Forms)
   readonly formsList: ComponentMenuItem[] = [
-    { id: 'forms', name: '↳ Forms (Biểu mẫu)', path: '/forms', icon: 'lucide:clipboard-list' },
+    { id: 'forms', name: 'Forms (Biểu mẫu)', path: '/forms', icon: 'lucide:clipboard-list' },
     {
       id: 'floating-label',
-      name: '↳ Floating Label (Nhãn nổi)',
+      name: 'Floating Label (Nhãn nổi)',
       path: '/floating-label',
       icon: 'lucide:text-cursor-input',
     },
     {
       id: 'checkbox-radio',
-      name: '↳ Checkbox & Radio',
+      name: 'Checkbox & Radio',
       path: '/checkbox-radio',
       icon: 'lucide:square-check-big',
     },
-    { id: 'toggle', name: '↳ Toggle (Công tắc)', path: '/toggle', icon: 'lucide:toggle-left' },
+    { id: 'toggle', name: 'Toggle (Công tắc)', path: '/toggle', icon: 'lucide:toggle-left' },
     {
       id: 'range-slider',
-      name: '↳ Range Slider (Thanh trượt)',
+      name: 'Range Slider (Thanh trượt)',
       path: '/range-slider',
       icon: 'lucide:sliders-horizontal',
     },
     {
       id: 'datepicker',
-      name: '↳ Datepicker (Chọn ngày)',
+      name: 'Datepicker (Chọn ngày)',
       path: '/datepicker',
       icon: 'lucide:calendar-days',
     },
     {
       id: 'timepicker',
-      name: '↳ Timepicker (Chọn giờ)',
+      name: 'Timepicker (Chọn giờ)',
       path: '/timepicker',
       badge: 'New',
       icon: 'lucide:clock',
     },
     {
       id: 'autocomplete',
-      name: '↳ Autocomplete (Gợi ý)',
+      name: 'Autocomplete (Gợi ý)',
       path: '/autocomplete',
       badge: 'New',
       icon: 'lucide:search',
@@ -219,31 +222,31 @@ export class LayoutComponent {
 
   // —————— ĐIỀU HƯỚNG —————— (Navigation)
   readonly navigationList: ComponentMenuItem[] = [
-    { id: 'navbar', name: '↳ Navbar (Thanh trên)', path: '/navbar', icon: 'lucide:panel-top' },
-    { id: 'sidebar', name: '↳ Sidebar (Thanh bên)', path: '/sidebar', icon: 'lucide:panel-left' },
+    { id: 'navbar', name: 'Navbar (Thanh trên)', path: '/navbar', icon: 'lucide:panel-top' },
+    { id: 'sidebar', name: 'Sidebar (Thanh bên)', path: '/sidebar', icon: 'lucide:panel-left' },
     {
       id: 'bottom-nav',
-      name: '↳ Bottom Nav (Thanh dưới)',
+      name: 'Bottom Nav (Thanh dưới)',
       path: '/bottom-nav',
       icon: 'lucide:smartphone',
     },
-    { id: 'tabs', name: '↳ Nav Tabs (Thẻ tab)', path: '/tabs', icon: 'lucide:app-window' },
+    { id: 'tabs', name: 'Nav Tabs (Thẻ tab)', path: '/tabs', icon: 'lucide:app-window' },
     {
       id: 'breadcrumb',
-      name: '↳ Breadcrumbs (Đường dẫn)',
+      name: 'Breadcrumbs (Đường dẫn)',
       path: '/breadcrumb',
       icon: 'lucide:chevrons-right',
     },
     {
       id: 'pagination',
-      name: '↳ Pagination (Phân trang)',
+      name: 'Pagination (Phân trang)',
       path: '/pagination',
       icon: 'lucide:ellipsis',
     },
-    { id: 'stepper', name: '↳ Stepper (Tiến trình)', path: '/stepper', icon: 'lucide:list-checks' },
+    { id: 'stepper', name: 'Stepper (Tiến trình)', path: '/stepper', icon: 'lucide:list-checks' },
     {
       id: 'dropdown',
-      name: '↳ Dropdowns (Menu thả)',
+      name: 'Dropdowns (Menu thả)',
       path: '/dropdown',
       icon: 'lucide:chevron-down',
     },
@@ -251,67 +254,67 @@ export class LayoutComponent {
 
   // —————— HIỂN THỊ —————— (Display)
   readonly displayList: ComponentMenuItem[] = [
-    { id: 'table', name: '↳ Bảng (Tables)', path: '/table', icon: 'lucide:table' },
-    { id: 'list-group', name: '↳ Danh sách (List)', path: '/list-group', icon: 'lucide:list' },
-    { id: 'tree', name: '↳ Cây (Tree)', path: '/tree', icon: 'lucide:list-tree' },
-    { id: 'chart', name: '↳ Biểu đồ (Charts)', path: '/chart', icon: 'lucide:chart-column' },
+    { id: 'table', name: 'Bảng (Tables)', path: '/table', icon: 'lucide:table' },
+    { id: 'list-group', name: 'Danh sách (List)', path: '/list-group', icon: 'lucide:list' },
+    { id: 'tree', name: 'Cây (Tree)', path: '/tree', icon: 'lucide:list-tree' },
+    { id: 'chart', name: 'Biểu đồ (Charts)', path: '/chart', icon: 'lucide:chart-column' },
     {
       id: 'progress',
-      name: '↳ Thanh tiến trình (Progress bars)',
+      name: 'Thanh tiến trình (Progress bars)',
       path: '/progress',
       icon: 'lucide:loader',
     },
     {
       id: 'timeline',
-      name: '↳ Dòng thời gian (Timelines)',
+      name: 'Dòng thời gian (Timelines)',
       path: '/timeline',
       icon: 'lucide:git-commit-vertical',
     },
-    { id: 'gallery', name: '↳ Thư viện ảnh (Gallery)', path: '/gallery', icon: 'lucide:image' },
+    { id: 'gallery', name: 'Thư viện ảnh (Gallery)', path: '/gallery', icon: 'lucide:image' },
     {
       id: 'carousel',
-      name: '↳ Băng chuyền (Carousel)',
+      name: 'Băng chuyền (Carousel)',
       path: '/carousel',
       icon: 'lucide:gallery-horizontal',
     },
     {
       id: 'jumbotron',
-      name: '↳ Khối giới thiệu (Jumbotron)',
+      name: 'Khối giới thiệu (Jumbotron)',
       path: '/jumbotron',
       icon: 'lucide:megaphone',
     },
     {
       id: 'device-mockup',
-      name: '↳ Khung thiết bị (Device mockups)',
+      name: 'Khung thiết bị (Device mockups)',
       path: '/device-mockup',
       icon: 'lucide:monitor',
     },
-    { id: 'rating', name: '↳ Đánh giá sao (Rating)', path: '/rating', icon: 'lucide:star' },
+    { id: 'rating', name: 'Đánh giá sao (Rating)', path: '/rating', icon: 'lucide:star' },
     {
       id: 'chat-bubble',
-      name: '↳ Bong bóng chat (Chat bubble)',
+      name: 'Bong bóng chat (Chat bubble)',
       path: '/chat-bubble',
       icon: 'lucide:message-circle',
     },
-    { id: 'utilities', name: '↳ Tiện ích (Utilities)', path: '/utilities', icon: 'lucide:wrench' },
+    { id: 'utilities', name: 'Tiện ích (Utilities)', path: '/utilities', icon: 'lucide:wrench' },
   ];
 
   // —————— PHẢN HỒI —————— (Feedback - Dưới cùng theo chuẩn Figma)
   readonly feedbackList: ComponentMenuItem[] = [
-    { id: 'alerts', name: '↳ Alerts (Cảnh báo)', path: '/alerts', icon: 'danger-triangle' },
-    { id: 'toast', name: '↳ Toasts (Thông báo)', path: '/toast', icon: 'chat-round' },
-    { id: 'banner', name: '↳ Banner (Dải thông báo)', path: '/banner', icon: 'letter' },
-    { id: 'modal', name: '↳ Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
-    { id: 'drawer', name: '↳ Drawer (Ngăn kéo)', path: '/drawer', icon: 'minimize' },
-    { id: 'popover', name: '↳ Popover (Bảng nổi)', path: '/popover', icon: 'widget' },
-    { id: 'tooltip', name: '↳ Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
-    { id: 'spinner', name: '↳ Spinners (Vòng quay)', path: '/spinner', icon: 'refresh-circle' },
-    { id: 'skeleton', name: '↳ Skeleton (Khung chờ)', path: '/skeleton', icon: 'document' },
-    { id: 'accordion', name: '↳ Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
-    { id: 'collapse', name: '↳ Collapse (Gập mở)', path: '/collapse', icon: 'minimize' },
+    { id: 'alerts', name: 'Alerts (Cảnh báo)', path: '/alerts', icon: 'danger-triangle' },
+    { id: 'toast', name: 'Toasts (Thông báo)', path: '/toast', icon: 'chat-round' },
+    { id: 'banner', name: 'Banner (Dải thông báo)', path: '/banner', icon: 'letter' },
+    { id: 'modal', name: 'Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
+    { id: 'drawer', name: 'Drawer (Ngăn kéo)', path: '/drawer', icon: 'minimize' },
+    { id: 'popover', name: 'Popover (Bảng nổi)', path: '/popover', icon: 'widget' },
+    { id: 'tooltip', name: 'Tooltips (Chú thích)', path: '/tooltip', icon: 'info-circle' },
+    { id: 'spinner', name: 'Spinners (Vòng quay)', path: '/spinner', icon: 'refresh-circle' },
+    { id: 'skeleton', name: 'Skeleton (Khung chờ)', path: '/skeleton', icon: 'document' },
+    { id: 'accordion', name: 'Accordion (Xếp gọn)', path: '/accordion', icon: 'list' },
+    { id: 'collapse', name: 'Collapse (Gập mở)', path: '/collapse', icon: 'minimize' },
     {
       id: 'speed-dial',
-      name: '↳ Speed Dial (Hành động nhanh)',
+      name: 'Speed Dial (Hành động nhanh)',
       path: '/speed-dial',
       icon: 'add-circle',
     },
@@ -361,12 +364,16 @@ export class LayoutComponent {
     const isDisplay = this.displayList.some((item) => cleanUrl.startsWith(item.path));
     const isFeedback = this.feedbackList.some((item) => cleanUrl.startsWith(item.path));
 
-    this.foundationExpanded.set(isFoundation);
-    this.basicExpanded.set(isBasic);
-    this.formsExpanded.set(isForms);
-    this.navigationExpanded.set(isNavigation);
-    this.displayExpanded.set(isDisplay);
-    this.feedbackExpanded.set(isFeedback);
+    // CHỈ MỞ, không đóng. Bản cũ dùng `.set(isX)` nên mỗi lần điều hướng là
+    // **đóng năm nhóm còn lại** — đó mới là lý do sidebar trông không có phân
+    // cấp, chứ không phải thiếu nhóm. Đo DOM: 6 nhóm mà chỉ 9/60 mục hiện ra.
+    // Nay nhóm của trang đang xem tự mở, các nhóm khác giữ nguyên ý người dùng.
+    if (isFoundation) this.foundationExpanded.set(true);
+    if (isBasic) this.basicExpanded.set(true);
+    if (isForms) this.formsExpanded.set(true);
+    if (isNavigation) this.navigationExpanded.set(true);
+    if (isDisplay) this.displayExpanded.set(true);
+    if (isFeedback) this.feedbackExpanded.set(true);
   }
 
   /**

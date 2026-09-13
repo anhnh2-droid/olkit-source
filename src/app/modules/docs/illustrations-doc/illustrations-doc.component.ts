@@ -17,7 +17,9 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="paint" size="xl" class="text-fg-brand" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">Minh hoạ (Illustrations)</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+            Minh hoạ (Illustrations)
+          </h1>
           <app-figma-link nodeId="1240:64187" />
         </div>
         <p class="mt-2 text-sm text-body">

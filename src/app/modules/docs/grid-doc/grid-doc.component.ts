@@ -17,7 +17,9 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="widget-2" size="xl" class="text-fg-brand" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">Lưới bố cục (Grid Layout)</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+            Lưới bố cục (Grid Layout)
+          </h1>
           <app-figma-link nodeId="3210:20952" />
         </div>
         <p class="mt-2 text-sm text-body">

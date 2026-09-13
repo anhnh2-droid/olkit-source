@@ -17,7 +17,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="widget-2" size="xl" class="text-fg-brand" />
-          <h1 class="text-3xl font-bold tracking-tight text-heading">
+          <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Bo góc & Đổ bóng (Border Radius & Shadow)
           </h1>
           <app-figma-link nodeId="3201:20979" />

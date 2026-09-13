@@ -117,8 +117,27 @@ describe('LayoutComponent — sidebar', () => {
   it('bảng lệnh vẫn dựng đủ nhóm từ cùng nguồn dữ liệu', () => {
     const g = fixture.componentInstance.commandGroups();
     expect(g.length).toBeGreaterThanOrEqual(6);
-    // tên mục trong bảng lệnh đã bỏ mũi tên trang trí
-    const coMuiTen = g.flatMap((x) => x.items).filter((i) => i.label.startsWith('↳'));
-    expect(coMuiTen).toEqual([]);
+  });
+
+  /**
+   * Mũi tên `↳` từng đứng đầu 49 tên mục. Nó là ký tự trang trí giả làm phân
+   * cấp — phân cấp thật đã có sẵn nhờ nhóm, nên mũi tên chỉ gây nhiễu khi đọc
+   * và khi tìm trong bảng lệnh. Khoá ở NGUỒN chứ không ở chỗ hiển thị.
+   */
+  it('không mục nào trong sáu nhóm mang ký tự mũi tên trang trí', () => {
+    const c = fixture.componentInstance;
+    const moiMuc = c.sidebarGroups.flatMap((n) => n.items).concat(c.topLevel);
+    expect(moiMuc.length).toBeGreaterThan(50);
+    expect(moiMuc.filter((m) => /[↳→⤷]/.test(m.name))).toEqual([]);
+  });
+
+  /**
+   * Sáu nhóm phải mở sẵn. Đóng hết thì sidebar chỉ hiện 9 liên kết trên tổng
+   * 60 mục — đo DOM trước khi sửa.
+   */
+  it('sáu nhóm mở sẵn để thấy được phân cấp', () => {
+    const c = fixture.componentInstance;
+    expect(c.sidebarGroups.length).toBe(6);
+    expect(c.sidebarGroups.filter((n) => !n.expanded())).toEqual([]);
   });
 });
