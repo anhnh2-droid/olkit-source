@@ -69,6 +69,48 @@ const KHOA_TS =
 const MAC_DINH_INPUT =
   /\b[a-zA-Z]*[iI]con[a-zA-Z]*\s*=\s*input(?:\.required)?<string>\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
 
+/**
+ * Tên icon nằm trong BIỂU THỨC, không phải một chuỗi đơn. Hai nhánh này lọt
+ * lưới suốt và chỉ lộ ra khi đo DOM:
+ *
+ *   [name]="isPlaying() ? 'pause' : 'play'"     bottom-nav-doc, 'pause' là ma
+ *   @for (ic of ['fire', 'check', ...])          icon-shape-doc, 'fire' là ma
+ *
+ * Cả hai đều hỏng im lặng: build xanh, guard xanh, chỉ là một ô trống trên
+ * giao diện. Nên quét MỌI chuỗi nằm trong giá trị của `[name]`/`[icon]` và
+ * trong mảng chữ của `@for`, thay vì chỉ nhận chuỗi đơn.
+ *
+ * Đánh đổi: mẫu này rộng hơn nên có thể nhặt phải chuỗi không phải tên icon.
+ * Chấp nhận được — dương tính giả thì người đọc loại ngay, còn bỏ sót thì
+ * không ai biết. Chuỗi nào chắc chắn không phải icon thì lọc bằng BO_QUA.
+ */
+const TEN_TRONG_BIEU_THUC = /\[(?:name|icon)\]="([^"]*)"/g;
+const VONG_FOR_MANG = /@for\s*\(\s*\w+\s+of\s+\[([^\]]*)\]/g;
+const CHUOI_DON = /'([a-z0-9][a-z0-9:-]*)'/g;
+
+/** Chuỗi nằm trong biểu thức nhưng chắc chắn không phải tên icon. */
+const BO_QUA_TRONG_BIEU_THUC = new Set(['', 'true', 'false', 'null', 'undefined']);
+
+function quetBieuThuc(noiDung, file, ketQua) {
+  for (const mau of [TEN_TRONG_BIEU_THUC, VONG_FOR_MANG]) {
+    for (const m of noiDung.matchAll(mau)) {
+      // Bỏ chuỗi dùng làm KHOÁ TRA BẢN ĐỒ: `pgState()['icon']` là khoá của
+      // đối tượng trạng thái, không phải tên icon. Nhận ra bằng dấu ngoặc
+      // vuông kẹp hai bên.
+      const bieuThuc = m[1].replace(/\[\s*'[^']*'\s*\]/g, '[]');
+      // chuỗi đơn đã có mẫu riêng bắt; ở đây lấy mọi chuỗi trong biểu thức
+      for (const c of bieuThuc.matchAll(CHUOI_DON)) {
+        if (BO_QUA_TRONG_BIEU_THUC.has(c[1])) continue;
+        ketQua.push({
+          ten: c[1],
+          file,
+          dong: noiDung.slice(0, m.index).split('\n').length,
+        });
+      }
+    }
+  }
+}
+
 function quetTheIcon(noiDung, file, ketQua) {
   // cắt theo '<' rồi tự dò tới '>' đầu tiên — không dùng [^>]* xuyên chuỗi
   for (const manh of noiDung.split('<')) {
@@ -108,6 +150,7 @@ function quet(thuMuc, ketQua) {
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
     }
+    quetBieuThuc(noiDung, file, ketQua);
   }
 }
 
@@ -135,16 +178,22 @@ const MAU_THU = `
   <ol-banner icon="ten-icon-khong-co-that-b">x</ol-banner>
   const x = { icon: 'ten-icon-khong-co-that-c' };
   readonly icon = input<string>('ten-icon-khong-co-that-d');
+  <ol-icon [name]="co() ? 'ten-icon-khong-co-that-e' : 'ten-icon-khong-co-that-f'" />
+  @for (ic of ['ten-icon-khong-co-that-g', 'star']; track ic) {}
+  <ol-icon-shape [icon]="$any(pgState()['icon'])" />
 `;
 const thuKetQua = [];
 {
   quetTheIcon(MAU_THU, '(mẫu thử)', thuKetQua);
+  quetBieuThuc(MAU_THU, '(mẫu thử)', thuKetQua);
   for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING, KHOA_TS, MAC_DINH_INPUT]) {
     for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c', 'd'].filter((h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`));
+const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].filter(
+  (h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`),
+);
 if (sotMauThu.length) {
   console.error(`SCRIPT HỎNG — mẫu quét bỏ sót nhánh: ${sotMauThu.join(', ')}`);
   process.exit(2);
