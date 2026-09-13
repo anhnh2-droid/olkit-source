@@ -97,6 +97,10 @@ const MAC_DINH_INPUT =
 /**
  * Giá trị KHỞI TẠO của một signal tên icon — cùng họ với `MAC_DINH_INPUT`
  * nhưng nhánh riêng, và cũng lọt lưới: `icon-shape-doc` khai
+ * Tham số kiểu `<string>` là TUỲ CHỌN — `iconName = signal('bullhorn')` không
+ * khai kiểu (TS tự suy) và đã lọt lưới đúng vì mẫu cũ bắt buộc có nó; đo DOM
+ * /banner mới lộ ra 73/74.
+ *
  * `selectedIcon = signal<string>('fire')` trong khi mảng chọn đã đổi sang
  * `lucide:flame`. Ô preview trống ngay khi tải trang, guard vẫn in ĐẠT.
  *
@@ -105,7 +109,7 @@ const MAC_DINH_INPUT =
  * floating-label-doc — đó là giá trị ô nhập demo, không phải tên icon.
  */
 const MAC_DINH_SIGNAL =
-  /\b[a-zA-Z]*[iI]con(?:Name)?\s*=\s*signal<string>\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
+  /\b[a-zA-Z]*[iI]con(?:Name)?\s*=\s*signal(?:<string>)?\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
 
 /**
  * Tên icon nằm trong BIỂU THỨC, không phải một chuỗi đơn. Hai nhánh này lọt
@@ -242,6 +246,7 @@ const MAU_THU = `
   @for (ic of ['ten-icon-khong-co-that-g', 'star']; track ic) {}
   <ol-icon-shape [icon]="$any(pgState()['icon'])" />
   readonly selectedIcon = signal<string>('ten-icon-khong-co-that-h');
+  iconName = signal('ten-icon-khong-co-that-m');
   <ol-badge leftIcon="ten-icon-khong-co-that-i" rightIcon="ten-icon-khong-co-that-j">x</ol-badge>
   const DEFAULT_ICONS: Record<AlertType, string> = {
     warning: 'ten-icon-khong-co-that-k',
@@ -269,7 +274,7 @@ const thuKetQua = [];
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'].filter(
+const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm'].filter(
   (h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`),
 );
 if (sotMauThu.length) {

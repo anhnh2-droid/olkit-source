@@ -32,7 +32,9 @@ export class BannerDocComponent {
   showBadge = signal(true);
   badgeText = signal('Mới');
   showIcon = signal(true);
-  iconName = signal('bullhorn');
+  // `bullhorn` KHÔNG có trong registry — ô xem trước trống suốt mà không ai
+  // thấy; đo DOM /banner ra 73/74. Tên đúng nghĩa là `lucide:megaphone`.
+  iconName = signal('lucide:megaphone');
   dismissible = signal(true);
   bannerText = signal('Ôn Luyện ra mắt kho học liệu số mới cho giáo viên!');
 
