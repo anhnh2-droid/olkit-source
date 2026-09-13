@@ -162,7 +162,7 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
   <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
   <li class="inline-flex items-center gap-2 ml-1">
-    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300">
+    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium">
       tài liệu
     </span>
 

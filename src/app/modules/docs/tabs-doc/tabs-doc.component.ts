@@ -454,7 +454,7 @@ export class NavItemStatesExampleComponent {
    * một mẫu thẻ minh hoạ cũng bị tính là lượt truyền thuộc tính thật.)
    *
    * Bản trước viết 16 ô bằng tay, 210 dòng, dùng màu thô (`text-body`,
-   * `bg-brand-700`, `dark:bg-brand-950/60`…). Bảng này dùng token semantic.
+   * `bg-brand`, ``…). Bảng này dùng token semantic.
    */
   private readonly navItemCellClasses: Record<string, string> = {
     'Default|Initial': 'inline-flex items-center gap-1.5 text-sm font-medium text-body',

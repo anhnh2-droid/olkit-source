@@ -221,7 +221,7 @@ export class FilterGroupDemoComponent {
   <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
     Tải xuống
   </button>
-  <button type="button" class="px-4 py-2 text-sm font-semibold bg-brand-700 text-white hover:bg-brand-800 shadow-xs">
+  <button type="button" class="px-4 py-2 text-sm font-semibold bg-brand text-white hover:bg-brand-strong shadow-xs">
     Đăng nhập
   </button>
 </ol-button-group>`;

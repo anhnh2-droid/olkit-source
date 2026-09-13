@@ -332,8 +332,8 @@ export class MobileStepperDemoComponent {
   </div>
 
   <!-- 2. Active State -->
-  <div class="p-4 rounded-md border border-brand-200 dark:border-brand-900 bg-brand-50/30 dark:bg-brand-950/20">
-    <span class="text-xs font-bold text-brand-700 block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
+  <div class="p-4 rounded-md border border-brand-subtle bg-brand-softer/30">
+    <span class="text-xs font-bold text-fg-brand block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Thông tin cá nhân" subtitle="Đang điền thông tin" state="active" />
     </ol-stepper>

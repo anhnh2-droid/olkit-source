@@ -20,15 +20,12 @@ interface TypeScaleItem {
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span
-            class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
-            >Nền tảng</span
-          >
+          <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3212:21096</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="book-open" size="xl" class="text-brand-700 dark:text-brand-400" />
+          <ol-icon name="book-open" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Kiểu chữ (Typography)</h1>
           <app-figma-link nodeId="2701:21012" />
         </div>

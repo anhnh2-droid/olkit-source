@@ -11,15 +11,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span
-            class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
-            >Nền tảng</span
-          >
+          <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3210:20947</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="widget-2" size="xl" class="text-brand-700 dark:text-brand-400" />
+          <ol-icon name="widget-2" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Lưới bố cục (Grid Layout)</h1>
           <app-figma-link nodeId="3210:20952" />
         </div>
@@ -78,7 +75,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         >
           @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track i) {
             <div
-              class="h-12 bg-brand-100 dark:bg-brand-900/50 border border-brand-300 dark:border-brand-700 rounded-xs flex items-center justify-center text-xs font-semibold text-brand-700 dark:text-brand-300"
+              class="h-12 bg-brand-soft border border-brand-subtle rounded-xs flex items-center justify-center text-xs font-semibold text-fg-brand"
             >
               col-1
             </div>
@@ -94,7 +91,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
             col-span-4 (Sidebar)
           </div>
           <div
-            class="col-span-8 h-12 bg-brand-100 dark:bg-brand-900/50 border border-brand-300 dark:border-brand-700 rounded-xs flex items-center justify-center text-xs font-semibold text-brand-700 dark:text-brand-300"
+            class="col-span-8 h-12 bg-brand-soft border border-brand-subtle rounded-xs flex items-center justify-center text-xs font-semibold text-fg-brand"
           >
             col-span-8 (Main Content)
           </div>

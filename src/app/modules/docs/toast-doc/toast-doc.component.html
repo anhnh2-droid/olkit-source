@@ -3,7 +3,7 @@
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Toasts - Thông Báo Nổi</h1>
     <app-figma-link nodeId="3337:16705" />
     <span
-      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
       >Figma #3337:16705</span
     >
   </div>
@@ -92,7 +92,7 @@
       <input
         type="checkbox"
         [(ngModel)]="showProgress"
-        class="w-4 h-4 rounded border-default-medium text-brand-700 focus:ring-brand-500"
+        class="w-4 h-4 rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
       />
       <span class="text-sm font-medium text-body">Hiển thị thanh đếm thời gian (Progress Bar)</span>
     </label>
@@ -101,7 +101,7 @@
       <input
         type="checkbox"
         [(ngModel)]="showAction"
-        class="w-4 h-4 rounded border-default-medium text-brand-700 focus:ring-brand-500"
+        class="w-4 h-4 rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
       />
       <span class="text-sm font-medium text-body">Bật nút hành động [Hoàn tác]</span>
     </label>
@@ -127,9 +127,9 @@
   [tsCode]="setupTs"
 >
   <div
-    class="p-4 bg-brand-50 dark:bg-brand-950/30 rounded-lg border border-brand-200 dark:border-brand-900 text-sm text-body leading-relaxed"
+    class="p-4 bg-brand-softer rounded-lg border border-brand-subtle text-sm text-body leading-relaxed"
   >
-    <p class="font-semibold text-brand-900 dark:text-brand-300 mb-1">📌 Lưu ý quan trọng:</p>
+    <p class="font-semibold text-fg-brand-strong mb-1">📌 Lưu ý quan trọng:</p>
     <p>
       Component
       <code class="font-mono text-xs font-bold px-1.5 py-0.5 bg-white rounded"

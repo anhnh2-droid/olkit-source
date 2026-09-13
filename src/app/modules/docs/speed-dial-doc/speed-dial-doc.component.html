@@ -5,7 +5,7 @@
     </h1>
     <app-figma-link nodeId="14231:74723" />
     <span
-      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
       >Figma #14231:74723</span
     >
   </div>
@@ -82,7 +82,7 @@
       <input
         type="checkbox"
         [(ngModel)]="playgroundBackdrop"
-        class="rounded border-default-medium text-brand-700 focus:ring-brand-500"
+        class="rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
       />
       <span class="text-sm font-medium text-body">Bật Backdrop mờ nền</span>
     </label>
@@ -90,7 +90,7 @@
       <input
         type="checkbox"
         [(ngModel)]="playgroundDisabled"
-        class="rounded border-default-medium text-brand-700 focus:ring-brand-500"
+        class="rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
       />
       <span class="text-sm font-medium text-body">Vô hiệu hóa (Disabled)</span>
     </label>
@@ -113,7 +113,7 @@
 
     <div class="absolute bottom-3 left-4 text-xs text-body-subtle">
       Trạng thái sự kiện:
-      <strong class="text-brand-700 dark:text-brand-400">{{ lastAction() }}</strong>
+      <strong class="text-fg-brand">{{ lastAction() }}</strong>
     </div>
   </div>
 </section>

@@ -1,13 +1,13 @@
 <div class="space-y-12 max-w-6xl mx-auto">
   <!-- Hero Section -->
   <section
-    class="relative overflow-hidden rounded-lg bg-linear-to-br from-brand-50 via-indigo-50/40 to-white dark:via-brand-950/20 border border-default p-8 sm:p-12 shadow-sm"
+    class="relative overflow-hidden rounded-lg bg-linear-to-br from-brand-50 via-indigo-50/40 to-white border border-default p-8 sm:p-12 shadow-sm"
   >
     <div class="relative z-10 max-w-3xl space-y-6">
       <div
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100/80 dark:bg-brand-900/50 text-brand-800 dark:text-brand-300 text-xs font-semibold border border-brand-200 dark:border-brand-800"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-soft/80 text-fg-brand-strong text-xs font-semibold border border-brand-subtle"
       >
-        <span class="w-2 h-2 rounded-full bg-brand-700 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
         Ôn Luyện Design System v1.0
       </div>
 
@@ -25,7 +25,7 @@
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a
           routerLink="/buttons"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-700 hover:bg-brand-700 rounded-base shadow-sm hover:shadow-md cursor-pointer"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand hover:bg-brand rounded-base shadow-sm hover:shadow-md cursor-pointer"
         >
           Khám phá Components
           <svg class="w-4 h-4 ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -42,7 +42,7 @@
           routerLink="/colors"
           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-heading bg-neutral-primary hover:bg-neutral-secondary border border-default rounded-base shadow-xs cursor-pointer"
         >
-          <ol-icon name="palette" size="xs" class="text-brand-700 dark:text-brand-400" />
+          <ol-icon name="palette" size="xs" class="text-fg-brand" />
           <span>Xem Figma Tokens</span>
         </a>
       </div>
@@ -53,9 +53,9 @@
   <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
     @for (stat of stats; track stat.label) {
       <div
-        class="p-5 bg-neutral-primary rounded-md border border-default shadow-xs hover:border-brand-300 dark:hover:border-brand-700"
+        class="p-5 bg-neutral-primary rounded-md border border-default shadow-xs hover:border-brand-subtle"
       >
-        <div class="text-3xl font-extrabold text-brand-700 dark:text-brand-400">
+        <div class="text-3xl font-extrabold text-fg-brand">
           {{ stat.value }}
         </div>
         <div class="font-semibold text-heading text-sm mt-1">
@@ -74,7 +74,7 @@
   >
     <div class="flex items-center gap-3 border-b border-default pb-4">
       <div
-        class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-400 text-lg font-bold"
+        class="w-10 h-10 rounded-lg bg-brand-soft flex items-center justify-center text-fg-brand text-lg font-bold"
       >
         <ol-icon name="tuning-4" size="md" />
       </div>
@@ -90,7 +90,7 @@
       <div class="space-y-2">
         <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
           <span
-            class="w-5 h-5 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center font-bold"
+            class="w-5 h-5 rounded-full bg-brand text-white text-xs flex items-center justify-center font-bold"
             >1</span
           >
           Cài đặt package
@@ -105,7 +105,7 @@
       <div class="space-y-2">
         <h3 class="text-sm font-semibold text-heading flex items-center gap-2">
           <span
-            class="w-5 h-5 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center font-bold"
+            class="w-5 h-5 rounded-full bg-brand text-white text-xs flex items-center justify-center font-bold"
             >2</span
           >
           Cấu hình Styles trong angular.json
@@ -135,7 +135,7 @@
           <button
             type="button"
             (click)="filterCategory(cat.id)"
-            [class.bg-brand-700]="selectedCategory === cat.id"
+            [class.bg-brand]="selectedCategory === cat.id"
             [class.text-white]="selectedCategory === cat.id"
             [class.bg-neutral-secondary]="selectedCategory !== cat.id"
             [class.text-body]="selectedCategory !== cat.id"
@@ -153,26 +153,24 @@
       @for (comp of filteredComponents; track comp.name) {
         <a
           [routerLink]="comp.path"
-          class="group p-5 bg-neutral-primary hover:bg-neutral-secondary/60 rounded-md border border-default hover:border-brand-400 dark:hover:border-brand-700 shadow-xs hover:shadow-md flex flex-col justify-between cursor-pointer"
+          class="group p-5 bg-neutral-primary hover:bg-neutral-secondary/60 rounded-md border border-default hover:border-brand-subtle shadow-xs hover:shadow-md flex flex-col justify-between cursor-pointer"
         >
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <div
-                class="w-9 h-9 rounded-lg bg-brand-50 dark:bg-brand-950/40 flex items-center justify-center border border-brand-200 dark:border-brand-900/60 text-brand-700 dark:text-brand-400"
+                class="w-9 h-9 rounded-lg bg-brand-softer flex items-center justify-center border border-brand-subtle text-fg-brand"
               >
                 <ol-icon [name]="comp.icon" size="sm" />
               </div>
               @if (comp.badge) {
                 <span
-                  class="text-2xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-xs bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300 border border-brand-200 dark:border-brand-800"
+                  class="text-2xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-xs bg-brand-soft text-fg-brand-strong border border-brand-subtle"
                 >
                   {{ comp.badge }}
                 </span>
               }
             </div>
-            <h3
-              class="text-lg font-bold text-heading group-hover:text-brand-700 dark:group-hover:text-brand-400"
-            >
+            <h3 class="text-lg font-bold text-heading group-hover:text-fg-brand">
               {{ comp.name }}
             </h3>
             <p class="text-xs text-body line-clamp-2 leading-relaxed">
@@ -181,7 +179,7 @@
           </div>
 
           <div
-            class="pt-4 mt-4 border-t border-default flex items-center justify-between text-xs font-medium text-brand-700 dark:text-brand-400"
+            class="pt-4 mt-4 border-t border-default flex items-center justify-between text-xs font-medium text-fg-brand"
           >
             <span>Xem tài liệu &amp; Code</span>
             <span>&rarr;</span>

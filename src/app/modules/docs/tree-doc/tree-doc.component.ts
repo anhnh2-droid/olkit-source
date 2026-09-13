@@ -134,7 +134,7 @@ export class TreeDocComponent {
       (nodeSelect)="onNodeSelect($event)"
     ></ol-tree>
   </div>
-  <div class="text-xs text-brand-700 dark:text-brand-400 font-medium">
+  <div class="text-xs text-fg-brand font-medium">
     Node đang chọn: {{ lastSelectedNode() }}
   </div>
 </div>`;

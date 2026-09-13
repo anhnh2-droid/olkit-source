@@ -11,10 +11,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span
-            class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
-            >Nền tảng</span
-          >
+          <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3279:21066</span>
         </div>
@@ -38,7 +35,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         >
           <div class="flex items-center gap-3 mb-4">
             <div
-              class="w-10 h-10 rounded-base bg-brand-700 flex items-center justify-center text-white font-bold text-xl shadow-sm"
+              class="w-10 h-10 rounded-base bg-brand flex items-center justify-center text-white font-bold text-xl shadow-sm"
             >
               OL
             </div>
@@ -53,7 +50,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         >
           <div class="flex items-center gap-3 mb-4">
             <div
-              class="w-10 h-10 rounded-base bg-brand-500 flex items-center justify-center text-white font-bold text-xl shadow-sm"
+              class="w-10 h-10 rounded-base bg-brand flex items-center justify-center text-white font-bold text-xl shadow-sm"
             >
               OL
             </div>
@@ -86,7 +83,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-body">
           <div class="p-4 bg-neutral-secondary rounded-base border border-default">
             <h4 class="font-semibold text-heading mb-1 flex items-center gap-2">
-              <ol-icon name="ruler" size="sm" class="text-brand-700" />
+              <ol-icon name="ruler" size="sm" class="text-fg-brand" />
               <span>Vùng an toàn (Clear Space)</span>
             </h4>
             <p class="text-xs text-body-subtle">
@@ -96,7 +93,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           </div>
           <div class="p-4 bg-neutral-secondary rounded-base border border-default">
             <h4 class="font-semibold text-heading mb-1 flex items-center gap-2">
-              <ol-icon name="widget" size="sm" class="text-brand-700" />
+              <ol-icon name="widget" size="sm" class="text-fg-brand" />
               <span>Kích thước tối thiểu</span>
             </h4>
             <p class="text-xs text-body-subtle">

@@ -139,7 +139,7 @@ export class CarouselHeroDemoComponent {
   readonly customCarouselHtml = `<div class="max-w-2xl">
   <ol-carousel [(activeIndex)]="customIndex" [slideCount]="3" [indicators]="true" [controls]="false">
     @if (customIndex() === 0) {
-      <div class="w-full h-full flex items-center justify-center bg-brand-700 text-white p-8 rounded-lg">
+      <div class="w-full h-full flex items-center justify-center bg-brand text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 1</div>
           <p class="text-xs text-brand-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>

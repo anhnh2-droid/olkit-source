@@ -152,7 +152,7 @@ export class MyAutocompleteComponent {
         <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
         <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
       </div>
-      <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700">
+      <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-softer text-fg-brand">
         {{ user.role }}
       </span>
     </div>

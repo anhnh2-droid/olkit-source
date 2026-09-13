@@ -2,9 +2,7 @@
   <!-- 1. Header Section -->
   <div>
     <div class="flex items-center gap-3">
-      <div
-        class="p-3 bg-brand-50 dark:bg-brand-950/60 rounded-md text-brand-700 dark:text-brand-400"
-      >
+      <div class="p-3 bg-brand-softer rounded-md text-fg-brand">
         <ol-icon name="menu" size="xl"></ol-icon>
       </div>
       <div>
@@ -21,7 +19,7 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
-        <ol-icon name="monitor" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
+        <ol-icon name="monitor" size="sm" class="text-fg-brand"></ol-icon>
         <span>Đáp ứng đa thiết bị</span>
       </div>
       <p class="text-xs text-body-subtle leading-relaxed">
@@ -32,7 +30,7 @@
 
     <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
-        <ol-icon name="search" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
+        <ol-icon name="search" size="sm" class="text-fg-brand"></ol-icon>
         <span>Tìm kiếm & Phím tắt Ctrl+K</span>
       </div>
       <p class="text-xs text-body-subtle leading-relaxed">
@@ -42,7 +40,7 @@
 
     <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
-        <ol-icon name="layers" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
+        <ol-icon name="layers" size="sm" class="text-fg-brand"></ol-icon>
         <span>Dropdown Luôn Nổi Trên Cùng</span>
       </div>
       <p class="text-xs text-body-subtle leading-relaxed">
@@ -71,7 +69,7 @@
           <!-- 1. Brand Slot -->
           <div slot="brand" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
             <div
-              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+              class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
             >
               ÔL
             </div>
@@ -154,7 +152,7 @@
           >
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 transition cursor-pointer text-left"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
             >
               <span>Trang chủ</span>
             </button>
@@ -164,7 +162,7 @@
               <button
                 type="button"
                 (click)="toggleMobileCourses()"
-                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 transition cursor-pointer text-left"
+                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
               >
                 <span>Khóa học trực tuyến</span>
                 <ol-icon
@@ -176,26 +174,26 @@
               </button>
 
               @if (isMobileCoursesExpanded()) {
-                <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand-500/40 space-y-1.5 py-1">
+                <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand/40 space-y-1.5 py-1">
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
-                    <ol-icon name="square-academic-cap" size="xs" class="text-brand-700"></ol-icon>
+                    <ol-icon name="square-academic-cap" size="xs" class="text-fg-brand"></ol-icon>
                     <span>Luyện thi THPT Quốc Gia</span>
                   </button>
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
-                    <ol-icon name="globe" size="xs" class="text-brand-700"></ol-icon>
+                    <ol-icon name="globe" size="xs" class="text-fg-brand"></ol-icon>
                     <span>Luyện thi IELTS &amp; TOEIC</span>
                   </button>
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
-                    <ol-icon name="bookmark" size="xs" class="text-brand-700"></ol-icon>
+                    <ol-icon name="bookmark" size="xs" class="text-fg-brand"></ol-icon>
                     <span>Chương trình THCS &amp; Vào 10</span>
                   </button>
                 </div>
@@ -204,14 +202,14 @@
 
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 transition cursor-pointer text-left"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
             >
               <span>Ngân hàng đề thi</span>
             </button>
 
             <button
               type="button"
-              class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-brand-700 transition cursor-pointer text-left"
+              class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
             >
               <span>Nhà trường &amp; Tổ bộ môn</span>
             </button>
@@ -226,7 +224,7 @@
             </button>
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand transition shadow-xs"
             >
               Nâng cấp PRO
             </button>
@@ -252,7 +250,7 @@
             class="mt-4 p-3 bg-neutral-primary rounded-md border border-default text-xs text-body"
           >
             Kết quả tìm kiếm vừa gõ:
-            <span class="font-bold text-brand-700">{{ lastSearchResult() }}</span>
+            <span class="font-bold text-fg-brand">{{ lastSearchResult() }}</span>
           </div>
         }
       </div>
@@ -272,7 +270,7 @@
             <!-- Brand Logo -->
             <div class="flex items-center gap-2 shrink-0">
               <div
-                class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs"
+                class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs"
               >
                 ÔL
               </div>
@@ -283,18 +281,18 @@
             <div class="hidden lg:flex items-center gap-1 min-w-0">
               <button
                 type="button"
-                class="px-2.5 py-1.5 text-xs font-medium text-body hover:text-brand-700 rounded-lg whitespace-nowrap cursor-pointer"
+                class="px-2.5 py-1.5 text-xs font-medium text-body hover:text-fg-brand rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Nhà trường
               </button>
               <button
                 type="button"
-                class="px-2.5 py-1.5 text-xs font-medium text-body hover:text-brand-700 rounded-lg whitespace-nowrap cursor-pointer"
+                class="px-2.5 py-1.5 text-xs font-medium text-body hover:text-fg-brand rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Học liệu số
               </button>
               <div
-                class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-body hover:text-brand-700 rounded-lg cursor-pointer whitespace-nowrap"
+                class="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-body hover:text-fg-brand rounded-lg cursor-pointer whitespace-nowrap"
               >
                 <span>Tính năng</span>
                 <ol-icon name="chevron-down" size="xs" class="text-fg-disabled"></ol-icon>
@@ -318,7 +316,7 @@
               <ol-avatar text="MA" size="xs"></ol-avatar>
               <button
                 type="button"
-                class="hidden lg:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-700 text-white hover:bg-brand-700 whitespace-nowrap shadow-xs cursor-pointer"
+                class="hidden lg:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand text-white hover:bg-brand whitespace-nowrap shadow-xs cursor-pointer"
               >
                 Đăng nhập
               </button>
@@ -352,25 +350,25 @@
             <div class="hidden xl:flex items-center gap-2 flex-1 min-w-0">
               <button
                 type="button"
-                class="px-3 py-2 text-sm font-medium text-body hover:text-brand-700 rounded-lg whitespace-nowrap cursor-pointer"
+                class="px-3 py-2 text-sm font-medium text-body hover:text-fg-brand rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Trang chủ
               </button>
               <div
-                class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-body hover:text-brand-700 rounded-lg cursor-pointer whitespace-nowrap"
+                class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-body hover:text-fg-brand rounded-lg cursor-pointer whitespace-nowrap"
               >
                 <span>Khóa học</span>
                 <ol-icon name="chevron-down" size="xs" class="text-fg-disabled"></ol-icon>
               </div>
               <button
                 type="button"
-                class="px-3 py-2 text-sm font-medium text-body hover:text-brand-700 rounded-lg whitespace-nowrap cursor-pointer"
+                class="px-3 py-2 text-sm font-medium text-body hover:text-fg-brand rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Giáo viên
               </button>
               <button
                 type="button"
-                class="px-3 py-2 text-sm font-medium text-body hover:text-brand-700 rounded-lg whitespace-nowrap cursor-pointer"
+                class="px-3 py-2 text-sm font-medium text-body hover:text-fg-brand rounded-lg whitespace-nowrap cursor-pointer"
               >
                 Liên hệ
               </button>
@@ -379,7 +377,7 @@
             <!-- Center (Desktop) or Left (Tablet/Mobile): Brand Logo -->
             <div class="flex items-center gap-2 xl:justify-center shrink-0">
               <div
-                class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
               >
                 ÔL
               </div>
@@ -392,9 +390,9 @@
             <div class="flex items-center gap-1.5 sm:gap-2.5 justify-end xl:flex-1 shrink-0">
               <button
                 type="button"
-                class="hidden 2xl:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-body hover:text-brand-700 whitespace-nowrap cursor-pointer"
+                class="hidden 2xl:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-body hover:text-fg-brand whitespace-nowrap cursor-pointer"
               >
-                <ol-icon name="phone" size="xs" class="text-brand-700"></ol-icon>
+                <ol-icon name="phone" size="xs" class="text-fg-brand"></ol-icon>
                 <span>Tư vấn</span>
               </button>
               <button
@@ -405,7 +403,7 @@
               </button>
               <button
                 type="button"
-                class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 shadow-xs whitespace-nowrap cursor-pointer"
+                class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand shadow-xs whitespace-nowrap cursor-pointer"
               >
                 Nâng cấp PRO
               </button>
@@ -452,7 +450,7 @@
             <input
               type="text"
               placeholder="Tìm kiếm nhanh..."
-              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
             />
           </div>
 
@@ -460,19 +458,19 @@
           <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Nhà trường</span>
             </button>
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Học liệu số</span>
             </button>
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Tính năng</span>
             </button>
@@ -481,7 +479,7 @@
               <button
                 type="button"
                 (click)="toggleMobileExercises()"
-                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
               >
                 <span>Bài tập</span>
                 <ol-icon
@@ -493,19 +491,19 @@
               </button>
 
               @if (isMobileExercisesExpanded()) {
-                <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand-500/40 space-y-1.5 py-1">
+                <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand/40 space-y-1.5 py-1">
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
-                    <ol-icon name="pencil" size="xs" class="text-brand-700"></ol-icon>
+                    <ol-icon name="pencil" size="xs" class="text-fg-brand"></ol-icon>
                     <span>Bài tập trắc nghiệm</span>
                   </button>
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
-                    <ol-icon name="document-text" size="xs" class="text-brand-700"></ol-icon>
+                    <ol-icon name="document-text" size="xs" class="text-fg-brand"></ol-icon>
                     <span>Đề tự luyện theo chủ đề</span>
                   </button>
                 </div>
@@ -514,13 +512,13 @@
 
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Giáo viên</span>
             </button>
             <button
               type="button"
-              class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Liên hệ</span>
             </button>
@@ -536,7 +534,7 @@
             </button>
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs cursor-pointer"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand transition shadow-xs cursor-pointer"
             >
               Nâng cấp PRO
             </button>
@@ -575,7 +573,7 @@
               </button>
               <button
                 type="button"
-                class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-brand-700 text-white cursor-pointer"
+                class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-brand text-white cursor-pointer"
               >
                 Nâng cấp
               </button>
@@ -592,7 +590,7 @@
             <input
               type="text"
               placeholder="Tìm kiếm..."
-              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
             />
           </div>
 
@@ -628,16 +626,16 @@
               </button>
 
               @if (isMobileBorderedCoursesExpanded()) {
-                <div class="ml-4 pl-3 border-l-2 border-brand-500/40 space-y-1 py-1">
+                <div class="ml-4 pl-3 border-l-2 border-brand/40 space-y-1 py-1">
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 p-1.5 rounded-lg text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 p-1.5 rounded-lg text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
                     <span>Toán học THPT</span>
                   </button>
                   <button
                     type="button"
-                    class="w-full flex items-center gap-2 p-1.5 rounded-lg text-xs font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
+                    class="w-full flex items-center gap-2 p-1.5 rounded-lg text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
                   >
                     <span>Tiếng Anh giao tiếp</span>
                   </button>
@@ -648,21 +646,13 @@
             <!-- Active Item with highlighted pill -->
             <button
               type="button"
-              class="w-full flex items-center justify-between p-2 rounded-md bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm font-semibold text-brand-700 dark:text-brand-400 text-left cursor-pointer"
+              class="w-full flex items-center justify-between p-2 rounded-md bg-brand-softer/70 border border-brand-subtle text-sm font-semibold text-fg-brand text-left cursor-pointer"
             >
               <div class="flex items-center gap-2.5">
-                <ol-icon
-                  name="pencil"
-                  size="sm"
-                  class="text-brand-700 dark:text-brand-400"
-                ></ol-icon>
+                <ol-icon name="pencil" size="sm" class="text-fg-brand"></ol-icon>
                 <span>Ngân hàng đề thi</span>
               </div>
-              <ol-icon
-                name="chevron-down"
-                size="xs"
-                class="text-brand-700 dark:text-brand-400"
-              ></ol-icon>
+              <ol-icon name="chevron-down" size="xs" class="text-fg-brand"></ol-icon>
             </button>
 
             <button
@@ -705,7 +695,7 @@
         <ol-navbar [sticky]="false" [bordered]="true">
           <div slot="brand" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <div
-              class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-sm shrink-0"
+              class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-sm shrink-0"
             >
               ÔL
             </div>
@@ -723,7 +713,7 @@
                   class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
                 >
                   <div
-                    class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0"
+                    class="w-8 h-8 rounded-lg bg-brand-softer text-fg-brand flex items-center justify-center shrink-0"
                   >
                     <ol-icon name="square-academic-cap" size="sm"></ol-icon>
                   </div>
@@ -801,7 +791,7 @@
         >
           <div slot="brand" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <div
-              class="w-8 h-8 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-sm shrink-0"
+              class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-sm shrink-0"
             >
               ÔL
             </div>

@@ -111,7 +111,7 @@ export class ChatBubbleDocComponent {
   readonly example1Code = `<div class="flex items-end justify-end gap-2">
   <div class="flex flex-col items-end max-w-lg">
     <p class="text-xs text-body mb-1 px-2">{{ message.senderName }}</p>
-    <div class="rounded-md rounded-br-sm px-4 py-3 bg-brand-500 dark:bg-brand-600">
+    <div class="rounded-md rounded-br-sm px-4 py-3 bg-brand">
       <p class="text-sm text-white">{{ message.content }}</p>
     </div>
     <p class="text-xs text-fg-disabled mt-1 px-2">{{ message.time }}</p>
@@ -120,8 +120,8 @@ export class ChatBubbleDocComponent {
 </div>`;
 
   readonly example2Code = `<div class="flex items-end justify-start gap-2">
-  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-700 dark:text-brand-400" />
+  <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-fg-brand" />
   </div>
   <div class="flex flex-col items-start max-w-lg">
     <p class="text-xs text-body mb-1 px-2">{{ botMessage.senderName }}</p>
@@ -146,8 +146,8 @@ export class ChatBubbleDocComponent {
 </div>`;
 
   readonly example5Code = `<div class="flex items-end justify-start gap-2">
-  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-700 dark:text-brand-400" />
+  <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-fg-brand" />
   </div>
   <div class="rounded-md rounded-bl-sm px-4 py-3 bg-white border border-default">
     <div class="flex gap-1">

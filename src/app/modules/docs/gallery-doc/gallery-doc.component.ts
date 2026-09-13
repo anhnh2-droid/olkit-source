@@ -162,7 +162,7 @@ export class GalleryPortraitDemoComponent {}`;
     ></ol-gallery-item>
   </ol-gallery>
 
-  <div class="text-xs text-brand-600 dark:text-brand-400 font-medium">
+  <div class="text-xs text-fg-brand font-medium">
     Ảnh đang chọn: {{ selectedItemTitle() }}
   </div>
 </div>`;

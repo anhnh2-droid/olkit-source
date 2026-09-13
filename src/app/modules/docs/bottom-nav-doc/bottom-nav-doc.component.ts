@@ -63,7 +63,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeDefaultTab.set('materials')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeDefaultTab() === 'materials' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeDefaultTab() === 'materials' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="wallet" size="md"></ol-icon>
     <span class="text-2xs mt-1">Học liệu</span>
@@ -72,7 +72,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeDefaultTab.set('classes')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeDefaultTab() === 'classes' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeDefaultTab() === 'classes' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="file-text" size="md"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
@@ -81,7 +81,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeDefaultTab.set('assignments')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeDefaultTab() === 'assignments' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeDefaultTab() === 'assignments' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="bookmark" size="md"></ol-icon>
     <span class="text-2xs mt-1">Bài tập</span>
@@ -90,7 +90,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeDefaultTab.set('profile')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeDefaultTab() === 'profile' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeDefaultTab() === 'profile' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="user-circle" size="md"></ol-icon>
     <span class="text-2xs mt-1">Cá nhân</span>
@@ -103,7 +103,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('materials')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'materials' ? 'text-brand-700 dark:text-brand-400 font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeBorderedTab() === 'materials' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="wallet" size="md"></ol-icon>
     <span class="text-2xs mt-1">Học liệu</span>
@@ -112,7 +112,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('classes')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'classes' ? 'text-brand-700 dark:text-brand-400 font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeBorderedTab() === 'classes' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="file-text" size="md"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
@@ -121,7 +121,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('assignments')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'assignments' ? 'text-brand-700 dark:text-brand-400 font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeBorderedTab() === 'assignments' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="bookmark" size="md"></ol-icon>
     <span class="text-2xs mt-1">Bài tập</span>
@@ -130,7 +130,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('profile')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'profile' ? 'text-brand-700 dark:text-brand-400 font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeBorderedTab() === 'profile' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
   >
     <ol-icon name="user-circle" size="md"></ol-icon>
     <span class="text-2xs mt-1">Cá nhân</span>
@@ -143,7 +143,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeActionTab.set('home')"
     class="p-2 cursor-pointer transition-colors"
-    [class]="activeActionTab() === 'home' ? 'text-brand-700 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeActionTab() === 'home' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
     title="Trang chủ"
   >
     <ol-icon name="home" size="md"></ol-icon>
@@ -152,7 +152,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeActionTab.set('wallet')"
     class="p-2 cursor-pointer transition-colors"
-    [class]="activeActionTab() === 'wallet' ? 'text-brand-700 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeActionTab() === 'wallet' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
     title="Học liệu"
   >
     <ol-icon name="wallet" size="md"></ol-icon>
@@ -161,7 +161,7 @@ export class BottomNavDocComponent {
   <!-- FAB Center Action Button -->
   <button
     type="button"
-    class="w-11 h-11 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-md hover:bg-brand-700 active:scale-95 transition-all cursor-pointer"
+    class="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center shadow-md hover:bg-brand active:scale-95 transition-all cursor-pointer"
     title="Thêm mới"
   >
     <ol-icon name="plus" size="md"></ol-icon>
@@ -171,7 +171,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeActionTab.set('adjust')"
     class="p-2 cursor-pointer transition-colors"
-    [class]="activeActionTab() === 'adjust' ? 'text-brand-700 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeActionTab() === 'adjust' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
     title="Tuỳ chỉnh"
   >
     <ol-icon name="cog" size="md"></ol-icon>
@@ -180,7 +180,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeActionTab.set('messages')"
     class="p-2 cursor-pointer transition-colors"
-    [class]="activeActionTab() === 'messages' ? 'text-brand-700 font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
+    [class]="activeActionTab() === 'messages' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading dark:text-fg-disabled'"
     title="Tin nhắn"
   >
     <ol-icon name="chat-round" size="md"></ol-icon>
@@ -202,7 +202,7 @@ export class BottomNavDocComponent {
       type="button"
       (click)="prevPage()"
       [disabled]="currentMediaPage() <= 1"
-      class="p-0.5 hover:text-brand-700 disabled:opacity-30 cursor-pointer"
+      class="p-0.5 hover:text-fg-brand disabled:opacity-30 cursor-pointer"
     >
       <ol-icon name="chevron-left" size="xs"></ol-icon>
     </button>
@@ -211,7 +211,7 @@ export class BottomNavDocComponent {
       type="button"
       (click)="nextPage()"
       [disabled]="currentMediaPage() >= totalMediaPages"
-      class="p-0.5 hover:text-brand-700 disabled:opacity-30 cursor-pointer"
+      class="p-0.5 hover:text-fg-brand disabled:opacity-30 cursor-pointer"
     >
       <ol-icon name="chevron-right" size="xs"></ol-icon>
     </button>
@@ -263,7 +263,7 @@ export class BottomNavDocComponent {
     <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer">
       <ol-icon name="file-text" size="md"></ol-icon>
     </button>
-    <button type="button" class="w-9 h-9 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-xs hover:bg-brand-700 cursor-pointer">
+    <button type="button" class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shadow-xs hover:bg-brand cursor-pointer">
       <ol-icon name="plus" size="md"></ol-icon>
     </button>
     <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer">
@@ -402,7 +402,7 @@ export class BottomCallBarComponent {
 <div class="w-full bg-neutral-primary rounded-md border border-default shadow-md px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
   <!-- Trái: Thumbnail & Tên bài giảng -->
   <div class="flex items-center gap-3 w-full md:w-auto min-w-0">
-    <div class="w-10 h-10 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+    <div class="w-10 h-10 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
       ÔL
     </div>
     <div class="truncate">
@@ -417,18 +417,18 @@ export class BottomCallBarComponent {
       <button type="button" class="text-fg-disabled hover:text-body cursor-pointer" title="Trộn">
         <ol-icon name="shuffle" size="sm"></ol-icon>
       </button>
-      <button type="button" class="text-body hover:text-brand-600 cursor-pointer" title="Bài trước">
+      <button type="button" class="text-body hover:text-fg-brand cursor-pointer" title="Bài trước">
         <ol-icon name="forward" size="sm"></ol-icon>
       </button>
       <button
         type="button"
         (click)="togglePlay()"
-        class="w-8 h-8 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-xs hover:bg-brand-700 cursor-pointer"
+        class="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center shadow-xs hover:bg-brand cursor-pointer"
         [title]="isPlaying() ? 'Tạm dừng' : 'Phát'"
       >
         <ol-icon [name]="isPlaying() ? 'lucide:pause' : 'lucide:play'" size="xs"></ol-icon>
       </button>
-      <button type="button" class="text-body hover:text-brand-600 cursor-pointer" title="Bài tiếp">
+      <button type="button" class="text-body hover:text-fg-brand cursor-pointer" title="Bài tiếp">
         <ol-icon name="forward" size="sm"></ol-icon>
       </button>
       <button type="button" class="text-fg-disabled hover:text-body cursor-pointer" title="Lặp lại">
@@ -440,7 +440,7 @@ export class BottomCallBarComponent {
     <div class="w-full flex items-center gap-2.5 text-2xs text-body-subtle font-medium">
       <span>3:45</span>
       <div class="flex-1 h-1.5 bg-neutral-tertiary rounded-full overflow-hidden">
-        <div class="w-3/4 h-full bg-brand-700 rounded-full"></div>
+        <div class="w-3/4 h-full bg-brand rounded-full"></div>
       </div>
       <span>5:00</span>
     </div>
@@ -553,7 +553,7 @@ export class BottomMediaPlayerBarComponent {
       name: 'active',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Trạng thái kích hoạt của mục (chuyển sang màu thương hiệu text-brand-700).',
+      description: 'Trạng thái kích hoạt của mục (chuyển sang màu thương hiệu text-fg-brand).',
     },
   ];
 }

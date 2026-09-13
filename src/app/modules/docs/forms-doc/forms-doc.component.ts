@@ -366,7 +366,7 @@ export class MyComponent {
     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
   </button>
   <input type="text" placeholder="Tìm kiếm tài liệu, bài giảng..." class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
-  <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 flex items-center gap-1.5 shrink-0">
+  <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-strong flex items-center gap-1.5 shrink-0">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
     <span>Tìm kiếm</span>
   </button>

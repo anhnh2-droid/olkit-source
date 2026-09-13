@@ -135,8 +135,8 @@ export class MyTimeComponent {
     </div>
     <!-- AM / PM Switch -->
     <div class="flex rounded-lg border border-default overflow-hidden">
-      <button (click)="counterPeriod.set('AM')" [class.bg-brand-700]="counterPeriod() === 'AM'" [class.text-white]="counterPeriod() === 'AM'">AM</button>
-      <button (click)="counterPeriod.set('PM')" [class.bg-brand-700]="counterPeriod() === 'PM'" [class.text-white]="counterPeriod() === 'PM'">PM</button>
+      <button (click)="counterPeriod.set('AM')" [class.bg-brand]="counterPeriod() === 'AM'" [class.text-white]="counterPeriod() === 'AM'">AM</button>
+      <button (click)="counterPeriod.set('PM')" [class.bg-brand]="counterPeriod() === 'PM'" [class.text-white]="counterPeriod() === 'PM'">PM</button>
     </div>
   </div>
 </div>`;

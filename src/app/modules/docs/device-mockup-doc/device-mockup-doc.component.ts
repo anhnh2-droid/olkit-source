@@ -52,7 +52,7 @@ export class DeviceMockupDocComponent {
   readonly browserHtmlCode = `<div class="max-w-2xl">
   <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
     <div class="p-8 bg-neutral-secondary min-h-64 flex flex-col items-center justify-center text-center">
-      <ol-icon name="square-academic-cap" size="xl" class="text-brand-600 mb-3"></ol-icon>
+      <ol-icon name="square-academic-cap" size="xl" class="text-fg-brand mb-3"></ol-icon>
       <h4 class="font-bold text-base text-heading dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
       <p class="text-xs text-body-subtle mt-1 max-w-sm">
         Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.
@@ -79,14 +79,14 @@ export class BrowserMockupDemoComponent {}`;
   readonly iphoneHtmlCode = `<div class="flex justify-center">
   <ol-device-mockup device="iphone">
     <div class="space-y-3 p-4 text-center">
-      <div class="w-10 h-10 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold mx-auto">
+      <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center font-bold mx-auto">
         ÔL
       </div>
       <h5 class="text-xs font-bold text-heading dark:text-white">Ôn Luyện Mobile App</h5>
       <p class="text-2xs text-fg-disabled">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
       <div class="grid grid-cols-2 gap-2 mt-2">
-        <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/50">
-          <div class="text-sm font-bold text-brand-700 dark:text-brand-400">1,247</div>
+        <div class="p-2 rounded-lg bg-brand-softer">
+          <div class="text-sm font-bold text-fg-brand">1,247</div>
           <div class="text-2xs text-fg-disabled">Câu đã làm</div>
         </div>
         <div class="p-2 rounded-lg bg-success-soft/50">
@@ -120,8 +120,8 @@ export class IPhoneMockupDemoComponent {}`;
         <ol-badge theme="green" size="xs">45 học sinh</ol-badge>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center text-xs">
-        <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/30">
-          <div class="font-bold text-brand-700 dark:text-brand-400">245</div>
+        <div class="p-2 rounded-lg bg-brand-softer">
+          <div class="font-bold text-fg-brand">245</div>
           <div class="text-2xs text-fg-disabled">Bài đã giao</div>
         </div>
         <div class="p-2 rounded-lg bg-success-soft/30">

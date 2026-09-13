@@ -238,6 +238,32 @@ họ với `ol-device-mockup` nuốt nội dung (lô 10) và `ol-footer.containe
 binding rời; spec khoá **cả 6 giá trị** `CardRadius`, chạy đỏ trước khi sửa. Ánh
 xạ theo Figma: `xl`/`2xl` (24px) không có node nào dùng → về 12px như vòng 14 đã chốt.
 
+### 🟡 121 lượt `brand-<số>` trong thư viện
+
+Cả hai guard màu đều **mù với `brand`**: mẫu chỉ liệt kê màu Tailwind
+(`gray|red|green|…`), mà `brand` là màu riêng của olkit. Docs app đã mở rộng mẫu
+và dọn **887 → 53**; thư viện còn **121 lượt / 19 thư mục**:
+
+```
+forms 45 · datepicker 14 · bottom-nav 9 · banner 7 · breadcrumb 6
+navbar 5 · accordion 5 · pagination 4 · (11 thư mục còn lại)
+```
+
+**Bảng ánh xạ đã đo sẵn** (`getComputedStyle`, cổng 4219, đối chứng âm ra
+`#000000`) — lô sau dùng thẳng:
+
+| màu thô                               | hex       | token                        |
+| ------------------------------------- | --------- | ---------------------------- |
+| `bg-brand-50`                         | `#F5F8FF` | `bg-brand-softer`            |
+| `bg-brand-100`                        | `#E3EAFF` | `bg-brand-soft`              |
+| `bg-brand-200` · `border-brand-200`   | `#D2DCFA` | `border-brand-subtle`        |
+| `bg-brand-700` · `text-brand-700`     | `#2B4182` | `bg-brand` · `text-fg-brand` |
+| `text-brand-800` · `border-brand-800` | `#203165` | `bg-brand-strong`            |
+
+**Hai họ KHÔNG có token, giữ bậc số**: `outline-*` và `shadow-*` màu. Đo cả 6
+biến thể `outline-brand*` và 3 `shadow-brand*` — tất cả trả `#000000`/`none` y
+hệt class bịa, tức `@theme` không emit hai họ này.
+
 ### Ghi nhận nhỏ
 
 - `CardRadius` khai 6 giá trị nhưng template chỉ ánh xạ ra 4 class khác nhau

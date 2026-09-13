@@ -34,7 +34,7 @@ interface IconCatalog {
     <div class="space-y-6">
       <header class="space-y-2">
         <div
-          class="flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
+          class="flex items-center gap-2 text-xs font-semibold tracking-wider text-fg-brand uppercase"
         >
           <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
         </div>
@@ -52,27 +52,23 @@ interface IconCatalog {
             type="button"
             (click)="selectCollection(collection.id)"
             [attr.aria-pressed]="selectedCollection() === collection.id"
-            [class.border-brand-700]="selectedCollection() === collection.id"
-            [class.bg-brand-50]="selectedCollection() === collection.id"
-            [class.dark:bg-brand-950/30]="selectedCollection() === collection.id"
-            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            [class.border-brand]="selectedCollection() === collection.id"
+            [class.bg-brand-softer]="selectedCollection() === collection.id"
+            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-bold text-heading">{{ collection.label }}</span>
                   @if (selectedCollection() === collection.id) {
-                    <span
-                      class="rounded-full bg-brand-700 px-2 py-0.5 text-2xs font-bold text-white"
+                    <span class="rounded-full bg-brand px-2 py-0.5 text-2xs font-bold text-white"
                       >Đang chọn</span
                     >
                   }
                 </div>
                 <p class="mt-1 text-xs text-body-subtle">{{ collection.description }}</p>
               </div>
-              <span class="font-mono text-xs font-bold text-brand-700 dark:text-brand-400">{{
-                collection.count
-              }}</span>
+              <span class="font-mono text-xs font-bold text-fg-brand">{{ collection.count }}</span>
             </div>
             <div
               class="mt-3 flex items-center justify-between border-t border-default pt-2 text-2xs text-body-subtle"
@@ -100,7 +96,7 @@ interface IconCatalog {
               [ngModel]="searchQuery()"
               (ngModelChange)="setSearch($event)"
               placeholder="Tìm theo tên hoặc mã icon..."
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle/30"
             />
           </label>
 
@@ -109,7 +105,7 @@ interface IconCatalog {
             <select
               [ngModel]="selectedStyle()"
               (ngModelChange)="setStyle($event)"
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle/30"
             >
               <option value="all">Tất cả kiểu nét</option>
               @for (style of styles(); track style.id) {
@@ -131,7 +127,7 @@ interface IconCatalog {
               (ngModelChange)="iconPixelSize.set($event)"
               class="h-1.5 w-full cursor-pointer accent-brand-700"
             />
-            <span class="min-w-9 text-right font-mono text-xs font-bold text-brand-700"
+            <span class="min-w-9 text-right font-mono text-xs font-bold text-fg-brand"
               >{{ iconPixelSize() }}px</span
             >
           </div>
@@ -140,7 +136,7 @@ interface IconCatalog {
             <button
               type="button"
               (click)="viewMode.set('grid')"
-              [class.bg-brand-700]="viewMode() === 'grid'"
+              [class.bg-brand]="viewMode() === 'grid'"
               [class.text-white]="viewMode() === 'grid'"
               class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
               aria-label="Xem dạng lưới"
@@ -150,7 +146,7 @@ interface IconCatalog {
             <button
               type="button"
               (click)="viewMode.set('list')"
-              [class.bg-brand-700]="viewMode() === 'list'"
+              [class.bg-brand]="viewMode() === 'list'"
               [class.text-white]="viewMode() === 'list'"
               class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
               aria-label="Xem dạng danh sách"
@@ -168,15 +164,15 @@ interface IconCatalog {
               type="button"
               (click)="setCategory(category.id)"
               [attr.aria-pressed]="selectedCategory() === category.id"
-              [class.bg-brand-700]="selectedCategory() === category.id"
-              [class.border-brand-700]="selectedCategory() === category.id"
+              [class.bg-brand]="selectedCategory() === category.id"
+              [class.border-brand]="selectedCategory() === category.id"
               [class.text-white]="selectedCategory() === category.id"
-              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-brand-400 focus-visible:outline-2 focus-visible:outline-brand-700"
+              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-brand-700"
             >
               <span>{{ category.label }}</span>
               <span
                 [class.bg-white]="selectedCategory() === category.id"
-                [class.text-brand-700]="selectedCategory() === category.id"
+                [class.text-fg-brand]="selectedCategory() === category.id"
                 class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle"
                 >{{ category.count }}</span
               >
@@ -195,7 +191,7 @@ interface IconCatalog {
               <button
                 type="button"
                 (click)="resetFilters()"
-                class="text-xs font-semibold text-brand-700 hover:underline"
+                class="text-xs font-semibold text-fg-brand hover:underline"
               >
                 Xóa bộ lọc
               </button>
@@ -212,7 +208,7 @@ interface IconCatalog {
                   [attr.aria-label]="color.label"
                   [attr.aria-pressed]="selectedColor() === color.id"
                   [class.ring-2]="selectedColor() === color.id"
-                  [class.ring-brand-500]="selectedColor() === color.id"
+                  [class.ring-brand-subtle]="selectedColor() === color.id"
                   class="h-5 w-5 rounded-full border border-default ring-offset-1"
                   [ngClass]="color.bgClass"
                 ></button>
@@ -253,7 +249,7 @@ interface IconCatalog {
       @if (loading()) {
         <div class="rounded-base border border-default bg-neutral-primary py-24 text-center">
           <div
-            class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-brand-200 border-t-blue-600"
+            class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-brand-subtle border-t-blue-600"
           ></div>
           <p class="text-sm font-semibold text-heading">Đang tải {{ selectedCollectionLabel() }}</p>
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
@@ -278,7 +274,7 @@ interface IconCatalog {
           <button
             type="button"
             (click)="resetFilters()"
-            class="mt-3 rounded-base bg-brand-700 px-4 py-2 text-xs font-semibold text-white"
+            class="mt-3 rounded-base bg-brand px-4 py-2 text-xs font-semibold text-white"
           >
             Xem tất cả icon
           </button>
@@ -291,14 +287,14 @@ interface IconCatalog {
             <button
               type="button"
               (click)="copySnippet(icon)"
-              class="group relative flex min-h-36 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-brand-500/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+              class="group relative flex min-h-36 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-brand/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
             >
               <div class="flex h-12 w-full items-center justify-center">
                 <ol-icon [name]="icon.id" [size]="iconPixelSize()" [color]="selectedColor()" />
               </div>
               <div class="w-full min-w-0">
                 <p
-                  class="break-all font-mono text-2xs leading-tight font-semibold text-heading group-hover:text-brand-700"
+                  class="break-all font-mono text-2xs leading-tight font-semibold text-heading group-hover:text-fg-brand"
                   [title]="icon.name"
                 >
                   {{ icon.name }}
@@ -308,7 +304,7 @@ interface IconCatalog {
                 </p>
               </div>
               <span
-                class="absolute right-1.5 top-1.5 rounded bg-brand-700 px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100"
+                class="absolute right-1.5 top-1.5 rounded bg-brand px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100"
                 >Copy</span
               >
             </button>
@@ -339,7 +335,7 @@ interface IconCatalog {
                 >
               </div>
               <span
-                class="shrink-0 rounded-base border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700 dark:border-brand-900 dark:bg-brand-950/40"
+                class="shrink-0 rounded-base border border-brand-subtle bg-brand-softer px-3 py-1.5 text-xs font-semibold text-fg-brand"
                 >Sao chép HTML</span
               >
             </button>
@@ -367,7 +363,7 @@ interface IconCatalog {
                 type="button"
                 (click)="goToPage(page)"
                 [attr.aria-current]="page === currentPage() ? 'page' : null"
-                [class.bg-brand-700]="page === currentPage()"
+                [class.bg-brand]="page === currentPage()"
                 [class.text-white]="page === currentPage()"
                 class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body"
               >
@@ -453,7 +449,7 @@ export class IconsDocComponent {
 
   readonly colorPresets = [
     { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
-    { id: 'brand', label: 'Brand', bgClass: 'bg-brand-700' },
+    { id: 'brand', label: 'Brand', bgClass: 'bg-brand' },
     { id: 'success', label: 'Thành công', bgClass: 'bg-success-surface' },
     { id: 'danger', label: 'Cảnh báo', bgClass: 'bg-rose-500' },
     { id: 'warning', label: 'Chú ý', bgClass: 'bg-warning-surface' },

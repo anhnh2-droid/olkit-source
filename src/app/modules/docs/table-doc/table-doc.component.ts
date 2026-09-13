@@ -294,7 +294,7 @@ export class TableDocComponent {
         type="text"
         placeholder="Tìm học sinh hoặc bài tập..."
         [(ngModel)]="searchQuery"
-        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-500"
+        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-subtle"
       />
     </div>
 
@@ -328,7 +328,7 @@ export class TableDocComponent {
       <thead class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" class="rounded text-fg-brand focus:ring-brand-500 cursor-pointer" />
+            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer" />
           </th>
           <th class="py-3 px-4">
             <div class="flex items-center gap-1.5">
@@ -361,7 +361,7 @@ export class TableDocComponent {
         @for (item of pagedAssignments(); track item.id) {
           <tr class="hover:bg-neutral-secondary/80 transition-colors">
             <td class="p-3.5 text-center">
-              <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-fg-brand focus:ring-brand-500 cursor-pointer" />
+              <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer" />
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">

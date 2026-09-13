@@ -11,15 +11,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
     <div class="space-y-8">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span
-            class="text-xs font-semibold tracking-wider text-brand-700 uppercase dark:text-brand-400"
-            >Nền tảng</span
-          >
+          <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3201:20979</span>
         </div>
         <div class="flex items-center gap-3">
-          <ol-icon name="ruler" size="xl" class="text-brand-700 dark:text-brand-400" />
+          <ol-icon name="ruler" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-bold tracking-tight text-heading">Khoảng cách (Spacing)</h1>
           <app-figma-link nodeId="3212:21096" />
         </div>
@@ -57,10 +54,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
                   </td>
                   <td class="p-3">
                     <div class="flex items-center gap-2">
-                      <div
-                        class="bg-brand-700 h-4 rounded-xs shrink-0"
-                        [style.width]="item.px"
-                      ></div>
+                      <div class="bg-brand h-4 rounded-xs shrink-0" [style.width]="item.px"></div>
                       <span class="text-xs text-body-subtle">{{ item.desc }}</span>
                     </div>
                   </td>

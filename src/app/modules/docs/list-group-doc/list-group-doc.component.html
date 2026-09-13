@@ -3,7 +3,7 @@
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Danh Sách (List Group)</h1>
     <app-figma-link nodeId="3284:24113" />
     <span
-      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
       >Figma #3284:24113</span
     >
   </div>
@@ -26,7 +26,7 @@
       <ol-list-group-item [active]="selectedItem() === 1" (itemClick)="selectedItem.set(1)">
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
-            <ol-icon name="book" size="sm" class="text-brand-700"></ol-icon>
+            <ol-icon name="book" size="sm" class="text-fg-brand"></ol-icon>
             <span class="font-medium">Chuyên đề 1: Hàm số và Đồ thị</span>
           </div>
           <ol-badge theme="brand" size="xs">Đang học</ol-badge>
@@ -179,7 +179,7 @@
       <ol-list-group-item>
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
-            <ol-icon name="document-text" size="sm" class="text-brand-700"></ol-icon>
+            <ol-icon name="document-text" size="sm" class="text-fg-brand"></ol-icon>
             <span class="font-medium text-heading dark:text-white">Bài tập môn Toán chưa nộp</span>
           </div>
           <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
@@ -234,7 +234,7 @@
             <input
               type="checkbox"
               [(ngModel)]="setting.enabled"
-              class="rounded text-brand-700 focus:ring-brand-500"
+              class="rounded text-fg-brand focus:ring-brand-subtle"
             />
             <div class="flex-1">
               <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>

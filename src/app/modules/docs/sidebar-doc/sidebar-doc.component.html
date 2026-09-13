@@ -15,7 +15,7 @@
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5248:4749) -->
 <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">
-    <div class="text-xs font-semibold uppercase tracking-wider text-brand-700">
+    <div class="text-xs font-semibold uppercase tracking-wider text-fg-brand">
       ĐIỀU HƯỚNG / SIDEBAR
     </div>
     <span class="text-xs font-medium text-body-subtle"
@@ -26,7 +26,7 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-default">
     <div class="space-y-1">
       <div class="text-sm font-semibold text-heading flex items-center gap-1.5">
-        <ol-icon name="info-circle" size="xs" class="text-brand-700" />
+        <ol-icon name="info-circle" size="xs" class="text-fg-brand" />
         <span>Trục & thuộc tính</span>
       </div>
       <p class="text-xs text-body leading-relaxed">
@@ -80,7 +80,7 @@
             @if (!isSidebarCollapsed()) {
               <div class="flex items-center gap-2.5">
                 <div
-                  class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                  class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
                 >
                   ÔL
                 </div>
@@ -91,7 +91,7 @@
               </div>
             } @else {
               <div
-                class="w-9 h-9 mx-auto rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                class="w-9 h-9 mx-auto rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
               >
                 ÔL
               </div>
@@ -211,7 +211,7 @@
         >
           <div class="flex flex-col items-center gap-2.5 w-full">
             <div
-              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs"
+              class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs"
             >
               ÔL
             </div>
@@ -224,7 +224,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'home'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Trang chủ"
@@ -237,7 +237,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'folder'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Tài liệu"
@@ -250,7 +250,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'cash'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Giao dịch"
@@ -263,7 +263,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'table'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Bảng điểm"
@@ -276,7 +276,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'user'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Tài khoản"
@@ -289,7 +289,7 @@
               class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'store'
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                  ? 'bg-brand-softer text-fg-brand'
                   : 'text-body-subtle hover:text-heading hover:bg-neutral-tertiary'
               "
               title="Cửa hàng"
@@ -337,7 +337,7 @@
               <input
                 type="text"
                 placeholder="Tìm kiếm..."
-                class="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+                class="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
               />
             </div>
 
@@ -396,12 +396,12 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Variant 1: Type=Logo -->
         <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
-          <div class="text-xs font-semibold text-brand-700 uppercase">
+          <div class="text-xs font-semibold text-fg-brand uppercase">
             1. Type=Logo (#1149:82742)
           </div>
           <div class="flex items-center gap-2.5 pb-2">
             <div
-              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+              class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
             >
               ÔL
             </div>
@@ -415,7 +415,7 @@
 
         <!-- Variant 2: Type=Heading -->
         <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
-          <div class="text-xs font-semibold text-brand-700 uppercase">
+          <div class="text-xs font-semibold text-fg-brand uppercase">
             2. Type=Heading (#1149:82738)
           </div>
           <div class="flex items-center gap-2 pb-2">
@@ -427,7 +427,7 @@
 
         <!-- Variant 3: Type=User select -->
         <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
-          <div class="text-xs font-semibold text-brand-700 uppercase">
+          <div class="text-xs font-semibold text-fg-brand uppercase">
             3. Type=User select (#1149:82744)
           </div>
           <div
@@ -473,15 +473,15 @@
 
         <!-- 2. State=Hover/Active -->
         <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
-          <div class="text-2xs font-semibold text-brand-700 uppercase">State=Hover/Active</div>
+          <div class="text-2xs font-semibold text-fg-brand uppercase">State=Hover/Active</div>
           <div
-            class="flex items-center justify-between p-2.5 rounded-md bg-neutral-secondary/80 text-brand-700 dark:text-brand-300 font-semibold cursor-pointer"
+            class="flex items-center justify-between p-2.5 rounded-md bg-neutral-secondary/80 text-fg-brand font-semibold cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
-              <ol-icon name="check-circle" size="sm" class="text-brand-700"></ol-icon>
+              <ol-icon name="check-circle" size="sm" class="text-fg-brand"></ol-icon>
               <span class="text-sm">Bài tập</span>
             </div>
-            <ol-icon name="chevron-down" size="xs" class="text-brand-700"></ol-icon>
+            <ol-icon name="chevron-down" size="xs" class="text-fg-brand"></ol-icon>
           </div>
         </div>
 

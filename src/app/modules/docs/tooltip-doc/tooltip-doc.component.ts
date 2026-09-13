@@ -36,7 +36,7 @@ export class TooltipDocComponent {
   readonly basicHtml = `<button 
   type="button" 
   olTooltip="Lưu câu hỏi vào đề thi yêu thích" 
-  class="px-4 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-700 transition">
+  class="px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand transition">
   Hover vào đây
 </button>`;
 
@@ -97,7 +97,7 @@ export class TooltipPositionsDemoComponent {}`;
 </button>
 
 <!-- Brand Theme -->
-<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand-700 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand text-white rounded-lg">
   Brand Theme
 </button>`;
 

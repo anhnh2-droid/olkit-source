@@ -16,7 +16,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-brand-700" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -66,7 +66,7 @@
 
       <div class="p-4 bg-neutral-secondary rounded-md border border-default">
         <span class="text-xs font-medium text-body-subtle uppercase">Giá trị đang chọn:</span>
-        <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
+        <p class="text-sm font-semibold text-fg-brand mt-1">
           {{ formatSingle(singleDate()) }}
         </p>
       </div>
@@ -130,7 +130,7 @@
 
     <div class="p-4 bg-neutral-secondary rounded-md border border-default">
       <span class="text-xs font-medium text-body-subtle uppercase">Khoảng ngày đã chọn:</span>
-      <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
+      <p class="text-sm font-semibold text-fg-brand mt-1">
         {{ formatRange(rangeDate()) }}
       </p>
     </div>
@@ -234,9 +234,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">1. Date Object (JS):</span>
-          <code class="text-brand-700 dark:text-brand-400 font-mono truncate max-w-xs">{{
-            outputDateObj()
-          }}</code>
+          <code class="text-fg-brand font-mono truncate max-w-xs">{{ outputDateObj() }}</code>
         </div>
 
         <div

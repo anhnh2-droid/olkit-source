@@ -3,7 +3,7 @@
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thư Viện Ảnh (Gallery)</h1>
     <app-figma-link nodeId="320:17990" />
     <span
-      class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300"
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
       >Figma #320:17990</span
     >
   </div>
@@ -17,7 +17,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-brand-700" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -172,9 +172,7 @@
       ></ol-gallery-item>
     </ol-gallery>
 
-    <div class="text-xs text-brand-700 dark:text-brand-400 font-medium">
-      Ảnh đang chọn: {{ selectedItemTitle() }}
-    </div>
+    <div class="text-xs text-fg-brand font-medium">Ảnh đang chọn: {{ selectedItemTitle() }}</div>
   </div>
 </app-doc-example>
 
