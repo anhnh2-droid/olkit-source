@@ -85,4 +85,19 @@ describe('DocApiTableComponent', () => {
     const tieuDe = [...el.querySelectorAll('span')].map((s) => s.textContent?.trim());
     expect(tieuDe).toContain('API Reference');
   });
+
+  /**
+   * Ba tiêu đề bảng phải là `h3`. Trang docs đi h1 → h2 (tên mục) → h3; dùng
+   * `h4` như bản cũ thì nhảy bậc h2→h4 — đo 61 trang thấy **17 lượt** đến từ
+   * component này, nhiều nhất trong docs app.
+   */
+  it('ba tiêu đề bảng dùng h3, không nhảy bậc', () => {
+    setInputs({
+      properties: [{ name: 'color', type: 'string', default: "''", description: 'Màu' }],
+      events: [{ name: 'click', type: 'MouseEvent', description: 'Bấm' }],
+      methods: [{ name: 'focus()', params: '—', returns: 'void', description: 'Tiêu điểm' }],
+    });
+    const bac = [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
+    expect(bac).toEqual(['H3', 'H3', 'H3']);
+  });
 });

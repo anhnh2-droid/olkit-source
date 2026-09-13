@@ -82,20 +82,20 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-body">
           <div class="p-4 bg-neutral-secondary rounded-base border border-default">
-            <h4 class="font-semibold text-heading mb-1 flex items-center gap-2">
+            <h3 class="font-semibold text-heading mb-1 flex items-center gap-2">
               <ol-icon name="ruler" size="sm" class="text-fg-brand" />
               <span>Vùng an toàn (Clear Space)</span>
-            </h4>
+            </h3>
             <p class="text-xs text-body-subtle">
               Khoảng cách tối thiểu từ mép logo đến bất kỳ đối tượng đồ họa hay văn bản nào khác
               luôn tối thiểu bằng chiều rộng ký tự "O" (16px).
             </p>
           </div>
           <div class="p-4 bg-neutral-secondary rounded-base border border-default">
-            <h4 class="font-semibold text-heading mb-1 flex items-center gap-2">
+            <h3 class="font-semibold text-heading mb-1 flex items-center gap-2">
               <ol-icon name="widget" size="sm" class="text-fg-brand" />
               <span>Kích thước tối thiểu</span>
-            </h4>
+            </h3>
             <p class="text-xs text-body-subtle">
               Trên môi trường kỹ thuật số, chiều cao tối thiểu của logo có kèm chữ là 28px, đối với
               biểu tượng Icon độc lập là 20px.

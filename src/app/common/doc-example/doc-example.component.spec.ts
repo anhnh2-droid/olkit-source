@@ -29,10 +29,12 @@ describe('DocExampleComponent', () => {
   });
 
   it('hiện tiêu đề và mô tả khi được truyền', () => {
-    expect(el.querySelector('h3')).toBeNull();
+    // `h2`, KHÔNG phải `h3`: khối ví dụ đứng ngay dưới `h1` của trang, dùng h3
+    // thì nhảy bậc h1→h3. Đo 61 trang trước khi đổi: 12 lượt nhảy đến từ đây.
+    expect(el.querySelector('h2')).toBeNull();
 
     setInputs({ title: 'Nút cơ bản', description: 'Ba màu chính.' });
-    expect(el.querySelector('h3')?.textContent?.trim()).toBe('Nút cơ bản');
+    expect(el.querySelector('h2')?.textContent?.trim()).toBe('Nút cơ bản');
     expect(el.textContent).toContain('Ba màu chính.');
   });
 

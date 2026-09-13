@@ -64,10 +64,11 @@ describe('DocVariantMatrixComponent', () => {
 
   it('tiêu đề và mô tả chỉ dựng khi được truyền', () => {
     setInputs({ rows: ['a'], columns: ['b'] });
-    expect(el.querySelector('h4')).toBeNull();
+    // `h3`, KHÔNG phải `h4`: ma trận nằm dưới `h2` của mục, h4 thì nhảy bậc.
+    expect(el.querySelector('h3')).toBeNull();
 
     setInputs({ title: 'Hình tròn', description: '42 biến thể' });
-    expect(el.querySelector('h4')?.textContent?.trim()).toBe('Hình tròn');
+    expect(el.querySelector('h3')?.textContent?.trim()).toBe('Hình tròn');
     expect(el.textContent).toContain('42 biến thể');
   });
 

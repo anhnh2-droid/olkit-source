@@ -276,6 +276,20 @@ thái, **giá trị** mới là tên icon — ngược chiều hoàn toàn. Đã
 guard vẫn gác phần còn lại. Thử phá xác nhận icon ma MỚI trong thư viện vẫn
 exit 1.
 
+### 🟡 34 nhảy bậc tiêu đề do component thư viện
+
+Quét 61 trang, **763 thẻ tiêu đề**: phần docs app đã dọn về **0** (48 → 0), còn
+**34 lượt** do component thư viện tự chọn bậc mà không biết ngữ cảnh trang:
+
+- `ol-alert` render tiêu đề bằng `h4` → sau `h2` của trang thành h2→h4
+- `ol-card` cũng `h4` · `ol-device-mockup` có chỗ `h5`
+- `ol-jumbotron` render **`h1`** → trang `/jumbotron` có **5 thẻ h1** (4 demo + 1
+  của trang)
+
+Cách sửa gọn nhất là thêm input `headingLevel` (mặc định giữ nguyên bậc hiện
+tại, để không đổi nết cũ) rồi render thẻ theo đó — nơi gọi biết ngữ cảnh, component
+thì không.
+
 ### 🟡 136 nút thư viện không có tên đọc được
 
 Quét đủ 61 trang, **2954 phần tử tương tác**: 136 nút/liên kết không có tên nào

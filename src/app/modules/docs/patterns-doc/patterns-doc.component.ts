@@ -38,7 +38,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
             </div>
           </div>
           <div>
-            <h3 class="font-semibold text-heading text-sm">Lưới chấm (Dot Grid)</h3>
+            <h2 class="font-semibold text-heading text-sm">Lưới chấm (Dot Grid)</h2>
             <p class="text-xs text-body-subtle mt-0.5">
               Dùng cho background card khóa học, section công nghệ, banner khoa học.
             </p>
@@ -62,7 +62,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
             </div>
           </div>
           <div>
-            <h3 class="font-semibold text-heading text-sm">Dải phát sáng Aurora (Glow Pattern)</h3>
+            <h2 class="font-semibold text-heading text-sm">Dải phát sáng Aurora (Glow Pattern)</h2>
             <p class="text-xs text-body-subtle mt-0.5">
               Dùng cho Hero banner trang chủ, CTA nổi bật và Premium badge.
             </p>

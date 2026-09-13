@@ -37,7 +37,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           >
             <ol-icon name="folder-open" [size]="36" />
           </div>
-          <h3 class="font-semibold text-heading text-base">Chưa có dữ liệu</h3>
+          <h2 class="font-semibold text-heading text-base">Chưa có dữ liệu</h2>
           <p class="text-xs text-body-subtle mt-1">
             Sử dụng khi danh sách bài tập hoặc lịch học trống.
           </p>
@@ -52,7 +52,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           >
             <ol-icon name="minimalistic-magnifer-zoom-out" [size]="36" />
           </div>
-          <h3 class="font-semibold text-heading text-base">Không tìm thấy</h3>
+          <h2 class="font-semibold text-heading text-base">Không tìm thấy</h2>
           <p class="text-xs text-body-subtle mt-1">Sử dụng khi tìm kiếm không trả về kết quả.</p>
         </div>
 
@@ -65,7 +65,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           >
             <ol-icon name="medal-star" [size]="36" />
           </div>
-          <h3 class="font-semibold text-heading text-base">Hoàn thành bài thi</h3>
+          <h2 class="font-semibold text-heading text-base">Hoàn thành bài thi</h2>
           <p class="text-xs text-body-subtle mt-1">Sử dụng cho màn hình nộp bài thành công.</p>
         </div>
 
@@ -78,7 +78,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           >
             <ol-icon name="tuning-4" [size]="36" />
           </div>
-          <h3 class="font-semibold text-heading text-base">Đang bảo trì</h3>
+          <h2 class="font-semibold text-heading text-base">Đang bảo trì</h2>
           <p class="text-xs text-body-subtle mt-1">Sử dụng khi tính năng đang nâng cấp.</p>
         </div>
       </div>
