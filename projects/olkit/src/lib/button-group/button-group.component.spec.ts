@@ -151,4 +151,31 @@ describe('ButtonGroupComponent', () => {
       expect(white).toContain('bg-neutral-primary-soft');
     });
   });
+  /**
+   * `ol-button` đặt trong nhóm phải nhận kích thước của nhóm.
+   *
+   * Biến thể `[&>*]` và `[&>*_button]` không thắng được class của `ol-button`:
+   * nó tự dựng `h-*`/`px-*` trong `computed()` riêng. Đo trên DOM thật —
+   * `size="l"` đáng ra 48px, nhưng `ol-button` bên trong ra **32px** trong khi
+   * nút trần anh em ra **48px**.
+   *
+   * Hậu quả: trang `/button-group` phải dựng 28/28 nhóm bằng `<button>` thô,
+   * tức docs không dùng được chính component của thư viện.
+   */
+  describe('ol-button trong nhóm nhận kích thước của nhóm', () => {
+    it('mỗi cỡ có biến thể nhắm đúng nút bên trong ol-button', () => {
+      // ĐỐI CHỨNG DƯƠNG: biến thể cho nút trần đã có sẵn.
+      setInputs({ size: 'l' });
+      expect(classes().some((c) => c.includes(']:h-12'))).toBe(true);
+
+      const thieu: string[] = [];
+      for (const [size, h] of Object.entries({ xs: 'h-7', sm: 'h-9', base: 'h-10', l: 'h-12' })) {
+        setInputs({ size });
+        const c = classes();
+        // phải có biến thể nhắm `ol-button > button`, không chỉ `> button`
+        if (!c.some((x) => x.includes('ol-button') && x.includes(h))) thieu.push(`${size} -> ${h}`);
+      }
+      expect(thieu).toEqual([]);
+    });
+  });
 });

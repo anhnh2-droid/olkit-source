@@ -13,14 +13,56 @@ export type ButtonGroupColor = 'gray' | 'white' | 'brand';
  *   base cao 40  đệm 10/16  chữ 14
  *   l    cao 48  đệm 12/20  chữ 16
  *
- * Áp xuống CON qua biến thể `[&>*]` vì nút con trong nhóm là `<button>` trần,
- * không phải `ol-button` tự quản kích thước.
+ * Áp xuống CON qua hai đường:
+ *
+ *   `[&>*]` / `[&>*_button]`      nút `<button>` trần
+ *   `[&>ol-button>button]:…!`     nút bên trong `ol-button`
+ *
+ * Đường thứ hai cần `!` vì `ol-button` tự dựng `h-*`/`px-*` trong `computed()`
+ * riêng — không có `!` thì đo ra 32px trong khi nhóm đặt `size="l"` (48px), và
+ * docs buộc phải dựng nút trần để hiển thị đúng.
  */
 const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
-  xs: ['[&>*]:h-7', '[&>*]:px-3', '[&>*]:text-xs', '[&>*_button]:h-7', '[&>*_button]:px-3'],
-  sm: ['[&>*]:h-9', '[&>*]:px-3', '[&>*]:text-sm', '[&>*_button]:h-9', '[&>*_button]:px-3'],
-  base: ['[&>*]:h-10', '[&>*]:px-4', '[&>*]:text-sm', '[&>*_button]:h-10', '[&>*_button]:px-4'],
-  l: ['[&>*]:h-12', '[&>*]:px-5', '[&>*]:text-base', '[&>*_button]:h-12', '[&>*_button]:px-5'],
+  xs: [
+    '[&>*]:h-7',
+    '[&>*]:px-3',
+    '[&>*]:text-xs',
+    '[&>*_button]:h-7',
+    '[&>*_button]:px-3',
+    '[&>ol-button>button]:h-7!',
+    '[&>ol-button>button]:px-3!',
+    '[&>ol-button>button]:text-xs!',
+  ],
+  sm: [
+    '[&>*]:h-9',
+    '[&>*]:px-3',
+    '[&>*]:text-sm',
+    '[&>*_button]:h-9',
+    '[&>*_button]:px-3',
+    '[&>ol-button>button]:h-9!',
+    '[&>ol-button>button]:px-3!',
+    '[&>ol-button>button]:text-sm!',
+  ],
+  base: [
+    '[&>*]:h-10',
+    '[&>*]:px-4',
+    '[&>*]:text-sm',
+    '[&>*_button]:h-10',
+    '[&>*_button]:px-4',
+    '[&>ol-button>button]:h-10!',
+    '[&>ol-button>button]:px-4!',
+    '[&>ol-button>button]:text-sm!',
+  ],
+  l: [
+    '[&>*]:h-12',
+    '[&>*]:px-5',
+    '[&>*]:text-base',
+    '[&>*_button]:h-12',
+    '[&>*_button]:px-5',
+    '[&>ol-button>button]:h-12!',
+    '[&>ol-button>button]:px-5!',
+    '[&>ol-button>button]:text-base!',
+  ],
 };
 
 /**

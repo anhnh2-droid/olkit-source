@@ -23,24 +23,9 @@
     [shadow]="$any(pgState()['shadow'])"
     [fullWidth]="$any(pgState()['fullWidth'])"
   >
-    <button
-      type="button"
-      class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-    >
-      Ngày
-    </button>
-    <button
-      type="button"
-      class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-    >
-      Tuần
-    </button>
-    <button
-      type="button"
-      class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-    >
-      Tháng
-    </button>
+    <ol-button color="tertiary">Ngày</ol-button>
+    <ol-button color="tertiary">Tuần</ol-button>
+    <ol-button color="tertiary">Tháng</ol-button>
   </ol-button-group>
 </app-doc-playground>
 
@@ -96,90 +81,30 @@
       <div class="flex flex-wrap items-center gap-4">
         <!-- xs (28px) -->
         <ol-button-group size="xs">
-          <button
-            type="button"
-            class="px-2.5 py-1 text-xs font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            xs (28px)
-          </button>
-          <button
-            type="button"
-            class="px-2.5 py-1 text-xs font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-2.5 py-1 text-xs font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">xs (28px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
         <!-- sm (32px) -->
         <ol-button-group size="sm">
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            sm (32px)
-          </button>
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">sm (32px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
         <!-- base (36px) -->
         <ol-button-group size="base">
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            base (36px)
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">base (36px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
         <!-- l (44px) -->
         <ol-button-group size="l">
-          <button
-            type="button"
-            class="px-4.5 py-2.5 text-base font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            l (44px)
-          </button>
-          <button
-            type="button"
-            class="px-4.5 py-2.5 text-base font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-4.5 py-2.5 text-base font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">l (44px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
       </div>
     </div>
@@ -192,46 +117,16 @@
       <div class="flex flex-wrap items-center gap-4">
         <!-- sm (32px) -->
         <ol-button-group size="sm">
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            sm (32px)
-          </button>
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">sm (32px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
         <!-- base (36px) -->
         <ol-button-group size="base">
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            base (36px)
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            Nút 2
-          </button>
-          <button
-            type="button"
-            class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary"
-          >
-            Nút 3
-          </button>
+          <ol-button color="tertiary">base (36px)</ol-button>
+          <ol-button color="tertiary">Nút 2</ol-button>
+          <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
       </div>
     </div>
@@ -365,13 +260,9 @@
     [tsCode]="buttonGroupTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      <ol-button color="tertiary"
+        ><ol-icon name="download" size="xs" /> <span>Tải xuống</span></ol-button
       >
-        <ol-icon name="download" size="xs" />
-        <span>Tải xuống</span>
-      </button>
       <div
         class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-body-subtle"
       >
@@ -388,19 +279,10 @@
     [tsCode]="buttonGroupTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      <ol-button color="tertiary">Lưu bài giảng</ol-button>
+      <ol-button color="tertiary"
+        ><ol-icon name="bookmark" size="xs" /> <span>456k</span></ol-button
       >
-        Lưu bài giảng
-      </button>
-      <button
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
-      >
-        <ol-icon name="bookmark" size="xs" />
-        <span>456k</span>
-      </button>
     </ol-button-group>
   </app-doc-example>
 
@@ -412,20 +294,12 @@
     [tsCode]="buttonGroupTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+      <ol-button color="tertiary"
+        ><ol-icon name="file-text" size="xs" /> <span>Tất cả tệp</span></ol-button
       >
-        <ol-icon name="file-text" size="xs" />
-        <span>Tất cả tệp</span>
-      </button>
-      <button
-        type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
+      <ol-button color="tertiary"
+        ><ol-icon name="download" size="xs" /> <span>Tải xuống</span></ol-button
       >
-        <ol-icon name="download" size="xs" />
-        <span>Tải xuống</span>
-      </button>
       <button
         type="button"
         class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
@@ -444,16 +318,13 @@
     [tsCode]="buttonGroupTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
-      >
-        <ol-icon name="mail" size="xs" />
+      <ol-button color="tertiary"
+        ><ol-icon name="mail" size="xs" />
         <span>Tin nhắn</span>
         <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold"
           >1</ol-badge
-        >
-      </button>
+        ></ol-button
+      >
       <button
         type="button"
         class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary text-body hover:text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
@@ -515,12 +386,7 @@
       >
         <ol-icon name="qr-code" size="xs" />
       </button>
-      <button
-        type="button"
-        class="px-4 py-1.5 text-sm font-semibold border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary cursor-pointer transition-colors"
-      >
-        Đăng nhập
-      </button>
+      <ol-button color="tertiary">Đăng nhập</ol-button>
     </ol-button-group>
   </app-doc-example>
 
@@ -532,24 +398,9 @@
     [tsCode]="buttonGroupTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
-      >
-        Tất cả tệp
-      </button>
-      <button
-        type="button"
-        class="px-3.5 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
-      >
-        Tải xuống
-      </button>
-      <button
-        type="button"
-        class="px-4 py-1.5 text-sm font-semibold bg-brand text-white hover:bg-brand-strong cursor-pointer shadow-xs transition-colors"
-      >
-        Đăng nhập
-      </button>
+      <ol-button color="tertiary">Tất cả tệp</ol-button>
+      <ol-button color="tertiary">Tải xuống</ol-button>
+      <ol-button color="tertiary">Đăng nhập</ol-button>
     </ol-button-group>
   </app-doc-example>
 
@@ -722,18 +573,8 @@
 >
   <ng-template #cell let-huong let-bong="col">
     <ol-button-group [orientation]="$any(huong)" [shadow]="bong === 'true'">
-      <button
-        type="button"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-      >
-        Ngày
-      </button>
-      <button
-        type="button"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-      >
-        Tuần
-      </button>
+      <ol-button color="tertiary">Ngày</ol-button>
+      <ol-button color="tertiary">Tuần</ol-button>
     </ol-button-group>
   </ng-template>
 </app-doc-variant-matrix>
@@ -748,18 +589,8 @@
 >
   <ng-template #cell let-co>
     <ol-button-group [size]="$any(co)">
-      <button
-        type="button"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-      >
-        {{ co }}
-      </button>
-      <button
-        type="button"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
-      >
-        Tuần
-      </button>
+      <ol-button color="tertiary">{{ co }}</ol-button>
+      <ol-button color="tertiary">Tuần</ol-button>
     </ol-button-group>
   </ng-template>
 </app-doc-variant-matrix>

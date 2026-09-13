@@ -1,7 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { BadgeComponent, ButtonGroupComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BadgeComponent,
+  ButtonGroupComponent,
+  IconComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -26,6 +31,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
+    ButtonComponent,
   ],
   templateUrl: './button-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
