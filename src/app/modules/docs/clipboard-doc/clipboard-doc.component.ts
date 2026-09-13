@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClipboardComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -16,6 +17,7 @@ import {
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
   ],
   templateUrl: './clipboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
