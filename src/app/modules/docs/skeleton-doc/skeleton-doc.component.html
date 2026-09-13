@@ -1,3 +1,19 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-skeleton"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-skeleton"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-skeleton
+    [type]="$any(pgState()['type'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [animation]="$any(pgState()['animation'])"
+    [width]="$any(pgState()['width'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khung chờ (Skeleton)</h1>
@@ -130,6 +146,32 @@
       >.
     </p>
   </div>
+
+  <app-doc-variant-matrix
+    title="Ma trận Type × Animation"
+    description="Sáu dạng khung chờ × ba kiểu chuyển động. none dùng khi người dùng bật giảm chuyển động."
+    rowLabel="Type / Animation"
+    [rows]="matrixTypes"
+    [columns]="matrixAnimations"
+    [rowHints]="typeHints"
+  >
+    <ng-template #cell let-dang let-chuyenDong="col">
+      <ol-skeleton [type]="$any(dang)" [animation]="$any(chuyenDong)" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-variant-matrix
+    title="Ma trận Type × Rounded"
+    description="Sáu bậc bo góc. LƯU Ý: xl là 24px, bậc mà Figma không dùng ở node nào — đừng chọn cho khung chờ của thẻ, dùng md (12px)."
+    rowLabel="Type / Rounded"
+    [rows]="matrixTypes"
+    [columns]="matrixRadii"
+    [rowHints]="typeHints"
+  >
+    <ng-template #cell let-dang let-bo="col">
+      <ol-skeleton [type]="$any(dang)" [rounded]="$any(bo)" animation="none" />
+    </ng-template>
+  </app-doc-variant-matrix>
 
   <app-doc-api-table componentName="ol-skeleton" [properties]="skeletonApiProperties" />
 </div>

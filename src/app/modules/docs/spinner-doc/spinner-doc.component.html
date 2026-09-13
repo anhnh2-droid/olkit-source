@@ -1,3 +1,19 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-spinner"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-spinner"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-spinner
+    [variant]="$any(pgState()['variant'])"
+    [size]="$any(pgState()['size'])"
+    [color]="$any(pgState()['color'])"
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu tượng chờ (Spinner)</h1>
@@ -133,6 +149,32 @@
       >.
     </p>
   </div>
+
+  <app-doc-variant-matrix
+    title="Ma trận Variant × Size"
+    description="Ba kiểu quay × năm bậc kích thước."
+    rowLabel="Variant / Size"
+    [rows]="matrixVariants"
+    [columns]="matrixSizes"
+    [rowHints]="variantHints"
+  >
+    <ng-template #cell let-bienThe let-co="col">
+      <ol-spinner [variant]="$any(bienThe)" [size]="$any(co)" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-variant-matrix
+    title="Ma trận Variant × Color"
+    description="Sáu màu trên từng kiểu. white chỉ nhìn thấy trên nền tối — ô của nó trông trống trên nền sáng, đó là đúng."
+    rowLabel="Variant / Color"
+    [rows]="matrixVariants"
+    [columns]="matrixColors"
+    [rowHints]="variantHints"
+  >
+    <ng-template #cell let-bienThe let-mau="col">
+      <ol-spinner [variant]="$any(bienThe)" [color]="$any(mau)" size="md" />
+    </ng-template>
+  </app-doc-variant-matrix>
 
   <app-doc-api-table componentName="ol-spinner" [properties]="spinnerApiProperties" />
 </div>

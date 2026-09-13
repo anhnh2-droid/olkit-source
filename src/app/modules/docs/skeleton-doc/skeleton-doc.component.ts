@@ -1,7 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSkeletonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -18,11 +23,64 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './skeleton-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonDocComponent {
+  /**
+   * `rounded` của `ol-skeleton` có giá trị `'xl'` = **24px**, bậc mà Figma không
+   * dùng ở node nào (vòng 13–14 đã dọn khỏi thư viện). Bày đủ để thấy, nhưng
+   * ma trận ghi rõ đừng chọn nó cho khung chờ của thẻ.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      type: 'select',
+      options: ['text', 'avatar', 'card', 'button', 'image', 'custom'],
+      value: 'text',
+      default: 'text',
+    },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'animation',
+      type: 'select',
+      options: ['pulse', 'wave', 'none'],
+      value: 'pulse',
+      default: 'pulse',
+    },
+    {
+      name: 'width',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: "Ví dụ '12rem' — bỏ trống là tự co",
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixTypes = ['text', 'avatar', 'card', 'button', 'image', 'custom'];
+  readonly matrixAnimations = ['pulse', 'wave', 'none'];
+  readonly matrixRadii = ['none', 'sm', 'md', 'lg', 'xl', 'full'];
+
+  readonly typeHints: Record<string, string> = {
+    text: 'Dòng chữ — mặc định',
+    avatar: 'Ô tròn thay ảnh đại diện',
+    card: 'Khối thẻ có ảnh và vài dòng',
+    button: 'Khối cỡ một nút bấm',
+    image: 'Khung ảnh theo tỉ lệ',
+    custom: 'Tự đặt width và height',
+  };
+
   // TS Code Snippets
   readonly basicTs = `import { Component } from '@angular/core';
 import { OlSkeletonComponent } from '@edmicro/olkit';

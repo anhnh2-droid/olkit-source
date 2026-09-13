@@ -3,6 +3,11 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,11 +26,44 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './banner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BannerDocComponent {
+  /**
+   * KHÔNG đưa `position` vào playground: `top-fixed` và `bottom-floating` dùng
+   * `position: fixed` nên banner sẽ nhảy ra khỏi khung xem trước và dán vào mép
+   * màn hình. Bày riêng ở ma trận với chú thích.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['brand', 'gradient', 'warning', 'dark', 'subtle'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'icon', type: 'icon', value: 'lucide:megaphone', default: '' },
+    { name: 'showBadge', type: 'boolean', value: true, default: false },
+    { name: 'badgeText', type: 'text', value: 'Mới', default: 'Mới' },
+    { name: 'dismissible', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = ['brand', 'gradient', 'warning', 'dark', 'subtle'];
+
+  readonly bannerVariantHints: Record<string, string> = {
+    brand: 'Nền thương hiệu đặc — thông báo chính',
+    gradient: 'Nền chuyển sắc — chiến dịch, sự kiện',
+    warning: 'Nền vàng — cần chú ý',
+    dark: 'Nền tối — tương phản mạnh',
+    subtle: 'Nền nhạt — ghi chú nền, ít gây chú ý',
+  };
+
   // Playground controls
   variant = signal<'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'>('brand');
   position = signal<'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'>('top-sticky');

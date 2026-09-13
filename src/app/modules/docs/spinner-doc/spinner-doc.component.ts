@@ -1,7 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -19,11 +24,51 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './spinner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SpinnerDocComponent {
+  /** `ol-spinner` đã có sẵn `ariaLabel` — hiếm component nào trong bộ này có. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['circle', 'dots', 'pulse'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'white', 'success', 'warning', 'danger', 'gray'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'ariaLabel', type: 'text', value: 'Đang tải', default: 'Đang tải' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = ['circle', 'dots', 'pulse'];
+  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+  readonly matrixColors = ['brand', 'white', 'success', 'warning', 'danger', 'gray'];
+
+  readonly variantHints: Record<string, string> = {
+    circle: 'Vòng tròn quay — mặc định',
+    dots: 'Ba chấm nhấp nháy lệch pha',
+    pulse: 'Khối đập theo nhịp',
+  };
+
   // TS Code Snippets
   readonly sizesTs = `import { Component } from '@angular/core';
 import { OlSpinnerComponent } from '@edmicro/olkit';

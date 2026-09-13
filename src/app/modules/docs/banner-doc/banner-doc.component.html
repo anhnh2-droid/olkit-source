@@ -1,3 +1,23 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-banner"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-banner"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-banner
+    position="inline"
+    [variant]="$any(pgState()['variant'])"
+    [icon]="$any(pgState()['icon'])"
+    [showBadge]="$any(pgState()['showBadge'])"
+    [badgeText]="$any(pgState()['badgeText'])"
+    [dismissible]="$any(pgState()['dismissible'])"
+  >
+    Ôn Luyện ra mắt kho học liệu số mới cho giáo viên!
+  </ol-banner>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Banner</h1>
@@ -366,6 +386,27 @@
       >.
     </p>
   </div>
+
+  <app-doc-variant-matrix
+    title="Ma trận Variant × Nhãn"
+    description="Năm kiểu nền × có/không nhãn. position để inline cho cả ma trận: top-fixed và bottom-floating dùng position:fixed nên sẽ nhảy khỏi ô và dán vào mép màn hình."
+    rowLabel="Variant / Nhãn"
+    [rows]="matrixVariants"
+    [columns]="['không nhãn', 'có nhãn']"
+    [rowHints]="bannerVariantHints"
+  >
+    <ng-template #cell let-kieu let-nhan="col">
+      <ol-banner
+        position="inline"
+        [variant]="$any(kieu)"
+        [showBadge]="nhan === 'có nhãn'"
+        badgeText="Mới"
+        [dismissible]="false"
+      >
+        Thông báo mẫu
+      </ol-banner>
+    </ng-template>
+  </app-doc-variant-matrix>
 
   <app-doc-api-table
     componentName="ol-banner"
