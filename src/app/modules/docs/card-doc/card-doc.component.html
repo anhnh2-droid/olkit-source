@@ -589,6 +589,52 @@
   </div>
 </app-doc-example>
 
+<!-- Ma trận variant -->
+<app-doc-variant-matrix
+  title="Ma trận Variant × Padding"
+  description="Sáu giá trị variant × bốn mức đệm. Đo DOM: bốn hàng đầu (default · flat · outline · interactive) ra HÌNH GIỐNG HỆT NHAU — template ol-card không đọc ba giá trị giữa. Padding thì đúng: none 0px · md 20px · lg 24px."
+  rowLabel="Variant / Padding"
+  [rows]="matrixVariants"
+  [columns]="matrixPaddings"
+  [rowHints]="variantHints"
+>
+  <ng-template #cell let-variant let-padding="col">
+    <ol-card [variant]="$any(variant)" [padding]="$any(padding)">
+      <span class="text-xs text-body">Thẻ</span>
+    </ol-card>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Variant × Shadow"
+  description="Năm mức đổ bóng trên từng kiểu thẻ. Thang bóng dùng chung với radius-shadow-doc."
+  rowLabel="Variant / Shadow"
+  [rows]="matrixVariants"
+  [columns]="matrixShadows"
+  [rowHints]="variantHints"
+>
+  <ng-template #cell let-variant let-shadow="col">
+    <ol-card [variant]="$any(variant)" [shadow]="$any(shadow)" padding="md">
+      <span class="text-xs text-body">Thẻ</span>
+    </ol-card>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<!-- Ma trận này CỐ Ý bày một lỗi thư viện, xem chú thích matrixRadii trong .ts -->
+<app-doc-variant-matrix
+  title="Ma trận Rounded — đang hỏng ở thư viện"
+  description="CardRadius khai sáu giá trị nhưng đo DOM chỉ 2xl ra 12px; xl và mặc định ra 0px. ol-card khai ba [class.rounded-md] trùng tên nên Angular gộp lại, cái sau thắng. Mặc định input là 'xl' → mọi thẻ không truyền rounded đều vuông góc. Lỗi thuộc projects/olkit, chưa sửa trong lô này."
+  rowLabel="Rounded"
+  [rows]="matrixRadii"
+  [columns]="['kết quả thật']"
+>
+  <ng-template #cell let-rounded>
+    <ol-card [rounded]="$any(rounded)" padding="md" variant="outline">
+      <span class="text-xs text-body">{{ rounded }}</span>
+    </ol-card>
+  </ng-template>
+</app-doc-variant-matrix>
+
 <!-- 7. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

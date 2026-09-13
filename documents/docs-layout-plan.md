@@ -208,35 +208,44 @@ target test cho docs app, vì target hiện tại chỉ nhắm `projects/olkit`.
 
 Nhiệm vụ giới hạn ở `src/`. Ghi lại đây để xử lý riêng:
 
-### 🔴 `ol-card` mất hoàn toàn bo góc — mọi thẻ trong dự án đang vuông
+### 🔴 `ol-card` — hai lỗi, đo bằng ma trận variant trên `/card`
 
+**1. Ba `[class.rounded-md]` trùng tên.**
 [card.component.html](../projects/olkit/src/lib/card/card.component.html) dòng
-13–16 khai **ba** binding trùng tên:
+13–16 khai `rounded-md` ba lần cho `md`, `xl`, `2xl`. Angular gộp binding trùng
+tên, **cái sau thắng** ([[angular-class-binding-trung-ten-bi-gop]]).
 
-```html
-[class.rounded-md]="rounded() === 'md'" [class.rounded-lg]="rounded() === 'lg'"
-[class.rounded-md]="rounded() === 'xl'" [class.rounded-md]="rounded() === '2xl'"
+Đo DOM sáu hàng ma trận:
+
+| rounded | đo được |                   |
+| ------- | ------- | ----------------- |
+| `none`  | 0px     | đúng              |
+| `sm`    | 6px     | đúng              |
+| `md`    | **0px** | ❌ mất            |
+| `lg`    | 16px    | đúng              |
+| `xl`    | **0px** | ❌ mất            |
+| `2xl`   | 12px    | chỉ cái cuối sống |
+
+Mặc định input là `'xl'` → **mọi `ol-card` không truyền `rounded` đều vuông góc**.
+
+> Bản ghi trước của tôi nói "cả ba triệt tiêu" — **sai**. Ma trận cho thấy `2xl`
+> vẫn chạy; chỉ `md` và `xl` mất. Số đo mới chính xác hơn suy luận cũ.
+
+**2. Ba giá trị `variant` là API chết.** Template chỉ nhánh theo `selected` và
+`disabled`, không hề đọc `flat`/`outline`/`interactive`. Đo sáu hàng ma trận:
+
+```
+default · flat · outline · interactive  →  CÙNG một chuỗi class, cùng #FFFFFF / #E5E7EB 1px
+selected                                →  #F5F8FF / #2B4182 2px
+disabled                                →  #F9FAFB, opacity 0.55
 ```
 
-Angular gộp `[class.X]` trùng tên, **cái sau thắng, cái trước mất im lặng**
-([[angular-class-binding-trung-ten-bi-gop]]). Ba nhánh `md`/`xl`/`2xl` triệt tiêu
-lẫn nhau.
+Sáu giá trị khai báo, **ba hình thật**. Bảng API của `card-doc` nay mô tả đúng
+điều này; ma trận bày đủ sáu hàng để lỗi hiện ra thay vì bị giấu.
 
-**Đo DOM** (cổng 4219, `/card`, chốt chặn theme đạt): khung render ra
-
-```
-class="relative border text-heading flex-col shadow-xs bg-neutral-primary border-default"
-```
-
-— **không có class `rounded-*` nào**, `borderTopLeftRadius` = **0px**. Mặc định
-input là `'xl'` nên **mọi `ol-card` trong toàn bộ dự án đang vuông góc**.
-
-Build xanh, không cảnh báo. 16 thẻ trên `/card` đều vuông mà không ai thấy — cùng
-họ với `ol-device-mockup` nuốt nội dung (lô 10) và `ol-footer.container` chết (lô 16).
-
-**Lô sửa riêng cần**: gộp ba nhánh thành bảng ánh xạ trong `computed()` thay vì
-binding rời; spec khoá **cả 6 giá trị** `CardRadius`, chạy đỏ trước khi sửa. Ánh
-xạ theo Figma: `xl`/`2xl` (24px) không có node nào dùng → về 12px như vòng 14 đã chốt.
+**Lô sửa riêng cần**: gộp nhánh radius thành bảng ánh xạ trong `computed()` thay
+vì binding rời; quyết định `flat`/`outline`/`interactive` là bỏ khỏi type hay
+implement. Spec khoá cả 6 giá trị mỗi trục, chạy đỏ trước khi sửa.
 
 ### 🔴 `ol-alert` mất icon ở mọi cảnh báo warning và danger
 

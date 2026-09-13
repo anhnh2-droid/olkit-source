@@ -15,6 +15,7 @@ import {
   AvatarComponent,
   DownloadAppButtonComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -41,12 +42,47 @@ import {
     DownloadAppButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    DocVariantMatrixComponent,
     FigmaLinkComponent,
   ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardDocComponent {
+  /**
+   * Sáu `CardVariant` nhưng đo DOM chỉ **ba** cho hình khác nhau:
+   * `selected` (nền #F5F8FF, viền #2B4182 2px) · `disabled` (opacity 0.55) ·
+   * bốn cái còn lại ra **cùng một chuỗi class**. Template `ol-card` chỉ nhánh
+   * theo `selected`/`disabled`, không hề đọc `flat`/`outline`/`interactive`.
+   * Ma trận bày đủ sáu hàng để thấy điều đó.
+   */
+  readonly matrixVariants = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'];
+  readonly matrixPaddings = ['none', 'sm', 'md', 'lg'];
+  readonly matrixShadows = ['none', 'xs', 'sm', 'md', 'lg'];
+
+  /**
+   * Sáu giá trị `CardRadius` nhưng **chỉ một cái chạy**. Đo DOM `/card`:
+   * `rounded="2xl"` ra 12px, `rounded="xl"` và mặc định ra **0px**.
+   *
+   * Nguyên nhân ở thư viện: [card.component.html](../../../../../projects/olkit/src/lib/card/card.component.html)
+   * khai ba `[class.rounded-md]` trùng tên cho `md`/`xl`/`2xl`; Angular gộp
+   * binding trùng tên nên cái sau thắng và hai cái trước mất im lặng. Mặc định
+   * input là `'xl'` → **mọi ol-card không truyền rounded đều vuông góc**.
+   *
+   * Ma trận bày đủ sáu cột để lỗi này HIỆN RA thay vì bị giấu. Không sửa ở đây:
+   * thuộc `projects/olkit/`, đã ghi vào documents/docs-layout-plan.md.
+   */
+  readonly matrixRadii = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
+
+  readonly variantHints: Record<string, string> = {
+    default: 'Nền trắng, viền 1px, bóng nhẹ',
+    flat: 'Không bóng, không viền',
+    outline: 'Chỉ viền, không bóng',
+    interactive: 'Đổi hình khi di chuột — dùng cho thẻ bấm được',
+    selected: 'Đang chọn: nền brand-softer, viền brand 2px',
+    disabled: 'Mờ, không nhận tương tác',
+  };
+
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-card. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
@@ -319,7 +355,11 @@ export class CtaCardDemoComponent {}`;
       name: 'variant',
       type: "'default' | 'flat' | 'outline' | 'interactive' | 'selected' | 'disabled'",
       default: "'default'",
-      description: 'Biến thể giao diện cơ bản của thẻ.',
+      description:
+        'Sáu giá trị nhưng đo DOM chỉ BA cho hình khác nhau: selected (nền ' +
+        'brand-softer, viền brand 2px) · disabled (mờ 0.55) · còn lại như default. ' +
+        'flat, outline, interactive hiện là API chết — template ol-card chỉ nhánh ' +
+        'theo selected và disabled. Lỗi thuộc projects/olkit, xem ma trận bên trên.',
     },
     {
       name: 'padding',
