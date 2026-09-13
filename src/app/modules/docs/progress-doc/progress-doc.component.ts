@@ -2,6 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { ProgressComponent, IconComponent, ButtonComponent, BadgeComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -20,11 +25,68 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressDocComponent {
+  /** Tám màu · bốn bậc · ba vị trí nhãn — đọc thẳng từ `progress.component.ts`. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'progress', type: 'number', value: 65, default: 0, min: 0, max: 100 },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'gray', 'dark', 'success', 'danger', 'warning', 'purple', 'indigo'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'], value: 'md', default: 'md' },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'side', 'bottom'],
+      value: 'top',
+      default: 'top',
+      hint: 'Chỉ hiện khi có label',
+    },
+    { name: 'label', type: 'text', value: 'Tiến độ ôn tập', default: '' },
+    {
+      name: 'showProgress',
+      type: 'boolean',
+      value: true,
+      default: false,
+      hint: 'Hiện số phần trăm',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixColors = [
+    'brand',
+    'gray',
+    'dark',
+    'success',
+    'danger',
+    'warning',
+    'purple',
+    'indigo',
+  ];
+  readonly matrixSizes = ['sm', 'md', 'lg', 'xl'];
+  readonly matrixLabelPositions = ['top', 'side', 'bottom'];
+
+  readonly colorHints: Record<string, string> = {
+    brand: 'Mặc định — tiến độ chung',
+    gray: 'Trung tính, không mang sắc thái',
+    dark: 'Tương phản cao trên nền sáng',
+    success: 'Đã hoàn thành, đạt chỉ tiêu',
+    danger: 'Quá hạn, dưới ngưỡng',
+    warning: 'Sắp đến hạn',
+    purple: 'Ngoài thang ngữ nghĩa — phân biệt chuỗi dữ liệu',
+    indigo: 'Ngoài thang ngữ nghĩa — như purple',
+  };
+
   // Data for various examples
   readonly courseProgress = signal<number>(68);
   readonly uploadProgress = signal<number>(45);

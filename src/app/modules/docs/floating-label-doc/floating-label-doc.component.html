@@ -1,3 +1,22 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-floating-label"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-floating-label"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-floating-label
+    [label]="$any(pgState()['label'])"
+    [variant]="$any(pgState()['variant'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [(value)]="pgValue"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
@@ -231,6 +250,38 @@
 </app-doc-example>
 
 <!-- 5. Bảng Tham Chiếu API Reference -->
+<!-- Ma trận variant -->
+<app-doc-variant-matrix
+  title="Ma trận Variant × Size"
+  description="Ba kiểu khung × bốn bậc kích thước."
+  rowLabel="Variant / Size"
+  [rows]="matrixVariants"
+  [columns]="matrixSizes"
+  [rowHints]="variantHints"
+>
+  <ng-template #cell let-bienThe let-co="col">
+    <ol-floating-label [variant]="$any(bienThe)" [size]="$any(co)" label="Nhãn" />
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Variant × State"
+  description="Ba trạng thái xác thực trên từng kiểu khung. error và success đổi màu viền lẫn chữ gợi ý."
+  rowLabel="Variant / State"
+  [rows]="matrixVariants"
+  [columns]="matrixStates"
+  [rowHints]="variantHints"
+>
+  <ng-template #cell let-bienThe let-trangThai="col">
+    <ol-floating-label
+      [variant]="$any(bienThe)"
+      [state]="$any(trangThai)"
+      label="Nhãn"
+      helperText="Chữ gợi ý"
+    />
+  </ng-template>
+</app-doc-variant-matrix>
+
 <app-doc-api-table
   title="FloatingLabelComponent API Reference"
   componentName="FloatingLabelComponent"

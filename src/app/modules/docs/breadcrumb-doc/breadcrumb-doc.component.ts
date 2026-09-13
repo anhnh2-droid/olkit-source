@@ -1,7 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -19,11 +24,64 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './breadcrumb-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbDocComponent {
+  /**
+   * `contained` là **bí danh** của `variant="background"`, không phải trục riêng —
+   * đọc từ chú thích ngay trong `breadcrumb.component.ts`. Không đưa vào
+   * playground để khỏi có hai nút bấm cùng làm một việc.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: [
+        'default',
+        'background',
+        'with-dropdown',
+        'with-group-buttons',
+        'only-buttons',
+        'with-badge',
+      ],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'separator',
+      type: 'select',
+      options: ['chevron', 'slash', 'arrow', 'dot'],
+      value: 'chevron',
+      default: 'chevron',
+      hint: 'Ký hiệu ngăn giữa các mục',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = [
+    'default',
+    'background',
+    'with-dropdown',
+    'with-group-buttons',
+    'only-buttons',
+    'with-badge',
+  ];
+  readonly matrixSeparators = ['chevron', 'slash', 'arrow', 'dot'];
+
+  readonly variantHints: Record<string, string> = {
+    default: 'Chữ trần, không nền',
+    background: 'Có nền — dùng khi đặt trên ảnh hoặc vùng màu',
+    'with-dropdown': 'Mục giữa gộp thành menu khi đường dẫn dài',
+    'with-group-buttons': 'Các mục dính liền như nhóm nút',
+    'only-buttons': 'Mọi mục là nút, không có ký hiệu ngăn',
+    'with-badge': 'Mục cuối kèm nhãn trạng thái',
+  };
+
   // 1. Default & Background Code & TS
   readonly defaultAndBackgroundCode = `<!-- 1.1 Type = Default (Figma #1148:31318) -->
 <ol-breadcrumb variant="default">

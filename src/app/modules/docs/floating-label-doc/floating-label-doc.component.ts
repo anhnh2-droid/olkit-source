@@ -3,6 +3,11 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -20,11 +25,56 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './floating-label-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingLabelDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Floating label' },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+      hint: 'Màu viền và chữ gợi ý',
+    },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  /** `value` là `model()` hai chiều nên giữ riêng, không đưa vào playground. */
+  readonly pgValue = signal<string>('');
+
+  readonly matrixVariants = ['outlined', 'filled', 'standard'];
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success'];
+
+  readonly variantHints: Record<string, string> = {
+    outlined: 'Viền quanh, nhãn cắt qua viền trên — mặc định',
+    filled: 'Nền xám nhạt, chỉ gạch chân',
+    standard: 'Chỉ gạch chân, không nền không viền',
+  };
+
   // Model values
   readonly outlinedVal = signal<string>('');
   readonly filledVal = signal<string>('');

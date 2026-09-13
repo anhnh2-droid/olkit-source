@@ -1,3 +1,18 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-breadcrumb"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-breadcrumb"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-breadcrumb [variant]="$any(pgState()['variant'])" [separator]="$any(pgState()['separator'])">
+    <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+    <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>
+  </ol-breadcrumb>
+</app-doc-playground>
+
 <!-- Header & About Frame (Figma #5247:4983) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
@@ -265,6 +280,23 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Component API (ol-breadcrumb)</h2>
+    <!-- Ma trận variant -->
+    <app-doc-variant-matrix
+      title="Ma trận Variant × Separator"
+      description="Sáu kiểu × bốn ký hiệu ngăn. only-buttons không dùng ký hiệu ngăn nên bốn cột của hàng đó ra hình giống nhau."
+      rowLabel="Variant / Separator"
+      [rows]="matrixVariants"
+      [columns]="matrixSeparators"
+      [rowHints]="variantHints"
+    >
+      <ng-template #cell let-bienThe let-ngan="col">
+        <ol-breadcrumb [variant]="$any(bienThe)" [separator]="$any(ngan)">
+          <ol-breadcrumb-item href="/">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item [current]="true">Bài tập</ol-breadcrumb-item>
+        </ol-breadcrumb>
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="BreadcrumbComponent (ol-breadcrumb)"
       [properties]="breadcrumbApiProperties"

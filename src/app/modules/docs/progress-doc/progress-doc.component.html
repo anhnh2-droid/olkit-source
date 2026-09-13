@@ -1,3 +1,21 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-progress"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-progress"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-progress
+    [progress]="$any(pgState()['progress'])"
+    [color]="$any(pgState()['color'])"
+    [size]="$any(pgState()['size'])"
+    [labelPosition]="$any(pgState()['labelPosition'])"
+    [label]="$any(pgState()['label'])"
+    [showProgress]="$any(pgState()['showProgress'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiến Độ (Progress)</h1>
@@ -214,6 +232,39 @@
     </div>
   </div>
 </app-doc-example>
+
+<!-- Ma trận variant -->
+<app-doc-variant-matrix
+  title="Ma trận Color × Size"
+  description="Tám màu × bốn bậc. purple và indigo nằm ngoài thang ngữ nghĩa, dùng để phân biệt nhiều chuỗi dữ liệu trên cùng màn."
+  rowLabel="Color / Size"
+  [rows]="matrixColors"
+  [columns]="matrixSizes"
+  [rowHints]="colorHints"
+>
+  <ng-template #cell let-color let-size="col">
+    <ol-progress [progress]="65" [color]="$any(color)" [size]="$any(size)" />
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Color × Vị trí nhãn"
+  description="Ba vị trí nhãn trên từng màu. Nhãn chỉ hiện khi truyền label — bỏ trống thì cả ba cột giống nhau."
+  rowLabel="Color / Label"
+  [rows]="matrixColors"
+  [columns]="matrixLabelPositions"
+  [rowHints]="colorHints"
+>
+  <ng-template #cell let-color let-viTri="col">
+    <ol-progress
+      [progress]="65"
+      [color]="$any(color)"
+      [labelPosition]="$any(viTri)"
+      label="Tiến độ"
+      [showProgress]="true"
+    />
+  </ng-template>
+</app-doc-variant-matrix>
 
 <!-- API Reference -->
 <app-doc-api-table
