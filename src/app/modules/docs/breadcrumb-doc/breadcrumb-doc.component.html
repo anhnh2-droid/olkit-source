@@ -20,7 +20,11 @@
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
-  <ol-breadcrumb [variant]="$any(pgState()['variant'])" [separator]="$any(pgState()['separator'])">
+  <ol-breadcrumb
+    [contained]="$any(pgState()['contained'])"
+    [variant]="$any(pgState()['variant'])"
+    [separator]="$any(pgState()['separator'])"
+  >
     <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
     <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
     <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>

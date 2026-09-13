@@ -18,6 +18,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-drawer
+    [closeOnEscape]="$any(pgState()['closeOnEscape'])"
     [placement]="$any(pgState()['placement'])"
     [size]="$any(pgState()['size'])"
     [ariaLabel]="$any(pgState()['ariaLabel'])"

@@ -81,6 +81,12 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-card
+    [imgSrc]="$any(pgState()['imgSrc'])"
+    [imgAlt]="$any(pgState()['imgAlt'])"
+    [interactive]="$any(pgState()['interactive'])"
+    [selected]="$any(pgState()['selected'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [href]="$any(pgState()['href'])"
     [variant]="$any(pgState()['variant'])"
     [padding]="$any(pgState()['padding'])"
     [shadow]="$any(pgState()['shadow'])"

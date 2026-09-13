@@ -19,6 +19,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-button-group
+    [size]="$any(pgState()['size'])"
+    [color]="$any(pgState()['color'])"
     [orientation]="$any(pgState()['orientation'])"
     [shadow]="$any(pgState()['shadow'])"
     [fullWidth]="$any(pgState()['fullWidth'])"

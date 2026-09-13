@@ -20,6 +20,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-badge
+    [secondaryText]="$any(pgState()['secondaryText'])"
+    [loading]="$any(pgState()['loading'])"
+    [removable]="$any(pgState()['removable'])"
+    [href]="$any(pgState()['href'])"
     [type]="$any(pgState()['type'])"
     [rounded]="$any(pgState()['rounded'])"
     [avatarText]="$any(pgState()['avatarText'])"

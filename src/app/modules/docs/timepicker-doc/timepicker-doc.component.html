@@ -19,6 +19,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-timepicker
+    [value]="$any(pgState()['value'])"
+    [addonText]="$any(pgState()['addonText'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [errorText]="$any(pgState()['errorText'])"
     [placeholder]="$any(pgState()['placeholder'])"
     [readonly]="$any(pgState()['readonly'])"
     [required]="$any(pgState()['required'])"

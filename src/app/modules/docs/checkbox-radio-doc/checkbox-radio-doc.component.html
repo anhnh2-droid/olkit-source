@@ -21,6 +21,13 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-checkbox-radio-form
+    [value]="$any(pgState()['value'])"
+    [name]="$any(pgState()['name'])"
+    [number]="$any(pgState()['number'])"
+    [icon]="$any(pgState()['icon'])"
+    [iconBoxed]="$any(pgState()['iconBoxed'])"
+    [name]="$any(pgState()['name'])"
+    [value]="$any(pgState()['value'])"
     [label]="$any(pgState()['label'])"
     [helper]="$any(pgState()['helper'])"
     [control]="$any(pgState()['control'])"

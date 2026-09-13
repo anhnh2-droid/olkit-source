@@ -23,6 +23,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-alert
+    [icon]="$any(pgState()['icon'])"
     [layout]="$any(pgState()['layout'])"
     [badge]="$any(pgState()['badge'])"
     [type]="$any(pgState()['type'])"

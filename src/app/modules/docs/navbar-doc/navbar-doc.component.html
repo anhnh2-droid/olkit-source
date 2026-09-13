@@ -24,6 +24,8 @@
     (stateChange)="pgState.set($event)"
   >
     <ol-navbar
+      [brandLogo]="$any(pgState()['brandLogo'])"
+      [isCollapsed]="$any(pgState()['isCollapsed'])"
       [brandName]="$any(pgState()['brandName'])"
       [sticky]="$any(pgState()['sticky'])"
       [bordered]="$any(pgState()['bordered'])"

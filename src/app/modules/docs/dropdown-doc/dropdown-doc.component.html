@@ -19,6 +19,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-dropdown
+    [isOpen]="$any(pgState()['isOpen'])"
+    [autoClose]="$any(pgState()['autoClose'])"
+    [triggerClass]="$any(pgState()['triggerClass'])"
+    [menuClass]="$any(pgState()['menuClass'])"
     [label]="$any(pgState()['label'])"
     [placement]="$any(pgState()['placement'])"
     [trigger]="$any(pgState()['trigger'])"

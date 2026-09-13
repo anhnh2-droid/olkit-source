@@ -26,6 +26,11 @@
 >
   <div class="relative h-56">
     <ol-speed-dial
+      [actions]="$any(pgState()['actions'])"
+      [isOpen]="$any(pgState()['isOpen'])"
+      [backdrop]="$any(pgState()['backdrop'])"
+      [closeOnClickOutside]="$any(pgState()['closeOnClickOutside'])"
+      [closeOnEscape]="$any(pgState()['closeOnEscape'])"
       [tooltip]="$any(pgState()['tooltip'])"
       [direction]="$any(pgState()['direction'])"
       [type]="$any(pgState()['type'])"

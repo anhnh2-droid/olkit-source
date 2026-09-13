@@ -17,6 +17,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-skeleton
+    [height]="$any(pgState()['height'])"
+    [aspectRatio]="$any(pgState()['aspectRatio'])"
     [type]="$any(pgState()['type'])"
     [rounded]="$any(pgState()['rounded'])"
     [animation]="$any(pgState()['animation'])"

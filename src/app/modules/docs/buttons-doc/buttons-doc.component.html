@@ -22,6 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-button
+    [type]="$any(pgState()['type'])"
     [color]="$any(pgState()['color'])"
     [size]="$any(pgState()['size'])"
     [pill]="$any(pgState()['pill'])"

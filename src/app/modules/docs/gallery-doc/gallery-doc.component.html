@@ -23,6 +23,7 @@
 >
   <div class="max-w-xs">
     <ol-gallery-item
+      [src]="$any(pgState()['src'])"
       src="https://picsum.photos/seed/olkit/600/600"
       [alt]="$any(pgState()['alt'])"
       [title]="$any(pgState()['title'])"

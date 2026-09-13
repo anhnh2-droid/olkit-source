@@ -18,6 +18,10 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-popover
+    [closeDelay]="$any(pgState()['closeDelay'])"
+    [closeOnOutsideClick]="$any(pgState()['closeOnOutsideClick'])"
+    [closeOnEscape]="$any(pgState()['closeOnEscape'])"
+    [isOpen]="$any(pgState()['isOpen'])"
     [title]="$any(pgState()['title'])"
     [placement]="$any(pgState()['placement'])"
     [trigger]="$any(pgState()['trigger'])"
