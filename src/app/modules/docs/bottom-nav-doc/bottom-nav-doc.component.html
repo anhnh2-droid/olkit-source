@@ -302,6 +302,7 @@
               (click)="prevPage()"
               [disabled]="currentMediaPage() <= 1"
               class="p-0.5 hover:text-fg-brand disabled:opacity-30 cursor-pointer"
+              aria-label="Lùi lại"
             >
               <ol-icon name="chevron-left" size="xs"></ol-icon>
             </button>
@@ -311,6 +312,7 @@
               (click)="nextPage()"
               [disabled]="currentMediaPage() >= totalMediaPages"
               class="p-0.5 hover:text-fg-brand disabled:opacity-30 cursor-pointer"
+              aria-label="Tiếp theo"
             >
               <ol-icon name="chevron-right" size="xs"></ol-icon>
             </button>
@@ -386,30 +388,35 @@
             <button
               type="button"
               class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              aria-label="Ví"
             >
               <ol-icon name="wallet" size="md"></ol-icon>
             </button>
             <button
               type="button"
               class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              aria-label="Đã lưu"
             >
               <ol-icon name="bookmark" size="md"></ol-icon>
             </button>
             <button
               type="button"
               class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shadow-xs hover:bg-brand cursor-pointer"
+              aria-label="Tăng"
             >
               <ol-icon name="plus" size="md"></ol-icon>
             </button>
             <button
               type="button"
               class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              aria-label="Cài đặt"
             >
               <ol-icon name="cog" size="md"></ol-icon>
             </button>
             <button
               type="button"
               class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              aria-label="Tài khoản"
             >
               <ol-icon name="user-circle" size="md"></ol-icon>
             </button>

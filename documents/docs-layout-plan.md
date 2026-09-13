@@ -276,6 +276,23 @@ thái, **giá trị** mới là tên icon — ngược chiều hoàn toàn. Đã
 guard vẫn gác phần còn lại. Thử phá xác nhận icon ma MỚI trong thư viện vẫn
 exit 1.
 
+### 🟡 136 nút thư viện không có tên đọc được
+
+Quét đủ 61 trang, **2954 phần tử tương tác**: 136 nút/liên kết không có tên nào
+mà trình đọc màn hình đọc được (không text, không `aria-label`, không `title`,
+không `aria-labelledby`, không `label[for]`, không `svg title`).
+
+Nặng nhất: `ol-button` icon-only 47 · `ol-dropdown` 29 · `ol-stepper` 19 ·
+`ol-timepicker` 14 · `ol-autocomplete` 7 · `ol-carousel` 6 · `ol-tree` 6 ·
+`ol-pagination` 4 · `ol-clipboard` 3.
+
+**`ol-button` là ca đáng làm trước.** Template render `<button>` bên trong; đặt
+`aria-label` trên thẻ `<ol-button>` KHÔNG tới được nút thật, nên nơi gọi không
+có cách nào đặt tên. Cần thêm `ariaLabel = input<string>('')` rồi
+`[attr.aria-label]` xuống `<button>` — hoặc cho phép chuyển tiếp thuộc tính.
+
+Phần docs app đã dọn xong: **26 → 0** (xem commit cùng lô).
+
 ### 🟡 121 lượt `brand-<số>` trong thư viện
 
 Cả hai guard màu đều **mù với `brand`**: mẫu chỉ liệt kê màu Tailwind

@@ -228,6 +228,8 @@
             <button
               type="button"
               (click)="selectedIcon.set(ic)"
+              [attr.aria-label]="'Chọn icon ' + ic"
+              [attr.aria-pressed]="selectedIcon() === ic"
               class="p-2 rounded-lg border transition-all flex items-center justify-center"
               [class.bg-brand]="selectedIcon() === ic"
               [class.text-white]="selectedIcon() === ic"

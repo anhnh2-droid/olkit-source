@@ -524,7 +524,7 @@ export class NavbarTabletComponent {}`;
       <button type="button" class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand shadow-xs">
         Nâng cấp PRO
       </button>
-      <button type="button" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled">
+      <button type="button" aria-label="Mở menu" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled">
         <ol-icon name="menu" size="md"></ol-icon>
       </button>
     </div>
