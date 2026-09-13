@@ -10,7 +10,7 @@
         <ng-template #ruotTieuDe>
           <span>{{ title() }}</span>
           @if (unit()) {
-            <span class="text-xs font-normal text-gray-400">({{ unit() }})</span>
+            <span class="text-xs font-normal text-fg-disabled">({{ unit() }})</span>
           }
         </ng-template>
         @switch (headingLevel()) {
@@ -46,7 +46,7 @@
           }
         }
         @if (subtitle()) {
-          <p class="text-xs text-gray-400 mt-0.5">{{ subtitle() }}</p>
+          <p class="text-xs text-fg-disabled mt-0.5">{{ subtitle() }}</p>
         }
       </div>
     </div>
@@ -506,7 +506,7 @@
           </svg>
           <div class="absolute flex flex-col items-center justify-center text-center">
             <span class="text-2xl font-bold text-heading">{{ totalDonutValue() }}</span>
-            <span class="text-2xs text-gray-400">Tổng cộng</span>
+            <span class="text-2xs text-fg-disabled">Tổng cộng</span>
           </div>
         </div>
       }
@@ -533,7 +533,7 @@
         @for (item of pieBreakdownItems(); track item) {
           <div
             (click)="toggleLegendItem(item.label)"
-            class="flex items-center justify-between text-xs cursor-pointer select-none py-1.5 px-2 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/pieleg"
+            class="flex items-center justify-between text-xs cursor-pointer select-none py-1.5 px-2 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/pieleg"
             [class.opacity-35]="item.hidden"
             [class.line-through]="item.hidden"
             title="Nhấp để ẩn/hiện phân đoạn này"
@@ -547,7 +547,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-heading">{{ item.value }}{{ unit() }}</span>
-              <span class="text-2xs text-gray-400 w-9 text-right">{{ item.percentage }}%</span>
+              <span class="text-2xs text-fg-disabled w-9 text-right">{{ item.percentage }}%</span>
             </div>
           </div>
         }
@@ -655,7 +655,7 @@
           </svg>
           <div class="relative z-10 text-center mb-1">
             <span class="text-3xl font-black text-heading">{{ gaugePercentage() }}%</span>
-            <span class="text-2xs text-gray-400 block"
+            <span class="text-2xs text-fg-disabled block"
               >{{ value() }} / {{ max() }} {{ unit() || 'điểm' }}</span
             >
           </div>
@@ -690,7 +690,7 @@
           </svg>
           <div class="absolute text-center flex flex-col items-center">
             <span class="text-2xl font-bold text-heading">{{ gaugePercentage() }}%</span>
-            <span class="text-3xs text-gray-400">{{ value() }}/{{ max() }} {{ unit() }}</span>
+            <span class="text-3xs text-fg-disabled">{{ value() }}/{{ max() }} {{ unit() }}</span>
           </div>
         </div>
       }
@@ -881,7 +881,7 @@
       </div>
 
       <!-- Heatmap legend bar -->
-      <div class="flex items-center justify-end gap-2 pt-2 text-2xs text-gray-400">
+      <div class="flex items-center justify-end gap-2 pt-2 text-2xs text-fg-disabled">
         <span>Ít</span>
         <div
           class="w-24 h-2 rounded bg-linear-to-r from-brand-100 via-brand-400 to-brand-700"
@@ -1074,11 +1074,11 @@
       @for (s of seriesLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/leg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/leg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-gray-400]="s.hidden"
-          [class.dark:text-gray-500]="s.hidden"
+          [class.text-fg-disabled]="s.hidden"
+          [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"
@@ -1100,11 +1100,11 @@
       @for (s of radarLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/rleg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/rleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-gray-400]="s.hidden"
-          [class.dark:text-gray-500]="s.hidden"
+          [class.text-fg-disabled]="s.hidden"
+          [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"
@@ -1126,11 +1126,11 @@
       @for (s of scatterLegendList(); track s) {
         <div
           (click)="toggleLegendItem(s.name)"
-          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 group/sleg"
+          class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/sleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-gray-400]="s.hidden"
-          [class.dark:text-gray-500]="s.hidden"
+          [class.text-fg-disabled]="s.hidden"
+          [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"

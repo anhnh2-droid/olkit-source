@@ -273,7 +273,7 @@ export class ButtonComponent {
             'text-gray-800',
             'border',
             'border-gray-800',
-            'hover:bg-gray-800',
+            'hover:bg-dark',
             'hover:text-white',
             'focus:ring-gray-400',
             'dark:border-gray-600',
@@ -296,7 +296,7 @@ export class ButtonComponent {
             'dark:bg-gray-900',
             'dark:border-gray-700',
             'dark:text-gray-200',
-            'dark:hover:bg-gray-800',
+            'dark:hover:bg-dark',
           );
           break;
         case 'brand':
@@ -364,13 +364,13 @@ export class ButtonComponent {
         // cho tới khi thiết kế định nghĩa.
         case 'light':
           classes.push(
-            'text-gray-900',
-            'bg-gray-100',
+            'text-heading',
+            'bg-neutral-tertiary',
             'border-transparent',
-            'hover:bg-gray-200',
+            'hover:bg-neutral-quaternary',
             'active:bg-gray-300',
             'focus:ring-border-light',
-            'dark:bg-gray-800',
+            'dark:bg-dark',
             'dark:text-white',
             'dark:hover:bg-gray-700',
           );

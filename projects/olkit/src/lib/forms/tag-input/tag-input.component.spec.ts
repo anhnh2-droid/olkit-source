@@ -5,7 +5,7 @@ import { TagInputComponent, type TagInputSize } from './tag-input.component';
  * Spec khoá NỀN của tag-input theo trục `disabled`.
  *
  *   thường     bg-neutral-primary  #FFFFFF
- *   disabled   bg-gray-100         (ngoài Figma — Figma không có biến thể tắt
+ *   disabled   bg-neutral-tertiary         (ngoài Figma — Figma không có biến thể tắt
  *                                   cho ô nhập thẻ, giữ bậc số có chủ đích)
  *
  * Hai class phải LOẠI TRỪ nhau. Trước đây `bg-neutral-primary` nằm trong chuỗi
@@ -16,7 +16,7 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
   let fixture: ComponentFixture<TagInputComponent>;
   let el: HTMLElement;
 
-  const BACKGROUNDS = ['bg-neutral-primary', 'bg-gray-100'] as const;
+  const BACKGROUNDS = ['bg-neutral-primary', 'bg-neutral-tertiary'] as const;
 
   /** Khung ô nhập thẻ (div bọc ngoài, thẻ mang nền). */
   const box = () => el.querySelector('div.flex.flex-wrap') as HTMLElement;
@@ -41,7 +41,7 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
     fixture.componentRef.setInput('disabled', true);
     fixture.detectChanges();
 
-    expect(currentBackgrounds()).toEqual(['bg-gray-100']);
+    expect(currentBackgrounds()).toEqual(['bg-neutral-tertiary']);
   });
 
   it('không bao giờ có hai class nền cùng lúc', () => {

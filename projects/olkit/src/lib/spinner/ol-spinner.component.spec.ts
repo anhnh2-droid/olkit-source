@@ -217,12 +217,12 @@ describe('OlSpinnerComponent', () => {
       expect(container?.classList.contains('text-rose-600')).toBe(true);
     });
 
-    it('should apply gray color (text-gray-400)', () => {
+    it('should apply gray color (text-fg-disabled)', () => {
       fixture.componentRef.setInput('color', 'gray');
       fixture.detectChanges();
 
       const container = compiled.querySelector('[role="status"]');
-      expect(container?.classList.contains('text-gray-400')).toBe(true);
+      expect(container?.classList.contains('text-fg-disabled')).toBe(true);
     });
   });
 

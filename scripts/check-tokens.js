@@ -22,15 +22,15 @@ const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
 
 /** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
 const NGUONG = {
-  chart: [103, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
-  button: [33, 'purple/light và nhánh outline của dark — ngoài Figma'],
+  chart: [82, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
+  button: [27, 'purple/light và nhánh outline của dark — ngoài Figma'],
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
   banner: [17, 'warning/dark/gradient ngoài Figma'],
-  forms: [11, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
-  jumbotron: [11, 'gradient và biến thể light/dark ngoài Figma'],
-  spinner: [8, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
-  carousel: [8, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
-  tooltip: [6, 'theme light và brand ngoài Figma'],
+  forms: [9, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
+  jumbotron: [7, 'gradient và biến thể light/dark ngoài Figma'],
+  spinner: [7, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
+  carousel: [4, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
+  tooltip: [1, 'theme light và brand ngoài Figma'],
   'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
   progress: [2, 'purple/indigo ngoài Figma'],
   avatar: [2, 'trạng thái busy/away; Figma chỉ có Online/Offline/Alternative'],

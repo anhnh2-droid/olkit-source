@@ -13,11 +13,11 @@
   [class.border-brand-subtle]="variant() === 'brand'"
   [class.bg-gray-900]="variant() === 'dark'"
   [class.border-gray-800]="variant() === 'dark'"
-  [class.bg-gray-50]="variant() === 'light'"
+  [class.bg-neutral-secondary]="variant() === 'light'"
   [class.dark:bg-gray-900]="variant() === 'light'"
-  [class.border-gray-200]="variant() === 'light'"
+  [class.border-default]="variant() === 'light'"
   [class.dark:border-gray-800]="variant() === 'light'"
-  [class.text-gray-900]="variant() === 'light'"
+  [class.text-heading]="variant() === 'light'"
   [class.dark:text-white]="variant() === 'light'"
 >
   <div class="relative z-10 max-w-3xl space-y-4">
@@ -43,7 +43,7 @@
       <p
         class="text-sm md:text-base max-w-2xl"
         [class.text-fg-brand-soft]="variant() !== 'light'"
-        [class.text-gray-600]="variant() === 'light'"
+        [class.text-body]="variant() === 'light'"
         [class.dark:text-gray-300]="variant() === 'light'"
       >
         {{ subtitle() }}

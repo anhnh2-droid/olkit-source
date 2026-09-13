@@ -303,7 +303,7 @@ describe('OlTooltipDirective', () => {
 
       const tooltip = document.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
-      expect(tooltip?.classList.contains('text-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('text-heading')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
     });
     it('should apply brand theme classes', () => {

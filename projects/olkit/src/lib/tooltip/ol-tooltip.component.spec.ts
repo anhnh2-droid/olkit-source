@@ -76,7 +76,7 @@ describe('OlTooltipComponent', () => {
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
       expect(tooltip?.classList.contains('bg-white')).toBe(true);
-      expect(tooltip?.classList.contains('text-gray-900')).toBe(true);
+      expect(tooltip?.classList.contains('text-heading')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
       expect(tooltip?.classList.contains('shadow-md')).toBe(true);
     });

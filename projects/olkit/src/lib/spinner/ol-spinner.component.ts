@@ -142,7 +142,7 @@ export class OlSpinnerComponent {
         classes.push('text-rose-600');
         break;
       case 'gray':
-        classes.push('text-gray-400');
+        classes.push('text-fg-disabled');
         break;
     }
 
