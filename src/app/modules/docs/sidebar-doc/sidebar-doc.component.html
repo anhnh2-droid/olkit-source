@@ -13,7 +13,7 @@
 </header>
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5248:4749) -->
-<div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
+<div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">
     <div class="text-xs font-semibold uppercase tracking-wider text-brand-700">
       ĐIỀU HƯỚNG / SIDEBAR
@@ -69,10 +69,10 @@
     [tsCode]="defaultSidebarTs"
   >
     <div
-      class="border border-default rounded-2xl overflow-hidden bg-neutral-secondary p-4 flex justify-center"
+      class="border border-default rounded-md overflow-hidden bg-neutral-secondary p-4 flex justify-center"
     >
       <div
-        class="h-140 rounded-2xl overflow-hidden shadow-md border border-default flex bg-neutral-primary"
+        class="h-140 rounded-md overflow-hidden shadow-md border border-default flex bg-neutral-primary"
       >
         <ol-sidebar [collapsed]="isSidebarCollapsed()">
           <!-- 1. Header: Logo & Toggle Button -->
@@ -80,7 +80,7 @@
             @if (!isSidebarCollapsed()) {
               <div class="flex items-center gap-2.5">
                 <div
-                  class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                  class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
                 >
                   ÔL
                 </div>
@@ -91,7 +91,7 @@
               </div>
             } @else {
               <div
-                class="w-9 h-9 mx-auto rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                class="w-9 h-9 mx-auto rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
               >
                 ÔL
               </div>
@@ -138,21 +138,21 @@
               <div class="flex items-center justify-center gap-2">
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Cài đặt"
                 >
                   <ol-icon name="cog" size="sm"></ol-icon>
                 </button>
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Ngôn ngữ"
                 >
                   <ol-icon name="globe" size="sm"></ol-icon>
                 </button>
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Tuỳ chỉnh"
                 >
                   <ol-icon name="cog" size="sm"></ol-icon>
@@ -179,7 +179,7 @@
             Click vào nút mũi tên trên đầu Sidebar để kiểm tra hiệu ứng chuyển đổi mượt mà giữa chế
             độ mở rộng và chế độ icon-only thu gọn theo đúng chuẩn Figma.
           </p>
-          <div class="p-4 rounded-xl bg-neutral-secondary/60 border border-default/60 space-y-2">
+          <div class="p-4 rounded-md bg-neutral-secondary/60 border border-default/60 space-y-2">
             <div class="text-xs font-semibold text-body">Tính năng đã tích hợp:</div>
             <ul class="text-xs text-body-subtle space-y-1 list-disc list-inside">
               <li>Accordion sub-menu tự động đóng mở kèm dot indicator</li>
@@ -200,10 +200,10 @@
     [tsCode]="doubleSidebarTs"
   >
     <div
-      class="border border-default rounded-2xl overflow-hidden bg-neutral-secondary p-4 flex justify-center"
+      class="border border-default rounded-md overflow-hidden bg-neutral-secondary p-4 flex justify-center"
     >
       <div
-        class="flex h-135 rounded-2xl border border-default overflow-hidden bg-neutral-primary shadow-sm max-w-full"
+        class="flex h-135 rounded-lg border border-default overflow-hidden bg-neutral-primary shadow-sm max-w-full"
       >
         <!-- Left Thin Icon Rail (Width 64px) -->
         <div
@@ -211,7 +211,7 @@
         >
           <div class="flex flex-col items-center gap-2.5 w-full">
             <div
-              class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs"
+              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs"
             >
               ÔL
             </div>
@@ -221,7 +221,7 @@
             <button
               type="button"
               (click)="selectRailItem('home')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'home'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -234,7 +234,7 @@
             <button
               type="button"
               (click)="selectRailItem('folder')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'folder'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -247,7 +247,7 @@
             <button
               type="button"
               (click)="selectRailItem('cash')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'cash'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -260,7 +260,7 @@
             <button
               type="button"
               (click)="selectRailItem('table')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'table'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -273,7 +273,7 @@
             <button
               type="button"
               (click)="selectRailItem('user')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'user'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -286,7 +286,7 @@
             <button
               type="button"
               (click)="selectRailItem('store')"
-              class="p-2.5 rounded-xl transition-colors cursor-pointer"
+              class="p-2.5 rounded-md transition-colors cursor-pointer"
               [class]="
                 selectedRailItem() === 'store'
                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
@@ -337,7 +337,7 @@
               <input
                 type="text"
                 placeholder="Tìm kiếm..."
-                class="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+                class="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -361,7 +361,7 @@
 
           <!-- Footer: User Select Header Card (Figma #1149:82744) -->
           <div
-            class="p-3 border-t border-default flex items-center justify-between hover:bg-neutral-secondary/60 rounded-xl cursor-pointer transition-colors m-2"
+            class="p-3 border-t border-default flex items-center justify-between hover:bg-neutral-secondary/60 rounded-md cursor-pointer transition-colors m-2"
           >
             <div class="flex items-center gap-2.5 min-w-0">
               <ol-avatar text="JM" size="sm"></ol-avatar>
@@ -392,16 +392,16 @@
     [htmlCode]="sidebarHeadersCode"
     [tsCode]="sidebarHeadersTs"
   >
-    <div class="border border-default rounded-2xl p-6 bg-neutral-secondary">
+    <div class="border border-default rounded-lg p-6 bg-neutral-secondary">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Variant 1: Type=Logo -->
-        <div class="p-4 rounded-2xl bg-neutral-primary border border-default space-y-3">
+        <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
           <div class="text-xs font-semibold text-brand-700 uppercase">
             1. Type=Logo (#1149:82742)
           </div>
           <div class="flex items-center gap-2.5 pb-2">
             <div
-              class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
             >
               ÔL
             </div>
@@ -414,7 +414,7 @@
         </div>
 
         <!-- Variant 2: Type=Heading -->
-        <div class="p-4 rounded-2xl bg-neutral-primary border border-default space-y-3">
+        <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
           <div class="text-xs font-semibold text-brand-700 uppercase">
             2. Type=Heading (#1149:82738)
           </div>
@@ -426,12 +426,12 @@
         </div>
 
         <!-- Variant 3: Type=User select -->
-        <div class="p-4 rounded-2xl bg-neutral-primary border border-default space-y-3">
+        <div class="p-4 rounded-md bg-neutral-primary border border-default space-y-3">
           <div class="text-xs font-semibold text-brand-700 uppercase">
             3. Type=User select (#1149:82744)
           </div>
           <div
-            class="flex items-center justify-between p-2 rounded-xl bg-neutral-secondary/60 border border-default/60 cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-md bg-neutral-secondary/60 border border-default/60 cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-avatar text="JM" size="sm"></ol-avatar>
@@ -455,13 +455,13 @@
     [htmlCode]="sidebarItemStatesCode"
     [tsCode]="sidebarItemStatesTs"
   >
-    <div class="border border-default rounded-2xl p-6 bg-neutral-secondary">
+    <div class="border border-default rounded-lg p-6 bg-neutral-secondary">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. State=Initial -->
-        <div class="p-3 bg-neutral-primary rounded-xl border border-default space-y-2">
+        <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
           <div class="text-2xs font-semibold text-fg-disabled uppercase">State=Initial</div>
           <div
-            class="flex items-center justify-between p-2.5 rounded-xl hover:bg-neutral-secondary text-body cursor-pointer"
+            class="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-secondary text-body cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-icon name="check-circle" size="sm" class="text-fg-disabled"></ol-icon>
@@ -472,10 +472,10 @@
         </div>
 
         <!-- 2. State=Hover/Active -->
-        <div class="p-3 bg-neutral-primary rounded-xl border border-default space-y-2">
+        <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
           <div class="text-2xs font-semibold text-brand-700 uppercase">State=Hover/Active</div>
           <div
-            class="flex items-center justify-between p-2.5 rounded-xl bg-neutral-secondary/80 text-brand-700 dark:text-brand-300 font-semibold cursor-pointer"
+            class="flex items-center justify-between p-2.5 rounded-md bg-neutral-secondary/80 text-brand-700 dark:text-brand-300 font-semibold cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-icon name="check-circle" size="sm" class="text-brand-700"></ol-icon>
@@ -486,10 +486,10 @@
         </div>
 
         <!-- 3. State=With badge -->
-        <div class="p-3 bg-neutral-primary rounded-xl border border-default space-y-2">
+        <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
           <div class="text-2xs font-semibold text-fg-danger uppercase">Type=With badge</div>
           <div
-            class="flex items-center justify-between p-2.5 rounded-xl hover:bg-neutral-secondary text-body cursor-pointer"
+            class="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-secondary text-body cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-icon name="check-circle" size="sm" class="text-fg-disabled"></ol-icon>
@@ -503,7 +503,7 @@
         </div>
 
         <!-- 4. State=Title -->
-        <div class="p-3 bg-neutral-primary rounded-xl border border-default space-y-2">
+        <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
           <div class="text-2xs font-semibold text-fg-disabled uppercase">
             State=Title (#3197:18998)
           </div>

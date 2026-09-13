@@ -64,7 +64,7 @@ export class NavbarDocComponent {
   readonly standardNavbarCode = `<ol-navbar [showSearch]="true" [bordered]="true" (onSearch)="handleSearch($event)">
   <!-- 1. Logo Brand Slot -->
   <div slot="brand" class="flex items-center gap-2.5">
-    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+    <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
     <div>
       <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
       <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
@@ -91,13 +91,13 @@ export class NavbarDocComponent {
 
   <!-- 3. Actions Slot (Notification + User Dropdown) -->
   <div slot="actions" class="flex items-center gap-3">
-    <button type="button" class="relative p-2 text-body-subtle hover:text-heading dark:text-fg-disabled rounded-xl hover:bg-neutral-tertiary">
+    <button type="button" class="relative p-2 text-body-subtle hover:text-heading dark:text-fg-disabled rounded-md hover:bg-neutral-tertiary">
       <ol-icon name="bell" size="sm"></ol-icon>
       <span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-2xs font-bold text-white">3</span>
     </button>
 
     <ol-nav-dropdown [alignRight]="true">
-      <div slot="trigger" class="flex items-center gap-2 cursor-pointer p-1 rounded-xl hover:bg-neutral-tertiary">
+      <div slot="trigger" class="flex items-center gap-2 cursor-pointer p-1 rounded-md hover:bg-neutral-tertiary">
         <ol-avatar text="HL" size="sm"></ol-avatar>
         <div class="hidden sm:block text-left">
           <div class="text-xs font-bold text-heading">Hoàng Long</div>
@@ -127,7 +127,7 @@ export class NavbarDocComponent {
     </div>
   </div>
 
-  <div slot="mobile-links" class="bg-neutral-secondary/60 rounded-xl border border-default/60 p-3 space-y-2">
+  <div slot="mobile-links" class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
     <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-600 text-left cursor-pointer">
       <span>Trang chủ</span>
     </button>
@@ -176,10 +176,10 @@ export class NavbarDocComponent {
   </div>
 
   <div slot="mobile-actions" class="flex items-center gap-3">
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary">
+    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary">
       Đăng nhập
     </button>
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-xs">
+    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-600 text-white hover:bg-brand-700 shadow-xs">
       Nâng cấp PRO
     </button>
   </div>
@@ -226,7 +226,7 @@ export class NavbarStandardComponent {
 
   // 2. Mobile Menu Default Code (Figma #1149:75489)
   readonly mobileMenuDefaultCode = `<!-- Mobile Menu Chuẩn Figma 3279:21067 - Variant 1 (Default) -->
-<div class="w-full max-w-95 bg-neutral-primary rounded-2xl border border-default p-4 shadow-xl space-y-4">
+<div class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4">
   <!-- 1. Avatar & User Profile -->
   <div class="flex items-center gap-3">
     <ol-avatar text="MA" size="base"></ol-avatar>
@@ -244,12 +244,12 @@ export class NavbarStandardComponent {
     <input
       type="text"
       placeholder="Tìm kiếm nhanh..."
-      class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+      class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
     />
   </div>
 
   <!-- 3. Nav Links Card with Collapsible Exercises -->
-  <div class="bg-neutral-secondary/60 rounded-xl border border-default/60 p-3 space-y-2">
+  <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
     <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-600 text-left cursor-pointer">
       <span>Nhà trường</span>
     </button>
@@ -299,10 +299,10 @@ export class NavbarStandardComponent {
 
   <!-- 4. Buttons Action Row -->
   <div class="flex items-center gap-3">
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition">
+    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition">
       Đăng nhập
     </button>
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition shadow-xs">
+    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-600 text-white hover:bg-brand-700 transition shadow-xs">
       Nâng cấp PRO
     </button>
   </div>
@@ -321,7 +321,7 @@ export class MobileMenuDefaultComponent {}`;
 
   // 3. Mobile Menu Bordered Code (Figma #1149:75502)
   readonly mobileMenuBorderedCode = `<!-- Mobile Menu Chuẩn Figma 3279:21067 - Variant 2 (Bordered links + Footer) -->
-<div class="w-full max-w-95 bg-neutral-primary rounded-2xl border border-default p-4 shadow-xl space-y-4">
+<div class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4">
   <!-- 1. Header: Avatar + Action Buttons -->
   <div class="flex items-center justify-between pb-3 border-b border-default">
     <div class="flex items-center gap-2.5">
@@ -349,13 +349,13 @@ export class MobileMenuDefaultComponent {}`;
     <input
       type="text"
       placeholder="Tìm kiếm..."
-      class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+      class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
     />
   </div>
 
   <!-- 3. Bordered Nav Links List -->
   <div class="space-y-1.5">
-    <button type="button" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition">
+    <button type="button" class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition">
       <div class="flex items-center gap-2.5">
         <ol-icon name="home" size="sm" class="text-fg-disabled"></ol-icon>
         <span>Trang chủ</span>
@@ -367,7 +367,7 @@ export class MobileMenuDefaultComponent {}`;
       <button
         type="button"
         (click)="toggleMobileBorderedCourses()"
-        class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
+        class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
       >
         <div class="flex items-center gap-2.5">
           <ol-icon name="book" size="sm" class="text-fg-disabled"></ol-icon>
@@ -394,7 +394,7 @@ export class MobileMenuDefaultComponent {}`;
     </div>
 
     <!-- Active Item with bordered highlight -->
-    <button type="button" class="w-full flex items-center justify-between p-2 rounded-xl bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm font-semibold text-brand-600 dark:text-brand-400 text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between p-2 rounded-md bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm font-semibold text-brand-600 dark:text-brand-400 text-left cursor-pointer">
       <div class="flex items-center gap-2.5">
         <ol-icon name="pencil" size="sm" class="text-brand-600 dark:text-brand-400"></ol-icon>
         <span>Ngân hàng đề thi</span>
@@ -402,7 +402,7 @@ export class MobileMenuDefaultComponent {}`;
       <ol-icon name="chevron-down" size="xs" class="text-brand-600 dark:text-brand-400"></ol-icon>
     </button>
 
-    <button type="button" class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition">
+    <button type="button" class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition">
       <div class="flex items-center gap-2.5">
         <ol-icon name="users" size="sm" class="text-fg-disabled"></ol-icon>
         <span>Nhà trường</span>
@@ -443,7 +443,7 @@ export class MobileMenuBorderedComponent {
 
   // 2. Tablet Navbar Code (Figma #1149:74503 / #1149:74514)
   readonly tabletNavbarCode = `<!-- Tablet Navbar (Width 768px - Figma Breakpoint=Tablet) -->
-<div class="w-full max-w-3xl mx-auto bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden">
+<div class="w-full max-w-3xl mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden">
   <div class="flex items-center justify-between h-16 px-3 sm:px-6 gap-2 sm:gap-3 min-w-0">
     <!-- Brand Logo -->
     <div class="flex items-center gap-2 shrink-0">
@@ -493,7 +493,7 @@ export class NavbarTabletComponent {}`;
 
   // 3. Centered Logo Navbar Code (Figma #1149:74425)
   readonly centeredLogoNavbarCode = `<!-- Centered Logo Navbar (Figma Type=Centered logo) -->
-<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm px-3 sm:px-4 lg:px-6">
+<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm px-3 sm:px-4 lg:px-6">
   <div class="flex items-center justify-between h-16 gap-2 sm:gap-4 min-w-0">
     <!-- Left: Nav Links (Desktop >= 1280px / xl) -->
     <div class="hidden xl:flex items-center gap-2 flex-1 min-w-0">
@@ -508,7 +508,7 @@ export class NavbarTabletComponent {}`;
 
     <!-- Center (Desktop) or Left (Tablet/Mobile): Brand Logo -->
     <div class="flex items-center gap-2 xl:justify-center shrink-0">
-      <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+      <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
       <span class="font-bold text-base sm:text-lg text-heading">Ôn Luyện</span>
     </div>
 
@@ -518,13 +518,13 @@ export class NavbarTabletComponent {}`;
         <ol-icon name="phone" size="xs" class="text-brand-600"></ol-icon>
         <span>Tư vấn</span>
       </button>
-      <button type="button" class="hidden sm:inline-flex px-3.5 py-2 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary">
+      <button type="button" class="hidden sm:inline-flex px-3.5 py-2 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary">
         Đăng nhập
       </button>
-      <button type="button" class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-xs">
+      <button type="button" class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand-600 text-white hover:bg-brand-700 shadow-xs">
         Nâng cấp PRO
       </button>
-      <button type="button" class="xl:hidden p-2 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled">
+      <button type="button" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled">
         <ol-icon name="menu" size="md"></ol-icon>
       </button>
     </div>
@@ -555,7 +555,7 @@ export class NavbarCenteredLogoComponent {}`;
     <!-- Mega Menu Dropdown với Card chi tiết -->
     <ol-nav-dropdown label="Khám phá học liệu" icon="book-open">
       <div class="p-2 w-80 space-y-1">
-        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
+        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
           <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-600 flex items-center justify-center shrink-0">
             <ol-icon name="square-academic-cap" size="sm"></ol-icon>
           </div>
@@ -565,7 +565,7 @@ export class NavbarCenteredLogoComponent {}`;
           </div>
         </button>
 
-        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
+        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
           <div class="w-8 h-8 rounded-lg bg-success-soft text-fg-success flex items-center justify-center shrink-0">
             <ol-icon name="globe" size="sm"></ol-icon>
           </div>
@@ -575,7 +575,7 @@ export class NavbarCenteredLogoComponent {}`;
           </div>
         </button>
 
-        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
+        <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
           <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950 text-fg-purple flex items-center justify-center shrink-0">
             <ol-icon name="sparkles" size="sm"></ol-icon>
           </div>
@@ -623,7 +623,7 @@ export class NavbarMegaMenuComponent {}`;
   // 5. Floating Transparent Code
   readonly floatingNavbarCode = `<div class="relative p-6 rounded-3xl bg-linear-to-tr from-brand-900 via-brand-700 to-indigo-800 min-h-70">
   <!-- Floating Glass Navbar -->
-  <ol-navbar [fluid]="true" [sticky]="false" [bordered]="false" class="rounded-2xl backdrop-blur-md bg-neutral-primary/90 dark:bg-neutral-primary/90 shadow-xl">
+  <ol-navbar [fluid]="true" [sticky]="false" [bordered]="false" class="rounded-md backdrop-blur-md bg-neutral-primary/90 dark:bg-neutral-primary/90 shadow-xl">
     <div slot="brand" class="flex items-center gap-2">
       <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">ÔL</div>
       <span class="font-bold text-base text-heading">Ôn Luyện Pro</span>

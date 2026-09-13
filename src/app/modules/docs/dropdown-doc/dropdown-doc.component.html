@@ -12,7 +12,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-brand-700" />
       <span>About / Mục đích sử dụng</span>
@@ -23,7 +23,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>17 Phân loại Dropdown Menu (Figma #1149:39895)</span>
@@ -39,7 +39,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="check-circle" size="xs" class="text-fg-warning" />
       <span>4 Trạng thái hệ thống</span>
@@ -84,7 +84,7 @@
       <ol-dropdown label="Tài khoản cá nhân" menuClass="w-72">
         <!-- Header Profile Card -->
         <div
-          class="p-3 bg-neutral-secondary/80 rounded-xl mb-1 flex items-center justify-between gap-3"
+          class="p-3 bg-neutral-secondary/80 rounded-md mb-1 flex items-center justify-between gap-3"
         >
           <div class="flex items-center gap-2.5 min-w-0">
             <ol-avatar text="MA" size="sm" class="shrink-0" />
@@ -167,7 +167,7 @@
           <div
             (click)="selectedRadio.set('personal')"
             [class]="
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
+              'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
               (selectedRadio() === 'personal'
                 ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-700 font-semibold'
                 : 'hover:bg-neutral-secondary text-body')
@@ -183,7 +183,7 @@
           <div
             (click)="selectedRadio.set('school')"
             [class]="
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
+              'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
               (selectedRadio() === 'school'
                 ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-700 font-semibold'
                 : 'hover:bg-neutral-secondary text-body')
@@ -199,7 +199,7 @@
           <div
             (click)="selectedRadio.set('business')"
             [class]="
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
+              'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
               (selectedRadio() === 'business'
                 ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-700 font-semibold'
                 : 'hover:bg-neutral-secondary text-body')
@@ -215,7 +215,7 @@
           <div
             (click)="selectedRadio.set('nonprofit')"
             [class]="
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
+              'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
               (selectedRadio() === 'nonprofit'
                 ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-700 font-semibold'
                 : 'hover:bg-neutral-secondary text-body')
@@ -231,7 +231,7 @@
           <div
             (click)="selectedRadio.set('government')"
             [class]="
-              'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
+              'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
               (selectedRadio() === 'government'
                 ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-700 font-semibold'
                 : 'hover:bg-neutral-secondary text-body')
@@ -547,7 +547,7 @@
       <ol-dropdown label="Trạng thái hoạt động" menuClass="w-72">
         <div class="space-y-1 p-1">
           <div
-            class="flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-avatar text="NG" size="sm" />
@@ -559,7 +559,7 @@
           </div>
 
           <div
-            class="flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-avatar text="NL" size="sm" />
@@ -571,7 +571,7 @@
           </div>
 
           <div
-            class="flex items-center justify-between p-2 rounded-xl bg-brand-50 dark:bg-brand-950/40 cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-md bg-brand-50 dark:bg-brand-950/40 cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-avatar text="DT" size="sm" />
@@ -588,7 +588,7 @@
           </div>
 
           <div
-            class="flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer"
           >
             <div class="flex items-center gap-2.5">
               <ol-avatar text="LT" size="sm" />
@@ -717,7 +717,7 @@
         <div class="grid grid-cols-3 gap-1.5">
           <a
             href="#account"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="user" size="lg" />
             <span class="text-[11px] font-medium">Tài khoản</span>
@@ -725,7 +725,7 @@
 
           <a
             href="#settings"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="cog" size="lg" />
             <span class="text-[11px] font-medium">Cài đặt</span>
@@ -733,7 +733,7 @@
 
           <a
             href="#inbox"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="mail" size="lg" />
             <span class="text-[11px] font-medium">Hộp thư</span>
@@ -741,7 +741,7 @@
 
           <a
             href="#calendar"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="calendar" size="lg" />
             <span class="text-[11px] font-medium">Lịch thi</span>
@@ -749,7 +749,7 @@
 
           <a
             href="#chat"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 font-semibold transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 font-semibold transition-colors text-center"
           >
             <ol-icon name="chat-square" size="lg" color="brand" />
             <span class="text-[11px]">Trò chuyện</span>
@@ -757,7 +757,7 @@
 
           <a
             href="#revenue"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="credit-card" size="lg" />
             <span class="text-[11px] font-medium">Doanh thu</span>
@@ -765,7 +765,7 @@
 
           <a
             href="#assignments"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="book-open" size="lg" />
             <span class="text-[11px] font-medium">Bài tập</span>
@@ -773,7 +773,7 @@
 
           <a
             href="#reports"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="chart-pie" size="lg" />
             <span class="text-[11px] font-medium">Báo cáo</span>
@@ -781,7 +781,7 @@
 
           <a
             href="#support"
-            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
+            class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-brand-700 transition-colors text-center"
           >
             <ol-icon name="headphones" size="lg" />
             <span class="text-[11px] font-medium">Hỗ trợ</span>
@@ -851,7 +851,7 @@
       <ol-dropdown label="Khóa học & Môn học" menuClass="w-80 p-2.5">
         <!-- Promo CTA Top Card -->
         <div
-          class="p-3 rounded-xl border border-default bg-neutral-secondary/70/40 flex items-center justify-between gap-2.5 mb-2"
+          class="p-3 rounded-md border border-default bg-neutral-secondary/70/40 flex items-center justify-between gap-2.5 mb-2"
         >
           <div class="min-w-0">
             <div class="text-sm font-bold text-heading leading-snug">Mở khoá toàn bộ tính năng</div>
@@ -864,7 +864,7 @@
           </div>
 
           <div
-            class="px-4 py-2.5 bg-white border border-default rounded-xl text-center shadow-2xs flex flex-col items-center justify-center shrink-0"
+            class="px-4 py-2.5 bg-white border border-default rounded-md text-center shadow-2xs flex flex-col items-center justify-center shrink-0"
           >
             <span class="text-base font-extrabold text-heading leading-tight">$19</span>
             <span class="text-2xs text-body-subtle mt-0.5">mỗi tháng</span>
@@ -1077,7 +1077,7 @@
 
         <!-- Full-width Bottom Action Button -->
         <button
-          class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80/80 hover:bg-neutral-tertiary border border-default rounded-xl text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <ol-icon name="eye" size="xs" />
           <span>Xem tất cả</span>
@@ -1128,7 +1128,7 @@
         <button
           slot="trigger"
           type="button"
-          class="w-10 h-10 inline-flex items-center justify-center rounded-xl hover:bg-neutral-tertiary text-body transition-colors cursor-pointer"
+          class="w-10 h-10 inline-flex items-center justify-center rounded-md hover:bg-neutral-tertiary text-body transition-colors cursor-pointer"
         >
           <ol-icon name="dots-vertical" size="sm" />
         </button>
@@ -1141,7 +1141,7 @@
         <button
           slot="trigger"
           type="button"
-          class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-default bg-neutral-primary hover:bg-neutral-secondary text-body shadow-2xs transition-colors cursor-pointer"
+          class="w-10 h-10 inline-flex items-center justify-center rounded-md border border-default bg-neutral-primary hover:bg-neutral-secondary text-body shadow-2xs transition-colors cursor-pointer"
         >
           <ol-icon name="menu-dots" size="sm" />
         </button>
@@ -1168,7 +1168,7 @@
         <button
           slot="trigger"
           type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 bg-neutral-primary border border-default rounded-xl hover:bg-neutral-secondary text-xs font-semibold text-heading shadow-2xs transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 bg-neutral-primary border border-default rounded-md hover:bg-neutral-secondary text-xs font-semibold text-heading shadow-2xs transition-colors cursor-pointer"
         >
           <ol-avatar text="MA" size="xs" />
           <span>Nguyễn Minh Anh</span>
@@ -1206,7 +1206,7 @@
   >
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 py-2">
       <!-- 1. Có dữ liệu -->
-      <div class="p-4 rounded-xl border border-default bg-neutral-primary">
+      <div class="p-4 rounded-md border border-default bg-neutral-primary">
         <div class="text-xs font-bold text-body-subtle uppercase tracking-wider mb-2">
           1 · Có dữ liệu
         </div>
@@ -1235,7 +1235,7 @@
       </div>
 
       <!-- 2. Đang tải -->
-      <div class="p-4 rounded-xl border border-default bg-neutral-primary">
+      <div class="p-4 rounded-md border border-default bg-neutral-primary">
         <div class="text-xs font-bold text-brand-700 uppercase tracking-wider mb-2">
           2 · Đang tải (Skeleton)
         </div>
@@ -1248,7 +1248,7 @@
       </div>
 
       <!-- 3. Rỗng -->
-      <div class="p-4 rounded-xl border border-default bg-neutral-primary text-center">
+      <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
         <div class="text-xs font-bold text-fg-warning uppercase tracking-wider mb-2">
           3 · Rỗng (Empty)
         </div>
@@ -1260,7 +1260,7 @@
       </div>
 
       <!-- 4. Không có kết quả -->
-      <div class="p-4 rounded-xl border border-default bg-neutral-primary text-center">
+      <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
         <div class="text-xs font-bold text-fg-danger uppercase tracking-wider mb-2">
           4 · Không có kết quả
         </div>

@@ -177,7 +177,7 @@ export class LearningMaterialsDemoComponent {}`;
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
   <!-- Thẻ 1: Tổng học sinh -->
   <div
-    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
   >
     <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
     <div>
@@ -188,7 +188,7 @@ export class LearningMaterialsDemoComponent {}`;
 
   <!-- Thẻ 2: Bài đã chấm xong -->
   <div
-    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
   >
     <ol-icon-shape size="lg" type="circle" color="green" icon="check" />
     <div>
@@ -199,7 +199,7 @@ export class LearningMaterialsDemoComponent {}`;
 
   <!-- Thẻ 3: Bài tập quá hạn -->
   <div
-    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
   >
     <ol-icon-shape size="lg" type="circle" color="red" icon="clock" />
     <div>
@@ -210,7 +210,7 @@ export class LearningMaterialsDemoComponent {}`;
 
   <!-- Thẻ 4: Học sinh giỏi -->
   <div
-    class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
   >
     <ol-icon-shape size="lg" type="circle" color="yellow" icon="star" />
     <div>
@@ -222,7 +222,7 @@ export class LearningMaterialsDemoComponent {}`;
 
   readonly materialsCode = `<!-- Loại học liệu học tập (Learning Materials) -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="red" icon="download" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-heading truncate">Video bài giảng lý thuyết</div>
@@ -230,7 +230,7 @@ export class LearningMaterialsDemoComponent {}`;
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-heading truncate">Đề thi thử THPT Quốc Gia</div>
@@ -238,7 +238,7 @@ export class LearningMaterialsDemoComponent {}`;
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="green" icon="download" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-heading truncate">Tài liệu tham khảo đính kèm</div>
@@ -246,7 +246,7 @@ export class LearningMaterialsDemoComponent {}`;
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="yellow" icon="bookmark" />
     <div class="flex-1 min-w-0">
       <div class="text-sm font-semibold text-heading truncate">Phiếu bài tập luyện tập nhanh</div>

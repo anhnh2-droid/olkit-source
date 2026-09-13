@@ -56,14 +56,14 @@ export class SidebarDocComponent {
   <div slot="header" class="flex items-center justify-between p-4 border-b border-default">
     @if (!isSidebarCollapsed()) {
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+        <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
         <div>
           <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
           <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
         </div>
       </div>
     } @else {
-      <div class="w-9 h-9 mx-auto rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+      <div class="w-9 h-9 mx-auto rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
     }
     <button
       type="button"
@@ -97,13 +97,13 @@ export class SidebarDocComponent {
   <!-- 3. Footer: Action Buttons (Figma #1149:82654) -->
   <div slot="footer" class="p-3 border-t border-default">
     <div class="flex items-center justify-center gap-2">
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer" title="Cài đặt">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Cài đặt">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer" title="Ngôn ngữ">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Ngôn ngữ">
         <ol-icon name="globe" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-xl cursor-pointer" title="Tuỳ chỉnh">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Tuỳ chỉnh">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
     </div>
@@ -146,30 +146,30 @@ export class DefaultSidebarComponent {
 
   // 2. Double Sidebar Code (Figma #1149:82672 Type=Double sidebar)
   readonly doubleSidebarCode = `<!-- Double Sidebar Chuẩn Figma 3279:34616 -->
-<div class="flex h-130 rounded-2xl border border-default overflow-hidden bg-neutral-primary shadow-sm">
+<div class="flex h-130 rounded-md border border-default overflow-hidden bg-neutral-primary shadow-sm">
   <!-- Left Thin Icon Rail (Width 64px) -->
   <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-neutral-primary/50 shrink-0">
     <div class="flex flex-col items-center gap-3 w-full">
-      <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+      <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
       <div class="w-8 h-px bg-neutral-tertiary my-1"></div>
 
       <!-- Main Navigation Rail Icons -->
-      <button type="button" class="p-2.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300 cursor-pointer" title="Trang chủ">
+      <button type="button" class="p-2.5 rounded-md bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300 cursor-pointer" title="Trang chủ">
         <ol-icon name="home" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài liệu">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài liệu">
         <ol-icon name="folder" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Giao dịch">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Giao dịch">
         <ol-icon name="calculator" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Bảng điểm">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Bảng điểm">
         <ol-icon name="widget" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài khoản">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài khoản">
         <ol-icon name="user-circle" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Cửa hàng">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Cửa hàng">
         <ol-icon name="store" size="md"></ol-icon>
       </button>
     </div>
@@ -201,7 +201,7 @@ export class DefaultSidebarComponent {
         <input
           type="text"
           placeholder="Tìm kiếm..."
-          class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+          class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
         />
       </div>
 
@@ -222,7 +222,7 @@ export class DefaultSidebarComponent {
     </div>
 
     <!-- Footer: User Select Header Card (Figma #1149:82744) -->
-    <div class="p-3 border-t border-default flex items-center justify-between hover:bg-neutral-secondary/60 rounded-xl cursor-pointer transition-colors m-2">
+    <div class="p-3 border-t border-default flex items-center justify-between hover:bg-neutral-secondary/60 rounded-md cursor-pointer transition-colors m-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <ol-avatar text="JM" size="sm"></ol-avatar>
         <div class="truncate">
@@ -267,7 +267,7 @@ export class DoubleSidebarComponent {
   // 3. Sidebar Headers Showcase Code (Figma Component Set #1149:82737)
   readonly sidebarHeadersCode = `<!-- 1. Header Type: Logo (Figma #1149:82742) -->
 <div class="flex items-center gap-2.5 pb-4 border-b border-default">
-  <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+  <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
   <div>
     <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
     <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
@@ -281,7 +281,7 @@ export class DoubleSidebarComponent {
 </div>
 
 <!-- 3. Header Type: User Select (Figma #1149:82744) -->
-<div class="flex items-center justify-between p-2.5 rounded-xl border border-default hover:bg-neutral-secondary cursor-pointer">
+<div class="flex items-center justify-between p-2.5 rounded-md border border-default hover:bg-neutral-secondary cursor-pointer">
   <div class="flex items-center gap-2.5">
     <ol-avatar text="JM" size="sm"></ol-avatar>
     <div>

@@ -208,7 +208,42 @@ target test cho docs app, vì target hiện tại chỉ nhắm `projects/olkit`.
 
 Nhiệm vụ giới hạn ở `src/`. Ghi lại đây để xử lý riêng:
 
-- Không phát hiện lỗi thư viện mới trong lượt khảo sát này.
+### 🔴 `ol-card` mất hoàn toàn bo góc — mọi thẻ trong dự án đang vuông
+
+[card.component.html](../projects/olkit/src/lib/card/card.component.html) dòng
+13–16 khai **ba** binding trùng tên:
+
+```html
+[class.rounded-md]="rounded() === 'md'"
+[class.rounded-lg]="rounded() === 'lg'"
+[class.rounded-md]="rounded() === 'xl'"
+[class.rounded-md]="rounded() === '2xl'"
+```
+
+Angular gộp `[class.X]` trùng tên, **cái sau thắng, cái trước mất im lặng**
+([[angular-class-binding-trung-ten-bi-gop]]). Ba nhánh `md`/`xl`/`2xl` triệt tiêu
+lẫn nhau.
+
+**Đo DOM** (cổng 4219, `/card`, chốt chặn theme đạt): khung render ra
+
+```
+class="relative border text-heading flex-col shadow-xs bg-neutral-primary border-default"
+```
+
+— **không có class `rounded-*` nào**, `borderTopLeftRadius` = **0px**. Mặc định
+input là `'xl'` nên **mọi `ol-card` trong toàn bộ dự án đang vuông góc**.
+
+Build xanh, không cảnh báo. 16 thẻ trên `/card` đều vuông mà không ai thấy — cùng
+họ với `ol-device-mockup` nuốt nội dung (lô 10) và `ol-footer.container` chết (lô 16).
+
+**Lô sửa riêng cần**: gộp ba nhánh thành bảng ánh xạ trong `computed()` thay vì
+binding rời; spec khoá **cả 6 giá trị** `CardRadius`, chạy đỏ trước khi sửa. Ánh
+xạ theo Figma: `xl`/`2xl` (24px) không có node nào dùng → về 12px như vòng 14 đã chốt.
+
+### Ghi nhận nhỏ
+
+- `CardRadius` khai 6 giá trị nhưng template chỉ ánh xạ ra 4 class khác nhau
+  (`none`/`sm`/`md`/`lg`), tức hai giá trị `xl`/`2xl` là API thừa.
 
 ## Ghi nhận: cảnh báo trong nhiệm vụ đã lạc hậu
 

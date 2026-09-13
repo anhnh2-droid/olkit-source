@@ -11,7 +11,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-brand-700" />
       <span>About / Mục đích sử dụng</span>
@@ -22,7 +22,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-emerald-600" />
       <span>6 Phân loại (Types)</span>
@@ -34,7 +34,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="check-circle" size="xs" class="text-amber-600" />
       <span>5 Trạng thái (States)</span>
@@ -55,7 +55,7 @@
     [htmlCode]="defaultHtml"
     [tsCode]="defaultTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="defaultStep" variant="default">
         <ol-step-item title="Thông tin cá nhân" subtitle="Họ tên & Email" />
         <ol-step-item title="Cấu hình tài khoản" subtitle="Mật khẩu & Bảo mật" />
@@ -93,7 +93,7 @@
     [htmlCode]="iconTextHtml"
     [tsCode]="iconTextTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="iconTextStep" variant="icons-text">
         <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" icon="user" />
         <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="user-id" />
@@ -129,7 +129,7 @@
     [htmlCode]="onlyIconsHtml"
     [tsCode]="onlyIconsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="onlyIconsStep" variant="only-icons">
         <ol-step-item title="Bước 1" icon="user" />
         <ol-step-item title="Bước 2" icon="user-id" />
@@ -165,7 +165,7 @@
     [htmlCode]="withDotsHtml"
     [tsCode]="withDotsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="withDotsStep" variant="with-dots">
         <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" />
         <ol-step-item title="Cấu hình tài khoản" subtitle="Văn bản gợi ý" />
@@ -201,7 +201,7 @@
     [htmlCode]="verticalHtml"
     [tsCode]="verticalTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="col-span-1">
           <ol-stepper [(currentStep)]="verticalStep" variant="vertical">
@@ -228,7 +228,7 @@
           </ol-stepper>
         </div>
         <div
-          class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col justify-between"
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col justify-between"
         >
           <div>
             <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
@@ -267,7 +267,7 @@
     [htmlCode]="cardsHtml"
     [tsCode]="cardsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="col-span-1">
           <ol-stepper [(currentStep)]="cardsStep" variant="cards">
@@ -290,7 +290,7 @@
           </ol-stepper>
         </div>
         <div
-          class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col justify-between"
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex flex-col justify-between"
         >
           <div>
             <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
@@ -329,9 +329,9 @@
     [htmlCode]="mobileHtml"
     [tsCode]="mobileTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div
-        class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-gray-700 rounded-2xl bg-white dark:bg-gray-900 shadow-xs"
+        class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 shadow-xs"
       >
         <ol-stepper [(currentStep)]="mobileStep" breakpoint="mobile">
           <ol-step-item title="Thông tin chung" />
@@ -378,11 +378,11 @@
     [htmlCode]="statesHtml"
     [tsCode]="statesTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
         <!-- 1. Initial State -->
         <div
-          class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
+          class="p-4 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
         >
           <span class="text-xs font-bold text-gray-500 block mb-3 uppercase tracking-wider"
             >1. Initial (Chờ)</span
@@ -394,7 +394,7 @@
 
         <!-- 2. Active State -->
         <div
-          class="p-4 rounded-xl border border-brand-200 dark:border-brand-900 bg-brand-50/30 dark:bg-brand-950/20"
+          class="p-4 rounded-md border border-brand-200 dark:border-brand-900 bg-brand-50/30 dark:bg-brand-950/20"
         >
           <span class="text-xs font-bold text-brand-700 block mb-3 uppercase tracking-wider"
             >2. Active (Đang thực hiện)</span
@@ -406,7 +406,7 @@
 
         <!-- 3. Completed State -->
         <div
-          class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
+          class="p-4 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
         >
           <span class="text-xs font-bold text-emerald-600 block mb-3 uppercase tracking-wider"
             >3. Completed (Hoàn tất)</span
@@ -418,7 +418,7 @@
 
         <!-- 4. Error State -->
         <div
-          class="p-4 rounded-xl border border-red-200 dark:border-red-950 bg-red-50/30 dark:bg-red-950/20"
+          class="p-4 rounded-md border border-red-200 dark:border-red-950 bg-red-50/30 dark:bg-red-950/20"
         >
           <span class="text-xs font-bold text-red-600 block mb-3 uppercase tracking-wider"
             >4. Error (Có lỗi)</span
@@ -430,7 +430,7 @@
 
         <!-- 5. Disabled State -->
         <div
-          class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 opacity-60"
+          class="p-4 rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 opacity-60"
         >
           <span class="text-xs font-bold text-gray-400 block mb-3 uppercase tracking-wider"
             >5. Disabled (Vô hiệu)</span
@@ -450,12 +450,12 @@
     [htmlCode]="fullFlowHtml"
     [tsCode]="fullFlowTs"
   >
-    <div class="border border-default rounded-2xl bg-white dark:bg-gray-900 p-6 shadow-xs">
+    <div class="border border-default rounded-lg bg-white dark:bg-gray-900 p-6 shadow-xs">
       <ol-stepper [(currentStep)]="fullFlowStep" [linear]="false">
         <!-- Bước 1 -->
         <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">
           <div
-            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800"
+            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-800"
           >
             <h4 class="font-bold text-gray-900 dark:text-white mb-2">
               1. Cấu hình thông tin cơ bản
@@ -475,7 +475,7 @@
         <!-- Bước 2 -->
         <ol-step-item title="Ngân hàng câu hỏi" subtitle="Ma trận & phân loại câu">
           <div
-            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800"
+            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-800"
           >
             <h4 class="font-bold text-gray-900 dark:text-white mb-2">
               2. Thiết lập ma trận câu hỏi
@@ -496,7 +496,7 @@
         <!-- Bước 3 -->
         <ol-step-item title="Cài đặt ca thi" subtitle="Thời gian & giám sát">
           <div
-            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800"
+            class="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-800"
           >
             <h4 class="font-bold text-gray-900 dark:text-white mb-2">
               3. Thiết lập thời gian & mã bảo mật
@@ -517,7 +517,7 @@
         <!-- Bước 4 -->
         <ol-step-item title="Hoàn tất" subtitle="Kiểm tra & Giao đề">
           <div
-            class="p-8 text-center bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-800"
+            class="p-8 text-center bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-800"
           >
             <div
               class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3"

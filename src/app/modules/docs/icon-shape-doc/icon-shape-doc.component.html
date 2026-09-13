@@ -15,7 +15,7 @@
 </app-doc-playground>
 
 <!-- HEADER & FIGMA GUIDELINES BOX -->
-<div class="mb-10 bg-neutral-primary rounded-2xl border border-default p-6 md:p-8 shadow-xs">
+<div class="mb-10 bg-neutral-primary rounded-lg border border-default p-6 md:p-8 shadow-xs">
   <div class="flex items-center gap-2 mb-2">
     <span
       class="text-xs font-bold uppercase tracking-wider text-fg-brand bg-brand-soft px-2.5 py-1 rounded-md"
@@ -35,7 +35,7 @@
   <!-- 3 GUIDELINES CARDS -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div
-      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
     >
       <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
         <ol-icon name="widget" size="sm" class="text-fg-brand" />
@@ -52,7 +52,7 @@
     </div>
 
     <div
-      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
     >
       <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
         <ol-icon name="layers" size="sm" class="text-fg-success" />
@@ -66,7 +66,7 @@
     </div>
 
     <div
-      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
     >
       <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
         <ol-icon name="info" size="sm" class="text-fg-warning" />
@@ -110,11 +110,11 @@
   [tsCode]="iconShapeTs"
 >
   <div
-    class="flex flex-col lg:flex-row gap-8 items-center justify-between p-6 bg-neutral-secondary/50 rounded-xl"
+    class="flex flex-col lg:flex-row gap-8 items-center justify-between p-6 bg-neutral-secondary/50 rounded-md"
   >
     <!-- Preview Box -->
     <div
-      class="flex-1 flex flex-col items-center justify-center p-8 bg-neutral-primary rounded-2xl border border-default min-h-55 w-full shadow-xs"
+      class="flex-1 flex flex-col items-center justify-center p-8 bg-neutral-primary rounded-lg border border-default min-h-55 w-full shadow-xs"
     >
       <ol-icon-shape
         [type]="selectedType()"
@@ -286,7 +286,7 @@
   [htmlCode]="sizesCode"
   [tsCode]="iconShapeTs"
 >
-  <div class="flex flex-wrap items-end gap-8 p-4 bg-neutral-secondary/50 rounded-xl">
+  <div class="flex flex-wrap items-end gap-8 p-4 bg-neutral-secondary/50 rounded-md">
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="xs" icon="star" color="brand" />
       <div class="text-center">
@@ -340,12 +340,12 @@
 <!-- 4. HÌNH DẠNG (TYPES: CIRCLE & SQUARE) -->
 <app-doc-example
   title="4. Hình dạng (Shapes: Circle & Square)"
-  description="Hỗ trợ hình tròn hoàn toàn (rounded-full) hoặc hình vuông bo góc hiện đại (rounded-lg / rounded-xl)."
+  description="Hỗ trợ hình tròn hoàn toàn (rounded-full) hoặc hình vuông bo góc hiện đại (rounded-lg / rounded-md)."
   [htmlCode]="typesCode"
   [tsCode]="iconShapeTs"
 >
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4">
-    <div class="p-4 bg-neutral-primary rounded-xl border border-default flex items-center gap-4">
+    <div class="p-4 bg-neutral-primary rounded-md border border-default flex items-center gap-4">
       <ol-icon-shape type="circle" size="lg" icon="star" color="brand" />
       <div>
         <h4 class="text-sm font-semibold text-heading">Hình tròn (Circle)</h4>
@@ -353,7 +353,7 @@
       </div>
     </div>
 
-    <div class="p-4 bg-neutral-primary rounded-xl border border-default flex items-center gap-4">
+    <div class="p-4 bg-neutral-primary rounded-md border border-default flex items-center gap-4">
       <ol-icon-shape type="square" size="lg" icon="star" color="brand" />
       <div>
         <h4 class="text-sm font-semibold text-heading">Hình vuông (Square)</h4>
@@ -373,7 +373,7 @@
   [tsCode]="iconShapeTs"
 >
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-2">
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="brand" icon="star" />
       <div>
         <span class="text-xs font-semibold text-heading block">Brand</span>
@@ -381,7 +381,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="green" icon="check" />
       <div>
         <span class="text-xs font-semibold text-heading block">Green</span>
@@ -389,7 +389,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="red" icon="clock" />
       <div>
         <span class="text-xs font-semibold text-heading block">Red</span>
@@ -397,7 +397,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="yellow" icon="bell" />
       <div>
         <span class="text-xs font-semibold text-heading block">Yellow</span>
@@ -405,7 +405,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="gray" icon="folder" />
       <div>
         <span class="text-xs font-semibold text-heading block">Gray</span>
@@ -413,7 +413,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="dark" icon="shield-check" />
       <div>
         <span class="text-xs font-semibold text-heading block">Dark</span>
@@ -421,7 +421,7 @@
       </div>
     </div>
 
-    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
+    <div class="p-3.5 bg-neutral-primary rounded-md border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="white" icon="star" />
       <div>
         <span class="text-xs font-semibold text-heading block">White</span>
@@ -447,7 +447,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Thẻ 1 -->
         <div
-          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
           <div>
@@ -458,7 +458,7 @@
 
         <!-- Thẻ 2 -->
         <div
-          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="green" icon="check" />
           <div>
@@ -469,7 +469,7 @@
 
         <!-- Thẻ 3 -->
         <div
-          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="red" icon="clock" />
           <div>
@@ -480,7 +480,7 @@
 
         <!-- Thẻ 4 -->
         <div
-          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="yellow" icon="star" />
           <div>
@@ -498,7 +498,7 @@
       >
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div
-          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-md border border-default"
         >
           <ol-icon-shape size="base" type="square" color="red" icon="play" />
           <div class="flex-1 min-w-0">
@@ -508,7 +508,7 @@
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-md border border-default"
         >
           <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
           <div class="flex-1 min-w-0">
@@ -518,7 +518,7 @@
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-md border border-default"
         >
           <ol-icon-shape size="base" type="square" color="green" icon="download" />
           <div class="flex-1 min-w-0">
@@ -530,7 +530,7 @@
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-md border border-default"
         >
           <ol-icon-shape size="base" type="square" color="yellow" icon="bookmark" />
           <div class="flex-1 min-w-0">

@@ -3,7 +3,7 @@
   <div>
     <div class="flex items-center gap-3">
       <div
-        class="p-3 bg-brand-50 dark:bg-brand-950/60 rounded-2xl text-brand-700 dark:text-brand-400"
+        class="p-3 bg-brand-50 dark:bg-brand-950/60 rounded-md text-brand-700 dark:text-brand-400"
       >
         <ol-icon name="menu" size="xl"></ol-icon>
       </div>
@@ -19,7 +19,7 @@
 
   <!-- Highlights & Quick Tips -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <div class="p-4 rounded-2xl bg-neutral-secondary border border-default">
+    <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
         <ol-icon name="monitor" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
         <span>Đáp ứng đa thiết bị</span>
@@ -30,7 +30,7 @@
       </p>
     </div>
 
-    <div class="p-4 rounded-2xl bg-neutral-secondary border border-default">
+    <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
         <ol-icon name="search" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
         <span>Tìm kiếm & Phím tắt Ctrl+K</span>
@@ -40,7 +40,7 @@
       </p>
     </div>
 
-    <div class="p-4 rounded-2xl bg-neutral-secondary border border-default">
+    <div class="p-4 rounded-md bg-neutral-secondary border border-default">
       <div class="flex items-center gap-2 font-semibold text-heading text-sm mb-1">
         <ol-icon name="layers" size="sm" class="text-brand-700 dark:text-brand-400"></ol-icon>
         <span>Dropdown Luôn Nổi Trên Cùng</span>
@@ -61,7 +61,7 @@
       [htmlCode]="standardNavbarCode"
       [tsCode]="standardNavbarTs"
     >
-      <div class="rounded-2xl bg-neutral-secondary p-3 min-h-75">
+      <div class="rounded-md bg-neutral-secondary p-3 min-h-75">
         <ol-navbar
           [showSearch]="true"
           [sticky]="false"
@@ -71,7 +71,7 @@
           <!-- 1. Brand Slot -->
           <div slot="brand" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
             <div
-              class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+              class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
             >
               ÔL
             </div>
@@ -105,7 +105,7 @@
           <div slot="actions" class="flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap">
             <button
               type="button"
-              class="relative p-2 text-body-subtle hover:text-heading dark:text-fg-disabled rounded-xl hover:bg-neutral-tertiary transition-colors cursor-pointer"
+              class="relative p-2 text-body-subtle hover:text-heading dark:text-fg-disabled rounded-md hover:bg-neutral-tertiary transition-colors cursor-pointer"
             >
               <ol-icon name="bell" size="sm"></ol-icon>
               <span
@@ -117,7 +117,7 @@
             <ol-nav-dropdown [alignRight]="true">
               <div
                 slot="trigger"
-                class="flex items-center gap-2 cursor-pointer p-1 rounded-xl hover:bg-neutral-tertiary transition-colors"
+                class="flex items-center gap-2 cursor-pointer p-1 rounded-md hover:bg-neutral-tertiary transition-colors"
               >
                 <ol-avatar text="HL" size="sm"></ol-avatar>
                 <div class="hidden 2xl:block text-left whitespace-nowrap">
@@ -150,7 +150,7 @@
 
           <div
             slot="mobile-links"
-            class="bg-neutral-secondary/60 rounded-xl border border-default/60 p-3 space-y-2"
+            class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2"
           >
             <button
               type="button"
@@ -220,13 +220,13 @@
           <div slot="mobile-actions" class="flex items-center gap-3">
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition"
             >
               Đăng nhập
             </button>
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs"
             >
               Nâng cấp PRO
             </button>
@@ -249,7 +249,7 @@
 
         @if (lastSearchResult()) {
           <div
-            class="mt-4 p-3 bg-neutral-primary rounded-xl border border-default text-xs text-body"
+            class="mt-4 p-3 bg-neutral-primary rounded-md border border-default text-xs text-body"
           >
             Kết quả tìm kiếm vừa gõ:
             <span class="font-bold text-brand-700">{{ lastSearchResult() }}</span>
@@ -265,13 +265,9 @@
       [htmlCode]="tabletNavbarCode"
       [tsCode]="tabletNavbarTs"
     >
-      <div
-        class="flex justify-center p-3 sm:p-6 bg-neutral-tertiary/70 rounded-2xl overflow-x-auto"
-      >
+      <div class="flex justify-center p-3 sm:p-6 bg-neutral-tertiary/70 rounded-lg overflow-x-auto">
         <!-- Tablet Container Frame 768px -->
-        <div
-          class="w-full max-w-3xl bg-neutral-primary rounded-2xl border border-default shadow-sm"
-        >
+        <div class="w-full max-w-3xl bg-neutral-primary rounded-lg border border-default shadow-sm">
           <div class="flex items-center justify-between h-16 px-3 sm:px-6 gap-2 sm:gap-3 min-w-0">
             <!-- Brand Logo -->
             <div class="flex items-center gap-2 shrink-0">
@@ -347,9 +343,9 @@
       [htmlCode]="centeredLogoNavbarCode"
       [tsCode]="centeredLogoNavbarTs"
     >
-      <div class="rounded-2xl bg-neutral-secondary p-2.5 sm:p-4 overflow-x-auto">
+      <div class="rounded-md bg-neutral-secondary p-2.5 sm:p-4 overflow-x-auto">
         <div
-          class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm px-3 sm:px-4 lg:px-6"
+          class="w-full bg-neutral-primary rounded-md border border-default shadow-sm px-3 sm:px-4 lg:px-6"
         >
           <div class="flex items-center justify-between h-16 gap-2 sm:gap-4 min-w-0">
             <!-- Left: Nav Links (Desktop >= 1280px / xl) -->
@@ -383,7 +379,7 @@
             <!-- Center (Desktop) or Left (Tablet/Mobile): Brand Logo -->
             <div class="flex items-center gap-2 xl:justify-center shrink-0">
               <div
-                class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+                class="w-9 h-9 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
               >
                 ÔL
               </div>
@@ -403,19 +399,19 @@
               </button>
               <button
                 type="button"
-                class="hidden sm:inline-flex px-3.5 py-2 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary whitespace-nowrap cursor-pointer"
+                class="hidden sm:inline-flex px-3.5 py-2 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary whitespace-nowrap cursor-pointer"
               >
                 Đăng nhập
               </button>
               <button
                 type="button"
-                class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-brand-700 text-white hover:bg-brand-700 shadow-xs whitespace-nowrap cursor-pointer"
+                class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 shadow-xs whitespace-nowrap cursor-pointer"
               >
                 Nâng cấp PRO
               </button>
               <button
                 type="button"
-                class="xl:hidden p-2 rounded-xl text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled cursor-pointer"
+                class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled cursor-pointer"
               >
                 <ol-icon name="menu" size="md"></ol-icon>
               </button>
@@ -432,10 +428,10 @@
       [htmlCode]="mobileMenuDefaultCode"
       [tsCode]="mobileMenuDefaultTs"
     >
-      <div class="flex justify-center p-6 bg-neutral-tertiary/70 rounded-2xl">
+      <div class="flex justify-center p-6 bg-neutral-tertiary/70 rounded-lg">
         <!-- Mobile Container Frame 380px -->
         <div
-          class="w-full max-w-95 bg-neutral-primary rounded-2xl border border-default p-4 shadow-xl space-y-4"
+          class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4"
         >
           <!-- 1. Avatar & User Profile (#1149:75490) -->
           <div class="flex items-center gap-3">
@@ -456,12 +452,12 @@
             <input
               type="text"
               placeholder="Tìm kiếm nhanh..."
-              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
           <!-- 3. Nav Links Card (#1149:75492) -->
-          <div class="bg-neutral-secondary/60 rounded-xl border border-default/60 p-3 space-y-2">
+          <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
             <button
               type="button"
               class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-brand-700 text-left cursor-pointer transition"
@@ -534,13 +530,13 @@
           <div class="flex items-center gap-3">
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition cursor-pointer"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary transition cursor-pointer"
             >
               Đăng nhập
             </button>
             <button
               type="button"
-              class="flex-1 py-2 px-3 text-sm font-semibold rounded-xl bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs cursor-pointer"
+              class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand-700 text-white hover:bg-brand-700 transition shadow-xs cursor-pointer"
             >
               Nâng cấp PRO
             </button>
@@ -556,10 +552,10 @@
       [htmlCode]="mobileMenuBorderedCode"
       [tsCode]="mobileMenuBorderedTs"
     >
-      <div class="flex justify-center p-6 bg-neutral-tertiary/70 rounded-2xl">
+      <div class="flex justify-center p-6 bg-neutral-tertiary/70 rounded-lg">
         <!-- Mobile Container Frame 380px -->
         <div
-          class="w-full max-w-95 bg-neutral-primary rounded-2xl border border-default p-4 shadow-xl space-y-4"
+          class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4"
         >
           <!-- 1. Header: Avatar + Action Buttons (#1149:75503) -->
           <div class="flex items-center justify-between pb-3 border-b border-default">
@@ -596,7 +592,7 @@
             <input
               type="text"
               placeholder="Tìm kiếm..."
-              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-xl border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -604,7 +600,7 @@
           <div class="space-y-1.5">
             <button
               type="button"
-              class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
             >
               <div class="flex items-center gap-2.5">
                 <ol-icon name="home" size="sm" class="text-fg-disabled"></ol-icon>
@@ -617,7 +613,7 @@
               <button
                 type="button"
                 (click)="toggleMobileBorderedCourses()"
-                class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
+                class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
               >
                 <div class="flex items-center gap-2.5">
                   <ol-icon name="book" size="sm" class="text-fg-disabled"></ol-icon>
@@ -652,7 +648,7 @@
             <!-- Active Item with highlighted pill -->
             <button
               type="button"
-              class="w-full flex items-center justify-between p-2 rounded-xl bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm font-semibold text-brand-700 dark:text-brand-400 text-left cursor-pointer"
+              class="w-full flex items-center justify-between p-2 rounded-md bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 text-sm font-semibold text-brand-700 dark:text-brand-400 text-left cursor-pointer"
             >
               <div class="flex items-center gap-2.5">
                 <ol-icon
@@ -671,7 +667,7 @@
 
             <button
               type="button"
-              class="w-full flex items-center justify-between p-2 rounded-xl hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary text-sm font-medium text-body text-left cursor-pointer transition"
             >
               <div class="flex items-center gap-2.5">
                 <ol-icon name="users" size="sm" class="text-fg-disabled"></ol-icon>
@@ -705,7 +701,7 @@
       [htmlCode]="megaMenuNavbarCode"
       [tsCode]="megaMenuNavbarTs"
     >
-      <div class="rounded-2xl bg-neutral-secondary p-3 min-h-85">
+      <div class="rounded-md bg-neutral-secondary p-3 min-h-85">
         <ol-navbar [sticky]="false" [bordered]="true">
           <div slot="brand" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <div
@@ -724,7 +720,7 @@
               <div class="p-2 w-80 space-y-1">
                 <button
                   type="button"
-                  class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
+                  class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
                 >
                   <div
                     class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-700 flex items-center justify-center shrink-0"
@@ -741,7 +737,7 @@
 
                 <button
                   type="button"
-                  class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
+                  class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
                 >
                   <div
                     class="w-8 h-8 rounded-lg bg-success-soft text-fg-success flex items-center justify-center shrink-0"
@@ -758,7 +754,7 @@
 
                 <button
                   type="button"
-                  class="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
+                  class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer"
                 >
                   <div
                     class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950 text-fg-purple flex items-center justify-center shrink-0"
@@ -801,7 +797,7 @@
           [fluid]="true"
           [sticky]="false"
           [bordered]="false"
-          class="rounded-2xl backdrop-blur-md bg-neutral-primary/90 dark:bg-neutral-primary/90 shadow-xl"
+          class="rounded-md backdrop-blur-md bg-neutral-primary/90 dark:bg-neutral-primary/90 shadow-xl"
         >
           <div slot="brand" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <div
