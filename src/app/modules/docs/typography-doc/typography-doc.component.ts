@@ -89,8 +89,15 @@ interface TypeScaleItem {
                   <td class="p-3 text-body-subtle text-xs whitespace-nowrap">
                     {{ item.usage }}
                   </td>
-                  <td class="p-3">
-                    <p [class]="item.className + ' text-heading font-medium truncate max-w-md'">
+                  <!-- KHÔNG dùng truncate max-w-md ở đây: bảng này tồn tại
+                       để trưng bày mẫu chữ, cắt cụt là mất đúng thứ cần xem.
+                       max-w-md khoá cứng 28rem cho MỌI bậc nên bậc càng lớn cắt
+                       càng sớm — đo ra .text-lg mất 122px. Bảng đã có
+                       overflow-x-auto bọc ngoài nên chữ dài không gây tràn.
+                       (Không viết dấu backtick trong chú thích: template này là
+                       template literal, backtick sẽ cắt đứt chuỗi.) -->
+                  <td class="p-3 min-w-md">
+                    <p [class]="item.className + ' text-heading font-medium'">
                       {{ item.sample }}
                     </p>
                   </td>

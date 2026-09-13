@@ -234,7 +234,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">1. Date Object (JS):</span>
-          <code class="text-fg-brand font-mono truncate max-w-xs">{{ outputDateObj() }}</code>
+          <code class="text-fg-brand font-mono break-all">{{ outputDateObj() }}</code>
         </div>
 
         <div
@@ -250,9 +250,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
-          <code class="text-purple-700 font-mono truncate max-w-xs">{{
-            outputIso() || 'null'
-          }}</code>
+          <code class="text-fg-brand-medium font-mono break-all">{{ outputIso() || 'null' }}</code>
         </div>
 
         <div

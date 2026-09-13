@@ -1,6 +1,6 @@
 # BUG-001 — Chữ bị cắt (truncate) sai chỗ trên toàn bộ docs app
 
-Trạng thái: CHƯA SỬA
+Trạng thái: **ĐÃ SỬA** 2026-09-14 — xem phần "Kết quả" cuối file
 Ngày ghi: 2026-09-13
 Nguồn: ảnh chụp bảng "Typographic Scale" — mọi dòng preview đều cụt thành "…"
 
@@ -140,3 +140,40 @@ nó tìm thấy 0 test.
 
 - Sửa target test của `angular.json` / `tsconfig.spec.json` → bug riêng.
 - Rà truncate trong `projects/olkit/src/lib/` → chỉ mở nếu mục 3 loại C tìm ra chỗ cắt oan.
+
+
+---
+
+## Kết quả (2026-09-14)
+
+Đo `textOverflow === 'ellipsis'` **kèm** `scrollWidth > clientWidth` (chỉ đếm
+chỗ cắt THẬT, không đếm class `truncate` chưa kích hoạt), 1440px, chế độ sáng,
+chốt chặn `text-heading = #101828`.
+
+### Sửa
+
+| chỗ | trước | sau |
+|---|---|---|
+| `/typography` bảng Typographic Scale | **5 dòng cắt**, `.text-lg` mất **122px** | bỏ `truncate max-w-md`, đổi ô thành `min-w-md` — **11/11 mẫu chữ hiện đủ** |
+| `/datepicker` khối giá trị đầu ra | 2 `code` cắt, mất 41px | bỏ `truncate max-w-xs`, dùng `break-all` (đây là giá trị cần ĐỌC) |
+| sidebar + menu mobile | mục dài cắt, không xem được tên đầy đủ | giữ `truncate` (đúng cho menu hẹp) nhưng thêm `[title]` |
+
+### KHÔNG sửa, có lý do
+
+- `/card` — mô tả thẻ và badge cắt trong khung hẹp là **đúng thiết kế thẻ**.
+- `/stepper` — chỗ cắt nằm ở `stepper.component.html:92` trong **thư viện**,
+  cắt mô tả bước trong khung hẹp là hành vi hợp lý của component.
+
+### Nghiệm thu
+
+`/typography`: cắt trong nội dung **5 → 0**, tràn ngang **0**.
+`/datepicker`: cắt trong nội dung **1 → 0**.
+Ba chỗ còn cắt đều ở sidebar và **đều có `title`**.
+
+Tiện thể thay `text-purple-700` (màu thô) bằng `text-fg-brand-medium` ở
+datepicker — một lượt của mục 17.
+
+> **Bẫy dính khi sửa**: `typography-doc` dùng **template literal inline**, nên
+> chú thích chứa dấu backtick làm đứt chuỗi → `NG1002: Incorrect number of
+> arguments to @Component decorator`. Không viết backtick trong chú thích của
+> template inline.
