@@ -68,6 +68,18 @@ const KHOA_TS =
  */
 const MAC_DINH_INPUT =
   /\b[a-zA-Z]*[iI]con[a-zA-Z]*\s*=\s*input(?:\.required)?<string>\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
+/**
+ * Giá trị KHỞI TẠO của một signal tên icon — cùng họ với `MAC_DINH_INPUT`
+ * nhưng nhánh riêng, và cũng lọt lưới: `icon-shape-doc` khai
+ * `selectedIcon = signal<string>('fire')` trong khi mảng chọn đã đổi sang
+ * `lucide:flame`. Ô preview trống ngay khi tải trang, guard vẫn in ĐẠT.
+ *
+ * Tên biến phải KẾT THÚC bằng `icon`/`Icon` (hoặc `IconName`). Mẫu rộng hơn
+ * (`[a-zA-Z]*` ở cả hai đầu) nhặt phải `iconLockVal = signal('123456')` của
+ * floating-label-doc — đó là giá trị ô nhập demo, không phải tên icon.
+ */
+const MAC_DINH_SIGNAL =
+  /\b[a-zA-Z]*[iI]con(?:Name)?\s*=\s*signal<string>\(\s*'([a-z0-9][a-z0-9:-]*)'\s*\)/g;
 
 /**
  * Tên icon nằm trong BIỂU THỨC, không phải một chuỗi đơn. Hai nhánh này lọt
@@ -145,7 +157,7 @@ function quet(thuMuc, ketQua) {
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
     }
-    for (const mau of [KHOA_TS, MAC_DINH_INPUT]) {
+    for (const mau of [KHOA_TS, MAC_DINH_INPUT, MAC_DINH_SIGNAL]) {
       for (const m of noiDung.matchAll(mau)) {
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
@@ -181,17 +193,24 @@ const MAU_THU = `
   <ol-icon [name]="co() ? 'ten-icon-khong-co-that-e' : 'ten-icon-khong-co-that-f'" />
   @for (ic of ['ten-icon-khong-co-that-g', 'star']; track ic) {}
   <ol-icon-shape [icon]="$any(pgState()['icon'])" />
+  readonly selectedIcon = signal<string>('ten-icon-khong-co-that-h');
 `;
 const thuKetQua = [];
 {
   quetTheIcon(MAU_THU, '(mẫu thử)', thuKetQua);
   quetBieuThuc(MAU_THU, '(mẫu thử)', thuKetQua);
-  for (const mau of [ICON_MOI_THE, ICON_MOI_THE_BINDING, KHOA_TS, MAC_DINH_INPUT]) {
+  for (const mau of [
+    ICON_MOI_THE,
+    ICON_MOI_THE_BINDING,
+    KHOA_TS,
+    MAC_DINH_INPUT,
+    MAC_DINH_SIGNAL,
+  ]) {
     for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].filter(
+const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].filter(
   (h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`),
 );
 if (sotMauThu.length) {

@@ -196,14 +196,14 @@ export class CtaCardDemoComponent {}`;
     <ol-badge theme="brand" size="sm" shape="pill">Toán 12</ol-badge>
     <ol-badge theme="success" size="sm" shape="pill">Đã làm 15/20 câu</ol-badge>
   </div>
-  <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5">
+  <h4 class="text-base font-bold text-heading mb-1.5">
     Khảo sát sự biến thiên và vẽ đồ thị hàm số
   </h4>
-  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+  <p class="text-xs text-body-subtle mb-4">
     Thầy Nguyễn Văn Nam · Lớp 12A1
   </p>
-  <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
-    <span class="text-xs text-gray-500">Hạn: 23:59 Hôm nay</span>
+  <div class="flex items-center justify-between pt-3 border-t border-default/60">
+    <span class="text-xs text-body-subtle">Hạn: 23:59 Hôm nay</span>
     <ol-button size="sm">Làm bài</ol-button>
   </div>
 </ol-card>
@@ -222,12 +222,12 @@ export class CtaCardDemoComponent {}`;
 <ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
-    <span class="text-xs text-gray-400">45 bài học</span>
+    <span class="text-xs text-fg-disabled">45 bài học</span>
   </div>
-  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+  <h4 class="text-lg font-bold text-heading mb-2">
     Toán học nâng cao THPT Quốc Gia
   </h4>
-  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+  <p class="text-sm text-body mb-4">
     Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
   </p>
   <div class="flex items-center justify-between pt-2">
@@ -240,12 +240,12 @@ export class CtaCardDemoComponent {}`;
 <ol-card [horizontal]="true" imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=80" imgAlt="Lớp học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
-    <span class="text-xs text-gray-500">Khai giảng 15/09</span>
+    <span class="text-xs text-body-subtle">Khai giảng 15/09</span>
   </div>
-  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+  <h4 class="text-lg font-bold text-heading mb-2">
     Chinh phục 9+ môn Hoá học 12
   </h4>
-  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+  <p class="text-sm text-body mb-4">
     Hệ thống lý thuyết cô đọng, bài tập tự luyện tương tác và phân tích chi tiết từng đáp án.
   </p>
   <div class="flex items-center gap-3">
@@ -261,10 +261,10 @@ export class CtaCardDemoComponent {}`;
       <ol-avatar size="xl" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" />
     </div>
     <div class="flex items-center justify-center gap-2 mb-1">
-      <h4 class="text-lg font-bold text-gray-900 dark:text-white">Nguyễn Minh Anh</h4>
+      <h4 class="text-lg font-bold text-heading">Nguyễn Minh Anh</h4>
       <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
     </div>
-    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
+    <p class="text-xs text-body-subtle mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
     
     <div class="flex items-center justify-center gap-2 w-full">
       <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
@@ -274,11 +274,11 @@ export class CtaCardDemoComponent {}`;
 </ol-card>`;
 
   readonly ctaCardCode = `<!-- Thẻ kêu gọi tải ứng dụng di động (CTA Download Card) -->
-<ol-card padding="lg" rounded="2xl" class="text-center bg-linear-to-b from-brand-50/50 to-white dark:from-gray-800 dark:to-gray-850">
-  <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+<ol-card padding="lg" rounded="2xl" class="text-center bg-linear-to-b from-brand-50/50 to-white">
+  <h3 class="text-xl font-bold text-heading mb-2">
     Học tập mọi lúc mọi nơi trên ứng dụng di động
   </h3>
-  <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6">
+  <p class="text-sm text-body max-w-md mx-auto mb-6">
     Theo dõi lớp học và làm bài tập trực tiếp trên điện thoại với ứng dụng Ôn Luyện trên iOS & Android.
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
@@ -290,7 +290,7 @@ export class CtaCardDemoComponent {}`;
   readonly navTabsCardCode = `<!-- Thẻ kèm thanh chuyển tab thống kê (With Nav Tabs Card) -->
 <ol-card padding="none" rounded="xl">
   <!-- Header Nav Tabs -->
-  <div class="p-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700 flex flex-wrap gap-2">
+  <div class="p-3 bg-neutral-secondary/60 border-b border-default flex flex-wrap gap-2">
     <ol-button size="sm" color="brand">Thống kê</ol-button>
     <ol-button size="sm" [outline]="true">Cài đặt</ol-button>
     <ol-button size="sm" [outline]="true">Tài khoản</ol-button>
@@ -301,15 +301,15 @@ export class CtaCardDemoComponent {}`;
   <div class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-6">
     <div class="text-center">
       <div class="text-2xl font-extrabold text-brand-700">1,248</div>
-      <div class="text-xs text-gray-500">Lượt làm bài</div>
+      <div class="text-xs text-body-subtle">Lượt làm bài</div>
     </div>
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-green-600">98.5%</div>
-      <div class="text-xs text-gray-500">Tỷ lệ nộp bài</div>
+      <div class="text-2xl font-extrabold text-fg-success">98.5%</div>
+      <div class="text-xs text-body-subtle">Tỷ lệ nộp bài</div>
     </div>
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-amber-500">8.6</div>
-      <div class="text-xs text-gray-500">Điểm trung bình</div>
+      <div class="text-2xl font-extrabold text-fg-warning">8.6</div>
+      <div class="text-xs text-body-subtle">Điểm trung bình</div>
     </div>
   </div>
 </ol-card>`;

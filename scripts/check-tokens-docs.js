@@ -25,9 +25,6 @@ const GOC = path.join(__dirname, '..', 'src', 'app');
 const NGUONG = {
   // Nợ chưa dọn, xếp theo mức độ
   'navbar-doc': [6, 'purple/indigo minh hoạ nhãn gói — thang token không có hai màu này'],
-  'table-doc': [253, 'nợ: bảng demo vẽ tay'],
-  'icon-shape-doc': [215, 'nợ: phần ngoài ma trận'],
-  'card-doc': [194, 'nợ'],
   'tabs-doc': [168, 'nợ: phần ngoài ma trận'],
   'stepper-doc': [142, 'nợ'],
   'breadcrumb-doc': [114, 'nợ'],

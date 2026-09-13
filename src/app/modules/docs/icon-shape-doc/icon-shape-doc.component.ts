@@ -99,7 +99,7 @@ export class IconShapeDocComponent {
   readonly selectedType = signal<IconShapeType>('circle');
   readonly selectedSize = signal<IconShapeSize>('lg');
   readonly selectedColor = signal<IconShapeColor>('brand');
-  readonly selectedIcon = signal<string>('fire');
+  readonly selectedIcon = signal<string>('lucide:flame');
 
   // TS Code Snippets
   readonly iconShapeTs = `import { Component } from '@angular/core';
@@ -222,35 +222,35 @@ export class LearningMaterialsDemoComponent {}`;
 
   readonly materialsCode = `<!-- Loại học liệu học tập (Learning Materials) -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
     <ol-icon-shape size="base" type="square" color="red" icon="download" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Video bài giảng lý thuyết</div>
-      <div class="text-xs text-gray-500">Thời lượng 24 phút · HD 1080p</div>
+      <div class="text-sm font-semibold text-heading truncate">Video bài giảng lý thuyết</div>
+      <div class="text-xs text-body-subtle">Thời lượng 24 phút · HD 1080p</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
     <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Đề thi thử THPT Quốc Gia</div>
-      <div class="text-xs text-gray-500">50 câu trắc nghiệm · 90 phút</div>
+      <div class="text-sm font-semibold text-heading truncate">Đề thi thử THPT Quốc Gia</div>
+      <div class="text-xs text-body-subtle">50 câu trắc nghiệm · 90 phút</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
     <ol-icon-shape size="base" type="square" color="green" icon="download" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Tài liệu tham khảo đính kèm</div>
-      <div class="text-xs text-gray-500">PDF tài liệu · 4.8 MB</div>
+      <div class="text-sm font-semibold text-heading truncate">Tài liệu tham khảo đính kèm</div>
+      <div class="text-xs text-body-subtle">PDF tài liệu · 4.8 MB</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-xl border border-default">
     <ol-icon-shape size="base" type="square" color="yellow" icon="bookmark" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Phiếu bài tập luyện tập nhanh</div>
-      <div class="text-xs text-gray-500">20 câu bài tập về nhà</div>
+      <div class="text-sm font-semibold text-heading truncate">Phiếu bài tập luyện tập nhanh</div>
+      <div class="text-xs text-body-subtle">20 câu bài tập về nhà</div>
     </div>
   </div>
 </div>`;

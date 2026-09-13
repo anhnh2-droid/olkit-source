@@ -15,55 +15,50 @@
 </app-doc-playground>
 
 <!-- HEADER & FIGMA GUIDELINES BOX -->
-<div
-  class="mb-10 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-xs"
->
+<div class="mb-10 bg-neutral-primary rounded-2xl border border-default p-6 md:p-8 shadow-xs">
   <div class="flex items-center gap-2 mb-2">
     <span
-      class="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2.5 py-1 rounded-md"
+      class="text-xs font-bold uppercase tracking-wider text-fg-brand bg-brand-soft px-2.5 py-1 rounded-md"
       >CƠ BẢN</span
     >
-    <span class="text-xs text-gray-500 font-mono">Figma #1149:56577</span>
+    <span class="text-xs text-body-subtle font-mono">Figma #1149:56577</span>
   </div>
 
-  <h1 class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">
-    Khung biểu tượng (Icon shape)
-  </h1>
+  <h1 class="text-3xl font-bold text-heading tracking-tight mb-2">Khung biểu tượng (Icon shape)</h1>
   <app-figma-link nodeId="1149:56577" />
-  <p class="text-base text-gray-600 dark:text-gray-300 mb-6">
+  <p class="text-base text-body mb-6">
     Nền tròn hoặc vuông bọc quanh một biểu tượng để làm nổi bật nó.
   </p>
 
-  <div class="h-px bg-gray-200 dark:bg-gray-700 my-6"></div>
+  <div class="h-px bg-neutral-tertiary my-6"></div>
 
   <!-- 3 GUIDELINES CARDS -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div
-      class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
     >
-      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
-        <ol-icon name="widget" size="sm" class="text-brand-700" />
+      <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+        <ol-icon name="widget" size="sm" class="text-fg-brand" />
         <span>Trục & thuộc tính</span>
       </div>
-      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-        <strong class="text-gray-900 dark:text-gray-200">Props:</strong> Size (<code
-          class="font-mono text-brand-700"
+      <p class="text-xs leading-relaxed text-body">
+        <strong class="text-heading">Props:</strong> Size (<code class="font-mono text-fg-brand"
           >xs, sm, base, lg, xl, 2xl</code
-        >) · Color (<code class="font-mono text-brand-700"
+        >) · Color (<code class="font-mono text-fg-brand"
           >White, Dark, Brand, Red, Gray, Green, Yellow</code
-        >) · Type (<code class="font-mono text-brand-700">Circle, Square</code>) · Icon style (đổi
+        >) · Type (<code class="font-mono text-fg-brand">Circle, Square</code>) · Icon style (đổi
         biểu tượng bên trong).
       </p>
     </div>
 
     <div
-      class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
     >
-      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
-        <ol-icon name="layers" size="sm" class="text-green-600" />
+      <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+        <ol-icon name="layers" size="sm" class="text-fg-success" />
         <span>Dùng ở màn nào</span>
       </div>
-      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+      <p class="text-xs leading-relaxed text-body">
         Đầu thẻ thống kê ở bảng điều khiển giáo viên · biểu tượng loại học liệu (video, đề thi,
         phiếu bài tập) · trạng thái trong hộp thoại xác nhận, cảnh báo · mục trong danh sách tính
         năng.
@@ -71,27 +66,27 @@
     </div>
 
     <div
-      class="p-4 bg-gray-50 dark:bg-gray-900/60 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col justify-start"
+      class="p-4 bg-neutral-secondary/60 rounded-xl border border-default flex flex-col justify-start"
     >
-      <div class="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white mb-2">
-        <ol-icon name="info" size="sm" class="text-amber-500" />
+      <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+        <ol-icon name="info" size="sm" class="text-fg-warning" />
         <span>Lưu ý khi dùng</span>
       </div>
-      <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+      <p class="text-xs leading-relaxed text-body">
         Đây chỉ là khung trang trí, không bấm được — muốn bấm thì dùng <strong>Button</strong> với
         "Icon only". Chọn màu theo ý nghĩa:
-        <span class="text-green-600 font-semibold">Green</span> cho thành công,
-        <span class="text-red-600 font-semibold">Red</span> cho lỗi hoặc quá hạn,
-        <span class="text-amber-500 font-semibold">Yellow</span> cho cảnh báo. Giữ nhất quán một
+        <span class="text-fg-success font-semibold">Green</span> cho thành công,
+        <span class="text-fg-danger font-semibold">Red</span> cho lỗi hoặc quá hạn,
+        <span class="text-fg-warning font-semibold">Yellow</span> cho cảnh báo. Giữ nhất quán một
         Type (tròn hoặc vuông) trong cùng một màn hình.
       </p>
     </div>
   </div>
 
-  <div class="h-px bg-gray-200 dark:bg-gray-700 my-6"></div>
+  <div class="h-px bg-neutral-tertiary my-6"></div>
 
-  <div class="text-xs text-gray-500">
-    <strong class="text-gray-700 dark:text-gray-300">Component trong trang này (1):</strong> •
+  <div class="text-xs text-body-subtle">
+    <strong class="text-body">Component trong trang này (1):</strong> •
     <strong>Icon Shape</strong> — nền tròn hoặc vuông bọc quanh một biểu tượng để làm nổi bật nó.
     (84 biến thể)
   </div>
@@ -115,11 +110,11 @@
   [tsCode]="iconShapeTs"
 >
   <div
-    class="flex flex-col lg:flex-row gap-8 items-center justify-between p-6 bg-gray-50/50 dark:bg-gray-900/40 rounded-xl"
+    class="flex flex-col lg:flex-row gap-8 items-center justify-between p-6 bg-neutral-secondary/50 rounded-xl"
   >
     <!-- Preview Box -->
     <div
-      class="flex-1 flex flex-col items-center justify-center p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 min-h-55 w-full shadow-xs"
+      class="flex-1 flex flex-col items-center justify-center p-8 bg-neutral-primary rounded-2xl border border-default min-h-55 w-full shadow-xs"
     >
       <ol-icon-shape
         [type]="selectedType()"
@@ -128,9 +123,7 @@
         [icon]="selectedIcon()"
       />
       <div class="mt-4 text-center">
-        <span
-          class="text-xs font-mono text-gray-500 bg-gray-100 dark:bg-gray-700 px-2.5 py-1 rounded-md"
-        >
+        <span class="text-xs font-mono text-body-subtle bg-neutral-tertiary px-2.5 py-1 rounded-md">
           &lt;ol-icon-shape type="{{ selectedType() }}" size="{{ selectedSize() }}" color="{{
             selectedColor()
           }}" icon="{{ selectedIcon() }}" /&gt;
@@ -142,8 +135,7 @@
     <div class="w-full lg:w-80 flex flex-col gap-4 text-sm">
       <!-- Shape Type -->
       <div>
-        <label
-          class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5"
+        <label class="block text-xs font-semibold text-body uppercase tracking-wider mb-1.5"
           >Hình dạng (Type)</label
         >
         <div class="grid grid-cols-2 gap-2">
@@ -155,12 +147,9 @@
               [class.bg-brand-700]="selectedType() === t"
               [class.text-white]="selectedType() === t"
               [class.border-brand-700]="selectedType() === t"
-              [class.bg-white]="selectedType() !== t"
-              [class.dark:bg-gray-800]="selectedType() !== t"
-              [class.text-gray-700]="selectedType() !== t"
-              [class.dark:text-gray-300]="selectedType() !== t"
-              [class.border-gray-200]="selectedType() !== t"
-              [class.dark:border-gray-700]="selectedType() !== t"
+              [class.bg-neutral-primary]="selectedType() !== t"
+              [class.text-body]="selectedType() !== t"
+              [class.border-default]="selectedType() !== t"
             >
               {{ t }}
             </button>
@@ -170,8 +159,7 @@
 
       <!-- Size -->
       <div>
-        <label
-          class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5"
+        <label class="block text-xs font-semibold text-body uppercase tracking-wider mb-1.5"
           >Kích thước (Size)</label
         >
         <div class="grid grid-cols-3 gap-1.5">
@@ -183,12 +171,9 @@
               [class.bg-brand-700]="selectedSize() === s"
               [class.text-white]="selectedSize() === s"
               [class.border-brand-700]="selectedSize() === s"
-              [class.bg-white]="selectedSize() !== s"
-              [class.dark:bg-gray-800]="selectedSize() !== s"
-              [class.text-gray-700]="selectedSize() !== s"
-              [class.dark:text-gray-300]="selectedSize() !== s"
-              [class.border-gray-200]="selectedSize() !== s"
-              [class.dark:border-gray-700]="selectedSize() !== s"
+              [class.bg-neutral-primary]="selectedSize() !== s"
+              [class.text-body]="selectedSize() !== s"
+              [class.border-default]="selectedSize() !== s"
             >
               {{ s }}
             </button>
@@ -198,8 +183,7 @@
 
       <!-- Color -->
       <div>
-        <label
-          class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5"
+        <label class="block text-xs font-semibold text-body uppercase tracking-wider mb-1.5"
           >Màu sắc (Color)</label
         >
         <div class="grid grid-cols-4 gap-1.5">
@@ -211,12 +195,9 @@
               [class.bg-brand-700]="selectedColor() === c"
               [class.text-white]="selectedColor() === c"
               [class.border-brand-700]="selectedColor() === c"
-              [class.bg-white]="selectedColor() !== c"
-              [class.dark:bg-gray-800]="selectedColor() !== c"
-              [class.text-gray-700]="selectedColor() !== c"
-              [class.dark:text-gray-300]="selectedColor() !== c"
-              [class.border-gray-200]="selectedColor() !== c"
-              [class.dark:border-gray-700]="selectedColor() !== c"
+              [class.bg-neutral-primary]="selectedColor() !== c"
+              [class.text-body]="selectedColor() !== c"
+              [class.border-default]="selectedColor() !== c"
             >
               {{ c }}
             </button>
@@ -226,8 +207,7 @@
 
       <!-- Icon Select -->
       <div>
-        <label
-          class="block text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5"
+        <label class="block text-xs font-semibold text-body uppercase tracking-wider mb-1.5"
           >Biểu tượng (Icon)</label
         >
         <div class="flex flex-wrap gap-2">
@@ -252,12 +232,9 @@
               [class.bg-brand-700]="selectedIcon() === ic"
               [class.text-white]="selectedIcon() === ic"
               [class.border-brand-700]="selectedIcon() === ic"
-              [class.bg-white]="selectedIcon() !== ic"
-              [class.dark:bg-gray-800]="selectedIcon() !== ic"
-              [class.text-gray-700]="selectedIcon() !== ic"
-              [class.dark:text-gray-300]="selectedIcon() !== ic"
-              [class.border-gray-200]="selectedIcon() !== ic"
-              [class.dark:border-gray-700]="selectedIcon() !== ic"
+              [class.bg-neutral-primary]="selectedIcon() !== ic"
+              [class.text-body]="selectedIcon() !== ic"
+              [class.border-default]="selectedIcon() !== ic"
             >
               <ol-icon [name]="ic" size="xs" />
             </button>
@@ -309,52 +286,52 @@
   [htmlCode]="sizesCode"
   [tsCode]="iconShapeTs"
 >
-  <div class="flex flex-wrap items-end gap-8 p-4 bg-gray-50/50 dark:bg-gray-900/40 rounded-xl">
+  <div class="flex flex-wrap items-end gap-8 p-4 bg-neutral-secondary/50 rounded-xl">
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="xs" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">xs</span>
-        <span class="block text-2xs text-gray-400">16px (icon 10)</span>
+        <span class="text-xs font-mono font-bold text-heading">xs</span>
+        <span class="block text-2xs text-fg-disabled">16px (icon 10)</span>
       </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="sm" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">sm</span>
-        <span class="block text-2xs text-gray-400">24px (icon 16)</span>
+        <span class="text-xs font-mono font-bold text-heading">sm</span>
+        <span class="block text-2xs text-fg-disabled">24px (icon 16)</span>
       </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="base" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">base</span>
-        <span class="block text-2xs text-gray-400">36px (icon 20)</span>
+        <span class="text-xs font-mono font-bold text-heading">base</span>
+        <span class="block text-2xs text-fg-disabled">36px (icon 20)</span>
       </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="lg" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">lg</span>
-        <span class="block text-2xs text-gray-400">48px (icon 28)</span>
+        <span class="text-xs font-mono font-bold text-heading">lg</span>
+        <span class="block text-2xs text-fg-disabled">48px (icon 28)</span>
       </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="xl" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">xl</span>
-        <span class="block text-2xs text-gray-400">64px (icon 36)</span>
+        <span class="text-xs font-mono font-bold text-heading">xl</span>
+        <span class="block text-2xs text-fg-disabled">64px (icon 36)</span>
       </div>
     </div>
 
     <div class="flex flex-col items-center gap-2">
       <ol-icon-shape size="2xl" icon="star" color="brand" />
       <div class="text-center">
-        <span class="text-xs font-mono font-bold text-gray-800 dark:text-gray-200">2xl</span>
-        <span class="block text-2xs text-gray-400">96px (icon 56)</span>
+        <span class="text-xs font-mono font-bold text-heading">2xl</span>
+        <span class="block text-2xs text-fg-disabled">96px (icon 56)</span>
       </div>
     </div>
   </div>
@@ -368,23 +345,21 @@
   [tsCode]="iconShapeTs"
 >
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4">
-    <div
-      class="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4"
-    >
+    <div class="p-4 bg-neutral-primary rounded-xl border border-default flex items-center gap-4">
       <ol-icon-shape type="circle" size="lg" icon="star" color="brand" />
       <div>
-        <h4 class="text-sm font-semibold text-gray-900 dark:text-white">Hình tròn (Circle)</h4>
-        <p class="text-xs text-gray-500 font-mono">type="circle" · borderRadius: 9999px</p>
+        <h4 class="text-sm font-semibold text-heading">Hình tròn (Circle)</h4>
+        <p class="text-xs text-body-subtle font-mono">type="circle" · borderRadius: 9999px</p>
       </div>
     </div>
 
-    <div
-      class="p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4"
-    >
+    <div class="p-4 bg-neutral-primary rounded-xl border border-default flex items-center gap-4">
       <ol-icon-shape type="square" size="lg" icon="star" color="brand" />
       <div>
-        <h4 class="text-sm font-semibold text-gray-900 dark:text-white">Hình vuông (Square)</h4>
-        <p class="text-xs text-gray-500 font-mono">type="square" · bo góc theo tỷ lệ kích thước</p>
+        <h4 class="text-sm font-semibold text-heading">Hình vuông (Square)</h4>
+        <p class="text-xs text-body-subtle font-mono">
+          type="square" · bo góc theo tỷ lệ kích thước
+        </p>
       </div>
     </div>
   </div>
@@ -398,73 +373,59 @@
   [tsCode]="iconShapeTs"
 >
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-2">
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="brand" icon="star" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Brand</span>
-        <span class="text-[11px] text-gray-400 font-mono">Thương hiệu</span>
+        <span class="text-xs font-semibold text-heading block">Brand</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Thương hiệu</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="green" icon="check" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Green</span>
-        <span class="text-[11px] text-gray-400 font-mono">Thành công</span>
+        <span class="text-xs font-semibold text-heading block">Green</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Thành công</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="red" icon="clock" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Red</span>
-        <span class="text-[11px] text-gray-400 font-mono">Lỗi / Quá hạn</span>
+        <span class="text-xs font-semibold text-heading block">Red</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Lỗi / Quá hạn</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="yellow" icon="bell" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Yellow</span>
-        <span class="text-[11px] text-gray-400 font-mono">Cảnh báo</span>
+        <span class="text-xs font-semibold text-heading block">Yellow</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Cảnh báo</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="gray" icon="folder" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Gray</span>
-        <span class="text-[11px] text-gray-400 font-mono">Trung tính</span>
+        <span class="text-xs font-semibold text-heading block">Gray</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Trung tính</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="dark" icon="shield-check" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">Dark</span>
-        <span class="text-[11px] text-gray-400 font-mono">Tối nổi bật</span>
+        <span class="text-xs font-semibold text-heading block">Dark</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Tối nổi bật</span>
       </div>
     </div>
 
-    <div
-      class="p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-3"
-    >
+    <div class="p-3.5 bg-neutral-primary rounded-xl border border-default flex items-center gap-3">
       <ol-icon-shape size="base" color="white" icon="star" />
       <div>
-        <span class="text-xs font-semibold text-gray-900 dark:text-white block">White</span>
-        <span class="text-[11px] text-gray-400 font-mono">Trắng có viền</span>
+        <span class="text-xs font-semibold text-heading block">White</span>
+        <span class="text-[11px] text-fg-disabled font-mono">Trắng có viền</span>
       </div>
     </div>
   </div>
@@ -480,107 +441,103 @@
   <div class="space-y-8 p-2">
     <!-- Mẫu A: Thẻ thống kê dashboard giáo viên -->
     <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-3"
+      <span class="text-xs font-bold uppercase tracking-wider text-body-subtle block mb-3"
         >Mẫu A: Thẻ thống kê bảng điều khiển giáo viên</span
       >
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Thẻ 1 -->
         <div
-          class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
           <div>
-            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Tổng học sinh</p>
-            <h4 class="text-xl font-bold text-gray-900 dark:text-white">1,248</h4>
+            <p class="text-xs text-body-subtle font-medium">Tổng học sinh</p>
+            <h4 class="text-xl font-bold text-heading">1,248</h4>
           </div>
         </div>
 
         <!-- Thẻ 2 -->
         <div
-          class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="green" icon="check" />
           <div>
-            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Bài đã chấm xong</p>
-            <h4 class="text-xl font-bold text-gray-900 dark:text-white">98.5%</h4>
+            <p class="text-xs text-body-subtle font-medium">Bài đã chấm xong</p>
+            <h4 class="text-xl font-bold text-heading">98.5%</h4>
           </div>
         </div>
 
         <!-- Thẻ 3 -->
         <div
-          class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="red" icon="clock" />
           <div>
-            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Bài tập quá hạn</p>
-            <h4 class="text-xl font-bold text-gray-900 dark:text-white">12 bài</h4>
+            <p class="text-xs text-body-subtle font-medium">Bài tập quá hạn</p>
+            <h4 class="text-xl font-bold text-heading">12 bài</h4>
           </div>
         </div>
 
         <!-- Thẻ 4 -->
         <div
-          class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4 shadow-xs"
+          class="p-5 bg-neutral-primary rounded-xl border border-default flex items-center gap-4 shadow-xs"
         >
           <ol-icon-shape size="lg" type="circle" color="yellow" icon="star" />
           <div>
-            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Học sinh giỏi</p>
-            <h4 class="text-xl font-bold text-gray-900 dark:text-white">342 em</h4>
+            <p class="text-xs text-body-subtle font-medium">Học sinh giỏi</p>
+            <h4 class="text-xl font-bold text-heading">342 em</h4>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Mẫu B: Phân loại học liệu học tập -->
-    <div class="pt-6 border-t border-gray-200 dark:border-gray-700">
-      <span class="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-3"
+    <div class="pt-6 border-t border-default">
+      <span class="text-xs font-bold uppercase tracking-wider text-body-subtle block mb-3"
         >Mẫu B: Biểu tượng loại học liệu học tập (Square Shape)</span
       >
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div
-          class="flex items-center gap-3 p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
         >
           <ol-icon-shape size="base" type="square" color="red" icon="play" />
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">
-              Video bài giảng lý thuyết
-            </div>
-            <div class="text-xs text-gray-500">Thời lượng 24 phút · HD 1080p</div>
+            <div class="text-sm font-semibold text-heading truncate">Video bài giảng lý thuyết</div>
+            <div class="text-xs text-body-subtle">Thời lượng 24 phút · HD 1080p</div>
           </div>
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
         >
           <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">
-              Đề thi thử THPT Quốc Gia
-            </div>
-            <div class="text-xs text-gray-500">50 câu trắc nghiệm · 90 phút</div>
+            <div class="text-sm font-semibold text-heading truncate">Đề thi thử THPT Quốc Gia</div>
+            <div class="text-xs text-body-subtle">50 câu trắc nghiệm · 90 phút</div>
           </div>
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
         >
           <ol-icon-shape size="base" type="square" color="green" icon="download" />
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">
+            <div class="text-sm font-semibold text-heading truncate">
               Tài liệu tham khảo đính kèm
             </div>
-            <div class="text-xs text-gray-500">PDF tài liệu · 4.8 MB</div>
+            <div class="text-xs text-body-subtle">PDF tài liệu · 4.8 MB</div>
           </div>
         </div>
 
         <div
-          class="flex items-center gap-3 p-3.5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+          class="flex items-center gap-3 p-3.5 bg-neutral-primary rounded-xl border border-default"
         >
           <ol-icon-shape size="base" type="square" color="yellow" icon="bookmark" />
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">
+            <div class="text-sm font-semibold text-heading truncate">
               Phiếu bài tập luyện tập nhanh
             </div>
-            <div class="text-xs text-gray-500">20 câu bài tập về nhà</div>
+            <div class="text-xs text-body-subtle">20 câu bài tập về nhà</div>
           </div>
         </div>
       </div>
