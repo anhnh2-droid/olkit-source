@@ -21,7 +21,7 @@ export type AlertLayout = 'default' | 'complex' | 'small' | 'border-top';
  */
 export type AlertVariant = 'subtle' | 'solid' | 'bordered' | 'accent-left';
 
-export type AlertRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type AlertRounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
 
 /** Giữ cho mã cũ import được. Dùng AlertType cho code mới. */
 export type AlertColor = AlertType;
@@ -56,7 +56,6 @@ const RADIUS: Record<AlertRounded, string> = {
   sm: 'rounded-sm',
   md: 'rounded-md',
   lg: 'rounded-lg',
-  xl: 'rounded-md',
   full: 'rounded-full',
 };
 

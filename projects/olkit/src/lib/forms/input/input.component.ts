@@ -2,7 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input, model } from '@ang
 import { FormsModule } from '@angular/forms';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
-export type InputState = 'default' | 'error' | 'success' | 'warning';
+/**
+ * Figma `ol-input` #1149:46826 trục `State` có bảy giá trị:
+ * `Initial | Focus/Typing | Filled | Disabled | Read-only | Success | Danger`
+ * — **không có `warning`**. Giá trị đó từng nằm trong union mà template không
+ * có nhánh nào, nên `state="warning"` render y hệt `default`. Đã xoá.
+ */
+export type InputState = 'default' | 'error' | 'success';
 
 let nextInputId = 0;
 

@@ -49,7 +49,9 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
     success: 'border-success',
   };
 
-  const VARIANTS: FloatingLabelVariant[] = ['outlined', 'filled', 'standard'];
+  // `standard` đã xoá khỏi union: Figma #1149:50454 trục `Type` chỉ có
+  // Default | With background | Bordered, và template không có nhánh nào cho nó.
+  const VARIANTS: FloatingLabelVariant[] = ['outlined', 'filled'];
 
   for (const variant of VARIANTS) {
     for (const [state, expected] of Object.entries(EXPECTED) as [FloatingLabelState, string][]) {

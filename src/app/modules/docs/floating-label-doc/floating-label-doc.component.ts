@@ -37,7 +37,7 @@ export class FloatingLabelDocComponent {
     {
       name: 'variant',
       type: 'select',
-      options: ['outlined', 'filled', 'standard'],
+      options: ['outlined', 'filled'],
       value: 'outlined',
       default: 'outlined',
     },
@@ -65,7 +65,7 @@ export class FloatingLabelDocComponent {
   /** `value` là `model()` hai chiều nên giữ riêng, không đưa vào playground. */
   readonly pgValue = signal<string>('');
 
-  readonly matrixVariants = ['outlined', 'filled', 'standard'];
+  readonly matrixVariants = ['outlined', 'filled'];
   readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
   readonly matrixStates = ['default', 'error', 'success'];
 
@@ -167,7 +167,7 @@ export class MyFormComponent {
     },
     {
       name: 'variant',
-      type: "'outlined' | 'filled' | 'standard'",
+      type: "'outlined' | 'filled'",
       default: "'outlined'",
       description:
         'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',

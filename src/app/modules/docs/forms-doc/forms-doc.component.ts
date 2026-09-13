@@ -69,7 +69,7 @@ export class FormsDocComponent {
     {
       name: 'state',
       type: 'select',
-      options: ['default', 'error', 'success', 'warning'],
+      options: ['default', 'error', 'success'],
       value: 'default',
       default: 'default',
       hint: 'Bốn trạng thái — warning từng bị bỏ sót khỏi bảng API',
@@ -84,7 +84,7 @@ export class FormsDocComponent {
   readonly pgState = signal<Record<string, string | number | boolean>>({});
 
   readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
-  readonly matrixStates = ['default', 'error', 'success', 'warning'];
+  readonly matrixStates = ['default', 'error', 'success'];
 
   readonly inputStateHints: Record<string, string> = {
     default: 'Chưa xác thực',
@@ -863,7 +863,7 @@ export class MyComponent {
     },
     {
       name: 'state',
-      type: "'default' | 'error' | 'success' | 'warning'",
+      type: "'default' | 'error' | 'success'",
       default: "'default'",
       description: 'Trạng thái viền xác thực dữ liệu.',
     },

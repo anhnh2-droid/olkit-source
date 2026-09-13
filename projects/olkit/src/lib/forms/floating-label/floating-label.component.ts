@@ -11,7 +11,13 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../../icon/icon.component';
 
-export type FloatingLabelVariant = 'outlined' | 'filled' | 'standard';
+/**
+ * Figma `ol-floating-label` #1149:50454 trục `Type` chỉ có
+ * `Default | With background | Bordered` — ánh xạ sang `outlined`/`filled`.
+ * `standard` không có trong thiết kế và template cũng **không có nhánh nào**
+ * cho nó (grep ra 0 lượt), nên truyền vào là ra y hệt `outlined`. Đã xoá.
+ */
+export type FloatingLabelVariant = 'outlined' | 'filled';
 /**
  * Figma `ol-floating-label` (#1149:50454) có `Size=[sm|base|lg|xl]`; code
  * trước đây thiếu `xl`. Đo trên Figma, `xl` giống hệt `lg` trừ chiều cao

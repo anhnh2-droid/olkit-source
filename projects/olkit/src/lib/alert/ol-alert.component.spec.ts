@@ -284,8 +284,11 @@ describe('OlAlertComponent', () => {
       expect(alert?.classList.contains('rounded-md')).toBe(true);
     });
 
+    // `xl` đã xoá khỏi AlertRounded: Figma #1146:15151 đo 20 variant chỉ ra bo
+    // {12, 9999, 0}, không có 24px. Trước đây `xl` map lén sang `rounded-md`
+    // nên API hứa 24px mà trả 12px.
     it('should apply rounded-md (12px theo Figma ol-alert)', () => {
-      fixture.componentRef.setInput('rounded', 'xl');
+      fixture.componentRef.setInput('rounded', 'md');
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
@@ -559,7 +562,7 @@ describe('OlAlertComponent', () => {
       fixture.componentRef.setInput('title', 'Cảnh báo');
       fixture.componentRef.setInput('icon', true);
       fixture.componentRef.setInput('dismissible', true);
-      fixture.componentRef.setInput('rounded', 'xl');
+      fixture.componentRef.setInput('rounded', 'md');
       fixture.detectChanges();
 
       const alert = compiled.querySelector('[role="alert"]');
