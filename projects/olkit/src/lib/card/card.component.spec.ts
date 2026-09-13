@@ -95,4 +95,97 @@ describe('CardComponent — nền loại trừ theo biến thể', () => {
       expect({ v, mauTho: rawColors ?? [] }).toEqual({ v, mauTho: [] });
     }
   });
+
+  /**
+   * Sáu giá trị `rounded` phải cho ra sáu class KHÁC NHAU.
+   *
+   * Template từng khai **ba** `[class.rounded-md]` trùng tên:
+   *
+   *   [class.rounded-md]="rounded() === 'md'"
+   *   [class.rounded-md]="rounded() === 'xl'"    <- đè
+   *   [class.rounded-md]="rounded() === '2xl'"   <- đè tiếp, cái cuối thắng
+   *
+   * Angular gộp binding trùng tên và **cái cuối thắng**, hai cái trước mất im
+   * lặng — đúng bẫy [[angular-class-binding-trung-ten-bi-gop]]. Hậu quả đo
+   * được trên `/card`: `rounded="xl"` ra **0px**, mà `xl` là **mặc định** của
+   * component, nên thẻ mặc định không có bo góc nào.
+   *
+   * Figma chuẩn là 12px (`rounded-md`), ngoại lệ 16px — nên `xl`/`2xl` vẫn ánh
+   * xạ xuống `rounded-md`, nhưng phải là MỘT binding gộp điều kiện bằng `||`,
+   * không phải ba binding cùng tên.
+   */
+  describe('rounded: sáu giá trị, không binding nào bị đè', () => {
+    it('mỗi giá trị sinh đúng một class bo góc và không mất giá trị nào', () => {
+      const co: Record<string, string> = {
+        none: 'rounded-none',
+        sm: 'rounded-sm',
+        md: 'rounded-md',
+        lg: 'rounded-lg',
+        xl: 'rounded-md',
+        '2xl': 'rounded-md',
+      };
+
+      // ĐỐI CHỨNG DƯƠNG: phép đo thấy được khác biệt chắc chắn có.
+      setInputs({ rounded: 'none' });
+      const a = classes();
+      setInputs({ rounded: 'sm' });
+      expect(classes()).not.toBe(a);
+
+      const thieu: string[] = [];
+      for (const [gt, cls] of Object.entries(co)) {
+        setInputs({ rounded: gt });
+        const c = classes().split(/\s+/);
+        if (!c.includes(cls)) thieu.push(`${gt} -> thiếu ${cls}`);
+      }
+      expect(thieu).toEqual([]);
+    });
+
+    it('mặc định (xl) vẫn có bo góc', () => {
+      setInputs({});
+      expect(classes().split(/\s+/)).toContain('rounded-md');
+    });
+  });
+  /**
+   * `flat` và `outline` từng là variant CHẾT: khai trong `CardVariant`, bảng
+   * API docs mô tả rõ, ma trận trang `/card` trưng bày cả hai — mà template
+   * **không đọc chúng lần nào**, chỉ đọc `interactive`/`selected`/`disabled`.
+   *
+   * Figma `ol-card` #1149:34153 không có trục kiểu tô nào (`Type` là 16 BỐ CỤC:
+   * With Image, Login form, Pricing card…), nên hai giá trị này **không có
+   * nguồn thiết kế**. Chúng là quy ước của code; đặc tả duy nhất là chữ trong
+   * bảng API, và spec này khoá đúng theo đó:
+   *
+   *   flat    "Không bóng, không viền"
+   *   outline "Chỉ viền, không bóng"
+   */
+  describe('variant flat và outline phải nối dây thật', () => {
+    it('flat bỏ cả viền lẫn bóng', () => {
+      // ĐỐI CHỨNG DƯƠNG: mặc định có viền và có bóng.
+      setInputs({ variant: 'default', shadow: 'md' });
+      const md = classes().split(/\s+/);
+      expect(md).toContain('border-default');
+      expect(md).toContain('shadow-md');
+
+      setInputs({ variant: 'flat', shadow: 'md' });
+      const c = classes().split(/\s+/);
+      expect(c).toContain('border-0');
+      expect(c).not.toContain('shadow-md');
+    });
+
+    it('outline giữ viền, bỏ bóng', () => {
+      setInputs({ variant: 'outline', shadow: 'md' });
+      const c = classes().split(/\s+/);
+      expect(c).toContain('border-default');
+      expect(c).not.toContain('shadow-md');
+      expect(c).not.toContain('border-0');
+    });
+
+    it('sáu variant cho ra sáu tập class khác nhau', () => {
+      const tap = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'].map((v) => {
+        setInputs({ variant: v, shadow: 'md' });
+        return classes();
+      });
+      expect(new Set(tap).size).toBe(6);
+    });
+  });
 });
