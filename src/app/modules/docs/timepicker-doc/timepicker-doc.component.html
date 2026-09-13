@@ -1,3 +1,23 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-timepicker"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-timepicker"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-timepicker
+    [label]="$any(pgState()['label'])"
+    [format]="$any(pgState()['format'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [addonType]="$any(pgState()['addonType'])"
+    [minuteStep]="$any(pgState()['minuteStep'])"
+    [showPresets]="$any(pgState()['showPresets'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn giờ (Timepicker)</h1>
@@ -419,6 +439,37 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Timepicker API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận State × Size"
+      description="Ba trạng thái xác thực × bốn bậc kích thước."
+      rowLabel="State / Size"
+      [rows]="matrixStates"
+      [columns]="matrixSizes"
+      [rowHints]="stateHints"
+    >
+      <ng-template #cell let-trangThai let-co="col">
+        <ol-timepicker [state]="$any(trangThai)" [size]="$any(co)" label="Giờ" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
+    <app-doc-variant-matrix
+      title="Ma trận State × Khối phụ"
+      description="Ba vị trí khối phụ (addon) trên từng trạng thái. none là không có khối phụ."
+      rowLabel="State / Addon"
+      [rows]="matrixStates"
+      [columns]="matrixAddons"
+      [rowHints]="stateHints"
+    >
+      <ng-template #cell let-trangThai let-phu="col">
+        <ol-timepicker
+          [state]="$any(trangThai)"
+          [addonType]="$any(phu)"
+          addonText="giờ"
+          label="Giờ"
+        />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="TimepickerComponent (ol-timepicker)"
       [properties]="timepickerApiProperties"

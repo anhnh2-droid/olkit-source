@@ -1,3 +1,23 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-dropdown"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-dropdown"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-dropdown
+    [label]="$any(pgState()['label'])"
+    [placement]="$any(pgState()['placement'])"
+    [trigger]="$any(pgState()['trigger'])"
+    [disabled]="$any(pgState()['disabled'])"
+  >
+    <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" />
+    <ol-dropdown-item icon="cog" label="Cài đặt" />
+    <ol-dropdown-item icon="arrow-right" label="Đăng xuất" [danger]="true" />
+  </ol-dropdown>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Menu thả xuống (Dropdowns)</h1>
@@ -1292,6 +1312,22 @@
 <div class="space-y-8 mt-12 pt-8 border-t border-default">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Dropdown Component API (ol-dropdown)</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Trigger × Placement"
+      description="Ba cách mở × tám hướng neo. Bấm (hoặc di chuột / chuột phải) vào từng ô để thấy menu bung đúng hướng."
+      rowLabel="Trigger / Placement"
+      [rows]="matrixTriggers"
+      [columns]="matrixPlacements"
+      [rowHints]="triggerHints"
+    >
+      <ng-template #cell let-cachMo let-huong="col">
+        <ol-dropdown [trigger]="$any(cachMo)" [placement]="$any(huong)" label="Mở">
+          <ol-dropdown-item icon="user" label="Hồ sơ" />
+          <ol-dropdown-item icon="cog" label="Cài đặt" />
+        </ol-dropdown>
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="ol-dropdown"
       [properties]="dropdownProperties"

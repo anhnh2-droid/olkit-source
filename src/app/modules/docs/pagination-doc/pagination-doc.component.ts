@@ -2,6 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { PaginationComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -19,11 +24,71 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './pagination-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginationDocComponent {
+  /**
+   * Chỉ đưa `type` vào playground. `variant` là **bí danh dự phòng**:
+   * `effectiveType()` lấy `type` trước, chỉ rơi về `variant` khi `type` là
+   * `'default'`; thêm hai giá trị riêng `grouped`→`default` và
+   * `separated`→`text-buttons`. Bày cả hai sẽ thành hai nút bấm tranh nhau.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      type: 'select',
+      options: [
+        'default',
+        'arrows',
+        'dropdown-buttons',
+        'text-buttons',
+        'two-buttons',
+        'buttons-helper',
+        'with-dropdown',
+        'with-input',
+        'simple-input',
+      ],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'total', type: 'number', value: 100, default: 100, min: 0, max: 1000 },
+    { name: 'pageSize', type: 'number', value: 10, default: 10, min: 1, max: 100 },
+    { name: 'showText', type: 'boolean', value: true, default: true },
+    { name: 'showInfo', type: 'boolean', value: false, default: false },
+    { name: 'showSizeChanger', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgPage = signal<number>(1);
+
+  readonly matrixTypes = [
+    'default',
+    'arrows',
+    'dropdown-buttons',
+    'text-buttons',
+    'two-buttons',
+    'buttons-helper',
+    'with-dropdown',
+    'with-input',
+    'simple-input',
+  ];
+
+  readonly typeHints: Record<string, string> = {
+    default: 'Dãy số trang đầy đủ',
+    arrows: 'Chỉ hai mũi tên trước/sau',
+    'dropdown-buttons': 'Nút kèm menu chọn trang',
+    'text-buttons': 'Nút chữ Trước/Sau',
+    'two-buttons': 'Đúng hai nút, không có số',
+    'buttons-helper': 'Hai nút kèm dòng chú thích',
+    'with-dropdown': 'Số trang + menu chọn cỡ trang',
+    'with-input': 'Ô nhập số trang',
+    'simple-input': 'Ô nhập gọn, không có dãy số',
+  };
+
   // Signals for each individual interactive demo
   readonly page1 = signal<number>(3);
   readonly page2 = signal<number>(1);

@@ -3,6 +3,11 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TimepickerComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,11 +26,56 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimepickerDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Giờ vào lớp', default: '' },
+    { name: 'format', type: 'select', options: ['24h', '12h'], value: '24h', default: '24h' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'addonType',
+      type: 'select',
+      options: ['none', 'left', 'right'],
+      value: 'none',
+      default: 'none',
+      hint: 'Khối phụ dính bên cạnh ô nhập',
+    },
+    { name: 'minuteStep', type: 'number', value: 1, default: 1, min: 1, max: 30 },
+    { name: 'showPresets', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success'];
+  readonly matrixFormats = ['24h', '12h'];
+  readonly matrixAddons = ['none', 'left', 'right'];
+
+  readonly stateHints: Record<string, string> = {
+    default: 'Viền xám, chưa xác thực',
+    error: 'Viền đỏ — giá trị không hợp lệ',
+    success: 'Viền xanh — đã xác thực xong',
+  };
+
   // Time models
   readonly time24 = signal<string>('08:30');
   readonly time12 = signal<string>('02:45 PM');

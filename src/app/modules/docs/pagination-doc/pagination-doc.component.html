@@ -1,3 +1,22 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-pagination"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-pagination"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-pagination
+    [type]="$any(pgState()['type'])"
+    [total]="$any(pgState()['total'])"
+    [pageSize]="$any(pgState()['pageSize'])"
+    [showText]="$any(pgState()['showText'])"
+    [showInfo]="$any(pgState()['showInfo'])"
+    [showSizeChanger]="$any(pgState()['showSizeChanger'])"
+    [(pageIndex)]="pgPage"
+  />
+</app-doc-playground>
+
 <!-- Header & About Frame (Figma #5248:4260) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
@@ -174,6 +193,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Pagination Component API (ol-pagination)</h2>
+    <app-doc-variant-matrix
+      title="Ma trận chín kiểu phân trang"
+      description="Chín giá trị PaginationType, cùng bộ dữ liệu 100 mục / 10 mỗi trang. variant là bí danh dự phòng của type — xem bảng API."
+      rowLabel="Type"
+      [rows]="matrixTypes"
+      [columns]="['kết quả thật']"
+      [rowHints]="typeHints"
+    >
+      <ng-template #cell let-kieu>
+        <ol-pagination [type]="$any(kieu)" [total]="100" [pageSize]="10" [pageIndex]="2" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="PaginationComponent (ol-pagination)"
       [properties]="paginationApiProperties"

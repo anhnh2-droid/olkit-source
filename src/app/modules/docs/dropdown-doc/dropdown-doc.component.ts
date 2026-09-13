@@ -16,6 +16,11 @@ import {
   SelectOption,
   InputCounterComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -44,11 +49,67 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './dropdown-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownDocComponent {
+  /**
+   * `autoClose` kiểu là `boolean | 'inside' | 'outside'` — bốn giá trị dùng
+   * được chứ không phải hai. Playground dùng `select` với chuỗi rồi quy đổi
+   * trong template, vì control `boolean` không biểu diễn được bốn nhánh.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Menu thao tác', default: '' },
+    {
+      name: 'placement',
+      type: 'select',
+      options: [
+        'bottom-start',
+        'bottom',
+        'bottom-end',
+        'top-start',
+        'top',
+        'top-end',
+        'left',
+        'right',
+      ],
+      value: 'bottom-start',
+      default: 'bottom-start',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover', 'context'],
+      value: 'click',
+      default: 'click',
+      hint: 'context = chuột phải',
+    },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixPlacements = [
+    'bottom-start',
+    'bottom',
+    'bottom-end',
+    'top-start',
+    'top',
+    'top-end',
+    'left',
+    'right',
+  ];
+  readonly matrixTriggers = ['click', 'hover', 'context'];
+
+  readonly triggerHints: Record<string, string> = {
+    click: 'Bấm để mở — mặc định',
+    hover: 'Di chuột để mở, có độ trễ mở/đóng',
+    context: 'Chuột phải để mở, neo tại con trỏ',
+  };
+
   // Demo states
   readonly isDarkMode = signal<boolean>(false);
   readonly selectedRadio = signal<string>('business');
