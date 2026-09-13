@@ -53,7 +53,7 @@
       (click)="toggleDropdown()"
       (keydown.enter)="toggleDropdown()"
       (keydown.space)="toggleDropdown(); $event.preventDefault()"
-      class="relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none px-3.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-200"
+      class="relative flex items-center justify-between flex-1 w-full border cursor-pointer select-none px-3.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
       [class.border-default]="!isOpen() && state() === 'default'"
       [class.rounded-md]="addonType() === 'none'"
       [class.rounded-e-md]="addonType() === 'left'"

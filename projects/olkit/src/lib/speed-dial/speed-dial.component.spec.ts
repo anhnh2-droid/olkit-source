@@ -11,7 +11,10 @@ import type { SpeedDialColor } from './ol-speed-dial.interface';
  *   - brand / neutral  -> phải dùng token (Figma định nghĩa)
  *   - success/danger/warning -> CỐ Ý giữ bậc số (Figma chưa định nghĩa)
  *
- * Vòng focus giữ `focus:ring-brand-500`: Figma không bind ring cho speed-dial.
+ * Vòng focus nay dùng token `ring-brand-subtle` (#D2DCFA). Bậc số cũ không
+ * sinh CSS: đo trên phần tử mới ra #000000, y hệt class bịa — vòng focus vô
+ * hình. KHÔNG viết lại tên lớp cũ ở đây: Tailwind quét cả chú thích, nhắc tên
+ * là nó sinh CSS trở lại và phép đo "lớp này chết chưa" sẽ sai.
  */
 describe('OlSpeedDialComponent — token màu theo Figma', () => {
   let fixture: ComponentFixture<OlSpeedDialComponent>;
