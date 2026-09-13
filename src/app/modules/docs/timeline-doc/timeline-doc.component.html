@@ -13,6 +13,21 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-timeline-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-timeline-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-timeline>
+    <ol-timeline-item [title]="$any(pgState()['title'])" [date]="$any(pgState()['date'])">
+      Bài đã được chấm, xem nhận xét của giáo viên.
+    </ol-timeline-item>
+  </ol-timeline>
+</app-doc-playground>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

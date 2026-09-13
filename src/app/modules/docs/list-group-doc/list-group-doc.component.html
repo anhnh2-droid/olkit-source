@@ -14,6 +14,25 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-list-group-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-list-group-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-list-group class="max-w-sm">
+    <ol-list-group-item
+      [active]="$any(pgState()['active'])"
+      [disabled]="$any(pgState()['disabled'])"
+    >
+      Toán 12 — Chương 1
+    </ol-list-group-item>
+    <ol-list-group-item>Toán 12 — Chương 2</ol-list-group-item>
+  </ol-list-group>
+</app-doc-playground>
+
 <!-- 1. INTERACTIVE LIST WITH ACTIVE/DISABLED STATES -->
 <app-doc-example
   title="1. Danh Sách Tương Tác (Interactive List)"

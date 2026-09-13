@@ -14,6 +14,38 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-table"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-table"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-table [striped]="$any(pgState()['striped'])" [hoverable]="$any(pgState()['hoverable'])">
+    <thead>
+      <tr>
+        <th class="px-4 py-2 text-left">Học sinh</th>
+        <th class="px-4 py-2 text-left">Điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="px-4 py-2">Nguyễn An</td>
+        <td class="px-4 py-2">9,0</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2">Trần Bình</td>
+        <td class="px-4 py-2">8,5</td>
+      </tr>
+      <tr>
+        <td class="px-4 py-2">Lê Chi</td>
+        <td class="px-4 py-2">7,5</td>
+      </tr>
+    </tbody>
+  </ol-table>
+</app-doc-playground>
+
 <!-- 1. INTERACTIVE TABLE WITH TOOLBAR, FILTERS & PAGINATION -->
 <app-doc-example
   title="1. Bảng Quản Lý Bài Tập & Điểm Số (Interactive Table)"

@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@edmicro/olkit';
+// `BottomNav*` chưa được export từ public-api nên phải import theo đường dẫn.
+import { BottomNavComponent } from '../../../../../projects/olkit/src/lib/bottom-nav/bottom-nav.component';
+import { BottomNavItemComponent } from '../../../../../projects/olkit/src/lib/bottom-nav/bottom-nav-item.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -17,6 +24,9 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    BottomNavComponent,
+    BottomNavItemComponent,
   ],
   templateUrl: './bottom-nav-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -556,4 +566,20 @@ export class BottomMediaPlayerBarComponent {
       description: 'Trạng thái kích hoạt của mục (chuyển sang màu thương hiệu text-fg-brand).',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'position',
+      type: 'select',
+      options: ['fixed', 'relative'],
+      value: 'relative',
+      default: 'fixed',
+      hint: 'fixed dính đáy màn hình thật — chọn relative để xem trong khung',
+    },
+    { name: 'bordered', type: 'boolean', value: true, default: true },
+    { name: 'shadow', type: 'boolean', value: true, default: true },
+    { name: 'safeArea', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

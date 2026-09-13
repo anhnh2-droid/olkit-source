@@ -12,6 +12,26 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-bottom-nav"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-bottom-nav"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-bottom-nav
+    [position]="$any(pgState()['position'])"
+    [bordered]="$any(pgState()['bordered'])"
+    [shadow]="$any(pgState()['shadow'])"
+    [safeArea]="$any(pgState()['safeArea'])"
+  >
+    <ol-bottom-nav-item icon="home-smile" label="Trang chủ" [active]="true" />
+    <ol-bottom-nav-item icon="notebook" label="Bài tập" />
+    <ol-bottom-nav-item icon="user" label="Cá nhân" />
+  </ol-bottom-nav>
+</app-doc-playground>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5247:441) -->
 <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">

@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { ClipboardComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -18,6 +22,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './clipboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,4 +65,19 @@ export class DemoComponent {}`;
       description: 'Sau bao nhiêu mili giây thì nút quay lại biểu tượng sao chép ban đầu.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'targetValue', type: 'text', value: 'OLKIT-2026', default: '' },
+    {
+      name: 'resetAfter',
+      type: 'number',
+      value: 2000,
+      default: 2000,
+      min: 500,
+      max: 10000,
+      hint: 'Thời gian giữ trạng thái đã chép (ms)',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

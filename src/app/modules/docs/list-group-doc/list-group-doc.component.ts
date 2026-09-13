@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -60,6 +64,7 @@ interface MenuItem {
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -578,4 +583,11 @@ export class EmptyStateComponent {}`;
       description: 'Sự kiện phát ra khi người dùng bấm vào mục danh sách.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'active', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

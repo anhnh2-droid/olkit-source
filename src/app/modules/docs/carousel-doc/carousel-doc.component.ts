@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { CarouselComponent, BadgeComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
@@ -29,6 +33,7 @@ export interface PromoSlide {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -235,4 +240,11 @@ export class CarouselCustomDemoComponent {
       description: 'Hàm nhảy trực tiếp đến slide có chỉ số chỉ định.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'indicators', type: 'boolean', value: true, default: true },
+    { name: 'controls', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

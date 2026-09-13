@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -34,6 +38,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './navbar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -742,4 +747,26 @@ export class NavbarFloatingComponent {}`;
       description: 'Trạng thái kích hoạt của mục.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'brandName', type: 'text', value: 'Ôn Luyện', default: 'Ôn Luyện' },
+    {
+      name: 'sticky',
+      type: 'boolean',
+      value: false,
+      default: true,
+      hint: 'Tắt để xem gọn trong khung',
+    },
+    { name: 'bordered', type: 'boolean', value: true, default: true },
+    { name: 'fluid', type: 'boolean', value: false, default: false },
+    { name: 'showSearch', type: 'boolean', value: true, default: false },
+    {
+      name: 'searchPlaceholder',
+      type: 'text',
+      value: 'Tìm bài tập…',
+      default: 'Tìm kiếm toàn cục',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

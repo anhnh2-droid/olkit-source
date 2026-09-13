@@ -13,6 +13,25 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-gallery-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-gallery-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="max-w-xs">
+    <ol-gallery-item
+      src="https://picsum.photos/seed/olkit/600/600"
+      [alt]="$any(pgState()['alt'])"
+      [title]="$any(pgState()['title'])"
+      [subtitle]="$any(pgState()['subtitle'])"
+      [ratio]="$any(pgState()['ratio'])"
+    />
+  </div>
+</app-doc-playground>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

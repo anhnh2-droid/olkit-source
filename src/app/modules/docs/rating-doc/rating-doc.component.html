@@ -9,6 +9,25 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-rating"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-rating"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-rating
+    [rating]="$any(pgState()['rating'])"
+    [max]="$any(pgState()['max'])"
+    [type]="$any(pgState()['type'])"
+    [score]="$any(pgState()['score'])"
+    [badgeText]="$any(pgState()['badgeText'])"
+    [minLabel]="$any(pgState()['minLabel'])"
+    [maxLabel]="$any(pgState()['maxLabel'])"
+  />
+</app-doc-playground>
+
 <!-- Hướng dẫn & Quy chuẩn thiết kế -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

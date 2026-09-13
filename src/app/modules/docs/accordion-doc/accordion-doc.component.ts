@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
@@ -21,6 +25,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -312,4 +317,12 @@ export class FlushDemoComponent {}`;
       description: 'Đảo trạng thái đóng/mở của mục hiện tại.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Cách nộp bài tập', default: '' },
+    { name: 'isOpen', type: 'boolean', value: true, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

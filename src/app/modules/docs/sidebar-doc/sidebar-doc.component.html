@@ -12,6 +12,30 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-sidebar"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-sidebar"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="h-64 overflow-hidden rounded-md border border-default">
+    <ol-sidebar
+      [collapsed]="$any(pgState()['collapsed'])"
+      [collapsible]="$any(pgState()['collapsible'])"
+      [bordered]="$any(pgState()['bordered'])"
+      [width]="$any(pgState()['width'])"
+      [collapsedWidth]="$any(pgState()['collapsedWidth'])"
+    >
+      <!-- `ol-sidebar-item` KHÔNG có input `label`: nhãn đi qua nội dung lồng. -->
+      <ol-sidebar-item icon="home-smile" [active]="true">Trang chủ</ol-sidebar-item>
+      <ol-sidebar-item icon="notebook">Bài tập</ol-sidebar-item>
+      <ol-sidebar-item icon="chart-bar">Thống kê</ol-sidebar-item>
+    </ol-sidebar>
+  </div>
+</app-doc-playground>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5248:4749) -->
 <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">

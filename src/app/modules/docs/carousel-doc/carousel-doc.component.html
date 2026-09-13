@@ -13,6 +13,25 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-carousel"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-carousel"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-carousel
+    [indicators]="$any(pgState()['indicators'])"
+    [controls]="$any(pgState()['controls'])"
+    [slideCount]="3"
+  >
+    <div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
+    <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
+    <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">Trang 3</div>
+  </ol-carousel>
+</app-doc-playground>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

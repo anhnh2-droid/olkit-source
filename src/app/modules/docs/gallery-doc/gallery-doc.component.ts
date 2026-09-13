@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -25,6 +29,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './gallery-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -248,4 +253,19 @@ export class GalleryInteractiveDemoComponent {
       description: 'Sự kiện phát ra khi người dùng nhấp vào ô ảnh.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Lễ khai giảng', default: '' },
+    { name: 'subtitle', type: 'text', value: '12 ảnh', default: '' },
+    {
+      name: 'ratio',
+      type: 'select',
+      options: ['square', 'video', 'portrait', 'auto'],
+      value: 'square',
+      default: 'square',
+    },
+    { name: 'alt', type: 'text', value: 'Ảnh lễ khai giảng', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

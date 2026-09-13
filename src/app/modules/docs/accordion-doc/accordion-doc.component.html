@@ -13,6 +13,25 @@
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-accordion-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-accordion-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-accordion class="max-w-lg">
+    <ol-accordion-item
+      [title]="$any(pgState()['title'])"
+      [isOpen]="$any(pgState()['isOpen'])"
+      [disabled]="$any(pgState()['disabled'])"
+    >
+      Vào mục Bài tập, chọn bài rồi bấm Nộp. Sau khi nộp không sửa được nữa.
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-playground>
+
 <!-- 1. Default Accordion -->
 <app-doc-example
   title="1. Bordered Accordion (Mặc định - Chuẩn Figma #3282:18777)"

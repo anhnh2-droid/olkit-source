@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
@@ -19,6 +23,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -173,4 +178,24 @@ export class JumbotronDarkDemoComponent {}`;
       description: 'Khu vực đặt các nút hành động (Call-to-Action buttons).',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Học tốt hơn mỗi ngày', default: '' },
+    {
+      name: 'subtitle',
+      type: 'text',
+      value: 'Hơn 2 triệu câu hỏi bám sát chương trình.',
+      default: '',
+    },
+    { name: 'badgeText', type: 'text', value: 'Mới', default: '' },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['brand', 'dark', 'gradient', 'light'],
+      value: 'gradient',
+      default: 'gradient',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

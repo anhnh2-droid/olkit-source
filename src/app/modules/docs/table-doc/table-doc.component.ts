@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +14,7 @@ import {
   PaginationComponent,
   RatingComponent,
   ProgressComponent,
+  TableComponent,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -59,6 +64,8 @@ export interface StudentScoreRecord {
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    TableComponent,
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -821,4 +828,11 @@ import { ButtonComponent, IconComponent } from '@edmicro/olkit';
 export class EmptyStateTableComponent {
   // Không có dữ liệu, chỉ hiển thị Empty State UI
 }`;
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'striped', type: 'boolean', value: true, default: false },
+    { name: 'hoverable', type: 'boolean', value: true, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -29,6 +33,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './sidebar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -420,4 +425,14 @@ export class SidebarItemStatesComponent {}`;
       description: 'Vô hiệu hoá tương tác và làm mờ (Figma State=Disabled).',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'collapsed', type: 'boolean', value: false, default: false },
+    { name: 'collapsible', type: 'boolean', value: true, default: true },
+    { name: 'bordered', type: 'boolean', value: true, default: true },
+    { name: 'width', type: 'text', value: '260px', default: '260px' },
+    { name: 'collapsedWidth', type: 'text', value: '72px', default: '72px' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

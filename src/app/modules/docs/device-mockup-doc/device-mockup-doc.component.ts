@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -25,6 +29,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './device-mockup-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -160,4 +165,17 @@ export class TabletMockupDemoComponent {}`;
 </div>`;
 
   readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-neutral-quaternary rounded-lg animate-pulse"></div>`;
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'device',
+      type: 'select',
+      options: ['browser', 'iphone', 'tablet'],
+      value: 'browser',
+      default: 'browser',
+    },
+    { name: 'url', type: 'text', value: 'https://onluyen.vn', default: 'https://app.onluyen.vn' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

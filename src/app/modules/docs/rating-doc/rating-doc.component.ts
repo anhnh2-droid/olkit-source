@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RatingComponent, IconComponent } from '@edmicro/olkit';
@@ -18,6 +22,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './rating-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -327,4 +332,22 @@ export class CourseReviewCardDemoComponent {
         'Giá trị đang chọn ở kiểu radio-input, hai chiều. null là chưa chọn. Dãy nút chạy 0..max nên có max + 1 nút.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'rating', type: 'number', value: 4, default: 5, min: 0, max: 5 },
+    { name: 'max', type: 'number', value: 5, default: 5, min: 3, max: 10 },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'with-badge', 'radio-input'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'score', type: 'text', value: '4,2', default: '' },
+    { name: 'badgeText', type: 'text', value: '128 đánh giá', default: '' },
+    { name: 'minLabel', type: 'text', value: 'Khó hiểu', default: '' },
+    { name: 'maxLabel', type: 'text', value: 'Rất dễ hiểu', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }
