@@ -370,7 +370,7 @@
       <ol-button [outline]="true" color="success" size="base">Success Outline</ol-button>
       <ol-button [outline]="true" color="success" size="lg">Success Outline</ol-button>
       <ol-button [outline]="true" color="success" size="xl">Success Outline</ol-button>
-      <ol-button [outline]="true" [iconOnly]="true" color="success" size="base">
+      <ol-button [outline]="true" [iconOnly]="true" color="success" size="base" ariaLabel="Thích">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -389,7 +389,7 @@
       <ol-button [outline]="true" color="danger" size="base">Danger Outline</ol-button>
       <ol-button [outline]="true" color="danger" size="lg">Danger Outline</ol-button>
       <ol-button [outline]="true" color="danger" size="xl">Danger Outline</ol-button>
-      <ol-button [outline]="true" [iconOnly]="true" color="danger" size="base">
+      <ol-button [outline]="true" [iconOnly]="true" color="danger" size="base" ariaLabel="Bỏ thích">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -408,7 +408,13 @@
       <ol-button [outline]="true" color="warning" size="base">Warning Outline</ol-button>
       <ol-button [outline]="true" color="warning" size="lg">Warning Outline</ol-button>
       <ol-button [outline]="true" color="warning" size="xl">Warning Outline</ol-button>
-      <ol-button [outline]="true" [iconOnly]="true" color="warning" size="base">
+      <ol-button
+        [outline]="true"
+        [iconOnly]="true"
+        color="warning"
+        size="base"
+        ariaLabel="Đánh dấu"
+      >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -427,7 +433,7 @@
       <ol-button [outline]="true" color="brand" size="base">Primary Outline</ol-button>
       <ol-button [outline]="true" color="brand" size="lg">Primary Outline</ol-button>
       <ol-button [outline]="true" color="brand" size="xl">Primary Outline</ol-button>
-      <ol-button [outline]="true" [iconOnly]="true" color="brand" size="base">
+      <ol-button [outline]="true" [iconOnly]="true" color="brand" size="base" ariaLabel="Yêu thích">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -448,27 +454,27 @@
   [htmlCode]="logoInsideCode"
 >
   <div class="flex flex-wrap items-center gap-4">
-    <ol-button [iconOnly]="true" size="xs" color="secondary">
+    <ol-button [iconOnly]="true" size="xs" color="secondary" ariaLabel="Huy hiệu">
       <svg class="w-4 h-4 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z" />
       </svg>
     </ol-button>
-    <ol-button [iconOnly]="true" size="sm" color="secondary">
+    <ol-button [iconOnly]="true" size="sm" color="secondary" ariaLabel="Huy hiệu">
       <svg class="w-4.5 h-4.5 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z" />
       </svg>
     </ol-button>
-    <ol-button [iconOnly]="true" size="base" color="secondary">
+    <ol-button [iconOnly]="true" size="base" color="secondary" ariaLabel="Huy hiệu">
       <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z" />
       </svg>
     </ol-button>
-    <ol-button [iconOnly]="true" size="lg" color="secondary">
+    <ol-button [iconOnly]="true" size="lg" color="secondary" ariaLabel="Huy hiệu">
       <svg class="w-5.5 h-5.5 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z" />
       </svg>
     </ol-button>
-    <ol-button [iconOnly]="true" size="xl" color="secondary">
+    <ol-button [iconOnly]="true" size="xl" color="secondary" ariaLabel="Huy hiệu">
       <svg class="w-6 h-6 text-orange-500" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L2 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-3z" />
       </svg>
@@ -490,7 +496,7 @@
           <ol-button [pill]="false" color="brand">Standard Button</ol-button>
           <ol-button [pill]="false" color="success">Success 12px</ol-button>
           <ol-button [pill]="false" color="danger">Danger 12px</ol-button>
-          <ol-button [pill]="false" [iconOnly]="true" color="secondary">
+          <ol-button [pill]="false" [iconOnly]="true" color="secondary" ariaLabel="Thích">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -511,7 +517,7 @@
           <ol-button [pill]="true" color="brand">Pill Button</ol-button>
           <ol-button [pill]="true" color="success">Success Pill</ol-button>
           <ol-button [pill]="true" color="danger">Danger Pill</ol-button>
-          <ol-button [pill]="true" [iconOnly]="true" color="secondary">
+          <ol-button [pill]="true" [iconOnly]="true" color="secondary" ariaLabel="Thích">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
@@ -562,7 +568,13 @@
       <ol-button color="brand" size="base" [outline]="outlineToggle()">Brand</ol-button>
       <ol-button color="secondary" size="base" [outline]="outlineToggle()">Secondary</ol-button>
       <ol-button color="danger" size="base" [outline]="outlineToggle()">Danger</ol-button>
-      <ol-button color="brand" size="base" [iconOnly]="true" [outline]="outlineToggle()">
+      <ol-button
+        color="brand"
+        size="base"
+        [iconOnly]="true"
+        [outline]="outlineToggle()"
+        ariaLabel="Thêm mới"
+      >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             stroke-linecap="round"
@@ -627,7 +639,7 @@
       </ol-button>
     }
     @case ('Chỉ icon') {
-      <ol-button [pill]="true" [color]="mau" [size]="sz" [iconOnly]="true">
+      <ol-button [pill]="true" [color]="mau" [size]="sz" [iconOnly]="true" ariaLabel="Yêu thích">
         <ol-icon name="heart" />
       </ol-button>
     }
