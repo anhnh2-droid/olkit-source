@@ -9,6 +9,7 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocApiProperty,
   DocApiEvent,
@@ -27,6 +28,7 @@ import {
     ButtonComponent,
     DownloadAppButtonComponent,
     DocExampleComponent,
+    DocVariantMatrixComponent,
     DocApiTableComponent,
     DocPlaygroundComponent,
     IconComponent,
@@ -457,4 +459,27 @@ export class InteractiveButtonDemoComponent {
       description: 'Thuộc tính target của thẻ liên kết.',
     },
   ];
+
+  // ── Ma trận nút theo màu × kích thước ─────────────────────────────────────
+
+  /**
+   * Năm kích thước thật của `ol-button`, khớp `ButtonSize`. Chú thích px lấy
+   * từ Figma.
+   */
+  readonly btnSizes = ['xs', 'sm', 'base', 'lg', 'xl'];
+  readonly btnSizeHints: Record<string, string> = {
+    xs: '32px',
+    sm: '36px',
+    base: '40px',
+    lg: '48px',
+    xl: '52px',
+  };
+
+  /**
+   * Bốn kiểu trình bày của một nút. Đây KHÔNG phải input của `ol-button` —
+   * `iconOnly`, `disabled` là input thật, còn "hai icon" và "chỉ chữ" chỉ là
+   * cách đặt nội dung vào slot `[leftIcon]`/`[rightIcon]`. Ma trận chia theo
+   * kiểu trình bày để thấy hết tổ hợp, template tự chọn nhánh.
+   */
+  readonly btnLayouts = ['Hai icon', 'Chỉ chữ', 'Vô hiệu', 'Chỉ icon'];
 }
