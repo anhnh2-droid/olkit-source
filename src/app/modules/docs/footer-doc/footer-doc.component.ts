@@ -42,6 +42,14 @@ import { FooterComponent } from '@edmicro/olkit';
 })
 export class DemoComponent {}`;
 
+  readonly fullWidthHtml = `<ol-footer [container]="false">
+  <span class="text-sm text-body">© 2026 Ôn Luyện. Bảo lưu mọi quyền.</span>
+  <ul class="flex flex-wrap items-center gap-4 text-sm text-body mt-3 md:mt-0">
+    <li><a href="#" class="hover:underline">Điều khoản</a></li>
+    <li><a href="#" class="hover:underline">Trợ giúp</a></li>
+  </ul>
+</ol-footer>`;
+
   readonly apiProperties: DocApiProperty[] = [
     {
       name: 'container',

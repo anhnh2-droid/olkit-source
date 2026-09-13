@@ -58,6 +58,21 @@
   </ol-footer>
 </app-doc-example>
 
+<app-doc-example
+  title="2. Trải hết bề ngang (container=false)"
+  description="Tắt container khi trang đã có khung bao ngoài — chân trang sẽ không giới hạn bề ngang và không căn giữa nữa."
+  [htmlCode]="fullWidthHtml"
+  [tsCode]="basicTs"
+>
+  <ol-footer [container]="false">
+    <span class="text-sm text-body">© {{ namNay }} Ôn Luyện. Bảo lưu mọi quyền.</span>
+    <ul class="flex flex-wrap items-center gap-4 text-sm text-body mt-3 md:mt-0">
+      <li><a href="#" class="hover:underline">Điều khoản</a></li>
+      <li><a href="#" class="hover:underline">Trợ giúp</a></li>
+    </ul>
+  </ol-footer>
+</app-doc-example>
+
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
