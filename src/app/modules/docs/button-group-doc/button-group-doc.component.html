@@ -1,3 +1,37 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-button-group"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-button-group"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-button-group
+    [orientation]="$any(pgState()['orientation'])"
+    [shadow]="$any(pgState()['shadow'])"
+    [fullWidth]="$any(pgState()['fullWidth'])"
+  >
+    <button
+      type="button"
+      class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+    >
+      Ngày
+    </button>
+    <button
+      type="button"
+      class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+    >
+      Tuần
+    </button>
+    <button
+      type="button"
+      class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+    >
+      Tháng
+    </button>
+  </ol-button-group>
+</app-doc-playground>
+
 <!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
@@ -674,6 +708,59 @@
     </ol-button-group>
   </app-doc-example>
 </div>
+
+<!-- Ma trận variant -->
+<app-doc-variant-matrix
+  title="Ma trận Orientation × Shadow"
+  description="Hai trục CÒN SỐNG. Orientation đổi cả hướng xếp lẫn cạnh được bo: ngang thì bo trái/phải ở hai đầu, dọc thì bo trên/dưới."
+  rowLabel="Orientation / Shadow"
+  [rows]="matrixOrientations"
+  [columns]="matrixShadows"
+  [rowHints]="huongHints"
+>
+  <ng-template #cell let-huong let-bong="col">
+    <ol-button-group [orientation]="$any(huong)" [shadow]="bong === 'true'">
+      <button
+        type="button"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+      >
+        Ngày
+      </button>
+      <button
+        type="button"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+      >
+        Tuần
+      </button>
+    </ol-button-group>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<!-- Ma trận này CỐ Ý bày một input chết, xem chú thích playgroundControls trong .ts -->
+<app-doc-variant-matrix
+  title="Ma trận Size — input đang chết ở thư viện"
+  description="ButtonGroupSize khai bốn giá trị nhưng containerClasses() của ol-button-group KHÔNG đọc this.size() lần nào (grep ra 0). Bốn ô dưới đây ra hình y hệt nhau. color cũng vậy. Lỗi thuộc projects/olkit, chưa sửa trong lô này."
+  rowLabel="Size"
+  [rows]="matrixSizes"
+  [columns]="['kết quả thật']"
+>
+  <ng-template #cell let-co>
+    <ol-button-group [size]="$any(co)">
+      <button
+        type="button"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+      >
+        {{ co }}
+      </button>
+      <button
+        type="button"
+        class="px-3 py-1.5 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary"
+      >
+        Tuần
+      </button>
+    </ol-button-group>
+  </ng-template>
+</app-doc-variant-matrix>
 
 <!-- 10. API Reference -->
 <div class="space-y-8 mt-12">

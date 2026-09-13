@@ -2,6 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { BadgeComponent, ButtonGroupComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -19,11 +24,57 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './button-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonGroupDocComponent {
+  /**
+   * Bốn `ButtonGroupSize` — lưu ý `'l'` chứ không phải `'lg'`, lệch so với mọi
+   * component khác. Đây là nợ đặt tên đã ghi nhận, KHÔNG tự đổi ở đây vì sẽ phá
+   * API đang chạy.
+   */
+  /**
+   * CHỈ ba trục còn sống. `size` và `color` là **input chết**: khai đủ kiểu, có
+   * trong bảng API, nhưng `containerClasses()` của `ol-button-group` **không
+   * đọc lần nào** (grep `this.size()` / `this.color()` ra 0). Đo DOM xác nhận
+   * ba màu cho ra hình y hệt nhau. Không đưa vào playground để khỏi dạy người
+   * đọc một nút bấm không có tác dụng.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'orientation',
+      type: 'select',
+      options: ['horizontal', 'vertical'],
+      value: 'horizontal',
+      default: 'horizontal',
+      hint: 'Hướng xếp — đổi cả cách bo góc đầu/cuối',
+    },
+    { name: 'shadow', type: 'boolean', value: true, default: true },
+    {
+      name: 'fullWidth',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Giãn hết chiều ngang',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixOrientations = ['horizontal', 'vertical'];
+  readonly matrixShadows = ['true', 'false'];
+
+  /** Hai trục chết, bày ra để thấy chúng KHÔNG đổi gì. */
+  readonly matrixSizes = ['xs', 'sm', 'base', 'l'];
+
+  readonly huongHints: Record<string, string> = {
+    horizontal: 'Xếp ngang — bo góc trái/phải ở hai đầu',
+    vertical: 'Xếp dọc — bo góc trên/dưới, dùng cho menu lọc cạnh trái',
+  };
+
   // Interactive states for examples
   readonly selectedTimeFilter = signal<string>('month');
   readonly selectedVerticalTime = signal<string>('month');
@@ -278,13 +329,18 @@ export class FilterGroupDemoComponent {
       name: 'size',
       type: "'xs' | 'sm' | 'base' | 'l'",
       default: "'sm'",
-      description: 'Kích cỡ nhóm nút: xs (28px), sm (32px), base (36px), l (44px).',
+      description:
+        '⚠️ ĐANG KHÔNG CÓ TÁC DỤNG — containerClasses() của ol-button-group không ' +
+        'đọc this.size() lần nào. Kích cỡ do nút CON tự đặt bằng padding và cỡ chữ. ' +
+        "Lưu ý bậc lớn nhất tên là 'l', không phải 'lg' như mọi component khác.",
     },
     {
       name: 'color',
       type: "'gray' | 'white' | 'brand'",
       default: "'white'",
-      description: 'Màu sắc nền và viền của nhóm nút.',
+      description:
+        '⚠️ ĐANG KHÔNG CÓ TÁC DỤNG — cùng lý do với size. Đo DOM: ba giá trị cho ' +
+        'ra hình y hệt nhau. Màu do nút CON tự đặt; xem ma trận bên trên.',
     },
     {
       name: 'shadow',

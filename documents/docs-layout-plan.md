@@ -276,6 +276,32 @@ thái, **giá trị** mới là tên icon — ngược chiều hoàn toàn. Đã
 guard vẫn gác phần còn lại. Thử phá xác nhận icon ma MỚI trong thư viện vẫn
 exit 1.
 
+### 🔴 `ol-button-group` — `size` và `color` là input chết
+
+[button-group.component.ts](../projects/olkit/src/lib/button-group/button-group.component.ts)
+khai `size` và `color` đầy đủ kiểu, và `button-group-doc` mô tả chúng trong bảng
+API. Nhưng `containerClasses()` **không đọc cái nào**:
+
+```
+grep -c "this.size()"  → 0
+grep -c "this.color()" → 0
+```
+
+Template là `<ng-content />`; host chỉ mang class về khoảng cách, bo góc và
+`shadow`. Kích cỡ và màu do **nút con tự đặt**.
+
+**Đo DOM** `/button-group` (cổng 4219, chốt chặn theme `#101828`): ma trận bốn
+giá trị `size` ra **duy nhất một chiều cao 34px**; ba giá trị `color` ra hình y
+hệt nhau. Đối chứng: ma trận `orientation × shadow` cho đủ **4 tổ hợp khác nhau**
+(row/column × có/không bóng) — hai trục đó sống thật.
+
+**Cách sửa**: hoặc bỏ hai input khỏi type, hoặc implement chúng thành class cho
+con (`[&>*]:h-8`, `[&>*]:bg-neutral-secondary`…). Lưu ý luôn: `ButtonGroupSize`
+dùng `'l'` thay vì `'lg'` — lẻ loi giữa mọi component khác.
+
+Trang docs nay nói đúng: playground chỉ còn ba trục sống, một ma trận bày trục
+chết kèm giải thích, bảng API gắn ⚠️ cho cả hai.
+
 ### 🟡 34 nhảy bậc tiêu đề do component thư viện
 
 Quét 61 trang, **763 thẻ tiêu đề**: phần docs app đã dọn về **0** (48 → 0), còn
