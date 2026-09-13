@@ -12,6 +12,7 @@ import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 
 @Component({
   selector: 'app-badge-doc',
@@ -24,11 +25,49 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDocComponent {
+  /**
+   * `BadgeTheme` khai **11** giá trị nhưng chỉ **6** ra màu khác nhau —
+   * `normalizedTheme()` gộp `red→danger`, `green→success`, `yellow→warning`,
+   * `default→brand`, `dark→gray`. Đo DOM 39 badge trên trang: đúng 6 cặp
+   * nền/chữ phân biệt. Ma trận bày 6 cột thật, năm alias ghi ở bảng API.
+   */
+  readonly matrixThemes = ['brand', 'gray', 'white', 'danger', 'warning', 'success'];
+  /**
+   * `BadgeSize` khai ba giá trị nhưng đo DOM chỉ ra **hai** kích thước: `xs` và
+   * `sm` cùng sinh `h-5` + chữ 12px + class y hệt nhau; chỉ `lg` khác (`h-7`,
+   * chữ 14px). Ma trận vẫn bày đủ ba cột để người đọc thấy sự trùng lặp đó,
+   * thay vì giấu đi.
+   */
+  readonly matrixSizes = ['xs', 'sm', 'lg'];
+  readonly matrixTypes = ['default', 'dot', 'icon', 'avatar', 'loader', 'secondary'];
+
+  readonly matrixShapes = ['square', 'pill'];
+
+  /** Gợi ý cho từng hàng của ma trận theme × size. */
+  readonly themeHints: Record<string, string> = {
+    brand: 'Nhãn chính, cùng màu thương hiệu',
+    gray: 'Trung tính — mặc định khi không truyền theme',
+    white: 'Nền trắng, dùng trên vùng đã tô màu',
+    danger: 'Lỗi, quá hạn, bị từ chối',
+    warning: 'Cảnh báo, sắp đến hạn',
+    success: 'Hoàn thành, đã duyệt',
+  };
+
+  readonly typeHints: Record<string, string> = {
+    default: 'Chỉ chữ',
+    dot: 'Chấm tròn dẫn đầu',
+    icon: 'Icon dẫn đầu',
+    avatar: 'Ảnh đại diện dẫn đầu',
+    loader: 'Vòng quay — đang xử lý',
+    secondary: 'Hai mức chữ trong một nhãn',
+  };
+
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-badge. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
@@ -128,7 +167,7 @@ export class RemovableBadgeDemoComponent {
 <ol-badge theme="danger">Danger</ol-badge>`;
 
   readonly sizesCode = `<ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-<ol-badge theme="brand" size="lg">Cỡ lg (24px)</ol-badge>`;
+<ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>`;
 
   readonly shapesCode = `<ol-badge theme="brand" shape="square">Square (6px)</ol-badge>
 <ol-badge theme="brand" shape="pill">Pill (Bo tròn)</ol-badge>`;
@@ -165,13 +204,18 @@ export class RemovableBadgeDemoComponent {
       name: 'theme',
       type: "'brand' | 'gray' | 'white' | 'danger' | 'warning' | 'success'",
       default: "'gray'",
-      description: 'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma.',
+      description:
+        'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma. Kiểu còn nhận năm bí danh ' +
+        'nữa — red→danger, green→success, yellow→warning, default→brand, dark→gray — ' +
+        'nên 11 giá trị khai báo chỉ ra 6 màu phân biệt (đo DOM).',
     },
     {
       name: 'size',
       type: "'sm' | 'lg' | 'xs'",
       default: "'sm'",
-      description: 'Kích cỡ nhãn: sm (chiều cao 20px), lg (chiều cao 24px).',
+      description:
+        'Ba giá trị nhưng chỉ HAI kích thước thật: xs và sm cùng ra h-5 (cao 20px, ' +
+        'chữ 12px), lg ra h-7 (cao 28px, chữ 14px). Số đo lấy từ DOM.',
     },
     {
       name: 'shape',

@@ -88,13 +88,15 @@
   <!-- Sizes -->
   <app-doc-example
     title="2. Kích thước (Sizes)"
-    description="2 kích thước chuẩn: sm (chiều cao 20px, text-xs) và lg (chiều cao 24px, text-sm)."
+    description="BadgeSize khai ba giá trị nhưng chỉ HAI kích thước thật: xs và sm cùng ra h-5 (cao 20px, chữ 12px), lg là h-7 (cao 28px, chữ 14px). Đo trên DOM."
     [htmlCode]="sizesCode"
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-3">
+      <ol-badge theme="brand" size="xs">Cỡ xs</ol-badge>
       <ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-      <ol-badge theme="brand" size="lg">Cỡ lg (24px)</ol-badge>
+      <ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>
+      <ol-badge theme="success" size="xs">Hoàn thành</ol-badge>
       <ol-badge theme="success" size="sm">Hoàn thành</ol-badge>
       <ol-badge theme="success" size="lg">Hoàn thành</ol-badge>
     </div>
@@ -115,6 +117,53 @@
     </div>
   </app-doc-example>
 </div>
+
+<!-- Ma trận variant: mọi tổ hợp trên một bảng, thay cho các ví dụ rời -->
+<app-doc-variant-matrix
+  title="Ma trận Theme × Size"
+  description="Sáu theme phân biệt × ba giá trị size. Cột xs và sm ra hình giống hệt nhau — đo DOM: cùng h-5, cùng chữ 12px, cùng class."
+  rowLabel="Theme / Size"
+  [rows]="matrixThemes"
+  [columns]="matrixSizes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-size="col">
+    <ol-badge [theme]="$any(theme)" [size]="$any(size)">Nhãn</ol-badge>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Theme × Type"
+  description="Sáu kiểu dựng sẵn trên từng theme. Cột default chỉ có chữ, năm cột sau thêm phần dẫn đầu."
+  rowLabel="Theme / Type"
+  [rows]="matrixThemes"
+  [columns]="matrixTypes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-type="col">
+    <ol-badge
+      [theme]="$any(theme)"
+      [type]="$any(type)"
+      [leftIcon]="type === 'icon' ? 'check-circle' : null"
+      [avatarText]="type === 'avatar' ? 'NL' : null"
+      [secondaryText]="type === 'secondary' ? '12' : null"
+      >Nhãn</ol-badge
+    >
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Theme × Shape"
+  description="Square bo 6px là mặc định; pill bo tròn hoàn toàn."
+  rowLabel="Theme / Shape"
+  [rows]="matrixThemes"
+  [columns]="matrixShapes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-shape="col">
+    <ol-badge [theme]="$any(theme)" [shape]="$any(shape)">Nhãn</ol-badge>
+  </ng-template>
+</app-doc-variant-matrix>
 
 <!-- 4. Các Loại Nhãn Nâng Cao (Types) -->
 <h2 class="text-xl font-bold text-heading mt-10 mb-6">Các Kiểu Biến Thể Dùng Sẵn (Types)</h2>
