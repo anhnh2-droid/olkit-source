@@ -61,6 +61,10 @@ export class TimepickerDocComponent {
     { name: 'minuteStep', type: 'number', value: 1, default: 1, min: 1, max: 30 },
     { name: 'showPresets', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'placeholder', type: 'text', value: '00:00', default: '00:00' },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

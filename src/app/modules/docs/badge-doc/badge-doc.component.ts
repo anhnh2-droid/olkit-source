@@ -69,6 +69,12 @@ export class BadgeDocComponent {
   };
 
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-badge. */
+  /**
+   * KHÔNG đưa `color` vào playground: nó là **bí danh** của `theme`, và
+   * `normalizedTheme()` chỉ đọc `color` khi `theme === 'gray'`. Đặt cả hai thì
+   * `theme` luôn thắng — đo DOM: đổi đủ 6 giá trị `color` mà DOM chỉ ra **một**
+   * dạng, tức control chết gây hiểu nhầm.
+   */
   readonly playgroundControls: PlaygroundControl[] = [
     {
       name: 'theme',
@@ -99,6 +105,15 @@ export class BadgeDocComponent {
     { name: 'leftIcon', type: 'icon', value: '', default: '', hint: 'Icon trước chữ' },
     { name: 'rightIcon', type: 'icon', value: '', default: '', hint: 'Icon sau chữ' },
     { name: 'dot', type: 'boolean', value: false, default: false, hint: 'Chấm trạng thái' },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'dot', 'avatar', 'loader', 'secondary'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'rounded', type: 'boolean', value: false, default: false },
+    { name: 'avatarText', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({

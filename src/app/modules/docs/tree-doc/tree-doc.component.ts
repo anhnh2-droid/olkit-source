@@ -41,6 +41,7 @@ export class TreeDocComponent {
       options: ['single', 'multiple'],
       value: 'single',
       default: 'single',
+      hint: 'Chỉ thấy khác biệt khi bật checkable',
     },
     {
       name: 'toggleIcon',

@@ -21,6 +21,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-tabs
+    [activeTab]="$any(pgState()['activeTab'])"
     [variant]="$any(pgState()['variant'])"
     [size]="$any(pgState()['size'])"
     [fullWidth]="$any(pgState()['fullWidth'])"

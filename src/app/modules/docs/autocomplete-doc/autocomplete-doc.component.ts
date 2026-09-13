@@ -54,6 +54,17 @@ export class AutocompleteDocComponent {
       hint: 'Cho tạo giá trị mới',
     },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'errorText', type: 'text', value: '', default: '' },
+    {
+      name: 'emptyText',
+      type: 'text',
+      value: 'Không tìm thấy kết quả',
+      default: 'Không tìm thấy kết quả',
+    },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

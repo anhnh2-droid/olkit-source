@@ -60,6 +60,8 @@ export class PaginationDocComponent {
     { name: 'showText', type: 'boolean', value: true, default: true },
     { name: 'showInfo', type: 'boolean', value: false, default: false },
     { name: 'showSizeChanger', type: 'boolean', value: false, default: false },
+    { name: 'currentPage', type: 'number', value: 1, default: 1, min: 1, max: 20 },
+    { name: 'showQuickJumper', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

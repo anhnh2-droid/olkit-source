@@ -244,6 +244,7 @@ export class CarouselCustomDemoComponent {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'indicators', type: 'boolean', value: true, default: true },
     { name: 'controls', type: 'boolean', value: true, default: true },
+    { name: 'activeIndex', type: 'number', value: 0, default: 0, min: 0, max: 2 },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

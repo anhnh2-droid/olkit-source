@@ -19,6 +19,12 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-autocomplete
+    [helperText]="$any(pgState()['helperText'])"
+    [errorText]="$any(pgState()['errorText'])"
+    [emptyText]="$any(pgState()['emptyText'])"
+    [required]="$any(pgState()['required'])"
+    [showAsterisk]="$any(pgState()['showAsterisk'])"
+    [readonly]="$any(pgState()['readonly'])"
     [label]="$any(pgState()['label'])"
     [placeholder]="$any(pgState()['placeholder'])"
     [size]="$any(pgState()['size'])"

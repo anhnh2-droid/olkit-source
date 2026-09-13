@@ -90,6 +90,14 @@ export class AlertDocComponent {
       default: 'lg',
     },
     { name: 'dismissible', type: 'boolean', value: false, default: false },
+    {
+      name: 'layout',
+      type: 'select',
+      options: ['default', 'complex', 'small', 'border-top'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'badge', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({

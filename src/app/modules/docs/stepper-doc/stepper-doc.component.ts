@@ -51,6 +51,7 @@ export class StepperDocComponent {
       options: ['horizontal', 'vertical'],
       value: 'horizontal',
       default: 'horizontal',
+      hint: 'Bị variant=vertical/cards ghi đè — isVertical() đọc cả hai',
     },
     {
       name: 'breakpoint',

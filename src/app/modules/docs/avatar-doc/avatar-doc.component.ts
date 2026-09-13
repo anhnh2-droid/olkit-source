@@ -40,6 +40,11 @@ interface DemoUser {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
+  /**
+   * KHÔNG có control `helper`/`showHelper`: chúng chỉ hiện ở bố cục avatar kèm
+   * chú thích, mà mẫu playground là avatar đơn. Đo DOM: đổi `helper` mà chữ
+   * trong `ol-avatar` không đổi ("NL" trước và sau) — control hứa suông.
+   */
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'text', type: 'text', value: 'NL', default: '', hint: 'Chữ viết tắt khi không có ảnh' },
     {
@@ -71,6 +76,8 @@ export class AvatarDocComponent {
       default: 'bottom-right',
     },
     { name: 'bordered', type: 'boolean', value: false, default: false },
+    { name: 'initials', type: 'text', value: '', default: '' },
+    { name: 'name', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

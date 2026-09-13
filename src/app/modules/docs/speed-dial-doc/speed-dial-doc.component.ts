@@ -319,6 +319,7 @@ export class SpeedDialBasicDemoComponent {
     { name: 'icon', type: 'icon', value: 'plus', default: 'plus' },
     { name: 'ariaLabel', type: 'text', value: 'Mở menu hành động', default: 'Mở menu hành động' },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'tooltip', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

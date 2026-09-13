@@ -587,6 +587,7 @@ export class EmptyStateComponent {}`;
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'active', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'href', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

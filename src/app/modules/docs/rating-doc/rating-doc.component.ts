@@ -333,6 +333,11 @@ export class CourseReviewCardDemoComponent {
     },
   ];
 
+  /**
+   * KHÔNG có control `name`: nó chỉ là thuộc tính `name` của radio, và radio
+   * chỉ xuất hiện khi `type="radio-input"`. Đo DOM ở mẫu mặc định: đổi `name`
+   * không sinh radio nào để mang thuộc tính đó.
+   */
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'rating', type: 'number', value: 4, default: 5, min: 0, max: 5 },
     { name: 'max', type: 'number', value: 5, default: 5, min: 3, max: 10 },

@@ -19,6 +19,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-pagination
+    [currentPage]="$any(pgState()['currentPage'])"
+    [showQuickJumper]="$any(pgState()['showQuickJumper'])"
     [type]="$any(pgState()['type'])"
     [total]="$any(pgState()['total'])"
     [pageSize]="$any(pgState()['pageSize'])"

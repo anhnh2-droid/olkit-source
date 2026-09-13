@@ -57,7 +57,9 @@ export class ChatBubbleDocComponent {
       name: 'sender',
       type: 'select',
       options: ['user', 'bot', 'other'],
-      value: 'bot',
+      // `user` chứ không phải `bot`: khối trạng thái gửi CHỈ render ở nhánh
+      // người gửi, nên để `bot` thì control `status` không đổi được gì.
+      value: 'user',
       default: 'bot',
       hint: 'Quyết định phía trái/phải và màu nền',
     },

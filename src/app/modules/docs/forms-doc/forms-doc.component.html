@@ -22,6 +22,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-input
+    [readonly]="$any(pgState()['readonly'])"
+    [rightHelperText]="$any(pgState()['rightHelperText'])"
     [label]="$any(pgState()['label'])"
     [placeholder]="$any(pgState()['placeholder'])"
     [size]="$any(pgState()['size'])"

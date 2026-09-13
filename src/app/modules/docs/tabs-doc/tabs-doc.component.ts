@@ -58,6 +58,7 @@ export class TabsDocComponent {
     { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
     { name: 'fullWidth', type: 'boolean', value: false, default: false },
     { name: 'mobile', type: 'boolean', value: false, default: false, hint: 'Bố cục thu gọn' },
+    { name: 'activeTab', type: 'number', value: 0, default: 0, min: 0, max: 3 },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

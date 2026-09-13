@@ -22,6 +22,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-floating-label
+    [type]="$any(pgState()['type'])"
+    [readonly]="$any(pgState()['readonly'])"
     [label]="$any(pgState()['label'])"
     [variant]="$any(pgState()['variant'])"
     [size]="$any(pgState()['size'])"

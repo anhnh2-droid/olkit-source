@@ -62,6 +62,7 @@ interface IconCatalog {
         (stateChange)="pgState.set($event)"
       >
         <ol-icon
+          [variant]="$any(pgState()['variant'])"
           [name]="$any(pgState()['name'])"
           [size]="$any(pgState()['size'])"
           [color]="$any(pgState()['color'])"
@@ -454,6 +455,13 @@ export class IconsDocComponent {
       value: 'current',
       default: 'current',
       hint: 'current = kế thừa màu chữ của thẻ cha',
+    },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['linear', 'bold', 'line-duotone', 'file-type', 'brand'],
+      value: 'linear',
+      default: 'linear',
     },
   ];
 

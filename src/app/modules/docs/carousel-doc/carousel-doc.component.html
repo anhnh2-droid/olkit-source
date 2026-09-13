@@ -22,6 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-carousel
+    [activeIndex]="$any(pgState()['activeIndex'])"
     [indicators]="$any(pgState()['indicators'])"
     [controls]="$any(pgState()['controls'])"
     [slideCount]="3"

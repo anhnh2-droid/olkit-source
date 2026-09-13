@@ -79,6 +79,8 @@ export class FormsDocComponent {
     { name: 'suffixText', type: 'text', value: '', default: '', hint: 'Khối dính bên phải' },
     { name: 'required', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'rightHelperText', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});
