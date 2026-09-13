@@ -1,3 +1,15 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn giờ (Timepicker)</h1>
+    <app-figma-link nodeId="1149:52187" />
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Bộ chọn thời gian tương tác trực quan hỗ trợ cả định dạng 24 giờ (<code>HH:mm</code>) và 12 giờ
+    AM/PM (<code>hh:mm A</code>). Popover hiển thị 3 cột cuộn giờ/phút/buổi kèm danh sách mốc giờ
+    chọn nhanh (Quick Presets).
+  </p>
+</header>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh ol-timepicker"
@@ -17,18 +29,6 @@
     [disabled]="$any(pgState()['disabled'])"
   />
 </app-doc-playground>
-
-<header class="mb-8">
-  <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chọn giờ (Timepicker)</h1>
-    <app-figma-link nodeId="1149:52187" />
-  </div>
-  <p class="text-base text-body leading-relaxed">
-    Bộ chọn thời gian tương tác trực quan hỗ trợ cả định dạng 24 giờ (<code>HH:mm</code>) và 12 giờ
-    AM/PM (<code>hh:mm A</code>). Popover hiển thị 3 cột cuộn giờ/phút/buổi kèm danh sách mốc giờ
-    chọn nhanh (Quick Presets).
-  </p>
-</header>
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">

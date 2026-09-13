@@ -1,3 +1,19 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
+    <app-figma-link nodeId="5007:22406" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #5007:22406</span
+    >
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ
+    đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled),
+    thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
+  </p>
+</header>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh ol-tree"
@@ -14,22 +30,6 @@
     [bordered]="$any(pgState()['bordered'])"
   />
 </app-doc-playground>
-
-<header class="mb-8">
-  <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
-    <app-figma-link nodeId="5007:22406" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #5007:22406</span
-    >
-  </div>
-  <p class="text-base text-body leading-relaxed">
-    Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ
-    đồ cây thư mục Ôn Luyện. Hỗ trợ đầy đủ 5 trạng thái (Default, Hover, Selected, Focus, Disabled),
-    thụt lề chuẩn 20px, biểu tượng mở/đóng Chevron hoặc Plus/Minus.
-  </p>
-</header>
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
