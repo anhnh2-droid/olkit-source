@@ -142,8 +142,14 @@ Dựa trên hệ thống lưới **4px Base Grid**:
 - `--radius`: `8px` (Default UI elements, Input, Tooltip)
 - `--radius-base` / `--radius-md`: `12px` (Standard Cards, Modal, Dialog)
 - `--radius-lg`: `16px` (Large cards, feature block)
-- `--radius-xl`: `20px` (Hero containers)
+- `--radius-xl`: `24px` (Hero containers)
 - `--radius-2xl`: `24px` (Surface wrapper)
+
+> `xl` và `2xl` **cùng 24px là đúng Figma**, không phải lỗi sao chép: trong
+> collection `Themes`, cả `border/border-radius/rounded-xl` lẫn `rounded-2xl`
+> đều alias tới cùng một primitive `rounded-3xl` = 24. Tài liệu này từng ghi
+> `xl: 20px` — sai, đã đối chiếu Figma ngày 2026-09-13 và sửa. Thang trong
+> `tokens.css` khớp Figma **12/12 token**, không có giá trị nào lệch.
 - `--radius-3xl`: `32px` (Pill containers)
 - `--radius-full`: `9999px` (Pill buttons, Avatars, Badges tròn)
 

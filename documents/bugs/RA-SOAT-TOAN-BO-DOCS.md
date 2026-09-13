@@ -215,20 +215,26 @@ Hai nguồn trong repo nói ngược nhau và trang docs khẳng định "do Fig
 
 ## 8. "Dùng đúng olkit chưa": docs app tự vẽ thẻ HTML thô thay vì component
 
-Đếm `<button` thô so với `<ol-button` trong `.html` của từng trang:
+Đếm thẻ thô (`<button` `<input` `<select` `<textarea`) so với component olkit, đọc **cả `.html` lẫn `.ts`** (script `the-tho.js`, 18 trang có > 3 thẻ thô, tổng **506** thẻ):
 
-| Trang | `<button>` thô | `<ol-button>` |
-|---|---|---|
-| button-group | 64 | 22 |
-| navbar | 44 | 3 |
-| bottom-nav | 41 | 0 |
-| dropdown | 29 | 6 |
-| sidebar | 14 | 0 |
-| tooltip | 13 | 0 |
-| forms | 8 | 2 |
-| breadcrumb, timepicker | 6 | 0 |
-| rating | 5 | 0 |
-| card, icon-shape | 4 | 17 / 0 |
+| Trang | button | input | select | textarea | ‖ ol-button | ol-input/select/… |
+|---|---|---|---|---|---|---|
+| button-group | 103 | 0 | 0 | 0 | 35 | 0 |
+| navbar | 88 | 4 | 0 | 0 | 6 | 0 |
+| bottom-nav | 82 | 0 | 0 | 0 | 0 | 0 |
+| dropdown | 47 | 4 | 0 | 0 | 9 | 54 |
+| sidebar | 27 | 2 | 0 | 0 | 0 | 0 |
+| tooltip | 25 | 2 | 2 | 0 | 0 | 0 |
+| forms | 13 | 5 | 0 | 0 | 6 | 79 |
+| icons | 13 | 3 | 2 | 0 | 0 | 0 |
+| breadcrumb, timepicker | 12 | 0 | 0 | 0 | 0 | 0 |
+| table | 4 | 6 | 2 | 0 | 4 | 0 |
+| banner | 3 | 6 | 2 | 0 | 1 | 0 |
+| rating | 10 | 0 | 0 | 0 | 0 | 0 |
+| toast | 0 | 5 | 2 | 0 | 18 | 0 |
+| alert | 0 | 3 | 2 | 1 | 6 | 0 |
+| speed-dial | 0 | 2 | 4 | 0 | 0 | 0 |
+| card, icon-shape | 4 | 0 | 0 | 0 | 27 / 0 | 0 |
 
 Không phải cái nào cũng sai — nút trong `ol-bottom-nav` có thể là item riêng của component. Nhưng phải **phân loại từng chỗ**: (1) là phần tử con hợp lệ của component olkit; (2) là nút demo lẽ ra phải dùng `ol-button`; (3) là control của trang docs (bộ lọc, tab) — cho phép thẻ thô nhưng phải dùng token. Loại (2) → thay bằng `ol-button`. Ghi bảng phân loại vào báo cáo.
 
@@ -269,3 +275,98 @@ Một file `documents/bugs/BAO-CAO-RA-SOAT-<ngày>.md` gồm:
 8. Danh sách việc **chưa làm** và lý do — không được im lặng bỏ qua.
 
 Thứ tự làm đề xuất: 0 → 7 (chốt token, ảnh hưởng mọi thứ) → 5 → 6 → BUG-002 → 3.1 → 1 → 2 → 3.2 → 4 → 8 → BUG-001 → 9 → 10. Mỗi mục xong: chạy test, báo số, rồi mới sang mục sau.
+
+---
+
+# PHẦN B — Quét toàn bộ đối tượng (bổ sung 2026-09-13, lượt 2)
+
+Bốn script quét tĩnh + hai lượt đo DOM 60 route ở 1440 / 768 / 390 và chế độ tối. Script để ở scratchpad, **agent chép vào `scripts/guards/` và giữ lại** — mỗi cái là một guard chạy lại được: `quet-binding-trung.js`, `quet-api-chet.js`, `quet-docs-thuoc-tinh.js`, `bang-trang.js`, `the-tho.js`.
+
+## 11. Binding `[class.X]` trùng tên — quét toàn kho
+
+Quét mọi thẻ mở (nhiều dòng) trong `projects/olkit/src/lib` + `src/app`: **chỉ 1 thẻ mắc** — chính là `icon-shape.component.html:4` (`rounded-md ×3`, mục 5). Đối chứng dương: script bắt được icon-shape. Sau khi sửa mục 5, chạy lại phải ra 0 và guard này chạy trong CI.
+
+## 12. Giá trị API khai trong union nhưng template không dùng (28 input / 110 đã kiểm)
+
+Script so từng literal của `input<Union>` với template + phần ts sau khai báo. **Có sai dương** khi component tra qua map hằng (`SIZE_CLASSES[size()]`) hay truyền thẳng xuống thư viện định vị — phải kiểm tay từng dòng. Đã kiểm tay và **xác nhận là lỗi thật**:
+
+| Component | Input | Lỗi | Bằng chứng |
+|---|---|---|---|
+| `ol-alert` | `rounded` | `xl` map thành `'rounded-md'` — **cùng bệnh với card** (mục 6); `none` map thành `''` | `ol-alert.component.ts:54-61` |
+| `ol-breadcrumb` | `variant` | 6 giá trị, template chỉ đọc `'background'`; `with-dropdown`, `with-group-buttons`, `only-buttons`, `with-badge` **không làm gì** | `breadcrumb.component.ts:23` |
+| `ol-input` | `state` | union có `'warning'`, template không có nhánh nào cho nó → truyền `state="warning"` ra y như default | `input.component.html:35-50` |
+| `ol-floating-label` | `variant` | union có `'standard'`, template chỉ có `outlined`/`filled` | `floating-label.component.html:2,95` |
+| `ol-badge` | `type` | `'icon'` không có nhánh | `badge.component.html:3-50` |
+| `ol-chat-bubble` | `status` | chỉ `'read'` có icon riêng; 3 trạng thái kia in chữ thô `capitalize` tiếng Anh | `chat-bubble.component.html:33-38` |
+
+Còn lại **phải kiểm tay** rồi ghi kết luận từng dòng (không được bỏ qua vì "chắc là map hằng"): banner `variant: gradient, dark` + `position: top-fixed, inline, bottom-floating`; button-group `size: xs, base, l` (chú ý `'l'` — có phải typo của `'lg'`?) + `color: gray, brand`; drawer `placement: bottom` + `size: sm, lg, xl, full`; dropdown/popover `placement`; skeleton `aspectRatio: 4/3`; speed-dial-item `tooltipPosition: top, bottom, right`; tree `toggleIcon: plus-minus`; tree-node `selectionMode: multiple`; gallery-item `ratio: auto`; scroll-area `scrollbar: auto`; modal `backdrop: static`, `role: alertdialog`; date-range-picker `variant: joined`; download-app-button `store: googleplay, google-play, google` (3 bí danh cho một store — thừa); button `type: submit, reset`; checkbox-radio-group `role: radiogroup`.
+
+**Cách xử lý mỗi giá trị chết:** (a) Figma có variant đó → nối dây cho chạy, có test; (b) Figma không có → **xoá khỏi union**, xoá khỏi bảng API docs, xoá khỏi control playground. Không để API hứa thứ không làm.
+
+## 13. Docs truyền thuộc tính không tồn tại / ngoài union
+
+Quét 3.100 thẻ `<ol-*>` trong `src/app` đối chiếu 105 selector: **1 lỗi** — `forms-doc.component.ts:619` `<ol-file-input variant="dropzone">`: input `variant` không tồn tại trên `ol-file-input`. Sửa docs hoặc thêm input (tuỳ Figma có dropzone không). Guard này chạy CI.
+
+## 14. Đo DOM 60 route (1440px, sáng)
+
+| Chỉ số | Kết quả |
+|---|---|
+| Tràn ngang (`scrollWidth > clientWidth`) | 0/60 |
+| Lỗi console (trừ `favicon.ico` 404) | 0/60 — **thêm favicon** để hết nhiễu |
+| Bo góc ngoài thang token {0,2,4,6,8,12,16,20,24,32,9999} trên phần tử có class `rounded*` | 0 |
+| Icon hiện mà không có `<svg>` (đã lọc phần tử ẩn) | 0 trên 4 trang kiểm lại (/toggle /navbar /dropdown /blocks). Lượt đầu báo 20 tên "ma" ở /dropdown là do menu **đóng** → phần tử ẩn; script mục 9 phải **mở** dropdown/modal/drawer/popover rồi mới đếm |
+| Cắt chữ (`ellipsis` + tràn thật) | /typography **5** (BUG-001), /card 1, /datepicker 1, /stepper 1 → 3 chỗ sau chưa có trong BUG-001, điều tra và bổ sung vào đó |
+
+## 15. Đo DOM 390px và 768px — tràn ngang 3 trang
+
+| Route | Tràn 390 | Tràn 768 | Thủ phạm |
+|---|---|---|---|
+| /toggle | 241px | 203px | `table.w-full.min-w-175` |
+| /spinner | 304px | 266px | `svg` → `table.min-w-175` |
+| /skeleton | 297px | 259px | `table.w-full.min-w-175` |
+
+Bảng đó là `doc-variant-matrix.component.html:21` — **có** bọc `overflow-x-auto` ở dòng 20 nhưng vẫn tràn. Nghi cha là flex/grid con với `min-width: auto` nên `overflow-x-auto` không kìm được; cần `min-w-0` ở tổ tiên. Chỉ 3/60 route tràn dù matrix dùng ở nhiều trang → so cấu trúc cha của 3 trang này với một trang không tràn (ví dụ /badge) để tìm khác biệt, sửa ở `doc-variant-matrix` chứ không vá từng trang.
+
+## 16. Chế độ tối
+
+Bật `.dark` trên `<html>`, chờ 700 ms, đếm phần tử rộng > 100px còn nền `rgb(255,255,255)`:
+
+| Route | Khối còn trắng | Là gì |
+|---|---|---|
+| /alerts | **5** | `select.bg-white` ×2, `input.bg-white`, `textarea.bg-white`, `div.bg-white` |
+| /card /buttons /forms /typography /table | 0 | |
+
+Quét tĩnh: **227** lượt `bg-white` không kèm `dark:` trong `src/app` (20 file, gồm cả `doc-playground.component.html`), **34** lượt trong `projects/olkit/src/lib`. `bg-white` là màu thô, không phải token: nền đặc phải là `bg-neutral-primary` / `bg-*-surface`. Rà hết 261 lượt; chỗ nào cố ý trắng ở cả hai chế độ (ví dụ nút trên ảnh) thì ghi chú tại chỗ.
+
+Mở rộng phép đo tối cho **60 route** trong script mục 9 (đã có sẵn cột "tối").
+
+## 17. Màu bậc số trong thư viện (không token)
+
+| File | Lượt | Ghi chú |
+|---|---|---|
+| `chart/chart.component.html` | 106 | bảng màu biểu đồ — Figma có palette chart không? Nếu có, tokenize; không thì tách thành hằng `CHART_PALETTE` một chỗ |
+| `button/button.component.ts` | 30 | `purple-600/700`, `gray-200/700/800/900` — `ButtonColor` có `purple`? Figma ol-button có màu tím không? Nếu không → xoá màu |
+| `speed-dial/speed-dial.component.ts` | 21 | `yellow-500`, `rose-700`, `emerald-700`, `*-300` ring — phải là `warning`/`danger`/`success` token |
+| `banner/ol-banner.component.ts` | 18 | `yellow-800/950`, `from-brand-600 to-purple-600` (gradient) |
+| `jumbotron`, `banner/DEMO.html`, `accordion/DEMO.html` | 13 / 13 / 9 | hai file `DEMO.html` trong lib là rác — không được ship, xoá |
+| `spinner`, `carousel`, `tooltip`, `tag-input`, `bottom-nav-item` | 8 / 8 / 6 / 6 / 6 | |
+| 12 file khác | 1–4 | |
+
+Memory của repo ghi: đợt trước đã giảm `brand-<số>` 121 → 62 "chỉ thay nơi hex khớp tuyệt đối". Nghĩa là số còn lại **chưa có token khớp hex** — với mỗi lượt: đọc hex thật của bậc số, tìm token cùng hex trong `tokens.css`; không có → hỏi Figma; Figma không có màu đó → component đang vẽ thứ Figma không có, xoá.
+
+## 18. Tài liệu lạc hậu phải sửa cùng lượt
+
+- `CLAUDE.md` "Two component generations coexist… both files declare selector `ol-alert`": **đã sai**. Thư mục `alert/`, `spinner/`, `tooltip/`, `toast/`, `skeleton/`, `banner/` chỉ còn file `ol-*.component.ts`; quét toàn lib **0 selector trùng**. Xoá đoạn đó.
+- `CLAUDE.md` "test target discovers nothing": kiểm lại theo mục 0.8.
+- `CLAUDE.md` mục Icons "ba bộ": thực tế bốn (BUG-002 mục 8).
+- `card-doc.component.ts:63-75` chú thích "xl ra 0px": sai, đo 12px (mục 6).
+- `documents/docs-layout-plan.md:364` "xl/2xl là API thừa": sau mục 6 sẽ không còn đúng, cập nhật.
+- `isolation.css` chỉ gác `ol-button` (34 luật) và `ol-download-app-button` (6). Sau khi sửa mục 5/6 (icon-shape, card, alert) thêm luật tương ứng, và ghi vào CLAUDE.md danh sách component được gác để lần sau không quên.
+
+## 19. Bổ sung vào báo cáo cuối (mục 10)
+
+9. Kết quả 5 guard sau khi sửa (tất cả phải 0 hoặc có ghi chú từng dòng còn lại).
+10. Bảng mục 12 với cột "kết luận: nối dây / xoá / giữ vì …" điền đủ 28 dòng.
+11. Số `bg-white` và màu bậc số trước/sau, kèm hex đã tra cho từng lượt giữ lại.
+
+Thứ tự làm cập nhật: 0 → 7 → 5 → 6 → **12 (alert rounded cùng lúc với card)** → BUG-002 → 3.1 → 13 → 1 → 2 → 3.2 → 4 → 15 → 16 → 17 → 8 → BUG-001 (+3 chỗ cắt mới ở mục 14) → 18 → 9 → 10.

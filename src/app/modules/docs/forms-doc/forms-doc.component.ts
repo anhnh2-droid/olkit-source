@@ -14,6 +14,7 @@ import {
   AvatarComponent,
   ToggleInputComponent,
   ToggleGroupComponent,
+  FileInputComponent,
   type HelperRule,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -49,6 +50,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
+    FileInputComponent,
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -612,16 +614,16 @@ export class MyComponent {
 <ol-file-input
   label="Chọn tài liệu đính kèm"
   helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
-  [(files)]="uploadedFiles1"
+  (filesChanged)="uploadedFiles1.set($event)"
 />
 
 <!-- Drag & Drop Dropzone -->
 <ol-file-input
   label="Kéo thả bài tập về nhà"
-  variant="dropzone"
+  [dropzone]="true"
   description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
   helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
-  [(files)]="uploadedFiles2"
+  (filesChanged)="uploadedFiles2.set($event)"
 />`;
 
   readonly fileInputTs = `import { Component, signal } from '@angular/core';

@@ -656,6 +656,29 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="Tải tệp lên"
+  description='ol-file-input có hai dáng: ô chọn tệp thường, và vùng kéo-thả khi bật [dropzone]. Dropzone là cờ boolean, KHÔNG phải variant — chuỗi code mẫu trước đây viết variant="dropzone", Angular coi đó là attribute HTML nên build vẫn xanh mà thuộc tính không có tác dụng gì.'
+  [htmlCode]="fileInputCode"
+  [tsCode]="fileInputTs"
+>
+  <div class="max-w-2xl space-y-6">
+    <ol-file-input
+      label="Chọn tài liệu đính kèm"
+      helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
+      (filesChanged)="uploadedFiles1.set($event)"
+    />
+
+    <ol-file-input
+      label="Kéo thả bài tập về nhà"
+      [dropzone]="true"
+      description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
+      helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
+      (filesChanged)="uploadedFiles2.set($event)"
+    />
+  </div>
+</app-doc-example>
+
 <!-- 17. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
