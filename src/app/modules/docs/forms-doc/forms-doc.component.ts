@@ -16,6 +16,11 @@ import {
   ToggleGroupComponent,
   type HelperRule,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -42,11 +47,50 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormsDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
+    { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success', 'warning'],
+      value: 'default',
+      default: 'default',
+      hint: 'Bốn trạng thái — warning từng bị bỏ sót khỏi bảng API',
+    },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'prefixText', type: 'text', value: '', default: '', hint: 'Khối dính bên trái' },
+    { name: 'suffixText', type: 'text', value: '', default: '', hint: 'Khối dính bên phải' },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success', 'warning'];
+
+  readonly inputStateHints: Record<string, string> = {
+    default: 'Chưa xác thực',
+    error: 'Sai định dạng hoặc thiếu',
+    success: 'Đã xác thực xong',
+    warning: 'Hợp lệ nhưng cần chú ý',
+  };
+
   private destroyRef = inject(DestroyRef);
   private timeoutIds: number[] = [];
 

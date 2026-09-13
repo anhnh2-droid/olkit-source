@@ -1,3 +1,24 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-input"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-input"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-input
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [prefixText]="$any(pgState()['prefixText'])"
+    [suffixText]="$any(pgState()['suffixText'])"
+    [required]="$any(pgState()['required'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
@@ -639,6 +660,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Input API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận State × Size"
+      description="Bốn trạng thái × bốn bậc kích thước. warning là giá trị từng bị bỏ sót khỏi bảng API — nay có đủ."
+      rowLabel="State / Size"
+      [rows]="matrixStates"
+      [columns]="matrixSizes"
+      [rowHints]="inputStateHints"
+    >
+      <ng-template #cell let-trangThai let-co="col">
+        <ol-input [state]="$any(trangThai)" [size]="$any(co)" label="Nhãn" placeholder="Nhập…" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="InputComponent (ol-input)"
       [properties]="inputApiProperties"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   PopoverComponent,
@@ -8,6 +8,11 @@ import {
   type PopoverPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -26,11 +31,51 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './popover-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Gợi ý làm bài', default: '' },
+    {
+      name: 'placement',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'bottom',
+      default: 'bottom',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover'],
+      value: 'click',
+      default: 'click',
+    },
+    { name: 'offset', type: 'number', value: 8, default: 8, min: 0, max: 32 },
+    {
+      name: 'openDelay',
+      type: 'number',
+      value: 0,
+      default: 0,
+      min: 0,
+      max: 1000,
+      hint: 'Chỉ có tác dụng với trigger=hover',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixPlacements = ['top', 'bottom', 'left', 'right'];
+  readonly matrixTriggers = ['click', 'hover'];
+
+  readonly popoverTriggerHints: Record<string, string> = {
+    click: 'Bấm để mở — mặc định, giữ mở tới khi bấm ra ngoài',
+    hover: 'Di chuột để mở, có openDelay/closeDelay',
+  };
+
   readonly PLACEMENTS: PopoverPlacement[] = ['top', 'bottom', 'left', 'right'];
 
   readonly basicHtml = `<ol-popover title="Mẹo làm bài">

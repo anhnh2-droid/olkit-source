@@ -3,6 +3,11 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToggleComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -20,11 +25,42 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './toggle-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToggleDocComponent {
+  /** `ToggleSize` chỉ có hai bậc: `base` và `lg` — không có `sm`/`md`. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Nhận thông báo', default: '' },
+    { name: 'description', type: 'text', value: '', default: '' },
+    { name: 'size', type: 'select', options: ['base', 'lg'], value: 'base', default: 'base' },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'orange', 'green', 'red'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'checked', type: 'boolean', value: true, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'justifyBetween', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixColors = ['brand', 'orange', 'green', 'red'];
+  readonly matrixSizes = ['base', 'lg'];
+
+  readonly toggleColorHints: Record<string, string> = {
+    brand: 'Mặc định — bật/tắt tính năng',
+    orange: 'Cảnh báo nhẹ khi bật',
+    green: 'Nhấn mạnh trạng thái tốt',
+    red: 'Thao tác nguy hiểm khi bật',
+  };
+
   // Toggle states
   readonly toggleBasic1 = signal<boolean>(true);
   readonly toggleBasic2 = signal<boolean>(false);

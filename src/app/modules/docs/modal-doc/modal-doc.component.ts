@@ -8,6 +8,11 @@ import {
   ButtonComponent,
   AlertDialogComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -27,11 +32,64 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalDocComponent {
+  /**
+   * `isOpen` nằm TRONG playground có chủ đích: modal là lớp phủ toàn màn, không
+   * có cách nào xem trước nó thu nhỏ trong khung. Bật công tắc là modal hiện ra
+   * đè lên trang, tắt hoặc bấm Esc để đóng — đúng hành vi thật.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Xác nhận nộp bài', default: '' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'md', 'lg', 'xl', '2xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'placement',
+      type: 'select',
+      options: [
+        'center',
+        'top-left',
+        'top-center',
+        'top-right',
+        'bottom-left',
+        'bottom-center',
+        'bottom-right',
+      ],
+      value: 'center',
+      default: 'center',
+    },
+    {
+      name: 'backdrop',
+      type: 'select',
+      options: ['dynamic', 'static'],
+      value: 'dynamic',
+      default: 'dynamic',
+      hint: 'static = bấm nền không đóng',
+    },
+    {
+      name: 'role',
+      type: 'select',
+      options: ['dialog', 'alertdialog'],
+      value: 'dialog',
+      default: 'dialog',
+    },
+    { name: 'dismissible', type: 'boolean', value: true, default: true },
+    { name: 'isOpen', type: 'boolean', value: false, default: false, hint: 'Bật để mở modal thật' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgOpen = signal<boolean>(false);
+
   readonly alertDialogOpen = signal<boolean>(false);
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogKetQua = signal<string>('');

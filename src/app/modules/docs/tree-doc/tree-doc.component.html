@@ -1,3 +1,20 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-tree"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-tree"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-tree
+    [nodes]="mathCurriculum()"
+    [selectionMode]="$any(pgState()['selectionMode'])"
+    [toggleIcon]="$any(pgState()['toggleIcon'])"
+    [checkable]="$any(pgState()['checkable'])"
+    [bordered]="$any(pgState()['bordered'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
@@ -145,6 +162,19 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
+<app-doc-variant-matrix
+  title="Ma trận SelectionMode × ToggleIcon"
+  description="Hai chế độ chọn × hai kiểu mũi tên gập. toggleIcon là trục chọn KIỂU, không phải tên icon — truyền tên registry vào sẽ lỗi build."
+  rowLabel="Selection / Toggle"
+  [rows]="matrixSelection"
+  [columns]="matrixToggleIcons"
+  [rowHints]="selectionHints"
+>
+  <ng-template #cell let-cheDo let-muiTen="col">
+    <ol-tree [nodes]="mathCurriculum()" [selectionMode]="$any(cheDo)" [toggleIcon]="$any(muiTen)" />
+  </ng-template>
+</app-doc-variant-matrix>
+
 <app-doc-api-table
   title="Đặc Tả API TreeComponent (ol-tree)"
   [properties]="treeApiProperties"

@@ -1,3 +1,25 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-drawer"
+  description="Bật công tắc isOpen để mở ngăn kéo thật — nó là lớp phủ nên không xem trước thu nhỏ được. Bấm Esc hoặc nền để đóng."
+  tag="ol-drawer"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-drawer
+    [placement]="$any(pgState()['placement'])"
+    [size]="$any(pgState()['size'])"
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
+    [backdrop]="$any(pgState()['backdrop'])"
+    [closeOnBackdrop]="$any(pgState()['closeOnBackdrop'])"
+    [showClose]="$any(pgState()['showClose'])"
+    [isOpen]="$any(pgState()['isOpen'])"
+  >
+    <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
+    <p class="mt-4 text-sm text-body">Nội dung ngăn kéo đặt ở đây.</p>
+  </ol-drawer>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ngăn kéo (Drawer)</h1>

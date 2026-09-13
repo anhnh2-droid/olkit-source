@@ -1,3 +1,27 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-tabs"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-tabs"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-tabs
+    [variant]="$any(pgState()['variant'])"
+    [size]="$any(pgState()['size'])"
+    [fullWidth]="$any(pgState()['fullWidth'])"
+    [mobile]="$any(pgState()['mobile'])"
+    [(selectedIndex)]="pgTab"
+  >
+    <ol-tab-item label="Bài học" icon="book">
+      <div class="py-3 text-sm text-body">Danh sách bài học</div>
+    </ol-tab-item>
+    <ol-tab-item label="Bài tập" icon="document-text">
+      <div class="py-3 text-sm text-body">Danh sách bài tập</div>
+    </ol-tab-item>
+  </ol-tabs>
+</app-doc-playground>
+
 <!-- Header & About Frame (Figma #5248:3534) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">

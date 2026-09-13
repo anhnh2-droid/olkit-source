@@ -1,3 +1,21 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-avatar"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-avatar"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-avatar
+    [text]="$any(pgState()['text'])"
+    [size]="$any(pgState()['size'])"
+    [shape]="$any(pgState()['shape'])"
+    [status]="$any(pgState()['status'])"
+    [statusPosition]="$any(pgState()['statusPosition'])"
+    [bordered]="$any(pgState()['bordered'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Avatar (Ảnh đại diện)</h1>

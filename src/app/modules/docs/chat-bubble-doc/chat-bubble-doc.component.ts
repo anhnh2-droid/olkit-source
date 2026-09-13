@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -9,6 +9,11 @@ import {
   BadgeComponent,
   ButtonComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -40,11 +45,45 @@ export interface Message {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatBubbleDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'sender',
+      type: 'select',
+      options: ['user', 'bot', 'other'],
+      value: 'bot',
+      default: 'bot',
+      hint: 'Quyết định phía trái/phải và màu nền',
+    },
+    { name: 'senderName', type: 'text', value: 'Trợ lý Ôn Luyện', default: '' },
+    { name: 'time', type: 'text', value: '09:24', default: '' },
+    { name: 'avatarText', type: 'text', value: 'OL', default: '' },
+    {
+      name: 'status',
+      type: 'select',
+      options: ['sending', 'sent', 'delivered', 'read'],
+      value: 'read',
+      default: 'read',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSenders = ['user', 'bot', 'other'];
+  readonly matrixStatuses = ['sending', 'sent', 'delivered', 'read'];
+
+  readonly senderHints: Record<string, string> = {
+    user: 'Người dùng — bong bóng bên phải, nền brand',
+    bot: 'Trợ lý — bên trái, nền xám',
+    other: 'Người khác trong nhóm — bên trái, có tên',
+  };
+
   // Data mẫu cho conversation history
   readonly conversationHistory: Message[] = [
     {

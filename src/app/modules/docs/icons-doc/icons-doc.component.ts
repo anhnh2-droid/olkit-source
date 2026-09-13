@@ -1,5 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
@@ -29,7 +34,14 @@ interface IconCatalog {
 @Component({
   selector: 'app-icons-doc',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent, FigmaLinkComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IconComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+  ],
   template: `
     <div class="space-y-6">
       <header class="space-y-2">
@@ -40,6 +52,36 @@ interface IconCatalog {
         </div>
         <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
         <app-figma-link nodeId="3210:20947" />
+      </header>
+
+      <app-doc-playground
+        title="Thử nhanh ol-icon"
+        description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+        tag="ol-icon"
+        [controls]="playgroundControls"
+        (stateChange)="pgState.set($event)"
+      >
+        <ol-icon
+          [name]="$any(pgState()['name'])"
+          [size]="$any(pgState()['size'])"
+          [color]="$any(pgState()['color'])"
+        />
+      </app-doc-playground>
+
+      <app-doc-variant-matrix
+        title="Ma trận Color × Size"
+        description="Tám màu × bảy bậc. white bỏ khỏi ma trận vì chỉ nhìn thấy trên nền tối — playground vẫn có."
+        rowLabel="Color / Size"
+        [rows]="matrixColors"
+        [columns]="matrixSizes"
+        [rowHints]="iconColorHints"
+      >
+        <ng-template #cell let-mau let-co="col">
+          <ol-icon name="star" [color]="$any(mau)" [size]="$any(co)" />
+        </ng-template>
+      </app-doc-variant-matrix>
+
+      <header class="space-y-2">
         <p class="max-w-3xl text-sm text-body">
           Tìm, xem trước và sao chép icon từ Solar, Myna UI hoặc bộ OLKit hiện tại. Tên icon chính
           thức được giữ nguyên theo Iconify.
@@ -386,6 +428,60 @@ interface IconCatalog {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'name', type: 'icon', value: 'star', default: '', hint: 'Bấm để chọn từ registry' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: [
+        'current',
+        'brand',
+        'primary',
+        'secondary',
+        'success',
+        'danger',
+        'warning',
+        'white',
+        'muted',
+      ],
+      value: 'current',
+      default: 'current',
+      hint: 'current = kế thừa màu chữ của thẻ cha',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
+  readonly matrixColors = [
+    'current',
+    'brand',
+    'primary',
+    'secondary',
+    'success',
+    'danger',
+    'warning',
+    'muted',
+  ];
+
+  readonly iconColorHints: Record<string, string> = {
+    current: 'Kế thừa màu chữ của thẻ cha — mặc định',
+    brand: 'Màu thương hiệu',
+    primary: 'Chữ chính',
+    secondary: 'Chữ phụ',
+    success: 'Hoàn thành',
+    danger: 'Lỗi, nguy hiểm',
+    warning: 'Cảnh báo',
+    muted: 'Mờ, ít nổi bật',
+  };
+
   private readonly toastService = inject(OlToastService);
   private readonly catalogCache = new Map<IconCollectionId, BrowserIcon[]>();
   private readonly styleLabelCache = new Map<IconCollectionId, Map<string, string>>();

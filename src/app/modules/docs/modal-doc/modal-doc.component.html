@@ -1,3 +1,24 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-modal"
+  description="Bật công tắc isOpen để mở modal thật — nó là lớp phủ toàn màn nên không xem trước thu nhỏ được. Bấm Esc hoặc nền để đóng."
+  tag="ol-modal"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-modal
+    [title]="$any(pgState()['title'])"
+    [size]="$any(pgState()['size'])"
+    [placement]="$any(pgState()['placement'])"
+    [backdrop]="$any(pgState()['backdrop'])"
+    [role]="$any(pgState()['role'])"
+    [dismissible]="$any(pgState()['dismissible'])"
+    [isOpen]="$any(pgState()['isOpen'])"
+  >
+    <p class="text-sm text-body">Em chắc chắn muốn nộp bài? Sau khi nộp không sửa được nữa.</p>
+  </ol-modal>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Modal</h1>

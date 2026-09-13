@@ -1,3 +1,23 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-popover"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-popover"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-popover
+    [title]="$any(pgState()['title'])"
+    [placement]="$any(pgState()['placement'])"
+    [trigger]="$any(pgState()['trigger'])"
+    [offset]="$any(pgState()['offset'])"
+    [openDelay]="$any(pgState()['openDelay'])"
+  >
+    <ol-button trigger color="tertiary">Mở bảng nổi</ol-button>
+    <p class="text-sm text-body">Đọc kỹ đề trước khi chọn đáp án.</p>
+  </ol-popover>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bảng nổi (Popover)</h1>
@@ -124,6 +144,22 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Trigger × Placement"
+      description="Hai cách mở × bốn hướng neo. Bấm (hoặc di chuột) vào từng nút để thấy bảng nổi bung đúng phía."
+      rowLabel="Trigger / Placement"
+      [rows]="matrixTriggers"
+      [columns]="matrixPlacements"
+      [rowHints]="popoverTriggerHints"
+    >
+      <ng-template #cell let-cachMo let-huong="col">
+        <ol-popover [trigger]="$any(cachMo)" [placement]="$any(huong)" [title]="'Hướng ' + huong">
+          <ol-button trigger color="tertiary" size="sm">{{ huong }}</ol-button>
+          <p class="text-sm text-body">Bảng nổi mở về phía {{ huong }}.</p>
+        </ol-popover>
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table componentName="PopoverComponent (ol-popover)" [properties]="popoverApi" />
   </div>
   <div>

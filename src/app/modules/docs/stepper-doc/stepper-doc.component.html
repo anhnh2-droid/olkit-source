@@ -1,3 +1,25 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-stepper"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-stepper"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-stepper
+    [variant]="$any(pgState()['variant'])"
+    [orientation]="$any(pgState()['orientation'])"
+    [breakpoint]="$any(pgState()['breakpoint'])"
+    [currentStep]="$any(pgState()['currentStep'])"
+    [linear]="$any(pgState()['linear'])"
+    [clickable]="$any(pgState()['clickable'])"
+  >
+    <ol-step-item title="Thông tin" subtitle="Họ tên & Email" icon="user" />
+    <ol-step-item title="Cấu hình" subtitle="Mật khẩu" icon="lock" />
+    <ol-step-item title="Hoàn tất" subtitle="Kích hoạt" icon="check-circle" />
+  </ol-stepper>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Các bước (Stepper)</h1>
@@ -514,6 +536,22 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Stepper API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Variant × Orientation"
+      description="Sáu kiểu × hai hướng xếp. variant=vertical đã tự xếp dọc nên hai cột của hàng đó ra hình giống nhau."
+      rowLabel="Variant / Orientation"
+      [rows]="matrixVariants"
+      [columns]="matrixOrientations"
+      [rowHints]="stepperVariantHints"
+    >
+      <ng-template #cell let-bienThe let-huong="col">
+        <ol-stepper [variant]="$any(bienThe)" [orientation]="$any(huong)" [currentStep]="1">
+          <ol-step-item title="Bước 1" icon="user" />
+          <ol-step-item title="Bước 2" icon="check-circle" />
+        </ol-stepper>
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="StepperComponent (ol-stepper)"
       [properties]="stepperApiProperties"

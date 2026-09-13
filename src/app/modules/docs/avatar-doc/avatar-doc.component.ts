@@ -3,6 +3,10 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { AvatarComponent, AvatarGroupComponent, AvatarSize, AvatarStatus } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -30,11 +34,47 @@ interface DemoUser {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'text', type: 'text', value: 'NL', default: '', hint: 'Chữ viết tắt khi không có ảnh' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'shape',
+      type: 'select',
+      options: ['circle', 'rounded'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'status',
+      type: 'select',
+      options: ['online', 'offline', 'busy', 'away', 'alternative'],
+      value: 'online',
+      default: '',
+    },
+    {
+      name: 'statusPosition',
+      type: 'select',
+      options: ['bottom-right', 'top-right'],
+      value: 'bottom-right',
+      default: 'bottom-right',
+    },
+    { name: 'bordered', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
   /**
    * Bảy giá trị `AvatarSize`, đo trên DOM (cổng 4219): 2xs chưa xuất hiện ở ví
    * dụ nào nên ma trận là chỗ đầu tiên bày nó. Đo đủ bảy hàng:

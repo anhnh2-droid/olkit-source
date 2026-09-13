@@ -1,3 +1,22 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-toggle"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-toggle"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-toggle
+    [label]="$any(pgState()['label'])"
+    [description]="$any(pgState()['description'])"
+    [size]="$any(pgState()['size'])"
+    [color]="$any(pgState()['color'])"
+    [checked]="$any(pgState()['checked'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [justifyBetween]="$any(pgState()['justifyBetween'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Công tắc (Toggle / Switch)</h1>
@@ -177,6 +196,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Toggle API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Color × Size"
+      description="Bốn màu × hai bậc. ToggleSize chỉ có base và lg — không có sm hay md như phần lớn component khác."
+      rowLabel="Color / Size"
+      [rows]="matrixColors"
+      [columns]="matrixSizes"
+      [rowHints]="toggleColorHints"
+    >
+      <ng-template #cell let-mau let-co="col">
+        <ol-toggle [color]="$any(mau)" [size]="$any(co)" [checked]="true" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="ToggleComponent (ol-toggle)"
       [properties]="toggleApiProperties"

@@ -11,6 +11,11 @@ import {
   CheckboxRadioFormComponent,
   CheckboxRadioGroupComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -33,11 +38,69 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './checkbox-radio-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxRadioDocComponent {
+  /** Năm trục của `ol-checkbox-radio-form` — Figma gộp thành 18 `Type`, code tách bốn. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Lớp 12A1', default: '' },
+    { name: 'helper', type: 'text', value: 'Ban Khoa học tự nhiên', default: '' },
+    {
+      name: 'control',
+      type: 'select',
+      options: ['checkbox', 'radio', 'none'],
+      value: 'checkbox',
+      default: 'checkbox',
+    },
+    {
+      name: 'controlPosition',
+      type: 'select',
+      options: ['start', 'end'],
+      value: 'start',
+      default: 'start',
+    },
+    {
+      name: 'shape',
+      type: 'select',
+      options: ['card', 'chip', 'bare', 'pill'],
+      value: 'card',
+      default: 'card',
+    },
+    {
+      name: 'layout',
+      type: 'select',
+      options: ['horizontal', 'vertical'],
+      value: 'horizontal',
+      default: 'horizontal',
+    },
+    {
+      name: 'align',
+      type: 'select',
+      options: ['start', 'center'],
+      value: 'start',
+      default: 'start',
+    },
+    { name: 'checked', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixShapes = ['card', 'chip', 'bare', 'pill'];
+  readonly matrixControls = ['checkbox', 'radio', 'none'];
+  readonly matrixPositions = ['start', 'end'];
+
+  readonly shapeHints: Record<string, string> = {
+    card: 'Thẻ có viền và đệm — lựa chọn lớn',
+    chip: 'Viên nhỏ gọn — bộ lọc',
+    bare: 'Không viền không đệm — trong danh sách',
+    pill: 'Tròn hoàn toàn — chỉ icon hoặc chữ ngắn',
+  };
+
   // Checkbox models
   readonly cbBasic1 = signal<boolean>(true);
   readonly cbBasic2 = signal<boolean>(false);

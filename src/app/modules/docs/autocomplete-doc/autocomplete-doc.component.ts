@@ -3,6 +3,11 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AutocompleteComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,11 +26,55 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './autocomplete-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AutocompleteDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
+    { name: 'placeholder', type: 'text', value: 'Gõ để tìm…', default: '' },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'multiple', type: 'boolean', value: false, default: false, hint: 'Chọn nhiều giá trị' },
+    { name: 'loading', type: 'boolean', value: false, default: false },
+    {
+      name: 'allowCreate',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Cho tạo giá trị mới',
+    },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgValue = signal<unknown>(null);
+
+  readonly pgOptions = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'li' },
+  ];
+
+  readonly matrixSizes = ['sm', 'md', 'lg'];
+  readonly matrixStates = ['default', 'error', 'success'];
+
+  readonly acStateHints: Record<string, string> = {
+    default: 'Chưa xác thực',
+    error: 'Chưa chọn hoặc chọn sai',
+    success: 'Đã chọn hợp lệ',
+  };
+
   // Single select
   readonly selectedSubject = signal<string>('toan');
 

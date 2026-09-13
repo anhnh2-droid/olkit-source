@@ -1,3 +1,24 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-checkbox-radio-form"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-checkbox-radio-form"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-checkbox-radio-form
+    [label]="$any(pgState()['label'])"
+    [helper]="$any(pgState()['helper'])"
+    [control]="$any(pgState()['control'])"
+    [controlPosition]="$any(pgState()['controlPosition'])"
+    [shape]="$any(pgState()['shape'])"
+    [layout]="$any(pgState()['layout'])"
+    [align]="$any(pgState()['align'])"
+    [checked]="$any(pgState()['checked'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
@@ -537,6 +558,42 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Checkbox API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Shape × Control"
+      description="Bốn hình dạng × ba loại ô đánh dấu. control=none dùng khi cả thẻ là vùng bấm, không cần ô riêng."
+      rowLabel="Shape / Control"
+      [rows]="matrixShapes"
+      [columns]="matrixControls"
+      [rowHints]="shapeHints"
+    >
+      <ng-template #cell let-hinh let-oDanhDau="col">
+        <ol-checkbox-radio-form
+          [shape]="$any(hinh)"
+          [control]="$any(oDanhDau)"
+          label="Lớp 12A1"
+          [checked]="true"
+        />
+      </ng-template>
+    </app-doc-variant-matrix>
+
+    <app-doc-variant-matrix
+      title="Ma trận Shape × Vị trí ô đánh dấu"
+      description="Ô đánh dấu đặt đầu hay cuối. end dùng cho danh sách cài đặt, giống công tắc."
+      rowLabel="Shape / Position"
+      [rows]="matrixShapes"
+      [columns]="matrixPositions"
+      [rowHints]="shapeHints"
+    >
+      <ng-template #cell let-hinh let-viTri="col">
+        <ol-checkbox-radio-form
+          [shape]="$any(hinh)"
+          [controlPosition]="$any(viTri)"
+          label="Lớp 12A1"
+          [checked]="true"
+        />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="CheckboxComponent (ol-checkbox)"
       [properties]="checkboxApiProperties"

@@ -7,6 +7,11 @@ import {
   ButtonComponent,
   IconComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -25,11 +30,62 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './stepper-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['default', 'only-icons', 'icons-text', 'with-dots', 'vertical', 'cards'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'orientation',
+      type: 'select',
+      options: ['horizontal', 'vertical'],
+      value: 'horizontal',
+      default: 'horizontal',
+    },
+    {
+      name: 'breakpoint',
+      type: 'select',
+      options: ['desktop', 'mobile'],
+      value: 'desktop',
+      default: 'desktop',
+      hint: 'Ép bố cục, không theo bề rộng thật',
+    },
+    { name: 'currentStep', type: 'number', value: 1, default: 0, min: 0, max: 3 },
+    { name: 'linear', type: 'boolean', value: false, default: false, hint: 'Phải xong bước trước' },
+    { name: 'clickable', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = [
+    'default',
+    'only-icons',
+    'icons-text',
+    'with-dots',
+    'vertical',
+    'cards',
+  ];
+  readonly matrixOrientations = ['horizontal', 'vertical'];
+
+  readonly stepperVariantHints: Record<string, string> = {
+    default: 'Số thứ tự trong vòng tròn',
+    'only-icons': 'Chỉ icon, không chữ',
+    'icons-text': 'Icon kèm nhãn',
+    'with-dots': 'Chấm tròn nhỏ thay số',
+    vertical: 'Xếp dọc, mô tả bên phải',
+    cards: 'Mỗi bước là một thẻ',
+  };
+
   // Signals for individual interactive examples
   readonly defaultStep = signal<number>(1);
   readonly iconTextStep = signal<number>(1);

@@ -1,3 +1,25 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-autocomplete"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-autocomplete"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-autocomplete
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [multiple]="$any(pgState()['multiple'])"
+    [loading]="$any(pgState()['loading'])"
+    [allowCreate]="$any(pgState()['allowCreate'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [options]="pgOptions"
+    [(value)]="pgValue"
+  />
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô nhập gợi ý (Autocomplete)</h1>
@@ -119,6 +141,25 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Autocomplete API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận State × Size"
+      description="Ba trạng thái × ba bậc kích thước, cùng bộ bốn lựa chọn."
+      rowLabel="State / Size"
+      [rows]="matrixStates"
+      [columns]="matrixSizes"
+      [rowHints]="acStateHints"
+    >
+      <ng-template #cell let-trangThai let-co="col">
+        <ol-autocomplete
+          [state]="$any(trangThai)"
+          [size]="$any(co)"
+          [options]="pgOptions"
+          label="Môn"
+          placeholder="Chọn…"
+        />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="AutocompleteComponent (ol-autocomplete)"
       [properties]="autocompleteApiProperties"

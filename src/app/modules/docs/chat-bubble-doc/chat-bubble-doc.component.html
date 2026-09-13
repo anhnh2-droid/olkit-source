@@ -1,3 +1,22 @@
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-chat-bubble"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-chat-bubble"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-chat-bubble
+    [sender]="$any(pgState()['sender'])"
+    [senderName]="$any(pgState()['senderName'])"
+    [time]="$any(pgState()['time'])"
+    [avatarText]="$any(pgState()['avatarText'])"
+    [status]="$any(pgState()['status'])"
+  >
+    Chào em, hôm nay mình ôn phần hàm số nhé.
+  </ol-chat-bubble>
+</app-doc-playground>
+
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
@@ -263,6 +282,21 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
+<app-doc-variant-matrix
+  title="Ma trận Sender × Status"
+  description="Ba vai người gửi × bốn trạng thái gửi. Dấu trạng thái chỉ hiện ở bong bóng của chính người dùng."
+  rowLabel="Sender / Status"
+  [rows]="matrixSenders"
+  [columns]="matrixStatuses"
+  [rowHints]="senderHints"
+>
+  <ng-template #cell let-vai let-trangThai="col">
+    <ol-chat-bubble [sender]="$any(vai)" [status]="$any(trangThai)" time="09:24" avatarText="OL">
+      Tin nhắn mẫu
+    </ol-chat-bubble>
+  </ng-template>
+</app-doc-variant-matrix>
+
 <app-doc-api-table
   title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)"
   [properties]="chatApiProperties"

@@ -2,6 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { TabsComponent, TabItemComponent, IconComponent, AvatarComponent } from '@edmicro/olkit';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -25,11 +29,40 @@ import {
     FigmaLinkComponent,
 
     AvatarComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: [
+        'default',
+        'underline',
+        'border-bottom',
+        'pills',
+        'button',
+        'boxed',
+        'button-group',
+        'vertical',
+        'vertical-pills',
+        'vertical-list',
+        'card',
+      ],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'fullWidth', type: 'boolean', value: false, default: false },
+    { name: 'mobile', type: 'boolean', value: false, default: false, hint: 'Bố cục thu gọn' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgTab = signal<number>(0);
+
   // Signals for interactive live demos
   readonly activeDefaultTab = signal<number>(1); // Cài đặt
   readonly activeBorderBottomTab = signal<number>(1);

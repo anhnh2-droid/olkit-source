@@ -9,6 +9,11 @@ import {
   type DrawerPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -28,11 +33,44 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DrawerDocComponent {
+  /** Như modal: `isOpen` trong playground vì drawer là lớp phủ, không thu nhỏ được. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'placement',
+      type: 'select',
+      options: ['left', 'right', 'top', 'bottom'],
+      value: 'right',
+      default: 'left',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'md', 'lg', 'xl', 'full'],
+      value: 'md',
+      default: 'md',
+    },
+    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Drawer' },
+    { name: 'backdrop', type: 'boolean', value: true, default: true },
+    { name: 'closeOnBackdrop', type: 'boolean', value: true, default: true },
+    { name: 'showClose', type: 'boolean', value: true, default: true },
+    {
+      name: 'isOpen',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Bật để mở ngăn kéo thật',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
   /** Mỗi demo một cờ riêng để mở nhiều ngăn kéo không đè nhau. */
   readonly basicOpen = signal(false);
   readonly placementOpen = signal(false);

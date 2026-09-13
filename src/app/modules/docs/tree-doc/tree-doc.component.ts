@@ -2,6 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { TreeComponent, OlTreeNode, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -18,11 +23,46 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeDocComponent {
+  /**
+   * `toggleIcon` là trục CHỌN KIỂU mũi tên (`'chevron' | 'plus-minus'`), KHÔNG
+   * phải tên icon — truyền tên registry vào sẽ lỗi build TS2322.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'selectionMode',
+      type: 'select',
+      options: ['single', 'multiple'],
+      value: 'single',
+      default: 'single',
+    },
+    {
+      name: 'toggleIcon',
+      type: 'select',
+      options: ['chevron', 'plus-minus'],
+      value: 'chevron',
+      default: 'chevron',
+    },
+    { name: 'checkable', type: 'boolean', value: false, default: false },
+    { name: 'bordered', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSelection = ['single', 'multiple'];
+  readonly matrixToggleIcons = ['chevron', 'plus-minus'];
+
+  readonly selectionHints: Record<string, string> = {
+    single: 'Chọn một nút mỗi lần',
+    multiple: 'Chọn nhiều nút cùng lúc',
+  };
+
   // 1. Dữ liệu chuẩn Figma Specs #5007:22406 (Cây đơn vị kiến thức - Toán 12)
   readonly mathCurriculum = signal<OlTreeNode[]>([
     {
