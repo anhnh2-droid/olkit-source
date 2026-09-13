@@ -238,6 +238,35 @@ họ với `ol-device-mockup` nuốt nội dung (lô 10) và `ol-footer.containe
 binding rời; spec khoá **cả 6 giá trị** `CardRadius`, chạy đỏ trước khi sửa. Ánh
 xạ theo Figma: `xl`/`2xl` (24px) không có node nào dùng → về 12px như vòng 14 đã chốt.
 
+### 🔴 `ol-alert` mất icon ở mọi cảnh báo warning và danger
+
+`DEFAULT_ICONS` trong [ol-alert.component.ts](../projects/olkit/src/lib/alert/ol-alert.component.ts#L29)
+dùng **hai tên icon không tồn tại**:
+
+```ts
+const DEFAULT_ICONS: Record<AlertType, string> = {
+  warning: 'exclamation-circle', // ❌ không có trong registry
+  danger: 'exclamation-triangle', // ❌ không có trong registry
+};
+```
+
+`ol-toast` (`AUTO_ICONS`, dòng 41) lặp lại đúng hai tên đó.
+
+**Đo DOM** `/alerts` (cổng 4219, chốt chặn theme `#101828`): icon **95/116** —
+21 phần tử `ol-icon` rỗng, tất cả nằm trong `ol-alert` type `warning` hoặc
+`danger`. Trên `/toast` chưa lộ vì toast render theo sự kiện và không dựng
+`ol-icon` khi chưa truyền `icon`.
+
+**Sửa là hai chuỗi**: `danger-circle` và `danger-triangle` — cả hai có thật
+trong registry (tra 13.179 khoá, có đối chứng dương).
+
+**Vì sao `check:icons` không bắt suốt thời gian qua**: guard tra `icon: 'x'`,
+nơi KHOÁ là `icon`. Ở bảng `Record<AlertType, string>` thì khoá là tên trạng
+thái, **giá trị** mới là tên icon — ngược chiều hoàn toàn. Đã vá guard (nhánh
+`BANG_TRA_ICON`, mẫu thử nhánh k+l), và hai ca này ghi vào `NO_THU_VIEN` để
+guard vẫn gác phần còn lại. Thử phá xác nhận icon ma MỚI trong thư viện vẫn
+exit 1.
+
 ### 🟡 121 lượt `brand-<số>` trong thư viện
 
 Cả hai guard màu đều **mù với `brand`**: mẫu chỉ liệt kê màu Tailwind

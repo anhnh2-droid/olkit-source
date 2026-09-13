@@ -3,6 +3,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -26,11 +27,44 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertDocComponent {
+  /**
+   * Năm `AlertType`, đo DOM trên /alerts — **không giá trị nào trùng màu**:
+   * info #F5F8FF · success #ECFDF5 · warning #FFFBEB · danger #FEF0F2 ·
+   * neutral #F9FAFB. Khác `BadgeTheme` (khai 11, thật 6).
+   */
+  readonly matrixTypes = ['info', 'success', 'warning', 'danger', 'neutral'];
+
+  /** Bốn kiểu tô, đo DOM: subtle nền nhạt · solid nền đặc · bordered nền trắng viền màu · accent-left vạch trái. */
+  readonly matrixVariants = ['subtle', 'solid', 'bordered', 'accent-left'];
+
+  readonly matrixLayouts = ['default', 'complex', 'small', 'border-top'];
+
+  readonly typeHints: Record<string, string> = {
+    info: 'Thông tin trung tính, không đòi hành động',
+    success: 'Việc đã xong, đã lưu, đã duyệt',
+    warning: 'Cần chú ý nhưng chưa hỏng',
+    danger: 'Lỗi, mất dữ liệu, thao tác nguy hiểm',
+    neutral: 'Ghi chú nền, không mang sắc thái',
+  };
+
+  /**
+   * `layout="small"` **cố ý không render `title`** — nhánh
+   * `@else if (layout() !== 'small')` loại nó ra. Truyền title vào thì cảnh báo
+   * hiện ra rỗng mà build vẫn xanh, nên ma trận này đưa chữ qua nội dung lồng.
+   */
+  readonly layoutHints: Record<string, string> = {
+    default: 'Icon + tiêu đề + nội dung',
+    complex: 'Thêm hàng nút hành động',
+    small: 'Một dòng — KHÔNG render title, chữ phải đi qua nội dung lồng',
+    'border-top': 'Vạch màu ở cạnh trên thay vì viền quanh',
+  };
+
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-alert. */
   readonly playgroundControls: PlaygroundControl[] = [
     {

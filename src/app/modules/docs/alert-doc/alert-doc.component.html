@@ -291,6 +291,37 @@
   </div>
 </app-doc-example>
 
+<!-- Ma trận variant: mọi tổ hợp trên một bảng -->
+<app-doc-variant-matrix
+  title="Ma trận Type × Variant"
+  description="Năm sắc thái × bốn kiểu tô = 20 tổ hợp. Đo DOM: năm type ra năm màu nền khác nhau, không cái nào trùng."
+  rowLabel="Type / Variant"
+  [rows]="matrixTypes"
+  [columns]="matrixVariants"
+  [rowHints]="typeHints"
+>
+  <ng-template #cell let-type let-variant="col">
+    <ol-alert [type]="$any(type)" [variant]="$any(variant)" [icon]="true">
+      Nội dung cảnh báo
+    </ol-alert>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Type × Layout"
+  description="Bốn bố cục trên từng sắc thái. layout=small CỐ Ý không render title — chữ phải đi qua nội dung lồng, nên ma trận này dùng nội dung lồng cho cả bốn cột."
+  rowLabel="Type / Layout"
+  [rows]="matrixTypes"
+  [columns]="matrixLayouts"
+  [rowHints]="typeHints"
+>
+  <ng-template #cell let-type let-layout="col">
+    <ol-alert [type]="$any(type)" [layout]="$any(layout)" [icon]="true">
+      Nội dung cảnh báo
+    </ol-alert>
+  </ng-template>
+</app-doc-variant-matrix>
+
 <!-- API Reference Section -->
 <div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">

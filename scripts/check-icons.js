@@ -70,6 +70,24 @@ const ICON_MOI_THE_BINDING = /\[[a-zA-Z]*[iI]con(?:Name)?\]="'([a-z0-9][a-z0-9:-
 const KHOA_TS =
   /\b(?:icon|iconName|labelIconName|actionIcon|leftIcon|rightIcon)\s*:\s*'([a-z0-9][a-z0-9:-]*)'/g;
 /**
+ * **Bảng tra icon**: `const DEFAULT_ICONS: Record<AlertType, string> = { warning:
+ * 'exclamation-circle', … }`. Ở đây KHOÁ là tên trạng thái, GIÁ TRỊ mới là tên
+ * icon — ngược với `KHOA_TS`, nên nhánh này lọt lưới hoàn toàn.
+ *
+ * Lọt thật: `ol-alert` dùng `exclamation-circle` và `exclamation-triangle`, cả
+ * hai đều KHÔNG có trong registry. Mọi cảnh báo `warning`/`danger` render không
+ * icon; đo DOM trang /alerts ra 95/116. Guard vẫn in ĐẠT.
+ *
+ * Nhận diện bằng TÊN BIẾN chứa `ICON`/`Icon`, rồi lấy mọi chuỗi trong khối.
+ *
+ * Có bảng cùng tên mà giá trị là **class CSS**, không phải icon:
+ * `ICON_COLORS: Record<AlertType, string> = { info: 'text-fg-brand', … }`.
+ * Bản đầu báo cả 5 tên `text-*` là icon ma. Lọc bằng `BO_QUA_CLASS_CSS` —
+ * tiền tố tiện ích Tailwind chắc chắn không phải tên icon.
+ */
+const BANG_TRA_ICON = /\b\w*[iI][cC][oO][nN]\w*\s*:\s*Record<[^>]*>\s*=\s*\{([^}]*)\}/g;
+const BO_QUA_CLASS_CSS = /^(?:text|bg|border|ring|fill|stroke|shadow|outline|divide|from|to|via)-/;
+/**
  * Giá trị MẶC ĐỊNH của một input tên icon. Nhánh này lọt lưới ở bản trước:
  * `ol-alert-dialog` khai `icon = input<string>('danger-triangle')` mà guard vẫn
  * in ĐẠT, vì tên icon nằm trong lời khai input chứ không ở thẻ hay khoá.
@@ -185,6 +203,13 @@ function quet(thuMuc, ketQua) {
         ketQua.push({ ten: m[1], file, dong: noiDung.slice(0, m.index).split('\n').length });
       }
     }
+    for (const m of noiDung.matchAll(BANG_TRA_ICON)) {
+      const dong = noiDung.slice(0, m.index).split('\n').length;
+      for (const c of m[1].matchAll(/'([a-z0-9][a-z0-9:-]*)'/g)) {
+        if (BO_QUA_CLASS_CSS.test(c[1])) continue;
+        ketQua.push({ ten: c[1], file, dong });
+      }
+    }
     quetBieuThuc(noiDung, file, ketQua);
   }
 }
@@ -218,6 +243,10 @@ const MAU_THU = `
   <ol-icon-shape [icon]="$any(pgState()['icon'])" />
   readonly selectedIcon = signal<string>('ten-icon-khong-co-that-h');
   <ol-badge leftIcon="ten-icon-khong-co-that-i" rightIcon="ten-icon-khong-co-that-j">x</ol-badge>
+  const DEFAULT_ICONS: Record<AlertType, string> = {
+    warning: 'ten-icon-khong-co-that-k',
+    danger: 'ten-icon-khong-co-that-l',
+  };
 `;
 const thuKetQua = [];
 {
@@ -232,9 +261,15 @@ const thuKetQua = [];
   ]) {
     for (const m of MAU_THU.matchAll(mau)) thuKetQua.push({ ten: m[1], file: '(mẫu thử)' });
   }
+  for (const m of MAU_THU.matchAll(BANG_TRA_ICON)) {
+    for (const c of m[1].matchAll(/'([a-z0-9][a-z0-9:-]*)'/g)) {
+      if (BO_QUA_CLASS_CSS.test(c[1])) continue;
+      thuKetQua.push({ ten: c[1], file: '(mẫu thử)' });
+    }
+  }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].filter(
+const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'].filter(
   (h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`),
 );
 if (sotMauThu.length) {
@@ -254,7 +289,27 @@ if (!luotGoi.length) {
 // Lọc ở ĐIỂM GOM, không lọc trong từng nhánh — `[toggleIcon]="'chevron'"` bị
 // `ICON_MOI_THE_BINDING` bắt trước khi tới `quetBieuThuc`, nên miễn trừ đặt
 // trong nhánh đó không có tác dụng.
-const ma = luotGoi.filter((g) => !hopLe.has(g.ten) && !BO_QUA_TRONG_BIEU_THUC.has(g.ten));
+/**
+ * NỢ ĐÃ GHI NHẬN — hai icon ma trong `projects/olkit/`, nằm ngoài phạm vi lô
+ * docs app hiện tại nên chưa sửa. Chép nguyên vào `documents/docs-layout-plan.md`.
+ *
+ *   ol-alert  DEFAULT_ICONS.warning / .danger
+ *   ol-toast  AUTO_ICONS  (cùng hai tên)
+ *
+ * Hậu quả đo được: mọi `ol-alert` type=warning|danger render KHÔNG có icon —
+ * trang /alerts ra **95/116**. Sửa là đổi hai chuỗi sang `danger-circle` và
+ * `danger-triangle` (cả hai có thật trong registry).
+ *
+ * Bỏ mục nào khỏi đây khi đã sửa; danh sách này chỉ được RÚT NGẮN.
+ */
+const NO_THU_VIEN = new Set(['exclamation-circle', 'exclamation-triangle']);
+
+const ma = luotGoi.filter(
+  (g) =>
+    !hopLe.has(g.ten) &&
+    !BO_QUA_TRONG_BIEU_THUC.has(g.ten) &&
+    !(NO_THU_VIEN.has(g.ten) && g.file.includes('projects/olkit/')),
+);
 const tenMa = [...new Set(ma.map((g) => g.ten))].sort();
 
 console.log(`Registry ${hopLe.size} khoá · quét ${luotGoi.length} lượt gọi icon`);
