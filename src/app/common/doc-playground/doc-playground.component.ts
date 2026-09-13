@@ -99,7 +99,7 @@ export class DocPlaygroundComponent {
       .filter(({ control, value }) => {
         const fallback = control.default ?? (control.type === 'boolean' ? false : '');
         return value !== fallback && value !== '' && value !== null && value !== undefined;
-      })
+      }),
   );
 
   readonly generatedCode = computed<string>(() => {
@@ -133,9 +133,33 @@ export class DocPlaygroundComponent {
   /** Tab đang xem: HTML hay TypeScript. */
   readonly activeTab = signal<'html' | 'ts'>('html');
 
+  /**
+   * Tên class KHÔNG suy được cho mọi selector. Chín component giữ tiền tố `Ol`
+   * trong tên class, nên luật `ol-icon-shape -> IconShapeComponent` sinh ra tên
+   * không tồn tại và người dùng copy code về sẽ lỗi build.
+   *
+   * Đo bằng chính TypeScript: `import { AlertComponent } from '@edmicro/olkit'`
+   * cho `TS2724: has no exported member named 'AlertComponent'. Did you mean
+   * 'OlAlertComponent'?`. Trang `/alerts` đang hiện đúng dòng import hỏng đó.
+   */
+  private static readonly TEN_CLASS_RIENG: Record<string, string> = {
+    'ol-accordion': 'OlAccordionComponent',
+    'ol-accordion-item': 'OlAccordionItemComponent',
+    'ol-alert': 'OlAlertComponent',
+    'ol-banner': 'OlBannerComponent',
+    'ol-skeleton': 'OlSkeletonComponent',
+    'ol-speed-dial': 'OlSpeedDialComponent',
+    'ol-toast': 'OlToastComponent',
+    'ol-toast-container': 'OlToastContainerComponent',
+    'ol-tooltip-internal': 'OlTooltipComponent',
+  };
+
   /** Tên class Angular suy từ selector: ol-icon-shape -> IconShapeComponent. */
   private readonly componentClass = computed(() => {
-    const parts = this.tag().replace(/^ol-/, '').split('-');
+    const tag = this.tag();
+    const rieng = DocPlaygroundComponent.TEN_CLASS_RIENG[tag];
+    if (rieng) return rieng;
+    const parts = tag.replace(/^ol-/, '').split('-');
     return parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('') + 'Component';
   });
 
@@ -159,7 +183,7 @@ export class ViDuComponent {}`;
   });
 
   readonly currentCode = computed(() =>
-    this.activeTab() === 'html' ? this.generatedCode() : this.generatedTs()
+    this.activeTab() === 'html' ? this.generatedCode() : this.generatedTs(),
   );
 
   readonly codeLines = computed<{ number: number; html: SafeHtml }[]>(() =>
@@ -168,7 +192,7 @@ export class ViDuComponent {}`;
       .map((line, i) => ({
         number: i + 1,
         html: this.sanitizer.bypassSecurityTrustHtml(this.highlight(line) || '&nbsp;'),
-      }))
+      })),
   );
 
   // ----- Chọn icon -----
@@ -211,7 +235,7 @@ export class ViDuComponent {}`;
       (ic) =>
         (cat === 'all' || ic.category === cat) &&
         (st === 'all' || ic.style === st) &&
-        (!q || ic.name.includes(q))
+        (!q || ic.name.includes(q)),
     );
   });
 
@@ -267,19 +291,18 @@ export class ViDuComponent {}`;
       .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-rose-400 font-semibold">$2</span>')
       .replace(
         /([@#[\]()\w-]+)=(&quot;.*?&quot;)/g,
-        '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>'
+        '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>',
       );
   }
 
   private highlightTs(code: string): string {
-    const escaped = code
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+    const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     return escaped
-      .replace(/\b(import|from|export|class|standalone|selector|imports|templateUrl)\b/g,
-        '<span class="text-purple-400 font-semibold">$1</span>')
+      .replace(
+        /\b(import|from|export|class|standalone|selector|imports|templateUrl)\b/g,
+        '<span class="text-purple-400 font-semibold">$1</span>',
+      )
       .replace(/(@Component)/g, '<span class="text-amber-400 font-semibold">$1</span>')
       .replace(/('[^']*')/g, '<span class="text-emerald-300">$1</span>');
   }
