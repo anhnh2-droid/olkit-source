@@ -68,6 +68,14 @@ const ICON_CLASSES: Record<string, string> = {
 })
 export class OlToastComponent implements OnInit, OnDestroy {
   config = input.required<Toast>();
+
+  /**
+   * Bậc thẻ tiêu đề (`<h1>`..`<h6>`). Mặc định **4** để giữ nguyên hành vi cũ.
+   *
+   * Trước đây `<h4>` bị khoá cứng, nên đặt component sau `<h2>` của trang là
+   * nhảy bậc và nơi gọi không sửa được.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(4);
   dismiss = output<void>();
 
   // Progress bar

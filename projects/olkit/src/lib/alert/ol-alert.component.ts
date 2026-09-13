@@ -69,6 +69,14 @@ const RADIUS: Record<AlertRounded, string> = {
 })
 export class OlAlertComponent {
   readonly type = input<AlertType>('info');
+
+  /**
+   * Bậc thẻ tiêu đề (`<h1>`..`<h6>`). Mặc định **4** để giữ nguyên hành vi cũ.
+   *
+   * Trước đây `<h4>` bị khoá cứng, nên đặt component sau `<h2>` của trang là
+   * nhảy bậc và nơi gọi không sửa được — đo DOM 10 trang docs ra 29 chỗ.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(4);
   /** Bố cục theo Figma. Mặc định `default`. */
   readonly layout = input<AlertLayout>('default');
   readonly variant = input<AlertVariant>('subtle');

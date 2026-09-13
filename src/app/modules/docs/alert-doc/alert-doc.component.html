@@ -13,6 +13,7 @@
     [title]="$any(pgState()['title'])"
     [rounded]="$any(pgState()['rounded'])"
     [dismissible]="$any(pgState()['dismissible'])"
+    [headingLevel]="3"
     >Nội dung thông báo</ol-alert
   >
 </app-doc-playground>
@@ -121,6 +122,7 @@
         [icon]="showIcon()"
         [dismissible]="dismissible()"
         (onDismiss)="handleDismiss('Playground Alert')"
+        [headingLevel]="3"
       >
         {{ alertMessage() }}
       </ol-alert>
@@ -145,7 +147,7 @@
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
-  <ol-alert type="success" title="Nộp bài thành công!">
+  <ol-alert type="success" title="Nộp bài thành công!" [headingLevel]="3">
     Kết quả bài thi Đánh giá năng lực của bạn đã được ghi nhận với điểm số 9.2/10.
   </ol-alert>
 </app-doc-example>
@@ -158,23 +160,23 @@
   [tsCode]="typesTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="info" title="Thông tin kỳ thi">
+    <ol-alert type="info" title="Thông tin kỳ thi" [headingLevel]="3">
       Hệ thống sẽ mở cổng thi thử THPT Quốc Gia từ ngày 15/09 đến hết ngày 20/09.
     </ol-alert>
 
-    <ol-alert type="success" title="Hoàn thành bài luyện">
+    <ol-alert type="success" title="Hoàn thành bài luyện" [headingLevel]="3">
       Chúc mừng bạn đã hoàn thành 20/20 câu hỏi phần Hàm số!
     </ol-alert>
 
-    <ol-alert type="warning" title="Sắp hết thời gian làm bài">
+    <ol-alert type="warning" title="Sắp hết thời gian làm bài" [headingLevel]="3">
       Bạn còn 5 phút để hoàn thành và nộp bài kiểm tra 45 phút.
     </ol-alert>
 
-    <ol-alert type="danger" title="Mất kết nối máy chủ">
+    <ol-alert type="danger" title="Mất kết nối máy chủ" [headingLevel]="3">
       Đường truyền mạng bị gián đoạn. Câu trả lời đang được lưu tạm trên thiết bị.
     </ol-alert>
 
-    <ol-alert type="neutral" title="Lưu ý làm bài">
+    <ol-alert type="neutral" title="Lưu ý làm bài" [headingLevel]="3">
       Thí sinh được phép sử dụng máy tính bỏ túi nằm trong danh mục Bộ GD&ĐT quy định.
     </ol-alert>
   </div>
@@ -188,17 +190,23 @@
   [tsCode]="layoutTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="info" title="Thông tin kỳ thi">
+    <ol-alert type="info" title="Thông tin kỳ thi" [headingLevel]="3">
       Cổng thi thử mở từ 15/09 đến hết 20/09.
     </ol-alert>
 
     <ol-alert type="warning" layout="small" badge="Mới"> Còn 5 phút để nộp bài. </ol-alert>
 
-    <ol-alert type="danger" layout="border-top" title="Mất kết nối">
+    <ol-alert type="danger" layout="border-top" title="Mất kết nối" [headingLevel]="3">
       Câu trả lời đang được lưu tạm trên thiết bị.
     </ol-alert>
 
-    <ol-alert type="success" layout="complex" title="Đã nộp bài" [dismissible]="true">
+    <ol-alert
+      type="success"
+      layout="complex"
+      title="Đã nộp bài"
+      [dismissible]="true"
+      [headingLevel]="3"
+    >
       Bài làm của bạn đã được ghi nhận lúc 14:32.
       <div alertActions>
         <ol-button size="xs" color="success">Xem kết quả</ol-button>
@@ -215,19 +223,19 @@
   [tsCode]="variantsTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="info" variant="subtle" title="Subtle Variant">
+    <ol-alert type="info" variant="subtle" title="Subtle Variant" [headingLevel]="3">
       Nền nhạt dịu mắt, tương phản cao, phù hợp cho hầu hết thông báo trên trang học tập.
     </ol-alert>
 
-    <ol-alert type="success" variant="solid" title="Solid Variant">
+    <ol-alert type="success" variant="solid" title="Solid Variant" [headingLevel]="3">
       Nền màu đậm nổi bật tối đa, thu hút sự chú ý ngay lập tức của học sinh.
     </ol-alert>
 
-    <ol-alert type="warning" variant="bordered" title="Bordered Variant">
+    <ol-alert type="warning" variant="bordered" title="Bordered Variant" [headingLevel]="3">
       Nền trong suốt kèm viền màu sắc nét, thích hợp đặt bên trong các khối nội dung bài giảng.
     </ol-alert>
 
-    <ol-alert type="danger" variant="accent-left" title="Accent Left Variant">
+    <ol-alert type="danger" variant="accent-left" title="Accent Left Variant" [headingLevel]="3">
       Viền trái dày 4px tạo điểm nhấn mạnh mẽ cho các thông báo quan trọng khẩn cấp.
     </ol-alert>
   </div>
@@ -245,6 +253,7 @@
     title="Cảnh báo phiên đăng nhập"
     [dismissible]="true"
     (onDismiss)="handleDismiss('Cảnh báo phiên')"
+    [headingLevel]="3"
   >
     Tài khoản đang đăng nhập trên một thiết bị khác. Nhấn nút [X] để bỏ qua.
   </ol-alert>
@@ -257,7 +266,12 @@
   [htmlCode]="actionsHtml"
   [tsCode]="actionsTs"
 >
-  <ol-alert type="danger" variant="accent-left" title="Tài khoản sắp hết hạn gói VIP Pro">
+  <ol-alert
+    type="danger"
+    variant="accent-left"
+    title="Tài khoản sắp hết hạn gói VIP Pro"
+    [headingLevel]="3"
+  >
     <p class="text-sm">
       Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ
       trình ôn luyện.
@@ -277,15 +291,15 @@
   [tsCode]="customIconTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="success" [icon]="true" title="Tự động hiển thị Icon">
+    <ol-alert type="success" [icon]="true" title="Tự động hiển thị Icon" [headingLevel]="3">
       Hệ thống tự nhận diện và hiển thị biểu tượng tương ứng với trạng thái thành công.
     </ol-alert>
 
-    <ol-alert type="info" icon="star" title="Icon tùy chỉnh">
+    <ol-alert type="info" icon="star" title="Icon tùy chỉnh" [headingLevel]="3">
       Sử dụng biểu tượng ngôi sao thông qua thuộc tính icon="star".
     </ol-alert>
 
-    <ol-alert type="neutral" [icon]="false" title="Không hiển thị Icon">
+    <ol-alert type="neutral" [icon]="false" title="Không hiển thị Icon" [headingLevel]="3">
       Tắt hiển thị icon bằng cách truyền [icon]="false".
     </ol-alert>
   </div>

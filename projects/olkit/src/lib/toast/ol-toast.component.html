@@ -54,7 +54,26 @@
     <!-- Content -->
     <div class="flex-1 min-w-0">
       @if (config().title) {
-        <h4 class="font-semibold text-sm mb-1">{{ config().title }}</h4>
+        @switch (headingLevel()) {
+          @case (1) {
+            <h1 class="font-semibold text-sm mb-1">{{ config().title }}</h1>
+          }
+          @case (2) {
+            <h2 class="font-semibold text-sm mb-1">{{ config().title }}</h2>
+          }
+          @case (3) {
+            <h3 class="font-semibold text-sm mb-1">{{ config().title }}</h3>
+          }
+          @case (5) {
+            <h5 class="font-semibold text-sm mb-1">{{ config().title }}</h5>
+          }
+          @case (6) {
+            <h6 class="font-semibold text-sm mb-1">{{ config().title }}</h6>
+          }
+          @default {
+            <h4 class="font-semibold text-sm mb-1">{{ config().title }}</h4>
+          }
+        }
       }
       <p class="text-sm">{{ config().message }}</p>
 
