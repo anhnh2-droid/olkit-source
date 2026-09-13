@@ -21,9 +21,7 @@
   [htmlCode]="interactiveTableHtml"
   [tsCode]="interactiveTableTs"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden"
-  >
+  <div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
     <!-- Top Toolbar -->
     <div
       class="p-4 bg-neutral-secondary/70 border-b border-default flex flex-wrap items-center justify-between gap-3"
@@ -39,14 +37,14 @@
           placeholder="Tìm học sinh hoặc bài tập..."
           [ngModel]="searchQuery()"
           (ngModelChange)="searchQuery.set($event); currentPage.set(1)"
-          class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-500"
+          class="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-500"
         />
       </div>
 
       <div class="flex items-center gap-2">
         <!-- Filter Dropdown -->
         <div
-          class="relative flex items-center rounded-xl bg-neutral-primary border border-default px-3 py-1.5 text-xs font-medium text-body shadow-2xs"
+          class="relative flex items-center rounded-md bg-neutral-primary border border-default px-3 py-1.5 text-xs font-medium text-body shadow-2xs"
         >
           <ol-icon name="filter" size="xs" class="text-fg-disabled mr-2"></ol-icon>
           <select
@@ -212,9 +210,7 @@
   description="Bảng với các dòng chẵn lẻ xen kẽ màu nền (#F9FAFB), giúp phân biệt rõ ràng giữa các dòng dữ liệu. Áp dụng cho danh sách đề thi, mã bài kiểm tra."
   [htmlCode]="stripedTableHtml"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden"
-  >
+  <div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs text-body">
         <thead
@@ -259,9 +255,7 @@
   description="Bảng điểm tổng hợp với Avatar học sinh, thanh tiến độ ôn tập (Progress Bar), đánh giá sao (Rating) và badge xếp loại. Chuẩn Figma Specs #5255:1002."
   [htmlCode]="richCellTableHtml"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden"
-  >
+  <div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs text-body">
         <thead
@@ -328,7 +322,7 @@
   [htmlCode]="loadingSkeletonHtml"
 >
   <div
-    class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden animate-pulse"
+    class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden animate-pulse"
   >
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs">
@@ -391,7 +385,7 @@
   [htmlCode]="emptyStateHtml"
 >
   <div
-    class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
+    class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
   >
     <div
       class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-fg-disabled mb-3"

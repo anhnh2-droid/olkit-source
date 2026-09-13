@@ -16,7 +16,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5248:3534) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-brand-700" />
       <span>Trục & thuộc tính</span>
@@ -27,7 +27,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="monitor" size="xs" class="text-emerald-600" />
       <span>Dùng ở màn nào</span>
@@ -37,7 +37,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-amber-600" />
       <span>Lưu ý khi dùng</span>
@@ -59,7 +59,7 @@
     [tsCode]="defaultAndBorderBottomTs"
   >
     <div class="space-y-6">
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -92,7 +92,7 @@
         </ol-tabs>
       </div>
 
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -134,7 +134,7 @@
     [htmlCode]="pillsTabsCode"
     [tsCode]="pillsTabsTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <ol-tabs variant="pills" [(selectedIndex)]="activePillsTab">
         <ol-tab-item label="Trang chủ" icon="home">
           <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
@@ -171,7 +171,7 @@
     [tsCode]="buttonAndGroupTabsTs"
   >
     <div class="space-y-6">
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -200,7 +200,7 @@
         </ol-tabs>
       </div>
 
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -231,11 +231,11 @@
         >
           Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555)
         </h4>
-        <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default">
+        <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default">
           <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
             <ol-tab-item label="Trang chủ" icon="home">
               <div
-                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700"
+                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-md border border-gray-200 dark:border-gray-700"
               >
                 <h4 class="font-bold text-gray-900 dark:text-white mb-2">Trang chủ</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -245,7 +245,7 @@
             </ol-tab-item>
             <ol-tab-item label="Cài đặt" icon="cog">
               <div
-                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700"
+                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-md border border-gray-200 dark:border-gray-700"
               >
                 <h4 class="font-bold text-gray-900 dark:text-white mb-2">Cài đặt</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -255,7 +255,7 @@
             </ol-tab-item>
             <ol-tab-item label="Tài khoản" icon="user-circle">
               <div
-                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700"
+                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-md border border-gray-200 dark:border-gray-700"
               >
                 <h4 class="font-bold text-gray-900 dark:text-white mb-2">Tài khoản</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -275,11 +275,11 @@
         >
           Type = Vertical with list item, Mobile = False (240px card container - Figma #1149:80567)
         </h4>
-        <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default">
+        <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default">
           <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
             <ol-tab-item label="Mục 1" icon="check-circle">
               <div
-                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700"
+                class="p-6 bg-gray-50 dark:bg-gray-800/60 rounded-md border border-gray-200 dark:border-gray-700"
               >
                 <h4 class="font-bold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h4>
                 <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -306,7 +306,7 @@
   >
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- 5.1 Dropdown select -->
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -328,7 +328,7 @@
       </div>
 
       <!-- 5.2 Vertical Button stack -->
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -346,7 +346,7 @@
       </div>
 
       <!-- 5.3 Vertical Button group stack -->
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >

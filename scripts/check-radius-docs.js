@@ -29,57 +29,18 @@ const path = require('path');
 const GOC = path.join(__dirname, '..', 'src', 'app');
 
 /** Bo góc còn được phép mỗi nhóm. Tất cả là nợ, không có ca chủ đích nào. */
+/**
+ * Bo góc còn được phép mỗi nhóm. Sau ba lô dọn, **không còn nợ nào** — bốn mục
+ * dưới đây đều có lý do, và `rounded-xl`/`rounded-2xl` (24px) đã tuyệt chủng.
+ */
 const NGUONG = {
-  'navbar-doc': [2, '3xl khung trang trí, giữ 32px'],
-  'tabs-doc': [24, 'nợ'],
-  'breadcrumb-doc': [23, 'nợ'],
-  'chat-bubble-doc': [22, 'nợ'],
-  'bottom-nav-doc': [20, 'nợ'],
-  'timeline-doc': [17, 'nợ'],
-  'forms-doc': [16, 'nợ'],
-  'carousel-doc': [15, 'nợ'],
-  'rating-doc': [15, 'nợ'],
-  'table-doc': [14, 'nợ'],
-  'tree-doc': [13, 'nợ'],
-  'gallery-doc': [12, 'nợ'],
-  'pagination-doc': [12, 'nợ'],
-  'progress-doc': [12, 'nợ'],
-  'card-doc': [10, 'nợ'],
-  'device-mockup-doc': [9, 'nợ'],
-  'modules/colors': [9, 'nợ: trang trưng bày, nhưng mẫu bo vẫn phải đúng thang'],
-  'timepicker-doc': [8, 'nợ'],
-  'chart-doc': [7, 'nợ'],
-  'jumbotron-doc': [7, 'nợ'],
-  'toggle-doc': [7, 'nợ'],
-  'clipboard-doc': [6, 'nợ'],
-  'datepicker-doc': [6, 'nợ'],
-  'skeleton-doc': [6, 'nợ'],
-  'avatar-doc': [5, 'nợ'],
-  'buttons-doc': [5, 'nợ'],
-  'checkbox-radio-doc': [5, 'nợ'],
-  'collapse-doc': [5, 'nợ'],
-  'kbd-doc': [5, 'nợ'],
-  'dashboard-doc': [4, 'nợ'],
-  'list-group-doc': [4, 'nợ'],
-  'autocomplete-doc': [3, 'nợ'],
-  'badge-doc': [3, 'nợ'],
-  'button-group-doc': [3, 'nợ'],
-  'colors-doc': [3, 'nợ'],
-  'drawer-doc': [3, 'nợ'],
-  'floating-label-doc': [3, 'nợ'],
-  'footer-doc': [3, 'nợ'],
-  'popover-doc': [3, 'nợ'],
-  'range-slider-doc': [3, 'nợ'],
-  'spinner-doc': [3, 'nợ'],
-  'tooltip-doc': [3, 'nợ'],
-  'utilities-doc': [3, 'nợ'],
-  'alert-doc': [2, 'nợ'],
-  'banner-doc': [2, 'nợ'],
-  'common/doc-example': [2, 'nợ'],
-  'modal-doc': [1, 'nợ'],
-  'radius-shadow-doc': [1, 'nợ: bảng thang radius, `.rounded-xl` là TÊN token nên hợp lệ'],
-  'speed-dial-doc': [1, 'nợ'],
-  'toast-doc': [1, 'nợ'],
+  'navbar-doc': [2, 'rounded-3xl 32px: khung navbar nổi trên nền gradient, không phải thẻ'],
+  'jumbotron-doc': [2, 'rounded-3xl 32px: khối skeleton toàn chiều rộng'],
+  'modules/colors': [2, 'rounded-3xl 32px: ô mẫu trưng bày chính thang radius'],
+  'radius-shadow-doc': [
+    1,
+    '`.rounded-xl` là TÊN token trong bảng thang, không phải class được dùng',
+  ],
 };
 
 /**
@@ -137,6 +98,25 @@ if (tepDaQuet.length < 100 || thuSot.length || thuThua.length) {
   if (thuSot.length) console.error(`  mẫu BỎ SÓT: ${thuSot.join(', ')}`);
   if (thuThua.length) console.error(`  mẫu BẮT NHẦM (phải bỏ qua): ${thuThua.join(', ')}`);
   process.exit(2);
+}
+
+// 24px đã tuyệt chủng sau ba lô dọn — chặn cứng, không qua ngưỡng.
+// `rounded-3xl` (32px) vẫn hợp lệ cho khung trang trí lớn nên không nằm ở đây.
+const MAU_24 = /\brounded(?:-[trblxyse]{1,2})?-2?xl\b/g;
+const ca24 = [];
+for (const f of duyet(GOC)) {
+  const rel = path.relative(GOC, f);
+  if (rel.includes('radius-shadow-doc')) continue; // bảng thang: `.rounded-xl` là TÊN token
+  const khop = fs.readFileSync(f, 'utf8').match(MAU_24);
+  if (khop) ca24.push(`  ${rel}: ${[...new Set(khop)].join(' ')}`);
+}
+if (ca24.length) {
+  console.error('KHÔNG ĐẠT — bo 24px đã tuyệt chủng, không được quay lại:');
+  for (const d of ca24) console.error(d);
+  console.error(
+    '\nFigma không có node nào bo 24px. Dùng rounded-md (12px) hoặc rounded-lg (16px).',
+  );
+  process.exit(1);
 }
 
 const tong = Object.values(dem).reduce((a, b) => a + b, 0);

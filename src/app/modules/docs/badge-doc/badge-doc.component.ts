@@ -141,8 +141,8 @@ export class RemovableBadgeDemoComponent {
 
   readonly withIconCode = `<ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
 <ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
-<ol-badge theme="warning" leftIcon="alert-circle">Cần xem lại</ol-badge>
-<ol-badge theme="gray" rightIcon="angle-right">Xem chi tiết</ol-badge>`;
+<ol-badge theme="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
+<ol-badge theme="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>`;
 
   readonly withAvatarCode = `<ol-badge theme="brand" avatarText="NH">Nguyễn Hoàng</ol-badge>
 <ol-badge theme="success" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>

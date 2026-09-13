@@ -82,7 +82,7 @@ export class CarouselDocComponent {
   <ol-carousel [(activeIndex)]="heroIndex" [slideCount]="heroSlides().length" [indicators]="true" [controls]="true">
     @for (slide of heroSlides(); track slide.id; let i = $index) {
       @if (heroIndex() === i) {
-        <div class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
+        <div class="w-full h-full flex items-center justify-center rounded-lg bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
           <div class="max-w-md space-y-3 text-center sm:text-left">
             <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
             <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
@@ -139,7 +139,7 @@ export class CarouselHeroDemoComponent {
   readonly customCarouselHtml = `<div class="max-w-2xl">
   <ol-carousel [(activeIndex)]="customIndex" [slideCount]="3" [indicators]="true" [controls]="false">
     @if (customIndex() === 0) {
-      <div class="w-full h-full flex items-center justify-center bg-brand-700 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-brand-700 text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 1</div>
           <p class="text-xs text-brand-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
@@ -147,7 +147,7 @@ export class CarouselHeroDemoComponent {
       </div>
     }
     @if (customIndex() === 1) {
-      <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 2</div>
           <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
@@ -155,7 +155,7 @@ export class CarouselHeroDemoComponent {
       </div>
     }
     @if (customIndex() === 2) {
-      <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 3</div>
           <p class="text-xs text-purple-100">Hỗ trợ two-way binding [(activeIndex)].</p>
@@ -178,7 +178,7 @@ export class CarouselCustomDemoComponent {
   readonly customIndex = signal<number>(0);
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
     <ol-icon name="photo" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
@@ -189,7 +189,7 @@ export class CarouselCustomDemoComponent {
   <ol-button color="brand" size="sm">Tạo slide mới</ol-button>
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-gray-200 dark:bg-gray-800 rounded-2xl animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-gray-200 dark:bg-gray-800 rounded-lg animate-pulse"></div>`;
 
   readonly carouselApiProperties: DocApiProperty[] = [
     {

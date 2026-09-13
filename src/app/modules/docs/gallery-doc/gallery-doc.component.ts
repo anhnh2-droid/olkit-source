@@ -184,7 +184,7 @@ export class GalleryInteractiveDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
     <ol-icon name="photo" size="md" class="text-gray-400 dark:text-gray-500" />
   </div>
@@ -196,9 +196,9 @@ export class GalleryInteractiveDemoComponent {
 </div>`;
 
   readonly skeletonStateHtml = `<div class="grid grid-cols-3 gap-4 max-w-2xl animate-pulse">
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-xl"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
+  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
 </div>`;
 
   readonly galleryApiProperties: DocApiProperty[] = [

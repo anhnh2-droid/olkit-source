@@ -118,7 +118,7 @@ export class MyTimeComponent {
 </div>`;
 
   readonly advancedHtml = `<!-- Bộ Chọn Giờ Nút Tăng Giảm & AM/PM (Figma Type=Advanced with buttons) -->
-<div class="p-4 bg-neutral-primary border border-default rounded-xl shadow-md max-w-sm">
+<div class="p-4 bg-neutral-primary border border-default rounded-md shadow-md max-w-sm">
   <div class="flex items-center justify-between gap-4">
     <!-- Hour Counter -->
     <div class="flex flex-col items-center">

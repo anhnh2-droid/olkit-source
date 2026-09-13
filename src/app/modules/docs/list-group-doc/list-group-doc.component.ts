@@ -278,7 +278,7 @@ export class TeacherListComponent {}`;
       <ol-list-group-item>
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold shrink-0"
+            <div class="w-10 h-10 rounded-md flex items-center justify-center font-bold shrink-0"
                  [class]="activity.iconBg">
               <ol-icon [name]="activity.icon" size="sm"></ol-icon>
             </div>
@@ -513,7 +513,7 @@ export class NavigationMenuComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full max-w-md">
-  <div class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+  <div class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
     <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
       <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-gray-500"></ol-icon>
     </div>

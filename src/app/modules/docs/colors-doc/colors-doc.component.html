@@ -14,7 +14,7 @@
 <!-- Copy notification -->
 @if (copiedColor()) {
   <div
-    class="fixed bottom-6 right-6 z-50 bg-neutral-primary border border-default text-heading px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-bounce"
+    class="fixed bottom-6 right-6 z-50 bg-neutral-primary border border-default text-heading px-4 py-3 rounded-md shadow-lg flex items-center gap-2 animate-bounce"
   >
     <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -28,7 +28,7 @@
 <!-- Palette Showcase -->
 <div class="space-y-10">
   @for (palette of palettes; track palette.name) {
-    <div class="p-6 bg-neutral-primary border border-default rounded-2xl shadow-xs space-y-4">
+    <div class="p-6 bg-neutral-primary border border-default rounded-lg shadow-xs space-y-4">
       <div>
         <h3 class="text-lg font-bold text-heading">{{ palette.name }}</h3>
         <p class="text-sm text-body-subtle">{{ palette.description }}</p>
@@ -38,7 +38,7 @@
         @for (step of palette.scale; track step.step) {
           <div
             (click)="copyColor(getColorValue(step.varName))"
-            class="group cursor-pointer rounded-xl p-3 flex flex-col justify-between h-28 hover:shadow-md border border-default/40 relative overflow-hidden"
+            class="group cursor-pointer rounded-md p-3 flex flex-col justify-between h-28 hover:shadow-md border border-default/40 relative overflow-hidden"
             [style.background-color]="'var(' + step.varName + ')'"
           >
             <span

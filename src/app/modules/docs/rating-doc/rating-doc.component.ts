@@ -189,23 +189,23 @@ export class RatingWithCountDemoComponent {
     Đánh giá mức độ khó của bài tập này:
   </div>
   <div class="flex items-center gap-3">
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😢</span>
       <span class="text-xs text-body-subtle">Rất khó</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😕</span>
       <span class="text-xs text-body-subtle">Khó</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😐</span>
       <span class="text-xs text-body-subtle">Trung bình</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">🙂</span>
       <span class="text-xs text-body-subtle">Dễ</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😄</span>
       <span class="text-xs text-body-subtle">Rất dễ</span>
     </button>
@@ -226,7 +226,7 @@ export class EmojiRatingDemoComponent {
 }`;
 
   readonly courseReviewCardCode = `<!-- Course Review Card -->
-<div class="p-4 bg-neutral-secondary border border-default rounded-xl max-w-md space-y-3">
+<div class="p-4 bg-neutral-secondary border border-default rounded-md max-w-md space-y-3">
   <div class="flex items-center justify-between">
     <div>
       <h4 class="text-sm font-bold text-heading">Khóa học Toán 12 Nâng Cao</h4>

@@ -49,7 +49,7 @@ export class MyKbdComponent {}`;
 
   readonly examShortcutsCode = `<!-- 3. Bảng phím tắt thao tác nhanh trong phòng thi Ôn Luyện -->
 <div class="overflow-x-auto">
-  <table class="w-full text-xs text-left border border-default rounded-xl">
+  <table class="w-full text-xs text-left border border-default rounded-md">
     <thead class="bg-neutral-secondary text-body font-semibold">
       <tr>
         <th class="p-3 border-b border-default">Hành động</th>

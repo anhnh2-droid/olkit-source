@@ -285,7 +285,7 @@ export class TableDocComponent {
   // CODE EXAMPLES ĐẦY ĐỦ CHO TỪ EXAMPLE (htmlCode, tsCode)
   // ============================================================================
 
-  readonly interactiveTableHtml = `<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden">
+  readonly interactiveTableHtml = `<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
   <!-- Top Toolbar -->
   <div class="p-4 bg-neutral-secondary/70 border-b border-default flex flex-wrap items-center justify-between gap-3">
     <div class="relative w-64">
@@ -294,13 +294,13 @@ export class TableDocComponent {
         type="text"
         placeholder="Tìm học sinh hoặc bài tập..."
         [(ngModel)]="searchQuery"
-        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-500"
+        class="w-full pl-8 pr-3 py-1.5 text-xs rounded-md bg-neutral-primary border border-default text-heading focus:outline-none focus:ring-2 focus:ring-brand-500"
       />
     </div>
 
     <div class="flex items-center gap-2">
       <!-- Filter Dropdown -->
-      <div class="relative flex items-center rounded-xl bg-neutral-primary border border-default px-3 py-1.5 text-xs font-medium text-body shadow-2xs">
+      <div class="relative flex items-center rounded-md bg-neutral-primary border border-default px-3 py-1.5 text-xs font-medium text-body shadow-2xs">
         <ol-icon name="filter" size="xs" class="text-fg-disabled mr-2"></ol-icon>
         <select
           [(ngModel)]="selectedFilter"
@@ -578,7 +578,7 @@ export class InteractiveTableComponent {
   }
 }`;
 
-  readonly stripedTableHtml = `<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden">
+  readonly stripedTableHtml = `<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs text-body">
       <thead class="bg-neutral-tertiary/80 font-bold uppercase text-2xs text-body border-b border-default">
@@ -641,7 +641,7 @@ export class StripedTableComponent {
   ];
 }`;
 
-  readonly richCellTableHtml = `<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden">
+  readonly richCellTableHtml = `<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs text-body">
       <thead class="bg-neutral-secondary/80 font-bold uppercase text-2xs text-body-subtle border-b border-default">
@@ -724,7 +724,7 @@ export class RichCellTableComponent {
   ];
 }`;
 
-  readonly loadingSkeletonHtml = `<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden animate-pulse">
+  readonly loadingSkeletonHtml = `<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden animate-pulse">
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse text-xs">
       <thead class="bg-brand-soft/50 border-b border-default">
@@ -792,7 +792,7 @@ export class LoadingSkeletonTableComponent {
   // Không cần data, chỉ render skeleton UI với animate-pulse
 }`;
 
-  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
+  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
   <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-fg-disabled mb-3">
     <ol-icon name="document-text" size="lg"></ol-icon>
   </div>

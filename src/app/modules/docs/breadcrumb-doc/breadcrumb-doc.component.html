@@ -16,7 +16,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5247:4983) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-brand-700" />
       <span>Trục & thuộc tính</span>
@@ -27,7 +27,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="monitor" size="xs" class="text-emerald-600" />
       <span>Dùng ở màn nào</span>
@@ -37,7 +37,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-amber-600" />
       <span>Lưu ý khi dùng</span>
@@ -59,7 +59,7 @@
     [tsCode]="defaultAndBackgroundTs"
   >
     <div class="space-y-6">
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -73,7 +73,7 @@
         </ol-breadcrumb>
       </div>
 
-      <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+      <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
         <h4
           class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
         >
@@ -96,7 +96,7 @@
     [htmlCode]="withDropdownCode"
     [tsCode]="withDropdownTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
@@ -104,7 +104,7 @@
         <li class="inline-flex items-center">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
           >
             <ol-icon name="database" size="xs" />
             <span>Ôn Luyện</span>
@@ -122,10 +122,10 @@
     [htmlCode]="withGroupButtonsCode"
     [tsCode]="withGroupButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <div class="flex items-center gap-3 flex-wrap">
         <div
-          class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700"
+          class="inline-flex rounded-md shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700"
         >
           <button
             type="button"
@@ -157,12 +157,12 @@
     [htmlCode]="onlyButtonsCode"
     [tsCode]="onlyButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <li class="inline-flex items-center gap-1.5">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             <ol-icon name="code-file" size="xs" />
             <span>onluyen.vn</span>
@@ -174,7 +174,7 @@
         <li class="inline-flex items-center">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
           >
             <ol-icon name="database" size="xs" />
             <span>Danh mục</span>
@@ -192,7 +192,7 @@
     [htmlCode]="withBadgeCode"
     [tsCode]="withBadgeTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/dev">phát triển</ol-breadcrumb-item>
@@ -207,7 +207,7 @@
 
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
           >
             <ol-icon name="code-file" size="xs" />
             <span>Sửa lỗi #6597</span>
@@ -225,7 +225,7 @@
     [htmlCode]="defaultAndBackgroundCode"
     [tsCode]="defaultAndBackgroundTs"
   >
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-default overflow-x-auto">
       <h4
         class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4"
       >
@@ -234,7 +234,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Initial -->
         <div
-          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+          class="p-4 rounded-md bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
         >
           <span class="text-xs font-bold text-gray-500 uppercase">Status = Initial</span>
           <div
@@ -248,7 +248,7 @@
 
         <!-- Hover -->
         <div
-          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+          class="p-4 rounded-md bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
         >
           <span class="text-xs font-bold text-brand-700 uppercase">Status = Hover</span>
           <div
@@ -262,7 +262,7 @@
 
         <!-- Active -->
         <div
-          class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
+          class="p-4 rounded-md bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-2"
         >
           <span class="text-xs font-bold text-gray-400 uppercase"
             >Status = Active (Trang hiện tại)</span

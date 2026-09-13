@@ -17,7 +17,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-brand-700" />
       <span>About / Định nghĩa</span>
@@ -28,7 +28,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-emerald-600" />
       <span>Dùng ở màn nào</span>
@@ -39,13 +39,13 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-amber-600" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bo góc chuẩn rounded-2xl kết hợp đuôi góc nhỏ (rounded-tr-sm hoặc rounded-bl-sm). Hiển thị
+      Bo góc chuẩn rounded-md kết hợp đuôi góc nhỏ (rounded-tr-sm hoặc rounded-bl-sm). Hiển thị
       timestamp rõ ràng.
     </p>
   </div>
@@ -54,18 +54,18 @@
 <!-- 1. User Message Bubble -->
 <app-doc-example
   title="1. Tin Nhắn Người Dùng (User Message Bubble)"
-  description="Tin nhắn của người dùng hiển thị bên phải với nền màu brand (#2B4182), chữ trắng, bo góc rounded-2xl và cắt góc phải dưới."
+  description="Tin nhắn của người dùng hiển thị bên phải với nền màu brand (#2B4182), chữ trắng, bo góc rounded-md và cắt góc phải dưới."
   [htmlCode]="example1Code"
   [tsCode]="example1Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4"
   >
     <div class="flex items-start justify-end gap-2.5">
       <div class="space-y-1 text-right">
         <div class="text-2xs text-gray-400 font-medium">Bạn • 09:16</div>
         <div
-          class="p-3.5 rounded-2xl rounded-tr-sm bg-brand-700 text-white text-xs leading-relaxed text-left max-w-xs"
+          class="p-3.5 rounded-lg rounded-tr-sm bg-brand-700 text-white text-xs leading-relaxed text-left max-w-xs"
         >
           Nhờ AI hướng dẫn giúp mình cách tính khoảng cách từ một điểm đến mặt phẳng với ạ!
         </div>
@@ -78,12 +78,12 @@
 <!-- 2. Bot/AI Message Bubble -->
 <app-doc-example
   title="2. Tin Nhắn Trợ Lý AI (Bot/AI Message Bubble)"
-  description="Tin nhắn của Bot/AI hiển thị bên trái với nền màu xám, chữ đen, bo góc rounded-2xl và icon AI Sparkles làm avatar."
+  description="Tin nhắn của Bot/AI hiển thị bên trái với nền màu xám, chữ đen, bo góc rounded-md và icon AI Sparkles làm avatar."
   [htmlCode]="example2Code"
   [tsCode]="example2Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4"
   >
     <div class="flex items-start gap-2.5">
       <div
@@ -94,7 +94,7 @@
       <div class="space-y-1">
         <div class="text-2xs text-gray-400 font-medium">Trợ lý AI Ôn Luyện • 09:15</div>
         <div
-          class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs leading-relaxed max-w-md"
+          class="p-3.5 rounded-lg rounded-bl-sm bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-xs leading-relaxed max-w-md"
         >
           Chào bạn! Mình có thể giúp gì cho bạn trong chuyên đề Hình học không gian hôm nay?
         </div>
@@ -111,7 +111,7 @@
   [tsCode]="example3Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 space-y-3"
   >
     @for (msg of conversationHistory; track msg.id) {
       <ol-chat-bubble
@@ -135,7 +135,7 @@
   [tsCode]="example5Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 space-y-3"
   >
     <div class="flex items-start gap-2.5">
       <div
@@ -146,7 +146,7 @@
       <div class="space-y-1">
         <div class="text-2xs text-gray-400 font-medium">Trợ lý AI đang trả lời...</div>
         <div
-          class="p-3.5 rounded-2xl rounded-bl-sm bg-gray-100 dark:bg-gray-800 flex items-center gap-1.5"
+          class="p-3.5 rounded-md rounded-bl-sm bg-gray-100 dark:bg-gray-800 flex items-center gap-1.5"
         >
           <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
           <span class="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></span>
@@ -165,7 +165,7 @@
   [tsCode]="example6Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-4"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 space-y-4"
   >
     <ol-chat-bubble sender="user" senderName="Bạn" time="09:25" avatarText="MA" status="sending">
       Thầy ơi, em có thắc mắc ạ...
@@ -193,7 +193,7 @@
   [tsCode]="example7Ts"
 >
   <div
-    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 space-y-3"
+    class="max-w-xl mx-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 space-y-3"
   >
     <div
       class="flex items-center justify-center pb-2 border-b border-gray-100 dark:border-gray-800"
@@ -231,7 +231,7 @@
   [tsCode]="emptyStateTs"
 >
   <div
-    class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"
+    class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm"
   >
     <div
       class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
@@ -273,7 +273,7 @@
       <input
         type="text"
         placeholder="Nhập câu hỏi của bạn…"
-        class="flex-1 px-3 py-2 text-xs rounded-xl bg-neutral-tertiary text-body border border-default outline-none"
+        class="flex-1 px-3 py-2 text-xs rounded-md bg-neutral-tertiary text-body border border-default outline-none"
       />
       <ol-button color="brand" size="xs">Gửi</ol-button>
     </div>

@@ -16,7 +16,7 @@
       <!-- Dark / Light Toggle Button -->
       <button
         (click)="toggleTheme()"
-        class="px-4 py-2.5 rounded-xl border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
+        class="px-4 py-2.5 rounded-md border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
       >
         <ol-icon
           [name]="isDarkMode ? 'sun' : 'moon'"
@@ -33,7 +33,7 @@
         1. Layout, Spacing, Radius & Shadow Primitives
       </h2>
       <div
-        class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-neutral-secondary border border-default rounded-2xl shadow-sm"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-neutral-secondary border border-default rounded-lg shadow-sm"
       >
         <!-- Border Radius Scale -->
         <div class="space-y-3">
@@ -62,14 +62,14 @@
               rounded-lg (8px)
             </div>
             <div
-              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-xl"
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md"
             >
-              rounded-xl (12px)
+              rounded-md (12px)
             </div>
             <div
-              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-2xl"
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md"
             >
-              rounded-2xl (24px)
+              rounded-md (24px)
             </div>
             <div
               class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-3xl"
@@ -106,7 +106,7 @@
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-heading">2. Component Kit Preview (Semantic Tokens)</h2>
       <div
-        class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-neutral-secondary border border-default rounded-2xl shadow-sm"
+        class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-neutral-secondary border border-default rounded-lg shadow-sm"
       >
         <div class="space-y-3">
           <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Buttons</h3>

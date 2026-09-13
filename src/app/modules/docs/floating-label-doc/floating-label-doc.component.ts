@@ -88,7 +88,7 @@ export class MyFormComponent {
 <ol-floating-label
   variant="outlined"
   label="Địa chỉ email"
-  prefixIcon="sms"
+  prefixIcon="letter"
   suffixIcon="info-circle"
   [(value)]="email"
 />

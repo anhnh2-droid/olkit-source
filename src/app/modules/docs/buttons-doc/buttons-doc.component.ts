@@ -197,7 +197,7 @@ export class InteractiveButtonDemoComponent {
 
   // 2. White / Secondary Matrix Code Snippets
   readonly whiteMatrixCode = `<!-- White / Secondary (Figma fill #FFFFFF / #F9FAFB, stroke #E5E7EB) -->
-<!-- Standard (rounded-xl 12px) & Pill (rounded-full) across 5 sizes: xs (32px), sm (36px), md (40px), lg (44px), xl (48px) -->
+<!-- Standard (rounded-md 12px) & Pill (rounded-full) across 5 sizes: xs (32px), sm (36px), md (40px), lg (44px), xl (48px) -->
 <ol-button [pill]="true" color="secondary" size="xs">
   <svg leftIcon class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
   Button text

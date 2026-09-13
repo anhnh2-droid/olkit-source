@@ -58,7 +58,7 @@ export class BottomNavDocComponent {
 
   // 1. Mobile Variants HTML Code (Figma #1146:27386)
   readonly mobileVariantsHtmlCode = `<!-- 1. STYLE=DEFAULT (Figma #1146:27392) -->
-<div class="max-w-md mx-auto bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden flex items-center justify-between">
+<div class="max-w-md mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden flex items-center justify-between">
   <button
     type="button"
     (click)="activeDefaultTab.set('materials')"
@@ -98,7 +98,7 @@ export class BottomNavDocComponent {
 </div>
 
 <!-- 2. STYLE=BORDERED (Figma #1146:27387 - CÓ VIỀN PHÂN CÁCH TỪNG TAB) -->
-<div class="max-w-md mx-auto bg-neutral-primary rounded-2xl border border-default shadow-sm overflow-hidden flex items-center justify-between">
+<div class="max-w-md mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden flex items-center justify-between">
   <button
     type="button"
     (click)="activeBorderedTab.set('materials')"
@@ -188,7 +188,7 @@ export class BottomNavDocComponent {
 </div>
 
 <!-- 4. STYLE=PAGINATION (Figma #1146:27397 - PHÂN TRANG TÀI LIỆU & ĐỀ THI) -->
-<div class="max-w-md mx-auto bg-neutral-primary rounded-2xl border border-default shadow-sm px-4 py-2 flex items-center justify-between">
+<div class="max-w-md mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm px-4 py-2 flex items-center justify-between">
   <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer" title="Tạo mới">
     <ol-icon name="file" size="md"></ol-icon>
   </button>
@@ -197,7 +197,7 @@ export class BottomNavDocComponent {
   </button>
 
   <!-- Bộ Phân Trang Trung Tâm -->
-  <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-secondary border border-default text-xs font-semibold text-body">
+  <div class="flex items-center gap-2 px-3 py-1.5 rounded-md bg-neutral-secondary border border-default text-xs font-semibold text-body">
     <button
       type="button"
       (click)="prevPage()"
@@ -226,9 +226,9 @@ export class BottomNavDocComponent {
 </div>
 
 <!-- 5. STYLE=SEGMENT CONTROLS (Figma #1146:27404 - KÈM TOGGLE CHỌN CHẾ ĐỘ) -->
-<div class="max-w-md mx-auto bg-neutral-primary rounded-2xl border border-default shadow-sm p-3 space-y-3">
+<div class="max-w-md mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm p-3 space-y-3">
   <!-- Segment Tabs Switcher -->
-  <div class="flex items-center justify-center p-1 bg-neutral-tertiary rounded-xl gap-1">
+  <div class="flex items-center justify-center p-1 bg-neutral-tertiary rounded-md gap-1">
     <button
       type="button"
       (click)="isSegmentActive.set(0)"
@@ -318,7 +318,7 @@ export class BottomNavVariantsComponent {
 
   // 2. Online Call Bar HTML Code (Figma #1146:27419 Style=Call)
   readonly callBarCode = `<!-- 2. Thanh Điều Khiển Cuộc Gọi Trực Tuyến (Figma #1146:27419 Style=Call) -->
-<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-md px-4 sm:px-8 py-3 flex items-center justify-between gap-3 min-w-0">
+<div class="w-full bg-neutral-primary rounded-md border border-default shadow-md px-4 sm:px-8 py-3 flex items-center justify-between gap-3 min-w-0">
   <!-- Trái: Thời lượng cuộc gọi -->
   <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-body shrink-0">
     <ol-icon name="clock" size="sm" class="text-fg-disabled"></ol-icon>
@@ -399,7 +399,7 @@ export class BottomCallBarComponent {
 
   // 3. Media Player Bar HTML Code (Figma #1146:27455 Style=Media Player)
   readonly mediaPlayerBarCode = `<!-- 3. Thanh Điều Khiển Video Bài Giảng (Figma #1146:27455 Style=Media Player) -->
-<div class="w-full bg-neutral-primary rounded-2xl border border-default shadow-md px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="w-full bg-neutral-primary rounded-md border border-default shadow-md px-4 sm:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
   <!-- Trái: Thumbnail & Tên bài giảng -->
   <div class="flex items-center gap-3 w-full md:w-auto min-w-0">
     <div class="w-10 h-10 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">

@@ -36,7 +36,7 @@ import { ClipboardComponent } from '@edmicro/olkit';
 })
 export class DemoComponent {}`;
 
-  readonly ghepHtml = `<div class="flex items-center gap-2 rounded-xl border border-default bg-neutral-secondary-medium px-3 py-2">
+  readonly ghepHtml = `<div class="flex items-center gap-2 rounded-md border border-default bg-neutral-secondary-medium px-3 py-2">
   <code class="flex-1 font-mono text-xs text-body">npm i &#64;edmicro/olkit</code>
   <ol-clipboard targetValue="npm i &#64;edmicro/olkit" />
 </div>`;

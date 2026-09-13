@@ -56,10 +56,10 @@ export class DocExampleComponent {
     const toi = this.previewDark() ? ' dark rounded-base p-4' : '';
 
     if (mode === 'mobile') {
-      return `@container max-w-[375px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
+      return `@container max-w-[375px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
     }
     if (mode === 'tablet') {
-      return `@container max-w-[768px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
+      return `@container max-w-[768px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
     }
     return `@container w-full transition-all duration-300${toi}`;
   });

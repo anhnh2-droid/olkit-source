@@ -77,7 +77,7 @@ export class MyComponent {
 <ol-toggle size="lg" label="Kích thước lớn (lg)" [(checked)]="sizeMd" />`;
 
   readonly settingsRowHtml = `<!-- Hàng cài đặt (Settings Row Layout) -->
-<div class="p-4 border border-default rounded-xl flex items-center justify-between">
+<div class="p-4 border border-default rounded-md flex items-center justify-between">
   <div>
     <h4 class="text-sm font-semibold text-heading">Xác thực 2 bước (2FA)</h4>
     <p class="text-xs text-body-subtle">Bảo vệ tài khoản bằng mã bảo mật SMS khi đăng nhập trên thiết bị mới</p>

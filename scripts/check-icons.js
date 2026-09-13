@@ -56,8 +56,16 @@ const THE_ICON = ['ol-icon', 'ol-icon-shape'];
  */
 const TEN_TRONG_THE_ICON = /\bname="([a-z0-9][a-z0-9:-]*)"/g;
 const TEN_TRONG_THE_ICON_BINDING = /\[name\]="'([a-z0-9][a-z0-9:-]*)'"/g;
-const ICON_MOI_THE = /\bicon="([a-z0-9][a-z0-9:-]*)"/g;
-const ICON_MOI_THE_BINDING = /\[icon\]="'([a-z0-9][a-z0-9:-]*)'"/g;
+/**
+ * `icon=` trên thẻ nào cũng là tên icon, và **các biến thể có tiền tố cũng vậy**:
+ * `leftIcon=`/`rightIcon=` của `ol-badge`, `actionIcon=`, `labelIconName=`…
+ * Bản trước chỉ khớp `icon=` trần nên ba icon ma trong `badge-doc`
+ * (`alert-circle`, `angle-right`, `layers`) lọt lưới — guard in ĐẠT trong khi
+ * đo DOM ra 70/72. `[a-zA-Z]*` ở đầu phủ mọi tiền tố; `[A-Z]?` sau đó để bắt cả
+ * `icon` thường lẫn `leftIcon` viết hoa chữ I.
+ */
+const ICON_MOI_THE = /\b[a-zA-Z]*[iI]con(?:Name)?="([a-z0-9][a-z0-9:-]*)"/g;
+const ICON_MOI_THE_BINDING = /\[[a-zA-Z]*[iI]con(?:Name)?\]="'([a-z0-9][a-z0-9:-]*)'"/g;
 /** Khoá đối tượng: chỉ những khoá CHẮC CHẮN là icon, không lấy `name`. */
 const KHOA_TS =
   /\b(?:icon|iconName|labelIconName|actionIcon|leftIcon|rightIcon)\s*:\s*'([a-z0-9][a-z0-9:-]*)'/g;
@@ -100,8 +108,23 @@ const TEN_TRONG_BIEU_THUC = /\[(?:name|icon)\]="([^"]*)"/g;
 const VONG_FOR_MANG = /@for\s*\(\s*\w+\s+of\s+\[([^\]]*)\]/g;
 const CHUOI_DON = /'([a-z0-9][a-z0-9:-]*)'/g;
 
-/** Chuỗi nằm trong biểu thức nhưng chắc chắn không phải tên icon. */
-const BO_QUA_TRONG_BIEU_THUC = new Set(['', 'true', 'false', 'null', 'undefined']);
+/**
+ * Chuỗi nằm trong biểu thức nhưng chắc chắn không phải tên icon.
+ *
+ * `chevron`/`plus-minus` là giá trị của `ol-tree.toggleIcon`, một trục CHỌN KIỂU
+ * mũi tên (`input<'chevron' | 'plus-minus'>`) chứ không phải tên icon — build
+ * chặn ngay nếu truyền tên registry vào đó. Mẫu `[a-zA-Z]*[iI]con` mới bắt được
+ * cả `[toggleIcon]` nên phải miễn trừ, nếu không guard báo ma trên mã đúng.
+ */
+const BO_QUA_TRONG_BIEU_THUC = new Set([
+  '',
+  'true',
+  'false',
+  'null',
+  'undefined',
+  'chevron',
+  'plus-minus',
+]);
 
 function quetBieuThuc(noiDung, file, ketQua) {
   for (const mau of [TEN_TRONG_BIEU_THUC, VONG_FOR_MANG]) {
@@ -194,6 +217,7 @@ const MAU_THU = `
   @for (ic of ['ten-icon-khong-co-that-g', 'star']; track ic) {}
   <ol-icon-shape [icon]="$any(pgState()['icon'])" />
   readonly selectedIcon = signal<string>('ten-icon-khong-co-that-h');
+  <ol-badge leftIcon="ten-icon-khong-co-that-i" rightIcon="ten-icon-khong-co-that-j">x</ol-badge>
 `;
 const thuKetQua = [];
 {
@@ -210,7 +234,7 @@ const thuKetQua = [];
   }
 }
 const batDuoc = new Set(thuKetQua.map((g) => g.ten));
-const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].filter(
+const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].filter(
   (h) => !batDuoc.has(`ten-icon-khong-co-that-${h}`),
 );
 if (sotMauThu.length) {
@@ -227,7 +251,10 @@ if (!luotGoi.length) {
   process.exit(2);
 }
 
-const ma = luotGoi.filter((g) => !hopLe.has(g.ten));
+// Lọc ở ĐIỂM GOM, không lọc trong từng nhánh — `[toggleIcon]="'chevron'"` bị
+// `ICON_MOI_THE_BINDING` bắt trước khi tới `quetBieuThuc`, nên miễn trừ đặt
+// trong nhánh đó không có tác dụng.
+const ma = luotGoi.filter((g) => !hopLe.has(g.ten) && !BO_QUA_TRONG_BIEU_THUC.has(g.ten));
 const tenMa = [...new Set(ma.map((g) => g.ten))].sort();
 
 console.log(`Registry ${hopLe.size} khoá · quét ${luotGoi.length} lượt gọi icon`);

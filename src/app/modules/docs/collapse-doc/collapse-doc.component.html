@@ -11,7 +11,7 @@
 </header>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>Định nghĩa</span>
@@ -23,7 +23,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
@@ -34,7 +34,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
@@ -62,7 +62,7 @@
     </ol-button>
 
     <ol-collapse [(collapsed)]="basicCollapsed">
-      <div class="rounded-xl border border-default bg-neutral-secondary-medium p-4">
+      <div class="rounded-md border border-default bg-neutral-secondary-medium p-4">
         <p class="text-sm text-body">
           Nội dung ẩn hiện theo trạng thái gập. Khối này vẫn nằm trong DOM khi bị ẩn.
         </p>
@@ -86,7 +86,7 @@
     </ol-button>
 
     <ol-collapse [(collapsed)]="controlledCollapsed">
-      <div class="rounded-xl border border-default bg-neutral-secondary-medium p-4">
+      <div class="rounded-md border border-default bg-neutral-secondary-medium p-4">
         <p class="text-sm text-body">Khối này mở sẵn vì cờ khởi tạo bằng false.</p>
       </div>
     </ol-collapse>

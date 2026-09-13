@@ -127,7 +127,7 @@ export class TreeDocComponent {
 
   // Code snippets
   readonly basicTreeHtml = `<div class="space-y-3">
-  <div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+  <div class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
     <ol-tree
       [nodes]="mathCurriculum()"
       [toggleIcon]="'chevron'"
@@ -179,7 +179,7 @@ export class TreeExampleComponent {
   }
 }`;
 
-  readonly plusMinusTreeHtml = `<div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+  readonly plusMinusTreeHtml = `<div class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
   <ol-tree
     [nodes]="plusMinusTree()"
     [toggleIcon]="'plus-minus'"
@@ -223,7 +223,7 @@ export class TreePlusMinusDemoComponent {
   }
 }`;
 
-  readonly checkableTreeHtml = `<div class="max-w-md bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+  readonly checkableTreeHtml = `<div class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm">
   <ol-tree
     [nodes]="checkableTree()"
     [checkable]="true"
@@ -295,7 +295,7 @@ export class TreeBorderedDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
   <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
     <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-gray-500" />
   </div>
@@ -305,7 +305,7 @@ export class TreeBorderedDemoComponent {
   </p>
 </div>`;
 
-  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 max-w-md animate-pulse">
+  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 max-w-md animate-pulse">
   <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-2/3"></div>
   <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/2 ml-6"></div>
   <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4 ml-12"></div>

@@ -15,7 +15,7 @@
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-brand-700" />
       <span>About / Định nghĩa</span>
@@ -26,7 +26,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="layers" size="xs" class="text-emerald-600" />
       <span>Dùng ở màn nào</span>
@@ -37,7 +37,7 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
       <ol-icon name="info" size="xs" class="text-amber-600" />
       <span>Lưu ý khi dùng</span>
@@ -66,7 +66,7 @@
       @for (slide of heroSlides(); track slide.id; let i = $index) {
         @if (heroIndex() === i) {
           <div
-            class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r {{
+            class="w-full h-full flex items-center justify-center rounded-md bg-linear-to-r {{
               slide.bgGradient
             }} text-white p-8 md:p-12 transition-all"
           >
@@ -101,7 +101,7 @@
     >
       @if (customIndex() === 0) {
         <div
-          class="w-full h-full flex items-center justify-center bg-brand-700 text-white p-8 rounded-2xl"
+          class="w-full h-full flex items-center justify-center bg-brand-700 text-white p-8 rounded-lg"
         >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 1</div>
@@ -113,7 +113,7 @@
       }
       @if (customIndex() === 1) {
         <div
-          class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-2xl"
+          class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg"
         >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 2</div>
@@ -123,7 +123,7 @@
       }
       @if (customIndex() === 2) {
         <div
-          class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-2xl"
+          class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-lg"
         >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 3</div>
@@ -144,7 +144,7 @@
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div
-      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"
+      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm"
     >
       <div
         class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
@@ -156,7 +156,7 @@
       <ol-button color="brand" size="xs">Tạo slide mới</ol-button>
     </div>
 
-    <div class="w-full h-56 bg-gray-200 dark:bg-gray-800 rounded-2xl animate-pulse"></div>
+    <div class="w-full h-56 bg-gray-200 dark:bg-gray-800 rounded-md animate-pulse"></div>
   </div>
 </app-doc-example>
 
