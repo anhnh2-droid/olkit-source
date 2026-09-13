@@ -182,4 +182,49 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().boIcon.map((b) => b.id)).toEqual(['olkit', 'solar', 'mynaui', 'lucide']);
     });
   });
+  describe('hiện cả giá trị mặc định', () => {
+    /**
+     * Trang docs phục vụ HAI nhu cầu ngược nhau: người ĐỌC cần thấy component
+     * có những thuộc tính gì và mặc định bao nhiêu; người COPY chỉ cần phần
+     * khác mặc định. Trước đây chỉ có vế thứ hai, nên ở trạng thái mặc định
+     * code sinh ra là `<ol-button>Button text</ol-button>` — không dạy được gì.
+     */
+    it('tắt: bỏ thuộc tính trùng mặc định · bật: liệt kê đủ', () => {
+      dat({
+        controls: [
+          { name: 'size', type: 'select', value: 'base', default: 'base' },
+          { name: 'color', type: 'select', value: 'brand', default: 'brand' },
+          { name: 'disabled', type: 'boolean', value: false, default: false },
+        ],
+      });
+
+      const tat = pg().generatedCode();
+      expect(tat).toBe('<ol-button />');
+
+      pg().hienMacDinh.set(true);
+      const bat = pg().generatedCode();
+      for (const t of ['size="base"', 'color="brand"', '[disabled]="false"']) {
+        expect(bat).toContain(t);
+      }
+    });
+
+    it('dấu > xuống dòng riêng, không dính thuộc tính cuối', () => {
+      dat({
+        controls: [{ name: 'color', type: 'select', value: 'danger', default: 'brand' }],
+        slotContent: 'Gửi bài',
+      });
+      const html = pg().generatedCode();
+      expect(html).toContain('color="danger"\n>');
+      expect(html).not.toMatch(/color="danger">/);
+    });
+
+    it('control icon rỗng KHÔNG sinh thẻ ol-icon', () => {
+      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: '', slot: 'leftIcon' }] });
+      expect(pg().generatedCode()).not.toContain('<ol-icon');
+
+      // ĐỐI CHỨNG DƯƠNG: có giá trị thì phải sinh thẻ.
+      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
+      expect(pg().generatedCode()).toContain('<ol-icon leftIcon name="star" />');
+    });
+  });
 });

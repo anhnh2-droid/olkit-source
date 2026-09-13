@@ -93,12 +93,22 @@ export class DocPlaygroundComponent {
   }
 
   /** Chỉ sinh thuộc tính khác mặc định — code ngắn, đúng thói quen viết tay. */
+  /**
+   * Bật thì code sinh ra liệt kê **mọi** thuộc tính, kể cả cái đang ở giá trị
+   * mặc định — để người đọc thấy component có những gì và mặc định là bao
+   * nhiêu. Tắt (mặc định) thì chỉ giữ thuộc tính khác mặc định, đúng thứ nên
+   * copy vào dự án thật.
+   */
+  readonly hienMacDinh = signal<boolean>(false);
+
   private readonly activeAttrs = computed(() =>
     this.controls()
       .map((c) => ({ control: c, value: this.state()[c.name] }))
       .filter(({ control, value }) => {
+        if (value === null || value === undefined) return false;
+        if (this.hienMacDinh()) return value !== '' || control.default !== undefined;
         const fallback = control.default ?? (control.type === 'boolean' ? false : '');
-        return value !== fallback && value !== '' && value !== null && value !== undefined;
+        return value !== fallback && value !== '' && value !== undefined;
       }),
   );
 
@@ -118,6 +128,9 @@ export class DocPlaygroundComponent {
     // Control kiểu slot sinh phần tử con, không phải thuộc tính.
     const slotEls = active
       .filter(({ control }) => control.slot)
+      // Icon rỗng thì KHÔNG sinh thẻ: `<ol-icon leftIcon name="" />` copy về là
+      // một ô trống, không phải mã mẫu dùng được.
+      .filter(({ value }) => value !== '' && value !== null && value !== undefined)
       .map(({ control, value }) => `  <ol-icon ${control.slot} name="${value}" />`);
 
     const text = this.slotContent();
@@ -126,8 +139,10 @@ export class DocPlaygroundComponent {
     if (!attrs.length && !children.length) return `<${tag} />`;
     if (!attrs.length) return `<${tag}>\n${children.join('\n')}\n</${tag}>`;
 
-    const open = `<${tag}\n${attrs.join('\n')}`;
-    return children.length ? `${open}>\n${children.join('\n')}\n</${tag}>` : `${open} />`;
+    // Dấu `>` phải xuống dòng riêng, không dính vào thuộc tính cuối — trước đây
+    // sinh ra `<ol-button\n  color="default">` đọc rất khó.
+    const open = `<${tag}\n${attrs.join('\n')}\n`;
+    return children.length ? `${open}>\n${children.join('\n')}\n</${tag}>` : `${open}/>`;
   });
 
   /** Tab đang xem: HTML hay TypeScript. */
@@ -166,9 +181,17 @@ export class DocPlaygroundComponent {
   /** Code TypeScript: phần import cần thiết để dùng được đoạn HTML ở trên. */
   readonly generatedTs = computed<string>(() => {
     const names = [this.componentClass()];
-    if (this.activeAttrs().some(({ control }) => control.slot || control.type === 'icon')) {
-      names.push('IconComponent');
-    }
+    // Chỉ import `IconComponent` khi code HTML THẬT SỰ sinh thẻ `<ol-icon>` —
+    // control icon đang rỗng thì không sinh thẻ, import vào là thừa và người
+    // copy sẽ nhận cảnh báo "imported but not used".
+    const coIcon = this.activeAttrs().some(
+      ({ control, value }) =>
+        (control.slot || control.type === 'icon') &&
+        value !== '' &&
+        value !== null &&
+        value !== undefined,
+    );
+    if (coIcon) names.push('IconComponent');
     const list = names.join(', ');
     return `import { Component } from '@angular/core';
 import { ${list} } from '@edmicro/olkit';

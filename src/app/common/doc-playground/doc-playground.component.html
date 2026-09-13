@@ -221,7 +221,27 @@
       >
         TypeScript
       </button>
-      <span class="ms-2 text-2xs text-gray-500">— cập nhật theo thuộc tính đang chọn</span>
+      @if (activeTab() === 'html') {
+        <!-- Người đọc tài liệu cần thấy component CÓ những thuộc tính gì và mặc
+             định là bao nhiêu; người copy code về dự án thì chỉ cần phần khác
+             mặc định. Một công tắc phục vụ cả hai.
+
+             Hai lớp bậc số còn lại (chữ khi rê chuột, màu ô đánh dấu) giữ
+             nguyên: khối này nằm trên nền tối CỐ ĐỊNH như tab HTML/TS, không
+             theo chế độ sáng/tối của trang, và đo ra không token nào trùng hex.
+             KHÔNG viết tên lớp vào chú thích — guard quét cả chú thích. -->
+        <label
+          class="ms-auto flex cursor-pointer items-center gap-1.5 text-2xs text-fg-disabled hover:text-gray-200"
+        >
+          <input
+            type="checkbox"
+            [checked]="hienMacDinh()"
+            (change)="hienMacDinh.set(!hienMacDinh())"
+            class="size-3 cursor-pointer accent-brand"
+          />
+          Hiện cả giá trị mặc định
+        </label>
+      }
     </div>
     <pre
       class="px-4 py-3 overflow-x-auto text-xs leading-relaxed"
