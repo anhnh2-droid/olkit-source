@@ -10,6 +10,24 @@
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Thanh trượt chọn giá trị trong một khoảng liên tục."
+  [nenDung]="[
+    'Âm lượng, độ khó, mức giá — giá trị tương đối',
+    'Người dùng cần thấy ngay kết quả khi kéo',
+    'Giá trị chính xác không quan trọng bằng cảm giác',
+  ]"
+  [khongNen]="[
+    'Cần nhập chính xác một con số',
+    'Khoảng giá trị quá rộng, kéo không tới',
+    'Chỉ có vài mức rời rạc',
+  ]"
+  [dungThay]="[
+    { ten: 'Input', duong: '/forms', vi: 'cần con số chính xác' },
+    { ten: 'Rating', duong: '/rating', vi: 'vài mức rời rạc' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

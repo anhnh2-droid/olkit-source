@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -29,6 +30,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

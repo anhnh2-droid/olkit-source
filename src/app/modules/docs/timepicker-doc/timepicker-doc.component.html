@@ -34,6 +34,21 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Chọn giờ và phút từ danh sách cuộn."
+  [nenDung]="[
+    'Đặt giờ thi, giờ nộp bài, lịch hẹn',
+    'Cần giới hạn khoảng giờ hợp lệ',
+    'Muốn tránh người dùng gõ sai định dạng',
+  ]"
+  [khongNen]="[
+    'Chỉ cần ngày, không cần giờ',
+    'Giờ tự do, không theo mốc cố định',
+    'Cần chọn cả ngày lẫn giờ trong một ô',
+  ]"
+  [dungThay]="[{ ten: 'Datepicker', duong: '/datepicker', vi: 'chỉ cần ngày' }]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

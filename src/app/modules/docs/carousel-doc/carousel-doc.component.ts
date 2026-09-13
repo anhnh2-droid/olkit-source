@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -34,6 +35,7 @@ export interface PromoSlide {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

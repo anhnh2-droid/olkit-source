@@ -32,6 +32,24 @@
   </ol-bottom-nav>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Thanh điều hướng dính đáy màn hình, dành cho điện thoại."
+  [nenDung]="[
+    'Ứng dụng dùng chủ yếu trên điện thoại',
+    'Ba tới năm khu vực chính ngang hàng',
+    'Người dùng chuyển qua lại liên tục',
+  ]"
+  [khongNen]="[
+    'Nhiều hơn năm mục — chữ bị cắt, ngón tay bấm nhầm',
+    'Trên màn hình rộng đã có sidebar',
+    'Các mục có cấp con',
+  ]"
+  [dungThay]="[
+    { ten: 'Navbar', duong: '/navbar', vi: 'màn hình rộng' },
+    { ten: 'Sidebar', duong: '/sidebar', vi: 'nhiều mục, có cấp con' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5247:441) -->
 <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -30,6 +31,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './device-mockup-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

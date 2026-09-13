@@ -35,6 +35,26 @@
       <ol-navbar-item href="#">Bài tập</ol-navbar-item>
     </ol-navbar>
   </app-doc-playground>
+
+  <app-doc-khi-nao-dung
+    tomTat="Thanh điều hướng chính ở đầu trang, luôn hiện trên mọi màn."
+    [nenDung]="[
+      'Điều hướng cấp cao nhất của cả ứng dụng',
+      'Cần chỗ cho logo, tìm kiếm và menu tài khoản',
+      'Người dùng phải đi lại giữa các khu vực lớn',
+    ]"
+    [khongNen]="[
+      'Điều hướng trong một khu vực con',
+      'Ứng dụng chỉ có một màn hình',
+      'Trên điện thoại mà đã có thanh dưới đáy',
+    ]"
+    [dungThay]="[
+      { ten: 'Sidebar', duong: '/sidebar', vi: 'điều hướng dọc, nhiều mục lồng nhau' },
+      { ten: 'Bottom nav', duong: '/bottom-nav', vi: 'điều hướng chính trên điện thoại' },
+      { ten: 'Tabs', duong: '/tabs', vi: 'chuyển nhóm nội dung trong một trang' },
+    ]"
+  />
+
   <!-- Highlights & Quick Tips -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <div class="p-4 rounded-md bg-neutral-secondary border border-default">

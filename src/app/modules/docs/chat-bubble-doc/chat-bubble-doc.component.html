@@ -34,6 +34,24 @@
   </ol-chat-bubble>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Bong bóng tin nhắn trong cuộc trò chuyện."
+  [nenDung]="[
+    'Hỏi đáp giữa học sinh và giáo viên',
+    'Trợ lý AI trả lời từng lượt',
+    'Cần phân biệt ai gửi và trạng thái đã xem',
+  ]"
+  [khongNen]="[
+    'Thông báo hệ thống một chiều',
+    'Bình luận dạng cây có trả lời lồng nhau',
+    'Nội dung không theo lượt trao đổi',
+  ]"
+  [dungThay]="[
+    { ten: 'Alert', duong: '/alerts', vi: 'thông báo một chiều' },
+    { ten: 'Timeline', duong: '/timeline', vi: 'chuỗi sự kiện theo thời gian' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

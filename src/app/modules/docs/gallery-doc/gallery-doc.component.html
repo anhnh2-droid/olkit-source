@@ -32,6 +32,24 @@
   </div>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Lưới ảnh, xem hết cùng lúc và mở to từng ảnh."
+  [nenDung]="[
+    'Bộ sưu tập ảnh lớp, ảnh sự kiện',
+    'Người dùng cần lướt nhanh để tìm một ảnh',
+    'Số ảnh vừa phải, tải hết được',
+  ]"
+  [khongNen]="[
+    'Chỉ có một hai ảnh',
+    'Ảnh là nội dung phụ trong một bài viết',
+    'Cần hiển thị kèm nhiều thông tin mỗi ảnh',
+  ]"
+  [dungThay]="[
+    { ten: 'Carousel', duong: '/carousel', vi: 'ít chỗ, xem lần lượt' },
+    { ten: 'Card', duong: '/card', vi: 'mỗi ảnh kèm tiêu đề và mô tả' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

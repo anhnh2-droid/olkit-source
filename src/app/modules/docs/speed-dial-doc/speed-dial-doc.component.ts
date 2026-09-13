@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
 import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -33,6 +34,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

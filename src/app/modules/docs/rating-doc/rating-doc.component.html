@@ -28,6 +28,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Chấm điểm bằng dãy sao hoặc hiển thị điểm trung bình."
+  [nenDung]="[
+    'Đánh giá bài giảng, giáo viên, khoá học',
+    'Hiển thị điểm trung bình kèm số lượt',
+    'Thang điểm ngắn, thường là 5',
+  ]"
+  [khongNen]="[
+    'Thang điểm rộng như 0 đến 100',
+    'Cần giải thích vì sao chấm điểm đó',
+    'Chỉ có hai lựa chọn thích / không thích',
+  ]"
+  [dungThay]="[
+    { ten: 'Range slider', duong: '/range-slider', vi: 'thang rộng, liên tục' },
+    { ten: 'Toggle', duong: '/toggle', vi: 'hai lựa chọn' },
+  ]"
+/>
+
 <!-- Hướng dẫn & Quy chuẩn thiết kế -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

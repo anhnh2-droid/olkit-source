@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { KbdComponent, IconComponent } from '@edmicro/olkit';
@@ -18,6 +19,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './kbd-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

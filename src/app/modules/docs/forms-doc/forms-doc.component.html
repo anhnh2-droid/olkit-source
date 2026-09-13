@@ -36,6 +36,25 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Ô nhập liệu — nền tảng của mọi biểu mẫu."
+  [nenDung]="[
+    'Người dùng nhập chữ, số, email, mật khẩu',
+    'Cần nhãn, chú thích và thông báo lỗi đi kèm',
+    'Dữ liệu gửi lên máy chủ sau khi bấm Lưu',
+  ]"
+  [khongNen]="[
+    'Chỉ chọn trong danh sách có sẵn',
+    'Giá trị là ngày, giờ hoặc khoảng số',
+    'Nội dung dài nhiều dòng',
+  ]"
+  [dungThay]="[
+    { ten: 'Select', duong: '/forms', vi: 'chọn trong danh sách' },
+    { ten: 'Datepicker', duong: '/datepicker', vi: 'chọn ngày' },
+    { ten: 'Textarea', duong: '/forms', vi: 'nội dung nhiều dòng' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

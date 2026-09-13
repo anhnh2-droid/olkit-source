@@ -33,6 +33,24 @@
   </ol-carousel>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Băng chuyền lướt qua nhiều slide trong cùng một chỗ."
+  [nenDung]="[
+    'Ảnh minh hoạ, banner quảng bá',
+    'Nội dung phụ, xem hay không cũng được',
+    'Không đủ chỗ hiện hết cùng lúc',
+  ]"
+  [khongNen]="[
+    'Nội dung quan trọng, người dùng phải thấy hết',
+    'Các mục cần so sánh với nhau',
+    'Chỉ có hai slide — hiện cạnh nhau là xong',
+  ]"
+  [dungThay]="[
+    { ten: 'Gallery', duong: '/gallery', vi: 'xem hết ảnh cùng lúc' },
+    { ten: 'Tabs', duong: '/tabs', vi: 'nội dung quan trọng, ngang hàng' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

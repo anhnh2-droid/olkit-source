@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import { FooterComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -16,6 +17,7 @@ import {
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './footer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

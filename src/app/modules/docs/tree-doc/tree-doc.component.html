@@ -31,6 +31,25 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Cây thư mục nhiều cấp, mở rộng hoặc thu gọn từng nhánh."
+  [nenDung]="[
+    'Dữ liệu lồng nhau từ ba cấp trở lên',
+    'Chương trình học: môn → chương → bài',
+    'Cần chọn nhiều nút cùng lúc theo nhánh',
+  ]"
+  [khongNen]="[
+    'Dữ liệu chỉ có một cấp',
+    'Người dùng cần so sánh các mục ngang hàng',
+    'Số mục quá lớn — nên tìm kiếm thay vì duyệt cây',
+  ]"
+  [dungThay]="[
+    { ten: 'List group', duong: '/list-group', vi: 'danh sách một cấp' },
+    { ten: 'Accordion', duong: '/accordion', vi: 'hai cấp, mỗi mục một khối' },
+    { ten: 'Autocomplete', duong: '/autocomplete', vi: 'nhiều mục, tìm nhanh hơn duyệt' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

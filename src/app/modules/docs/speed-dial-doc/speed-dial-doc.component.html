@@ -42,6 +42,24 @@
   </div>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Nút nổi góc màn hình, bung ra vài hành động nhanh."
+  [nenDung]="[
+    'Hai tới năm hành động hay dùng',
+    'Màn hình chật, không còn chỗ cho thanh công cụ',
+    'Hành động áp cho cả trang, không riêng phần nào',
+  ]"
+  [khongNen]="[
+    'Chỉ có đúng một hành động',
+    'Nhiều hơn năm hành động',
+    'Hành động gắn với một phần tử cụ thể',
+  ]"
+  [dungThay]="[
+    { ten: 'Button', duong: '/buttons', vi: 'một hành động' },
+    { ten: 'Dropdown', duong: '/dropdown', vi: 'nhiều lệnh, gắn với một nút' },
+  ]"
+/>
+
 <!-- 1. Basic Floating Speed Dial -->
 <app-doc-example
   title="1. Nút hành động nhanh cơ bản (Floating Buttons)"

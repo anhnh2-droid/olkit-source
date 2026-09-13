@@ -36,6 +36,25 @@
   </div>
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Thanh điều hướng dọc bên cạnh, chứa nhiều mục có thể lồng nhau."
+  [nenDung]="[
+    'Ứng dụng có nhiều khu vực và mục con',
+    'Người dùng đi lại thường xuyên giữa các mục',
+    'Cần thu gọn để lấy chỗ cho nội dung',
+  ]"
+  [khongNen]="[
+    'Chỉ có ba bốn mục điều hướng',
+    'Trên điện thoại — chiếm quá nửa màn hình',
+    'Các mục là bước của một quy trình',
+  ]"
+  [dungThay]="[
+    { ten: 'Navbar', duong: '/navbar', vi: 'ít mục, điều hướng ngang' },
+    { ten: 'Bottom nav', duong: '/bottom-nav', vi: 'trên điện thoại' },
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước theo thứ tự' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết Kế Figma (About Frame #5248:4749) -->
 <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs mb-8 space-y-4">
   <div class="flex items-center justify-between">

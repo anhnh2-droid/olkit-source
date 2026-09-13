@@ -16,6 +16,24 @@
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Biểu đồ trực quan hoá số liệu."
+  [nenDung]="[
+    'So sánh nhiều số, thấy xu hướng theo thời gian',
+    'Người đọc cần nắm bức tranh chung, không phải từng số',
+    'Dữ liệu có nhiều điểm, đọc bảng sẽ mệt',
+  ]"
+  [khongNen]="[
+    'Chỉ có hai ba con số',
+    'Người đọc cần giá trị chính xác từng ô',
+    'Dữ liệu không có quan hệ so sánh',
+  ]"
+  [dungThay]="[
+    { ten: 'Table', duong: '/table', vi: 'cần giá trị chính xác' },
+    { ten: 'Progress', duong: '/progress', vi: 'chỉ một tỉ lệ hoàn thành' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">

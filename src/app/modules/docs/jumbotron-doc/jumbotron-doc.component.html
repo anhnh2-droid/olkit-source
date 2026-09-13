@@ -31,6 +31,24 @@
   />
 </app-doc-playground>
 
+<app-doc-khi-nao-dung
+  tomTat="Khối mở đầu cỡ lớn, giới thiệu nội dung chính của trang."
+  [nenDung]="[
+    'Đầu trang giới thiệu, trang đích',
+    'Cần một thông điệp nổi bật kèm nút hành động',
+    'Người dùng vào lần đầu, chưa biết gì',
+  ]"
+  [khongNen]="[
+    'Giữa dòng nội dung — làm gãy mạch đọc',
+    'Trang công cụ người dùng đã quen',
+    'Thông điệp ngắn, không cần chiếm cả màn',
+  ]"
+  [dungThay]="[
+    { ten: 'Banner', duong: '/banner', vi: 'dải thông báo mảnh' },
+    { ten: 'Card', duong: '/card', vi: 'khối nội dung thường' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
