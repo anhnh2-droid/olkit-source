@@ -15,81 +15,28 @@
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-neutral-secondary rounded-md border border-default">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Controls -->
-    <div class="lg:col-span-1 space-y-4">
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Nội dung Tooltip</label>
-        <input
-          type="text"
-          [(ngModel)]="tooltipContent"
-          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-          placeholder="Nhập nội dung..."
-        />
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Hướng định vị (Position)</label>
-        <select
-          [(ngModel)]="tooltipPosition"
-          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-        >
-          <option value="top">Top (Phía trên)</option>
-          <option value="bottom">Bottom (Phía dưới)</option>
-          <option value="left">Left (Bên trái)</option>
-          <option value="right">Right (Bên phải)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Tông màu (Theme)</label>
-        <select
-          [(ngModel)]="tooltipTheme"
-          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-        >
-          <option value="dark">Dark (Tối)</option>
-          <option value="light">Light (Sáng)</option>
-          <option value="brand">Brand (Thương hiệu)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Độ trễ Delay (ms)</label>
-        <input
-          type="number"
-          [(ngModel)]="tooltipDelay"
-          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-          min="0"
-          step="50"
-        />
-      </div>
-    </div>
-
-    <!-- Preview -->
-    <div
-      class="lg:col-span-2 p-12 bg-neutral-primary rounded-md border border-default flex flex-col items-center justify-center min-h-55"
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh [olTooltip]"
+  description="Directive gắn lên phần tử bất kỳ. Rê chuột vào nút để xem chú giải."
+  tag="ol-button"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="flex min-h-32 items-center justify-center">
+    <ol-button
+      color="tertiary"
+      [olTooltip]="$any(pgState()['olTooltip'])"
+      [tooltipPosition]="$any(pgState()['tooltipPosition'])"
+      [tooltipTheme]="$any(pgState()['tooltipTheme'])"
+      [tooltipDelay]="$any(pgState()['tooltipDelay'])"
+      [tooltipArrow]="$any(pgState()['tooltipArrow'])"
+      [tooltipDisabled]="$any(pgState()['tooltipDisabled'])"
     >
-      <div class="mb-4 text-xs font-semibold text-body-subtle uppercase tracking-wider">
-        Rê chuột vào nút bên dưới
-      </div>
-
-      <button
-        type="button"
-        [olTooltip]="tooltipContent()"
-        [tooltipPosition]="tooltipPosition()"
-        [tooltipTheme]="tooltipTheme()"
-        [tooltipDelay]="tooltipDelay()"
-        class="px-6 py-3 bg-brand text-white font-semibold rounded-md shadow-md hover:bg-brand focus:ring-4 focus:ring-brand-subtle transition-all cursor-pointer"
-      >
-        Hover để xem Tooltip
-      </button>
-    </div>
+      Rê chuột vào đây
+    </ol-button>
   </div>
-</section>
+</app-doc-playground>
 
 <!-- 1. Basic Tooltip -->
 <app-doc-example

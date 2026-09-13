@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +32,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -279,4 +282,44 @@ export class SpeedDialBasicDemoComponent {
       description: 'Phát ra khi một mục hành động trong danh sách được nhấn.',
     },
   ];
+
+  /**
+   * `ol-speed-dial` khai input KHÔNG có `readonly` nên script quét API cũ đếm
+   * ra 0 trục — thực tế có tám. Đọc file mới thấy.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'direction',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'top',
+      default: 'top',
+    },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'rounded', 'menu'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover'],
+      value: 'click',
+      default: 'click',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'neutral', 'success', 'danger', 'warning'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'icon', type: 'icon', value: 'plus', default: 'plus' },
+    { name: 'ariaLabel', type: 'text', value: 'Mở menu hành động', default: 'Mở menu hành động' },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

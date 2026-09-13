@@ -16,107 +16,30 @@
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-neutral-secondary rounded-md border border-default">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    <!-- Direction -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Direction (Hướng bung)</label>
-      <select
-        [(ngModel)]="playgroundDirection"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-      >
-        <option value="top">Top (Lên trên)</option>
-        <option value="bottom">Bottom (Xuống dưới)</option>
-        <option value="left">Left (Sang trái)</option>
-        <option value="right">Right (Sang phải)</option>
-      </select>
-    </div>
-
-    <!-- Type -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Type (Kiểu hiển thị)</label>
-      <select
-        [(ngModel)]="playgroundType"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-      >
-        <option value="default">Default (Bo góc 12px)</option>
-        <option value="rounded">Rounded (Nút tròn)</option>
-        <option value="menu">Menu (Danh sách icon + chữ)</option>
-      </select>
-    </div>
-
-    <!-- Trigger -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Trigger (Kích hoạt)</label>
-      <select
-        [(ngModel)]="playgroundTrigger"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-      >
-        <option value="click">Click (Bấm chuột)</option>
-        <option value="hover">Hover (Di chuột)</option>
-      </select>
-    </div>
-
-    <!-- Color -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Color (Màu sắc FAB)</label>
-      <select
-        [(ngModel)]="playgroundColor"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
-      >
-        <option value="brand">Brand (Xanh chủ đạo)</option>
-        <option value="neutral">Neutral (Tối màu)</option>
-        <option value="success">Success (Thành công)</option>
-        <option value="danger">Danger (Đỏ nổi bật)</option>
-        <option value="warning">Warning (Cảnh báo)</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Checkboxes -->
-  <div class="flex flex-wrap gap-6 mb-6">
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input
-        type="checkbox"
-        [(ngModel)]="playgroundBackdrop"
-        class="rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
-      />
-      <span class="text-sm font-medium text-body">Bật Backdrop mờ nền</span>
-    </label>
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input
-        type="checkbox"
-        [(ngModel)]="playgroundDisabled"
-        class="rounded border-default-medium text-fg-brand focus:ring-brand-subtle"
-      />
-      <span class="text-sm font-medium text-body">Vô hiệu hóa (Disabled)</span>
-    </label>
-  </div>
-
-  <!-- Preview Arena -->
-  <div
-    class="p-12 min-h-75 flex flex-col items-center justify-center border-2 border-dashed border-default-medium rounded-lg bg-neutral-primary relative"
-  >
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-speed-dial"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-speed-dial"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="relative h-56">
     <ol-speed-dial
-      [direction]="playgroundDirection()"
-      [type]="playgroundType()"
-      [trigger]="playgroundTrigger()"
-      [color]="playgroundColor()"
-      [backdrop]="playgroundBackdrop()"
-      [disabled]="playgroundDisabled()"
-      [actions]="playgroundType() === 'menu' ? menuActions : standardActions"
-      (actionClick)="handleAction('Đã chọn: ' + $event.label)"
-    ></ol-speed-dial>
-
-    <div class="absolute bottom-3 left-4 text-xs text-body-subtle">
-      Trạng thái sự kiện:
-      <strong class="text-fg-brand">{{ lastAction() }}</strong>
-    </div>
+      [direction]="$any(pgState()['direction'])"
+      [type]="$any(pgState()['type'])"
+      [trigger]="$any(pgState()['trigger'])"
+      [color]="$any(pgState()['color'])"
+      [icon]="$any(pgState()['icon'])"
+      [ariaLabel]="$any(pgState()['ariaLabel'])"
+      [disabled]="$any(pgState()['disabled'])"
+    >
+      <ol-speed-dial-item label="Chia sẻ" icon="mynaui:share" />
+      <ol-speed-dial-item label="In" icon="printer" />
+      <ol-speed-dial-item label="Tải về" icon="download" />
+    </ol-speed-dial>
   </div>
-</section>
+</app-doc-playground>
 
 <!-- 1. Basic Floating Speed Dial -->
 <app-doc-example

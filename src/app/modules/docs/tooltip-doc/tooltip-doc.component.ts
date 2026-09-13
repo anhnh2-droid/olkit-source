@@ -1,4 +1,8 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +24,7 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocPlaygroundComponent,
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -213,4 +218,32 @@ export class TooltipRealworldDemoComponent {}`;
       description: 'Vô hiệu hóa việc hiển thị tooltip.',
     },
   ];
+
+  /**
+   * `olTooltip` là DIRECTIVE gắn lên phần tử bất kỳ, không phải component — nên
+   * playground đặt `tag` là `button` và các control ánh xạ sang thuộc tính của
+   * directive.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'olTooltip', type: 'text', value: 'Nộp bài trước 23:59', default: '' },
+    {
+      name: 'tooltipPosition',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'top',
+      default: 'top',
+    },
+    {
+      name: 'tooltipTheme',
+      type: 'select',
+      options: ['dark', 'light', 'brand'],
+      value: 'dark',
+      default: 'dark',
+    },
+    { name: 'tooltipDelay', type: 'number', value: 150, default: 150, min: 0, max: 1000 },
+    { name: 'tooltipArrow', type: 'boolean', value: true, default: true },
+    { name: 'tooltipDisabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }
