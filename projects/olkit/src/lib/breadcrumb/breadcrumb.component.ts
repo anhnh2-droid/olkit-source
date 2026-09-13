@@ -1,8 +1,21 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type BreadcrumbVariant =
-  'default' | 'background' | 'with-dropdown' | 'with-group-buttons' | 'only-buttons' | 'with-badge';
+/**
+ * Chỉ hai KIỂU TÔ. Figma `ol-breadcrumb` #1148:31317 có sáu variant, nhưng đọc
+ * cấu trúc từng cái thì bốn cái kia là **cách dùng**, không phải kiểu tô:
+ *
+ *   With dropdown      thêm một `ol-button` ở cuối
+ *   With badge         thêm `ol-badge` + `ol-button`
+ *   With group buttons thêm `ol-button-group` ở đầu
+ *   Only buttons       mọi mục là `ol-button` thay vì text
+ *
+ * Component nhận nội dung qua `<ng-content />` nên dựng được cả bốn mà không
+ * cần API nào — giữ chúng trong union chỉ khiến API hứa thứ nó không làm
+ * (template trước đây chỉ đọc `background`). Bốn cách dùng nay là ví dụ có code
+ * copy được ở trang `/breadcrumb`.
+ */
+export type BreadcrumbVariant = 'default' | 'background';
 export type BreadcrumbSeparator = 'chevron' | 'slash' | 'arrow' | 'dot';
 
 @Component({

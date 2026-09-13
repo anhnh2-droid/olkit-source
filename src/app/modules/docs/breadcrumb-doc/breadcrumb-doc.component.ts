@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -26,6 +33,9 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
+    ButtonComponent,
+    ButtonGroupComponent,
+    BadgeComponent,
   ],
   templateUrl: './breadcrumb-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,14 +50,7 @@ export class BreadcrumbDocComponent {
     {
       name: 'variant',
       type: 'select',
-      options: [
-        'default',
-        'background',
-        'with-dropdown',
-        'with-group-buttons',
-        'only-buttons',
-        'with-badge',
-      ],
+      options: ['default', 'background'],
       value: 'default',
       default: 'default',
     },
@@ -76,10 +79,6 @@ export class BreadcrumbDocComponent {
   readonly variantHints: Record<string, string> = {
     default: 'Chữ trần, không nền',
     background: 'Có nền — dùng khi đặt trên ảnh hoặc vùng màu',
-    'with-dropdown': 'Mục giữa gộp thành menu khi đường dẫn dài',
-    'with-group-buttons': 'Các mục dính liền như nhóm nút',
-    'only-buttons': 'Mọi mục là nút, không có ký hiệu ngăn',
-    'with-badge': 'Mục cuối kèm nhãn trạng thái',
   };
 
   // 1. Default & Background Code & TS
@@ -131,7 +130,14 @@ export class DefaultBreadcrumbExampleComponent {}`;
 
   readonly withDropdownTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-dropdown-example',
@@ -163,7 +169,14 @@ export class BreadcrumbDropdownExampleComponent {}`;
 
   readonly withGroupButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-group-buttons-example',
@@ -237,7 +250,14 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-with-badge-example',
@@ -251,10 +271,10 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
   readonly breadcrumbApiProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'background' | 'with-dropdown' | 'with-group-buttons' | 'only-buttons' | 'with-badge'",
+      type: "'default' | 'background'",
       default: "'default'",
       description:
-        'Biến thể giao diện theo quy chuẩn Figma (Default, Background, With dropdown, With group buttons, Only buttons, With badge).',
+        'Kiểu tô: default (chữ trần) hoặc background (bọc khung nền). Bốn dạng khác trong Figma (With dropdown, With badge, With group buttons, Only buttons) là CÁCH DÙNG chứ không phải kiểu tô — dựng bằng nội dung lồng, xem bốn ví dụ bên dưới.',
     },
     {
       name: 'separator',

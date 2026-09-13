@@ -111,14 +111,11 @@
         <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/database">Cơ sở dữ liệu</ol-breadcrumb-item>
         <li class="inline-flex items-center">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
-          >
-            <ol-icon name="database" size="xs" />
-            <span>Ôn Luyện</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="database" size="xs" />
+            Ôn Luyện
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>
@@ -133,24 +130,14 @@
   >
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <div class="flex items-center gap-3 flex-wrap">
-        <div
-          class="inline-flex rounded-md shadow-2xs border border-default overflow-hidden divide-x divide-default"
-        >
-          <button
-            type="button"
-            class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary"
-            aria-label="Lùi lại"
-          >
+        <ol-button-group size="xs" color="gray">
+          <ol-button [iconOnly]="true" color="tertiary" ariaLabel="Lùi lại">
             <ol-icon name="chevron-left" size="xs" />
-          </button>
-          <button
-            type="button"
-            class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary"
-            aria-label="Tiếp theo"
-          >
+          </ol-button>
+          <ol-button [iconOnly]="true" color="tertiary" ariaLabel="Tiếp theo">
             <ol-icon name="chevron-right" size="xs" />
-          </button>
-        </div>
+          </ol-button>
+        </ol-button-group>
 
         <ol-breadcrumb>
           <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
@@ -171,26 +158,20 @@
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <li class="inline-flex items-center gap-1.5">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-heading dark:text-white hover:bg-neutral-tertiary"
-          >
-            <ol-icon name="code-file" size="xs" />
-            <span>onluyen.vn</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="ghost">
+            <ol-icon leftIcon name="code-file" size="xs" />
+            onluyen.vn
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
           <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
         </li>
 
         <li class="inline-flex items-center">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-heading dark:text-white shadow-2xs hover:bg-neutral-tertiary"
-          >
-            <ol-icon name="database" size="xs" />
-            <span>Danh mục</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="database" size="xs" />
+            Danh mục
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>
@@ -210,20 +191,13 @@
         <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
         <li class="inline-flex items-center gap-2 ml-1">
-          <span
-            class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium"
-          >
-            tài liệu
-          </span>
+          <ol-badge theme="brand" size="sm">tài liệu</ol-badge>
 
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
-          >
-            <ol-icon name="code-file" size="xs" />
-            <span>Sửa lỗi #6597</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="code-file" size="xs" />
+            Sửa lỗi #6597
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>

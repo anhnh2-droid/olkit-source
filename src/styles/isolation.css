@@ -191,3 +191,22 @@ ol-download-app-button .rounded-md {
   left: 0 !important;
   top: 0 !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Bo góc của ba component vừa sửa trong đợt rà soát
+   ---------------------------------------------------------------------------
+   `ol-card`, `ol-icon-shape`, `ol-alert` đều từng dính bẫy `[class.X]` trùng
+   tên (Angular gộp binding, cái CUỐI thắng) nên bo góc ra 0px ở vài biến thể.
+   Sửa xong rồi thì phải re-assert ở đây: consumer có reset kiểu
+   `* { border-radius: 0 }` sẽ xoá sạch bo góc mà component không biết.
+
+   Giá trị lấy từ Figma, không phải từ thang Tailwind:
+     ol-card        #1149:34153  12px
+     ol-icon-shape  #1149:56578  12px ở MỌI size Square (đọc đủ 84 variant)
+     ol-alert       #1146:15151  12px (20 variant chỉ có {12, 9999, 0})
+--------------------------------------------------------------------------- */
+ol-card .rounded-md,
+ol-icon-shape .rounded-md,
+ol-alert .rounded-md {
+  border-radius: var(--radius-md, 12px) !important;
+}
