@@ -34,7 +34,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Variant 1: Primary Brand Logo (Light BG) -->
         <div
-          class="p-6 bg-white rounded-base border border-gray-200 shadow-2xs flex flex-col items-center justify-center min-h-48 text-center"
+          class="p-6 bg-white rounded-base border border-default shadow-2xs flex flex-col items-center justify-center min-h-48 text-center"
         >
           <div class="flex items-center gap-3 mb-4">
             <div
@@ -42,9 +42,9 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
             >
               OL
             </div>
-            <span class="text-2xl font-bold tracking-tight text-gray-900">Ôn Luyện</span>
+            <span class="text-2xl font-bold tracking-tight text-heading">Ôn Luyện</span>
           </div>
-          <span class="text-xs font-semibold text-gray-600">Primary Logo (Nền sáng)</span>
+          <span class="text-xs font-semibold text-body">Primary Logo (Nền sáng)</span>
         </div>
 
         <!-- Variant 2: Inverted Logo (Dark BG) -->
@@ -59,7 +59,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
             </div>
             <span class="text-2xl font-bold tracking-tight text-white">Ôn Luyện</span>
           </div>
-          <span class="text-xs font-semibold text-gray-400">Inverted Logo (Nền tối)</span>
+          <span class="text-xs font-semibold text-fg-disabled">Inverted Logo (Nền tối)</span>
         </div>
 
         <!-- Variant 3: Monochrome Logo -->

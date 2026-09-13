@@ -46,19 +46,19 @@ export class TabsDocComponent {
   readonly defaultAndBorderBottomCode = `<!-- 1.1 Type = Default, Mobile = False (Figma #1149:80531) -->
 <ol-tabs variant="default" [(selectedIndex)]="activeTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trang chủ...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
+    <div class="py-4 text-sm text-body">Nội dung Cài đặt hệ thống...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+    <div class="py-4 text-sm text-body">Nội dung Thông tin tài khoản...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
+    <div class="py-4 text-sm text-body">Nội dung Quản lý tệp tải về...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trung tâm hỗ trợ...</div>
   </ol-tab-item>
 </ol-tabs>
 
@@ -89,19 +89,19 @@ export class DefaultTabsExampleComponent {
   readonly pillsTabsCode = `<!-- Type = Pills, Mobile = False (Figma #1149:80549) -->
 <ol-tabs variant="pills" [(selectedIndex)]="activePillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trang chủ...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt cấu hình...</div>
+    <div class="py-4 text-sm text-body">Nội dung Cài đặt cấu hình...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+    <div class="py-4 text-sm text-body">Nội dung Thông tin tài khoản...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tài liệu...</div>
+    <div class="py-4 text-sm text-body">Nội dung Quản lý tài liệu...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Liên hệ trợ giúp...</div>
+    <div class="py-4 text-sm text-body">Nội dung Liên hệ trợ giúp...</div>
   </ol-tab-item>
 </ol-tabs>`;
 
@@ -123,19 +123,19 @@ export class PillsTabsExampleComponent {
   readonly buttonAndGroupTabsCode = `<!-- 3.1 Type = Button, Mobile = False (Figma #1149:80561) -->
 <ol-tabs variant="button" [(selectedIndex)]="activeButtonTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Bảng điều khiển chính...</div>
+    <div class="py-4 text-sm text-body">Bảng điều khiển chính...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tùy biến hiển thị...</div>
+    <div class="py-4 text-sm text-body">Tùy biến hiển thị...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân...</div>
+    <div class="py-4 text-sm text-body">Hồ sơ cá nhân...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Danh sách tệp tài liệu...</div>
+    <div class="py-4 text-sm text-body">Danh sách tệp tài liệu...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tổng đài giải đáp...</div>
+    <div class="py-4 text-sm text-body">Tổng đài giải đáp...</div>
   </ol-tab-item>
 </ol-tabs>
 
@@ -167,21 +167,21 @@ export class ButtonTabsExampleComponent {
   readonly verticalTabsCode = `<!-- 4.1 Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555) -->
 <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Trang chủ</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
+    <div class="p-6 bg-white rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Trang chủ</h3>
+      <p class="text-sm text-body">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Cài đặt</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
+    <div class="p-6 bg-white rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Cài đặt</h3>
+      <p class="text-sm text-body">Cấu hình thông báo và tùy chọn tài khoản.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Tài khoản</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân và thông tin lớp học.</p>
+    <div class="p-6 bg-white rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Tài khoản</h3>
+      <p class="text-sm text-body">Hồ sơ cá nhân và thông tin lớp học.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
@@ -191,9 +191,9 @@ export class ButtonTabsExampleComponent {
 <!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
 <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
   <ol-tab-item label="Mục 1" icon="check-circle">
-    <div class="p-6 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Nội dung chi tiết của phần học mục 1.</p>
+    <div class="p-6 bg-white rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Chi tiết Mục 1</h3>
+      <p class="text-sm text-body">Nội dung chi tiết của phần học mục 1.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Mục 2" icon="check-circle"></ol-tab-item>
@@ -223,7 +223,7 @@ export class VerticalTabsExampleComponent {
   <ol-tabs variant="default" [mobile]="true" [(selectedIndex)]="activeMobileDropdownTab">
     <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
     <ol-tab-item label="Cài đặt" icon="cog">
-      <div class="py-3 text-sm text-gray-600 dark:text-gray-300">Đang chọn: Cài đặt</div>
+      <div class="py-3 text-sm text-body">Đang chọn: Cài đặt</div>
     </ol-tab-item>
     <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
     <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
@@ -280,8 +280,8 @@ export class MobileTabsExampleComponent {
     helper="giaovien@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-md">
-      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
     </div>
   </ol-tab-item>
 
@@ -290,8 +290,8 @@ export class MobileTabsExampleComponent {
     helper="hungtv@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-md">
-      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
     </div>
   </ol-tab-item>
 
@@ -301,8 +301,8 @@ export class MobileTabsExampleComponent {
     avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces"
     [disabled]="true"
   >
-    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-md">
-      <p class="text-sm text-gray-500">Tài khoản tạm thời vắng mặt</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body-subtle">Tài khoản tạm thời vắng mặt</p>
     </div>
   </ol-tab-item>
 </ol-tabs>`;
@@ -453,7 +453,7 @@ export class NavItemStatesExampleComponent {
    * (Chú thích cố ý KHÔNG viết mẫu thẻ đầy đủ: `check:api` quét cả chú thích,
    * một mẫu thẻ minh hoạ cũng bị tính là lượt truyền thuộc tính thật.)
    *
-   * Bản trước viết 16 ô bằng tay, 210 dòng, dùng màu thô (`text-gray-600`,
+   * Bản trước viết 16 ô bằng tay, 210 dòng, dùng màu thô (`text-body`,
    * `bg-brand-700`, `dark:bg-brand-950/60`…). Bảng này dùng token semantic.
    */
   private readonly navItemCellClasses: Record<string, string> = {

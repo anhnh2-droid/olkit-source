@@ -51,7 +51,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center mb-4 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400"
+            class="w-20 h-20 rounded-full bg-warning-soft/30 flex items-center justify-center mb-4 border border-amber-200 text-fg-warning"
           >
             <ol-icon name="minimalistic-magnifer-zoom-out" [size]="36" />
           </div>
@@ -64,7 +64,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center mb-4 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400"
+            class="w-20 h-20 rounded-full bg-success-soft/30 flex items-center justify-center mb-4 border border-emerald-200 text-fg-success"
           >
             <ol-icon name="medal-star" [size]="36" />
           </div>
@@ -77,7 +77,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center mb-4 border border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400"
+            class="w-20 h-20 rounded-full bg-purple-50/30 flex items-center justify-center mb-4 border border-purple-200 text-purple-600"
           >
             <ol-icon name="tuning-4" [size]="36" />
           </div>

@@ -16,9 +16,7 @@
 </header>
 
 <!-- Interactive Playground -->
-<section
-  class="mb-12 p-6 bg-gray-50 dark:bg-gray-900 rounded-md border border-gray-200 dark:border-gray-800"
->
+<section class="mb-12 p-6 bg-neutral-secondary rounded-md border border-default">
   <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -29,7 +27,7 @@
         <input
           type="text"
           [(ngModel)]="tooltipContent"
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
           placeholder="Nhập nội dung..."
         />
       </div>
@@ -38,7 +36,7 @@
         <label class="block text-sm font-semibold text-body mb-2">Hướng định vị (Position)</label>
         <select
           [(ngModel)]="tooltipPosition"
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
         >
           <option value="top">Top (Phía trên)</option>
           <option value="bottom">Bottom (Phía dưới)</option>
@@ -51,7 +49,7 @@
         <label class="block text-sm font-semibold text-body mb-2">Tông màu (Theme)</label>
         <select
           [(ngModel)]="tooltipTheme"
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
         >
           <option value="dark">Dark (Tối)</option>
           <option value="light">Light (Sáng)</option>
@@ -64,7 +62,7 @@
         <input
           type="number"
           [(ngModel)]="tooltipDelay"
-          class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+          class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
           min="0"
           step="50"
         />
@@ -73,7 +71,7 @@
 
     <!-- Preview -->
     <div
-      class="lg:col-span-2 p-12 bg-white dark:bg-gray-950 rounded-md border border-gray-200 dark:border-gray-800 flex flex-col items-center justify-center min-h-55"
+      class="lg:col-span-2 p-12 bg-white rounded-md border border-default flex flex-col items-center justify-center min-h-55"
     >
       <div class="mb-4 text-xs font-semibold text-body-subtle uppercase tracking-wider">
         Rê chuột vào nút bên dưới
@@ -121,7 +119,7 @@
       type="button"
       olTooltip="Vị trí phía trên"
       tooltipPosition="top"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
     >
       Phía trên (Top)
     </button>
@@ -129,7 +127,7 @@
       type="button"
       olTooltip="Vị trí phía dưới"
       tooltipPosition="bottom"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
     >
       Phía dưới (Bottom)
     </button>
@@ -137,7 +135,7 @@
       type="button"
       olTooltip="Vị trí bên trái"
       tooltipPosition="left"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
     >
       Bên trái (Left)
     </button>
@@ -145,7 +143,7 @@
       type="button"
       olTooltip="Vị trí bên phải"
       tooltipPosition="right"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
     >
       Bên phải (Right)
     </button>
@@ -164,7 +162,7 @@
       type="button"
       olTooltip="Giao diện nền tối cổ điển"
       tooltipTheme="dark"
-      class="px-4 py-2 bg-gray-800 text-white rounded-lg cursor-pointer"
+      class="px-4 py-2 bg-neutral-inverse text-white rounded-lg cursor-pointer"
     >
       Dark Theme
     </button>
@@ -172,7 +170,7 @@
       type="button"
       olTooltip="Giao diện nền sáng viền nhẹ"
       tooltipTheme="light"
-      class="px-4 py-2 bg-white text-gray-800 border border-gray-200 rounded-lg shadow-sm cursor-pointer"
+      class="px-4 py-2 bg-white text-heading border border-default rounded-lg shadow-sm cursor-pointer"
     >
       Light Theme
     </button>
@@ -199,7 +197,7 @@
       type="button"
       olTooltip="Xuất hiện tức thì"
       [tooltipDelay]="0"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
     >
       Hiện ngay (0ms)
     </button>
@@ -207,7 +205,7 @@
       type="button"
       olTooltip="Độ trễ tiêu chuẩn"
       [tooltipDelay]="150"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
     >
       Tiêu chuẩn (150ms)
     </button>
@@ -215,7 +213,7 @@
       type="button"
       olTooltip="Độ trễ dài 500ms"
       [tooltipDelay]="500"
-      class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-body rounded-lg cursor-pointer"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
     >
       Trễ chậm (500ms)
     </button>
@@ -234,7 +232,7 @@
       type="button"
       olTooltip="Xóa câu hỏi khỏi đề thi"
       tooltipPosition="top"
-      class="p-2.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition border border-rose-200 dark:border-rose-900 cursor-pointer"
+      class="p-2.5 text-fg-danger hover:bg-danger-soft/40 rounded-lg transition border border-danger-subtle cursor-pointer"
     >
       <ol-icon name="trash" [size]="20" />
     </button>
@@ -242,7 +240,7 @@
     <span
       olTooltip="Điểm thi thử cao nhất toàn trường"
       tooltipTheme="brand"
-      class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full cursor-help"
+      class="px-3 py-1 bg-success-soft text-fg-success-strong text-xs font-bold rounded-full cursor-help"
     >
       9.8 / 10
     </span>
@@ -250,12 +248,12 @@
 </app-doc-example>
 
 <!-- API Reference Section -->
-<div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Tooltip Directive API</h2>
     <p class="text-body text-sm">
       Chi tiết các tham số đầu vào (Inputs) của directive
-      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
         >[olTooltip]</code
       >.
     </p>

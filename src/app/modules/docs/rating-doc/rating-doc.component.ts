@@ -239,7 +239,7 @@ export class EmojiRatingDemoComponent {
   </div>
   <div class="flex items-center gap-2">
     <ol-rating [rating]="5" [max]="5" />
-    <span class="text-xs text-emerald-600 font-medium">98% học sinh hài lòng</span>
+    <span class="text-xs text-fg-success font-medium">98% học sinh hài lòng</span>
   </div>
 </div>`;
 

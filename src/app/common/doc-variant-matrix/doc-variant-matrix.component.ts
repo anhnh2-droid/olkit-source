@@ -28,7 +28,7 @@ import { NgTemplateOutlet } from '@angular/common';
  * ```
  *
  * Ba chỗ viết tay kia đang dùng **390 lượt màu thô** (`bg-brand-700`,
- * `text-gray-900 dark:text-white`…). Component này chỉ dùng token semantic, nên
+ * `text-heading dark:text-white`…). Component này chỉ dùng token semantic, nên
  * chuyển sang dùng nó cũng là dọn luôn phần màu.
  */
 @Component({

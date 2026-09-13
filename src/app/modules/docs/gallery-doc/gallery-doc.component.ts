@@ -184,21 +184,21 @@ export class GalleryInteractiveDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-    <ol-icon name="photo" size="md" class="text-gray-400 dark:text-gray-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white rounded-lg border border-default shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="photo" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
-  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Tài liệu và hình ảnh hoạt động sẽ hiển thị ở đây khi được tải lên.
   </p>
   <ol-button color="brand" size="sm">Tải ảnh lên ngay</ol-button>
 </div>`;
 
   readonly skeletonStateHtml = `<div class="grid grid-cols-3 gap-4 max-w-2xl animate-pulse">
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
 </div>`;
 
   readonly galleryApiProperties: DocApiProperty[] = [

@@ -36,9 +36,9 @@ export class MyKbdComponent {}`;
   readonly kbdCode = `<!-- 1. Tổ hợp phím tắt -->
 <div class="flex items-center gap-2">
   <ol-kbd>Ctrl</ol-kbd>
-  <span class="text-gray-500 font-bold">+</span>
+  <span class="text-body-subtle font-bold">+</span>
   <ol-kbd>Shift</ol-kbd>
-  <span class="text-gray-500 font-bold">+</span>
+  <span class="text-body-subtle font-bold">+</span>
   <ol-kbd>K</ol-kbd>
 </div>`;
 

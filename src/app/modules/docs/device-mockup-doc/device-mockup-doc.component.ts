@@ -51,10 +51,10 @@ export class DeviceMockupDocComponent {
   // Code examples
   readonly browserHtmlCode = `<div class="max-w-2xl">
   <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
-    <div class="p-8 bg-gray-50 dark:bg-gray-950 min-h-64 flex flex-col items-center justify-center text-center">
+    <div class="p-8 bg-neutral-secondary min-h-64 flex flex-col items-center justify-center text-center">
       <ol-icon name="square-academic-cap" size="xl" class="text-brand-600 mb-3"></ol-icon>
-      <h4 class="font-bold text-base text-gray-900 dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 max-w-sm">
+      <h4 class="font-bold text-base text-heading dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
+      <p class="text-xs text-body-subtle mt-1 max-w-sm">
         Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.
       </p>
       <div class="mt-4 flex items-center gap-2">
@@ -82,16 +82,16 @@ export class BrowserMockupDemoComponent {}`;
       <div class="w-10 h-10 rounded-md bg-brand-700 text-white flex items-center justify-center font-bold mx-auto">
         ÔL
       </div>
-      <h5 class="text-xs font-bold text-gray-900 dark:text-white">Ôn Luyện Mobile App</h5>
-      <p class="text-2xs text-gray-400">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
+      <h5 class="text-xs font-bold text-heading dark:text-white">Ôn Luyện Mobile App</h5>
+      <p class="text-2xs text-fg-disabled">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
       <div class="grid grid-cols-2 gap-2 mt-2">
         <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/50">
           <div class="text-sm font-bold text-brand-700 dark:text-brand-400">1,247</div>
-          <div class="text-2xs text-gray-400">Câu đã làm</div>
+          <div class="text-2xs text-fg-disabled">Câu đã làm</div>
         </div>
-        <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50">
-          <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400">8.6</div>
-          <div class="text-2xs text-gray-400">Điểm TB</div>
+        <div class="p-2 rounded-lg bg-success-soft/50">
+          <div class="text-sm font-bold text-fg-success">8.6</div>
+          <div class="text-2xs text-fg-disabled">Điểm TB</div>
         </div>
       </div>
     </div>
@@ -112,25 +112,25 @@ export class IPhoneMockupDemoComponent {}`;
   readonly tabletHtmlCode = `<div class="max-w-2xl">
   <ol-device-mockup device="tablet">
     <div class="p-6 space-y-3">
-      <div class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center justify-between pb-3 border-b border-default">
         <div>
-          <h4 class="text-sm font-bold text-gray-900 dark:text-white">Bảng Điều Khiển Giáo Viên</h4>
-          <p class="text-2xs text-gray-400">Lớp 12A1 - Môn Toán</p>
+          <h4 class="text-sm font-bold text-heading dark:text-white">Bảng Điều Khiển Giáo Viên</h4>
+          <p class="text-2xs text-fg-disabled">Lớp 12A1 - Môn Toán</p>
         </div>
         <ol-badge theme="green" size="xs">45 học sinh</ol-badge>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center text-xs">
         <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/30">
           <div class="font-bold text-brand-700 dark:text-brand-400">245</div>
-          <div class="text-2xs text-gray-400">Bài đã giao</div>
+          <div class="text-2xs text-fg-disabled">Bài đã giao</div>
         </div>
-        <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30">
-          <div class="font-bold text-emerald-600 dark:text-emerald-400">92%</div>
-          <div class="text-2xs text-gray-400">Tỷ lệ xong</div>
+        <div class="p-2 rounded-lg bg-success-soft/30">
+          <div class="font-bold text-fg-success">92%</div>
+          <div class="text-2xs text-fg-disabled">Tỷ lệ xong</div>
         </div>
-        <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30">
-          <div class="font-bold text-amber-600 dark:text-amber-400">8.4</div>
-          <div class="text-2xs text-gray-400">Điểm TB lớp</div>
+        <div class="p-2 rounded-lg bg-warning-soft/30">
+          <div class="font-bold text-fg-warning">8.4</div>
+          <div class="text-2xs text-fg-disabled">Điểm TB lớp</div>
         </div>
       </div>
     </div>
@@ -148,16 +148,16 @@ import { DeviceMockupComponent, BadgeComponent } from '@edmicro/olkit';
 })
 export class TabletMockupDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-    <ol-icon name="monitor" size="md" class="text-gray-400 dark:text-gray-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white rounded-lg border border-default shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="monitor" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có bản xem trước</h3>
-  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có bản xem trước</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Khung thiết bị mô phỏng sẽ hiển thị khi bạn chọn nền tảng.
   </p>
   <ol-button color="brand" size="sm">Chọn thiết bị</ol-button>
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-gray-200 dark:bg-gray-800 rounded-lg animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-neutral-quaternary rounded-lg animate-pulse"></div>`;
 }

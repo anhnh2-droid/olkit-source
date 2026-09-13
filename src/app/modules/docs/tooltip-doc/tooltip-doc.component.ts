@@ -54,22 +54,22 @@ export class BasicTooltipDemoComponent {}`;
 
   // 2. Positions
   readonly positionsHtml = `<!-- Top (Mặc định) -->
-<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-default-medium rounded-lg">
   Phía trên (Top)
 </button>
 
 <!-- Bottom -->
-<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-default-medium rounded-lg">
   Phía dưới (Bottom)
 </button>
 
 <!-- Left -->
-<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-default-medium rounded-lg">
   Bên trái (Left)
 </button>
 
 <!-- Right -->
-<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-default-medium rounded-lg">
   Bên phải (Right)
 </button>`;
 
@@ -87,12 +87,12 @@ export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
   readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
-<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-gray-800 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-neutral-inverse text-white rounded-lg">
   Dark Theme
 </button>
 
 <!-- Light Theme -->
-<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-gray-800 border border-gray-200 rounded-lg">
+<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-heading border border-default rounded-lg">
   Light Theme
 </button>
 
@@ -115,17 +115,17 @@ export class TooltipThemesDemoComponent {}`;
 
   // 4. Delay
   readonly delayHtml = `<!-- Không trễ (0ms) -->
-<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-gray-300 rounded-lg">
+<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-default-medium rounded-lg">
   Hiện ngay (0ms)
 </button>
 
 <!-- Mặc định (150ms) -->
-<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-gray-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-default-medium rounded-lg">
   Tiêu chuẩn (150ms)
 </button>
 
 <!-- Trễ 500ms -->
-<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-gray-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-default-medium rounded-lg">
   Trễ chậm (500ms)
 </button>`;
 
@@ -148,7 +148,7 @@ export class TooltipDelayDemoComponent {}`;
     type="button" 
     olTooltip="Xóa câu hỏi khỏi đề thi" 
     tooltipPosition="top"
-    class="p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition">
+    class="p-2 text-fg-danger hover:bg-danger-soft/40 rounded-lg transition">
     <ol-icon name="trash" [size]="20" />
   </button>
 
@@ -156,7 +156,7 @@ export class TooltipDelayDemoComponent {}`;
   <span 
     olTooltip="Điểm thi thử cao nhất toàn trường" 
     tooltipTheme="brand"
-    class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full cursor-help">
+    class="px-2.5 py-1 bg-success-soft text-fg-success-strong text-xs font-bold rounded-full cursor-help">
     9.8 / 10
   </span>
 </div>`;

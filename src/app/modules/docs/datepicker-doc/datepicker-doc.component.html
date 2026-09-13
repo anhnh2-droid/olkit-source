@@ -27,7 +27,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -38,7 +38,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -64,10 +64,8 @@
         helperText="Định dạng chuẩn DD/MM/YYYY"
       />
 
-      <div
-        class="p-4 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700"
-      >
-        <span class="text-xs font-medium text-gray-500 uppercase">Giá trị đang chọn:</span>
+      <div class="p-4 bg-neutral-secondary rounded-md border border-default">
+        <span class="text-xs font-medium text-body-subtle uppercase">Giá trị đang chọn:</span>
         <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
           {{ formatSingle(singleDate()) }}
         </p>
@@ -75,8 +73,8 @@
     </div>
 
     <!-- Size Variants -->
-    <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
-      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-3">
+    <div class="border-t border-default-subtle pt-4">
+      <span class="text-xs font-semibold text-fg-disabled uppercase tracking-wider block mb-3">
         Các biến thể kích thước (Sizes)
       </span>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
@@ -98,7 +96,7 @@
   <div class="flex flex-col gap-6 max-w-2xl">
     <!-- Variant 1: Dual Inputs (From / To) -->
     <div>
-      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
+      <span class="text-xs font-semibold text-fg-disabled uppercase tracking-wider block mb-2">
         Biến thể 1: 2 Ô Input riêng biệt (From / To) kèm icon thông tin & lịch 2 tháng
       </span>
       <ol-date-range-picker
@@ -116,8 +114,8 @@
     </div>
 
     <!-- Variant 2: Joined Range Input -->
-    <div class="border-t border-gray-100 dark:border-gray-700 pt-4">
-      <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2">
+    <div class="border-t border-default-subtle pt-4">
+      <span class="text-xs font-semibold text-fg-disabled uppercase tracking-wider block mb-2">
         Biến thể 2: Ô Input nối tiếp (Joined Range)
       </span>
       <ol-date-range-picker
@@ -130,10 +128,8 @@
       />
     </div>
 
-    <div
-      class="p-4 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700"
-    >
-      <span class="text-xs font-medium text-gray-500 uppercase">Khoảng ngày đã chọn:</span>
+    <div class="p-4 bg-neutral-secondary rounded-md border border-default">
+      <span class="text-xs font-medium text-body-subtle uppercase">Khoảng ngày đã chọn:</span>
       <p class="text-sm font-semibold text-brand-700 dark:text-brand-400 mt-1">
         {{ formatRange(rangeDate()) }}
       </p>
@@ -203,11 +199,9 @@
       label="Ngày đăng ký (FormControl)"
       helperText="Giá trị tự động đồng bộ qua Reactive Forms CVA"
     />
-    <div class="text-xs text-gray-500">
+    <div class="text-xs text-body-subtle">
       FormControl Value:
-      <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">{{
-        reactiveControl.value | json
-      }}</code>
+      <code class="bg-neutral-tertiary px-2 py-1 rounded">{{ reactiveControl.value | json }}</code>
     </div>
   </div>
 </app-doc-example>
@@ -249,7 +243,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">2. Timestamp (ms):</span>
-          <code class="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{{
+          <code class="text-emerald-700 font-mono font-bold">{{
             outputTimestamp() || 'null'
           }}</code>
         </div>
@@ -258,7 +252,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">3. ISO 8601 String:</span>
-          <code class="text-purple-700 dark:text-purple-400 font-mono truncate max-w-xs">{{
+          <code class="text-purple-700 font-mono truncate max-w-xs">{{
             outputIso() || 'null'
           }}</code>
         </div>
@@ -267,9 +261,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
-          <code class="text-amber-700 dark:text-amber-400 font-mono font-bold">{{
-            outputFormatted() || 'null'
-          }}</code>
+          <code class="text-amber-700 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
         </div>
       </div>
     </div>
@@ -278,14 +270,12 @@
 
 <!-- API Documentation -->
 <div class="space-y-6 mt-12">
-  <h2 class="text-2xl font-bold text-gray-900 dark:text-white">API Reference</h2>
+  <h2 class="text-2xl font-bold text-heading dark:text-white">API Reference</h2>
 
-  <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-    DatepickerComponent (ol-datepicker)
-  </h3>
+  <h3 class="text-lg font-semibold text-heading">DatepickerComponent (ol-datepicker)</h3>
   <app-doc-api-table [properties]="datepickerProps" [events]="datepickerEvents" />
 
-  <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-6">
+  <h3 class="text-lg font-semibold text-heading mt-6">
     DateRangePickerComponent (ol-date-range-picker)
   </h3>
   <app-doc-api-table [properties]="rangeProps" [events]="rangeEvents" />

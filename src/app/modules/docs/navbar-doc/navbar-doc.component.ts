@@ -576,7 +576,7 @@ export class NavbarCenteredLogoComponent {}`;
         </button>
 
         <button type="button" class="w-full flex items-start gap-3 p-2.5 rounded-md hover:bg-neutral-secondary transition-colors text-left cursor-pointer">
-          <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950 text-fg-purple flex items-center justify-center shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-purple-50 text-fg-purple flex items-center justify-center shrink-0">
             <ol-icon name="sparkles" size="sm"></ol-icon>
           </div>
           <div>

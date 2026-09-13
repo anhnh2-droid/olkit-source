@@ -29,7 +29,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -40,7 +40,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -58,9 +58,7 @@
   [tsCode]="basicTreeTs"
 >
   <div class="space-y-3">
-    <div
-      class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
-    >
+    <div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
       <ol-tree
         [nodes]="mathCurriculum()"
         [toggleIcon]="'chevron'"
@@ -80,9 +78,7 @@
   [htmlCode]="plusMinusTreeHtml"
   [tsCode]="plusMinusTreeTs"
 >
-  <div
-    class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
-  >
+  <div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
     <ol-tree
       [nodes]="plusMinusTree()"
       [toggleIcon]="'plus-minus'"
@@ -98,9 +94,7 @@
   [htmlCode]="checkableTreeHtml"
   [tsCode]="checkableTreeTs"
 >
-  <div
-    class="max-w-md bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-4 shadow-sm"
-  >
+  <div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
     <ol-tree
       [nodes]="checkableTree()"
       [checkable]="true"
@@ -134,26 +128,20 @@
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div
-      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800"
+      class="flex flex-col items-center justify-center p-8 text-center bg-white rounded-lg border border-default"
     >
-      <div
-        class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-      >
-        <ol-icon name="inbox" size="md" class="text-gray-400 dark:text-gray-500" />
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="inbox" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có cây mục lục</h3>
-      <p class="text-xs text-gray-500 dark:text-gray-400">
-        Học liệu sẽ xuất hiện ở đây khi được tạo mới.
-      </p>
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có cây mục lục</h3>
+      <p class="text-xs text-body-subtle">Học liệu sẽ xuất hiện ở đây khi được tạo mới.</p>
     </div>
 
-    <div
-      class="space-y-3 p-4 bg-white dark:bg-gray-900 rounded-md border border-gray-200 dark:border-gray-800 animate-pulse"
-    >
-      <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-2/3"></div>
-      <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/2 ml-6"></div>
-      <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-3/4 ml-12"></div>
-      <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-1/2 ml-12"></div>
+    <div class="space-y-3 p-4 bg-white rounded-md border border-default animate-pulse">
+      <div class="h-4 bg-neutral-quaternary rounded w-2/3"></div>
+      <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-6"></div>
+      <div class="h-4 bg-neutral-quaternary rounded w-3/4 ml-12"></div>
+      <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-12"></div>
     </div>
   </div>
 </app-doc-example>

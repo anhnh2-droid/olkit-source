@@ -31,7 +31,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -42,7 +42,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -348,21 +348,19 @@
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div
-      class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm"
+      class="flex flex-col items-center justify-center p-8 text-center bg-white rounded-lg border border-default shadow-sm"
     >
-      <div
-        class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-      >
-        <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-gray-500" />
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+      <p class="text-xs text-body-subtle mb-3">
         Dữ liệu biểu đồ sẽ xuất hiện sau khi hoàn thành bài thi.
       </p>
       <ol-button color="brand" size="xs">Bắt đầu làm bài</ol-button>
     </div>
 
-    <div class="w-full h-56 bg-gray-200 dark:bg-gray-800 rounded-md animate-pulse"></div>
+    <div class="w-full h-56 bg-neutral-quaternary rounded-md animate-pulse"></div>
   </div>
 </app-doc-example>
 

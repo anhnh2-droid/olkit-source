@@ -28,7 +28,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -39,7 +39,7 @@
 
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -59,7 +59,7 @@
     <div class="min-w-212.5 space-y-3">
       <!-- Header Row -->
       <div
-        class="grid grid-cols-5 gap-4 px-2 text-xs font-semibold text-body dark:text-gray-400 uppercase tracking-wider"
+        class="grid grid-cols-5 gap-4 px-2 text-xs font-semibold text-body uppercase tracking-wider"
       >
         <div class="w-24">Kích thước</div>
         <div>1. Placeholder</div>
@@ -69,9 +69,7 @@
       </div>
 
       <!-- Row 1: Small (sm - 32px) -->
-      <div
-        class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-gray-50/50 dark:bg-gray-800/30"
-      >
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
         <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Small (32px)</div>
         <ol-input size="sm" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="sm" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -86,9 +84,7 @@
       </div>
 
       <!-- Row 2: Medium (md - 40px Chuẩn) -->
-      <div
-        class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-gray-50/50 dark:bg-gray-800/30"
-      >
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
         <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Medium (40px)</div>
         <ol-input size="base" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="base" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -103,9 +99,7 @@
       </div>
 
       <!-- Row 3: Large (lg - 48px) -->
-      <div
-        class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-gray-50/50 dark:bg-gray-800/30"
-      >
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
         <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Large (48px)</div>
         <ol-input size="lg" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="lg" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -223,7 +217,7 @@
       <div class="flex items-center shadow-xs">
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-md hover:bg-gray-100 transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
         >
           <svg
             class="w-4 h-4 text-body-subtle"
@@ -290,7 +284,7 @@
       <div class="flex items-center shadow-xs">
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-md hover:bg-gray-100 transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
         >
           <span>🇻🇳 Việt Nam</span>
           <svg
@@ -318,7 +312,7 @@
 
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body hover:text-heading bg-gray-50 dark:bg-gray-800 border border-default rounded-r-md transition-colors shrink-0 -ms-px"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body hover:text-heading bg-neutral-secondary border border-default rounded-r-md transition-colors shrink-0 -ms-px"
         >
           <span>Xoá</span>
           <svg
@@ -352,7 +346,7 @@
         <button
           type="button"
           (click)="counterVal1.set(counterVal1() > 1 ? counterVal1() - 1 : 1)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-md hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
         >
           -
         </button>
@@ -367,7 +361,7 @@
         <button
           type="button"
           (click)="counterVal1.set(counterVal1() < 999 ? counterVal1() + 1 : 999)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-r-md hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
         >
           +
         </button>
@@ -383,7 +377,7 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() > 1 ? bedroomsCount() - 1 : 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-md hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
         >
           -
         </button>
@@ -394,7 +388,7 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() + 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-r-md hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
         >
           +
         </button>

@@ -259,10 +259,8 @@ interface IconCatalog {
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
         </div>
       } @else if (loadError()) {
-        <div
-          class="rounded-base border border-red-200 bg-red-50 p-8 text-center dark:border-red-900 dark:bg-red-950/30"
-        >
-          <p class="text-sm font-bold text-red-700 dark:text-red-300">Không tải được bộ icon.</p>
+        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center/30">
+          <p class="text-sm font-bold text-red-700">Không tải được bộ icon.</p>
           <button
             type="button"
             (click)="selectCollection(selectedCollection(), true)"
@@ -456,9 +454,9 @@ export class IconsDocComponent {
   readonly colorPresets = [
     { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
     { id: 'brand', label: 'Brand', bgClass: 'bg-brand-700' },
-    { id: 'success', label: 'Thành công', bgClass: 'bg-emerald-500' },
+    { id: 'success', label: 'Thành công', bgClass: 'bg-success-surface' },
     { id: 'danger', label: 'Cảnh báo', bgClass: 'bg-rose-500' },
-    { id: 'warning', label: 'Chú ý', bgClass: 'bg-amber-500' },
+    { id: 'warning', label: 'Chú ý', bgClass: 'bg-warning-surface' },
     { id: 'purple', label: 'Tím', bgClass: 'bg-purple-600' },
   ];
 

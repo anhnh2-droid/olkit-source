@@ -62,7 +62,7 @@ export class DefaultBreadcrumbExampleComponent {}`;
   <li class="inline-flex items-center">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="database" size="xs" />
       <span>Ôn Luyện</span>
@@ -87,11 +87,11 @@ export class BreadcrumbDropdownExampleComponent {}`;
   readonly withGroupButtonsCode = `<!-- Type = With group buttons (Figma #1148:31334) -->
 <div class="flex items-center gap-3">
   <!-- Điều hướng nút nhóm Trước / Sau -->
-  <div class="inline-flex rounded-md shadow-2xs border border-gray-200 dark:border-gray-700 overflow-hidden divide-x divide-gray-200 dark:divide-gray-700">
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+  <div class="inline-flex rounded-md shadow-2xs border border-default overflow-hidden divide-x divide-default">
+    <button type="button" class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary">
       <ol-icon name="chevron-left" size="xs" />
     </button>
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-gray-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+    <button type="button" class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary">
       <ol-icon name="chevron-right" size="xs" />
     </button>
   </div>
@@ -121,19 +121,19 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
   <li class="inline-flex items-center gap-1.5">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-heading dark:text-white hover:bg-neutral-tertiary"
     >
       <ol-icon name="code-file" size="xs" />
       <span>onluyen.vn</span>
       <ol-icon name="chevron-down" size="xs" />
     </button>
-    <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
+    <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
   </li>
 
   <li class="inline-flex items-center">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-gray-700"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-heading dark:text-white shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="database" size="xs" />
       <span>Danh mục</span>
@@ -168,7 +168,7 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="code-file" size="xs" />
       <span>Sửa lỗi #6597</span>

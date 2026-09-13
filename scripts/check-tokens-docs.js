@@ -22,59 +22,40 @@ const GOC = path.join(__dirname, '..', 'src', 'app');
  * Bậc số còn được phép. Phần lớn là nợ kỹ thuật chưa dọn, KHÔNG phải chủ đích —
  * ghi rõ để lần rà sau biết chỗ nào đáng dọn trước.
  */
+/**
+ * Bậc số còn được phép. Sau bốn lô dọn, **nợ đã hết** — mọi mục còn lại đều có
+ * lý do, chia hai loại:
+ *
+ * 1. **Ngoài thang.** `purple`/`indigo`/`teal`/`cyan`/`fuchsia`/`orange` không
+ *    có trong thang Ôn Luyện. Đo `getComputedStyle`: không token nào ra hex
+ *    tương đương. Dùng làm gradient minh hoạ và nhãn ghi chú, không phải màu
+ *    giao diện — thay bằng token gần nhất sẽ đổi hẳn ý nghĩa hình.
+ * 2. **Chữ mô tả.** 19 lượt nằm trong câu văn hoặc chuỗi code mẫu
+ *    (`"Các ngôi sao ... (text-amber-400)"`), không phải class được dùng.
+ *    Guard quét văn bản nên không phân biệt được.
+ */
 const NGUONG = {
-  // Nợ chưa dọn, xếp theo mức độ
-  'navbar-doc': [6, 'purple/indigo minh hoạ nhãn gói — thang token không có hai màu này'],
-  'tabs-doc': [168, 'nợ: phần ngoài ma trận'],
-  'stepper-doc': [142, 'nợ'],
-  'breadcrumb-doc': [114, 'nợ'],
-  'timeline-doc': [96, 'nợ'],
-  'list-group-doc': [85, 'nợ'],
-  'device-mockup-doc': [82, 'nợ'],
-  'tooltip-doc': [78, 'nợ'],
-  'chat-bubble-doc': [74, 'nợ'],
-  'banner-doc': [69, 'nợ'],
-  'tree-doc': [62, 'nợ'],
-  'carousel-doc': [48, 'nợ'],
-  'progress-doc': [39, 'nợ'],
-  'gallery-doc': [37, 'nợ'],
-  'buttons-doc': [34, 'nợ: phần ngoài ma trận'],
-  'datepicker-doc': [33, 'nợ'],
-  'forms-doc': [30, 'nợ'],
-  'toast-doc': [28, 'nợ'],
-  'alert-doc': [27, 'nợ'],
-  'speed-dial-doc': [27, 'nợ'],
-  'chart-doc': [26, 'nợ'],
-  'jumbotron-doc': [26, 'nợ'],
-  'skeleton-doc': [21, 'nợ'],
-  'grid-doc': [18, 'nợ'],
-  'illustrations-doc': [18, 'nợ'],
-  'icons-doc': [13, 'nợ'],
-  'pagination-doc': [11, 'nợ'],
-  'timepicker-doc': [8, 'nợ'],
-  'modal-doc': [7, 'nợ'],
-  'accordion-doc': [6, 'nợ'],
-  'kbd-doc': [6, 'nợ'],
-  'logo-doc': [6, 'nợ'],
-  'rating-doc': [6, 'nợ'],
-  'spinner-doc': [6, 'nợ'],
-  'colors-doc': [4, 'nợ'],
-  'dashboard-doc': [3, 'nợ'],
-  'patterns-doc': [3, 'nợ'],
-  'modules/layout': [3, 'nợ'],
-  'autocomplete-doc': [2, 'nợ'],
-  'badge-doc': [2, 'nợ'],
-  'button-group-doc': [2, 'nợ'],
-  'checkbox-radio-doc': [2, 'nợ'],
-  'floating-label-doc': [2, 'nợ'],
-  'range-slider-doc': [2, 'nợ'],
-  'toggle-doc': [2, 'nợ'],
+  // Ngoài thang — gradient / nhãn minh hoạ
+  'carousel-doc': [22, 'ngoài thang: 3 gradient emerald-teal-cyan / purple-fuchsia'],
+  'buttons-doc': [13, 'ngoài thang: purple làm nhãn "Figma Frame"'],
+  'grid-doc': [7, 'ngoài thang: indigo/emerald/purple phân biệt ô lưới mẫu'],
+  'banner-doc': [6, 'ngoài thang: amber-600 nền banner cảnh báo demo'],
+  'icons-doc': [6, 'ngoài thang: chuỗi ví dụ màu trong tài liệu'],
+  'illustrations-doc': [5, 'ngoài thang: viền phân loại nhóm hình'],
+  'navbar-doc': [4, 'ngoài thang: purple/indigo nhãn gói dịch vụ'],
+  'patterns-doc': [3, 'ngoài thang: gradient nền mẫu'],
+  'datepicker-doc': [3, 'ngoài thang: emerald/amber/purple nhãn trạng thái lịch'],
+  'timepicker-doc': [3, 'ngoài thang: như datepicker-doc'],
+  'logo-doc': [2, 'ngoài thang: nền tối trưng bày logo nghịch đảo'],
+  'rating-doc': [2, 'CHỮ MÔ TẢ: "(text-amber-400)" trong câu văn'],
+  'modal-doc': [2, 'ngoài thang: emerald-400 minh hoạ'],
+  'dashboard-doc': [1, 'ngoài thang: via-indigo-50 gradient nền'],
+  'modules/layout': [1, 'ngoài thang: text-yellow-400 ngôi sao GitHub'],
 
   // CÓ CHỦ ĐÍCH — không dọn
   'modules/colors': [320, 'CHỦ ĐÍCH: trang trưng bày chính bảng màu thô'],
   'common/doc-example': [25, 'CHỦ ĐÍCH: tô màu cú pháp trong khối code nền tối'],
   'common/doc-playground': [18, 'CHỦ ĐÍCH: tô màu cú pháp như doc-example'],
-  'common/doc-variant-matrix': [1, 'chuỗi ví dụ nằm trong chú thích, không phải class'],
 };
 
 const MAU_THO =

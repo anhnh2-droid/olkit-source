@@ -14,9 +14,7 @@
 </header>
 
 <!-- Interactive Playground -->
-<div
-  class="mb-12 p-6 bg-gray-50 dark:bg-gray-900 rounded-md border border-gray-200 dark:border-gray-800"
->
+<div class="mb-12 p-6 bg-neutral-secondary rounded-md border border-default">
   <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
@@ -25,7 +23,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Variant</label>
       <select
         [(ngModel)]="variant"
-        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
       >
         <option value="brand">Brand</option>
         <option value="gradient">Gradient</option>
@@ -40,7 +38,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Position</label>
       <select
         [(ngModel)]="position"
-        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
       >
         <option value="top-fixed">Top Fixed</option>
         <option value="top-sticky">Top Sticky</option>
@@ -55,7 +53,7 @@
       <input
         type="text"
         [(ngModel)]="iconName"
-        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
         placeholder="bullhorn"
       />
     </div>
@@ -66,7 +64,7 @@
       <input
         type="text"
         [(ngModel)]="badgeText"
-        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
         placeholder="Mới"
       />
     </div>
@@ -77,7 +75,7 @@
       <input
         type="text"
         [(ngModel)]="bannerText"
-        class="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
         placeholder="Message..."
       />
     </div>
@@ -99,10 +97,8 @@
   </div>
 
   <!-- Live Preview -->
-  <div
-    class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-950"
-  >
-    <p class="text-xs text-gray-500 mb-3">Live Preview:</p>
+  <div class="border-2 border-dashed border-default-medium rounded-lg p-4 bg-white">
+    <p class="text-xs text-body-subtle mb-3">Live Preview:</p>
     <ol-banner
       [variant]="variant()"
       [position]="position()"
@@ -155,20 +151,18 @@
 >
   <div class="space-y-6">
     <div>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Top Sticky (default):</p>
+      <p class="text-sm text-body mb-2">Top Sticky (default):</p>
       <ol-banner position="top-sticky" variant="brand"> Sticky khi scroll </ol-banner>
     </div>
 
     <div>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Inline:</p>
+      <p class="text-sm text-body mb-2">Inline:</p>
       <ol-banner position="inline" variant="subtle"> Trong flow content </ol-banner>
     </div>
 
     <div>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Bottom Floating (mô phỏng):</p>
-      <div
-        class="relative border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-4 h-48"
-      >
+      <p class="text-sm text-body mb-2">Bottom Floating (mô phỏng):</p>
+      <div class="relative border-2 border-dashed border-default-medium rounded-lg p-4 h-48">
         <div class="absolute bottom-4 left-4 right-4">
           <ol-banner position="inline" variant="dark">
             Nổi ở cuối màn hình (demo inline)
@@ -227,10 +221,8 @@
         Banner này sẽ nhớ trạng thái đã đóng qua localStorage
       </ol-banner>
     } @else {
-      <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-center">
-        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
-          Banner đã bị dismiss và lưu vào localStorage
-        </p>
+      <div class="p-4 bg-neutral-tertiary rounded-lg text-center">
+        <p class="text-sm text-body mb-2">Banner đã bị dismiss và lưu vào localStorage</p>
         <ol-button size="sm" color="brand" (click)="resetPersistence()">
           Reset để xem lại
         </ol-button>
@@ -252,12 +244,12 @@
 </app-doc-example>
 
 <!-- Best Practices -->
-<div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+<div class="mt-12 pt-8 border-t border-default">
   <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Best Practices</h2>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
-      <h3 class="text-lg font-semibold text-green-600 dark:text-green-400 mb-3">✅ Nên làm</h3>
+      <h3 class="text-lg font-semibold text-fg-success mb-3">✅ Nên làm</h3>
       <ul class="space-y-2 text-sm text-body">
         <li>• Dùng cho thông báo toàn hệ thống</li>
         <li>• Giữ message ngắn gọn (1-2 dòng)</li>
@@ -269,7 +261,7 @@
     </div>
 
     <div>
-      <h3 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-3">❌ Không nên</h3>
+      <h3 class="text-lg font-semibold text-fg-danger mb-3">❌ Không nên</h3>
       <ul class="space-y-2 text-sm text-body">
         <li>• Không stack nhiều banner cùng lúc</li>
         <li>• Không dùng cho thông báo cá nhân (dùng Toast)</li>
@@ -286,29 +278,23 @@
 <div class="mt-8">
   <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Accessibility</h2>
 
-  <div class="bg-gray-50 dark:bg-gray-900 rounded-md p-6 space-y-3 text-sm">
+  <div class="bg-neutral-secondary rounded-md p-6 space-y-3 text-sm">
     <div class="flex items-start gap-3">
-      <span class="font-mono text-xs bg-gray-200 dark:bg-gray-800 px-2 py-1 rounded"
-        >role="banner"</span
-      >
+      <span class="font-mono text-xs bg-neutral-quaternary px-2 py-1 rounded">role="banner"</span>
       <span class="text-body flex-1">Semantic role cho screen readers</span>
     </div>
     <div class="flex items-start gap-3">
-      <span class="font-mono text-xs bg-gray-200 dark:bg-gray-800 px-2 py-1 rounded"
+      <span class="font-mono text-xs bg-neutral-quaternary px-2 py-1 rounded"
         >aria-live="polite"</span
       >
       <span class="text-body flex-1">Thông báo thay đổi mà không ngắt lời user</span>
     </div>
     <div class="flex items-start gap-3">
-      <span class="font-mono text-xs bg-gray-200 dark:bg-gray-800 px-2 py-1 rounded"
-        >focus:ring-2</span
-      >
+      <span class="font-mono text-xs bg-neutral-quaternary px-2 py-1 rounded">focus:ring-2</span>
       <span class="text-body flex-1">Focus visible cho dismiss button</span>
     </div>
     <div class="flex items-start gap-3">
-      <span class="font-mono text-xs bg-gray-200 dark:bg-gray-800 px-2 py-1 rounded"
-        >aria-label</span
-      >
+      <span class="font-mono text-xs bg-neutral-quaternary px-2 py-1 rounded">aria-label</span>
       <span class="text-body flex-1">Label rõ ràng cho nút đóng</span>
     </div>
   </div>
@@ -320,14 +306,14 @@
 
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
-      <thead class="bg-gray-100 dark:bg-gray-800">
+      <thead class="bg-neutral-tertiary">
         <tr>
           <th class="px-4 py-3 text-left font-semibold text-heading">Position</th>
           <th class="px-4 py-3 text-left font-semibold text-heading">Z-index</th>
           <th class="px-4 py-3 text-left font-semibold text-heading">Note</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+      <tbody class="divide-y divide-default">
         <tr>
           <td class="px-4 py-3 font-mono text-xs">top-fixed</td>
           <td class="px-4 py-3 font-mono text-xs">z-50</td>
@@ -358,11 +344,11 @@
   <h2 class="text-2xl font-bold tracking-tight text-heading mb-4">Related Components</h2>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="p-4 border border-gray-200 dark:border-gray-800 rounded-lg">
+    <div class="p-4 border border-default rounded-lg">
       <h3 class="font-semibold text-heading mb-2">Alert</h3>
       <p class="text-sm text-body">Inline notifications trong content flow</p>
     </div>
-    <div class="p-4 border border-gray-200 dark:border-gray-800 rounded-lg">
+    <div class="p-4 border border-default rounded-lg">
       <h3 class="font-semibold text-heading mb-2">Toast</h3>
       <p class="text-sm text-body">Temporary notifications tự động biến mất</p>
     </div>
@@ -370,12 +356,12 @@
 </div>
 
 <!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Banner Component API</h2>
     <p class="text-body text-sm">
       Chi tiết các tham số đầu vào (Inputs) và sự kiện (Outputs) cho
-      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded"
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
         >&lt;ol-banner&gt;</code
       >.
     </p>

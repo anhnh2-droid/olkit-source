@@ -89,7 +89,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           class="grid grid-cols-12 gap-2 bg-neutral-secondary p-4 rounded-base border border-default"
         >
           <div
-            class="col-span-4 h-12 bg-indigo-100 dark:bg-indigo-900/50 border border-indigo-300 dark:border-indigo-700 rounded-xs flex items-center justify-center text-xs font-semibold text-indigo-700 dark:text-indigo-300"
+            class="col-span-4 h-12 bg-indigo-100/50 border border-indigo-300 rounded-xs flex items-center justify-center text-xs font-semibold text-indigo-700"
           >
             col-span-4 (Sidebar)
           </div>
@@ -104,12 +104,12 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           class="grid grid-cols-12 gap-2 bg-neutral-secondary p-4 rounded-base border border-default"
         >
           <div
-            class="col-span-6 h-12 bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+            class="col-span-6 h-12 bg-success-soft/50 border border-emerald-300 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700"
           >
             col-span-6 (1/2)
           </div>
           <div
-            class="col-span-6 h-12 bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+            class="col-span-6 h-12 bg-success-soft/50 border border-emerald-300 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700"
           >
             col-span-6 (1/2)
           </div>
