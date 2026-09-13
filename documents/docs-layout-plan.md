@@ -361,8 +361,10 @@ hệt class bịa, tức `@theme` không emit hai họ này.
 
 ### Ghi nhận nhỏ
 
-- `CardRadius` khai 6 giá trị nhưng template chỉ ánh xạ ra 4 class khác nhau
-  (`none`/`sm`/`md`/`lg`), tức hai giá trị `xl`/`2xl` là API thừa.
+- ~~`CardRadius` khai 6 giá trị nhưng template chỉ ánh xạ ra 4 class khác nhau,
+  tức `xl`/`2xl` là API thừa.~~ **Lạc hậu** (2026-09-13): nguyên nhân thật là ba
+  `[class.rounded-md]` trùng tên, đã sửa. `xl`/`2xl` cùng ra 12px là **đúng
+  Figma** — hai token đó cùng alias tới một primitive, không phải API thừa.
 
 ## Ghi nhận: cảnh báo trong nhiệm vụ đã lạc hậu
 

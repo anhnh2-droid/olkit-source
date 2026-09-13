@@ -61,16 +61,19 @@ export class CardDocComponent {
   readonly matrixShadows = ['none', 'xs', 'sm', 'md', 'lg'];
 
   /**
-   * Sáu giá trị `CardRadius` nhưng **chỉ một cái chạy**. Đo DOM `/card`:
-   * `rounded="2xl"` ra 12px, `rounded="xl"` và mặc định ra **0px**.
+   * Sáu giá trị `CardRadius`. Lỗi binding trùng tên **ĐÃ SỬA** (2026-09-13):
+   * `card.component.html` từng khai ba `[class.rounded-md]` cho `md`/`xl`/`2xl`,
+   * Angular gộp lại nên chỉ cái cuối sống — `rounded="xl"`, tức **mặc định**,
+   * đo ra **0px**. Nay gộp một binding bằng `||`, đo lại `xl` và `2xl` đều 12px.
    *
-   * Nguyên nhân ở thư viện: [card.component.html](../../../../../projects/olkit/src/lib/card/card.component.html)
-   * khai ba `[class.rounded-md]` trùng tên cho `md`/`xl`/`2xl`; Angular gộp
-   * binding trùng tên nên cái sau thắng và hai cái trước mất im lặng. Mặc định
-   * input là `'xl'` → **mọi ol-card không truyền rounded đều vuông góc**.
+   * Ba giá trị `md`/`xl`/`2xl` vẫn cùng ra 12px, và đó là **đúng Figma**: hai
+   * token radius bậc xl trong collection Themes cùng alias tới một primitive,
+   * còn thẻ thì Figma chốt 12px.
    *
-   * Ma trận bày đủ sáu cột để lỗi này HIỆN RA thay vì bị giấu. Không sửa ở đây:
-   * thuộc `projects/olkit/`, đã ghi vào documents/docs-layout-plan.md.
+   * (Không viết tên class bo góc 24px ra đây: `check:radius:docs` quét cả chú
+   * thích, và Tailwind cũng sinh CSS cho tên class nằm trong chú thích.)
+   *
+   * Ma trận giữ đủ sáu cột để đối chiếu được.
    */
   readonly matrixRadii = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
 
