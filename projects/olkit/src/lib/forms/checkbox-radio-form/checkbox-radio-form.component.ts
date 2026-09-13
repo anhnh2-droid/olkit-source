@@ -142,7 +142,9 @@ export class CheckboxRadioFormComponent {
   /** Ô vuông của `checkbox`, ô tròn của `radio` — Figma đều 16px. */
   readonly boxClasses = computed(() => {
     const shape = this.control() === 'radio' ? 'rounded-full' : 'rounded-xs';
-    const state = this.checked() ? 'bg-brand border-brand' : 'bg-white border-default-strong';
+    const state = this.checked()
+      ? 'bg-brand border-brand'
+      : 'bg-neutral-primary border-default-strong';
     return `mt-0.5 flex size-4 shrink-0 items-center justify-center border ${shape} ${state}`;
   });
 

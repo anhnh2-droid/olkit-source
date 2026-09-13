@@ -163,30 +163,30 @@ export class FilterGroupDemoComponent {
 
   // Code snippets for copy/paste
   readonly defaultExampleCode = `<ol-button-group size="sm">
-  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Ngày</button>
-  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Tuần</button>
+  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Ngày</button>
+  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Tuần</button>
   <button type="button" class="px-3 py-2 text-sm border border-default bg-neutral-secondary text-heading font-semibold">Tháng</button>
-  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Năm</button>
-  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">Thập kỷ</button>
+  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Năm</button>
+  <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Thập kỷ</button>
 </ol-button-group>`;
 
   readonly counterExampleCode = `<ol-button-group size="sm">
-  <button type="button" (click)="decrement()" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" (click)="decrement()" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="minus" size="xs" />
   </button>
-  <div class="px-4 h-9 flex items-center justify-center text-sm font-medium border border-default bg-white text-heading min-w-14">
+  <div class="px-4 h-9 flex items-center justify-center text-sm font-medium border border-default bg-neutral-primary text-heading min-w-14">
     {{ counterValue() }}
   </div>
-  <button type="button" (click)="increment()" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" (click)="increment()" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="plus" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly navigationTwoButtonsCode = `<ol-button-group size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-left" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-right" size="xs" />
   </button>
 </ol-button-group>`;
@@ -196,13 +196,13 @@ export class FilterGroupDemoComponent {
     <ol-icon name="download" size="xs" />
     <span>Tải xuống</span>
   </button>
-  <div class="px-3 py-2 text-sm font-medium border border-default bg-white text-body-subtle">
+  <div class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-body-subtle">
     456k
   </div>
 </ol-button-group>`;
 
   readonly buttonWithIconCode = `<ol-button-group size="sm">
-  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
+  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     Lưu bài giảng
   </button>
   <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">
@@ -212,7 +212,7 @@ export class FilterGroupDemoComponent {
 </ol-button-group>`;
 
   readonly dropdownGroupCode = `<ol-button-group size="sm">
-  <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
+  <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     <ol-icon name="file-text" size="xs" />
     <span>Tất cả tệp</span>
   </button>
@@ -220,24 +220,24 @@ export class FilterGroupDemoComponent {
     <ol-icon name="download" size="xs" />
     <span>Tải xuống</span>
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white text-body hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary text-body hover:bg-neutral-secondary">
     <ol-icon name="menu-dots" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly withBadgeCode = `<ol-button-group size="sm">
-  <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
+  <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     <ol-icon name="mail" size="xs" />
     <span>Tin nhắn</span>
     <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-down" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly numbersPaginationCode = `<ol-button-group size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-left" size="xs" />
   </button>
   @for (p of [2, 3, 4, 5, 6, 7, 8, 9, 10]; track p) {
@@ -246,18 +246,18 @@ export class FilterGroupDemoComponent {
       (click)="setPage(p)"
       [class.bg-neutral-secondary]="selectedPage() === p"
       [class.font-semibold]="selectedPage() === p"
-      class="w-9 h-9 flex items-center justify-center text-sm border border-default bg-white text-heading hover:bg-neutral-secondary"
+      class="w-9 h-9 flex items-center justify-center text-sm border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
     >
       {{ p }}
     </button>
   }
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-right" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly startCtaCode = `<ol-button-group size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="qr-code" size="xs" />
   </button>
   <button type="button" class="px-4 py-2 text-sm font-semibold border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary">
@@ -266,10 +266,10 @@ export class FilterGroupDemoComponent {
 </ol-button-group>`;
 
   readonly tabButtonGroupCode = `<ol-button-group size="sm">
-  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
+  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     Tất cả tệp
   </button>
-  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-white text-heading hover:bg-neutral-secondary">
+  <button type="button" class="px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     Tải xuống
   </button>
   <button type="button" class="px-4 py-2 text-sm font-semibold bg-brand text-white hover:bg-brand-strong shadow-xs">
@@ -278,42 +278,42 @@ export class FilterGroupDemoComponent {
 </ol-button-group>`;
 
   readonly onlyIconsCode = `<ol-button-group size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-left" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
     <ol-icon name="align-top" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
   </button>
 </ol-button-group>`;
 
   readonly verticalCode = `<ol-button-group orientation="vertical" size="sm" class="w-48">
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary">Ngày</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary">Tuần</button>
+  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Ngày</button>
+  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Tuần</button>
   <button type="button" class="w-full px-3 py-2 text-sm text-left border border-default bg-neutral-secondary text-heading font-semibold">Tháng</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary">Năm</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-white text-heading hover:bg-neutral-secondary">Thập kỷ</button>
+  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Năm</button>
+  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Thập kỷ</button>
 </ol-button-group>`;
 
   readonly verticalIconsCode = `<ol-button-group orientation="vertical" size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-left" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-top" size="xs" />
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
     <ol-icon name="align-top" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="align-right" size="xs" />
   </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-white hover:bg-neutral-secondary">
+  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="menu-dots" size="xs" />
   </button>
 </ol-button-group>`;

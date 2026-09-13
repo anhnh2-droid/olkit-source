@@ -26,7 +26,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Direction (Hướng bung)</label>
       <select
         [(ngModel)]="playgroundDirection"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
       >
         <option value="top">Top (Lên trên)</option>
         <option value="bottom">Bottom (Xuống dưới)</option>
@@ -40,7 +40,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Type (Kiểu hiển thị)</label>
       <select
         [(ngModel)]="playgroundType"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
       >
         <option value="default">Default (Bo góc 12px)</option>
         <option value="rounded">Rounded (Nút tròn)</option>
@@ -53,7 +53,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Trigger (Kích hoạt)</label>
       <select
         [(ngModel)]="playgroundTrigger"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
       >
         <option value="click">Click (Bấm chuột)</option>
         <option value="hover">Hover (Di chuột)</option>
@@ -65,7 +65,7 @@
       <label class="block text-sm font-semibold text-body mb-2">Color (Màu sắc FAB)</label>
       <select
         [(ngModel)]="playgroundColor"
-        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-white text-body"
+        class="w-full px-3 py-2 border border-default-medium rounded-lg bg-neutral-primary text-body"
       >
         <option value="brand">Brand (Xanh chủ đạo)</option>
         <option value="neutral">Neutral (Tối màu)</option>
@@ -98,7 +98,7 @@
 
   <!-- Preview Arena -->
   <div
-    class="p-12 min-h-75 flex flex-col items-center justify-center border-2 border-dashed border-default-medium rounded-lg bg-white relative"
+    class="p-12 min-h-75 flex flex-col items-center justify-center border-2 border-dashed border-default-medium rounded-lg bg-neutral-primary relative"
   >
     <ol-speed-dial
       [direction]="playgroundDirection()"

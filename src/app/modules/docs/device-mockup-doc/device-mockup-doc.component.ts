@@ -148,7 +148,7 @@ import { DeviceMockupComponent, BadgeComponent } from '@edmicro/olkit';
 })
 export class TabletMockupDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="monitor" size="md" class="text-fg-disabled" />
   </div>

@@ -213,7 +213,7 @@ interface IconCatalog {
             >
               <span>{{ category.label }}</span>
               <span
-                [class.bg-white]="selectedCategory() === category.id"
+                [class.bg-neutral-primary]="selectedCategory() === category.id"
                 [class.text-fg-brand]="selectedCategory() === category.id"
                 class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle"
                 >{{ category.count }}</span
@@ -544,7 +544,7 @@ export class IconsDocComponent {
   readonly loadError = signal(false);
 
   readonly colorPresets = [
-    { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
+    { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-neutral-primary' },
     { id: 'brand', label: 'Brand', bgClass: 'bg-brand' },
     { id: 'success', label: 'Thành công', bgClass: 'bg-success-surface' },
     { id: 'danger', label: 'Cảnh báo', bgClass: 'bg-rose-500' },

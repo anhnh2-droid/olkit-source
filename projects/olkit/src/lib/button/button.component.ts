@@ -287,7 +287,7 @@ export class ButtonComponent {
         case 'light':
           classes.push(
             'text-heading',
-            'bg-white',
+            'bg-neutral-primary',
             'border',
             'border-default',
             'hover:bg-neutral-secondary',

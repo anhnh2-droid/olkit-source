@@ -252,7 +252,7 @@ export class WithDotsStepperDemoComponent {
       <ol-step-item title="Ký hợp đồng điện tử" subtitle="Xác thực eKYC" icon="document-text" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-white">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary">
     <h3 class="text-base font-bold text-heading dark:text-white mb-2">
       Bước {{ currentStep() + 1 }}: Nội dung thao tác
     </h3>
@@ -297,7 +297,7 @@ export class VerticalStepperDemoComponent {
       <ol-step-item title="Xuất bản đề" subtitle="Tạo mã & link làm bài" icon="check" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-white">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary">
     <h3 class="text-base font-bold text-heading dark:text-white mb-2">
       Chi tiết bước {{ currentStep() + 1 }}
     </h3>
@@ -333,7 +333,7 @@ export class CardsStepperDemoComponent {
 }`;
 
   // 7. Mobile Breakpoint
-  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-white shadow-xs">
+  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-neutral-primary shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" breakpoint="mobile">
     <ol-step-item title="Thông tin chung" />
     <ol-step-item title="Chọn ngân hàng câu hỏi" />
@@ -380,7 +380,7 @@ export class MobileStepperDemoComponent {
   // 8. Nav Link States
   readonly statesHtml = `<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
   <!-- 1. Initial State -->
-  <div class="p-4 rounded-md border border-default bg-white">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
     <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider">1. Initial (Chờ)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Văn bản gợi ý" subtitle="Trạng thái chờ" state="initial" />
@@ -396,7 +396,7 @@ export class MobileStepperDemoComponent {
   </div>
 
   <!-- 3. Completed State -->
-  <div class="p-4 rounded-md border border-default bg-white">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
     <span class="text-xs font-bold text-fg-success block mb-3 uppercase tracking-wider">3. Completed (Hoàn tất)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xác thực OTP" subtitle="Đã hoàn thành" state="completed" />
@@ -432,7 +432,7 @@ import { StepperComponent, StepItemComponent } from '@edmicro/olkit';
 export class StepperStatesDemoComponent {}`;
 
   // 9. Interactive Full Flow
-  readonly fullFlowHtml = `<div class="border border-default rounded-lg bg-white p-6 shadow-xs">
+  readonly fullFlowHtml = `<div class="border border-default rounded-lg bg-neutral-primary p-6 shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" [linear]="false">
     <!-- Bước 1 -->
     <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">

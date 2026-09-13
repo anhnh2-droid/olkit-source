@@ -200,7 +200,7 @@ import { ProgressComponent } from '@edmicro/olkit';
 export class ProgressSizeDemoComponent {}`;
 
   readonly multiSubjectHtml = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2">
-  <div class="p-4 rounded-md border border-default bg-white shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Toán Học</span>
       <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
@@ -208,7 +208,7 @@ export class ProgressSizeDemoComponent {}`;
     <ol-progress [progress]="85" color="success" size="sm" />
   </div>
 
-  <div class="p-4 rounded-md border border-default bg-white shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Vật Lý</span>
       <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
@@ -216,7 +216,7 @@ export class ProgressSizeDemoComponent {}`;
     <ol-progress [progress]="72" color="brand" size="sm" />
   </div>
 
-  <div class="p-4 rounded-md border border-default bg-white shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Hóa Học</span>
       <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
@@ -250,7 +250,7 @@ export class ProgressMultiSubjectDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
   </div>

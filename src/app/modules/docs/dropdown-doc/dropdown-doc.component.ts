@@ -866,13 +866,13 @@ export class LanguageDropdownDemoComponent {
       <div class="text-sm font-bold text-heading leading-snug">
         Mở khoá toàn bộ tính năng
       </div>
-      <button class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-body bg-white border border-default rounded-lg shadow-2xs hover:bg-neutral-secondary cursor-pointer transition-colors">
+      <button class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-body bg-neutral-primary border border-default rounded-lg shadow-2xs hover:bg-neutral-secondary cursor-pointer transition-colors">
         <ol-icon name="rocket" size="xs" />
         <span>Nâng cấp ngay</span>
       </button>
     </div>
 
-    <div class="px-4 py-2.5 bg-white border border-default rounded-md text-center shadow-2xs flex flex-col items-center justify-center shrink-0">
+    <div class="px-4 py-2.5 bg-neutral-primary border border-default rounded-md text-center shadow-2xs flex flex-col items-center justify-center shrink-0">
       <span class="text-base font-extrabold text-heading leading-tight">$19</span>
       <span class="text-2xs text-body-subtle mt-0.5">mỗi tháng</span>
     </div>
@@ -900,9 +900,9 @@ export class LanguageDropdownDemoComponent {
         <span class="text-xs font-bold text-heading">Ngữ văn</span>
       </div>
       <div class="flex items-center gap-1">
-        <button class="w-6 h-6 rounded-full bg-white shadow-2xs flex items-center justify-center text-body"><ol-icon name="eye" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-white shadow-2xs flex items-center justify-center text-body"><ol-icon name="file-text" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-white shadow-2xs flex items-center justify-center text-body"><ol-icon name="globe" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="eye" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="file-text" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="globe" size="xs" /></button>
       </div>
     </div>
 

@@ -167,7 +167,7 @@ export class TreeDocComponent {
 
   // Code snippets
   readonly basicTreeHtml = `<div class="space-y-3">
-  <div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
+  <div class="max-w-md bg-neutral-primary rounded-lg border border-default p-4 shadow-sm">
     <ol-tree
       [nodes]="mathCurriculum()"
       [toggleIcon]="'chevron'"
@@ -219,7 +219,7 @@ export class TreeExampleComponent {
   }
 }`;
 
-  readonly plusMinusTreeHtml = `<div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
+  readonly plusMinusTreeHtml = `<div class="max-w-md bg-neutral-primary rounded-lg border border-default p-4 shadow-sm">
   <ol-tree
     [nodes]="plusMinusTree()"
     [toggleIcon]="'plus-minus'"
@@ -263,7 +263,7 @@ export class TreePlusMinusDemoComponent {
   }
 }`;
 
-  readonly checkableTreeHtml = `<div class="max-w-md bg-white rounded-lg border border-default p-4 shadow-sm">
+  readonly checkableTreeHtml = `<div class="max-w-md bg-neutral-primary rounded-lg border border-default p-4 shadow-sm">
   <ol-tree
     [nodes]="checkableTree()"
     [checkable]="true"
@@ -335,7 +335,7 @@ export class TreeBorderedDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-white rounded-lg border border-default">
+  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="inbox" size="lg" class="text-fg-disabled" />
   </div>
@@ -345,7 +345,7 @@ export class TreeBorderedDemoComponent {
   </p>
 </div>`;
 
-  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-white rounded-lg border border-default max-w-md animate-pulse">
+  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-neutral-primary rounded-lg border border-default max-w-md animate-pulse">
   <div class="h-4 bg-neutral-quaternary rounded w-2/3"></div>
   <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-6"></div>
   <div class="h-4 bg-neutral-quaternary rounded w-3/4 ml-12"></div>

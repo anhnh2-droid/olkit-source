@@ -242,7 +242,7 @@
           </ol-stepper>
         </div>
         <div
-          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-white flex flex-col justify-between"
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary flex flex-col justify-between"
         >
           <div>
             <h3 class="text-base font-bold text-heading dark:text-white mb-2">
@@ -304,7 +304,7 @@
           </ol-stepper>
         </div>
         <div
-          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-white flex flex-col justify-between"
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary flex flex-col justify-between"
         >
           <div>
             <h3 class="text-base font-bold text-heading dark:text-white mb-2">
@@ -344,7 +344,9 @@
     [tsCode]="mobileTs"
   >
     <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
-      <div class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-white shadow-xs">
+      <div
+        class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-neutral-primary shadow-xs"
+      >
         <ol-stepper [(currentStep)]="mobileStep" breakpoint="mobile">
           <ol-step-item title="Thông tin chung" />
           <ol-step-item title="Chọn ngân hàng câu hỏi" />
@@ -393,7 +395,7 @@
     <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
         <!-- 1. Initial State -->
-        <div class="p-4 rounded-md border border-default bg-white">
+        <div class="p-4 rounded-md border border-default bg-neutral-primary">
           <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider"
             >1. Initial (Chờ)</span
           >
@@ -413,7 +415,7 @@
         </div>
 
         <!-- 3. Completed State -->
-        <div class="p-4 rounded-md border border-default bg-white">
+        <div class="p-4 rounded-md border border-default bg-neutral-primary">
           <span class="text-xs font-bold text-fg-success block mb-3 uppercase tracking-wider"
             >3. Completed (Hoàn tất)</span
           >
@@ -452,7 +454,7 @@
     [htmlCode]="fullFlowHtml"
     [tsCode]="fullFlowTs"
   >
-    <div class="border border-default rounded-lg bg-white p-6 shadow-xs">
+    <div class="border border-default rounded-lg bg-neutral-primary p-6 shadow-xs">
       <ol-stepper [(currentStep)]="fullFlowStep" [linear]="false">
         <!-- Bước 1 -->
         <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">

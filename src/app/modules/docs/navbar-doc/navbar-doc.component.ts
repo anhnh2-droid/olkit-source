@@ -623,7 +623,7 @@ export class NavbarMegaMenuComponent {}`;
   // 5. Floating Transparent Code
   readonly floatingNavbarCode = `<div class="relative p-6 rounded-3xl bg-linear-to-tr from-brand-900 via-brand-700 to-indigo-800 min-h-70">
   <!-- Floating Glass Navbar -->
-  <ol-navbar [fluid]="true" [sticky]="false" [bordered]="false" class="rounded-md backdrop-blur-md bg-neutral-primary/90 dark:bg-neutral-primary/90 shadow-xl">
+  <ol-navbar [fluid]="true" [sticky]="false" [bordered]="false" class="rounded-md backdrop-blur-md bg-white/90 dark:bg-white/90 shadow-xl">
     <div slot="brand" class="flex items-center gap-2">
       <div class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-sm">ÔL</div>
       <span class="font-bold text-base text-heading">Ôn Luyện Pro</span>

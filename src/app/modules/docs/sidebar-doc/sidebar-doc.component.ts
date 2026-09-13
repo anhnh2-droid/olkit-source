@@ -148,7 +148,7 @@ export class DefaultSidebarComponent {
   readonly doubleSidebarCode = `<!-- Double Sidebar Chuẩn Figma 3279:34616 -->
 <div class="flex h-130 rounded-md border border-default overflow-hidden bg-neutral-primary shadow-sm">
   <!-- Left Thin Icon Rail (Width 64px) -->
-  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-neutral-primary/50 shrink-0">
+  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-white/50 shrink-0">
     <div class="flex flex-col items-center gap-3 w-full">
       <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
       <div class="w-8 h-px bg-neutral-tertiary my-1"></div>

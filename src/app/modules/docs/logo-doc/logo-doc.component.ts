@@ -31,7 +31,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Variant 1: Primary Brand Logo (Light BG) -->
         <div
-          class="p-6 bg-white rounded-base border border-default shadow-2xs flex flex-col items-center justify-center min-h-48 text-center"
+          class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center justify-center min-h-48 text-center"
         >
           <div class="flex items-center gap-3 mb-4">
             <div
@@ -65,7 +65,7 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
         >
           <div class="flex items-center gap-3 mb-4">
             <div
-              class="w-10 h-10 rounded-base bg-black dark:bg-white flex items-center justify-center text-white dark:text-black font-bold text-xl shadow-sm"
+              class="w-10 h-10 rounded-base bg-black dark:bg-neutral-primary flex items-center justify-center text-white dark:text-black font-bold text-xl shadow-sm"
             >
               OL
             </div>

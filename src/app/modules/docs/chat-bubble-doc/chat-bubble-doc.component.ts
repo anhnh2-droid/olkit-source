@@ -164,7 +164,7 @@ export class ChatBubbleDocComponent {
   </div>
   <div class="flex flex-col items-start max-w-lg">
     <p class="text-xs text-body mb-1 px-2">{{ botMessage.senderName }}</p>
-    <div class="rounded-md rounded-bl-sm px-4 py-3 bg-white border border-default">
+    <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
       <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
     </div>
     <p class="text-xs text-fg-disabled mt-1 px-2">{{ botMessage.time }}</p>
@@ -188,7 +188,7 @@ export class ChatBubbleDocComponent {
   <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center">
     <ol-icon name="sparkles" size="sm" class="text-fg-brand" />
   </div>
-  <div class="rounded-md rounded-bl-sm px-4 py-3 bg-white border border-default">
+  <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
     <div class="flex gap-1">
       <span class="w-2 h-2 bg-neutral-quaternary rounded-full animate-bounce"></span>
       <span class="w-2 h-2 bg-neutral-quaternary rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
@@ -395,7 +395,7 @@ export class ChatGroupDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chat" size="md" class="text-fg-disabled" />
   </div>

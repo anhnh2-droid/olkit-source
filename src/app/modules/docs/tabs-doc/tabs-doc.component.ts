@@ -214,19 +214,19 @@ export class ButtonTabsExampleComponent {
   readonly verticalTabsCode = `<!-- 4.1 Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555) -->
 <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="p-6 bg-white rounded-lg border border-default">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
       <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Trang chủ</h3>
       <p class="text-sm text-body">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="p-6 bg-white rounded-lg border border-default">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
       <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Cài đặt</h3>
       <p class="text-sm text-body">Cấu hình thông báo và tùy chọn tài khoản.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="p-6 bg-white rounded-lg border border-default">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
       <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Tài khoản</h3>
       <p class="text-sm text-body">Hồ sơ cá nhân và thông tin lớp học.</p>
     </div>
@@ -238,7 +238,7 @@ export class ButtonTabsExampleComponent {
 <!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
 <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
   <ol-tab-item label="Mục 1" icon="check-circle">
-    <div class="p-6 bg-white rounded-lg border border-default">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
       <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Chi tiết Mục 1</h3>
       <p class="text-sm text-body">Nội dung chi tiết của phần học mục 1.</p>
     </div>

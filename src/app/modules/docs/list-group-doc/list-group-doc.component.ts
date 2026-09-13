@@ -513,7 +513,7 @@ export class NavigationMenuComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full max-w-md">
-  <div class="flex flex-col items-center justify-center p-12 text-center bg-white rounded-lg border border-default">
+  <div class="flex flex-col items-center justify-center p-12 text-center bg-neutral-primary rounded-lg border border-default">
     <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
       <ol-icon name="inbox" size="lg" class="text-fg-disabled"></ol-icon>
     </div>

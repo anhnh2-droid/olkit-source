@@ -92,7 +92,7 @@ export class TooltipPositionsDemoComponent {}`;
 </button>
 
 <!-- Light Theme -->
-<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-heading border border-default rounded-lg">
+<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-neutral-primary text-heading border border-default rounded-lg">
   Light Theme
 </button>
 

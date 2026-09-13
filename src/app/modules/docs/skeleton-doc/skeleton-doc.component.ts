@@ -143,7 +143,7 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
   standalone: true,
   imports: [OlSkeletonComponent],
   template: \`
-    <div class="p-4 border border-default rounded-md bg-white space-y-4 max-w-sm">
+    <div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
       <ol-skeleton type="card" height="120px" rounded="lg" />
       <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
@@ -192,7 +192,7 @@ export class SkeletonCardDemoComponent {}`;
 </div>`;
 
   readonly cardSkeletonCode = `<!-- Skeleton cho khối thẻ bài tập / bài giảng (Card Skeleton) -->
-<div class="p-4 border border-default rounded-md bg-white space-y-4 max-w-sm">
+<div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
   <ol-skeleton type="card" height="120px" rounded="lg" />
   <ol-skeleton type="text" width="75%" />
   <div class="space-y-2">

@@ -101,7 +101,7 @@ export class TimelineDocComponent {
   readonly isLoading = signal<boolean>(false);
 
   // Code examples
-  readonly verticalTimelineCode = `<div class="max-w-lg bg-white p-6 rounded-lg border border-default shadow-sm">
+  readonly verticalTimelineCode = `<div class="max-w-lg bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="08:00 - Hôm nay" title="Bắt đầu ca thi thử THPT Quốc Gia môn Toán">
       <p class="text-xs text-body-subtle mt-1">
@@ -134,7 +134,7 @@ import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
 })
 export class TimelineDemoComponent {}`;
 
-  readonly roadmapTimelineCode = `<div class="max-w-lg bg-white p-6 rounded-lg border border-default shadow-sm">
+  readonly roadmapTimelineCode = `<div class="max-w-lg bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     @for (item of roadmapMilestones(); track item.title) {
       <ol-timeline-item [date]="item.date" [title]="item.title">
@@ -162,7 +162,7 @@ export class RoadmapTimelineDemoComponent {
   ]);
 }`;
 
-  readonly submissionHistoryCode = `<div class="max-w-xl bg-white p-6 rounded-lg border border-default shadow-sm">
+  readonly submissionHistoryCode = `<div class="max-w-xl bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="2 ngày trước" title="Đề thi thử THPT môn Toán - Đề số 04">
       <div class="mt-2 p-3 rounded-md bg-neutral-secondary border border-default">
@@ -196,7 +196,7 @@ import { TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonCompone
 })
 export class SubmissionTimelineDemoComponent {}`;
 
-  readonly emptyStateCode = `<div class="max-w-lg bg-white p-10 rounded-lg border border-default shadow-sm text-center">
+  readonly emptyStateCode = `<div class="max-w-lg bg-neutral-primary p-10 rounded-lg border border-default shadow-sm text-center">
   <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="clock" size="md" class="text-fg-disabled"></ol-icon>
   </div>
@@ -218,7 +218,7 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class TimelineEmptyDemoComponent {}`;
 
-  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-white rounded-lg border border-default animate-pulse">
+  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-neutral-primary rounded-lg border border-default animate-pulse">
   <div class="h-3 bg-neutral-quaternary rounded w-24"></div>
   <div class="h-4 bg-neutral-quaternary rounded w-3/4"></div>
   <div class="h-16 bg-neutral-quaternary rounded-md"></div>
