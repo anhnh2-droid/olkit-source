@@ -208,7 +208,7 @@ export class CtaCardDemoComponent {}`;
   </div>
 </ol-card>
 
-<!-- 2. Trạng thái Đã chọn (Selected - bg-[#F5F8FF] border-2 border-[#2B4182]) -->
+<!-- 2. Trạng thái Đã chọn (Selected - bg-brand-softer border-2 border-brand) -->
 <ol-card [selected]="true" padding="md" rounded="xl">
   <!-- Nội dung thẻ bài tập đã chọn -->
 </ol-card>
