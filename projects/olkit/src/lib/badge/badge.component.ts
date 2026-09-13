@@ -18,7 +18,15 @@ export type BadgeTheme =
 
 export type BadgeSize = 'sm' | 'lg' | 'xs';
 export type BadgeShape = 'square' | 'pill';
-export type BadgeType = 'default' | 'dot' | 'icon' | 'avatar' | 'loader' | 'secondary';
+/**
+ * Figma `ol-badge` #1146:22250 trục `Type` = `Default | With avatar | With dot |
+ * With loader | With secondary text` — **không có `icon`**. "Only icon" ở Figma
+ * là một TRỤC RIÊNG (`Only icon = False|True`), không phải giá trị của `Type`.
+ *
+ * Template cũng không có nhánh nào cho `type="icon"`, và component đã có input
+ * `leftIcon`/`rightIcon` riêng để gắn icon. Đã xoá.
+ */
+export type BadgeType = 'default' | 'dot' | 'avatar' | 'loader' | 'secondary';
 
 @Component({
   selector: 'ol-badge',

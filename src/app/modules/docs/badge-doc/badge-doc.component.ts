@@ -45,7 +45,7 @@ export class BadgeDocComponent {
    * thay vì giấu đi.
    */
   readonly matrixSizes = ['xs', 'sm', 'lg'];
-  readonly matrixTypes = ['default', 'dot', 'icon', 'avatar', 'loader', 'secondary'];
+  readonly matrixTypes = ['default', 'dot', 'avatar', 'loader', 'secondary'];
 
   readonly matrixShapes = ['square', 'pill'];
 

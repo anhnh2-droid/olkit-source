@@ -67,4 +67,49 @@ describe('ChatBubbleComponent', () => {
       expect({ sender, mauTho: [...new Set(rawColors)] }).toEqual({ sender, mauTho: [] });
     }
   });
+  /**
+   * Bốn trạng thái gửi phải có nhãn TIẾNG VIỆT và icon riêng.
+   *
+   * Trước đây template chỉ có nhánh `@if (status() === 'read')` cho icon, còn
+   * nhãn in thẳng mã qua `{{ status() }}` + `capitalize` — giữa một trang tiếng
+   * Việt thì hiện ra "Sending", "Sent", "Delivered".
+   *
+   * Figma #1149:35687 khai `Status` là **TEXT property** (chuỗi tự do), không
+   * phải variant, nên không có nguồn chuẩn cho nhãn; bốn giá trị này là vòng
+   * đời có thật của một tin nhắn nên giữ union và đặt nhãn trong mã.
+   */
+  describe('status: nhãn tiếng Việt + icon cho cả bốn', () => {
+    const MONG = {
+      sending: 'Đang gửi',
+      sent: 'Đã gửi',
+      delivered: 'Đã nhận',
+      read: 'Đã xem',
+    } as const;
+
+    it('mỗi trạng thái hiện đúng nhãn tiếng Việt', () => {
+      const sai: string[] = [];
+      // Khối trạng thái chỉ render ở nhánh người gửi (`sender='user'`).
+      fixture.componentRef.setInput('sender', 'user');
+      for (const [tt, nhan] of Object.entries(MONG)) {
+        fixture.componentRef.setInput('status', tt);
+        fixture.detectChanges();
+        const chu = (el.textContent ?? '').replace(/\s+/g, ' ');
+        if (!chu.includes(nhan)) sai.push(`${tt} -> thiếu "${nhan}"`);
+        // và KHÔNG được lộ mã tiếng Anh ra giao diện
+        if (new RegExp(`\\b${tt}\\b`, 'i').test(chu)) sai.push(`${tt} -> còn lộ mã tiếng Anh`);
+      }
+      expect(sai).toEqual([]);
+    });
+
+    it('cả bốn trạng thái đều có icon, không chỉ read', () => {
+      const thieu: string[] = [];
+      fixture.componentRef.setInput('sender', 'user');
+      for (const tt of Object.keys(MONG)) {
+        fixture.componentRef.setInput('status', tt);
+        fixture.detectChanges();
+        if (!el.querySelector('ol-icon')) thieu.push(tt);
+      }
+      expect(thieu).toEqual([]);
+    });
+  });
 });

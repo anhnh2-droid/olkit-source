@@ -32,10 +32,8 @@
       <!-- Message status icon -->
       @if (status()) {
         <div class="flex items-center gap-1 text-2xs text-fg-brand">
-          @if (status() === 'read') {
-            <ol-icon name="check-circle" size="xs"></ol-icon>
-          }
-          <span class="text-2xs capitalize">{{ status() }}</span>
+          <ol-icon [name]="statusInfo().icon" size="xs" />
+          <span class="text-2xs">{{ statusInfo().nhan }}</span>
         </div>
       }
     </div>
