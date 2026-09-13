@@ -1,5 +1,11 @@
 # Migration Result: Icons Tree-Shaking Architecture
 
+> **Biên bản lịch sử — không phải tài liệu tham chiếu.**
+> Ghi lại chính cuộc di trú đã xoá `icons.data.ts`, `OL_ICONS`, `setBasePath()`
+> và thư mục `public/icons/`. Những tên đó xuất hiện bên dưới là **trạng thái
+> TRƯỚC khi di trú**, không phải mã hiện tại. Kiến trúc đang chạy mô tả ở
+> `documents/base/icons.md`.
+
 **Date:** 2026-09-10  
 **Last Updated:** 2026-09-11  
 **Status:** ✅ Phase 2 Completed - Bundle Size Verified

@@ -174,8 +174,9 @@ Dựa trên hệ thống lưới **4px Base Grid**:
 ## 7. BIỂU TƯỢNG (ICONS) & COMPONENT `<ol-icon>`
 
 - **Figma Token Nodes**: `#3210:20947` (Toàn bộ kho icon Ôn Luyện) & `#4124:3689` (Biểu tượng loại tệp).
-- **Thư viện Icon Component**: Đã đóng gói thành module `@edmicro/olkit` ([`icon.component.ts`](file:///d:/EDMICRO/ONLUYEN-V4/olkit-source/projects/olkit/src/lib/icon/icon.component.ts)).
-- **Cấu trúc dữ liệu Vector SVG**: Lưu trữ tập trung tại [`icons.data.ts`](file:///d:/EDMICRO/ONLUYEN-V4/olkit-source/projects/olkit/src/lib/icon/icons.data.ts) với `OL_ICONS` dataset đầy đủ:
+- **Thư viện Icon Component**: Đã đóng gói thành module `@edmicro/olkit` (`projects/olkit/src/lib/icon/icon.component.ts`).
+- **Cấu trúc dữ liệu Vector SVG**: SVG nằm trong `projects/olkit/src/lib/icon/collections/<bộ>/` và tra qua `registries/<bộ>.registry.ts` — bốn bộ (`olkit` · `solar` · `mynaui` · `lucide`), tổng **13.179 khoá**, mỗi bộ là một chunk nạp trễ riêng. Xem `documents/base/icons.md`.
+  > Bản trước của mục này ghi "lưu trữ tập trung tại `icons.data.ts` với `OL_ICONS`" — cả file lẫn hằng đó **đã bị xoá**. Nhóm icon Ôn Luyện liệt kê dưới đây vẫn đúng, nay nằm trong bộ `olkit`:
   - **1. Biểu tượng loại tệp Ôn Luyện (File Types)**: `file-docx`, `file-pdf`, `file-xlsx`, `file-pptx`, `file-audio`, `file-video`, `file-photo`, `file-zip`, `file-3d`.
   - **2. Biểu tượng thương hiệu & Trí tuệ nhân tạo (Brand & AI)**: `onluyen-ai` (Magic Gradient), `onluyen-logo`.
   - **3. Nền tảng (Foundation)**: `palette`, `book-open`, `ruler`, `box-shadow`, `grid-ruler`, `sparkles`, `grid`, `brush`, `shield`.
