@@ -196,8 +196,30 @@ export class ViDuComponent {}`;
   );
 
   // ----- Chọn icon -----
-  /** Icon nội bộ (bộ olkit): tên + danh mục + kiểu, nạp lười khi mở popup. */
+  /**
+   * Bốn bộ icon đã nạp trong kho. `prefix` là thứ quyết định tên tra được:
+   * `lucide` có **1829/1829 khoá đều mang tiền tố** nên tên trần không tra ra
+   * gì; `olkit` có cả hai dạng (443 trần + 443 tiền tố) nên để trần cho gọn.
+   */
+  static readonly BO_ICON: { id: string; nhan: string; canPrefix: boolean }[] = [
+    { id: 'olkit', nhan: 'Olkit', canPrefix: false },
+    { id: 'solar', nhan: 'Solar', canPrefix: true },
+    { id: 'mynaui', nhan: 'MynaUI', canPrefix: true },
+    { id: 'lucide', nhan: 'Lucide', canPrefix: true },
+  ];
+  readonly boIcon = DocPlaygroundComponent.BO_ICON;
+
+  /** Bộ đang xem trong popup. Đổi bộ thì nạp catalog tương ứng. */
+  readonly iconCollection = signal<string>('olkit');
+
+  /** Icon của bộ đang chọn: tên + danh mục + kiểu, nạp lười khi mở popup. */
   readonly iconList = signal<{ name: string; category: string; style: string }[]>([]);
+
+  /** Catalog đã nạp, khoá theo id bộ — đổi qua lại không tải lại mạng. */
+  private readonly cacheCatalog = new Map<
+    string,
+    { name: string; category: string; style: string }[]
+  >();
   readonly iconQuery = signal('');
   readonly iconCategory = signal('all');
   readonly iconStyle = signal('all');
@@ -245,18 +267,46 @@ export class ViDuComponent {}`;
 
   async openIconPicker(name: string): Promise<void> {
     this.iconPickerFor.set(name);
-    if (this.iconList().length) return;
+    await this.napCatalog(this.iconCollection());
+  }
+
+  /** Đổi bộ icon trong popup; giữ nguyên ô tìm kiếm, đặt lại bộ lọc. */
+  async doiBoIcon(id: string): Promise<void> {
+    if (id === this.iconCollection()) return;
+    this.iconCollection.set(id);
+    this.iconCategory.set('all');
+    this.iconStyle.set('all');
+    await this.napCatalog(id);
+  }
+
+  private async napCatalog(id: string): Promise<void> {
+    const sanCo = this.cacheCatalog.get(id);
+    if (sanCo) {
+      this.iconList.set(sanCo);
+      return;
+    }
     this.iconLoading.set(true);
     try {
-      const res = await fetch('assets/iconify/olkit/catalog.json');
+      const res = await fetch(`assets/iconify/${id}/catalog.json`);
       if (!res.ok) return;
       const data = (await res.json()) as { icons: [string, string, string][] };
-      this.iconList.set(data.icons.map(([name, category, style]) => ({ name, category, style })));
+      const ds = data.icons.map(([name, category, style]) => ({ name, category, style }));
+      this.cacheCatalog.set(id, ds);
+      this.iconList.set(ds);
     } catch {
       // Không nạp được thì popup để trống, người dùng vẫn gõ tay được.
     } finally {
       this.iconLoading.set(false);
     }
+  }
+
+  /**
+   * Tên đầy đủ để `ol-icon` tra được. `lucide` KHÔNG có khoá trần nào nên
+   * thiếu tiền tố là icon rỗng — không báo lỗi, chỉ là ô trống.
+   */
+  tenDayDu(icon: string): string {
+    const bo = DocPlaygroundComponent.BO_ICON.find((b) => b.id === this.iconCollection());
+    return bo?.canPrefix ? `${bo.id}:${icon}` : icon;
   }
 
   closeIconPicker(): void {
@@ -267,7 +317,9 @@ export class ViDuComponent {}`;
   }
 
   pickIcon(control: string, icon: string): void {
-    this.setValue(control, icon);
+    // Lưu TÊN ĐẦY ĐỦ, không phải tên hiển thị trong lưới: người dùng copy code
+    // ra dự án của họ và `ol-icon` phải tra được.
+    this.setValue(control, this.tenDayDu(icon));
     this.closeIconPicker();
   }
 

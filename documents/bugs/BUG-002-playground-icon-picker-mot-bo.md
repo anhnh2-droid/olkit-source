@@ -1,6 +1,6 @@
 # BUG-002 — Popup chọn icon ở playground chỉ thấy bộ `olkit`, không chọn được solar / lucide / mynaui
 
-Trạng thái: CHƯA SỬA
+Trạng thái: **ĐÃ SỬA** 2026-09-13 — xem phần "Kết quả" cuối file
 Ngày ghi: 2026-09-13
 Nguồn: người dùng báo — "popup icon ở playground khi chọn đang chưa chọn được
 theo loại icon đã add như lucide solar..."
@@ -134,3 +134,49 @@ thuộc tính `name` đã đổi.
 Thực tế kho có **bốn** bộ — `registries/lucide.registry.ts` và
 `collections/lucide/` đều tồn tại, `catalog.json` 64 KB, 1829 icon. Cập nhật lại
 câu đó trong cùng lượt sửa.
+
+
+---
+
+## Kết quả (2026-09-13)
+
+Sửa cả hai lỗi trong `doc-playground.component.{ts,html}`:
+
+- **Lỗi 1 — khoá cứng một bộ**: thêm bảng `BO_ICON` bốn bộ, signal
+  `iconCollection`, hàng bốn nút đổi bộ trong popup, và `cacheCatalog` (Map) để
+  đổi qua lại không tải lại mạng.
+- **Lỗi 2 — mất tiền tố**: `tenDayDu()` ghép `<bộ>:<tên>` cho solar/mynaui/lucide,
+  để trần cho olkit. `pickIcon` lưu **tên đầy đủ**; lưới cũng render bằng tên đầy
+  đủ, nếu không thì icon lucide trong chính popup cũng là ô trống.
+
+Tiền tố không phải chuyện thẩm mỹ — đếm khoá registry thật:
+
+| bộ | khoá có tiền tố | khoá trần |
+|---|---|---|
+| lucide | **1829 / 1829** | **0** |
+| solar | 7759 / 7789 | 30 |
+| mynaui | 2658 / 2675 | 17 |
+| olkit | 443 / 886 | 443 |
+
+`lucide` không có khoá trần nào, nên thiếu tiền tố là icon rỗng — `ol-icon` tra
+trượt thì render ô trống, không báo lỗi.
+
+### Nghiệm thu DOM (cổng 4219, chốt chặn theme #101828)
+
+Bấm lần lượt bốn nút bộ, đếm `ol-icon` có `<svg>` trong lưới:
+
+| bộ | icon vẽ được |
+|---|---|
+| Olkit | 500/500 |
+| Solar | **7665/7665** |
+| MynaUI | **2677/2677** |
+| Lucide | **1886/1886** |
+
+Chuỗi đầy đủ: sang Lucide → chọn `a-arrow-down` → code sinh ra
+`name="lucide:a-arrow-down"`, khung xem trước vẽ được SVG.
+
+> Lượt đo đầu bấm nhầm nút "Toggle Dark Mode" vì bộ lọc `button[title]` bắt cả
+> nút ngoài popup. Phải khoanh trong container của popup mới đúng.
+
+Test docs app **72 → 75** xanh (3 test mới khoá tiền tố từng bộ, giá trị
+`pickIcon` lưu ra, và danh sách bốn bộ).

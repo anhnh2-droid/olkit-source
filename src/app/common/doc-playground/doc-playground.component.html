@@ -288,6 +288,21 @@
           aria-label="Tìm icon"
           class="w-full rounded-md border border-default bg-neutral-secondary px-3 py-2 text-sm text-heading focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
         />
+        <div class="flex items-center gap-1 rounded-md border border-default p-0.5">
+          @for (b of boIcon; track b.id) {
+            <button
+              type="button"
+              (click)="doiBoIcon(b.id)"
+              class="rounded px-2.5 py-1.5 text-sm font-medium cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
+              [class.bg-brand]="iconCollection() === b.id"
+              [class.text-fg-inverse]="iconCollection() === b.id"
+              [class.text-body]="iconCollection() !== b.id"
+              [attr.aria-pressed]="iconCollection() === b.id"
+            >
+              {{ b.nhan }}
+            </button>
+          }
+        </div>
         <select
           [ngModel]="iconStyle()"
           (ngModelChange)="iconStyle.set($event)"
@@ -322,10 +337,10 @@
                 (click)="pickIcon(pickerControl, ic.name)"
                 [title]="ic.name + ' · ' + ic.category"
                 class="flex flex-col items-center gap-1.5 rounded-md border border-transparent p-2 text-body hover:border-default hover:bg-neutral-tertiary cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
-                [class.border-focus]="valueOf(pickerControl) === ic.name"
-                [class.bg-brand-softer]="valueOf(pickerControl) === ic.name"
+                [class.border-focus]="valueOf(pickerControl) === tenDayDu(ic.name)"
+                [class.bg-brand-softer]="valueOf(pickerControl) === tenDayDu(ic.name)"
               >
-                <ol-icon [name]="ic.name" size="lg" />
+                <ol-icon [name]="tenDayDu(ic.name)" size="lg" />
                 <span class="w-full truncate text-center font-mono text-2xs text-body-subtle">{{
                   ic.name
                 }}</span>

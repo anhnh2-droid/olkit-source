@@ -138,4 +138,48 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().generatedTs()).toContain('IconComponent');
     });
   });
+  describe('popup chọn icon: bốn bộ, tên phải tra được', () => {
+    /**
+     * BUG-002: popup khoá cứng `assets/iconify/olkit/catalog.json` nên chỉ thấy
+     * 443 icon của bộ olkit; 12.000+ icon của solar/mynaui/lucide không chọn
+     * được. Lỗi thứ hai chồng lên: tên lưu ra không mang tiền tố bộ.
+     *
+     * Tiền tố KHÔNG phải chuyện thẩm mỹ — đếm khoá registry:
+     *
+     *   lucide  1829/1829 khoá đều có tiền tố  -> tên trần tra ra RỖNG
+     *   solar   7759/7789 · mynaui 2658/2675   -> gần như bắt buộc
+     *   olkit    443 trần + 443 tiền tố        -> để trần cho gọn
+     *
+     * `ol-icon` tra trượt thì render ô trống, không báo lỗi gì.
+     */
+    it('ghép tiền tố cho ba bộ cần, để trần cho olkit', () => {
+      const c = pg();
+
+      c.iconCollection.set('olkit');
+      expect(c.tenDayDu('star')).toBe('star');
+
+      for (const bo of ['solar', 'mynaui', 'lucide']) {
+        c.iconCollection.set(bo);
+        expect(c.tenDayDu('star')).toBe(`${bo}:star`);
+      }
+    });
+
+    it('pickIcon lưu TÊN ĐẦY ĐỦ, không phải tên hiển thị trong lưới', () => {
+      const c = pg();
+      dat({ controls: [{ name: 'icon', type: 'icon', value: '' }] });
+
+      c.iconCollection.set('lucide');
+      c.pickIcon('icon', 'a-arrow-down');
+      expect(c.valueOf('icon')).toBe('lucide:a-arrow-down');
+
+      // ĐỐI CHỨNG: bộ không cần tiền tố thì giữ nguyên tên trần.
+      c.iconCollection.set('olkit');
+      c.pickIcon('icon', 'star');
+      expect(c.valueOf('icon')).toBe('star');
+    });
+
+    it('khai đủ bốn bộ đã nạp trong kho', () => {
+      expect(pg().boIcon.map((b) => b.id)).toEqual(['olkit', 'solar', 'mynaui', 'lucide']);
+    });
+  });
 });
