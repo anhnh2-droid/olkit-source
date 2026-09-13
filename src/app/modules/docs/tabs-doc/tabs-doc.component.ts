@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent, IconComponent } from '@edmicro/olkit';
+import { TabsComponent, TabItemComponent, IconComponent, AvatarComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocApiProperty,
   DocApiEvent,
@@ -19,8 +20,11 @@ import {
     TabItemComponent,
     IconComponent,
     DocExampleComponent,
+    DocVariantMatrixComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+
+    AvatarComponent,
   ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -431,4 +435,61 @@ export class NavItemStatesExampleComponent {
       description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).',
     },
   ];
+
+  // ── Ma trận 16 biến thể mục tab (Figma) ───────────────────────────────────
+
+  readonly navItemTypes = ['Default', 'Pill', 'Border bottom', 'User select'];
+  readonly navItemStates = ['Initial', 'Hover / Active', 'Focus', 'Disabled'];
+
+  /**
+   * Class của từng ô trong ma trận, tra theo `type|state`.
+   *
+   * `ol-tab-item` KHÔNG có input `state` — bốn trạng thái là hiệu ứng CSS của
+   * `ol-tabs` chứ không phải một trục API. Nên ma trận này dựng hình bằng class
+   * thay vì đặt component vào ô: truyền một thuộc tính `state` mà component
+   * không khai thì Angular coi là thuộc tính HTML thường, không báo lỗi gì, mà
+   * docs thì sai.
+   *
+   * (Chú thích cố ý KHÔNG viết mẫu thẻ đầy đủ: `check:api` quét cả chú thích,
+   * một mẫu thẻ minh hoạ cũng bị tính là lượt truyền thuộc tính thật.)
+   *
+   * Bản trước viết 16 ô bằng tay, 210 dòng, dùng màu thô (`text-gray-600`,
+   * `bg-brand-700`, `dark:bg-brand-950/60`…). Bảng này dùng token semantic.
+   */
+  private readonly navItemCellClasses: Record<string, string> = {
+    'Default|Initial': 'inline-flex items-center gap-1.5 text-sm font-medium text-body',
+    'Default|Hover / Active': 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand',
+    'Default|Focus':
+      'inline-flex items-center gap-1.5 rounded-xs border-2 border-brand bg-brand-softer px-2 py-1 text-sm font-medium text-body',
+    'Default|Disabled':
+      'inline-flex items-center gap-1.5 text-sm font-medium text-fg-disabled opacity-50',
+
+    'Pill|Initial':
+      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-body',
+    'Pill|Hover / Active':
+      'inline-flex items-center gap-1.5 rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-xs',
+    'Pill|Focus':
+      'inline-flex items-center gap-1.5 rounded-full border-2 border-brand bg-brand-softer px-3.5 py-2 text-sm font-medium text-body',
+    'Pill|Disabled':
+      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-fg-disabled opacity-50',
+
+    'Border bottom|Initial': 'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-body',
+    'Border bottom|Hover / Active':
+      'inline-flex items-center gap-1.5 border-b-2 border-brand pb-3 text-sm font-medium text-fg-brand',
+    'Border bottom|Focus':
+      'inline-flex items-center gap-1.5 border-b-2 border-brand pb-3 text-sm font-medium text-body',
+    'Border bottom|Disabled':
+      'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-fg-disabled opacity-50',
+
+    'User select|Initial': 'inline-flex items-center gap-2 rounded-md p-2',
+    'User select|Hover / Active':
+      'inline-flex items-center gap-2 rounded-md bg-neutral-secondary-medium p-2',
+    'User select|Focus':
+      'inline-flex items-center gap-2 rounded-md border-2 border-brand bg-brand-softer p-1.5',
+    'User select|Disabled': 'inline-flex items-center gap-2 rounded-md p-2 opacity-50',
+  };
+
+  navItemCell(type: string, state: string): string {
+    return this.navItemCellClasses[`${type}|${state}`] ?? '';
+  }
 }
