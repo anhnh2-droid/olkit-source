@@ -258,8 +258,11 @@
   --color-fg-info: var(--text-info, #152147);
   --color-fg-info-strong: var(--text-info-strong, #152147);
   --color-fg-brand: var(--text-brand, #2b4182);
-  --color-fg-brand-subtle: var(--text-brand-subtle, #d2dcfa);
+  --color-fg-brand-subtle: var(--text-brand-subtle, #a3baff);
   --color-fg-brand-strong: var(--text-brand-strong, #152147);
+  /* Thiếu cầu nối thì token khai ở tokens.css vẫn không sinh class nào. */
+  --color-fg-brand-medium: var(--text-brand-medium, #203165);
+  --color-fg-brand-soft: var(--text-brand-soft, #e3eaff);
   --color-fg-disabled: var(--text-disabled, #99a1af);
 
   /* Border Tokens */
