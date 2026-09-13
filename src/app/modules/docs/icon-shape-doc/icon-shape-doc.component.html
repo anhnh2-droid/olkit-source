@@ -233,7 +233,7 @@
         <div class="flex flex-wrap gap-2">
           @for (
             ic of [
-              'fire',
+              'lucide:flame',
               'check',
               'star',
               'heart',
@@ -271,140 +271,34 @@
 <!-- 2. MA TRẬN ĐẦY ĐỦ 84 BIẾN THỂ TỪ FIGMA -->
 <app-doc-example
   title="2. Ma trận đầy đủ 84 biến thể (Figma Component Set #1149:56578)"
-  description="Hiển thị toàn bộ các biến thể 6 kích thước × 7 màu sắc cho cả Hình tròn (Circle) và Hình vuông (Square)."
+  description="Toàn bộ 6 kích thước × 7 màu sắc cho cả Hình tròn (Circle) và Hình vuông (Square)."
   [htmlCode]="matrixCode"
   [tsCode]="iconShapeTs"
 >
-  <div class="space-y-10 p-2 overflow-x-auto">
-    <!-- Hình tròn (Circle) -->
-    <div>
-      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
-        <span class="w-3 h-3 rounded-full bg-brand-700 inline-block"></span>
-        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
-          A. Hình tròn (Type = Circle) — 42 biến thể
-        </h3>
-      </div>
+  <div class="space-y-10 py-2">
+    <app-doc-variant-matrix
+      title="A. Hình tròn (Type = Circle) — 42 biến thể"
+      rowLabel="Size / Color"
+      [rows]="sizes"
+      [columns]="colors"
+      [rowHints]="sizeHints"
+    >
+      <ng-template #cell let-sz let-col="col">
+        <ol-icon-shape type="circle" [size]="sz" [color]="col" icon="star" />
+      </ng-template>
+    </app-doc-variant-matrix>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-175">
-          <thead>
-            <tr
-              class="border-b border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-500 uppercase"
-            >
-              <th class="py-3 px-3">Size / Color</th>
-              <th class="py-3 px-3 text-center">Green</th>
-              <th class="py-3 px-3 text-center">Red</th>
-              <th class="py-3 px-3 text-center">Brand</th>
-              <th class="py-3 px-3 text-center">Yellow</th>
-              <th class="py-3 px-3 text-center">Gray</th>
-              <th class="py-3 px-3 text-center">Dark</th>
-              <th class="py-3 px-3 text-center">White</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-            @for (sz of sizes; track sz) {
-              <tr>
-                <td
-                  class="py-4 px-3 font-mono text-xs font-semibold text-gray-700 dark:text-gray-300"
-                >
-                  {{ sz }}
-                  <span class="block text-[11px] text-gray-400 font-normal">
-                    @if (sz === 'xs') {
-                      16px (icon 10)
-                    }
-                    @if (sz === 'sm') {
-                      24px (icon 16)
-                    }
-                    @if (sz === 'base') {
-                      36px (icon 20)
-                    }
-                    @if (sz === 'lg') {
-                      48px (icon 28)
-                    }
-                    @if (sz === 'xl') {
-                      64px (icon 36)
-                    }
-                    @if (sz === '2xl') {
-                      96px (icon 56)
-                    }
-                  </span>
-                </td>
-                @for (col of colors; track col) {
-                  <td class="py-4 px-3 text-center align-middle">
-                    <ol-icon-shape type="circle" [size]="sz" [color]="col" icon="star" />
-                  </td>
-                }
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Hình vuông (Square) -->
-    <div>
-      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-gray-200 dark:border-gray-700">
-        <span class="w-3 h-3 rounded-xs bg-brand-700 inline-block"></span>
-        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
-          B. Hình vuông (Type = Square) — 42 biến thể
-        </h3>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-175">
-          <thead>
-            <tr
-              class="border-b border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-500 uppercase"
-            >
-              <th class="py-3 px-3">Size / Color</th>
-              <th class="py-3 px-3 text-center">Green</th>
-              <th class="py-3 px-3 text-center">Red</th>
-              <th class="py-3 px-3 text-center">Brand</th>
-              <th class="py-3 px-3 text-center">Yellow</th>
-              <th class="py-3 px-3 text-center">Gray</th>
-              <th class="py-3 px-3 text-center">Dark</th>
-              <th class="py-3 px-3 text-center">White</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-            @for (sz of sizes; track sz) {
-              <tr>
-                <td
-                  class="py-4 px-3 font-mono text-xs font-semibold text-gray-700 dark:text-gray-300"
-                >
-                  {{ sz }}
-                  <span class="block text-[11px] text-gray-400 font-normal">
-                    @if (sz === 'xs') {
-                      16px (icon 10)
-                    }
-                    @if (sz === 'sm') {
-                      24px (icon 16)
-                    }
-                    @if (sz === 'base') {
-                      36px (icon 20)
-                    }
-                    @if (sz === 'lg') {
-                      48px (icon 28)
-                    }
-                    @if (sz === 'xl') {
-                      64px (icon 36)
-                    }
-                    @if (sz === '2xl') {
-                      96px (icon 56)
-                    }
-                  </span>
-                </td>
-                @for (col of colors; track col) {
-                  <td class="py-4 px-3 text-center align-middle">
-                    <ol-icon-shape type="square" [size]="sz" [color]="col" icon="star" />
-                  </td>
-                }
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <app-doc-variant-matrix
+      title="B. Hình vuông (Type = Square) — 42 biến thể"
+      rowLabel="Size / Color"
+      [rows]="sizes"
+      [columns]="colors"
+      [rowHints]="sizeHints"
+    >
+      <ng-template #cell let-sz let-col="col">
+        <ol-icon-shape type="square" [size]="sz" [color]="col" icon="star" />
+      </ng-template>
+    </app-doc-variant-matrix>
   </div>
 </app-doc-example>
 

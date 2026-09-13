@@ -10,6 +10,7 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -29,6 +30,7 @@ import {
     DocPlaygroundComponent,
     IconComponent,
     DocExampleComponent,
+    DocVariantMatrixComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
   ],
@@ -76,6 +78,20 @@ export class IconShapeDocComponent {
   });
 
   readonly sizes: IconShapeSize[] = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'];
+
+  /**
+   * Kích thước thật của khung và icon bên trong, theo Figma #1149:56578.
+   * Trước đây viết bằng sáu khối `@if (sz === '...')` lặp nguyên xi ở CẢ HAI
+   * bảng Circle và Square — sửa một giá trị phải sửa hai chỗ.
+   */
+  readonly sizeHints: Record<string, string> = {
+    xs: '16px (icon 10)',
+    sm: '24px (icon 16)',
+    base: '36px (icon 20)',
+    lg: '48px (icon 28)',
+    xl: '64px (icon 36)',
+    '2xl': '96px (icon 56)',
+  };
   readonly colors: IconShapeColor[] = ['green', 'red', 'brand', 'yellow', 'gray', 'dark', 'white'];
   readonly types: IconShapeType[] = ['circle', 'square'];
 
