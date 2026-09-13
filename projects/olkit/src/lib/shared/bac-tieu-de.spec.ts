@@ -48,3 +48,26 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
     expect(bacCua(f.nativeElement)).toEqual(['H3']);
   });
 });
+
+/**
+ * `ol-button` phải đặt được tên đọc được cho nút **chỉ có icon**.
+ *
+ * Trước đây không có input nào cho việc này, nên `ariaLabel="..."` ở nơi gọi
+ * chỉ là **thuộc tính HTML chết** — Angular không báo gì, build xanh, và trình
+ * đọc màn hình vẫn đọc ra nút trống. Đo DOM 12 trang docs: 48 nút không tên.
+ */
+describe('ol-button đặt được tên đọc được', () => {
+  it('ariaLabel phát ra aria-label, rỗng thì không phát thuộc tính', async () => {
+    const { ButtonComponent } = await import('../button/button.component');
+    const f = TestBed.createComponent(ButtonComponent);
+    f.detectChanges();
+    const nut = (): HTMLElement => f.nativeElement.querySelector('button');
+
+    // ĐỐI CHỨNG: mặc định KHÔNG có thuộc tính, không phải chuỗi rỗng
+    expect(nut().hasAttribute('aria-label')).toBe(false);
+
+    f.componentRef.setInput('ariaLabel', 'Thêm tuỳ chọn');
+    f.detectChanges();
+    expect(nut().getAttribute('aria-label')).toBe('Thêm tuỳ chọn');
+  });
+});

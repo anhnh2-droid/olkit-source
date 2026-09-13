@@ -86,6 +86,14 @@ export class ButtonComponent {
   readonly disabled = input<boolean>(false);
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
+  /**
+   * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình
+   * đọc ra một nút trống — đo DOM 12 trang docs từng ra 48 nút như vậy.
+   *
+   * Rỗng thì không phát ra thuộc tính, nút có chữ giữ nguyên tên từ nội dung.
+   */
+  readonly ariaLabel = input<string>('');
+
   readonly btnClick = output<MouseEvent>();
 
   /**

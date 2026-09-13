@@ -65,6 +65,7 @@
         (click)="prev()"
         [disabled]="effectivePageIndex() <= 1"
         class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        aria-label="Trang trước"
       >
         <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
       </button>
@@ -80,6 +81,7 @@
         (click)="next()"
         [disabled]="effectivePageIndex() >= calculatedTotalPages()"
         class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-disabled cursor-pointer bg-neutral-primary text-body hover:bg-neutral-secondary-soft shrink-0"
+        aria-label="Trang sau"
       >
         <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
       </button>
@@ -121,6 +123,7 @@
           (click)="prev()"
           [disabled]="effectivePageIndex() <= 1"
           class="relative inline-flex items-center justify-center w-9 h-9 rounded-l-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          aria-label="Trang trước"
         >
           <ol-icon name="alt-arrow-left" size="xs"></ol-icon>
         </button>
@@ -129,6 +132,7 @@
           (click)="next()"
           [disabled]="effectivePageIndex() >= calculatedTotalPages()"
           class="relative inline-flex items-center justify-center w-9 h-9 rounded-r-md border border-default bg-neutral-primary text-body hover:bg-neutral-secondary-soft disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          aria-label="Trang sau"
         >
           <ol-icon name="alt-arrow-right" size="xs"></ol-icon>
         </button>

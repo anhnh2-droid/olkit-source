@@ -1,4 +1,5 @@
 <button
+  [attr.aria-label]="ariaLabel() || null"
   [type]="type()"
   [disabled]="disabled() || loading()"
   (click)="handleClick($event)"
