@@ -166,3 +166,28 @@ ol-download-app-button .py-3 {
 ol-download-app-button .rounded-md {
   border-radius: var(--radius-md, 12px) !important;
 }
+
+/* ---------------------------------------------------------------------------
+   `.sr-only` phải NEO, không được trôi theo vị trí tĩnh
+   ---------------------------------------------------------------------------
+   Tailwind khai `.sr-only` là `position:absolute` **không kèm `left`/`top`**,
+   nên phần tử neo tại vị trí tĩnh của nó. Trong một bảng rộng hơn màn hình
+   (ma trận variant có `min-w-175` = 700px), ô input ẩn rơi vào toạ độ ~615px —
+   `absolute` nên nó **thoát khỏi khung `overflow-x-auto`** và kéo `<html>`
+   rộng ra theo.
+
+   Đo thật ở 390px trên `/toggle`: `body.scrollWidth` 390 (đúng) nhưng
+   `html.scrollWidth` **616** → tràn ngang **226px**. Ẩn 23 `input.sr-only` thì
+   tràn về **0**, khôi phục lại thành 226 — chứng minh hai chiều.
+
+   Các container toast `fixed right-0` trôi ra 584px chỉ là **hệ quả**: chúng
+   neo theo initial containing block đã bị kéo rộng. Ẩn chúng đi không sửa được
+   gì, nên đừng đuổi theo dấu vết đó.
+
+   Ba trang từng tràn: /toggle 226px · /spinner · /skeleton — tất cả đều là
+   trang có ma trận variant rộng.
+--------------------------------------------------------------------------- */
+.sr-only {
+  left: 0 !important;
+  top: 0 !important;
+}
