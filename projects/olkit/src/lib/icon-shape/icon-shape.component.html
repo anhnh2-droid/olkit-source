@@ -1,15 +1,16 @@
 <!-- Figma ol-icon-shape (#1149:56578): cả White và Gray dùng text-body.
      Hai [class.text-body] riêng sẽ bị Angular gộp làm một binding và cái sau
-     thắng, nên phải gộp điều kiện bằng ||. -->
+     thắng, nên phải gộp điều kiện bằng ||.
+
+     Bo góc: đọc đủ 84 variant Figma — Square bo 12px ở MỌI size, Circle luôn
+     tròn. Không có thang bo góc nào. Sáu dòng cũ khai ba [class.rounded-md]
+     trùng tên nên Angular chỉ giữ dòng cuối; `sm` và `lg` mất bo góc hoàn toàn
+     (đo ra 0px). Chú thích phải nằm NGOÀI thẻ mở — đặt giữa danh sách thuộc
+     tính là hỏng build. -->
 <div
   class="inline-flex items-center justify-center shrink-0 leading-none select-none"
   [class.rounded-full]="type() === 'circle'"
-  [class.rounded]="type() === 'square' && size() === 'xs'"
-  [class.rounded-md]="type() === 'square' && size() === 'sm'"
-  [class.rounded-lg]="type() === 'square' && size() === 'base'"
-  [class.rounded-md]="type() === 'square' && size() === 'lg'"
-  [class.rounded-md]="type() === 'square' && size() === 'xl'"
-  [class.rounded-3xl]="type() === 'square' && size() === '2xl'"
+  [class.rounded-md]="type() === 'square'"
   [class.w-4]="size() === 'xs'"
   [class.h-4]="size() === 'xs'"
   [class.w-6]="size() === 'sm'"

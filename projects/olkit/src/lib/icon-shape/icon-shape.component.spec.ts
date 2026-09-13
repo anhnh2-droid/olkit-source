@@ -80,4 +80,52 @@ describe('IconShapeComponent — token màu theo Figma', () => {
     expect(classes()).not.toContain('bg-brand');
     expect(classes()).toContain('text-white');
   });
+  /**
+   * Sáu size × hai type phải ra đúng bo góc Figma.
+   *
+   * Template khai **ba** `[class.rounded-md]` (cho `sm`, `lg`, `xl`). Angular
+   * gộp binding trùng tên và chỉ cái CUỐI sống, nên `sm` và `lg` **mất bo góc
+   * hoàn toàn** — đo `/icon-shape` ra 0px cho cả hai. Cùng bẫy đã sửa ở
+   * `ol-card`, [[angular-class-binding-trung-ten-bi-gop]].
+   *
+   * Đọc ĐỦ 84 variant Figma `ol-icon-shape` #1149:56578 (không suy từ vài cái):
+   *
+   *   Square  mọi size (16·24·36·48·64·96px)  ->  bo **12px**
+   *   Circle  mọi size                        ->  bo 9999
+   *
+   * Tức không có thang bo góc nào cả. Thang cũ trong mã (8/16/12/32px tuỳ size)
+   * là bịa, không khớp Figma ở bất kỳ size nào.
+   */
+  describe('bo góc theo Figma: Square luôn 12px, Circle luôn tròn', () => {
+    const SIZES = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'] as const;
+
+    const datSize = (type: string, size: string) => {
+      fixture.componentRef.setInput('type', type);
+      fixture.componentRef.setInput('size', size);
+      fixture.detectChanges();
+      return classes().split(/\s+/);
+    };
+
+    it('mọi size Square đều mang rounded-md, không size nào trống', () => {
+      // ĐỐI CHỨNG DƯƠNG: type đổi thì class đổi — phép đo thấy được khác biệt.
+      expect(datSize('circle', 'base').join(' ')).not.toBe(datSize('square', 'base').join(' '));
+
+      const hong: string[] = [];
+      for (const s of SIZES) {
+        const c = datSize('square', s);
+        const bo = c.filter((x) => x.startsWith('rounded'));
+        if (bo.length !== 1 || bo[0] !== 'rounded-md') hong.push(`${s} -> ${JSON.stringify(bo)}`);
+      }
+      expect(hong).toEqual([]);
+    });
+
+    it('mọi size Circle đều rounded-full', () => {
+      const hong: string[] = [];
+      for (const s of SIZES) {
+        const c = datSize('circle', s);
+        if (!c.includes('rounded-full')) hong.push(s);
+      }
+      expect(hong).toEqual([]);
+    });
+  });
 });

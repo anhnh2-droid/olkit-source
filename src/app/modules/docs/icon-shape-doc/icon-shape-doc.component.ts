@@ -279,7 +279,8 @@ export class LearningMaterialsDemoComponent {}`;
       name: 'type',
       type: "'circle' | 'square'",
       default: "'circle'",
-      description: 'Hình dạng khung biểu tượng: tròn (circle) hoặc vuông bo góc (square).',
+      description:
+        'Hình dạng khung biểu tượng: tròn (circle) hoặc vuông bo góc 12px (square). Bo góc KHÔNG đổi theo size — Figma dùng 12px cho cả sáu cỡ.',
     },
   ];
 }
