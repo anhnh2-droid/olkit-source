@@ -9,7 +9,6 @@ import {
   type DrawerPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
-import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -34,7 +33,6 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocVariantMatrixComponent,
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -94,6 +94,20 @@
 
   <!-- Live Preview Area -->
   <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
+    <!-- Cảnh báo phải nằm TRONG khung, ngay trên nội dung: người bấm Tablet /
+         Mobile cần biết ngay rằng khung chỉ hẹp lại, breakpoint không đổi. -->
+    @if (viewport() !== 'desktop') {
+      <p
+        class="mx-auto mb-3 flex max-w-[768px] items-start gap-2 rounded-md border border-warning-subtle bg-warning-soft px-3 py-2 text-xs text-fg-warning-strong"
+      >
+        <ol-icon name="danger-circle" size="xs" class="mt-0.5 shrink-0" />
+        <span>
+          Khung chỉ <strong>thu hẹp bề rộng</strong>. Component olkit dùng media query
+          (<code>md:</code>, <code>lg:</code>) nên breakpoint vẫn tính theo bề rộng cửa sổ thật —
+          muốn xem bố cục responsive đúng thì thu nhỏ cửa sổ trình duyệt.
+        </span>
+      </p>
+    }
     <div [class]="previewContainerClass()" [style]="previewStyle()">
       <ng-content />
     </div>

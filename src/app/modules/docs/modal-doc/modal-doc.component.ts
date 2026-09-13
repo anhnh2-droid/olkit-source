@@ -8,7 +8,6 @@ import {
   ButtonComponent,
   AlertDialogComponent,
 } from '@edmicro/olkit';
-import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -33,7 +32,6 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocVariantMatrixComponent,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
