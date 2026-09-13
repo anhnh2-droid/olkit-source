@@ -29,8 +29,8 @@ export type AlertColor = AlertType;
 const DEFAULT_ICONS: Record<AlertType, string> = {
   info: 'info-circle',
   success: 'check-circle',
-  warning: 'exclamation-circle',
-  danger: 'exclamation-triangle',
+  warning: 'danger-circle',
+  danger: 'danger-triangle',
   neutral: 'info-circle',
 };
 

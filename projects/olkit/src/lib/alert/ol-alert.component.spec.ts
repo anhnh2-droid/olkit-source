@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlAlertComponent } from './ol-alert.component';
 import { Component } from '@angular/core';
+import { OlIconService } from '../icon/icon.service';
+import { firstValueFrom } from 'rxjs';
 
 describe('OlAlertComponent', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
@@ -331,14 +333,14 @@ describe('OlAlertComponent', () => {
       fixture.componentRef.setInput('type', 'warning');
       fixture.detectChanges();
 
-      expect(component.iconName()).toBe('exclamation-circle');
+      expect(component.iconName()).toBe('danger-circle');
     });
 
     it('should use auto icon for danger type', () => {
       fixture.componentRef.setInput('type', 'danger');
       fixture.detectChanges();
 
-      expect(component.iconName()).toBe('exclamation-triangle');
+      expect(component.iconName()).toBe('danger-triangle');
     });
 
     it('should use auto icon for neutral type', () => {
@@ -662,5 +664,50 @@ describe('OlAlertComponent', () => {
       const classes = component.alertClasses();
       expect(classes).toContain('bg-neutral-primary');
     });
+  });
+});
+
+/**
+ * Icon mặc định phải là khoá CÓ THẬT trong registry.
+ *
+ * `warning` và `danger` từng trỏ `exclamation-circle`/`exclamation-triangle` —
+ * hai tên không tồn tại trong cả 13.179 khoá. `ol-icon` không báo lỗi khi tra
+ * trượt, nó chỉ render rỗng: đo DOM trang `/alerts` ra **21/54 `ol-icon` không
+ * có `svg`**. Build xanh, test xanh, guard `check:icons` im vì hai tên này nằm
+ * trong danh sách miễn trừ.
+ *
+ * Spec chạy trong TRÌNH DUYỆT nên không đọc được file registry bằng `node:fs`.
+ * Phải tra đúng đường mã ứng dụng đi: `OlIconService.getIcon()`.
+ *
+ * KHÔNG áp luật này cho `ol-toast`: nó dựng svg nội tuyến qua `@switch` theo
+ * tên chuỗi, không tra registry — đo ra 6/6 toast vẽ được hình. Tên ở đó là
+ * nhãn nội bộ, đổi sang tên registry sẽ làm hỏng cái đang chạy.
+ */
+describe('icon mặc định tra được trong registry', () => {
+  it('mọi icon mặc định của ol-alert đều có khoá thật', async () => {
+    vi.useRealTimers(); // getIcon() await import() thật, fake timers chặn mất
+    const svc = TestBed.inject(OlIconService);
+
+    // `getIcon` trả Observable, KHÔNG phải Promise: `await` trên nó ra chính
+    // object đó nên tên bịa cũng "truthy". Phải lấy giá trị phát ra.
+    const tra = (t: string) => firstValueFrom(svc.getIcon(t));
+
+    // ĐỐI CHỨNG: phép tra hỏng và registry sạch cho kết quả giống hệt nhau.
+    expect(await tra('info-circle')).toBeTruthy(); // dương
+    expect(await tra('khong-he-ton-tai-xyz')).toBeFalsy(); // âm
+
+    // Lấy tên TỪ COMPONENT THẬT, không chép lại danh sách — chép lại thì spec
+    // vẫn xanh khi mã đổi sang tên ma.
+    const loai = ['info', 'success', 'warning', 'danger', 'neutral'] as const;
+    const ma: string[] = [];
+    for (const l of loai) {
+      const f = TestBed.createComponent(OlAlertComponent);
+      f.componentRef.setInput('type', l);
+      f.detectChanges();
+      const ten = f.componentInstance.iconName();
+      expect(ten).toBeTruthy();
+      if (!(await tra(ten))) ma.push(`${l} -> ${ten}`);
+    }
+    expect(ma).toEqual([]);
   });
 });

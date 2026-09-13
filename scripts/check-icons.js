@@ -298,22 +298,25 @@ if (!luotGoi.length) {
  * NỢ ĐÃ GHI NHẬN — hai icon ma trong `projects/olkit/`, nằm ngoài phạm vi lô
  * docs app hiện tại nên chưa sửa. Chép nguyên vào `documents/docs-layout-plan.md`.
  *
- *   ol-alert  DEFAULT_ICONS.warning / .danger
- *   ol-toast  AUTO_ICONS  (cùng hai tên)
+ * ĐÃ SỬA `ol-alert` (2026-09-13): `DEFAULT_ICONS.warning/.danger` nay là
+ * `danger-circle`/`danger-triangle`, cả hai có thật trong registry. Đo DOM
+ * trang `/alerts` xác nhận **21/54 `ol-icon` rỗng -> 0/54**.
  *
- * Hậu quả đo được: mọi `ol-alert` type=warning|danger render KHÔNG có icon —
- * trang /alerts ra **95/116**. Sửa là đổi hai chuỗi sang `danger-circle` và
- * `danger-triangle` (cả hai có thật trong registry).
+ * `ol-toast` GIỮ NGUYÊN hai tên đó, và đây KHÔNG phải nợ. Nó không gọi
+ * `ol-icon`: template dựng svg nội tuyến bằng `@switch (iconName())` khớp theo
+ * tên chuỗi, không tra registry lần nào. Đo thật trên `/toast`: 6 toast hiện
+ * ra, **0 `ol-icon`, 6 svg nội tuyến, cả 6 đều vẽ được hình**. Đổi sang tên
+ * registry sẽ làm rơi hết `@case` và bẻ gãy thứ đang chạy.
  *
- * Bỏ mục nào khỏi đây khi đã sửa; danh sách này chỉ được RÚT NGẮN.
+ * Danh sách này chỉ được RÚT NGẮN, và mỗi mục phải kèm lý do đo được.
  */
-const NO_THU_VIEN = new Set(['exclamation-circle', 'exclamation-triangle']);
+const BO_QUA_TOAST_NHAN_SWITCH = new Set(['exclamation-circle', 'exclamation-triangle']);
 
 const ma = luotGoi.filter(
   (g) =>
     !hopLe.has(g.ten) &&
     !BO_QUA_TRONG_BIEU_THUC.has(g.ten) &&
-    !(NO_THU_VIEN.has(g.ten) && g.file.includes('projects/olkit/')),
+    !(BO_QUA_TOAST_NHAN_SWITCH.has(g.ten) && g.file.includes('/toast/')),
 );
 const tenMa = [...new Set(ma.map((g) => g.ten))].sort();
 
