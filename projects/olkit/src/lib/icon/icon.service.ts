@@ -27,6 +27,12 @@ export class OlIconService {
    * Supports: 'icon-name', 'solar:icon-name', 'mynaui:icon-name', 'lucide:icon-name'
    */
   getIconSync(name: string, variant: string = 'linear'): SafeHtml | null {
+    // `input.required<string>()` KHÔNG chặn được `undefined` lúc chạy:
+    // `[name]="bieuThuc"` mà biểu thức trả undefined thì giá trị đó đi thẳng
+    // vào đây và `name.trim()` ném TypeError. Tra không ra thì trả null, giống
+    // hệt khi tra một tên không tồn tại.
+    if (typeof name !== 'string' || !name.trim()) return null;
+
     const key = this.normalizeKey(name, variant);
 
     // Check cache first
@@ -64,6 +70,8 @@ export class OlIconService {
    * Tự động lazy load registry collection nếu chưa có
    */
   getIcon(name: string, variant: string = 'linear'): Observable<SafeHtml | null> {
+    if (typeof name !== 'string' || !name.trim()) return of(null);
+
     // Try sync first
     const sync = this.getIconSync(name, variant);
     if (sync) return of(sync);

@@ -101,14 +101,31 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadiusShadowDocComponent {
+  /**
+   * Thang bo góc — **đủ 12 bậc**, khớp collection `Themes` của Figma.
+   *
+   * Bản cũ liệt kê 8 bậc và bỏ sót `.rounded-md`, đúng bậc thư viện dùng
+   * **nhiều nhất (692 lượt)**. Người đọc bảng này sẽ tưởng `.rounded-base` mới
+   * là bậc 12px chuẩn, trong khi mã hầu như chỉ dùng `.rounded-md`.
+   *
+   * Hai cặp trùng giá trị (`base`/`md` = 12px, `xl`/`2xl` = 24px) là **do
+   * Figma**, không phải lỗi code: cả hai cặp cùng alias về một biến Primitives.
+   *
+   * Lưu ý thang này **đổi nghĩa tên chuẩn của Tailwind** — `rounded-md` ở đây
+   * là 12px, Tailwind gốc là 6px. Đúng chủ đích (bám Figma), nhưng phải biết.
+   */
   readonly radiusList = [
+    { name: '.rounded-none', value: '0px', usage: 'Bỏ bo góc' },
     { name: '.rounded-xxs', value: '2px', usage: 'Tag siêu nhỏ' },
     { name: '.rounded-xs', value: '4px', usage: 'Badge, Chip' },
     { name: '.rounded-sm', value: '6px', usage: 'Button nhỏ' },
     { name: '.rounded', value: '8px', usage: 'Default input' },
-    { name: '.rounded-base', value: '12px', usage: 'Card chuẩn' },
+    { name: '.rounded-base', value: '12px', usage: 'Bí danh của .rounded-md' },
+    { name: '.rounded-md', value: '12px', usage: 'Bo chuẩn — dùng nhiều nhất' },
     { name: '.rounded-lg', value: '16px', usage: 'Modal, Dialog' },
     { name: '.rounded-xl', value: '24px', usage: 'Feature Box' },
+    { name: '.rounded-2xl', value: '24px', usage: 'Bí danh của .rounded-xl' },
+    { name: '.rounded-3xl', value: '32px', usage: 'Khung trang trí lớn' },
     { name: '.rounded-full', value: '9999px', usage: 'Pill / Avatar' },
   ];
 

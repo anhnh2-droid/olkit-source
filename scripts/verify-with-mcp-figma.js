@@ -1,9 +1,9 @@
 /**
  * VERIFICATION SCRIPT WITH MCP FIGMA AI BRIDGE
- * 
+ *
  * Tự động verify 28 components so với Figma specs
  * Sử dụng MCP Figma AI Bridge đã có sẵn
- * 
+ *
  * Usage: node scripts/verify-with-mcp-figma.js
  */
 
@@ -106,10 +106,10 @@ function parseFigmaData(figmaText) {
   };
 
   const lines = figmaText.split('\n');
-  
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    
+
     // Parse colors
     if (line.includes('#') && line.includes("'")) {
       const colorMatch = line.match(/'(#[A-F0-9]{6})'/i);
@@ -121,7 +121,7 @@ function parseFigmaData(figmaText) {
         }
       }
     }
-    
+
     // Parse typography
     if (line.includes('fontSize:')) {
       const sizeMatch = line.match(/fontSize:\s*(\d+)/);
@@ -133,7 +133,7 @@ function parseFigmaData(figmaText) {
         }
       }
     }
-    
+
     if (line.includes('fontWeight:')) {
       const weightMatch = line.match(/fontWeight:\s*(\d+)/);
       if (weightMatch) {
@@ -144,7 +144,7 @@ function parseFigmaData(figmaText) {
         }
       }
     }
-    
+
     // Parse spacing (gap, padding)
     if (line.includes('gap:')) {
       const gapMatch = line.match(/gap:\s*(\d+)px/);
@@ -154,14 +154,14 @@ function parseFigmaData(figmaText) {
         specs.spacing.push({ property: 'gap', value: `${px}px`, tailwind: `gap-${rem}` });
       }
     }
-    
+
     if (line.includes('padding:')) {
       const paddingMatch = line.match(/padding:\s*([\d\s]+)px/);
       if (paddingMatch) {
         specs.spacing.push({ property: 'padding', value: paddingMatch[1].trim() });
       }
     }
-    
+
     // Parse border radius
     if (line.includes('borderRadius:')) {
       const radiusMatch = line.match(/borderRadius:\s*(\d+)px/);
@@ -182,7 +182,7 @@ function parseFigmaData(figmaText) {
       }
     }
   }
-  
+
   return specs;
 }
 
@@ -192,10 +192,10 @@ function parseFigmaData(figmaText) {
 function readComponentCode(componentPath) {
   const htmlPath = path.join(COMPONENT_DIR, componentPath, `${componentPath}.component.html`);
   const tsPath = path.join(COMPONENT_DIR, componentPath, `${componentPath}.component.ts`);
-  
+
   let html = '';
   let ts = '';
-  
+
   try {
     if (fs.existsSync(htmlPath)) {
       html = fs.readFileSync(htmlPath, 'utf-8');
@@ -203,7 +203,7 @@ function readComponentCode(componentPath) {
   } catch (e) {
     // Ignore
   }
-  
+
   try {
     if (fs.existsSync(tsPath)) {
       ts = fs.readFileSync(tsPath, 'utf-8');
@@ -211,7 +211,7 @@ function readComponentCode(componentPath) {
   } catch (e) {
     // Ignore
   }
-  
+
   return { html, ts };
 }
 
@@ -226,22 +226,26 @@ function compareComponent(figmaSpecs, componentCode, componentName) {
     errors: [],
     status: 'unknown',
   };
-  
+
   const code = componentCode.html + componentCode.ts;
-  
+
   if (!code) {
     result.errors.push('Component code not found');
     result.status = '❌ Not implemented';
     return result;
   }
-  
+
   // Check colors
   for (const { hex, tailwind } of figmaSpecs.colors) {
-    if (code.includes(`bg-${tailwind}`) || code.includes(`text-${tailwind}`) || code.includes(`border-${tailwind}`)) {
+    if (
+      code.includes(`bg-${tailwind}`) ||
+      code.includes(`text-${tailwind}`) ||
+      code.includes(`border-${tailwind}`)
+    ) {
       result.matches.push(`✅ Color ${hex} → ${tailwind}`);
     }
   }
-  
+
   // Check typography
   for (const { property, value, tailwind } of figmaSpecs.typography) {
     if (code.includes(tailwind)) {
@@ -250,7 +254,7 @@ function compareComponent(figmaSpecs, componentCode, componentName) {
       result.warnings.push(`⚠️  ${property} ${value} expected as ${tailwind}`);
     }
   }
-  
+
   // Check spacing
   for (const { property, value, tailwind } of figmaSpecs.spacing) {
     if (tailwind && code.includes(tailwind)) {
@@ -259,14 +263,14 @@ function compareComponent(figmaSpecs, componentCode, componentName) {
       result.warnings.push(`⚠️  ${property} ${value} expected as ${tailwind}`);
     }
   }
-  
+
   // Check border radius
   for (const { value, tailwind } of figmaSpecs.borderRadius) {
     if (code.includes(tailwind)) {
       result.matches.push(`✅ Border radius ${value} → ${tailwind}`);
     }
   }
-  
+
   // Determine status
   if (result.errors.length > 0) {
     result.status = '❌ Has errors';
@@ -279,7 +283,7 @@ function compareComponent(figmaSpecs, componentCode, componentName) {
   } else {
     result.status = '⚠️  Needs review';
   }
-  
+
   return result;
 }
 
@@ -289,63 +293,63 @@ function compareComponent(figmaSpecs, componentCode, componentName) {
 function generateReport(allResults, startTime, endTime) {
   const duration = Math.round((endTime - startTime) / 1000);
   const date = new Date().toISOString().split('T')[0];
-  
+
   let report = `# VERIFICATION REPORT - ${date}\n\n`;
   report += `**Generated**: ${new Date().toISOString()}\n`;
   report += `**Duration**: ${duration} seconds\n`;
   report += `**Figma File**: \`${FIGMA_FILE_KEY}\`\n\n`;
-  
+
   // Summary
   const total = allResults.length;
-  const matched = allResults.filter(r => r.status.includes('✅')).length;
-  const warnings = allResults.filter(r => r.status.includes('⚠️')).length;
-  const errors = allResults.filter(r => r.status.includes('❌')).length;
-  
+  const matched = allResults.filter((r) => r.status.includes('✅')).length;
+  const warnings = allResults.filter((r) => r.status.includes('⚠️')).length;
+  const errors = allResults.filter((r) => r.status.includes('❌')).length;
+
   report += `## 📊 Executive Summary\n\n`;
   report += `- **Total components**: ${total}\n`;
   report += `- ✅ **Matched**: ${matched}\n`;
   report += `- ⚠️  **With warnings**: ${warnings}\n`;
   report += `- ❌ **With errors**: ${errors}\n\n`;
   report += `---\n\n`;
-  
+
   // Group by status
   const groups = {
     navigation: 'NAVIGATION',
     forms: 'FORMS',
     display: 'DISPLAY',
   };
-  
+
   for (const [groupKey, groupName] of Object.entries(groups)) {
-    const groupResults = allResults.filter(r => 
-      COMPONENTS[groupKey].some(c => c.name === r.component)
+    const groupResults = allResults.filter((r) =>
+      COMPONENTS[groupKey].some((c) => c.name === r.component),
     );
-    
+
     if (groupResults.length > 0) {
       report += `## ${groupName} GROUP (${groupResults.length} components)\n\n`;
-      
+
       for (const result of groupResults) {
         report += `### ${result.status} ${result.component}\n\n`;
-        
+
         if (result.matches.length > 0) {
-          result.matches.forEach(m => report += `${m}\n`);
+          result.matches.forEach((m) => (report += `${m}\n`));
           report += `\n`;
         }
-        
+
         if (result.warnings.length > 0) {
-          result.warnings.forEach(w => report += `${w}\n`);
+          result.warnings.forEach((w) => (report += `${w}\n`));
           report += `\n`;
         }
-        
+
         if (result.errors.length > 0) {
-          result.errors.forEach(e => report += `${e}\n`);
+          result.errors.forEach((e) => (report += `${e}\n`));
           report += `\n`;
         }
-        
+
         report += `---\n\n`;
       }
     }
   }
-  
+
   return report;
 }
 
@@ -379,48 +383,49 @@ borderRadius: 12px
  */
 async function main() {
   console.log('🚀 Starting verification with MCP Figma AI Bridge...\n');
-  console.log(`📅 Started at: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`);
-  
+  console.log(
+    `📅 Started at: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`,
+  );
+
   const startTime = Date.now();
-  
+
   // Ensure output directory
   if (!fs.existsSync(OUTPUT_DIR)) {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
-  
+
   const allResults = [];
   let processedCount = 0;
   const totalComponents = Object.values(COMPONENTS).flat().length;
-  
+
   // Process each group
   for (const [groupName, components] of Object.entries(COMPONENTS)) {
     console.log(`\n📦 ${groupName.toUpperCase()} (${components.length} components)\n`);
-    
+
     for (const component of components) {
       processedCount++;
       const progress = `[${processedCount}/${totalComponents}]`;
-      
+
       console.log(`${progress} Verifying ${component.name}...`);
-      
+
       try {
         // Call MCP Figma
         const figmaData = await callMCPFigma(component.nodeId);
-        
+
         // Wait 1s to avoid rate limit
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
         // Parse Figma specs
         const figmaSpecs = parseFigmaData(figmaData);
-        
+
         // Read component code
         const componentCode = readComponentCode(component.path);
-        
+
         // Compare
         const result = compareComponent(figmaSpecs, componentCode, component.name);
-        
+
         allResults.push(result);
         console.log(`   ${result.status}`);
-        
       } catch (error) {
         console.error(`   ❌ Error: ${error.message}`);
         allResults.push({
@@ -433,23 +438,28 @@ async function main() {
       }
     }
   }
-  
+
   const endTime = Date.now();
-  
+
   // Generate report
   console.log('\n\n📝 Generating report...');
   const report = generateReport(allResults, startTime, endTime);
-  const reportPath = path.join(OUTPUT_DIR, `verification-report-${new Date().toISOString().split('T')[0]}.md`);
+  const reportPath = path.join(
+    OUTPUT_DIR,
+    `verification-report-${new Date().toISOString().split('T')[0]}.md`,
+  );
   fs.writeFileSync(reportPath, report, 'utf-8');
-  
+
   console.log(`\n✅ Verification complete!`);
   console.log(`📄 Report: ${reportPath}`);
   console.log(`⏱️  Duration: ${Math.round((endTime - startTime) / 1000)}s`);
-  console.log(`📅 Finished at: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`);
+  console.log(
+    `📅 Finished at: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}\n`,
+  );
 }
 
 // Run
-main().catch(error => {
+main().catch((error) => {
   console.error('\n❌ Fatal error:', error);
   process.exit(1);
 });

@@ -27,10 +27,10 @@ console.log(`📊 Parsed ${entries.length} icon entries`);
 const byNamespace = {
   Olkit: [],
   Solar: [],
-  Mynaui: []
+  Mynaui: [],
 };
 
-entries.forEach(entry => {
+entries.forEach((entry) => {
   if (byNamespace[entry.namespace]) {
     byNamespace[entry.namespace].push(entry);
   }
@@ -46,9 +46,9 @@ const constantToFile = {};
 
 function scanCollectionFiles(collectionName) {
   const collectionDir = path.join(COLLECTIONS_DIR, collectionName.toLowerCase());
-  const files = fs.readdirSync(collectionDir).filter(f => f.endsWith('.icons.ts'));
-  
-  files.forEach(file => {
+  const files = fs.readdirSync(collectionDir).filter((f) => f.endsWith('.icons.ts'));
+
+  files.forEach((file) => {
     const filePath = path.join(collectionDir, file);
     const content = fs.readFileSync(filePath, 'utf8');
     const exportRegex = /export const (\w+) = /g;
@@ -68,13 +68,13 @@ console.log(`✅ Mapped ${Object.keys(constantToFile).length} constants to sourc
 
 // Group imports by source file
 const importsByFile = {};
-entries.forEach(entry => {
+entries.forEach((entry) => {
   const sourceFile = constantToFile[entry.constantName];
   if (!sourceFile) {
     console.warn(`⚠️  Warning: No source file found for ${entry.constantName}`);
     return;
   }
-  
+
   if (!importsByFile[sourceFile]) {
     importsByFile[sourceFile] = [];
   }
@@ -94,10 +94,10 @@ let newContent = `/**
 // Generate import statements
 console.log('\n📝 Generating import statements...');
 const sortedFiles = Object.keys(importsByFile).sort();
-sortedFiles.forEach(file => {
+sortedFiles.forEach((file) => {
   const constants = importsByFile[file].sort();
   newContent += `import {\n`;
-  constants.forEach(c => {
+  constants.forEach((c) => {
     newContent += `  ${c},\n`;
   });
   newContent += `} from '${file.replace(/\.ts$/, '')}';\n`;
@@ -110,7 +110,7 @@ newContent += `\n/**
 newContent += `export const ICONS_REGISTRY: Record<string, () => string> = {\n`;
 
 // Generate registry entries
-entries.forEach(entry => {
+entries.forEach((entry) => {
   if (constantToFile[entry.constantName]) {
     newContent += `  '${entry.key}': () => ${entry.constantName},\n`;
   }
@@ -128,5 +128,5 @@ fs.writeFileSync(REGISTRY_PATH, newContent, 'utf8');
 
 console.log('\n✅ Migration completed successfully!');
 console.log(`📄 Generated ${sortedFiles.length} import statements`);
-console.log(`🎯 Registry entries: ${entries.filter(e => constantToFile[e.constantName]).length}`);
+console.log(`🎯 Registry entries: ${entries.filter((e) => constantToFile[e.constantName]).length}`);
 console.log(`\n⚡ Tree-shaking is now enabled!`);

@@ -37,10 +37,6 @@ const NGUONG = {
   'navbar-doc': [2, 'rounded-3xl 32px: khung navbar nổi trên nền gradient, không phải thẻ'],
   'jumbotron-doc': [2, 'rounded-3xl 32px: khối skeleton toàn chiều rộng'],
   'modules/colors': [2, 'rounded-3xl 32px: ô mẫu trưng bày chính thang radius'],
-  'radius-shadow-doc': [
-    1,
-    '`.rounded-xl` là TÊN token trong bảng thang, không phải class được dùng',
-  ],
 };
 
 /**
@@ -49,6 +45,16 @@ const NGUONG = {
  * khớp ngay trước dấu gạch. Ghi ở [[regex-class-tailwind-sot-bien-the-mot-canh]].
  */
 const MAU_BO = /\brounded(?:-[trblxyse]{1,2})?-(?:xl|2xl|3xl)\b/g;
+
+/**
+ * TÊN TOKEN trong bảng tài liệu, không phải class được dùng.
+ *
+ * `{ name: '.rounded-2xl', usage: 'Bí danh của .rounded-xl' }` là chữ hiển thị
+ * cho người đọc thang radius. Dấu chấm ĐẦU là dấu hiệu phân biệt: class thật
+ * trong `.ts`/`.html` không bao giờ mang dấu chấm. Bản vá đầu chỉ bắt chuỗi
+ * BẮT ĐẦU bằng `.rounded` nên bỏ sót ca dấu chấm nằm giữa câu.
+ */
+const RE_TEN_TOKEN = /\.rounded(?:-[a-z0-9]+)*/g;
 
 const BO_QUA = (ten) => ten.endsWith('.spec.ts');
 
@@ -76,7 +82,10 @@ const tepDaQuet = [];
 for (const f of duyet(GOC)) {
   const rel = path.relative(GOC, f);
   const nhom = nhomCua(rel);
-  const noiDung = fs.readFileSync(f, 'utf8');
+  // Gỡ TÊN TOKEN trong bảng tài liệu trước khi đếm: `{ name: '.rounded-2xl' }`
+  // là chữ hiển thị cho người đọc, không phải class áp lên phần tử. Class thật
+  // không bao giờ có dấu chấm đầu.
+  const noiDung = fs.readFileSync(f, 'utf8').replace(RE_TEN_TOKEN, 'TEN_TOKEN');
   tepDaQuet.push(rel);
   const khop = noiDung.match(MAU_BO);
   if (!khop) continue;
@@ -86,12 +95,17 @@ for (const f of duyet(GOC)) {
 
 // ĐỐI CHỨNG DƯƠNG — nằm trong chính script.
 // Mẫu quét hỏng và một cây mã sạch thật cho ra kết quả giống hệt nhau.
-const MAU_THU = 'a rounded-xl b rounded-2xl c rounded-t-xl d rounded-3xl e rounded-md f rounded-lg';
+const MAU_THU =
+  'a rounded-xl b rounded-2xl c rounded-t-xl d rounded-3xl e rounded-md f rounded-lg ' +
+  "g '.rounded-xl' h '.rounded-2xl'";
 const thuBat = MAU_THU.match(MAU_BO) || [];
 const thuSot = ['rounded-xl', 'rounded-2xl', 'rounded-t-xl', 'rounded-3xl'].filter(
   (x) => !thuBat.includes(x),
 );
 const thuThua = thuBat.filter((x) => ['rounded-md', 'rounded-lg'].includes(x));
+// Tên token trong bảng tài liệu (`'.rounded-xl'`) KHÔNG phải class được dùng —
+// class thật không bao giờ mang dấu chấm đầu. Mẫu phải bỏ qua chúng.
+const thuTenToken = (MAU_THU.match(RE_TEN_TOKEN) || []).length;
 if (tepDaQuet.length < 100 || thuSot.length || thuThua.length) {
   console.error('SCRIPT HỎNG — đối chứng thất bại:');
   console.error(`  quét được ${tepDaQuet.length} tệp (phải > 100)`);
@@ -106,8 +120,7 @@ const MAU_24 = /\brounded(?:-[trblxyse]{1,2})?-2?xl\b/g;
 const ca24 = [];
 for (const f of duyet(GOC)) {
   const rel = path.relative(GOC, f);
-  if (rel.includes('radius-shadow-doc')) continue; // bảng thang: `.rounded-xl` là TÊN token
-  const khop = fs.readFileSync(f, 'utf8').match(MAU_24);
+  const khop = fs.readFileSync(f, 'utf8').replace(RE_TEN_TOKEN, 'TEN_TOKEN').match(MAU_24);
   if (khop) ca24.push(`  ${rel}: ${[...new Set(khop)].join(' ')}`);
 }
 if (ca24.length) {

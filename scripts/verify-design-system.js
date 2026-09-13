@@ -1,9 +1,9 @@
 /**
  * VERIFICATION SCRIPT - ÔN LUYỆN DESIGN SYSTEM
- * 
+ *
  * Tự động verify 28 components so với Figma specs
  * Chạy độc lập, không phụ thuộc chat session
- * 
+ *
  * Usage: node scripts/verify-design-system.js
  */
 
@@ -143,8 +143,14 @@ function parseFigmaSpecs(figmaData) {
  * Read component implementation code
  */
 function readComponentCode(componentPath) {
-  const htmlPath = path.join(__dirname, `../projects/olkit/src/lib/${componentPath}/${componentPath}.component.html`);
-  const tsPath = path.join(__dirname, `../projects/olkit/src/lib/${componentPath}/${componentPath}.component.ts`);
+  const htmlPath = path.join(
+    __dirname,
+    `../projects/olkit/src/lib/${componentPath}/${componentPath}.component.html`,
+  );
+  const tsPath = path.join(
+    __dirname,
+    `../projects/olkit/src/lib/${componentPath}/${componentPath}.component.ts`,
+  );
 
   let html = '';
   let ts = '';
@@ -259,7 +265,7 @@ function generateReport(allResults) {
   // Details per group
   for (const group of ['navigation', 'forms', 'display']) {
     const groupResults = allResults.filter((r) =>
-      COMPONENTS[group].some((c) => c.name === r.component)
+      COMPONENTS[group].some((c) => c.name === r.component),
     );
 
     if (groupResults.length > 0) {
@@ -270,19 +276,19 @@ function generateReport(allResults) {
 
         if (result.matches.length > 0) {
           report += `**Matched:**\n`;
-          result.matches.forEach((m) => report += `- ${m}\n`);
+          result.matches.forEach((m) => (report += `- ${m}\n`));
           report += `\n`;
         }
 
         if (result.warnings.length > 0) {
           report += `**Warnings:**\n`;
-          result.warnings.forEach((w) => report += `- ${w}\n`);
+          result.warnings.forEach((w) => (report += `- ${w}\n`));
           report += `\n`;
         }
 
         if (result.errors.length > 0) {
           report += `**Errors:**\n`;
-          result.errors.forEach((e) => report += `- ${e}\n`);
+          result.errors.forEach((e) => (report += `- ${e}\n`));
           report += `\n`;
         }
 
@@ -310,7 +316,9 @@ async function verifyAllComponents() {
 
   // Process each group
   for (const [groupName, components] of Object.entries(COMPONENTS)) {
-    console.log(`\n📦 Processing ${groupName.toUpperCase()} group (${components.length} components)...\n`);
+    console.log(
+      `\n📦 Processing ${groupName.toUpperCase()} group (${components.length} components)...\n`,
+    );
 
     for (const component of components) {
       processedCount++;
@@ -356,7 +364,10 @@ layout_2c74cf92:
   // Generate report
   console.log('\n\n📝 Generating report...');
   const report = generateReport(allResults);
-  const reportPath = path.join(OUTPUT_DIR, `verification-report-${new Date().toISOString().split('T')[0]}.md`);
+  const reportPath = path.join(
+    OUTPUT_DIR,
+    `verification-report-${new Date().toISOString().split('T')[0]}.md`,
+  );
   fs.writeFileSync(reportPath, report, 'utf-8');
 
   console.log(`\n✅ Verification complete!`);

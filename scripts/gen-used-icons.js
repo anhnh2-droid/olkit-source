@@ -66,7 +66,16 @@ function scanUsedIcons() {
 
     // Ràng buộc động hay chứa khoá state, không phải tên icon:
     //   [icon]="$any(pgState()['icon'])"  -> 'icon' là khoá, bỏ qua
-    const KHOA_STATE = new Set(['icon', 'name', 'type', 'size', 'color', 'variant', 'shape', 'state']);
+    const KHOA_STATE = new Set([
+      'icon',
+      'name',
+      'type',
+      'size',
+      'color',
+      'variant',
+      'shape',
+      'state',
+    ]);
 
     patterns.forEach((pattern) => {
       let m;

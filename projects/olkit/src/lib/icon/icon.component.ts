@@ -213,8 +213,13 @@ export class IconComponent {
         return 'text-fg-cyan';
       case 'indigo':
         return 'text-fg-indigo';
-      default:
-        return this.color().startsWith('text-') ? this.color() : 'text-current';
+      default: {
+        // `isCustomColor()` đã loại `typeof c !== 'string'`, nên `undefined`
+        // rơi thẳng xuống đây và `.startsWith` ném TypeError. `input()` có mặc
+        // định KHÔNG chặn được undefined lúc chạy khi nơi gọi bind biểu thức.
+        const c = this.color();
+        return typeof c === 'string' && c.startsWith('text-') ? c : 'text-current';
+      }
     }
   });
 

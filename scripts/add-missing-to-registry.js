@@ -12,17 +12,43 @@ const COLLECTIONS_DIR = path.join(PROJECT_ROOT, 'projects/olkit/src/lib/icon/col
 // Missing icons that exist in collections (from find-missing-icons output)
 const missingIcons = {
   mynaui: [
-    'book-open', 'chart-bar', 'chart-pie', 'chevron-down', 'chevron-left', 'chevron-right',
-    'cog', 'credit-card', 'edit', 'filter', 'globe', 'headphones', 'inbox-full', 'link',
-    'list', 'mail', 'menu', 'minus', 'pencil', 'phone', 'plus', 'printer', 'rocket',
-    'search', 'shield-check', 'shopping-bag', 'shuffle', 'sort', 'sparkles', 'store', 'trash', 'x'
+    'book-open',
+    'chart-bar',
+    'chart-pie',
+    'chevron-down',
+    'chevron-left',
+    'chevron-right',
+    'cog',
+    'credit-card',
+    'edit',
+    'filter',
+    'globe',
+    'headphones',
+    'inbox-full',
+    'link',
+    'list',
+    'mail',
+    'menu',
+    'minus',
+    'pencil',
+    'phone',
+    'plus',
+    'printer',
+    'rocket',
+    'search',
+    'shield-check',
+    'shopping-bag',
+    'shuffle',
+    'sort',
+    'sparkles',
+    'store',
+    'trash',
+    'x',
   ],
-  solar: [
-    'wallet', 'play'
-  ],
+  solar: ['wallet', 'play'],
   olkit: [
     // Add olkit icons if any
-  ]
+  ],
 };
 
 console.log('📝 Adding missing icons to registry...\n');
@@ -42,19 +68,19 @@ const insertPosition = exportMatch.index + exportMatch[0].length;
 // Generate entries to add
 const entriesToAdd = [];
 
-Object.keys(missingIcons).forEach(collection => {
+Object.keys(missingIcons).forEach((collection) => {
   const icons = missingIcons[collection];
-  icons.forEach(icon => {
+  icons.forEach((icon) => {
     const constantName = icon.toUpperCase().replace(/-/g, '_');
     let constantRef;
-    
+
     if (collection === 'solar') {
       // Solar icons have variants
       constantRef = `SOLAR_${constantName}_LINEAR`;
     } else {
       constantRef = `${collection.toUpperCase()}_${constantName}`;
     }
-    
+
     entriesToAdd.push(`  '${icon}': () => ${constantRef},`);
   });
 });
