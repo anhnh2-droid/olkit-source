@@ -24,7 +24,6 @@ const GOC = path.join(__dirname, '..', 'src', 'app');
  */
 const NGUONG = {
   // Nợ chưa dọn, xếp theo mức độ
-  'dropdown-doc': [675, 'nợ: bảng màu menu vẽ tay'],
   'navbar-doc': [495, 'nợ: nhiều biến thể thanh điều hướng vẽ tay'],
   'bottom-nav-doc': [364, 'nợ'],
   'sidebar-doc': [275, 'nợ'],
