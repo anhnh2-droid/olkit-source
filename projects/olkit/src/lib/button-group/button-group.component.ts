@@ -5,6 +5,35 @@ export type ButtonGroupOrientation = 'horizontal' | 'vertical';
 export type ButtonGroupSize = 'xs' | 'sm' | 'base' | 'l';
 export type ButtonGroupColor = 'gray' | 'white' | 'brand';
 
+/**
+ * Thang kích thước đo từ Figma `ol-button-group` #1149:31694 (trục `Size`).
+ *
+ *   xs   cao 28  đệm 6/12   chữ 12
+ *   sm   cao 36  đệm 8/12   chữ 14
+ *   base cao 40  đệm 10/16  chữ 14
+ *   l    cao 48  đệm 12/20  chữ 16
+ *
+ * Áp xuống CON qua biến thể `[&>*]` vì nút con trong nhóm là `<button>` trần,
+ * không phải `ol-button` tự quản kích thước.
+ */
+const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
+  xs: ['[&>*]:h-7', '[&>*]:px-3', '[&>*]:text-xs', '[&>*_button]:h-7', '[&>*_button]:px-3'],
+  sm: ['[&>*]:h-9', '[&>*]:px-3', '[&>*]:text-sm', '[&>*_button]:h-9', '[&>*_button]:px-3'],
+  base: ['[&>*]:h-10', '[&>*]:px-4', '[&>*]:text-sm', '[&>*_button]:h-10', '[&>*_button]:px-4'],
+  l: ['[&>*]:h-12', '[&>*]:px-5', '[&>*]:text-base', '[&>*_button]:h-12', '[&>*_button]:px-5'],
+};
+
+/**
+ * Trục `Color` của Figma chỉ có `Gray` và `White`. `brand` là giá trị code có
+ * thêm, không có nguồn thiết kế — giữ lại cho tương thích ngược, ánh xạ sang
+ * token brand cùng họ.
+ */
+const COLOR_CLASSES: Record<ButtonGroupColor, string[]> = {
+  gray: ['[&>*]:bg-neutral-secondary-medium', '[&>*]:border-default-medium'],
+  white: ['[&>*]:bg-neutral-primary-soft', '[&>*]:border-default'],
+  brand: ['[&>*]:bg-brand-soft', '[&>*]:border-brand-subtle'],
+};
+
 @Component({
   selector: 'ol-button-group',
   standalone: true,
@@ -34,6 +63,8 @@ export class ButtonGroupComponent {
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
       'rounded-md',
+      ...SIZE_CLASSES[this.size()],
+      ...COLOR_CLASSES[this.color()],
     ];
 
     if (hasShadow) {

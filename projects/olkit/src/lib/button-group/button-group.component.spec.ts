@@ -89,4 +89,66 @@ describe('ButtonGroupComponent', () => {
       }
     }
   });
+
+  /**
+   * `size` và `color` phải thực sự đổi class — chúng từng là **input chết**.
+   *
+   * Cả hai được khai ra, có type export, được bảng API docs công bố, và trang
+   * `/button-group` còn trưng bày đủ bốn cỡ `xs|sm|base|l`… nhưng
+   * `containerClasses()` **không đọc chúng lần nào**, nên bốn khối đó render
+   * giống hệt nhau. Cùng loại lỗi với `ol-footer.container` (lô 16): docs hứa
+   * một đằng, mã làm một nẻo, build và test đều xanh.
+   *
+   * Figma `ol-button-group` #1149:31694 khai đúng hai trục này, đo ra thang đầy
+   * đủ và nhất quán:
+   *
+   *   xs   cao 28  đệm 6/12   chữ 12
+   *   sm   cao 36  đệm 8/12   chữ 14
+   *   base cao 40  đệm 10/16  chữ 14
+   *   l    cao 48  đệm 12/20  chữ 16
+   *
+   *   Color=Gray  -> bg-neutral-secondary-medium + border-default-medium
+   *   Color=White -> bg-neutral-primary-soft     + border-default
+   *
+   * Nút con trong nhóm là `<button>` trần (docs dựng vậy, không phải `ol-button`)
+   * nên nhóm tự áp kiểu xuống con qua biến thể `[&>*]`, cùng lối phần bo góc.
+   */
+  describe('size và color phải nối dây thật', () => {
+    const lop = (props: Record<string, unknown>): string[] => {
+      setInputs(props);
+      return classes();
+    };
+
+    it('bốn cỡ cho ra bốn tập class KHÁC NHAU', () => {
+      const theoCo = ['xs', 'sm', 'base', 'l'].map((size) => lop({ size }).join(' '));
+
+      // ĐỐI CHỨNG DƯƠNG: phép đo phải thấy được khác biệt đã biết chắc là có.
+      expect(lop({ orientation: 'vertical' }).join(' ')).not.toBe(
+        lop({ orientation: 'horizontal' }).join(' '),
+      );
+
+      expect(new Set(theoCo).size).toBe(4);
+    });
+
+    it('mỗi cỡ mang đúng chiều cao Figma', () => {
+      const cao: Record<string, string> = {
+        xs: 'h-7', // 28px
+        sm: 'h-9', // 36px
+        base: 'h-10', // 40px
+        l: 'h-12', // 48px
+      };
+      for (const [size, h] of Object.entries(cao)) {
+        const c = lop({ size });
+        expect({ size, co: c.some((x) => x.includes(`]:${h}`)) }).toEqual({ size, co: true });
+      }
+    });
+
+    it('hai màu cho ra hai tập class khác nhau, dùng token không dùng màu thô', () => {
+      const gray = lop({ color: 'gray' }).join(' ');
+      const white = lop({ color: 'white' }).join(' ');
+      expect(gray).not.toBe(white);
+      expect(gray).toContain('bg-neutral-secondary-medium');
+      expect(white).toContain('bg-neutral-primary-soft');
+    });
+  });
 });
