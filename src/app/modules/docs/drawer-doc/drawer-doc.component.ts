@@ -98,7 +98,7 @@ export class DemoComponent {
     },
     {
       name: 'size',
-      type: "input<'sm' | 'md' | 'lg' | 'xl' | 'full'>",
+      type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>",
       default: "'md'",
       description: 'Bề rộng (trái/phải) hoặc chiều cao (trên/dưới) của ngăn kéo.',
     },

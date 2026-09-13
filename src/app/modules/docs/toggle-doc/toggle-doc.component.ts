@@ -106,7 +106,7 @@ export class MyComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
+      type: "'base' | 'lg'",
       default: "'md'",
       description: 'Kích cỡ công tắc: sm (36x20px), md (44x24px), lg (56x28px).',
     },

@@ -394,7 +394,7 @@ export class ExampleComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number",
       default: "'md'",
       description: 'Kích thước của ô input.',
     },

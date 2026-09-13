@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { AvatarComponent, AvatarGroupComponent, AvatarSize, AvatarStatus } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -28,11 +29,43 @@ interface DemoUser {
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
+    DocVariantMatrixComponent,
   ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
+  /**
+   * Bảy giá trị `AvatarSize`, đo trên DOM (cổng 4219): 2xs chưa xuất hiện ở ví
+   * dụ nào nên ma trận là chỗ đầu tiên bày nó. Đo đủ bảy hàng:
+   * 14 · 18 · 24 · 32 · 44 · 56 · 64 px — **không cái nào trùng nhau**, khác
+   * với `BadgeSize` (khai 3, thật 2).
+   */
+  readonly matrixSizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl'];
+
+  /** `circle` → bo 9999px, `rounded` → bo 16px (đo DOM). */
+  readonly matrixShapes = ['circle', 'rounded'];
+
+  readonly matrixStatuses = ['online', 'offline', 'busy', 'away', 'alternative'];
+
+  readonly sizeHints: Record<string, string> = {
+    '2xs': '14px — chưa dùng ở ví dụ nào, ma trận là chỗ đầu tiên bày',
+    xs: '18px — trong dòng chữ',
+    sm: '24px — danh sách dày',
+    base: '32px — mặc định',
+    lg: '44px — thẻ hồ sơ',
+    xl: '56px — đầu trang cá nhân',
+    '2xl': '64px — trang hồ sơ đầy đủ',
+  };
+
+  readonly statusHints: Record<string, string> = {
+    online: 'Đang hoạt động',
+    offline: 'Ngoại tuyến',
+    busy: 'Bận, không làm phiền',
+    away: 'Tạm vắng',
+    alternative: 'Trạng thái tuỳ ngữ cảnh',
+  };
+
   readonly demoImg =
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
   readonly demoImg2 =
@@ -217,10 +250,11 @@ export class MyAvatarComponent {}`;
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      type: "'2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
       description:
-        'Kích cỡ avatar: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px).',
+        'Bảy kích cỡ, đo trên DOM: 2xs (14px), xs (18px), sm (24px), base (32px), ' +
+        'lg (44px), xl (56px), 2xl (64px).',
     },
     {
       name: 'shape',
@@ -263,9 +297,9 @@ export class MyAvatarComponent {}`;
   readonly avatarGroupApiProperties: DocApiProperty[] = [
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      type: "'2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích thước đồng bộ cho tất cả avatar trong nhóm.',
+      description: 'Kích thước đồng bộ cho tất cả avatar trong nhóm. Cùng kiểu AvatarSize.',
     },
     {
       name: 'counter',

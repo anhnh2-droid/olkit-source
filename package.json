@@ -14,7 +14,8 @@
     "check:tokens:docs": "node scripts/check-tokens-docs.js",
     "check:api": "node scripts/check-docs-api.js",
     "check:icons": "node scripts/check-icons.js",
-    "check:radius:docs": "node scripts/check-radius-docs.js"
+    "check:radius:docs": "node scripts/check-radius-docs.js",
+    "check:api:days": "node scripts/check-api-day-du.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

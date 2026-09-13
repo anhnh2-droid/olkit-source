@@ -341,6 +341,39 @@
   </div>
 </app-doc-example>
 
+<!-- Ma trận variant: mọi tổ hợp trên một bảng -->
+<app-doc-variant-matrix
+  title="Ma trận Size × Shape"
+  description="Bảy kích thước × hai hình dạng. Đo DOM: 18 · 24 · 32 · 44 · 56 · 64px cho xs→2xl; circle bo 9999px, rounded bo 16px."
+  rowLabel="Size / Shape"
+  [rows]="matrixSizes"
+  [columns]="matrixShapes"
+  [rowHints]="sizeHints"
+>
+  <ng-template #cell let-size let-shape="col">
+    <ol-avatar [size]="$any(size)" [shape]="$any(shape)" [src]="demoImg" alt="Ảnh mẫu" />
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Status × Vị trí chấm"
+  description="Năm trạng thái × hai vị trí chấm. Chấm luôn nằm ngoài viền ảnh, không che mặt người."
+  rowLabel="Status / Vị trí"
+  [rows]="matrixStatuses"
+  [columns]="['bottom-right', 'top-right']"
+  [rowHints]="statusHints"
+>
+  <ng-template #cell let-status let-vitri="col">
+    <ol-avatar
+      size="lg"
+      [status]="$any(status)"
+      [statusPosition]="$any(vitri)"
+      [src]="demoImg"
+      alt="Ảnh mẫu"
+    />
+  </ng-template>
+</app-doc-variant-matrix>
+
 <!-- 8. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

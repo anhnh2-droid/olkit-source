@@ -118,13 +118,13 @@ export class ButtonLoadingDemoComponent {
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl'",
       default: "'md'",
       description: 'Kích cỡ đường kính: xs (12px), sm (16px), md (24px), lg (36px), xl (48px).',
     },
     {
       name: 'color',
-      type: "'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'",
+      type: "'default' | 'brand' | 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'white' | 'success' | 'warning' | 'danger' | 'gray' | 'purple' | 'dark' | 'light'",
       default: "'brand'",
       description: 'Màu sắc biểu tượng xoay phù hợp với ngữ cảnh nhận diện.',
     },
