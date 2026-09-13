@@ -60,6 +60,23 @@
         </div>
       }
 
+      <!--
+        Nút đổi sáng/tối RIÊNG cho khung preview của khối này. Học từ reui,
+        nhưng đặt trong khối chứ không ở cấp trang: một trang docs có hàng chục
+        khối, lật theme toàn trang rồi cuộn tìm lại là mất mạch đọc.
+      -->
+      <button
+        type="button"
+        (click)="togglePreviewDark()"
+        [attr.aria-pressed]="previewDark()"
+        [attr.title]="previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'"
+        class="inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer"
+        [class.bg-neutral-tertiary]="previewDark()"
+        [class.text-heading]="previewDark()"
+      >
+        <ol-icon [name]="previewDark() ? 'sun' : 'moon'" size="sm" />
+      </button>
+
       <!-- Toggle Code Button using ol-button -->
       @if (effectiveHtmlCode() || effectiveTsCode()) {
         <ol-button
@@ -77,7 +94,7 @@
 
   <!-- Live Preview Area -->
   <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
-    <div [class]="previewContainerClass()">
+    <div [class]="previewContainerClass()" [style]="previewStyle()">
       <ng-content />
     </div>
   </div>
