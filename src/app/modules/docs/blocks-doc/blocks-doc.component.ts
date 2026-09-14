@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  OlAccordionComponent,
-  OlAccordionItemComponent,
+  OlAccordion,
+  OlAccordionItem,
   AspectRatioComponent,
   AvatarComponent,
   AvatarGroupComponent,
@@ -61,8 +61,8 @@ import {
   selector: 'app-blocks-doc',
   standalone: true,
   imports: [
-    OlAccordionComponent,
-    OlAccordionItemComponent,
+    OlAccordion,
+    OlAccordionItem,
     AspectRatioComponent,
     AvatarComponent,
     AvatarGroupComponent,

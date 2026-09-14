@@ -33,8 +33,8 @@ describe('DocPlaygroundComponent', () => {
      * playground về sẽ lỗi build, mà trang docs vẫn xanh.
      */
     const RIENG: [string, string][] = [
-      ['ol-accordion', 'OlAccordionComponent'],
-      ['ol-accordion-item', 'OlAccordionItemComponent'],
+      ['ol-accordion', 'OlAccordion'],
+      ['ol-accordion-item', 'OlAccordionItem'],
       ['ol-alert', 'OlAlertComponent'],
       ['ol-banner', 'OlBannerComponent'],
       ['ol-skeleton', 'OlSkeletonComponent'],

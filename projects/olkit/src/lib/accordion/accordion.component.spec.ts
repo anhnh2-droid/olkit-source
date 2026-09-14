@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
-import { OlAccordionComponent } from './ol-accordion.component';
-import { OlAccordionItemComponent } from './ol-accordion-item.component';
+import { OlAccordion } from './accordion.component';
+import { OlAccordionItem } from './accordion-item.component';
 
-describe('OlAccordionComponent', () => {
-  let component: OlAccordionComponent;
-  let fixture: ComponentFixture<OlAccordionComponent>;
+describe('OlAccordion', () => {
+  let component: OlAccordion;
+  let fixture: ComponentFixture<OlAccordion>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlAccordionComponent],
+      imports: [OlAccordion],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlAccordionComponent);
+    fixture = TestBed.createComponent(OlAccordion);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -94,15 +94,14 @@ describe('OlAccordionComponent', () => {
           </ol-accordion>
         `,
         standalone: true,
-        imports: [OlAccordionComponent, OlAccordionItemComponent],
+        imports: [OlAccordion, OlAccordionItem],
       })
       class TestHostComponent {}
 
       const hostFixture = TestBed.createComponent(TestHostComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
       expect(accordion.items().length).toBe(2);
     });
   });
@@ -117,7 +116,7 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class SingleModeTestComponent {}
 
@@ -125,8 +124,7 @@ describe('OlAccordionComponent', () => {
       const hostFixture = TestBed.createComponent(SingleModeTestComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
       const items = accordion.items();
 
       // Open first item
@@ -147,8 +145,7 @@ describe('OlAccordionComponent', () => {
       const hostFixture = TestBed.createComponent(SingleModeTestComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
       const items = accordion.items();
 
       items[0].toggle();
@@ -170,7 +167,7 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class MultipleModeTestComponent {}
 
@@ -178,8 +175,7 @@ describe('OlAccordionComponent', () => {
       const hostFixture = TestBed.createComponent(MultipleModeTestComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
       const items = accordion.items();
 
       items[0].open();
@@ -202,7 +198,7 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class ApiTestComponent {}
 
@@ -215,12 +211,12 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class MultiApiTestComponent {}
 
     let hostFixture: ComponentFixture<ApiTestComponent>;
-    let accordion: OlAccordionComponent;
+    let accordion: OlAccordion;
 
     beforeEach(() => {
       hostFixture = TestBed.createComponent(ApiTestComponent);
@@ -311,8 +307,7 @@ describe('OlAccordionComponent', () => {
         // Dung fixture rieng co [multiple]="true".
         const multiFixture = TestBed.createComponent(MultiApiTestComponent);
         multiFixture.detectChanges();
-        const multiAccordion: OlAccordionComponent =
-          multiFixture.debugElement.children[0].componentInstance;
+        const multiAccordion: OlAccordion = multiFixture.debugElement.children[0].componentInstance;
         multiAccordion.openAll();
 
         const multiItems = multiAccordion.items();
@@ -345,12 +340,12 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class KeyboardTestComponent {}
 
     let hostFixture: ComponentFixture<KeyboardTestComponent>;
-    let accordion: OlAccordionComponent;
+    let accordion: OlAccordion;
 
     beforeEach(() => {
       hostFixture = TestBed.createComponent(KeyboardTestComponent);
@@ -480,7 +475,7 @@ describe('OlAccordionComponent', () => {
         </ol-accordion>
       `,
       standalone: true,
-      imports: [OlAccordionComponent, OlAccordionItemComponent],
+      imports: [OlAccordion, OlAccordionItem],
     })
     class DisabledTestComponent {}
 
@@ -488,8 +483,7 @@ describe('OlAccordionComponent', () => {
       const hostFixture = TestBed.createComponent(DisabledTestComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
 
       accordion.open(1);
 
@@ -501,8 +495,7 @@ describe('OlAccordionComponent', () => {
       const hostFixture = TestBed.createComponent(DisabledTestComponent);
       hostFixture.detectChanges();
 
-      const accordion = hostFixture.debugElement.children[0]
-        .componentInstance as OlAccordionComponent;
+      const accordion = hostFixture.debugElement.children[0].componentInstance as OlAccordion;
       const items = accordion.items();
 
       items[0].open();

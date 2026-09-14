@@ -10,13 +10,13 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon';
-import { OlAccordionComponent } from './ol-accordion.component';
+import { OlAccordion } from './accordion.component';
 let nextItemId = 0;
 @Component({
   selector: 'ol-accordion-item',
   standalone: true,
   imports: [CommonModule, IconComponent],
-  templateUrl: './ol-accordion-item.component.html',
+  templateUrl: './accordion-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block',
@@ -43,9 +43,9 @@ let nextItemId = 0;
     `,
   ],
 })
-export class OlAccordionItemComponent {
+export class OlAccordionItem {
   private readonly parentAccordion = inject(
-    forwardRef(() => OlAccordionComponent),
+    forwardRef(() => OlAccordion),
     { optional: true },
   );
   // Inputs

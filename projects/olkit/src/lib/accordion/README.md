@@ -25,12 +25,12 @@ npm install @edmicro/olkit
 
 ```typescript
 import { Component } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  imports: [OlAccordion, OlAccordionItem],
   template: `
     <ol-accordion>
       <ol-accordion-item title="Chương 1"> Nội dung chương 1... </ol-accordion-item>

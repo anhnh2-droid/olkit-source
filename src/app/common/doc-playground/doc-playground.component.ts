@@ -159,8 +159,8 @@ export class DocPlaygroundComponent {
    * 'OlAlertComponent'?`. Trang `/alerts` đang hiện đúng dòng import hỏng đó.
    */
   private static readonly TEN_CLASS_RIENG: Record<string, string> = {
-    'ol-accordion': 'OlAccordionComponent',
-    'ol-accordion-item': 'OlAccordionItemComponent',
+    'ol-accordion': 'OlAccordion',
+    'ol-accordion-item': 'OlAccordionItem',
     'ol-alert': 'OlAlertComponent',
     'ol-banner': 'OlBannerComponent',
     'ol-skeleton': 'OlSkeletonComponent',
@@ -333,27 +333,23 @@ export class ViDuComponent {}`;
   private async loadMetadata(collection: string): Promise<IconMetadata> {
     switch (collection) {
       case 'solar': {
-        const { SOLAR_METADATA } = await import(
-          '../../../../projects/olkit/src/lib/icon/registries/solar.metadata'
-        );
+        const { SOLAR_METADATA } =
+          await import('../../../../projects/olkit/src/lib/icon/registries/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
-        const { MYNAUI_METADATA } = await import(
-          '../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata'
-        );
+        const { MYNAUI_METADATA } =
+          await import('../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
-        const { OLKIT_METADATA } = await import(
-          '../../../../projects/olkit/src/lib/icon/registries/olkit.metadata'
-        );
+        const { OLKIT_METADATA } =
+          await import('../../../../projects/olkit/src/lib/icon/registries/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
-        const { LUCIDE_METADATA } = await import(
-          '../../../../projects/olkit/src/lib/icon/registries/lucide.metadata'
-        );
+        const { LUCIDE_METADATA } =
+          await import('../../../../projects/olkit/src/lib/icon/registries/lucide.metadata');
         return LUCIDE_METADATA;
       }
       default:

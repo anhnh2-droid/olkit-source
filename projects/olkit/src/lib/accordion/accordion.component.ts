@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAccordionItemComponent } from './ol-accordion-item.component';
+import { OlAccordionItem } from './accordion-item.component';
 export type AccordionVariant = 'bordered' | 'flush' | 'separated';
 @Component({
   selector: 'ol-accordion',
@@ -24,12 +24,12 @@ export type AccordionVariant = 'bordered' | 'flush' | 'separated';
     '[attr.aria-multiselectable]': 'multiple()',
   },
 })
-export class OlAccordionComponent {
+export class OlAccordion {
   // Inputs
   readonly multiple = input<boolean>(false); // Allow multiple items open (alwaysOpen)
   readonly variant = input<AccordionVariant>('bordered');
   // Query child items
-  readonly items = contentChildren(OlAccordionItemComponent);
+  readonly items = contentChildren(OlAccordionItem);
   // Computed classes based on variant
   readonly accordionClasses = computed(() => {
     const v = this.variant();
@@ -44,7 +44,7 @@ export class OlAccordionComponent {
         return 'border border-default rounded-md overflow-hidden bg-neutral-primary shadow-2xs divide-y divide-default';
     }
   });
-  handleItemOpened(openedItem: OlAccordionItemComponent): void {
+  handleItemOpened(openedItem: OlAccordionItem): void {
     if (!this.multiple()) {
       this.items().forEach((item) => {
         if (item !== openedItem && item.isOpen()) {
@@ -92,7 +92,7 @@ export class OlAccordionComponent {
     }
   }
   // Public API methods
-  getItem(indexOrId: number | string): OlAccordionItemComponent | undefined {
+  getItem(indexOrId: number | string): OlAccordionItem | undefined {
     const itemsList = this.items();
     if (typeof indexOrId === 'number') {
       return itemsList[indexOrId];

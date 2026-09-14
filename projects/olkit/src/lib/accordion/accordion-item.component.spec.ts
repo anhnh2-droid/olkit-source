@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlAccordionItemComponent } from './ol-accordion-item.component';
+import { OlAccordionItem } from './accordion-item.component';
 import { Component } from '@angular/core';
 
-describe('OlAccordionItemComponent', () => {
-  let component: OlAccordionItemComponent;
-  let fixture: ComponentFixture<OlAccordionItemComponent>;
+describe('OlAccordionItem', () => {
+  let component: OlAccordionItem;
+  let fixture: ComponentFixture<OlAccordionItem>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlAccordionItemComponent],
+      imports: [OlAccordionItem],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlAccordionItemComponent);
+    fixture = TestBed.createComponent(OlAccordionItem);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('title', 'Test Title');
     fixture.detectChanges();
@@ -42,7 +42,7 @@ describe('OlAccordionItemComponent', () => {
     });
 
     it('should generate unique itemId by default', () => {
-      const fixture2 = TestBed.createComponent(OlAccordionItemComponent);
+      const fixture2 = TestBed.createComponent(OlAccordionItem);
       fixture2.componentRef.setInput('title', 'Test');
       fixture2.detectChanges();
 
@@ -373,7 +373,7 @@ describe('OlAccordionItemComponent', () => {
           </ol-accordion-item>
         `,
         standalone: true,
-        imports: [OlAccordionItemComponent],
+        imports: [OlAccordionItem],
       })
       class TestHostComponent {}
 

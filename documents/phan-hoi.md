@@ -520,7 +520,7 @@ graph TD
    - `multiple="false"`: Khi mở mục mới, mục cũ tự động đóng lại (Accordion cổ điển).
    - `multiple="true"`: Cho phép mở nhiều mục cùng lúc để đối chiếu kiến thức.
 
-### 11.3. Bảng Thuộc Tính & API (`OlAccordionComponent` & `OlAccordionItemComponent`)
+### 11.3. Bảng Thuộc Tính & API (`OlAccordion` & `OlAccordionItem`)
 
 | Thành phần | Thuộc tính (Input / Model) | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- | :--- |

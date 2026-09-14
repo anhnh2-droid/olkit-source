@@ -6,12 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  OlAccordionComponent,
-  OlAccordionItemComponent,
-  ButtonComponent,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -25,8 +20,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    OlAccordionComponent,
-    OlAccordionItemComponent,
+    OlAccordion,
+    OlAccordionItem,
     ButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
@@ -70,12 +65,12 @@ export class AccordionDocComponent {
 </ol-accordion>`;
 
   readonly defaultAccordionTs = `import { Component, signal } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  imports: [OlAccordion, OlAccordionItem],
   templateUrl: './faq.html',
 })
 export class FaqComponent {
@@ -98,12 +93,12 @@ export class FaqComponent {
 </ol-accordion>`;
 
   readonly separatedTs = `import { Component } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-separated-demo',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  imports: [OlAccordion, OlAccordionItem],
   template: \`
     <ol-accordion variant="separated">
       <ol-accordion-item title="Kho học liệu Ôn Luyện" [isOpen]="true">
@@ -124,12 +119,12 @@ export class SeparatedDemoComponent {}`;
 </ol-accordion>`;
 
   readonly alwaysOpenTs = `import { Component, signal } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-always-open-demo',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  imports: [OlAccordion, OlAccordionItem],
   template: \`
     <ol-accordion [multiple]="true">
       <ol-accordion-item title="Mục số 1" [(isOpen)]="multi1">
@@ -164,12 +159,12 @@ export class AlwaysOpenDemoComponent {
 </ol-accordion>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-actions-demo',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent, ButtonComponent],
+  imports: [OlAccordion, OlAccordionItem, ButtonComponent],
   template: \`
     <div class="flex flex-wrap gap-2 mb-4">
       <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1</ol-button>
@@ -199,12 +194,12 @@ export class ActionsDemoComponent {}`;
 </ol-accordion>`;
 
   readonly flushAccordionTs = `import { Component } from '@angular/core';
-import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-flush-demo',
   standalone: true,
-  imports: [OlAccordionComponent, OlAccordionItemComponent],
+  imports: [OlAccordion, OlAccordionItem],
   template: \`
     <ol-accordion variant="flush">
       <ol-accordion-item title="Hỗ trợ kỹ thuật" [isOpen]="true">
