@@ -196,3 +196,33 @@ describe('OlButton — iconOnly ẩn chữ khỏi mắt, giữ cho trình đọc
     expect(el.querySelector('button')?.textContent?.trim()).toContain('Gửi bài');
   });
 });
+
+/**
+ * `color="success"` dùng nền `bg-success`, mà Figma cố ý đặt nền này SÁNG LÊN
+ * ở chế độ tối (`emerald-600` #009966 vs sáng `emerald-700` #007A55). Chữ
+ * trắng trên đó chỉ đạt **3.65** — đo được trên `/alerts` ở dark.
+ *
+ * Cùng nguyên nhân với `ol-alert` solid success (BUG-005 mục 3.2), lật bằng
+ * biến thể `dark:`.
+ */
+describe('OlButton — color=success lật chữ ở chế độ tối', () => {
+  const cls = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlButton);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance.buttonClasses();
+  };
+
+  it('success: sáng chữ trắng, tối lật sang chữ đen', () => {
+    const c = cls({ color: 'success' });
+    expect(c).toContain('text-white');
+    expect(c).toContain('dark:text-black');
+  });
+
+  it('danger KHÔNG lật — nền tối ở cả hai chế độ', () => {
+    const c = cls({ color: 'danger' });
+    // ĐỐI CHỨNG DƯƠNG: phải đọc ra class, không rỗng
+    expect(c.length).toBeGreaterThan(0);
+    expect(c).not.toContain('dark:text-black');
+  });
+});

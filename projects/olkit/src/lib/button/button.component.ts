@@ -394,6 +394,10 @@ export class OlButton {
           // (truoc day active hardcode #004D37 — khong co trong thang mau)
           classes.push(
             'text-white',
+            // Ở dark nền sáng lên (Figma: bg-success dark = emerald-600 #009966
+            // vs sáng emerald-700 #007A55) nên chữ trắng chỉ đạt 3.65. Cùng
+            // nguyên nhân với `ol-alert` solid success.
+            'dark:text-black',
             'bg-success',
             'border-transparent',
             'hover:bg-success-strong',

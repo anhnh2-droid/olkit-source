@@ -718,3 +718,98 @@ describe('icon mặc định tra được trong registry', () => {
     expect(ma).toEqual([]);
   }, 30000);
 });
+
+/**
+ * `variant="solid"` ép `text-white` cho **icon** và **nút đóng** ở mọi `type`,
+ * trong khi `applySolidColors` ĐÃ xử lý riêng cho `warning` (nền vàng tươi
+ * `#FFC022` nên chữ phải tối). Ai đó sửa phần chữ và ghi đúng lý do vào chú
+ * thích, nhưng quên hai chỗ kia — một sửa nửa vời, không phải hai lỗi độc lập.
+ *
+ * Đo `/alerts`: icon trắng trên `#FFC022` tương phản **1.64** (cần ≥ 3); chế
+ * độ tối 1.83.
+ *
+ * Sửa: tách quyết định "nền solid này sáng hay tối" ra MỘT chỗ
+ * (`solidNenSang`), cả ba nơi đọc từ đó. Không viết `text-white` rời rạc ở ba
+ * chỗ nữa — đó chính là cách lỗi này sinh ra.
+ */
+describe('OlAlert solid — nền sáng thì icon và nút đóng phải tối', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlAlert);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance;
+  };
+
+  it('solid + warning: icon KHÔNG trắng (nền vàng tươi)', () => {
+    const c = dung({ variant: 'solid', type: 'warning' });
+    expect(c.iconClasses()).not.toContain('text-white');
+    expect(c.iconClasses()).toContain('text-black');
+  });
+
+  it('solid + warning: nút đóng theo hệ màu tối', () => {
+    const c = dung({ variant: 'solid', type: 'warning', dismissible: true });
+    const cls = c.closeButtonClasses();
+    expect(cls).not.toMatch(/text-white/);
+    expect(cls).toMatch(/text-black/);
+  });
+
+  it('solid + 4 type còn lại: icon và nút đóng VẪN trắng', () => {
+    for (const type of ['success', 'danger', 'info', 'dark'] as const) {
+      const c = dung({ variant: 'solid', type, dismissible: true });
+      // ĐỐI CHỨNG DƯƠNG: nếu cả 4 đều ra rỗng thì phép kiểm vô nghĩa
+      expect(c.iconClasses().length).toBeGreaterThan(0);
+      expect(c.iconClasses()).toContain('text-white');
+      expect(c.closeButtonClasses()).toMatch(/text-white/);
+    }
+  });
+
+  it('không phải solid thì warning giữ màu icon theo type', () => {
+    const c = dung({ variant: 'default', type: 'warning' });
+    expect(c.iconClasses()).not.toContain('text-black');
+  });
+});
+
+/**
+ * Ở CHẾ ĐỘ TỐI nền `success` solid **sáng lên** — Figma cố ý đặt
+ * `bg-success` dark = `emerald-600` (#009966) trong khi bản sáng là
+ * `emerald-700` (#007A55). Token đúng, không sửa token.
+ *
+ * Hệ quả: chữ trắng trên nền đó chỉ đạt **3.65** (chữ thường cần 4.5), trong
+ * khi chữ đen đạt **5.75**. Đo cả 5 type ở dark:
+ *
+ *   success  nền #009966  trắng 3.65  đen  5.75  -> cần chữ tối
+ *   warning  nền #FFB000  trắng 1.83  đen 11.46  -> cần chữ tối (đã có ở sáng)
+ *   danger   nền #C70036  trắng 6.03  đen  3.48  -> giữ trắng
+ *
+ * Nên `success` phải đổi sang chữ tối **chỉ ở dark**. Việc này không làm được
+ * bằng `computed()` (không đọc được theme), phải qua biến thể `dark:`.
+ */
+describe('OlAlert solid — chế độ tối: nền success sáng lên', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlAlert);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance;
+  };
+
+  it('solid + success: sáng dùng chữ trắng, tối lật sang chữ đen', () => {
+    const c = dung({ variant: 'solid', type: 'success' });
+    const cls = c.alertClasses();
+    expect(cls).toContain('text-white');
+    // ở dark nền sáng lên nên phải lật
+    expect(cls).toContain('dark:text-black');
+  });
+
+  it('solid + success: icon cũng lật theo', () => {
+    const c = dung({ variant: 'solid', type: 'success' });
+    expect(c.iconClasses()).toContain('text-white');
+    expect(c.iconClasses()).toContain('dark:text-black');
+  });
+
+  it('solid + danger KHÔNG lật — nền tối ở cả hai chế độ', () => {
+    const c = dung({ variant: 'solid', type: 'danger' });
+    // ĐỐI CHỨNG DƯƠNG: phải đọc ra class, không rỗng
+    expect(c.alertClasses().length).toBeGreaterThan(0);
+    expect(c.alertClasses()).not.toContain('dark:text-black');
+  });
+});
