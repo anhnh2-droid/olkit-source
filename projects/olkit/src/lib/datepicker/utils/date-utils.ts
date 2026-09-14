@@ -1,5 +1,10 @@
 import { DayCell, MonthCell, YearCell } from '../datepicker.types';
 
+/**
+ * Giao diện datepicker dùng bản **_VI** theo Figma #1149:51169 (`CN`·`T2`…`T7`,
+ * tiêu đề `Tháng 6/2025`). Bản `_EN` giữ lại cho nơi gọi cần tiếng Anh, hiện
+ * không component nào đọc — đừng tưởng là rác rồi xoá.
+ */
 export const WEEKDAYS_SHORT_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 export const WEEKDAYS_SHORT_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 

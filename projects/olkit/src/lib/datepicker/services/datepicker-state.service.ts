@@ -5,7 +5,7 @@ import {
   generateMonthMatrix,
   generateMonthsMatrix,
   generateYearsMatrix,
-  MONTHS_FULL_EN,
+  MONTHS_FULL_VI,
   startOfDay,
 } from '../utils/date-utils';
 
@@ -86,7 +86,7 @@ export class OlDatepickerStateService {
 
   readonly headerTitleNextMonth = computed(() => {
     const vDate = this.viewDateNextMonth();
-    return `${MONTHS_FULL_EN[vDate.getMonth()]} ${vDate.getFullYear()}`;
+    return `${MONTHS_FULL_VI[vDate.getMonth()]}/${vDate.getFullYear()}`;
   });
 
   readonly headerTitle = computed(() => {
@@ -96,7 +96,7 @@ export class OlDatepickerStateService {
     const year = vDate.getFullYear();
 
     if (mode === 'day') {
-      return `${MONTHS_FULL_EN[month]} ${year}`;
+      return `${MONTHS_FULL_VI[month]}/${year}`;
     } else if (mode === 'month') {
       return `${year}`;
     } else {
