@@ -190,7 +190,32 @@ Quét class trong DOM thật (không phải grep file), đếm class màu thô: 
 
 ### Phân loại trước khi sửa — KHÔNG thay máy móc
 
-1. **`dark:bg-gray-900` + `dark:border-gray-700` + `dark:text-gray-200` xuất hiện đều 20/14/9/8/7 lượt ở hầu hết trang** → đây là **một khối lặp lại**, gần như chắc chắn nằm trong component dùng chung (`doc-example` hoặc `doc-api-table`). Sửa **một chỗ** là sạch hàng trăm lượt. Tìm nó trước tiên — đây là việc có đòn bẩy cao nhất.
+1. ✅ **ĐÃ SỬA — nhưng đoán SAI nguồn.** Bộ ba này KHÔNG nằm trong component
+   docs dùng chung. Đo DOM `/dropdown` rồi truy tổ tiên từng phần tử: chúng đến
+   từ **`ol-button` variant `secondary`/`alternative`/`light`, nhánh
+   `outline=true`** trong THƯ VIỆN — `ol-button` chiếm **66/114** màu thô toàn
+   trang, nguồn lớn nhất.
+
+   Đọc Figma `Color=Secondary` thì bốn class `dark:*` đó vừa THỪA vừa SAI:
+
+   | | Figma light | Figma dark | mã ép ở dark |
+   |---|---|---|---|
+   | nền | `bg-neutral-secondary-medium` #f9fafb | #1e2939 | `gray-900` #101828 ✗ |
+   | viền | `border-default-medium` #e5e7eb | #364153 | `gray-700` #364153 (trùng → thừa) |
+   | chữ | `text-heading` #101828 | #ffffff | `gray-200` #e5e7eb ✗ |
+
+   Token đã tự lo cả hai chế độ. Bỏ bốn class, kết quả đo:
+
+   | | trước | sau |
+   |---|---|---|
+   | màu thô `/dropdown` | 114 | **54** (−53%) |
+   | `ol-button` trong top nguồn | 66, đứng đầu | **không còn trong top 4** |
+   | nút secondary ở dark | nền #101828 · chữ #e5e7eb | nền #030712 · chữ **#ffffff** ✓ |
+
+   `check:tokens` hạ ngưỡng `button` 27 → 24 (ngưỡng chỉ đi xuống).
+
+   **Còn 51 lượt `dark:*-gray-N` khác trong lib**, tập trung ở nhánh
+   `color="dark"` — cần đọc Figma riêng cho biến thể đó, chưa làm.
 2. **`/colors` 268 lượt `text-white`**: trang bảng màu, chữ trắng đè lên ô màu đậm là **cố ý**. Giữ, nhưng ghi chú tại chỗ.
 3. **`text-white` trên nền brand/success/danger** trong lib: đúng ngữ nghĩa nhưng nên có token `--text-on-brand` thay vì `text-white` trần (xem [BUG-005 mục 3.3](BUG-005-alert-solid-warning-icon-trang.md)).
 4. **Bậc số màu lạ** (`bg-purple-600`, `bg-indigo-600` ở /progress; `text-amber-300` ở /jumbotron; `text-emerald-600`, `text-yellow-500` ở /spinner): **không thuộc bảng màu olkit**. Với mỗi cái: tra hex → tìm token cùng hex; không có token → hỏi Figma; Figma không có → **xoá màu đó khỏi component**.

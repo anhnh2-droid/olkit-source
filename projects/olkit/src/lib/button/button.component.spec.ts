@@ -226,3 +226,52 @@ describe('OlButton — color=success lật chữ ở chế độ tối', () => {
     expect(c).not.toContain('dark:text-black');
   });
 });
+
+/**
+ * `color="secondary"` (và bí danh `alternative`/`light`) tự chế bốn class
+ * `dark:*` bậc số: `dark:bg-gray-900`, `dark:border-gray-700`,
+ * `dark:text-gray-200`, `dark:hover:bg-dark`. Đo `/dropdown`: mỗi class đúng
+ * **20 lượt/trang**, `ol-button` chiếm **66/114** màu thô toàn trang — nguồn
+ * màu thô lớn nhất, không phải component docs như báo cáo đoán.
+ *
+ * Chúng vừa THỪA vừa SAI. Token đã tự lo cả hai chế độ (đọc Figma
+ * `Color=Secondary`):
+ *
+ *   nền   bg-neutral-secondary-medium  sáng #f9fafb  tối #1e2939
+ *   viền  border-default-medium        sáng #e5e7eb  tối #364153
+ *   chữ   text-heading                 sáng #101828  tối #ffffff
+ *
+ * Trong khi mã ép ở dark: nền `#101828` (sai, Figma là `#1e2939`), chữ
+ * `#e5e7eb` (sai, Figma là `#ffffff`), viền `#364153` (trùng, nên thừa).
+ */
+describe('OlButton — secondary không tự chế class dark bậc số', () => {
+  // Bốn class `dark:*` nằm trong nhánh `outline=true` — có HAI khối
+  // `case 'secondary'` trong `buttonClasses()`. Lượt viết test đầu quên truyền
+  // `outline` nên đi nhánh khác và xanh ngay, không phủ được gì.
+  const cls = (color: string, outline = true) => {
+    const f = TestBed.createComponent(OlButton);
+    f.componentRef.setInput('color', color);
+    f.componentRef.setInput('outline', outline);
+    f.detectChanges();
+    return f.componentInstance.buttonClasses();
+  };
+
+  it.each(['secondary', 'alternative', 'light'])(
+    '%s outline: không còn class dark bậc số',
+    (color) => {
+      const c = cls(color);
+      // ĐỐI CHỨNG DƯƠNG: phải đọc ra class, rỗng thì phép kiểm vô nghĩa
+      expect(c.length).toBeGreaterThan(0);
+      expect(c).not.toMatch(/dark:bg-gray-\d/);
+      expect(c).not.toMatch(/dark:border-gray-\d/);
+      expect(c).not.toMatch(/dark:text-gray-\d/);
+    },
+  );
+
+  it('secondary outline vẫn giữ token nền/viền/chữ — không xoá nhầm', () => {
+    const c = cls('secondary');
+    expect(c).toContain('text-heading');
+    expect(c).toContain('border-default');
+    expect(c).toContain('bg-neutral-primary');
+  });
+});

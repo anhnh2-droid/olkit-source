@@ -293,9 +293,12 @@ export class OlButton {
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-subtle',
-            'dark:bg-gray-900',
-            'dark:border-gray-700',
-            'dark:text-gray-200',
+            // Bốn class `dark:*` bậc số đã bỏ: token tự lo cả hai chế độ.
+            // Đọc Figma `Color=Secondary` — nền `bg-neutral-secondary-medium`
+            // (sáng #f9fafb / tối #1e2939), viền `border-default-medium`
+            // (#e5e7eb / #364153), chữ `text-heading` (#101828 / #ffffff).
+            // Mã cũ ép ở dark: nền #101828 (SAI, phải #1e2939), chữ #e5e7eb
+            // (SAI, phải #ffffff), viền #364153 (trùng nên thừa).
             'dark:hover:bg-dark',
           );
           break;

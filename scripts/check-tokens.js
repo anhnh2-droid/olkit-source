@@ -23,7 +23,7 @@ const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
 /** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
 const NGUONG = {
   chart: [82, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
-  button: [27, 'purple/light và nhánh outline của dark — ngoài Figma'],
+  button: [24, 'purple/light và nhánh outline của dark — ngoài Figma'],
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
   banner: [17, 'warning/dark/gradient ngoài Figma'],
   forms: [9, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
