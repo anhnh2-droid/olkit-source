@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
@@ -6,9 +6,36 @@ import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 type IconRegistry = Record<string, () => string>;
 // import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
 
-@Injectable({
-  providedIn: 'root',
-})
+export interface IconManifestEntry {
+  nodeId?: string;
+  name: string;
+  label?: string;
+  category: string;
+  theme: string;
+  path: string;
+}
+
+interface IconifyIconData {
+  body: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyAliasData {
+  parent: string;
+  width?: number;
+  height?: number;
+}
+
+interface IconifyCollectionData {
+  prefix: string;
+  width?: number;
+  height?: number;
+  icons: Record<string, IconifyIconData>;
+  aliases?: Record<string, IconifyAliasData>;
+}
+
+@Service()
 export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();

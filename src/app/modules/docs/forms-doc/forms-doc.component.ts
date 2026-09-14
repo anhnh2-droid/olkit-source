@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import {
   InputComponent,
   SelectComponent,
@@ -34,7 +34,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
+    FormField,
     InputComponent,
     SelectComponent,
     TextareaComponent,
@@ -278,8 +278,8 @@ export class FormsDocComponent {
   readonly selectedUser = signal<string>('bonnie');
   readonly selectedUsers = signal<string[]>(['bonnie', 'roberta']);
 
-  // 13. Real-world Contact Form Model
-  readonly contactForm = signal({
+  // 13. Real-world Contact Form Model - Signal Forms
+  readonly contactFormModel = signal({
     firstName: 'Minh',
     lastName: 'Trần',
     phone: '0912345678',
@@ -287,6 +287,8 @@ export class FormsDocComponent {
     subject: 'math',
     message: 'Tôi muốn đăng ký tư vấn gói luyện thi VIP 1 năm.',
   });
+
+  readonly contactForm = form(this.contactFormModel);
 
   // Code snippets for all groups
   readonly inputSizesCode = `<!-- Small (sm - 36px) -->
@@ -776,15 +778,15 @@ export class MyComponent {
   richContent = signal('### Kế hoạch ôn tập tuần này\\n- **Toán:** Luyện 2 đề');
 }`;
 
-  readonly contactFormCode = `<!-- Real-world Form -->
-<form (ngSubmit)="onSubmit()" class="space-y-4">
+  readonly contactFormCode = `<!-- Real-world Form with Signal Forms API -->
+<form class="space-y-4">
   <div class="grid grid-cols-2 gap-4">
-    <ol-input label="Họ & Tên đệm" [(value)]="form.firstName" [required]="true" />
-    <ol-input label="Tên" [(value)]="form.lastName" [required]="true" />
+    <ol-input label="Họ & Tên đệm" [formField]="contactForm.firstName" [required]="true" />
+    <ol-input label="Tên" [formField]="contactForm.lastName" [required]="true" />
   </div>
   <div class="grid grid-cols-2 gap-4">
-    <ol-input label="Số điện thoại" type="tel" [(value)]="form.phone" />
-    <ol-input label="Email liên hệ" type="email" [(value)]="form.email" [required]="true" />
+    <ol-input label="Số điện thoại" type="tel" [formField]="contactForm.phone" />
+    <ol-input label="Email liên hệ" type="email" [formField]="contactForm.email" [required]="true" />
   </div>
   <ol-select
     label="Chủ đề tư vấn"
@@ -792,7 +794,7 @@ export class MyComponent {
       { label: 'Luyện thi THPT Quốc Gia', value: 'thpt' },
       { label: 'Khóa học Đánh giá năng lực (ĐGNL)', value: 'dgnl' }
     ]"
-    [(value)]="form.subject"
+    [formField]="contactForm.subject"
   />
   <ol-textarea label="Ghi chú thêm" [rows]="3" [(value)]="form.message" />
 
@@ -805,26 +807,29 @@ export class MyComponent {
 </form>`;
 
   readonly contactFormTs = `import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { InputComponent, SelectComponent, TextareaComponent, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, InputComponent, SelectComponent, TextareaComponent, ButtonComponent],
+  imports: [FormField, InputComponent, SelectComponent, TextareaComponent, ButtonComponent],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
-  form = {
+  // Signal Forms: Model + Form
+  readonly contactFormModel = signal({
     firstName: 'Minh',
     lastName: 'Trần',
     phone: '0912345678',
     email: 'minh.tran@edmicro.vn',
     subject: 'thpt',
     message: 'Tôi muốn tư vấn lộ trình 9+.'
-  };
+  });
+
+  readonly contactForm = form(this.contactFormModel);
 
   onSubmit(): void {
-    console.log('Submitted form data:', this.form);
+    console.log('Submitted form data:', this.contactForm().value());
   }
 }`;
 
