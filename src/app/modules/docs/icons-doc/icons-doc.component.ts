@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
+import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
@@ -21,14 +22,6 @@ interface BrowserIcon {
   styleLabel?: string;
   keywords?: string[];
   isMulticolor?: boolean;
-  assetPath?: string;
-}
-
-interface IconCatalog {
-  prefix: string;
-  styles: Record<string, string>;
-  icons: [name: string, category: string, style: string][];
-  metadata?: Record<string, { keywords?: string[]; isMulticolor?: boolean }>;
 }
 
 @Component({
@@ -508,7 +501,7 @@ export class IconsDocComponent {
       label: 'Solar',
       description: 'Bộ icon chính cho sản phẩm Ôn Luyện',
       count: '7.608',
-      styles: '6 kiểu',
+      styles: '6 kiểu nét',
       license: '480 Design · CC BY 4.0',
     },
     {
@@ -522,18 +515,18 @@ export class IconsDocComponent {
     {
       id: 'lucide',
       label: 'Lucide',
-      description: 'Nét stroke 24px, bù 1.347 tên ba bộ kia không có',
+      description: 'Nét stroke sắc nét, bù 1.347 tên ba bộ kia không có',
       count: '1.829',
-      styles: '1 kiểu',
+      styles: 'Regular',
       license: 'Lucide Contributors · ISC',
     },
     {
       id: 'olkit',
-      label: 'OLKit hiện tại',
+      label: 'OLKit',
       description: 'Dùng mã olkit:* và giữ tương thích với tên cũ',
       count: '443',
-      styles: '3 kiểu',
-      license: 'Nội bộ',
+      styles: '3 kiểu nét',
+      license: 'EDMICRO · Nội bộ',
     },
   ];
 
@@ -643,30 +636,63 @@ export class IconsDocComponent {
     }
     this.loading.set(true);
     try {
-      const response = await fetch(`assets/iconify/${collection}/catalog.json`);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const catalog = (await response.json()) as IconCatalog;
+      // Lazy load metadata từ registry thay vì fetch JSON
+      const metadata = await this.loadMetadata(collection);
       if (currentRequest !== this.requestId) return;
+      
       const labels = new Map(
-        Object.entries(catalog.styles).map(([id, label]) => [id || 'regular', label]),
+        Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
       );
-      const icons = catalog.icons.map<BrowserIcon>(([name, category, style]) => ({
-        id: `${catalog.prefix}:${name}`,
-        name,
-        label: this.toLabel(name),
-        category,
-        style,
-        styleLabel: labels.get(style) ?? this.toLabel(style),
-        keywords: catalog.metadata?.[name]?.keywords,
-        isMulticolor: catalog.metadata?.[name]?.isMulticolor,
+      const icons = metadata.icons.map<BrowserIcon>((icon) => ({
+        id: `${metadata.prefix}:${icon.name}`,
+        name: icon.name,
+        label: this.toLabel(icon.name),
+        category: icon.category,
+        style: icon.style,
+        styleLabel: labels.get(icon.style) ?? this.toLabel(icon.style),
+        keywords: icon.keywords,
+        isMulticolor: icon.isMulticolor,
       }));
       this.styleLabelCache.set(collection, labels);
       this.catalogCache.set(collection, icons);
       this.allIcons.set(icons);
-    } catch {
+    } catch (error) {
+      console.error(`Failed to load ${collection} metadata:`, error);
       if (currentRequest === this.requestId) this.loadError.set(true);
     } finally {
       if (currentRequest === this.requestId) this.loading.set(false);
+    }
+  }
+
+  /**
+   * Lazy load metadata từ registry (tree-shakeable)
+   */
+  private async loadMetadata(collection: IconCollectionId): Promise<IconMetadata> {
+    switch (collection) {
+      case 'solar': {
+        const { SOLAR_METADATA } = await import(
+          '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata'
+        );
+        return SOLAR_METADATA;
+      }
+      case 'mynaui': {
+        const { MYNAUI_METADATA } = await import(
+          '../../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata'
+        );
+        return MYNAUI_METADATA;
+      }
+      case 'olkit': {
+        const { OLKIT_METADATA } = await import(
+          '../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata'
+        );
+        return OLKIT_METADATA;
+      }
+      case 'lucide': {
+        const { LUCIDE_METADATA } = await import(
+          '../../../../../projects/olkit/src/lib/icon/registries/lucide.metadata'
+        );
+        return LUCIDE_METADATA;
+      }
     }
   }
 

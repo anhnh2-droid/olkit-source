@@ -11,6 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '@edmicro/olkit';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import type { IconMetadata } from '../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
 /** Một prop có thể chỉnh trong playground. */
 export interface PlaygroundControl {
@@ -310,16 +311,53 @@ export class ViDuComponent {}`;
     }
     this.iconLoading.set(true);
     try {
-      const res = await fetch(`assets/iconify/${id}/catalog.json`);
-      if (!res.ok) return;
-      const data = (await res.json()) as { icons: [string, string, string][] };
-      const ds = data.icons.map(([name, category, style]) => ({ name, category, style }));
+      // Lazy load metadata từ registry tree-shakeable
+      const metadata = await this.loadMetadata(id);
+      const ds = metadata.icons.map((icon) => ({
+        name: icon.name,
+        category: icon.category,
+        style: icon.style,
+      }));
       this.cacheCatalog.set(id, ds);
       this.iconList.set(ds);
     } catch {
       // Không nạp được thì popup để trống, người dùng vẫn gõ tay được.
     } finally {
       this.iconLoading.set(false);
+    }
+  }
+
+  /**
+   * Lazy load metadata từ registry (tree-shakeable)
+   */
+  private async loadMetadata(collection: string): Promise<IconMetadata> {
+    switch (collection) {
+      case 'solar': {
+        const { SOLAR_METADATA } = await import(
+          '../../../../projects/olkit/src/lib/icon/registries/solar.metadata'
+        );
+        return SOLAR_METADATA;
+      }
+      case 'mynaui': {
+        const { MYNAUI_METADATA } = await import(
+          '../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata'
+        );
+        return MYNAUI_METADATA;
+      }
+      case 'olkit': {
+        const { OLKIT_METADATA } = await import(
+          '../../../../projects/olkit/src/lib/icon/registries/olkit.metadata'
+        );
+        return OLKIT_METADATA;
+      }
+      case 'lucide': {
+        const { LUCIDE_METADATA } = await import(
+          '../../../../projects/olkit/src/lib/icon/registries/lucide.metadata'
+        );
+        return LUCIDE_METADATA;
+      }
+      default:
+        throw new Error(`Unknown collection: ${collection}`);
     }
   }
 

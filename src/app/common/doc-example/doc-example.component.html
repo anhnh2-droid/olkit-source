@@ -93,7 +93,7 @@
   </div>
 
   <!-- Live Preview Area -->
-  <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
+  <div class="relative p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
     <!-- Không còn cảnh báo "khung chỉ thu hẹp bề rộng": iframe bên dưới có
          viewport riêng nên breakpoint md:/lg: chạy đúng. Giữ một dòng ghi khổ
          đang xem để người đọc biết mình đang ở đâu. -->
@@ -112,9 +112,14 @@
       #khungNoiDung
       [class]="previewContainerClass()"
       [style]="previewStyle()"
+      class="transition-opacity duration-200"
       [class.pointer-events-none]="!!srcdoc()"
       [class.absolute]="!!srcdoc()"
+      [class.top-0]="!!srcdoc()"
+      [class.left-0]="!!srcdoc()"
+      [class.opacity-0]="!!srcdoc()"
       [class.invisible]="!!srcdoc()"
+      [class.z-[-1]]="!!srcdoc()"
       [attr.aria-hidden]="!!srcdoc() || null"
     >
       <ng-content />
@@ -130,7 +135,7 @@
       <iframe
         #khungIframe
         [style.width.px]="viewport() === 'mobile' ? 375 : 768"
-        class="mx-auto block h-[32rem] max-w-full rounded-lg border border-default bg-neutral-secondary shadow-md transition-all duration-300 box-content"
+        class="mx-auto block h-[32rem] max-w-full rounded-lg border border-default bg-neutral-secondary shadow-md transition-all duration-300 animate-in fade-in zoom-in-95 box-content"
         title="Xem trước ở khổ {{ viewport() === 'mobile' ? '375px' : '768px' }}"
       ></iframe>
     }
