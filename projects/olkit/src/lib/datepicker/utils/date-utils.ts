@@ -91,7 +91,7 @@ export function isBetween(
   date: Date,
   start: Date | null | undefined,
   end: Date | null | undefined,
-  inclusive = true
+  inclusive = true,
 ): boolean {
   if (!start || !end) return false;
   const time = startOfDay(date).getTime();
@@ -110,7 +110,7 @@ export function isDateDisabled(
   maxDate?: Date | null,
   daysDisabled?: number[] | null,
   datesDisabled?: Date[] | null,
-  datesEnabled?: Date[] | null
+  datesEnabled?: Date[] | null,
 ): boolean {
   const target = startOfDay(date).getTime();
 
@@ -224,7 +224,7 @@ export function generateMonthMatrix(
     daysDisabled?: number[] | null;
     datesDisabled?: Date[] | null;
     datesEnabled?: Date[] | null;
-  } = {}
+  } = {},
 ): DayCell[][] {
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -282,7 +282,7 @@ export function generateMonthMatrix(
         options.maxDate,
         options.daysDisabled,
         options.datesDisabled,
-        options.datesEnabled
+        options.datesEnabled,
       );
 
       row.push({
@@ -310,7 +310,7 @@ export function generateMonthsMatrix(
   viewDate: Date,
   selectedDate?: Date | null,
   minDate?: Date | null,
-  maxDate?: Date | null
+  maxDate?: Date | null,
 ): MonthCell[][] {
   const currentYear = viewDate.getFullYear();
   const now = new Date();
@@ -320,8 +320,9 @@ export function generateMonthsMatrix(
   const cells: MonthCell[] = [];
   for (let i = 0; i < 12; i++) {
     const isCurrMonth = isThisYear && currentMonthIdx === i;
-    const isSelected =
-      selectedDate ? selectedDate.getFullYear() === currentYear && selectedDate.getMonth() === i : false;
+    const isSelected = selectedDate
+      ? selectedDate.getFullYear() === currentYear && selectedDate.getMonth() === i
+      : false;
 
     let isDisabled = false;
     if (minDate && new Date(currentYear, i + 1, 0) < startOfDay(minDate)) {
@@ -352,7 +353,7 @@ export function generateYearsMatrix(
   viewDate: Date,
   selectedDate?: Date | null,
   minDate?: Date | null,
-  maxDate?: Date | null
+  maxDate?: Date | null,
 ): { startYear: number; endYear: number; matrix: YearCell[][] } {
   const currentYear = viewDate.getFullYear();
   // Decade calculation: e.g. 2020-2031 (12 years in 4x3 grid)

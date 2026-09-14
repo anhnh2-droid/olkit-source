@@ -1,15 +1,35 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewChild,
+  computed,
+  input,
+  model,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
+
+let nextRichTextEditorId = 0;
 
 @Component({
   selector: 'ol-rich-text-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './rich-text-editor.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RichTextEditorComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-rich-text-editor-${nextRichTextEditorId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly value = model<string>('');
   readonly content = model<string>('');
   readonly label = input<string>('');
@@ -45,7 +65,10 @@ export class RichTextEditorComponent {
 
     setTimeout(() => {
       textarea.focus();
-      textarea.setSelectionRange(start + prefix.length, start + prefix.length + selectedText.length);
+      textarea.setSelectionRange(
+        start + prefix.length,
+        start + prefix.length + selectedText.length,
+      );
     }, 0);
   }
 

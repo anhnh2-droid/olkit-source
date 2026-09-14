@@ -13,6 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type AutocompleteSize = 'sm' | 'md' | 'lg';
@@ -34,7 +35,7 @@ let uniqueAutocompleteId = 0;
 @Component({
   selector: 'ol-autocomplete',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './autocomplete.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
@@ -53,7 +54,12 @@ export class AutocompleteComponent implements ControlValueAccessor {
   readonly labelKey = input<string>('label');
   readonly valueKey = input<string>('value');
   readonly multiple = input<boolean>(false);
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly loading = input<boolean>(false);
   readonly size = input<AutocompleteSize>('md');
@@ -73,6 +79,21 @@ export class AutocompleteComponent implements ControlValueAccessor {
 
   private readonly generatedId = `ol-autocomplete-${uniqueAutocompleteId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
+  /** Id của mục đang được đánh dấu — trình đọc màn hình đọc mục này khi
+   *  người dùng dùng phím mũi tên (WAI-ARIA combobox pattern). */
+  readonly activeOptionId = computed(() => {
+    const idx = this.activeIndex();
+    return idx >= 0 ? `${this.listboxId()}-option-${idx}` : null;
+  });
+
+  optionId(index: number): string {
+    return `${this.listboxId()}-option-${index}`;
+  }
 
   readonly searchQuery = signal<string>('');
   readonly isOpen = signal<boolean>(false);
@@ -226,7 +247,9 @@ export class AutocompleteComponent implements ControlValueAccessor {
   }
 
   getDisplayLabelForValue(val: any): string {
-    const found = (this.options() || []).find((opt) => this.areValuesEqual(this.getItemValue(opt), val));
+    const found = (this.options() || []).find((opt) =>
+      this.areValuesEqual(this.getItemValue(opt), val),
+    );
     return found ? this.getItemLabel(found) : `${val}`;
   }
 
@@ -246,7 +269,7 @@ export class AutocompleteComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // Handled by signal input
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

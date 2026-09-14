@@ -142,8 +142,14 @@ Dựa trên hệ thống lưới **4px Base Grid**:
 - `--radius`: `8px` (Default UI elements, Input, Tooltip)
 - `--radius-base` / `--radius-md`: `12px` (Standard Cards, Modal, Dialog)
 - `--radius-lg`: `16px` (Large cards, feature block)
-- `--radius-xl`: `20px` (Hero containers)
+- `--radius-xl`: `24px` (Hero containers)
 - `--radius-2xl`: `24px` (Surface wrapper)
+
+> `xl` và `2xl` **cùng 24px là đúng Figma**, không phải lỗi sao chép: trong
+> collection `Themes`, cả `border/border-radius/rounded-xl` lẫn `rounded-2xl`
+> đều alias tới cùng một primitive `rounded-3xl` = 24. Tài liệu này từng ghi
+> `xl: 20px` — sai, đã đối chiếu Figma ngày 2026-09-13 và sửa. Thang trong
+> `tokens.css` khớp Figma **12/12 token**, không có giá trị nào lệch.
 - `--radius-3xl`: `32px` (Pill containers)
 - `--radius-full`: `9999px` (Pill buttons, Avatars, Badges tròn)
 
@@ -174,8 +180,9 @@ Dựa trên hệ thống lưới **4px Base Grid**:
 ## 7. BIỂU TƯỢNG (ICONS) & COMPONENT `<ol-icon>`
 
 - **Figma Token Nodes**: `#3210:20947` (Toàn bộ kho icon Ôn Luyện) & `#4124:3689` (Biểu tượng loại tệp).
-- **Thư viện Icon Component**: Đã đóng gói thành module `@edmicro/olkit` ([`icon.component.ts`](file:///d:/EDMICRO/ONLUYEN-V4/olkit-source/projects/olkit/src/lib/icon/icon.component.ts)).
-- **Cấu trúc dữ liệu Vector SVG**: Lưu trữ tập trung tại [`icons.data.ts`](file:///d:/EDMICRO/ONLUYEN-V4/olkit-source/projects/olkit/src/lib/icon/icons.data.ts) với `OL_ICONS` dataset đầy đủ:
+- **Thư viện Icon Component**: Đã đóng gói thành module `@edmicro/olkit` (`projects/olkit/src/lib/icon/icon.component.ts`).
+- **Cấu trúc dữ liệu Vector SVG**: SVG nằm trong `projects/olkit/src/lib/icon/collections/<bộ>/` và tra qua `registries/<bộ>.registry.ts` — bốn bộ (`olkit` · `solar` · `mynaui` · `lucide`), tổng **13.179 khoá**, mỗi bộ là một chunk nạp trễ riêng. Xem `documents/base/icons.md`.
+  > Bản trước của mục này ghi "lưu trữ tập trung tại `icons.data.ts` với `OL_ICONS`" — cả file lẫn hằng đó **đã bị xoá**. Nhóm icon Ôn Luyện liệt kê dưới đây vẫn đúng, nay nằm trong bộ `olkit`:
   - **1. Biểu tượng loại tệp Ôn Luyện (File Types)**: `file-docx`, `file-pdf`, `file-xlsx`, `file-pptx`, `file-audio`, `file-video`, `file-photo`, `file-zip`, `file-3d`.
   - **2. Biểu tượng thương hiệu & Trí tuệ nhân tạo (Brand & AI)**: `onluyen-ai` (Magic Gradient), `onluyen-logo`.
   - **3. Nền tảng (Foundation)**: `palette`, `book-open`, `ruler`, `box-shadow`, `grid-ruler`, `sparkles`, `grid`, `brush`, `shield`.

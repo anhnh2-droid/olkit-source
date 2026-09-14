@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type CardVariant = 'default' | 'flat' | 'outline' | 'interactive' | 'selected' | 'disabled';
@@ -25,5 +25,10 @@ export class CardComponent {
   readonly interactive = input<boolean>(false);
   readonly selected = input<boolean>(false);
   readonly disabled = input<boolean>(false);
-}
 
+  /**
+   * `flat` và `outline` đều được bảng API mô tả là "không bóng" — gộp một chỗ
+   * để năm binding bóng không phải lặp lại điều kiện.
+   */
+  readonly khongBong = computed(() => this.variant() === 'flat' || this.variant() === 'outline');
+}

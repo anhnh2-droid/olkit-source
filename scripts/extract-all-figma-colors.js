@@ -6,9 +6,9 @@ const ROOT_NODE = '0-1';
 
 // Các node ID của từng thang màu (sẽ được lấy từ API)
 const COLOR_SCALES = {
-  brand: '5201-22287',      // Thang · Thương hiệu
-  gray: '5201-22348',       // Thang · Trung tính  
-  slate: null,              // Cần tìm
+  brand: '5201-22287', // Thang · Thương hiệu
+  gray: '5201-22348', // Thang · Trung tính
+  slate: null, // Cần tìm
   zinc: null,
   neutral: null,
   stone: null,

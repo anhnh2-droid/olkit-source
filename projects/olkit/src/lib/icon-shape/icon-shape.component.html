@@ -1,12 +1,16 @@
+<!-- Figma ol-icon-shape (#1149:56578): cả White và Gray dùng text-body.
+     Hai [class.text-body] riêng sẽ bị Angular gộp làm một binding và cái sau
+     thắng, nên phải gộp điều kiện bằng ||.
+
+     Bo góc: đọc đủ 84 variant Figma — Square bo 12px ở MỌI size, Circle luôn
+     tròn. Không có thang bo góc nào. Sáu dòng cũ khai ba [class.rounded-md]
+     trùng tên nên Angular chỉ giữ dòng cuối; `sm` và `lg` mất bo góc hoàn toàn
+     (đo ra 0px). Chú thích phải nằm NGOÀI thẻ mở — đặt giữa danh sách thuộc
+     tính là hỏng build. -->
 <div
   class="inline-flex items-center justify-center shrink-0 leading-none select-none"
   [class.rounded-full]="type() === 'circle'"
-  [class.rounded]="type() === 'square' && size() === 'xs'"
-  [class.rounded-md]="type() === 'square' && size() === 'sm'"
-  [class.rounded-lg]="type() === 'square' && size() === 'base'"
-  [class.rounded-xl]="type() === 'square' && size() === 'lg'"
-  [class.rounded-2xl]="type() === 'square' && size() === 'xl'"
-  [class.rounded-3xl]="type() === 'square' && size() === '2xl'"
+  [class.rounded-md]="type() === 'square'"
   [class.w-4]="size() === 'xs'"
   [class.h-4]="size() === 'xs'"
   [class.w-6]="size() === 'sm'"
@@ -19,44 +23,25 @@
   [class.h-16]="size() === 'xl'"
   [class.w-24]="size() === '2xl'"
   [class.h-24]="size() === '2xl'"
-  [class.bg-[#F5F8FF]]="color() === 'brand'"
-  [class.dark:bg-[#1E293B]]="color() === 'brand'"
-  [class.text-[#2B4182]]="color() === 'brand'"
-  [class.dark:text-[#A3BAFF]]="color() === 'brand'"
-  [class.bg-white]="color() === 'white'"
-  [class.dark:bg-gray-800]="color() === 'white'"
+  [class.bg-brand-softer]="color() === 'brand'"
+  [class.text-fg-brand]="color() === 'brand'"
+  [class.bg-neutral-primary-medium]="color() === 'white'"
   [class.border]="color() === 'white'"
-  [class.border-[#E5E7EB]]="color() === 'white'"
-  [class.dark:border-gray-700]="color() === 'white'"
-  [class.text-[#4A5565]]="color() === 'white'"
-  [class.dark:text-[#D1D5DB]]="color() === 'white'"
-  [class.bg-[#1E2939]]="color() === 'dark'"
-  [class.dark:bg-[#0F172A]]="color() === 'dark'"
+  [class.border-default-medium]="color() === 'white'"
+  [class.bg-dark]="color() === 'dark'"
   [class.text-white]="color() === 'dark'"
-  [class.bg-[#FEF0F2]]="color() === 'red'"
-  [class.dark:bg-[#450A0A]]="color() === 'red'"
-  [class.text-[#C70036]]="color() === 'red'"
-  [class.dark:text-[#FCA5A5]]="color() === 'red'"
-  [class.bg-[#F3F4F6]]="color() === 'gray'"
-  [class.dark:bg-[#1F2937]]="color() === 'gray'"
-  [class.text-[#4A5565]]="color() === 'gray'"
-  [class.dark:text-[#D1D5DB]]="color() === 'gray'"
-  [class.bg-[#ECFDF5]]="color() === 'green'"
-  [class.dark:bg-[#064E3B]]="color() === 'green'"
-  [class.text-[#007A55]]="color() === 'green'"
-  [class.dark:text-[#6EE7B7]]="color() === 'green'"
-  [class.bg-[#FFF8F1]]="color() === 'yellow'"
-  [class.dark:bg-[#451A03]]="color() === 'yellow'"
-  [class.text-[#FF5A1F]]="color() === 'yellow'"
-  [class.dark:text-[#FCD34D]]="color() === 'yellow'"
+  [class.bg-danger-soft]="color() === 'red'"
+  [class.text-fg-danger-strong]="color() === 'red'"
+  [class.bg-neutral-tertiary]="color() === 'gray'"
+  [class.text-body]="color() === 'white' || color() === 'gray'"
+  [class.bg-success-soft]="color() === 'green'"
+  [class.text-fg-success-strong]="color() === 'green'"
+  [class.bg-warning-soft]="color() === 'yellow'"
+  [class.text-fg-warning]="color() === 'yellow'"
 >
   @if (icon()) {
-    <ol-icon
-      [name]="icon()"
-      [size]="iconSize()"
-    />
+    <ol-icon [name]="icon()" [size]="iconSize()" />
   } @else {
     <ng-content />
   }
 </div>
-

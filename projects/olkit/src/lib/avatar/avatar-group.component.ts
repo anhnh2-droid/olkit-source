@@ -14,4 +14,3 @@ export class AvatarGroupComponent {
   readonly counter = input<string | number | null>(null);
   readonly counterAriaLabel = input<string>('Thành viên khác');
 }
-

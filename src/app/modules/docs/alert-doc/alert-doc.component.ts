@@ -1,25 +1,116 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAlertComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-alert-doc',
   standalone: true,
   imports: [
+    DocPlaygroundComponent,
     CommonModule,
     FormsModule,
     OlAlertComponent,
     ButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertDocComponent {
+  /**
+   * Năm `AlertType`, đo DOM trên /alerts — **không giá trị nào trùng màu**:
+   * info #F5F8FF · success #ECFDF5 · warning #FFFBEB · danger #FEF0F2 ·
+   * neutral #F9FAFB. Khác `BadgeTheme` (khai 11, thật 6).
+   */
+  readonly matrixTypes = ['info', 'success', 'warning', 'danger', 'neutral'];
+
+  /** Bốn kiểu tô, đo DOM: subtle nền nhạt · solid nền đặc · bordered nền trắng viền màu · accent-left vạch trái. */
+  readonly matrixVariants = ['subtle', 'solid', 'bordered', 'accent-left'];
+
+  readonly matrixLayouts = ['default', 'complex', 'small', 'border-top'];
+
+  readonly typeHints: Record<string, string> = {
+    info: 'Thông tin trung tính, không đòi hành động',
+    success: 'Việc đã xong, đã lưu, đã duyệt',
+    warning: 'Cần chú ý nhưng chưa hỏng',
+    danger: 'Lỗi, mất dữ liệu, thao tác nguy hiểm',
+    neutral: 'Ghi chú nền, không mang sắc thái',
+  };
+
+  /**
+   * `layout="small"` **cố ý không render `title`** — nhánh
+   * `@else if (layout() !== 'small')` loại nó ra. Truyền title vào thì cảnh báo
+   * hiện ra rỗng mà build vẫn xanh, nên ma trận này đưa chữ qua nội dung lồng.
+   */
+  readonly layoutHints: Record<string, string> = {
+    default: 'Icon + tiêu đề + nội dung',
+    complex: 'Thêm hàng nút hành động',
+    small: 'Một dòng — KHÔNG render title, chữ phải đi qua nội dung lồng',
+    'border-top': 'Vạch màu ở cạnh trên thay vì viền quanh',
+  };
+
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-alert. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      type: 'select',
+      options: ['info', 'success', 'warning', 'danger', 'neutral'],
+      value: 'info',
+      default: 'info',
+    },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['subtle', 'solid', 'bordered', 'accent-left'],
+      value: 'subtle',
+      default: 'subtle',
+    },
+    { name: 'title', type: 'text', value: 'Tiêu đề thông báo', default: '' },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+      value: 'lg',
+      default: 'lg',
+    },
+    { name: 'dismissible', type: 'boolean', value: false, default: false },
+    {
+      name: 'layout',
+      type: 'select',
+      options: ['default', 'complex', 'small', 'border-top'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'badge', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    type: 'info',
+    variant: 'subtle',
+    title: 'Tiêu đề thông báo',
+    rounded: 'lg',
+    dismissible: false,
+  });
+
   // Playground controls
   readonly alertType = signal<'info' | 'success' | 'warning' | 'danger' | 'neutral'>('success');
   readonly alertVariant = signal<'subtle' | 'solid' | 'bordered' | 'accent-left'>('subtle');
@@ -88,6 +179,42 @@ import { OlAlertComponent } from '@edmicro/olkit';
   templateUrl: './alert-types-demo.html',
 })
 export class AlertTypesDemoComponent {}`;
+
+  // 2b. Layout — khớp property Type của Figma
+  readonly layoutHtml = `<!-- Default: icon, tiêu đề và nội dung xếp ngang -->
+<ol-alert type="info" title="Thông tin kỳ thi">
+  Cổng thi thử mở từ 15/09 đến hết 20/09.
+</ol-alert>
+
+<!-- Small: dải hẹp một dòng, có nhãn tròn ở đầu -->
+<ol-alert type="warning" layout="small" badge="Mới">
+  Còn 5 phút để nộp bài.
+</ol-alert>
+
+<!-- Border top: viền dày ở cạnh trên -->
+<ol-alert type="danger" layout="border-top" title="Mất kết nối">
+  Câu trả lời đang được lưu tạm trên thiết bị.
+</ol-alert>
+
+<!-- Complex: tiêu đề, nội dung và hàng nút hành động -->
+<ol-alert type="success" layout="complex" title="Đã nộp bài" dismissible>
+  Bài làm của bạn đã được ghi nhận lúc 14:32.
+  <div alertActions>
+    <ol-button size="xs" color="success">Xem kết quả</ol-button>
+  </div>
+</ol-alert>`;
+
+  readonly layoutTs = `import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-alert-layout-demo',
+  standalone: true,
+  imports: [CommonModule, OlAlertComponent, ButtonComponent],
+  templateUrl: './alert-layout-demo.html',
+})
+export class AlertLayoutDemoComponent {}`;
 
   // 3. Alert Variants
   readonly variantsHtml = `<!-- Subtle (Mặc định - Nền pastel dịu nhẹ) -->
@@ -204,7 +331,8 @@ export class CustomIconAlertDemoComponent {}`;
       name: 'type',
       type: "'info' | 'success' | 'warning' | 'danger' | 'neutral'",
       default: "'info'",
-      description: 'Phân loại mức độ cảnh báo (Thông tin, Thành công, Cảnh báo, Nguy hiểm, Trung tính).',
+      description:
+        'Phân loại mức độ cảnh báo (Thông tin, Thành công, Cảnh báo, Nguy hiểm, Trung tính).',
     },
     {
       name: 'variant',

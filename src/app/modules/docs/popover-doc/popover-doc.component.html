@@ -1,0 +1,194 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bảng nổi (Popover)</h1>
+    <app-figma-link nodeId="3303:16685" />
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Bảng nhỏ nổi cạnh một nút, chứa nội dung phụ trợ hoặc thao tác nhanh. Khác chú thích ở chỗ bảng
+    nổi giữ được tiêu điểm bàn phím và chứa được nội dung tương tác.
+  </p>
+</header>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-popover"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-popover"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-popover
+    [closeDelay]="$any(pgState()['closeDelay'])"
+    [closeOnOutsideClick]="$any(pgState()['closeOnOutsideClick'])"
+    [closeOnEscape]="$any(pgState()['closeOnEscape'])"
+    [isOpen]="$any(pgState()['isOpen'])"
+    [title]="$any(pgState()['title'])"
+    [placement]="$any(pgState()['placement'])"
+    [trigger]="$any(pgState()['trigger'])"
+    [offset]="$any(pgState()['offset'])"
+    [openDelay]="$any(pgState()['openDelay'])"
+  >
+    <ol-button trigger color="tertiary">Mở bảng nổi</ol-button>
+    <p class="text-sm text-body">Đọc kỹ đề trước khi chọn đáp án.</p>
+  </ol-popover>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Bảng nổi neo vào một phần tử, mở khi bấm hoặc rê chuột."
+  [nenDung]="[
+    'Chú thích dài hơn một dòng, có thể chứa nút',
+    'Menu nhỏ gắn với một nút cụ thể',
+    'Xem nhanh chi tiết mà không rời trang',
+  ]"
+  [khongNen]="[
+    'Chỉ cần một câu chú thích ngắn',
+    'Danh sách lựa chọn để chọn một mục',
+    'Nội dung dài phải cuộn',
+  ]"
+  [dungThay]="[
+    { ten: 'Tooltip', duong: '/tooltip', vi: 'một câu ngắn, chỉ hiện khi rê chuột' },
+    { ten: 'Dropdown', duong: '/dropdown', vi: 'danh sách lựa chọn' },
+    { ten: 'Drawer', duong: '/drawer', vi: 'nội dung dài' },
+  ]"
+/>
+
+<!-- 1. Hướng dẫn & quy chuẩn -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Figma <code class="font-mono">ol-popover</code> có trục Position bốn hướng; nút kích hoạt là
+      thẻ <code class="font-mono">&lt;button&gt;</code> thật nên Enter và Space chạy sẵn.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Xem nhanh hồ sơ giáo viên · Giải thích tiêu chí chấm điểm · Thao tác nhanh trên một dòng bảng
+      · Gợi ý mẹo làm bài.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nội dung chỉ đọc và ngắn thì dùng chú thích (Tooltip) nhẹ hơn. Bảng nổi dành cho nội dung có
+      thao tác hoặc nhiều dòng.
+    </p>
+  </div>
+</div>
+
+<!-- 2. Dùng cơ bản -->
+<app-doc-example
+  title="1. Dùng cơ bản"
+  description="Nút kích hoạt đặt vào slot [trigger], nội dung đặt ở slot mặc định."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <ol-popover title="Mẹo làm bài">
+    <ol-button trigger color="tertiary">Xem mẹo</ol-button>
+    <p class="text-sm text-body">Đọc kỹ đề trước khi chọn đáp án.</p>
+  </ol-popover>
+</app-doc-example>
+
+<!-- 3. Bốn hướng -->
+<app-doc-example
+  title="2. Bốn hướng mở"
+  description="Trục Position của Figma: trên · dưới · trái · phải."
+  [htmlCode]="placementHtml"
+>
+  <div class="flex flex-wrap items-center gap-8 py-10">
+    @for (huong of PLACEMENTS; track huong) {
+      <ol-popover [placement]="huong" [title]="'Hướng ' + huong">
+        <ol-button trigger color="tertiary">{{ huong }}</ol-button>
+        <p class="text-sm text-body">Bảng nổi mở về phía {{ huong }} của nút.</p>
+      </ol-popover>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 4. Mở khi rê chuột -->
+<app-doc-example
+  title="3. Mở khi rê chuột"
+  description="trigger=hover giữ bảng mở khi chuột còn nằm trên nút hoặc trên chính bảng."
+  [htmlCode]="hoverHtml"
+>
+  <ol-popover trigger="hover" title="Mở khi rê chuột">
+    <ol-button trigger color="tertiary">Rê chuột vào đây</ol-button>
+    <p class="text-sm text-body">Bảng đóng lại khi chuột rời khỏi cả nút lẫn bảng.</p>
+  </ol-popover>
+</app-doc-example>
+
+<!-- 5. Hover có độ trễ -->
+<app-doc-example
+  title="4. Hover có độ trễ (hover-card)"
+  description="Không có độ trễ thì bảng bật tắt liên tục khi con trỏ đi ngang qua, và không kịp rê từ nút sang nội dung. Đặt openDelay/closeDelay là thành một hover-card đúng nghĩa — đó là toàn bộ khác biệt, không cần component riêng."
+  [htmlCode]="delayHtml"
+>
+  <div class="flex flex-wrap items-center gap-8">
+    <ol-popover trigger="hover" title="Không độ trễ">
+      <ol-button trigger color="tertiary">Rê nhanh qua đây</ol-button>
+      <p class="text-sm text-body">Mở và đóng ngay lập tức.</p>
+    </ol-popover>
+
+    <ol-popover trigger="hover" [openDelay]="200" [closeDelay]="150" title="Có độ trễ">
+      <ol-button trigger color="brand">Rê nhanh qua đây</ol-button>
+      <p class="text-sm text-body">Chờ 200ms mới mở, rời đi thì chờ 150ms mới đóng.</p>
+    </ol-popover>
+  </div>
+</app-doc-example>
+
+<!-- 6. Nội dung có cấu trúc -->
+<app-doc-example
+  title="4. Nội dung có cấu trúc"
+  description="ol-popover-content chia sẵn phần tiêu đề, thân và chân theo Figma ol-popover-content."
+  [htmlCode]="structuredHtml"
+>
+  <ol-popover title="Hồ sơ giáo viên">
+    <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
+
+    <ol-popover-content heading="Nguyễn Văn A" [hasFooter]="true">
+      <p class="text-sm text-body">Giáo viên Toán — 12 năm kinh nghiệm.</p>
+    </ol-popover-content>
+  </ol-popover>
+</app-doc-example>
+
+<!-- 6. API -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận Trigger × Placement"
+      description="Hai cách mở × bốn hướng neo. Bấm (hoặc di chuột) vào từng nút để thấy bảng nổi bung đúng phía."
+      rowLabel="Trigger / Placement"
+      [rows]="matrixTriggers"
+      [columns]="matrixPlacements"
+      [rowHints]="popoverTriggerHints"
+    >
+      <ng-template #cell let-cachMo let-huong="col">
+        <ol-popover [trigger]="$any(cachMo)" [placement]="$any(huong)" [title]="'Hướng ' + huong">
+          <ol-button trigger color="tertiary" size="sm">{{ huong }}</ol-button>
+          <p class="text-sm text-body">Bảng nổi mở về phía {{ huong }}.</p>
+        </ol-popover>
+      </ng-template>
+    </app-doc-variant-matrix>
+
+    <app-doc-api-table componentName="PopoverComponent (ol-popover)" [properties]="popoverApi" />
+  </div>
+  <div>
+    <app-doc-api-table
+      componentName="PopoverContentComponent (ol-popover-content)"
+      [properties]="contentApi"
+    />
+  </div>
+</div>

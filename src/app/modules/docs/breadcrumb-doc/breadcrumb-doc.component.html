@@ -1,32 +1,70 @@
-<!-- Header & About Frame (Figma #5247:4983) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400">ĐIỀU HƯỚNG</span>
+    <span class="text-xs font-semibold uppercase tracking-wider text-fg-brand">ĐIỀU HƯỚNG</span>
   </div>
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-bold tracking-tight text-heading">Đường dẫn (Breadcrumbs)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:24206</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đường dẫn (Breadcrumbs)</h1>
+    <app-figma-link nodeId="3284:24206" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Chỉ vị trí người dùng đang đứng trong cây nội dung.
   </p>
 </header>
 
+<!-- Header & About Frame (Figma #5247:4983) -->
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-breadcrumb"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-breadcrumb"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-breadcrumb
+    [contained]="$any(pgState()['contained'])"
+    [variant]="$any(pgState()['variant'])"
+    [separator]="$any(pgState()['separator'])"
+  >
+    <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+    <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>
+  </ol-breadcrumb>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Đường dẫn phân cấp cho biết đang ở đâu và quay lên bằng cách nào."
+  [nenDung]="[
+    'Cấu trúc lồng nhau từ ba cấp trở lên',
+    'Người dùng vào thẳng từ liên kết ngoài, cần biết vị trí',
+    'Cần quay lên cấp trên mà không dùng nút Back',
+  ]"
+  [khongNen]="[
+    'Trang web chỉ có một hai cấp',
+    'Điều hướng chính giữa các mục ngang hàng',
+    'Các bước trong một quy trình',
+  ]"
+  [dungThay]="[
+    { ten: 'Navbar', duong: '/navbar', vi: 'điều hướng chính ngang hàng' },
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước trong quy trình' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5247:4983) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-brand-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-brand" />
       <span>Trục & thuộc tính</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      <strong>Props:</strong> Type (Default · Background · With dropdown · With group buttons · Only buttons · With badge).
+      <strong>Props:</strong> Type (Default · Background · With dropdown · With group buttons · Only
+      buttons · With badge).
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="monitor" size="xs" class="text-emerald-600" />
+      <ol-icon name="monitor" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -34,13 +72,14 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Mục cuối là trang hiện tại, không bấm được — để màu text-body-subtle (#6B7280) và tắt dấu phân cách sau cùng.
+      Mục cuối là trang hiện tại, không bấm được — để màu text-body-subtle (#6B7280) và tắt dấu phân
+      cách sau cùng.
     </p>
   </div>
 </div>
@@ -55,10 +94,10 @@
     [tsCode]="defaultAndBackgroundTs"
   >
     <div class="space-y-6">
-      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+      <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-body-subtle mb-4">
           Type = Default (Figma #1148:31318)
-        </h4>
+        </h3>
         <ol-breadcrumb variant="default">
           <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
           <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
@@ -67,10 +106,10 @@
         </ol-breadcrumb>
       </div>
 
-      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+      <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-body-subtle mb-4">
           Type = Background (Figma #1148:31343)
-        </h4>
+        </h3>
         <ol-breadcrumb variant="background">
           <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
           <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
@@ -88,20 +127,17 @@
     [htmlCode]="withDropdownCode"
     [tsCode]="withDropdownTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/database">Cơ sở dữ liệu</ol-breadcrumb-item>
         <li class="inline-flex items-center">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
-          >
-            <ol-icon name="database" size="xs" />
-            <span>Ôn Luyện</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="database" size="xs" />
+            Ôn Luyện
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>
@@ -114,16 +150,16 @@
     [htmlCode]="withGroupButtonsCode"
     [tsCode]="withGroupButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <div class="flex items-center gap-3 flex-wrap">
-        <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-slate-700 overflow-hidden divide-x divide-gray-200 dark:divide-slate-700">
-          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+        <ol-button-group size="xs" color="gray">
+          <ol-button [iconOnly]="true" color="tertiary" ariaLabel="Lùi lại">
             <ol-icon name="chevron-left" size="xs" />
-          </button>
-          <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+          </ol-button>
+          <ol-button [iconOnly]="true" color="tertiary" ariaLabel="Tiếp theo">
             <ol-icon name="chevron-right" size="xs" />
-          </button>
-        </div>
+          </ol-button>
+        </ol-button-group>
 
         <ol-breadcrumb>
           <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
@@ -141,29 +177,23 @@
     [htmlCode]="onlyButtonsCode"
     [tsCode]="onlyButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <li class="inline-flex items-center gap-1.5">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-slate-800"
-          >
-            <ol-icon name="git-branch" size="xs" />
-            <span>onluyen.vn</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
-          <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
+          <ol-button size="xs" color="ghost">
+            <ol-icon leftIcon name="code-file" size="xs" />
+            onluyen.vn
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
+          <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
         </li>
 
         <li class="inline-flex items-center">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
-          >
-            <ol-icon name="database" size="xs" />
-            <span>Danh mục</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="database" size="xs" />
+            Danh mục
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>
@@ -176,25 +206,20 @@
     [htmlCode]="withBadgeCode"
     [tsCode]="withBadgeTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
         <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
         <ol-breadcrumb-item href="/dev">phát triển</ol-breadcrumb-item>
         <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
         <li class="inline-flex items-center gap-2 ml-1">
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300">
-            tài liệu
-          </span>
+          <ol-badge theme="brand" size="sm">tài liệu</ol-badge>
 
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
-          >
-            <ol-icon name="git-branch" size="xs" />
-            <span>Sửa lỗi #6597</span>
-            <ol-icon name="chevron-down" size="xs" />
-          </button>
+          <ol-button size="xs" color="tertiary">
+            <ol-icon leftIcon name="code-file" size="xs" />
+            Sửa lỗi #6597
+            <ol-icon rightIcon name="chevron-down" size="xs" />
+          </ol-button>
         </li>
       </ol-breadcrumb>
     </div>
@@ -207,35 +232,37 @@
     [htmlCode]="defaultAndBackgroundCode"
     [tsCode]="defaultAndBackgroundTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-body-subtle mb-4">
         Bảng đối chiếu 3 Trạng thái của Breadcrumb item
-      </h4>
+      </h3>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Initial -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
-          <span class="text-xs font-bold text-gray-500 uppercase">Status = Initial</span>
-          <div class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 font-medium">
+        <div class="p-4 rounded-md bg-neutral-secondary/60 border border-default space-y-2">
+          <span class="text-xs font-bold text-body-subtle uppercase">Status = Initial</span>
+          <div class="flex items-center gap-1.5 text-sm text-body font-medium">
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
-            <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
+            <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
           </div>
         </div>
 
         <!-- Hover -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
-          <span class="text-xs font-bold text-brand-600 uppercase">Status = Hover</span>
-          <div class="flex items-center gap-1.5 text-sm text-brand-600 dark:text-blue-400 font-medium">
+        <div class="p-4 rounded-md bg-neutral-secondary/60 border border-default space-y-2">
+          <span class="text-xs font-bold text-fg-brand uppercase">Status = Hover</span>
+          <div class="flex items-center gap-1.5 text-sm text-fg-brand font-medium">
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
-            <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
+            <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
           </div>
         </div>
 
         <!-- Active -->
-        <div class="p-4 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-2">
-          <span class="text-xs font-bold text-gray-400 uppercase">Status = Active (Trang hiện tại)</span>
-          <div class="flex items-center gap-1.5 text-sm text-gray-500 font-medium">
+        <div class="p-4 rounded-md bg-neutral-secondary/60 border border-default space-y-2">
+          <span class="text-xs font-bold text-fg-disabled uppercase"
+            >Status = Active (Trang hiện tại)</span
+          >
+          <div class="flex items-center gap-1.5 text-sm text-body-subtle font-medium">
             <ol-icon name="home" size="sm" />
             <span>Trang chủ</span>
           </div>
@@ -249,11 +276,36 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Component API (ol-breadcrumb)</h2>
-    <app-doc-api-table componentName="BreadcrumbComponent (ol-breadcrumb)" [properties]="breadcrumbApiProperties" />
+    <!-- Ma trận variant -->
+    <app-doc-variant-matrix
+      title="Ma trận Variant × Separator"
+      description="Sáu kiểu × bốn ký hiệu ngăn. only-buttons không dùng ký hiệu ngăn nên bốn cột của hàng đó ra hình giống nhau."
+      rowLabel="Variant / Separator"
+      [rows]="matrixVariants"
+      [columns]="matrixSeparators"
+      [rowHints]="variantHints"
+    >
+      <ng-template #cell let-bienThe let-ngan="col">
+        <ol-breadcrumb [variant]="$any(bienThe)" [separator]="$any(ngan)">
+          <ol-breadcrumb-item href="/">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item [current]="true">Bài tập</ol-breadcrumb-item>
+        </ol-breadcrumb>
+      </ng-template>
+    </app-doc-variant-matrix>
+
+    <app-doc-api-table
+      componentName="BreadcrumbComponent (ol-breadcrumb)"
+      [properties]="breadcrumbApiProperties"
+    />
   </div>
 
   <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Breadcrumb Item Component API (ol-breadcrumb-item)</h2>
-    <app-doc-api-table componentName="BreadcrumbItemComponent (ol-breadcrumb-item)" [properties]="breadcrumbItemApiProperties" />
+    <h2 class="text-xl font-bold text-heading mb-4">
+      Breadcrumb Item Component API (ol-breadcrumb-item)
+    </h2>
+    <app-doc-api-table
+      componentName="BreadcrumbItemComponent (ol-breadcrumb-item)"
+      [properties]="breadcrumbItemApiProperties"
+    />
   </div>
 </div>

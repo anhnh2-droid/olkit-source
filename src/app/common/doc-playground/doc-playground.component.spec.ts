@@ -1,0 +1,230 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, expect, it, beforeEach } from 'vitest';
+
+import { DocPlaygroundComponent, PlaygroundControl } from './doc-playground.component';
+
+describe('DocPlaygroundComponent', () => {
+  let fixture: ComponentFixture<DocPlaygroundComponent>;
+
+  const pg = (): DocPlaygroundComponent => fixture.componentInstance;
+
+  /**
+   * Phải đặt input qua `setInput`. Gán thuộc tính trên một component chủ bọc
+   * ngoài rồi `detectChanges()` KHÔNG lan xuống `input()` — đã đo bằng spec
+   * chẩn đoán riêng: lần đọc thứ hai vẫn trả giá trị khởi tạo.
+   */
+  const dat = (props: Record<string, unknown>): void => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [DocPlaygroundComponent] }).compileComponents();
+    fixture = TestBed.createComponent(DocPlaygroundComponent);
+    fixture.componentRef.setInput('tag', 'ol-button');
+    fixture.detectChanges();
+  });
+
+  describe('tên class trong code TypeScript sinh ra', () => {
+    /**
+     * Chín selector giữ tiền tố `Ol` trong tên class. Luật suy
+     * `ol-alert -> AlertComponent` sinh ra tên KHÔNG tồn tại; TypeScript báo
+     * `TS2724 ... Did you mean 'OlAlertComponent'?`. Người dùng copy code từ
+     * playground về sẽ lỗi build, mà trang docs vẫn xanh.
+     */
+    const RIENG: [string, string][] = [
+      ['ol-accordion', 'OlAccordionComponent'],
+      ['ol-accordion-item', 'OlAccordionItemComponent'],
+      ['ol-alert', 'OlAlertComponent'],
+      ['ol-banner', 'OlBannerComponent'],
+      ['ol-skeleton', 'OlSkeletonComponent'],
+      ['ol-speed-dial', 'OlSpeedDialComponent'],
+      ['ol-toast', 'OlToastComponent'],
+      ['ol-toast-container', 'OlToastContainerComponent'],
+      ['ol-tooltip-internal', 'OlTooltipComponent'],
+    ];
+
+    it.each(RIENG)('%s dùng tên class thật %s', (tag, ten) => {
+      dat({ tag: tag });
+      const ts = pg().generatedTs();
+      expect(ts).toContain(`import { ${ten} } from '@edmicro/olkit'`);
+      expect(ts).toContain(`imports: [${ten}]`);
+    });
+
+    /**
+     * Đối chứng âm. Phải khoá theo RANH GIỚI từ: `'AlertComponent }'` là chuỗi
+     * con của `'OlAlertComponent }'` nên `toContain` báo sai — cùng họ bẫy
+     * "kiểm chuỗi thô" đã ghi ở [[kiem-class-sinh-css-bang-chuoi-tho]].
+     */
+    it('không sinh tên suy sai cho ol-alert', () => {
+      dat({ tag: 'ol-alert' });
+      const ts = pg().generatedTs();
+      expect(ts).not.toMatch(/\bimport \{ AlertComponent \}/);
+      expect(ts).not.toMatch(/\bimports: \[AlertComponent\]/);
+      // và đối chứng dương đi kèm: tên đúng phải có mặt
+      expect(ts).toMatch(/\bimport \{ OlAlertComponent \}/);
+    });
+
+    /** Đối chứng dương: luật suy vẫn đúng cho phần lớn selector còn lại. */
+    it.each([
+      ['ol-button', 'ButtonComponent'],
+      ['ol-icon-shape', 'IconShapeComponent'],
+      ['ol-otp-input', 'OtpInputComponent'],
+    ])('%s vẫn suy được thành %s', (tag, ten) => {
+      dat({ tag: tag });
+      expect(pg().generatedTs()).toContain(`import { ${ten} } from '@edmicro/olkit'`);
+    });
+  });
+
+  describe('code HTML sinh ra', () => {
+    it('không có thuộc tính nào thì tự đóng thẻ', () => {
+      expect(pg().generatedCode()).toBe('<ol-button />');
+    });
+
+    it('bỏ thuộc tính trùng giá trị mặc định', () => {
+      dat({
+        controls: [
+          { name: 'size', type: 'select', value: 'base', default: 'base' },
+          { name: 'color', type: 'select', value: 'danger', default: 'brand' },
+        ],
+      });
+      const html = pg().generatedCode();
+      expect(html).toContain('color="danger"');
+      expect(html).not.toContain('size=');
+    });
+
+    it('boolean và number dùng cú pháp binding []', () => {
+      dat({
+        controls: [
+          { name: 'disabled', type: 'boolean', value: true, default: false },
+          { name: 'max', type: 'number', value: 5, default: 0 },
+        ],
+      });
+      const html = pg().generatedCode();
+      expect(html).toContain('[disabled]="true"');
+      expect(html).toContain('[max]="5"');
+    });
+
+    it('control có slot sinh phần tử con, không sinh thuộc tính', () => {
+      dat({ controls: [{ name: 'icon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
+      const html = pg().generatedCode();
+      expect(html).toContain('<ol-icon leftIcon name="star" />');
+      expect(html).not.toContain('icon="star"');
+      expect(html).toContain('</ol-button>');
+    });
+
+    it('slotContent nằm giữa thẻ mở và thẻ đóng', () => {
+      dat({ slotContent: 'Gửi bài' });
+      expect(pg().generatedCode()).toBe('<ol-button>\n  Gửi bài\n</ol-button>');
+    });
+  });
+
+  describe('trạng thái', () => {
+    it('setValue đè lên giá trị khởi tạo, reset trả về ban đầu', () => {
+      dat({ controls: [{ name: 'color', type: 'select', value: 'brand' }] });
+      expect(pg().valueOf('color')).toBe('brand');
+
+      pg().setValue('color', 'danger');
+      expect(pg().valueOf('color')).toBe('danger');
+
+      pg().reset();
+      expect(pg().valueOf('color')).toBe('brand');
+    });
+
+    it('IconComponent chỉ thêm vào imports khi có control icon hoặc slot', () => {
+      expect(pg().generatedTs()).not.toContain('IconComponent');
+
+      dat({ controls: [{ name: 'icon', type: 'icon', value: 'star' }] });
+      expect(pg().generatedTs()).toContain('IconComponent');
+    });
+  });
+  describe('popup chọn icon: bốn bộ, tên phải tra được', () => {
+    /**
+     * BUG-002: popup khoá cứng `assets/iconify/olkit/catalog.json` nên chỉ thấy
+     * 443 icon của bộ olkit; 12.000+ icon của solar/mynaui/lucide không chọn
+     * được. Lỗi thứ hai chồng lên: tên lưu ra không mang tiền tố bộ.
+     *
+     * Tiền tố KHÔNG phải chuyện thẩm mỹ — đếm khoá registry:
+     *
+     *   lucide  1829/1829 khoá đều có tiền tố  -> tên trần tra ra RỖNG
+     *   solar   7759/7789 · mynaui 2658/2675   -> gần như bắt buộc
+     *   olkit    443 trần + 443 tiền tố        -> để trần cho gọn
+     *
+     * `ol-icon` tra trượt thì render ô trống, không báo lỗi gì.
+     */
+    it('ghép tiền tố cho ba bộ cần, để trần cho olkit', () => {
+      const c = pg();
+
+      c.iconCollection.set('olkit');
+      expect(c.tenDayDu('star')).toBe('star');
+
+      for (const bo of ['solar', 'mynaui', 'lucide']) {
+        c.iconCollection.set(bo);
+        expect(c.tenDayDu('star')).toBe(`${bo}:star`);
+      }
+    });
+
+    it('pickIcon lưu TÊN ĐẦY ĐỦ, không phải tên hiển thị trong lưới', () => {
+      const c = pg();
+      dat({ controls: [{ name: 'icon', type: 'icon', value: '' }] });
+
+      c.iconCollection.set('lucide');
+      c.pickIcon('icon', 'a-arrow-down');
+      expect(c.valueOf('icon')).toBe('lucide:a-arrow-down');
+
+      // ĐỐI CHỨNG: bộ không cần tiền tố thì giữ nguyên tên trần.
+      c.iconCollection.set('olkit');
+      c.pickIcon('icon', 'star');
+      expect(c.valueOf('icon')).toBe('star');
+    });
+
+    it('khai đủ bốn bộ đã nạp trong kho', () => {
+      expect(pg().boIcon.map((b) => b.id)).toEqual(['olkit', 'solar', 'mynaui', 'lucide']);
+    });
+  });
+  describe('hiện cả giá trị mặc định', () => {
+    /**
+     * Trang docs phục vụ HAI nhu cầu ngược nhau: người ĐỌC cần thấy component
+     * có những thuộc tính gì và mặc định bao nhiêu; người COPY chỉ cần phần
+     * khác mặc định. Trước đây chỉ có vế thứ hai, nên ở trạng thái mặc định
+     * code sinh ra là `<ol-button>Button text</ol-button>` — không dạy được gì.
+     */
+    it('tắt: bỏ thuộc tính trùng mặc định · bật: liệt kê đủ', () => {
+      dat({
+        controls: [
+          { name: 'size', type: 'select', value: 'base', default: 'base' },
+          { name: 'color', type: 'select', value: 'brand', default: 'brand' },
+          { name: 'disabled', type: 'boolean', value: false, default: false },
+        ],
+      });
+
+      const tat = pg().generatedCode();
+      expect(tat).toBe('<ol-button />');
+
+      pg().hienMacDinh.set(true);
+      const bat = pg().generatedCode();
+      for (const t of ['size="base"', 'color="brand"', '[disabled]="false"']) {
+        expect(bat).toContain(t);
+      }
+    });
+
+    it('dấu > xuống dòng riêng, không dính thuộc tính cuối', () => {
+      dat({
+        controls: [{ name: 'color', type: 'select', value: 'danger', default: 'brand' }],
+        slotContent: 'Gửi bài',
+      });
+      const html = pg().generatedCode();
+      expect(html).toContain('color="danger"\n>');
+      expect(html).not.toMatch(/color="danger">/);
+    });
+
+    it('control icon rỗng KHÔNG sinh thẻ ol-icon', () => {
+      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: '', slot: 'leftIcon' }] });
+      expect(pg().generatedCode()).not.toContain('<ol-icon');
+
+      // ĐỐI CHỨNG DƯƠNG: có giá trị thì phải sinh thẻ.
+      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
+      expect(pg().generatedCode()).toContain('<ol-icon leftIcon name="star" />');
+    });
+  });
+});

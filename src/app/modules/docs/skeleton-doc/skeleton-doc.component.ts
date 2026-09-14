@@ -1,17 +1,88 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSkeletonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-skeleton-doc',
   standalone: true,
-  imports: [CommonModule, OlSkeletonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    OlSkeletonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './skeleton-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonDocComponent {
+  /**
+   * `rounded` của `ol-skeleton` có giá trị `'xl'` = **24px**, bậc mà Figma không
+   * dùng ở node nào (vòng 13–14 đã dọn khỏi thư viện). Bày đủ để thấy, nhưng
+   * ma trận ghi rõ đừng chọn nó cho khung chờ của thẻ.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      type: 'select',
+      options: ['text', 'avatar', 'card', 'button', 'image', 'custom'],
+      value: 'text',
+      default: 'text',
+    },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'animation',
+      type: 'select',
+      options: ['pulse', 'wave', 'none'],
+      value: 'pulse',
+      default: 'pulse',
+    },
+    {
+      name: 'width',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: "Ví dụ '12rem' — bỏ trống là tự co",
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixTypes = ['text', 'avatar', 'card', 'button', 'image', 'custom'];
+  readonly matrixAnimations = ['pulse', 'wave', 'none'];
+  readonly matrixRadii = ['none', 'sm', 'md', 'lg', 'xl', 'full'];
+
+  readonly typeHints: Record<string, string> = {
+    text: 'Dòng chữ — mặc định',
+    avatar: 'Ô tròn thay ảnh đại diện',
+    card: 'Khối thẻ có ảnh và vài dòng',
+    button: 'Khối cỡ một nút bấm',
+    image: 'Khung ảnh theo tỉ lệ',
+    custom: 'Tự đặt width và height',
+  };
+
   // TS Code Snippets
   readonly basicTs = `import { Component } from '@angular/core';
 import { OlSkeletonComponent } from '@edmicro/olkit';
@@ -74,7 +145,7 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
   standalone: true,
   imports: [OlSkeletonComponent],
   template: \`
-    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+    <div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
       <ol-skeleton type="card" height="120px" rounded="lg" />
       <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
@@ -109,21 +180,21 @@ export class SkeletonCardDemoComponent {}`;
   readonly animationsCode = `<!-- Hiệu ứng chuyển động (pulse, wave, none) -->
 <div class="space-y-3 max-w-md">
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">Pulse (nhấp nháy):</span>
+    <span class="text-xs text-body-subtle mb-1 block">Pulse (nhấp nháy):</span>
     <ol-skeleton type="text" animation="pulse" width="100%" />
   </div>
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">Wave (lượn sóng):</span>
+    <span class="text-xs text-body-subtle mb-1 block">Wave (lượn sóng):</span>
     <ol-skeleton type="text" animation="wave" width="100%" />
   </div>
   <div>
-    <span class="text-xs text-slate-500 mb-1 block">None (tĩnh):</span>
+    <span class="text-xs text-body-subtle mb-1 block">None (tĩnh):</span>
     <ol-skeleton type="text" animation="none" width="100%" />
   </div>
 </div>`;
 
   readonly cardSkeletonCode = `<!-- Skeleton cho khối thẻ bài tập / bài giảng (Card Skeleton) -->
-<div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+<div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
   <ol-skeleton type="card" height="120px" rounded="lg" />
   <ol-skeleton type="text" width="75%" />
   <div class="space-y-2">
@@ -165,7 +236,8 @@ export class SkeletonCardDemoComponent {}`;
       name: 'animation',
       type: "'pulse' | 'wave' | 'none'",
       default: "'pulse'",
-      description: 'Hiệu ứng hoạt họa đang tải (pulse: nhấp nháy, wave: lượn sóng ngang, none: đứng yên).',
+      description:
+        'Hiệu ứng hoạt họa đang tải (pulse: nhấp nháy, wave: lượn sóng ngang, none: đứng yên).',
     },
     {
       name: 'aspectRatio',

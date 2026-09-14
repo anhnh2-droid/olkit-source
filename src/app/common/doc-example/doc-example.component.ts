@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+  ElementRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ButtonComponent, IconComponent } from '@edmicro/olkit';
@@ -27,23 +36,127 @@ export class DocExampleComponent {
 
   readonly enableViewport = input<boolean>(true);
   readonly viewport = signal<'desktop' | 'tablet' | 'mobile'>('desktop');
+
+  /**
+   * Khung nội dung thật, để đọc HTML đã render mà đổ sang iframe.
+   *
+   * BUG-003: `@container` không làm gì vì thư viện dùng media query (`md:`,
+   * `lg:`) — media query tính theo bề rộng CỬA SỔ, không theo container. Nên
+   * bấm Mobile chỉ bóp khung: đo được `ol-card` giữ `flex-direction: row` trong
+   * khung 375px.
+   *
+   * Cách sửa: ở chế độ Tablet/Mobile, chụp `innerHTML` của khung rồi đổ vào một
+   * `<iframe>` rộng đúng 375/768px kèm chính stylesheet của trang. Iframe có
+   * viewport riêng nên media query chạy đúng.
+   */
+  readonly khungNoiDung = viewChild<ElementRef<HTMLElement>>('khungNoiDung');
+
+  /** HTML đổ vào iframe; rỗng nghĩa là đang ở chế độ Desktop (không dùng iframe). */
+  readonly srcdoc = signal<string>('');
+
+  /**
+   * CSS của trang, để iframe có đúng stylesheet olkit.
+   *
+   * Phải lấy CẢ HAI dạng: bản build dùng `<link rel=stylesheet>`, còn dev server
+   * nhúng thẳng `<style>` — lượt đo đầu chỉ lấy `<link>` nên iframe có **0
+   * stylesheet**, media query không kích hoạt và card vẫn `flex-direction: row`.
+   */
+  private cssCuaTrang(): string {
+    const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map(
+      (l) => `<link rel="stylesheet" href="${l.href}">`,
+    );
+    const styles = [...document.querySelectorAll('style')].map(
+      (s) => `<style>${s.textContent}</style>`,
+    );
+    return [...links, ...styles].join('\n');
+  }
+
+  /** Dựng lại srcdoc từ nội dung đang render. */
+  private dungSrcdoc(): void {
+    const el = this.khungNoiDung()?.nativeElement;
+    if (!el || this.viewport() === 'desktop') {
+      this.srcdoc.set('');
+      return;
+    }
+    const toi = this.previewDark() ? ' class="dark"' : '';
+    const doc =
+      `<!doctype html><html${toi}><head><meta charset="utf-8">${this.cssCuaTrang()}` +
+      `<style>body{margin:0;padding:16px;background:transparent}</style></head>` +
+      `<body>${el.innerHTML}</body></html>`;
+
+    // Cờ để template vẽ thẻ <iframe>; nội dung KHÔNG đi qua binding.
+    this.srcdoc.set(doc);
+
+    // Angular sanitize `[srcdoc]` và **lọc sạch cả `<link>` lẫn `<style>`** —
+    // đo được srcdoc dài 1459 ký tự mà 0 thẻ link, 0 thẻ style, nên iframe có 0
+    // stylesheet và media query không kích hoạt. Ghi thẳng vào thuộc tính DOM
+    // sau khi template đã vẽ xong thẻ.
+    setTimeout(() => {
+      const fr = this.khungIframe()?.nativeElement;
+      if (fr) fr.srcdoc = doc;
+    }, 0);
+  }
+
+  /** Thẻ iframe, để ghi `srcdoc` thẳng vào DOM (bỏ qua sanitizer). */
+  readonly khungIframe = viewChild<ElementRef<HTMLIFrameElement>>('khungIframe');
   readonly showCode = signal<boolean>(false);
   readonly activeTab = signal<'html' | 'ts'>('html');
   readonly copied = signal<boolean>(false);
 
+  /**
+   * Chế độ tối RIÊNG cho khung preview của khối này.
+   *
+   * Học từ reui: mỗi khối demo tự đổi được sáng/tối tại chỗ. Khác reui ở chỗ
+   * nút đặt ngay trong khối chứ không ở cấp trang — một trang docs có hàng chục
+   * khối, bắt lật theme toàn trang rồi cuộn tìm lại là mất mạch đọc.
+   *
+   * Chỉ gắn lớp `dark` lên khung preview, KHÔNG đụng `document.documentElement`
+   * — nếu đụng thì bấm ở một khối sẽ lật cả trang, và trạng thái nút ở các khối
+   * khác không còn khớp với thứ đang hiện.
+   */
+  readonly previewDark = signal<boolean>(false);
+
   readonly previewContainerClass = computed<string>(() => {
     const mode = this.viewport();
+    // Chỉ gắn lớp `dark` + khoảng đệm. Nền và màu chữ đặt qua `previewStyle`
+    // chứ KHÔNG dùng class `bg-neutral-primary`: class đó đọc `--color-*`, mà
+    // `--color-*` chỉ resolve MỘT LẦN ở `:root` lúc build. Khối `.dark` trong
+    // `tokens.css` khai lại 83 biến `--bg-*` nhưng 0 biến `--color-*`, nên
+    // `bg-neutral-primary` bên trong một `.dark` cục bộ vẫn ra màu sáng.
+    // Đo DOM xác nhận: cùng phần tử, `--bg-primary` ra #030712 mà
+    // `--color-neutral-primary` vẫn #ffffff.
+    const toi = this.previewDark() ? ' dark rounded-base p-4' : '';
+
     if (mode === 'mobile') {
-      return '@container max-w-[375px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300';
+      return `@container max-w-[375px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
     }
     if (mode === 'tablet') {
-      return '@container max-w-[768px] mx-auto p-4 rounded-2xl border border-default shadow-md bg-neutral-secondary transition-all duration-300';
+      return `@container max-w-[768px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
     }
-    return '@container w-full transition-all duration-300';
+    return `@container w-full transition-all duration-300${toi}`;
   });
+
+  /**
+   * Nền và chữ của khung preview, đọc biến LÚC CHẠY.
+   *
+   * Phải đi qua `style` chứ không qua class Tailwind: class `bg-*` cố định giá
+   * trị lúc build nên không thấy được `.dark` cục bộ; còn `bg-[var(--bg-primary)]`
+   * là tên class ghép động, Tailwind không sinh luật nào cho nó.
+   */
+  readonly previewStyle = computed<Record<string, string>>(() => {
+    const rong: Record<string, string> = {};
+    if (!this.previewDark()) return rong;
+    return { 'background-color': 'var(--bg-primary)', color: 'var(--text-heading)' };
+  });
+
+  togglePreviewDark(): void {
+    this.previewDark.update((v) => !v);
+  }
 
   setViewport(mode: 'desktop' | 'tablet' | 'mobile'): void {
     this.viewport.set(mode);
+    // Chờ Angular vẽ xong khung mới chụp nội dung.
+    setTimeout(() => this.dungSrcdoc(), 0);
   }
 
   readonly effectiveTsCode = computed<string>(() => {
@@ -53,18 +166,10 @@ export class DocExampleComponent {
     const codeInput = this.code();
     if (codeInput && codeInput.trim() && this.language() === 'typescript') return codeInput;
 
-    return `import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
-@Component({
-  selector: 'app-example',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './example.component.html',
-})
-export class ExampleComponent {
-  // Logic component
-}`;
+    // KHÔNG bịa code mẫu khi không được truyền. Bản trước sinh một đoạn
+    // `ExampleComponent` giả, khiến tab TypeScript hiện code không liên quan
+    // tới ví dụ đang xem — người đọc chép nhầm mà không biết.
+    return '';
   });
 
   readonly effectiveHtmlCode = computed<string>(() => {
@@ -116,13 +221,16 @@ export class ExampleComponent {
 
     let res = escape(code);
 
-    res = res.replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-rose-400 font-semibold">$2</span>');
+    res = res.replace(
+      /(&lt;\/?)([\w-]+)/g,
+      '$1<span class="text-rose-400 font-semibold">$2</span>',
+    );
     res = res.replace(
       /([@#\(\)\[\]\w-]+)=(&quot;.*?&quot;)/g,
-      '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>'
+      '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>',
     );
     res = res.replace(/(&quot;.*?&quot;)/g, '<span class="text-emerald-300">$1</span>');
-    res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-slate-500 italic">$1</span>');
+    res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-gray-500 italic">$1</span>');
 
     return res;
   }
@@ -154,8 +262,11 @@ export class ExampleComponent {
     res = res.replace(kwRegex, '<span class="text-purple-400 font-semibold">$1</span>');
 
     res = res.replace(/(@[\w]+)/g, '<span class="text-amber-400 font-semibold">$1</span>');
-    res = res.replace(/(&quot;.*?&quot;|&#39;.*?&#39;|`.*?`)/g, '<span class="text-emerald-300">$1</span>');
-    res = res.replace(/(\/\/.*$)/g, '<span class="text-slate-500 italic">$1</span>');
+    res = res.replace(
+      /(&quot;.*?&quot;|&#39;.*?&#39;|`.*?`)/g,
+      '<span class="text-emerald-300">$1</span>',
+    );
+    res = res.replace(/(\/\/.*$)/g, '<span class="text-gray-500 italic">$1</span>');
 
     return res;
   }

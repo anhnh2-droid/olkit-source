@@ -1,16 +1,78 @@
-<div class="flex items-center">
-  @for (star of [].constructor(max()); track $index) {
-    <svg
-      class="w-4 h-4 ms-1"
-      [class.text-yellow-300]="$index < rating()"
-      [class.text-gray-300]="$index >= rating()"
-      [class.dark:text-gray-500]="$index >= rating()"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-      fill="currentColor"
-      viewBox="0 0 22 20"
-    >
-      <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.455 9.17l3.655 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
-    </svg>
+<!-- Sao dùng `text-fg-yellow` đúng như Figma bind (colors/text/text-fg-yellow
+     #FFC022). KHÔNG dùng `text-warning`: token đó trỏ vào KÊNH VIỀN
+     (--border-warning) — nay trùng hex nên không lộ, nhưng sai kênh. -->
+<ng-template #starList>
+  <div class="flex items-center gap-1">
+    @for (i of stars(); track i) {
+      <svg
+        class="w-4 h-4"
+        [class.text-fg-yellow]="i < rating()"
+        [class.text-fg-disabled]="i >= rating()"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="currentColor"
+        viewBox="0 0 22 20"
+      >
+        <path
+          d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.455 9.17l3.655 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+        />
+      </svg>
+    }
+  </div>
+</ng-template>
+
+@switch (type()) {
+  @case ('with-badge') {
+    <div class="flex items-center gap-2">
+      <ng-container [ngTemplateOutlet]="starList" />
+      @if (badgeText()) {
+        <span
+          class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-brand-softer text-fg-brand-strong"
+        >
+          {{ badgeText() }}
+        </span>
+      }
+    </div>
   }
-</div>
+
+  @case ('radio-input') {
+    <div class="flex items-center gap-4" role="radiogroup" [attr.aria-label]="minLabel() || null">
+      @if (minLabel()) {
+        <span class="text-sm text-heading shrink-0">{{ minLabel() }}</span>
+      }
+      <div class="inline-flex items-center">
+        @for (v of radioValues(); track v) {
+          <label
+            class="relative inline-flex items-center justify-center w-9 h-9 border text-sm font-medium cursor-pointer transition-colors focus-within:z-10 focus-within:ring-2 focus-within:ring-brand-subtle"
+            [class]="radioClass(v)"
+            [class.rounded-s-md]="$first"
+            [class.rounded-e-md]="$last"
+            [class.-ms-px]="!$first"
+          >
+            <input
+              type="radio"
+              class="sr-only"
+              [name]="groupName()"
+              [value]="v"
+              [checked]="value() === v"
+              (change)="select(v)"
+            />
+            {{ v }}
+          </label>
+        }
+      </div>
+      @if (maxLabel()) {
+        <span class="text-sm text-heading shrink-0">{{ maxLabel() }}</span>
+      }
+    </div>
+  }
+
+  @default {
+    <div class="flex items-center gap-2">
+      <ng-container [ngTemplateOutlet]="starList" />
+      @if (score()) {
+        <span class="text-sm text-body">{{ score() }}</span>
+      }
+    </div>
+  }
+}

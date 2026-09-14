@@ -10,6 +10,7 @@ import {
   model,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type CheckboxSize = 'sm' | 'md' | 'lg';
@@ -19,7 +20,7 @@ let uniqueCheckboxId = 0;
 @Component({
   selector: 'ol-checkbox',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
@@ -34,7 +35,12 @@ export class CheckboxComponent implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   readonly description = input<string>('');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly size = input<CheckboxSize>('md');
   readonly indeterminate = input<boolean>(false);
   readonly card = input<boolean>(false);
@@ -85,5 +91,7 @@ export class CheckboxComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

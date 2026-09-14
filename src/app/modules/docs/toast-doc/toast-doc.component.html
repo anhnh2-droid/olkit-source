@@ -1,103 +1,82 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Toasts - Thông Báo Nổi</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3337:16705</span>
+    <app-figma-link nodeId="3337:16705" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3337:16705</span
+    >
   </div>
-  <p class="text-base text-body">
-    Hệ thống thông báo nổi hoạt động theo cơ chế Service ngầm, hỗ trợ đếm lùi thời gian tự đóng, xếp chồng đa vị trí và nút hoàn tác hành động.
+  <p class="text-base text-body leading-relaxed">
+    Hệ thống thông báo nổi hoạt động theo cơ chế Service ngầm, hỗ trợ đếm lùi thời gian tự đóng, xếp
+    chồng đa vị trí và nút hoàn tác hành động.
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-    <!-- Type -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Type</label>
-      <select 
-        [(ngModel)]="toastType" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="success">Success</option>
-        <option value="danger">Danger</option>
-        <option value="warning">Warning</option>
-        <option value="info">Info</option>
-        <option value="neutral">Neutral</option>
-      </select>
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
     </div>
-
-    <!-- Position -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Position</label>
-      <select 
-        [(ngModel)]="toastPosition" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="top-right">Top Right</option>
-        <option value="top-left">Top Left</option>
-        <option value="top-center">Top Center</option>
-        <option value="bottom-right">Bottom Right</option>
-        <option value="bottom-left">Bottom Left</option>
-        <option value="bottom-center">Bottom Center</option>
-      </select>
-    </div>
-
-    <!-- Title -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Title</label>
-      <input 
-        type="text" 
-        [(ngModel)]="toastTitle" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
-        placeholder="Nhập tiêu đề...">
-    </div>
-
-    <!-- Duration -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Duration (ms) - 0 = không tự tắt</label>
-      <input 
-        type="number" 
-        [(ngModel)]="toastDuration" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
-        min="0" 
-        step="1000">
-    </div>
-
-    <!-- Message -->
-    <div class="md:col-span-2">
-      <label class="block text-sm font-semibold text-body mb-2">Message</label>
-      <input 
-        type="text" 
-        [(ngModel)]="toastMessage" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body" 
-        placeholder="Nhập thông điệp...">
-    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Xác nhận thao tác vừa xong: đã lưu, đã nộp, đã sao chép · lỗi mạng tạm thời.
+    </p>
   </div>
 
-  <!-- Checkboxes -->
-  <div class="flex flex-wrap gap-6 mb-6">
-    <label class="flex items-center gap-2 cursor-pointer select-none">
-      <input type="checkbox" [(ngModel)]="showProgress" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
-      <span class="text-sm font-medium text-body">Hiển thị thanh đếm thời gian (Progress Bar)</span>
-    </label>
-
-    <label class="flex items-center gap-2 cursor-pointer select-none">
-      <input type="checkbox" [(ngModel)]="showAction" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
-      <span class="text-sm font-medium text-body">Bật nút hành động [Hoàn tác]</span>
-    </label>
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Toast <strong>tự tắt</strong> nên đừng đặt vào đó thông tin người dùng cần đọc kỹ hoặc thao
+      tác bắt buộc — dùng
+      <a routerLink="/alerts" class="text-fg-brand hover:underline">Cảnh báo</a> hoặc
+      <a routerLink="/modal" class="text-fg-brand hover:underline">Modal</a>. Có nút hành động (Hoàn
+      tác) thì để <code class="font-mono text-fg-brand">duration</code> dài hơn, hoặc 0 để không tự
+      tắt.
+    </p>
   </div>
+</div>
 
-  <div class="flex flex-wrap gap-3">
-    <ol-button color="brand" (click)="showPlaygroundToast()">
-      <ol-icon name="play" size="sm"></ol-icon>
-      <span class="ms-1">Kích hoạt Toast</span>
-    </ol-button>
-    <ol-button color="secondary" [outline]="true" (click)="clearAll()">
-      <ol-icon name="x" size="sm"></ol-icon>
-      <span class="ms-1">Xóa toàn bộ Toasts</span>
-    </ol-button>
+<!-- Playground: chỉnh thuộc tính, bấm nút để bắn toast thật -->
+<app-doc-playground
+  title="Thử nhanh ol-toast"
+  description="Toast hiện qua service nên không xem trước tĩnh được — chỉnh thuộc tính rồi bấm nút bên dưới để bắn một toast thật."
+  tag="ol-toast"
+  [controls]="playgroundControls"
+  (stateChange)="apDungPlayground($event)"
+>
+  <div class="flex min-h-24 items-center justify-center">
+    <ol-button color="brand" (click)="showPlaygroundToast()">Bắn toast</ol-button>
   </div>
-</section>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Thông báo nổi, tự tắt sau vài giây, không chặn thao tác."
+  [nenDung]="[
+    'Báo một thao tác vừa xong: đã lưu, đã gửi, đã xoá',
+    'Báo lỗi không cản trở việc đang làm',
+    'Cần nút hoàn tác ngay sau thao tác',
+  ]"
+  [khongNen]="[
+    'Người dùng bắt buộc phải đọc và trả lời',
+    'Nội dung dài hoặc có nhiều lựa chọn',
+    'Cảnh báo luôn hiện, gắn liền với một vùng nội dung',
+  ]"
+  [dungThay]="[
+    { ten: 'Modal', duong: '/modal', vi: 'buộc trả lời trước khi đi tiếp' },
+    { ten: 'Alert', duong: '/alerts', vi: 'cảnh báo nằm trong trang, không tự tắt' },
+    { ten: 'Banner', duong: '/banner', vi: 'thông báo toàn trang, ở đầu hoặc cuối' },
+  ]"
+/>
 
 <!-- 1. Setup & Configuration -->
 <app-doc-example
@@ -106,9 +85,19 @@
   [htmlCode]="setupHtml"
   [tsCode]="setupTs"
 >
-  <div class="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-900 text-sm text-body leading-relaxed">
-    <p class="font-semibold text-blue-900 dark:text-blue-300 mb-1">📌 Lưu ý quan trọng:</p>
-    <p>Component <code class="font-mono text-xs font-bold px-1.5 py-0.5 bg-white dark:bg-slate-900 rounded">&lt;ol-toast-container /&gt;</code> đã được nhúng sẵn ở cấp root (<code class="font-mono text-xs">app.html</code>). Bạn chỉ cần inject <code class="font-mono text-xs font-bold">OlToastService</code> trong bất kỳ component nào để sử dụng.</p>
+  <div
+    class="p-4 bg-brand-softer rounded-lg border border-brand-subtle text-sm text-body leading-relaxed"
+  >
+    <p class="font-semibold text-fg-brand-strong mb-1">📌 Lưu ý quan trọng:</p>
+    <p>
+      Component
+      <code class="font-mono text-xs font-bold px-1.5 py-0.5 bg-neutral-primary rounded"
+        >&lt;ol-toast-container /&gt;</code
+      >
+      đã được nhúng sẵn ở cấp root (<code class="font-mono text-xs">app.html</code>). Bạn chỉ cần
+      inject <code class="font-mono text-xs font-bold">OlToastService</code> trong bất kỳ component
+      nào để sử dụng.
+    </p>
   </div>
 </app-doc-example>
 
@@ -135,7 +124,7 @@
   [tsCode]="actionToastTs"
 >
   <ol-button color="warning" (click)="showActionToast()">
-    <ol-icon name="warning" size="sm"></ol-icon>
+    <ol-icon name="danger-triangle" size="sm"></ol-icon>
     <span class="ms-1">Gửi Toast Có nút Hoàn tác</span>
   </ol-button>
 </app-doc-example>
@@ -171,21 +160,22 @@
 </app-doc-example>
 
 <!-- API Reference Section -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Toast Service & Config API</h2>
     <p class="text-body text-sm">
-      Chi tiết các phương thức điều khiển của <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">OlToastService</code> và thuộc tính cấu hình <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">ToastConfig</code>.
+      Chi tiết các phương thức điều khiển của
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >OlToastService</code
+      >
+      và thuộc tính cấu hình
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >ToastConfig</code
+      >.
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="OlToastService (Methods)"
-    [methods]="toastServiceMethods"
-  />
+  <app-doc-api-table componentName="OlToastService (Methods)" [methods]="toastServiceMethods" />
 
-  <app-doc-api-table
-    componentName="ToastConfig (Options)"
-    [properties]="toastConfigProperties"
-  />
+  <app-doc-api-table componentName="ToastConfig (Options)" [properties]="toastConfigProperties" />
 </div>

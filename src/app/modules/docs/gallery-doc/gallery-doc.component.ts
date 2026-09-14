@@ -1,7 +1,21 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { GalleryComponent, GalleryItemComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  GalleryComponent,
+  GalleryItemComponent,
+  IconComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
@@ -14,7 +28,10 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     IconComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './gallery-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -152,7 +169,7 @@ export class GalleryPortraitDemoComponent {}`;
     ></ol-gallery-item>
   </ol-gallery>
 
-  <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
+  <div class="text-xs text-fg-brand font-medium">
     Ảnh đang chọn: {{ selectedItemTitle() }}
   </div>
 </div>`;
@@ -174,21 +191,21 @@ export class GalleryInteractiveDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="photo" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Tài liệu và hình ảnh hoạt động sẽ hiển thị ở đây khi được tải lên.
   </p>
   <ol-button color="brand" size="sm">Tải ảnh lên ngay</ol-button>
 </div>`;
 
   readonly skeletonStateHtml = `<div class="grid grid-cols-3 gap-4 max-w-2xl animate-pulse">
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-  <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
 </div>`;
 
   readonly galleryApiProperties: DocApiProperty[] = [
@@ -238,4 +255,19 @@ export class GalleryInteractiveDemoComponent {
       description: 'Sự kiện phát ra khi người dùng nhấp vào ô ảnh.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Lễ khai giảng', default: '' },
+    { name: 'subtitle', type: 'text', value: '12 ảnh', default: '' },
+    {
+      name: 'ratio',
+      type: 'select',
+      options: ['square', 'video', 'portrait', 'auto'],
+      value: 'square',
+      default: 'square',
+    },
+    { name: 'alt', type: 'text', value: 'Ảnh lễ khai giảng', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

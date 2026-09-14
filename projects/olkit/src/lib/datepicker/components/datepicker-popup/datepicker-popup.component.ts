@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { IconComponent } from '../../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { DatepickerStateService } from '../../services/datepicker-state.service';
 import { DatepickerHeaderComponent } from '../datepicker-header/datepicker-header.component';
@@ -18,6 +19,7 @@ import { DatepickerPreset } from '../../datepicker.types';
     MonthViewComponent,
     YearViewComponent,
     DatepickerFooterComponent,
+    IconComponent,
   ],
   templateUrl: './datepicker-popup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

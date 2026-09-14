@@ -1,0 +1,513 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading">Blocks (Mảng giao diện)</h1>
+  <p class="mt-2 max-w-3xl text-body">
+    Các mảng giao diện ghép sẵn từ component của thư viện. Trang component trả lời
+    <em>"cái này có thuộc tính gì"</em>; trang này trả lời
+    <em>"ghép chúng lại thì ra màn hình nào"</em>. Sao chép mã rồi thay chữ và dữ liệu.
+  </p>
+  <p class="mt-2 max-w-3xl text-sm text-body-subtle">
+    Danh mục và bố cục tham chiếu reui.io (giấy phép MIT) — không lấy mã React, không lấy màu. Mọi
+    màu và khoảng cách ở đây đều là token của Ôn Luyện.
+  </p>
+</div>
+
+<div class="mb-8">
+  <h2 class="mb-1 text-lg font-bold text-heading">Mục lục</h2>
+  <p class="mb-3 text-sm text-body-subtle">
+    Lọc theo nhóm rồi bấm để nhảy tới khối. Thẻ trỏ thẳng tới khối demo thật bên dưới, không dùng
+    ảnh chụp — ảnh sẽ lệch khỏi thứ đang chạy mà không ai biết.
+  </p>
+  <app-doc-block-index [entries]="blockIndex" />
+</div>
+
+<!-- 1. Trạng thái rỗng -->
+<div id="empty-state" class="scroll-mt-24">
+  <app-doc-example
+    title="1. Trạng thái rỗng (Empty state)"
+    description="Dùng khi danh sách chưa có dữ liệu. Luôn kèm một hành động tiếp theo — màn hình rỗng mà không có lối đi tiếp là ngõ cụt."
+    [htmlCode]="emptyBasicHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-empty
+        icon="folder"
+        title="Chưa có đề thi nào"
+        description="Tạo đề đầu tiên để bắt đầu giao bài cho lớp."
+      >
+        <ol-button actions color="brand">Tạo đề thi</ol-button>
+      </ol-empty>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 2. Trạng thái rỗng trong thẻ -->
+<div id="empty-card" class="scroll-mt-24">
+  <app-doc-example
+    title="2. Trạng thái rỗng trong thẻ, hai hành động"
+    description="Cùng khối trên nhưng đặt trong ol-card, thêm hành động phụ. Dùng khi khối rỗng nằm chung trang với khối khác và cần đường viền để tách."
+    [htmlCode]="emptyCardHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-card padding="lg">
+        <ol-empty
+          icon="users-group-rounded"
+          title="Lớp chưa có học sinh"
+          description="Mời học sinh bằng mã lớp hoặc gửi đường dẫn tham gia."
+        >
+          <ol-button-group actions>
+            <ol-button color="brand">Mời học sinh</ol-button>
+            <ol-button color="alternative">Sao chép mã lớp</ol-button>
+          </ol-button-group>
+        </ol-empty>
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 3. Câu hỏi thường gặp -->
+<div id="faq" class="scroll-mt-24">
+  <app-doc-example
+    title="3. Câu hỏi thường gặp (FAQ)"
+    description="ol-accordion biến thể separated. Mỗi câu là một ol-accordion-item; mặc định chỉ mở một câu, đặt [multiple]=true nếu muốn mở nhiều."
+    [htmlCode]="faqHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-accordion variant="separated">
+        <ol-accordion-item title="Ôn Luyện dùng được cho khối lớp nào?">
+          Hiện có kho đề từ lớp 6 đến lớp 12, đầy đủ chín môn thi tốt nghiệp. Đề bám sát chương
+          trình giáo dục phổ thông 2018.
+        </ol-accordion-item>
+        <ol-accordion-item title="Bài làm của học sinh chấm thế nào?">
+          Phần trắc nghiệm chấm ngay khi nộp. Phần tự luận giáo viên chấm tay, có chỗ ghi nhận xét
+          cho từng câu.
+        </ol-accordion-item>
+        <ol-accordion-item title="Một tài khoản dùng được mấy lớp?">
+          Không giới hạn số lớp. Mỗi lớp có mã riêng để học sinh tự tham gia.
+        </ol-accordion-item>
+      </ol-accordion>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 4. Mở đầu trang -->
+<div id="hero" class="scroll-mt-24">
+  <app-doc-example
+    title="4. Mở đầu trang (Hero)"
+    description="Nhãn nhỏ, tiêu đề, một câu dẫn, hai nút. Nút chính nhận màu brand, nút phụ màu white — đừng để hai nút cùng nổi như nhau."
+    [htmlCode]="heroHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-8 text-center">
+      <ol-badge theme="brand" shape="pill">Năm học 2025–2026</ol-badge>
+      <h2 class="mt-4 text-4xl font-bold text-heading">Ôn thi có lộ trình</h2>
+      <p class="mx-auto mt-3 max-w-xl text-body">
+        Hơn 10.000 đề bám sát chương trình mới, chấm ngay khi nộp, có thống kê theo từng chuyên đề
+        để biết chỗ nào còn yếu.
+      </p>
+      <div class="mt-6 flex justify-center">
+        <ol-button-group>
+          <ol-button color="brand">Bắt đầu học</ol-button>
+          <ol-button color="alternative">Xem thử một đề</ol-button>
+        </ol-button-group>
+      </div>
+
+      <ol-separator class="my-8" label="Đang được dùng tại" />
+
+      <div class="flex items-center justify-center gap-3">
+        <ol-avatar-group size="sm" [counter]="128">
+          <ol-avatar text="NA" />
+          <ol-avatar text="TH" />
+          <ol-avatar text="MK" />
+        </ol-avatar-group>
+        <span class="text-sm text-body-subtle">giáo viên trên cả nước</span>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 5. Dãy số liệu -->
+<div id="stats" class="scroll-mt-24">
+  <app-doc-example
+    title="5. Dãy số liệu (Stats)"
+    description="Ba thẻ ngang nhau, mỗi thẻ một chỉ số. Con số phải to hơn nhãn — người đọc quét số trước, đọc nhãn sau."
+    [htmlCode]="statsHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="grid gap-4 py-4 md:grid-cols-3">
+      @for (o of stats(); track o.label) {
+        <ol-card padding="lg">
+          <ol-icon-shape [icon]="o.icon" size="base" type="square" />
+          <p class="mt-3 text-sm text-body">{{ o.label }}</p>
+          <p class="text-2xl font-bold text-heading">{{ o.value }}</p>
+          <p class="mt-1 flex items-center gap-1 text-xs text-fg-success">
+            <ol-icon name="arrow-up" size="xs" />
+            {{ o.delta }}
+          </p>
+        </ol-card>
+      }
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 6. Lời kêu gọi -->
+<div id="cta" class="scroll-mt-24">
+  <app-doc-example
+    title="6. Lời kêu gọi (CTA)"
+    description="Một ô nhập cạnh một nút, đặt trong thẻ. Đừng để quá một hành động chính — thêm nút thứ hai ngang hàng là làm loãng lời kêu gọi."
+    [htmlCode]="ctaHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-card padding="lg">
+        <div class="flex flex-col items-center gap-4 text-center">
+          <ol-badge theme="brand" shape="pill">Miễn phí 14 ngày</ol-badge>
+          <h3 class="text-2xl font-bold text-heading">Nhận đề mới mỗi tuần</h3>
+          <p class="max-w-md text-body">
+            Để lại email, chúng tôi gửi bộ đề mới nhất kèm đáp án chi tiết vào sáng thứ Hai.
+          </p>
+          <div class="flex w-full max-w-md flex-col gap-2 sm:flex-row">
+            <ol-input
+              class="flex-1"
+              type="email"
+              placeholder="ten@truong.edu.vn"
+              [(value)]="ctaEmail"
+            />
+            <ol-button color="brand">Đăng ký</ol-button>
+          </div>
+          <ol-helper text="Huỷ nhận bất cứ lúc nào, không cần lý do." />
+        </div>
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 7. Biểu mẫu liên hệ -->
+<div id="contact" class="scroll-mt-24">
+  <app-doc-example
+    title="7. Biểu mẫu liên hệ (Contact form)"
+    description="Hai cột cho trường ngắn, một cột cho trường dài. Đánh dấu trường bắt buộc bằng [required] để ol-label tự hiện dấu sao."
+    [htmlCode]="contactHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-card padding="lg">
+        <div class="grid gap-4 md:grid-cols-2">
+          <ol-input label="Họ và tên" [required]="true" [(value)]="contactName" />
+          <ol-input label="Email" type="email" [required]="true" [(value)]="contactEmail" />
+        </div>
+
+        <div class="mt-4">
+          <ol-select
+            label="Nội dung cần hỗ trợ"
+            [options]="contactTopics"
+            [(value)]="contactTopic"
+          />
+        </div>
+
+        <div class="mt-4">
+          <ol-textarea
+            label="Mô tả"
+            [rows]="4"
+            placeholder="Nói rõ giúp chúng tôi lớp nào, môn nào, đề nào."
+            [(value)]="contactMessage"
+          />
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <ol-button color="brand">Gửi yêu cầu</ol-button>
+          <ol-helper text="Chúng tôi trả lời trong vòng một ngày làm việc." />
+        </div>
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 8. Thẻ bài viết -->
+<div id="blog" class="scroll-mt-24">
+  <app-doc-example
+    title="8. Thẻ bài viết (Blog cards)"
+    description="Ảnh giữ tỉ lệ 16/9 bằng ol-aspect-ratio để hàng thẻ không so le khi ảnh thiếu. Thẻ dùng padding=none rồi tự đệm phần chữ, vì ảnh phải chạm mép."
+    [htmlCode]="blogHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-breadcrumb class="mb-4">
+        <ol-breadcrumb-item label="Trang chủ" href="#" />
+        <ol-breadcrumb-item label="Blog" href="#" />
+        <ol-breadcrumb-item label="Ôn thi" [current]="true" />
+      </ol-breadcrumb>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        @for (p of posts(); track p.title) {
+          <ol-card padding="none">
+            <ol-aspect-ratio [ratio]="16 / 9">
+              <div class="flex h-full items-center justify-center bg-neutral-secondary-medium">
+                <ol-icon name="photo" size="xl" />
+              </div>
+            </ol-aspect-ratio>
+
+            <div class="p-4">
+              <ol-badge theme="gray" shape="pill">{{ p.tag }}</ol-badge>
+              <h3 class="mt-2 font-semibold text-heading">{{ p.title }}</h3>
+              <p class="mt-1 text-sm text-body">{{ p.excerpt }}</p>
+
+              <ol-separator class="my-3" />
+
+              <div class="flex items-center gap-2">
+                <ol-avatar size="xs" [text]="p.initials" />
+                <span class="text-xs text-body">{{ p.author }}</span>
+                <span class="ms-auto text-xs text-body-subtle">{{ p.date }}</span>
+              </div>
+            </div>
+          </ol-card>
+        }
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 9. Thẻ hồ sơ -->
+<div id="profile" class="scroll-mt-24">
+  <app-doc-example
+    title="9. Thẻ hồ sơ (Profile card)"
+    description="Ảnh đại diện, tên, vai trò, menu ba chấm, rồi vài chỉ số ở chân thẻ. Menu đặt vào slot [trigger] của ol-dropdown."
+    [htmlCode]="profileHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="max-w-md py-4">
+      <ol-card padding="lg">
+        <div class="flex items-start gap-3">
+          <ol-avatar size="lg" text="NA" />
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold text-heading">Nguyễn Minh Anh</p>
+            <p class="text-sm text-body">Giáo viên Toán · THPT Chu Văn An</p>
+          </div>
+          <ol-dropdown placement="bottom-end">
+            <ol-button trigger color="ghost" ariaLabel="Thêm tuỳ chọn">
+              <ol-icon name="menu-dots" size="sm" />
+            </ol-button>
+            <ol-dropdown-item>Xem hồ sơ</ol-dropdown-item>
+            <ol-dropdown-item>Nhắn tin</ol-dropdown-item>
+            <ol-dropdown-item>Gỡ khỏi lớp</ol-dropdown-item>
+          </ol-dropdown>
+        </div>
+
+        <ol-separator class="my-4" />
+
+        <div class="flex gap-6">
+          <div>
+            <p class="text-lg font-bold text-heading">128</p>
+            <p class="text-xs text-body">Đề đã soạn</p>
+          </div>
+          <div>
+            <p class="text-lg font-bold text-heading">6</p>
+            <p class="text-xs text-body">Lớp đang dạy</p>
+          </div>
+          <div>
+            <p class="text-lg font-bold text-heading">4,9</p>
+            <p class="text-xs text-body">Đánh giá</p>
+          </div>
+        </div>
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 10. Thẻ gói cước -->
+<div id="pricing" class="scroll-mt-24">
+  <app-doc-example
+    title="10. Thẻ gói cước (Pricing cards)"
+    description="Gói được khuyến nghị dùng variant=selected và nút màu brand; gói còn lại để alternative. Chỉ một gói được nổi, nếu không thì không gói nào nổi."
+    [htmlCode]="pricingHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="grid gap-4 py-4 md:grid-cols-2">
+      @for (p of plans(); track p.name) {
+        <ol-card padding="lg" [variant]="p.highlight ? 'selected' : 'default'">
+          @if (p.highlight) {
+            <ol-badge theme="brand" shape="pill">Phổ biến nhất</ol-badge>
+          }
+          <p class="mt-2 font-semibold text-heading">{{ p.name }}</p>
+          <p class="text-3xl font-bold text-heading">{{ p.price }}</p>
+          <p class="text-sm text-body-subtle">{{ p.note }}</p>
+
+          <ol-separator class="my-4" />
+
+          @for (f of p.features; track f) {
+            <p class="flex items-center gap-2 py-1 text-sm text-body">
+              <ol-icon name="check-circle" size="sm" class="text-fg-success" />
+              {{ f }}
+            </p>
+          }
+
+          <div class="mt-4">
+            <ol-button [color]="p.highlight ? 'brand' : 'alternative'">Chọn gói</ol-button>
+          </div>
+        </ol-card>
+      }
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 11. Đăng nhập -->
+<div id="auth" class="scroll-mt-24">
+  <app-doc-example
+    title="11. Đăng nhập (Auth)"
+    description="Một cột hẹp, hai ô nhập, nút chính, rồi ol-separator có nhãn để tách lối đăng nhập phụ."
+    [htmlCode]="loginHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="max-w-sm py-4">
+      <ol-card padding="lg">
+        <h3 class="text-xl font-bold text-heading">Đăng nhập</h3>
+        <p class="mt-1 text-sm text-body">Dùng tài khoản trường cấp hoặc email cá nhân.</p>
+
+        <ol-alert class="mt-4" type="info" layout="small">
+          Năm học mới đã mở lớp, tài khoản cũ vẫn dùng được.
+        </ol-alert>
+
+        <div class="mt-4">
+          <ol-input label="Email" type="email" [required]="true" [(value)]="loginEmail" />
+        </div>
+        <div class="mt-3">
+          <ol-input label="Mật khẩu" type="password" [required]="true" [(value)]="loginPassword" />
+        </div>
+
+        <div class="mt-4">
+          <ol-button color="brand">Đăng nhập</ol-button>
+        </div>
+
+        <ol-separator class="my-4" label="hoặc" />
+
+        <ol-button color="alternative">Tiếp tục với tài khoản trường</ol-button>
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 12. Khung trình duyệt -->
+<div id="mockup" class="scroll-mt-24">
+  <app-doc-example
+    title="12. Khung trình duyệt (Browser frame)"
+    description="ol-device-mockup bọc ảnh chụp màn hình hoặc giao diện thật. Dùng khi cần cho thấy sản phẩm chạy ở đâu, đừng dùng làm khung trang trí."
+    [htmlCode]="mockupHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="max-w-2xl py-4">
+      <ol-device-mockup device="browser" url="https://onluyen.vn/lop/12a1">
+        <div class="p-6">
+          <p class="font-semibold text-heading">Lớp 12A1</p>
+          <p class="mt-1 text-sm text-body">32 học sinh · 4 đề đang mở</p>
+          <div class="mt-4 flex gap-2">
+            <ol-badge theme="success" shape="pill">Đang mở</ol-badge>
+            <ol-badge theme="gray" shape="pill">Hạn 20/9</ol-badge>
+          </div>
+        </div>
+      </ol-device-mockup>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 13. Thanh điều hướng -->
+<div id="navbar" class="scroll-mt-24">
+  <app-doc-example
+    title="13. Thanh điều hướng (Navbar)"
+    description="ol-navbar nhận mục điều hướng qua slot; ol-navbar-item tự khớp vào đó. Chỉ một mục được [active] — đánh dấu hai mục là mất nghĩa."
+    [htmlCode]="navbarHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="py-4">
+      <ol-navbar brandName="Ôn Luyện" [sticky]="false" [showSearch]="true">
+        <ol-navbar-item label="Lớp học" icon="users-group-rounded" [active]="true" />
+        <ol-navbar-item label="Kho đề" icon="document-text" />
+        <ol-navbar-item label="Báo cáo" icon="chart-bar" />
+      </ol-navbar>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 14. Khung ứng dụng -->
+<div id="app-shell" class="scroll-mt-24">
+  <app-doc-example
+    title="14. Khung ứng dụng (App shell)"
+    description="Cột trái cố định, cột phải là nội dung. Breadcrumb cho biết đang ở đâu, tabs chia phần bên trong một trang — đừng dùng tabs thay cho điều hướng cấp trang."
+    [htmlCode]="appShellHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="overflow-hidden rounded-md border border-default py-0">
+      <div class="flex min-h-80">
+        <ol-sidebar [collapsible]="false" width="220px">
+          <ol-sidebar-group title="Giảng dạy">
+            <ol-sidebar-item icon="users-group-rounded" [active]="true">Lớp học</ol-sidebar-item>
+            <ol-sidebar-item icon="document-text" badge="4">Đề đang mở</ol-sidebar-item>
+            <ol-sidebar-item icon="chart-bar">Báo cáo</ol-sidebar-item>
+          </ol-sidebar-group>
+        </ol-sidebar>
+
+        <div class="min-w-0 flex-1 p-6">
+          <ol-breadcrumb>
+            <ol-breadcrumb-item label="Lớp học" href="#" />
+            <ol-breadcrumb-item label="12A1" [current]="true" />
+          </ol-breadcrumb>
+
+          <h3 class="mt-3 text-xl font-bold text-heading">Lớp 12A1</h3>
+
+          <ol-tabs class="mt-4">
+            <ol-tab-item label="Tổng quan">
+              <p class="text-sm text-body">32 học sinh · 4 đề đang mở · điểm trung bình 7,8.</p>
+            </ol-tab-item>
+            <ol-tab-item label="Học sinh" badge="32">
+              <p class="text-sm text-body">Danh sách học sinh và tình trạng nộp bài.</p>
+            </ol-tab-item>
+            <ol-tab-item label="Đề đã giao" badge="4">
+              <p class="text-sm text-body">Bốn đề đang mở, hạn nộp gần nhất 20/9.</p>
+            </ol-tab-item>
+          </ol-tabs>
+        </div>
+      </div>
+    </div>
+  </app-doc-example>
+</div>
+
+<!-- 15. Trang cài đặt -->
+<div id="settings" class="scroll-mt-24">
+  <app-doc-example
+    title="15. Trang cài đặt (Settings)"
+    description="Mỗi dòng một công tắc kèm câu giải thích hậu quả. Công tắc không có lời giải thích thì người dùng không biết bật ra sao."
+    [htmlCode]="settingsHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="max-w-2xl py-4">
+      <ol-card padding="lg">
+        <p class="font-semibold text-heading">Thông báo</p>
+        <p class="mt-1 text-sm text-body-subtle">Chọn việc nào cần báo cho bạn.</p>
+
+        <ol-separator class="my-4" />
+
+        <ol-toggle-group>
+          <ol-toggle-input
+            label="Có đề mới trong kho"
+            helper="Báo khi kho đề bổ sung nội dung môn bạn dạy."
+            [(checked)]="notifyExam"
+          />
+          <ol-toggle-input
+            label="Học sinh nộp bài"
+            helper="Gửi ngay khi có bài nộp, kể cả ngoài giờ."
+            [(checked)]="notifySubmit"
+          />
+          <ol-toggle-input
+            label="Báo cáo hằng tuần"
+            helper="Tổng hợp kết quả các lớp, gửi sáng thứ Hai."
+            [(checked)]="notifyWeekly"
+          />
+        </ol-toggle-group>
+
+        <ol-separator class="my-4" />
+
+        <ol-select label="Ngôn ngữ hiển thị" [options]="languages" [(value)]="settingLanguage" />
+      </ol-card>
+    </div>
+  </app-doc-example>
+</div>

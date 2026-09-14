@@ -1,5 +1,28 @@
-import { ChangeDetectionStrategy, Component, ElementRef, QueryList, ViewChildren, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  computed,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+let nextOtpInputId = 0;
+
+/**
+ * Trục `Size` của Figma `ol-otp-input` (#1149:49523): `[sm|base|lg|xl]`.
+ * Đo Figma — ô vuông 36/40/48/52px, bo góc **12px ở cả bốn size**, chữ số
+ * 16px cho sm+base và 24px cho lg+xl, đậm Semi Bold.
+ *
+ * Code trước đây không có trục size, dùng `w-11 h-12 sm:w-12 sm:h-14` (co
+ * giãn theo bề rộng màn hình) và `rounded-xl` 24px. Figma không có trục
+ * responsive nào, nên cỡ ô nay do nơi gọi chọn qua `size`.
+ */
+export type OtpInputSize = 'sm' | 'base' | 'lg' | 'xl';
 
 @Component({
   selector: 'ol-otp-input',
@@ -9,6 +32,15 @@ import { CommonModule } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OtpInputComponent {
+  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
+   *  aria-describedby luôn nối được với ô nhập. */
+  private readonly uid = `ol-otp-input-${nextOtpInputId++}`;
+
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => null);
+
   readonly length = input<number>(6);
   readonly value = model<string>('');
   readonly disabled = input<boolean>(false);
@@ -16,6 +48,25 @@ export class OtpInputComponent {
   readonly helperText = input<string>('');
   readonly masked = input<boolean>(false);
   readonly id = input<string>('');
+  readonly size = input<OtpInputSize>('base');
+
+  /**
+   * Gom cỡ ô + cỡ chữ vào MỘT chuỗi thay vì nhiều `[class.X]`, để các nhánh
+   * loại trừ nhau ngay từ chỗ sinh — hai class cùng thuộc tính cùng nằm trên
+   * thẻ thì trình duyệt chọn theo thứ tự luật CSS, không theo thứ tự class.
+   */
+  readonly boxSizeClass = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'w-9 h-9 text-base';
+      case 'lg':
+        return 'w-12 h-12 text-2xl';
+      case 'xl':
+        return 'w-13 h-13 text-2xl';
+      default:
+        return 'w-10 h-10 text-base';
+    }
+  });
 
   readonly completed = output<string>();
 

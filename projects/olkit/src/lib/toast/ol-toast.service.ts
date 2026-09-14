@@ -54,23 +54,23 @@ export class OlToastService {
   }
 
   dismiss(id: string): void {
-    this.toasts.update(toasts => toasts.filter(t => t.id !== id));
+    this.toasts.update((toasts) => toasts.filter((t) => t.id !== id));
   }
 
   clear(position?: ToastPosition): void {
     if (position) {
-      this.toasts.update(toasts => toasts.filter(t => t.position !== position));
+      this.toasts.update((toasts) => toasts.filter((t) => t.position !== position));
     } else {
       this.toasts.set([]);
     }
   }
 
   private addToast(toast: Toast): void {
-    this.toasts.update(toasts => {
+    this.toasts.update((toasts) => {
       const existing = [...toasts];
 
       // Filter by position and limit
-      const samePosition = existing.filter(t => t.position === toast.position);
+      const samePosition = existing.filter((t) => t.position === toast.position);
       if (samePosition.length >= this.maxToasts) {
         // Remove oldest
         const oldest = samePosition[0];

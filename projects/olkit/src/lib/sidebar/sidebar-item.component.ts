@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { IconComponent } from '../icon/icon.component';
 import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
@@ -7,7 +7,7 @@ import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
 @Component({
   selector: 'ol-sidebar-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent, NgTemplateOutlet],
   templateUrl: './sidebar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -23,13 +23,19 @@ export class SidebarItemComponent {
   readonly disabled = input<boolean>(false);
   readonly dot = input<boolean>(false);
 
+  /**
+   * Bo 12px = `--radius-md`. Figma `ol-sidebar-item` (#1149:82699) để `cornerRadius: 12` ở
+   * 7/8 variant. `rounded-xl` là 24px, gấp đôi thiết kế.
+   */
   readonly itemClasses = computed(() => {
     return [
-      'group flex items-center justify-between gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-150',
-      'text-gray-600 hover:text-brand-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-slate-800',
-      '[&.active]:text-brand-600 [&.active]:bg-brand-50/80 [&.active]:font-semibold dark:[&.active]:text-blue-300 dark:[&.active]:bg-blue-950/60',
-      this.active() ? 'text-brand-600 bg-brand-50/80 font-semibold dark:text-blue-300 dark:bg-blue-950/60' : '',
+      'group flex items-center justify-between gap-3 px-3 py-2.5 text-sm font-medium rounded-md transition-all duration-150',
+      'text-body hover:text-fg-brand hover:bg-neutral-secondary-medium',
+      '[&.active]:text-fg-brand [&.active]:bg-neutral-secondary-medium [&.active]:font-semibold',
+      this.active() ? 'text-fg-brand bg-neutral-secondary-medium font-semibold' : '',
       this.disabled() ? 'opacity-50 pointer-events-none' : 'cursor-pointer',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
   });
 }

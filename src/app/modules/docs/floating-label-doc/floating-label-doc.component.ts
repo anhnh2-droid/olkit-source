@@ -1,9 +1,19 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-floating-label-doc',
@@ -15,11 +25,66 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './floating-label-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingLabelDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Floating label' },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['outlined', 'filled'],
+      value: 'outlined',
+      default: 'outlined',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+      hint: 'Màu viền và chữ gợi ý',
+    },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    {
+      name: 'type',
+      type: 'text',
+      value: 'text',
+      default: 'text',
+      hint: 'Kiểu input HTML: text, email, password…',
+    },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  /** `value` là `model()` hai chiều nên giữ riêng, không đưa vào playground. */
+  readonly pgValue = signal<string>('');
+
+  readonly matrixVariants = ['outlined', 'filled'];
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success'];
+
+  readonly variantHints: Record<string, string> = {
+    outlined: 'Viền quanh, nhãn cắt qua viền trên — mặc định',
+    filled: 'Nền xám nhạt, chỉ gạch chân',
+    standard: 'Chỉ gạch chân, không nền không viền',
+  };
+
   // Model values
   readonly outlinedVal = signal<string>('');
   readonly filledVal = signal<string>('');
@@ -63,7 +128,7 @@ export class MyFormComponent {
 
   readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
 <ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />
-<ol-floating-label size="md" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
+<ol-floating-label size="base" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
 <ol-floating-label size="lg" label="Kích thước lớn (Large)" [(value)]="valLg" />`;
 
   readonly statesHtml = `<!-- Trạng thái Validation & Disabled -->
@@ -83,7 +148,7 @@ export class MyFormComponent {
 <ol-floating-label
   variant="outlined"
   label="Địa chỉ email"
-  prefixIcon="sms"
+  prefixIcon="letter"
   suffixIcon="info-circle"
   [(value)]="email"
 />
@@ -112,15 +177,17 @@ export class MyFormComponent {
     },
     {
       name: 'variant',
-      type: "'outlined' | 'filled' | 'standard'",
+      type: "'outlined' | 'filled'",
       default: "'outlined'",
-      description: 'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
+      description:
+        'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
-      description: 'Cấp kích thước chiều cao và cỡ chữ: sm (36px), md (40px chuẩn), lg (48px).',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description:
+        'Cấp kích thước chiều cao, theo trục Size của Figma: sm (36px), base (40px chuẩn), lg (48px), xl (52px).',
     },
     {
       name: 'state',
@@ -144,7 +211,8 @@ export class MyFormComponent {
       name: 'labelBg',
       type: 'input<string>',
       default: "''",
-      description: 'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
+      description:
+        'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
     },
     {
       name: 'helperText',

@@ -2,16 +2,16 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
 
 /**
  * OlSpinner - Loading spinner component
- * 
+ *
  * Hiển thị loading indicator với nhiều variants và sizes
- * 
+ *
  * @example
  * // Circle spinner (default)
  * <ol-spinner />
- * 
+ *
  * // Dots spinner
  * <ol-spinner variant="dots" size="lg" color="brand" />
- * 
+ *
  * // Pulse spinner
  * <ol-spinner variant="pulse" size="xl" color="success" />
  */
@@ -19,11 +19,33 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
   selector: 'ol-spinner',
   standalone: true,
   template: `
-    <div [class]="spinnerClasses()" role="status" aria-live="polite" [attr.aria-label]="ariaLabel()">
+    <div
+      [class]="spinnerClasses()"
+      role="status"
+      aria-live="polite"
+      [attr.aria-label]="ariaLabel()"
+    >
       @if (variant() === 'circle') {
-        <svg class="animate-spin" [class]="sizeClasses()" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        <svg
+          class="animate-spin"
+          [class]="sizeClasses()"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
         </svg>
       } @else if (variant() === 'dots') {
         <div [class]="'flex items-center gap-1 ' + sizeClasses()">
@@ -37,17 +59,20 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
       <span class="sr-only">Đang tải...</span>
     </div>
   `,
-  styles: [`
-    @keyframes ping {
-      75%, 100% {
-        transform: scale(1.5);
-        opacity: 0;
+  styles: [
+    `
+      @keyframes ping {
+        75%,
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
       }
-    }
-    .animate-ping {
-      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-  `],
+      .animate-ping {
+        animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlSpinnerComponent {
@@ -70,13 +95,20 @@ export class OlSpinnerComponent {
   size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
 
   /**
-   * Màu sắc của spinner
-   * - brand: border-brand-600 (default)
+   * Màu sắc của spinner.
+   *
+   * Figma `ol-spinner` (#1149:83311) chỉ có hai trục `Size=[xs|small|base|
+   * medium|large]` và `Track=[True|False]` — KHÔNG có trục màu nào. Vì vậy chỉ
+   * `brand` bám Figma và dùng token; bốn màu trạng thái bên dưới là biến thể
+   * ngoài Figma nên giữ nguyên bậc số cho tới khi thiết kế định nghĩa, cùng
+   * cách xử lý đã áp cho `ol-speed-dial` và `ol-banner`.
+   *
+   * - brand: text-fg-brand (theo Figma)
    * - white: border-white
-   * - success: border-emerald-600
-   * - warning: border-amber-500
-   * - danger: border-rose-600
-   * - gray: border-gray-400
+   * - success: border-emerald-600  (ngoài Figma)
+   * - warning: border-yellow-500   (ngoài Figma)
+   * - danger: border-rose-600      (ngoài Figma)
+   * - gray: border-gray-400        (ngoài Figma)
    */
   color = input<'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'>('brand');
 
@@ -90,12 +122,12 @@ export class OlSpinnerComponent {
    */
   spinnerClasses = computed(() => {
     const classes: string[] = ['inline-flex', 'items-center', 'justify-center'];
-    
+
     // Color classes
     const colorValue = this.color();
     switch (colorValue) {
       case 'brand':
-        classes.push('text-brand-600');
+        classes.push('text-fg-brand');
         break;
       case 'white':
         classes.push('text-white');
@@ -104,13 +136,13 @@ export class OlSpinnerComponent {
         classes.push('text-emerald-600');
         break;
       case 'warning':
-        classes.push('text-amber-500');
+        classes.push('text-yellow-500');
         break;
       case 'danger':
         classes.push('text-rose-600');
         break;
       case 'gray':
-        classes.push('text-gray-400');
+        classes.push('text-fg-disabled');
         break;
     }
 
@@ -144,7 +176,7 @@ export class OlSpinnerComponent {
   dotClasses = computed(() => {
     const classes: string[] = ['rounded-full', 'bg-current'];
     const sizeValue = this.size();
-    
+
     switch (sizeValue) {
       case 'xs':
         classes.push('w-1 h-1');
@@ -172,7 +204,7 @@ export class OlSpinnerComponent {
   pulseClasses = computed(() => {
     const classes: string[] = ['rounded-full', 'bg-current', 'opacity-75'];
     const sizeValue = this.size();
-    
+
     switch (sizeValue) {
       case 'xs':
         classes.push('w-3 h-3');

@@ -1,42 +1,61 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phím tắt (KBD)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <app-figma-link nodeId="13693:81938" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Hiển thị phím bấm bàn phím và các tổ hợp phím tắt thao tác nhanh trong bài thi hoặc hệ thống quản trị.
+    Hiển thị phím bấm bàn phím và các tổ hợp phím tắt thao tác nhanh trong bài thi hoặc hệ thống
+    quản trị.
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Nhãn hiển thị phím tắt bàn phím."
+  [nenDung]="[
+    'Ghi phím tắt trong menu hoặc tài liệu',
+    'Hướng dẫn thao tác nhanh',
+    'Gợi ý trong hộp tìm kiếm',
+  ]"
+  [khongNen]="[
+    'Chỉ là chữ thường trong câu',
+    'Nội dung là mã nguồn',
+    'Phím tắt không tồn tại trên thiết bị cảm ứng',
+  ]"
+  [dungThay]="[{ ten: 'Badge', duong: '/badge', vi: 'nhãn trạng thái, không phải phím' }]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      KBD thể hiện trực quan các phím bấm vật lý trên bàn phím bằng kiểu chữ font-mono với nền xám và viền nổi 3D nhẹ.
+      KBD thể hiện trực quan các phím bấm vật lý trên bàn phím bằng kiểu chữ font-mono với nền xám
+      và viền nổi 3D nhẹ.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Hướng dẫn làm bài thi trắc nghiệm · Bảng trợ giúp phím tắt trong modal · Hướng dẫn nhanh trong thanh tìm kiếm (Cmd + K).
+      Hướng dẫn làm bài thi trắc nghiệm · Bảng trợ giúp phím tắt trong modal · Hướng dẫn nhanh trong
+      thanh tìm kiếm (Cmd + K).
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Dùng dấu + in đậm để nối các phím trong tổ hợp. Luôn ghi rõ tên phím dễ hiểu (Ctrl, Shift, Alt, Enter, Esc).
+      Dùng dấu + in đậm để nối các phím trong tổ hợp. Luôn ghi rõ tên phím dễ hiểu (Ctrl, Shift,
+      Alt, Enter, Esc).
     </p>
   </div>
 </div>
@@ -50,9 +69,9 @@
 >
   <div class="flex items-center gap-2 py-2">
     <ol-kbd>Ctrl</ol-kbd>
-    <span class="text-gray-500 font-bold">+</span>
+    <span class="text-body-subtle font-bold">+</span>
     <ol-kbd>Shift</ol-kbd>
-    <span class="text-gray-500 font-bold">+</span>
+    <span class="text-body-subtle font-bold">+</span>
     <ol-kbd>K</ol-kbd>
   </div>
 </app-doc-example>
@@ -66,10 +85,12 @@
 >
   <div class="py-2 space-y-3">
     <p class="text-sm text-body">
-      Nhấn <ol-kbd>Esc</ol-kbd> để đóng hộp thoại hoặc nhấn <ol-kbd>Ctrl</ol-kbd> + <ol-kbd>Enter</ol-kbd> để gửi bài nhanh.
+      Nhấn <ol-kbd>Esc</ol-kbd> để đóng hộp thoại hoặc nhấn <ol-kbd>Ctrl</ol-kbd> +
+      <ol-kbd>Enter</ol-kbd> để gửi bài nhanh.
     </p>
     <p class="text-sm text-body">
-      Tìm kiếm nhanh đề thi bằng cách bấm <ol-kbd>Ctrl</ol-kbd> + <ol-kbd>K</ol-kbd> ở bất kỳ màn hình nào.
+      Tìm kiếm nhanh đề thi bằng cách bấm <ol-kbd>Ctrl</ol-kbd> + <ol-kbd>K</ol-kbd> ở bất kỳ màn
+      hình nào.
     </p>
   </div>
 </app-doc-example>
@@ -83,7 +104,7 @@
 >
   <div class="py-2 max-w-2xl">
     <div class="overflow-x-auto">
-      <table class="w-full text-xs text-left border border-default rounded-xl overflow-hidden">
+      <table class="w-full text-xs text-left border border-default rounded-md overflow-hidden">
         <thead class="bg-neutral-secondary text-body font-semibold">
           <tr>
             <th class="p-3 border-b border-default">Hành động</th>
@@ -122,9 +143,6 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">KBD API Reference</h2>
-    <app-doc-api-table
-      componentName="KbdComponent (ol-kbd)"
-      [properties]="kbdApiProperties"
-    />
+    <app-doc-api-table componentName="KbdComponent (ol-kbd)" [properties]="kbdApiProperties" />
   </div>
 </div>

@@ -1,0 +1,63 @@
+@if (rows().length && columns().length) {
+  @if (title() || description()) {
+    <div class="mb-4 flex items-center gap-2 border-b border-default pb-2">
+      <span class="inline-block size-3 shrink-0 rounded-full bg-brand"></span>
+      <div>
+        @if (title()) {
+          <h3 class="text-sm font-bold uppercase tracking-wider text-heading">{{ title() }}</h3>
+        }
+        @if (description()) {
+          <p class="text-xs text-body-subtle">{{ description() }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  <!--
+    Khung cuộn ngang bắt buộc: ma trận 7 cột của icon-shape tràn khỏi khung ở
+    khổ hẹp, không có khung này thì cột cuối bị cắt mất chứ không cuộn tới được.
+  -->
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-175 border-collapse text-left">
+      <thead>
+        <tr
+          class="border-b border-default text-xs font-semibold uppercase tracking-wider text-body-subtle"
+        >
+          <th class="px-3 py-3">{{ rowLabel() }}</th>
+          @for (col of columns(); track col) {
+            <th class="px-3 py-3 text-center">{{ col }}</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-default">
+        @for (row of rows(); track row) {
+          <tr>
+            <th
+              scope="row"
+              class="px-3 py-4 text-left align-middle font-mono text-xs font-semibold text-body"
+            >
+              {{ row }}
+              @if (hintFor(row)) {
+                <small class="block text-2xs font-normal text-body-subtle">{{
+                  hintFor(row)
+                }}</small>
+              }
+            </th>
+
+            @for (col of columns(); track col) {
+              <td class="px-3 py-4 text-center align-middle">
+                @if (cell(); as mau) {
+                  <ng-container
+                    [ngTemplateOutlet]="mau"
+                    [ngTemplateOutletContext]="{ $implicit: row, row: row, col: col }"
+                  />
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

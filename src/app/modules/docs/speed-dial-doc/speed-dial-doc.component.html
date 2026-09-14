@@ -1,99 +1,99 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Speed Dial - Nút Hành Động Nhanh</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #14231:74723</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Speed Dial - Nút Hành Động Nhanh
+    </h1>
+    <app-figma-link nodeId="14231:74723" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #14231:74723</span
+    >
   </div>
-  <p class="text-base text-body">
-    Nút hành động nhanh dạng Floating Action Button (FAB) bung ra danh sách các lối tắt hoặc menu hành động con, hỗ trợ 4 hướng bung (Top, Bottom, Left, Right), dạng nút tròn có chú thích tooltip và dạng menu danh sách kèm chữ.
+  <p class="text-base text-body leading-relaxed">
+    Nút hành động nhanh dạng Floating Action Button (FAB) bung ra danh sách các lối tắt hoặc menu
+    hành động con, hỗ trợ 4 hướng bung (Top, Bottom, Left, Right), dạng nút tròn có chú thích
+    tooltip và dạng menu danh sách kèm chữ.
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    <!-- Direction -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Direction (Hướng bung)</label>
-      <select 
-        [(ngModel)]="playgroundDirection" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="top">Top (Lên trên)</option>
-        <option value="bottom">Bottom (Xuống dưới)</option>
-        <option value="left">Left (Sang trái)</option>
-        <option value="right">Right (Sang phải)</option>
-      </select>
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
     </div>
-
-    <!-- Type -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Type (Kiểu hiển thị)</label>
-      <select 
-        [(ngModel)]="playgroundType" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="default">Default (Bo góc 12px)</option>
-        <option value="rounded">Rounded (Nút tròn)</option>
-        <option value="menu">Menu (Danh sách icon + chữ)</option>
-      </select>
-    </div>
-
-    <!-- Trigger -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Trigger (Kích hoạt)</label>
-      <select 
-        [(ngModel)]="playgroundTrigger" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="click">Click (Bấm chuột)</option>
-        <option value="hover">Hover (Di chuột)</option>
-      </select>
-    </div>
-
-    <!-- Color -->
-    <div>
-      <label class="block text-sm font-semibold text-body mb-2">Color (Màu sắc FAB)</label>
-      <select 
-        [(ngModel)]="playgroundColor" 
-        class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-        <option value="brand">Brand (Xanh chủ đạo)</option>
-        <option value="neutral">Neutral (Tối màu)</option>
-        <option value="success">Success (Thành công)</option>
-        <option value="danger">Danger (Đỏ nổi bật)</option>
-        <option value="warning">Warning (Cảnh báo)</option>
-      </select>
-    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Nút hành động nổi ở góc màn hình di động: tạo bài tập nhanh, chấm nhanh, chia sẻ.
+    </p>
   </div>
 
-  <!-- Checkboxes -->
-  <div class="flex flex-wrap gap-6 mb-6">
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input type="checkbox" [(ngModel)]="playgroundBackdrop" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-      <span class="text-sm font-medium text-body">Bật Backdrop mờ nền</span>
-    </label>
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input type="checkbox" [(ngModel)]="playgroundDisabled" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-      <span class="text-sm font-medium text-body">Vô hiệu hóa (Disabled)</span>
-    </label>
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Chỉ đặt <strong>một</strong> nút nổi mỗi màn. Hành động chính của trang nên nằm trong luồng
+      nội dung, không giấu sau nút nổi. Mỗi mục phải có
+      <code class="font-mono text-fg-brand">label</code> — icon trần không nói được nó làm gì.
+    </p>
   </div>
+</div>
 
-  <!-- Preview Arena -->
-  <div class="p-12 min-h-75 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-950 relative">
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-speed-dial"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-speed-dial"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="relative h-56">
     <ol-speed-dial
-      [direction]="playgroundDirection()"
-      [type]="playgroundType()"
-      [trigger]="playgroundTrigger()"
-      [color]="playgroundColor()"
-      [backdrop]="playgroundBackdrop()"
-      [disabled]="playgroundDisabled()"
-      [actions]="playgroundType() === 'menu' ? menuActions : standardActions"
-      (actionClick)="handleAction('Đã chọn: ' + $event.label)"
-    ></ol-speed-dial>
-
-    <div class="absolute bottom-3 left-4 text-xs text-gray-500 dark:text-gray-400">
-      Trạng thái sự kiện: <strong class="text-brand-600 dark:text-brand-400">{{ lastAction() }}</strong>
-    </div>
+      [actions]="$any(pgState()['actions'])"
+      [isOpen]="$any(pgState()['isOpen'])"
+      [backdrop]="$any(pgState()['backdrop'])"
+      [closeOnClickOutside]="$any(pgState()['closeOnClickOutside'])"
+      [closeOnEscape]="$any(pgState()['closeOnEscape'])"
+      [tooltip]="$any(pgState()['tooltip'])"
+      [direction]="$any(pgState()['direction'])"
+      [type]="$any(pgState()['type'])"
+      [trigger]="$any(pgState()['trigger'])"
+      [color]="$any(pgState()['color'])"
+      [icon]="$any(pgState()['icon'])"
+      [ariaLabel]="$any(pgState()['ariaLabel'])"
+      [disabled]="$any(pgState()['disabled'])"
+    >
+      <ol-speed-dial-item label="Chia sẻ" icon="mynaui:share" />
+      <ol-speed-dial-item label="In" icon="printer" />
+      <ol-speed-dial-item label="Tải về" icon="download" />
+    </ol-speed-dial>
   </div>
-</section>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Nút nổi góc màn hình, bung ra vài hành động nhanh."
+  [nenDung]="[
+    'Hai tới năm hành động hay dùng',
+    'Màn hình chật, không còn chỗ cho thanh công cụ',
+    'Hành động áp cho cả trang, không riêng phần nào',
+  ]"
+  [khongNen]="[
+    'Chỉ có đúng một hành động',
+    'Nhiều hơn năm hành động',
+    'Hành động gắn với một phần tử cụ thể',
+  ]"
+  [dungThay]="[
+    { ten: 'Button', duong: '/buttons', vi: 'một hành động' },
+    { ten: 'Dropdown', duong: '/dropdown', vi: 'nhiều lệnh, gắn với một nút' },
+  ]"
+/>
 
 <!-- 1. Basic Floating Speed Dial -->
 <app-doc-example
@@ -121,26 +121,46 @@
   <div class="py-8 grid grid-cols-2 md:grid-cols-4 gap-8 place-items-center">
     <!-- Top -->
     <div class="flex flex-col items-center gap-2">
-      <span class="text-xs font-semibold text-gray-500 uppercase">Top</span>
-      <ol-speed-dial direction="top" type="rounded" color="brand" [actions]="standardActions"></ol-speed-dial>
+      <span class="text-xs font-semibold text-body-subtle uppercase">Top</span>
+      <ol-speed-dial
+        direction="top"
+        type="rounded"
+        color="brand"
+        [actions]="standardActions"
+      ></ol-speed-dial>
     </div>
 
     <!-- Bottom -->
     <div class="flex flex-col items-center gap-2">
-      <span class="text-xs font-semibold text-gray-500 uppercase">Bottom</span>
-      <ol-speed-dial direction="bottom" type="rounded" color="success" [actions]="standardActions"></ol-speed-dial>
+      <span class="text-xs font-semibold text-body-subtle uppercase">Bottom</span>
+      <ol-speed-dial
+        direction="bottom"
+        type="rounded"
+        color="success"
+        [actions]="standardActions"
+      ></ol-speed-dial>
     </div>
 
     <!-- Left -->
     <div class="flex flex-col items-center gap-2">
-      <span class="text-xs font-semibold text-gray-500 uppercase">Left</span>
-      <ol-speed-dial direction="left" type="rounded" color="warning" [actions]="standardActions"></ol-speed-dial>
+      <span class="text-xs font-semibold text-body-subtle uppercase">Left</span>
+      <ol-speed-dial
+        direction="left"
+        type="rounded"
+        color="warning"
+        [actions]="standardActions"
+      ></ol-speed-dial>
     </div>
 
     <!-- Right -->
     <div class="flex flex-col items-center gap-2">
-      <span class="text-xs font-semibold text-gray-500 uppercase">Right</span>
-      <ol-speed-dial direction="right" type="rounded" color="neutral" [actions]="standardActions"></ol-speed-dial>
+      <span class="text-xs font-semibold text-body-subtle uppercase">Right</span>
+      <ol-speed-dial
+        direction="right"
+        type="rounded"
+        color="neutral"
+        [actions]="standardActions"
+      ></ol-speed-dial>
     </div>
   </div>
 </app-doc-example>
@@ -189,19 +209,19 @@
 >
   <div class="py-12 flex justify-center">
     <ol-speed-dial color="brand" direction="top">
-      <ol-speed-dial-item 
-        label="Chia sẻ" 
-        icon="share" 
+      <ol-speed-dial-item
+        label="Chia sẻ"
+        icon="screen-share"
         (onClick)="handleAction('Đã chọn: Chia sẻ')"
       ></ol-speed-dial-item>
-      <ol-speed-dial-item 
-        label="In tài liệu" 
-        icon="printer" 
+      <ol-speed-dial-item
+        label="In tài liệu"
+        icon="printer"
         (onClick)="handleAction('Đã chọn: In tài liệu')"
       ></ol-speed-dial-item>
-      <ol-speed-dial-item 
-        label="Lưu kho đề" 
-        icon="bookmark" 
+      <ol-speed-dial-item
+        label="Lưu kho đề"
+        icon="bookmark"
         (onClick)="handleAction('Đã chọn: Lưu kho đề')"
       ></ol-speed-dial-item>
     </ol-speed-dial>
@@ -211,6 +231,6 @@
 <!-- API Documentation -->
 <app-doc-api-table
   title="Speed Dial Component API"
-  [properties]="properties"
+  [properties]="speedDialProperties"
   [events]="events"
 ></app-doc-api-table>

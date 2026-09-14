@@ -10,7 +10,26 @@ import {
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { OlIconService } from './icon.service';
-import { isMulticolorIcon } from './icon-metadata';
+
+/**
+ * Icon nhiều màu — không được áp class màu đè lên.
+ * Nguồn: src/assets/iconify/olkit/catalog.json (metadata.isMulticolor).
+ * Chỉ 11 icon nên nhúng thẳng, thay cho icon-metadata.ts 2,4 MB vốn sinh
+ * hỏng: 443 mục olkit có isMulticolor nhưng bản TS mất sạch (0/10.860).
+ */
+const MULTICOLOR_ICONS = new Set<string>([
+  '3d',
+  'audio',
+  'docx',
+  'onluyen-ai',
+  'onluyen-logo',
+  'pdf',
+  'photo',
+  'pptx',
+  'video',
+  'xlsx',
+  'zip',
+]);
 
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number;
 export type IconColor =
@@ -25,7 +44,8 @@ export type IconColor =
   | 'muted'
   | string;
 
-export type IconVariant = 'linear' | 'bold' | 'line-duotone' | 'file-type' | 'brand' | 'custom' | string;
+export type IconVariant =
+  'linear' | 'bold' | 'line-duotone' | 'file-type' | 'brand' | 'custom' | string;
 
 @Component({
   selector: 'ol-icon',
@@ -146,11 +166,20 @@ export class IconComponent {
 
   readonly isCustomColor = computed(() => {
     const c = this.color();
-    return typeof c === 'string' && (c.startsWith('#') || c.startsWith('rgb') || c.startsWith('hsl'));
+    return (
+      typeof c === 'string' && (c.startsWith('#') || c.startsWith('rgb') || c.startsWith('hsl'))
+    );
   });
 
   readonly isMulticolor = computed(() => {
-    return isMulticolorIcon(this.name());
+    const n = this.name();
+    if (!n) return false;
+    return MULTICOLOR_ICONS.has(
+      n
+        .trim()
+        .toLowerCase()
+        .replace(/^olkit:/, ''),
+    );
   });
 
   readonly colorClasses = computed(() => {
@@ -162,29 +191,35 @@ export class IconComponent {
       case 'white':
         return 'text-white';
       case 'primary':
-        return 'text-gray-900 dark:text-white';
+        return 'text-heading';
       case 'secondary':
-        return 'text-gray-600 dark:text-gray-300';
+        return 'text-body';
+      // Token fg-* tự đổi theo chế độ sáng/tối nên không cần cặp `dark:` viết tay.
       case 'brand':
-        return 'text-brand-600 dark:text-brand-400';
+        return 'text-fg-brand';
       case 'muted':
-        return 'text-gray-400 dark:text-gray-500';
+        return 'text-fg-disabled';
       case 'success':
-        return 'text-green-600 dark:text-green-400';
+        return 'text-fg-success';
       case 'danger':
-        return 'text-red-600 dark:text-red-400';
+        return 'text-fg-danger';
       case 'warning':
-        return 'text-orange-500 dark:text-orange-400';
+        return 'text-fg-warning';
       case 'purple':
-        return 'text-purple-600 dark:text-purple-400';
+        return 'text-fg-purple';
       case 'pink':
-        return 'text-pink-500 dark:text-pink-400';
+        return 'text-fg-pink';
       case 'cyan':
-        return 'text-cyan-500 dark:text-cyan-400';
+        return 'text-fg-cyan';
       case 'indigo':
-        return 'text-indigo-600 dark:text-indigo-400';
-      default:
-        return this.color().startsWith('text-') ? this.color() : 'text-current';
+        return 'text-fg-indigo';
+      default: {
+        // `isCustomColor()` đã loại `typeof c !== 'string'`, nên `undefined`
+        // rơi thẳng xuống đây và `.startsWith` ném TypeError. `input()` có mặc
+        // định KHÔNG chặn được undefined lúc chạy khi nơi gọi bind biểu thức.
+        const c = this.color();
+        return typeof c === 'string' && c.startsWith('text-') ? c : 'text-current';
+      }
     }
   });
 

@@ -1,45 +1,92 @@
-<!-- Header & Title -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhãn (Badges)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">
-      Figma 3283:24168
-    </span>
+    <app-figma-link nodeId="3283:24168" />
   </div>
-  <p class="text-base text-body">
-    Mẩu chữ nhỏ gắn kèm nội dung để hiển thị trạng thái, phân loại thẻ học liệu hoặc hiển thị số đếm thông báo.
+  <p class="text-base text-body leading-relaxed">
+    Mẩu chữ nhỏ gắn kèm nội dung để hiển thị trạng thái, phân loại thẻ học liệu hoặc hiển thị số đếm
+    thông báo.
   </p>
 </header>
 
+<!-- Header & Title -->
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-badge"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-badge"
+  slotContent="Badge"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-badge
+    [secondaryText]="$any(pgState()['secondaryText'])"
+    [loading]="$any(pgState()['loading'])"
+    [removable]="$any(pgState()['removable'])"
+    [href]="$any(pgState()['href'])"
+    [type]="$any(pgState()['type'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [avatarText]="$any(pgState()['avatarText'])"
+    [theme]="$any(pgState()['theme'])"
+    [size]="$any(pgState()['size'])"
+    [shape]="$any(pgState()['shape'])"
+    [leftIcon]="$any(pgState()['leftIcon']) || null"
+    [rightIcon]="$any(pgState()['rightIcon']) || null"
+    [dot]="$any(pgState()['dot'])"
+    >Badge</ol-badge
+  >
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Nhãn nhỏ gắn kèm nội dung khác để chỉ trạng thái hoặc phân loại."
+  [nenDung]="[
+    'Trạng thái ngắn: Mới, Đã nộp, Hết hạn',
+    'Đếm số chưa đọc trên icon',
+    'Phân loại một mục trong danh sách',
+  ]"
+  [khongNen]="[
+    'Chữ dài hơn hai ba từ',
+    'Cần bấm để mở một hành động',
+    'Là thông báo độc lập, không gắn với nội dung nào',
+  ]"
+  [dungThay]="[
+    { ten: 'Button', duong: '/buttons', vi: 'cần bấm để làm gì đó' },
+    { ten: 'Alert', duong: '/alerts', vi: 'thông báo độc lập' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nhãn — mẩu chữ nhỏ kèm icon hoặc avatar để làm nổi bật trạng thái xử lý, phân loại môn học, mức độ bài tập.
+      Nhãn — mẩu chữ nhỏ kèm icon hoặc avatar để làm nổi bật trạng thái xử lý, phân loại môn học,
+      mức độ bài tập.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Trạng thái bài tập (Đã nộp / Quá hạn / Đang chấm) · Nhãn môn học, khối lớp trên thẻ học liệu · Số bài chưa chấm · Mức độ câu hỏi (Dễ / Vận dụng).
+      Trạng thái bài tập (Đã nộp / Quá hạn / Đang chấm) · Nhãn môn học, khối lớp trên thẻ học liệu ·
+      Số bài chưa chấm · Mức độ câu hỏi (Dễ / Vận dụng).
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nhãn chỉ để hiển thị, không phải nút bấm. Giữ nội dung ngắn gọn 1-2 từ. Dùng màu ngữ cảnh chuẩn: Success (hoàn thành), Danger (quá hạn), Warning (sắp hết hạn).
+      Nhãn chỉ để hiển thị, không phải nút bấm. Giữ nội dung ngắn gọn 1-2 từ. Dùng màu ngữ cảnh
+      chuẩn: Success (hoàn thành), Danger (quá hạn), Warning (sắp hết hạn).
     </p>
   </div>
 </div>
@@ -66,13 +113,15 @@
   <!-- Sizes -->
   <app-doc-example
     title="2. Kích thước (Sizes)"
-    description="2 kích thước chuẩn: sm (chiều cao 20px, text-xs) và lg (chiều cao 24px, text-sm)."
+    description="BadgeSize khai ba giá trị nhưng chỉ HAI kích thước thật: xs và sm cùng ra h-5 (cao 20px, chữ 12px), lg là h-7 (cao 28px, chữ 14px). Đo trên DOM."
     [htmlCode]="sizesCode"
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-3">
+      <ol-badge theme="brand" size="xs">Cỡ xs</ol-badge>
       <ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-      <ol-badge theme="brand" size="lg">Cỡ lg (24px)</ol-badge>
+      <ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>
+      <ol-badge theme="success" size="xs">Hoàn thành</ol-badge>
       <ol-badge theme="success" size="sm">Hoàn thành</ol-badge>
       <ol-badge theme="success" size="lg">Hoàn thành</ol-badge>
     </div>
@@ -93,6 +142,53 @@
     </div>
   </app-doc-example>
 </div>
+
+<!-- Ma trận variant: mọi tổ hợp trên một bảng, thay cho các ví dụ rời -->
+<app-doc-variant-matrix
+  title="Ma trận Theme × Size"
+  description="Sáu theme phân biệt × ba giá trị size. Cột xs và sm ra hình giống hệt nhau — đo DOM: cùng h-5, cùng chữ 12px, cùng class."
+  rowLabel="Theme / Size"
+  [rows]="matrixThemes"
+  [columns]="matrixSizes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-size="col">
+    <ol-badge [theme]="$any(theme)" [size]="$any(size)">Nhãn</ol-badge>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Theme × Type"
+  description="Sáu kiểu dựng sẵn trên từng theme. Cột default chỉ có chữ, năm cột sau thêm phần dẫn đầu."
+  rowLabel="Theme / Type"
+  [rows]="matrixThemes"
+  [columns]="matrixTypes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-type="col">
+    <ol-badge
+      [theme]="$any(theme)"
+      [type]="$any(type)"
+      [leftIcon]="type === 'icon' ? 'check-circle' : null"
+      [avatarText]="type === 'avatar' ? 'NL' : null"
+      [secondaryText]="type === 'secondary' ? '12' : null"
+      >Nhãn</ol-badge
+    >
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Theme × Shape"
+  description="Square bo 6px là mặc định; pill bo tròn hoàn toàn."
+  rowLabel="Theme / Shape"
+  [rows]="matrixThemes"
+  [columns]="matrixShapes"
+  [rowHints]="themeHints"
+>
+  <ng-template #cell let-theme let-shape="col">
+    <ol-badge [theme]="$any(theme)" [shape]="$any(shape)">Nhãn</ol-badge>
+  </ng-template>
+</app-doc-variant-matrix>
 
 <!-- 4. Các Loại Nhãn Nâng Cao (Types) -->
 <h2 class="text-xl font-bold text-heading mt-10 mb-6">Các Kiểu Biến Thể Dùng Sẵn (Types)</h2>
@@ -124,8 +220,8 @@
     <div class="flex flex-wrap items-center gap-2.5">
       <ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
       <ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
-      <ol-badge theme="warning" leftIcon="alert-circle">Cần xem lại</ol-badge>
-      <ol-badge theme="gray" rightIcon="angle-right">Xem chi tiết</ol-badge>
+      <ol-badge theme="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
+      <ol-badge theme="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>
     </div>
   </app-doc-example>
 
@@ -138,10 +234,20 @@
   >
     <div class="flex flex-wrap items-center gap-2.5">
       <ol-badge theme="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
-      <ol-badge theme="success" size="sm" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
+      <ol-badge
+        theme="success"
+        size="sm"
+        avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+        >Bonnie Green</ol-badge
+      >
       <ol-badge theme="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
       <ol-badge theme="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
-      <ol-badge theme="success" size="lg" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Cỡ Lg: Bonnie Green</ol-badge>
+      <ol-badge
+        theme="success"
+        size="lg"
+        avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+        >Cỡ Lg: Bonnie Green</ol-badge
+      >
     </div>
   </app-doc-example>
 
@@ -183,23 +289,31 @@
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2.5">
         @if (visibleBadges()['badge1']) {
-          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
+          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')"
+            >Toán học</ol-badge
+          >
         }
         @if (visibleBadges()['badge2']) {
-          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
+          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')"
+            >Đã duyệt</ol-badge
+          >
         }
         @if (visibleBadges()['badge3']) {
-          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>
+          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')"
+            >Bộ lọc: Lớp 10A1</ol-badge
+          >
         }
         @if (visibleBadges()['badge4']) {
-          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')">Sắp thi</ol-badge>
+          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')"
+            >Sắp thi</ol-badge
+          >
         }
       </div>
 
       <button
         type="button"
         (click)="resetBadges()"
-        class="text-xs text-blue-600 hover:underline cursor-pointer font-medium"
+        class="text-xs text-fg-brand hover:underline cursor-pointer font-medium"
       >
         Khôi phục các nhãn đã xóa
       </button>

@@ -3,19 +3,19 @@ import { NgStyle } from '@angular/common';
 
 /**
  * OlSkeleton - Loading placeholder component
- * 
+ *
  * Hiển thị skeleton loader cho content đang tải với nhiều variants và animations
- * 
+ *
  * @example
  * // Text skeleton
  * <ol-skeleton type="text" />
- * 
+ *
  * // Avatar skeleton
  * <ol-skeleton type="avatar" rounded="full" />
- * 
+ *
  * // Card skeleton
  * <ol-skeleton type="card" height="200px" />
- * 
+ *
  * // Multiple text lines
  * @for (i of [1,2,3,4]; track i) {
  *   <ol-skeleton type="text" [width]="i === 4 ? '60%' : '100%'" />
@@ -26,12 +26,13 @@ import { NgStyle } from '@angular/common';
   standalone: true,
   imports: [NgStyle],
   template: `
-    <div 
+    <div
       [class]="skeletonClasses()"
       [ngStyle]="skeletonStyles()"
       role="status"
       aria-busy="true"
-      aria-label="Đang tải nội dung">
+      aria-label="Đang tải nội dung"
+    >
       <span class="sr-only">Đang tải...</span>
     </div>
   `,
@@ -91,20 +92,24 @@ export class OlSkeletonComponent {
    * Computed classes cho skeleton
    */
   skeletonClasses = computed(() => {
-    const classes: string[] = [
-      'bg-gray-200',
-      'dark:bg-gray-700',
-      'inline-block'
-    ];
+    const classes: string[] = ['bg-neutral-quaternary', 'inline-block'];
 
     // Animation classes
     const animationType = this.animation();
     if (animationType === 'pulse') {
       classes.push('animate-pulse');
     } else if (animationType === 'wave') {
-      classes.push('relative', 'overflow-hidden', 'before:absolute', 'before:inset-0', 
-        'before:bg-gradient-to-r', 'before:from-transparent', 'before:via-white/30', 
-        'before:to-transparent', 'before:animate-wave');
+      classes.push(
+        'relative',
+        'overflow-hidden',
+        'before:absolute',
+        'before:inset-0',
+        'before:bg-gradient-to-r',
+        'before:from-transparent',
+        'before:via-white/30',
+        'before:to-transparent',
+        'before:animate-wave',
+      );
     }
 
     // Rounded classes
@@ -191,7 +196,7 @@ export class OlSkeletonComponent {
       case 'lg':
         return 'rounded-lg';
       case 'xl':
-        return 'rounded-xl';
+        return 'rounded-md';
       case 'full':
         return 'rounded-full';
       default:

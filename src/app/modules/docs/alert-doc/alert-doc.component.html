@@ -1,105 +1,91 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Alerts - Cảnh Báo</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3284:18927</span>
+    <app-figma-link nodeId="3284:18927" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3284:18927</span
+    >
   </div>
-  <p class="text-base text-body">
-    Thành phần cảnh báo nội tuyến hiển thị phản hồi trạng thái quan trọng, thông báo thời hạn làm bài, kết quả thi và cảnh báo hệ thống.
+  <p class="text-base text-body leading-relaxed">
+    Thành phần cảnh báo nội tuyến hiển thị phản hồi trạng thái quan trọng, thông báo thời hạn làm
+    bài, kết quả thi và cảnh báo hệ thống.
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Controls -->
-    <div class="lg:col-span-1 space-y-4">
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Type</label>
-        <select 
-          [(ngModel)]="alertType" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-          <option value="info">Info</option>
-          <option value="success">Success</option>
-          <option value="warning">Warning</option>
-          <option value="danger">Danger</option>
-          <option value="neutral">Neutral</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Variant</label>
-        <select 
-          [(ngModel)]="alertVariant" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-          <option value="subtle">Subtle</option>
-          <option value="solid">Solid</option>
-          <option value="bordered">Bordered</option>
-          <option value="accent-left">Accent Left</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Title</label>
-        <input 
-          type="text"
-          [(ngModel)]="alertTitle" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body"
-          placeholder="Alert title" />
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Message</label>
-        <textarea 
-          [(ngModel)]="alertMessage" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body"
-          rows="3"
-          placeholder="Alert message"></textarea>
-      </div>
-
-      <div class="flex flex-col gap-3 pt-1">
-        <label class="flex items-center gap-2 cursor-pointer select-none">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="showIcon"
-            class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-          <span class="text-sm font-medium text-body">Hiển thị Icon</span>
-        </label>
-
-        <label class="flex items-center gap-2 cursor-pointer select-none">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="dismissible"
-            class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-          <span class="text-sm font-medium text-body">Cho phép đóng [X]</span>
-        </label>
-      </div>
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
     </div>
-
-    <!-- Preview -->
-    <div class="lg:col-span-2 p-6 bg-white dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-center">
-      <div class="mb-3 text-xs font-semibold text-body-subtle uppercase tracking-wider">Live Preview</div>
-      <ol-alert
-        [type]="alertType()"
-        [variant]="alertVariant()"
-        [title]="alertTitle()"
-        [icon]="showIcon()"
-        [dismissible]="dismissible()"
-        (onDismiss)="handleDismiss('Playground Alert')">
-        {{ alertMessage() }}
-      </ol-alert>
-
-      @if (dismissLogs().length > 0) {
-        <div class="mt-4 p-3 bg-slate-100 dark:bg-slate-900 rounded-lg text-xs font-mono text-body-subtle space-y-1">
-          @for (log of dismissLogs(); track log) {
-            <div>{{ log }}</div>
-          }
-        </div>
-      }
-    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Báo kết quả nộp bài · cảnh báo hạn nộp sắp hết · nhắc hoàn thiện hồ sơ · thông báo bảo trì
+      trong trang.
+    </p>
   </div>
-</section>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Cảnh báo nằm <strong>trong luồng nội dung</strong>, không tự biến mất — khác
+      <a routerLink="/toast" class="text-fg-brand hover:underline">Toast</a> (nổi lên rồi tắt). Việc
+      cần người dùng quyết ngay thì dùng
+      <a routerLink="/modal" class="text-fg-brand hover:underline">Modal</a>, đừng đặt vào cảnh báo.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-alert"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-alert"
+  slotContent="Nội dung thông báo"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-alert
+    [icon]="$any(pgState()['icon'])"
+    [layout]="$any(pgState()['layout'])"
+    [badge]="$any(pgState()['badge'])"
+    [type]="$any(pgState()['type'])"
+    [variant]="$any(pgState()['variant'])"
+    [title]="$any(pgState()['title'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [dismissible]="$any(pgState()['dismissible'])"
+    [headingLevel]="3"
+    >Nội dung thông báo</ol-alert
+  >
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Hộp cảnh báo nằm trong dòng nội dung, không tự tắt."
+  [nenDung]="[
+    'Giải thích lỗi của một biểu mẫu ngay tại chỗ',
+    'Lưu ý luôn hiện khi xem một vùng nội dung',
+    'Hướng dẫn ngắn kèm liên kết đi tiếp',
+  ]"
+  [khongNen]="[
+    'Chỉ báo kết quả một thao tác vừa xong',
+    'Thông báo áp cho cả trang, không riêng vùng nào',
+    'Cần chặn người dùng lại',
+  ]"
+  [dungThay]="[
+    { ten: 'Toast', duong: '/toast', vi: 'báo kết quả, tự tắt' },
+    { ten: 'Banner', duong: '/banner', vi: 'thông báo cấp trang' },
+    { ten: 'Modal', duong: '/modal', vi: 'buộc trả lời' },
+  ]"
+/>
 
 <!-- 1. Basic Alert -->
 <app-doc-example
@@ -108,7 +94,7 @@
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
-  <ol-alert type="success" title="Nộp bài thành công!">
+  <ol-alert type="success" title="Nộp bài thành công!" [headingLevel]="3">
     Kết quả bài thi Đánh giá năng lực của bạn đã được ghi nhận với điểm số 9.2/10.
   </ol-alert>
 </app-doc-example>
@@ -121,24 +107,57 @@
   [tsCode]="typesTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="info" title="Thông tin kỳ thi">
+    <ol-alert type="info" title="Thông tin kỳ thi" [headingLevel]="3">
       Hệ thống sẽ mở cổng thi thử THPT Quốc Gia từ ngày 15/09 đến hết ngày 20/09.
     </ol-alert>
 
-    <ol-alert type="success" title="Hoàn thành bài luyện">
+    <ol-alert type="success" title="Hoàn thành bài luyện" [headingLevel]="3">
       Chúc mừng bạn đã hoàn thành 20/20 câu hỏi phần Hàm số!
     </ol-alert>
 
-    <ol-alert type="warning" title="Sắp hết thời gian làm bài">
+    <ol-alert type="warning" title="Sắp hết thời gian làm bài" [headingLevel]="3">
       Bạn còn 5 phút để hoàn thành và nộp bài kiểm tra 45 phút.
     </ol-alert>
 
-    <ol-alert type="danger" title="Mất kết nối máy chủ">
+    <ol-alert type="danger" title="Mất kết nối máy chủ" [headingLevel]="3">
       Đường truyền mạng bị gián đoạn. Câu trả lời đang được lưu tạm trên thiết bị.
     </ol-alert>
 
-    <ol-alert type="neutral" title="Lưu ý làm bài">
+    <ol-alert type="neutral" title="Lưu ý làm bài" [headingLevel]="3">
       Thí sinh được phép sử dụng máy tính bỏ túi nằm trong danh mục Bộ GD&ĐT quy định.
+    </ol-alert>
+  </div>
+</app-doc-example>
+
+<!-- 2b. Alert Layout (Figma Type) -->
+<app-doc-example
+  title="2b. 4 Bố cục (Layout — Figma Type)"
+  description="Khớp property Type của Figma: Default · Small · Border top · Complex. Bốn bố cục dùng CHUNG một bảng màu, chỉ khác cách sắp xếp."
+  [htmlCode]="layoutHtml"
+  [tsCode]="layoutTs"
+>
+  <div class="space-y-4 w-full">
+    <ol-alert type="info" title="Thông tin kỳ thi" [headingLevel]="3">
+      Cổng thi thử mở từ 15/09 đến hết 20/09.
+    </ol-alert>
+
+    <ol-alert type="warning" layout="small" badge="Mới"> Còn 5 phút để nộp bài. </ol-alert>
+
+    <ol-alert type="danger" layout="border-top" title="Mất kết nối" [headingLevel]="3">
+      Câu trả lời đang được lưu tạm trên thiết bị.
+    </ol-alert>
+
+    <ol-alert
+      type="success"
+      layout="complex"
+      title="Đã nộp bài"
+      [dismissible]="true"
+      [headingLevel]="3"
+    >
+      Bài làm của bạn đã được ghi nhận lúc 14:32.
+      <div alertActions>
+        <ol-button size="xs" color="success">Xem kết quả</ol-button>
+      </div>
     </ol-alert>
   </div>
 </app-doc-example>
@@ -151,19 +170,19 @@
   [tsCode]="variantsTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="info" variant="subtle" title="Subtle Variant">
+    <ol-alert type="info" variant="subtle" title="Subtle Variant" [headingLevel]="3">
       Nền nhạt dịu mắt, tương phản cao, phù hợp cho hầu hết thông báo trên trang học tập.
     </ol-alert>
 
-    <ol-alert type="success" variant="solid" title="Solid Variant">
+    <ol-alert type="success" variant="solid" title="Solid Variant" [headingLevel]="3">
       Nền màu đậm nổi bật tối đa, thu hút sự chú ý ngay lập tức của học sinh.
     </ol-alert>
 
-    <ol-alert type="warning" variant="bordered" title="Bordered Variant">
+    <ol-alert type="warning" variant="bordered" title="Bordered Variant" [headingLevel]="3">
       Nền trong suốt kèm viền màu sắc nét, thích hợp đặt bên trong các khối nội dung bài giảng.
     </ol-alert>
 
-    <ol-alert type="danger" variant="accent-left" title="Accent Left Variant">
+    <ol-alert type="danger" variant="accent-left" title="Accent Left Variant" [headingLevel]="3">
       Viền trái dày 4px tạo điểm nhấn mạnh mẽ cho các thông báo quan trọng khẩn cấp.
     </ol-alert>
   </div>
@@ -180,7 +199,9 @@
     type="warning"
     title="Cảnh báo phiên đăng nhập"
     [dismissible]="true"
-    (onDismiss)="handleDismiss('Cảnh báo phiên')">
+    (onDismiss)="handleDismiss('Cảnh báo phiên')"
+    [headingLevel]="3"
+  >
     Tài khoản đang đăng nhập trên một thiết bị khác. Nhấn nút [X] để bỏ qua.
   </ol-alert>
 </app-doc-example>
@@ -192,9 +213,15 @@
   [htmlCode]="actionsHtml"
   [tsCode]="actionsTs"
 >
-  <ol-alert type="danger" variant="accent-left" title="Tài khoản sắp hết hạn gói VIP Pro">
+  <ol-alert
+    type="danger"
+    variant="accent-left"
+    title="Tài khoản sắp hết hạn gói VIP Pro"
+    [headingLevel]="3"
+  >
     <p class="text-sm">
-      Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ trình ôn luyện.
+      Gói luyện thi VIP của bạn sẽ hết hạn sau 2 ngày nữa. Hãy gia hạn ngay để không bị gián đoạn lộ
+      trình ôn luyện.
     </p>
     <div alertActions class="flex items-center gap-2 mt-3">
       <ol-button size="sm" color="danger">Gia hạn ngay</ol-button>
@@ -211,26 +238,61 @@
   [tsCode]="customIconTs"
 >
   <div class="space-y-4 w-full">
-    <ol-alert type="success" [icon]="true" title="Tự động hiển thị Icon">
+    <ol-alert type="success" [icon]="true" title="Tự động hiển thị Icon" [headingLevel]="3">
       Hệ thống tự nhận diện và hiển thị biểu tượng tương ứng với trạng thái thành công.
     </ol-alert>
 
-    <ol-alert type="info" icon="star" title="Icon tùy chỉnh">
+    <ol-alert type="info" icon="star" title="Icon tùy chỉnh" [headingLevel]="3">
       Sử dụng biểu tượng ngôi sao thông qua thuộc tính icon="star".
     </ol-alert>
 
-    <ol-alert type="neutral" [icon]="false" title="Không hiển thị Icon">
+    <ol-alert type="neutral" [icon]="false" title="Không hiển thị Icon" [headingLevel]="3">
       Tắt hiển thị icon bằng cách truyền [icon]="false".
     </ol-alert>
   </div>
 </app-doc-example>
 
+<!-- Ma trận variant: mọi tổ hợp trên một bảng -->
+<app-doc-variant-matrix
+  title="Ma trận Type × Variant"
+  description="Năm sắc thái × bốn kiểu tô = 20 tổ hợp. Đo DOM: năm type ra năm màu nền khác nhau, không cái nào trùng."
+  rowLabel="Type / Variant"
+  [rows]="matrixTypes"
+  [columns]="matrixVariants"
+  [rowHints]="typeHints"
+>
+  <ng-template #cell let-type let-variant="col">
+    <ol-alert [type]="$any(type)" [variant]="$any(variant)" [icon]="true">
+      Nội dung cảnh báo
+    </ol-alert>
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Type × Layout"
+  description="Bốn bố cục trên từng sắc thái. layout=small CỐ Ý không render title — chữ phải đi qua nội dung lồng, nên ma trận này dùng nội dung lồng cho cả bốn cột."
+  rowLabel="Type / Layout"
+  [rows]="matrixTypes"
+  [columns]="matrixLayouts"
+  [rowHints]="typeHints"
+>
+  <ng-template #cell let-type let-layout="col">
+    <ol-alert [type]="$any(type)" [layout]="$any(layout)" [icon]="true">
+      Nội dung cảnh báo
+    </ol-alert>
+  </ng-template>
+</app-doc-variant-matrix>
+
 <!-- API Reference Section -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Alert Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và vị trí nhúng nội dung (Slots) của component <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-alert&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và vị trí nhúng nội dung (Slots) của
+      component
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-alert&gt;</code
+      >.
     </p>
   </div>
 

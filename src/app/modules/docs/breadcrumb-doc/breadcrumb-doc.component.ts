@@ -1,12 +1,25 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   BreadcrumbComponent,
   BreadcrumbItemComponent,
   IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-breadcrumb-doc',
@@ -18,11 +31,58 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    ButtonComponent,
+    ButtonGroupComponent,
+    BadgeComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './breadcrumb-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbDocComponent {
+  /**
+   * `contained` là **bí danh** của `variant="background"`, không phải trục riêng —
+   * đọc từ chú thích ngay trong `breadcrumb.component.ts`. Không đưa vào
+   * playground để khỏi có hai nút bấm cùng làm một việc.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['default', 'background'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'separator',
+      type: 'select',
+      options: ['chevron', 'slash', 'arrow', 'dot'],
+      value: 'chevron',
+      default: 'chevron',
+      hint: 'Ký hiệu ngăn giữa các mục',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = [
+    'default',
+    'background',
+    'with-dropdown',
+    'with-group-buttons',
+    'only-buttons',
+    'with-badge',
+  ];
+  readonly matrixSeparators = ['chevron', 'slash', 'arrow', 'dot'];
+
+  readonly variantHints: Record<string, string> = {
+    default: 'Chữ trần, không nền',
+    background: 'Có nền — dùng khi đặt trên ảnh hoặc vùng màu',
+  };
+
   // 1. Default & Background Code & TS
   readonly defaultAndBackgroundCode = `<!-- 1.1 Type = Default (Figma #1148:31318) -->
 <ol-breadcrumb variant="default">
@@ -61,7 +121,7 @@ export class DefaultBreadcrumbExampleComponent {}`;
   <li class="inline-flex items-center">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="database" size="xs" />
       <span>Ôn Luyện</span>
@@ -72,7 +132,14 @@ export class DefaultBreadcrumbExampleComponent {}`;
 
   readonly withDropdownTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-dropdown-example',
@@ -86,11 +153,11 @@ export class BreadcrumbDropdownExampleComponent {}`;
   readonly withGroupButtonsCode = `<!-- Type = With group buttons (Figma #1148:31334) -->
 <div class="flex items-center gap-3">
   <!-- Điều hướng nút nhóm Trước / Sau -->
-  <div class="inline-flex rounded-xl shadow-2xs border border-gray-200 dark:border-slate-700 overflow-hidden divide-x divide-gray-200 dark:divide-slate-700">
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+  <div class="inline-flex rounded-md shadow-2xs border border-default overflow-hidden divide-x divide-default">
+    <button type="button" class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary">
       <ol-icon name="chevron-left" size="xs" />
     </button>
-    <button type="button" class="px-2.5 py-1.5 bg-gray-50 dark:bg-slate-800 text-gray-600 hover:bg-gray-100 dark:text-gray-300">
+    <button type="button" class="px-2.5 py-1.5 bg-neutral-secondary text-body hover:bg-neutral-tertiary">
       <ol-icon name="chevron-right" size="xs" />
     </button>
   </div>
@@ -104,7 +171,14 @@ export class BreadcrumbDropdownExampleComponent {}`;
 
   readonly withGroupButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-group-buttons-example',
@@ -120,19 +194,19 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
   <li class="inline-flex items-center gap-1.5">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-slate-800"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-heading dark:text-white hover:bg-neutral-tertiary"
     >
-      <ol-icon name="git-branch" size="xs" />
+      <ol-icon name="code-file" size="xs" />
       <span>onluyen.vn</span>
       <ol-icon name="chevron-down" size="xs" />
     </button>
-    <ol-icon name="chevron-right" size="xs" class="text-gray-400" />
+    <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
   </li>
 
   <li class="inline-flex items-center">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-900 dark:text-white shadow-2xs hover:bg-gray-100 dark:hover:bg-slate-700"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-heading dark:text-white shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="database" size="xs" />
       <span>Danh mục</span>
@@ -161,15 +235,15 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
   <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
   <li class="inline-flex items-center gap-2 ml-1">
-    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-900 text-xs font-medium dark:bg-brand-950 dark:border-brand-800 dark:text-brand-300">
+    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium">
       tài liệu
     </span>
 
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 text-xs font-medium text-gray-700 dark:text-gray-200 shadow-2xs hover:bg-gray-100"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-body shadow-2xs hover:bg-neutral-tertiary"
     >
-      <ol-icon name="git-branch" size="xs" />
+      <ol-icon name="code-file" size="xs" />
       <span>Sửa lỗi #6597</span>
       <ol-icon name="chevron-down" size="xs" />
     </button>
@@ -178,7 +252,14 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IconComponent } from '@edmicro/olkit';
+import {
+  BreadcrumbComponent,
+  BreadcrumbItemComponent,
+  IconComponent,
+  ButtonComponent,
+  ButtonGroupComponent,
+  BadgeComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-with-badge-example',
@@ -192,9 +273,10 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
   readonly breadcrumbApiProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'background' | 'with-dropdown' | 'with-group-buttons' | 'only-buttons' | 'with-badge'",
+      type: "'default' | 'background'",
       default: "'default'",
-      description: 'Biến thể giao diện theo quy chuẩn Figma (Default, Background, With dropdown, With group buttons, Only buttons, With badge).',
+      description:
+        'Kiểu tô: default (chữ trần) hoặc background (bọc khung nền). Bốn dạng khác trong Figma (With dropdown, With badge, With group buttons, Only buttons) là CÁCH DÙNG chứ không phải kiểu tô — dựng bằng nội dung lồng, xem bốn ví dụ bên dưới.',
     },
     {
       name: 'separator',
@@ -239,7 +321,8 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       name: 'current',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Đánh dấu cấp trang hiện tại (tự động gắn aria-current="page" và tắt dấu phân cách).',
+      description:
+        'Đánh dấu cấp trang hiện tại (tự động gắn aria-current="page" và tắt dấu phân cách).',
     },
     {
       name: 'status',

@@ -6,3 +6,4 @@
 export * from './olkit.registry';
 export * from './solar.registry';
 export * from './mynaui.registry';
+export * from './lucide.registry';

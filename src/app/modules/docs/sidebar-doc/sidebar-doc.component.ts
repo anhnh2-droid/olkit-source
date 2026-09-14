@@ -1,4 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   SidebarComponent,
@@ -9,7 +15,10 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-sidebar-doc',
@@ -24,6 +33,9 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './sidebar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,25 +57,25 @@ export class SidebarDocComponent {
     this.selectedRailItem.set(id);
   }
 
-  // 1. Default Sidebar Code (Figma #1149:82613 Type=Default)
+  // 1. Default Sidebar Code (Figma #1149:82699 Type=With icon)
   readonly defaultSidebarCode = `<ol-sidebar [collapsed]="isSidebarCollapsed()">
   <!-- 1. Header: Logo Slot -->
-  <div slot="header" class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-slate-800">
+  <div slot="header" class="flex items-center justify-between p-4 border-b border-default">
     @if (!isSidebarCollapsed()) {
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+        <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
         <div>
-          <span class="font-bold text-base text-gray-900 dark:text-white leading-none block">Ôn Luyện</span>
-          <span class="text-2xs text-gray-400 font-medium">Hệ Thống Luyện Thi AI</span>
+          <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
+          <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
         </div>
       </div>
     } @else {
-      <div class="w-9 h-9 mx-auto rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+      <div class="w-9 h-9 mx-auto rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
     }
     <button
       type="button"
       (click)="toggleCollapse()"
-      class="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer"
+      class="p-1.5 text-fg-disabled hover:text-heading hover:bg-neutral-tertiary rounded-lg cursor-pointer"
       [class.mx-auto]="isSidebarCollapsed()"
       [title]="isSidebarCollapsed() ? 'Mở rộng' : 'Thu gọn'"
     >
@@ -74,7 +86,7 @@ export class SidebarDocComponent {
   <!-- 2. Navigation Items (Figma Component Set #1149:82699) -->
   <ol-sidebar-group [title]="isSidebarCollapsed() ? '' : 'QUẢN LÝ HỆ THỐNG'">
     <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-    <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+    <ol-sidebar-item icon="file-text">Lớp học số</ol-sidebar-item>
 
     <!-- Accordion Submenu: Bài tập -->
     <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
@@ -89,16 +101,16 @@ export class SidebarDocComponent {
     <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
   </ol-sidebar-group>
 
-  <!-- 3. Footer: Action Buttons (Figma #1149:82654) -->
-  <div slot="footer" class="p-3 border-t border-gray-100 dark:border-slate-800">
+  <!-- 3. Footer: Action Buttons (bố cục tự dựng — Figma chưa vẽ node cho khối này) -->
+  <div slot="footer" class="p-3 border-t border-default">
     <div class="flex items-center justify-center gap-2">
-      <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Cài đặt">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Cài đặt">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Ngôn ngữ">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Ngôn ngữ">
         <ol-icon name="globe" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer" title="Tuỳ chỉnh">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Tuỳ chỉnh">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
     </div>
@@ -139,71 +151,71 @@ export class DefaultSidebarComponent {
   }
 }`;
 
-  // 2. Double Sidebar Code (Figma #1149:82672 Type=Double sidebar)
+  // 2. Double Sidebar Code (bố cục tự dựng — Figma chưa vẽ node Double sidebar)
   readonly doubleSidebarCode = `<!-- Double Sidebar Chuẩn Figma 3279:34616 -->
-<div class="flex h-130 rounded-2xl border border-gray-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex h-130 rounded-md border border-default overflow-hidden bg-neutral-primary shadow-sm">
   <!-- Left Thin Icon Rail (Width 64px) -->
-  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50 shrink-0">
+  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-white/50 shrink-0">
     <div class="flex flex-col items-center gap-3 w-full">
-      <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
-      <div class="w-8 h-px bg-gray-200 dark:bg-slate-800 my-1"></div>
+      <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+      <div class="w-8 h-px bg-neutral-tertiary my-1"></div>
 
       <!-- Main Navigation Rail Icons -->
-      <button type="button" class="p-2.5 rounded-xl bg-brand-50 text-brand-600 dark:bg-blue-950 dark:text-blue-300 cursor-pointer" title="Trang chủ">
+      <button type="button" class="p-2.5 rounded-md bg-brand-softer text-fg-brand cursor-pointer" title="Trang chủ">
         <ol-icon name="home" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tài liệu">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài liệu">
         <ol-icon name="folder" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Giao dịch">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Giao dịch">
         <ol-icon name="calculator" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Bảng điểm">
-        <ol-icon name="table" size="md"></ol-icon>
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Bảng điểm">
+        <ol-icon name="widget" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Tài khoản">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài khoản">
         <ol-icon name="user-circle" size="md"></ol-icon>
       </button>
-      <button type="button" class="p-2.5 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer" title="Cửa hàng">
+      <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Cửa hàng">
         <ol-icon name="store" size="md"></ol-icon>
       </button>
     </div>
 
     <!-- Bottom Action Rail Icons -->
     <div class="flex flex-col items-center gap-2">
-      <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Sách giáo trình">
+      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Sách giáo trình">
         <ol-icon name="book" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Cơ sở dữ liệu">
+      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Cơ sở dữ liệu">
         <ol-icon name="database" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" title="Trợ giúp">
-        <ol-icon name="help-circle" size="sm"></ol-icon>
+      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Trợ giúp">
+        <ol-icon name="question-circle" size="sm"></ol-icon>
       </button>
     </div>
   </div>
 
   <!-- Right Expanded Content Sidebar (Width 288px) -->
-  <div class="w-72 flex flex-col justify-between border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+  <div class="w-72 flex flex-col justify-between border-r border-default bg-neutral-primary shrink-0">
     <div class="p-4 space-y-4 overflow-y-auto">
-      <div class="font-semibold text-base text-gray-900 dark:text-white">Bảng điều khiển giáo viên</div>
+      <div class="font-semibold text-base text-heading">Bảng điều khiển giáo viên</div>
 
       <!-- Search Box -->
       <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-disabled">
           <ol-icon name="search" size="sm"></ol-icon>
         </div>
         <input
           type="text"
           placeholder="Tìm kiếm..."
-          class="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          class="w-full pl-9 pr-3 py-2 text-sm bg-neutral-secondary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
         />
       </div>
 
       <!-- Navigation List Items -->
       <div class="space-y-1">
         <ol-sidebar-item icon="chart-pie" [active]="true">Trang chủ</ol-sidebar-item>
-        <ol-sidebar-item icon="file-lines">Lớp học số</ol-sidebar-item>
+        <ol-sidebar-item icon="file-text">Lớp học số</ol-sidebar-item>
         <ol-sidebar-submenu label="Bài tập" icon="shopping-bag" [isOpen]="true">
           <ol-sidebar-item [dot]="true">Học liệu số</ol-sidebar-item>
           <ol-sidebar-item [dot]="true">Kiểm tra đánh giá</ol-sidebar-item>
@@ -217,15 +229,15 @@ export class DefaultSidebarComponent {
     </div>
 
     <!-- Footer: User Select Header Card (Figma #1149:82744) -->
-    <div class="p-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-slate-800/60 rounded-xl cursor-pointer transition-colors m-2">
+    <div class="p-3 border-t border-default flex items-center justify-between hover:bg-neutral-secondary/60 rounded-md cursor-pointer transition-colors m-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+        <ol-avatar text="JM" size="sm"></ol-avatar>
         <div class="truncate">
-          <div class="text-xs font-bold text-gray-900 dark:text-white truncate">Joseph McFall</div>
-          <div class="text-2xs text-gray-400 truncate">Giáo viên Toán</div>
+          <div class="text-xs font-bold text-heading truncate">Joseph McFall</div>
+          <div class="text-2xs text-fg-disabled truncate">Giáo viên Toán</div>
         </div>
       </div>
-      <ol-icon name="sort" size="xs" class="text-gray-400 shrink-0"></ol-icon>
+      <ol-icon name="sort" size="xs" class="text-fg-disabled shrink-0"></ol-icon>
     </div>
   </div>
 </div>`;
@@ -261,30 +273,30 @@ export class DoubleSidebarComponent {
 
   // 3. Sidebar Headers Showcase Code (Figma Component Set #1149:82737)
   readonly sidebarHeadersCode = `<!-- 1. Header Type: Logo (Figma #1149:82742) -->
-<div class="flex items-center gap-2.5 pb-4 border-b border-gray-200 dark:border-slate-800">
-  <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
+<div class="flex items-center gap-2.5 pb-4 border-b border-default">
+  <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
   <div>
-    <span class="font-bold text-base text-gray-900 dark:text-white leading-none block">Ôn Luyện</span>
-    <span class="text-2xs text-gray-400 font-medium">Hệ Thống Luyện Thi AI</span>
+    <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
+    <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
   </div>
 </div>
 
 <!-- 2. Header Type: Heading (Figma #1149:82738) -->
-<div class="flex items-center gap-2 pb-4 border-b border-gray-200 dark:border-slate-800">
-  <ol-icon name="info-circle" size="md" class="text-gray-500"></ol-icon>
-  <span class="font-medium text-lg text-gray-700 dark:text-gray-200">Tiêu đề ngăn kéo</span>
+<div class="flex items-center gap-2 pb-4 border-b border-default">
+  <ol-icon name="info-circle" size="md" class="text-body-subtle"></ol-icon>
+  <span class="font-medium text-lg text-body">Tiêu đề ngăn kéo</span>
 </div>
 
 <!-- 3. Header Type: User Select (Figma #1149:82744) -->
-<div class="flex items-center justify-between p-2.5 rounded-xl border border-gray-200 dark:border-slate-800 hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+<div class="flex items-center justify-between p-2.5 rounded-md border border-default hover:bg-neutral-secondary cursor-pointer">
   <div class="flex items-center gap-2.5">
-    <ol-avatar text="JM" size="sm" color="brand"></ol-avatar>
+    <ol-avatar text="JM" size="sm"></ol-avatar>
     <div>
-      <div class="text-xs font-bold text-gray-900 dark:text-white">Joseph McFall</div>
-      <div class="text-2xs text-gray-400">Giáo viên Toán</div>
+      <div class="text-xs font-bold text-heading">Joseph McFall</div>
+      <div class="text-2xs text-fg-disabled">Giáo viên Toán</div>
     </div>
   </div>
-  <ol-icon name="sort" size="xs" class="text-gray-400"></ol-icon>
+  <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
 </div>`;
 
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
@@ -341,7 +353,8 @@ export class SidebarItemStatesComponent {}`;
       name: 'collapsed',
       type: 'model<boolean>',
       default: 'false',
-      description: 'Trạng thái thu gọn mini mode của thanh bên (hỗ trợ two-way binding [(collapsed)]).',
+      description:
+        'Trạng thái thu gọn mini mode của thanh bên (hỗ trợ two-way binding [(collapsed)]).',
     },
     {
       name: 'width',
@@ -380,7 +393,8 @@ export class SidebarItemStatesComponent {}`;
       name: 'icon',
       type: 'input<string>',
       default: 'null',
-      description: 'Tên icon hiển thị bên trái (Figma: chart-pie, file-lines, shopping-bag, inbox-full, users-group, user-headset, ...).',
+      description:
+        'Tên icon hiển thị bên trái (Figma: chart-pie, file-lines, shopping-bag, inbox-full, users-group, user-headset, ...).',
     },
     {
       name: 'badge',
@@ -413,4 +427,14 @@ export class SidebarItemStatesComponent {}`;
       description: 'Vô hiệu hoá tương tác và làm mờ (Figma State=Disabled).',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'collapsed', type: 'boolean', value: false, default: false },
+    { name: 'collapsible', type: 'boolean', value: true, default: true },
+    { name: 'bordered', type: 'boolean', value: true, default: true },
+    { name: 'width', type: 'text', value: '260px', default: '260px' },
+    { name: 'collapsedWidth', type: 'text', value: '72px', default: '72px' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

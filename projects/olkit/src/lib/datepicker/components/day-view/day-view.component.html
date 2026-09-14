@@ -2,7 +2,9 @@
   <!-- Weekdays Header -->
   <div class="grid grid-cols-7 mb-1 text-center">
     @for (day of weekdays; track $index) {
-      <span class="w-9 h-6 flex items-center justify-center text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+      <span
+        class="w-9 h-6 flex items-center justify-center text-[11px] font-semibold text-body-subtle"
+      >
         {{ day }}
       </span>
     }
@@ -10,7 +12,7 @@
 
   <!-- Days Grid (6 rows x 7 days) -->
   <div class="flex flex-col gap-1">
-    @for (row of (customMatrix() || state.dayMatrix()); track $index) {
+    @for (row of customMatrix() || state.dayMatrix(); track $index) {
       <div class="grid grid-cols-7">
         @for (cell of row; track cell.date.getTime()) {
           <button

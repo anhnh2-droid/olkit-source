@@ -1,25 +1,23 @@
 <!-- Optional Backdrop -->
 @if (backdrop() && isOpen()) {
-  <div 
-    class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-xs z-40 transition-opacity"
+  <div
+    class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-xs z-drawer transition-opacity"
     (click)="close()"
     (mouseenter)="onBackdropMouseEnter()"
   ></div>
 }
 
-<div 
-  [class]="containerClasses()"
-  (mouseenter)="onMouseEnter()"
-  (mouseleave)="onMouseLeave()"
->
+<div [class]="containerClasses()" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
   <!-- Action Items List / Menu -->
   @if (isOpen()) {
-    <div 
+    <div
       animate.enter="menu-scale-enter"
       animate.leave="menu-scale-leave"
       [class]="itemsContainerClasses()"
       role="menu"
-      [attr.aria-orientation]="direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'"
+      [attr.aria-orientation]="
+        direction() === 'left' || direction() === 'right' ? 'horizontal' : 'vertical'
+      "
     >
       @if (actions().length > 0) {
         @for (action of actions(); track action.id || action.label) {
@@ -30,11 +28,11 @@
               role="menuitem"
               [disabled]="action.disabled"
               (click)="handleAction(action, $event)"
-              class="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-left cursor-pointer"
+              class="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-body rounded-lg hover:bg-neutral-tertiary transition-colors focus:outline-none focus:ring-2 focus:ring-brand-subtle disabled:opacity-50 disabled:cursor-not-allowed text-left cursor-pointer"
               [class]="action.class || ''"
             >
               @if (action.icon) {
-                <ol-icon [name]="action.icon" size="sm" class="shrink-0 text-gray-500 dark:text-gray-400"></ol-icon>
+                <ol-icon [name]="action.icon" size="sm" class="shrink-0 text-body-subtle"></ol-icon>
               }
               <span class="truncate flex-1">{{ action.label }}</span>
             </button>
@@ -47,14 +45,18 @@
               (click)="handleAction(action, $event)"
               [olTooltip]="action.tooltip || action.label"
               [tooltipPosition]="tooltipPositionForItems()"
-              class="flex items-center justify-center w-12 h-12 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-slate-700 shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative cursor-pointer"
-              [class.rounded-xl]="type() === 'default'"
+              class="flex items-center justify-center w-12 h-12 bg-neutral-primary text-body border border-default shadow-sm hover:bg-neutral-tertiary hover:text-fg-brand focus:outline-none focus:ring-2 focus:ring-brand-subtle transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed group relative cursor-pointer"
+              [class.rounded-md]="type() === 'default'"
               [class.rounded-full]="type() === 'rounded'"
               [class]="action.class || ''"
               [attr.aria-label]="action.label"
             >
               @if (action.icon) {
-                <ol-icon [name]="action.icon" size="md" class="transition-transform group-hover:scale-110"></ol-icon>
+                <ol-icon
+                  [name]="action.icon"
+                  size="md"
+                  class="transition-transform group-hover:scale-110"
+                ></ol-icon>
               }
             </button>
           }
@@ -77,9 +79,9 @@
     [attr.aria-label]="ariaLabel()"
     class="cursor-pointer"
   >
-    <ol-icon 
-      [name]="icon()" 
-      size="md" 
+    <ol-icon
+      [name]="icon()"
+      size="md"
       class="transition-transform duration-200"
       [class.rotate-45]="isOpen() && icon() === 'plus'"
     ></ol-icon>

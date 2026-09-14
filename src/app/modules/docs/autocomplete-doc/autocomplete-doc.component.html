@@ -1,42 +1,97 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô nhập gợi ý (Autocomplete)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:53107</span>
+    <app-figma-link nodeId="1149:53107" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn gắn thẻ tag trực tiếp bên trong ô nhập (Multi-select), tùy biến template hiển thị giàu thông tin (Avatar + Subtitle + Badge) và điều hướng bằng bàn phím tiện lợi.
+    Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn
+    gắn thẻ tag trực tiếp bên trong ô nhập (Multi-select), tùy biến template hiển thị giàu thông tin
+    (Avatar + Subtitle + Badge) và điều hướng bằng bàn phím tiện lợi.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-autocomplete"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-autocomplete"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-autocomplete
+    [value]="$any(pgState()['value'])"
+    [options]="$any(pgState()['options'])"
+    [labelKey]="$any(pgState()['labelKey'])"
+    [valueKey]="$any(pgState()['valueKey'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [errorText]="$any(pgState()['errorText'])"
+    [emptyText]="$any(pgState()['emptyText'])"
+    [required]="$any(pgState()['required'])"
+    [showAsterisk]="$any(pgState()['showAsterisk'])"
+    [readonly]="$any(pgState()['readonly'])"
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [multiple]="$any(pgState()['multiple'])"
+    [loading]="$any(pgState()['loading'])"
+    [allowCreate]="$any(pgState()['allowCreate'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [options]="pgOptions"
+    [(value)]="pgValue"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Ô nhập kèm gợi ý lọc theo chữ đang gõ."
+  [nenDung]="[
+    'Danh sách dài, người dùng nhớ một phần tên',
+    'Chọn tỉnh thành, trường học, môn học',
+    'Cho phép nhập giá trị chưa có trong danh sách',
+  ]"
+  [khongNen]="[
+    'Chỉ vài lựa chọn cố định',
+    'Người dùng không biết trước có những gì để gõ',
+    'Cần chọn nhiều giá trị cùng lúc theo nhóm',
+  ]"
+  [dungThay]="[
+    { ten: 'Select', duong: '/forms', vi: 'ít lựa chọn, cố định' },
+    { ten: 'Tag input', duong: '/forms', vi: 'nhập nhiều giá trị dạng thẻ' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Autocomplete kết hợp giữa ô nhập văn bản và danh sách chọn thả xuống, tự động lọc danh sách theo từng ký tự người dùng gõ.
+      Autocomplete kết hợp giữa ô nhập văn bản và danh sách chọn thả xuống, tự động lọc danh sách
+      theo từng ký tự người dùng gõ.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Tìm kiếm thành viên thêm vào lớp học · Chọn trường THPT/Đại học trong danh sách hàng nghìn trường · Gán nhãn chủ đề câu hỏi.
+      Tìm kiếm thành viên thêm vào lớp học · Chọn trường THPT/Đại học trong danh sách hàng nghìn
+      trường · Gán nhãn chủ đề câu hỏi.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng custom optionTemplate khi các lựa chọn cần hiển thị avatar hoặc mô tả phụ. Bật loading="true" khi tìm kiếm qua API bất đồng bộ.
+      Sử dụng custom optionTemplate khi các lựa chọn cần hiển thị avatar hoặc mô tả phụ. Bật
+      loading="true" khi tìm kiếm qua API bất đồng bộ.
     </p>
   </div>
 </div>
@@ -90,12 +145,18 @@
     >
       <ng-template #optionTemplate let-user let-selected="selected">
         <div class="flex items-center gap-3 w-full py-1">
-          <img [src]="user.avatar" alt="Avatar" class="w-8 h-8 rounded-full object-cover shrink-0" />
+          <img
+            [src]="user.avatar"
+            alt="Avatar"
+            class="w-8 h-8 rounded-full object-cover shrink-0"
+          />
           <div class="flex-1 min-w-0">
             <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
             <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
           </div>
-          <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 shrink-0">
+          <span
+            class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-softer text-fg-brand shrink-0"
+          >
             {{ user.role }}
           </span>
         </div>
@@ -108,6 +169,25 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Autocomplete API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận State × Size"
+      description="Ba trạng thái × ba bậc kích thước, cùng bộ bốn lựa chọn."
+      rowLabel="State / Size"
+      [rows]="matrixStates"
+      [columns]="matrixSizes"
+      [rowHints]="acStateHints"
+    >
+      <ng-template #cell let-trangThai let-co="col">
+        <ol-autocomplete
+          [state]="$any(trangThai)"
+          [size]="$any(co)"
+          [options]="pgOptions"
+          label="Môn"
+          placeholder="Chọn…"
+        />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="AutocompleteComponent (ol-autocomplete)"
       [properties]="autocompleteApiProperties"

@@ -1,48 +1,66 @@
+<!-- Ba class nền (bg-neutral-primary · bg-brand-softer · bg-neutral-secondary)
+     phải LOẠI TRỪ nhau: `disabled` và `selected` có thể cùng bật, nếu không
+     loại trừ thì hai class nền chồng nhau và trình duyệt chọn theo thứ tự luật
+     trong file CSS chứ không theo ý người viết. Thẻ đã tắt thì nền xám thắng.
+     Chú thích phải nằm NGOÀI thẻ mở — đặt giữa danh sách thuộc tính sẽ hỏng build.
+
+     Ba giá trị `rounded` (md · xl · 2xl) cùng ra `rounded-md` nên phải gộp vào
+     MỘT binding bằng `||`. Khai ba `[class.rounded-md]` riêng thì Angular gộp
+     lại và chỉ cái CUỐI sống, hai cái trước mất im lặng: đo được `rounded="xl"`
+     ra 0px, mà `xl` chính là mặc định của component.
+
+     `flex-col` phải bật LUÔN, không chỉ khi dọc: `flex` mặc định đã là `row`,
+     nên `flex md:flex-row` cho ra thẻ NGANG ở mọi khổ và `md:` thành thừa. Ý đồ
+     là dọc trên điện thoại, ngang từ md trở lên — đo trong iframe 375px xác
+     nhận trước khi sửa: `flex-direction` vẫn `row`.
+
+     `flat` và `outline` KHÔNG có nguồn Figma — `ol-card` #1149:34153 chỉ có
+     trục `Type` là 16 bố cục, không có trục kiểu tô. Chúng là quy ước của code,
+     đặc tả duy nhất là chữ trong bảng API docs: flat "không bóng, không viền",
+     outline "chỉ viền, không bóng". Nối dây đúng theo đó. -->
 <div
-  class="relative border bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+  class="relative text-heading"
+  [class.border]="variant() !== 'flat'"
+  [class.border-0]="variant() === 'flat'"
   [class.flex]="horizontal()"
-  [class.flex-col]="!horizontal()"
+  [class.flex-col]="true"
   [class.md:flex-row]="horizontal()"
   [class.rounded-none]="rounded() === 'none'"
   [class.rounded-sm]="rounded() === 'sm'"
-  [class.rounded-md]="rounded() === 'md'"
   [class.rounded-lg]="rounded() === 'lg'"
-  [class.rounded-xl]="rounded() === 'xl'"
-  [class.rounded-2xl]="rounded() === '2xl'"
-  [class.shadow-none]="shadow() === 'none'"
-  [class.shadow-xs]="shadow() === 'xs'"
-  [class.shadow-sm]="shadow() === 'sm'"
-  [class.shadow-md]="shadow() === 'md'"
-  [class.shadow-lg]="shadow() === 'lg'"
-  [class.border-gray-200]="variant() !== 'selected' && !selected()"
-  [class.dark:border-gray-700]="variant() !== 'selected' && !selected()"
-  [class.border-[#2B4182]]="variant() === 'selected' || selected()"
+  [class.rounded-md]="rounded() === 'md' || rounded() === 'xl' || rounded() === '2xl'"
+  [class.shadow-none]="shadow() === 'none' || khongBong()"
+  [class.shadow-xs]="shadow() === 'xs' && !khongBong()"
+  [class.shadow-sm]="shadow() === 'sm' && !khongBong()"
+  [class.shadow-md]="shadow() === 'md' && !khongBong()"
+  [class.shadow-lg]="shadow() === 'lg' && !khongBong()"
+  [class.bg-neutral-primary]="
+    variant() !== 'selected' && !selected() && !disabled() && variant() !== 'disabled'
+  "
+  [class.border-default]="variant() !== 'selected' && !selected() && variant() !== 'flat'"
+  [class.border-brand]="variant() === 'selected' || selected()"
   [class.border-2]="variant() === 'selected' || selected()"
-  [class.bg-[#F5F8FF]]="variant() === 'selected' || selected()"
-  [class.dark:bg-brand-950/40]="variant() === 'selected' || selected()"
-  [class.hover:border-[#D2DCFA]]="interactive() || variant() === 'interactive'"
+  [class.bg-brand-softer]="
+    (variant() === 'selected' || selected()) && !disabled() && variant() !== 'disabled'
+  "
+  [class.hover:border-brand-subtle]="interactive() || variant() === 'interactive'"
   [class.hover:shadow-md]="interactive() || variant() === 'interactive'"
-  [class.hover:shadow-brand-600/10]="interactive() || variant() === 'interactive'"
+  [class.hover:shadow-md/10]="interactive() || variant() === 'interactive'"
   [class.cursor-pointer]="interactive() || variant() === 'interactive' || !!href()"
   [class.opacity-55]="disabled() || variant() === 'disabled'"
   [class.pointer-events-none]="disabled() || variant() === 'disabled'"
-  [class.bg-gray-50]="disabled() || variant() === 'disabled'"
-  [class.dark:bg-gray-900/50]="disabled() || variant() === 'disabled'"
+  [class.bg-neutral-secondary]="disabled() || variant() === 'disabled'"
 >
   @if (imgSrc()) {
     <div
       class="shrink-0 overflow-hidden"
       [class.w-full]="!horizontal()"
       [class.md:w-48]="horizontal()"
-      [class.rounded-t-xl]="!horizontal() && rounded() === 'xl'"
-      [class.md:rounded-l-xl]="horizontal() && rounded() === 'xl'"
+      [class.rounded-t-md]="!horizontal() && rounded() === 'xl'"
+      [class.md:rounded-l-md]="horizontal() && rounded() === 'xl'"
       [class.md:rounded-r-none]="horizontal()"
     >
-      <img
-        class="w-full h-full object-cover"
-        [src]="imgSrc()"
-        [alt]="imgAlt()"
-      />
+      <img class="w-full h-full object-cover" [src]="imgSrc()" [alt]="imgAlt()" />
     </div>
   }
   <div
@@ -55,4 +73,3 @@
     <ng-content />
   </div>
 </div>
-

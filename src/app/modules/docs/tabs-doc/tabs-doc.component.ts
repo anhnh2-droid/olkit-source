@@ -1,17 +1,71 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent, IconComponent } from '@edmicro/olkit';
+import { TabsComponent, TabItemComponent, IconComponent, AvatarComponent } from '@edmicro/olkit';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tabs-doc',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    TabsComponent,
+    TabItemComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocVariantMatrixComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+
+    AvatarComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: [
+        'default',
+        'underline',
+        'border-bottom',
+        'pills',
+        'button',
+        'boxed',
+        'button-group',
+        'vertical',
+        'vertical-pills',
+        'vertical-list',
+        'card',
+      ],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'fullWidth', type: 'boolean', value: false, default: false },
+    { name: 'mobile', type: 'boolean', value: false, default: false, hint: 'Bố cục thu gọn' },
+    { name: 'activeTab', type: 'number', value: 0, default: 0, min: 0, max: 3 },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgTab = signal<number>(0);
+
   // Signals for interactive live demos
   readonly activeDefaultTab = signal<number>(1); // Cài đặt
   readonly activeBorderBottomTab = signal<number>(1);
@@ -24,23 +78,37 @@ export class TabsDocComponent {
   readonly activeMobileButtonTab = signal<number>(0);
   readonly activeMobileButtonGroupTab = signal<number>(0);
 
+  // Bốn variant `TabsVariant` khai mà chưa có ví dụ nào — đo DOM trang /tabs:
+  // 10 thẻ ol-tabs, không thẻ nào dùng underline/boxed/vertical/card.
+  readonly activeUnderlineTab = signal<number>(0);
+  readonly activeBoxedTab = signal<number>(1);
+  readonly activeVerticalTab = signal<number>(0);
+  readonly activeCardTab = signal<number>(1);
+
+  readonly bonVariantConLaiCode = `<ol-tabs variant="underline" [(selectedIndex)]="tab">
+  <ol-tab-item label="Bài học" icon="book">…</ol-tab-item>
+  <ol-tab-item label="Bài tập" icon="document-text">…</ol-tab-item>
+</ol-tabs>
+
+<!-- đổi variant sang boxed | vertical | card, cấu trúc con giữ nguyên -->`;
+
   // 1. Default & Border Bottom Code & TS
   readonly defaultAndBorderBottomCode = `<!-- 1.1 Type = Default, Mobile = False (Figma #1149:80531) -->
 <ol-tabs variant="default" [(selectedIndex)]="activeTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trang chủ...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt hệ thống...</div>
+    <div class="py-4 text-sm text-body">Nội dung Cài đặt hệ thống...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+    <div class="py-4 text-sm text-body">Nội dung Thông tin tài khoản...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tệp tải về...</div>
+    <div class="py-4 text-sm text-body">Nội dung Quản lý tệp tải về...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trung tâm hỗ trợ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trung tâm hỗ trợ...</div>
   </ol-tab-item>
 </ol-tabs>
 
@@ -71,19 +139,19 @@ export class DefaultTabsExampleComponent {
   readonly pillsTabsCode = `<!-- Type = Pills, Mobile = False (Figma #1149:80549) -->
 <ol-tabs variant="pills" [(selectedIndex)]="activePillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Trang chủ...</div>
+    <div class="py-4 text-sm text-body">Nội dung Trang chủ...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Cài đặt cấu hình...</div>
+    <div class="py-4 text-sm text-body">Nội dung Cài đặt cấu hình...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Thông tin tài khoản...</div>
+    <div class="py-4 text-sm text-body">Nội dung Thông tin tài khoản...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Quản lý tài liệu...</div>
+    <div class="py-4 text-sm text-body">Nội dung Quản lý tài liệu...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Nội dung Liên hệ trợ giúp...</div>
+    <div class="py-4 text-sm text-body">Nội dung Liên hệ trợ giúp...</div>
   </ol-tab-item>
 </ol-tabs>`;
 
@@ -105,19 +173,19 @@ export class PillsTabsExampleComponent {
   readonly buttonAndGroupTabsCode = `<!-- 3.1 Type = Button, Mobile = False (Figma #1149:80561) -->
 <ol-tabs variant="button" [(selectedIndex)]="activeButtonTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Bảng điều khiển chính...</div>
+    <div class="py-4 text-sm text-body">Bảng điều khiển chính...</div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tùy biến hiển thị...</div>
+    <div class="py-4 text-sm text-body">Tùy biến hiển thị...</div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân...</div>
+    <div class="py-4 text-sm text-body">Hồ sơ cá nhân...</div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Danh sách tệp tài liệu...</div>
+    <div class="py-4 text-sm text-body">Danh sách tệp tài liệu...</div>
   </ol-tab-item>
   <ol-tab-item label="Hỗ trợ" icon="headphones">
-    <div class="py-4 text-sm text-gray-600 dark:text-gray-300">Tổng đài giải đáp...</div>
+    <div class="py-4 text-sm text-body">Tổng đài giải đáp...</div>
   </ol-tab-item>
 </ol-tabs>
 
@@ -149,21 +217,21 @@ export class ButtonTabsExampleComponent {
   readonly verticalTabsCode = `<!-- 4.1 Type = Vertical pills, Mobile = False (160px width - Figma #1149:80555) -->
 <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Trang chủ</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Tổng quan hoạt động ôn luyện.</p>
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Trang chủ</h3>
+      <p class="text-sm text-body">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Cài đặt</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Cấu hình thông báo và tùy chọn tài khoản.</p>
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Cài đặt</h3>
+      <p class="text-sm text-body">Cấu hình thông báo và tùy chọn tài khoản.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Tài khoản</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Hồ sơ cá nhân và thông tin lớp học.</p>
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Tài khoản</h3>
+      <p class="text-sm text-body">Hồ sơ cá nhân và thông tin lớp học.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
@@ -173,9 +241,9 @@ export class ButtonTabsExampleComponent {
 <!-- 4.2 Type = Vertical with list item, Mobile = False (240px card list - Figma #1149:80567) -->
 <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
   <ol-tab-item label="Mục 1" icon="check-circle">
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-      <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Chi tiết Mục 1</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300">Nội dung chi tiết của phần học mục 1.</p>
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default">
+      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Chi tiết Mục 1</h3>
+      <p class="text-sm text-body">Nội dung chi tiết của phần học mục 1.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Mục 2" icon="check-circle"></ol-tab-item>
@@ -205,7 +273,7 @@ export class VerticalTabsExampleComponent {
   <ol-tabs variant="default" [mobile]="true" [(selectedIndex)]="activeMobileDropdownTab">
     <ol-tab-item label="Trang chủ" icon="home"></ol-tab-item>
     <ol-tab-item label="Cài đặt" icon="cog">
-      <div class="py-3 text-sm text-gray-600 dark:text-gray-300">Đang chọn: Cài đặt</div>
+      <div class="py-3 text-sm text-body">Đang chọn: Cài đặt</div>
     </ol-tab-item>
     <ol-tab-item label="Tài khoản" icon="user-circle"></ol-tab-item>
     <ol-tab-item label="Tệp tải về" icon="download"></ol-tab-item>
@@ -262,8 +330,8 @@ export class MobileTabsExampleComponent {
     helper="giaovien@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
-      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body">Đang chọn: <strong>cô Nguyễn Thị Lan</strong> (Tổ trưởng Toán 12)</p>
     </div>
   </ol-tab-item>
 
@@ -272,8 +340,8 @@ export class MobileTabsExampleComponent {
     helper="hungtv@onluyen.vn"
     avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
-      <p class="text-sm text-gray-700 dark:text-gray-300">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body">Đang chọn: <strong>thầy Trần Văn Hùng</strong> (Tổ phó Vật lý 12)</p>
     </div>
   </ol-tab-item>
 
@@ -283,8 +351,8 @@ export class MobileTabsExampleComponent {
     avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces"
     [disabled]="true"
   >
-    <div class="p-4 bg-gray-50 dark:bg-slate-800 rounded-xl">
-      <p class="text-sm text-gray-500">Tài khoản tạm thời vắng mặt</p>
+    <div class="p-4 bg-neutral-secondary rounded-md">
+      <p class="text-sm text-body-subtle">Tài khoản tạm thời vắng mặt</p>
     </div>
   </ol-tab-item>
 </ol-tabs>`;
@@ -307,39 +375,41 @@ export class NavItemStatesExampleComponent {
   readonly tabsProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'border-bottom' | 'pills' | 'button' | 'button-group' | 'vertical-pills' | 'vertical-list'",
+      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list' | 'card'",
       default: "'default'",
-      description: 'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).'
+      description:
+        'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).',
     },
     {
       name: 'mobile',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Thuộc tính Mobile (False · True) theo Figma: Tự động chuyển sang Dropdown Select hoặc Xếp dọc khối nút bấm.'
+      description:
+        'Thuộc tính Mobile (False · True) theo Figma: Tự động chuyển sang Dropdown Select hoặc Xếp dọc khối nút bấm.',
     },
     {
       name: 'size',
       type: "'sm' | 'md' | 'lg'",
       default: "'md'",
-      description: 'Kích thước padding, font-size của nút tab.'
+      description: 'Kích thước padding, font-size của nút tab.',
     },
     {
       name: 'selectedIndex',
       type: 'model<number>',
       default: '0',
-      description: 'Index tab được kích hoạt (hỗ trợ two-way binding [(selectedIndex)]).'
+      description: 'Index tab được kích hoạt (hỗ trợ two-way binding [(selectedIndex)]).',
     },
     {
       name: 'fullWidth',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Kéo giãn các nút tab chia đều toàn bộ chiều rộng.'
+      description: 'Kéo giãn các nút tab chia đều toàn bộ chiều rộng.',
     },
     {
       name: 'mobileDropdown',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.'
+      description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.',
     },
   ];
 
@@ -347,12 +417,12 @@ export class NavItemStatesExampleComponent {
     {
       name: 'selectedIndexChange',
       type: 'output<number>',
-      description: 'Bắn ra index tab mới khi người dùng click chọn tab.'
+      description: 'Bắn ra index tab mới khi người dùng click chọn tab.',
     },
     {
       name: 'tabChange',
       type: 'output<{ index: number; id?: string; title: string }>',
-      description: 'Sự kiện chứa dữ liệu chi tiết của tab được chọn.'
+      description: 'Sự kiện chứa dữ liệu chi tiết của tab được chọn.',
     },
   ];
 
@@ -361,19 +431,19 @@ export class NavItemStatesExampleComponent {
       name: 'selectTab(index)',
       parameters: 'index: number',
       returnType: 'void',
-      description: 'Chuyển đổi trực tiếp tới tab theo index chỉ định.'
+      description: 'Chuyển đổi trực tiếp tới tab theo index chỉ định.',
     },
     {
       name: 'nextTab()',
       parameters: '()',
       returnType: 'void',
-      description: 'Chuyển sang tab kế tiếp.'
+      description: 'Chuyển sang tab kế tiếp.',
     },
     {
       name: 'prevTab()',
       parameters: '()',
       returnType: 'void',
-      description: 'Chuyển lùi về tab trước đó.'
+      description: 'Chuyển lùi về tab trước đó.',
     },
   ];
 
@@ -382,37 +452,94 @@ export class NavItemStatesExampleComponent {
       name: 'label',
       type: 'input<string>',
       default: "''",
-      description: 'Nhãn tiêu đề của tab (prop Text trong Figma).'
+      description: 'Nhãn tiêu đề của tab (prop Text trong Figma).',
     },
     {
       name: 'icon',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Tên biểu tượng (Lucide icon) đặt trước tiêu đề.'
+      description: 'Tên biểu tượng (Lucide icon) đặt trước tiêu đề.',
     },
     {
       name: 'badge',
       type: 'input<string | number | null>',
       default: 'null',
-      description: 'Huy hiệu số đếm gắn kèm.'
+      description: 'Huy hiệu số đếm gắn kèm.',
     },
     {
       name: 'helper',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).'
+      description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).',
     },
     {
       name: 'avatar',
       type: 'input<string | null>',
       default: 'null',
-      description: 'Đường dẫn ảnh đại diện (dùng cho Type = User select trong Figma).'
+      description: 'Đường dẫn ảnh đại diện (dùng cho Type = User select trong Figma).',
     },
     {
       name: 'disabled',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).'
+      description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).',
     },
   ];
+
+  // ── Ma trận 16 biến thể mục tab (Figma) ───────────────────────────────────
+
+  readonly navItemTypes = ['Default', 'Pill', 'Border bottom', 'User select'];
+  readonly navItemStates = ['Initial', 'Hover / Active', 'Focus', 'Disabled'];
+
+  /**
+   * Class của từng ô trong ma trận, tra theo `type|state`.
+   *
+   * `ol-tab-item` KHÔNG có input `state` — bốn trạng thái là hiệu ứng CSS của
+   * `ol-tabs` chứ không phải một trục API. Nên ma trận này dựng hình bằng class
+   * thay vì đặt component vào ô: truyền một thuộc tính `state` mà component
+   * không khai thì Angular coi là thuộc tính HTML thường, không báo lỗi gì, mà
+   * docs thì sai.
+   *
+   * (Chú thích cố ý KHÔNG viết mẫu thẻ đầy đủ: `check:api` quét cả chú thích,
+   * một mẫu thẻ minh hoạ cũng bị tính là lượt truyền thuộc tính thật.)
+   *
+   * Bản trước viết 16 ô bằng tay, 210 dòng, dùng màu thô (`text-body`,
+   * `bg-brand`, ``…). Bảng này dùng token semantic.
+   */
+  private readonly navItemCellClasses: Record<string, string> = {
+    'Default|Initial': 'inline-flex items-center gap-1.5 text-sm font-medium text-body',
+    'Default|Hover / Active': 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand',
+    'Default|Focus':
+      'inline-flex items-center gap-1.5 rounded-xs border-2 border-brand bg-brand-softer px-2 py-1 text-sm font-medium text-body',
+    'Default|Disabled':
+      'inline-flex items-center gap-1.5 text-sm font-medium text-fg-disabled opacity-50',
+
+    'Pill|Initial':
+      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-body',
+    'Pill|Hover / Active':
+      'inline-flex items-center gap-1.5 rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-xs',
+    'Pill|Focus':
+      'inline-flex items-center gap-1.5 rounded-full border-2 border-brand bg-brand-softer px-3.5 py-2 text-sm font-medium text-body',
+    'Pill|Disabled':
+      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-fg-disabled opacity-50',
+
+    'Border bottom|Initial': 'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-body',
+    'Border bottom|Hover / Active':
+      'inline-flex items-center gap-1.5 border-b-2 border-brand pb-3 text-sm font-medium text-fg-brand',
+    'Border bottom|Focus':
+      'inline-flex items-center gap-1.5 border-b-2 border-brand pb-3 text-sm font-medium text-body',
+    'Border bottom|Disabled':
+      'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-fg-disabled opacity-50',
+
+    'User select|Initial': 'inline-flex items-center gap-2 rounded-md p-2',
+    'User select|Hover / Active':
+      'inline-flex items-center gap-2 rounded-md bg-neutral-secondary-medium p-2',
+    'User select|Focus':
+      'inline-flex items-center gap-2 rounded-md border-2 border-brand bg-brand-softer p-1.5',
+    'User select|Disabled': 'inline-flex items-center gap-2 rounded-md p-2 opacity-50',
+  };
+
+  navItemCell(type: string, state: string): string {
+    return this.navItemCellClasses[`${type}|${state}`] ?? '';
+  }
 }

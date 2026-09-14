@@ -1,9 +1,11 @@
 <div class="border border-default rounded-base bg-neutral-primary shadow-xs mb-8">
   <!-- Header -->
-  <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-default bg-neutral-secondary rounded-t-base">
+  <div
+    class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-default bg-neutral-secondary rounded-t-base"
+  >
     <div>
       @if (title()) {
-        <h3 class="text-sm sm:text-base font-semibold text-heading">{{ title() }}</h3>
+        <h2 class="text-sm sm:text-base font-semibold text-heading">{{ title() }}</h2>
       }
       @if (description()) {
         <p class="text-xs text-body-subtle mt-0.5">{{ description() }}</p>
@@ -13,14 +15,16 @@
     <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Responsive Viewport Switcher -->
       @if (enableViewport()) {
-        <div class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default">
+        <div
+          class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default"
+        >
           <button
             type="button"
             (click)="setViewport('desktop')"
             title="Desktop (100%)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'desktop'"
-            [class.text-brand-600]="viewport() === 'desktop'"
+            [class.text-fg-brand]="viewport() === 'desktop'"
             [class.shadow-xs]="viewport() === 'desktop'"
             [class.text-body-subtle]="viewport() !== 'desktop'"
             [class.hover:text-heading]="viewport() !== 'desktop'"
@@ -33,7 +37,7 @@
             title="Tablet (768px)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'tablet'"
-            [class.text-brand-600]="viewport() === 'tablet'"
+            [class.text-fg-brand]="viewport() === 'tablet'"
             [class.shadow-xs]="viewport() === 'tablet'"
             [class.text-body-subtle]="viewport() !== 'tablet'"
             [class.hover:text-heading]="viewport() !== 'tablet'"
@@ -46,7 +50,7 @@
             title="Mobile (375px)"
             class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
             [class.bg-neutral-primary]="viewport() === 'mobile'"
-            [class.text-brand-600]="viewport() === 'mobile'"
+            [class.text-fg-brand]="viewport() === 'mobile'"
             [class.shadow-xs]="viewport() === 'mobile'"
             [class.text-body-subtle]="viewport() !== 'mobile'"
             [class.hover:text-heading]="viewport() !== 'mobile'"
@@ -56,6 +60,23 @@
         </div>
       }
 
+      <!--
+        Nút đổi sáng/tối RIÊNG cho khung preview của khối này. Học từ reui,
+        nhưng đặt trong khối chứ không ở cấp trang: một trang docs có hàng chục
+        khối, lật theme toàn trang rồi cuộn tìm lại là mất mạch đọc.
+      -->
+      <button
+        type="button"
+        (click)="togglePreviewDark()"
+        [attr.aria-pressed]="previewDark()"
+        [attr.title]="previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'"
+        class="inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer"
+        [class.bg-neutral-tertiary]="previewDark()"
+        [class.text-heading]="previewDark()"
+      >
+        <ol-icon [name]="previewDark() ? 'sun' : 'moon'" size="sm" />
+      </button>
+
       <!-- Toggle Code Button using ol-button -->
       @if (effectiveHtmlCode() || effectiveTsCode()) {
         <ol-button
@@ -64,7 +85,7 @@
           [outline]="!showCode()"
           (btnClick)="toggleCode()"
         >
-          <ol-icon name="code" size="sm" class="me-1" />
+          <ol-icon name="code-file" size="sm" class="me-1" />
           <span>{{ showCode() ? 'Ẩn Code' : 'Xem Code' }}</span>
         </ol-button>
       }
@@ -72,24 +93,68 @@
   </div>
 
   <!-- Live Preview Area -->
-  <div class="p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
-    <div [class]="previewContainerClass()">
+  <div class="relative p-3.5 sm:p-6 overflow-visible bg-neutral-primary rounded-b-base">
+    <!-- Không còn cảnh báo "khung chỉ thu hẹp bề rộng": iframe bên dưới có
+         viewport riêng nên breakpoint md:/lg: chạy đúng. Giữ một dòng ghi khổ
+         đang xem để người đọc biết mình đang ở đâu. -->
+    @if (viewport() !== 'desktop') {
+      <p class="mb-3 text-center text-xs text-body-subtle">
+        Đang xem ở khổ
+        <strong class="text-heading">{{ viewport() === 'mobile' ? '375px' : '768px' }}</strong> —
+        breakpoint của component tính theo khổ này.
+      </p>
+    }
+    <!-- Nội dung THẬT. Ở chế độ Tablet/Mobile nó bị ẩn khỏi tầm nhìn nhưng
+         PHẢI còn trong DOM: iframe đọc `innerHTML` của chính khối này. Dùng
+         `absolute + invisible` chứ không `display:none` — `display:none` thì
+         component con không render và `innerHTML` sẽ rỗng. -->
+    <div
+      #khungNoiDung
+      [class]="previewContainerClass()"
+      [style]="previewStyle()"
+      class="transition-opacity duration-200"
+      [class.pointer-events-none]="!!srcdoc()"
+      [class.absolute]="!!srcdoc()"
+      [class.top-0]="!!srcdoc()"
+      [class.left-0]="!!srcdoc()"
+      [class.opacity-0]="!!srcdoc()"
+      [class.invisible]="!!srcdoc()"
+      [class.z-[-1]]="!!srcdoc()"
+      [attr.aria-hidden]="!!srcdoc() || null"
+    >
       <ng-content />
     </div>
+
+    @if (srcdoc(); as doc) {
+      <!-- Iframe có VIEWPORT RIÊNG nên media query `md:`/`lg:` của thư viện
+           chạy đúng theo 375/768px, thay vì theo bề rộng cửa sổ thật.
+
+           `box-content` là bắt buộc: mặc định `border-box` khiến viền 1px mỗi
+           bên ăn vào bề rộng, viewport bên trong chỉ còn **766px** — thiếu 2px
+           so với ngưỡng `md` (768px) nên breakpoint tablet không kích hoạt. -->
+      <iframe
+        #khungIframe
+        [style.width.px]="viewport() === 'mobile' ? 375 : 768"
+        class="mx-auto block h-[32rem] max-w-full rounded-lg border border-default bg-neutral-secondary shadow-md transition-all duration-300 animate-in fade-in zoom-in-95 box-content"
+        title="Xem trước ở khổ {{ viewport() === 'mobile' ? '375px' : '768px' }}"
+      ></iframe>
+    }
   </div>
 
   <!-- Code Block Section (Expandable with Line-by-line selection) -->
   @if (showCode() && (effectiveHtmlCode() || effectiveTsCode())) {
     <div class="border-t border-default bg-[#0B0F19] text-gray-200 rounded-b-base overflow-hidden">
       <!-- Top Bar: Tabs & Copy -->
-      <div class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs">
+      <div
+        class="flex items-center justify-between px-4 py-2 bg-[#111827] border-b border-gray-800 text-xs"
+      >
         <div class="flex items-center gap-1.5">
           @if (effectiveHtmlCode()) {
             <button
               type="button"
               (click)="setTab('html')"
               class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
-              [class.bg-blue-600]="activeTab() === 'html'"
+              [class.bg-brand]="activeTab() === 'html'"
               [class.text-white]="activeTab() === 'html'"
               [class.shadow-xs]="activeTab() === 'html'"
               [class.text-gray-400]="activeTab() !== 'html'"
@@ -104,7 +169,7 @@
               type="button"
               (click)="setTab('ts')"
               class="px-3 py-1 rounded-md font-mono text-xs font-semibold cursor-pointer"
-              [class.bg-blue-600]="activeTab() === 'ts'"
+              [class.bg-brand]="activeTab() === 'ts'"
               [class.text-white]="activeTab() === 'ts'"
               [class.shadow-xs]="activeTab() === 'ts'"
               [class.text-gray-400]="activeTab() !== 'ts'"
@@ -125,7 +190,7 @@
             <ol-icon name="check" size="sm" class="text-emerald-400" />
             <span class="text-emerald-400 font-medium">Đã chép!</span>
           } @else {
-            <ol-icon name="copy" size="sm" />
+            <ol-icon name="file" size="sm" />
             <span>Sao chép toàn bộ</span>
           }
         </button>
@@ -136,8 +201,10 @@
         <table class="border-collapse w-full">
           <tbody>
             @for (line of codeLines(); track line.number) {
-              <tr class="hover:bg-slate-800/30 group">
-                <td class="w-8 pr-4 text-right text-slate-600 group-hover:text-slate-400 select-none align-top text-[11px] font-mono">
+              <tr class="hover:bg-gray-800/30 group">
+                <td
+                  class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono"
+                >
                   {{ line.number }}
                 </td>
                 <td class="whitespace-pre font-mono select-text text-gray-200">

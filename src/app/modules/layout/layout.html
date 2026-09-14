@@ -1,6 +1,8 @@
 <div class="min-h-screen bg-neutral-primary-soft text-body">
   <!-- Header Navbar -->
-  <header class="sticky top-0 z-40 flex-none w-full mx-auto bg-neutral-primary/95 border-b border-default backdrop-blur-sm">
+  <header
+    class="sticky top-0 z-40 flex-none w-full mx-auto bg-white/95 border-b border-default backdrop-blur-sm"
+  >
     <div class="max-w-8xl mx-auto px-3 sm:px-6 md:px-8">
       <div class="flex items-center justify-between h-14 md:h-16 gap-2">
         <!-- Logo & Brand -->
@@ -11,38 +13,49 @@
             class="md:hidden text-body hover:text-heading p-1.5 hover:bg-neutral-secondary rounded-base cursor-pointer"
             aria-label="Toggle Navigation"
           >
-            <ol-icon name="hamburger-menu" size="md" />
+            <ol-icon name="menu" size="md" />
           </button>
           <a routerLink="/dashboard" class="flex items-center gap-2 cursor-pointer">
-            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-base bg-blue-600 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-sm">
+            <div
+              class="w-7 h-7 sm:w-8 sm:h-8 rounded-base bg-brand flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-sm"
+            >
               OL
             </div>
             <span class="text-lg sm:text-xl font-bold tracking-tight text-heading">OlKit</span>
-            <span class="hidden xs:inline-block bg-blue-100 text-blue-800 text-2xs sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">Angular 22</span>
+            <span
+              class="hidden xs:inline-block bg-brand-soft text-fg-brand-strong text-2xs sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-xs"
+              >Angular 22</span
+            >
           </a>
         </div>
 
-        <!-- Search bar mockup -->
+        <!-- Nút mở bảng lệnh. Trước đây chỗ này là một ô input GIẢ: không binding,
+             ⌘K không làm gì. Nay là nút thật, mở ol-command. -->
         <div class="hidden md:flex items-center flex-1 max-w-md mx-4 lg:mx-8">
-          <div class="relative w-full">
-            <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
-              <ol-icon name="magnifer" size="sm" class="text-body-subtle" />
-            </div>
-            <input
-              type="search"
-              placeholder="Search components & color tokens..."
-              class="block w-full p-2 ps-10 text-sm text-heading border border-default rounded-base bg-neutral-secondary focus:ring-blue-500 focus:border-blue-500 dark:placeholder-gray-400"
-            />
-            <kbd class="absolute inset-e-2 top-2 px-1.5 py-0.5 text-xs text-body-subtle bg-neutral-primary border border-default rounded-xs">⌘K</kbd>
-          </div>
+          <button
+            type="button"
+            (click)="commandOpen.set(true)"
+            class="relative flex w-full items-center gap-2.5 rounded-base border border-default bg-neutral-secondary p-2 ps-3 text-start text-sm text-body-subtle transition-colors hover:bg-neutral-tertiary focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
+          >
+            <ol-icon name="magnifer" size="sm" class="shrink-0" />
+            <span class="flex-1 truncate">Tìm component, trang, token…</span>
+            <kbd
+              class="shrink-0 rounded-xs border border-default bg-neutral-primary px-1.5 py-0.5 text-xs"
+              >⌘K</kbd
+            >
+          </button>
         </div>
 
         <!-- Right action buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <!-- Multi-Theme Preset Selector -->
-          <div class="flex items-center gap-1 bg-neutral-secondary px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-base border border-default shadow-2xs max-w-[150px] sm:max-w-none">
-            <ol-icon name="palette" size="xs" class="text-blue-600 dark:text-blue-400 shrink-0" />
-            <label for="theme-select" class="text-xs text-body-subtle font-medium hidden lg:inline">Theme:</label>
+          <div
+            class="flex items-center gap-1 bg-neutral-secondary px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-base border border-default shadow-2xs max-w-[150px] sm:max-w-none"
+          >
+            <ol-icon name="palette" size="xs" class="text-fg-brand shrink-0" />
+            <label for="theme-select" class="text-xs text-body-subtle font-medium hidden lg:inline"
+              >Theme:</label
+            >
             <select
               id="theme-select"
               [value]="selectedTheme()"
@@ -65,7 +78,7 @@
             @if (isDarkMode()) {
               <ol-icon name="sun" size="md" class="text-yellow-400" />
             } @else {
-              <ol-icon name="moon" size="md" class="text-gray-700 dark:text-gray-300" />
+              <ol-icon name="moon" size="md" class="text-body" />
             }
           </button>
         </div>
@@ -90,17 +103,25 @@
         [class.translate-x-0]="sidebarOpen()"
       >
         <!-- Mobile Drawer Header -->
-        <div class="flex items-center justify-between p-4 border-b border-default md:hidden shrink-0">
+        <div
+          class="flex items-center justify-between p-4 border-b border-default md:hidden shrink-0"
+        >
           <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-base bg-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+            <div
+              class="w-7 h-7 rounded-base bg-brand flex items-center justify-center text-white font-bold text-sm shadow-sm"
+            >
               OL
             </div>
             <span class="font-bold text-heading">OlKit</span>
-            <span class="bg-blue-100 text-blue-800 text-2xs font-semibold px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">Angular 22</span>
+            <span
+              class="bg-brand-soft text-fg-brand-strong text-2xs font-semibold px-1.5 py-0.5 rounded-xs"
+              >Angular 22</span
+            >
           </div>
           <button
             type="button"
             (click)="closeSidebar()"
+            aria-label="Đóng thanh bên"
             class="p-1.5 text-body hover:text-heading hover:bg-neutral-secondary rounded-base cursor-pointer"
           >
             <ol-icon name="close-circle" size="md" />
@@ -109,46 +130,70 @@
 
         <div class="flex-1 overflow-y-auto py-4 md:py-6 px-4 md:px-0 md:pe-6 scrollbar-thin">
           <nav class="space-y-8 text-sm">
-            <!-- Group 1: NỀN TẢNG (Foundation) -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleFoundation()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">NỀN TẢNG</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ foundationList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="foundationExpanded()"
-                />
-              </button>
+            <!--
+              Mục cấp cao: luôn hiện, không nằm trong nhóm gập-mở nào. Blocks
+              khác loại với năm nhóm kia — nó là màn hình ghép sẵn, không phải
+              một component.
+            -->
+            <ul class="space-y-1">
+              @for (item of topLevel; track item.id) {
+                <li>
+                  <a
+                    [routerLink]="item.path"
+                    (click)="closeSidebar()"
+                    routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="w-full flex items-center gap-2.5 px-3 py-2 rounded-base text-sm font-medium text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer group"
+                  >
+                    <ol-icon
+                      [name]="item.icon || 'star'"
+                      size="sm"
+                      class="text-fg-brand shrink-0"
+                    />
+                    <span class="truncate" [title]="item.name">{{ item.name }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
 
-              @if (foundationExpanded()) {
+            <!--
+              HAI nhóm phẳng: NỀN TẢNG (token, tài nguyên) và COMPONENT (50 mục xếp
+              A→Z). Nhãn nhóm là chữ TĨNH, không phải nút gập — sáu nhóm gập cũ bắt
+              người đọc nhớ component nằm nhóm nào mới tìm được.
+            -->
+            @for (nhom of sidebarGroups; track nhom.id) {
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 px-1 py-1.5 select-none">
+                  <div class="h-px bg-default flex-1"></div>
+                  <span
+                    class="font-bold uppercase tracking-wider text-xs whitespace-nowrap text-body-subtle"
+                    >{{ nhom.label }}</span
+                  >
+                  <div class="h-px bg-default flex-1"></div>
+                </div>
+
                 <ul class="space-y-1 ps-1 pt-1">
-                  @for (item of foundationList; track item.id) {
+                  @for (item of nhom.items; track item.id) {
                     <li>
                       <a
                         [routerLink]="item.path"
                         (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
+                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs"
                         [routerLinkActiveOptions]="{ exact: true }"
                         class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer group"
                       >
-                        <div class="flex items-center gap-2.5">
-                          <ol-icon [name]="item.icon || 'star'" size="sm" class="text-body-subtle group-hover:text-heading" />
-                          <span>{{ item.name }}</span>
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <ol-icon
+                            [name]="item.icon || 'star'"
+                            size="sm"
+                            class="text-body-subtle group-hover:text-heading shrink-0"
+                          />
+                          <span class="truncate" [title]="item.name">{{ item.name }}</span>
                         </div>
                         @if (item.badge) {
-                          <span class="text-2xs uppercase font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
+                          <span
+                            class="text-2xs uppercase font-bold bg-brand-softer text-fg-brand-strong px-1.5 py-0.5 rounded-xs shrink-0"
+                          >
                             {{ item.badge }}
                           </span>
                         }
@@ -156,251 +201,24 @@
                     </li>
                   }
                 </ul>
-              }
-            </div>
-
-            <!-- Group 2: —————— CƠ BẢN —————— -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleBasic()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">CƠ BẢN</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ basicList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="basicExpanded()"
-                />
-              </button>
-
-              @if (basicExpanded()) {
-                <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of basicList; track comp.id) {
-                    <li>
-                      <a
-                        [routerLink]="comp.path"
-                        (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
-                        [routerLinkActiveOptions]="{ exact: true }"
-                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
-                      >
-                        <span class="truncate">{{ comp.name }}</span>
-                        @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                            {{ comp.badge }}
-                          </span>
-                        }
-                      </a>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-
-            <!-- Group 3: —————— BIỂU MẪU —————— -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleForms()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">BIỂU MẪU</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ formsList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="formsExpanded()"
-                />
-              </button>
-
-              @if (formsExpanded()) {
-                <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of formsList; track comp.id) {
-                    <li>
-                      <a
-                        [routerLink]="comp.path"
-                        (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
-                        [routerLinkActiveOptions]="{ exact: true }"
-                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
-                      >
-                        <span class="truncate">{{ comp.name }}</span>
-                        @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                            {{ comp.badge }}
-                          </span>
-                        }
-                      </a>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-
-            <!-- Group 4: —————— ĐIỀU HƯỚNG —————— -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleNavigation()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">ĐIỀU HƯỚNG</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ navigationList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="navigationExpanded()"
-                />
-              </button>
-
-              @if (navigationExpanded()) {
-                <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of navigationList; track comp.id) {
-                    <li>
-                      <a
-                        [routerLink]="comp.path"
-                        (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
-                        [routerLinkActiveOptions]="{ exact: true }"
-                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
-                      >
-                        <span class="truncate">{{ comp.name }}</span>
-                        @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                            {{ comp.badge }}
-                          </span>
-                        }
-                      </a>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-
-            <!-- Group 5: —————— HIỂN THỊ —————— -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleDisplay()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">HIỂN THỊ</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ displayList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="displayExpanded()"
-                />
-              </button>
-
-              @if (displayExpanded()) {
-                <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of displayList; track comp.id) {
-                    <li>
-                      <a
-                        [routerLink]="comp.path"
-                        (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
-                        [routerLinkActiveOptions]="{ exact: true }"
-                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
-                      >
-                        <span class="truncate">{{ comp.name }}</span>
-                        @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                            {{ comp.badge }}
-                          </span>
-                        }
-                      </a>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-
-            <!-- Group 6: —————— PHẢN HỒI (Feedback - Dưới cùng theo chuẩn Figma) —————— -->
-            <div class="space-y-1.5">
-              <button
-                type="button"
-                (click)="toggleFeedback()"
-                class="w-full flex items-center justify-between gap-2 px-1 py-1.5 text-heading hover:text-blue-600 rounded-base cursor-pointer group select-none"
-              >
-                <div class="flex items-center gap-2 flex-1">
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                  <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap">PHẢN HỒI</span>
-                  <span class="text-2xs font-semibold text-body-subtle bg-neutral-secondary px-1.5 py-0.5 rounded-full border border-default">
-                    {{ feedbackList.length }}
-                  </span>
-                  <div class="h-px bg-default flex-1 group-hover:bg-blue-300 dark:group-hover:bg-blue-700"></div>
-                </div>
-                <ol-icon 
-                  name="alt-arrow-down" 
-                  size="sm" 
-                  class="text-body-subtle group-hover:text-heading transition-transform duration-200 shrink-0"
-                  [class.rotate-180]="feedbackExpanded()"
-                />
-              </button>
-
-              @if (feedbackExpanded()) {
-                <ul class="space-y-1 ps-1 pt-1">
-                  @for (comp of feedbackList; track comp.id) {
-                    <li>
-                      <a
-                        [routerLink]="comp.path"
-                        (click)="closeSidebar()"
-                        routerLinkActive="bg-neutral-secondary text-heading font-semibold shadow-2xs dark:bg-neutral-secondary dark:text-white"
-                        [routerLinkActiveOptions]="{ exact: true }"
-                        class="w-full flex items-center justify-between px-3 py-2 text-left rounded-base text-sm text-body hover:bg-neutral-secondary hover:text-heading cursor-pointer"
-                      >
-                        <span class="truncate">{{ comp.name }}</span>
-                        @if (comp.badge) {
-                          <span class="text-2xs font-semibold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-xs dark:bg-blue-900 dark:text-blue-300">
-                            {{ comp.badge }}
-                          </span>
-                        }
-                      </a>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
+              </div>
+            }
           </nav>
         </div>
       </aside>
 
       <!-- Main Router Outlet Area -->
-      <main class="flex-auto min-w-0 w-full pt-4 md:pt-6 pb-20 md:pb-16 ps-0 md:ps-8 overflow-x-hidden">
+      <main
+        class="flex-auto min-w-0 w-full pt-4 md:pt-6 pb-20 md:pb-16 ps-0 md:ps-8 overflow-x-hidden"
+      >
         <router-outlet />
       </main>
     </div>
   </div>
 </div>
+
+<ol-command
+  [(isOpen)]="commandOpen"
+  [groups]="commandGroups()"
+  (select)="onCommandSelect($event)"
+/>

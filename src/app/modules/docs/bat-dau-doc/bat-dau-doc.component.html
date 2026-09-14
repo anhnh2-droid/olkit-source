@@ -1,0 +1,120 @@
+<header class="mb-8">
+  <div class="mb-2 flex items-center gap-3">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bắt đầu (Getting started)</h1>
+  </div>
+  <p class="max-w-3xl text-base leading-relaxed text-body">
+    Olkit là thư viện giao diện dùng chung cho toàn bộ frontend Ôn Luyện: component, design token,
+    icon và chế độ tối nằm trong một gói. Trang này đi từ cài đặt tới component đầu tiên chạy được.
+  </p>
+</header>
+
+<app-doc-example
+  title="1. Cài đặt"
+  description="Gói công khai trên NPM. Chỉ cần Angular 18 trở lên — không thêm phụ thuộc nào khác."
+  [htmlCode]="caiDatCode"
+  language="html"
+  [enableViewport]="false"
+>
+  <div class="rounded-md border border-default bg-neutral-secondary p-4">
+    <p class="text-sm text-body">
+      Phiên bản hiện tại: <code class="font-mono text-fg-brand">&#64;edmicro/olkit</code> — Angular
+      standalone, không NgModule, tree-shaking theo từng component.
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Nhập CSS — thứ tự năm lớp là bắt buộc"
+  description="Token ngữ nghĩa nằm ở lớp 3, cầu nối sang Tailwind ở lớp 4. Đảo thứ tự thì token không sinh class nào."
+  [htmlCode]="cssCode"
+  language="html"
+  [enableViewport]="false"
+>
+  <div class="space-y-2 rounded-md border border-default bg-neutral-secondary p-4 text-sm">
+    <p class="font-semibold text-heading">Vì sao phải đúng thứ tự</p>
+    <p class="text-body">
+      <code class="font-mono">primitives</code> khai bảng màu gốc →
+      <code class="font-mono">tokens</code> đặt tên ngữ nghĩa cho chúng →
+      <code class="font-mono">theme</code> đẩy sang engine Tailwind để sinh class. Lớp cuối,
+      <code class="font-mono">isolation</code>, khẳng định lại kích thước và bo góc bằng
+      <code class="font-mono">!important</code> để component sống sót khi dự án của bạn có
+      <code class="font-mono">* &#123; padding: 0 &#125;</code>.
+    </p>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="3. Component đầu tiên"
+  description="Import thẳng class cần dùng, khai vào mảng imports của component standalone."
+  [tsCode]="dungCode"
+  language="typescript"
+>
+  <div class="flex items-center gap-3">
+    <ol-button color="brand" size="base">
+      <ol-icon leftIcon name="check-circle" />
+      Nộp bài
+    </ol-button>
+    <span class="text-sm text-body-subtle">← chính là kết quả của đoạn mã bên dưới</span>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="4. Dùng token, không dùng màu thô"
+  description="Token tự lật theo chế độ tối và theo theme thay thế. Màu thô thì không — đây là lỗi hay gặp nhất khi mới dùng."
+  [htmlCode]="tokenCode"
+  language="html"
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="rounded-md border border-default bg-neutral-primary p-4">
+      <p class="mb-1 text-sm font-semibold text-heading">Token ngữ nghĩa</p>
+      <p class="text-sm text-body">Đổi sang chế độ tối thì khối này đổi màu theo.</p>
+    </div>
+    <div class="rounded-md border border-default bg-neutral-primary p-4">
+      <p class="mb-1 text-sm font-semibold text-heading">Tra token ở đâu</p>
+      <p class="text-sm text-body">
+        Xem <a routerLink="/colors" class="text-fg-brand hover:underline">Màu sắc</a>,
+        <a routerLink="/typography" class="text-fg-brand hover:underline">Kiểu chữ</a> và
+        <a routerLink="/spacing" class="text-fg-brand hover:underline">Khoảng cách</a>.
+      </p>
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="5. Chế độ tối và theme thay thế"
+  description="Chế độ tối là một class trên thẻ html, không đọc prefers-color-scheme — nên bạn toàn quyền quyết định khi nào bật."
+  [htmlCode]="toiCode"
+  [tsCode]="toiTsCode"
+>
+  <div class="rounded-md border border-default bg-neutral-secondary p-4 text-sm text-body">
+    Bấm nút mặt trăng ở góc trên bên phải để thử ngay trên trang này. Mỗi khối ví dụ cũng có nút
+    sáng/tối riêng.
+  </div>
+</app-doc-example>
+
+<div class="mt-12 rounded-md border border-default bg-neutral-secondary p-6">
+  <h2 class="mb-3 text-xl font-bold text-heading">Đi tiếp</h2>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <a
+      routerLink="/buttons"
+      class="rounded-md border border-default bg-neutral-primary p-4 transition-colors hover:border-brand-subtle"
+    >
+      <p class="font-semibold text-heading">Component</p>
+      <p class="mt-1 text-sm text-body">44 trang có bảng thử tương tác và code sinh sẵn.</p>
+    </a>
+    <a
+      routerLink="/blocks"
+      class="rounded-md border border-default bg-neutral-primary p-4 transition-colors hover:border-brand-subtle"
+    >
+      <p class="font-semibold text-heading">Mảng giao diện</p>
+      <p class="mt-1 text-sm text-body">15 mảng ghép sẵn: hero, biểu mẫu, thẻ giá, đăng nhập…</p>
+    </a>
+    <a
+      routerLink="/icons"
+      class="rounded-md border border-default bg-neutral-primary p-4 transition-colors hover:border-brand-subtle"
+    >
+      <p class="font-semibold text-heading">Biểu tượng</p>
+      <p class="mt-1 text-sm text-body">Bốn bộ icon, tra theo tên hoặc theo nhóm.</p>
+    </a>
+  </div>
+</div>

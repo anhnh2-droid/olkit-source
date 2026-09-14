@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 
 export type DeviceType = 'browser' | 'iphone' | 'tablet';
 
 @Component({
   selector: 'ol-device-mockup',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NgTemplateOutlet],
   templateUrl: './device-mockup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

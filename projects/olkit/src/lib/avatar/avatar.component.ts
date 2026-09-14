@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
-export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl';
+export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type AvatarShape = 'rounded' | 'circle';
 export type AvatarStatus = 'online' | 'offline' | 'alternative' | 'busy' | 'away';
 
 @Component({
   selector: 'ol-avatar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,4 +37,3 @@ export class AvatarComponent {
     this.remove.emit(event);
   }
 }
-

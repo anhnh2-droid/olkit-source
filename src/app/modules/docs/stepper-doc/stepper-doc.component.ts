@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   StepperComponent,
@@ -6,8 +8,16 @@ import {
   ButtonComponent,
   IconComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-stepper-doc',
@@ -20,11 +30,65 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './stepper-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['default', 'only-icons', 'icons-text', 'with-dots', 'vertical', 'cards'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'orientation',
+      type: 'select',
+      options: ['horizontal', 'vertical'],
+      value: 'horizontal',
+      default: 'horizontal',
+      hint: 'Bị variant=vertical/cards ghi đè — isVertical() đọc cả hai',
+    },
+    {
+      name: 'breakpoint',
+      type: 'select',
+      options: ['desktop', 'mobile'],
+      value: 'desktop',
+      default: 'desktop',
+      hint: 'Ép bố cục, không theo bề rộng thật',
+    },
+    { name: 'currentStep', type: 'number', value: 1, default: 0, min: 0, max: 3 },
+    { name: 'linear', type: 'boolean', value: false, default: false, hint: 'Phải xong bước trước' },
+    { name: 'clickable', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = [
+    'default',
+    'only-icons',
+    'icons-text',
+    'with-dots',
+    'vertical',
+    'cards',
+  ];
+  readonly matrixOrientations = ['horizontal', 'vertical'];
+
+  readonly stepperVariantHints: Record<string, string> = {
+    default: 'Số thứ tự trong vòng tròn',
+    'only-icons': 'Chỉ icon, không chữ',
+    'icons-text': 'Icon kèm nhãn',
+    'with-dots': 'Chấm tròn nhỏ thay số',
+    vertical: 'Xếp dọc, mô tả bên phải',
+    cards: 'Mỗi bước là một thẻ',
+  };
+
   // Signals for individual interactive examples
   readonly defaultStep = signal<number>(1);
   readonly iconTextStep = signal<number>(1);
@@ -44,11 +108,11 @@ export class StepperDocComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">
+  ="true" (click)="prev()" [disabled]="currentStep() === 0">
     <ol-icon name="chevron-left" size="xs" class="mr-1" />
     <span>Trước</span>
   </ol-button>
-  <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">
+  <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">
     <span>Tiếp tục</span>
     <ol-icon name="chevron-right" size="xs" class="ml-1" />
   </ol-button>
@@ -78,16 +142,16 @@ export class DefaultStepperDemoComponent {
   // 2. Icons & Text
   readonly iconTextHtml = `<ol-stepper [(currentStep)]="currentStep" variant="icons-text">
   <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" icon="user" />
-  <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="id" />
-  <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="card" />
+  <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="user-id" />
+  <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="credit-card" />
   <ol-step-item title="Xác nhận & Giao đề" subtitle="Văn bản gợi ý" icon="document-text" />
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">
+  ="true" (click)="prev()" [disabled]="currentStep() === 0">
     <span>← Trước</span>
   </ol-button>
-  <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">
+  <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">
     <span>Tiếp →</span>
   </ol-button>
 </div>`;
@@ -116,14 +180,14 @@ export class IconTextStepperDemoComponent {
   // 3. Only Icons
   readonly onlyIconsHtml = `<ol-stepper [(currentStep)]="currentStep" variant="only-icons">
   <ol-step-item title="Bước 1" icon="user" />
-  <ol-step-item title="Bước 2" icon="id" />
-  <ol-step-item title="Bước 3" icon="card" />
+  <ol-step-item title="Bước 2" icon="user-id" />
+  <ol-step-item title="Bước 3" icon="credit-card" />
   <ol-step-item title="Bước 4" icon="document-text" />
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
-  <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
+  ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+  <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
 </div>`;
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
@@ -156,8 +220,8 @@ export class OnlyIconsStepperDemoComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
-  <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
+  ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+  <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
 </div>`;
 
   readonly withDotsTs = `import { Component, signal } from '@angular/core';
@@ -186,21 +250,21 @@ export class WithDotsStepperDemoComponent {
   <div class="col-span-1">
     <ol-stepper [(currentStep)]="currentStep" variant="vertical">
       <ol-step-item title="Thông tin cá nhân" subtitle="Họ tên, email, trường học" icon="user" />
-      <ol-step-item title="Tài liệu chuyên môn" subtitle="Bằng cấp & chứng chỉ" icon="id" />
-      <ol-step-item title="Cài đặt ngân hàng" subtitle="Tài khoản nhận thanh toán" icon="card" />
+      <ol-step-item title="Tài liệu chuyên môn" subtitle="Bằng cấp & chứng chỉ" icon="user-id" />
+      <ol-step-item title="Cài đặt ngân hàng" subtitle="Tài khoản nhận thanh toán" icon="credit-card" />
       <ol-step-item title="Ký hợp đồng điện tử" subtitle="Xác thực eKYC" icon="document-text" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary">
+    <h3 class="text-base font-bold text-heading dark:text-white mb-2">
       Bước {{ currentStep() + 1 }}: Nội dung thao tác
     </h3>
-    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+    <p class="text-sm text-body-subtle mb-6">
       Thực hiện hoàn thành các thông tin yêu cầu cho bước hiện tại để kích hoạt bước tiếp theo.
     </p>
     <div class="flex items-center gap-3">
-      <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
-      <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
+      ="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
+      <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
     </div>
   </div>
 </div>`;
@@ -236,16 +300,16 @@ export class VerticalStepperDemoComponent {
       <ol-step-item title="Xuất bản đề" subtitle="Tạo mã & link làm bài" icon="check" />
     </ol-stepper>
   </div>
-  <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+  <div class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary">
+    <h3 class="text-base font-bold text-heading dark:text-white mb-2">
       Chi tiết bước {{ currentStep() + 1 }}
     </h3>
-    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+    <p class="text-sm text-body-subtle mb-6">
       Giao diện dạng thẻ Cards giúp người dùng dễ dàng theo dõi trạng thái từng bước trên thanh bên.
     </p>
     <div class="flex items-center gap-3">
-      <ol-button variant="outline" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
-      <ol-button variant="primary" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
+      ="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
+      <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
     </div>
   </div>
 </div>`;
@@ -272,7 +336,7 @@ export class CardsStepperDemoComponent {
 }`;
 
   // 7. Mobile Breakpoint
-  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 shadow-xs">
+  readonly mobileHtml = `<div class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-neutral-primary shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" breakpoint="mobile">
     <ol-step-item title="Thông tin chung" />
     <ol-step-item title="Chọn ngân hàng câu hỏi" />
@@ -281,17 +345,17 @@ export class CardsStepperDemoComponent {
   </ol-stepper>
 
   <div class="py-6 text-center">
-    <p class="text-sm font-semibold text-gray-900 dark:text-white mb-1">
+    <p class="text-sm font-semibold text-heading dark:text-white mb-1">
       Nội dung bước {{ currentStep() + 1 }}
     </p>
-    <p class="text-xs text-gray-500 dark:text-gray-400">
+    <p class="text-xs text-body-subtle">
       Giao diện tối ưu cho màn hình di động với thanh tiến độ phân đoạn.
     </p>
   </div>
 
   <div class="flex items-center justify-between">
-    <ol-button size="sm" variant="outline" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
-    <ol-button size="sm" variant="primary" (click)="next()" [disabled]="currentStep() === 3">Tiếp</ol-button>
+    ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+    <ol-button size="sm" color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp</ol-button>
   </div>
 </div>`;
 
@@ -319,40 +383,40 @@ export class MobileStepperDemoComponent {
   // 8. Nav Link States
   readonly statesHtml = `<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
   <!-- 1. Initial State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <span class="text-xs font-bold text-gray-500 block mb-3 uppercase tracking-wider">1. Initial (Chờ)</span>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
+    <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider">1. Initial (Chờ)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Văn bản gợi ý" subtitle="Trạng thái chờ" state="initial" />
     </ol-stepper>
   </div>
 
   <!-- 2. Active State -->
-  <div class="p-4 rounded-xl border border-brand-200 dark:border-blue-900 bg-brand-50/30 dark:bg-blue-950/20">
-    <span class="text-xs font-bold text-brand-600 block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
+  <div class="p-4 rounded-md border border-brand-subtle bg-brand-softer/30">
+    <span class="text-xs font-bold text-fg-brand block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Thông tin cá nhân" subtitle="Đang điền thông tin" state="active" />
     </ol-stepper>
   </div>
 
   <!-- 3. Completed State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <span class="text-xs font-bold text-emerald-600 block mb-3 uppercase tracking-wider">3. Completed (Hoàn tất)</span>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
+    <span class="text-xs font-bold text-fg-success block mb-3 uppercase tracking-wider">3. Completed (Hoàn tất)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xác thực OTP" subtitle="Đã hoàn thành" state="completed" />
     </ol-stepper>
   </div>
 
   <!-- 4. Error State -->
-  <div class="p-4 rounded-xl border border-red-200 dark:border-red-950 bg-red-50/30 dark:bg-red-950/20">
-    <span class="text-xs font-bold text-red-600 block mb-3 uppercase tracking-wider">4. Error (Có lỗi)</span>
+  <div class="p-4 rounded-md border border-danger-subtle bg-danger-soft/30/20">
+    <span class="text-xs font-bold text-fg-danger block mb-3 uppercase tracking-wider">4. Error (Có lỗi)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Thanh toán" subtitle="Thất bại, thử lại" state="error" />
     </ol-stepper>
   </div>
 
   <!-- 5. Disabled State -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 opacity-60">
-    <span class="text-xs font-bold text-gray-400 block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
+  <div class="p-4 rounded-md border border-default bg-neutral-secondary/50 opacity-60">
+    <span class="text-xs font-bold text-fg-disabled block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xuất bản đề" subtitle="Chưa mở khóa" [disabled]="true" />
     </ol-stepper>
@@ -371,15 +435,15 @@ import { StepperComponent, StepItemComponent } from '@edmicro/olkit';
 export class StepperStatesDemoComponent {}`;
 
   // 9. Interactive Full Flow
-  readonly fullFlowHtml = `<div class="border border-gray-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-xs">
+  readonly fullFlowHtml = `<div class="border border-default rounded-lg bg-neutral-primary p-6 shadow-xs">
   <ol-stepper [(currentStep)]="currentStep" [linear]="false">
     <!-- Bước 1 -->
     <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-        <h4 class="font-bold text-gray-900 dark:text-white mb-2">1. Cấu hình thông tin cơ bản</h4>
-        <p class="text-sm text-gray-500 mb-6">Nhập tên đề thi, khối lớp và thời lượng thi quy định.</p>
+      <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+        <h4 class="font-bold text-heading dark:text-white mb-2">1. Cấu hình thông tin cơ bản</h4>
+        <p class="text-sm text-body-subtle mb-6">Nhập tên đề thi, khối lớp và thời lượng thi quy định.</p>
         <div class="flex justify-end">
-          <ol-button variant="primary" (click)="next()">
+          <ol-button color="brand" (click)="next()">
             <span>Tiếp tục: Chọn câu hỏi</span>
             <ol-icon name="chevron-right" size="xs" class="ml-1" />
           </ol-button>
@@ -389,12 +453,12 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 2 -->
     <ol-step-item title="Ngân hàng câu hỏi" subtitle="Ma trận & phân loại câu">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-        <h4 class="font-bold text-gray-900 dark:text-white mb-2">2. Thiết lập ma trận câu hỏi</h4>
-        <p class="text-sm text-gray-500 mb-6">Chọn số lượng câu nhận biết, thông hiểu, vận dụng.</p>
+      <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+        <h4 class="font-bold text-heading dark:text-white mb-2">2. Thiết lập ma trận câu hỏi</h4>
+        <p class="text-sm text-body-subtle mb-6">Chọn số lượng câu nhận biết, thông hiểu, vận dụng.</p>
         <div class="flex justify-between">
-          <ol-button variant="outline" (click)="prev()">Quay lại</ol-button>
-          <ol-button variant="primary" (click)="next()">
+          ="true" (click)="prev()">Quay lại</ol-button>
+          <ol-button color="brand" (click)="next()">
             <span>Tiếp tục: Cài đặt ca thi</span>
             <ol-icon name="chevron-right" size="xs" class="ml-1" />
           </ol-button>
@@ -404,12 +468,12 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 3 -->
     <ol-step-item title="Cài đặt ca thi" subtitle="Thời gian & giám sát">
-      <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-        <h4 class="font-bold text-gray-900 dark:text-white mb-2">3. Thiết lập thời gian & mã bảo mật</h4>
-        <p class="text-sm text-gray-500 mb-6">Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.</p>
+      <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+        <h4 class="font-bold text-heading dark:text-white mb-2">3. Thiết lập thời gian & mã bảo mật</h4>
+        <p class="text-sm text-body-subtle mb-6">Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.</p>
         <div class="flex justify-between">
-          <ol-button variant="outline" (click)="prev()">Quay lại</ol-button>
-          <ol-button variant="primary" (click)="next()">
+          ="true" (click)="prev()">Quay lại</ol-button>
+          <ol-button color="brand" (click)="next()">
             <span>Hoàn tất & Xuất bản</span>
             <ol-icon name="check" size="xs" class="ml-1" />
           </ol-button>
@@ -419,13 +483,13 @@ export class StepperStatesDemoComponent {}`;
 
     <!-- Bước 4 -->
     <ol-step-item title="Hoàn tất" subtitle="Kiểm tra & Giao đề">
-      <div class="p-8 text-center bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+      <div class="p-8 text-center bg-neutral-secondary/50 rounded-lg border border-default">
+        <div class="w-14 h-14 bg-success-soft text-fg-success rounded-full flex items-center justify-center mx-auto mb-3">
           <ol-icon name="check" size="lg" />
         </div>
-        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Xuất bản đề thi thành công!</h4>
-        <p class="text-sm text-gray-500 mt-1 mb-4">Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.</p>
-        <ol-button variant="outline" (click)="reset()">Tạo đề mới</ol-button>
+        <h4 class="text-lg font-bold text-heading dark:text-white">Xuất bản đề thi thành công!</h4>
+        <p class="text-sm text-body-subtle mt-1 mb-4">Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.</p>
+        ="true" (click)="reset()">Tạo đề mới</ol-button>
       </div>
     </ol-step-item>
   </ol-stepper>
@@ -462,13 +526,15 @@ export class ExamFlowStepperDemoComponent {
       name: 'currentStep',
       type: 'model<number>',
       default: '0',
-      description: 'Chỉ số bước đang được kích hoạt (0-indexed). Có thể 2-way binding [(currentStep)].',
+      description:
+        'Chỉ số bước đang được kích hoạt (0-indexed). Có thể 2-way binding [(currentStep)].',
     },
     {
       name: 'variant',
       type: "input<'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards'>",
       default: "'default'",
-      description: 'Kiểu hiển thị của Stepper theo Figma (Default, Only icons, Icons & text, With dots, Vertical, Cards).',
+      description:
+        'Kiểu hiển thị của Stepper theo Figma (Default, Only icons, Icons & text, With dots, Vertical, Cards).',
     },
     {
       name: 'orientation',
@@ -535,4 +601,3 @@ export class ExamFlowStepperDemoComponent {
     },
   ];
 }
-

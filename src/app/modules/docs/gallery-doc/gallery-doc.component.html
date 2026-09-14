@@ -1,42 +1,88 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thư Viện Ảnh (Gallery)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #320:17990</span>
+    <app-figma-link nodeId="320:17990" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #320:17990</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền thống vinh danh thủ khoa nhà trường.
+    Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền
+    thống vinh danh thủ khoa nhà trường.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-gallery-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-gallery-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="max-w-xs">
+    <ol-gallery-item
+      [src]="$any(pgState()['src'])"
+      src="https://picsum.photos/seed/olkit/600/600"
+      [alt]="$any(pgState()['alt'])"
+      [title]="$any(pgState()['title'])"
+      [subtitle]="$any(pgState()['subtitle'])"
+      [ratio]="$any(pgState()['ratio'])"
+    />
+  </div>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Lưới ảnh, xem hết cùng lúc và mở to từng ảnh."
+  [nenDung]="[
+    'Bộ sưu tập ảnh lớp, ảnh sự kiện',
+    'Người dùng cần lướt nhanh để tìm một ảnh',
+    'Số ảnh vừa phải, tải hết được',
+  ]"
+  [khongNen]="[
+    'Chỉ có một hai ảnh',
+    'Ảnh là nội dung phụ trong một bài viết',
+    'Cần hiển thị kèm nhiều thông tin mỗi ảnh',
+  ]"
+  [dungThay]="[
+    { ten: 'Carousel', duong: '/carousel', vi: 'ít chỗ, xem lần lượt' },
+    { ten: 'Card', duong: '/card', vi: 'mỗi ảnh kèm tiêu đề và mô tả' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Gallery tổ chức lưới hình ảnh responsive với các tùy chọn tỷ lệ khung hình (Square, Video 16:9, Portrait) và lớp phủ overlay chú thích khi rê chuột.
+      Gallery tổ chức lưới hình ảnh responsive với các tùy chọn tỷ lệ khung hình (Square, Video
+      16:9, Portrait) và lớp phủ overlay chú thích khi rê chuột.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Kho infographic tóm tắt lý thuyết · Thư viện đề thi ảnh quét · Vinh danh thủ khoa và giải thưởng học sinh giỏi.
+      Kho infographic tóm tắt lý thuyết · Thư viện đề thi ảnh quét · Vinh danh thủ khoa và giải
+      thưởng học sinh giỏi.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng đúng ratio phù hợp nội dung: Square cho icon/tài liệu, Video cho bài giảng, Portrait cho ảnh chân dung người.
+      Sử dụng đúng ratio phù hợp nội dung: Square cho icon/tài liệu, Video cho bài giảng, Portrait
+      cho ảnh chân dung người.
     </p>
   </div>
 </div>
@@ -164,9 +210,7 @@
       ></ol-gallery-item>
     </ol-gallery>
 
-    <div class="text-xs text-brand-600 dark:text-blue-400 font-medium">
-      Ảnh đang chọn: {{ selectedItemTitle() }}
-    </div>
+    <div class="text-xs text-fg-brand font-medium">Ảnh đang chọn: {{ selectedItemTitle() }}</div>
   </div>
 </app-doc-example>
 
@@ -178,25 +222,33 @@
   [tsCode]="gallery3ColsTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-        <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default"
+    >
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="photo" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Thư viện ảnh trống</h3>
-      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
-        Tài liệu hình ảnh sẽ hiển thị ở đây.
-      </p>
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
+      <p class="text-xs text-body-subtle mb-3">Tài liệu hình ảnh sẽ hiển thị ở đây.</p>
       <ol-button color="brand" size="xs">Tải ảnh lên ngay</ol-button>
     </div>
 
-    <div class="grid grid-cols-3 gap-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
-      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
-      <div class="aspect-square bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+    <div
+      class="grid grid-cols-3 gap-3 p-4 bg-neutral-primary rounded-md border border-default animate-pulse"
+    >
+      <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+      <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
+      <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
     </div>
   </div>
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API GalleryComponent (ol-gallery)" [properties]="galleryApiProperties"></app-doc-api-table>
-<app-doc-api-table title="Đặc Tả API GalleryItemComponent (ol-gallery-item)" [properties]="galleryItemApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API GalleryComponent (ol-gallery)"
+  [properties]="galleryApiProperties"
+></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API GalleryItemComponent (ol-gallery-item)"
+  [properties]="galleryItemApiProperties"
+></app-doc-api-table>

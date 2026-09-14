@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
+import { IconComponent } from '@edmicro/olkit';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 
 interface ColorScale {
@@ -16,7 +18,7 @@ interface ColorPalette {
 @Component({
   selector: 'app-colors-doc',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FigmaLinkComponent, IconComponent],
   templateUrl: './colors-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

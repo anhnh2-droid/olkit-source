@@ -1,17 +1,132 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { BadgeComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 
 @Component({
   selector: 'app-badge-doc',
   standalone: true,
-  imports: [CommonModule, BadgeComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    DocPlaygroundComponent,
+    CommonModule,
+    BadgeComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './badge-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDocComponent {
+  /**
+   * `BadgeTheme` khai **11** giá trị nhưng chỉ **6** ra màu khác nhau —
+   * `normalizedTheme()` gộp `red→danger`, `green→success`, `yellow→warning`,
+   * `default→brand`, `dark→gray`. Đo DOM 39 badge trên trang: đúng 6 cặp
+   * nền/chữ phân biệt. Ma trận bày 6 cột thật, năm alias ghi ở bảng API.
+   */
+  readonly matrixThemes = ['brand', 'gray', 'white', 'danger', 'warning', 'success'];
+  /**
+   * `BadgeSize` khai ba giá trị nhưng đo DOM chỉ ra **hai** kích thước: `xs` và
+   * `sm` cùng sinh `h-5` + chữ 12px + class y hệt nhau; chỉ `lg` khác (`h-7`,
+   * chữ 14px). Ma trận vẫn bày đủ ba cột để người đọc thấy sự trùng lặp đó,
+   * thay vì giấu đi.
+   */
+  readonly matrixSizes = ['xs', 'sm', 'lg'];
+  readonly matrixTypes = ['default', 'dot', 'avatar', 'loader', 'secondary'];
+
+  readonly matrixShapes = ['square', 'pill'];
+
+  /** Gợi ý cho từng hàng của ma trận theme × size. */
+  readonly themeHints: Record<string, string> = {
+    brand: 'Nhãn chính, cùng màu thương hiệu',
+    gray: 'Trung tính — mặc định khi không truyền theme',
+    white: 'Nền trắng, dùng trên vùng đã tô màu',
+    danger: 'Lỗi, quá hạn, bị từ chối',
+    warning: 'Cảnh báo, sắp đến hạn',
+    success: 'Hoàn thành, đã duyệt',
+  };
+
+  readonly typeHints: Record<string, string> = {
+    default: 'Chỉ chữ',
+    dot: 'Chấm tròn dẫn đầu',
+    icon: 'Icon dẫn đầu',
+    avatar: 'Ảnh đại diện dẫn đầu',
+    loader: 'Vòng quay — đang xử lý',
+    secondary: 'Hai mức chữ trong một nhãn',
+  };
+
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-badge. */
+  /**
+   * KHÔNG đưa `color` vào playground: nó là **bí danh** của `theme`, và
+   * `normalizedTheme()` chỉ đọc `color` khi `theme === 'gray'`. Đặt cả hai thì
+   * `theme` luôn thắng — đo DOM: đổi đủ 6 giá trị `color` mà DOM chỉ ra **một**
+   * dạng, tức control chết gây hiểu nhầm.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'theme',
+      type: 'select',
+      options: [
+        'brand',
+        'gray',
+        'white',
+        'danger',
+        'warning',
+        'success',
+        'dark',
+        'red',
+        'yellow',
+        'green',
+      ],
+      value: 'gray',
+      default: 'gray',
+    },
+    { name: 'size', type: 'select', options: ['xs', 'sm', 'lg'], value: 'sm', default: 'sm' },
+    {
+      name: 'shape',
+      type: 'select',
+      options: ['square', 'pill'],
+      value: 'square',
+      default: 'square',
+    },
+    { name: 'leftIcon', type: 'icon', value: '', default: '', hint: 'Icon trước chữ' },
+    { name: 'rightIcon', type: 'icon', value: '', default: '', hint: 'Icon sau chữ' },
+    { name: 'dot', type: 'boolean', value: false, default: false, hint: 'Chấm trạng thái' },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'dot', 'avatar', 'loader', 'secondary'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'rounded', type: 'boolean', value: false, default: false },
+    { name: 'avatarText', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    theme: 'gray',
+    size: 'sm',
+    shape: 'square',
+    leftIcon: '',
+    rightIcon: '',
+    dot: false,
+  });
+
   readonly visibleBadges = signal<Record<string, boolean>>({
     badge1: true,
     badge2: true,
@@ -69,7 +184,7 @@ export class RemovableBadgeDemoComponent {
 <ol-badge theme="danger">Danger</ol-badge>`;
 
   readonly sizesCode = `<ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-<ol-badge theme="brand" size="lg">Cỡ lg (24px)</ol-badge>`;
+<ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>`;
 
   readonly shapesCode = `<ol-badge theme="brand" shape="square">Square (6px)</ol-badge>
 <ol-badge theme="brand" shape="pill">Pill (Bo tròn)</ol-badge>`;
@@ -82,8 +197,8 @@ export class RemovableBadgeDemoComponent {
 
   readonly withIconCode = `<ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
 <ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
-<ol-badge theme="warning" leftIcon="alert-circle">Cần xem lại</ol-badge>
-<ol-badge theme="gray" rightIcon="angle-right">Xem chi tiết</ol-badge>`;
+<ol-badge theme="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
+<ol-badge theme="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>`;
 
   readonly withAvatarCode = `<ol-badge theme="brand" avatarText="NH">Nguyễn Hoàng</ol-badge>
 <ol-badge theme="success" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
@@ -106,13 +221,18 @@ export class RemovableBadgeDemoComponent {
       name: 'theme',
       type: "'brand' | 'gray' | 'white' | 'danger' | 'warning' | 'success'",
       default: "'gray'",
-      description: 'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma.',
+      description:
+        'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma. Kiểu còn nhận năm bí danh ' +
+        'nữa — red→danger, green→success, yellow→warning, default→brand, dark→gray — ' +
+        'nên 11 giá trị khai báo chỉ ra 6 màu phân biệt (đo DOM).',
     },
     {
       name: 'size',
       type: "'sm' | 'lg' | 'xs'",
       default: "'sm'",
-      description: 'Kích cỡ nhãn: sm (chiều cao 20px), lg (chiều cao 24px).',
+      description:
+        'Ba giá trị nhưng chỉ HAI kích thước thật: xs và sm cùng ra h-5 (cao 20px, ' +
+        'chữ 12px), lg ra h-7 (cao 28px, chữ 14px). Số đo lấy từ DOM.',
     },
     {
       name: 'shape',
@@ -172,4 +292,3 @@ export class RemovableBadgeDemoComponent {
     },
   ];
 }
-

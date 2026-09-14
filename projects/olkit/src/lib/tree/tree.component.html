@@ -1,12 +1,10 @@
 <div
   class="w-full space-y-1"
   [class.p-4]="bordered()"
-  [class.rounded-2xl]="bordered()"
+  [class.rounded-sm]="bordered()"
   [class.border]="bordered()"
-  [class.border-gray-200]="bordered()"
-  [class.dark:border-slate-800]="bordered()"
-  [class.bg-white]="bordered()"
-  [class.dark:bg-slate-900]="bordered()"
+  [class.border-default]="bordered()"
+  [class.bg-neutral-primary]="bordered()"
   [class.shadow-xs]="bordered()"
 >
   @for (node of nodes(); track node.id) {

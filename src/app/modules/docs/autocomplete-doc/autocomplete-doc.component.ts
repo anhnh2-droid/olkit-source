@@ -1,9 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AutocompleteComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-autocomplete-doc',
@@ -15,11 +26,68 @@ import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../comm
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './autocomplete-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AutocompleteDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
+    { name: 'placeholder', type: 'text', value: 'Gõ để tìm…', default: '' },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'multiple', type: 'boolean', value: false, default: false, hint: 'Chọn nhiều giá trị' },
+    { name: 'loading', type: 'boolean', value: false, default: false },
+    {
+      name: 'allowCreate',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Cho tạo giá trị mới',
+    },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'errorText', type: 'text', value: '', default: '' },
+    {
+      name: 'emptyText',
+      type: 'text',
+      value: 'Không tìm thấy kết quả',
+      default: 'Không tìm thấy kết quả',
+    },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgValue = signal<unknown>(null);
+
+  readonly pgOptions = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'li' },
+  ];
+
+  readonly matrixSizes = ['sm', 'md', 'lg'];
+  readonly matrixStates = ['default', 'error', 'success'];
+
+  readonly acStateHints: Record<string, string> = {
+    default: 'Chưa xác thực',
+    error: 'Chưa chọn hoặc chọn sai',
+    success: 'Đã chọn hợp lệ',
+  };
+
   // Single select
   readonly selectedSubject = signal<string>('toan');
 
@@ -31,20 +99,74 @@ export class AutocompleteDocComponent {
 
   readonly subjectList = signal([
     { label: 'Toán học 12', value: 'toan', subLabel: '12 chuyên đề nâng cao', badge: 'Môn chính' },
-    { label: 'Vật lý 12', value: 'ly', subLabel: 'Cơ học, Sóng & Điện xoay chiều', badge: 'Môn chính' },
+    {
+      label: 'Vật lý 12',
+      value: 'ly',
+      subLabel: 'Cơ học, Sóng & Điện xoay chiều',
+      badge: 'Môn chính',
+    },
     { label: 'Hóa học 12', value: 'hoa', subLabel: 'Hóa hữu cơ & vô cơ', badge: 'Môn tự nhiên' },
-    { label: 'Sinh học 12', value: 'sinh', subLabel: 'Di truyền & Sinh thái', badge: 'Môn tự nhiên' },
-    { label: 'Tiếng Anh THPT', value: 'anh', subLabel: 'Ngữ pháp & Từ vựng 9+', badge: 'Ngoại ngữ' },
-    { label: 'Ngữ văn 12', value: 'van', subLabel: 'Nghị luận văn học & Xã hội', badge: 'Môn xã hội' },
-    { label: 'Lịch sử 12', value: 'su', subLabel: 'Lịch sử Việt Nam & Thế giới', badge: 'Môn xã hội' },
-    { label: 'Địa lý 12', value: 'dia', subLabel: 'Địa lý tự nhiên & Kinh tế', badge: 'Môn xã hội' },
+    {
+      label: 'Sinh học 12',
+      value: 'sinh',
+      subLabel: 'Di truyền & Sinh thái',
+      badge: 'Môn tự nhiên',
+    },
+    {
+      label: 'Tiếng Anh THPT',
+      value: 'anh',
+      subLabel: 'Ngữ pháp & Từ vựng 9+',
+      badge: 'Ngoại ngữ',
+    },
+    {
+      label: 'Ngữ văn 12',
+      value: 'van',
+      subLabel: 'Nghị luận văn học & Xã hội',
+      badge: 'Môn xã hội',
+    },
+    {
+      label: 'Lịch sử 12',
+      value: 'su',
+      subLabel: 'Lịch sử Việt Nam & Thế giới',
+      badge: 'Môn xã hội',
+    },
+    {
+      label: 'Địa lý 12',
+      value: 'dia',
+      subLabel: 'Địa lý tự nhiên & Kinh tế',
+      badge: 'Môn xã hội',
+    },
   ]);
 
   readonly userList = signal([
-    { name: 'Bonnie Green', email: 'bonnie@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png', role: 'Giáo viên Toán', value: 'bonnie' },
-    { name: 'Neil Sims', email: 'neil@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png', role: 'Giáo viên Lý', value: 'neil' },
-    { name: 'Roberta Casas', email: 'roberta@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png', role: 'Học sinh 9+', value: 'roberta' },
-    { name: 'Michael Gough', email: 'michael@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png', role: 'Cố vấn học tập', value: 'michael' },
+    {
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png',
+      role: 'Giáo viên Toán',
+      value: 'bonnie',
+    },
+    {
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png',
+      role: 'Giáo viên Lý',
+      value: 'neil',
+    },
+    {
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png',
+      role: 'Học sinh 9+',
+      value: 'roberta',
+    },
+    {
+      name: 'Michael Gough',
+      email: 'michael@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png',
+      role: 'Cố vấn học tập',
+      value: 'michael',
+    },
   ]);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
@@ -92,7 +214,7 @@ export class MyAutocompleteComponent {
         <span class="text-sm font-semibold text-heading block truncate">{{ user.name }}</span>
         <span class="text-xs text-body-subtle block truncate">{{ user.email }}</span>
       </div>
-      <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-50 text-brand-700">
+      <span class="px-2 py-0.5 text-2xs font-medium rounded-full bg-brand-softer text-fg-brand">
         {{ user.role }}
       </span>
     </div>

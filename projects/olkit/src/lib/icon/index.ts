@@ -1,5 +1,7 @@
 export * from './icon.component';
 export * from './icon.service';
-// export * from './icons.data'; // REMOVED - using tree-shakeable architecture
-export * from './icons.registry';
-export * from './icon-metadata';
+
+// Không xuất icons.registry / icon-metadata: cả hai đã xoá.
+// SVG nạp qua await import('./registries/{olkit,solar,mynaui}.registry') trong
+// OlIconService, nên collections/ (12 MB) nằm ở chunk lazy, không vào bundle chính.
+// Danh mục icon cho docs đọc từ src/assets/iconify/<bộ>/catalog.json.

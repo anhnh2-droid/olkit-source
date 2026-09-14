@@ -1,9 +1,19 @@
 import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-toast-doc',
@@ -15,6 +25,9 @@ import { DocApiProperty, DocApiMethod, DocApiTableComponent } from '../../../com
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './toast-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,7 +37,9 @@ export class ToastDocComponent {
 
   // Playground signals
   readonly toastType = signal<'success' | 'danger' | 'warning' | 'info' | 'neutral'>('success');
-  readonly toastPosition = signal<'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'>('top-right');
+  readonly toastPosition = signal<
+    'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'
+  >('top-right');
   readonly toastTitle = signal<string>('Thành công');
   readonly toastMessage = signal<string>('Đã lưu bài tập vào hệ thống!');
   readonly toastDuration = signal<number>(5000);
@@ -118,15 +133,24 @@ export class ToastDocComponent {
     ];
     positions.forEach((pos, i) => {
       setTimeout(() => {
-        this.toastService.info(`Thông báo nổi tại vị trí ${pos}`, { position: pos, duration: 3000 });
+        this.toastService.info(`Thông báo nổi tại vị trí ${pos}`, {
+          position: pos,
+          duration: 3000,
+        });
       }, i * 200);
     });
   }
 
   showCenterPositions(): void {
-    this.toastService.info('Toast hiển thị ở giữa phía trên', { position: 'top-center', duration: 3000 });
+    this.toastService.info('Toast hiển thị ở giữa phía trên', {
+      position: 'top-center',
+      duration: 3000,
+    });
     setTimeout(() => {
-      this.toastService.info('Toast hiển thị ở giữa phía dưới', { position: 'bottom-center', duration: 3000 });
+      this.toastService.info('Toast hiển thị ở giữa phía dưới', {
+        position: 'bottom-center',
+        duration: 3000,
+      });
     }, 300);
   }
 
@@ -192,7 +216,7 @@ export class ToastTypesDemoComponent {
 
   // 3. Custom Config & Actions
   readonly actionToastHtml = `<ol-button color="warning" (onClick)="showActionToast()">
-  <ol-icon name="warning" size="sm"></ol-icon>
+  <ol-icon name="danger-triangle" size="sm"></ol-icon>
   <span class="ms-1">Toast Có nút Hoàn tác</span>
 </ol-button>`;
 
@@ -392,4 +416,67 @@ export class PositionsDemoComponent {
       description: 'Đường dẫn ảnh đại diện hiển thị thay thế icon thông thường.',
     },
   ];
+
+  /**
+   * Toast hiện qua SERVICE chứ không phải thẻ trong template, nên playground
+   * điều khiển các signal có sẵn rồi gọi `showPlaygroundToast()` — không dựng
+   * một cơ chế thứ hai song song.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      type: 'select',
+      options: ['success', 'danger', 'warning', 'info', 'neutral'],
+      value: 'success',
+      default: 'info',
+    },
+    {
+      name: 'position',
+      type: 'select',
+      options: [
+        'top-right',
+        'top-left',
+        'top-center',
+        'bottom-right',
+        'bottom-left',
+        'bottom-center',
+      ],
+      value: 'top-right',
+      default: 'top-right',
+    },
+    { name: 'title', type: 'text', value: 'Thành công', default: '' },
+    { name: 'message', type: 'text', value: 'Đã lưu bài tập vào hệ thống!', default: '' },
+    {
+      name: 'duration',
+      type: 'number',
+      value: 5000,
+      default: 5000,
+      min: 0,
+      max: 20000,
+      hint: '0 = không tự tắt',
+    },
+    { name: 'showProgress', type: 'boolean', value: true, default: false },
+    {
+      name: 'actionLabel',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Thêm nút Hoàn tác',
+    },
+  ];
+
+  /** Đổ giá trị playground vào các signal sẵn có rồi bắn toast thật. */
+  apDungPlayground(st: Record<string, string | number | boolean>): void {
+    // `$any()` chỉ tồn tại trong template Angular, không dùng được trong TS.
+    this.toastType.set(st['type'] as 'success' | 'danger' | 'warning' | 'info' | 'neutral');
+    this.toastPosition.set(
+      st['position'] as
+        'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center',
+    );
+    this.toastTitle.set(String(st['title'] ?? ''));
+    this.toastMessage.set(String(st['message'] ?? ''));
+    this.toastDuration.set(Number(st['duration'] ?? 5000));
+    this.showProgress.set(Boolean(st['showProgress']));
+    this.showAction.set(Boolean(st['actionLabel']));
+  }
 }

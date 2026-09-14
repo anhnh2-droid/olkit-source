@@ -1,42 +1,89 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Băng Chuyền (Carousel)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3284:23924</span>
+    <app-figma-link nodeId="3284:23924" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3284:23924</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Trình chiếu banner khóa học nổi bật, sự kiện vinh danh thủ khoa, khuyến mãi học tập và tin tức giáo dục với khả năng điều hướng mượt mà.
+    Trình chiếu banner khóa học nổi bật, sự kiện vinh danh thủ khoa, khuyến mãi học tập và tin tức
+    giáo dục với khả năng điều hướng mượt mà.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-carousel"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-carousel"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-carousel
+    [slideCount]="$any(pgState()['slideCount'])"
+    [activeIndex]="$any(pgState()['activeIndex'])"
+    [indicators]="$any(pgState()['indicators'])"
+    [controls]="$any(pgState()['controls'])"
+    [slideCount]="3"
+  >
+    <div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
+    <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
+    <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">Trang 3</div>
+  </ol-carousel>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Băng chuyền lướt qua nhiều slide trong cùng một chỗ."
+  [nenDung]="[
+    'Ảnh minh hoạ, banner quảng bá',
+    'Nội dung phụ, xem hay không cũng được',
+    'Không đủ chỗ hiện hết cùng lúc',
+  ]"
+  [khongNen]="[
+    'Nội dung quan trọng, người dùng phải thấy hết',
+    'Các mục cần so sánh với nhau',
+    'Chỉ có hai slide — hiện cạnh nhau là xong',
+  ]"
+  [dungThay]="[
+    { ten: 'Gallery', duong: '/gallery', vi: 'xem hết ảnh cùng lúc' },
+    { ten: 'Tabs', duong: '/tabs', vi: 'nội dung quan trọng, ngang hàng' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Carousel hiển thị tập hợp các nội dung dạng slide trượt tuần tự, hỗ trợ chỉ báo dot và các nút điều hướng Next / Previous.
+      Carousel hiển thị tập hợp các nội dung dạng slide trượt tuần tự, hỗ trợ chỉ báo dot và các nút
+      điều hướng Next / Previous.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Banner đầu trang chủ (Hero Banner) · Khối giới thiệu các gói luyện thi THPT · Banner thông báo sự kiện thi thử trực tuyến.
+      Banner đầu trang chủ (Hero Banner) · Khối giới thiệu các gói luyện thi THPT · Banner thông báo
+      sự kiện thi thử trực tuyến.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Độ tương phản chữ trên slide cần đạt chuẩn WCAG. Không để quá 5 slide để tránh người dùng bị ngợp thông tin.
+      Độ tương phản chữ trên slide cần đạt chuẩn WCAG. Không để quá 5 slide để tránh người dùng bị
+      ngợp thông tin.
     </p>
   </div>
 </div>
@@ -49,14 +96,23 @@
   [tsCode]="heroCarouselTs"
 >
   <div class="max-w-3xl">
-    <ol-carousel [(activeIndex)]="heroIndex" [slideCount]="heroSlides().length" [indicators]="true" [controls]="true">
+    <ol-carousel
+      [(activeIndex)]="heroIndex"
+      [slideCount]="heroSlides().length"
+      [indicators]="true"
+      [controls]="true"
+    >
       @for (slide of heroSlides(); track slide.id; let i = $index) {
         @if (heroIndex() === i) {
-          <div class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
+          <div
+            class="w-full h-full flex items-center justify-center rounded-md bg-linear-to-r {{
+              slide.bgGradient
+            }} text-white p-8 md:p-12 transition-all"
+          >
             <div class="max-w-md space-y-3 text-center sm:text-left">
-              <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
-              <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
-              <p class="text-xs text-blue-100">{{slide.description}}</p>
+              <ol-badge [theme]="slide.badgeTheme" size="xs">{{ slide.badge }}</ol-badge>
+              <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{ slide.title }}</h3>
+              <p class="text-xs text-brand-100">{{ slide.description }}</p>
               <div class="pt-2">
                 <ol-button color="light" size="sm">Xem khóa học ngay</ol-button>
               </div>
@@ -76,17 +132,28 @@
   [tsCode]="customCarouselTs"
 >
   <div class="max-w-2xl">
-    <ol-carousel [(activeIndex)]="customIndex" [slideCount]="3" [indicators]="true" [controls]="false">
+    <ol-carousel
+      [(activeIndex)]="customIndex"
+      [slideCount]="3"
+      [indicators]="true"
+      [controls]="false"
+    >
       @if (customIndex() === 0) {
-        <div class="w-full h-full flex items-center justify-center bg-brand-600 text-white p-8 rounded-2xl">
+        <div
+          class="w-full h-full flex items-center justify-center bg-brand text-white p-8 rounded-lg"
+        >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 1</div>
-            <p class="text-xs text-blue-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
+            <p class="text-xs text-brand-100">
+              Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.
+            </p>
           </div>
         </div>
       }
       @if (customIndex() === 1) {
-        <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-2xl">
+        <div
+          class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg"
+        >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 2</div>
             <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
@@ -94,7 +161,9 @@
         </div>
       }
       @if (customIndex() === 2) {
-        <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-2xl">
+        <div
+          class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-lg"
+        >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 3</div>
             <p class="text-xs text-purple-100">Hỗ trợ two-way binding [(activeIndex)].</p>
@@ -113,20 +182,23 @@
   [tsCode]="heroCarouselTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-        <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm"
+    >
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="photo" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có banner nào</h3>
-      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
-        Slide quảng bá sẽ hiển thị ở đây.
-      </p>
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có banner nào</h3>
+      <p class="text-xs text-body-subtle mb-3">Slide quảng bá sẽ hiển thị ở đây.</p>
       <ol-button color="brand" size="xs">Tạo slide mới</ol-button>
     </div>
 
-    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
+    <div class="w-full h-56 bg-neutral-quaternary rounded-md animate-pulse"></div>
   </div>
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API CarouselComponent (ol-carousel)" [properties]="carouselApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API CarouselComponent (ol-carousel)"
+  [properties]="carouselApiProperties"
+></app-doc-api-table>

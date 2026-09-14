@@ -1,13 +1,40 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
+import {
+  OlAccordionComponent,
+  OlAccordionItemComponent,
+  ButtonComponent,
+  IconComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-accordion-doc',
   standalone: true,
-  imports: [CommonModule, OlAccordionComponent, OlAccordionItemComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    OlAccordionComponent,
+    OlAccordionItemComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
+  ],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -190,33 +217,120 @@ export class FlushDemoComponent {}`;
 
   // API Reference Metadata
   readonly accordionProperties: DocApiProperty[] = [
-    { name: 'multiple', type: 'boolean', default: 'false', description: 'Cho phép mở nhiều accordion item cùng một lúc (chế độ alwaysOpen).' },
-    { name: 'variant', type: "'bordered' | 'flush' | 'separated'", default: "'bordered'", description: 'Kiểu viền hiển thị: bordered (có khung bo viền), flush (tràn viền không bo), separated (tách rời từng thẻ).' },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Cho phép mở nhiều accordion item cùng một lúc (chế độ alwaysOpen).',
+    },
+    {
+      name: 'variant',
+      type: "'bordered' | 'flush' | 'separated'",
+      default: "'bordered'",
+      description:
+        'Kiểu viền hiển thị: bordered (có khung bo viền), flush (tràn viền không bo), separated (tách rời từng thẻ).',
+    },
   ];
 
   readonly accordionMethods: DocApiMethod[] = [
-    { name: 'open(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'void', description: 'Mở một mục accordion theo vị trí index hoặc itemId.' },
-    { name: 'close(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'void', description: 'Đóng một mục accordion theo vị trí index hoặc itemId.' },
-    { name: 'toggle(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'void', description: 'Bật/tắt đóng mở mục accordion chỉ định.' },
-    { name: 'openAll()', parameters: '()', returnType: 'void', description: 'Mở toàn bộ tất cả các mục trong accordion.' },
-    { name: 'closeAll()', parameters: '()', returnType: 'void', description: 'Thu gọn/đóng toàn bộ tất cả các mục trong accordion.' },
-    { name: 'getItem(indexOrId)', parameters: 'indexOrId: number | string', returnType: 'AccordionItemComponent | undefined', description: 'Truy xuất instance của item theo index hoặc itemId.' },
+    {
+      name: 'open(indexOrId)',
+      parameters: 'indexOrId: number | string',
+      returnType: 'void',
+      description: 'Mở một mục accordion theo vị trí index hoặc itemId.',
+    },
+    {
+      name: 'close(indexOrId)',
+      parameters: 'indexOrId: number | string',
+      returnType: 'void',
+      description: 'Đóng một mục accordion theo vị trí index hoặc itemId.',
+    },
+    {
+      name: 'toggle(indexOrId)',
+      parameters: 'indexOrId: number | string',
+      returnType: 'void',
+      description: 'Bật/tắt đóng mở mục accordion chỉ định.',
+    },
+    {
+      name: 'openAll()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Mở toàn bộ tất cả các mục trong accordion.',
+    },
+    {
+      name: 'closeAll()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Thu gọn/đóng toàn bộ tất cả các mục trong accordion.',
+    },
+    {
+      name: 'getItem(indexOrId)',
+      parameters: 'indexOrId: number | string',
+      returnType: 'AccordionItemComponent | undefined',
+      description: 'Truy xuất instance của item theo index hoặc itemId.',
+    },
   ];
 
   readonly itemProperties: DocApiProperty[] = [
-    { name: 'itemId', type: 'string', default: 'auto-generated', description: 'Mã định danh duy nhất cho từng mục accordion.' },
-    { name: 'title', type: 'string', default: "''", description: 'Tiêu đề hiển thị trên thanh header của accordion item.' },
-    { name: '[(isOpen)]', type: 'boolean (model signal)', default: 'false', description: 'Trạng thái đóng/mở của mục (hỗ trợ two-way binding).' },
+    {
+      name: 'itemId',
+      type: 'string',
+      default: 'auto-generated',
+      description: 'Mã định danh duy nhất cho từng mục accordion.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề hiển thị trên thanh header của accordion item.',
+    },
+    {
+      name: '[(isOpen)]',
+      type: 'boolean (model signal)',
+      default: 'false',
+      description: 'Trạng thái đóng/mở của mục (hỗ trợ two-way binding).',
+    },
   ];
 
   readonly itemEvents: DocApiEvent[] = [
-    { name: 'opened', type: 'void', description: 'Sự kiện kích hoạt khi mục accordion bắt đầu mở ra.' },
-    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi mục accordion bị đóng lại.' },
+    {
+      name: 'opened',
+      type: 'void',
+      description: 'Sự kiện kích hoạt khi mục accordion bắt đầu mở ra.',
+    },
+    {
+      name: 'closed',
+      type: 'void',
+      description: 'Sự kiện kích hoạt khi mục accordion bị đóng lại.',
+    },
   ];
 
   readonly itemMethods: DocApiMethod[] = [
-    { name: 'open()', parameters: '()', returnType: 'void', description: 'Mở trực tiếp mục hiện tại.' },
-    { name: 'close()', parameters: '()', returnType: 'void', description: 'Đóng trực tiếp mục hiện tại.' },
-    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Đảo trạng thái đóng/mở của mục hiện tại.' },
+    {
+      name: 'open()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Mở trực tiếp mục hiện tại.',
+    },
+    {
+      name: 'close()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Đóng trực tiếp mục hiện tại.',
+    },
+    {
+      name: 'toggle()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Đảo trạng thái đóng/mở của mục hiện tại.',
+    },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Cách nộp bài tập', default: '' },
+    { name: 'isOpen', type: 'boolean', value: true, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

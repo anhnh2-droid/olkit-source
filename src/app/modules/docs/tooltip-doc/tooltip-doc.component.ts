@@ -1,9 +1,18 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-tooltip-doc',
@@ -15,6 +24,9 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +43,7 @@ export class TooltipDocComponent {
   readonly basicHtml = `<button 
   type="button" 
   olTooltip="Lưu câu hỏi vào đề thi yêu thích" 
-  class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition">
+  class="px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand transition">
   Hover vào đây
 </button>`;
 
@@ -49,22 +61,22 @@ export class BasicTooltipDemoComponent {}`;
 
   // 2. Positions
   readonly positionsHtml = `<!-- Top (Mặc định) -->
-<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-default-medium rounded-lg">
   Phía trên (Top)
 </button>
 
 <!-- Bottom -->
-<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-default-medium rounded-lg">
   Phía dưới (Bottom)
 </button>
 
 <!-- Left -->
-<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-default-medium rounded-lg">
   Bên trái (Left)
 </button>
 
 <!-- Right -->
-<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg">
+<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-default-medium rounded-lg">
   Bên phải (Right)
 </button>`;
 
@@ -82,17 +94,17 @@ export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
   readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
-<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-slate-800 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-neutral-inverse text-white rounded-lg">
   Dark Theme
 </button>
 
 <!-- Light Theme -->
-<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-white text-slate-800 border border-slate-200 rounded-lg">
+<button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-3 py-2 bg-neutral-primary text-heading border border-default rounded-lg">
   Light Theme
 </button>
 
 <!-- Brand Theme -->
-<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand-600 text-white rounded-lg">
+<button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-3 py-2 bg-brand text-white rounded-lg">
   Brand Theme
 </button>`;
 
@@ -110,17 +122,17 @@ export class TooltipThemesDemoComponent {}`;
 
   // 4. Delay
   readonly delayHtml = `<!-- Không trễ (0ms) -->
-<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-default-medium rounded-lg">
   Hiện ngay (0ms)
 </button>
 
 <!-- Mặc định (150ms) -->
-<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-default-medium rounded-lg">
   Tiêu chuẩn (150ms)
 </button>
 
 <!-- Trễ 500ms -->
-<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-slate-300 rounded-lg">
+<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-default-medium rounded-lg">
   Trễ chậm (500ms)
 </button>`;
 
@@ -143,7 +155,7 @@ export class TooltipDelayDemoComponent {}`;
     type="button" 
     olTooltip="Xóa câu hỏi khỏi đề thi" 
     tooltipPosition="top"
-    class="p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition">
+    class="p-2 text-fg-danger hover:bg-danger-soft/40 rounded-lg transition">
     <ol-icon name="trash" [size]="20" />
   </button>
 
@@ -151,7 +163,7 @@ export class TooltipDelayDemoComponent {}`;
   <span 
     olTooltip="Điểm thi thử cao nhất toàn trường" 
     tooltipTheme="brand"
-    class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full cursor-help">
+    class="px-2.5 py-1 bg-success-soft text-fg-success-strong text-xs font-bold rounded-full cursor-help">
     9.8 / 10
   </span>
 </div>`;
@@ -192,7 +204,8 @@ export class TooltipRealworldDemoComponent {}`;
       name: 'tooltipDelay',
       type: 'number',
       default: '150',
-      description: 'Thời gian trễ (mili-giây) trước khi hiển thị nhằm tránh giật lag khi rê chuột lướt qua.',
+      description:
+        'Thời gian trễ (mili-giây) trước khi hiển thị nhằm tránh giật lag khi rê chuột lướt qua.',
     },
     {
       name: 'tooltipArrow',
@@ -207,4 +220,32 @@ export class TooltipRealworldDemoComponent {}`;
       description: 'Vô hiệu hóa việc hiển thị tooltip.',
     },
   ];
+
+  /**
+   * `olTooltip` là DIRECTIVE gắn lên phần tử bất kỳ, không phải component — nên
+   * playground đặt `tag` là `button` và các control ánh xạ sang thuộc tính của
+   * directive.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'olTooltip', type: 'text', value: 'Nộp bài trước 23:59', default: '' },
+    {
+      name: 'tooltipPosition',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'top',
+      default: 'top',
+    },
+    {
+      name: 'tooltipTheme',
+      type: 'select',
+      options: ['dark', 'light', 'brand'],
+      value: 'dark',
+      default: 'dark',
+    },
+    { name: 'tooltipDelay', type: 'number', value: 150, default: 150, min: 0, max: 1000 },
+    { name: 'tooltipArrow', type: 'boolean', value: true, default: true },
+    { name: 'tooltipDisabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

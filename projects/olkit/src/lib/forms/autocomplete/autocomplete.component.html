@@ -1,10 +1,13 @@
 <div class="relative w-full">
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
-      <label [for]="inputId()" class="inline-flex items-center gap-1 text-sm font-medium text-heading">
+      <label
+        [for]="inputId()"
+        class="inline-flex items-center gap-1 text-sm font-medium text-heading"
+      >
         <span>{{ label() }}</span>
         @if (required() || showAsterisk()) {
-          <span class="text-danger font-bold">*</span>
+          <span class="text-fg-danger font-bold">*</span>
         }
       </label>
     </div>
@@ -12,20 +15,18 @@
 
   <!-- Main Input Box Container -->
   <div
-    class="relative flex items-center flex-wrap gap-1.5 w-full border border-default shadow-xs"
+    class="relative flex items-center flex-wrap gap-1.5 w-full border shadow-xs"
+    [class.border-default]="!isOpen() && state() === 'default'"
     [class.rounded-lg]="size() === 'sm' || size() === 'md'"
-    [class.rounded-xl]="size() === 'lg'"
+    [class.rounded-md]="size() === 'lg'"
     [class.min-h-9]="size() === 'sm'"
     [class.min-h-10]="size() === 'md'"
     [class.min-h-12]="size() === 'lg'"
-    [class.p-1.5]="multiple()"
     [class.px-3]="!multiple() && size() === 'sm'"
-    [class.px-3.5]="!multiple() && (size() === 'md' || size() === 'lg')"
     [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
-    [class.border-brand-700]="isOpen()"
+    [class.border-brand]="isOpen() && state() === 'default'"
     [class.ring-2]="isOpen()"
-    [class.ring-brand-100]="isOpen()"
-    [class.dark:ring-brand-950]="isOpen()"
+    [class.ring-brand-subtle]="isOpen()"
     [class.border-danger]="state() === 'error' && !disabled()"
     [class.bg-danger-soft]="state() === 'error' && !disabled()"
     [class.border-success]="state() === 'success' && !disabled()"
@@ -33,28 +34,30 @@
     [class.bg-disabled]="disabled() || readonly()"
     [class.cursor-not-allowed]="disabled()"
     [class.opacity-60]="disabled()"
+    [ngClass]="{
+      'p-1.5': multiple(),
+      'px-3.5': !multiple() && (size() === 'md' || size() === 'lg'),
+    }"
   >
     <!-- Search Icon -->
     @if (!multiple() || !value() || value()?.length === 0) {
-      <svg class="w-4 h-4 text-body-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-      </svg>
+      <ol-icon name="magnifer" size="sm" />
     }
 
     <!-- Multiple Selected Tags / Chips -->
     @if (multiple() && value() && value()?.length > 0) {
       @for (itemVal of value(); track itemVal) {
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-md border border-brand-200 dark:border-brand-800 shrink-0">
+        <span
+          class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
+        >
           <span>{{ getDisplayLabelForValue(itemVal) }}</span>
           @if (!disabled() && !readonly()) {
             <button
               type="button"
               (click)="removeTag(itemVal, $event)"
-              class="text-brand-600 hover:text-brand-900 dark:hover:text-brand-200 focus:outline-hidden"
+              class="text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
             >
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-              </svg>
+              <ol-icon name="close-circle" size="xs" />
             </button>
           }
         </span>
@@ -64,6 +67,13 @@
     <!-- Input text field -->
     <input
       [id]="inputId()"
+      [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      role="combobox"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-activedescendant]="activeOptionId()"
       type="text"
       [disabled]="disabled()"
       [readonly]="readonly()"
@@ -80,58 +90,85 @@
     <!-- Right Controls: Spinner, Clear, Arrow -->
     <div class="flex items-center gap-1.5 ms-auto shrink-0">
       @if (loading()) {
-        <svg class="w-4 h-4 text-brand-600 animate-spin" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        <svg class="w-4 h-4 text-fg-brand animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
         </svg>
       }
 
-      @if ((searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) && !disabled() && !readonly()) {
+      @if (
+        (searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) &&
+        !disabled() &&
+        !readonly()
+      ) {
         <button
           type="button"
           (click)="clearAll($event)"
-          class="p-1 text-body-subtle hover:text-heading rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          class="p-1 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+          <ol-icon name="close-circle" size="xs" />
         </button>
       }
 
-      <svg class="w-4 h-4 text-body-subtle transition-transform duration-200 pointer-events-none" [class.rotate-180]="isOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-      </svg>
+      <ol-icon name="chevron-down" size="sm" />
     </div>
   </div>
 
   <!-- Dropdown Suggestions Menu -->
   @if (isOpen()) {
     <div
-      class="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-default rounded-xl shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
+      [id]="listboxId()"
+      role="listbox"
+      [attr.aria-label]="label() || 'Gợi ý'"
+      class="absolute z-dropdown w-full mt-1 bg-neutral-primary border border-default rounded-md shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {
           <div
+            [id]="optionId(idx)"
+            role="option"
+            [attr.aria-selected]="isSelected(item)"
+            [attr.aria-disabled]="item?.disabled ? 'true' : null"
             (click)="selectOption(item)"
             class="flex items-center justify-between px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors"
-            [class.bg-brand-50]="isSelected(item) || activeIndex() === idx"
-            [class.dark:bg-brand-950]="isSelected(item) || activeIndex() === idx"
-            [class.hover:bg-gray-100]="!isSelected(item) && activeIndex() !== idx"
-            [class.dark:hover:bg-gray-700]="!isSelected(item) && activeIndex() !== idx"
+            [class.bg-brand-softer]="isSelected(item) || activeIndex() === idx"
+            [class.hover:bg-neutral-tertiary-medium]="!isSelected(item) && activeIndex() !== idx"
             [class.opacity-50]="item?.disabled"
             [class.cursor-not-allowed]="item?.disabled"
           >
             @if (optionTemplate) {
               <!-- Custom Option Template -->
-              <ng-container *ngTemplateOutlet="optionTemplate; context: { $implicit: item, selected: isSelected(item) }" />
+              <ng-container
+                *ngTemplateOutlet="
+                  optionTemplate;
+                  context: { $implicit: item, selected: isSelected(item) }
+                "
+              />
             } @else {
               <!-- Default Option Display -->
               <div class="flex items-center gap-2.5 overflow-hidden">
                 @if (item?.avatar) {
-                  <img [src]="item.avatar" alt="Avatar" class="w-7 h-7 rounded-full object-cover shrink-0" />
+                  <img
+                    [src]="item.avatar"
+                    alt="Avatar"
+                    class="w-7 h-7 rounded-full object-cover shrink-0"
+                  />
                 }
                 <div class="truncate">
-                  <span class="font-medium text-heading block truncate">{{ getItemLabel(item) }}</span>
+                  <span class="font-medium text-heading block truncate">{{
+                    getItemLabel(item)
+                  }}</span>
                   @if (item?.subLabel) {
                     <span class="text-xs text-body-subtle block truncate">{{ item.subLabel }}</span>
                   }
@@ -140,14 +177,14 @@
 
               <div class="flex items-center gap-2 shrink-0 ms-2">
                 @if (item?.badge) {
-                  <span class="px-1.5 py-0.5 text-2xs font-medium rounded bg-gray-100 dark:bg-gray-700 text-body">
+                  <span
+                    class="px-1.5 py-0.5 text-2xs font-medium rounded bg-neutral-tertiary-medium text-body"
+                  >
                     {{ item.badge }}
                   </span>
                 }
                 @if (isSelected(item)) {
-                  <svg class="w-4 h-4 text-brand-700 dark:text-brand-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
+                  <ol-icon name="check" size="sm" />
                 }
               </div>
             }
@@ -161,11 +198,9 @@
             <button
               type="button"
               (click)="onCreateNew()"
-              class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 rounded-lg transition-colors"
+              class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-fg-brand bg-brand-softer hover:bg-brand-subtle rounded-lg transition-colors"
             >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-              </svg>
+              <ol-icon name="plus" size="xs" />
               <span>Thêm mới: "{{ searchQuery().trim() }}"</span>
             </button>
           }
@@ -176,7 +211,7 @@
 
   <!-- Helper Text & Error Text -->
   @if (state() === 'error' && errorText()) {
-    <p class="mt-1.5 text-xs text-danger">{{ errorText() }}</p>
+    <p class="mt-1.5 text-xs text-fg-danger">{{ errorText() }}</p>
   } @else if (helperText()) {
     <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }

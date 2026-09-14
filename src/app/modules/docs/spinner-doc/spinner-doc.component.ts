@@ -1,17 +1,76 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-spinner-doc',
   standalone: true,
-  imports: [CommonModule, OlSpinnerComponent, ButtonComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    OlSpinnerComponent,
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './spinner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SpinnerDocComponent {
+  /** `ol-spinner` đã có sẵn `ariaLabel` — hiếm component nào trong bộ này có. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['circle', 'dots', 'pulse'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'white', 'success', 'warning', 'danger', 'gray'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'ariaLabel', type: 'text', value: 'Đang tải', default: 'Đang tải' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = ['circle', 'dots', 'pulse'];
+  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+  readonly matrixColors = ['brand', 'white', 'success', 'warning', 'danger', 'gray'];
+
+  readonly variantHints: Record<string, string> = {
+    circle: 'Vòng tròn quay — mặc định',
+    dots: 'Ba chấm nhấp nháy lệch pha',
+    pulse: 'Khối đập theo nhịp',
+  };
+
   // TS Code Snippets
   readonly sizesTs = `import { Component } from '@angular/core';
 import { OlSpinnerComponent } from '@edmicro/olkit';
@@ -59,7 +118,7 @@ import { OlSpinnerComponent, ButtonComponent } from '@edmicro/olkit';
   standalone: true,
   imports: [OlSpinnerComponent, ButtonComponent],
   template: \`
-    <ol-button color="brand" size="md" [disabled]="loading()" (btnClick)="submit()">
+    <ol-button color="brand" size="base" [disabled]="loading()" (btnClick)="submit()">
       @if (loading()) {
         <ol-spinner size="sm" color="white" class="me-2 inline" />
       }
@@ -91,7 +150,7 @@ export class ButtonLoadingDemoComponent {
 <ol-spinner size="md" color="gray" />`;
 
   readonly buttonLoadingCode = `<!-- Spinner lồng ghép bên trong nút bấm gửi dữ liệu -->
-<ol-button color="brand" size="md">
+<ol-button color="brand" size="base">
   <ol-spinner size="sm" color="white" class="me-2 inline" />
   <span>Đang lưu bài làm...</span>
 </ol-button>`;
@@ -101,17 +160,21 @@ export class ButtonLoadingDemoComponent {
       name: 'variant',
       type: "'circle' | 'dots' | 'pulse'",
       default: "'circle'",
-      description: 'Kiểu dáng hiển thị spinner: vòng tròn xoay khuyết (circle), ba chấm nảy (dots), xung nhịp mở rộng (pulse).',
+      description:
+        'Kiểu dáng hiển thị spinner: vòng tròn xoay khuyết (circle), ba chấm nảy (dots), xung nhịp mở rộng (pulse).',
     },
     {
       name: 'size',
+      // `md`, KHÔNG phải `base`: `ol-spinner.size` khai
+      // `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Ghi `base` là dạy sai — truyền vào
+      // Angular coi là attribute HTML, build vẫn xanh mà cỡ ra mặc định.
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       default: "'md'",
       description: 'Kích cỡ đường kính: xs (12px), sm (16px), md (24px), lg (36px), xl (48px).',
     },
     {
       name: 'color',
-      type: "'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'",
+      type: "'default' | 'brand' | 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'white' | 'success' | 'warning' | 'danger' | 'gray' | 'purple' | 'dark' | 'light'",
       default: "'brand'",
       description: 'Màu sắc biểu tượng xoay phù hợp với ngữ cảnh nhận diện.',
     },

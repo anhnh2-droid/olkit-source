@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -9,7 +11,15 @@ import {
   IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-icon-shape-doc',
@@ -18,15 +28,72 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     CommonModule,
     FormsModule,
     IconShapeComponent,
+    DocPlaygroundComponent,
     IconComponent,
     DocExampleComponent,
+    DocVariantMatrixComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './icon-shape-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconShapeDocComponent {
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-icon-shape. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'icon',
+      type: 'icon',
+      value: 'star-shine',
+      default: '',
+      hint: 'Bấm để chọn từ 443 icon nội bộ',
+    },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['circle', 'square'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow'],
+      value: 'brand',
+      default: 'brand',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    icon: 'star-shine',
+    type: 'circle',
+    size: 'base',
+    color: 'brand',
+  });
+
   readonly sizes: IconShapeSize[] = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'];
+
+  /**
+   * Kích thước thật của khung và icon bên trong, theo Figma #1149:56578.
+   * Trước đây viết bằng sáu khối `@if (sz === '...')` lặp nguyên xi ở CẢ HAI
+   * bảng Circle và Square — sửa một giá trị phải sửa hai chỗ.
+   */
+  readonly sizeHints: Record<string, string> = {
+    xs: '16px (icon 10)',
+    sm: '24px (icon 16)',
+    base: '36px (icon 20)',
+    lg: '48px (icon 28)',
+    xl: '64px (icon 36)',
+    '2xl': '96px (icon 56)',
+  };
   readonly colors: IconShapeColor[] = ['green', 'red', 'brand', 'yellow', 'gray', 'dark', 'white'];
   readonly types: IconShapeType[] = ['circle', 'square'];
 
@@ -34,7 +101,7 @@ export class IconShapeDocComponent {
   readonly selectedType = signal<IconShapeType>('circle');
   readonly selectedSize = signal<IconShapeSize>('lg');
   readonly selectedColor = signal<IconShapeColor>('brand');
-  readonly selectedIcon = signal<string>('fire');
+  readonly selectedIcon = signal<string>('lucide:flame');
 
   // TS Code Snippets
   readonly iconShapeTs = `import { Component } from '@angular/core';
@@ -109,74 +176,83 @@ export class LearningMaterialsDemoComponent {}`;
 <ol-icon-shape type="square" size="lg" icon="star" color="brand" />`;
 
   readonly statCardsCode = `<!-- Thẻ thống kê giáo viên (Teacher Dashboard Stat Cards) -->
-<ol-card bgColor="#F5FAFF" class="relative">
-  <div class="flex flex-col gap-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <!-- Thẻ 1: Tổng học sinh -->
+  <div
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="brand" icon="user" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Tổng học sinh</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">1,248</h4>
+      <p class="text-xs text-body-subtle font-medium">Tổng học sinh</p>
+      <h4 class="text-xl font-bold text-heading">1,248</h4>
     </div>
   </div>
 
-  <!-- Thẻ 2: Bài thi đã nộp -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 2: Bài đã chấm xong -->
+  <div
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="green" icon="check" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Bài đã chấm xong</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">98.5%</h4>
+      <p class="text-xs text-body-subtle font-medium">Bài đã chấm xong</p>
+      <h4 class="text-xl font-bold text-heading">98.5%</h4>
     </div>
   </div>
 
-  <!-- Thẻ 3: Cần chấm lại -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 3: Bài tập quá hạn -->
+  <div
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="red" icon="clock" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Bài tập quá hạn</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">12 bài</h4>
+      <p class="text-xs text-body-subtle font-medium">Bài tập quá hạn</p>
+      <h4 class="text-xl font-bold text-heading">12 bài</h4>
     </div>
   </div>
 
-  <!-- Thẻ 4: Điểm xuất sắc -->
-  <div class="p-5 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+  <!-- Thẻ 4: Học sinh giỏi -->
+  <div
+    class="p-5 bg-neutral-primary rounded-md border border-default flex items-center gap-4 shadow-xs"
+  >
     <ol-icon-shape size="lg" type="circle" color="yellow" icon="star" />
     <div>
-      <p class="text-xs text-gray-500 font-medium">Học sinh giỏi</p>
-      <h4 class="text-xl font-bold text-gray-900 dark:text-white">342 em</h4>
+      <p class="text-xs text-body-subtle font-medium">Học sinh giỏi</p>
+      <h4 class="text-xl font-bold text-heading">342 em</h4>
     </div>
   </div>
 </div>`;
 
   readonly materialsCode = `<!-- Loại học liệu học tập (Learning Materials) -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="red" icon="download" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Video bài giảng lý thuyết</div>
-      <div class="text-xs text-gray-500">Thời lượng 24 phút · HD 1080p</div>
+      <div class="text-sm font-semibold text-heading truncate">Video bài giảng lý thuyết</div>
+      <div class="text-xs text-body-subtle">Thời lượng 24 phút · HD 1080p</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="brand" icon="bookmark" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Đề thi thử THPT Quốc Gia</div>
-      <div class="text-xs text-gray-500">50 câu trắc nghiệm · 90 phút</div>
+      <div class="text-sm font-semibold text-heading truncate">Đề thi thử THPT Quốc Gia</div>
+      <div class="text-xs text-body-subtle">50 câu trắc nghiệm · 90 phút</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="green" icon="download" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Tài liệu tham khảo đính kèm</div>
-      <div class="text-xs text-gray-500">PDF tài liệu · 4.8 MB</div>
+      <div class="text-sm font-semibold text-heading truncate">Tài liệu tham khảo đính kèm</div>
+      <div class="text-xs text-body-subtle">PDF tài liệu · 4.8 MB</div>
     </div>
   </div>
 
-  <div class="flex items-center gap-3 p-3.5 bg-gray-50 dark:bg-gray-800/60 rounded-xl border border-gray-200 dark:border-gray-700">
+  <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="yellow" icon="bookmark" />
     <div class="flex-1 min-w-0">
-      <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Phiếu bài tập luyện tập nhanh</div>
-      <div class="text-xs text-gray-500">20 câu bài tập về nhà</div>
+      <div class="text-sm font-semibold text-heading truncate">Phiếu bài tập luyện tập nhanh</div>
+      <div class="text-xs text-body-subtle">20 câu bài tập về nhà</div>
     </div>
   </div>
 </div>`;
@@ -192,7 +268,8 @@ export class LearningMaterialsDemoComponent {}`;
       name: 'size',
       type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích cỡ khung: xs (20px), sm (32px), base (40px), lg (48px), xl (56px), 2xl (80px).',
+      description:
+        'Kích cỡ khung: xs (20px), sm (32px), base (40px), lg (48px), xl (56px), 2xl (80px).',
     },
     {
       name: 'color',
@@ -204,7 +281,8 @@ export class LearningMaterialsDemoComponent {}`;
       name: 'type',
       type: "'circle' | 'square'",
       default: "'circle'",
-      description: 'Hình dạng khung biểu tượng: tròn (circle) hoặc vuông bo góc (square).',
+      description:
+        'Hình dạng khung biểu tượng: tròn (circle) hoặc vuông bo góc 12px (square). Bo góc KHÔNG đổi theo size — Figma dùng 12px cho cả sáu cỡ.',
     },
   ];
 }

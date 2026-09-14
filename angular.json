@@ -74,9 +74,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "include": [
-              "projects/olkit/src/**/*.spec.ts"
-            ]
+            "tsConfig": "tsconfig.spec.json",
+            "include": ["**/*.spec.ts"]
           }
         }
       }
@@ -101,6 +100,13 @@
             }
           },
           "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/olkit/tsconfig.spec.json",
+            "include": ["**/*.spec.ts"]
+          }
         }
       }
     }

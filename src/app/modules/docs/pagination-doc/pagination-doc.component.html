@@ -1,32 +1,72 @@
-<!-- Header & About Frame (Figma #5248:4260) -->
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-blue-400">ĐIỀU HƯỚNG</span>
+    <span class="text-xs font-semibold uppercase tracking-wider text-fg-brand">ĐIỀU HƯỚNG</span>
   </div>
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-bold tracking-tight text-heading">Phân trang (Pagination)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:22482</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phân trang (Pagination)</h1>
+    <app-figma-link nodeId="3284:22482" />
   </div>
-  <p class="text-base text-body leading-relaxed">
-    Chuyển trang cho danh sách dài.
-  </p>
+  <p class="text-base text-body leading-relaxed">Chuyển trang cho danh sách dài.</p>
 </header>
+
+<!-- Header & About Frame (Figma #5248:4260) -->
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-pagination"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-pagination"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-pagination
+    [pageIndex]="$any(pgState()['pageIndex'])"
+    [pageSizeOptions]="$any(pgState()['pageSizeOptions'])"
+    [currentPage]="$any(pgState()['currentPage'])"
+    [showQuickJumper]="$any(pgState()['showQuickJumper'])"
+    [type]="$any(pgState()['type'])"
+    [total]="$any(pgState()['total'])"
+    [pageSize]="$any(pgState()['pageSize'])"
+    [showText]="$any(pgState()['showText'])"
+    [showInfo]="$any(pgState()['showInfo'])"
+    [showSizeChanger]="$any(pgState()['showSizeChanger'])"
+    [(pageIndex)]="pgPage"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Chia danh sách dài thành nhiều trang, cho nhảy tới trang bất kỳ."
+  [nenDung]="[
+    'Danh sách rất dài, biết trước tổng số trang',
+    'Người dùng cần quay lại đúng trang đã xem',
+    'Cần nhảy thẳng tới trang cuối hoặc trang số n',
+  ]"
+  [khongNen]="[
+    'Danh sách ngắn, hiện hết được',
+    'Nội dung xem lướt liên tục như bảng tin',
+    'Không biết trước tổng số mục',
+  ]"
+  [dungThay]="[
+    { ten: 'Scroll area', duong: '/utilities', vi: 'danh sách vừa phải, cuộn trong khung' },
+  ]"
+/>
 
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma (#5248:4260) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-brand-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-brand" />
       <span>Trục & thuộc tính</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      <strong>Props:</strong> Type (Default · Arrows · Dropdown & buttons · Text buttons · Two buttons · Buttons & helper text · With dropdown · With input · Simple with input) · Text · Show text.
+      <strong>Props:</strong> Type (Default · Arrows · Dropdown & buttons · Text buttons · Two
+      buttons · Buttons & helper text · With dropdown · With input · Simple with input) · Text ·
+      Show text.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="monitor" size="xs" class="text-emerald-600" />
+      <ol-icon name="monitor" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
@@ -34,13 +74,15 @@
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Trang hiện tại để nút Color=Brand (nền navy #2B4182, chữ trắng), KHÔNG dùng State=Hover (đó là trạng thái rê chuột). Nút "Trang trước" ở trang đầu và "Trang sau" ở trang cuối để State=Disabled.
+      Trang hiện tại để nút Color=Brand (nền navy #2B4182, chữ trắng), KHÔNG dùng State=Hover (đó là
+      trạng thái rê chuột). Nút "Trang trước" ở trang đầu và "Trang sau" ở trang cuối để
+      State=Disabled.
     </p>
   </div>
 </div>
@@ -54,13 +96,8 @@
     [htmlCode]="typeDefaultCode"
     [tsCode]="typeDefaultTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="default"
-        [total]="100"
-        [pageSize]="10"
-        [(pageIndex)]="page1"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="default" [total]="100" [pageSize]="10" [(pageIndex)]="page1" />
     </div>
   </app-doc-example>
 
@@ -71,13 +108,8 @@
     [htmlCode]="typeArrowsCode"
     [tsCode]="typeArrowsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="arrows"
-        [total]="990"
-        [pageSize]="10"
-        [(pageIndex)]="page2"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="arrows" [total]="990" [pageSize]="10" [(pageIndex)]="page2" />
     </div>
   </app-doc-example>
 
@@ -88,13 +120,8 @@
     [htmlCode]="typeDropdownButtonsCode"
     [tsCode]="typeDropdownButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="dropdown-buttons"
-        [total]="990"
-        [pageSize]="10"
-        [(pageIndex)]="page3"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="dropdown-buttons" [total]="990" [pageSize]="10" [(pageIndex)]="page3" />
     </div>
   </app-doc-example>
 
@@ -105,13 +132,8 @@
     [htmlCode]="typeTextButtonsCode"
     [tsCode]="typeTextButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="text-buttons"
-        [total]="990"
-        [pageSize]="10"
-        [(pageIndex)]="page4"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="text-buttons" [total]="990" [pageSize]="10" [(pageIndex)]="page4" />
     </div>
   </app-doc-example>
 
@@ -122,13 +144,8 @@
     [htmlCode]="typeTwoButtonsCode"
     [tsCode]="typeTwoButtonsTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="two-buttons"
-        [total]="100"
-        [pageSize]="10"
-        [(pageIndex)]="page5"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="two-buttons" [total]="100" [pageSize]="10" [(pageIndex)]="page5" />
     </div>
   </app-doc-example>
 
@@ -139,7 +156,9 @@
     [htmlCode]="typeButtonsHelperCode"
     [tsCode]="typeButtonsHelperTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto flex justify-center">
+    <div
+      class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto flex justify-center"
+    >
       <ol-pagination
         type="buttons-helper"
         [total]="100"
@@ -157,7 +176,7 @@
     [htmlCode]="typeWithDropdownCode"
     [tsCode]="typeWithDropdownTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-pagination
         type="with-dropdown"
         [total]="990"
@@ -175,13 +194,8 @@
     [htmlCode]="typeWithInputCode"
     [tsCode]="typeWithInputTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="with-input"
-        [total]="990"
-        [pageSize]="10"
-        [(pageIndex)]="page8"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="with-input" [total]="990" [pageSize]="10" [(pageIndex)]="page8" />
     </div>
   </app-doc-example>
 
@@ -192,13 +206,8 @@
     [htmlCode]="typeSimpleInputCode"
     [tsCode]="typeSimpleInputTs"
   >
-    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-default overflow-x-auto">
-      <ol-pagination
-        type="simple-input"
-        [total]="990"
-        [pageSize]="10"
-        [(pageIndex)]="page9"
-      />
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-pagination type="simple-input" [total]="990" [pageSize]="10" [(pageIndex)]="page9" />
     </div>
   </app-doc-example>
 </div>
@@ -207,6 +216,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Pagination Component API (ol-pagination)</h2>
+    <app-doc-variant-matrix
+      title="Ma trận chín kiểu phân trang"
+      description="Chín giá trị PaginationType, cùng bộ dữ liệu 100 mục / 10 mỗi trang. variant là bí danh dự phòng của type — xem bảng API."
+      rowLabel="Type"
+      [rows]="matrixTypes"
+      [columns]="['kết quả thật']"
+      [rowHints]="typeHints"
+    >
+      <ng-template #cell let-kieu>
+        <ol-pagination [type]="$any(kieu)" [total]="100" [pageSize]="10" [pageIndex]="2" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="PaginationComponent (ol-pagination)"
       [properties]="paginationApiProperties"

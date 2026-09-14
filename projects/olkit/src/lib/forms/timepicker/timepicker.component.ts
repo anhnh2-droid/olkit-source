@@ -11,11 +11,18 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ScrollAreaComponent } from '../../scroll-area/scroll-area.component';
+import { IconComponent } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type TimepickerFormat = '24h' | '12h';
-export type TimepickerSize = 'sm' | 'md' | 'lg';
+/**
+ * Figma `ol-timepicker` (#1149:52243) có `Size=[sm|base|lg|xl]`; code trước
+ * đây thiếu `xl`. Đo Figma: cao 36/40/48/52px, bo góc 12px ở CẢ BỐN size,
+ * cỡ chữ 14px cho sm+base và 16px cho lg+xl.
+ */
+export type TimepickerSize = 'sm' | 'base' | 'lg' | 'xl';
 export type TimepickerState = 'default' | 'error' | 'success';
 
 export interface TimeObject {
@@ -30,7 +37,7 @@ let uniqueTimepickerId = 0;
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ScrollAreaComponent, IconComponent],
   templateUrl: './timepicker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
@@ -46,9 +53,14 @@ export class TimepickerComponent implements ControlValueAccessor {
   readonly label = input<string>('');
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
-  readonly size = input<TimepickerSize>('md');
+  readonly size = input<TimepickerSize>('base');
   readonly state = input<TimepickerState>('default');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
@@ -64,25 +76,49 @@ export class TimepickerComponent implements ControlValueAccessor {
   private readonly generatedId = `ol-timepicker-${uniqueTimepickerId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
   readonly isOpen = signal<boolean>(false);
   readonly selectedHour = signal<number>(0);
   readonly selectedMinute = signal<number>(0);
   readonly selectedPeriod = signal<'AM' | 'PM'>('AM');
 
   readonly presetTimes = [
-    '08:00', '08:30', '09:00', '09:30',
-    '10:00', '10:30', '11:00', '11:30',
-    '13:30', '14:00', '14:30', '15:00',
-    '15:30', '16:00', '16:30', '17:00',
-    '19:00', '19:30', '20:00', '20:30',
+    '08:00',
+    '08:30',
+    '09:00',
+    '09:30',
+    '10:00',
+    '10:30',
+    '11:00',
+    '11:30',
+    '13:30',
+    '14:00',
+    '14:30',
+    '15:00',
+    '15:30',
+    '16:00',
+    '16:30',
+    '17:00',
+    '19:00',
+    '19:30',
+    '20:00',
+    '20:30',
   ];
 
   readonly hours24 = Array.from({ length: 24 }, (_, i) => i);
   readonly hours12 = Array.from({ length: 12 }, (_, i) => (i === 0 ? 12 : i));
   readonly minutes = Array.from({ length: 60 }, (_, i) => i);
 
-  readonly hourContainerRef = viewChild<ElementRef<HTMLElement>>('hourContainer');
-  readonly minuteContainerRef = viewChild<ElementRef<HTMLElement>>('minuteContainer');
+  /**
+   * Trỏ tới `ol-scroll-area` chứ không tới `<div>` nữa: hai cột giờ/phút trước
+   * đây lặp nguyên chuỗi `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`.
+   * Phần tử cuộn thật lấy qua `viewportElement`.
+   */
+  readonly hourAreaRef = viewChild<ScrollAreaComponent>('hourArea');
+  readonly minuteAreaRef = viewChild<ScrollAreaComponent>('minuteArea');
 
   // Outputs for multiple data formats
   readonly timeChange = output<string>();
@@ -108,7 +144,15 @@ export class TimepickerComponent implements ControlValueAccessor {
       if (this.selectedPeriod() === 'PM' && hour24 < 12) hour24 += 12;
       if (this.selectedPeriod() === 'AM' && hour24 === 12) hour24 = 0;
     }
-    const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour24, this.selectedMinute(), 0, 0);
+    const targetDate = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      hour24,
+      this.selectedMinute(),
+      0,
+      0,
+    );
 
     this.timestampChange.emit(targetDate.getTime());
     this.isoChange.emit(targetDate.toISOString());
@@ -142,20 +186,26 @@ export class TimepickerComponent implements ControlValueAccessor {
 
   private scrollToSelected(): void {
     setTimeout(() => {
-      const hourContainer = this.hourContainerRef()?.nativeElement;
+      const hourContainer = this.hourAreaRef()?.viewportElement;
       if (hourContainer) {
-        const activeBtn = hourContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        const activeBtn = hourContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {
           hourContainer.scrollTop =
-            activeBtn.offsetTop - hourContainer.offsetTop - hourContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+            activeBtn.offsetTop -
+            hourContainer.offsetTop -
+            hourContainer.clientHeight / 2 +
+            activeBtn.clientHeight / 2;
         }
       }
-      const minuteContainer = this.minuteContainerRef()?.nativeElement;
+      const minuteContainer = this.minuteAreaRef()?.viewportElement;
       if (minuteContainer) {
-        const activeBtn = minuteContainer.querySelector('button.bg-brand-700') as HTMLElement;
+        const activeBtn = minuteContainer.querySelector('button.bg-brand') as HTMLElement;
         if (activeBtn) {
           minuteContainer.scrollTop =
-            activeBtn.offsetTop - minuteContainer.offsetTop - minuteContainer.clientHeight / 2 + activeBtn.clientHeight / 2;
+            activeBtn.offsetTop -
+            minuteContainer.offsetTop -
+            minuteContainer.clientHeight / 2 +
+            activeBtn.clientHeight / 2;
         }
       }
     }, 50);
@@ -263,7 +313,7 @@ export class TimepickerComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // Handled by signal input
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

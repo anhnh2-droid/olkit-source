@@ -50,7 +50,7 @@ export class DatepickerStateService {
       this.viewDate(),
       this.selectedDate() || this.rangeStart(),
       this.minDate(),
-      this.maxDate()
+      this.maxDate(),
     );
   });
 
@@ -59,7 +59,7 @@ export class DatepickerStateService {
       this.viewDate(),
       this.selectedDate() || this.rangeStart(),
       this.minDate(),
-      this.maxDate()
+      this.maxDate(),
     );
   });
 

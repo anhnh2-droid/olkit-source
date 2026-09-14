@@ -1,0 +1,103 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Chân trang (Footer)</h1>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Dải chân trang chứa bản quyền và nhóm liên kết phụ. Component chỉ lo phần vỏ — nền, bo góc, đổ
+    bóng và khung giới hạn bề rộng; nội dung bên trong do nơi dùng tự dựng.
+    <span class="mt-2 block text-sm text-body-subtle"
+      >Figma chưa vẽ node cho Footer (<code>ol-modal-footer</code> và
+      <code>ol-drawer-footer</code> là thứ khác) — mã là nguồn.</span
+    >
+  </p>
+</header>
+
+<app-doc-khi-nao-dung
+  tomTat="Chân trang chứa bản quyền và nhóm liên kết phụ."
+  [nenDung]="[
+    'Liên kết phụ: điều khoản, liên hệ, hỗ trợ',
+    'Thông tin bản quyền, giấy phép',
+    'Trang công khai người dùng cuộn tới cuối',
+  ]"
+  [khongNen]="[
+    'Liên kết chính người dùng cần thấy ngay',
+    'Ứng dụng một màn hình không cuộn',
+    'Nội dung quan trọng bắt buộc đọc',
+  ]"
+  [dungThay]="[
+    { ten: 'Navbar', duong: '/navbar', vi: 'liên kết chính' },
+    { ten: 'Banner', duong: '/banner', vi: 'nội dung bắt buộc đọc' },
+  ]"
+/>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Vỏ dùng token <code class="font-mono">bg-neutral-primary</code> nên tự đổi theo chế độ tối.
+      Figma không có trang riêng cho chân trang.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Cuối trang giới thiệu · Cuối trang đăng nhập · Cuối bảng điều khiển giáo viên.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nội dung nên xếp theo hai cụm để phần bản quyền và nhóm liên kết tự giãn ra hai bên ở khổ
+      rộng, xếp chồng ở khổ hẹp.
+    </p>
+  </div>
+</div>
+
+<app-doc-example
+  title="1. Dùng cơ bản"
+  description="Bản quyền bên trái, nhóm liên kết bên phải; tự xếp chồng ở khổ hẹp."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <ol-footer>
+    <span class="text-sm text-body">© {{ namNay }} Ôn Luyện. Bảo lưu mọi quyền.</span>
+    <ul class="flex flex-wrap items-center gap-4 text-sm text-body mt-3 md:mt-0">
+      <li><a href="#" class="hover:underline">Giới thiệu</a></li>
+      <li><a href="#" class="hover:underline">Chính sách</a></li>
+      <li><a href="#" class="hover:underline">Liên hệ</a></li>
+    </ul>
+  </ol-footer>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Trải hết bề ngang (container=false)"
+  description="Tắt container khi trang đã có khung bao ngoài — chân trang sẽ không giới hạn bề ngang và không căn giữa nữa."
+  [htmlCode]="fullWidthHtml"
+  [tsCode]="basicTs"
+>
+  <ol-footer [container]="false">
+    <span class="text-sm text-body">© {{ namNay }} Ôn Luyện. Bảo lưu mọi quyền.</span>
+    <ul class="flex flex-wrap items-center gap-4 text-sm text-body mt-3 md:mt-0">
+      <li><a href="#" class="hover:underline">Điều khoản</a></li>
+      <li><a href="#" class="hover:underline">Trợ giúp</a></li>
+    </ul>
+  </ol-footer>
+</app-doc-example>
+
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-api-table componentName="FooterComponent (ol-footer)" [properties]="apiProperties" />
+  </div>
+</div>

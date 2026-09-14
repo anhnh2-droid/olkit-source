@@ -9,7 +9,11 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-export type ToggleSize = 'sm' | 'md' | 'lg';
+/**
+ * Cỡ theo Figma `ol-toggle` (#1149:54431): base 36x20, lg 44x24.
+ * Figma chỉ định nghĩa hai cỡ này nên thư viện cũng chỉ có hai.
+ */
+export type ToggleSize = 'base' | 'lg';
 export type ToggleColor = 'brand' | 'orange' | 'green' | 'red';
 
 let uniqueToggleId = 0;
@@ -32,8 +36,13 @@ export class ToggleComponent implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   readonly description = input<string>('');
-  readonly disabled = input<boolean>(false);
-  readonly size = input<ToggleSize>('md');
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
+  readonly size = input<ToggleSize>('base');
   readonly color = input<ToggleColor>('brand');
   readonly justifyBetween = input<boolean>(false);
   readonly id = input<string>('');
@@ -63,5 +72,7 @@ export class ToggleComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

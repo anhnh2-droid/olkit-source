@@ -37,28 +37,35 @@ export class DropdownItemComponent {
 
   readonly itemClick = output<MouseEvent>();
 
-  private readonly parentDropdown = inject(forwardRef(() => DropdownComponent), { optional: true });
+  private readonly parentDropdown = inject(
+    forwardRef(() => DropdownComponent),
+    { optional: true },
+  );
 
   readonly isItemActive = computed(() => this.selected() || this.active());
 
   readonly itemClasses = computed(() => {
     return [
-      'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium rounded-xl transition-colors cursor-pointer text-left whitespace-nowrap shrink-0',
+      'w-full flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer text-left whitespace-nowrap shrink-0',
       this.danger()
-        ? 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50'
+        ? 'text-fg-danger hover:bg-danger-soft'
         : this.isItemActive()
-          ? 'bg-brand-50 text-brand-700 font-semibold dark:bg-blue-950/50 dark:text-blue-300'
-          : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50 dark:text-gray-200 dark:hover:text-white dark:hover:bg-slate-800',
+          ? 'bg-brand-softer text-fg-brand-strong font-semibold'
+          : 'text-body hover:text-heading hover:bg-neutral-tertiary-medium',
       this.disabled() ? 'opacity-40 pointer-events-none cursor-not-allowed' : '',
-    ].filter(Boolean).join(' ');
+    ]
+      .filter(Boolean)
+      .join(' ');
   });
 
   handleClick(event: MouseEvent): void {
     if (this.disabled()) return;
     this.itemClick.emit(event);
-    if (this.parentDropdown && (this.parentDropdown.autoClose() === true || this.parentDropdown.autoClose() === 'inside')) {
+    if (
+      this.parentDropdown &&
+      (this.parentDropdown.autoClose() === true || this.parentDropdown.autoClose() === 'inside')
+    ) {
       this.parentDropdown.hide();
     }
   }
 }
-

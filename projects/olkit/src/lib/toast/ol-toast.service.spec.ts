@@ -1,7 +1,18 @@
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { OlToastService } from './ol-toast.service';
 
 describe('OlToastService', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let service: OlToastService;
 
   beforeEach(() => {
@@ -77,25 +88,24 @@ describe('OlToastService', () => {
       expect(toast.createdAt).toBeLessThanOrEqual(after);
     });
 
-    it('should auto-dismiss after duration', fakeAsync(() => {
+    it('should auto-dismiss after duration', () => {
       service.show({ message: 'Test', duration: 1000 });
 
       expect(service.toasts$().length).toBe(1);
 
-      tick(1000);
+      vi.advanceTimersByTime(1000);
 
       expect(service.toasts$().length).toBe(0);
-    }));
-
-    it('should not auto-dismiss when duration is 0', fakeAsync(() => {
+    });
+    it('should not auto-dismiss when duration is 0', () => {
       service.show({ message: 'Test', duration: 0 });
 
       expect(service.toasts$().length).toBe(1);
 
-      tick(10000);
+      vi.advanceTimersByTime(10000);
 
       expect(service.toasts$().length).toBe(1);
-    }));
+    });
   });
 
   describe('success()', () => {
@@ -191,9 +201,7 @@ describe('OlToastService', () => {
       service.clear('top-right');
 
       expect(service.toasts$().length).toBe(2);
-      expect(
-        service.toasts$().every(t => t.position === 'bottom-left')
-      ).toBe(true);
+      expect(service.toasts$().every((t) => t.position === 'bottom-left')).toBe(true);
     });
 
     it('should not affect other positions', () => {
@@ -201,7 +209,7 @@ describe('OlToastService', () => {
 
       const remaining = service.toasts$();
       expect(remaining.length).toBe(2);
-      expect(remaining.every(t => t.position === 'top-right')).toBe(true);
+      expect(remaining.every((t) => t.position === 'top-right')).toBe(true);
     });
   });
 
@@ -236,12 +244,8 @@ describe('OlToastService', () => {
       // Should still be 10 total (5 per position)
       expect(service.toasts$().length).toBe(10);
 
-      const topToasts = service
-        .toasts$()
-        .filter(t => t.position === 'top-right');
-      const bottomToasts = service
-        .toasts$()
-        .filter(t => t.position === 'bottom-left');
+      const topToasts = service.toasts$().filter((t) => t.position === 'top-right');
+      const bottomToasts = service.toasts$().filter((t) => t.position === 'bottom-left');
 
       expect(topToasts.length).toBe(5);
       expect(bottomToasts.length).toBe(5);
@@ -259,16 +263,16 @@ describe('OlToastService', () => {
       const newId = service.show({ message: 'Toast 5', position: 'top-right' });
 
       // First toast should be removed
-      expect(service.toasts$().find(t => t.id === ids[0])).toBeUndefined();
+      expect(service.toasts$().find((t) => t.id === ids[0])).toBeUndefined();
 
       // New toast should be present
-      expect(service.toasts$().find(t => t.id === newId)).toBeDefined();
+      expect(service.toasts$().find((t) => t.id === newId)).toBeDefined();
     });
   });
 
   describe('Toast with action', () => {
     it('should store action callback', () => {
-      const actionFn = jasmine.createSpy('actionFn');
+      const actionFn = vi.fn();
 
       service.show({
         message: 'Test',

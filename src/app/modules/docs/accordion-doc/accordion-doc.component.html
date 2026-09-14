@@ -1,12 +1,86 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Accordion (Xếp gọn)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3282:18777</span>
+    <app-figma-link nodeId="3282:18777" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3282:18777</span
+    >
   </div>
-  <p class="text-base text-body">
-    Thành phần xếp gọn hiển thị các danh mục câu hỏi thường gặp (FAQ), cấu hình bài học hoặc nội dung phân cấp thu gọn mượt mà.
+  <p class="text-base text-body leading-relaxed">
+    Thành phần xếp gọn hiển thị các danh mục câu hỏi thường gặp (FAQ), cấu hình bài học hoặc nội
+    dung phân cấp thu gọn mượt mà.
   </p>
 </header>
+
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Câu hỏi thường gặp ở trang giới thiệu · mục lục bài giảng gập theo chương · bộ lọc nhiều nhóm
+      trên trang tìm đề thi.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Đừng dùng cho nội dung người đọc <strong>cần thấy ngay</strong> — gập đi là thêm một lần bấm.
+      Nội dung quan trọng thì để mở sẵn bằng <code class="font-mono text-fg-brand">isOpen</code>.
+      Nhiều hơn 7–8 mục thì cân nhắc tách trang thay vì gập tiếp.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-accordion-item"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-accordion-item"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-accordion class="max-w-lg">
+    <ol-accordion-item
+      [title]="$any(pgState()['title'])"
+      [isOpen]="$any(pgState()['isOpen'])"
+      [disabled]="$any(pgState()['disabled'])"
+    >
+      Vào mục Bài tập, chọn bài rồi bấm Nộp. Sau khi nộp không sửa được nữa.
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Danh sách nhiều mục gập, mỗi mục có tiêu đề bấm được. Quản lý luôn việc mở một mục thì đóng mục khác."
+  [nenDung]="[
+    'Câu hỏi thường gặp, điều khoản, mục lục dài',
+    'Cần mở một mục tự đóng các mục còn lại',
+    'Muốn mở hoặc đóng tất cả bằng một nút',
+  ]"
+  [khongNen]="[
+    'Chỉ có đúng một khối cần ẩn hiện',
+    'Nội dung là các bước theo thứ tự có trạng thái',
+    'Người dùng cần thấy mọi nội dung cùng lúc để so sánh',
+  ]"
+  [dungThay]="[
+    { ten: 'Collapse', duong: '/collapse', vi: 'một khối, không cần tiêu đề' },
+    { ten: 'Stepper', duong: '/stepper', vi: 'các bước có thứ tự và trạng thái' },
+    { ten: 'Tabs', duong: '/tabs', vi: 'chuyển qua lại giữa vài nhóm ngang hàng' },
+  ]"
+/>
 
 <!-- 1. Default Accordion -->
 <app-doc-example
@@ -16,24 +90,34 @@
   [tsCode]="defaultAccordionTs"
 >
   <ol-accordion>
-    <ol-accordion-item title="Giáo viên có thể giao bài cho nhiều lớp cùng lúc không?" [(isOpen)]="item1Open">
+    <ol-accordion-item
+      title="Giáo viên có thể giao bài cho nhiều lớp cùng lúc không?"
+      [(isOpen)]="item1Open"
+    >
       <p class="mb-2 text-body">
-        Thầy cô có thể giao cùng một bài cho nhiều lớp chỉ trong vài thao tác, hệ thống tự tách kết quả theo từng lớp và từng học sinh.
+        Thầy cô có thể giao cùng một bài cho nhiều lớp chỉ trong vài thao tác, hệ thống tự tách kết
+        quả theo từng lớp và từng học sinh.
       </p>
+      <p class="text-body">Ngoài ra, bạn có thể hẹn giờ mở bài và đặt hạn nộp riêng cho mỗi lớp.</p>
+    </ol-accordion-item>
+
+    <ol-accordion-item
+      title="Ôn Luyện có dùng được trên điện thoại và máy tính bảng không?"
+      [(isOpen)]="item2Open"
+    >
       <p class="text-body">
-        Ngoài ra, bạn có thể hẹn giờ mở bài và đặt hạn nộp riêng cho mỗi lớp.
+        Hệ thống hỗ trợ đầy đủ trên trình duyệt web máy tính, điện thoại thông minh và máy tính bảng
+        thông qua ứng dụng di động iOS/Android.
       </p>
     </ol-accordion-item>
 
-    <ol-accordion-item title="Ôn Luyện có dùng được trên điện thoại và máy tính bảng không?" [(isOpen)]="item2Open">
+    <ol-accordion-item
+      title="Ôn Luyện có sẵn kho đề thi và bài tập mẫu không?"
+      [(isOpen)]="item3Open"
+    >
       <p class="text-body">
-        Hệ thống hỗ trợ đầy đủ trên trình duyệt web máy tính, điện thoại thông minh và máy tính bảng thông qua ứng dụng di động iOS/Android.
-      </p>
-    </ol-accordion-item>
-
-    <ol-accordion-item title="Ôn Luyện có sẵn kho đề thi và bài tập mẫu không?" [(isOpen)]="item3Open">
-      <p class="text-body">
-        Kho học liệu tích hợp sẵn hơn 100,000+ câu hỏi và đề thi chuẩn bám sát cấu trúc của Bộ GD&ĐT, bao gồm kỳ thi THPT, ĐGNL, ĐGTD.
+        Kho học liệu tích hợp sẵn hơn 100,000+ câu hỏi và đề thi chuẩn bám sát cấu trúc của Bộ
+        GD&ĐT, bao gồm kỳ thi THPT, ĐGNL, ĐGTD.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -49,12 +133,14 @@
   <ol-accordion variant="flush">
     <ol-accordion-item title="Tôi nhận hỗ trợ kỹ thuật Ôn Luyện ở đâu?" [isOpen]="true">
       <p class="text-body">
-        Bạn có thể liên hệ tổng đài hỗ trợ kỹ thuật hoặc gửi yêu cầu qua kênh chat trực tuyến 24/7 trên ứng dụng.
+        Bạn có thể liên hệ tổng đài hỗ trợ kỹ thuật hoặc gửi yêu cầu qua kênh chat trực tuyến 24/7
+        trên ứng dụng.
       </p>
     </ol-accordion-item>
     <ol-accordion-item title="Gặp lỗi khi làm bài thì báo cho ai?">
       <p class="text-body">
-        Mỗi câu hỏi đều có nút Báo lỗi trực tiếp, đội ngũ chuyên môn sẽ kiểm tra và phản hồi trong vòng 15 phút.
+        Mỗi câu hỏi đều có nút Báo lỗi trực tiếp, đội ngũ chuyên môn sẽ kiểm tra và phản hồi trong
+        vòng 15 phút.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -70,12 +156,14 @@
   <ol-accordion variant="separated">
     <ol-accordion-item title="Kho học liệu Ôn Luyện có những loại nào?" [isOpen]="true">
       <p class="text-body">
-        Gồm bài tập trắc nghiệm, đề thi thử bấm giờ, bài giảng video lý thuyết và lời giải chi tiết từng bước cho học sinh.
+        Gồm bài tập trắc nghiệm, đề thi thử bấm giờ, bài giảng video lý thuyết và lời giải chi tiết
+        từng bước cho học sinh.
       </p>
     </ol-accordion-item>
     <ol-accordion-item title="Tôi có thể đóng góp học liệu cho Ôn Luyện không?">
       <p class="text-body">
-        Ôn Luyện luôn chào đón thầy cô đóng góp học liệu chất lượng cao, có cơ chế xét duyệt và hỗ trợ nhuận bút minh bạch.
+        Ôn Luyện luôn chào đón thầy cô đóng góp học liệu chất lượng cao, có cơ chế xét duyệt và hỗ
+        trợ nhuận bút minh bạch.
       </p>
     </ol-accordion-item>
   </ol-accordion>
@@ -92,30 +180,42 @@
     <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1 (open(0))</ol-button>
     <ol-button size="sm" color="brand" (click)="programAcc.open(1)">Mở mục 2 (open(1))</ol-button>
     <ol-button size="sm" color="secondary" (click)="programAcc.toggle(1)">Toggle mục 2</ol-button>
-    <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()">Đóng tất cả</ol-button>
-    <ol-button size="sm" [outline]="true" color="success" (click)="programAcc.openAll()">Mở tất cả</ol-button>
+    <ol-button size="sm" [outline]="true" color="danger" (click)="programAcc.closeAll()"
+      >Đóng tất cả</ol-button
+    >
+    <ol-button size="sm" [outline]="true" color="success" (click)="programAcc.openAll()"
+      >Mở tất cả</ol-button
+    >
   </div>
 
   <ol-accordion #programAcc [multiple]="true">
     <ol-accordion-item itemId="sec-1" title="Mục A: Điều khiển từ xa bằng Actions">
-      <p class="text-body">
-        Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.
-      </p>
+      <p class="text-body">Nội dung mục A được kích hoạt theo hàm gọi trực tiếp từ code/button.</p>
     </ol-accordion-item>
     <ol-accordion-item itemId="sec-2" title="Mục B: Hỗ trợ chỉ mục index hoặc itemId tùy chọn">
       <p class="text-body">
-        Có thể gọi hàm <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">open(0)</code> theo số thứ tự hoặc <code class="text-brand-600 dark:text-brand-400 font-mono text-xs">open('sec-2')</code> theo định danh id.
+        Có thể gọi hàm
+        <code class="text-fg-brand font-mono text-xs">open(0)</code> theo số thứ tự hoặc
+        <code class="text-fg-brand font-mono text-xs">open('sec-2')</code> theo định danh id.
       </p>
     </ol-accordion-item>
   </ol-accordion>
 </app-doc-example>
 
 <!-- Section API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Accordion Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-accordion&gt;</code> và <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-accordion-item&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods)
+      cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-accordion&gt;</code
+      >
+      và
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-accordion-item&gt;</code
+      >.
     </p>
   </div>
 

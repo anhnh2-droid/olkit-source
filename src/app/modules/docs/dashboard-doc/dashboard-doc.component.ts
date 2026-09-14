@@ -44,7 +44,7 @@ export class DashboardDocComponent {
       path: '/buttons',
       description: 'Solid, outline, soft, ghost & size variants with full state styling.',
       badge: 'Core',
-      icon: 'plus-circle',
+      icon: 'add-circle',
       category: 'primitives',
     },
     {
@@ -181,16 +181,18 @@ export class DashboardDocComponent {
     {
       name: 'Accordion',
       path: '/accordion',
-      description: 'Collapsible content panels with smooth transitions and multiple expansion modes.',
+      description:
+        'Collapsible content panels with smooth transitions and multiple expansion modes.',
       icon: 'menu-dots',
       category: 'overlay',
     },
     {
       name: 'Speed Dial',
       path: '/speed-dial',
-      description: 'Floating action buttons that expand into a menu of shortcuts with rich animations.',
+      description:
+        'Floating action buttons that expand into a menu of shortcuts with rich animations.',
       badge: 'New',
-      icon: 'plus-circle',
+      icon: 'add-circle',
       category: 'overlay',
     },
     {

@@ -1,42 +1,118 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Các bước (Stepper)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 110:14549</span>
+    <app-figma-link nodeId="110:14549" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Hiển thị tiến độ quy trình nhiều bước, dẫn dắt người dùng qua các quy trình có cấu trúc như tạo đề thi, nộp bài kiểm tra, đăng ký tài khoản.
+    Hiển thị tiến độ quy trình nhiều bước, dẫn dắt người dùng qua các quy trình có cấu trúc như tạo
+    đề thi, nộp bài kiểm tra, đăng ký tài khoản.
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Luồng nhiều bước: đăng ký tài khoản · tạo đề thi · nộp hồ sơ · thiết lập lớp học lần đầu.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Chỉ dùng khi các bước <strong>thật sự tuần tự</strong>. Quá 5 bước thì người dùng nản — gom
+      bớt hoặc cho lưu nháp giữa chừng. Luôn cho quay lại bước trước; khoá bước đã xong là ép người
+      dùng làm lại từ đầu.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-stepper"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-stepper"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-stepper
+    [variant]="$any(pgState()['variant'])"
+    [orientation]="$any(pgState()['orientation'])"
+    [breakpoint]="$any(pgState()['breakpoint'])"
+    [currentStep]="$any(pgState()['currentStep'])"
+    [linear]="$any(pgState()['linear'])"
+    [clickable]="$any(pgState()['clickable'])"
+  >
+    <ol-step-item title="Thông tin" subtitle="Họ tên & Email" icon="user" />
+    <ol-step-item title="Cấu hình" subtitle="Mật khẩu" icon="lock" />
+    <ol-step-item title="Hoàn tất" subtitle="Kích hoạt" icon="check-circle" />
+  </ol-stepper>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Quy trình nhiều bước theo thứ tự, mỗi bước có trạng thái chưa làm / đang làm / xong."
+  [nenDung]="[
+    'Đăng ký, thanh toán, nộp hồ sơ nhiều bước',
+    'Người dùng cần biết còn bao nhiêu bước nữa',
+    'Bước sau phụ thuộc dữ liệu bước trước',
+  ]"
+  [khongNen]="[
+    'Các phần ngang hàng, xem theo thứ tự nào cũng được',
+    'Chỉ có hai bước — dùng một biểu mẫu là đủ',
+    'Không có khái niệm hoàn thành từng phần',
+  ]"
+  [dungThay]="[
+    { ten: 'Tabs', duong: '/tabs', vi: 'nhóm ngang hàng, không có thứ tự' },
+    { ten: 'Progress', duong: '/progress', vi: 'chỉ hiển thị phần trăm tiến độ' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn Thiết kế Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Mục đích sử dụng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Dùng ở các luồng: "Tạo đề DOCX", "Giao bài PDF", "Cấu hình bộ đề", đăng ký tài khoản và thanh toán gói học.
+      Dùng ở các luồng: "Tạo đề DOCX", "Giao bài PDF", "Cấu hình bộ đề", đăng ký tài khoản và thanh
+      toán gói học.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>6 Phân loại (Types)</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Hỗ trợ đầy đủ: <strong>Default</strong> (Số thứ tự), <strong>Only icons</strong>, <strong>Icons & text</strong>, <strong>With dots</strong>, <strong>Vertical</strong> và <strong>Cards</strong>.
+      Hỗ trợ đầy đủ: <strong>Default</strong> (Số thứ tự), <strong>Only icons</strong>,
+      <strong>Icons & text</strong>, <strong>With dots</strong>, <strong>Vertical</strong> và
+      <strong>Cards</strong>.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="check-circle" size="xs" class="text-amber-600" />
+      <ol-icon name="check-circle" size="xs" class="text-fg-warning" />
       <span>5 Trạng thái (States)</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Mỗi bước hỗ trợ 5 trạng thái trực quan: <strong>Initial</strong> (Chờ), <strong>Active</strong> (Hiện tại), <strong>Completed</strong> (Hoàn tất), <strong>Error</strong> (Lỗi), <strong>Disabled</strong> (Vô hiệu).
+      Mỗi bước hỗ trợ 5 trạng thái trực quan: <strong>Initial</strong> (Chờ),
+      <strong>Active</strong> (Hiện tại), <strong>Completed</strong> (Hoàn tất),
+      <strong>Error</strong> (Lỗi), <strong>Disabled</strong> (Vô hiệu).
     </p>
   </div>
 </div>
@@ -49,7 +125,7 @@
     [htmlCode]="defaultHtml"
     [tsCode]="defaultTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="defaultStep" variant="default">
         <ol-step-item title="Thông tin cá nhân" subtitle="Họ tên & Email" />
         <ol-step-item title="Cấu hình tài khoản" subtitle="Mật khẩu & Bảo mật" />
@@ -57,9 +133,9 @@
         <ol-step-item title="Hoàn tất" subtitle="Kích hoạt tài khoản" />
       </ol-stepper>
 
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-slate-800">
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-default-subtle">
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="defaultStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="defaultStep() === 0"
         >
@@ -67,7 +143,7 @@
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="defaultStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="defaultStep() === 3"
         >
@@ -85,24 +161,24 @@
     [htmlCode]="iconTextHtml"
     [tsCode]="iconTextTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="iconTextStep" variant="icons-text">
         <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" icon="user" />
-        <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="id" />
-        <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="card" />
+        <ol-step-item title="Hồ sơ giảng viên" subtitle="Văn bản gợi ý" icon="user-id" />
+        <ol-step-item title="Phương thức thanh toán" subtitle="Văn bản gợi ý" icon="credit-card" />
         <ol-step-item title="Xác nhận & Giao đề" subtitle="Văn bản gợi ý" icon="document-text" />
       </ol-stepper>
 
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-slate-800">
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-default-subtle">
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="iconTextStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="iconTextStep() === 0"
         >
           <span>← Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="iconTextStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="iconTextStep() === 3"
         >
@@ -119,24 +195,24 @@
     [htmlCode]="onlyIconsHtml"
     [tsCode]="onlyIconsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="onlyIconsStep" variant="only-icons">
         <ol-step-item title="Bước 1" icon="user" />
-        <ol-step-item title="Bước 2" icon="id" />
-        <ol-step-item title="Bước 3" icon="card" />
+        <ol-step-item title="Bước 2" icon="user-id" />
+        <ol-step-item title="Bước 3" icon="credit-card" />
         <ol-step-item title="Bước 4" icon="document-text" />
       </ol-stepper>
 
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-slate-800">
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-default-subtle">
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="onlyIconsStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="onlyIconsStep() === 0"
         >
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="onlyIconsStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="onlyIconsStep() === 3"
         >
@@ -153,7 +229,7 @@
     [htmlCode]="withDotsHtml"
     [tsCode]="withDotsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <ol-stepper [(currentStep)]="withDotsStep" variant="with-dots">
         <ol-step-item title="Thông tin cá nhân" subtitle="Văn bản gợi ý" />
         <ol-step-item title="Cấu hình tài khoản" subtitle="Văn bản gợi ý" />
@@ -161,16 +237,16 @@
         <ol-step-item title="Hoàn tất kích hoạt" subtitle="Văn bản gợi ý" />
       </ol-stepper>
 
-      <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-slate-800">
+      <div class="flex items-center justify-between mt-6 pt-4 border-t border-default-subtle">
         <ol-button
-          variant="outline"
+          [outline]="true"
           (click)="withDotsStep.update((v) => (v > 0 ? v - 1 : v))"
           [disabled]="withDotsStep() === 0"
         >
           <span>Trước</span>
         </ol-button>
         <ol-button
-          variant="primary"
+          color="brand"
           (click)="withDotsStep.update((v) => (v < 3 ? v + 1 : v))"
           [disabled]="withDotsStep() === 3"
         >
@@ -187,35 +263,54 @@
     [htmlCode]="verticalHtml"
     [tsCode]="verticalTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="col-span-1">
           <ol-stepper [(currentStep)]="verticalStep" variant="vertical">
-            <ol-step-item title="Thông tin cá nhân" subtitle="Họ tên, email, trường học" icon="user" />
-            <ol-step-item title="Tài liệu chuyên môn" subtitle="Bằng cấp & chứng chỉ" icon="id" />
-            <ol-step-item title="Cài đặt ngân hàng" subtitle="Tài khoản nhận thanh toán" icon="card" />
-            <ol-step-item title="Ký hợp đồng điện tử" subtitle="Xác thực eKYC" icon="document-text" />
+            <ol-step-item
+              title="Thông tin cá nhân"
+              subtitle="Họ tên, email, trường học"
+              icon="user"
+            />
+            <ol-step-item
+              title="Tài liệu chuyên môn"
+              subtitle="Bằng cấp & chứng chỉ"
+              icon="user-id"
+            />
+            <ol-step-item
+              title="Cài đặt ngân hàng"
+              subtitle="Tài khoản nhận thanh toán"
+              icon="credit-card"
+            />
+            <ol-step-item
+              title="Ký hợp đồng điện tử"
+              subtitle="Xác thực eKYC"
+              icon="document-text"
+            />
           </ol-stepper>
         </div>
-        <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex flex-col justify-between">
+        <div
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary flex flex-col justify-between"
+        >
           <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+            <h3 class="text-base font-bold text-heading dark:text-white mb-2">
               Bước {{ verticalStep() + 1 }}: Nội dung thao tác
             </h3>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
-              Thực hiện hoàn thành các thông tin yêu cầu cho bước hiện tại để kích hoạt bước tiếp theo.
+            <p class="text-sm text-body-subtle mb-6">
+              Thực hiện hoàn thành các thông tin yêu cầu cho bước hiện tại để kích hoạt bước tiếp
+              theo.
             </p>
           </div>
-          <div class="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-slate-800">
+          <div class="flex items-center gap-3 pt-4 border-t border-default-subtle">
             <ol-button
-              variant="outline"
+              [outline]="true"
               (click)="verticalStep.update((v) => (v > 0 ? v - 1 : v))"
               [disabled]="verticalStep() === 0"
             >
               <span>Quay lại</span>
             </ol-button>
             <ol-button
-              variant="primary"
+              color="brand"
               (click)="verticalStep.update((v) => (v < 3 ? v + 1 : v))"
               [disabled]="verticalStep() === 3"
             >
@@ -234,35 +329,50 @@
     [htmlCode]="cardsHtml"
     [tsCode]="cardsTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="col-span-1">
           <ol-stepper [(currentStep)]="cardsStep" variant="cards">
-            <ol-step-item title="Thông tin cơ bản" subtitle="Tên đề & Môn học" icon="document-text" />
-            <ol-step-item title="Cấu hình ma trận" subtitle="Mức độ nhận biết & Vận dụng" icon="layers" />
-            <ol-step-item title="Thời gian & Ca thi" subtitle="Thời lượng và giám sát" icon="clock" />
+            <ol-step-item
+              title="Thông tin cơ bản"
+              subtitle="Tên đề & Môn học"
+              icon="document-text"
+            />
+            <ol-step-item
+              title="Cấu hình ma trận"
+              subtitle="Mức độ nhận biết & Vận dụng"
+              icon="layers"
+            />
+            <ol-step-item
+              title="Thời gian & Ca thi"
+              subtitle="Thời lượng và giám sát"
+              icon="clock"
+            />
             <ol-step-item title="Xuất bản đề" subtitle="Tạo mã & link làm bài" icon="check" />
           </ol-stepper>
         </div>
-        <div class="col-span-1 md:col-span-2 p-6 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex flex-col justify-between">
+        <div
+          class="col-span-1 md:col-span-2 p-6 rounded-md border border-default bg-neutral-primary flex flex-col justify-between"
+        >
           <div>
-            <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2">
+            <h3 class="text-base font-bold text-heading dark:text-white mb-2">
               Chi tiết bước {{ cardsStep() + 1 }}
             </h3>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
-              Giao diện dạng thẻ Cards giúp người dùng dễ dàng theo dõi trạng thái từng bước trên thanh bên.
+            <p class="text-sm text-body-subtle mb-6">
+              Giao diện dạng thẻ Cards giúp người dùng dễ dàng theo dõi trạng thái từng bước trên
+              thanh bên.
             </p>
           </div>
-          <div class="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-slate-800">
+          <div class="flex items-center gap-3 pt-4 border-t border-default-subtle">
             <ol-button
-              variant="outline"
+              [outline]="true"
               (click)="cardsStep.update((v) => (v > 0 ? v - 1 : v))"
               [disabled]="cardsStep() === 0"
             >
               <span>Quay lại</span>
             </ol-button>
             <ol-button
-              variant="primary"
+              color="brand"
               (click)="cardsStep.update((v) => (v < 3 ? v + 1 : v))"
               [disabled]="cardsStep() === 3"
             >
@@ -281,8 +391,10 @@
     [htmlCode]="mobileHtml"
     [tsCode]="mobileTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
-      <div class="max-w-sm mx-auto p-4 border border-gray-200 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-900 shadow-xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
+      <div
+        class="max-w-sm mx-auto p-4 border border-default rounded-lg bg-neutral-primary shadow-xs"
+      >
         <ol-stepper [(currentStep)]="mobileStep" breakpoint="mobile">
           <ol-step-item title="Thông tin chung" />
           <ol-step-item title="Chọn ngân hàng câu hỏi" />
@@ -291,10 +403,10 @@
         </ol-stepper>
 
         <div class="py-6 text-center">
-          <p class="text-sm font-semibold text-gray-900 dark:text-white mb-1">
+          <p class="text-sm font-semibold text-heading dark:text-white mb-1">
             Nội dung bước {{ mobileStep() + 1 }}
           </p>
-          <p class="text-xs text-gray-500 dark:text-gray-400">
+          <p class="text-xs text-body-subtle">
             Giao diện tối ưu cho màn hình di động với thanh tiến độ phân đoạn.
           </p>
         </div>
@@ -302,7 +414,7 @@
         <div class="flex items-center justify-between">
           <ol-button
             size="sm"
-            variant="outline"
+            [outline]="true"
             (click)="mobileStep.update((v) => (v > 0 ? v - 1 : v))"
             [disabled]="mobileStep() === 0"
           >
@@ -310,7 +422,7 @@
           </ol-button>
           <ol-button
             size="sm"
-            variant="primary"
+            color="brand"
             (click)="mobileStep.update((v) => (v < 3 ? v + 1 : v))"
             [disabled]="mobileStep() === 3"
           >
@@ -328,43 +440,53 @@
     [htmlCode]="statesHtml"
     [tsCode]="statesTs"
   >
-    <div class="p-6 rounded-2xl border border-default bg-neutral-primary shadow-2xs">
+    <div class="p-6 rounded-lg border border-default bg-neutral-primary shadow-2xs">
       <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
         <!-- 1. Initial State -->
-        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-          <span class="text-xs font-bold text-gray-500 block mb-3 uppercase tracking-wider">1. Initial (Chờ)</span>
+        <div class="p-4 rounded-md border border-default bg-neutral-primary">
+          <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider"
+            >1. Initial (Chờ)</span
+          >
           <ol-stepper [currentStep]="0" [clickable]="false">
             <ol-step-item title="Văn bản gợi ý" subtitle="Trạng thái chờ" state="initial" />
           </ol-stepper>
         </div>
 
         <!-- 2. Active State -->
-        <div class="p-4 rounded-xl border border-brand-200 dark:border-blue-900 bg-brand-50/30 dark:bg-blue-950/20">
-          <span class="text-xs font-bold text-brand-600 block mb-3 uppercase tracking-wider">2. Active (Đang thực hiện)</span>
+        <div class="p-4 rounded-md border border-brand-subtle bg-brand-softer/30">
+          <span class="text-xs font-bold text-fg-brand block mb-3 uppercase tracking-wider"
+            >2. Active (Đang thực hiện)</span
+          >
           <ol-stepper [currentStep]="0" [clickable]="false">
             <ol-step-item title="Thông tin cá nhân" subtitle="Đang điền thông tin" state="active" />
           </ol-stepper>
         </div>
 
         <!-- 3. Completed State -->
-        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-          <span class="text-xs font-bold text-emerald-600 block mb-3 uppercase tracking-wider">3. Completed (Hoàn tất)</span>
+        <div class="p-4 rounded-md border border-default bg-neutral-primary">
+          <span class="text-xs font-bold text-fg-success block mb-3 uppercase tracking-wider"
+            >3. Completed (Hoàn tất)</span
+          >
           <ol-stepper [currentStep]="0" [clickable]="false">
             <ol-step-item title="Xác thực OTP" subtitle="Đã hoàn thành" state="completed" />
           </ol-stepper>
         </div>
 
         <!-- 4. Error State -->
-        <div class="p-4 rounded-xl border border-red-200 dark:border-red-950 bg-red-50/30 dark:bg-red-950/20">
-          <span class="text-xs font-bold text-red-600 block mb-3 uppercase tracking-wider">4. Error (Có lỗi)</span>
+        <div class="p-4 rounded-md border border-danger-subtle bg-danger-soft/30/20">
+          <span class="text-xs font-bold text-fg-danger block mb-3 uppercase tracking-wider"
+            >4. Error (Có lỗi)</span
+          >
           <ol-stepper [currentStep]="0" [clickable]="false">
             <ol-step-item title="Thanh toán" subtitle="Thất bại, thử lại" state="error" />
           </ol-stepper>
         </div>
 
         <!-- 5. Disabled State -->
-        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 opacity-60">
-          <span class="text-xs font-bold text-gray-400 block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
+        <div class="p-4 rounded-md border border-default bg-neutral-secondary/50 opacity-60">
+          <span class="text-xs font-bold text-fg-disabled block mb-3 uppercase tracking-wider"
+            >5. Disabled (Vô hiệu)</span
+          >
           <ol-stepper [currentStep]="0" [clickable]="false">
             <ol-step-item title="Xuất bản đề" subtitle="Chưa mở khóa" [disabled]="true" />
           </ol-stepper>
@@ -380,15 +502,19 @@
     [htmlCode]="fullFlowHtml"
     [tsCode]="fullFlowTs"
   >
-    <div class="border border-default rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-xs">
+    <div class="border border-default rounded-lg bg-neutral-primary p-6 shadow-xs">
       <ol-stepper [(currentStep)]="fullFlowStep" [linear]="false">
         <!-- Bước 1 -->
         <ol-step-item title="Thông tin chung" subtitle="Cấu hình tên đề & môn học">
-          <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-            <h4 class="font-bold text-gray-900 dark:text-white mb-2">1. Cấu hình thông tin cơ bản</h4>
-            <p class="text-sm text-gray-500 mb-6">Nhập tên đề thi, khối lớp và thời lượng thi quy định.</p>
+          <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+            <h4 class="font-bold text-heading dark:text-white mb-2">
+              1. Cấu hình thông tin cơ bản
+            </h4>
+            <p class="text-sm text-body-subtle mb-6">
+              Nhập tên đề thi, khối lớp và thời lượng thi quy định.
+            </p>
             <div class="flex justify-end">
-              <ol-button variant="primary" (click)="fullFlowStep.set(1)">
+              <ol-button color="brand" (click)="fullFlowStep.set(1)">
                 <span>Tiếp tục: Chọn câu hỏi</span>
                 <ol-icon name="chevron-right" size="xs" class="ml-1" />
               </ol-button>
@@ -398,12 +524,16 @@
 
         <!-- Bước 2 -->
         <ol-step-item title="Ngân hàng câu hỏi" subtitle="Ma trận & phân loại câu">
-          <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-            <h4 class="font-bold text-gray-900 dark:text-white mb-2">2. Thiết lập ma trận câu hỏi</h4>
-            <p class="text-sm text-gray-500 mb-6">Chọn số lượng câu nhận biết, thông hiểu, vận dụng.</p>
+          <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+            <h4 class="font-bold text-heading dark:text-white mb-2">
+              2. Thiết lập ma trận câu hỏi
+            </h4>
+            <p class="text-sm text-body-subtle mb-6">
+              Chọn số lượng câu nhận biết, thông hiểu, vận dụng.
+            </p>
             <div class="flex justify-between">
-              <ol-button variant="outline" (click)="fullFlowStep.set(0)">Quay lại</ol-button>
-              <ol-button variant="primary" (click)="fullFlowStep.set(2)">
+              <ol-button [outline]="true" (click)="fullFlowStep.set(0)">Quay lại</ol-button>
+              <ol-button color="brand" (click)="fullFlowStep.set(2)">
                 <span>Tiếp tục: Cài đặt ca thi</span>
                 <ol-icon name="chevron-right" size="xs" class="ml-1" />
               </ol-button>
@@ -413,12 +543,16 @@
 
         <!-- Bước 3 -->
         <ol-step-item title="Cài đặt ca thi" subtitle="Thời gian & giám sát">
-          <div class="p-6 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-            <h4 class="font-bold text-gray-900 dark:text-white mb-2">3. Thiết lập thời gian & mã bảo mật</h4>
-            <p class="text-sm text-gray-500 mb-6">Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.</p>
+          <div class="p-6 bg-neutral-secondary/50 rounded-lg border border-default">
+            <h4 class="font-bold text-heading dark:text-white mb-2">
+              3. Thiết lập thời gian & mã bảo mật
+            </h4>
+            <p class="text-sm text-body-subtle mb-6">
+              Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.
+            </p>
             <div class="flex justify-between">
-              <ol-button variant="outline" (click)="fullFlowStep.set(1)">Quay lại</ol-button>
-              <ol-button variant="primary" (click)="fullFlowStep.set(3)">
+              <ol-button [outline]="true" (click)="fullFlowStep.set(1)">Quay lại</ol-button>
+              <ol-button color="brand" (click)="fullFlowStep.set(3)">
                 <span>Hoàn tất & Xuất bản</span>
                 <ol-icon name="check" size="xs" class="ml-1" />
               </ol-button>
@@ -428,13 +562,19 @@
 
         <!-- Bước 4 -->
         <ol-step-item title="Hoàn tất" subtitle="Kiểm tra & Giao đề">
-          <div class="p-8 text-center bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-gray-200 dark:border-slate-800">
-            <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+          <div class="p-8 text-center bg-neutral-secondary/50 rounded-lg border border-default">
+            <div
+              class="w-14 h-14 bg-success-soft text-fg-success rounded-full flex items-center justify-center mx-auto mb-3"
+            >
               <ol-icon name="check" size="lg" />
             </div>
-            <h4 class="text-lg font-bold text-gray-900 dark:text-white">Xuất bản đề thi thành công!</h4>
-            <p class="text-sm text-gray-500 mt-1 mb-4">Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.</p>
-            <ol-button variant="outline" (click)="fullFlowStep.set(0)">Tạo đề mới</ol-button>
+            <h4 class="text-lg font-bold text-heading dark:text-white">
+              Xuất bản đề thi thành công!
+            </h4>
+            <p class="text-sm text-body-subtle mt-1 mb-4">
+              Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.
+            </p>
+            <ol-button [outline]="true" (click)="fullFlowStep.set(0)">Tạo đề mới</ol-button>
           </div>
         </ol-step-item>
       </ol-stepper>
@@ -446,12 +586,33 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Stepper API Reference</h2>
-    <app-doc-api-table componentName="StepperComponent (ol-stepper)" [properties]="stepperApiProperties" />
+    <app-doc-variant-matrix
+      title="Ma trận Variant × Orientation"
+      description="Sáu kiểu × hai hướng xếp. variant=vertical đã tự xếp dọc nên hai cột của hàng đó ra hình giống nhau."
+      rowLabel="Variant / Orientation"
+      [rows]="matrixVariants"
+      [columns]="matrixOrientations"
+      [rowHints]="stepperVariantHints"
+    >
+      <ng-template #cell let-bienThe let-huong="col">
+        <ol-stepper [variant]="$any(bienThe)" [orientation]="$any(huong)" [currentStep]="1">
+          <ol-step-item title="Bước 1" icon="user" />
+          <ol-step-item title="Bước 2" icon="check-circle" />
+        </ol-stepper>
+      </ng-template>
+    </app-doc-variant-matrix>
+
+    <app-doc-api-table
+      componentName="StepperComponent (ol-stepper)"
+      [properties]="stepperApiProperties"
+    />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Step Item API Reference</h2>
-    <app-doc-api-table componentName="StepItemComponent (ol-step-item)" [properties]="stepItemApiProperties" />
+    <app-doc-api-table
+      componentName="StepItemComponent (ol-step-item)"
+      [properties]="stepItemApiProperties"
+    />
   </div>
 </div>
-

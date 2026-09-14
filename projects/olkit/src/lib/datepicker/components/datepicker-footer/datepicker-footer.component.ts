@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
+import { IconComponent } from '../../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { DatepickerStateService } from '../../services/datepicker-state.service';
 import { formatDate } from '../../utils/date-utils';
@@ -6,7 +7,7 @@ import { formatDate } from '../../utils/date-utils';
 @Component({
   selector: 'ol-datepicker-footer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './datepicker-footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -26,7 +27,8 @@ export class DatepickerFooterComponent {
     if (start && end) {
       const startStr = formatDate(start, 'DD/MM/YYYY');
       const endStr = formatDate(end, 'DD/MM/YYYY');
-      const diffDays = Math.round(Math.abs(end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+      const diffDays =
+        Math.round(Math.abs(end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
       return `${startStr} - ${endStr} (${diffDays} ngày)`;
     } else if (start) {
       const startStr = formatDate(start, 'DD/MM/YYYY');

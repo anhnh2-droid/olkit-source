@@ -8,9 +8,14 @@ export * from './lib/accordion';
 
 // 2. Alert
 export * from './lib/alert';
-export { AlertComponent, type AlertColor } from './lib/alert/alert.component';
 
 // 3. Avatar
+export * from './lib/command/command.component';
+export * from './lib/scroll-area/scroll-area.component';
+export * from './lib/alert-dialog/alert-dialog.component';
+export * from './lib/separator/separator.component';
+export * from './lib/aspect-ratio/aspect-ratio.component';
+export * from './lib/empty/empty.component';
 export * from './lib/avatar/avatar.component';
 export * from './lib/avatar/avatar-group.component';
 
@@ -49,21 +54,30 @@ export * from './lib/datepicker';
 
 // 14. Drawer
 export * from './lib/drawer/drawer.component';
+export * from './lib/drawer/drawer-header.component';
+export * from './lib/drawer/drawer-footer.component';
 
 // 15. Dropdown
 export * from './lib/dropdown/dropdown.component';
 export * from './lib/dropdown/dropdown-item.component';
+export * from './lib/dropdown/dropdown-header.component';
 
 // 16. Footer
 export * from './lib/footer/footer.component';
 
 // 17. Forms
+export * from './lib/forms/label/label.component';
+export * from './lib/forms/helper/helper.component';
+export * from './lib/forms/checkbox-radio-form/checkbox-radio-form.component';
+export * from './lib/forms/checkbox-radio-group/checkbox-radio-group.component';
 export * from './lib/forms/input/input.component';
 export * from './lib/forms/textarea/textarea.component';
 export * from './lib/forms/select/select.component';
 export * from './lib/forms/checkbox/checkbox.component';
 export * from './lib/forms/radio/radio.component';
 export * from './lib/forms/toggle/toggle.component';
+export * from './lib/forms/toggle-input/toggle-input.component';
+export * from './lib/forms/toggle-group/toggle-group.component';
 export * from './lib/forms/file-input/file-input.component';
 export * from './lib/forms/range/range.component';
 export * from './lib/forms/floating-label/floating-label.component';
@@ -83,6 +97,8 @@ export * from './lib/list-group/list-group-item.component';
 
 // 20. Modal
 export * from './lib/modal/modal.component';
+export * from './lib/modal/modal-header.component';
+export * from './lib/modal/modal-footer.component';
 
 // 21. Navbar
 export * from './lib/navbar/navbar.component';
@@ -94,6 +110,7 @@ export * from './lib/pagination/pagination.component';
 
 // 23. Popover
 export * from './lib/popover/popover.component';
+export * from './lib/popover/popover-content.component';
 
 // 24. Progress
 export * from './lib/progress/progress.component';
@@ -128,11 +145,9 @@ export * from './lib/timeline/timeline.component';
 export * from './lib/timeline/timeline-item.component';
 
 // 33. Toast
-export * from './lib/toast/toast.component';
 export * from './lib/toast';
 
 // 34. Tooltip
-export * from './lib/tooltip/tooltip.component';
 export * from './lib/tooltip';
 
 // 35. Icon & Vector Asset System
@@ -170,4 +185,6 @@ export * from './lib/gallery/gallery-item.component';
 // 43. Jumbotron
 export * from './lib/jumbotron/jumbotron.component';
 
-
+// 44. Hạ tầng dùng chung — trước đây không export nên ol-backdrop,
+// FocusTrapService và PositioningService không dùng được từ ngoài.
+export * from './lib/shared';

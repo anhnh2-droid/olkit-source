@@ -1,8 +1,25 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { AvatarComponent, AvatarGroupComponent, AvatarSize, AvatarStatus } from '@edmicro/olkit';
+import {
+  AvatarComponent,
+  AvatarGroupComponent,
+  AvatarSize,
+  AvatarStatus,
+  IconComponent,
+} from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 interface DemoUser {
   id: string;
@@ -16,23 +33,147 @@ interface DemoUser {
 @Component({
   selector: 'app-avatar-doc',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, AvatarGroupComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    AvatarComponent,
+    AvatarGroupComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocVariantMatrixComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
+  ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocComponent {
-  readonly demoImg = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg2 = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg3 = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg4 = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80';
-  readonly demoImg5 = 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80';
+  /**
+   * KHÔNG có control `helper`/`showHelper`: chúng chỉ hiện ở bố cục avatar kèm
+   * chú thích, mà mẫu playground là avatar đơn. Đo DOM: đổi `helper` mà chữ
+   * trong `ol-avatar` không đổi ("NL" trước và sau) — control hứa suông.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'text', type: 'text', value: 'NL', default: '', hint: 'Chữ viết tắt khi không có ảnh' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'shape',
+      type: 'select',
+      options: ['circle', 'rounded'],
+      value: 'circle',
+      default: 'circle',
+    },
+    {
+      name: 'status',
+      type: 'select',
+      options: ['online', 'offline', 'busy', 'away', 'alternative'],
+      value: 'online',
+      default: '',
+    },
+    {
+      name: 'statusPosition',
+      type: 'select',
+      options: ['bottom-right', 'top-right'],
+      value: 'bottom-right',
+      default: 'bottom-right',
+    },
+    { name: 'bordered', type: 'boolean', value: false, default: false },
+    { name: 'initials', type: 'text', value: '', default: '' },
+    { name: 'name', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  /**
+   * Bảy giá trị `AvatarSize`, đo trên DOM (cổng 4219): 2xs chưa xuất hiện ở ví
+   * dụ nào nên ma trận là chỗ đầu tiên bày nó. Đo đủ bảy hàng:
+   * 14 · 18 · 24 · 32 · 44 · 56 · 64 px — **không cái nào trùng nhau**, khác
+   * với `BadgeSize` (khai 3, thật 2).
+   */
+  readonly matrixSizes = ['2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl'];
+
+  /** `circle` → bo 9999px, `rounded` → bo 16px (đo DOM). */
+  readonly matrixShapes = ['circle', 'rounded'];
+
+  readonly matrixStatuses = ['online', 'offline', 'busy', 'away', 'alternative'];
+
+  readonly sizeHints: Record<string, string> = {
+    '2xs': '14px — chưa dùng ở ví dụ nào, ma trận là chỗ đầu tiên bày',
+    xs: '18px — trong dòng chữ',
+    sm: '24px — danh sách dày',
+    base: '32px — mặc định',
+    lg: '44px — thẻ hồ sơ',
+    xl: '56px — đầu trang cá nhân',
+    '2xl': '64px — trang hồ sơ đầy đủ',
+  };
+
+  readonly statusHints: Record<string, string> = {
+    online: 'Đang hoạt động',
+    offline: 'Ngoại tuyến',
+    busy: 'Bận, không làm phiền',
+    away: 'Tạm vắng',
+    alternative: 'Trạng thái tuỳ ngữ cảnh',
+  };
+
+  readonly demoImg =
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg2 =
+    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg3 =
+    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg4 =
+    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80';
+  readonly demoImg5 =
+    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80';
 
   readonly removableMembers = signal<DemoUser[]>([
-    { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
-    { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
-    { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
-    { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
-    { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+    {
+      id: '1',
+      name: 'Jese Leos',
+      email: 'jese@onluyen.vn',
+      role: 'Giáo viên',
+      avatar: this.demoImg,
+      status: 'online',
+    },
+    {
+      id: '2',
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      role: 'Giáo viên',
+      avatar: this.demoImg2,
+      status: 'online',
+    },
+    {
+      id: '3',
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg3,
+      status: 'offline',
+    },
+    {
+      id: '4',
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg4,
+      status: 'alternative',
+    },
+    {
+      id: '5',
+      name: 'Leslie Livingston',
+      email: 'leslie@onluyen.vn',
+      role: 'Học sinh',
+      avatar: this.demoImg5,
+      status: 'online',
+    },
   ]);
 
   removeMember(id: string): void {
@@ -41,11 +182,46 @@ export class AvatarDocComponent {
 
   resetMembers(): void {
     this.removableMembers.set([
-      { id: '1', name: 'Jese Leos', email: 'jese@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg, status: 'online' },
-      { id: '2', name: 'Bonnie Green', email: 'bonnie@onluyen.vn', role: 'Giáo viên', avatar: this.demoImg2, status: 'online' },
-      { id: '3', name: 'Neil Sims', email: 'neil@onluyen.vn', role: 'Học sinh', avatar: this.demoImg3, status: 'offline' },
-      { id: '4', name: 'Roberta Casas', email: 'roberta@onluyen.vn', role: 'Học sinh', avatar: this.demoImg4, status: 'alternative' },
-      { id: '5', name: 'Leslie Livingston', email: 'leslie@onluyen.vn', role: 'Học sinh', avatar: this.demoImg5, status: 'online' },
+      {
+        id: '1',
+        name: 'Jese Leos',
+        email: 'jese@onluyen.vn',
+        role: 'Giáo viên',
+        avatar: this.demoImg,
+        status: 'online',
+      },
+      {
+        id: '2',
+        name: 'Bonnie Green',
+        email: 'bonnie@onluyen.vn',
+        role: 'Giáo viên',
+        avatar: this.demoImg2,
+        status: 'online',
+      },
+      {
+        id: '3',
+        name: 'Neil Sims',
+        email: 'neil@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg3,
+        status: 'offline',
+      },
+      {
+        id: '4',
+        name: 'Roberta Casas',
+        email: 'roberta@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg4,
+        status: 'alternative',
+      },
+      {
+        id: '5',
+        name: 'Leslie Livingston',
+        email: 'leslie@onluyen.vn',
+        role: 'Học sinh',
+        avatar: this.demoImg5,
+        status: 'online',
+      },
     ]);
   }
 
@@ -130,9 +306,11 @@ export class MyAvatarComponent {}`;
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      type: "'2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích cỡ avatar: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px).',
+      description:
+        'Bảy kích cỡ, đo trên DOM: 2xs (14px), xs (18px), sm (24px), base (32px), ' +
+        'lg (44px), xl (56px), 2xl (64px).',
     },
     {
       name: 'shape',
@@ -175,9 +353,9 @@ export class MyAvatarComponent {}`;
   readonly avatarGroupApiProperties: DocApiProperty[] = [
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      type: "'2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl'",
       default: "'base'",
-      description: 'Kích thước đồng bộ cho tất cả avatar trong nhóm.',
+      description: 'Kích thước đồng bộ cho tất cả avatar trong nhóm. Cùng kiểu AvatarSize.',
     },
     {
       name: 'counter',
@@ -195,4 +373,3 @@ export class MyAvatarComponent {}`;
     },
   ];
 }
-

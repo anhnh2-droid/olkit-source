@@ -1,42 +1,71 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu Đồ Thống Kê & Trực Quan Hóa (Charts)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3304:2282</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Biểu Đồ Thống Kê & Trực Quan Hóa (Charts)
+    </h1>
+    <app-figma-link nodeId="3304:2282" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3304:2282</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Hệ thống 15 loại biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode, tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và theo dõi tiến độ.
+    Hệ thống 15 loại biểu đồ chuẩn SVG thuần phản ứng nhanh (Zero-dependency), hỗ trợ Dark mode,
+    tương tác tooltip mượt mà, phục vụ đầy đủ các nghiệp vụ phân tích học tập, thống kê điểm số và
+    theo dõi tiến độ.
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Biểu đồ trực quan hoá số liệu."
+  [nenDung]="[
+    'So sánh nhiều số, thấy xu hướng theo thời gian',
+    'Người đọc cần nắm bức tranh chung, không phải từng số',
+    'Dữ liệu có nhiều điểm, đọc bảng sẽ mệt',
+  ]"
+  [khongNen]="[
+    'Chỉ có hai ba con số',
+    'Người đọc cần giá trị chính xác từng ô',
+    'Dữ liệu không có quan hệ so sánh',
+  ]"
+  [dungThay]="[
+    { ten: 'Table', duong: '/table', vi: 'cần giá trị chính xác' },
+    { ten: 'Progress', duong: '/progress', vi: 'chỉ một tỉ lệ hoàn thành' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Thư viện biểu đồ chuẩn SVG zero-dependency nhẹ nhàng, tương thích hoàn hảo mọi kích thước màn hình và hỗ trợ tương tác hover/tooltip.
+      Thư viện biểu đồ chuẩn SVG zero-dependency nhẹ nhàng, tương thích hoàn hảo mọi kích thước màn
+      hình và hỗ trợ tương tác hover/tooltip.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bảng phân tích phổ điểm thi thử · Báo cáo tiến độ học tập tuần/tháng · Bản đồ phân bố câu hỏi đúng/sai theo chuyên đề.
+      Bảng phân tích phổ điểm thi thử · Báo cáo tiến độ học tập tuần/tháng · Bản đồ phân bố câu hỏi
+      đúng/sai theo chuyên đề.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng đúng màu sắc semantic: Xanh lá cho Đúng, Đỏ cho Sai, Xanh Navy cho thương hiệu và Vàng cam cho Cảnh báo.
+      Sử dụng đúng màu sắc semantic: Xanh lá cho Đúng, Đỏ cho Sai, Xanh Navy cho thương hiệu và Vàng
+      cam cho Cảnh báo.
     </p>
   </div>
 </div>
@@ -58,6 +87,7 @@
       yAxisTitle="Điểm số"
       [categories]="lineCategories"
       [series]="lineSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -78,6 +108,7 @@
       yAxisTitle="Thứ hạng"
       [categories]="stepLineCategories"
       [series]="stepLineSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -99,6 +130,7 @@
       yAxisTitle="Số câu"
       [categories]="colCategories"
       [series]="colSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -120,6 +152,7 @@
       yAxisTitle="Tổng câu"
       [categories]="colCategories"
       [series]="colSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -139,6 +172,7 @@
       unit="%"
       [categories]="hbarCategories"
       [series]="hbarSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -158,6 +192,7 @@
       unit=" đ"
       [categories]="divergingCategories"
       [series]="divergingSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -176,6 +211,7 @@
       subtitle="Biểu đồ tròn truyền thống (Pie Chart)"
       unit=" câu"
       [dataPoints]="pieData"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -194,6 +230,7 @@
       subtitle="Vành khuyên (Donut Chart) 50 câu trắc nghiệm"
       unit=" câu"
       [dataPoints]="pieData"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -212,6 +249,7 @@
       subtitle="Hoa hồng Nightingale Rose"
       unit=" phút"
       [dataPoints]="roseData"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -231,6 +269,7 @@
       unit=" điểm"
       [indicators]="radarIndicators"
       [series]="radarSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -249,6 +288,7 @@
       subtitle="Đã hoàn thành 85/100 điểm mục tiêu"
       [value]="85"
       [max]="100"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -268,6 +308,7 @@
       [value]="24"
       [max]="30"
       unit=" ngày"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -287,6 +328,7 @@
       xAxisTitle="Thời gian (phút)"
       yAxisTitle="Điểm số"
       [scatterSeries]="scatterSeries"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -304,6 +346,7 @@
       title="Bản đồ nhiệt tần suất học tập theo tuần"
       subtitle="Số lượng bài làm theo từng khung giờ trong 7 ngày"
       [heatmapData]="heatmapData"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -324,6 +367,7 @@
       xAxisTitle="Đợt thi"
       yAxisTitle="Điểm số"
       [boxplotData]="boxplotData"
+      [headingLevel]="3"
     ></ol-chart>
   </div>
 </app-doc-example>
@@ -336,20 +380,25 @@
   [tsCode]="emptyStateTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-        <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm"
+    >
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
-      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+      <p class="text-xs text-body-subtle mb-3">
         Dữ liệu biểu đồ sẽ xuất hiện sau khi hoàn thành bài thi.
       </p>
       <ol-button color="brand" size="xs">Bắt đầu làm bài</ol-button>
     </div>
 
-    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
+    <div class="w-full h-56 bg-neutral-quaternary rounded-md animate-pulse"></div>
   </div>
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API ChartComponent (Full Specs)" [properties]="chartApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API ChartComponent (Full Specs)"
+  [properties]="chartApiProperties"
+></app-doc-api-table>

@@ -1,0 +1,159 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import { IconComponent } from '../../icon/icon.component';
+import { IconShapeComponent } from '../../icon-shape/icon-shape.component';
+import { HelperComponent } from '../helper/helper.component';
+import { LabelComponent } from '../label/label.component';
+
+/** Ô điều khiển đứng đầu hàng. `none` cho thẻ chọn không hiện ô nào. */
+export type ChoiceControl = 'checkbox' | 'radio' | 'none';
+
+/** Ô đứng trước hay sau phần nội dung. Figma để trước ở thẻ chữ, sau ở thẻ icon. */
+export type ChoiceControlPosition = 'start' | 'end';
+
+/** Phần dẫn đầu nằm TRÊN chữ (`vertical`) hay BÊN chữ (`horizontal`). */
+export type ChoiceLayout = 'horizontal' | 'vertical';
+
+/**
+ * Khung ngoài: `card` là thẻ có viền đệm 16px, `chip` là thẻ nhỏ đệm 8/12px
+ * (Figma `Type=Simple`), `bare` là không khung, `pill` là ô tròn 36px chỉ chứa
+ * icon hoặc một chữ.
+ */
+export type ChoiceShape = 'card' | 'chip' | 'bare' | 'pill';
+
+/**
+ * Một lựa chọn dạng thẻ — khớp Figma `ol-checkbox-radio-form` (#1149:54726).
+ *
+ * Figma khai 53 variant, nhưng đó là **18 `Type` × 3 `Status`**, mà `Status`
+ * (`Initial|Hover|Checked`) là ba trạng thái CSS chứ không phải ba API. Phần
+ * cần dựng thật là 18 kiểu.
+ *
+ * 18 kiểu ấy khác nhau ở bốn chỗ độc lập, nên ở đây tách thành bốn trục thay vì
+ * một trục `type` 18 giá trị — tổ hợp được nhiều hơn mà ít input hơn. Cùng lối
+ * `ol-toggle-input` đã làm.
+ *
+ *   `control`         hiện ô đánh dấu, ô tròn, hay không ô nào
+ *   `controlPosition` ô đứng trước hay sau nội dung
+ *   `layout`          phần dẫn đầu nằm trên chữ hay bên chữ
+ *   `shape`           thẻ có viền, không khung, hay ô tròn
+ *
+ * Đo từ Figma cho `shape='card'`: đệm 16px, bo 12px, viền 1px, cách nhau 10px.
+ * Ba trạng thái nền/viền:
+ *
+ *   thường  `bg-neutral-primary-soft`    + `border-default`
+ *   di chuột `bg-neutral-secondary-medium` + `border-default-medium`
+ *   đã chọn  `bg-brand-softer`            + `border-brand-subtle`
+ *
+ * **Figma tự mâu thuẫn, không có bản đúng để theo:**
+ * - Sáu kiểu (`Left checkbox card`, `Icon & text`, `Advanced`, `Payment`,
+ *   `Icon & toggle`, `Bordered left input`) để `Status=Checked` **y hệt**
+ *   `Initial`, tức chưa vẽ trạng thái đã chọn. Ở đây áp luật chung cho cả 18.
+ * - Riêng `Bordered left input` khi chọn dùng `border-brand` đậm hơn
+ *   `border-brand-subtle` của mười một kiểu kia.
+ * - Khoảng cách nhãn↔gợi ý là 2px ở `Left checkbox card` nhưng 4px ở
+ *   `With side icon & text`. Dùng 4px cho cả hai, cùng cách `ol-toggle-input`.
+ * - `Type=Color`, `Type=Rating`, `Type=Dots & text` nền `#FFFFFF` **không bound
+ *   biến nào** — hex trần, không có token để bám.
+ *
+ * **Bốn kiểu chưa làm, có lý do:**
+ * `Rating` đã có `ol-rating`; `Color` và `Dots & text` là ô màu và chấm màu,
+ * không có nhãn/gợi ý nên không cùng component; `Icon & toggle` cần lồng
+ * `ol-toggle` mà `ol-toggle` tự dựng thẻ `<label>` — lồng hai `<label>` là HTML
+ * hỏng. Bốn kiểu này để lô sau.
+ */
+@Component({
+  selector: 'ol-checkbox-radio-form',
+  standalone: true,
+  imports: [NgTemplateOutlet, IconComponent, IconShapeComponent, LabelComponent, HelperComponent],
+  templateUrl: './checkbox-radio-form.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CheckboxRadioFormComponent {
+  readonly checked = model<boolean>(false);
+  readonly disabled = model<boolean>(false);
+
+  readonly control = input<ChoiceControl>('checkbox');
+  readonly controlPosition = input<ChoiceControlPosition>('start');
+  readonly layout = input<ChoiceLayout>('horizontal');
+  readonly shape = input<ChoiceShape>('card');
+
+  /** Figma canh giữa ở `Icons & text` và `Payment`, canh đầu ở các kiểu còn lại. */
+  readonly align = input<'start' | 'center'>('start');
+
+  readonly label = input<string>('');
+  readonly helper = input<string>('');
+
+  /** Con số cuối nhãn — Figma `ol-label-choice` variant `With number`. */
+  readonly number = input<string | number | null>(null);
+
+  /** Tên icon dẫn đầu. Rỗng thì không render phần dẫn đầu. */
+  readonly icon = input<string>('');
+
+  /** Bọc icon trong `ol-icon-shape` 36px (Figma `With side icon & text`). */
+  readonly iconBoxed = input<boolean>(false);
+
+  /** Tên nhóm cho ô tròn — cùng `name` thì chỉ chọn được một. */
+  readonly name = input<string>('');
+  readonly value = input<string>('');
+
+  readonly inputId = input<string>('');
+
+  readonly changed = output<boolean>();
+
+  /** `none` vẫn phải bấm được, nên hàng luôn là nhãn bấm được trừ khi bị khoá. */
+  readonly interactive = computed(() => !this.disabled());
+
+  readonly cardClasses = computed(() => {
+    const parts = ['flex', 'relative', this.align() === 'center' ? 'items-center' : 'items-start'];
+
+    if (this.shape() === 'pill') {
+      parts.push('size-9 justify-center rounded-full border shadow-xs');
+    } else if (this.shape() === 'chip') {
+      // Figma `Type=Simple`: 80x36, đệm dọc 8px ngang 12px, nội dung canh giữa.
+      parts.push('gap-2 justify-center rounded-md border px-3 py-2 shadow-xs');
+    } else if (this.shape() === 'card') {
+      parts.push('gap-2.5 rounded-md border p-4 shadow-xs');
+    } else {
+      parts.push('gap-2.5');
+    }
+
+    if (this.shape() !== 'bare') parts.push(this.chromeClasses());
+    parts.push(this.disabled() ? 'cursor-not-allowed opacity-60' : 'cursor-pointer');
+    return parts.join(' ');
+  });
+
+  /**
+   * Nền và viền theo trạng thái. Gộp thành MỘT chuỗi chứ không dùng nhiều
+   * `[class.x]`: hai binding trùng tên bị Angular gộp, cái sau thắng im lặng.
+   */
+  private readonly chromeClasses = computed(() => {
+    if (this.checked()) return 'bg-brand-softer border-brand-subtle';
+    if (this.disabled()) return 'bg-neutral-secondary-medium border-default';
+    return 'bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium hover:border-default-medium';
+  });
+
+  /** Khối dẫn đầu + chữ. Figma xếp dọc cách 8px, xếp ngang cách 10px. */
+  readonly bodyClasses = computed(
+    () =>
+      'flex min-w-0 flex-1 ' +
+      (this.layout() === 'vertical' ? 'flex-col gap-2' : 'flex-row items-start gap-2.5'),
+  );
+
+  /** Ô vuông của `checkbox`, ô tròn của `radio` — Figma đều 16px. */
+  readonly boxClasses = computed(() => {
+    const shape = this.control() === 'radio' ? 'rounded-full' : 'rounded-xs';
+    const state = this.checked()
+      ? 'bg-brand border-brand'
+      : 'bg-neutral-primary border-default-strong';
+    return `mt-0.5 flex size-4 shrink-0 items-center justify-center border ${shape} ${state}`;
+  });
+
+  toggle(): void {
+    if (this.disabled()) return;
+    // Ô tròn đã chọn thì bấm lại không bỏ chọn — đúng lối radio của trình duyệt.
+    if (this.control() === 'radio' && this.checked()) return;
+    const next = !this.checked();
+    this.checked.set(next);
+    this.changed.emit(next);
+  }
+}

@@ -45,7 +45,7 @@ export class DayViewComponent {
     ];
 
     if (cell.isDisabled) {
-      classes.push('text-gray-300', 'dark:text-gray-600', 'cursor-not-allowed', 'pointer-events-none');
+      classes.push('text-fg-disabled', 'cursor-not-allowed', 'pointer-events-none');
       return classes;
     }
 
@@ -55,43 +55,42 @@ export class DayViewComponent {
     const isSingleSelected =
       cell.isSelected && !cell.isRangeStart && !cell.isRangeEnd && !cell.isInRange;
     const isBothEnds = cell.isRangeStart && cell.isRangeEnd;
-    const isOnlyStart =
-      cell.isRangeStart && !this.state.rangeEnd() && !this.state.hoverDate();
+    const isOnlyStart = cell.isRangeStart && !this.state.rangeEnd() && !this.state.hoverDate();
 
     if (isSingleSelected || isBothEnds || isOnlyStart) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-lg', 'shadow-xs');
+      classes.push('bg-brand', 'text-white', 'rounded', 'shadow-xs');
       return classes;
     }
 
     if (cell.isRangeStart) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-l-lg', 'rounded-r-none', 'shadow-xs');
+      classes.push('bg-brand', 'text-white', 'rounded-l', 'rounded-r-none', 'shadow-xs');
       return classes;
     }
 
     if (cell.isRangeEnd) {
-      classes.push('bg-[#2B4182]', 'text-white', 'rounded-r-lg', 'rounded-l-none', 'shadow-xs');
+      classes.push('bg-brand', 'text-white', 'rounded-r', 'rounded-l-none', 'shadow-xs');
       return classes;
     }
 
     if (cell.isInRange || cell.isRangeHover) {
-      classes.push('bg-gray-100', 'text-gray-900', 'rounded-none', 'dark:bg-gray-700', 'dark:text-white');
+      classes.push('bg-neutral-tertiary-medium', 'text-heading', 'rounded-none');
       return classes;
     }
 
     // Default cell styling
     if (!cell.isCurrentMonth) {
-      classes.push('text-gray-400', 'dark:text-gray-500', 'opacity-70');
+      classes.push('text-fg-disabled', 'opacity-70');
     } else {
-      classes.push('text-gray-700', 'dark:text-gray-200');
+      classes.push('text-body');
     }
 
     if (cell.isToday) {
-      classes.push('border', 'border-[#2B4182]', 'text-[#2B4182]', 'dark:border-brand-400', 'dark:text-brand-400', 'rounded-lg');
+      classes.push('border', 'border-brand', 'text-heading', 'rounded');
     } else {
-      classes.push('rounded-lg');
+      classes.push('rounded');
     }
 
-    classes.push('hover:bg-gray-100', 'hover:text-gray-900', 'dark:hover:bg-gray-700', 'dark:hover:text-white');
+    classes.push('hover:bg-neutral-tertiary-medium', 'hover:text-heading');
 
     return classes;
   }

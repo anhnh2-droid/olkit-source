@@ -13,6 +13,7 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../icon/icon.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { DatepickerStateService } from './services/datepicker-state.service';
 import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
@@ -22,7 +23,7 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 @Component({
   selector: 'ol-date-range-picker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatepickerPopupComponent],
+  imports: [CommonModule, FormsModule, DatepickerPopupComponent, IconComponent],
   providers: [
     DatepickerStateService,
     {
@@ -35,7 +36,7 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'relative inline-block w-full max-w-md',
-    '[class.z-50]': 'isOpen()',
+    '[class.z-dropdown]': 'isOpen()',
   },
 })
 export class DateRangePickerComponent implements ControlValueAccessor {
@@ -54,7 +55,12 @@ export class DateRangePickerComponent implements ControlValueAccessor {
   readonly dualMonth = input<boolean>(true);
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly format = input<string>('DD/MM/YYYY');
   readonly minDate = input<Date | null>(null);
   readonly maxDate = input<Date | null>(null);
@@ -104,10 +110,10 @@ export class DateRangePickerComponent implements ControlValueAccessor {
       case 'sm':
         return 'py-2 px-3 text-xs rounded-lg';
       case 'lg':
-        return 'py-3.5 px-4 text-base rounded-xl';
+        return 'py-3.5 px-4 text-base rounded-md';
       case 'md':
       default:
-        return 'py-2.5 px-3.5 text-sm rounded-xl';
+        return 'py-2.5 px-3.5 text-sm rounded-md';
     }
   });
 
@@ -130,8 +136,8 @@ export class DateRangePickerComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    // handled via disabled input or ngControl
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 
   togglePopup(event?: MouseEvent): void {
