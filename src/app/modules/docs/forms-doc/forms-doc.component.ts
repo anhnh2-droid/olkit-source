@@ -59,6 +59,7 @@ import {
 })
 export class FormsDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'value', type: 'text', value: '', default: '' },
     { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
     { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
     {
