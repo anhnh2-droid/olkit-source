@@ -1,0 +1,209 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ButtonGroupComponent } from './button-group.component';
+
+/**
+ * Spec khoá bố cục của `ol-button-group` (Figma trang ⤷ Button group).
+ *
+ * Phần dễ sai lặng lẽ là bảng bo góc: nút đầu bo một bên, nút cuối bo bên kia,
+ * nút giữa vuông — và bảng này ĐẢO khi đổi sang chiều dọc. Sai thì nhóm nút vỡ
+ * hình mà không có lỗi nào báo.
+ *
+ * Lưu ý: trục Size của component này dùng `l` (không phải `lg`) theo Figma
+ * `ol-button-group`, khác `ol-button` đã chuyển sang `base`/`lg` — chênh lệch
+ * nằm ở Figma, đã ghi vào danh sách cần thiết kế thống nhất.
+ */
+describe('ButtonGroupComponent', () => {
+  let fixture: ComponentFixture<ButtonGroupComponent>;
+
+  const classes = () => fixture.componentInstance.containerClasses().split(/\s+/);
+
+  const setInputs = (props: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [ButtonGroupComponent] }).compileComponents();
+    fixture = TestBed.createComponent(ButtonGroupComponent);
+    fixture.detectChanges();
+  });
+
+  it('mặc định — nằm ngang, các nút chồng mép, có đổ bóng', () => {
+    expect(classes()).toEqual(
+      expect.arrayContaining(['inline-flex', 'flex-row', '-space-x-px', 'rounded-md', 'shadow-xs']),
+    );
+  });
+
+  it('orientation=vertical — đổi trục và đảo bảng bo góc', () => {
+    setInputs({ orientation: 'vertical' });
+    const c = classes();
+
+    expect(c).toEqual(expect.arrayContaining(['flex-col', '-space-y-px']));
+    expect(c).toContain('[&>*:first-child]:rounded-t-md');
+    expect(c).toContain('[&>*:last-child]:rounded-b-md');
+    // bảng ngang phải biến mất, nếu không hai bảng chồng nhau
+    expect(c).not.toContain('[&>*:first-child]:rounded-s-md');
+  });
+
+  it('nút giữa luôn vuông, nút đơn lẻ bo cả bốn góc', () => {
+    for (const orientation of ['horizontal', 'vertical']) {
+      setInputs({ orientation });
+      const c = classes();
+      expect({
+        orientation,
+        giua: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
+      }).toEqual({ orientation, giua: true });
+      expect({ orientation, donLe: c.includes('[&>*:only-child]:rounded-md') }).toEqual({
+        orientation,
+        donLe: true,
+      });
+    }
+  });
+
+  it('shadow=false thì bỏ đổ bóng', () => {
+    setInputs({ shadow: false });
+    expect(classes()).not.toContain('shadow-xs');
+  });
+
+  it('fullWidth=true đổi từ inline-flex sang flex chiếm hết bề ngang', () => {
+    setInputs({ fullWidth: true });
+    const c = classes();
+    expect(c).toEqual(expect.arrayContaining(['flex', 'w-full']));
+    expect(c).not.toContain('inline-flex');
+  });
+
+  it('không tổ hợp nào còn tên màu thô', () => {
+    for (const orientation of ['horizontal', 'vertical']) {
+      for (const fullWidth of [false, true]) {
+        setInputs({ orientation, fullWidth });
+        const rawColors = classes().filter((c) =>
+          /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
+            c,
+          ),
+        );
+        expect({ orientation, fullWidth, mauTho: rawColors }).toEqual({
+          orientation,
+          fullWidth,
+          mauTho: [],
+        });
+      }
+    }
+  });
+
+  /**
+   * `size` và `color` phải thực sự đổi class — chúng từng là **input chết**.
+   *
+   * Cả hai được khai ra, có type export, được bảng API docs công bố, và trang
+   * `/button-group` còn trưng bày đủ bốn cỡ `xs|sm|base|l`… nhưng
+   * `containerClasses()` **không đọc chúng lần nào**, nên bốn khối đó render
+   * giống hệt nhau. Cùng loại lỗi với `ol-footer.container` (lô 16): docs hứa
+   * một đằng, mã làm một nẻo, build và test đều xanh.
+   *
+   * Figma `ol-button-group` #1149:31694 khai đúng hai trục này, đo ra thang đầy
+   * đủ và nhất quán:
+   *
+   *   xs   cao 28  đệm 6/12   chữ 12
+   *   sm   cao 36  đệm 8/12   chữ 14
+   *   base cao 40  đệm 10/16  chữ 14
+   *   l    cao 48  đệm 12/20  chữ 16
+   *
+   *   Color=Gray  -> bg-neutral-secondary-medium + border-default-medium
+   *   Color=White -> bg-neutral-primary-soft     + border-default
+   *
+   * Nút con trong nhóm là `<button>` trần (docs dựng vậy, không phải `ol-button`)
+   * nên nhóm tự áp kiểu xuống con qua biến thể `[&>*]`, cùng lối phần bo góc.
+   */
+  describe('size và color phải nối dây thật', () => {
+    const lop = (props: Record<string, unknown>): string[] => {
+      setInputs(props);
+      return classes();
+    };
+
+    it('bốn cỡ cho ra bốn tập class KHÁC NHAU', () => {
+      const theoCo = ['xs', 'sm', 'base', 'l'].map((size) => lop({ size }).join(' '));
+
+      // ĐỐI CHỨNG DƯƠNG: phép đo phải thấy được khác biệt đã biết chắc là có.
+      expect(lop({ orientation: 'vertical' }).join(' ')).not.toBe(
+        lop({ orientation: 'horizontal' }).join(' '),
+      );
+
+      expect(new Set(theoCo).size).toBe(4);
+    });
+
+    it('mỗi cỡ mang đúng chiều cao Figma', () => {
+      const cao: Record<string, string> = {
+        xs: 'h-7', // 28px
+        sm: 'h-9', // 36px
+        base: 'h-10', // 40px
+        l: 'h-12', // 48px
+      };
+      for (const [size, h] of Object.entries(cao)) {
+        const c = lop({ size });
+        expect({ size, co: c.some((x) => x.includes(`]:${h}`)) }).toEqual({ size, co: true });
+      }
+    });
+
+    it('hai màu cho ra hai tập class khác nhau, dùng token không dùng màu thô', () => {
+      const gray = lop({ color: 'gray' }).join(' ');
+      const white = lop({ color: 'white' }).join(' ');
+      expect(gray).not.toBe(white);
+      expect(gray).toContain('bg-neutral-secondary-medium');
+      expect(white).toContain('bg-neutral-primary-soft');
+    });
+  });
+  /**
+   * `ol-button` đặt trong nhóm phải nhận kích thước của nhóm.
+   *
+   * Biến thể `[&>*]` và `[&>*_button]` không thắng được class của `ol-button`:
+   * nó tự dựng `h-*`/`px-*` trong `computed()` riêng. Đo trên DOM thật —
+   * `size="l"` đáng ra 48px, nhưng `ol-button` bên trong ra **32px** trong khi
+   * nút trần anh em ra **48px**.
+   *
+   * Hậu quả: trang `/button-group` phải dựng 28/28 nhóm bằng `<button>` thô,
+   * tức docs không dùng được chính component của thư viện.
+   */
+  describe('ol-button trong nhóm nhận kích thước của nhóm', () => {
+    it('mỗi cỡ có biến thể nhắm đúng nút bên trong ol-button', () => {
+      // ĐỐI CHỨNG DƯƠNG: biến thể cho nút trần đã có sẵn.
+      setInputs({ size: 'l' });
+      expect(classes().some((c) => c.includes(']:h-12'))).toBe(true);
+
+      const thieu: string[] = [];
+      for (const [size, h] of Object.entries({ xs: 'h-7', sm: 'h-9', base: 'h-10', l: 'h-12' })) {
+        setInputs({ size });
+        const c = classes();
+        // phải có biến thể nhắm `ol-button > button`, không chỉ `> button`
+        if (!c.some((x) => x.includes('ol-button') && x.includes(h))) thieu.push(`${size} -> ${h}`);
+      }
+      expect(thieu).toEqual([]);
+    });
+
+    /**
+     * Giá trị ngoài union KHÔNG được làm sập trang.
+     *
+     * `docs` bind `[size]="pgState()['size']"` vào một state chưa có khoá đó ->
+     * `undefined` -> `SIZE_CLASSES[undefined]` -> `is not iterable`, và **cả
+     * trang `/button-group` trắng xoá**. TypeScript không chặn được vì giá trị
+     * đi qua `$any()` trong template.
+     */
+    it('giá trị ngoài union rơi về mặc định, không ném lỗi', () => {
+      for (const xau of [undefined, null, '', 'khong-co-that']) {
+        expect(() => {
+          setInputs({ size: xau, color: xau });
+          classes();
+        }).not.toThrow();
+      }
+
+      // rơi về mặc định: sm (h-9) và white
+      setInputs({ size: undefined, color: undefined });
+      const c = classes();
+      expect(c.some((x) => x.includes(']:h-9'))).toBe(true);
+      expect(c.some((x) => x.includes('bg-neutral-primary-soft'))).toBe(true);
+
+      // ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ vẫn ra đúng cỡ của nó.
+      setInputs({ size: 'l', color: 'gray' });
+      const d = classes();
+      expect(d.some((x) => x.includes(']:h-12'))).toBe(true);
+    });
+  });
+});

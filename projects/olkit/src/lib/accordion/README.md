@@ -13,7 +13,7 @@ Component accordion với parent-child architecture, animations CSS, và đầy 
 ✅ **Full keyboard navigation**: Arrow keys, Home, End  
 ✅ **ARIA compliant**: Đầy đủ attributes cho screen readers  
 ✅ **Dark mode support**  
-✅ **Programmatic API**: open, close, toggle, openAll, closeAll  
+✅ **Programmatic API**: open, close, toggle, openAll, closeAll
 
 ## Installation
 
@@ -33,15 +33,11 @@ import { OlAccordionComponent, OlAccordionItemComponent } from '@edmicro/olkit';
   imports: [OlAccordionComponent, OlAccordionItemComponent],
   template: `
     <ol-accordion>
-      <ol-accordion-item title="Chương 1">
-        Nội dung chương 1...
-      </ol-accordion-item>
-      
-      <ol-accordion-item title="Chương 2">
-        Nội dung chương 2...
-      </ol-accordion-item>
+      <ol-accordion-item title="Chương 1"> Nội dung chương 1... </ol-accordion-item>
+
+      <ol-accordion-item title="Chương 2"> Nội dung chương 2... </ol-accordion-item>
     </ol-accordion>
-  `
+  `,
 })
 export class ExampleComponent {}
 ```
@@ -52,51 +48,51 @@ export class ExampleComponent {}
 
 #### Inputs
 
-| Input | Type | Default | Description |
-|-------|------|---------|-------------|
-| `multiple` | `boolean` | `false` | Cho phép mở nhiều items cùng lúc |
-| `variant` | `'bordered' \| 'flush' \| 'separated'` | `'bordered'` | Style variant |
+| Input      | Type                                   | Default      | Description                      |
+| ---------- | -------------------------------------- | ------------ | -------------------------------- |
+| `multiple` | `boolean`                              | `false`      | Cho phép mở nhiều items cùng lúc |
+| `variant`  | `'bordered' \| 'flush' \| 'separated'` | `'bordered'` | Style variant                    |
 
 #### Methods
 
-| Method | Parameters | Description |
-|--------|------------|-------------|
-| `open()` | `indexOrId: number \| string` | Mở một item |
-| `close()` | `indexOrId: number \| string` | Đóng một item |
-| `toggle()` | `indexOrId: number \| string` | Toggle một item |
-| `openAll()` | - | Mở tất cả items |
-| `closeAll()` | - | Đóng tất cả items |
-| `getItem()` | `indexOrId: number \| string` | Lấy reference của item |
+| Method       | Parameters                    | Description            |
+| ------------ | ----------------------------- | ---------------------- |
+| `open()`     | `indexOrId: number \| string` | Mở một item            |
+| `close()`    | `indexOrId: number \| string` | Đóng một item          |
+| `toggle()`   | `indexOrId: number \| string` | Toggle một item        |
+| `openAll()`  | -                             | Mở tất cả items        |
+| `closeAll()` | -                             | Đóng tất cả items      |
+| `getItem()`  | `indexOrId: number \| string` | Lấy reference của item |
 
 ### OlAccordionItem (Child)
 
 #### Inputs
 
-| Input | Type | Default | Description |
-|-------|------|---------|-------------|
-| `title` | `string` | required | Tiêu đề của accordion item |
-| `disabled` | `boolean` | `false` | Disable item |
-| `itemId` | `string` | auto-generated | ID tùy chỉnh |
+| Input      | Type      | Default        | Description                |
+| ---------- | --------- | -------------- | -------------------------- |
+| `title`    | `string`  | required       | Tiêu đề của accordion item |
+| `disabled` | `boolean` | `false`        | Disable item               |
+| `itemId`   | `string`  | auto-generated | ID tùy chỉnh               |
 
 #### Model (Two-way Binding)
 
-| Model | Type | Default | Description |
-|-------|------|---------|-------------|
+| Model    | Type      | Default | Description        |
+| -------- | --------- | ------- | ------------------ |
 | `isOpen` | `boolean` | `false` | Trạng thái mở/đóng |
 
 #### Outputs
 
-| Output | Type | Description |
-|--------|------|-------------|
-| `opened` | `void` | Emit khi item được mở |
+| Output   | Type   | Description             |
+| -------- | ------ | ----------------------- |
+| `opened` | `void` | Emit khi item được mở   |
 | `closed` | `void` | Emit khi item được đóng |
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `open()` | Mở item |
-| `close()` | Đóng item |
+| Method     | Description |
+| ---------- | ----------- |
+| `open()`   | Mở item     |
+| `close()`  | Đóng item   |
 | `toggle()` | Toggle item |
 
 ## Examples
@@ -127,6 +123,7 @@ Cho phép mở nhiều items cùng lúc:
 ### 3. Variants
 
 **Bordered (Default):**
+
 ```html
 <ol-accordion variant="bordered">
   <!-- Items -->
@@ -134,6 +131,7 @@ Cho phép mở nhiều items cùng lúc:
 ```
 
 **Flush (No outer border):**
+
 ```html
 <ol-accordion variant="flush">
   <!-- Items -->
@@ -141,6 +139,7 @@ Cho phép mở nhiều items cùng lúc:
 ```
 
 **Separated (Items with spacing):**
+
 ```html
 <ol-accordion variant="separated">
   <!-- Items -->
@@ -152,9 +151,7 @@ Cho phép mở nhiều items cùng lúc:
 ```html
 <ol-accordion>
   <ol-accordion-item title="Available">...</ol-accordion-item>
-  <ol-accordion-item title="Coming Soon" [disabled]="true">
-    ...
-  </ol-accordion-item>
+  <ol-accordion-item title="Coming Soon" [disabled]="true"> ... </ol-accordion-item>
 </ol-accordion>
 ```
 
@@ -168,16 +165,10 @@ export class MyComponent {
 
 ```html
 <ol-accordion [multiple]="true">
-  <ol-accordion-item 
-    title="Controlled Item" 
-    [(isOpen)]="itemOpen">
-    ...
-  </ol-accordion-item>
+  <ol-accordion-item title="Controlled Item" [(isOpen)]="itemOpen"> ... </ol-accordion-item>
 </ol-accordion>
 
-<button (click)="itemOpen = !itemOpen">
-  Toggle from outside
-</button>
+<button (click)="itemOpen = !itemOpen">Toggle from outside</button>
 ```
 
 ### 6. Programmatic Control
@@ -189,11 +180,11 @@ export class MyComponent {
       <ol-accordion-item title="Item 1">...</ol-accordion-item>
       <ol-accordion-item title="Item 2">...</ol-accordion-item>
     </ol-accordion>
-    
+
     <button (click)="accordion.open(0)">Open First</button>
     <button (click)="accordion.openAll()">Open All</button>
     <button (click)="accordion.closeAll()">Close All</button>
-  `
+  `,
 })
 export class MyComponent {}
 ```
@@ -202,10 +193,7 @@ export class MyComponent {}
 
 ```html
 <ol-accordion>
-  <ol-accordion-item 
-    title="Item"
-    (opened)="onOpened()"
-    (closed)="onClosed()">
+  <ol-accordion-item title="Item" (opened)="onOpened()" (closed)="onClosed()">
     ...
   </ol-accordion-item>
 </ol-accordion>
@@ -223,13 +211,13 @@ onClosed() {
 
 ## Keyboard Navigation
 
-| Key | Action |
-|-----|--------|
-| `Space` / `Enter` | Toggle focused item |
-| `ArrowDown` | Focus next item header |
-| `ArrowUp` | Focus previous item header |
-| `Home` | Focus first item header |
-| `End` | Focus last item header |
+| Key               | Action                     |
+| ----------------- | -------------------------- |
+| `Space` / `Enter` | Toggle focused item        |
+| `ArrowDown`       | Focus next item header     |
+| `ArrowUp`         | Focus previous item header |
+| `Home`            | Focus first item header    |
+| `End`             | Focus last item header     |
 
 ## Accessibility
 
@@ -247,16 +235,19 @@ onClosed() {
 Component sử dụng Tailwind CSS. Các variants:
 
 ### Bordered
+
 - Border và rounded corners
 - Dividers giữa items
 - Overflow hidden
 
 ### Flush
+
 - Không có outer border
 - Chỉ có dividers
 - Flat appearance
 
 ### Separated
+
 - Mỗi item là một card riêng
 - Spacing giữa items
 - Shadow và border cho mỗi item
@@ -264,6 +255,7 @@ Component sử dụng Tailwind CSS. Các variants:
 ### Dark Mode
 
 Tất cả variants đều support dark mode tự động:
+
 - Background colors
 - Border colors
 - Text colors
@@ -272,6 +264,7 @@ Tất cả variants đều support dark mode tự động:
 ## Animation
 
 Sử dụng CSS Grid animation cho smooth expand/collapse:
+
 - Duration: 300ms
 - Timing: cubic-bezier(0.4, 0, 0.2, 1)
 - Animates: height và opacity
@@ -287,6 +280,7 @@ Sử dụng CSS Grid animation cho smooth expand/collapse:
 ## Testing
 
 Component có > 80% test coverage với:
+
 - Unit tests cho parent component
 - Unit tests cho child component
 - Integration tests cho parent-child communication
@@ -294,6 +288,7 @@ Component có > 80% test coverage với:
 - Accessibility tests
 
 Run tests:
+
 ```bash
 npm test
 ```

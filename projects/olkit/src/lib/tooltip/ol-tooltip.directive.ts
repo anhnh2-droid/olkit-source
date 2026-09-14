@@ -21,7 +21,7 @@ import { PositioningService } from '../shared/services/positioning.service';
  * @example
  * ```html
  * <button olTooltip="Lưu câu hỏi">
- *   <ol-icon name="save" />
+ *   <ol-icon name="download" />
  * </button>
  *
  * <span olTooltip="Điểm cao nhất" tooltipPosition="bottom">9.5/10</span>
@@ -97,23 +97,15 @@ export class OlTooltipDirective implements OnDestroy {
     const element = this.elementRef.nativeElement;
 
     // Mouse events
-    this.mouseEnterListener = this.renderer.listen(
-      element,
-      'mouseenter',
-      () => {
-        if (!this.tooltipDisabled()) {
-          this.scheduleShow();
-        }
+    this.mouseEnterListener = this.renderer.listen(element, 'mouseenter', () => {
+      if (!this.tooltipDisabled()) {
+        this.scheduleShow();
       }
-    );
+    });
 
-    this.mouseLeaveListener = this.renderer.listen(
-      element,
-      'mouseleave',
-      () => {
-        this.scheduleHide(100);
-      }
-    );
+    this.mouseLeaveListener = this.renderer.listen(element, 'mouseleave', () => {
+      this.scheduleHide(100);
+    });
 
     // Focus events (keyboard accessibility)
     this.focusListener = this.renderer.listen(element, 'focus', () => {
@@ -140,7 +132,7 @@ export class OlTooltipDirective implements OnDestroy {
           }, 2000);
         }
       },
-      { passive: false }
+      { passive: false },
     );
 
     this.touchEndListener = this.renderer.listen(element, 'touchend', () => {
@@ -236,19 +228,21 @@ export class OlTooltipDirective implements OnDestroy {
     // Attach to application
     this.appRef.attachView(this.tooltipComponent.hostView);
 
+    // Render ngay để template có mặt trong DOM trước khi ta đọc phần tử con
+    // (mũi tên). Ở chế độ zoneless, attachView không tự chạy change detection,
+    // nên nếu bỏ dòng này thì querySelector('[class*="rotate-45"]') phía dưới
+    // luôn trả null và mũi tên không bao giờ được định vị.
+    this.tooltipComponent.changeDetectorRef.detectChanges();
+
     // Get tooltip element
-    this.tooltipElement =
-      this.tooltipComponent.location.nativeElement.firstElementChild as HTMLElement;
+    this.tooltipElement = this.tooltipComponent.location.nativeElement
+      .firstElementChild as HTMLElement;
 
     // Append to body
     document.body.appendChild(this.tooltipElement);
 
     // Set ARIA attribute on host element
-    this.renderer.setAttribute(
-      this.elementRef.nativeElement,
-      'aria-describedby',
-      this.tooltipId
-    );
+    this.renderer.setAttribute(this.elementRef.nativeElement, 'aria-describedby', this.tooltipId);
 
     // Position tooltip
     this.positionTooltip();
@@ -287,10 +281,7 @@ export class OlTooltipDirective implements OnDestroy {
     }
 
     // Remove ARIA attribute
-    this.renderer.removeAttribute(
-      this.elementRef.nativeElement,
-      'aria-describedby'
-    );
+    this.renderer.removeAttribute(this.elementRef.nativeElement, 'aria-describedby');
 
     // Remove from DOM
     if (this.tooltipElement && this.tooltipElement.parentElement) {
@@ -331,7 +322,7 @@ export class OlTooltipDirective implements OnDestroy {
         flip: true,
         shift: true,
         arrow: arrowElement,
-      }
+      },
     );
 
     // Setup auto update for dynamic positioning
@@ -346,7 +337,7 @@ export class OlTooltipDirective implements OnDestroy {
           this.positioningService.applyArrowPosition(
             arrowElement,
             newCoordinates.middlewareData,
-            newCoordinates.placement
+            newCoordinates.placement,
           );
         }
       },
@@ -356,7 +347,7 @@ export class OlTooltipDirective implements OnDestroy {
         flip: true,
         shift: true,
         arrow: arrowElement,
-      }
+      },
     );
   }
 

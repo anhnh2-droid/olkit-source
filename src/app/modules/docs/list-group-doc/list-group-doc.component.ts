@@ -1,4 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,7 +16,10 @@ import {
   IconComponent,
   RatingComponent,
 } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 interface ActivityLog {
@@ -55,6 +64,9 @@ interface MenuItem {
     RatingComponent,
     DocApiTableComponent,
     DocExampleComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -67,38 +79,38 @@ export class ListGroupDocComponent {
       id: '1',
       title: 'Hoàn thành Đề thi thử Toán THPT #01',
       time: 'Hôm nay • 09:30 AM',
-      icon: 'trophy',
-      iconBg: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600',
+      icon: 'medal-star',
+      iconBg: 'bg-success-soft text-fg-success',
       points: '+100 điểm',
-      pointColor: 'text-emerald-600 dark:text-emerald-400',
+      pointColor: 'text-fg-success',
       status: 'Hoàn thành',
-      statusColor: 'text-emerald-600',
-      dotColor: 'bg-emerald-500'
+      statusColor: 'text-fg-success',
+      dotColor: 'bg-success-surface',
     },
     {
       id: '2',
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
-      icon: 'fire',
-      iconBg: 'bg-blue-50 dark:bg-blue-950 text-brand-600',
+      icon: 'restart',
+      iconBg: 'bg-brand-softer text-fg-brand',
       points: '+50 điểm',
-      pointColor: 'text-brand-600 dark:text-blue-400',
+      pointColor: 'text-fg-brand',
       status: 'Đạt mốc',
-      statusColor: 'text-brand-600',
-      dotColor: 'bg-brand-500'
+      statusColor: 'text-fg-brand',
+      dotColor: 'bg-brand',
     },
     {
       id: '3',
       title: 'Vượt qua thử thách Tuần 3 - Hình học không gian',
       time: '2 ngày trước • 15:45 PM',
       icon: 'star',
-      iconBg: 'bg-amber-50 dark:bg-amber-950 text-amber-600',
+      iconBg: 'bg-warning-soft text-fg-warning',
       points: '+75 điểm',
-      pointColor: 'text-amber-600 dark:text-amber-400',
+      pointColor: 'text-fg-warning',
       status: 'Xuất sắc',
-      statusColor: 'text-amber-600',
-      dotColor: 'bg-amber-500'
-    }
+      statusColor: 'text-fg-warning',
+      dotColor: 'bg-warning-surface',
+    },
   ];
 
   readonly settings: Setting[] = [
@@ -106,26 +118,26 @@ export class ListGroupDocComponent {
       id: '1',
       title: 'Bật nhắc nhở ôn thi hàng ngày',
       description: 'Gửi thông báo qua ứng dụng lúc 20:00',
-      enabled: true
+      enabled: true,
     },
     {
       id: '2',
       title: 'Tự động nộp bài khi hết thời gian',
       description: 'Hệ thống sẽ tự động lưu bài làm và chấm điểm',
-      enabled: false
+      enabled: false,
     },
     {
       id: '3',
       title: 'Hiển thị đáp án ngay sau khi nộp',
       description: 'Xem đáp án chi tiết và lời giải từng câu',
-      enabled: false
+      enabled: false,
     },
     {
       id: '4',
       title: 'Bật chế độ Dark Mode tự động',
       description: 'Chuyển sang giao diện tối vào buổi tối',
-      enabled: true
-    }
+      enabled: true,
+    },
   ];
 
   readonly menuItems: MenuItem[] = [
@@ -133,8 +145,8 @@ export class ListGroupDocComponent {
     { id: '2', label: 'Ngân hàng đề thi', icon: 'book-open', path: '/exams' },
     { id: '3', label: 'Lịch sử làm bài', icon: 'clock', path: '/history' },
     { id: '4', label: 'Cài đặt hệ thống', icon: 'settings', path: '/settings' },
-    { id: '5', label: 'Bảo mật & Quyền riêng tư', icon: 'shield', path: '/security' },
-    { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' }
+    { id: '5', label: 'Bảo mật & Quyền riêng tư', icon: 'shield-check', path: '/security' },
+    { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' },
   ];
 
   navigateTo(path: string): void {
@@ -147,7 +159,7 @@ export class ListGroupDocComponent {
     <ol-list-group-item [active]="selectedItem() === 1" (itemClick)="selectedItem.set(1)">
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="book" size="sm" class="text-brand-600"></ol-icon>
+          <ol-icon name="book" size="sm" class="text-fg-brand"></ol-icon>
           <span class="font-medium">Chuyên đề 1: Hàm số và Đồ thị</span>
         </div>
         <ol-badge theme="brand" size="xs">Đang học</ol-badge>
@@ -157,7 +169,7 @@ export class ListGroupDocComponent {
     <ol-list-group-item [active]="selectedItem() === 2" (itemClick)="selectedItem.set(2)">
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="pencil" size="sm" class="text-emerald-600"></ol-icon>
+          <ol-icon name="pencil" size="sm" class="text-fg-success"></ol-icon>
           <span class="font-medium">Chuyên đề 2: Khảo sát hàm số nâng cao</span>
         </div>
         <ol-badge theme="green" size="xs">Hoàn thành</ol-badge>
@@ -165,7 +177,7 @@ export class ListGroupDocComponent {
     </ol-list-group-item>
 
     <ol-list-group-item [disabled]="true">
-      <div class="flex items-center justify-between w-full text-gray-400">
+      <div class="flex items-center justify-between w-full text-fg-disabled">
         <div class="flex items-center gap-3">
           <ol-icon name="lock" size="sm"></ol-icon>
           <span>Chuyên đề 3: Tích phân ứng dụng (Chưa mở)</span>
@@ -195,14 +207,14 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="NL" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="NL" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-gray-900 dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
-            <div class="text-xs text-gray-400 truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
+            <div class="font-bold text-heading dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
+            <div class="text-xs text-fg-disabled truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="5" size="xs"></ol-rating>
+          <ol-rating [rating]="5"></ol-rating>
           <ol-button color="brand" size="xs">Theo dõi</ol-button>
         </div>
       </div>
@@ -211,14 +223,14 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="MA" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-gray-900 dark:text-white truncate">Cô Trần Minh Anh</div>
-            <div class="text-xs text-gray-400 truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
+            <div class="font-bold text-heading dark:text-white truncate">Cô Trần Minh Anh</div>
+            <div class="text-xs text-fg-disabled truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="4.5" size="xs"></ol-rating>
+          <ol-rating [rating]="4.5"></ol-rating>
           <ol-button color="secondary" size="xs">Nhắn tin</ol-button>
         </div>
       </div>
@@ -227,14 +239,14 @@ export class ListExampleComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full gap-4">
         <div class="flex items-center gap-3 min-w-0">
-          <ol-avatar text="HT" size="md" shape="circle"></ol-avatar>
+          <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-gray-900 dark:text-white truncate">Thầy Lê Hải Triều</div>
-            <div class="text-xs text-gray-400 truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
+            <div class="font-bold text-heading dark:text-white truncate">Thầy Lê Hải Triều</div>
+            <div class="text-xs text-fg-disabled truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <ol-rating [rating]="4.8" size="xs"></ol-rating>
+          <ol-rating [rating]="4.8"></ol-rating>
           <ol-button color="brand" size="xs">Theo dõi</ol-button>
         </div>
       </div>
@@ -273,13 +285,13 @@ export class TeacherListComponent {}`;
       <ol-list-group-item>
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold shrink-0"
+            <div class="w-10 h-10 rounded-md flex items-center justify-center font-bold shrink-0"
                  [class]="activity.iconBg">
               <ol-icon [name]="activity.icon" size="sm"></ol-icon>
             </div>
             <div>
-              <div class="font-semibold text-gray-900 dark:text-white">{{ activity.title }}</div>
-              <div class="text-xs text-gray-400">{{ activity.time }}</div>
+              <div class="font-semibold text-heading dark:text-white">{{ activity.title }}</div>
+              <div class="text-xs text-fg-disabled">{{ activity.time }}</div>
             </div>
           </div>
           <div class="text-right shrink-0">
@@ -324,25 +336,25 @@ export class ActivityLogComponent {
       id: '1',
       title: 'Hoàn thành Đề thi thử Toán THPT #01',
       time: 'Hôm nay • 09:30 AM',
-      icon: 'trophy',
-      iconBg: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600',
+      icon: 'medal-star',
+      iconBg: 'bg-success-soft text-fg-success',
       points: '+100 điểm',
-      pointColor: 'text-emerald-600 dark:text-emerald-400',
+      pointColor: 'text-fg-success',
       status: 'Hoàn thành',
-      statusColor: 'text-emerald-600',
-      dotColor: 'bg-emerald-500'
+      statusColor: 'text-fg-success',
+      dotColor: 'bg-success-surface'
     },
     {
       id: '2',
       title: 'Chuỗi 7 ngày học tập liên tiếp',
       time: 'Hôm qua • 21:00 PM',
-      icon: 'fire',
-      iconBg: 'bg-blue-50 dark:bg-blue-950 text-brand-600',
+      icon: 'restart',
+      iconBg: 'bg-brand-softer text-fg-brand',
       points: '+50 điểm',
-      pointColor: 'text-brand-600 dark:text-blue-400',
+      pointColor: 'text-fg-brand',
       status: 'Đạt mốc',
-      statusColor: 'text-brand-600',
-      dotColor: 'bg-brand-500'
+      statusColor: 'text-fg-brand',
+      dotColor: 'bg-brand'
     }
   ];
 }`;
@@ -352,8 +364,8 @@ export class ActivityLogComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="document-text" size="sm" class="text-brand-600"></ol-icon>
-          <span class="font-medium text-gray-900 dark:text-white">Bài tập môn Toán chưa nộp</span>
+          <ol-icon name="document-text" size="sm" class="text-fg-brand"></ol-icon>
+          <span class="font-medium text-heading dark:text-white">Bài tập môn Toán chưa nộp</span>
         </div>
         <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
       </div>
@@ -362,8 +374,8 @@ export class ActivityLogComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="bell" size="sm" class="text-amber-500"></ol-icon>
-          <span class="font-medium text-gray-900 dark:text-white">Thông báo từ phòng Đào tạo</span>
+          <ol-icon name="bell" size="sm" class="text-fg-warning"></ol-icon>
+          <span class="font-medium text-heading dark:text-white">Thông báo từ phòng Đào tạo</span>
         </div>
         <ol-badge theme="brand" size="xs" shape="pill">12 mới</ol-badge>
       </div>
@@ -372,8 +384,8 @@ export class ActivityLogComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="chat" size="sm" class="text-emerald-500"></ol-icon>
-          <span class="font-medium text-gray-900 dark:text-white">Tin nhắn từ giáo viên</span>
+          <ol-icon name="chat" size="sm" class="text-fg-success"></ol-icon>
+          <span class="font-medium text-heading dark:text-white">Tin nhắn từ giáo viên</span>
         </div>
         <ol-badge theme="green" size="xs" shape="pill">5 tin nhắn</ol-badge>
       </div>
@@ -382,8 +394,8 @@ export class ActivityLogComponent {
     <ol-list-group-item>
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
-          <ol-icon name="star" size="sm" class="text-amber-500"></ol-icon>
-          <span class="font-medium text-gray-900 dark:text-white">Thành tích mới đạt được</span>
+          <ol-icon name="star" size="sm" class="text-fg-warning"></ol-icon>
+          <span class="font-medium text-heading dark:text-white">Thành tích mới đạt được</span>
         </div>
         <ol-badge theme="yellow" size="xs" shape="pill">2 huy hiệu</ol-badge>
       </div>
@@ -411,11 +423,11 @@ export class NotificationListComponent {}`;
           <input 
             type="checkbox" 
             [(ngModel)]="setting.enabled" 
-            class="rounded text-brand-600 focus:ring-brand-500" 
+            class="rounded text-fg-brand focus:ring-brand-subtle" 
           />
           <div class="flex-1">
-            <div class="font-semibold text-gray-900 dark:text-white">{{ setting.title }}</div>
-            <div class="text-xs text-gray-400">{{ setting.description }}</div>
+            <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
+            <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
           </div>
           @if (setting.enabled) {
             <ol-badge theme="green" size="xs">Đang bật</ol-badge>
@@ -467,10 +479,10 @@ export class SettingsListComponent {
       <ol-list-group-item (itemClick)="navigateTo(menu.path)">
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
-            <ol-icon [name]="menu.icon" size="sm" class="text-gray-500"></ol-icon>
-            <span class="font-medium text-gray-900 dark:text-white">{{ menu.label }}</span>
+            <ol-icon [name]="menu.icon" size="sm" class="text-body-subtle"></ol-icon>
+            <span class="font-medium text-heading dark:text-white">{{ menu.label }}</span>
           </div>
-          <ol-icon name="alt-arrow-right" size="xs" class="text-gray-400"></ol-icon>
+          <ol-icon name="alt-arrow-right" size="xs" class="text-fg-disabled"></ol-icon>
         </div>
       </ol-list-group-item>
     }
@@ -499,7 +511,7 @@ export class NavigationMenuComponent {
     { id: '1', label: 'Hồ sơ học sinh', icon: 'user', path: '/profile' },
     { id: '2', label: 'Ngân hàng đề thi', icon: 'book-open', path: '/exams' },
     { id: '3', label: 'Cài đặt hệ thống', icon: 'settings', path: '/settings' },
-    { id: '4', label: 'Bảo mật & Quyền riêng tư', icon: 'shield', path: '/security' }
+    { id: '4', label: 'Bảo mật & Quyền riêng tư', icon: 'shield-check', path: '/security' }
   ];
 
   navigateTo(path: string): void {
@@ -508,12 +520,12 @@ export class NavigationMenuComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full max-w-md">
-  <div class="flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800">
-    <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-      <ol-icon name="inbox" size="lg" class="text-gray-400 dark:text-slate-500"></ol-icon>
+  <div class="flex flex-col items-center justify-center p-12 text-center bg-neutral-primary rounded-lg border border-default">
+    <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+      <ol-icon name="inbox" size="lg" class="text-fg-disabled"></ol-icon>
     </div>
-    <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có thông báo nào</h3>
-    <p class="text-xs text-gray-500 dark:text-slate-400">
+    <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có thông báo nào</h3>
+    <p class="text-xs text-body-subtle">
       Thông báo mới sẽ xuất hiện ở đây khi có cập nhật từ hệ thống.
     </p>
   </div>
@@ -573,4 +585,12 @@ export class EmptyStateComponent {}`;
       description: 'Sự kiện phát ra khi người dùng bấm vào mục danh sách.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'active', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'href', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

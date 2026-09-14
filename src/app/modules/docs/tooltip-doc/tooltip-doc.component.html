@@ -1,79 +1,91 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tooltips - Gợi Ý & Chú Thích</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #3283:24170</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Tooltips - Gợi Ý & Chú Thích
+    </h1>
+    <app-figma-link nodeId="3283:24170" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #3283:24170</span
+    >
   </div>
-  <p class="text-base text-body">
-    Directive gợi ý nhãn giải thích ngắn gọn xuất hiện khi hover hoặc focus bàn phím, tự động định vị thông minh qua Floating UI engine.
+  <p class="text-base text-body leading-relaxed">
+    Directive gợi ý nhãn giải thích ngắn gọn xuất hiện khi hover hoặc focus bàn phím, tự động định
+    vị thông minh qua Floating UI engine.
   </p>
 </header>
 
-<!-- Interactive Playground -->
-<section class="mb-12 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-  <h2 class="text-xl font-bold text-heading mb-4">🎮 Interactive Playground</h2>
-
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Controls -->
-    <div class="lg:col-span-1 space-y-4">
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Nội dung Tooltip</label>
-        <input 
-          type="text"
-          [(ngModel)]="tooltipContent"
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body"
-          placeholder="Nhập nội dung..." />
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Hướng định vị (Position)</label>
-        <select 
-          [(ngModel)]="tooltipPosition" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-          <option value="top">Top (Phía trên)</option>
-          <option value="bottom">Bottom (Phía dưới)</option>
-          <option value="left">Left (Bên trái)</option>
-          <option value="right">Right (Bên phải)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Tông màu (Theme)</label>
-        <select 
-          [(ngModel)]="tooltipTheme" 
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body">
-          <option value="dark">Dark (Tối)</option>
-          <option value="light">Light (Sáng)</option>
-          <option value="brand">Brand (Thương hiệu)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold text-body mb-2">Độ trễ Delay (ms)</label>
-        <input 
-          type="number"
-          [(ngModel)]="tooltipDelay"
-          class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-body"
-          min="0"
-          step="50" />
-      </div>
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
     </div>
-
-    <!-- Preview -->
-    <div class="lg:col-span-2 p-12 bg-white dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center min-h-55">
-      <div class="mb-4 text-xs font-semibold text-body-subtle uppercase tracking-wider">Rê chuột vào nút bên dưới</div>
-      
-      <button 
-        type="button"
-        [olTooltip]="tooltipContent()"
-        [tooltipPosition]="tooltipPosition()"
-        [tooltipTheme]="tooltipTheme()"
-        [tooltipDelay]="tooltipDelay()"
-        class="px-6 py-3 bg-brand-600 text-white font-semibold rounded-xl shadow-md hover:bg-brand-700 focus:ring-4 focus:ring-brand-300 transition-all cursor-pointer">
-        Hover để xem Tooltip
-      </button>
-    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Giải thích nút chỉ có icon · chú thích thuật ngữ · nói rõ vì sao một nút bị khoá.
+    </p>
   </div>
-</section>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Chú thích <strong>không hiện trên thiết bị cảm ứng</strong> — đừng đặt vào đó thông tin bắt
+      buộc. Giữ một dòng ngắn; nội dung dài thì dùng
+      <a routerLink="/popover" class="text-fg-brand hover:underline">Popover</a>. Chú thích không
+      thay được nhãn: nút vẫn cần <code class="font-mono text-fg-brand">ariaLabel</code>.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh [olTooltip]"
+  description="Directive gắn lên phần tử bất kỳ. Rê chuột vào nút để xem chú giải."
+  tag="ol-button"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <div class="flex min-h-32 items-center justify-center">
+    <ol-button
+      color="tertiary"
+      [olTooltip]="$any(pgState()['olTooltip'])"
+      [tooltipPosition]="$any(pgState()['tooltipPosition'])"
+      [tooltipTheme]="$any(pgState()['tooltipTheme'])"
+      [tooltipDelay]="$any(pgState()['tooltipDelay'])"
+      [tooltipArrow]="$any(pgState()['tooltipArrow'])"
+      [tooltipDisabled]="$any(pgState()['tooltipDisabled'])"
+    >
+      Rê chuột vào đây
+    </ol-button>
+  </div>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Chú thích một dòng, hiện khi rê chuột hoặc focus bàn phím."
+  [nenDung]="[
+    'Giải thích nút chỉ có icon',
+    'Nói rõ nghĩa một nhãn viết tắt',
+    'Bổ sung thông tin không bắt buộc đọc',
+  ]"
+  [khongNen]="[
+    'Nội dung có nút bấm hoặc liên kết',
+    'Thông tin bắt buộc phải đọc mới thao tác đúng',
+    'Trên thiết bị cảm ứng — không có thao tác rê chuột',
+  ]"
+  [dungThay]="[
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung dài, có thể tương tác' },
+    { ten: 'Helper', duong: '/forms', vi: 'chú thích luôn hiện dưới ô nhập' },
+  ]"
+/>
 
 <!-- 1. Basic Tooltip -->
 <app-doc-example
@@ -82,10 +94,11 @@
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
-  <button 
-    type="button" 
-    olTooltip="Lưu câu hỏi vào đề thi yêu thích" 
-    class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition cursor-pointer">
+  <button
+    type="button"
+    olTooltip="Lưu câu hỏi vào đề thi yêu thích"
+    class="px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand transition cursor-pointer"
+  >
     Hover vào đây
   </button>
 </app-doc-example>
@@ -98,16 +111,36 @@
   [tsCode]="positionsTs"
 >
   <div class="flex flex-wrap gap-3">
-    <button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Vị trí phía trên"
+      tooltipPosition="top"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+    >
       Phía trên (Top)
     </button>
-    <button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Vị trí phía dưới"
+      tooltipPosition="bottom"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+    >
       Phía dưới (Bottom)
     </button>
-    <button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Vị trí bên trái"
+      tooltipPosition="left"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+    >
       Bên trái (Left)
     </button>
-    <button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Vị trí bên phải"
+      tooltipPosition="right"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+    >
       Bên phải (Right)
     </button>
   </div>
@@ -121,13 +154,28 @@
   [tsCode]="themesTs"
 >
   <div class="flex flex-wrap gap-3">
-    <button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-4 py-2 bg-slate-800 text-white rounded-lg cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Giao diện nền tối cổ điển"
+      tooltipTheme="dark"
+      class="px-4 py-2 bg-neutral-inverse text-white rounded-lg cursor-pointer"
+    >
       Dark Theme
     </button>
-    <button type="button" olTooltip="Giao diện nền sáng viền nhẹ" tooltipTheme="light" class="px-4 py-2 bg-white text-slate-800 border border-slate-200 rounded-lg shadow-sm cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Giao diện nền sáng viền nhẹ"
+      tooltipTheme="light"
+      class="px-4 py-2 bg-neutral-primary text-heading border border-default rounded-lg shadow-sm cursor-pointer"
+    >
       Light Theme
     </button>
-    <button type="button" olTooltip="Giao diện tông màu xanh thương hiệu" tooltipTheme="brand" class="px-4 py-2 bg-brand-600 text-white rounded-lg cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Giao diện tông màu xanh thương hiệu"
+      tooltipTheme="brand"
+      class="px-4 py-2 bg-brand text-white rounded-lg cursor-pointer"
+    >
       Brand Theme
     </button>
   </div>
@@ -141,13 +189,28 @@
   [tsCode]="delayTs"
 >
   <div class="flex flex-wrap gap-3">
-    <button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Xuất hiện tức thì"
+      [tooltipDelay]="0"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
+    >
       Hiện ngay (0ms)
     </button>
-    <button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Độ trễ tiêu chuẩn"
+      [tooltipDelay]="150"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
+    >
       Tiêu chuẩn (150ms)
     </button>
-    <button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-body rounded-lg cursor-pointer">
+    <button
+      type="button"
+      olTooltip="Độ trễ dài 500ms"
+      [tooltipDelay]="500"
+      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
+    >
       Trễ chậm (500ms)
     </button>
   </div>
@@ -161,34 +224,37 @@
   [tsCode]="realWorldTs"
 >
   <div class="flex items-center gap-4">
-    <button 
-      type="button" 
-      olTooltip="Xóa câu hỏi khỏi đề thi" 
+    <button
+      type="button"
+      olTooltip="Xóa câu hỏi khỏi đề thi"
       tooltipPosition="top"
-      class="p-2.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition border border-rose-200 dark:border-rose-900 cursor-pointer">
+      class="p-2.5 text-fg-danger hover:bg-danger-soft/40 rounded-lg transition border border-danger-subtle cursor-pointer"
+      aria-label="Xoá"
+    >
       <ol-icon name="trash" [size]="20" />
     </button>
 
-    <span 
-      olTooltip="Điểm thi thử cao nhất toàn trường" 
+    <span
+      olTooltip="Điểm thi thử cao nhất toàn trường"
       tooltipTheme="brand"
-      class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold rounded-full cursor-help">
+      class="px-3 py-1 bg-success-soft text-fg-success-strong text-xs font-bold rounded-full cursor-help"
+    >
       9.8 / 10
     </span>
   </div>
 </app-doc-example>
 
 <!-- API Reference Section -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Tooltip Directive API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs) của directive <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">[olTooltip]</code>.
+      Chi tiết các tham số đầu vào (Inputs) của directive
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >[olTooltip]</code
+      >.
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="[olTooltip] (Directive)"
-    [properties]="tooltipApiProperties"
-  />
+  <app-doc-api-table componentName="[olTooltip] (Directive)" [properties]="tooltipApiProperties" />
 </div>

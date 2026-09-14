@@ -1,42 +1,65 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thanh trượt (Range slider)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 1149:54339</span>
+    <app-figma-link nodeId="1149:54339" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Thanh trượt điều chỉnh giá trị số liên tục hoặc theo bước nhảy (Step). Hỗ trợ thanh trượt đơn (Single Slider), thanh trượt chọn khoảng (Dual Range Slider), bong bóng hiển thị giá trị thời gian thực (Value Tooltip #1E2939) bám theo nút kéo thumb và mốc Min / Max.
+    Thanh trượt điều chỉnh giá trị số liên tục hoặc theo bước nhảy (Step). Hỗ trợ thanh trượt đơn
+    (Single Slider), thanh trượt chọn khoảng (Dual Range Slider), bong bóng hiển thị giá trị thời
+    gian thực (Value Tooltip #1E2939) bám theo nút kéo thumb và mốc Min / Max.
   </p>
 </header>
 
+<app-doc-khi-nao-dung
+  tomTat="Thanh trượt chọn giá trị trong một khoảng liên tục."
+  [nenDung]="[
+    'Âm lượng, độ khó, mức giá — giá trị tương đối',
+    'Người dùng cần thấy ngay kết quả khi kéo',
+    'Giá trị chính xác không quan trọng bằng cảm giác',
+  ]"
+  [khongNen]="[
+    'Cần nhập chính xác một con số',
+    'Khoảng giá trị quá rộng, kéo không tới',
+    'Chỉ có vài mức rời rạc',
+  ]"
+  [dungThay]="[
+    { ten: 'Input', duong: '/forms', vi: 'cần con số chính xác' },
+    { ten: 'Rating', duong: '/rating', vi: 'vài mức rời rạc' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Thanh trượt cho phép người dùng chọn một giá trị hoặc một khoảng giá trị trực quan bằng cách kéo chuột hoặc dùng phím mũi tên.
+      Thanh trượt cho phép người dùng chọn một giá trị hoặc một khoảng giá trị trực quan bằng cách
+      kéo chuột hoặc dùng phím mũi tên.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bộ lọc tìm kiếm khóa học (Khoảng học phí, mức điểm sàn) · Trình phát âm thanh/video bài giảng (Âm lượng, tiến độ) · Bộ lọc độ khó câu hỏi.
+      Bộ lọc tìm kiếm khóa học (Khoảng học phí, mức điểm sàn) · Trình phát âm thanh/video bài giảng
+      (Âm lượng, tiến độ) · Bộ lọc độ khó câu hỏi.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Nên bật showValue hoặc showTooltip để người dùng thấy chính xác số liệu. Luôn quy định step hợp lý theo ngữ cảnh.
+      Nên bật showValue hoặc showTooltip để người dùng thấy chính xác số liệu. Luôn quy định step
+      hợp lý theo ngữ cảnh.
     </p>
   </div>
 </div>

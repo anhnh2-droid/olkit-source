@@ -1,36 +1,92 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlBannerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-banner-doc',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlBannerComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlBannerComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
+  ],
   templateUrl: './banner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BannerDocComponent {
+  /**
+   * KHÔNG đưa `position` vào playground: `top-fixed` và `bottom-floating` dùng
+   * `position: fixed` nên banner sẽ nhảy ra khỏi khung xem trước và dán vào mép
+   * màn hình. Bày riêng ở ma trận với chú thích.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['brand', 'gradient', 'warning', 'dark', 'subtle'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'icon', type: 'icon', value: 'lucide:megaphone', default: '' },
+    { name: 'showBadge', type: 'boolean', value: true, default: false },
+    { name: 'badgeText', type: 'text', value: 'Mới', default: 'Mới' },
+    { name: 'dismissible', type: 'boolean', value: true, default: true },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixVariants = ['brand', 'gradient', 'warning', 'dark', 'subtle'];
+
+  readonly bannerVariantHints: Record<string, string> = {
+    brand: 'Nền thương hiệu đặc — thông báo chính',
+    gradient: 'Nền chuyển sắc — chiến dịch, sự kiện',
+    warning: 'Nền vàng — cần chú ý',
+    dark: 'Nền tối — tương phản mạnh',
+    subtle: 'Nền nhạt — ghi chú nền, ít gây chú ý',
+  };
+
   // Playground controls
   variant = signal<'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'>('brand');
   position = signal<'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'>('top-sticky');
   showBadge = signal(true);
   badgeText = signal('Mới');
   showIcon = signal(true);
-  iconName = signal('bullhorn');
+  // `bullhorn` KHÔNG có trong registry — ô xem trước trống suốt mà không ai
+  // thấy; đo DOM /banner ra 73/74. Tên đúng nghĩa là `lucide:megaphone`.
+  iconName = signal('lucide:megaphone');
   dismissible = signal(true);
   bannerText = signal('Ôn Luyện ra mắt kho học liệu số mới cho giáo viên!');
-  
+
   // Persistence demo
   showPersistentBanner = signal(true);
-  
+
   resetPersistence(): void {
     localStorage.removeItem('ol-banner-dismissed-demo');
     this.showPersistentBanner.set(true);
   }
-  
+
   // Code examples
   readonly basicExample = `<ol-banner>
   Ôn Luyện ra mắt kho học liệu số mới
@@ -85,7 +141,7 @@ export class BannerDocComponent {
   variant="gradient"
   [showBadge]="true"
   badgeText="Hot"
-  icon="megaphone">
+  icon="notification-unread">
   Flash Sale 50% - Chỉ còn 2 giờ!
 </ol-banner>`;
 
@@ -175,7 +231,7 @@ import { OlBannerComponent } from '@edmicro/olkit';
       variant="gradient"
       [showBadge]="true"
       badgeText="Hot"
-      icon="megaphone">
+      icon="notification-unread">
       Flash Sale 50% - Chỉ còn 2 giờ!
     </ol-banner>
   \`,
@@ -240,16 +296,50 @@ export class BannerNonDismissibleDemoComponent {}`;
 
   // API Reference
   readonly bannerProperties: DocApiProperty[] = [
-    { name: 'variant', type: "'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'", default: "'brand'", description: 'Biến thể màu sắc của banner.' },
-    { name: 'position', type: "'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'", default: "'top-sticky'", description: 'Vị trí hiển thị của banner.' },
-    { name: 'storageKey', type: 'string', default: "''", description: 'Key lưu localStorage để nhớ trạng thái dismiss.' },
-    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Hiển thị nút đóng banner.' },
+    {
+      name: 'variant',
+      type: "'brand' | 'gradient' | 'warning' | 'dark' | 'subtle'",
+      default: "'brand'",
+      description: 'Biến thể màu sắc của banner.',
+    },
+    {
+      name: 'position',
+      type: "'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating'",
+      default: "'top-sticky'",
+      description: 'Vị trí hiển thị của banner.',
+    },
+    {
+      name: 'storageKey',
+      type: 'string',
+      default: "''",
+      description: 'Key lưu localStorage để nhớ trạng thái dismiss.',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiển thị nút đóng banner.',
+    },
     { name: 'showBadge', type: 'boolean', default: 'false', description: 'Hiển thị badge nhãn.' },
-    { name: 'badgeText', type: 'string', default: "'Mới'", description: 'Nội dung text của badge.' },
-    { name: 'icon', type: 'string', default: "''", description: 'Tên icon hiển thị (từ icon library).' },
+    {
+      name: 'badgeText',
+      type: 'string',
+      default: "'Mới'",
+      description: 'Nội dung text của badge.',
+    },
+    {
+      name: 'icon',
+      type: 'string',
+      default: "''",
+      description: 'Tên icon hiển thị (từ icon library).',
+    },
   ];
 
   readonly bannerEvents: DocApiEvent[] = [
-    { name: 'onDismiss', type: 'void', description: 'Sự kiện kích hoạt sau khi banner bị đóng (sau animation 300ms).' },
+    {
+      name: 'onDismiss',
+      type: 'void',
+      description: 'Sự kiện kích hoạt sau khi banner bị đóng (sau animation 300ms).',
+    },
   ];
 }

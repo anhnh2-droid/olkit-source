@@ -26,30 +26,30 @@ export class YearViewComponent {
       'justify-center',
       'text-xs',
       'font-semibold',
-      'rounded-xl',
+      'rounded-md',
       'select-none',
       'px-2',
     ];
 
     if (cell.isDisabled) {
-      classes.push('text-gray-300', 'dark:text-gray-600', 'cursor-not-allowed', 'pointer-events-none');
+      classes.push('text-fg-disabled', 'cursor-not-allowed', 'pointer-events-none');
       return classes;
     }
 
     classes.push('cursor-pointer');
 
     if (cell.isSelected) {
-      classes.push('bg-[#2B4182]', 'text-white', 'shadow-xs');
+      classes.push('bg-brand', 'text-white', 'shadow-xs');
       return classes;
     }
 
     if (cell.isCurrentYear) {
-      classes.push('border', 'border-[#2B4182]', 'text-[#2B4182]', 'dark:border-brand-400', 'dark:text-brand-400');
+      classes.push('border', 'border-brand', 'text-heading');
     } else {
-      classes.push('text-gray-700', 'dark:text-gray-200');
+      classes.push('text-body');
     }
 
-    classes.push('hover:bg-gray-100', 'hover:text-gray-900', 'dark:hover:bg-gray-700', 'dark:hover:text-white');
+    classes.push('hover:bg-neutral-tertiary-medium', 'hover:text-heading');
 
     return classes;
   }

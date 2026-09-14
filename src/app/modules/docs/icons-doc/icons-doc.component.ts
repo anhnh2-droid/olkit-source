@@ -1,11 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
-import { ToastComponent } from '../../../../../projects/olkit/src/lib/toast/toast.component';
-import { ICON_METADATA, IconMetadata } from '../../../../../projects/olkit/src/lib/icon/icon-metadata';
+import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
+import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
-type IconCollectionId = 'solar' | 'mynaui' | 'olkit';
+type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
 interface BrowserIcon {
   id: string;
@@ -16,31 +22,96 @@ interface BrowserIcon {
   styleLabel?: string;
   keywords?: string[];
   isMulticolor?: boolean;
-  assetPath?: string;
-}
-
-interface IconCatalog {
-  prefix: string;
-  styles: Record<string, string>;
-  icons: [name: string, category: string, style: string][];
-  metadata?: Record<string, { keywords?: string[]; isMulticolor?: boolean }>;
 }
 
 @Component({
   selector: 'app-icons-doc',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent, ToastComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IconComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+  ],
   template: `
     <div class="space-y-6">
       <header class="space-y-2">
-        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+        <div
+          class="flex items-center gap-2 text-xs font-semibold tracking-wider text-fg-brand uppercase"
+        >
           <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
         </div>
         <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
+        <app-figma-link nodeId="3210:20947" />
+      </header>
+
+      <app-doc-playground
+        title="Thử nhanh ol-icon"
+        description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+        tag="ol-icon"
+        [controls]="playgroundControls"
+        (stateChange)="pgState.set($event)"
+      >
+        <ol-icon
+          [variant]="$any(pgState()['variant'])"
+          [name]="$any(pgState()['name'])"
+          [size]="$any(pgState()['size'])"
+          [color]="$any(pgState()['color'])"
+        />
+      </app-doc-playground>
+
+      <app-doc-variant-matrix
+        title="Ma trận Color × Size"
+        description="Tám màu × bảy bậc. white bỏ khỏi ma trận vì chỉ nhìn thấy trên nền tối — playground vẫn có."
+        rowLabel="Color / Size"
+        [rows]="matrixColors"
+        [columns]="matrixSizes"
+        [rowHints]="iconColorHints"
+      >
+        <ng-template #cell let-mau let-co="col">
+          <ol-icon name="star" [color]="$any(mau)" [size]="$any(co)" />
+        </ng-template>
+      </app-doc-variant-matrix>
+
+      <header class="space-y-2">
         <p class="max-w-3xl text-sm text-body">
-          Tìm, xem trước và sao chép icon từ Solar, Myna UI hoặc bộ OLKit hiện tại. Tên icon chính thức được giữ nguyên theo Iconify.
+          Tìm, xem trước và sao chép icon từ Solar, Myna UI hoặc bộ OLKit hiện tại. Tên icon chính
+          thức được giữ nguyên theo Iconify.
         </p>
       </header>
+
+      <!-- Khi nào dùng / Lưu ý — người đọc cần biết component này HỢP với
+           việc gì và SAI ở đâu, không chỉ có API. -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+        >
+          <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+            <ol-icon name="layers" size="sm" class="text-fg-success" />
+            <span>Dùng ở màn nào</span>
+          </div>
+          <p class="text-xs leading-relaxed text-body">
+            Khắp sản phẩm: nút, menu, trạng thái, nhãn, bảng biểu.
+          </p>
+        </div>
+
+        <div
+          class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+        >
+          <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+            <ol-icon name="info" size="sm" class="text-fg-warning" />
+            <span>Lưu ý khi dùng</span>
+          </div>
+          <p class="text-xs leading-relaxed text-body">
+            Tên icon tra trượt thì <strong>không báo lỗi</strong>, chỉ là một ô trống — chạy
+            <code class="font-mono text-fg-brand">npm run check:icons</code> trước khi commit. Icon
+            đứng một mình phải có nhãn đi kèm hoặc
+            <code class="font-mono text-fg-brand">ariaLabel</code> ở phần tử cha.
+          </p>
+        </div>
+      </div>
 
       <section class="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="Chọn bộ icon">
         @for (collection of collectionOptions; track collection.id) {
@@ -48,41 +119,51 @@ interface IconCatalog {
             type="button"
             (click)="selectCollection(collection.id)"
             [attr.aria-pressed]="selectedCollection() === collection.id"
-            [class.border-blue-600]="selectedCollection() === collection.id"
-            [class.bg-blue-50]="selectedCollection() === collection.id"
-            [class.dark:bg-blue-950/30]="selectedCollection() === collection.id"
-            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            [class.border-brand]="selectedCollection() === collection.id"
+            [class.bg-brand-softer]="selectedCollection() === collection.id"
+            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-bold text-heading">{{ collection.label }}</span>
                   @if (selectedCollection() === collection.id) {
-                    <span class="rounded-full bg-blue-600 px-2 py-0.5 text-2xs font-bold text-white">Đang chọn</span>
+                    <span class="rounded-full bg-brand px-2 py-0.5 text-2xs font-bold text-white"
+                      >Đang chọn</span
+                    >
                   }
                 </div>
                 <p class="mt-1 text-xs text-body-subtle">{{ collection.description }}</p>
               </div>
-              <span class="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">{{ collection.count }}</span>
+              <span class="font-mono text-xs font-bold text-fg-brand">{{ collection.count }}</span>
             </div>
-            <div class="mt-3 flex items-center justify-between border-t border-default pt-2 text-2xs text-body-subtle">
-              <span>{{ collection.styles }}</span><span>{{ collection.license }}</span>
+            <div
+              class="mt-3 flex items-center justify-between border-t border-default pt-2 text-2xs text-body-subtle"
+            >
+              <span>{{ collection.styles }}</span
+              ><span>{{ collection.license }}</span>
             </div>
           </button>
         }
       </section>
 
-      <section class="rounded-base border border-default bg-neutral-primary shadow-xs" aria-label="Bộ lọc icon">
+      <section
+        class="rounded-base border border-default bg-neutral-primary shadow-xs"
+        aria-label="Bộ lọc icon"
+      >
         <div class="grid grid-cols-1 gap-3 p-4 lg:grid-cols-12">
           <label class="relative lg:col-span-5">
             <span class="sr-only">Tìm kiếm icon</span>
-            <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-body-subtle"><ol-icon name="search" size="sm" /></span>
+            <span
+              class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3 text-body-subtle"
+              ><ol-icon name="search" size="sm"
+            /></span>
             <input
               type="search"
               [ngModel]="searchQuery()"
               (ngModelChange)="setSearch($event)"
               placeholder="Tìm theo tên hoặc mã icon..."
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 ps-9 text-sm text-heading outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle/30"
             />
           </label>
 
@@ -91,7 +172,7 @@ interface IconCatalog {
             <select
               [ngModel]="selectedStyle()"
               (ngModelChange)="setStyle($event)"
-              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+              class="block w-full rounded-base border border-default bg-neutral-secondary p-2.5 text-sm text-heading outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle/30"
             >
               <option value="all">Tất cả kiểu nét</option>
               @for (style of styles(); track style.id) {
@@ -100,62 +181,132 @@ interface IconCatalog {
             </select>
           </label>
 
-          <div class="flex items-center gap-2 rounded-base border border-default bg-neutral-secondary px-3 lg:col-span-3">
+          <div
+            class="flex items-center gap-2 rounded-base border border-default bg-neutral-secondary px-3 lg:col-span-3"
+          >
             <span class="whitespace-nowrap text-xs font-semibold text-body">Kích thước</span>
-            <input type="range" min="16" max="64" step="2" [ngModel]="iconPixelSize()" (ngModelChange)="iconPixelSize.set($event)" class="h-1.5 w-full cursor-pointer accent-blue-600" />
-            <span class="min-w-9 text-right font-mono text-xs font-bold text-blue-600">{{ iconPixelSize() }}px</span>
+            <input
+              type="range"
+              min="16"
+              max="64"
+              step="2"
+              [ngModel]="iconPixelSize()"
+              (ngModelChange)="iconPixelSize.set($event)"
+              class="h-1.5 w-full cursor-pointer accent-brand-700"
+            />
+            <span class="min-w-9 text-right font-mono text-xs font-bold text-fg-brand"
+              >{{ iconPixelSize() }}px</span
+            >
           </div>
 
           <div class="flex items-center justify-end gap-1 lg:col-span-1">
-            <button type="button" (click)="viewMode.set('grid')" [class.bg-blue-600]="viewMode() === 'grid'" [class.text-white]="viewMode() === 'grid'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="Xem dạng lưới"><ol-icon name="menu-dots-square" size="sm" /></button>
-            <button type="button" (click)="viewMode.set('list')" [class.bg-blue-600]="viewMode() === 'list'" [class.text-white]="viewMode() === 'list'" class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="Xem dạng danh sách"><ol-icon name="list" size="sm" /></button>
+            <button
+              type="button"
+              (click)="viewMode.set('grid')"
+              [class.bg-brand]="viewMode() === 'grid'"
+              [class.text-white]="viewMode() === 'grid'"
+              class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
+              aria-label="Xem dạng lưới"
+            >
+              <ol-icon name="menu-dots-square" size="sm" />
+            </button>
+            <button
+              type="button"
+              (click)="viewMode.set('list')"
+              [class.bg-brand]="viewMode() === 'list'"
+              [class.text-white]="viewMode() === 'list'"
+              class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
+              aria-label="Xem dạng danh sách"
+            >
+              <ol-icon name="list" size="sm" />
+            </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto border-t border-default px-4 py-3 scrollbar-thin">
+        <div
+          class="flex items-center gap-1.5 overflow-x-auto border-t border-default px-4 py-3 scrollbar-none"
+        >
           @for (category of categories(); track category.id) {
             <button
               type="button"
               (click)="setCategory(category.id)"
               [attr.aria-pressed]="selectedCategory() === category.id"
-              [class.bg-blue-600]="selectedCategory() === category.id"
-              [class.border-blue-600]="selectedCategory() === category.id"
+              [class.bg-brand]="selectedCategory() === category.id"
+              [class.border-brand]="selectedCategory() === category.id"
               [class.text-white]="selectedCategory() === category.id"
-              [class.bg-neutral-secondary]="selectedCategory() !== category.id"
-              [class.text-heading]="selectedCategory() !== category.id"
-              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default px-3 py-1.5 text-xs font-semibold hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-blue-600"
+              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-brand-700"
             >
               <span>{{ category.label }}</span>
-              @if (selectedCategory() === category.id) {
-                <span class="rounded-full bg-blue-700 px-1.5 py-0.5 font-mono text-2xs text-white">{{ category.count }}</span>
-              } @else {
-                <span class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle">{{ category.count }}</span>
-              }
+              <span
+                [class.bg-neutral-primary]="selectedCategory() === category.id"
+                [class.text-fg-brand]="selectedCategory() === category.id"
+                class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle"
+                >{{ category.count }}</span
+              >
             </button>
           }
         </div>
 
-        <div class="flex flex-col gap-3 border-t border-default px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          class="flex flex-col gap-3 border-t border-default px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+        >
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-heading">{{ resultStart() }}–{{ resultEnd() }} / {{ filteredIcons().length }} icon</span>
+            <span class="text-xs font-semibold text-heading"
+              >{{ resultStart() }}–{{ resultEnd() }} / {{ filteredIcons().length }} icon</span
+            >
             @if (selectedCategory() !== 'all' || selectedStyle() !== 'all' || searchQuery()) {
-              <button type="button" (click)="resetFilters()" class="text-xs font-semibold text-blue-600 hover:underline">Xóa bộ lọc</button>
+              <button
+                type="button"
+                (click)="resetFilters()"
+                class="text-xs font-semibold text-fg-brand hover:underline"
+              >
+                Xóa bộ lọc
+              </button>
             }
           </div>
 
           <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-label="Màu icon">
               @for (color of colorPresets; track color.id) {
-                <button type="button" (click)="selectColorPreset(color.id)" [title]="color.label" [attr.aria-label]="color.label" [attr.aria-pressed]="selectedColor() === color.id" [class.ring-2]="selectedColor() === color.id" [class.ring-blue-500]="selectedColor() === color.id" class="h-5 w-5 rounded-full border border-default ring-offset-1" [ngClass]="color.bgClass"></button>
+                <button
+                  type="button"
+                  (click)="selectColorPreset(color.id)"
+                  [title]="color.label"
+                  [attr.aria-label]="color.label"
+                  [attr.aria-pressed]="selectedColor() === color.id"
+                  [class.ring-2]="selectedColor() === color.id"
+                  [class.ring-brand-subtle]="selectedColor() === color.id"
+                  class="h-5 w-5 rounded-full border border-default ring-offset-1"
+                  [ngClass]="color.bgClass"
+                ></button>
               }
-              <label class="relative h-5 w-5 overflow-hidden rounded-full border border-default" [style.background]="isCustomColorSelected() ? customHex() : 'conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)'" title="Chọn màu tùy chỉnh">
-                <input type="color" [ngModel]="customHex()" (ngModelChange)="onCustomColorChange($event)" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+              <label
+                class="relative h-5 w-5 overflow-hidden rounded-full border border-default"
+                [style.background]="
+                  isCustomColorSelected()
+                    ? customHex()
+                    : 'conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)'
+                "
+                title="Chọn màu tùy chỉnh"
+              >
+                <input
+                  type="color"
+                  [ngModel]="customHex()"
+                  (ngModelChange)="onCustomColorChange($event)"
+                  class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
               </label>
             </div>
             <label class="flex items-center gap-2 text-xs text-body">
               <span>Hiển thị</span>
-              <select [ngModel]="pageSize()" (ngModelChange)="setPageSize($event)" class="rounded border border-default bg-neutral-secondary px-2 py-1 text-heading">
-                <option [ngValue]="48">48</option><option [ngValue]="96">96</option><option [ngValue]="192">192</option>
+              <select
+                [ngModel]="pageSize()"
+                (ngModelChange)="setPageSize($event)"
+                class="rounded border border-default bg-neutral-secondary px-2 py-1 text-heading"
+              >
+                <option [ngValue]="48">48</option>
+                <option [ngValue]="96">96</option>
+                <option [ngValue]="192">192</option>
               </select>
             </label>
           </div>
@@ -164,88 +315,250 @@ interface IconCatalog {
 
       @if (loading()) {
         <div class="rounded-base border border-default bg-neutral-primary py-24 text-center">
-          <div class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-blue-200 border-t-blue-600"></div>
+          <div
+            class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-brand-subtle border-t-blue-600"
+          ></div>
           <p class="text-sm font-semibold text-heading">Đang tải {{ selectedCollectionLabel() }}</p>
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
         </div>
       } @else if (loadError()) {
-        <div class="rounded-base border border-red-200 bg-red-50 p-8 text-center dark:border-red-900 dark:bg-red-950/30">
-          <p class="text-sm font-bold text-red-700 dark:text-red-300">Không tải được bộ icon.</p>
-          <button type="button" (click)="selectCollection(selectedCollection(), true)" class="mt-3 rounded-base bg-red-600 px-4 py-2 text-xs font-bold text-white">Thử lại</button>
+        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center/30">
+          <p class="text-sm font-bold text-red-700">Không tải được bộ icon.</p>
+          <button
+            type="button"
+            (click)="selectCollection(selectedCollection(), true)"
+            class="mt-3 rounded-base bg-red-600 px-4 py-2 text-xs font-bold text-white"
+          >
+            Thử lại
+          </button>
         </div>
       } @else if (filteredIcons().length === 0) {
-        <div class="rounded-base border border-default bg-neutral-primary py-20 text-center text-body-subtle">
+        <div
+          class="rounded-base border border-default bg-neutral-primary py-20 text-center text-body-subtle"
+        >
           <ol-icon name="search" size="2xl" class="mx-auto mb-3 opacity-30 text-heading" />
           <p class="text-sm font-medium">Không tìm thấy icon phù hợp.</p>
-          <button type="button" (click)="resetFilters()" class="mt-3 rounded-base bg-blue-600 px-4 py-2 text-xs font-semibold text-white">Xem tất cả icon</button>
+          <button
+            type="button"
+            (click)="resetFilters()"
+            class="mt-3 rounded-base bg-brand px-4 py-2 text-xs font-semibold text-white"
+          >
+            Xem tất cả icon
+          </button>
         </div>
       } @else if (viewMode() === 'grid') {
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div
+          class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+        >
           @for (icon of pagedIcons(); track icon.id) {
-            <button type="button" (click)="copySnippet(icon)" class="group relative flex min-h-32 flex-col items-center justify-center gap-3 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-blue-500/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-              <div class="flex h-12 w-full items-center justify-center"><ol-icon [name]="icon.id" [size]="iconPixelSize()" [color]="selectedColor()" /></div>
-              <div class="w-full min-w-0">
-                <p class="truncate font-mono text-xs font-semibold text-heading group-hover:text-blue-600">{{ icon.name }}</p>
-                <p class="mt-1 truncate text-2xs text-body-subtle">{{ icon.category }}</p>
+            <button
+              type="button"
+              (click)="copySnippet(icon)"
+              class="group relative flex min-h-36 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-base border border-default bg-neutral-primary p-4 text-center shadow-2xs transition-colors hover:border-brand/50 hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            >
+              <div class="flex h-12 w-full items-center justify-center">
+                <ol-icon [name]="icon.id" [size]="iconPixelSize()" [color]="selectedColor()" />
               </div>
-              <span class="absolute right-1.5 top-1.5 rounded bg-blue-600 px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100">Copy</span>
+              <div class="w-full min-w-0">
+                <p
+                  class="break-all font-mono text-2xs leading-tight font-semibold text-heading group-hover:text-fg-brand"
+                  [title]="icon.name"
+                >
+                  {{ icon.name }}
+                </p>
+                <p class="mt-1 truncate text-2xs text-body-subtle" [title]="icon.category">
+                  {{ icon.category }}
+                </p>
+              </div>
+              <span
+                class="absolute right-1.5 top-1.5 rounded bg-brand px-1.5 py-0.5 text-2xs font-semibold text-white opacity-0 group-hover:opacity-100"
+                >Copy</span
+              >
             </button>
           }
         </div>
       } @else {
-        <div class="divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary">
+        <div
+          class="divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary"
+        >
           @for (icon of pagedIcons(); track icon.id) {
-            <button type="button" (click)="copySnippet(icon)" class="flex w-full items-center justify-between gap-4 p-3 text-left hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-blue-600">
+            <button
+              type="button"
+              (click)="copySnippet(icon)"
+              class="flex w-full items-center justify-between gap-4 p-3 text-left hover:bg-neutral-secondary focus-visible:outline-2 focus-visible:outline-brand-700"
+            >
               <div class="flex min-w-0 items-center gap-4">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base border border-default bg-neutral-secondary"><ol-icon [name]="icon.id" size="md" [color]="selectedColor()" /></span>
-                <span class="min-w-0"><span class="block truncate font-mono text-sm font-semibold text-heading">{{ icon.id }}</span><span class="block text-xs text-body-subtle">{{ icon.category }} · {{ icon.styleLabel }}</span></span>
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base border border-default bg-neutral-secondary"
+                  ><ol-icon [name]="icon.id" size="md" [color]="selectedColor()"
+                /></span>
+                <span class="min-w-0"
+                  ><span class="block truncate font-mono text-sm font-semibold text-heading">{{
+                    icon.id
+                  }}</span
+                  ><span class="block text-xs text-body-subtle"
+                    >{{ icon.category }} · {{ icon.styleLabel }}</span
+                  ></span
+                >
               </div>
-              <span class="shrink-0 rounded-base border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600 dark:border-blue-900 dark:bg-blue-950/40">Sao chép HTML</span>
+              <span
+                class="shrink-0 rounded-base border border-brand-subtle bg-brand-softer px-3 py-1.5 text-xs font-semibold text-fg-brand"
+                >Sao chép HTML</span
+              >
             </button>
           }
         </div>
       }
 
       @if (!loading() && totalPages() > 1) {
-        <nav class="flex flex-col items-center justify-between gap-3 border-t border-default pt-4 sm:flex-row" aria-label="Phân trang icon">
+        <nav
+          class="flex flex-col items-center justify-between gap-3 border-t border-default pt-4 sm:flex-row"
+          aria-label="Phân trang icon"
+        >
           <p class="text-xs text-body-subtle">Trang {{ currentPage() }} / {{ totalPages() }}</p>
           <div class="flex items-center gap-1">
-            <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1" class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40">Trước</button>
+            <button
+              type="button"
+              (click)="goToPage(currentPage() - 1)"
+              [disabled]="currentPage() === 1"
+              class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Trước
+            </button>
             @for (page of visiblePages(); track page) {
-              <button type="button" (click)="goToPage(page)" [attr.aria-current]="page === currentPage() ? 'page' : null" [class.bg-blue-600]="page === currentPage()" [class.text-white]="page === currentPage()" class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body">{{ page }}</button>
+              <button
+                type="button"
+                (click)="goToPage(page)"
+                [attr.aria-current]="page === currentPage() ? 'page' : null"
+                [class.bg-brand]="page === currentPage()"
+                [class.text-white]="page === currentPage()"
+                class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body"
+              >
+                {{ page }}
+              </button>
             }
-            <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40">Sau</button>
+            <button
+              type="button"
+              (click)="goToPage(currentPage() + 1)"
+              [disabled]="currentPage() === totalPages()"
+              class="rounded-base border border-default px-3 py-2 text-xs font-semibold text-body disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Sau
+            </button>
           </div>
         </nav>
       }
-
-      <div class="fixed bottom-6 right-6 z-50 pointer-events-none">
-        @if (copiedSnippet(); as snippet) {
-          <div class="pointer-events-auto shadow-2xl">
-            <ol-toast type="success" [dismissible]="true" [duration]="3500" (closed)="copiedSnippet.set(null)">
-              <div class="flex flex-col gap-1 pr-1 text-left">
-                <div class="flex items-center gap-1.5 text-xs font-bold text-heading"><ol-icon name="check-circle" size="xs" color="success" /><span>Đã sao chép mã icon</span></div>
-                <code class="max-w-96 break-all rounded border border-default bg-neutral-secondary px-2 py-1 font-mono text-2xs text-body-subtle">{{ snippet }}</code>
-              </div>
-            </ol-toast>
-          </div>
-        }
-      </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
-  private readonly destroyRef = inject(DestroyRef);
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'name', type: 'icon', value: 'star', default: '', hint: 'Bấm để chọn từ registry' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: [
+        'current',
+        'brand',
+        'primary',
+        'secondary',
+        'success',
+        'danger',
+        'warning',
+        'white',
+        'muted',
+      ],
+      value: 'current',
+      default: 'current',
+      hint: 'current = kế thừa màu chữ của thẻ cha',
+    },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['linear', 'bold', 'line-duotone', 'file-type', 'brand'],
+      value: 'linear',
+      default: 'linear',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
+  readonly matrixColors = [
+    'current',
+    'brand',
+    'primary',
+    'secondary',
+    'success',
+    'danger',
+    'warning',
+    'muted',
+  ];
+
+  readonly iconColorHints: Record<string, string> = {
+    current: 'Kế thừa màu chữ của thẻ cha — mặc định',
+    brand: 'Màu thương hiệu',
+    primary: 'Chữ chính',
+    secondary: 'Chữ phụ',
+    success: 'Hoàn thành',
+    danger: 'Lỗi, nguy hiểm',
+    warning: 'Cảnh báo',
+    muted: 'Mờ, ít nổi bật',
+  };
+
+  private readonly toastService = inject(OlToastService);
   private readonly catalogCache = new Map<IconCollectionId, BrowserIcon[]>();
   private readonly styleLabelCache = new Map<IconCollectionId, Map<string, string>>();
-  private timeoutId?: number;
   private requestId = 0;
 
-  readonly collectionOptions: Array<{ id: IconCollectionId; label: string; description: string; count: string; styles: string; license: string }> = [
-    { id: 'solar', label: 'Solar', description: 'Bộ icon chính cho sản phẩm Ôn Luyện', count: '7.608', styles: '6 kiểu', license: '480 Design · CC BY 4.0' },
-    { id: 'mynaui', label: 'Myna UI', description: 'Bộ icon bổ sung, nét gọn và hiện đại', count: '2.620', styles: 'Regular · Solid', license: 'Praveen Juge · MIT' },
-    { id: 'olkit', label: 'OLKit hiện tại', description: 'Dùng mã olkit:* và giữ tương thích với tên cũ', count: '443', styles: '3 kiểu', license: 'Nội bộ' },
+  readonly collectionOptions: Array<{
+    id: IconCollectionId;
+    label: string;
+    description: string;
+    count: string;
+    styles: string;
+    license: string;
+  }> = [
+    {
+      id: 'solar',
+      label: 'Solar',
+      description: 'Bộ icon chính cho sản phẩm Ôn Luyện',
+      count: '7.608',
+      styles: '6 kiểu nét',
+      license: '480 Design · CC BY 4.0',
+    },
+    {
+      id: 'mynaui',
+      label: 'Myna UI',
+      description: 'Bộ icon bổ sung, nét gọn và hiện đại',
+      count: '2.620',
+      styles: 'Regular · Solid',
+      license: 'Praveen Juge · MIT',
+    },
+    {
+      id: 'lucide',
+      label: 'Lucide',
+      description: 'Nét stroke sắc nét, bù 1.347 tên ba bộ kia không có',
+      count: '1.829',
+      styles: 'Regular',
+      license: 'Lucide Contributors · ISC',
+    },
+    {
+      id: 'olkit',
+      label: 'OLKit',
+      description: 'Dùng mã olkit:* và giữ tương thích với tên cũ',
+      count: '443',
+      styles: '3 kiểu nét',
+      license: 'EDMICRO · Nội bộ',
+    },
   ];
 
   readonly selectedCollection = signal<IconCollectionId>('solar');
@@ -261,40 +574,74 @@ export class IconsDocComponent {
   readonly allIcons = signal<BrowserIcon[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
-  readonly copiedSnippet = signal<string | null>(null);
 
   readonly colorPresets = [
-    { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-white' },
-    { id: 'brand', label: 'Brand', bgClass: 'bg-blue-600' },
-    { id: 'success', label: 'Thành công', bgClass: 'bg-emerald-500' },
+    { id: 'primary', label: 'Mặc định', bgClass: 'bg-gray-900 dark:bg-neutral-primary' },
+    { id: 'brand', label: 'Brand', bgClass: 'bg-brand' },
+    { id: 'success', label: 'Thành công', bgClass: 'bg-success-surface' },
     { id: 'danger', label: 'Cảnh báo', bgClass: 'bg-rose-500' },
-    { id: 'warning', label: 'Chú ý', bgClass: 'bg-amber-500' },
+    { id: 'warning', label: 'Chú ý', bgClass: 'bg-warning-surface' },
     { id: 'purple', label: 'Tím', bgClass: 'bg-purple-600' },
   ];
 
   readonly isCustomColorSelected = computed(() => this.selectedColor().startsWith('#'));
-  readonly selectedCollectionLabel = computed(() => this.collectionOptions.find((item) => item.id === this.selectedCollection())?.label ?? 'icon');
+  readonly selectedCollectionLabel = computed(
+    () =>
+      this.collectionOptions.find((item) => item.id === this.selectedCollection())?.label ?? 'icon',
+  );
   readonly styles = computed(() => {
     const counts = new Map<string, number>();
     for (const icon of this.allIcons()) counts.set(icon.style, (counts.get(icon.style) ?? 0) + 1);
     const labels = this.styleLabelCache.get(this.selectedCollection());
-    return [...counts.entries()].map(([id, count]) => ({ id, count, label: labels?.get(id) ?? this.toLabel(id) }));
+    return [...counts.entries()].map(([id, count]) => ({
+      id,
+      count,
+      label: labels?.get(id) ?? this.toLabel(id),
+    }));
   });
-  readonly iconsByStyle = computed(() => this.selectedStyle() === 'all' ? this.allIcons() : this.allIcons().filter((icon) => icon.style === this.selectedStyle()));
+  readonly iconsByStyle = computed(() =>
+    this.selectedStyle() === 'all'
+      ? this.allIcons()
+      : this.allIcons().filter((icon) => icon.style === this.selectedStyle()),
+  );
   readonly categories = computed(() => {
     const counts = new Map<string, number>();
-    for (const icon of this.iconsByStyle()) counts.set(icon.category, (counts.get(icon.category) ?? 0) + 1);
-    return [{ id: 'all', label: 'Tất cả', count: this.iconsByStyle().length }, ...[...counts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, count]) => ({ id, label: this.toLabel(id), count }))];
+    for (const icon of this.iconsByStyle())
+      counts.set(icon.category, (counts.get(icon.category) ?? 0) + 1);
+    return [
+      { id: 'all', label: 'Tất cả', count: this.iconsByStyle().length },
+      ...[...counts.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, count]) => ({ id, label: this.toLabel(id), count })),
+    ];
   });
   readonly filteredIcons = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();
     const category = this.selectedCategory();
-    return this.iconsByStyle().filter((icon) => (category === 'all' || icon.category === category) && (!query || `${icon.id} ${icon.label} ${icon.category} ${icon.keywords?.join(' ') ?? ''}`.toLowerCase().includes(query)));
+    return this.iconsByStyle().filter(
+      (icon) =>
+        (category === 'all' || icon.category === category) &&
+        (!query ||
+          `${icon.id} ${icon.label} ${icon.category} ${icon.keywords?.join(' ') ?? ''}`
+            .toLowerCase()
+            .includes(query)),
+    );
   });
-  readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filteredIcons().length / this.pageSize())));
-  readonly pagedIcons = computed(() => this.filteredIcons().slice((this.currentPage() - 1) * this.pageSize(), this.currentPage() * this.pageSize()));
-  readonly resultStart = computed(() => this.filteredIcons().length ? (this.currentPage() - 1) * this.pageSize() + 1 : 0);
-  readonly resultEnd = computed(() => Math.min(this.currentPage() * this.pageSize(), this.filteredIcons().length));
+  readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.filteredIcons().length / this.pageSize())),
+  );
+  readonly pagedIcons = computed(() =>
+    this.filteredIcons().slice(
+      (this.currentPage() - 1) * this.pageSize(),
+      this.currentPage() * this.pageSize(),
+    ),
+  );
+  readonly resultStart = computed(() =>
+    this.filteredIcons().length ? (this.currentPage() - 1) * this.pageSize() + 1 : 0,
+  );
+  readonly resultEnd = computed(() =>
+    Math.min(this.currentPage() * this.pageSize(), this.filteredIcons().length),
+  );
   readonly visiblePages = computed(() => {
     const total = this.totalPages();
     const start = Math.max(1, Math.min(this.currentPage() - 2, total - 4));
@@ -302,7 +649,6 @@ export class IconsDocComponent {
   });
 
   constructor() {
-    this.destroyRef.onDestroy(() => { if (this.timeoutId) clearTimeout(this.timeoutId); });
     void this.selectCollection('solar');
   }
 
@@ -314,62 +660,118 @@ export class IconsDocComponent {
     this.selectedStyle.set('all');
     this.currentPage.set(1);
     this.loadError.set(false);
-    
     if (!force && this.catalogCache.has(collection)) {
       this.allIcons.set(this.catalogCache.get(collection)!);
       this.loading.set(false);
       return;
     }
-    
     this.loading.set(true);
     try {
-      // Sử dụng ICON_METADATA tree-shakeable thay vì fetch JSON
-      const prefix = collection === 'solar' ? 'solar:' : collection === 'mynaui' ? 'mynaui:' : '';
-      const icons = Object.entries(ICON_METADATA)
-        .filter(([iconName, metadata]) => metadata.collection === collection)
-        .map<BrowserIcon>(([iconName, metadata]) => {
-          const fullId = prefix ? `${prefix}${metadata.name}` : metadata.name;
-          return {
-            id: fullId,
-            name: metadata.name,
-            label: metadata.label || this.toLabel(metadata.name),
-            category: metadata.category || 'misc',
-            style: metadata.variant || 'regular',
-            styleLabel: this.toLabel(metadata.variant || 'regular'),
-            keywords: metadata.keywords,
-            isMulticolor: metadata.isMulticolor,
-          };
-        });
-      
+      // Lazy load metadata từ registry thay vì fetch JSON
+      const metadata = await this.loadMetadata(collection);
       if (currentRequest !== this.requestId) return;
-      
+
+      const labels = new Map(
+        Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
+      );
+      const icons = metadata.icons.map<BrowserIcon>((icon) => ({
+        id: `${metadata.prefix}:${icon.name}`,
+        name: icon.name,
+        label: this.toLabel(icon.name),
+        category: icon.category,
+        style: icon.style,
+        styleLabel: labels.get(icon.style) ?? this.toLabel(icon.style),
+        keywords: icon.keywords,
+        isMulticolor: icon.isMulticolor,
+      }));
+      this.styleLabelCache.set(collection, labels);
       this.catalogCache.set(collection, icons);
       this.allIcons.set(icons);
-    } catch {
+    } catch (error) {
+      console.error(`Failed to load ${collection} metadata:`, error);
       if (currentRequest === this.requestId) this.loadError.set(true);
     } finally {
       if (currentRequest === this.requestId) this.loading.set(false);
     }
   }
 
-  setSearch(value: string) { this.searchQuery.set(value); this.currentPage.set(1); }
-  setStyle(value: string) { this.selectedStyle.set(value); this.selectedCategory.set('all'); this.currentPage.set(1); }
-  setCategory(value: string) { this.selectedCategory.set(value); this.currentPage.set(1); }
-  setPageSize(value: number) { this.pageSize.set(Number(value)); this.currentPage.set(1); }
-  selectColorPreset(value: string) { this.selectedColor.set(value); }
-  onCustomColorChange(value: string) { this.customHex.set(value); this.selectedColor.set(value); }
-  resetFilters() { this.searchQuery.set(''); this.selectedCategory.set('all'); this.selectedStyle.set('all'); this.currentPage.set(1); }
-  goToPage(page: number) { this.currentPage.set(Math.min(Math.max(1, page), this.totalPages())); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  /**
+   * Lazy load metadata từ registry (tree-shakeable)
+   */
+  private async loadMetadata(collection: IconCollectionId): Promise<IconMetadata> {
+    switch (collection) {
+      case 'solar': {
+        const { SOLAR_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/solar.metadata');
+        return SOLAR_METADATA;
+      }
+      case 'mynaui': {
+        const { MYNAUI_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata');
+        return MYNAUI_METADATA;
+      }
+      case 'olkit': {
+        const { OLKIT_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata');
+        return OLKIT_METADATA;
+      }
+      case 'lucide': {
+        const { LUCIDE_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/lucide.metadata');
+        return LUCIDE_METADATA;
+      }
+    }
+  }
+
+  setSearch(value: string) {
+    this.searchQuery.set(value);
+    this.currentPage.set(1);
+  }
+  setStyle(value: string) {
+    this.selectedStyle.set(value);
+    this.selectedCategory.set('all');
+    this.currentPage.set(1);
+  }
+  setCategory(value: string) {
+    this.selectedCategory.set(value);
+    this.currentPage.set(1);
+  }
+  setPageSize(value: number) {
+    this.pageSize.set(Number(value));
+    this.currentPage.set(1);
+  }
+  selectColorPreset(value: string) {
+    this.selectedColor.set(value);
+  }
+  onCustomColorChange(value: string) {
+    this.customHex.set(value);
+    this.selectedColor.set(value);
+  }
+  resetFilters() {
+    this.searchQuery.set('');
+    this.selectedCategory.set('all');
+    this.selectedStyle.set('all');
+    this.currentPage.set(1);
+  }
+  goToPage(page: number) {
+    this.currentPage.set(Math.min(Math.max(1, page), this.totalPages()));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   copySnippet(icon: BrowserIcon) {
     const parts = [`<ol-icon name="${icon.id}"`];
     if (this.iconPixelSize() !== 20) parts.push(`[size]="${this.iconPixelSize()}"`);
-    if (!icon.isMulticolor && this.selectedColor() !== 'primary') parts.push(`color="${this.selectedColor()}"`);
+    if (!icon.isMulticolor && this.selectedColor() !== 'primary')
+      parts.push(`color="${this.selectedColor()}"`);
     const snippet = `${parts.join(' ')} />`;
     navigator.clipboard?.writeText(snippet).catch(() => {});
-    this.copiedSnippet.set(null);
-    if (this.timeoutId) clearTimeout(this.timeoutId);
-    this.timeoutId = window.setTimeout(() => this.copiedSnippet.set(snippet), 10);
+    // Toast đi qua OlToastService + <ol-toast-container /> khai sẵn ở app.html,
+    // thay cho component ol-toast bản cũ đã gỡ khỏi thư viện.
+    this.toastService.success(snippet, {
+      title: 'Đã sao chép mã icon',
+      duration: 3500,
+      icon: 'check-circle',
+    });
   }
 
   private toLabel(value: string): string {

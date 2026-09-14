@@ -1,42 +1,81 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khung chờ (Skeleton)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <app-figma-link nodeId="13251:80911" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Khung xương giữ chỗ mô phỏng bố cục nội dung trước khi dữ liệu từ máy chủ tải về thành công.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-skeleton"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-skeleton"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-skeleton
+    [height]="$any(pgState()['height'])"
+    [aspectRatio]="$any(pgState()['aspectRatio'])"
+    [type]="$any(pgState()['type'])"
+    [rounded]="$any(pgState()['rounded'])"
+    [animation]="$any(pgState()['animation'])"
+    [width]="$any(pgState()['width'])"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Khung xám mô phỏng hình dạng nội dung sắp hiện ra."
+  [nenDung]="[
+    'Tải danh sách, thẻ, bảng — biết trước bố cục',
+    'Muốn tránh nội dung nhảy khi tải xong',
+    'Chờ lâu hơn một giây',
+  ]"
+  [khongNen]="[
+    'Chỉ chờ một nút phản hồi',
+    'Không biết nội dung sắp hiện có hình dạng thế nào',
+    'Việc chạy ngầm, người dùng không đợi',
+  ]"
+  [dungThay]="[
+    { ten: 'Spinner', duong: '/spinner', vi: 'chờ một thao tác nhỏ' },
+    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Skeleton mô phỏng hình dạng các dòng chữ, thẻ ảnh và nút bấm đang trong quá trình tải bất đồng bộ (Async Loading).
+      Skeleton mô phỏng hình dạng các dòng chữ, thẻ ảnh và nút bấm đang trong quá trình tải bất đồng
+      bộ (Async Loading).
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Trang chủ học sinh khi chờ tải danh sách bài tập · Khung chi tiết đề thi trắc nghiệm · Bảng tin trao đổi và diễn đàn.
+      Trang chủ học sinh khi chờ tải danh sách bài tập · Khung chi tiết đề thi trắc nghiệm · Bảng
+      tin trao đổi và diễn đàn.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Giữ tỷ lệ kích thước tương đương với nội dung thực tế để tránh hiện tượng nhảy khung (Layout Shift / CLS) khi dữ liệu hiển thị.
+      Giữ tỷ lệ kích thước tương đương với nội dung thực tế để tránh hiện tượng nhảy khung (Layout
+      Shift / CLS) khi dữ liệu hiển thị.
     </p>
   </div>
 </div>
@@ -80,15 +119,15 @@
 >
   <div class="space-y-4 max-w-md py-2">
     <div>
-      <span class="text-xs text-slate-500 mb-1 block">Pulse (nhấp nháy):</span>
+      <span class="text-xs text-body-subtle mb-1 block">Pulse (nhấp nháy):</span>
       <ol-skeleton type="text" animation="pulse" width="100%" />
     </div>
     <div>
-      <span class="text-xs text-slate-500 mb-1 block">Wave (lượn sóng):</span>
+      <span class="text-xs text-body-subtle mb-1 block">Wave (lượn sóng):</span>
       <ol-skeleton type="text" animation="wave" width="100%" />
     </div>
     <div>
-      <span class="text-xs text-slate-500 mb-1 block">None (tĩnh):</span>
+      <span class="text-xs text-body-subtle mb-1 block">None (tĩnh):</span>
       <ol-skeleton type="text" animation="none" width="100%" />
     </div>
   </div>
@@ -102,7 +141,7 @@
   [tsCode]="cardSkeletonTs"
 >
   <div class="py-2">
-    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 space-y-4 max-w-sm">
+    <div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
       <ol-skeleton type="card" height="120px" rounded="lg" />
       <ol-skeleton type="text" width="75%" />
       <div class="space-y-2">
@@ -117,16 +156,42 @@
 </app-doc-example>
 
 <!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Skeleton Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-skeleton&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs) cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-skeleton&gt;</code
+      >.
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="ol-skeleton"
-    [properties]="skeletonApiProperties"
-  />
+  <app-doc-variant-matrix
+    title="Ma trận Type × Animation"
+    description="Sáu dạng khung chờ × ba kiểu chuyển động. none dùng khi người dùng bật giảm chuyển động."
+    rowLabel="Type / Animation"
+    [rows]="matrixTypes"
+    [columns]="matrixAnimations"
+    [rowHints]="typeHints"
+  >
+    <ng-template #cell let-dang let-chuyenDong="col">
+      <ol-skeleton [type]="$any(dang)" [animation]="$any(chuyenDong)" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-variant-matrix
+    title="Ma trận Type × Rounded"
+    description="Sáu bậc bo góc. LƯU Ý: xl là 24px, bậc mà Figma không dùng ở node nào — đừng chọn cho khung chờ của thẻ, dùng md (12px)."
+    rowLabel="Type / Rounded"
+    [rows]="matrixTypes"
+    [columns]="matrixRadii"
+    [rowHints]="typeHints"
+  >
+    <ng-template #cell let-dang let-bo="col">
+      <ol-skeleton [type]="$any(dang)" [rounded]="$any(bo)" animation="none" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-api-table componentName="ol-skeleton" [properties]="skeletonApiProperties" />
 </div>

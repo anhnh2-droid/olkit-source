@@ -1,9 +1,19 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToggleComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-toggle-doc',
@@ -15,11 +25,44 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './toggle-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToggleDocComponent {
+  /** `ToggleSize` chỉ có hai bậc: `base` và `lg` — không có `sm`/`md`. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Nhận thông báo', default: '' },
+    { name: 'description', type: 'text', value: '', default: '' },
+    { name: 'size', type: 'select', options: ['base', 'lg'], value: 'base', default: 'base' },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'orange', 'green', 'red'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'checked', type: 'boolean', value: true, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'justifyBetween', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixColors = ['brand', 'orange', 'green', 'red'];
+  readonly matrixSizes = ['base', 'lg'];
+
+  readonly toggleColorHints: Record<string, string> = {
+    brand: 'Mặc định — bật/tắt tính năng',
+    orange: 'Cảnh báo nhẹ khi bật',
+    green: 'Nhấn mạnh trạng thái tốt',
+    red: 'Thao tác nguy hiểm khi bật',
+  };
+
   // Toggle states
   readonly toggleBasic1 = signal<boolean>(true);
   readonly toggleBasic2 = signal<boolean>(false);
@@ -34,7 +77,6 @@ export class ToggleDocComponent {
   // Sizes
   readonly sizeSm = signal<boolean>(true);
   readonly sizeMd = signal<boolean>(true);
-  readonly sizeLg = signal<boolean>(true);
 
   // Settings row
   readonly setting2FA = signal<boolean>(true);
@@ -69,12 +111,11 @@ export class MyComponent {
 <ol-toggle color="red" label="Màu đỏ (Red #E7000B)" [(checked)]="colorRed" />`;
 
   readonly sizesHtml = `<!-- Ba cấp kích thước: sm, md, lg -->
-<ol-toggle size="sm" label="Kích thước nhỏ (sm)" [(checked)]="sizeSm" />
-<ol-toggle size="md" label="Kích thước chuẩn (md)" [(checked)]="sizeMd" />
-<ol-toggle size="lg" label="Kích thước lớn (lg)" [(checked)]="sizeLg" />`;
+<ol-toggle size="base" label="Kích thước chuẩn (base)" [(checked)]="sizeSm" />
+<ol-toggle size="lg" label="Kích thước lớn (lg)" [(checked)]="sizeMd" />`;
 
   readonly settingsRowHtml = `<!-- Hàng cài đặt (Settings Row Layout) -->
-<div class="p-4 border border-default rounded-xl flex items-center justify-between">
+<div class="p-4 border border-default rounded-md flex items-center justify-between">
   <div>
     <h4 class="text-sm font-semibold text-heading">Xác thực 2 bước (2FA)</h4>
     <p class="text-xs text-body-subtle">Bảo vệ tài khoản bằng mã bảo mật SMS khi đăng nhập trên thiết bị mới</p>
@@ -103,7 +144,7 @@ export class MyComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
+      type: "'base' | 'lg'",
       default: "'md'",
       description: 'Kích cỡ công tắc: sm (36x20px), md (44x24px), lg (56x28px).',
     },

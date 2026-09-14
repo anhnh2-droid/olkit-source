@@ -4,4 +4,3 @@
  */
 export * from './overlay';
 export * from './services';
-export * from './utils';

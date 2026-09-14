@@ -1,13 +1,26 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { KbdComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-kbd-doc',
   standalone: true,
-  imports: [CommonModule, KbdComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    KbdComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './kbd-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -25,9 +38,9 @@ export class MyKbdComponent {}`;
   readonly kbdCode = `<!-- 1. Tổ hợp phím tắt -->
 <div class="flex items-center gap-2">
   <ol-kbd>Ctrl</ol-kbd>
-  <span class="text-gray-500 font-bold">+</span>
+  <span class="text-body-subtle font-bold">+</span>
   <ol-kbd>Shift</ol-kbd>
-  <span class="text-gray-500 font-bold">+</span>
+  <span class="text-body-subtle font-bold">+</span>
   <ol-kbd>K</ol-kbd>
 </div>`;
 
@@ -38,7 +51,7 @@ export class MyKbdComponent {}`;
 
   readonly examShortcutsCode = `<!-- 3. Bảng phím tắt thao tác nhanh trong phòng thi Ôn Luyện -->
 <div class="overflow-x-auto">
-  <table class="w-full text-xs text-left border border-default rounded-xl">
+  <table class="w-full text-xs text-left border border-default rounded-md">
     <thead class="bg-neutral-secondary text-body font-semibold">
       <tr>
         <th class="p-3 border-b border-default">Hành động</th>

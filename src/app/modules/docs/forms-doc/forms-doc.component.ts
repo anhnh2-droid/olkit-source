@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
 import {
@@ -8,9 +10,24 @@ import {
   CheckboxComponent,
   ButtonComponent,
   IconComponent,
+  LabelComponent,
+  HelperComponent,
+  AvatarComponent,
+  ToggleInputComponent,
+  ToggleGroupComponent,
+  FileInputComponent,
+  type HelperRule,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-forms-doc',
@@ -24,19 +41,68 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     CheckboxComponent,
     ButtonComponent,
     IconComponent,
+    LabelComponent,
+    HelperComponent,
+    AvatarComponent,
+    ToggleInputComponent,
+    ToggleGroupComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    FileInputComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormsDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
+    { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+      hint: 'Bốn trạng thái — warning từng bị bỏ sót khỏi bảng API',
+    },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'prefixText', type: 'text', value: '', default: '', hint: 'Khối dính bên trái' },
+    { name: 'suffixText', type: 'text', value: '', default: '', hint: 'Khối dính bên phải' },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'rightHelperText', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success'];
+
+  readonly inputStateHints: Record<string, string> = {
+    default: 'Chưa xác thực',
+    error: 'Sai định dạng hoặc thiếu',
+    success: 'Đã xác thực xong',
+    warning: 'Hợp lệ nhưng cần chú ý',
+  };
+
   private destroyRef = inject(DestroyRef);
   private timeoutIds: number[] = [];
 
   constructor() {
     this.destroyRef.onDestroy(() => {
-      this.timeoutIds.forEach(id => clearTimeout(id));
+      this.timeoutIds.forEach((id) => clearTimeout(id));
     });
   }
 
@@ -137,7 +203,9 @@ export class FormsDocComponent {
   readonly selectedRadio = signal<string>('medium');
   readonly toggleVal1 = signal<boolean>(true);
   readonly toggleVal2 = signal<boolean>(false);
-  readonly richTextContent = signal<string>('### Kế hoạch ôn tập tuần này\n- **Toán:** Luyện 2 đề thi thử\n- **Tiếng Anh:** Ôn 50 từ vựng Unit 4');
+  readonly richTextContent = signal<string>(
+    '### Kế hoạch ôn tập tuần này\n- **Toán:** Luyện 2 đề thi thử\n- **Tiếng Anh:** Ôn 50 từ vựng Unit 4',
+  );
   readonly volumeVal = signal<number>(75);
   readonly agreeTerms = signal<boolean>(true);
   readonly selectedPlan = signal<string>('pro');
@@ -150,18 +218,62 @@ export class FormsDocComponent {
   readonly autocompleteMultiple = signal<string[]>(['toan', 'ly']);
   readonly subjectOptions = signal([
     { label: 'Toán học 12', value: 'toan', subLabel: '12 chuyên đề nâng cao', badge: 'Môn chính' },
-    { label: 'Vật lý 12', value: 'ly', subLabel: 'Cơ học, Sóng & Điện xoay chiều', badge: 'Môn chính' },
+    {
+      label: 'Vật lý 12',
+      value: 'ly',
+      subLabel: 'Cơ học, Sóng & Điện xoay chiều',
+      badge: 'Môn chính',
+    },
     { label: 'Hóa học 12', value: 'hoa', subLabel: 'Hóa hữu cơ & vô cơ', badge: 'Môn tự nhiên' },
-    { label: 'Sinh học 12', value: 'sinh', subLabel: 'Di truyền & Sinh thái', badge: 'Môn tự nhiên' },
-    { label: 'Tiếng Anh THPT', value: 'anh', subLabel: 'Ngữ pháp & Từ vựng 9+', badge: 'Ngoại ngữ' },
-    { label: 'Ngữ văn 12', value: 'van', subLabel: 'Nghị luận văn học & Xã hội', badge: 'Môn xã hội' },
+    {
+      label: 'Sinh học 12',
+      value: 'sinh',
+      subLabel: 'Di truyền & Sinh thái',
+      badge: 'Môn tự nhiên',
+    },
+    {
+      label: 'Tiếng Anh THPT',
+      value: 'anh',
+      subLabel: 'Ngữ pháp & Từ vựng 9+',
+      badge: 'Ngoại ngữ',
+    },
+    {
+      label: 'Ngữ văn 12',
+      value: 'van',
+      subLabel: 'Nghị luận văn học & Xã hội',
+      badge: 'Môn xã hội',
+    },
   ]);
 
   readonly userList = signal([
-    { name: 'Bonnie Green', email: 'bonnie@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png', role: 'Giáo viên', value: 'bonnie' },
-    { name: 'Neil Sims', email: 'neil@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png', role: 'Cố vấn', value: 'neil' },
-    { name: 'Roberta Casas', email: 'roberta@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png', role: 'Học sinh', value: 'roberta' },
-    { name: 'Michael Gough', email: 'michael@onluyen.vn', avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png', role: 'Chuyên gia', value: 'michael' },
+    {
+      name: 'Bonnie Green',
+      email: 'bonnie@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png',
+      role: 'Giáo viên',
+      value: 'bonnie',
+    },
+    {
+      name: 'Neil Sims',
+      email: 'neil@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png',
+      role: 'Cố vấn',
+      value: 'neil',
+    },
+    {
+      name: 'Roberta Casas',
+      email: 'roberta@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png',
+      role: 'Học sinh',
+      value: 'roberta',
+    },
+    {
+      name: 'Michael Gough',
+      email: 'michael@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png',
+      role: 'Chuyên gia',
+      value: 'michael',
+    },
   ]);
   readonly selectedUser = signal<string>('bonnie');
   readonly selectedUsers = signal<string[]>(['bonnie', 'roberta']);
@@ -183,7 +295,7 @@ export class FormsDocComponent {
 <ol-input size="sm" label="Tên người dùng (Small)" placeholder="Nhập tên..." />
 
 <!-- Medium (md - 40px - Default) -->
-<ol-input size="md" label="Địa chỉ Email (Medium)" placeholder="name@company.com" [required]="true" />
+<ol-input size="base" label="Địa chỉ Email (Medium)" placeholder="name@company.com" [required]="true" />
 
 <!-- Large (lg - 48px) -->
 <ol-input size="lg" label="Tiêu đề thảo luận (Large)" placeholder="Nhập tiêu đề..." />
@@ -249,7 +361,7 @@ export class MyComponent {
 
   readonly inputIconsAddonsCode = `<!-- Left Icon -->
 <ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+  <ol-icon name="letter" size="md" />
 </ol-input>
 
 <!-- Prefix Addon -->
@@ -261,7 +373,7 @@ export class MyComponent {
 <!-- Password Toggle -->
 <ol-input label="Mật khẩu" [type]="showPassword ? 'text' : 'password'" [rightIcon]="true" rightHelperText="Quên mật khẩu?">
   <button rightIcon type="button" (click)="showPassword = !showPassword">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+    <ol-icon name="eye" size="md" />
   </button>
 </ol-input>`;
 
@@ -282,9 +394,7 @@ export class MyComponent {
 
   readonly addOnIconCode = `<!-- Add-on Icon Box -->
 <ol-input label="Tìm kiếm hồ sơ" [addOnIcon]="true" placeholder="Nhập từ khóa...">
-  <svg addOnIcon class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-  </svg>
+  <ol-icon name="magnifer" size="sm" />
 </ol-input>`;
 
   readonly addOnIconTs = `import { Component, signal } from '@angular/core';
@@ -303,11 +413,11 @@ export class MyComponent {
 <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>Tất cả danh mục</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
   <input type="text" placeholder="Tìm kiếm tài liệu, bài giảng..." class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
-  <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 flex items-center gap-1.5 shrink-0">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+  <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-strong flex items-center gap-1.5 shrink-0">
+    <ol-icon name="magnifer" size="sm" />
     <span>Tìm kiếm</span>
   </button>
 </div>
@@ -316,12 +426,12 @@ export class MyComponent {
 <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>Bán ra</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
   <input type="number" placeholder="500.000" class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-s border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>VNĐ</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
 </div>
 
@@ -358,15 +468,15 @@ export class MyComponent {
 
   readonly searchCombinationsCode = `<!-- Simple Search -->
 <ol-input placeholder="Tìm kiếm khóa học, đề thi..." [leftIcon]="true">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+  <ol-icon name="magnifer" size="sm" />
 </ol-input>
 
 <!-- Search with Submit Button -->
 <div class="flex items-center gap-3">
   <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
-    <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <ol-icon name="magnifer" size="sm" />
   </ol-input>
-  <ol-button color="brand" size="md">Tìm kiếm</ol-button>
+  <ol-button color="brand" size="base">Tìm kiếm</ol-button>
 </div>`;
 
   readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
@@ -401,7 +511,7 @@ export class MyComponent {
 <!-- Clipboard Copy Input -->
 <div class="flex items-center gap-2">
   <ol-input [readonly]="true" [value]="inviteUrl()" class="w-full" />
-  <ol-button [color]="isCopied() ? 'success' : 'secondary'" size="md" (btnClick)="copyInviteLink()">
+  <ol-button [color]="isCopied() ? 'success' : 'secondary'" size="base" (btnClick)="copyInviteLink()">
     <span>{{ isCopied() ? 'Đã chép!' : 'Sao chép' }}</span>
   </ol-button>
 </div>`;
@@ -508,16 +618,16 @@ export class MyComponent {
 <ol-file-input
   label="Chọn tài liệu đính kèm"
   helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
-  [(files)]="uploadedFiles1"
+  (filesChanged)="uploadedFiles1.set($event)"
 />
 
 <!-- Drag & Drop Dropzone -->
 <ol-file-input
   label="Kéo thả bài tập về nhà"
-  variant="dropzone"
+  [dropzone]="true"
   description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
   helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
-  [(files)]="uploadedFiles2"
+  (filesChanged)="uploadedFiles2.set($event)"
 />`;
 
   readonly fileInputTs = `import { Component, signal } from '@angular/core';
@@ -685,7 +795,14 @@ export class MyComponent {
     [formField]="contactForm.subject"
   />
   <ol-textarea label="Ghi chú thêm" [rows]="3" [formField]="contactForm.message" />
-  <ol-button color="brand" size="lg" [fullWidth]="true">Gửi thông tin đăng ký</ol-button>
+
+  <!-- ol-button KHÔNG có input fullWidth (host là inline-flex). Muốn tràn hàng
+       thì đặt class="w-full". Không viết dấu backtick trong chú thích: khối này
+       nằm trong template literal, backtick sẽ cắt đứt chuỗi. -->
+  <div class="flex items-center justify-end gap-3">
+    <ol-button color="secondary" size="base">Hủy bỏ</ol-button>
+    <ol-button color="brand" size="base">Gửi yêu cầu tư vấn</ol-button>
+  </div>
 </form>`;
 
   readonly contactFormTs = `import { Component, signal } from '@angular/core';
@@ -716,32 +833,422 @@ export class MyComponent {
 }`;
 
   readonly inputApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<string>', default: "''", description: 'Giá trị ô nhập liệu (two-way binding [(value)]).' },
-    { name: 'type', type: 'input<string>', default: "'text'", description: 'Loại input (text, password, email, number, tel,...).' },
-    { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề nhãn phía trên ô nhập.' },
-    { name: 'placeholder', type: 'input<string>', default: "''", description: 'Văn bản gợi ý khi chưa có giá trị.' },
-    { name: 'helperText', type: 'input<string>', default: "''", description: 'Dòng mô tả hoặc trợ giúp bên dưới.' },
-    { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px), xl (52px).' },
-    { name: 'state', type: "'default' | 'error' | 'success' | 'warning'", default: "'default'", description: 'Trạng thái viền xác thực dữ liệu.' },
-    { name: 'prefixText / suffixText', type: 'input<string>', default: "''", description: 'Chữ cố định gắn liền ở đầu hoặc cuối ô nhập.' },
-    { name: 'leftIcon / rightIcon', type: 'input<boolean>', default: 'false', description: 'Cho phép nhúng icon tùy biến vào bên trái hoặc phải.' },
-    { name: 'disabled / readonly', type: 'input<boolean>', default: 'false', description: 'Khóa tương tác hoặc đặt chế độ chỉ đọc.' },
-    { name: 'required', type: 'input<boolean>', default: 'false', description: 'Hiển thị dấu hoa thị bắt buộc điền.' },
+    {
+      name: 'value',
+      type: 'model<string>',
+      default: "''",
+      description: 'Giá trị ô nhập liệu (two-way binding [(value)]).',
+    },
+    {
+      name: 'type',
+      type: 'input<string>',
+      default: "'text'",
+      description: 'Loại input (text, password, email, number, tel,...).',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhãn phía trên ô nhập.',
+    },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "''",
+      description: 'Văn bản gợi ý khi chưa có giá trị.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả hoặc trợ giúp bên dưới.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description: 'Kích cỡ ô nhập: sm (32px), base (40px), lg (48px), xl (52px).',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description: 'Trạng thái viền xác thực dữ liệu.',
+    },
+    {
+      name: 'prefixText / suffixText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ cố định gắn liền ở đầu hoặc cuối ô nhập.',
+    },
+    {
+      name: 'leftIcon / rightIcon',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cho phép nhúng icon tùy biến vào bên trái hoặc phải.',
+    },
+    {
+      name: 'disabled / readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Khóa tương tác hoặc đặt chế độ chỉ đọc.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiển thị dấu hoa thị bắt buộc điền.',
+    },
   ];
 
   readonly selectApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<any>', default: 'null', description: 'Giá trị tùy chọn đang được chọn.' },
-    { name: 'options', type: 'input<any[]>', default: '[]', description: 'Danh sách các tùy chọn { label, value }.' },
-    { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề nhãn phía trên dropdown.' },
+    {
+      name: 'value',
+      type: 'model<any>',
+      default: 'null',
+      description: 'Giá trị tùy chọn đang được chọn.',
+    },
+    {
+      name: 'options',
+      type: 'input<any[]>',
+      default: '[]',
+      description: 'Danh sách các tùy chọn { label, value }.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhãn phía trên dropdown.',
+    },
     { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích cỡ dropdown.' },
-    { name: 'disabled', type: 'input<boolean>', default: 'false', description: 'Vô hiệu hóa dropdown.' },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hóa dropdown.',
+    },
   ];
 
   readonly textareaApiProperties: DocApiProperty[] = [
-    { name: 'value', type: 'model<string>', default: "''", description: 'Nội dung văn bản nhiều dòng.' },
+    {
+      name: 'value',
+      type: 'model<string>',
+      default: "''",
+      description: 'Nội dung văn bản nhiều dòng.',
+    },
     { name: 'label', type: 'input<string>', default: "''", description: 'Tiêu đề ô văn bản.' },
     { name: 'placeholder', type: 'input<string>', default: "''", description: 'Văn bản gợi ý.' },
     { name: 'rows', type: 'input<number>', default: '4', description: 'Số dòng hiển thị ban đầu.' },
-    { name: 'commentBox', type: 'input<boolean>', default: 'false', description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.' },
+    {
+      name: 'commentBox',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.',
+    },
+  ];
+
+  // ——— ol-label & ol-helper (Figma #1149:94727 và #1149:94741) ———
+
+  /** Mật khẩu demo cho variant `strength` của ol-helper. */
+  readonly demoPassword = signal<string>('abc');
+
+  readonly passwordRules = (): HelperRule[] => {
+    const v = this.demoPassword();
+    return [
+      { text: 'Ít nhất 10 ký tự', met: v.length >= 10 },
+      { text: 'Ít nhất một chữ số', met: /\d/.test(v) },
+      { text: 'Ít nhất một chữ thường', met: /[a-z]/.test(v) },
+      { text: 'Ít nhất một chữ hoa', met: /[A-Z]/.test(v) },
+      { text: 'Ít nhất một ký tự đặc biệt', met: /[^A-Za-z0-9]/.test(v) },
+    ];
+  };
+
+  readonly passwordProgress = (): number => {
+    const rules = this.passwordRules();
+    return Math.round((rules.filter((r) => r.met).length / rules.length) * 100);
+  };
+
+  readonly labelCode = `<!-- Type=Default -->
+<ol-label label="Họ và tên" for="ho-ten" />
+
+<!-- Type=Required & icon -->
+<ol-label
+  label="Họ và tên"
+  for="ho-ten"
+  [required]="true"
+  [labelIcon]="true"
+  labelTooltip="Ghi đúng như trên giấy tờ tuỳ thân"
+/>
+
+<!-- Type=Two texts -->
+<ol-label label="Họ và tên" [required]="true" [labelIcon]="true" hint="Văn bản gợi ý" />`;
+
+  readonly helperCode = `<!-- Type=Default -->
+<ol-helper text="Mật khẩu cần ít nhất 10 ký tự." />
+<ol-helper text="Email không hợp lệ." state="error" />
+<ol-helper text="Tên đăng nhập dùng được." state="success" />
+
+<!-- Type=Left & Right text -->
+<ol-helper
+  type="action"
+  text="Mã xác thực đã gửi tới số điện thoại của bạn."
+  actionText="Làm mới"
+  (action)="guiLaiMa()"
+/>
+
+<!-- Type=Progress bar -->
+<ol-helper
+  type="strength"
+  heading="Mật khẩu yếu. Cần có:"
+  [progress]="passwordProgress()"
+  [rules]="passwordRules()"
+/>
+
+<!-- Type=Tags — nơi gọi tự đặt ol-badge -->
+<ol-helper type="tags">
+  <ol-badge tags theme="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
+  <ol-badge tags theme="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
+</ol-helper>
+
+<!-- Type=features -->
+<ol-helper
+  type="features"
+  [features]="[
+    { icon: 'star', text: '1.456+ đánh giá', strong: true },
+    { icon: 'credit-card', text: 'Không cần thẻ tín dụng' }
+  ]"
+/>`;
+
+  readonly labelApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ chính. Rỗng và không có hint thì không render gì.',
+    },
+    {
+      name: 'for',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id ô nhập, đổ vào thuộc tính for để bấm nhãn là focus được ô.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật dấu sao đỏ. Mang nghĩa ràng buộc dữ liệu.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cũng bật dấu sao nhưng chỉ để hiển thị. Giữ cả hai vì mã cũ dùng lẫn lộn.',
+    },
+    {
+      name: 'labelIcon',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện icon dấu hỏi cuối nhãn (Figma: question-circle 14px).',
+    },
+    {
+      name: 'labelIconName',
+      type: 'input<string>',
+      default: "'question-circle'",
+      description:
+        'Tên icon, đổi được. Figma có property Label icon style dạng INSTANCE_SWAP nên icon không cố định.',
+    },
+    {
+      name: 'labelTooltip',
+      type: 'input<string>',
+      default: "'Trợ giúp'",
+      description: 'Chữ hiện khi rê chuột lên icon.',
+    },
+    {
+      name: 'hint',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ gợi ý bên phải, cỡ 12px màu nhạt — Figma variant Two texts.',
+    },
+    {
+      name: 'number',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description:
+        'Con số dạt phải — Figma ol-label-choice variant With number. Có số thì nhãn giãn hết bề ngang. Số 0 vẫn hiện.',
+    },
+    {
+      name: '[avatar]',
+      type: 'slot',
+      default: '-',
+      description:
+        'Ảnh đại diện đặt trước nhãn, cách 10px — Figma variant With avatar. Dùng slot để khỏi nhân bản API của ol-avatar.',
+    },
+  ];
+
+  readonly helperApiProperties: DocApiProperty[] = [
+    {
+      name: 'type',
+      type: "input<'default' | 'action' | 'strength' | 'tags' | 'features'>",
+      default: "'default'",
+      description: 'Chọn bố cục, tương ứng trục Type của Figma.',
+    },
+    {
+      name: 'text',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ gợi ý chính — dùng ở default và action.',
+    },
+    {
+      name: 'state',
+      type: "input<'default' | 'error' | 'success'>",
+      default: "'default'",
+      description: 'Màu chữ, cùng bảng với ol-input. Lỗi thì gắn thêm role=alert.',
+    },
+    {
+      name: 'size',
+      type: "input<'sm' | 'base'>",
+      default: "'sm'",
+      description:
+        'Cỡ chữ. sm là 12px của ol-helper, base là 14px của ol-helper-choice — một trục phủ cả hai component set Figma.',
+    },
+    {
+      name: 'helperId',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id để ô nhập trỏ tới bằng aria-describedby.',
+    },
+    {
+      name: 'actionText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ nút bên phải — variant action. Rỗng thì không render nút.',
+    },
+    {
+      name: 'actionIcon',
+      type: 'input<string>',
+      default: "'refresh'",
+      description: 'Icon của nút bên phải, cỡ 12px.',
+    },
+    {
+      name: 'progress',
+      type: 'input<number>',
+      default: '0',
+      description: 'Phần trăm thanh — variant strength. Màu tự đổi: <50 danger, <100 warning.',
+    },
+    {
+      name: 'heading',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề danh sách điều kiện — variant strength.',
+    },
+    {
+      name: 'rules',
+      type: 'input<HelperRule[]>',
+      default: '[]',
+      description:
+        'Danh sách điều kiện { text, met }. Đạt thì dùng icon check và chữ xanh, chưa đạt dùng close-circle và chữ xám.',
+    },
+    {
+      name: 'features',
+      type: 'input<HelperFeature[]>',
+      default: '[]',
+      description: 'Danh sách { icon, text, strong } — variant features, ngăn nhau bằng kẻ dọc.',
+    },
+    {
+      name: 'action',
+      type: 'output<MouseEvent>',
+      default: '-',
+      description: 'Phát khi bấm nút bên phải ở variant action.',
+    },
+  ];
+
+  readonly demoNewsletter = signal(true);
+  readonly demoCommunity = signal(false);
+  readonly demoRemember = signal(true);
+
+  readonly toggleInputCode = `<ol-toggle-group label="Thông báo">
+  <ol-toggle-input
+    label="Bản tin hàng tuần"
+    helper="Bật công tắc để nhận thông báo"
+    [(checked)]="newsletter"
+  />
+
+  <!-- Figma Type=Settings: icon dẫn đầu, công tắc dạt phải, canh giữa -->
+  <ol-toggle-input
+    icon="document-text"
+    label="Ghi nhớ đăng nhập"
+    helper="Ghi nhớ đăng nhập cho lần sau."
+    togglePosition="end"
+    align="center"
+    [(checked)]="remember"
+  />
+</ol-toggle-group>`;
+
+  readonly toggleInputApiProperties: DocApiProperty[] = [
+    {
+      name: 'checked',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái bật/tắt, hai chiều.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Khoá hàng. Truyền thẳng xuống ô đánh dấu bên trong.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn hàng — render qua ol-label, 14px Medium.',
+    },
+    {
+      name: 'helper',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ mô tả — render qua ol-helper size=base, 14px.',
+    },
+    {
+      name: 'inputId',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id của ô đánh dấu, để nhãn trỏ for tới.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Icon dẫn đầu, bọc trong ol-icon-shape 36px. Rỗng thì không render.',
+    },
+    {
+      name: 'togglePosition',
+      type: "input<'start' | 'end'>",
+      default: "'start'",
+      description:
+        'Công tắc đứng bên nào. start cách chữ 10px (Figma Default), end cách 64px (Integration, Settings).',
+    },
+    {
+      name: 'align',
+      type: "input<'start' | 'center'>",
+      default: "'start'",
+      description: 'Canh dọc trong thẻ. Figma variant Settings dùng center.',
+    },
+    {
+      name: '[logo]',
+      type: 'slot',
+      default: '-',
+      description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',
+    },
+  ];
+
+  readonly toggleGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tiêu đề nhóm, đồng thời đổ vào aria-label. Rỗng thì không render chữ nhưng vẫn giữ role=group.',
+    },
   ];
 }

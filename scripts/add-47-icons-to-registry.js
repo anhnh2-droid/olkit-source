@@ -28,7 +28,7 @@ const iconsToAdd = [
   { key: 'sparkles', constant: 'MYNAUI_SPARKLES' },
   { key: 'store', constant: 'MYNAUI_STORE' },
   { key: 'x', constant: 'MYNAUI_X' },
-  
+
   // SOLAR (30 icons) - using LINEAR variant
   { key: 'chat', constant: 'SOLAR_CHAT_ROUND_LINEAR' },
   { key: 'check', constant: 'SOLAR_CHECK_CIRCLE_LINEAR' },
@@ -80,9 +80,7 @@ if (!lastEntryMatch) {
 const insertAfter = lastEntryMatch.index + lastEntryMatch[1].length;
 
 // Generate new entries
-const newEntries = iconsToAdd.map(icon => 
-  `  '${icon.key}': () => ${icon.constant},`
-).join('\n');
+const newEntries = iconsToAdd.map((icon) => `  '${icon.key}': () => ${icon.constant},`).join('\n');
 
 // Insert
 const before = content.substring(0, insertAfter);
@@ -100,11 +98,11 @@ console.log('🔄 Now regenerating split registries...\n');
 // Run split script
 const { execSync } = require('child_process');
 try {
-  execSync('node scripts/split-icons-registry-v2.js', { 
+  execSync('node scripts/split-icons-registry-v2.js', {
     cwd: path.join(__dirname, '..'),
-    stdio: 'inherit'
+    stdio: 'inherit',
   });
-  
+
   console.log('\n✅ All done! Icons are now available.\n');
   console.log('💡 Refresh your browser to see the icons!\n');
 } catch (error) {

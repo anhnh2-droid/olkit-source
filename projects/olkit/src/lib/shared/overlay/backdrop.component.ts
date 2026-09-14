@@ -1,10 +1,4 @@
-import {
-  Component,
-  input,
-  output,
-  computed,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, input, output, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 /**
@@ -16,13 +10,15 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [`
-    @import '../styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../styles/animations.css';
+    `,
+  ],
   template: `
     @if (visible()) {
       <div
-        class="fixed inset-0 z-40"
+        class="fixed inset-0 z-modal-backdrop"
         [class]="backdropClasses()"
         [style.opacity]="visible() ? opacity() : 0"
         (click)="backdropClick.emit($event)"
@@ -57,11 +53,9 @@ export class BackdropComponent {
    * Computed signal tạo backdrop classes với dark mode support
    */
   protected backdropClasses = computed(() => {
-    const classes = [
-      'bg-slate-900/60',
-      'dark:bg-slate-900/80',
-      this.customClass(),
-    ];
+    // Token `--bg-overlay-backdrop` dùng chung với ol-modal và ol-drawer; nó cố
+    // ý giữ cùng giá trị ở cả hai chế độ nên không cần cặp `dark:` viết tay.
+    const classes = ['bg-overlay-backdrop', this.customClass()];
     return classes.filter(Boolean).join(' ');
   });
 }

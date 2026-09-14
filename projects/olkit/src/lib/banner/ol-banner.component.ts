@@ -13,46 +13,55 @@ import { IconComponent } from '../icon/icon.component';
 export type BannerVariant = 'brand' | 'gradient' | 'warning' | 'dark' | 'subtle';
 export type BannerPosition = 'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating';
 
+/**
+ * Figma `ol-banner` (#1146:21254) KHÔNG có trục màu — Type chỉ là bố cục
+ * (Default / Logo + Button / Newsletter / Icon & link / Heading & description).
+ * Nền Figma bind là `bg-brand` và `bg-neutral-tertiary`; nên chỉ `brand` và
+ * `subtle` dùng token, còn `warning`/`dark`/`gradient` là biến thể ngoài Figma
+ * nên giữ bậc số cho tới khi thiết kế định nghĩa.
+ */
 const VARIANT_CLASSES: Record<BannerVariant, string> = {
-  brand: 'bg-brand-700 text-white dark:bg-brand-800',
+  brand: 'bg-brand text-white',
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
-  warning: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-900',
-  dark: 'bg-slate-900 text-white dark:bg-slate-950',
-  subtle: 'bg-gray-50 text-gray-900 border-gray-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700',
+  warning:
+    'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-yellow-200 dark:border-yellow-900',
+  dark: 'bg-gray-900 text-white dark:bg-gray-950',
+  subtle: 'bg-neutral-tertiary text-heading border-default-medium',
 };
 
 const POSITION_CLASSES: Record<BannerPosition, string> = {
-  'top-fixed': 'fixed top-0 left-0 right-0 z-50',
-  'top-sticky': 'sticky top-0 z-40',
-  'inline': 'relative',
-  'bottom-floating': 'fixed bottom-4 left-4 right-4 z-50 rounded-xl shadow-lg max-w-screen-xl mx-auto',
+  'top-fixed': 'fixed top-0 left-0 right-0 z-sticky',
+  'top-sticky': 'sticky top-0 z-sticky',
+  inline: 'relative',
+  'bottom-floating':
+    'fixed bottom-4 left-4 right-4 z-toast rounded-md shadow-lg max-w-screen-xl mx-auto',
 };
 
 const BADGE_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-white/20 text-white',
   gradient: 'bg-white/20 text-white',
-  warning: 'bg-amber-200 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
+  warning: 'bg-yellow-200 text-yellow-950 dark:bg-yellow-900 dark:text-yellow-200',
   dark: 'bg-white/10 text-white',
-  subtle: 'bg-gray-200 text-gray-900 dark:bg-slate-700 dark:text-slate-100',
+  subtle: 'bg-neutral-quaternary text-heading',
 };
 
 /**
  * Banner Component - Full-width announcement component
- * 
+ *
  * @example
  * ```html
  * <ol-banner>
  *   Ôn Luyện ra mắt kho học liệu số mới cho giáo viên
  * </ol-banner>
- * 
+ *
  * <ol-banner
  *   variant="gradient"
  *   [showBadge]="true"
  *   badgeText="Mới"
- *   icon="bullhorn">
+ *   icon="notification-unread">
  *   Tính năng AI chấm bài tự động đã có mặt!
  * </ol-banner>
- * 
+ *
  * <ol-banner
  *   variant="warning"
  *   position="bottom-floating"
@@ -71,9 +80,11 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
   imports: [CommonModule, IconComponent],
   templateUrl: './ol-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
 })
 export class OlBannerComponent implements OnInit {
   // Inputs
@@ -111,11 +122,11 @@ export class OlBannerComponent implements OnInit {
     const variant = this.variant();
 
     if (variant === 'warning') {
-      return 'text-amber-600 hover:bg-amber-100 dark:text-amber-200 dark:hover:bg-amber-900/40';
+      return 'text-yellow-800 hover:bg-yellow-100 dark:text-yellow-300 dark:hover:bg-yellow-900/40';
     }
 
     if (variant === 'subtle') {
-      return 'text-gray-500 hover:bg-gray-200 dark:text-slate-400 dark:hover:bg-slate-700';
+      return 'text-body hover:bg-neutral-quaternary';
     }
 
     // Default for brand, gradient, dark

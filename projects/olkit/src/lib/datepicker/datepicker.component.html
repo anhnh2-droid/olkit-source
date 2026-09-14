@@ -1,4 +1,9 @@
-<div class="relative inline-block" [class.w-full]="!inline()" [class.max-w-sm]="!inline()" [class.z-50]="isOpen()">
+<div
+  class="relative inline-block"
+  [class.w-full]="!inline()"
+  [class.max-w-sm]="!inline()"
+  [class.z-dropdown]="isOpen()"
+>
   @if (inline()) {
     <!-- Inline Calendar Mode -->
     <ol-datepicker-popup
@@ -11,10 +16,10 @@
     <div class="flex flex-col gap-1.5 w-full">
       <!-- Label -->
       @if (label()) {
-        <label class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">
+        <label [for]="inputId()" class="flex items-center gap-1 text-sm font-medium text-body">
           <span>{{ label() }}</span>
           @if (required()) {
-            <span class="text-[#C70036] font-bold">*</span>
+            <span class="text-fg-danger font-bold">*</span>
           }
         </label>
       }
@@ -23,24 +28,11 @@
       <div class="relative w-full">
         <!-- Calendar Icon Prefix -->
         <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5">
-          <svg
-            class="w-4 h-4 text-gray-500 dark:text-gray-400"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-            />
-          </svg>
+          <ol-icon name="calendar" size="sm" />
         </div>
 
         <input
+          [id]="inputId()"
           type="text"
           [value]="inputValue()"
           (input)="onInputChange($any($event.target).value)"
@@ -48,7 +40,7 @@
           [placeholder]="placeholder()"
           [disabled]="disabled()"
           [class]="inputSizeClasses()"
-          class="block w-full bg-neutral-secondary dark:bg-gray-800 border border-default dark:border-gray-600 text-body rounded-lg placeholder-gray-400 dark:placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-brand-100 focus:border-brand-700 dark:focus:border-brand-400 dark:focus:ring-brand-900 shadow-xs transition-colors cursor-pointer"
+          class="block w-full bg-neutral-secondary border border-default text-body rounded-lg placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle dark:focus:ring-brand-subtle shadow-xs transition-colors cursor-pointer"
         />
 
         <!-- Clear Button or Arrow Dropdown -->
@@ -57,12 +49,10 @@
             <button
               type="button"
               (click)="clearInput($event)"
-              class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+              class="text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
               aria-label="Clear date"
             >
-              <svg class="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <ol-icon name="close-circle" size="xs" />
             </button>
           }
         </div>
@@ -70,14 +60,16 @@
 
       <!-- Helper Text -->
       @if (helperText()) {
-        <p class="text-xs text-gray-500 dark:text-gray-400">
+        <p class="text-xs text-body-subtle">
           {{ helperText() }}
         </p>
       }
 
       <!-- Dropdown Popup -->
       @if (isOpen()) {
-        <div class="absolute z-999 top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl">
+        <div
+          class="absolute z-dropdown top-full left-0 mt-1.5 animate-in fade-in zoom-in-95 duration-100 shadow-2xl"
+        >
           <ol-datepicker-popup
             [showFooter]="showFooter()"
             (valueChange)="onValueSelected($event)"

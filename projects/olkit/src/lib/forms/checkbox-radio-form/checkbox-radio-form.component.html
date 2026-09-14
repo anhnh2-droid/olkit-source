@@ -1,0 +1,64 @@
+<!--
+  Gốc là `div` chứ không phải `label`: `ol-label` bên trong đã render một thẻ
+  `<label>`, lồng hai label là HTML hỏng. Ô nhập thật vẫn có, chỉ ẩn đi, nên
+  biểu mẫu và bộ đọc màn hình vẫn thấy đủ.
+-->
+<div [class]="cardClasses()" (click)="toggle()">
+  <input
+    class="peer sr-only"
+    [type]="control() === 'radio' ? 'radio' : 'checkbox'"
+    [attr.id]="inputId() || null"
+    [attr.name]="name() || null"
+    [attr.value]="value() || null"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="toggle()"
+    (click)="$event.stopPropagation()"
+  />
+
+  @if (control() !== 'none' && controlPosition() === 'start') {
+    <span [class]="boxClasses()" aria-hidden="true">
+      <ng-container [ngTemplateOutlet]="mark" />
+    </span>
+  }
+
+  <div [class]="bodyClasses()">
+    @if (icon()) {
+      @if (iconBoxed()) {
+        <ol-icon-shape [icon]="icon()" size="base" type="square" />
+      } @else {
+        <ol-icon [name]="icon()" size="lg" class="shrink-0 text-fg-brand" />
+      }
+    }
+
+    <ng-content select="[lead]" />
+
+    @if (label() || helper() || number() !== null) {
+      <div class="flex min-w-0 flex-col gap-1">
+        <ol-label [label]="label()" [for]="inputId()" [number]="number()" />
+        @if (helper()) {
+          <ol-helper [text]="helper()" size="base" />
+        }
+      </div>
+    }
+
+    <ng-content />
+  </div>
+
+  @if (control() !== 'none' && controlPosition() === 'end') {
+    <span [class]="boxClasses()" aria-hidden="true">
+      <ng-container [ngTemplateOutlet]="mark" />
+    </span>
+  }
+</div>
+
+<!-- Dấu tích dùng chung cho cả hai vị trí ô. -->
+<ng-template #mark>
+  @if (checked()) {
+    @if (control() === 'radio') {
+      <span class="size-2 rounded-full bg-white"></span>
+    } @else {
+      <ol-icon name="check" size="sm" />
+    }
+  }
+</ng-template>

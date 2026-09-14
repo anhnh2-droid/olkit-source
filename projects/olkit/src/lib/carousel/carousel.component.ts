@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'ol-carousel',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './carousel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

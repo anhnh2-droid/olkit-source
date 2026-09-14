@@ -1,6 +1,10 @@
-<div (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+<div
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (contextmenu)="onContextMenu($event)"
+>
   <!-- Custom Slot Trigger or Default Button -->
-  <div (click)="toggle()">
+  <div (click)="onTriggerClick()">
     <ng-content select="[slot=trigger], [trigger]" />
     @if (label()) {
       <button
@@ -15,7 +19,7 @@
           triggerClass()
             ? 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer ' +
               triggerClass()
-            : 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-800 dark:text-gray-200 dark:border-slate-700 dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+            : 'inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-body bg-neutral-primary border border-default rounded-md hover:bg-neutral-tertiary focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
         "
       >
         <ng-content select="[triggerIcon]" />
@@ -43,14 +47,23 @@
     }
   </div>
 
+  @if (trigger() === 'context') {
+    <span
+      #cursorAnchor
+      aria-hidden="true"
+      class="pointer-events-none fixed h-0 w-0"
+      [style.left.px]="cursorX()"
+      [style.top.px]="cursorY()"
+    ></span>
+  }
+
   <div
     #menu
     [id]="menuId"
     role="menu"
     [attr.aria-labelledby]="buttonId"
     [class]="
-      'z-50 absolute min-w-48 bg-white dark:bg-slate-900 rounded-md shadow-xl border border-gray-200 dark:border-slate-800 p-1.5 focus:outline-none transition-all duration-150 ' +
-      menuPlacementClasses() +
+      'z-dropdown absolute top-0 left-0 min-w-48 bg-neutral-primary rounded-md shadow-xl border border-default p-1.5 focus:outline-hidden transition-opacity duration-150 ' +
       (menuClass() ? ' ' + menuClass() : '')
     "
     [class.hidden]="!isOpen()"

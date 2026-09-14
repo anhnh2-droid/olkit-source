@@ -9,26 +9,34 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../icon/icon.component';
 import { Toast } from './ol-toast.interface';
 
+/**
+ * Bảng màu theo ol-toast trên Figma. Hai loại có màu trạng thái là Warning
+ * (bg-warning-soft / text-fg-warning / border-warning-subtle) và Error
+ * (bg-danger-soft / text-fg-danger-strong / border-danger-subtle); các loại
+ * còn lại nền trắng. Success và Info Figma chưa có nên suy theo cùng công
+ * thức. Dùng token semantic nên không cần class dark:* viết tay và màu đổi
+ * được theo cả 4 theme phụ — trước đây warning lấy thang amber (vàng) trong
+ * khi Figma dùng orange (cam).
+ */
 const TYPE_CLASSES: Record<string, string> = {
-  success:
-    'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-100',
-  danger:
-    'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950/40 dark:text-rose-100',
-  warning:
-    'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-100',
-  info: 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/40 dark:text-blue-100',
-  neutral:
-    'bg-white text-gray-900 border-gray-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700',
+  success: 'bg-success-soft text-fg-success-strong border-success-subtle',
+  danger: 'bg-danger-soft text-fg-danger-strong border-danger-subtle',
+  warning: 'bg-warning-soft text-fg-warning border-warning-subtle',
+  info: 'bg-brand-softer text-fg-brand-strong border-brand-subtle',
+  neutral: 'bg-neutral-primary-medium text-heading border-default-medium',
 };
 
+/** Figma không định nghĩa thanh tiến trình theo type; dùng cùng họ token với
+ * TYPE_CLASSES ở trên để hai thứ không trôi khỏi nhau. */
 const PROGRESS_BAR_CLASSES: Record<string, string> = {
-  success: 'bg-emerald-500/80 dark:bg-emerald-400/80',
-  danger: 'bg-rose-500/80 dark:bg-rose-400/80',
-  warning: 'bg-amber-500/80 dark:bg-amber-400/80',
-  info: 'bg-blue-500/80 dark:bg-blue-400/80',
-  neutral: 'bg-gray-400/80 dark:bg-gray-500/80',
+  success: 'bg-success-strong',
+  danger: 'bg-danger-surface',
+  warning: 'bg-warning-strong',
+  info: 'bg-brand',
+  neutral: 'bg-neutral-quaternary',
 };
 
 const AUTO_ICONS: Record<string, string> = {
@@ -40,25 +48,35 @@ const AUTO_ICONS: Record<string, string> = {
 };
 
 const ICON_CLASSES: Record<string, string> = {
-  success: 'text-emerald-600 dark:text-emerald-400',
-  danger: 'text-rose-600 dark:text-rose-400',
-  warning: 'text-amber-600 dark:text-amber-400',
-  info: 'text-blue-600 dark:text-blue-400',
-  neutral: 'text-gray-600 dark:text-gray-400',
+  success: 'text-fg-success',
+  danger: 'text-fg-danger',
+  warning: 'text-fg-warning',
+  info: 'text-fg-brand',
+  neutral: 'text-body',
 };
 
 @Component({
   selector: 'ol-toast',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './ol-toast.component.html',
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
 })
 export class OlToastComponent implements OnInit, OnDestroy {
   config = input.required<Toast>();
+
+  /**
+   * Bậc thẻ tiêu đề (`<h1>`..`<h6>`). Mặc định **4** để giữ nguyên hành vi cũ.
+   *
+   * Trước đây `<h4>` bị khoá cứng, nên đặt component sau `<h2>` của trang là
+   * nhảy bậc và nơi gọi không sửa được.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(4);
   dismiss = output<void>();
 
   // Progress bar
@@ -69,7 +87,8 @@ export class OlToastComponent implements OnInit, OnDestroy {
   // Computed
   toastClasses = computed(() => {
     const type = this.config().type || 'neutral';
-    const baseClasses = 'relative overflow-hidden rounded-xl border shadow-lg min-w-[320px] max-w-md';
+    const baseClasses =
+      'relative overflow-hidden rounded-md border shadow-lg min-w-[320px] max-w-md';
     return `${baseClasses} ${TYPE_CLASSES[type]}`;
   });
 
@@ -137,7 +156,7 @@ export class OlToastComponent implements OnInit, OnDestroy {
 
     this.progressInterval = setInterval(() => {
       if (!this.isPaused) {
-        this.progress.update(v => Math.max(0, v - decrement));
+        this.progress.update((v) => Math.max(0, v - decrement));
       }
     }, interval);
   }

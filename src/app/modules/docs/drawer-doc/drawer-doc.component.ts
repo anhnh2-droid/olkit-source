@@ -1,0 +1,211 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { CommonModule } from '@angular/common';
+import {
+  DrawerComponent,
+  DrawerHeaderComponent,
+  DrawerFooterComponent,
+  ButtonComponent,
+  IconComponent,
+  type DrawerPlacement,
+} from '@edmicro/olkit';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-drawer-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    DrawerComponent,
+    DrawerHeaderComponent,
+    DrawerFooterComponent,
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+  ],
+  templateUrl: './drawer-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DrawerDocComponent {
+  /** Như modal: `isOpen` trong playground vì drawer là lớp phủ, không thu nhỏ được. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'placement',
+      type: 'select',
+      options: ['left', 'right', 'top', 'bottom'],
+      value: 'right',
+      default: 'left',
+    },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'md', 'lg', 'xl', 'full'],
+      value: 'md',
+      default: 'md',
+    },
+    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Drawer' },
+    { name: 'backdrop', type: 'boolean', value: true, default: true },
+    { name: 'closeOnBackdrop', type: 'boolean', value: true, default: true },
+    { name: 'showClose', type: 'boolean', value: true, default: true },
+    {
+      name: 'isOpen',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Bật để mở ngăn kéo thật',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  /** Mỗi demo một cờ riêng để mở nhiều ngăn kéo không đè nhau. */
+  readonly basicOpen = signal(false);
+  readonly placementOpen = signal(false);
+  readonly currentPlacement = signal<DrawerPlacement>('left');
+  readonly fullOpen = signal(false);
+
+  readonly PLACEMENTS: DrawerPlacement[] = ['left', 'right', 'top', 'bottom'];
+
+  moTheoHuong(huong: DrawerPlacement): void {
+    this.currentPlacement.set(huong);
+    this.placementOpen.set(true);
+  }
+
+  readonly basicHtml = `<ol-button (btnClick)="mo.set(true)">Mở ngăn kéo</ol-button>
+
+<ol-drawer [(isOpen)]="mo" ariaLabel="Bộ lọc đề thi">
+  <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
+  <p class="text-sm text-body">Nội dung ngăn kéo đặt ở đây.</p>
+</ol-drawer>`;
+
+  readonly basicTs = `import { Component, signal } from '@angular/core';
+import { DrawerComponent, DrawerHeaderComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [DrawerComponent, DrawerHeaderComponent, ButtonComponent],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {
+  readonly mo = signal(false);
+}`;
+
+  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="md">
+  <ol-drawer-header heading="Ngăn kéo" />
+  <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
+</ol-drawer>`;
+
+  readonly dayDuHtml = `<ol-drawer [(isOpen)]="mo" placement="right" size="lg">
+  <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
+
+  <div class="flex-1 space-y-3 py-2 text-sm text-body">
+    <p>Phần thân cuộn được khi nội dung dài.</p>
+  </div>
+
+  <ol-drawer-footer layout="two-buttons">
+    <ol-button color="tertiary" (btnClick)="mo.set(false)">Huỷ</ol-button>
+    <ol-button color="brand">Giao bài</ol-button>
+  </ol-drawer-footer>
+</ol-drawer>`;
+
+  readonly drawerApi: DocApiProperty[] = [
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái mở. Dùng hai chiều `[(isOpen)]` để ngăn kéo tự đóng.',
+    },
+    {
+      name: 'placement',
+      type: "input<'left' | 'right' | 'top' | 'bottom'>",
+      default: "'left'",
+      description: 'Cạnh màn hình mà ngăn kéo trượt ra.',
+    },
+    {
+      name: 'size',
+      type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>",
+      default: "'md'",
+      description: 'Bề rộng (trái/phải) hoặc chiều cao (trên/dưới) của ngăn kéo.',
+    },
+    {
+      name: 'backdrop',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Dựng lớp phủ mờ phía sau. Lớp phủ dùng token `bg-overlay-backdrop`.',
+    },
+    {
+      name: 'closeOnBackdrop',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Bấm ra ngoài thì đóng.',
+    },
+    {
+      name: 'closeOnEscape',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Nhấn phím Esc thì đóng.',
+    },
+    {
+      name: 'showClose',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện nút đóng ở góc.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn trợ năng cho hộp thoại. Nên đặt để trình đọc màn hình gọi đúng tên.',
+    },
+    {
+      name: 'closed',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát ra sau khi ngăn kéo đóng.',
+    },
+  ];
+
+  readonly headerApi: DocApiProperty[] = [
+    { name: 'heading', type: 'input<string>', default: "''", description: 'Tiêu đề ngăn kéo.' },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả nhỏ dưới tiêu đề.',
+    },
+    {
+      name: 'showClose',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện nút đóng trong phần đầu.',
+    },
+    {
+      name: 'closeClick',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát ra khi bấm nút đóng.',
+    },
+  ];
+
+  readonly footerApi: DocApiProperty[] = [
+    {
+      name: 'layout',
+      type: 'input<DrawerFooterLayout>',
+      default: "'two-buttons'",
+      description: 'Cách xếp nút ở chân ngăn kéo, theo trục Type của Figma.',
+    },
+  ];
+}

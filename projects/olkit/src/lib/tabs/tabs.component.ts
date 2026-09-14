@@ -7,7 +7,7 @@ import {
   model,
   output,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { TabItemComponent } from './tab-item.component';
 import { IconComponent } from '../icon/icon.component';
 import { BadgeComponent } from '../badge/badge.component';
@@ -29,7 +29,7 @@ export type TabsSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'ol-tabs',
   standalone: true,
-  imports: [CommonModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, IconComponent, BadgeComponent, NgTemplateOutlet],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

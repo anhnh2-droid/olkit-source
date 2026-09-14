@@ -112,4 +112,3 @@ export interface BoxplotDataPoint {
   /** Màu sắc biểu diễn hộp */
   color?: string;
 }
-

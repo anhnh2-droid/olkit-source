@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -7,9 +9,19 @@ import {
   AvatarComponent,
   BadgeComponent,
   IconComponent,
+  CheckboxRadioFormComponent,
+  CheckboxRadioGroupComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-checkbox-radio-doc',
@@ -22,13 +34,75 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     AvatarComponent,
     BadgeComponent,
     IconComponent,
+    CheckboxRadioFormComponent,
+    CheckboxRadioGroupComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './checkbox-radio-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxRadioDocComponent {
+  /** Năm trục của `ol-checkbox-radio-form` — Figma gộp thành 18 `Type`, code tách bốn. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Lớp 12A1', default: '' },
+    { name: 'helper', type: 'text', value: 'Ban Khoa học tự nhiên', default: '' },
+    {
+      name: 'control',
+      type: 'select',
+      options: ['checkbox', 'radio', 'none'],
+      value: 'checkbox',
+      default: 'checkbox',
+    },
+    {
+      name: 'controlPosition',
+      type: 'select',
+      options: ['start', 'end'],
+      value: 'start',
+      default: 'start',
+    },
+    {
+      name: 'shape',
+      type: 'select',
+      options: ['card', 'chip', 'bare', 'pill'],
+      value: 'card',
+      default: 'card',
+    },
+    {
+      name: 'layout',
+      type: 'select',
+      options: ['horizontal', 'vertical'],
+      value: 'horizontal',
+      default: 'horizontal',
+    },
+    {
+      name: 'align',
+      type: 'select',
+      options: ['start', 'center'],
+      value: 'start',
+      default: 'start',
+    },
+    { name: 'checked', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixShapes = ['card', 'chip', 'bare', 'pill'];
+  readonly matrixControls = ['checkbox', 'radio', 'none'];
+  readonly matrixPositions = ['start', 'end'];
+
+  readonly shapeHints: Record<string, string> = {
+    card: 'Thẻ có viền và đệm — lựa chọn lớn',
+    chip: 'Viên nhỏ gọn — bộ lọc',
+    bare: 'Không viền không đệm — trong danh sách',
+    pill: 'Tròn hoàn toàn — chỉ icon hoặc chữ ngắn',
+  };
+
   // Checkbox models
   readonly cbBasic1 = signal<boolean>(true);
   readonly cbBasic2 = signal<boolean>(false);
@@ -82,13 +156,13 @@ export class MyFormComponent {
 <ol-checkbox label="Chọn tất cả danh sách" [indeterminate]="true" />`;
 
   readonly radioHtml = `<!-- Radio Group lựa chọn mức độ -->
-<ol-radio name="level" value="easy" label="Mức độ Cơ bản (Dưới 7 điểm)" [(selectedValue)]="selectedLevel" />
-<ol-radio name="level" value="medium" label="Mức độ Vận dụng (7 - 9 điểm)" [(selectedValue)]="selectedLevel" />
-<ol-radio name="level" value="hard" label="Mức độ Nâng cao (9+ điểm)" [(selectedValue)]="selectedLevel" />`;
+<ol-radio name="chart-bar" value="easy" label="Mức độ Cơ bản (Dưới 7 điểm)" [(selectedValue)]="selectedLevel" />
+<ol-radio name="chart-bar" value="medium" label="Mức độ Vận dụng (7 - 9 điểm)" [(selectedValue)]="selectedLevel" />
+<ol-radio name="chart-bar" value="hard" label="Mức độ Nâng cao (9+ điểm)" [(selectedValue)]="selectedLevel" />`;
 
   readonly cardHtml = `<!-- Card Radio & Card Checkbox Lựa chọn gói học -->
 <ol-radio 
-  name="plan" 
+  name="calendar" 
   value="pro" 
   [card]="true" 
   label="Gói Ôn Luyện Pro" 
@@ -123,7 +197,7 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md'",
+      type: "'sm' | 'md' | 'lg'",
       default: "'md'",
       description: 'Kích cỡ ô vuông: sm (16x16px), md (20x20px).',
     },
@@ -180,7 +254,7 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md'",
+      type: "'sm' | 'md' | 'lg'",
       default: "'md'",
       description: 'Kích thước nút tròn: sm (16px), md (20px).',
     },
@@ -195,6 +269,174 @@ export class MyFormComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác.',
+    },
+  ];
+
+  // ── 7. ol-checkbox-radio-form ─────────────────────────────────────────────
+  readonly choiceNews = signal<boolean>(true);
+  readonly choiceProduct = signal<boolean>(false);
+  readonly choiceShipping = signal<string>('home');
+  readonly choiceSubject = signal<string>('math');
+
+  readonly choiceHtml = `<!-- Thẻ chữ, ô đánh dấu đứng trước -->
+<ol-checkbox-radio-form
+  label="Bản tin hằng tuần"
+  helper="Gửi vào hộp thư mỗi sáng thứ Hai."
+  [(checked)]="choiceNews"
+/>
+
+<!-- Thẻ có icon bọc, ô đứng sau -->
+<ol-checkbox-radio-form
+  control="radio"
+  controlPosition="end"
+  name="shipping"
+  value="home"
+  icon="mynaui:box"
+  [iconBoxed]="true"
+  label="Giao tận nhà"
+  helper="Giao hàng tận cửa nhà bạn."
+  [checked]="choiceShipping() === 'home'"
+  (changed)="choiceShipping.set('home')"
+/>
+
+<!-- Chip không ô, dùng làm bộ lọc -->
+<ol-checkbox-radio-form
+  control="none"
+  shape="card"
+  label="Ngữ văn"
+  [checked]="choiceSubject() === 'literature'"
+  (changed)="choiceSubject.set('literature')"
+/>`;
+
+  readonly groupHtml = `<ol-checkbox-radio-group label="Chọn môn học" layout="grid" [columns]="2">
+  <ol-checkbox-radio-form control="radio" name="mon" value="math" label="Toán 12" />
+  <ol-checkbox-radio-form control="radio" name="mon" value="lit" label="Ngữ văn 12" />
+</ol-checkbox-radio-group>`;
+
+  readonly choiceApiProperties: DocApiProperty[] = [
+    {
+      name: 'checked',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái đã chọn. Hai chiều, dùng được [(checked)].',
+    },
+    {
+      name: 'control',
+      type: "'checkbox' | 'radio' | 'none'",
+      default: "'checkbox'",
+      description: 'Ô vuông, ô tròn, hay không vẽ ô nào (thẻ vẫn bấm chọn được).',
+    },
+    {
+      name: 'controlPosition',
+      type: "'start' | 'end'",
+      default: "'start'",
+      description: 'Ô đứng trước hay sau phần nội dung.',
+    },
+    {
+      name: 'layout',
+      type: "'horizontal' | 'vertical'",
+      default: "'horizontal'",
+      description: 'Phần dẫn đầu nằm bên chữ hay trên chữ.',
+    },
+    {
+      name: 'shape',
+      type: "'card' | 'chip' | 'bare' | 'pill'",
+      default: "'card'",
+      description:
+        'Thẻ viền đệm 16px, thẻ nhỏ đệm 8/12px (Figma Type=Simple), không khung, hay ô tròn 36px.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center'",
+      default: "'start'",
+      description: 'Canh nội dung theo chiều dọc trong thẻ.',
+    },
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn chính, đổ xuống ol-label.',
+    },
+    {
+      name: 'helper',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ gợi ý dưới nhãn, đổ xuống ol-helper.',
+    },
+    {
+      name: 'number',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Con số đếm cuối nhãn (Figma ol-label-choice variant With number).',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên icon dẫn đầu. Rỗng thì không render phần dẫn đầu.',
+    },
+    {
+      name: 'iconBoxed',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bọc icon trong ol-icon-shape 36px thay vì icon trần.',
+    },
+    {
+      name: 'name',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên nhóm cho ô tròn — cùng name thì chỉ chọn được một.',
+    },
+    {
+      name: 'value',
+      type: 'input<string>',
+      default: "''",
+      description: 'Giá trị gửi kèm khi nằm trong biểu mẫu.',
+    },
+    {
+      name: 'inputId',
+      type: 'input<string>',
+      default: "''",
+      description: 'Id của ô nhập, cũng là đích của thuộc tính for trên nhãn.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Khoá thẻ: bấm không ăn, bỏ luôn hiệu ứng di chuột.',
+    },
+    {
+      name: 'changed',
+      type: 'output<boolean>',
+      default: '—',
+      description: 'Bắn trạng thái mới mỗi lần đổi.',
+    },
+  ];
+
+  readonly choiceGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhóm. Rỗng thì không render, nhóm vẫn giữ vai trò.',
+    },
+    {
+      name: 'layout',
+      type: "'stack' | 'row' | 'grid'",
+      default: "'stack'",
+      description: 'Xếp dọc, xếp ngang xuống dòng được, hay lưới nhiều cột.',
+    },
+    {
+      name: 'columns',
+      type: 'input<number>',
+      default: '2',
+      description: 'Số cột khi layout là grid. Nhận 1–6, ngoài khoảng thì lùi về 2.',
+    },
+    {
+      name: 'role',
+      type: "'group' | 'radiogroup'",
+      default: "'group'",
+      description: 'Đặt radiogroup khi các thẻ bên trong chỉ chọn được một.',
     },
   ];
 }

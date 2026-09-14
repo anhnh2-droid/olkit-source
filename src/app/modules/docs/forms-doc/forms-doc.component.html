@@ -1,42 +1,100 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu mẫu (Forms & Input Groups)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3279:34618</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Biểu mẫu (Forms & Input Groups)
+    </h1>
+    <app-figma-link nodeId="3279:34618" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Toàn bộ hệ thống Biểu mẫu và Khối nhập liệu tiêu chuẩn theo Figma Ôn Luyện Design System (Node 3279:34618): Đầy đủ các cấp kích thước (Small 32px, Medium 40px, Large 48px), bo góc chuẩn 12px (<code>rounded-xl</code>), các khối ghép nối liên hoàn (Attached Search, Dropdown buttons, Currency addons, Date range, Stepper) và các trạng thái xác thực dữ liệu.
+    Toàn bộ hệ thống Biểu mẫu và Khối nhập liệu tiêu chuẩn theo Figma Ôn Luyện Design System (Node
+    3279:34618): Đầy đủ các cấp kích thước (Small 32px, Medium 40px, Large 48px), bo góc chuẩn 12px
+    (<code>rounded-md</code>), các khối ghép nối liên hoàn (Attached Search, Dropdown buttons,
+    Currency addons, Date range, Stepper) và các trạng thái xác thực dữ liệu.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-input"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-input"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-input
+    [value]="$any(pgState()['value'])"
+    [type]="$any(pgState()['type'])"
+    [value]="$any(pgState()['value'])"
+    [value]="$any(pgState()['value'])"
+    [showAsterisk]="$any(pgState()['showAsterisk'])"
+    [labelIcon]="$any(pgState()['labelIcon'])"
+    [labelTooltip]="$any(pgState()['labelTooltip'])"
+    [type]="$any(pgState()['type'])"
+    [readonly]="$any(pgState()['readonly'])"
+    [rightHelperText]="$any(pgState()['rightHelperText'])"
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [size]="$any(pgState()['size'])"
+    [state]="$any(pgState()['state'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [prefixText]="$any(pgState()['prefixText'])"
+    [suffixText]="$any(pgState()['suffixText'])"
+    [required]="$any(pgState()['required'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Ô nhập liệu — nền tảng của mọi biểu mẫu."
+  [nenDung]="[
+    'Người dùng nhập chữ, số, email, mật khẩu',
+    'Cần nhãn, chú thích và thông báo lỗi đi kèm',
+    'Dữ liệu gửi lên máy chủ sau khi bấm Lưu',
+  ]"
+  [khongNen]="[
+    'Chỉ chọn trong danh sách có sẵn',
+    'Giá trị là ngày, giờ hoặc khoảng số',
+    'Nội dung dài nhiều dòng',
+  ]"
+  [dungThay]="[
+    { ten: 'Select', duong: '/forms', vi: 'chọn trong danh sách' },
+    { ten: 'Datepicker', duong: '/datepicker', vi: 'chọn ngày' },
+    { ten: 'Textarea', duong: '/forms', vi: 'nội dung nhiều dòng' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Hệ thống biểu mẫu toàn diện gồm ô nhập liệu (Input), danh sách chọn (Select), ô văn bản (Textarea), và các khối gắn kèm (Addon/Attached).
+      Hệ thống biểu mẫu toàn diện gồm ô nhập liệu (Input), danh sách chọn (Select), ô văn bản
+      (Textarea), và các khối gắn kèm (Addon/Attached).
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Màn hình đăng nhập/đăng ký, form nhập thông tin cá nhân, khảo sát, bộ lọc tìm kiếm và bảng cấu hình thông số.
+      Màn hình đăng nhập/đăng ký, form nhập thông tin cá nhân, khảo sát, bộ lọc tìm kiếm và bảng cấu
+      hình thông số.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Sử dụng kích thước đồng bộ trên cùng một form (mặc định md - 40px). Hiển thị helperText hoặc errorText rõ ràng để hướng dẫn người dùng.
+      Sử dụng kích thước đồng bộ trên cùng một form (mặc định md - 40px). Hiển thị helperText hoặc
+      errorText rõ ràng để hướng dẫn người dùng.
     </p>
   </div>
 </div>
@@ -50,7 +108,9 @@
   <div class="overflow-x-auto pb-4">
     <div class="min-w-212.5 space-y-3">
       <!-- Header Row -->
-      <div class="grid grid-cols-5 gap-4 px-2 text-xs font-semibold text-body dark:text-gray-400 uppercase tracking-wider">
+      <div
+        class="grid grid-cols-5 gap-4 px-2 text-xs font-semibold text-body uppercase tracking-wider"
+      >
         <div class="w-24">Kích thước</div>
         <div>1. Placeholder</div>
         <div>2. Đang nhập (Focus)</div>
@@ -59,30 +119,48 @@
       </div>
 
       <!-- Row 1: Small (sm - 32px) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
-        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Small (32px)</div>
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+        <div class="text-xs font-bold text-fg-brand">Small (32px)</div>
         <ol-input size="sm" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="sm" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="sm" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="sm" [disabled]="true" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input
+          size="sm"
+          [disabled]="true"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
       </div>
 
       <!-- Row 2: Medium (md - 40px Chuẩn) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
-        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Medium (40px)</div>
-        <ol-input size="md" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="md" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="md" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="md" [disabled]="true" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+        <div class="text-xs font-bold text-fg-brand">Medium (40px)</div>
+        <ol-input size="base" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="base" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input size="base" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input
+          size="base"
+          [disabled]="true"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
       </div>
 
       <!-- Row 3: Large (lg - 48px) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-xl bg-gray-50/50 dark:bg-gray-800/30">
-        <div class="text-xs font-bold text-brand-700 dark:text-brand-300">Large (48px)</div>
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+        <div class="text-xs font-bold text-fg-brand">Large (48px)</div>
         <ol-input size="lg" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="lg" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="lg" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="lg" [disabled]="true" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
+        <ol-input
+          size="lg"
+          [disabled]="true"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
       </div>
     </div>
   </div>
@@ -183,72 +261,68 @@
   <div class="space-y-6 max-w-3xl py-2">
     <!-- Search Bar with Category Dropdown + Search Button -->
     <div>
-      <label class="block text-sm font-medium text-heading mb-1.5">Tìm kiếm đề thi & học liệu</label>
+      <label class="block text-sm font-medium text-heading mb-1.5"
+        >Tìm kiếm đề thi & học liệu</label
+      >
       <div class="flex items-center shadow-xs">
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-xl hover:bg-gray-100 transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
         >
-          <svg class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-          </svg>
+          <ol-icon name="book" size="sm" />
           <span>Tất cả môn</span>
-          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
+          <ol-icon name="chevron-down" size="xs" />
         </button>
 
         <div class="relative flex-1 -ms-px">
           <input
             type="text"
             placeholder="Tìm đề, học liệu..."
-            class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand-700 focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-950 font-normal text-heading placeholder:text-body-subtle"
+            class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle font-normal text-heading placeholder:text-body-subtle"
           />
         </div>
 
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-5 h-10 text-sm font-medium text-white bg-brand-700 hover:bg-brand-800 rounded-r-xl shadow-xs transition-colors shrink-0 -ms-px"
+          class="inline-flex items-center gap-1.5 px-5 h-10 text-sm font-medium text-white bg-brand hover:bg-brand-strong rounded-r-md shadow-xs transition-colors shrink-0 -ms-px"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
+          <ol-icon name="magnifer" size="sm" />
           <span>Tìm kiếm</span>
         </button>
       </div>
-      <p class="mt-1.5 text-xs text-body-subtle">Hỗ trợ tìm kiếm theo tên bài học, mã đề thi hoặc chủ đề kiến thức</p>
+      <p class="mt-1.5 text-xs text-body-subtle">
+        Hỗ trợ tìm kiếm theo tên bài học, mã đề thi hoặc chủ đề kiến thức
+      </p>
     </div>
 
     <!-- Country Dropdown + City Input + Clear Button -->
     <div>
-      <label class="block text-sm font-medium text-heading mb-1.5">Chọn Tỉnh / Thành phố cư trú</label>
+      <label class="block text-sm font-medium text-heading mb-1.5"
+        >Chọn Tỉnh / Thành phố cư trú</label
+      >
       <div class="flex items-center shadow-xs">
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-xl hover:bg-gray-100 transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
         >
           <span>🇻🇳 Việt Nam</span>
-          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
+          <ol-icon name="chevron-down" size="xs" />
         </button>
 
         <div class="relative flex-1 -ms-px">
           <input
             type="text"
             value="Hà Nội"
-            class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand-700 font-normal text-heading"
+            class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand font-normal text-heading"
           />
         </div>
 
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body hover:text-heading bg-gray-50 dark:bg-gray-800 border border-default rounded-r-xl transition-colors shrink-0 -ms-px"
+          class="inline-flex items-center gap-1.5 px-4 h-10 text-sm font-medium text-body hover:text-heading bg-neutral-secondary border border-default rounded-r-md transition-colors shrink-0 -ms-px"
         >
           <span>Xoá</span>
-          <svg class="w-3.5 h-3.5 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+          <ol-icon name="close-circle" size="xs" />
         </button>
       </div>
     </div>
@@ -267,7 +341,7 @@
         <button
           type="button"
           (click)="counterVal1.set(counterVal1() > 1 ? counterVal1() - 1 : 1)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-xl hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
         >
           -
         </button>
@@ -282,7 +356,7 @@
         <button
           type="button"
           (click)="counterVal1.set(counterVal1() < 999 ? counterVal1() + 1 : 999)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-r-xl hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
         >
           +
         </button>
@@ -291,12 +365,14 @@
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-heading mb-1.5">Khối 2 tầng xếp chồng (Stacked input)</label>
+      <label class="block text-sm font-medium text-heading mb-1.5"
+        >Khối 2 tầng xếp chồng (Stacked input)</label
+      >
       <div class="flex items-center shadow-xs">
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() > 1 ? bedroomsCount() - 1 : 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-l-xl hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
         >
           -
         </button>
@@ -307,7 +383,7 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() + 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-gray-50 dark:bg-gray-800 border border-default rounded-r-xl hover:bg-gray-100 transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
         >
           +
         </button>
@@ -324,21 +400,16 @@
   [htmlCode]="contactFormCode"
   [tsCode]="contactFormTs"
 >
-  <div class="max-w-2xl bg-neutral-primary border border-default rounded-2xl p-6 shadow-xs">
-    <h3 class="text-lg font-bold text-brand-700 mb-1">Đăng ký nhận tư vấn lộ trình học 1-1</h3>
-    <p class="text-sm text-body mb-6">Điền thông tin bên dưới để chuyên gia giáo dục Ôn Luyện hỗ trợ bạn xây dựng lộ trình bứt phá điểm số.</p>
+  <div class="max-w-2xl bg-neutral-primary border border-default rounded-lg p-6 shadow-xs">
+    <h3 class="text-lg font-bold text-fg-brand mb-1">Đăng ký nhận tư vấn lộ trình học 1-1</h3>
+    <p class="text-sm text-body mb-6">
+      Điền thông tin bên dưới để chuyên gia giáo dục Ôn Luyện hỗ trợ bạn xây dựng lộ trình bứt phá
+      điểm số.
+    </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-      <ol-input
-        label="Họ và tên lót"
-        placeholder="Nguyễn"
-        [formField]="contactForm.lastName"
-      />
-      <ol-input
-        label="Tên học viên"
-        placeholder="Văn A"
-        [formField]="contactForm.firstName"
-      />
+      <ol-input label="Họ và tên lót" placeholder="Nguyễn" [formField]="contactForm.lastName" />
+      <ol-input label="Tên học viên" placeholder="Văn A" [formField]="contactForm.firstName" />
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -363,7 +434,7 @@
           { label: 'Toán học 12 & Luyện thi THPT', value: 'math' },
           { label: 'Tiếng Anh IELTS / THPT', value: 'english' },
           { label: 'Vật lý 12 nâng cao', value: 'physics' },
-          { label: 'Hóa học 12', value: 'chemistry' }
+          { label: 'Hóa học 12', value: 'chemistry' },
         ]"
         [formField]="contactForm.subject"
       />
@@ -386,9 +457,189 @@
     </div>
 
     <div class="flex items-center justify-end gap-3">
-      <ol-button color="secondary" size="md">Hủy bỏ</ol-button>
-      <ol-button color="brand" size="md">Gửi yêu cầu tư vấn</ol-button>
+      <ol-button color="secondary" size="base">Hủy bỏ</ol-button>
+      <ol-button color="brand" size="base">Gửi yêu cầu tư vấn</ol-button>
     </div>
+  </div>
+</app-doc-example>
+
+<!-- 7. Nhãn ô nhập (ol-label) -->
+<app-doc-example
+  title="7. Nhãn ô nhập (ol-label)"
+  description="Ba variant của Figma ol-label: chỉ chữ · thêm dấu sao và icon trợ giúp · thêm chữ gợi ý bên phải. Chữ chính 14px Medium text-heading, dấu sao text-fg-danger, chữ gợi ý 12px text-body-subtle."
+  [htmlCode]="labelCode"
+>
+  <div class="flex flex-col gap-4 py-2">
+    <div>
+      <ol-label label="Họ và tên" for="demo-ho-ten" />
+      <span class="ms-3 text-xs text-body-subtle">Type=Default</span>
+    </div>
+
+    <div>
+      <ol-label
+        label="Họ và tên"
+        for="demo-ho-ten-2"
+        [required]="true"
+        [labelIcon]="true"
+        labelTooltip="Ghi đúng như trên giấy tờ tuỳ thân"
+      />
+      <span class="ms-3 text-xs text-body-subtle">Type=Required &amp; icon</span>
+    </div>
+
+    <div>
+      <ol-label label="Họ và tên" [required]="true" [labelIcon]="true" hint="Văn bản gợi ý" />
+      <span class="ms-3 text-xs text-body-subtle">Type=Two texts</span>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 8. Chữ gợi ý dưới ô nhập (ol-helper) -->
+<app-doc-example
+  title="8. Chữ gợi ý dưới ô nhập (ol-helper)"
+  description="Năm variant của Figma ol-helper là năm bố cục khác nhau: chữ đơn · chữ kèm nút hành động · thanh sức mạnh mật khẩu kèm danh sách điều kiện · dãy thẻ · dãy đặc điểm ngăn bằng kẻ dọc."
+  [htmlCode]="helperCode"
+>
+  <div class="flex flex-col gap-6 py-2">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Default — ba trạng thái
+      </span>
+      <ol-helper text="Mật khẩu cần ít nhất 10 ký tự." />
+      <ol-helper text="Email không hợp lệ." state="error" />
+      <ol-helper text="Tên đăng nhập dùng được." state="success" />
+    </div>
+
+    <div class="flex flex-col gap-1.5 max-w-lg">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Left &amp; Right text
+      </span>
+      <ol-helper
+        type="action"
+        text="Mã xác thực đã gửi tới số điện thoại của bạn."
+        actionText="Làm mới"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2 max-w-lg">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=Progress bar — gõ thử để thấy thanh đổi màu
+      </span>
+      <ol-input
+        label="Mật khẩu"
+        type="text"
+        placeholder="Gõ thử mật khẩu"
+        [(value)]="demoPassword"
+      />
+      <ol-helper
+        type="strength"
+        heading="Mật khẩu yếu. Cần có:"
+        [progress]="passwordProgress()"
+        [rules]="passwordRules()"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=features
+      </span>
+      <ol-helper
+        type="features"
+        [features]="[
+          { icon: 'star', text: '1.456+ đánh giá', strong: true },
+          { icon: 'credit-card', text: 'Không cần thẻ tín dụng' },
+        ]"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 9. ol-label: hai variant của ol-label-choice -->
+<app-doc-example
+  title="Nhãn có số và có ảnh đại diện"
+  description="Figma tách riêng component set ol-label-choice (#1149:55119) cho checkbox/radio/toggle, nhưng đo ra nó trùng ol-label ở mọi token và khoảng cách — khác đúng hai variant. Gộp vào đây: con số đi qua input number, ảnh đại diện đi qua slot [avatar]."
+>
+  <div class="flex flex-col gap-4 max-w-sm">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=With number
+      </span>
+      <ol-label label="Bài đã nộp" [number]="3" />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        Type=With avatar
+      </span>
+      <ol-label label="Nguyễn Văn An">
+        <ol-avatar avatar size="2xs" initials="NA" />
+      </ol-label>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-xs font-semibold uppercase tracking-wide text-body-subtle">
+        ol-helper size=base (14px, dùng cạnh ô lựa chọn)
+      </span>
+      <ol-helper text="Nhập gợi ý tại đây" size="base" />
+      <ol-helper text="Nhập gợi ý tại đây" />
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 10. ol-toggle-input + ol-toggle-group -->
+<app-doc-example
+  title="Hàng công tắc và nhóm công tắc"
+  description="ol-toggle-input (Figma #1149:54457) là thẻ một hàng: đệm 16px, bo 12px, viền border-default. Ba variant Figma khác nhau ở chỗ đặt công tắc và phần dẫn đầu, nên tách thành hai trục togglePosition và align thay vì một trục type. ol-toggle-group (#1149:54513) chỉ xếp dọc cách 16px — trong Figma nó khai đúng một trục Type và không property nào khác, tức là khung trưng bày chứ không phải API."
+  [code]="toggleInputCode"
+>
+  <div class="max-w-2xl">
+    <ol-toggle-group label="Thông báo">
+      <ol-toggle-input
+        inputId="tg-newsletter"
+        label="Bản tin hàng tuần"
+        helper="Bật công tắc để nhận thông báo"
+        [(checked)]="demoNewsletter"
+      />
+
+      <ol-toggle-input
+        inputId="tg-community"
+        label="Cộng đồng giáo viên"
+        helper="Nhận thông báo hoạt động của nhóm"
+        [(checked)]="demoCommunity"
+      />
+
+      <ol-toggle-input
+        inputId="tg-remember"
+        icon="document-text"
+        label="Ghi nhớ đăng nhập"
+        helper="Ghi nhớ đăng nhập cho lần sau."
+        togglePosition="end"
+        align="center"
+        [(checked)]="demoRemember"
+      />
+    </ol-toggle-group>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Tải tệp lên"
+  description='ol-file-input có hai dáng: ô chọn tệp thường, và vùng kéo-thả khi bật [dropzone]. Dropzone là cờ boolean, KHÔNG phải variant — chuỗi code mẫu trước đây viết variant="dropzone", Angular coi đó là attribute HTML nên build vẫn xanh mà thuộc tính không có tác dụng gì.'
+  [htmlCode]="fileInputCode"
+  [tsCode]="fileInputTs"
+>
+  <div class="max-w-2xl space-y-6">
+    <ol-file-input
+      label="Chọn tài liệu đính kèm"
+      helperText="Chấp nhận PDF, DOCX, XLSX (Tối đa 10MB)"
+      (filesChanged)="uploadedFiles1.set($event)"
+    />
+
+    <ol-file-input
+      label="Kéo thả bài tập về nhà"
+      [dropzone]="true"
+      description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
+      helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
+      (filesChanged)="uploadedFiles2.set($event)"
+    />
   </div>
 </app-doc-example>
 
@@ -396,6 +647,19 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Input API Reference</h2>
+    <app-doc-variant-matrix
+      title="Ma trận State × Size"
+      description="Bốn trạng thái × bốn bậc kích thước. warning là giá trị từng bị bỏ sót khỏi bảng API — nay có đủ."
+      rowLabel="State / Size"
+      [rows]="matrixStates"
+      [columns]="matrixSizes"
+      [rowHints]="inputStateHints"
+    >
+      <ng-template #cell let-trangThai let-co="col">
+        <ol-input [state]="$any(trangThai)" [size]="$any(co)" label="Nhãn" placeholder="Nhập…" />
+      </ng-template>
+    </app-doc-variant-matrix>
+
     <app-doc-api-table
       componentName="InputComponent (ol-input)"
       [properties]="inputApiProperties"
@@ -415,6 +679,37 @@
     <app-doc-api-table
       componentName="TextareaComponent (ol-textarea)"
       [properties]="textareaApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Label API Reference</h2>
+    <app-doc-api-table
+      componentName="LabelComponent (ol-label)"
+      [properties]="labelApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Helper API Reference</h2>
+    <app-doc-api-table
+      componentName="HelperComponent (ol-helper)"
+      [properties]="helperApiProperties"
+    />
+  </div>
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Toggle input API Reference</h2>
+    <app-doc-api-table
+      componentName="ToggleInputComponent (ol-toggle-input)"
+      [properties]="toggleInputApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Toggle group API Reference</h2>
+    <app-doc-api-table
+      componentName="ToggleGroupComponent (ol-toggle-group)"
+      [properties]="toggleGroupApiProperties"
     />
   </div>
 </div>

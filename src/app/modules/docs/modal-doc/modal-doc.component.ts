@@ -1,17 +1,163 @@
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { ModalComponent, ModalPlacement, ModalSize, ButtonComponent } from '@edmicro/olkit';
+import {
+  ModalComponent,
+  ModalPlacement,
+  ModalSize,
+  ButtonComponent,
+  AlertDialogComponent,
+  IconComponent,
+} from '@edmicro/olkit';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiMethod, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiMethod,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-modal-doc',
   standalone: true,
-  imports: [CommonModule, ModalComponent, ButtonComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    ModalComponent,
+    AlertDialogComponent,
+    ButtonComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
+  ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalDocComponent {
+  /**
+   * `isOpen` nằm TRONG playground có chủ đích: modal là lớp phủ toàn màn, không
+   * có cách nào xem trước nó thu nhỏ trong khung. Bật công tắc là modal hiện ra
+   * đè lên trang, tắt hoặc bấm Esc để đóng — đúng hành vi thật.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Xác nhận nộp bài', default: '' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'md', 'lg', 'xl', '2xl'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'placement',
+      type: 'select',
+      options: [
+        'center',
+        'top-left',
+        'top-center',
+        'top-right',
+        'bottom-left',
+        'bottom-center',
+        'bottom-right',
+      ],
+      value: 'center',
+      default: 'center',
+    },
+    {
+      name: 'backdrop',
+      type: 'select',
+      options: ['dynamic', 'static'],
+      value: 'dynamic',
+      default: 'dynamic',
+      hint: 'static = bấm nền không đóng',
+    },
+    {
+      name: 'role',
+      type: 'select',
+      options: ['dialog', 'alertdialog'],
+      value: 'dialog',
+      default: 'dialog',
+    },
+    { name: 'dismissible', type: 'boolean', value: true, default: true },
+    { name: 'isOpen', type: 'boolean', value: false, default: false, hint: 'Bật để mở modal thật' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  readonly pgOpen = signal<boolean>(false);
+
+  readonly alertDialogOpen = signal<boolean>(false);
+  readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
+  readonly alertDialogKetQua = signal<string>('');
+
+  readonly alertDialogCode = `<ol-alert-dialog
+  [(isOpen)]="open"
+  tone="danger"
+  icon="trash"
+  heading="Xoá bài tập?"
+  description="Thao tác này không hoàn tác được."
+  confirmText="Xoá"
+  (confirm)="xoaThat()"
+/>`;
+
+  moAlertDialog(tone: 'danger' | 'warning' | 'brand'): void {
+    this.alertDialogTone.set(tone);
+    this.alertDialogKetQua.set('');
+    this.alertDialogOpen.set(true);
+  }
+
+  readonly alertDialogProperties: DocApiProperty[] = [
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Đóng mở, hai chiều.',
+    },
+    {
+      name: 'heading',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Câu hỏi chính. Đặt tên heading chứ không phải title vì title là thuộc tính HTML có sẵn, trùng tên thì trình duyệt hiện thêm tooltip.',
+    },
+    {
+      name: 'description',
+      type: 'input<string>',
+      default: "''",
+      description: 'Giải thích hậu quả. role=alertdialog khiến bộ đọc màn hình đọc luôn phần này.',
+    },
+    {
+      name: 'tone',
+      type: "input<'danger' | 'warning' | 'brand'>",
+      default: "'danger'",
+      description: 'Đổi cùng lúc màu icon và màu nút xác nhận.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "'danger-triangle'",
+      description: 'Icon trong ol-icon-shape. Để rỗng thì không render.',
+    },
+    {
+      name: 'confirmText / cancelText',
+      type: 'input<string>',
+      default: "'Xác nhận' / 'Huỷ'",
+      description: 'Chữ hai nút. Nút huỷ đứng trước để thao tác an toàn nằm gần tay hơn.',
+    },
+    {
+      name: 'confirm / cancel',
+      type: 'output<void>',
+      default: '-',
+      description: 'Phát khi bấm nút tương ứng; hộp thoại tự đóng sau đó.',
+    },
+  ];
+
   readonly defaultModalOpen = signal<boolean>(false);
   readonly staticModalOpen = signal<boolean>(false);
   readonly sizeModalOpen = signal<boolean>(false);
@@ -237,23 +383,82 @@ export class ModalPlacementDemoComponent {
 
   // API Reference Metadata
   readonly modalProperties: DocApiProperty[] = [
-    { name: '[(isOpen)]', type: 'boolean (model signal)', default: 'false', description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).' },
-    { name: 'title', type: 'string', default: "''", description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.' },
-    { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'", default: "'md'", description: 'Kích thước chiều rộng tối đa của modal.' },
-    { name: 'backdrop', type: "'static' | 'dynamic'", default: "'dynamic'", description: "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape." },
-    { name: 'placement', type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", default: "'center'", description: 'Vị trí hiển thị của modal trên màn hình.' },
-    { name: 'dismissible', type: 'boolean', default: 'true', description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.' },
+    {
+      name: '[(isOpen)]',
+      type: 'boolean (model signal)',
+      default: 'false',
+      description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề hiển thị ở thanh header trên cùng của modal.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'",
+      description: 'Kích thước chiều rộng tối đa của modal.',
+    },
+    {
+      name: 'backdrop',
+      type: "'static' | 'dynamic'",
+      default: "'dynamic'",
+      description:
+        "'dynamic': click ra ngoài sẽ đóng modal. 'static': bắt buộc phải nhấn nút Đóng hoặc Escape.",
+    },
+    {
+      name: 'placement',
+      type: "'center' | 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      default: "'center'",
+      description: 'Vị trí hiển thị của modal trên màn hình.',
+    },
+    {
+      name: 'dismissible',
+      type: 'boolean',
+      default: 'true',
+      description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.',
+    },
   ];
 
   readonly modalEvents: DocApiEvent[] = [
-    { name: 'opened', type: 'void', description: 'Sự kiện kích hoạt ngay sau khi modal được mở ra.' },
-    { name: 'closed', type: 'void', description: 'Sự kiện kích hoạt khi modal hoàn tất việc đóng lại.' },
+    {
+      name: 'opened',
+      type: 'void',
+      description: 'Sự kiện kích hoạt ngay sau khi modal được mở ra.',
+    },
+    {
+      name: 'closed',
+      type: 'void',
+      description: 'Sự kiện kích hoạt khi modal hoàn tất việc đóng lại.',
+    },
   ];
 
   readonly modalMethods: DocApiMethod[] = [
-    { name: 'show()', parameters: '()', returnType: 'void', description: 'Mở hiển thị modal và phát ra sự kiện (opened).' },
-    { name: 'hide()', parameters: '()', returnType: 'void', description: 'Đóng modal và phát ra sự kiện (closed).' },
-    { name: 'toggle()', parameters: '()', returnType: 'void', description: 'Chuyển đổi qua lại giữa hiển thị và ẩn.' },
-    { name: 'isVisible()', parameters: '()', returnType: 'boolean', description: 'Trả về trạng thái hiện tại (true nếu đang mở).' },
+    {
+      name: 'show()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Mở hiển thị modal và phát ra sự kiện (opened).',
+    },
+    {
+      name: 'hide()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Đóng modal và phát ra sự kiện (closed).',
+    },
+    {
+      name: 'toggle()',
+      parameters: '()',
+      returnType: 'void',
+      description: 'Chuyển đổi qua lại giữa hiển thị và ẩn.',
+    },
+    {
+      name: 'isVisible()',
+      parameters: '()',
+      returnType: 'boolean',
+      description: 'Trả về trạng thái hiện tại (true nếu đang mở).',
+    },
   ];
 }

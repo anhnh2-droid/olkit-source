@@ -45,7 +45,7 @@ describe('OlAccordionItemComponent', () => {
       const fixture2 = TestBed.createComponent(OlAccordionItemComponent);
       fixture2.componentRef.setInput('title', 'Test');
       fixture2.detectChanges();
-      
+
       expect(component.itemId()).not.toBe(fixture2.componentInstance.itemId());
     });
   });
@@ -58,7 +58,7 @@ describe('OlAccordionItemComponent', () => {
     it('should support two-way binding', () => {
       component.isOpen.set(true);
       expect(component.isOpen()).toBe(true);
-      
+
       component.isOpen.set(false);
       expect(component.isOpen()).toBe(false);
     });
@@ -78,7 +78,7 @@ describe('OlAccordionItemComponent', () => {
     it('should set aria-expanded to false when closed', () => {
       component.isOpen.set(false);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       expect(button.getAttribute('aria-expanded')).toBe('false');
     });
@@ -86,7 +86,7 @@ describe('OlAccordionItemComponent', () => {
     it('should set aria-expanded to true when open', () => {
       component.isOpen.set(true);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       expect(button.getAttribute('aria-expanded')).toBe('true');
     });
@@ -99,7 +99,7 @@ describe('OlAccordionItemComponent', () => {
     it('should set aria-disabled when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       expect(button.getAttribute('aria-disabled')).toBe('true');
     });
@@ -118,63 +118,65 @@ describe('OlAccordionItemComponent', () => {
   describe('Toggle Functionality', () => {
     it('should toggle from closed to open', () => {
       expect(component.isOpen()).toBe(false);
-      
+
       component.toggle();
-      
+
       expect(component.isOpen()).toBe(true);
     });
 
     it('should toggle from open to closed', () => {
       component.isOpen.set(true);
-      
+
       component.toggle();
-      
+
       expect(component.isOpen()).toBe(false);
     });
 
-    it('should emit opened event when toggled open', (done) => {
-      component.opened.subscribe(() => {
-        expect(component.isOpen()).toBe(true);
-        done();
-      });
-      
-      component.toggle();
-    });
+    it('should emit opened event when toggled open', () =>
+      new Promise<void>((done) => {
+        component.opened.subscribe(() => {
+          expect(component.isOpen()).toBe(true);
+          done();
+        });
 
-    it('should emit closed event when toggled closed', (done) => {
-      component.isOpen.set(true);
-      
-      component.closed.subscribe(() => {
-        expect(component.isOpen()).toBe(false);
-        done();
-      });
-      
-      component.toggle();
-    });
+        component.toggle();
+      }));
+
+    it('should emit closed event when toggled closed', () =>
+      new Promise<void>((done) => {
+        component.isOpen.set(true);
+
+        component.closed.subscribe(() => {
+          expect(component.isOpen()).toBe(false);
+          done();
+        });
+
+        component.toggle();
+      }));
 
     it('should not toggle when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
-      
+
       component.toggle();
-      
+
       expect(component.isOpen()).toBe(false);
     });
 
     it('should toggle on button click', () => {
       const button = fixture.nativeElement.querySelector('button');
-      
+
       button.click();
-      
+
       expect(component.isOpen()).toBe(true);
     });
 
     it('should not toggle on button click when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       button.click();
-      
+
       expect(component.isOpen()).toBe(false);
     });
   });
@@ -182,73 +184,75 @@ describe('OlAccordionItemComponent', () => {
   describe('Open/Close Methods', () => {
     it('should open when closed', () => {
       component.open();
-      
+
       expect(component.isOpen()).toBe(true);
     });
 
     it('should not change state if already open', () => {
       component.isOpen.set(true);
-      
+
       component.open();
-      
+
       expect(component.isOpen()).toBe(true);
     });
 
     it('should not open when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
-      
+
       component.open();
-      
+
       expect(component.isOpen()).toBe(false);
     });
 
     it('should close when open', () => {
       component.isOpen.set(true);
-      
+
       component.close();
-      
+
       expect(component.isOpen()).toBe(false);
     });
 
     it('should not change state if already closed', () => {
       component.close();
-      
+
       expect(component.isOpen()).toBe(false);
     });
 
     it('should not close when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       component.isOpen.set(true);
-      
+
       component.close();
-      
+
       expect(component.isOpen()).toBe(true);
     });
 
-    it('should emit opened event', (done) => {
-      component.opened.subscribe(() => {
-        done();
-      });
-      
-      component.open();
-    });
+    it('should emit opened event', () =>
+      new Promise<void>((done) => {
+        component.opened.subscribe(() => {
+          done();
+        });
 
-    it('should emit closed event', (done) => {
-      component.isOpen.set(true);
-      
-      component.closed.subscribe(() => {
-        done();
-      });
-      
-      component.close();
-    });
+        component.open();
+      }));
+
+    it('should emit closed event', () =>
+      new Promise<void>((done) => {
+        component.isOpen.set(true);
+
+        component.closed.subscribe(() => {
+          done();
+        });
+
+        component.close();
+      }));
   });
 
   describe('Disabled State', () => {
     it('should add disabled attribute to button', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       expect(button.disabled).toBe(true);
     });
@@ -256,7 +260,7 @@ describe('OlAccordionItemComponent', () => {
     it('should have cursor-not-allowed class when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      
+
       const button = fixture.nativeElement.querySelector('button');
       expect(button.className).toContain('cursor-not-allowed');
     });
@@ -264,7 +268,7 @@ describe('OlAccordionItemComponent', () => {
     it('should add opacity class to host when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       fixture.detectChanges();
-      
+
       expect(fixture.nativeElement.className).toContain('opacity-60');
     });
   });
@@ -273,31 +277,29 @@ describe('OlAccordionItemComponent', () => {
     it('should have brand color when open', () => {
       component.isOpen.set(true);
       const classes = component.headerClasses();
-      
-      expect(classes).toContain('text-brand-600');
-      expect(classes).toContain('dark:text-brand-400');
+
+      expect(classes).toContain('text-heading');
     });
 
     it('should have default color when closed', () => {
       component.isOpen.set(false);
       const classes = component.headerClasses();
-      
-      expect(classes).toContain('text-gray-900');
-      expect(classes).toContain('dark:text-white');
+
+      expect(classes).toContain('text-body');
     });
 
     it('should have hover classes when not disabled', () => {
       fixture.componentRef.setInput('disabled', false);
       const classes = component.headerClasses();
-      
-      expect(classes).toContain('hover:bg-gray-50');
+
+      expect(classes).toContain('hover:bg-neutral-tertiary');
       expect(classes).toContain('cursor-pointer');
     });
 
     it('should have cursor-not-allowed when disabled', () => {
       fixture.componentRef.setInput('disabled', true);
       const classes = component.headerClasses();
-      
+
       expect(classes).toContain('cursor-not-allowed');
     });
   });
@@ -311,14 +313,14 @@ describe('OlAccordionItemComponent', () => {
     it('should rotate chevron when open', () => {
       component.isOpen.set(true);
       const classes = component.chevronClasses();
-      
+
       expect(classes).toContain('rotate-180');
     });
 
     it('should not rotate chevron when closed', () => {
       component.isOpen.set(false);
       const classes = component.chevronClasses();
-      
+
       expect(classes).toContain('rotate-0');
     });
 
@@ -332,15 +334,15 @@ describe('OlAccordionItemComponent', () => {
     it('should render content when open', () => {
       component.isOpen.set(true);
       fixture.detectChanges();
-      
-      const contentDiv = fixture.nativeElement.querySelector('.p-4');
+
+      const contentDiv = fixture.nativeElement.querySelector('.py-4');
       expect(contentDiv).toBeTruthy();
     });
 
     it('should not render content when closed', () => {
       component.isOpen.set(false);
       fixture.detectChanges();
-      
+
       const contentDiv = fixture.nativeElement.querySelector('.p-4');
       expect(contentDiv).toBeFalsy();
     });
@@ -389,7 +391,7 @@ describe('OlAccordionItemComponent', () => {
     it('should display title', () => {
       fixture.componentRef.setInput('title', 'My Accordion Title');
       fixture.detectChanges();
-      
+
       const titleSpan = fixture.nativeElement.querySelector('span.flex-1');
       expect(titleSpan.textContent).toContain('My Accordion Title');
     });

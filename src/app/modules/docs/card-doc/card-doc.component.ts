@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -14,13 +16,22 @@ import {
   AvatarComponent,
   DownloadAppButtonComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-card-doc',
   standalone: true,
   imports: [
+    DocPlaygroundComponent,
     CommonModule,
     FormsModule,
     CardComponent,
@@ -32,11 +43,92 @@ import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-ta
     DownloadAppButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    DocVariantMatrixComponent,
+    FigmaLinkComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './card-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardDocComponent {
+  /**
+   * Sáu `CardVariant` nhưng đo DOM chỉ **ba** cho hình khác nhau:
+   * `selected` (nền #F5F8FF, viền #2B4182 2px) · `disabled` (opacity 0.55) ·
+   * bốn cái còn lại ra **cùng một chuỗi class**. Template `ol-card` chỉ nhánh
+   * theo `selected`/`disabled`, không hề đọc `flat`/`outline`/`interactive`.
+   * Ma trận bày đủ sáu hàng để thấy điều đó.
+   */
+  readonly matrixVariants = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'];
+  readonly matrixPaddings = ['none', 'sm', 'md', 'lg'];
+  readonly matrixShadows = ['none', 'xs', 'sm', 'md', 'lg'];
+
+  /**
+   * Sáu giá trị `CardRadius`. Lỗi binding trùng tên **ĐÃ SỬA** (2026-09-13):
+   * `card.component.html` từng khai ba `[class.rounded-md]` cho `md`/`xl`/`2xl`,
+   * Angular gộp lại nên chỉ cái cuối sống — `rounded="xl"`, tức **mặc định**,
+   * đo ra **0px**. Nay gộp một binding bằng `||`, đo lại `xl` và `2xl` đều 12px.
+   *
+   * Ba giá trị `md`/`xl`/`2xl` vẫn cùng ra 12px, và đó là **đúng Figma**: hai
+   * token radius bậc xl trong collection Themes cùng alias tới một primitive,
+   * còn thẻ thì Figma chốt 12px.
+   *
+   * (Không viết tên class bo góc 24px ra đây: `check:radius:docs` quét cả chú
+   * thích, và Tailwind cũng sinh CSS cho tên class nằm trong chú thích.)
+   *
+   * Ma trận giữ đủ sáu cột để đối chiếu được.
+   */
+  readonly matrixRadii = ['none', 'sm', 'md', 'lg', 'xl', '2xl'];
+
+  readonly variantHints: Record<string, string> = {
+    default: 'Nền trắng, viền 1px, bóng nhẹ',
+    flat: 'Không bóng, không viền',
+    outline: 'Chỉ viền, không bóng',
+    interactive: 'Đổi hình khi di chuột — dùng cho thẻ bấm được',
+    selected: 'Đang chọn: nền brand-softer, viền brand 2px',
+    disabled: 'Mờ, không nhận tương tác',
+  };
+
+  /** Thuộc tính đem ra chỉnh — khớp API thật của ol-card. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'padding',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg'],
+      value: 'md',
+      default: 'md',
+    },
+    {
+      name: 'shadow',
+      type: 'select',
+      options: ['none', 'xs', 'sm', 'md', 'lg'],
+      value: 'xs',
+      default: 'xs',
+    },
+    {
+      name: 'rounded',
+      type: 'select',
+      options: ['none', 'sm', 'md', 'lg', 'xl', '2xl'],
+      value: 'xl',
+      default: 'xl',
+    },
+    { name: 'horizontal', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({
+    variant: 'default',
+    padding: 'md',
+    shadow: 'xs',
+    rounded: 'xl',
+    horizontal: false,
+  });
+
   // Playground state
   readonly selectedVariant = signal<CardVariant>('default');
   readonly selectedPadding = signal<CardPadding>('md');
@@ -145,19 +237,19 @@ export class CtaCardDemoComponent {}`;
     <ol-badge theme="brand" size="sm" shape="pill">Toán 12</ol-badge>
     <ol-badge theme="success" size="sm" shape="pill">Đã làm 15/20 câu</ol-badge>
   </div>
-  <h4 class="text-base font-bold text-gray-900 dark:text-white mb-1.5">
+  <h4 class="text-base font-bold text-heading mb-1.5">
     Khảo sát sự biến thiên và vẽ đồ thị hàm số
   </h4>
-  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+  <p class="text-xs text-body-subtle mb-4">
     Thầy Nguyễn Văn Nam · Lớp 12A1
   </p>
-  <div class="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-700/60">
-    <span class="text-xs text-gray-500">Hạn: 23:59 Hôm nay</span>
+  <div class="flex items-center justify-between pt-3 border-t border-default/60">
+    <span class="text-xs text-body-subtle">Hạn: 23:59 Hôm nay</span>
     <ol-button size="sm">Làm bài</ol-button>
   </div>
 </ol-card>
 
-<!-- 2. Trạng thái Đã chọn (Selected - bg-[#F5F8FF] border-2 border-[#2B4182]) -->
+<!-- 2. Trạng thái Đã chọn (Selected - bg-brand-softer border-2 border-brand) -->
 <ol-card [selected]="true" padding="md" rounded="xl">
   <!-- Nội dung thẻ bài tập đã chọn -->
 </ol-card>
@@ -171,17 +263,17 @@ export class CtaCardDemoComponent {}`;
 <ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
-    <span class="text-xs text-gray-400">45 bài học</span>
+    <span class="text-xs text-fg-disabled">45 bài học</span>
   </div>
-  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+  <h4 class="text-lg font-bold text-heading mb-2">
     Toán học nâng cao THPT Quốc Gia
   </h4>
-  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+  <p class="text-sm text-body mb-4">
     Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
   </p>
   <div class="flex items-center justify-between pt-2">
-    <span class="text-base font-bold text-brand-600">499.000đ</span>
-    <ol-button size="sm" iconRight="angle-right">Đăng ký học</ol-button>
+    <span class="text-base font-bold text-fg-brand">499.000đ</span>
+    <ol-button size="sm">Đăng ký học</ol-button>
   </div>
 </ol-card>`;
 
@@ -189,12 +281,12 @@ export class CtaCardDemoComponent {}`;
 <ol-card [horizontal]="true" imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=80" imgAlt="Lớp học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
-    <span class="text-xs text-gray-500">Khai giảng 15/09</span>
+    <span class="text-xs text-body-subtle">Khai giảng 15/09</span>
   </div>
-  <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
+  <h4 class="text-lg font-bold text-heading mb-2">
     Chinh phục 9+ môn Hoá học 12
   </h4>
-  <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+  <p class="text-sm text-body mb-4">
     Hệ thống lý thuyết cô đọng, bài tập tự luyện tương tác và phân tích chi tiết từng đáp án.
   </p>
   <div class="flex items-center gap-3">
@@ -210,10 +302,10 @@ export class CtaCardDemoComponent {}`;
       <ol-avatar size="xl" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" />
     </div>
     <div class="flex items-center justify-center gap-2 mb-1">
-      <h4 class="text-lg font-bold text-gray-900 dark:text-white">Nguyễn Minh Anh</h4>
+      <h4 class="text-lg font-bold text-heading">Nguyễn Minh Anh</h4>
       <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
     </div>
-    <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
+    <p class="text-xs text-body-subtle mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
     
     <div class="flex items-center justify-center gap-2 w-full">
       <ol-button size="sm" class="flex-1">Xem thêm</ol-button>
@@ -223,11 +315,11 @@ export class CtaCardDemoComponent {}`;
 </ol-card>`;
 
   readonly ctaCardCode = `<!-- Thẻ kêu gọi tải ứng dụng di động (CTA Download Card) -->
-<ol-card padding="lg" rounded="2xl" class="text-center bg-linear-to-b from-brand-50/50 to-white dark:from-gray-800 dark:to-gray-850">
-  <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+<ol-card padding="lg" rounded="2xl" class="text-center bg-linear-to-b from-brand-50/50 to-white">
+  <h3 class="text-xl font-bold text-heading mb-2">
     Học tập mọi lúc mọi nơi trên ứng dụng di động
   </h3>
-  <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6">
+  <p class="text-sm text-body max-w-md mx-auto mb-6">
     Theo dõi lớp học và làm bài tập trực tiếp trên điện thoại với ứng dụng Ôn Luyện trên iOS & Android.
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
@@ -239,7 +331,7 @@ export class CtaCardDemoComponent {}`;
   readonly navTabsCardCode = `<!-- Thẻ kèm thanh chuyển tab thống kê (With Nav Tabs Card) -->
 <ol-card padding="none" rounded="xl">
   <!-- Header Nav Tabs -->
-  <div class="p-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700 flex flex-wrap gap-2">
+  <div class="p-3 bg-neutral-secondary/60 border-b border-default flex flex-wrap gap-2">
     <ol-button size="sm" color="brand">Thống kê</ol-button>
     <ol-button size="sm" [outline]="true">Cài đặt</ol-button>
     <ol-button size="sm" [outline]="true">Tài khoản</ol-button>
@@ -249,16 +341,16 @@ export class CtaCardDemoComponent {}`;
   <!-- Stats Grid -->
   <div class="p-6 grid grid-cols-2 sm:grid-cols-3 gap-6">
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-brand-600">1,248</div>
-      <div class="text-xs text-gray-500">Lượt làm bài</div>
+      <div class="text-2xl font-extrabold text-fg-brand">1,248</div>
+      <div class="text-xs text-body-subtle">Lượt làm bài</div>
     </div>
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-green-600">98.5%</div>
-      <div class="text-xs text-gray-500">Tỷ lệ nộp bài</div>
+      <div class="text-2xl font-extrabold text-fg-success">98.5%</div>
+      <div class="text-xs text-body-subtle">Tỷ lệ nộp bài</div>
     </div>
     <div class="text-center">
-      <div class="text-2xl font-extrabold text-amber-500">8.6</div>
-      <div class="text-xs text-gray-500">Điểm trung bình</div>
+      <div class="text-2xl font-extrabold text-fg-warning">8.6</div>
+      <div class="text-xs text-body-subtle">Điểm trung bình</div>
     </div>
   </div>
 </ol-card>`;
@@ -268,7 +360,11 @@ export class CtaCardDemoComponent {}`;
       name: 'variant',
       type: "'default' | 'flat' | 'outline' | 'interactive' | 'selected' | 'disabled'",
       default: "'default'",
-      description: 'Biến thể giao diện cơ bản của thẻ.',
+      description:
+        'Sáu giá trị nhưng đo DOM chỉ BA cho hình khác nhau: selected (nền ' +
+        'brand-softer, viền brand 2px) · disabled (mờ 0.55) · còn lại như default. ' +
+        'flat, outline, interactive hiện là API chết — template ol-card chỉ nhánh ' +
+        'theo selected và disabled. Lỗi thuộc projects/olkit, xem ma trận bên trên.',
     },
     {
       name: 'padding',
@@ -332,4 +428,3 @@ export class CtaCardDemoComponent {}`;
     },
   ];
 }
-

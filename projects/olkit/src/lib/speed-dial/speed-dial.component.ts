@@ -20,17 +20,21 @@ import {
   SpeedDialType,
 } from './ol-speed-dial.interface';
 
+/**
+ * Màu nút chính. Figma `ol-speed-dial-examples` (#1149:84847) KHÔNG có trục
+ * màu — nút chính chỉ bind `bg-brand-strong`, và `bg-dark` cho biến thể tối.
+ * Nên `brand` và `neutral` dùng token; `success`/`danger`/`warning` là biến
+ * thể ngoài Figma nên giữ nguyên bậc số cho tới khi thiết kế định nghĩa.
+ */
 const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
-  brand:
-    'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus:ring-brand-300 dark:bg-brand-500 dark:hover:bg-brand-600 dark:focus:ring-brand-800',
-  neutral:
-    'bg-gray-800 text-white hover:bg-gray-900 active:bg-black focus:ring-gray-300 dark:bg-slate-700 dark:hover:bg-slate-600 dark:focus:ring-slate-800',
+  brand: 'bg-brand-strong text-white hover:bg-brand active:bg-brand-strong focus:ring-brand-subtle',
+  neutral: 'bg-dark text-white hover:bg-dark-strong active:bg-dark-strong focus:ring-brand-subtle',
   success:
     'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 focus:ring-emerald-300 dark:bg-emerald-500 dark:hover:bg-emerald-600 dark:focus:ring-emerald-800',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus:ring-rose-300 dark:bg-rose-500 dark:hover:bg-rose-600 dark:focus:ring-rose-800',
   warning:
-    'bg-amber-600 text-white hover:bg-amber-700 active:bg-amber-800 focus:ring-amber-300 dark:bg-amber-500 dark:hover:bg-amber-600 dark:focus:ring-amber-800',
+    'bg-yellow-400 text-black hover:bg-yellow-500 active:bg-yellow-600 focus:ring-yellow-300 dark:bg-yellow-500 dark:hover:bg-yellow-600 dark:focus:ring-yellow-800',
 };
 
 @Component({
@@ -39,9 +43,11 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
   imports: [CommonModule, IconComponent, OlTooltipDirective],
   templateUrl: './speed-dial.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [`
-    @import '../shared/styles/animations.css';
-  `],
+  styles: [
+    `
+      @import '../shared/styles/animations.css';
+    `,
+  ],
 })
 export class OlSpeedDialComponent {
   private readonly elementRef = inject(ElementRef);
@@ -73,7 +79,7 @@ export class OlSpeedDialComponent {
 
   // Computed classes
   containerClasses = computed(() => {
-    return `relative inline-flex items-center justify-center w-12 h-12 z-50 ${this.customClass()}`;
+    return `relative inline-flex items-center justify-center w-12 h-12 z-dropdown ${this.customClass()}`;
   });
 
   itemsContainerClasses = computed(() => {
@@ -103,7 +109,7 @@ export class OlSpeedDialComponent {
           originClass = 'origin-left';
           break;
       }
-      return `${positionClasses} ${originClass} p-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-xl flex flex-col gap-1 min-w-[150px] z-50 pointer-events-auto`;
+      return `${positionClasses} ${originClass} p-1.5 bg-neutral-primary border border-default rounded-md shadow-xl flex flex-col gap-1 min-w-[150px] z-dropdown pointer-events-auto`;
     }
 
     switch (dir) {
@@ -129,12 +135,12 @@ export class OlSpeedDialComponent {
         break;
     }
 
-    return `${positionClasses} ${layoutClasses} ${originClass} z-50 pointer-events-auto`;
+    return `${positionClasses} ${layoutClasses} ${originClass} z-dropdown pointer-events-auto`;
   });
 
   triggerButtonClasses = computed(() => {
     const colorClasses = TRIGGER_COLOR_CLASSES[this.color()] || TRIGGER_COLOR_CLASSES.brand;
-    const roundedClass = this.type() === 'rounded' ? 'rounded-full' : 'rounded-xl';
+    const roundedClass = this.type() === 'rounded' ? 'rounded-full' : 'rounded-md';
 
     return `flex items-center justify-center w-12 h-12 shadow-md focus:outline-none focus:ring-4 transition-all duration-200 z-10 disabled:opacity-50 disabled:cursor-not-allowed ${roundedClass} ${colorClasses}`;
   });

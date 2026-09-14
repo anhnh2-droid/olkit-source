@@ -1,17 +1,94 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { ProgressComponent, IconComponent, ButtonComponent, BadgeComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-progress-doc',
   standalone: true,
-  imports: [CommonModule, ProgressComponent, IconComponent, ButtonComponent, BadgeComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    ProgressComponent,
+    IconComponent,
+    ButtonComponent,
+    BadgeComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressDocComponent {
+  /** Tám màu · bốn bậc · ba vị trí nhãn — đọc thẳng từ `progress.component.ts`. */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'progress', type: 'number', value: 65, default: 0, min: 0, max: 100 },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'gray', 'dark', 'success', 'danger', 'warning', 'purple', 'indigo'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'], value: 'md', default: 'md' },
+    {
+      name: 'labelPosition',
+      type: 'select',
+      options: ['top', 'side', 'bottom'],
+      value: 'top',
+      default: 'top',
+      hint: 'Chỉ hiện khi có label',
+    },
+    { name: 'label', type: 'text', value: 'Tiến độ ôn tập', default: '' },
+    {
+      name: 'showProgress',
+      type: 'boolean',
+      value: true,
+      default: false,
+      hint: 'Hiện số phần trăm',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixColors = [
+    'brand',
+    'gray',
+    'dark',
+    'success',
+    'danger',
+    'warning',
+    'purple',
+    'indigo',
+  ];
+  readonly matrixSizes = ['sm', 'md', 'lg', 'xl'];
+  readonly matrixLabelPositions = ['top', 'side', 'bottom'];
+
+  readonly colorHints: Record<string, string> = {
+    brand: 'Mặc định — tiến độ chung',
+    gray: 'Trung tính, không mang sắc thái',
+    dark: 'Tương phản cao trên nền sáng',
+    success: 'Đã hoàn thành, đạt chỉ tiêu',
+    danger: 'Quá hạn, dưới ngưỡng',
+    warning: 'Sắp đến hạn',
+    purple: 'Ngoài thang ngữ nghĩa — phân biệt chuỗi dữ liệu',
+    indigo: 'Ngoài thang ngữ nghĩa — như purple',
+  };
+
   // Data for various examples
   readonly courseProgress = signal<number>(68);
   readonly uploadProgress = signal<number>(45);
@@ -20,16 +97,16 @@ export class ProgressDocComponent {
   readonly chemistryProgress = signal<number>(60);
 
   increaseProgress(): void {
-    this.courseProgress.update(v => Math.min(100, v + 10));
+    this.courseProgress.update((v) => Math.min(100, v + 10));
   }
 
   decreaseProgress(): void {
-    this.courseProgress.update(v => Math.max(0, v - 10));
+    this.courseProgress.update((v) => Math.max(0, v - 10));
   }
 
   // Code examples
   readonly basicProgressHtml = `<div class="space-y-6 max-w-xl py-2">
-  <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="blue" />
+  <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="brand" />
 </div>`;
 
   readonly basicProgressTs = `import { Component, signal } from '@angular/core';
@@ -46,7 +123,7 @@ export class ProgressBasicDemoComponent {
 }`;
 
   readonly interactiveProgressHtml = `<div class="space-y-4 max-w-xl py-2">
-  <ol-progress [progress]="courseProgress()" label="Tiến độ ôn thi môn Toán 12" [showProgress]="true" color="blue" />
+  <ol-progress [progress]="courseProgress()" label="Tiến độ ôn thi môn Toán 12" [showProgress]="true" color="brand" />
   
   <div class="flex items-center gap-2 pt-2">
     <ol-button color="secondary" size="xs" (click)="decreaseProgress()">- 10% Giảm</ol-button>
@@ -76,10 +153,10 @@ export class ProgressInteractiveDemoComponent {
 }`;
 
   readonly themeVariantsHtml = `<div class="space-y-5 max-w-xl py-2">
-  <ol-progress [progress]="90" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="green" [showProgress]="true" />
-  <ol-progress [progress]="68" label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)" color="blue" [showProgress]="true" />
-  <ol-progress [progress]="45" label="Màu vàng (Cảnh báo sắp hết hạn nộp)" color="yellow" [showProgress]="true" />
-  <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ làm bài)" color="red" [showProgress]="true" />
+  <ol-progress [progress]="90" label="Màu xanh lá (Đã hoàn thành xuất sắc)" color="success" [showProgress]="true" />
+  <ol-progress [progress]="68" label="Màu xanh Navy thương hiệu (Tiến độ chuẩn)" color="brand" [showProgress]="true" />
+  <ol-progress [progress]="45" label="Màu vàng (Cảnh báo sắp hết hạn nộp)" color="warning" [showProgress]="true" />
+  <ol-progress [progress]="20" label="Màu đỏ (Cần cải thiện tốc độ làm bài)" color="danger" [showProgress]="true" />
   <ol-progress [progress]="75" label="Màu tím (Đang chấm bài tự động AI)" color="purple" [showProgress]="true" />
 </div>`;
 
@@ -97,19 +174,19 @@ export class ProgressThemeDemoComponent {}`;
   readonly sizeVariantsHtml = `<div class="space-y-6 max-w-xl py-2">
   <div>
     <span class="text-xs text-body font-mono block mb-1">Small (sm - 6px)</span>
-    <ol-progress [progress]="50" size="sm" color="blue" />
+    <ol-progress [progress]="50" size="sm" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Medium (md - 10px)</span>
-    <ol-progress [progress]="50" size="md" color="blue" />
+    <ol-progress [progress]="50" size="md" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Large (lg - 16px)</span>
-    <ol-progress [progress]="50" size="lg" color="blue" />
+    <ol-progress [progress]="50" size="lg" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Extra Large (xl - 24px)</span>
-    <ol-progress [progress]="50" size="xl" color="blue" />
+    <ol-progress [progress]="50" size="xl" color="brand" />
   </div>
 </div>`;
 
@@ -125,28 +202,28 @@ import { ProgressComponent } from '@edmicro/olkit';
 export class ProgressSizeDemoComponent {}`;
 
   readonly multiSubjectHtml = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-2">
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Toán Học</span>
       <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="85" color="green" size="sm" />
+    <ol-progress [progress]="85" color="success" size="sm" />
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Vật Lý</span>
       <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="72" color="blue" size="sm" />
+    <ol-progress [progress]="72" color="brand" size="sm" />
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Hóa Học</span>
       <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
     </div>
-    <ol-progress [progress]="60" color="yellow" size="sm" />
+    <ol-progress [progress]="60" color="warning" size="sm" />
   </div>
 </div>`;
 
@@ -158,7 +235,7 @@ interface SubjectProgress {
   name: string;
   progress: number;
   badgeTheme: 'green' | 'brand' | 'yellow';
-  color: 'green' | 'blue' | 'yellow';
+  color: 'success' | 'brand' | 'warning';
 }
 
 @Component({
@@ -169,18 +246,18 @@ interface SubjectProgress {
 })
 export class ProgressMultiSubjectDemoComponent {
   readonly subjects: SubjectProgress[] = [
-    { name: 'Toán Học', progress: 85, badgeTheme: 'green', color: 'green' },
-    { name: 'Vật Lý', progress: 72, badgeTheme: 'brand', color: 'blue' },
-    { name: 'Hóa Học', progress: 60, badgeTheme: 'yellow', color: 'yellow' },
+    { name: 'Toán Học', progress: 85, badgeTheme: 'green', color: 'success' },
+    { name: 'Vật Lý', progress: 72, badgeTheme: 'brand', color: 'brand' },
+    { name: 'Hóa Học', progress: 60, badgeTheme: 'yellow', color: 'warning' },
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="chart-bar" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tiến độ học tập</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+  <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có tiến độ học tập</h3>
+  <p class="text-xs text-body-subtle mb-3">
     Thanh tiến độ sẽ bắt đầu khi bạn làm bài học đầu tiên.
   </p>
   <ol-button color="brand" size="xs">Bắt đầu học ngay</ol-button>
@@ -198,8 +275,8 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 export class ProgressEmptyDemoComponent {}`;
 
   readonly skeletonStateHtml = `<div class="w-full max-w-xl space-y-2 animate-pulse">
-  <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-1/3"></div>
-  <div class="h-2.5 bg-gray-200 dark:bg-slate-800 rounded-full w-full"></div>
+  <div class="h-3 bg-neutral-quaternary rounded w-1/3"></div>
+  <div class="h-2.5 bg-neutral-quaternary rounded-full w-full"></div>
 </div>`;
 
   // API Properties
@@ -212,9 +289,16 @@ export class ProgressEmptyDemoComponent {}`;
     },
     {
       name: 'color',
-      type: "'blue' | 'red' | 'green' | 'yellow' | 'purple' | 'indigo'",
-      default: "'blue'",
-      description: 'Màu sắc thanh dải tiến độ theo ngữ cảnh.',
+      type: "'brand' | 'gray' | 'dark' | 'success' | 'danger' | 'warning' | 'purple' | 'indigo'",
+      default: "'brand'",
+      description:
+        'Màu thanh tiến độ. Sáu tên đầu là trục Color của Figma; purple và indigo nằm ngoài thiết kế.',
+    },
+    {
+      name: 'labelPosition',
+      type: "'top' | 'side' | 'bottom'",
+      default: "'top'",
+      description: 'Vị trí nhãn so với thanh, theo trục Type của Figma.',
     },
     {
       name: 'size',

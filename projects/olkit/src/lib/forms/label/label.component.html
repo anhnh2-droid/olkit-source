@@ -1,0 +1,39 @@
+@if (label() || hint() || hasNumber()) {
+  <div
+    class="flex items-center gap-1"
+    [class.w-full]="hasNumber()"
+    [class.justify-between]="hasNumber()"
+  >
+    <span class="inline-flex items-center gap-2.5">
+      <ng-content select="[avatar]" />
+
+      <label
+        [attr.for]="for() || null"
+        class="inline-flex items-center gap-0.5 text-sm font-medium text-heading"
+      >
+        <span>{{ label() }}</span>
+
+        @if (showAsteriskComputed()) {
+          <span class="text-fg-danger">*</span>
+        }
+
+        @if (labelIcon()) {
+          <span
+            class="ms-0.5 inline-flex items-center text-body-subtle hover:text-heading cursor-help"
+            [attr.title]="labelTooltip() || 'Trợ giúp'"
+          >
+            <ol-icon [name]="labelIconName()" size="xs" />
+          </span>
+        }
+      </label>
+    </span>
+
+    @if (hint()) {
+      <span class="text-xs text-body-subtle">{{ hint() }}</span>
+    }
+
+    @if (hasNumber()) {
+      <span class="text-sm text-body">{{ number() }}</span>
+    }
+  </div>
+}

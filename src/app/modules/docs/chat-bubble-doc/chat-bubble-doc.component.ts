@@ -1,14 +1,25 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { 
-  ChatBubbleComponent, 
-  IconComponent, 
-  AvatarComponent, 
+import {
+  ChatBubbleComponent,
+  ChatContainerComponent,
+  IconComponent,
+  AvatarComponent,
   BadgeComponent,
-  ButtonComponent
+  ButtonComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 export interface Message {
   id: string;
@@ -25,19 +36,58 @@ export interface Message {
   selector: 'app-chat-bubble-doc',
   standalone: true,
   imports: [
-    CommonModule, 
-    ChatBubbleComponent, 
-    IconComponent, 
-    AvatarComponent, 
+    CommonModule,
+    ChatBubbleComponent,
+    ChatContainerComponent,
+    IconComponent,
+    AvatarComponent,
     BadgeComponent,
     ButtonComponent,
-    DocExampleComponent, 
-    DocApiTableComponent
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './chat-bubble-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatBubbleDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'sender',
+      type: 'select',
+      options: ['user', 'bot', 'other'],
+      // `user` chứ không phải `bot`: khối trạng thái gửi CHỈ render ở nhánh
+      // người gửi, nên để `bot` thì control `status` không đổi được gì.
+      value: 'user',
+      default: 'bot',
+      hint: 'Quyết định phía trái/phải và màu nền',
+    },
+    { name: 'senderName', type: 'text', value: 'Trợ lý Ôn Luyện', default: '' },
+    { name: 'time', type: 'text', value: '09:24', default: '' },
+    { name: 'avatarText', type: 'text', value: 'OL', default: '' },
+    {
+      name: 'status',
+      type: 'select',
+      options: ['sending', 'sent', 'delivered', 'read'],
+      value: 'read',
+      default: 'read',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSenders = ['user', 'bot', 'other'];
+  readonly matrixStatuses = ['sending', 'sent', 'delivered', 'read'];
+
+  readonly senderHints: Record<string, string> = {
+    user: 'Người dùng — bong bóng bên phải, nền brand',
+    bot: 'Trợ lý — bên trái, nền xám',
+    other: 'Người khác trong nhóm — bên trái, có tên',
+  };
+
   // Data mẫu cho conversation history
   readonly conversationHistory: Message[] = [
     {
@@ -47,7 +97,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Trợ lý AI Ôn Luyện',
       timestamp: '09:15',
       avatarText: 'AI',
-      status: 'sent'
+      status: 'sent',
     },
     {
       id: '2',
@@ -56,17 +106,18 @@ export class ChatBubbleDocComponent {
       senderName: 'Bạn',
       timestamp: '09:16',
       avatarText: 'MA',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '3',
-      content: 'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
+      content:
+        'Để tính khoảng cách từ điểm M đến mặt phẳng (P), có 2 phương pháp phổ biến: Phương pháp hình học thuần túy hoặc Tọa độ hóa Oxyz.',
       sender: 'bot',
       senderName: 'Trợ lý AI Ôn Luyện',
       timestamp: '09:16',
       avatarText: 'AI',
-      status: 'sent'
-    }
+      status: 'sent',
+    },
   ];
 
   readonly groupChatMessages: Message[] = [
@@ -77,7 +128,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Nguyễn Minh Anh',
       timestamp: '14:20',
       avatarText: 'MA',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '2',
@@ -86,7 +137,7 @@ export class ChatBubbleDocComponent {
       senderName: 'Thầy Hoàng Long',
       timestamp: '14:22',
       avatarText: 'HL',
-      status: 'read'
+      status: 'read',
     },
     {
       id: '3',
@@ -95,32 +146,32 @@ export class ChatBubbleDocComponent {
       senderName: 'Bạn',
       timestamp: '14:23',
       avatarText: 'TB',
-      status: 'delivered'
-    }
+      status: 'delivered',
+    },
   ];
 
   // HTML code examples
   readonly example1Code = `<div class="flex items-end justify-end gap-2">
   <div class="flex flex-col items-end max-w-lg">
-    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ message.senderName }}</p>
-    <div class="rounded-2xl rounded-br-sm px-4 py-3 bg-brand-500 dark:bg-brand-600">
+    <p class="text-xs text-body mb-1 px-2">{{ message.senderName }}</p>
+    <div class="rounded-md rounded-br-sm px-4 py-3 bg-brand">
       <p class="text-sm text-white">{{ message.content }}</p>
     </div>
-    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ message.time }}</p>
+    <p class="text-xs text-fg-disabled mt-1 px-2">{{ message.time }}</p>
   </div>
   <ol-avatar [text]="message.avatarText" size="sm" />
 </div>`;
 
   readonly example2Code = `<div class="flex items-end justify-start gap-2">
-  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+  <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-fg-brand" />
   </div>
   <div class="flex flex-col items-start max-w-lg">
-    <p class="text-xs text-gray-600 dark:text-slate-400 mb-1 px-2">{{ botMessage.senderName }}</p>
-    <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
-      <p class="text-sm text-gray-900 dark:text-white">{{ botMessage.content }}</p>
+    <p class="text-xs text-body mb-1 px-2">{{ botMessage.senderName }}</p>
+    <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
+      <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
     </div>
-    <p class="text-xs text-gray-400 dark:text-slate-500 mt-1 px-2">{{ botMessage.time }}</p>
+    <p class="text-xs text-fg-disabled mt-1 px-2">{{ botMessage.time }}</p>
   </div>
 </div>`;
 
@@ -138,14 +189,14 @@ export class ChatBubbleDocComponent {
 </div>`;
 
   readonly example5Code = `<div class="flex items-end justify-start gap-2">
-  <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
-    <ol-icon name="sparkles" size="sm" class="text-brand-600 dark:text-brand-400" />
+  <div class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center">
+    <ol-icon name="sparkles" size="sm" class="text-fg-brand" />
   </div>
-  <div class="rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+  <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
     <div class="flex gap-1">
-      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
-      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
-      <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+      <span class="w-2 h-2 bg-neutral-quaternary rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-neutral-quaternary rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+      <span class="w-2 h-2 bg-neutral-quaternary rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
     </div>
   </div>
 </div>`;
@@ -348,12 +399,12 @@ export class ChatGroupDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="chat" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="chat" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có tin nhắn nào</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+  <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có tin nhắn nào</h3>
+  <p class="text-xs text-body-subtle mb-3">
     Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
   </p>
   <ol-button color="brand" size="xs">Gửi tin nhắn</ol-button>
@@ -369,6 +420,59 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
   templateUrl: './chat-empty-demo.component.html'
 })
 export class ChatEmptyDemoComponent {}`;
+
+  readonly containerHtml = `<ol-chat-container title="Trợ lý AI Ôn Luyện" status="Đang hoạt động">
+  <ol-button slot="header-actions" color="light" size="xs">
+    <ol-icon name="sparkles" size="sm" />
+  </ol-button>
+
+  @for (msg of conversationHistory; track msg.id) {
+    <ol-chat-bubble
+      [sender]="msg.sender"
+      [senderName]="msg.senderName"
+      [time]="msg.timestamp"
+      [status]="msg.status"
+    >
+      {{ msg.content }}
+    </ol-chat-bubble>
+  }
+
+  <div slot="footer" class="flex items-center gap-2">
+    <input
+      type="text"
+      placeholder="Nhập câu hỏi của bạn…"
+      class="flex-1 px-3 py-2 text-xs rounded-md bg-neutral-tertiary text-body border border-default outline-none"
+    />
+    <ol-button color="brand" size="xs">Gửi</ol-button>
+  </div>
+</ol-chat-container>`;
+
+  readonly containerTs = `import { Component } from '@angular/core';
+import {
+  ChatContainerComponent,
+  ChatBubbleComponent,
+  ButtonComponent,
+  IconComponent,
+} from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-chat-container-demo',
+  standalone: true,
+  imports: [ChatContainerComponent, ChatBubbleComponent, ButtonComponent, IconComponent],
+  templateUrl: './chat-container-demo.component.html'
+})
+export class ChatContainerDemoComponent {
+  readonly conversationHistory = [
+    {
+      id: '1',
+      content: 'Chào bạn! Mình có thể giúp gì cho bạn hôm nay?',
+      sender: 'bot',
+      senderName: 'Trợ lý AI Ôn Luyện',
+      timestamp: '09:15',
+      status: 'sent'
+    }
+  ];
+}`;
 
   // API Properties cho ChatBubbleComponent
   readonly chatApiProperties: DocApiProperty[] = [
@@ -401,6 +505,22 @@ export class ChatEmptyDemoComponent {}`;
       type: "'sending' | 'sent' | 'delivered' | 'read'",
       default: "'sent'",
       description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
+    },
+  ];
+
+  // API Properties cho ChatContainerComponent
+  readonly containerApiProperties: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "'Hội thoại trực tuyến'",
+      description: 'Tiêu đề hiển thị ở đầu khung hội thoại.',
+    },
+    {
+      name: 'status',
+      type: 'input<string>',
+      default: "'Đang hoạt động'",
+      description: 'Dòng trạng thái nhỏ dưới tiêu đề, dùng màu chữ thành công.',
     },
   ];
 }

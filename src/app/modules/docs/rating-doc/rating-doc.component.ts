@@ -1,13 +1,31 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RatingComponent, IconComponent } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-rating-doc',
   standalone: true,
-  imports: [CommonModule, RatingComponent, IconComponent, DocExampleComponent, DocApiTableComponent],
+  imports: [
+    CommonModule,
+    RatingComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+  ],
   templateUrl: './rating-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -15,6 +33,9 @@ export class RatingDocComponent {
   // Interactive rating values
   readonly interactiveRating = signal<number>(0);
   readonly courseRating = signal<number>(4.5);
+
+  /** Kiểu `radio-input` vẽ 0..max nên thang 10 cho ra 11 nút. */
+  readonly satisfaction = signal<number | null>(null);
 
   // Sample data
   readonly readonlyRating = 4.0;
@@ -33,9 +54,9 @@ export class RatingDocComponent {
   }
 
   // Code examples & standalone TS components
-  readonly readonlyCode = `<!-- Read-only Rating Display -->
+  readonly readonlyCode = `<!-- Hiển thị điểm đánh giá -->
 <div class="flex items-center gap-2">
-  <ol-rating [rating]="4" [max]="5" [readonly]="true" />
+  <ol-rating [rating]="4" [max]="5" />
   <span class="text-sm font-semibold text-heading">
     4.0 / 5 sao (128 đánh giá)
   </span>
@@ -55,22 +76,14 @@ export class RatingReadonlyDemoComponent {
   readonly reviewCount = 128;
 }`;
 
-  readonly interactiveCode = `<!-- Interactive Rating (Clickable Stars) -->
+  readonly interactiveCode = `<!-- Điểm đánh giá lấy từ signal, đổi khi dữ liệu đổi -->
 <div class="space-y-2">
   <div class="flex items-center gap-2">
-    <ol-rating 
-      [rating]="interactiveRating()" 
-      [max]="5" 
-      [readonly]="false"
-      (ratingChange)="onRatingChange($event)"
-    />
+    <ol-rating [rating]="interactiveRating()" [max]="5" />
     <span class="text-sm text-body-subtle">
-      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chọn số sao' }}
+      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chưa có đánh giá' }}
     </span>
   </div>
-  <p class="text-xs text-body-subtle">
-    Nhấp vào sao để đánh giá chất lượng bài giảng
-  </p>
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
@@ -90,9 +103,9 @@ export class RatingInteractiveDemoComponent {
   }
 }`;
 
-  readonly halfStarCode = `<!-- Half-star Rating (4.5 stars) -->
+  readonly halfStarCode = `<!-- Điểm lẻ: 4.5 làm tròn xuống, bốn sao đầy -->
 <div class="flex items-center gap-2">
-  <ol-rating [rating]="4.5" [max]="5" [allowHalf]="true" />
+  <ol-rating [rating]="4.5" [max]="5" />
   <span class="text-sm font-semibold text-heading">4.5 / 5</span>
 </div>`;
 
@@ -109,87 +122,38 @@ export class RatingHalfStarDemoComponent {
   readonly ratingValue = 4.5;
 }`;
 
-  readonly sizeVariantsCode = `<!-- Size Variants -->
-<div class="space-y-3">
-  <!-- Extra Small -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="xs" />
-    <span class="text-xs text-body-subtle">Size: xs</span>
-  </div>
+  readonly typeVariantsCode = `<!-- Ba kiểu theo trục Type của Figma -->
+<ol-rating [rating]="5" [max]="5" score="5.0" />
 
-  <!-- Small -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="sm" />
-    <span class="text-xs text-body-subtle">Size: sm</span>
-  </div>
+<ol-rating [rating]="5" [max]="5" type="with-badge" badgeText="4,8 trên 5" />
 
-  <!-- Medium (Default) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="md" />
-    <span class="text-xs text-body-subtle">Size: md (default)</span>
-  </div>
+<ol-rating
+  type="radio-input"
+  [max]="10"
+  [(value)]="satisfaction"
+  minLabel="Không hài lòng"
+  maxLabel="Rất hài lòng"
+/>`;
 
-  <!-- Large -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="lg" />
-    <span class="text-xs text-body-subtle">Size: lg</span>
-  </div>
-
-  <!-- Extra Large -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="xl" />
-    <span class="text-xs text-body-subtle">Size: xl</span>
-  </div>
-</div>`;
-
-  readonly sizeVariantsTs = `import { Component } from '@angular/core';
+  readonly typeVariantsTs = `import { Component, signal } from '@angular/core';
 import { RatingComponent } from '@edmicro/olkit';
 
 @Component({
-  selector: 'app-rating-sizes-demo',
+  selector: 'app-rating-types-demo',
   standalone: true,
   imports: [RatingComponent],
-  templateUrl: './rating-sizes-demo.component.html',
+  templateUrl: './rating-types-demo.component.html',
 })
-export class RatingSizesDemoComponent {}`;
-
-  readonly colorVariantsCode = `<!-- Color Variants -->
-<div class="space-y-3">
-  <!-- Yellow (Default - Design System Standard) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="yellow" />
-    <span class="text-xs text-body-subtle">Yellow (standard)</span>
-  </div>
-
-  <!-- Brand Color -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="brand" />
-    <span class="text-xs text-body-subtle">Brand color</span>
-  </div>
-
-  <!-- Custom Color (text-amber-400) -->
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" color="amber" />
-    <span class="text-xs text-body-subtle">Amber color</span>
-  </div>
-</div>`;
-
-  readonly colorVariantsTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-rating-colors-demo',
-  standalone: true,
-  imports: [RatingComponent],
-  templateUrl: './rating-colors-demo.component.html',
-})
-export class RatingColorsDemoComponent {}`;
+export class RatingTypesDemoComponent {
+  // radio-input vẽ 0..max nên thang 10 có 11 nút
+  readonly satisfaction = signal<number | null>(null);
+}`;
 
   readonly withCountCode = `<!-- Rating with Count/Reviews Text -->
 <div class="space-y-3">
   <!-- Compact format -->
   <div class="flex items-center gap-2">
-    <ol-rating [rating]="4.9" [max]="5" [allowHalf]="true" />
+    <ol-rating [rating]="4.9" [max]="5" />
     <span class="text-sm font-bold text-heading">4.9</span>
     <span class="text-sm text-body-subtle">(2,450 đánh giá)</span>
   </div>
@@ -202,7 +166,7 @@ export class RatingColorsDemoComponent {}`;
         <span class="text-xs text-body-subtle">/5</span>
       </div>
       <div class="flex items-center gap-1">
-        <ol-rating [rating]="4.9" [max]="5" size="sm" [allowHalf]="true" />
+        <ol-rating [rating]="4.9" [max]="5" />
       </div>
     </div>
     <div class="text-xs text-body-subtle">
@@ -232,23 +196,23 @@ export class RatingWithCountDemoComponent {
     Đánh giá mức độ khó của bài tập này:
   </div>
   <div class="flex items-center gap-3">
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😢</span>
       <span class="text-xs text-body-subtle">Rất khó</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😕</span>
       <span class="text-xs text-body-subtle">Khó</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😐</span>
       <span class="text-xs text-body-subtle">Trung bình</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">🙂</span>
       <span class="text-xs text-body-subtle">Dễ</span>
     </button>
-    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-neutral-secondary transition cursor-pointer">
+    <button type="button" class="flex flex-col items-center gap-1 p-2 rounded-md hover:bg-neutral-secondary transition cursor-pointer">
       <span class="text-2xl">😄</span>
       <span class="text-xs text-body-subtle">Rất dễ</span>
     </button>
@@ -269,7 +233,7 @@ export class EmojiRatingDemoComponent {
 }`;
 
   readonly courseReviewCardCode = `<!-- Course Review Card -->
-<div class="p-4 bg-neutral-secondary border border-default rounded-xl max-w-md space-y-3">
+<div class="p-4 bg-neutral-secondary border border-default rounded-md max-w-md space-y-3">
   <div class="flex items-center justify-between">
     <div>
       <h4 class="text-sm font-bold text-heading">Khóa học Toán 12 Nâng Cao</h4>
@@ -281,8 +245,8 @@ export class EmojiRatingDemoComponent {
     </div>
   </div>
   <div class="flex items-center gap-2">
-    <ol-rating [rating]="5" [max]="5" size="sm" />
-    <span class="text-xs text-emerald-600 font-medium">98% học sinh hài lòng</span>
+    <ol-rating [rating]="5" [max]="5" />
+    <span class="text-xs text-fg-success font-medium">98% học sinh hài lòng</span>
   </div>
 </div>`;
 
@@ -301,49 +265,96 @@ export class CourseReviewCardDemoComponent {
   readonly score = 4.9;
 }`;
 
-  // API Properties
+  /**
+   * Bảng này trước đây khai bảy thuộc tính, năm cái KHÔNG tồn tại:
+   * `[readonly]`, `[size]`, `[color]`, `[allowHalf]`, `(ratingChange)`. Truyền
+   * chúng không báo lỗi — Angular coi thuộc tính tĩnh không khớp input là
+   * attribute HTML thường — nên trang vẫn dựng được và dạy sai một API không
+   * có thật. Kèm theo đó là hai mục demo "Size Variants" và "Color Variants"
+   * mà mọi biến thể hiển thị y hệt nhau.
+   *
+   * Figma `ol-rating` (#1149:82444) KHÔNG có trục Size: sao đo 17×16px ở cả ba
+   * kiểu, khớp `w-4 h-4` của component. Đừng thêm `[size]` lại.
+   */
   readonly ratingApiProperties: DocApiProperty[] = [
     {
       name: '[rating]',
       type: 'number',
-      default: '0',
-      description: 'Số điểm sao được đánh giá (ví dụ: 1, 2, 3, 4, 5 hoặc 4.5 nếu hỗ trợ nửa sao).',
+      default: '5',
+      description:
+        'Số sao được tô. Điểm lẻ làm tròn xuống — 4.5 tô bốn sao đầy, component không vẽ nửa sao.',
     },
     {
       name: '[max]',
       type: 'number',
       default: '5',
-      description: 'Số lượng sao tối đa của thang điểm (mặc định: 5 sao).',
+      description: 'Số lượng sao tối đa của thang điểm.',
     },
     {
-      name: '[readonly]',
-      type: 'boolean',
-      default: 'true',
-      description: 'Chế độ chỉ hiển thị (không cho phép tương tác). Đặt thành false để cho phép người dùng nhấp chọn sao.',
+      name: '[type]',
+      type: "'default' | 'with-badge' | 'radio-input'",
+      default: "'default'",
+      description: 'Trục Type của Figma: dãy sao kèm điểm, kèm huy hiệu, hoặc dãy nút số 0..max.',
     },
     {
-      name: '[size]',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Kích thước hiển thị của các ngôi sao.',
+      name: '[score]',
+      type: 'string',
+      default: "''",
+      description: 'Chữ điểm cạnh dãy sao ở kiểu default. Figma hiển thị "5.0". Rỗng thì ẩn.',
     },
     {
-      name: '[color]',
-      type: "'yellow' | 'amber' | 'brand' | string",
-      default: "'yellow'",
-      description: 'Màu sắc của các ngôi sao đã được đánh giá. Sử dụng "yellow" hoặc "amber" (text-amber-400) theo Design System.',
+      name: '[badgeText]',
+      type: 'string',
+      default: "''",
+      description: 'Chữ trong huy hiệu ở kiểu with-badge. Figma hiển thị "4,8 trên 5".',
     },
     {
-      name: '[allowHalf]',
-      type: 'boolean',
-      default: 'false',
-      description: 'Cho phép hiển thị nửa sao (ví dụ: 4.5 sao) để đánh giá chính xác hơn.',
+      name: '[minLabel]',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn đầu thang ở kiểu radio-input. Figma: "Không hài lòng".',
     },
     {
-      name: '(ratingChange)',
-      type: 'EventEmitter<number>',
-      default: '-',
-      description: 'Sự kiện phát ra khi người dùng nhấp chọn một số sao mới (chỉ hoạt động khi readonly=false).',
+      name: '[maxLabel]',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn cuối thang ở kiểu radio-input. Figma: "Rất hài lòng".',
+    },
+    {
+      name: '[name]',
+      type: 'string',
+      default: "''",
+      description: 'Tên nhóm radio ở kiểu radio-input. Bỏ trống thì component tự sinh tên riêng.',
+    },
+    {
+      name: '[(value)]',
+      type: 'number | null',
+      default: 'null',
+      description:
+        'Giá trị đang chọn ở kiểu radio-input, hai chiều. null là chưa chọn. Dãy nút chạy 0..max nên có max + 1 nút.',
     },
   ];
+
+  /**
+   * KHÔNG có control `name`: nó chỉ là thuộc tính `name` của radio, và radio
+   * chỉ xuất hiện khi `type="radio-input"`. Đo DOM ở mẫu mặc định: đổi `name`
+   * không sinh radio nào để mang thuộc tính đó.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'rating', type: 'number', value: 4, default: 5, min: 0, max: 5 },
+    { name: 'max', type: 'number', value: 5, default: 5, min: 3, max: 10 },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'with-badge', 'radio-input'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'score', type: 'text', value: '4,2', default: '' },
+    { name: 'badgeText', type: 'text', value: '128 đánh giá', default: '' },
+    { name: 'minLabel', type: 'text', value: 'Khó hiểu', default: '' },
+    { name: 'maxLabel', type: 'text', value: 'Rất dễ hiểu', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

@@ -2,19 +2,15 @@
   <!-- Card Radio Layout -->
   <label
     [for]="inputId()"
-    class="relative flex items-start gap-3.5 p-4 border rounded-xl cursor-pointer shadow-xs select-none transition-colors duration-150"
-    [class.bg-brand-50]="isChecked && !disabled()"
-    [class.border-brand-700]="isChecked && !disabled()"
-    [class.dark:bg-brand-950/40]="isChecked && !disabled()"
-    [class.dark:border-brand-500]="isChecked && !disabled()"
+    class="relative flex items-start gap-3.5 p-4 border rounded-md cursor-pointer shadow-xs select-none transition-colors duration-150"
+    [class.bg-brand-softer]="isChecked && !disabled()"
+    [class.border-brand]="isChecked && !disabled()"
     [class.bg-white]="!isChecked && !disabled()"
-    [class.dark:bg-slate-900]="!isChecked && !disabled()"
-    [class.border-gray-200]="!isChecked && !disabled()"
-    [class.dark:border-slate-700]="!isChecked && !disabled()"
-    [class.hover:border-gray-300]="!isChecked && !disabled()"
+    [class.border-default-strong]="!isChecked && !disabled()"
+    [class.hover:border-default-strong]="!isChecked && !disabled()"
     [class.opacity-60]="disabled()"
     [class.cursor-not-allowed]="disabled()"
-    [class.bg-gray-100]="disabled()"
+    [class.bg-neutral-secondary-strong]="disabled()"
   >
     <!-- Hidden native input for form binding & accessibility -->
     <input
@@ -36,26 +32,22 @@
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"
         [class.h-5]="size() === 'lg'"
-        [class.border-brand-700]="isChecked && !disabled()"
-        [class.dark:border-brand-500]="isChecked && !disabled()"
+        [class.border-brand]="isChecked && !disabled()"
         [class.bg-white]="!disabled()"
-        [class.dark:bg-slate-800]="!disabled()"
-        [class.border-gray-300]="!isChecked && !disabled()"
-        [class.dark:border-slate-600]="!isChecked && !disabled()"
-        [class.bg-gray-100]="disabled()"
-        [class.border-gray-300]="disabled()"
+        [class.border-default-strong]="!isChecked && !disabled()"
+        [class.bg-neutral-secondary-strong]="disabled()"
+        [class.border-border-light]="disabled()"
       >
         <div
-          class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
+          class="rounded-full bg-brand transition-transform duration-100 shrink-0"
           [class.w-2]="size() === 'sm' || size() === 'md'"
           [class.h-2]="size() === 'sm' || size() === 'md'"
-          [class.w-2.5]="size() === 'lg'"
-          [class.h-2.5]="size() === 'lg'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
+          [ngClass]="{ 'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg' }"
         ></div>
       </div>
     </div>
@@ -63,7 +55,13 @@
     <div class="flex-1 min-w-0">
       <ng-content />
       @if (label()) {
-        <span class="font-medium text-heading block select-none" [class.text-sm]="size() === 'sm' || size() === 'md'" [class.text-base]="size() === 'lg'">
+        <span
+          class="font-medium block select-none"
+          [class.text-sm]="size() === 'sm' || size() === 'md'"
+          [class.text-base]="size() === 'lg'"
+          [class.text-heading]="!disabled()"
+          [class.text-fg-disabled]="disabled()"
+        >
           {{ label() }}
         </span>
       }
@@ -94,32 +92,28 @@
     <!-- Custom styled radio circle -->
     <div class="flex items-center h-5 shrink-0">
       <div
-        class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand-600"
+        class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand"
         [class.w-4]="size() === 'sm' || size() === 'md'"
         [class.h-4]="size() === 'sm' || size() === 'md'"
         [class.w-5]="size() === 'lg'"
         [class.h-5]="size() === 'lg'"
-        [class.border-brand-700]="isChecked && !disabled()"
-        [class.dark:border-brand-500]="isChecked && !disabled()"
+        [class.border-brand]="isChecked && !disabled()"
         [class.bg-white]="!disabled()"
-        [class.dark:bg-slate-800]="!disabled()"
-        [class.border-gray-300]="!isChecked && !disabled()"
-        [class.dark:border-slate-600]="!isChecked && !disabled()"
-        [class.bg-gray-100]="disabled()"
-        [class.border-gray-300]="disabled()"
+        [class.border-default-strong]="!isChecked && !disabled()"
+        [class.bg-neutral-secondary-strong]="disabled()"
+        [class.border-border-light]="disabled()"
         [class.opacity-50]="disabled()"
       >
         <div
-          class="rounded-full bg-brand-700 dark:bg-brand-500 transition-transform duration-100 shrink-0"
+          class="rounded-full bg-brand transition-transform duration-100 shrink-0"
           [class.w-2]="size() === 'sm' || size() === 'md'"
           [class.h-2]="size() === 'sm' || size() === 'md'"
-          [class.w-2.5]="size() === 'lg'"
-          [class.h-2.5]="size() === 'lg'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
+          [ngClass]="{ 'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg' }"
         ></div>
       </div>
     </div>
@@ -128,10 +122,11 @@
       <div class="ms-2.5">
         @if (label()) {
           <span
-            class="font-medium text-heading block transition-colors group-hover:text-brand-700 dark:group-hover:text-brand-400"
+            class="font-medium block transition-colors group-hover:text-fg-brand"
             [class.text-sm]="size() === 'sm' || size() === 'md'"
             [class.text-base]="size() === 'lg'"
-            [class.text-gray-400]="disabled()"
+            [class.text-heading]="!disabled()"
+            [class.text-fg-disabled]="disabled()"
           >
             {{ label() }}
           </span>

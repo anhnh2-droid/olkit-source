@@ -18,7 +18,15 @@ export type BadgeTheme =
 
 export type BadgeSize = 'sm' | 'lg' | 'xs';
 export type BadgeShape = 'square' | 'pill';
-export type BadgeType = 'default' | 'dot' | 'icon' | 'avatar' | 'loader' | 'secondary';
+/**
+ * Figma `ol-badge` #1146:22250 trục `Type` = `Default | With avatar | With dot |
+ * With loader | With secondary text` — **không có `icon`**. "Only icon" ở Figma
+ * là một TRỤC RIÊNG (`Only icon = False|True`), không phải giá trị của `Type`.
+ *
+ * Template cũng không có nhánh nào cho `type="icon"`, và component đã có input
+ * `leftIcon`/`rightIcon` riêng để gắn icon. Đã xoá.
+ */
+export type BadgeType = 'default' | 'dot' | 'avatar' | 'loader' | 'secondary';
 
 @Component({
   selector: 'ol-badge',
@@ -27,7 +35,7 @@ export type BadgeType = 'default' | 'dot' | 'icon' | 'avatar' | 'loader' | 'seco
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'inline-flex align-middle max-w-full min-w-0',
+    class: 'inline-flex align-middle max-w-full min-w-0',
   },
 })
 export class BadgeComponent {
@@ -91,105 +99,71 @@ export class BadgeComponent {
       'overflow-hidden',
     ];
 
-    // Corner radius: Square (Figma default 6px = rounded-md) or Pill (rounded-full)
+    // Bo góc: Figma ol-badge dùng 6px, tức --radius-sm. Trước đây dùng
+    // rounded-md (12px) — comment cũ ghi nhầm "6px = rounded-md".
     if (isPill) {
       classes.push('rounded-full');
     } else {
-      classes.push('rounded-md');
+      classes.push('rounded-sm');
     }
 
     // Sizes (Matching Figma node 3283:24168)
     if (s === 'lg') {
-      classes.push('text-sm', 'py-1', 'px-2', 'gap-1.5', 'h-6');
+      // Figma lg: cao 28px, padding ngang 6px (trước đây 24px / 8px)
+      classes.push('text-sm', 'py-1', 'px-1.5', 'gap-1.5', 'h-7');
     } else {
-      // sm (default)
+      // Figma sm: cao 20px, padding 6/2px
       classes.push('text-xs', 'py-0.5', 'px-1.5', 'gap-1', 'h-5');
     }
 
     // Themes (Exact Figma color codes)
     switch (t) {
       case 'brand':
-        classes.push(
-          'bg-[#F5F8FF]',
-          'border-[#D2DCFA]',
-          'text-[#152147]',
-          'dark:bg-blue-950/60',
-          'dark:border-blue-800',
-          'dark:text-blue-300'
-        );
+        classes.push('bg-brand-softer', 'border-brand-subtle', 'text-fg-brand-strong');
         break;
       case 'danger':
-        classes.push(
-          'bg-[#FEF0F2]',
-          'border-[#FFCCD3]',
-          'text-[#8B0836]',
-          'dark:bg-rose-950/60',
-          'dark:border-rose-900',
-          'dark:text-rose-300'
-        );
+        classes.push('bg-danger-soft', 'border-danger-subtle', 'text-fg-danger-strong');
         break;
       case 'warning':
-        classes.push(
-          'bg-[#FFF8F1]',
-          'border-[#FCD9BD]',
-          'text-[#771D1D]',
-          'dark:bg-amber-950/60',
-          'dark:border-amber-900',
-          'dark:text-amber-300'
-        );
+        classes.push('bg-warning-soft', 'border-warning-subtle', 'text-fg-warning');
         break;
       case 'success':
-        classes.push(
-          'bg-[#ECFDF5]',
-          'border-[#A4F4CF]',
-          'text-[#004F3B]',
-          'dark:bg-emerald-950/60',
-          'dark:border-emerald-900',
-          'dark:text-emerald-300'
-        );
+        classes.push('bg-success-soft', 'border-success-subtle', 'text-fg-success-strong');
         break;
       case 'white':
-        classes.push(
-          'bg-white',
-          'border-default',
-          'text-heading',
-          'dark:bg-slate-900',
-          'dark:border-slate-700',
-          'dark:text-slate-200'
-        );
+        classes.push('bg-neutral-primary-soft', 'border-default', 'text-heading');
         break;
       case 'gray':
       default:
-        classes.push(
-          'bg-[#F9FAFB]',
-          'border-default',
-          'text-[#4A5565]',
-          'dark:bg-slate-800',
-          'dark:border-slate-700',
-          'dark:text-slate-300'
-        );
+        // Figma Theme=Gray: nền bg-neutral-secondary, viền border-default-medium
+        classes.push('bg-neutral-secondary', 'border-default-medium', 'text-heading');
         break;
     }
 
     return classes.join(' ');
   });
 
+  /**
+   * Chấm tròn của Type=With dot. Figma bind cho chấm ĐÚNG token màu chữ của
+   * theme đó (không phải một thang màu riêng) — trừ Success là ngoại lệ dùng
+   * bg-success-strong. Chấm cần kênh NỀN nên viết `bg-fg-*`: class đó lấy
+   * biến `--text-*` qua `--color-fg-*`, đúng giá trị Figma bind.
+   */
   readonly dotClasses = computed(() => {
     const t = this.normalizedTheme();
     switch (t) {
       case 'brand':
-        return 'bg-[#2B4182] dark:bg-blue-400';
+        return 'bg-fg-brand-strong';
       case 'danger':
-        return 'bg-[#C70036] dark:bg-rose-400';
+        return 'bg-fg-danger-strong';
       case 'warning':
-        return 'bg-[#FF5A1F] dark:bg-amber-400';
+        return 'bg-fg-warning';
       case 'success':
-        return 'bg-[#007A55] dark:bg-emerald-400';
+        return 'bg-success-strong';
       case 'white':
-        return 'bg-gray-700 dark:bg-gray-300';
       case 'gray':
       default:
-        return 'bg-gray-500 dark:bg-gray-400';
+        return 'bg-heading';
     }
   });
 
@@ -198,4 +172,3 @@ export class BadgeComponent {
     this.dismiss.emit(event);
   }
 }
-

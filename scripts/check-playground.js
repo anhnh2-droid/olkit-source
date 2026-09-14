@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+/**
+ * Playground phải đủ control và control phải được NỐI vào markup.
+ *
+ * Mục 3.2 bản rà soát. Hai lỗi khác nhau, guard bắt cả hai:
+ *
+ *   1. Component có `input()` mà playground không có control  -> người đọc
+ *      không biết thuộc tính đó tồn tại.
+ *   2. Có control nhưng KHÔNG nối `pgState()['ten']` vào thẻ  -> ô điều khiển
+ *      hiện ra mà kéo thả không đổi gì. Đợt 2026-09-14 thêm 30 control thì
+ *      **33/33 chưa nối** — không có guard thì không ai biết.
+ *
+ * Ngưỡng chỉ được HẠ. Ca bỏ qua phải ghi lý do.
+ *
+ *   node scripts/check-playground.js
+ *   node scripts/check-playground.js --chi-tiet
+ */
+const fs = require('fs');
+const path = require('path');
+
+const GOC = path.join(__dirname, '..');
+const DOCS = path.join(GOC, 'src/app/modules/docs');
+const LIB = path.join(GOC, 'projects/olkit/src/lib');
+
+/** Input kỹ thuật, không cần control. */
+const BO_QUA_INPUT = new Set([
+  'id', 'ariaLabel', 'inputId', 'itemId', 'class', 'customClass',
+  'routerLink', 'routerLinkActive', 'routerLinkActiveOptions',
+]);
+
+/**
+ * Trang có `tag` trỏ component nhưng control nhắm thứ khác — hợp lệ, không phải
+ * thiếu. Ghi rõ lý do từng ca.
+ */
+const BO_QUA_TRANG = {
+  'tooltip-doc': 'control nhắm directive [olTooltip], không phải input của ol-button',
+  'toast-doc': 'toast hiện qua service; control ánh xạ sang ToastConfig',
+  'icons-doc': 'trang tra cứu icon, control là bộ lọc chứ không phải input',
+};
+
+/** Số input còn được phép thiếu control, theo trang. Chỉ được HẠ. */
+const NGUONG = {
+  'autocomplete-doc': 1, // `options` là mảng dữ liệu, không dựng được bằng ô điều khiển
+  'forms-doc': 3, // leftIcon/rightIcon/addOnIcon đi qua ng-content, đã có ví dụ riêng
+  'pagination-doc': 3, // text/totalItems/itemsPerPage là dữ liệu, không phải kiểu tô
+  'timepicker-doc': 2, // addonIcon + value: dữ liệu ngoài
+  'avatar-doc': 3, // src/status/helper cần dữ liệu thật để thấy khác biệt
+  'floating-label-doc': 3, // autocomplete + prefixVariant/suffixVariant: ca hiếm
+  'alert-doc': 1, // headingLevel là ngữ nghĩa trợ năng, không đổi hình
+  'rating-doc': 1, // value là dữ liệu hai chiều
+  'chat-bubble-doc': 1, // avatar là URL ảnh
+  'list-group-doc': 1, // href là dữ liệu
+  'speed-dial-doc': 1, // tooltip trùng nghĩa với label
+  'tabs-doc': 1, // activeTab điều khiển bằng cách bấm vào tab
+  'carousel-doc': 1, // slideCount suy từ số phần tử con
+  // Hai ca dưới đây control từng CÓ rồi bị gỡ sau khi đo — không phải sót:
+  'badge-doc': 2, // `color` là bí danh của `theme` (theme luôn thắng, đo ra DOM
+  //                 chỉ một dạng); `avatar` là URL ảnh
+  'rating-doc': 2, // `name` chỉ là thuộc tính form của radio, mà radio chỉ có ở
+  //                 type="radio-input"; `value` là dữ liệu hai chiều
+};
+
+const doc = (p) => fs.readFileSync(p, 'utf8');
+
+// selector -> nội dung .ts của component thư viện
+const comp = {};
+(function duyet(d) {
+  for (const m of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, m.name);
+    if (m.isDirectory()) duyet(p);
+    else if (m.name.endsWith('.component.ts') && !m.name.endsWith('.spec.ts')) {
+      const s = doc(p);
+      const sel = s.match(/selector:\s*'(ol-[\w-]+)'/);
+      if (sel) comp[sel[1]] = s;
+    }
+  }
+})(LIB);
+
+function inputCua(ts) {
+  const ra = [];
+  for (const m of ts.matchAll(/(?:readonly )?(\w+)\s*=\s*(?:input|model)(?:\.required)?</g)) {
+    if (!BO_QUA_INPUT.has(m[1])) ra.push(m[1]);
+  }
+  return [...new Set(ra)];
+}
+
+const chiTiet = process.argv.includes('--chi-tiet');
+const thieuControl = [];
+const chuaNoi = [];
+let soPlayground = 0;
+
+for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
+  if (!d.isDirectory()) continue;
+  const thuMuc = path.join(DOCS, d.name);
+  const files = fs.readdirSync(thuMuc).filter((f) => /\.component\.(ts|html)$/.test(f));
+  const noiDung = files.map((f) => doc(path.join(thuMuc, f))).join('\n');
+  if (!noiDung.includes('<app-doc-playground')) continue;
+  soPlayground++;
+  if (BO_QUA_TRANG[d.name]) continue;
+
+  const tag = noiDung.match(/<app-doc-playground[\s\S]*?tag="([^"]+)"/);
+  if (!tag || !comp[tag[1]]) continue;
+
+  const ten = [...noiDung.matchAll(/\{\s*\n?\s*name:\s*'(\w+)'/g)].map((m) => m[1]);
+  const ctrl = new Set(ten);
+  const libIn = inputCua(comp[tag[1]]);
+
+  const thieu = libIn.filter((x) => !ctrl.has(x));
+  if (thieu.length > (NGUONG[d.name] ?? 0)) {
+    thieuControl.push(`  ${d.name} (${tag[1]}): ${thieu.length} thiếu — ${thieu.join(', ')}`);
+  }
+
+  // control có nối vào markup không
+  for (const c of ten) {
+    if (!libIn.includes(c)) continue; // control không tương ứng input thì bỏ qua
+    if (!noiDung.includes(`pgState()['${c}']`)) {
+      chuaNoi.push(`  ${d.name}: control '${c}' chưa nối vào thẻ`);
+    }
+  }
+}
+
+// ĐỐI CHỨNG trong chính script.
+const MAU = `readonly a = input<string>(''); readonly b = model<number>(0);`;
+const thu = inputCua(MAU);
+if (!thu.includes('a') || !thu.includes('b') || soPlayground < 30) {
+  console.error('SCRIPT HỎNG — đối chứng thất bại:');
+  console.error(`  đọc input mẫu: ${JSON.stringify(thu)} (phải có a, b)`);
+  console.error(`  tìm thấy ${soPlayground} playground (phải > 30)`);
+  process.exit(2);
+}
+
+console.log(`Quét ${soPlayground} playground · ${Object.keys(comp).length} selector · đối chứng 2/2`);
+if (chiTiet) {
+  for (const x of [...thieuControl, ...chuaNoi]) console.log(x);
+}
+
+const loi = [...thieuControl, ...chuaNoi];
+if (loi.length) {
+  console.error(`\nKHÔNG ĐẠT — ${loi.length} vấn đề:`);
+  for (const x of loi) console.error(x);
+  console.error('\nThêm control cho input còn thiếu, và NỐI nó vào thẻ bằng pgState().');
+  console.error('Control không nối thì chỉ là ô điều khiển không làm gì.');
+  process.exit(1);
+}
+console.log('ĐẠT: mọi playground đủ control và control đều được nối.');

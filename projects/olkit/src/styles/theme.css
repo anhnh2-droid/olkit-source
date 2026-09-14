@@ -1,0 +1,325 @@
+/* Ánh xạ toàn bộ Primitives, Layout, Typography, Shadows và Tokens vào Tailwind v4 Engine */
+@theme {
+  /* 0. Font families — theo Figma font/family/* */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Georgia', ui-serif, serif;
+  --font-mono: 'Menlo', ui-monospace, SFMono-Regular, monospace;
+
+  /* 1. Complete Spacing Scale */
+  --spacing-0: 0px;
+  --spacing-0_5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1_5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-2_5: 0.625rem;
+  --spacing-3: 0.75rem;
+  --spacing-3_5: 0.875rem;
+  --spacing-4: 1rem;
+  --spacing-4_5: 1.125rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-14: 3.5rem;
+  --spacing-16: 4rem;
+  --spacing-18: 4.5rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-28: 7rem;
+  --spacing-32: 8rem;
+  --spacing-36: 9rem;
+  --spacing-40: 10rem;
+  --spacing-44: 11rem;
+  --spacing-48: 12rem;
+  --spacing-52: 13rem;
+  --spacing-56: 14rem;
+  --spacing-60: 15rem;
+  --spacing-64: 16rem;
+  /* Bổ sung theo Figma spacing/*: px + 3 bậc cao còn thiếu */
+  --spacing-px: 1px;
+  --spacing-72: 18rem;
+  --spacing-80: 20rem;
+  --spacing-96: 24rem;
+
+  /* 2. Border Radius Scale - Standard Figma Ôn Luyện Design System */
+  --radius-none: 0px;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-base: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+  /* Thang DỪNG ở 3xl — Figma Themes không có bậc nào cao hơn.
+     `rounded-4xl` KHÔNG khai ở đây nhưng vẫn chạy: Tailwind có sẵn
+     `--radius-4xl: 2rem` (32px), trùng đúng 3xl. Đừng dùng nó — hai tên cùng
+     một giá trị, và nó không có nguồn Figma. Đo được bằng cách xoá cả hai khai
+     báo rồi build: CSS vẫn emit `--radius-4xl: 2rem`. */
+
+  /* 3xs = 8px, khớp Figma typography/font-size/text-xxs. Trước đây thiếu
+     khiến 15 chỗ dùng text-3xs trong chart không có font-size. */
+  --text-3xs: 0.5rem;
+  --text-3xs--line-height: 0.75rem;
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+
+  /* Letter-spacing — Figma khai bằng px tuyệt đối, code dùng em quy chiếu
+     cỡ chữ gốc 16px nên quy đổi khớp chính xác (-0.025em × 16 = -0.4px).
+     Ba bậc tighter/normal/widest trước đây thiếu, rơi về mặc định Tailwind. */
+  --tracking-tighter: -0.05em;
+  --tracking-normal: 0em;
+  --tracking-widest: 0.1em;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  /* Ba cỡ lớn nhất — Figma có 27 text style dùng chúng (text-7xl/8xl/9xl ×
+     9 weight) và biến typography/font-size/text-7xl|8xl|9xl alias tới
+     font/size/7xl|8xl|9xl. Code trước đây dừng ở 6xl nên rơi về mặc định
+     Tailwind, không ai kiểm được. */
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+  --text-9xl: 8rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* 4. Shadows */
+  --shadow-2xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-xs: 0px 1px 0.5px 0.05px rgba(30, 41, 57, 0.02);
+  --shadow-sm: 0px 1px 2px 0px rgba(30, 41, 57, 0.05);
+  --shadow: 0px 1px 3px 0px rgba(30, 41, 57, 0.1), 0px 1px 2px -1px rgba(30, 41, 57, 0.1);
+  --shadow-md: 0px 4px 6px -1px rgba(30, 41, 57, 0.1), 0px 2px 4px -2px rgba(30, 41, 57, 0.1);
+  --shadow-lg: 0px 10px 15px -3px rgba(30, 41, 57, 0.1), 0px 4px 6px -4px rgba(30, 41, 57, 0.1);
+  --shadow-xl: 0px 20px 25px -5px rgba(30, 41, 57, 0.1), 0px 8px 10px -6px rgba(30, 41, 57, 0.1);
+  --shadow-2xl: 0px 25px 50px -12px rgba(30, 41, 57, 0.25);
+  --shadow-inner: inset 0px 2px 4px 0px rgba(30, 41, 57, 0.06);
+  /* Đổ bóng hướng lên cho thanh cố định đáy màn — theo effect style
+     shadow-top của Figma. */
+  --shadow-top: 0px -2px 6px 0px rgba(30, 41, 57, 0.08);
+  /* Shadow thương hiệu — theo effect style Figma shadow-brand / shadow-brand-sm.
+     Dùng brand-700 #2B4182 thay vì đen trung tính. */
+  --shadow-brand:
+    0px 4px 6px 0px rgba(43, 65, 130, 0.24), 0px 10px 15px -3px rgba(43, 65, 130, 0.18);
+  --shadow-brand-sm: 0px 2px 4px 0px rgba(43, 65, 130, 0.16);
+
+  /* 5. Container Max Widths */
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  /* Basic Colors */
+  --color-white: #ffffff;
+  /* Đen của design system là gray-900 #101828, không phải #000 thuần
+     (xem CLAUDE.md). Trỏ về token để đổi theo theme. */
+
+  /* Brand Colors */
+  --color-brand-50: var(--color-brand-50, #f5f8ff);
+  --color-brand-100: var(--color-brand-100, #e3eaff);
+  --color-brand-200: var(--color-brand-200, #d2dcfa);
+  --color-brand-300: var(--color-brand-300, #a3baff);
+  --color-brand-400: var(--color-brand-400, #8c9ed4);
+  --color-brand-500: var(--color-brand-500, #6d7fb3);
+  --color-brand-600: var(--color-brand-600, #5168ac);
+  --color-brand-700: var(--color-brand-700, #2b4182);
+  --color-brand-800: var(--color-brand-800, #203165);
+  --color-brand-900: var(--color-brand-900, #152147);
+  --color-brand-850: var(--color-brand-850, #1c274c);
+  --color-brand-950: var(--color-brand-950, #0d142b);
+
+  /* Semantic Theme Tokens - Dynamically mapped to CSS variables */
+  --color-neutral-primary: var(--bg-primary, #ffffff);
+  --color-neutral-primary-soft: var(--bg-primary-soft, #ffffff);
+  --color-neutral-primary-medium: var(--bg-primary-medium, #ffffff);
+  --color-neutral-primary-strong: var(--bg-primary-strong, #ffffff);
+
+  --color-neutral-secondary: var(--bg-secondary, #f9fafb);
+  --color-neutral-secondary-soft: var(--bg-secondary-soft, #f9fafb);
+  --color-neutral-secondary-medium: var(--bg-secondary-medium, #f9fafb);
+  --color-neutral-secondary-strong: var(--bg-secondary-strong, #e5e7eb);
+
+  /* Tertiary — theo Figma colors/background/bg-neutral-tertiary (gray/100).
+     Trước đây thiếu khiến active state của ol-button không render. */
+  --color-neutral-tertiary: var(--bg-tertiary, #f3f4f6);
+  --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #e5e7eb);
+  --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #f9fafb);
+  --color-neutral-quaternary: var(--bg-quaternary, #e5e7eb);
+
+  --color-brand: var(--bg-brand, #2b4182);
+  --color-brand-strong: var(--bg-brand-strong, #203165);
+  --color-brand-medium: var(--bg-brand-medium, #d2dcfa);
+  --color-brand-soft: var(--bg-brand-soft, #e3eaff);
+  --color-brand-softer: var(--bg-brand-softer, #f5f8ff);
+
+  --color-dark: var(--bg-dark, #1e2939);
+  --color-dark-strong: var(--bg-dark-strong, #101828);
+  /* Figma ol-toggle Status=Medium bind `bg-orange`. Token nguồn --bg-orange đã
+     có ở tokens.css nhưng thiếu cầu nối này nên class `bg-orange` không sinh
+     luật CSS. Lưu ý: --bg-orange mới chỉ khai ở :root, chưa có giá trị cho
+     chế độ tối — cần Figma bổ sung. */
+  --color-orange: var(--bg-orange, #ff8a4c);
+  --color-overlay-subtle: var(--bg-overlay-subtle, rgb(0 0 0 / 0.05));
+  --color-overlay-soft: var(--bg-overlay-soft, rgb(0 0 0 / 0.1));
+  --color-overlay-medium: var(--bg-overlay-medium, rgb(0 0 0 / 0.2));
+  --color-overlay-strong: var(--bg-overlay-strong, rgb(0 0 0 / 0.4));
+  --color-overlay-backdrop: var(--bg-overlay-backdrop, rgb(0 0 0 / 0.5));
+  --color-disabled: var(--bg-disabled, #f3f4f6);
+
+  /* Bảy màu nền phụ: token nguồn đã có ở tokens.css nhưng thiếu cầu nối nên
+     class `bg-purple`, `bg-sky`… không sinh luật CSS. Cùng cảnh với
+     `--color-orange` phía trên. Tên class KHÔNG trùng thang số (`bg-purple` vs
+     `bg-purple-500`). */
+  --color-purple: var(--bg-purple, #ad46ff);
+  --color-sky: var(--bg-sky, #2684fc);
+  --color-teal: var(--bg-teal, #009689);
+  --color-pink: var(--bg-pink, #d93b84);
+  --color-cyan: var(--bg-cyan, #00b8db);
+  --color-fuchsia: var(--bg-fuchsia, #c800de);
+  --color-indigo: var(--bg-indigo, #544bd4);
+
+  /* Ba token còn thiếu cầu nối. `--text-white`/`--text-black` là cặp tuyệt đối
+     dùng cho chữ trên nền đặc; trước đây chỉ gọi được bằng `text-white` của
+     Tailwind chứ không qua token. */
+  --color-quaternary-medium: var(--bg-quaternary-medium, #e5e7eb);
+  --color-border-muted: var(--border-muted, #f9fafb);
+  --color-border-light-subtle: var(--border-light-subtle, #f3f4f6);
+  --color-fg-white: var(--text-white, #ffffff);
+  --color-fg-black: var(--text-black, #101828);
+
+  /* KHÔNG thêm token riêng cho `fill-*`/`stroke-*`: Tailwind v4 ở dự án này chỉ
+     sinh utility màu cho `bg-`/`text-`/`border-`/`ring-` từ `--color-*`, không
+     sinh `fill-`/`stroke-`. Đã đo: `fill-body`, `fill-heading`, `stroke-brand`
+     đều không có luật, trong khi `fill-current` + `text-*` chạy đúng. Vì vậy
+     SVG trong `ol-chart` dùng `fill="currentColor"` rồi đặt màu bằng `text-*`. */
+
+  /* Status Colors
+     Token KHÔNG hậu tố (--color-danger/success/warning) map về --text-* vì
+     trong thư viện chúng chỉ được dùng qua class text-*; dùng --bg-* ở đây sẽ
+     nhạt hơn một bậc và tụt contrast.
+     Nền lấy các biến thể -soft/-medium/-strong/-surface, map về --bg-*.
+     Đầy đủ hai kênh nên không còn phải chọn giữa chữ và nền. */
+  --color-warning: var(--border-warning, #ffc022);
+  --color-fg-warning-subtle: var(--text-warning-subtle, #d03801);
+  --color-warning-surface: var(--bg-warning, #ff5a1f);
+  --color-warning-soft: var(--bg-warning-soft, #fff8f1);
+  --color-warning-medium: var(--bg-warning-medium, #feecdc);
+  --color-warning-strong: var(--bg-warning-strong, #ffb000);
+  --color-warning-strongest: var(--bg-warning-strongest, #8a2c0d);
+
+  --color-success: var(--border-success, #007a55);
+  --color-success-strong: var(--bg-success-strong, #006045);
+  --color-success-surface: var(--bg-success, #009966);
+  --color-success-soft: var(--bg-success-soft, #ecfdf5);
+  --color-success-medium: var(--bg-success-medium, #d0fae5);
+
+  --color-danger: var(--border-danger, #ec003f);
+  --color-danger-strong: var(--bg-danger-strong, #a50036);
+  --color-danger-surface: var(--bg-danger, #ec003f);
+  --color-danger-soft: var(--bg-danger-soft, #fef0f2);
+  --color-danger-medium: var(--bg-danger-medium, #ffe4e6);
+
+  --color-info: var(--border-info, #a3baff);
+
+  /* Typography & Text Tokens */
+  --color-heading: var(--text-heading, #101828);
+  --color-body: var(--text-body, #4a5565);
+  --color-body-subtle: var(--text-body-subtle, #6a7282);
+  --color-fg-danger: var(--text-danger, #ec003f);
+  --color-fg-danger-strong: var(--text-danger-strong, #8b0836);
+  --color-fg-success: var(--text-success, #007a55);
+  --color-fg-success-strong: var(--text-success-strong, #004f3b);
+  --color-fg-warning: var(--text-warning, #8f5f00);
+  --color-fg-warning-strong: var(--text-warning-strong, #3d2900);
+  --color-fg-info: var(--text-info, #152147);
+  --color-fg-info-strong: var(--text-info-strong, #152147);
+  --color-fg-brand: var(--text-brand, #2b4182);
+  --color-fg-brand-subtle: var(--text-brand-subtle, #a3baff);
+  --color-fg-brand-strong: var(--text-brand-strong, #152147);
+  /* Thiếu cầu nối thì token khai ở tokens.css vẫn không sinh class nào. */
+  --color-fg-brand-medium: var(--text-brand-medium, #203165);
+  --color-fg-brand-soft: var(--text-brand-soft, #e3eaff);
+  --color-fg-disabled: var(--text-disabled, #99a1af);
+
+  /* Border Tokens */
+  --color-default: var(--border-default, #e5e7eb);
+  --color-default-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-default-medium: var(--border-default-medium, #e5e7eb);
+  --color-default-strong: var(--border-default-strong, #99a1af);
+  --color-border: var(--border-default, #e5e7eb);
+  --color-border-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-border-light: var(--border-light, #f3f4f6);
+  --color-border-medium: var(--border-default-medium, #d1d5dc);
+  --color-border-strong: var(--border-default-strong, #99a1af);
+  --color-border-brand: var(--border-brand, #2b4182);
+  --color-focus: var(--border-focus, #2b4182);
+  --color-focus-ring: var(--bg-focus-ring, #d2dcfa);
+  --color-brand-subtle: var(--border-brand-subtle, #d2dcfa);
+  --color-brand-light: var(--border-brand-light, #6d7fb3);
+  --color-success-subtle: var(--border-success-subtle, #a4f4cf);
+  --color-danger-subtle: var(--border-danger-subtle, #ffccd3);
+  --color-warning-subtle: var(--border-warning-subtle, #fcd9bd);
+
+  /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
+  --color-white-surface: var(--bg-white, #ffffff);
+  --color-gray-surface: var(--bg-gray, #d1d5db);
+
+  --color-dark-line: var(--border-dark, #1e2939);
+  --color-dark-line-subtle: var(--border-dark-subtle, #1e2939);
+  --color-light-medium: var(--border-light-medium, #f3f4f6);
+  /* Viền đệm tách phần tử khỏi nền (avatar ring, chip chồng nhau). */
+  --color-buffer: var(--border-buffer, #ffffff);
+  --color-buffer-medium: var(--border-buffer-medium, #ffffff);
+  --color-buffer-strong: var(--border-buffer-strong, #ffffff);
+  --color-buffer-gradient-secondary: var(--border-buffer-gradient-secondary, #f9fafb);
+  --color-orange-line: var(--border-orange, #ff8a4c);
+  --color-purple-line: var(--border-purple, #ad46ff);
+
+  --color-fg-cyan: var(--text-cyan, #0092b8);
+  --color-fg-indigo: var(--text-indigo, #544bd4);
+  --color-fg-lime: var(--text-lime, #5ea500);
+  --color-fg-pink: var(--text-pink, #d93b84);
+  --color-fg-purple: var(--text-purple, #9810fa);
+  --color-fg-yellow: var(--text-yellow, #ffc022);
+
+  /* Thang xếp lớp — xem chú thích trong tokens.css */
+  --z-index-base: var(--z-base, 0);
+  --z-index-raised: var(--z-raised, 10);
+  --z-index-sticky: var(--z-sticky, 20);
+  --z-index-drawer-backdrop: var(--z-drawer-backdrop, 30);
+  --z-index-drawer: var(--z-drawer, 40);
+  --z-index-dropdown: var(--z-dropdown, 50);
+  --z-index-popover: var(--z-popover, 60);
+  --z-index-modal-backdrop: var(--z-modal-backdrop, 70);
+  --z-index-modal: var(--z-modal, 80);
+  --z-index-tooltip: var(--z-tooltip, 90);
+  --z-index-toast: var(--z-toast, 100);
+
+  /* Surface Aliases */
+  --color-surface-raised: var(--bg-primary, #ffffff);
+  --color-surface-sunken: var(--bg-secondary, #f9fafb);
+}

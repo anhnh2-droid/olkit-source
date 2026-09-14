@@ -1,12 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import {
-  CarouselComponent,
-  BadgeComponent,
-  IconComponent,
-  ButtonComponent
-} from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { CommonModule } from '@angular/common';
+import { CarouselComponent, BadgeComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 export interface PromoSlide {
@@ -28,7 +32,10 @@ export interface PromoSlide {
     IconComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,7 +48,7 @@ export class CarouselDocComponent {
       badgeTheme: 'yellow',
       title: 'Luyện Thi THPT Quốc Gia Toàn Diện',
       description: 'Bám sát cấu trúc đề minh họa mới nhất từ Bộ Giáo Dục.',
-      bgGradient: 'from-brand-900 via-brand-700 to-indigo-800'
+      bgGradient: 'from-brand-900 via-brand-700 to-indigo-800',
     },
     {
       id: '2',
@@ -49,7 +56,7 @@ export class CarouselDocComponent {
       badgeTheme: 'green',
       title: 'Khảo Sát & Ứng Dụng Đạo Hàm Nâng Cao',
       description: 'Hơn 50 dạng toán thực tế và phương pháp giải nhanh trắc nghiệm.',
-      bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800'
+      bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800',
     },
     {
       id: '3',
@@ -57,8 +64,8 @@ export class CarouselDocComponent {
       badgeTheme: 'brand',
       title: 'Đấu Trường Live Quiz Toàn Quốc',
       description: 'Thi đấu trực tiếp cùng 10.000+ sĩ tử khối A, B, D toàn quốc.',
-      bgGradient: 'from-purple-900 via-violet-800 to-fuchsia-800'
-    }
+      bgGradient: 'from-purple-900 via-purple-800 to-fuchsia-800',
+    },
   ]);
 
   readonly heroIndex = signal<number>(0);
@@ -82,11 +89,11 @@ export class CarouselDocComponent {
   <ol-carousel [(activeIndex)]="heroIndex" [slideCount]="heroSlides().length" [indicators]="true" [controls]="true">
     @for (slide of heroSlides(); track slide.id; let i = $index) {
       @if (heroIndex() === i) {
-        <div class="w-full h-full flex items-center justify-center rounded-2xl bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
+        <div class="w-full h-full flex items-center justify-center rounded-lg bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
           <div class="max-w-md space-y-3 text-center sm:text-left">
             <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
             <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
-            <p class="text-xs text-blue-100">{{slide.description}}</p>
+            <p class="text-xs text-brand-100">{{slide.description}}</p>
             <div class="pt-2">
               <ol-button color="light" size="sm">Xem khóa học ngay</ol-button>
             </div>
@@ -131,7 +138,7 @@ export class CarouselHeroDemoComponent {
       badgeTheme: 'brand',
       title: 'Đấu Trường Live Quiz Toàn Quốc',
       description: 'Thi đấu trực tiếp cùng 10.000+ sĩ tử toàn quốc.',
-      bgGradient: 'from-purple-900 via-violet-800 to-fuchsia-800'
+      bgGradient: 'from-purple-900 via-purple-800 to-fuchsia-800'
     }
   ]);
 }`;
@@ -139,15 +146,15 @@ export class CarouselHeroDemoComponent {
   readonly customCarouselHtml = `<div class="max-w-2xl">
   <ol-carousel [(activeIndex)]="customIndex" [slideCount]="3" [indicators]="true" [controls]="false">
     @if (customIndex() === 0) {
-      <div class="w-full h-full flex items-center justify-center bg-brand-600 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-brand text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 1</div>
-          <p class="text-xs text-blue-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
+          <p class="text-xs text-brand-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
         </div>
       </div>
     }
     @if (customIndex() === 1) {
-      <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 2</div>
           <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
@@ -155,7 +162,7 @@ export class CarouselHeroDemoComponent {
       </div>
     }
     @if (customIndex() === 2) {
-      <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-2xl">
+      <div class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 3</div>
           <p class="text-xs text-purple-100">Hỗ trợ two-way binding [(activeIndex)].</p>
@@ -178,18 +185,18 @@ export class CarouselCustomDemoComponent {
   readonly customIndex = signal<number>(0);
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="photo" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có banner nào</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có banner nào</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Các slide quảng bá sự kiện sẽ hiển thị ở đây khi được thiết lập.
   </p>
   <ol-button color="brand" size="sm">Tạo slide mới</ol-button>
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-gray-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-neutral-quaternary rounded-lg animate-pulse"></div>`;
 
   readonly carouselApiProperties: DocApiProperty[] = [
     {
@@ -235,4 +242,12 @@ export class CarouselCustomDemoComponent {
       description: 'Hàm nhảy trực tiếp đến slide có chỉ số chỉ định.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'indicators', type: 'boolean', value: true, default: true },
+    { name: 'controls', type: 'boolean', value: true, default: true },
+    { name: 'activeIndex', type: 'number', value: 0, default: 0, min: 0, max: 2 },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

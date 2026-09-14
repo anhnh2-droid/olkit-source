@@ -159,12 +159,12 @@ describe('OlSkeletonComponent', () => {
       expect(div?.classList.contains('rounded-lg')).toBe(true);
     });
 
-    it('should apply rounded-xl', () => {
+    it('should apply rounded-md (12px theo Figma ol-skeleton)', () => {
       fixture.componentRef.setInput('rounded', 'xl');
       fixture.detectChanges();
 
       const div = compiled.querySelector('div');
-      expect(div?.classList.contains('rounded-xl')).toBe(true);
+      expect(div?.classList.contains('rounded-md')).toBe(true);
     });
 
     it('should apply rounded-full', () => {
@@ -216,8 +216,10 @@ describe('OlSkeletonComponent', () => {
   describe('Base classes', () => {
     it('should always have base background classes', () => {
       const div = compiled.querySelector('div');
-      expect(div?.classList.contains('bg-gray-200')).toBe(true);
-      expect(div?.classList.contains('dark:bg-gray-700')).toBe(true);
+      // Token `bg-neutral-quaternary` (#E5E7EB sáng) tự đổi theo chế độ tối nên
+      // không còn cặp `dark:` viết tay như trước.
+      expect(div?.classList.contains('bg-neutral-quaternary')).toBe(true);
+      expect(div?.classList.contains('bg-gray-200')).toBe(false);
     });
 
     it('should have inline-block display', () => {
@@ -297,8 +299,9 @@ describe('OlSkeletonComponent', () => {
       fixture.detectChanges();
 
       const div = compiled.querySelector('div');
-      expect(div?.style.width).toBe('0');
-      expect(div?.style.height).toBe('0');
+      // Trinh duyet chuan hoa '0' thanh '0px' khi doc lai tu style
+      expect(div?.style.width).toBe('0px');
+      expect(div?.style.height).toBe('0px');
     });
 
     it('should handle percentage values', () => {

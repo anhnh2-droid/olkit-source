@@ -39,22 +39,18 @@ export class NavbarComponent {
   private readonly elementRef = inject(ElementRef);
 
   readonly navbarClasses = computed(() => {
-    const classes = [
-      'w-full bg-white dark:bg-slate-900 transition-colors duration-200 z-40',
-    ];
+    const classes = ['w-full bg-neutral-primary transition-colors duration-200 z-sticky'];
     if (this.sticky()) {
       classes.push('sticky top-0');
     }
     if (this.bordered()) {
-      classes.push('border-b border-gray-200 dark:border-slate-800');
+      classes.push('border-b border-default');
     }
     return classes.join(' ');
   });
 
   readonly containerClasses = computed(() => {
-    return this.fluid()
-      ? 'w-full px-4 sm:px-6'
-      : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+    return this.fluid() ? 'w-full px-4 sm:px-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
   });
 
   toggleMobileMenu(): void {

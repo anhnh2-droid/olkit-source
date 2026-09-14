@@ -1,12 +1,88 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Avatar (Ảnh đại diện)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3197:21106</span>
+    <app-figma-link nodeId="3197:21106" />
   </div>
-  <p class="text-base text-body max-w-4xl">
-    Ảnh hoặc chữ viết tắt đại diện cho người dùng (học sinh, giáo viên, phụ huynh, quản trị viên). Thường dùng trong danh sách lớp, bảng chấm bài, menu tài khoản góc trên, nhóm thành viên hoặc khung trao đổi thảo luận.
+  <p class="text-base text-body leading-relaxed">
+    Ảnh hoặc chữ viết tắt đại diện cho người dùng (học sinh, giáo viên, phụ huynh, quản trị viên).
+    Thường dùng trong danh sách lớp, bảng chấm bài, menu tài khoản góc trên, nhóm thành viên hoặc
+    khung trao đổi thảo luận.
   </p>
 </header>
+
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Danh sách lớp · bảng chấm bài · menu tài khoản góc trên · nhóm thành viên · khung trao đổi
+      thảo luận.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Luôn truyền <code class="font-mono text-fg-brand">alt</code> hoặc
+      <code class="font-mono text-fg-brand">text</code> — ảnh hỏng mà không có chữ viết tắt thì ra ô
+      trống. Nhóm quá 5 người thì dùng
+      <code class="font-mono text-fg-brand">ol-avatar-group</code> với
+      <code class="font-mono text-fg-brand">max</code> thay vì xếp hết ra.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-avatar"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-avatar"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-avatar
+    [src]="$any(pgState()['src'])"
+    [alt]="$any(pgState()['alt'])"
+    [removable]="$any(pgState()['removable'])"
+    [initials]="$any(pgState()['initials'])"
+    [name]="$any(pgState()['name'])"
+    [text]="$any(pgState()['text'])"
+    [size]="$any(pgState()['size'])"
+    [shape]="$any(pgState()['shape'])"
+    [status]="$any(pgState()['status'])"
+    [statusPosition]="$any(pgState()['statusPosition'])"
+    [bordered]="$any(pgState()['bordered'])"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Ảnh hoặc chữ viết tắt đại diện cho một người."
+  [nenDung]="[
+    'Danh sách lớp, bảng chấm bài, menu tài khoản',
+    'Cần nhận ra người dùng bằng hình ảnh',
+    'Nhóm nhiều người trong một chỗ hẹp',
+  ]"
+  [khongNen]="[
+    'Đại diện cho một vật, không phải người',
+    'Cần hiển thị trạng thái thay vì danh tính',
+    'Chỉ là một icon trang trí',
+  ]"
+  [dungThay]="[
+    { ten: 'Icon shape', duong: '/icon-shape', vi: 'khung cho icon, không phải người' },
+    { ten: 'Badge', duong: '/badge', vi: 'nhãn trạng thái' },
+  ]"
+/>
 
 <!-- 1. KÍCH THƯỚC (SIZES) -->
 <app-doc-example
@@ -95,7 +171,9 @@
 
     <!-- Sizes comparison with status -->
     <div class="pt-4 border-t border-default">
-      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3">Hiển thị chấm trạng thái trên các kích cỡ:</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3"
+        >Hiển thị chấm trạng thái trên các kích cỡ:</span
+      >
       <div class="flex flex-wrap items-end gap-6">
         <ol-avatar size="xs" [src]="demoImg" status="online" />
         <ol-avatar size="sm" [src]="demoImg" status="online" />
@@ -116,12 +194,14 @@
 >
   <div class="space-y-4 p-2">
     <div class="flex items-center justify-between">
-      <span class="text-sm font-medium text-body">Danh sách học sinh được chọn (Bấm nút 'X' để gỡ thử):</span>
+      <span class="text-sm font-medium text-body"
+        >Danh sách học sinh được chọn (Bấm nút 'X' để gỡ thử):</span
+      >
       @if (removableMembers().length < 5) {
         <button
           type="button"
           (click)="resetMembers()"
-          class="text-xs text-brand-600 hover:text-brand-700 font-medium underline"
+          class="text-xs text-fg-brand hover:text-fg-brand font-medium underline"
         >
           Khôi phục danh sách
         </button>
@@ -130,7 +210,9 @@
 
     <div class="flex flex-wrap items-center gap-4 min-h-11">
       @for (member of removableMembers(); track member.id) {
-        <div class="flex items-center gap-2 bg-neutral-secondary/60 dark:bg-neutral-800/60 ps-1 pe-3 py-1 rounded-full border border-default">
+        <div
+          class="flex items-center gap-2 bg-neutral-secondary/60 dark:bg-neutral-800/60 ps-1 pe-3 py-1 rounded-full border border-default"
+        >
           <ol-avatar
             size="base"
             [src]="member.avatar"
@@ -144,15 +226,15 @@
           </div>
         </div>
       } @empty {
-        <div class="text-sm text-body italic py-2">
-          Đã gỡ hết tất cả học sinh.
-        </div>
+        <div class="text-sm text-body italic py-2">Đã gỡ hết tất cả học sinh.</div>
       }
     </div>
 
     <!-- Sizes comparison of remove button -->
     <div class="pt-4 border-t border-default">
-      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3">Kích thước nút gỡ trên từng size avatar:</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3"
+        >Kích thước nút gỡ trên từng size avatar:</span
+      >
       <div class="flex flex-wrap items-end gap-6">
         <ol-avatar size="xs" [src]="demoImg" [removable]="true" />
         <ol-avatar size="sm" [src]="demoImg" [removable]="true" />
@@ -201,7 +283,9 @@
 
     <!-- Default User SVG placeholder without text -->
     <div class="pt-4 border-t border-default">
-      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3">Biểu tượng người dùng mặc định khi không có chữ viết tắt:</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-body block mb-3"
+        >Biểu tượng người dùng mặc định khi không có chữ viết tắt:</span
+      >
       <div class="flex flex-wrap items-end gap-6">
         <ol-avatar size="xs" />
         <ol-avatar size="sm" />
@@ -234,7 +318,9 @@
 
     <!-- Group Base / Md -->
     <div class="flex flex-col gap-2">
-      <span class="text-xs font-semibold text-body">Size base (32px) - nhóm mặc định & kèm huy hiệu +10:</span>
+      <span class="text-xs font-semibold text-body"
+        >Size base (32px) - nhóm mặc định & kèm huy hiệu +10:</span
+      >
       <div class="flex flex-wrap items-center gap-8">
         <ol-avatar-group size="base">
           <ol-avatar size="base" [bordered]="true" [src]="demoImg" alt="Jese" />
@@ -275,18 +361,19 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-2">
     <!-- Heading & Helper Type -->
     <div class="space-y-4">
-      <span class="text-xs font-semibold uppercase tracking-wider text-body block">Type 1: Tên & Dòng thông tin phụ (Heading & Helper)</span>
-      
-      <div class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-xl border border-default">
-        <ol-avatar
-          size="xl"
-          [src]="demoImg"
-          name="Ngô Hoàng Giang"
-          helper="giaovien@onluyen.vn"
-        />
+      <span class="text-xs font-semibold uppercase tracking-wider text-body block"
+        >Type 1: Tên & Dòng thông tin phụ (Heading & Helper)</span
+      >
+
+      <div
+        class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-md border border-default"
+      >
+        <ol-avatar size="xl" [src]="demoImg" name="Ngô Hoàng Giang" helper="giaovien@onluyen.vn" />
       </div>
 
-      <div class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-xl border border-default">
+      <div
+        class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-md border border-default"
+      >
         <ol-avatar
           size="lg"
           [src]="demoImg2"
@@ -295,7 +382,9 @@
         />
       </div>
 
-      <div class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-xl border border-default">
+      <div
+        class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-md border border-default"
+      >
         <ol-avatar
           size="base"
           [src]="demoImg3"
@@ -304,31 +393,60 @@
         />
       </div>
 
-      <div class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-xl border border-default">
-        <ol-avatar
-          size="sm"
-          [src]="demoImg4"
-          name="Lê Hoàng Lan"
-          helper="Phụ huynh học sinh"
-        />
+      <div
+        class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-md border border-default"
+      >
+        <ol-avatar size="sm" [src]="demoImg4" name="Lê Hoàng Lan" helper="Phụ huynh học sinh" />
       </div>
     </div>
 
     <!-- Text Only Type -->
     <div class="space-y-4">
-      <span class="text-xs font-semibold uppercase tracking-wider text-body block">Type 2: Chỉ hiển thị tên (Text Only)</span>
+      <span class="text-xs font-semibold uppercase tracking-wider text-body block"
+        >Type 2: Chỉ hiển thị tên (Text Only)</span
+      >
 
-      <div class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-xl border border-default flex items-center min-h-18">
-        <ol-avatar
-          size="xl"
-          [src]="demoImg"
-          name="Ngô Hoàng Giang"
-          [showHelper]="false"
-        />
+      <div
+        class="p-3 bg-neutral-secondary/40 dark:bg-neutral-800/40 rounded-md border border-default flex items-center min-h-18"
+      >
+        <ol-avatar size="xl" [src]="demoImg" name="Ngô Hoàng Giang" [showHelper]="false" />
       </div>
     </div>
   </div>
 </app-doc-example>
+
+<!-- Ma trận variant: mọi tổ hợp trên một bảng -->
+<app-doc-variant-matrix
+  title="Ma trận Size × Shape"
+  description="Bảy kích thước × hai hình dạng. Đo DOM: 18 · 24 · 32 · 44 · 56 · 64px cho xs→2xl; circle bo 9999px, rounded bo 16px."
+  rowLabel="Size / Shape"
+  [rows]="matrixSizes"
+  [columns]="matrixShapes"
+  [rowHints]="sizeHints"
+>
+  <ng-template #cell let-size let-shape="col">
+    <ol-avatar [size]="$any(size)" [shape]="$any(shape)" [src]="demoImg" alt="Ảnh mẫu" />
+  </ng-template>
+</app-doc-variant-matrix>
+
+<app-doc-variant-matrix
+  title="Ma trận Status × Vị trí chấm"
+  description="Năm trạng thái × hai vị trí chấm. Chấm luôn nằm ngoài viền ảnh, không che mặt người."
+  rowLabel="Status / Vị trí"
+  [rows]="matrixStatuses"
+  [columns]="['bottom-right', 'top-right']"
+  [rowHints]="statusHints"
+>
+  <ng-template #cell let-status let-vitri="col">
+    <ol-avatar
+      size="lg"
+      [status]="$any(status)"
+      [statusPosition]="$any(vitri)"
+      [src]="demoImg"
+      alt="Ảnh mẫu"
+    />
+  </ng-template>
+</app-doc-variant-matrix>
 
 <!-- 8. API Reference -->
 <div class="space-y-8 mt-12">

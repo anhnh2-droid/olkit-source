@@ -1,7 +1,22 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TimelineComponent, TimelineItemComponent, IconComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  TimelineComponent,
+  TimelineItemComponent,
+  IconComponent,
+  BadgeComponent,
+  ButtonComponent,
+} from '@edmicro/olkit';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 export interface TimelineEvent {
@@ -23,7 +38,10 @@ export interface TimelineEvent {
     BadgeComponent,
     ButtonComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,22 +54,23 @@ export class TimelineDocComponent {
       title: 'Bắt đầu ca thi thử THPT Quốc Gia môn Toán',
       description: 'Hoàn thành 50 câu trắc nghiệm trong 90 phút với điểm số 8.6/10.',
       icon: 'pencil',
-      theme: 'brand'
+      theme: 'brand',
     },
     {
       date: '10:30 - Hôm nay',
       title: 'Giáo viên trả nhận xét bài tập tự luận',
-      description: 'Thầy Hoàng Long đã chấm xong phần Hình học không gian và đính kèm video chữa chi tiết.',
+      description:
+        'Thầy Hoàng Long đã chấm xong phần Hình học không gian và đính kèm video chữa chi tiết.',
       icon: 'chat',
-      theme: 'green'
+      theme: 'green',
     },
     {
       date: '14:00 - Dự kiến',
       title: 'Tham gia phòng luyện thi trực tiếp (Live Quiz)',
       description: 'Đấu trường tri thức 100 học sinh toàn quốc.',
-      icon: 'bolt',
-      theme: 'yellow'
-    }
+      icon: 'cloud-bolt',
+      theme: 'yellow',
+    },
   ]);
 
   // Data mẫu cho roadmap timeline
@@ -61,50 +80,50 @@ export class TimelineDocComponent {
       title: 'Tổng ôn kiến thức SGK 12',
       description: 'Nắm vững lý thuyết trọng tâm 12 chương',
       icon: 'book-open',
-      theme: 'green'
+      theme: 'green',
     },
     {
       date: 'Giai đoạn 2',
       title: 'Luyện 50 đề thi thử chuẩn',
       description: 'Cọ xát với ma trận đề minh họa của Bộ GD&ĐT',
       icon: 'pencil',
-      theme: 'brand'
+      theme: 'brand',
     },
     {
       date: 'Giai đoạn 3',
       title: 'Rèn luyện tốc độ & Bẫy câu hỏi',
       description: 'Tối ưu thời gian làm bài trắc nghiệm dưới 90 phút',
-      icon: 'bolt',
-      theme: 'yellow'
+      icon: 'cloud-bolt',
+      theme: 'yellow',
     },
     {
       date: 'Giai đoạn 4',
       title: 'Kỳ thi THPT Quốc Gia 2026',
       description: 'Tự tin đạt điểm 9+ các môn khối xét tuyển',
-      icon: 'trophy',
-      theme: 'red'
-    }
+      icon: 'medal-star',
+      theme: 'red',
+    },
   ]);
 
   readonly isLoading = signal<boolean>(false);
 
   // Code examples
-  readonly verticalTimelineCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly verticalTimelineCode = `<div class="max-w-lg bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="08:00 - Hôm nay" title="Bắt đầu ca thi thử THPT Quốc Gia môn Toán">
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+      <p class="text-xs text-body-subtle mt-1">
         Hoàn thành 50 câu trắc nghiệm trong 90 phút với điểm số 8.6/10.
       </p>
     </ol-timeline-item>
 
     <ol-timeline-item date="10:30 - Hôm nay" title="Giáo viên trả nhận xét bài tập tự luận">
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+      <p class="text-xs text-body-subtle mt-1">
         Thầy Hoàng Long đã chấm xong phần Hình học không gian và đính kèm video chữa chi tiết.
       </p>
     </ol-timeline-item>
 
     <ol-timeline-item date="14:00 - Dự kiến" title="Tham gia phòng luyện thi trực tiếp (Live Quiz)">
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+      <p class="text-xs text-body-subtle mt-1">
         Đấu trường tri thức 100 học sinh toàn quốc.
       </p>
     </ol-timeline-item>
@@ -122,11 +141,11 @@ import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
 })
 export class TimelineDemoComponent {}`;
 
-  readonly roadmapTimelineCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly roadmapTimelineCode = `<div class="max-w-lg bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     @for (item of roadmapMilestones(); track item.title) {
       <ol-timeline-item [date]="item.date" [title]="item.title">
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ item.description }}</p>
+        <p class="text-xs text-body-subtle mt-1">{{ item.description }}</p>
       </ol-timeline-item>
     }
   </ol-timeline>
@@ -150,25 +169,25 @@ export class RoadmapTimelineDemoComponent {
   ]);
 }`;
 
-  readonly submissionHistoryCode = `<div class="max-w-xl bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+  readonly submissionHistoryCode = `<div class="max-w-xl bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
   <ol-timeline>
     <ol-timeline-item date="2 ngày trước" title="Đề thi thử THPT môn Toán - Đề số 04">
-      <div class="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+      <div class="mt-2 p-3 rounded-md bg-neutral-secondary border border-default">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Kết quả bài làm</span>
+          <span class="text-xs font-semibold text-body">Kết quả bài làm</span>
           <ol-badge theme="green" size="xs">8.6 / 10 điểm</ol-badge>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center text-2xs py-1">
-          <div><span class="font-bold text-emerald-600">43 câu</span> Đúng</div>
-          <div><span class="font-bold text-red-600">5 câu</span> Sai</div>
-          <div><span class="font-bold text-gray-400">2 câu</span> Bỏ qua</div>
+          <div><span class="font-bold text-fg-success">43 câu</span> Đúng</div>
+          <div><span class="font-bold text-fg-danger">5 câu</span> Sai</div>
+          <div><span class="font-bold text-fg-disabled">2 câu</span> Bỏ qua</div>
         </div>
         <ol-button color="brand" size="xs" class="mt-2 w-full">Xem chi tiết bài giải</ol-button>
       </div>
     </ol-timeline-item>
 
     <ol-timeline-item date="5 ngày trước" title="Chuyên đề Hình học không gian - Khối đa diện">
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Đã hoàn thành 20/20 câu trắc nghiệm luyện tập.</p>
+      <p class="text-xs text-body-subtle mt-1">Đã hoàn thành 20/20 câu trắc nghiệm luyện tập.</p>
     </ol-timeline-item>
   </ol-timeline>
 </div>`;
@@ -184,12 +203,12 @@ import { TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonCompone
 })
 export class SubmissionTimelineDemoComponent {}`;
 
-  readonly emptyStateCode = `<div class="max-w-lg bg-white dark:bg-slate-900 p-10 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm text-center">
-  <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="clock" size="md" class="text-gray-400 dark:text-slate-500"></ol-icon>
+  readonly emptyStateCode = `<div class="max-w-lg bg-neutral-primary p-10 rounded-lg border border-default shadow-sm text-center">
+  <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="clock" size="md" class="text-fg-disabled"></ol-icon>
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có hoạt động nào</h3>
-  <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có hoạt động nào</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Lịch sử học tập và nộp bài thi của bạn sẽ hiển thị ở đây.
   </p>
   <ol-button color="brand" size="sm">Bắt đầu luyện đề ngay</ol-button>
@@ -206,10 +225,10 @@ import { IconComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class TimelineEmptyDemoComponent {}`;
 
-  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 animate-pulse">
-  <div class="h-3 bg-gray-200 dark:bg-slate-800 rounded w-24"></div>
-  <div class="h-4 bg-gray-200 dark:bg-slate-800 rounded w-3/4"></div>
-  <div class="h-16 bg-gray-200 dark:bg-slate-800 rounded-xl"></div>
+  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-neutral-primary rounded-lg border border-default animate-pulse">
+  <div class="h-3 bg-neutral-quaternary rounded w-24"></div>
+  <div class="h-4 bg-neutral-quaternary rounded w-3/4"></div>
+  <div class="h-16 bg-neutral-quaternary rounded-md"></div>
 </div>`;
 
   // API Tables
@@ -236,4 +255,11 @@ export class TimelineEmptyDemoComponent {}`;
       description: 'Tiêu đề sự kiện của mốc thời gian.',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Nộp bài tập tuần 3', default: '' },
+    { name: 'date', type: 'text', value: '12/09/2026', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

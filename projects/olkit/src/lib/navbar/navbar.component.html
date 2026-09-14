@@ -4,11 +4,23 @@
       <!-- Left: Brand / Logo & Desktop Links -->
       <div class="flex items-center gap-3 xl:gap-6 min-w-0">
         <ng-content select="[slot=brand], [brand]">
-          @if (brandLogo()) {
-            <a href="/" class="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg whitespace-nowrap">
-              <img [src]="brandLogo()" [alt]="brandName()" class="h-9 w-auto" />
+          <!--
+            Logo và tên là HAI thứ độc lập: có thể chỉ có tên, chỉ có logo, hoặc
+            cả hai. Bản trước lồng tên vào trong nhánh @if (brandLogo()) nên
+            truyền tên mà không truyền logo thì tên biến mất im lặng.
+          -->
+          @if (brandLogo() || brandName()) {
+            <a
+              href="/"
+              class="flex items-center gap-2.5 shrink-0 focus:outline-none focus:ring-2 focus:ring-brand-subtle rounded-lg whitespace-nowrap"
+            >
+              @if (brandLogo()) {
+                <img [src]="brandLogo()" [alt]="brandName()" class="h-9 w-auto" />
+              }
               @if (brandName()) {
-                <span class="font-bold text-gray-900 dark:text-white text-lg whitespace-nowrap">{{ brandName() }}</span>
+                <span class="font-bold text-heading text-lg whitespace-nowrap">{{
+                  brandName()
+                }}</span>
               }
             </a>
           }
@@ -24,7 +36,9 @@
       @if (showSearch()) {
         <div class="hidden xl:flex flex-1 max-w-50 2xl:max-w-xs mx-2 lg:mx-4 min-w-0">
           <div class="relative w-full">
-            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+            <div
+              class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle"
+            >
               <ol-icon name="search" size="sm"></ol-icon>
             </div>
             <input
@@ -33,10 +47,13 @@
               (input)="handleSearchInput($event)"
               (keydown.enter)="handleSearchSubmit()"
               [placeholder]="searchPlaceholder()"
-              class="w-full pl-9 pr-14 py-2 text-sm bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 transition"
+              class="w-full pl-9 pr-14 py-2 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle/20 focus:border-brand transition"
             />
             <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none">
-              <kbd class="px-1.5 py-0.5 text-2xs font-semibold text-gray-400 bg-gray-200 dark:bg-slate-700 rounded border border-gray-300 dark:border-slate-600">Ctrl K</kbd>
+              <kbd
+                class="px-1.5 py-0.5 text-2xs font-semibold text-body-subtle bg-neutral-tertiary-medium rounded border border-default"
+                >Ctrl K</kbd
+              >
             </div>
           </div>
         </div>
@@ -50,14 +67,14 @@
         <button
           type="button"
           (click)="toggleMobileMenu()"
-          class="xl:hidden p-2 rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+          class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-2 focus:ring-brand-subtle cursor-pointer"
           [attr.aria-expanded]="!isCollapsed()"
           aria-label="Đóng/Mở menu"
         >
           @if (isCollapsed()) {
             <ol-icon name="menu" size="md"></ol-icon>
           } @else {
-            <ol-icon name="close" size="md"></ol-icon>
+            <ol-icon name="close-circle" size="md"></ol-icon>
           }
         </button>
       </div>
@@ -66,14 +83,18 @@
 
   <!-- Mobile Drawer / Dropdown Panel matching Figma 3279:21067 / #1149:75488 -->
   @if (!isCollapsed()) {
-    <div class="xl:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl">
+    <div
+      class="xl:hidden border-t border-default bg-neutral-primary px-4 pt-4 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-150 shadow-xl"
+    >
       <!-- Mobile User Profile Slot -->
       <ng-content select="[slot=mobile-user]" />
 
       <!-- Mobile Search Input -->
       @if (showSearch()) {
         <div class="relative w-full md:hidden">
-          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+          <div
+            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle"
+          >
             <ol-icon name="search" size="sm"></ol-icon>
           </div>
           <input
@@ -81,7 +102,7 @@
             [value]="searchQuery"
             (input)="handleSearchInput($event)"
             [placeholder]="searchPlaceholder()"
-            class="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            class="w-full pl-9 pr-3 py-2.5 text-sm bg-neutral-tertiary text-heading rounded-md border border-default focus:outline-none focus:ring-2 focus:ring-brand-subtle"
           />
         </div>
       }

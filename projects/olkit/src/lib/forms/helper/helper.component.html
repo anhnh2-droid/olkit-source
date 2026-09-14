@@ -1,0 +1,82 @@
+@switch (type()) {
+  <!-- Figma Type=Left & Right text: chữ gợi ý bên trái, hành động bên phải -->
+  @case ('action') {
+    <div [class]="'flex items-center justify-between gap-3 ' + textSizeClass()">
+      <p [attr.id]="helperId() || null" [class]="textClass()">{{ text() }}</p>
+
+      @if (actionText()) {
+        <button
+          type="button"
+          (click)="onAction($event)"
+          class="inline-flex items-center gap-1 font-medium text-fg-brand hover:underline cursor-pointer shrink-0"
+        >
+          <ol-icon [name]="actionIcon()" [size]="12" />
+          <span>{{ actionText() }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  <!-- Figma Type=Progress bar: thanh tiến trình + danh sách điều kiện -->
+  @case ('strength') {
+    <div class="flex flex-col gap-2.5">
+      <ol-progress [progress]="progress()" [color]="progressColor()" size="sm" />
+
+      <div class="flex flex-col gap-2.5">
+        @if (heading()) {
+          <p class="text-sm font-medium text-heading">{{ heading() }}</p>
+        }
+
+        <ul class="flex flex-col gap-1.5">
+          @for (rule of rules(); track rule.text) {
+            <li class="flex items-center gap-1.5 text-sm">
+              <ol-icon
+                [name]="rule.met ? 'check' : 'close-circle'"
+                size="xs"
+                [class]="rule.met ? 'text-fg-success shrink-0' : 'text-body shrink-0'"
+              />
+              <span [class]="rule.met ? 'text-fg-success' : 'text-body'">{{ rule.text }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+
+  <!-- Figma Type=Tags: dãy thẻ. Nơi gọi tự đặt ol-badge để khỏi nhân bản API
+       của badge (avatar, removable, dismiss đều đã có sẵn ở đó). -->
+  @case ('tags') {
+    <div class="flex flex-wrap items-center gap-2">
+      <ng-content select="[tags]" />
+    </div>
+  }
+
+  <!-- Figma Type=features: dãy mục có icon, ngăn nhau bằng đường kẻ dọc -->
+  @case ('features') {
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      @for (feature of features(); track feature.text; let last = $last) {
+        <span class="inline-flex items-center gap-1.5">
+          <ol-icon [name]="feature.icon" size="sm" class="shrink-0 text-body-subtle" />
+          <span [class]="feature.strong ? 'text-heading' : 'text-body'">{{ feature.text }}</span>
+        </span>
+
+        @if (!last) {
+          <span class="w-px h-4 bg-default shrink-0"></span>
+        }
+      }
+    </div>
+  }
+
+  <!-- Figma Type=Default: một dòng chữ gợi ý -->
+  @default {
+    @if (text()) {
+      <p
+        [attr.id]="helperId() || null"
+        [attr.role]="state() === 'error' ? 'alert' : null"
+        [class]="textSizeClass() + ' ' + textClass()"
+      >
+        {{ text() }}
+      </p>
+    }
+  }
+}

@@ -9,7 +9,17 @@
     "build:css": "npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify",
     "deploy": "bash build.sh",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test olkit",
+    "check:tokens": "node scripts/check-tokens.js",
+    "check:tokens:docs": "node scripts/check-tokens-docs.js",
+    "check:api": "node scripts/check-docs-api.js",
+    "check:icons": "node scripts/check-icons.js",
+    "check:radius:docs": "node scripts/check-radius-docs.js",
+    "check:api:days": "node scripts/check-api-day-du.js",
+    "check:binding": "node scripts/check-binding-trung.js",
+    "check:thu-tu": "node scripts/check-thu-tu-trang.js",
+    "check:playground": "node scripts/check-playground.js",
+    "check:goi": "node scripts/check-goi.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

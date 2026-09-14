@@ -1,0 +1,206 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { CommonModule } from '@angular/common';
+import {
+  PopoverComponent,
+  PopoverContentComponent,
+  ButtonComponent,
+  IconComponent,
+  type PopoverPlacement,
+} from '@edmicro/olkit';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+
+@Component({
+  selector: 'app-popover-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    PopoverComponent,
+    PopoverContentComponent,
+    ButtonComponent,
+    IconComponent,
+    DocExampleComponent,
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
+  ],
+  templateUrl: './popover-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PopoverDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Gợi ý làm bài', default: '' },
+    {
+      name: 'placement',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'bottom',
+      default: 'bottom',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover'],
+      value: 'click',
+      default: 'click',
+    },
+    { name: 'offset', type: 'number', value: 8, default: 8, min: 0, max: 32 },
+    {
+      name: 'openDelay',
+      type: 'number',
+      value: 0,
+      default: 0,
+      min: 0,
+      max: 1000,
+      hint: 'Chỉ có tác dụng với trigger=hover',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixPlacements = ['top', 'bottom', 'left', 'right'];
+  readonly matrixTriggers = ['click', 'hover'];
+
+  readonly popoverTriggerHints: Record<string, string> = {
+    click: 'Bấm để mở — mặc định, giữ mở tới khi bấm ra ngoài',
+    hover: 'Di chuột để mở, có openDelay/closeDelay',
+  };
+
+  readonly PLACEMENTS: PopoverPlacement[] = ['top', 'bottom', 'left', 'right'];
+
+  readonly basicHtml = `<ol-popover title="Mẹo làm bài">
+  <ol-button trigger color="tertiary">Xem mẹo</ol-button>
+  <p class="text-sm text-body">Đọc kỹ đề trước khi chọn đáp án.</p>
+</ol-popover>`;
+
+  readonly basicTs = `import { Component } from '@angular/core';
+import { PopoverComponent, ButtonComponent } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [PopoverComponent, ButtonComponent],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {}`;
+
+  readonly placementHtml = `<ol-popover [placement]="'top'" title="Phía trên">
+  <ol-button trigger color="tertiary">Trên</ol-button>
+  <p class="text-sm text-body">Bảng nổi mở lên phía trên nút.</p>
+</ol-popover>`;
+
+  readonly hoverHtml = `<ol-popover trigger="hover" title="Mở khi rê chuột">
+  <ol-button trigger color="tertiary">Rê chuột vào đây</ol-button>
+  <p class="text-sm text-body">Bảng đóng lại khi chuột rời khỏi cả nút lẫn bảng.</p>
+</ol-popover>`;
+
+  readonly structuredHtml = `<ol-popover title="Hồ sơ giáo viên">
+  <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
+
+  <ol-popover-content heading="Nguyễn Văn A" [hasFooter]="true">
+    <p class="text-sm text-body">Giáo viên Toán — 12 năm kinh nghiệm.</p>
+  </ol-popover-content>
+</ol-popover>`;
+
+  readonly delayHtml = `<!-- Bật tắt liên tục khi con trỏ đi ngang -->
+<ol-popover trigger="hover" title="Không độ trễ">
+  <ol-button trigger color="tertiary">Rê chuột</ol-button>
+  <p>Mở và đóng ngay lập tức.</p>
+</ol-popover>
+
+<!-- hover-card: chờ 200ms mới mở, rời đi chờ 150ms mới đóng -->
+<ol-popover trigger="hover" [openDelay]="200" [closeDelay]="150" title="Có độ trễ">
+  <ol-button trigger color="brand">Rê chuột</ol-button>
+  <p>Rê được từ nút sang nội dung mà bảng không đóng.</p>
+</ol-popover>`;
+
+  readonly popoverApi: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề bảng nổi, cũng dùng làm nhãn trợ năng khi không có nhãn riêng.',
+    },
+    {
+      name: 'placement',
+      type: "input<'top' | 'bottom' | 'left' | 'right'>",
+      default: "'bottom'",
+      description: 'Hướng mở so với nút kích hoạt, khớp trục Position của Figma.',
+    },
+    {
+      name: 'trigger',
+      type: "input<'click' | 'hover'>",
+      default: "'click'",
+      description: 'Mở bằng cú bấm hay khi rê chuột vào.',
+    },
+    {
+      name: 'openDelay',
+      type: 'input<number>',
+      default: '0',
+      description: 'Độ trễ mở khi trigger=hover, tính bằng mili giây. 0 là mở ngay như cũ.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'input<number>',
+      default: '0',
+      description:
+        'Độ trễ đóng khi trigger=hover. Quay lại trước khi hết giờ thì huỷ lệnh đóng, nhờ vậy rê được từ nút sang nội dung.',
+    },
+    {
+      name: 'offset',
+      type: 'input<number>',
+      default: '8',
+      description: 'Khoảng cách tính bằng pixel giữa bảng nổi và nút.',
+    },
+    {
+      name: 'closeOnOutsideClick',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Bấm ra ngoài thì đóng.',
+    },
+    {
+      name: 'closeOnEscape',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Nhấn Esc thì đóng.',
+    },
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái mở. Dùng hai chiều `[(isOpen)]` khi cần điều khiển từ ngoài.',
+    },
+    {
+      name: 'opened / closed',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát ra khi bảng nổi mở ra hoặc đóng lại.',
+    },
+  ];
+
+  readonly contentApi: DocApiProperty[] = [
+    {
+      name: 'heading',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề bên trong bảng nổi.',
+    },
+    {
+      name: 'hasFooter',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Chừa vùng chân cho nút hành động, nhận nội dung qua slot.',
+    },
+  ];
+}

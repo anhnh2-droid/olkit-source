@@ -1,42 +1,80 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Biểu tượng chờ (Spinner)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <app-figma-link nodeId="3284:24046" />
   </div>
   <p class="text-base text-body leading-relaxed">
-    Biểu tượng xoay tròn loading cho các tác vụ lưu bài, chấm điểm tự động và tải dữ liệu từ máy chủ.
+    Biểu tượng xoay tròn loading cho các tác vụ lưu bài, chấm điểm tự động và tải dữ liệu từ máy
+    chủ.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-spinner"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-spinner"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-spinner
+    [variant]="$any(pgState()['variant'])"
+    [size]="$any(pgState()['size'])"
+    [color]="$any(pgState()['color'])"
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Vòng xoay báo đang xử lý, không biết trước bao lâu."
+  [nenDung]="[
+    'Gửi biểu mẫu, chờ máy chủ trả lời',
+    'Việc ngắn, dưới vài giây',
+    'Chỉ một vùng nhỏ đang chờ, phần còn lại vẫn dùng được',
+  ]"
+  [khongNen]="[
+    'Biết trước phần trăm hoàn thành',
+    'Chờ tải cả một trang nội dung',
+    'Chờ lâu mà không có phản hồi gì thêm',
+  ]"
+  [dungThay]="[
+    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
+    { ten: 'Skeleton', duong: '/skeleton', vi: 'chờ tải cả khối nội dung' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Spinner là vòng xoay vô hạn chỉ báo hệ thống đang xử lý tác vụ mà người dùng chưa biết trước thời gian chính xác.
+      Spinner là vòng xoay vô hạn chỉ báo hệ thống đang xử lý tác vụ mà người dùng chưa biết trước
+      thời gian chính xác.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Bên trong nút Nộp bài khi đang gửi đáp án · Giữa màn hình khi tải trang · Trong ô Autocomplete khi tìm kiếm.
+      Bên trong nút Nộp bài khi đang gửi đáp án · Giữa màn hình khi tải trang · Trong ô Autocomplete
+      khi tìm kiếm.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Dùng cỡ xs/sm khi đặt trong nút bấm, md/lg cho vùng nội dung nhỏ và xl khi hiển thị toàn màn hình.
+      Dùng cỡ xs/sm khi đặt trong nút bấm, md/lg cho vùng nội dung nhỏ và xl khi hiển thị toàn màn
+      hình.
     </p>
   </div>
 </div>
@@ -111,7 +149,7 @@
   [tsCode]="buttonLoadingTs"
 >
   <div class="py-2">
-    <ol-button color="brand" size="md">
+    <ol-button color="brand" size="base">
       <ol-spinner size="sm" color="white" class="me-2 inline" />
       <span>Đang lưu bài làm...</span>
     </ol-button>
@@ -119,16 +157,42 @@
 </app-doc-example>
 
 <!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Spinner Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-spinner&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs) cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-spinner&gt;</code
+      >.
     </p>
   </div>
 
-  <app-doc-api-table
-    componentName="ol-spinner"
-    [properties]="spinnerApiProperties"
-  />
+  <app-doc-variant-matrix
+    title="Ma trận Variant × Size"
+    description="Ba kiểu quay × năm bậc kích thước."
+    rowLabel="Variant / Size"
+    [rows]="matrixVariants"
+    [columns]="matrixSizes"
+    [rowHints]="variantHints"
+  >
+    <ng-template #cell let-bienThe let-co="col">
+      <ol-spinner [variant]="$any(bienThe)" [size]="$any(co)" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-variant-matrix
+    title="Ma trận Variant × Color"
+    description="Sáu màu trên từng kiểu. white chỉ nhìn thấy trên nền tối — ô của nó trông trống trên nền sáng, đó là đúng."
+    rowLabel="Variant / Color"
+    [rows]="matrixVariants"
+    [columns]="matrixColors"
+    [rowHints]="variantHints"
+  >
+    <ng-template #cell let-bienThe let-mau="col">
+      <ol-spinner [variant]="$any(bienThe)" [color]="$any(mau)" size="md" />
+    </ng-template>
+  </app-doc-variant-matrix>
+
+  <app-doc-api-table componentName="ol-spinner" [properties]="spinnerApiProperties" />
 </div>

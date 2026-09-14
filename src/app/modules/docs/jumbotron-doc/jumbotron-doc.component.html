@@ -1,42 +1,86 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Khối Giới Thiệu (Jumbotron / Hero Banner)</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma #267:16342</span>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Khối Giới Thiệu (Jumbotron / Hero Banner)
+    </h1>
+    <app-figma-link nodeId="267:16342" />
+    <span
+      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      >Figma #267:16342</span
+    >
   </div>
   <p class="text-base text-body leading-relaxed">
-    Banner giới thiệu trang chủ, thông điệp truyền thông chính, chiến dịch ôn thi và các nút kêu gọi hành động (Call-to-Action) nổi bật.
+    Banner giới thiệu trang chủ, thông điệp truyền thông chính, chiến dịch ôn thi và các nút kêu gọi
+    hành động (Call-to-Action) nổi bật.
   </p>
 </header>
 
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-jumbotron"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-jumbotron"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-jumbotron
+    [title]="$any(pgState()['title'])"
+    [subtitle]="$any(pgState()['subtitle'])"
+    [badgeText]="$any(pgState()['badgeText'])"
+    [variant]="$any(pgState()['variant'])"
+  />
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Khối mở đầu cỡ lớn, giới thiệu nội dung chính của trang."
+  [nenDung]="[
+    'Đầu trang giới thiệu, trang đích',
+    'Cần một thông điệp nổi bật kèm nút hành động',
+    'Người dùng vào lần đầu, chưa biết gì',
+  ]"
+  [khongNen]="[
+    'Giữa dòng nội dung — làm gãy mạch đọc',
+    'Trang công cụ người dùng đã quen',
+    'Thông điệp ngắn, không cần chiếm cả màn',
+  ]"
+  [dungThay]="[
+    { ten: 'Banner', duong: '/banner', vi: 'dải thông báo mảnh' },
+    { ten: 'Card', duong: '/card', vi: 'khối nội dung thường' },
+  ]"
+/>
+
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-blue-600" />
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
       <span>About / Định nghĩa</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Jumbotron là khối đồ họa kích thước lớn tạo ấn tượng thị giác đầu tiên, chứa tiêu đề mạnh mẽ và các nút CTA chính.
+      Jumbotron là khối đồ họa kích thước lớn tạo ấn tượng thị giác đầu tiên, chứa tiêu đề mạnh mẽ
+      và các nút CTA chính.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-emerald-600" />
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
       <span>Dùng ở màn nào</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Khối đầu trang Landing Page · Banner khuyến khích mở tài khoản Premium · Chào đón học sinh mới vào phòng học.
+      Khối đầu trang Landing Page · Banner khuyến khích mở tài khoản Premium · Chào đón học sinh mới
+      vào phòng học.
     </p>
   </div>
 
-  <div class="p-4 rounded-xl border border-default bg-neutral-primary shadow-2xs">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
     <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-amber-600" />
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
       <span>Lưu ý khi dùng</span>
     </div>
     <p class="text-xs text-body leading-relaxed">
-      Luôn đảm bảo độ tương phản giữa màu nền và chữ. Chọn variant phù hợp ngữ cảnh sáng/tối hoặc thương hiệu.
+      Luôn đảm bảo độ tương phản giữa màu nền và chữ. Chọn variant phù hợp ngữ cảnh sáng/tối hoặc
+      thương hiệu.
     </p>
   </div>
 </div>
@@ -56,8 +100,8 @@
       variant="gradient"
     >
       <div slot="actions" class="flex flex-wrap items-center gap-3">
-        <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
-        <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+        <ol-button color="brand" size="base">Luyện thi miễn phí ngay</ol-button>
+        <ol-button color="secondary" size="base">Xem lộ trình học</ol-button>
       </div>
     </ol-jumbotron>
   </div>
@@ -78,8 +122,8 @@
       variant="brand"
     >
       <div slot="actions" class="flex flex-wrap items-center gap-3">
-        <ol-button color="light" size="md">Tham gia ngay</ol-button>
-        <ol-button color="secondary" size="md">Tìm hiểu thêm</ol-button>
+        <ol-button color="light" size="base">Tham gia ngay</ol-button>
+        <ol-button color="secondary" size="base">Tìm hiểu thêm</ol-button>
       </div>
     </ol-jumbotron>
   </div>
@@ -100,8 +144,8 @@
       variant="light"
     >
       <div slot="actions" class="flex flex-wrap items-center gap-3">
-        <ol-button color="brand" size="md">Đăng ký miễn phí</ol-button>
-        <ol-button color="secondary" size="md">Xem bảng giá</ol-button>
+        <ol-button color="brand" size="base">Đăng ký miễn phí</ol-button>
+        <ol-button color="secondary" size="base">Xem bảng giá</ol-button>
       </div>
     </ol-jumbotron>
   </div>
@@ -122,7 +166,7 @@
       variant="dark"
     >
       <div slot="actions" class="flex flex-wrap items-center gap-3">
-        <ol-button color="brand" size="md">Vào phòng thi</ol-button>
+        <ol-button color="brand" size="base">Vào phòng thi</ol-button>
       </div>
     </ol-jumbotron>
   </div>
@@ -136,20 +180,25 @@
   [tsCode]="jumbotronGradientTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-      <div class="w-12 h-12 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-        <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+    <div
+      class="flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm"
+    >
+      <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+        <ol-icon name="photo" size="md" class="text-fg-disabled" />
       </div>
-      <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có banner giới thiệu</h3>
-      <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">
+      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có banner giới thiệu</h3>
+      <p class="text-xs text-body-subtle mb-3">
         Khối giới thiệu sẽ xuất hiện khi có chiến dịch mới.
       </p>
       <ol-button color="brand" size="xs">Tạo banner</ol-button>
     </div>
 
-    <div class="w-full h-56 bg-gray-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>
+    <div class="w-full h-56 bg-neutral-quaternary rounded-3xl animate-pulse"></div>
   </div>
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table title="Đặc Tả API JumbotronComponent (ol-jumbotron)" [properties]="jumbotronApiProperties"></app-doc-api-table>
+<app-doc-api-table
+  title="Đặc Tả API JumbotronComponent (ol-jumbotron)"
+  [properties]="jumbotronApiProperties"
+></app-doc-api-table>

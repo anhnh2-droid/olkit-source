@@ -1,0 +1,125 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Gập mở (Collapse)</h1>
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — cần nhiều mục gập kèm
+    tiêu đề và quản lý nhóm thì dùng
+    <a routerLink="/accordion" class="text-fg-brand hover:underline">Accordion</a> thay vì tự dựng
+    lại từ Collapse.
+    <span class="mt-2 block text-sm text-body-subtle"
+      >Figma chưa vẽ node cho Collapse — mã là nguồn, không đối chiếu ngược.</span
+    >
+  </p>
+</header>
+
+<app-doc-khi-nao-dung
+  tomTat="Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — chỉ lo phần đóng mở, không lo tiêu đề hay quản lý nhóm."
+  [nenDung]="[
+    'Cần ẩn hiện đúng một khối nội dung',
+    'Tự dựng tiêu đề và nút bấm riêng',
+    'Nhiều khối mở cùng lúc, không loại trừ nhau',
+  ]"
+  [khongNen]="[
+    'Có nhiều mục gập kèm tiêu đề sẵn',
+    'Cần mở một mục thì tự đóng mục khác',
+    'Chỉ muốn giấu nội dung phụ sau một dòng chữ ngắn',
+  ]"
+  [dungThay]="[
+    { ten: 'Accordion', duong: '/accordion', vi: 'nhiều mục kèm tiêu đề, quản lý nhóm' },
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn hiện nổi khi bấm' },
+  ]"
+/>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Component chỉ làm một việc: bọc nội dung và ẩn nó khi
+      <code class="font-mono">collapsed</code> bật. Figma không có trang riêng — đây là tiện ích
+      dựng sẵn của thư viện.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Ẩn bớt bộ lọc nâng cao · Thu gọn phần hướng dẫn dài · Mở rộng chi tiết một dòng trong bảng
+      điểm.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Nút mở phải tự khai <code class="font-mono">aria-expanded</code> vì Collapse không dựng nút
+      cho bạn. Nội dung bị ẩn bằng lớp <code class="font-mono">hidden</code>, không tháo khỏi DOM.
+    </p>
+  </div>
+</div>
+
+<app-doc-example
+  title="1. Dùng cơ bản"
+  description="Cờ collapsed dùng hai chiều, nút mở nằm ngoài component."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <div class="space-y-3">
+    <ol-button
+      color="tertiary"
+      [attr.aria-expanded]="!basicCollapsed()"
+      (btnClick)="basicCollapsed.set(!basicCollapsed())"
+    >
+      {{ basicCollapsed() ? 'Mở ra' : 'Thu gọn' }}
+    </ol-button>
+
+    <ol-collapse [(collapsed)]="basicCollapsed">
+      <div class="rounded-md border border-default bg-neutral-secondary-medium p-4">
+        <p class="text-sm text-body">
+          Nội dung ẩn hiện theo trạng thái gập. Khối này vẫn nằm trong DOM khi bị ẩn.
+        </p>
+      </div>
+    </ol-collapse>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="2. Mở sẵn từ đầu"
+  description="Đặt collapsed bằng false để nội dung hiện ngay khi trang tải."
+  [htmlCode]="basicHtml"
+>
+  <div class="space-y-3">
+    <ol-button
+      color="tertiary"
+      [attr.aria-expanded]="!controlledCollapsed()"
+      (btnClick)="controlledCollapsed.set(!controlledCollapsed())"
+    >
+      {{ controlledCollapsed() ? 'Mở ra' : 'Thu gọn' }}
+    </ol-button>
+
+    <ol-collapse [(collapsed)]="controlledCollapsed">
+      <div class="rounded-md border border-default bg-neutral-secondary-medium p-4">
+        <p class="text-sm text-body">Khối này mở sẵn vì cờ khởi tạo bằng false.</p>
+      </div>
+    </ol-collapse>
+  </div>
+</app-doc-example>
+
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-api-table
+      componentName="CollapseComponent (ol-collapse)"
+      [properties]="apiProperties"
+    />
+  </div>
+</div>

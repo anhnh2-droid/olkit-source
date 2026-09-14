@@ -19,13 +19,58 @@ export type ButtonColor =
   | 'dark'
   | 'light';
 
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
 
 @Component({
   selector: 'ol-button',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './button.component.html',
+  // Icon đến qua ng-content nên mang encapsulation của component cha; ::ng-deep
+  // là cách duy nhất để button ép size icon con. Selector luôn bắt đầu bằng
+  // .ol-btn-ico-* nên chỉ ảnh hưởng bên trong chính button này.
+  styles: [
+    `
+      .ol-btn-ico-14 ::ng-deep ol-icon,
+      .ol-btn-ico-14 ::ng-deep ol-icon > span {
+        width: 14px !important;
+        height: 14px !important;
+      }
+      .ol-btn-ico-16 ::ng-deep ol-icon,
+      .ol-btn-ico-16 ::ng-deep ol-icon > span {
+        width: 16px !important;
+        height: 16px !important;
+      }
+      .ol-btn-ico-20 ::ng-deep ol-icon,
+      .ol-btn-ico-20 ::ng-deep ol-icon > span {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      /* Loading: spinner đứng thay icon, nên mọi icon từ ng-content bị ẩn.
+         Vẫn giữ chữ để người dùng biết nút đang làm gì. */
+      .ol-btn-loading ::ng-deep ol-icon,
+      .ol-btn-loading ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-loading ::ng-deep > img {
+        display: none !important;
+      }
+      /* Icon dán thẳng bằng svg/img thay vì ol-icon cũng theo cùng kích thước. */
+      .ol-btn-ico-14 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-14 ::ng-deep > img {
+        width: 14px;
+        height: 14px;
+      }
+      .ol-btn-ico-16 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-16 ::ng-deep > img {
+        width: 16px;
+        height: 16px;
+      }
+      .ol-btn-ico-20 ::ng-deep > svg:not(.animate-spin),
+      .ol-btn-ico-20 ::ng-deep > img {
+        width: 20px;
+        height: 20px;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'inline-flex shrink-0',
@@ -33,7 +78,7 @@ export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 })
 export class ButtonComponent {
   readonly color = input<ButtonColor>('brand');
-  readonly size = input<ButtonSize>('md');
+  readonly size = input<ButtonSize>('base');
   readonly pill = input<boolean>(false);
   readonly outline = input<boolean>(false);
   readonly iconOnly = input<boolean>(false);
@@ -41,7 +86,32 @@ export class ButtonComponent {
   readonly disabled = input<boolean>(false);
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
+  /**
+   * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình
+   * đọc ra một nút trống — đo DOM 12 trang docs từng ra 48 nút như vậy.
+   *
+   * Rỗng thì không phát ra thuộc tính, nút có chữ giữ nguyên tên từ nội dung.
+   */
+  readonly ariaLabel = input<string>('');
+
   readonly btnClick = output<MouseEvent>();
+
+  /**
+   * Kích thước icon (px) theo bảng Figma ol-button.
+   * Có chữ:  xs 14 · sm/md/lg 16 · xl 20
+   * Chỉ icon: xs/sm 14-16 · md/lg/xl 20
+   */
+  readonly iconPx = computed<14 | 16 | 20>(() => {
+    const s = this.size();
+    if (this.iconOnly()) {
+      if (s === 'xs') return 14;
+      if (s === 'sm') return 16;
+      return 20;
+    }
+    if (s === 'xs') return 14;
+    if (s === 'xl') return 20;
+    return 16;
+  });
 
   readonly buttonClasses = computed(() => {
     const c = this.color();
@@ -91,7 +161,7 @@ export class ButtonComponent {
         case 'xl':
           classes.push('w-13', 'h-13', 'p-3.5', 'text-base');
           break;
-        case 'md':
+        case 'base':
         default:
           classes.push('w-10', 'h-10', 'p-2', 'text-sm');
           break;
@@ -110,24 +180,34 @@ export class ButtonComponent {
         case 'xl':
           classes.push('px-6.5', 'py-3.5', 'text-base', 'h-13');
           break;
-        case 'md':
+        case 'base':
         default:
           classes.push('px-4.5', 'py-2.5', 'text-sm', 'h-10');
           break;
       }
     }
 
+    // Kích thước icon con theo Figma. Icon vào qua ng-content nên không đặt
+    // trực tiếp được; gắn class đánh dấu, isolation.css áp size cho ol-icon con.
+    classes.push(`ol-btn-ico-${this.iconPx()}`);
+
+    // Khi loading, spinner đứng thay icon: ẩn icon đến qua ng-content.
+    if (this.loading()) {
+      classes.push('ol-btn-loading');
+    }
+
     // Disabled state (Figma exact match: #F3F4F6 bg, #99A1AF text)
     if (isDisabled) {
+      // Figma State=Disabled: fills=bg-disabled, strokes=border-default-medium,
+      // chữ text-fg-disabled. Token tự đổi theo chế độ nên bỏ 2 class dark:.
       classes.push(
-        'bg-[#F3F4F6]',
-        'text-[#99A1AF]',
-        'border-transparent',
+        'bg-disabled',
+        'text-fg-disabled',
+        'border',
+        'border-default-medium',
         'shadow-none',
         'cursor-not-allowed',
         'pointer-events-none',
-        'dark:bg-slate-800',
-        'dark:text-slate-500',
       );
       return classes.join(' ');
     }
@@ -138,51 +218,42 @@ export class ButtonComponent {
         case 'green':
         case 'success':
           classes.push(
-            'text-[#007A55]',
+            'text-fg-success',
             'border',
-            'border-[#007A55]',
-            'hover:bg-[#007A55]',
+            'border-success',
+            'hover:bg-success',
             'hover:text-white',
-            'active:bg-[#006045]',
-            'focus:ring-emerald-300',
-            'dark:border-emerald-500',
-            'dark:text-emerald-400',
-            'dark:hover:bg-emerald-600',
-            'dark:hover:text-white',
+            'active:bg-success-strong',
+            'focus:ring-success-subtle',
           );
           break;
         case 'red':
         case 'danger':
           classes.push(
-            'text-[#C70036]',
+            'text-fg-danger',
             'border',
-            'border-[#C70036]',
-            'hover:bg-[#C70036]',
+            'border-danger',
+            'hover:bg-danger',
             'hover:text-white',
-            'active:bg-[#A50036]',
-            'focus:ring-rose-300',
-            'dark:border-rose-500',
-            'dark:text-rose-400',
-            'dark:hover:bg-rose-600',
-            'dark:hover:text-white',
+            'active:bg-danger-strong',
+            'focus:ring-danger-subtle',
           );
           break;
         case 'yellow':
         case 'warning':
           classes.push(
-            'text-[#FF5A1F]',
+            'text-fg-warning',
             'border',
-            'border-[#FF5A1F]',
-            'hover:bg-[#FF5A1F]',
-            'hover:text-white',
-            'active:bg-[#D03801]',
-            'focus:ring-orange-300',
-            'dark:border-orange-500',
-            'dark:text-orange-400',
-            'dark:hover:bg-orange-600',
-            'dark:hover:text-white',
+            'border-warning',
+            'hover:bg-warning-strong',
+            'hover:text-black',
+            'active:bg-warning-strongest',
+            'focus:ring-warning-subtle',
           );
           break;
+        // `purple` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
+        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
+        // cho tới khi thiết kế định nghĩa.
         case 'purple':
           classes.push(
             'text-purple-700',
@@ -199,15 +270,15 @@ export class ButtonComponent {
           break;
         case 'dark':
           classes.push(
-            'text-[#1E2939]',
+            'text-gray-800',
             'border',
-            'border-[#1E2939]',
-            'hover:bg-[#1E2939]',
+            'border-gray-800',
+            'hover:bg-dark',
             'hover:text-white',
-            'focus:ring-slate-400',
-            'dark:border-slate-600',
-            'dark:text-slate-200',
-            'dark:hover:bg-slate-700',
+            'focus:ring-gray-400',
+            'dark:border-gray-600',
+            'dark:text-gray-200',
+            'dark:hover:bg-gray-700',
             'dark:hover:text-white',
           );
           break;
@@ -216,16 +287,16 @@ export class ButtonComponent {
         case 'light':
           classes.push(
             'text-heading',
-            'bg-white',
+            'bg-neutral-primary',
             'border',
             'border-default',
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
-            'dark:bg-slate-900',
-            'dark:border-slate-700',
-            'dark:text-slate-200',
-            'dark:hover:bg-slate-800',
+            'focus:ring-brand-subtle',
+            'dark:bg-gray-900',
+            'dark:border-gray-700',
+            'dark:text-gray-200',
+            'dark:hover:bg-dark',
           );
           break;
         case 'brand':
@@ -233,17 +304,13 @@ export class ButtonComponent {
         case 'default':
         default:
           classes.push(
-            'text-brand-700',
+            'text-fg-brand',
             'border',
-            'border-brand-700',
-            'hover:bg-brand-700',
+            'border-brand',
+            'hover:bg-brand',
             'hover:text-white',
-            'active:bg-brand-800',
-            'focus:ring-brand-200',
-            'dark:border-brand-400',
-            'dark:text-brand-400',
-            'dark:hover:bg-brand-700',
-            'dark:hover:text-white',
+            'active:bg-brand-strong',
+            'focus:ring-brand-subtle',
           );
           break;
       }
@@ -251,100 +318,114 @@ export class ButtonComponent {
       // Solid variants
       switch (c) {
         case 'ghost':
+          // Figma Ghost: nền trong suốt, chữ text-heading, hover bg-secondary
+          // #F9FAFB (code cũ dùng gray-100 #F3F4F6 — đậm hơn một bậc).
           classes.push(
-            'text-body',
+            'text-heading',
             'bg-transparent',
             'border-transparent',
-            'hover:bg-[#F3F4F6]',
-            'active:bg-[#E5E7EB]',
-            'focus:ring-slate-200',
-            'dark:text-slate-300',
-            'dark:hover:bg-slate-800',
+            'shadow-none',
+            'hover:bg-neutral-secondary',
+            'active:bg-neutral-tertiary',
+            'focus:ring-border-light',
+          );
+          break;
+        case 'secondary':
+        case 'alternative':
+          // Figma Secondary: nền bg-secondary #F9FAFB, hover #F3F4F6, chữ
+          // text-body #4A5565. Khác Tertiary ở nền (trắng) — trước đây code
+          // gộp chung nên Secondary bị hiển thị nền trắng.
+          classes.push(
+            'text-body',
+            'bg-neutral-secondary',
+            'border',
+            'border-default',
+            'hover:bg-neutral-tertiary',
+            'hover:text-heading',
+            'active:bg-neutral-tertiary',
+            'focus:ring-brand-subtle',
           );
           break;
         case 'tertiary':
-        case 'alternative':
-        case 'secondary':
-          // White Button in Figma (border-default, text-heading, hover bg-neutral-secondary)
+          // Figma Tertiary: nền trắng, hover bg-secondary #F9FAFB.
           classes.push(
-            'text-heading',
-            'bg-white',
+            'text-body',
+            'bg-neutral-primary',
             'border',
             'border-default',
             'hover:bg-neutral-secondary',
+            'hover:text-heading',
             'active:bg-neutral-tertiary',
-            'focus:ring-brand-100',
-            'dark:bg-slate-900',
-            'dark:text-slate-100',
-            'dark:border-slate-700',
-            'dark:hover:bg-slate-800',
+            'focus:ring-brand-subtle',
           );
           break;
+        // `light` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
+        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
+        // cho tới khi thiết kế định nghĩa.
         case 'light':
           classes.push(
-            'text-slate-900',
-            'bg-slate-100',
+            'text-heading',
+            'bg-neutral-tertiary',
             'border-transparent',
-            'hover:bg-slate-200',
-            'active:bg-slate-300',
-            'focus:ring-slate-200',
-            'dark:bg-slate-800',
+            'hover:bg-neutral-quaternary',
+            'active:bg-gray-300',
+            'focus:ring-border-light',
+            'dark:bg-dark',
             'dark:text-white',
-            'dark:hover:bg-slate-700',
+            'dark:hover:bg-gray-700',
           );
           break;
+        // Figma Color=Dark, Outline=False: nền #1E2939 (bg-dark), hover
+        // #101828 (bg-dark-strong), chữ trắng. Bậc số cũ đúng hex nhưng sai
+        // tên; token tự đổi theo `.dark` nên bỏ được hai cặp dark: viết tay.
         case 'dark':
           classes.push(
             'text-white',
-            'bg-[#1E2939]',
+            'bg-dark',
             'border-transparent',
-            'hover:bg-[#101828]',
-            'active:bg-[#0B111A]',
-            'focus:ring-slate-500',
-            'dark:bg-slate-800',
-            'dark:hover:bg-slate-700',
+            'hover:bg-dark-strong',
+            'active:bg-dark-strong',
+            'focus:ring-border',
           );
           break;
         case 'green':
         case 'success':
-          // Figma Green: #007A55, hover #006045, active #004D37
+          // Figma Green: #007A55 (700), hover #006045 (800), active 900
+          // (truoc day active hardcode #004D37 — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-[#007A55]',
+            'bg-success',
             'border-transparent',
-            'hover:bg-[#006045]',
-            'active:bg-[#004D37]',
-            'focus:ring-emerald-300',
-            'dark:bg-emerald-600',
-            'dark:hover:bg-emerald-700',
+            'hover:bg-success-strong',
+            'active:bg-success-strong',
+            'focus:ring-success-subtle',
           );
           break;
         case 'red':
         case 'danger':
-          // Figma Crimson Red: #C70036, hover #A50036, active #85002C
+          // Figma Crimson Red: #C70036 (700), hover #A50036 (800), active 900
+          // (truoc day active hardcode #85002C — khong co trong thang mau)
           classes.push(
             'text-white',
-            'bg-[#C70036]',
+            'bg-danger',
             'border-transparent',
-            'hover:bg-[#A50036]',
-            'active:bg-[#85002C]',
-            'focus:ring-rose-300',
-            'dark:bg-rose-600',
-            'dark:hover:bg-rose-700',
+            'hover:bg-danger-strong',
+            'active:bg-danger-strong',
+            'focus:ring-danger-subtle',
           );
           break;
         case 'yellow':
         case 'warning':
-          // Figma Orange: #FF5A1F, hover #D03801, active #B43403
+          // Figma ol-button Warning: nền VÀNG tươi yellow-400 #FFC022, hover
+          // yellow-500. Vàng tươi không làm chữ được (1.64:1) nên chữ phải TỐI
+          // #101828 — đạt 10.83:1 trên nền vàng.
           classes.push(
-            'text-white',
-            'bg-[#FF5A1F]',
+            'text-black',
+            'bg-warning-strong',
             'border-transparent',
-            'hover:bg-[#D03801]',
-            'active:bg-[#B43403]',
-            'focus:ring-orange-300',
-            'dark:bg-orange-600',
-            'dark:hover:bg-orange-700',
+            'hover:bg-warning-strongest',
+            'active:bg-warning-strongest',
+            'focus:ring-warning-subtle',
           );
           break;
         case 'purple':
@@ -366,13 +447,11 @@ export class ButtonComponent {
           // Figma Brand Primary (Onluyen - Prime / Brand 700: #2B4182, hover 800: #203165, active 900: #152147)
           classes.push(
             'text-white',
-            'bg-brand-700',
+            'bg-brand',
             'border-transparent',
-            'hover:bg-brand-800',
-            'active:bg-brand-900',
-            'focus:ring-brand-200',
-            'dark:bg-brand-700',
-            'dark:hover:bg-brand-800',
+            'hover:bg-brand-strong',
+            'active:bg-brand-strong',
+            'focus:ring-brand-subtle',
           );
           break;
       }

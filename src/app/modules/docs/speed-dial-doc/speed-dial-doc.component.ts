@@ -1,4 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { PlaygroundControl } from '../../../common/doc-playground/doc-playground.component';
+import { DocPlaygroundComponent } from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -10,6 +14,7 @@ import {
   SpeedDialTrigger,
   SpeedDialColor,
   OlToastService,
+  IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -28,6 +33,10 @@ import {
     OlSpeedDialItemComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,7 +58,7 @@ export class SpeedDialDocComponent {
     {
       id: 'share',
       label: 'Chia sẻ',
-      icon: 'share-2',
+      icon: 'screen-share',
       tooltip: 'Chia sẻ đề thi',
       onClick: () => this.handleAction('Đã chọn: Chia sẻ đề thi'),
     },
@@ -70,7 +79,7 @@ export class SpeedDialDocComponent {
     {
       id: 'copy',
       label: 'Sao chép',
-      icon: 'copy',
+      icon: 'file',
       tooltip: 'Sao chép liên kết',
       onClick: () => this.handleAction('Đã chọn: Sao chép liên kết'),
     },
@@ -87,19 +96,19 @@ export class SpeedDialDocComponent {
     {
       id: 'new-topic',
       label: 'Chủ đề mới',
-      icon: 'folder-plus',
+      icon: 'add-folder',
       onClick: () => this.handleAction('Tạo chủ đề thảo luận mới'),
     },
     {
       id: 'new-message',
       label: 'Tin nhắn mới',
-      icon: 'message-square',
+      icon: 'chat-square',
       onClick: () => this.handleAction('Gửi tin nhắn mới'),
     },
     {
       id: 'archive',
       label: 'Lưu trữ bài',
-      icon: 'archive',
+      icon: 'inbox-archive',
       onClick: () => this.handleAction('Đã lưu trữ bài học'),
     },
   ];
@@ -133,10 +142,10 @@ export class SpeedDialBasicDemoComponent {
   private readonly toast = inject(OlToastService);
 
   readonly actions: SpeedDialAction[] = [
-    { id: 'share', label: 'Chia sẻ', icon: 'share-2', tooltip: 'Chia sẻ' },
+    { id: 'share', label: 'Chia sẻ', icon: 'screen-share', tooltip: 'Chia sẻ' },
     { id: 'print', label: 'In tài liệu', icon: 'printer', tooltip: 'In' },
     { id: 'save', label: 'Lưu đề thi', icon: 'bookmark', tooltip: 'Lưu' },
-    { id: 'copy', label: 'Sao chép', icon: 'copy', tooltip: 'Sao chép' },
+    { id: 'copy', label: 'Sao chép', icon: 'file', tooltip: 'Sao chép' },
   ];
 
   onAction(action: SpeedDialAction): void {
@@ -174,7 +183,7 @@ export class SpeedDialBasicDemoComponent {
   readonly customTemplateCode = `<ol-speed-dial color="brand" direction="top">
   <ol-speed-dial-item 
     label="Chia sẻ" 
-    icon="share" 
+    icon="screen-share" 
     (onClick)="onAction('Chia sẻ')"
   ></ol-speed-dial-item>
   <ol-speed-dial-item 
@@ -190,7 +199,13 @@ export class SpeedDialBasicDemoComponent {
 </ol-speed-dial>`;
 
   // API Tables
-  readonly properties: DocApiProperty[] = [
+  /**
+   * Tên biến phải gợi ra component của bảng — `check:api:days` suy
+   * `speedDialProperties` -> `ol-speed-dial`. Tên trần `properties` không suy
+   * được nên guard rơi về dò theo TẦN SUẤT selector và gán nhầm `ol-icon`
+   * (trang này có icon trang trí), rồi báo `ol-icon.color` thiếu 5 giá trị.
+   */
+  readonly speedDialProperties: DocApiProperty[] = [
     {
       name: 'direction',
       type: "'top' | 'bottom' | 'left' | 'right'",
@@ -201,7 +216,8 @@ export class SpeedDialBasicDemoComponent {
       name: 'type',
       type: "'default' | 'rounded' | 'menu'",
       default: "'default'",
-      description: 'Kiểu hiển thị: default (vuông bo góc 12px), rounded (nút tròn 9999px), menu (danh sách card icon + chữ).',
+      description:
+        'Kiểu hiển thị: default (vuông bo góc 12px), rounded (nút tròn 9999px), menu (danh sách card icon + chữ).',
     },
     {
       name: 'trigger',
@@ -276,4 +292,45 @@ export class SpeedDialBasicDemoComponent {
       description: 'Phát ra khi một mục hành động trong danh sách được nhấn.',
     },
   ];
+
+  /**
+   * `ol-speed-dial` khai input KHÔNG có `readonly` nên script quét API cũ đếm
+   * ra 0 trục — thực tế có tám. Đọc file mới thấy.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'direction',
+      type: 'select',
+      options: ['top', 'bottom', 'left', 'right'],
+      value: 'top',
+      default: 'top',
+    },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['default', 'rounded', 'menu'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover'],
+      value: 'click',
+      default: 'click',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['brand', 'neutral', 'success', 'danger', 'warning'],
+      value: 'brand',
+      default: 'brand',
+    },
+    { name: 'icon', type: 'icon', value: 'plus', default: 'plus' },
+    { name: 'ariaLabel', type: 'text', value: 'Mở menu hành động', default: 'Mở menu hành động' },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'tooltip', type: 'text', value: '', default: '' },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

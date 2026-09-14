@@ -1,9 +1,20 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlToastComponent } from './ol-toast.component';
 import { Toast } from './ol-toast.interface';
 import { signal } from '@angular/core';
 
 describe('OlToastComponent', () => {
+  // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
+  // Angular không dùng được. Thay bằng fake timers của Vitest.
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
   let component: OlToastComponent;
   let fixture: ComponentFixture<OlToastComponent>;
 
@@ -38,10 +49,7 @@ describe('OlToastComponent', () => {
 
   describe('Rendering', () => {
     it('should render message', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ message: 'Hello World' })
-      );
+      fixture.componentRef.setInput('config', createToast({ message: 'Hello World' }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
@@ -51,7 +59,7 @@ describe('OlToastComponent', () => {
     it('should render title when provided', () => {
       fixture.componentRef.setInput(
         'config',
-        createToast({ title: 'Success!', message: 'Operation completed' })
+        createToast({ title: 'Success!', message: 'Operation completed' }),
       );
       fixture.detectChanges();
 
@@ -62,10 +70,7 @@ describe('OlToastComponent', () => {
     });
 
     it('should not render title when not provided', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ title: undefined })
-      );
+      fixture.componentRef.setInput('config', createToast({ title: undefined }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
@@ -79,7 +84,7 @@ describe('OlToastComponent', () => {
         createToast({
           actionLabel: 'Undo',
           onAction: () => {},
-        })
+        }),
       );
       fixture.detectChanges();
 
@@ -89,10 +94,7 @@ describe('OlToastComponent', () => {
     });
 
     it('should not render action button when actionLabel not provided', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ actionLabel: undefined })
-      );
+      fixture.componentRef.setInput('config', createToast({ actionLabel: undefined }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
@@ -102,40 +104,27 @@ describe('OlToastComponent', () => {
     });
 
     it('should render dismiss button when dismissible is true', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ dismissible: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ dismissible: true }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const dismissButton = compiled.querySelector(
-        'button[aria-label="Đóng thông báo"]'
-      );
+      const dismissButton = compiled.querySelector('button[aria-label="Đóng thông báo"]');
       expect(dismissButton).toBeTruthy();
     });
 
     it('should not render dismiss button when dismissible is false', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ dismissible: false })
-      );
+      fixture.componentRef.setInput('config', createToast({ dismissible: false }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const dismissButton = compiled.querySelector(
-        'button[aria-label="Đóng thông báo"]'
-      );
+      const dismissButton = compiled.querySelector('button[aria-label="Đóng thông báo"]');
       expect(dismissButton).toBeFalsy();
     });
   });
 
   describe('Icon rendering', () => {
     it('should render auto icon for success type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'success', icon: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'success', icon: true }));
       fixture.detectChanges();
 
       expect(component.iconName()).toBe('check-circle');
@@ -143,50 +132,35 @@ describe('OlToastComponent', () => {
     });
 
     it('should render auto icon for danger type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'danger', icon: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'danger', icon: true }));
       fixture.detectChanges();
 
       expect(component.iconName()).toBe('exclamation-circle');
     });
 
     it('should render auto icon for warning type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'warning', icon: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'warning', icon: true }));
       fixture.detectChanges();
 
       expect(component.iconName()).toBe('exclamation-triangle');
     });
 
     it('should render auto icon for info type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'info', icon: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'info', icon: true }));
       fixture.detectChanges();
 
       expect(component.iconName()).toBe('info-circle');
     });
 
     it('should render custom icon when provided', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ icon: 'custom-icon' })
-      );
+      fixture.componentRef.setInput('config', createToast({ icon: 'custom-icon' }));
       fixture.detectChanges();
 
       expect(component.iconName()).toBe('custom-icon');
     });
 
     it('should not render icon when icon is false', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ icon: false })
-      );
+      fixture.componentRef.setInput('config', createToast({ icon: false }));
       fixture.detectChanges();
 
       expect(component.showIcon()).toBe(false);
@@ -197,7 +171,7 @@ describe('OlToastComponent', () => {
     it('should render avatar when provided', () => {
       fixture.componentRef.setInput(
         'config',
-        createToast({ avatar: 'https://example.com/avatar.jpg' })
+        createToast({ avatar: 'https://example.com/avatar.jpg' }),
       );
       fixture.detectChanges();
 
@@ -208,10 +182,7 @@ describe('OlToastComponent', () => {
     });
 
     it('should not render icon when avatar is provided', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ avatar: 'avatar.jpg', icon: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ avatar: 'avatar.jpg', icon: true }));
       fixture.detectChanges();
 
       expect(component.showIcon()).toBe(false);
@@ -220,13 +191,14 @@ describe('OlToastComponent', () => {
     it('should prefer avatar over icon', () => {
       fixture.componentRef.setInput(
         'config',
-        createToast({ avatar: 'avatar.jpg', icon: 'custom-icon' })
+        createToast({ avatar: 'avatar.jpg', icon: 'custom-icon' }),
       );
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
       const img = compiled.querySelector('img');
-      const svg = compiled.querySelector('svg');
+      // Nut dong cua toast cung chua <svg>, nen chi xet vung icon noi dung
+      const svg = compiled.querySelector('ol-icon svg');
 
       expect(img).toBeTruthy();
       expect(svg).toBeFalsy();
@@ -235,112 +207,87 @@ describe('OlToastComponent', () => {
 
   describe('Progress bar', () => {
     it('should render progress bar when showProgress is true', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 5000 })
-      );
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 5000 }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeTruthy();
     });
 
     it('should not render progress bar when showProgress is false', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: false, duration: 5000 })
-      );
+      fixture.componentRef.setInput('config', createToast({ showProgress: false, duration: 5000 }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeFalsy();
     });
 
     it('should not render progress bar when duration is 0', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 0 })
-      );
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 0 }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
-      const progressContainer = compiled.querySelector('.h-1');
+      const progressContainer = compiled.querySelector('[class*="h-0.5"]');
       expect(progressContainer).toBeFalsy();
     });
 
     it('should start progress at 100%', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 5000 })
-      );
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 5000 }));
       fixture.detectChanges();
 
       expect(component.progress()).toBe(100);
     });
 
-    it('should decrease progress over time', fakeAsync(() => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 1000 })
-      );
+    it('should decrease progress over time', () => {
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
       expect(component.progress()).toBe(100);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
       expect(component.progress()).toBeLessThan(100);
       expect(component.progress()).toBeGreaterThan(0);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
       expect(component.progress()).toBeCloseTo(0, 1);
-    }));
+    });
   });
 
   describe('Pause on hover', () => {
-    it('should pause progress on mouse enter', fakeAsync(() => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 1000 })
-      );
+    it('should pause progress on mouse enter', () => {
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       component.onMouseEnter();
-      tick(200);
+      vi.advanceTimersByTime(200);
 
       // Progress should not change while paused
       expect(component.progress()).toBe(progressBefore);
-    }));
-
-    it('should resume progress on mouse leave', fakeAsync(() => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 1000 })
-      );
+    });
+    it('should resume progress on mouse leave', () => {
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
       component.onMouseEnter();
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       component.onMouseLeave();
-      tick(200);
+      vi.advanceTimersByTime(200);
 
       // Progress should resume
       expect(component.progress()).toBeLessThan(progressBefore);
-    }));
+    });
   });
 
   describe('Events', () => {
     it('should emit dismiss event when dismiss button clicked', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ dismissible: true })
-      );
+      fixture.componentRef.setInput('config', createToast({ dismissible: true }));
       fixture.detectChanges();
 
       let dismissed = false;
@@ -352,14 +299,14 @@ describe('OlToastComponent', () => {
     });
 
     it('should call onAction and emit dismiss when action button clicked', () => {
-      const actionSpy = jasmine.createSpy('onAction');
+      const actionSpy = vi.fn();
 
       fixture.componentRef.setInput(
         'config',
         createToast({
           actionLabel: 'Undo',
           onAction: actionSpy,
-        })
+        }),
       );
       fixture.detectChanges();
 
@@ -378,7 +325,7 @@ describe('OlToastComponent', () => {
         createToast({
           actionLabel: 'Undo',
           onAction: undefined,
-        })
+        }),
       );
       fixture.detectChanges();
 
@@ -393,83 +340,62 @@ describe('OlToastComponent', () => {
 
   describe('Styling', () => {
     it('should apply success classes', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'success' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'success' }));
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-emerald-50');
-      expect(classes).toContain('text-emerald-900');
+      expect(classes).toContain('bg-success-soft');
+      expect(classes).toContain('text-fg-success-strong');
     });
 
     it('should apply danger classes', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'danger' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'danger' }));
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-rose-50');
-      expect(classes).toContain('text-rose-900');
+      expect(classes).toContain('bg-danger-soft');
+      expect(classes).toContain('text-fg-danger-strong');
     });
 
     it('should apply warning classes', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'warning' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'warning' }));
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-amber-50');
-      expect(classes).toContain('text-amber-900');
+      expect(classes).toContain('bg-warning-soft');
+      expect(classes).toContain('text-fg-warning');
     });
 
     it('should apply info classes', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'info' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'info' }));
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-blue-50');
-      expect(classes).toContain('text-blue-900');
+      expect(classes).toContain('bg-brand-softer');
+      expect(classes).toContain('text-fg-brand-strong');
     });
 
     it('should apply neutral classes by default', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'neutral' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'neutral' }));
       fixture.detectChanges();
 
       const classes = component.toastClasses();
-      expect(classes).toContain('bg-white');
-      expect(classes).toContain('text-gray-900');
+      expect(classes).toContain('bg-neutral-primary-medium');
+      expect(classes).toContain('text-heading');
     });
 
     it('should apply progress bar color based on type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'success' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'success' }));
       fixture.detectChanges();
 
       const progressClasses = component.progressBarClasses();
-      expect(progressClasses).toContain('bg-emerald-600');
+      expect(progressClasses).toContain('bg-success-strong');
     });
   });
 
   describe('ARIA attributes', () => {
     it('should set aria-live to assertive for danger type', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'danger' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'danger' }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
@@ -478,10 +404,7 @@ describe('OlToastComponent', () => {
     });
 
     it('should set aria-live to polite for non-danger types', () => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ type: 'success' })
-      );
+      fixture.componentRef.setInput('config', createToast({ type: 'success' }));
       fixture.detectChanges();
 
       const compiled = fixture.nativeElement;
@@ -500,35 +423,28 @@ describe('OlToastComponent', () => {
   });
 
   describe('Lifecycle', () => {
-    it('should start progress on init', fakeAsync(() => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 1000 })
-      );
+    it('should start progress on init', () => {
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
       expect(component.progress()).toBe(100);
 
-      tick(500);
+      vi.advanceTimersByTime(500);
 
       expect(component.progress()).toBeLessThan(100);
-    }));
-
-    it('should clear interval on destroy', fakeAsync(() => {
-      fixture.componentRef.setInput(
-        'config',
-        createToast({ showProgress: true, duration: 1000 })
-      );
+    });
+    it('should clear interval on destroy', () => {
+      fixture.componentRef.setInput('config', createToast({ showProgress: true, duration: 1000 }));
       fixture.detectChanges();
 
-      tick(200);
+      vi.advanceTimersByTime(200);
       const progressBefore = component.progress();
 
       fixture.destroy();
-      tick(500);
+      vi.advanceTimersByTime(500);
 
       // Progress should not change after destroy
       expect(component.progress()).toBe(progressBefore);
-    }));
+    });
   });
 });

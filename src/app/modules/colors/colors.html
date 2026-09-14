@@ -1,83 +1,155 @@
 <div class="min-h-screen bg-neutral-primary text-body p-8">
   <div class="max-w-7xl mx-auto space-y-12">
-    
     <!-- Header & Theme Toggle -->
     <header class="flex justify-between items-start border-b border-default pb-6">
       <div class="space-y-2">
-        <p class="text-xs font-bold tracking-wider text-fg-brand uppercase">DESIGN SYSTEM PRIMITIVES & THEME</p>
+        <p class="text-xs font-bold tracking-wider text-fg-brand uppercase">
+          DESIGN SYSTEM PRIMITIVES & THEME
+        </p>
         <h1 class="text-4xl font-extrabold text-heading">Ôn Luyện Design System</h1>
         <p class="text-body-subtle text-base">
-          Trực quan hóa toàn bộ 19 Dải Màu Primitives, Layout Spacing, Border Radius & Semantic Theme Tokens.
+          Trực quan hóa toàn bộ 19 Dải Màu Primitives, Layout Spacing, Border Radius & Semantic
+          Theme Tokens.
         </p>
       </div>
 
       <!-- Dark / Light Toggle Button -->
-      <button 
-        (click)="toggleTheme()" 
-        class="px-4 py-2.5 rounded-xl border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
+      <button
+        (click)="toggleTheme()"
+        class="px-4 py-2.5 rounded-md border border-default bg-neutral-secondary text-heading hover:bg-neutral-tertiary font-medium text-sm flex items-center gap-2 cursor-pointer shadow-sm"
       >
-        <ol-icon [name]="isDarkMode ? 'sun' : 'moon'" size="sm" [class.text-yellow-400]="isDarkMode" />
+        <ol-icon
+          [name]="isDarkMode ? 'sun' : 'moon'"
+          size="sm"
+          [class.text-yellow-400]="isDarkMode"
+        />
         <span>{{ isDarkMode ? 'Dark Mode' : 'Light Mode' }}</span>
       </button>
     </header>
 
     <!-- 1. Layout & Spacing Showcase -->
     <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-heading">1. Layout, Spacing, Radius & Shadow Primitives</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-neutral-secondary border border-default rounded-2xl shadow-sm">
-        
+      <h2 class="text-2xl font-bold text-heading">
+        1. Layout, Spacing, Radius & Shadow Primitives
+      </h2>
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-neutral-secondary border border-default rounded-lg shadow-sm"
+      >
         <!-- Border Radius Scale -->
         <div class="space-y-3">
-          <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Border Radius Tokens</h3>
+          <h3 class="text-sm font-bold text-heading uppercase tracking-wider">
+            Border Radius Tokens
+          </h3>
           <div class="flex flex-wrap gap-3 items-center">
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-xs">rounded-xs (2px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-sm">rounded-sm (4px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md">rounded-md (6px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-lg">rounded-lg (8px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-xl">rounded-xl (12px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-2xl">rounded-2xl (16px)</div>
-            <div class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-3xl">rounded-3xl (24px)</div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-xs"
+            >
+              rounded-xs (2px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-sm"
+            >
+              rounded-sm (4px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md"
+            >
+              rounded-md (6px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-lg"
+            >
+              rounded-lg (8px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md"
+            >
+              rounded-md (12px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-md"
+            >
+              rounded-md (24px)
+            </div>
+            <div
+              class="px-3 py-2 bg-neutral-primary border border-default text-xs font-mono text-heading rounded-3xl"
+            >
+              rounded-3xl (32px)
+            </div>
           </div>
         </div>
 
         <!-- Custom Spacing Scale -->
         <div class="space-y-3">
-          <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Custom Spacing Scale (Half steps)</h3>
+          <h3 class="text-sm font-bold text-heading uppercase tracking-wider">
+            Custom Spacing Scale (Half steps)
+          </h3>
           <div class="flex flex-wrap gap-3 items-center">
-            <div class="p-1.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">p-1.5 (6px)</div>
-            <div class="p-2.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">p-2.5 (10px)</div>
-            <div class="p-3.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">p-3.5 (14px)</div>
-            <div class="p-4.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">p-4.5 (18px)</div>
+            <div class="p-1.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">
+              p-1.5 (6px)
+            </div>
+            <div class="p-2.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">
+              p-2.5 (10px)
+            </div>
+            <div class="p-3.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">
+              p-3.5 (14px)
+            </div>
+            <div class="p-4.5 bg-brand-soft text-fg-brand text-xs font-mono rounded-md">
+              p-4.5 (18px)
+            </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- 2. Semantic Component Kit Preview -->
     <section class="space-y-4">
       <h2 class="text-2xl font-bold text-heading">2. Component Kit Preview (Semantic Tokens)</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-neutral-secondary border border-default rounded-2xl shadow-sm">
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-neutral-secondary border border-default rounded-lg shadow-sm"
+      >
         <div class="space-y-3">
           <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Buttons</h3>
           <div class="flex flex-wrap gap-2">
-            <button class="px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-strong cursor-pointer">Brand Solid</button>
-            <button class="px-4 py-2 bg-brand-soft text-fg-brand text-sm font-medium rounded-lg hover:bg-brand-medium cursor-pointer">Brand Soft</button>
-            <button class="px-4 py-2 border border-default bg-neutral-primary text-heading text-sm font-medium rounded-lg hover:bg-neutral-tertiary cursor-pointer">Outline</button>
+            <button
+              class="px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-strong cursor-pointer"
+            >
+              Brand Solid
+            </button>
+            <button
+              class="px-4 py-2 bg-brand-soft text-fg-brand text-sm font-medium rounded-lg hover:bg-brand-medium cursor-pointer"
+            >
+              Brand Soft
+            </button>
+            <button
+              class="px-4 py-2 border border-default bg-neutral-primary text-heading text-sm font-medium rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+            >
+              Outline
+            </button>
           </div>
         </div>
 
         <div class="space-y-3">
           <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Status Badges</h3>
           <div class="flex flex-wrap gap-2 items-center pt-1">
-            <span class="px-3 py-1 bg-brand-softer text-fg-brand border border-brand-subtle rounded-full text-xs font-semibold">Brand Badge</span>
-            <span class="px-3 py-1 bg-neutral-primary text-heading border border-default rounded-full text-xs font-semibold">Neutral Badge</span>
+            <span
+              class="px-3 py-1 bg-brand-softer text-fg-brand border border-brand-subtle rounded-full text-xs font-semibold"
+              >Brand Badge</span
+            >
+            <span
+              class="px-3 py-1 bg-neutral-primary text-heading border border-default rounded-full text-xs font-semibold"
+              >Neutral Badge</span
+            >
           </div>
         </div>
 
         <div class="space-y-3">
           <h3 class="text-sm font-bold text-heading uppercase tracking-wider">Form Inputs</h3>
-          <input type="text" placeholder="name@onluyen.vn" class="w-full px-3.5 py-2 bg-neutral-primary border border-default text-heading rounded-lg text-sm focus:outline-hidden focus:border-brand-light placeholder:text-body-subtle" />
+          <input
+            type="text"
+            placeholder="name@onluyen.vn"
+            class="w-full px-3.5 py-2 bg-neutral-primary border border-default text-heading rounded-lg text-sm focus:outline-hidden focus:border-brand-light placeholder:text-body-subtle"
+          />
         </div>
       </div>
     </section>
@@ -85,7 +157,9 @@
     <!-- 3A. Ôn Luyện Design System Colors (From Figma) -->
     <section class="space-y-6">
       <div class="border-b border-default pb-4">
-        <h2 class="text-2xl font-bold text-heading">3A. Ôn Luyện Design System Colors (8 Thang Màu Từ Figma)</h2>
+        <h2 class="text-2xl font-bold text-heading">
+          3A. Ôn Luyện Design System Colors (8 Thang Màu Từ Figma)
+        </h2>
         <p class="text-body-subtle text-sm">
           Các màu chính của Ôn Luyện được customize từ Figma Design System.
           <span class="text-fg-warning font-semibold">Chỉ dùng các màu này trong sản phẩm.</span>
@@ -94,173 +168,600 @@
 
       <!-- 1. Brand (Thương hiệu) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Brand · Thương hiệu <span class="text-body-subtle font-normal text-xs ml-2">colors/brand/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Brand · Thương hiệu
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/brand/*</span>
+        </h3>
         <div class="grid grid-cols-12 gap-2">
-          <div class="h-14 rounded-lg bg-brand-50 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-brand-100 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-brand-200 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-brand-300 flex items-center justify-center text-xs font-bold text-slate-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-brand-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-brand-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-brand-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-brand-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-brand-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-brand-850 flex items-center justify-center text-xs font-bold text-white shadow-xs">850</div>
-          <div class="h-14 rounded-lg bg-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-brand-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-brand-50 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-100 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-200 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-300 flex items-center justify-center text-xs font-bold text-gray-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-850 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            850
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 2. Gray (Trung tính) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Gray · Trung tính <span class="text-body-subtle font-normal text-xs ml-2">colors/gray/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Gray · Trung tính
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/gray/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-gray-300 flex items-center justify-center text-xs font-bold text-gray-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-gray-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-gray-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-gray-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-gray-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-gray-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-gray-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-gray-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-300 flex items-center justify-center text-xs font-bold text-gray-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 3. Emerald (Thành công) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Emerald · Thành công <span class="text-body-subtle font-normal text-xs ml-2">colors/emerald/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Emerald · Thành công
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/emerald/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-emerald-50 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-emerald-200 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-emerald-300 flex items-center justify-center text-xs font-bold text-emerald-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-emerald-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-emerald-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-emerald-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-emerald-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-emerald-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-emerald-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-emerald-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-emerald-50 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-100 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-200 flex items-center justify-center text-xs font-bold text-emerald-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-300 flex items-center justify-center text-xs font-bold text-emerald-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-emerald-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 4. Rose (Nguy hiểm) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Rose · Nguy hiểm <span class="text-body-subtle font-normal text-xs ml-2">colors/rose/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Rose · Nguy hiểm
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/rose/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-rose-50 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-rose-100 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-rose-200 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-rose-300 flex items-center justify-center text-xs font-bold text-rose-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-rose-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-rose-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-rose-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-rose-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-rose-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-rose-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-rose-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-rose-50 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-100 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-200 flex items-center justify-center text-xs font-bold text-rose-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-300 flex items-center justify-center text-xs font-bold text-rose-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-rose-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 5. Orange (Cảnh báo) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Orange · Cảnh báo <span class="text-body-subtle font-normal text-xs ml-2">colors/orange/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Orange · Cảnh báo
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/orange/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-orange-50 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-orange-200 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-orange-300 flex items-center justify-center text-xs font-bold text-orange-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-orange-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-orange-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-orange-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-orange-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-orange-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-orange-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-orange-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-orange-50 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-200 flex items-center justify-center text-xs font-bold text-orange-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-300 flex items-center justify-center text-xs font-bold text-orange-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-orange-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 6. Amber (Vàng nhấn) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Amber · Vàng nhấn <span class="text-body-subtle font-normal text-xs ml-2">colors/amber/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Amber · Vàng nhấn
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/amber/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-amber-50 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-amber-100 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-amber-200 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-amber-300 flex items-center justify-center text-xs font-bold text-amber-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-amber-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-amber-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-amber-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-amber-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-amber-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-amber-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-amber-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-amber-50 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-100 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-200 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-300 flex items-center justify-center text-xs font-bold text-amber-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 7. Sky (Xanh phụ trợ) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Sky · Xanh phụ trợ <span class="text-body-subtle font-normal text-xs ml-2">colors/sky/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Sky · Xanh phụ trợ
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/sky/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-sky-50 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-sky-200 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-sky-300 flex items-center justify-center text-xs font-bold text-sky-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-sky-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-sky-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-sky-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-sky-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-sky-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-sky-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-sky-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-sky-50 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-100 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-200 flex items-center justify-center text-xs font-bold text-sky-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-300 flex items-center justify-center text-xs font-bold text-sky-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-sky-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 7. Pink (Hồng - Phân loại môn học) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Pink · Hồng <span class="text-body-subtle font-normal text-xs ml-2">colors/pink/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Pink · Hồng <span class="text-body-subtle font-normal text-xs ml-2">colors/pink/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-pink-50 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-pink-100 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-pink-200 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-pink-300 flex items-center justify-center text-xs font-bold text-pink-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-pink-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-pink-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-pink-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-pink-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-pink-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-pink-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-pink-50 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-100 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-200 flex items-center justify-center text-xs font-bold text-pink-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-300 flex items-center justify-center text-xs font-bold text-pink-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-pink-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
       <!-- 9. Indigo (Tím - Phân loại môn học) -->
       <div class="space-y-2">
-        <h3 class="text-sm font-bold text-heading">Indigo · Tím <span class="text-body-subtle font-normal text-xs ml-2">colors/indigo/*</span></h3>
+        <h3 class="text-sm font-bold text-heading">
+          Indigo · Tím
+          <span class="text-body-subtle font-normal text-xs ml-2">colors/indigo/*</span>
+        </h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-indigo-200 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-indigo-300 flex items-center justify-center text-xs font-bold text-indigo-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-indigo-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-indigo-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-indigo-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-indigo-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-indigo-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-indigo-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-200 flex items-center justify-center text-xs font-bold text-indigo-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-300 flex items-center justify-center text-xs font-bold text-indigo-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-indigo-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
-
     </section>
 
     <!-- 3B. Tailwind Default Colors (Reference Only) -->
     <section class="space-y-6">
       <div class="border-b border-default pb-4">
-        <h2 class="text-2xl font-bold text-heading">3B. Tailwind CSS Default Colors (14 Thang Màu Tham Khảo)</h2>
+        <h2 class="text-2xl font-bold text-heading">
+          3B. Tailwind CSS Default Colors (14 Thang Màu Tham Khảo)
+        </h2>
         <p class="text-body-subtle text-sm">
           Các màu chuẩn Tailwind CSS, giữ lại để tham khảo hoặc dùng cho prototyping.
           <span class="text-body-subtle italic">Không dùng trong sản phẩm chính thức.</span>
@@ -271,17 +772,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Slate</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-slate-50 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-slate-300 flex items-center justify-center text-xs font-bold text-slate-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-slate-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-slate-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-slate-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-slate-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-slate-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-slate-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-gray-50 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-300 flex items-center justify-center text-xs font-bold text-gray-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-gray-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -289,17 +834,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Zinc</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-zinc-50 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-zinc-100 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-zinc-200 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-zinc-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-zinc-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-zinc-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-zinc-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-zinc-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-zinc-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-zinc-50 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-100 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-200 flex items-center justify-center text-xs font-bold text-zinc-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-zinc-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -307,17 +896,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Stone</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-stone-50 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-stone-100 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-stone-200 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-stone-300 flex items-center justify-center text-xs font-bold text-stone-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-stone-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-stone-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-stone-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-stone-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-stone-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-stone-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-stone-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-stone-50 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-100 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-200 flex items-center justify-center text-xs font-bold text-stone-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-300 flex items-center justify-center text-xs font-bold text-stone-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-stone-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -325,17 +958,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Red</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-red-50 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-red-100 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-red-200 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-red-300 flex items-center justify-center text-xs font-bold text-red-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-red-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-red-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-red-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-red-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-red-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-red-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-red-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-red-50 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-100 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-200 flex items-center justify-center text-xs font-bold text-red-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-300 flex items-center justify-center text-xs font-bold text-red-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-red-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -343,17 +1020,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Amber</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-amber-50 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-amber-100 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-amber-200 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-amber-300 flex items-center justify-center text-xs font-bold text-amber-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-amber-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-amber-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-amber-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-amber-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-amber-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-amber-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-amber-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-amber-50 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-100 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-200 flex items-center justify-center text-xs font-bold text-amber-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-300 flex items-center justify-center text-xs font-bold text-amber-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-amber-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -361,17 +1082,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Yellow</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-yellow-50 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-yellow-100 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-yellow-200 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-yellow-300 flex items-center justify-center text-xs font-bold text-yellow-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-yellow-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-yellow-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-yellow-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-yellow-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-yellow-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-yellow-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-yellow-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-yellow-50 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-100 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-200 flex items-center justify-center text-xs font-bold text-yellow-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-300 flex items-center justify-center text-xs font-bold text-yellow-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-yellow-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -379,17 +1144,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Lime</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-lime-50 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-lime-100 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-lime-200 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-lime-300 flex items-center justify-center text-xs font-bold text-lime-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-lime-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-lime-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-lime-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-lime-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-lime-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-lime-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-lime-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-lime-50 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-100 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-200 flex items-center justify-center text-xs font-bold text-lime-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-300 flex items-center justify-center text-xs font-bold text-lime-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-lime-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -397,17 +1206,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Green</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-green-50 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-green-100 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-green-200 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-green-300 flex items-center justify-center text-xs font-bold text-green-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-green-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-green-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-green-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-green-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-green-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-green-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-green-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-green-50 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-100 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-200 flex items-center justify-center text-xs font-bold text-green-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-300 flex items-center justify-center text-xs font-bold text-green-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-green-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -415,17 +1268,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Teal</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-teal-50 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-teal-200 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-teal-300 flex items-center justify-center text-xs font-bold text-teal-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-teal-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-teal-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-teal-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-teal-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-teal-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-teal-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-teal-50 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-100 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-200 flex items-center justify-center text-xs font-bold text-teal-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-300 flex items-center justify-center text-xs font-bold text-teal-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-teal-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -433,17 +1330,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Cyan</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-cyan-50 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-cyan-100 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-cyan-200 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-cyan-300 flex items-center justify-center text-xs font-bold text-cyan-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-cyan-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-cyan-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-cyan-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-cyan-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-cyan-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-cyan-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-cyan-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-cyan-50 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-100 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-200 flex items-center justify-center text-xs font-bold text-cyan-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-300 flex items-center justify-center text-xs font-bold text-cyan-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-cyan-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -451,17 +1392,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Blue</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-blue-50 flex items-center justify-center text-xs font-bold text-blue-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-blue-100 flex items-center justify-center text-xs font-bold text-blue-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-blue-200 flex items-center justify-center text-xs font-bold text-blue-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-blue-300 flex items-center justify-center text-xs font-bold text-blue-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-blue-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-blue-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-blue-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-blue-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-blue-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-blue-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-blue-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-brand-50 flex items-center justify-center text-xs font-bold text-brand-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-100 flex items-center justify-center text-xs font-bold text-brand-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-200 flex items-center justify-center text-xs font-bold text-brand-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-300 flex items-center justify-center text-xs font-bold text-brand-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-brand-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -469,17 +1454,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Violet</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-violet-50 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-violet-100 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-violet-200 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-violet-300 flex items-center justify-center text-xs font-bold text-violet-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-violet-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-violet-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-violet-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-violet-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-violet-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-violet-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-violet-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-violet-50 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-100 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-200 flex items-center justify-center text-xs font-bold text-violet-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-300 flex items-center justify-center text-xs font-bold text-violet-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-violet-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -487,17 +1516,61 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Purple</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-purple-50 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-purple-100 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-purple-200 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-purple-300 flex items-center justify-center text-xs font-bold text-purple-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-purple-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-purple-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-purple-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-purple-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-purple-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-purple-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-purple-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-purple-50 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-100 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-200 flex items-center justify-center text-xs font-bold text-purple-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-300 flex items-center justify-center text-xs font-bold text-purple-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-purple-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
 
@@ -505,21 +1578,63 @@
       <div class="space-y-2">
         <h3 class="text-sm font-bold text-heading capitalize">Fuchsia</h3>
         <div class="grid grid-cols-11 gap-2">
-          <div class="h-14 rounded-lg bg-fuchsia-50 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs">50</div>
-          <div class="h-14 rounded-lg bg-fuchsia-100 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs">100</div>
-          <div class="h-14 rounded-lg bg-fuchsia-200 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs">200</div>
-          <div class="h-14 rounded-lg bg-fuchsia-300 flex items-center justify-center text-xs font-bold text-fuchsia-800 shadow-xs">300</div>
-          <div class="h-14 rounded-lg bg-fuchsia-400 flex items-center justify-center text-xs font-bold text-white shadow-xs">400</div>
-          <div class="h-14 rounded-lg bg-fuchsia-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">500</div>
-          <div class="h-14 rounded-lg bg-fuchsia-600 flex items-center justify-center text-xs font-bold text-white shadow-xs">600</div>
-          <div class="h-14 rounded-lg bg-fuchsia-700 flex items-center justify-center text-xs font-bold text-white shadow-xs">700</div>
-          <div class="h-14 rounded-lg bg-fuchsia-800 flex items-center justify-center text-xs font-bold text-white shadow-xs">800</div>
-          <div class="h-14 rounded-lg bg-fuchsia-900 flex items-center justify-center text-xs font-bold text-white shadow-xs">900</div>
-          <div class="h-14 rounded-lg bg-fuchsia-950 flex items-center justify-center text-xs font-bold text-white shadow-xs">950</div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-50 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs"
+          >
+            50
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-100 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs"
+          >
+            100
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-200 flex items-center justify-center text-xs font-bold text-fuchsia-700 shadow-xs"
+          >
+            200
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-300 flex items-center justify-center text-xs font-bold text-fuchsia-800 shadow-xs"
+          >
+            300
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-400 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            400
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-500 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            500
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-600 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            600
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-700 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            700
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-800 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            800
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-900 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            900
+          </div>
+          <div
+            class="h-14 rounded-lg bg-fuchsia-950 flex items-center justify-center text-xs font-bold text-white shadow-xs"
+          >
+            950
+          </div>
         </div>
       </div>
-
     </section>
-
   </div>
 </div>

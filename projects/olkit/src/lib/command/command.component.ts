@@ -1,0 +1,208 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { EmptyComponent } from '../empty/empty.component';
+import { IconComponent } from '../icon/icon.component';
+import { FocusTrapService } from '../shared/services/focus-trap.service';
+
+/** Một lệnh trong bảng. `keywords` để tìm được bằng từ khác với chữ hiển thị. */
+export interface CommandItem {
+  id: string;
+  label: string;
+  icon?: string;
+  /** Chữ phụ bên phải: đường dẫn, phím tắt, phân loại. */
+  hint?: string;
+  keywords?: string[];
+  disabled?: boolean;
+}
+
+export interface CommandGroup {
+  label: string;
+  items: CommandItem[];
+}
+
+/**
+ * Bỏ dấu tiếng Việt để gõ không dấu vẫn tìm ra.
+ *
+ * Phải xử lý `đ`/`Đ` riêng: chúng KHÔNG phải `d` cộng dấu phụ nên `NFD` không
+ * tách ra được, `đăng nhập` sẽ không khớp `dang nhap` nếu bỏ bước này.
+ */
+export function boDau(chu: string): string {
+  return chu
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+/**
+ * Bảng lệnh ⌘K — gõ để tìm rồi nhảy thẳng tới nơi cần.
+ *
+ * Chưa có node Figma. Lý do viết: docs app đã có ô tìm kiếm kèm nhãn ⌘K trên
+ * thanh đầu trang, nhưng chú thích trong mã ghi thẳng "Search bar mockup" —
+ * `<input>` đó không có một binding nào (0 binding, trong khi cùng file có 24
+ * chỗ khác thì có). Giao diện hứa một phím tắt không tồn tại.
+ *
+ * Lọc theo chữ ĐÃ BỎ DẤU cả hai phía, nên gõ "dang nhap" ra "Đăng nhập".
+ *
+ * Dựng lớp phủ riêng chứ không bọc `ol-modal`: bảng lệnh không có thanh tiêu
+ * đề, không có chân, và phải dính sát đỉnh màn hình — bọc modal rồi tắt hết
+ * phần thừa còn dài hơn tự dựng. Bẫy focus thì dùng lại `FocusTrapService`.
+ */
+@Component({
+  selector: 'ol-command',
+  standalone: true,
+  imports: [IconComponent, EmptyComponent],
+  templateUrl: './command.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CommandComponent {
+  private readonly focusTrap = inject(FocusTrapService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+
+  readonly isOpen = model<boolean>(false);
+
+  /** Bắt ⌘K (macOS) và Ctrl+K. Tắt đi nếu nơi gọi tự quản phím tắt. */
+  readonly hotkey = input<boolean>(true);
+
+  readonly placeholder = input<string>('Tìm lệnh, trang, thiết lập…');
+  readonly emptyText = input<string>('Không tìm thấy kết quả');
+  readonly groups = input<CommandGroup[]>([]);
+
+  readonly select = output<CommandItem>();
+  readonly closed = output<void>();
+
+  readonly query = signal('');
+  readonly activeIndex = signal(0);
+
+  /** Nhóm sau khi lọc; nhóm rỗng bị bỏ hẳn để không còn tiêu đề trơ trọi. */
+  readonly filteredGroups = computed<CommandGroup[]>(() => {
+    const tim = boDau(this.query().trim());
+    if (!tim) return this.groups();
+
+    return this.groups()
+      .map((g) => ({
+        label: g.label,
+        items: g.items.filter((it) =>
+          [it.label, it.hint ?? '', ...(it.keywords ?? [])].some((t) => boDau(t).includes(tim)),
+        ),
+      }))
+      .filter((g) => g.items.length > 0);
+  });
+
+  /** Danh sách phẳng để phím mũi tên đi xuyên nhóm. Bỏ mục đã khoá. */
+  readonly flatItems = computed<CommandItem[]>(() =>
+    this.filteredGroups()
+      .flatMap((g) => g.items)
+      .filter((it) => !it.disabled),
+  );
+
+  readonly activeId = computed(() => this.flatItems()[this.activeIndex()]?.id ?? null);
+
+  constructor() {
+    effect(() => {
+      const el = this.panel()?.nativeElement;
+      if (this.isOpen() && el) {
+        this.focusTrap.trap(el);
+        queueMicrotask(() => this.searchInput()?.nativeElement.focus());
+      } else {
+        this.focusTrap.release();
+      }
+    });
+
+    // Danh sách đổi thì con trỏ phải quay về đầu, nếu không nó trỏ ra ngoài mảng.
+    effect(() => {
+      this.filteredGroups();
+      this.activeIndex.set(0);
+    });
+
+    this.destroyRef.onDestroy(() => this.focusTrap.release());
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onGlobalKeydown(event: KeyboardEvent): void {
+    if (!this.hotkey()) return;
+    if (event.key !== 'k' && event.key !== 'K') return;
+    if (!event.metaKey && !event.ctrlKey) return;
+
+    event.preventDefault();
+    this.toggle();
+  }
+
+  open(): void {
+    this.query.set('');
+    this.activeIndex.set(0);
+    this.isOpen.set(true);
+  }
+
+  close(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.closed.emit();
+  }
+
+  toggle(): void {
+    this.isOpen() ? this.close() : this.open();
+  }
+
+  onQueryInput(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
+  }
+
+  onKeydown(event: KeyboardEvent): void {
+    const items = this.flatItems();
+
+    switch (event.key) {
+      case 'Escape':
+        event.preventDefault();
+        this.close();
+        return;
+      case 'ArrowDown':
+        event.preventDefault();
+        if (items.length) this.activeIndex.set((this.activeIndex() + 1) % items.length);
+        return;
+      case 'ArrowUp':
+        event.preventDefault();
+        if (items.length)
+          this.activeIndex.set((this.activeIndex() - 1 + items.length) % items.length);
+        return;
+      case 'Enter': {
+        event.preventDefault();
+        const item = items[this.activeIndex()];
+        if (item) this.onSelect(item);
+        return;
+      }
+    }
+  }
+
+  onSelect(item: CommandItem): void {
+    if (item.disabled) return;
+    this.select.emit(item);
+    this.close();
+  }
+
+  /** Con trỏ nhảy theo chuột để bàn phím và chuột không đánh nhau. */
+  onItemHover(item: CommandItem): void {
+    const i = this.flatItems().findIndex((it) => it.id === item.id);
+    if (i >= 0) this.activeIndex.set(i);
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.close();
+  }
+}

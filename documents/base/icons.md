@@ -1,96 +1,65 @@
-# KIẾN TRÚC & HƯỚNG DẪN HỆ THỐNG BIỂU TƯỢNG (ICON SYSTEM) - OLKIT
+# KIẾN TRÚC & HƯỚNG DẪN HỆ THỐNG BIỂU TƯỢNG (ICON SYSTEM) — OLKIT
 
-Tài liệu này ghi nhớ toàn bộ thiết kế kiến trúc, cách thức hoạt động và quy chuẩn sử dụng hệ thống Icon trong **Ôn Luyện Design System (OlKit)**.
+Tài liệu mô tả cách hệ thống icon của **Ôn Luyện Design System (OlKit)** đang
+hoạt động, dành cho người dùng thư viện và người bảo trì nó.
 
----
-
-## 1. VẤN ĐỀ & MỤC TIÊU KIẾN TRÚC
-
-### 1.1. Vấn đề của mô hình lưu trữ tập trung (Monolithic `icons.data.ts`)
-* Khi số lượng biểu tượng trong Figma lên tới **hàng nghìn icon**, nếu lưu toàn bộ vector paths vào một file TypeScript (`icons.data.ts`), file này sẽ phình to hàng chục MBs.
-* Gây nặng bundle JavaScript ban đầu của ứng dụng kể cả khi trang web chỉ dùng 2-3 icon.
-* Bất tiện cho Developer (DX) nếu phải `import { olIconSearch, olIconUser } from '...'` lắt nhắt từng icon trong file `.ts`.
-
-### 1.2. Mục tiêu của kiến trúc Dynamic SVG Loader & In-Memory Cache
-1. **Developer Experience (DX) tối thượng**: Trong template HTML, chỉ cần viết trực tiếp tên icon (ví dụ: `<ol-icon name="search" />`), **hoàn toàn không cần import từng hằng số icon trong TypeScript**.
-2. **Bundle JS nhẹ tuyệt đối**: File JS bundle của thư viện không chứa mã vector của hàng nghìn icon, bundle size giữ ở mức tối thiểu.
-3. **Hiệu năng cao với In-Memory Cache (RAM)**: Mỗi file icon `.svg` chỉ tải qua mạng **đúng 1 lần duy nhất**. Sau đó được cache trực tiếp vào RAM trình duyệt để hiển thị tức thì (0ms) ở tất cả các lần sau.
-4. **Bảo trì & Mở rộng dễ dàng**: Designer xuất icon mới từ Figma chỉ cần đặt file `.svg` vào thư mục `public/icons/` là lập tức sử dụng được ngay trên toàn hệ thống mà không phải sửa code core library.
+> **Bản trước của tài liệu này mô tả một kiến trúc đã bị thay hoàn toàn**: nạp
+> từng file `.svg` qua HTTP từ thư mục `public/icons/`, dùng `setBasePath()` và
+> một hằng `OL_ICONS` duy nhất. Cả ba thứ đó đều **không còn tồn tại** —
+> `public/` đã bị xoá khỏi dự án. Nếu bạn đọc phải bản cũ ở đâu đó, bỏ qua nó.
 
 ---
 
-## 2. CƠ CHẾ HOẠT ĐỘNG (HOW IT WORKS)
+## 1. Kiến trúc hiện tại: registry nạp trễ, không có request mạng
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer (Template HTML)
-    participant Comp as <ol-icon name="search">
-    participant Service as OlIconService
-    participant Cache as In-Memory RAM Cache
-    participant Server as Static Assets (public/icons/)
+Icon **không** nạp qua HTTP. Toàn bộ SVG nằm trong mã nguồn thư viện, chia thành
+bốn bộ độc lập, mỗi bộ là một **chunk lazy** riêng.
 
-    Dev->>Comp: <ol-icon name="search" size="md" color="brand" />
-    Comp->>Service: getIcon('search')
-    Service->>Cache: Kiểm tra icon 'search' đã có trong RAM chưa?
-    
-    alt Đã có trong RAM Cache (Lần thứ 2 trở đi)
-        Cache-->>Service: Trả về SVG SafeHtml ngay lập tức (0ms)
-        Service-->>Comp: Render trực tiếp vào DOM
-    else Chưa có trong RAM Cache (Lần đầu tiên)
-        Service->>Server: fetch('icons/search.svg')
-        Server-->>Service: Trả về nội dung XML/SVG
-        Service->>Service: Làm sạch & DomSanitizer.bypassSecurityTrustHtml()
-        Service->>Cache: Lưu vào RAM Cache Map
-        Service-->>Comp: Render SVG vào DOM
-    end
+```
+projects/olkit/src/lib/icon/
+├── collections/<bộ>/*.icons.ts    # hằng SVG, tên VIẾT HOA
+├── registries/<bộ>.registry.ts    # bảng tra: khoá → () => hằng
+├── icon.service.ts                # OlIconService
+└── icon.component.ts              # <ol-icon>
 ```
 
----
+Bốn tầng, theo đúng thứ tự tra:
 
-## 3. CẤU TRÚC THƯ MỤC ASSETS ICON
+1. `src/assets/iconify/<bộ>/catalog.json` — **chỉ phục vụ trang `/icons`** và
+   playground. Không tham gia vào việc render icon trong ứng dụng.
+2. `collections/<bộ>/*.icons.ts` — chuỗi SVG, đặt tên hằng VIẾT HOA.
+3. `registries/<bộ>.registry.ts` — bảng tra khoá thường sang hằng, giá trị là
+   hàm `() => HANG` để chỉ nạp khi cần.
+4. `icon.service.ts` — nạp registry bằng `await import()`, giữ trong
+   `loadedRegistries` và một `Map` cache.
 
-Toàn bộ icon được tổ chức dạng các file `.svg` độc lập trong thư mục `public/icons/` (được cấu hình deploy tĩnh trực tiếp):
+Hệ quả quan trọng: **một bộ chưa được gọi tới thì không vào bundle.** Bộ solar
+nặng 10 MB nhưng dự án chỉ dùng vài icon olkit sẽ không phải tải nó.
 
-```text
-public/icons/
-├── file-types/                   # Biểu tượng định dạng tệp Ôn Luyện (Figma #4124:3689)
-│   ├── docx.svg
-│   ├── pdf.svg
-│   ├── xlsx.svg
-│   ├── pptx.svg
-│   ├── audio.svg
-│   ├── video.svg
-│   ├── photo.svg
-│   ├── zip.svg
-│   ├── 3d.svg
-│   └── code.svg
-├── onluyen-ai.svg                # Biểu tượng AI Ôn Luyện độc quyền
-├── onluyen-logo.svg              # Logo Ôn Luyện
-├── linear/                       # Bộ icon nét (Outline)
-│   ├── search.svg
-│   ├── user.svg
-│   ├── bell.svg
-│   ├── check.svg
-│   ├── chevron-down.svg
-│   └── ...
-├── bold/                         # Bộ icon đặc (Solid)
-│   ├── bell.svg
-│   ├── heart.svg
-│   ├── star.svg
-│   └── ...
-└── line-duotone/                 # Bộ icon 2 sắc độ (Duotone)
-    ├── speedometer-max.svg
-    ├── gas-station.svg
-    └── ...
-```
+### 1.1. Bốn bộ và số khoá
+
+| Bộ       |       Khoá | Có tiền tố | Khoá trần | Dung lượng `collections/` |
+| :------- | ---------: | ---------: | --------: | ------------------------: |
+| `olkit`  |        886 |        443 |       443 |                    536 KB |
+| `solar`  |      7.789 |      7.759 |        30 |                     10 MB |
+| `mynaui` |      2.675 |      2.658 |        17 |                    1,6 MB |
+| `lucide` |      1.829 |      1.829 |     **0** |                    692 KB |
+| **Tổng** | **13.179** |            |           |                           |
+
+`npm run check:icons` đọc đúng con số 13.179 này và chặn mọi tên icon gọi trong
+mã mà registry không có.
+
+**Vì sao `lucide` không có khoá trần**: 64 tên của Lucide trùng khoá trần của ba
+bộ kia. Sinh khoá trần cho Lucide sẽ đổi ngầm hình ở những chỗ đang gọi
+`name="check"`, tuỳ bộ nào nạp trước — hỏng im lặng, chỉ nhìn giao diện mới thấy.
+Vì vậy Lucide **bắt buộc gọi kèm tiền tố**: `name="lucide:check"`.
 
 ---
 
-## 4. HƯỚNG DẪN SỬ DỤNG CHO DEVELOPER
+## 2. Cách dùng
 
-### 4.1. Import Component
-Chỉ cần import `IconComponent` một lần duy nhất trong component hoặc module standalone:
+### 2.1. Import component
+
 ```typescript
 import { Component } from '@angular/core';
 import { IconComponent } from '@edmicro/olkit';
@@ -104,97 +73,93 @@ import { IconComponent } from '@edmicro/olkit';
 export class MyFeatureComponent {}
 ```
 
-### 4.2. Cú pháp sử dụng trong HTML Template
+### 2.2. Gọi trong template
 
-#### a. Gọi icon thông thường:
 ```html
+<!-- Tên trần: tra lần lượt olkit → solar → mynaui -->
 <ol-icon name="search" size="md" color="brand" />
-<ol-icon name="bell" size="lg" color="warning" />
 <ol-icon name="check-circle" color="success" />
+
+<!-- Tên có tiền tố: chỉ định đúng bộ, tránh trùng tên giữa các bộ -->
+<ol-icon name="solar:star-bold" />
+<ol-icon name="mynaui:box" />
+<ol-icon name="lucide:check" />
+<ol-icon name="olkit:3d" />
+
+<!-- Kích thước theo pixel -->
+<ol-icon name="medal-star" [size]="64" color="brand" />
 ```
 
-#### b. Gọi icon định dạng tệp Ôn Luyện:
-```html
-<ol-icon name="file-pdf" [size]="32" />
-<ol-icon name="file-docx" [size]="32" />
-<ol-icon name="file-xlsx" [size]="32" />
-<ol-icon name="file-zip" [size]="32" />
-```
+### 2.3. Bảng thuộc tính `<ol-icon>`
 
-#### c. Gọi icon theo biến thể Style (Bold, Duotone):
-```html
-<ol-icon name="heart" variant="bold" color="danger" />
-<ol-icon name="bell" variant="bold" color="brand" />
-<ol-icon name="speedometer-max" variant="line-duotone" />
-```
+| Input         | Kiểu                       | Mặc định     | Ý nghĩa                                                                                               |
+| :------------ | :------------------------- | :----------- | :---------------------------------------------------------------------------------------------------- |
+| `name`        | `string`                   | **bắt buộc** | Tên trần (`'search'`) hoặc có tiền tố (`'lucide:check'`).                                             |
+| `size`        | `IconSize`                 | `'md'`       | `xs` 14 · `sm` 16 · `md` 20 · `lg` 24 · `xl` 32 · `2xl` 40 · `3xl` 48, hoặc số pixel.                 |
+| `color`       | `IconColor`                | `'current'`  | `current` · `brand` · `primary` · `secondary` · `success` · `danger` · `warning` · `white` · `muted`. |
+| `variant`     | `IconVariant`              | `'linear'`   | Phong cách hiển thị.                                                                                  |
+| `strokeWidth` | `string \| number \| null` | `null`       | Độ dày nét stroke.                                                                                    |
 
-#### d. Kích thước tùy biến (Custom Pixel Size):
-```html
-<ol-icon name="onluyen-ai" [size]="48" />
-<ol-icon name="trophy" [size]="64" color="brand" />
-```
+Mặc định `color="current"` nghĩa là icon theo `currentColor` — thừa kế màu chữ
+của phần tử cha. Đây là lý do icon tự lật đúng ở chế độ tối mà không cần khai
+thêm gì.
 
 ---
 
-## 5. BẢNG THÔNG SỐ ĐẶC TẢ COMPONENT `<ol-icon>`
+## 3. Hai cách tra trong service
 
-| Thuộc tính (Input) | Kiểu dữ liệu | Mặc định | Ý nghĩa & Tùy chọn |
-| :--- | :--- | :--- | :--- |
-| `name` | `string` | *(Bắt buộc)* | Tên icon (ví dụ: `'search'`, `'file-pdf'`, `'user'`, `'bell'`). |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| number` | `'md'` (20px) | Kích thước chuẩn (`xs`: 14px, `sm`: 16px, `md`: 20px, `lg`: 24px, `xl`: 32px, `2xl`: 40px, `3xl`: 48px) hoặc số pixel bất kỳ (`[size]="28"`). |
-| `color` | `IconColor` | `'current'` | Màu semantic: `'brand'`, `'primary'`, `'secondary'`, `'success'`, `'danger'`, `'warning'`, `'muted'`, `'white'`, `'current'`. |
-| `variant` | `'linear' \| 'bold' \| 'line-duotone' \| 'file-type'` | `'linear'` | Phong cách hiển thị của icon. |
-| `strokeWidth` | `string \| number` | `null` | Độ dày nét stroke tùy chỉnh (`1.5`, `2`, `2.5`). |
+`OlIconService` có hai hàm, khác nhau ở chỗ **có nạp registry hay không**:
 
----
+| Hàm                           | Đồng bộ?           | Nạp registry?                                  |
+| :---------------------------- | :----------------- | :--------------------------------------------- |
+| `getIconSync(name, variant?)` | có                 | **không** — chỉ đọc registry đã nạp sẵn        |
+| `getIcon(name, variant?)`     | không (Observable) | có — `await import()` bộ tương ứng rồi tra lại |
 
-## 6. CƠ CHẾ KHI BUILD VÀ CÁC TÙY CHỌN TỐI ƯU DUNG LƯỢNG (BUNDLE SIZE OPTIONS)
+Nếu icon không hiện mà không có lỗi nào, nguyên nhân thường gặp là gọi
+`getIconSync` trước khi bộ chứa icon đó được nạp.
 
-### 6.1. Khi build thư viện `@edmicro/olkit` và ứng dụng cuối
-1. **Tree-Shaking tự động của Angular / ES Modules**:
-   - Thư viện `@edmicro/olkit` được đóng gói dưới dạng ES Module Standalone tiêu chuẩn.
-   - Nếu dự án của bạn **KHÔNG IMPORT** `IconComponent` (hoặc `OL_ICONS`), trình biên dịch (Vite / Esbuild / Webpack / Rollup) **sẽ tự động loại bỏ hoàn toàn (Tree-shake 100%)** module Icon và dữ liệu SVG khỏi bundle ứng dụng đầu ra.
-   - **Tác động dung lượng khi không dùng icon**: `0 KB` (Không ảnh hưởng đến bundle size).
+### 3.1. Cơ chế tra khoá
 
-2. **Khi có import `IconComponent`**:
-   - Toàn bộ vector SVG trong `OL_ICONS` được nén lại trong quá trình build production (khi nén Gzip/Brotli trên server chỉ còn ~**50 - 70 KB** cho hơn 400+ icon toàn hệ thống).
-   - Render 0ms tức thì, không phát sinh bất kỳ request mạng nào.
+Khoá cache trong `Map` có dạng `variant:name`, nhưng **đó chỉ là khoá cache**.
+Khi tra registry, service thử theo thứ tự: `registry[name]` → `registry[normName]`
+→ `registry[resolvedName]`. Vì vậy cả tên trần lẫn tên có tiền tố đều tra được,
+miễn registry có khoá tương ứng.
 
 ---
 
-### 6.2. Các tùy chọn làm nhẹ (Lightweight Options) theo từng nhu cầu
+## 4. Thêm icon mới
 
-#### Option 1: Không dùng Icon Library (Tree-shaking tự nhiên - 0 KB)
-* Nếu dự án không có nhu cầu dùng icon từ OlKit, chỉ cần **không import `IconComponent`**.
-* Các component khác như `ButtonComponent`, `ModalComponent`, `AlertComponent`, `ToastComponent`,... hoạt động hoàn toàn độc lập và không kéo theo icon.
+Icon **không** thêm bằng cách thả file `.svg` vào thư mục tĩnh nữa. Quy trình:
 
-#### Option 2: Dùng Inline SVG trực tiếp qua Slot / Projection (Tối ưu cực đại)
-* Tất cả các component của OlKit đều hỗ trợ `ng-content` slot cho icon:
-  ```html
-  <!-- Dùng thẳng thẻ svg inline tự chọn mà không cần qua <ol-icon> -->
-  <ol-button color="brand" size="md">
-    <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-    </svg>
-    Hoàn thành
-  </ol-button>
-  ```
-* Cách này giúp dự án chỉ chứa đúng 1 icon cần dùng, không cần qua Service hay registry.
+1. Thêm hằng SVG vào `collections/<bộ>/*.icons.ts` (tên hằng VIẾT HOA).
+2. Thêm khoá vào `registries/<bộ>.registry.ts`, trỏ tới hằng đó bằng
+   `() => HANG`.
+3. Nếu icon cần hiện trên trang `/icons`, thêm tên vào
+   `src/assets/iconify/<bộ>/catalog.json`.
+4. Chạy `npm run check:icons` để chắc không tạo ra tên ma.
 
-#### Option 3: Dùng Static SVG Files từ CDN / thư mục Public (Tải On-demand)
-* Đặt các file icon `.svg` vào thư mục tĩnh `public/icons/` hoặc CDN server.
-* `OlIconService` chỉ nạp đúng file SVG cần thiết qua HTTP khi icon xuất hiện trên màn hình, sau đó tự lưu vào RAM Cache:
-  ```html
-  <!-- Chỉ tải file public/icons/custom-search.svg khi trang được mở -->
-  <ol-icon name="custom-search" />
-  ```
-* Bundle JS của ứng dụng giữ ở mức 0 byte cho icon.
+Với cả một bộ icon mới, viết script sinh (xem `scripts/gen-lucide-icons.js` làm
+mẫu) thay vì thêm tay — script phải **chạy lại được nhiều lần cho ra file y
+hệt**.
 
 ---
 
-## 7. QUY TRÌNH THÊM ICON MỚI TỪ FIGMA
+## 5. Icon ma: hỏng im lặng
 
-Khi Designer bổ sung thêm icon mới trên Figma:
-1. Chọn icon trên Figma $\rightarrow$ Chuột phải $\rightarrow$ **Copy as SVG** (hoặc Export SVG).
-2. Lưu file vào thư mục `public/icons/` (ví dụ: `public/icons/my-new-icon.svg`).
-3. Trong HTML gõ ngay: `<ol-icon name="my-new-icon" />` $\rightarrow$ Trình duyệt tự động nạp và cache lại. Không cần build lại thư viện hay sửa file code TypeScript.
+Gọi `<ol-icon name="khong-ton-tai" />` **không báo lỗi gì** — không exception,
+không cảnh báo console, build vẫn xanh. Nó chỉ là một ô trống trên giao diện.
+
+`npm run check:icons` sinh ra để chặn đúng chuyện này: quét mọi lượt gọi icon
+trong mã và đối chiếu với registry. Guard mang sẵn hai đối chứng dương tách
+biệt — một cho việc đọc registry, một cho đường phát hiện — vì nếu đọc đúng mà
+mẫu quét hỏng thì nó vẫn in ĐẠT.
+
+Chạy guard này trước mỗi lần commit có đụng tên icon.
+
+---
+
+## 6. Dung lượng
+
+- Không import `IconComponent` → **0 KB**, tree-shake sạch.
+- Có import nhưng chỉ dùng vài icon → chỉ chunk của bộ chứa icon đó được tải.
+- Bốn bộ là bốn chunk lazy tách rời, không bộ nào kéo theo bộ nào.

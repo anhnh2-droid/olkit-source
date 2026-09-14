@@ -11,8 +11,20 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../../icon/icon.component';
 
-export type FloatingLabelVariant = 'outlined' | 'filled' | 'standard';
-export type FloatingLabelSize = 'sm' | 'md' | 'lg';
+/**
+ * Figma `ol-floating-label` #1149:50454 trục `Type` chỉ có
+ * `Default | With background | Bordered` — ánh xạ sang `outlined`/`filled`.
+ * `standard` không có trong thiết kế và template cũng **không có nhánh nào**
+ * cho nó (grep ra 0 lượt), nên truyền vào là ra y hệt `outlined`. Đã xoá.
+ */
+export type FloatingLabelVariant = 'outlined' | 'filled';
+/**
+ * Figma `ol-floating-label` (#1149:50454) có `Size=[sm|base|lg|xl]`; code
+ * trước đây thiếu `xl`. Đo trên Figma, `xl` giống hệt `lg` trừ chiều cao
+ * (48 -> 52px) và padding dọc (12 -> 14px): cùng gap 8, cùng icon 20px,
+ * cùng cỡ chữ 16px, cùng bo góc 12px.
+ */
+export type FloatingLabelSize = 'sm' | 'base' | 'lg' | 'xl';
 export type FloatingLabelState = 'default' | 'error' | 'success';
 
 let uniqueFloatingId = 0;
@@ -36,9 +48,14 @@ export class FloatingLabelComponent implements ControlValueAccessor {
   readonly label = input<string>('Floating label');
   readonly type = input<string>('text');
   readonly variant = input<FloatingLabelVariant>('outlined');
-  readonly size = input<FloatingLabelSize>('md');
+  readonly size = input<FloatingLabelSize>('base');
   readonly state = input<FloatingLabelState>('default');
-  readonly disabled = input<boolean>(false);
+  /**
+   * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
+   * `setDisabledState()` cần `set()` giá trị, mà `input()` chỉ đọc. Cách dùng từ
+   * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly helperText = input<string>('');
   readonly errorText = input<string>('');
@@ -64,6 +81,10 @@ export class FloatingLabelComponent implements ControlValueAccessor {
 
   private readonly generatedId = `ol-floating-${uniqueFloatingId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
+
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
   private onChange: (val: string) => void = () => {};
   private onTouched: () => void = () => {};
@@ -96,5 +117,7 @@ export class FloatingLabelComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

@@ -1,0 +1,170 @@
+<header class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ngăn kéo (Drawer)</h1>
+    <app-figma-link nodeId="13261:80923" />
+  </div>
+  <p class="text-base text-body leading-relaxed">
+    Bảng trượt ra từ một cạnh màn hình, dùng cho bộ lọc, biểu mẫu phụ hoặc menu điều hướng trên
+    thiết bị nhỏ. Khác hộp thoại ở chỗ ngăn kéo bám cạnh và thường giữ ngữ cảnh trang phía sau.
+  </p>
+</header>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-drawer"
+  description="Bật công tắc isOpen để mở ngăn kéo thật — nó là lớp phủ nên không xem trước thu nhỏ được. Bấm Esc hoặc nền để đóng."
+  tag="ol-drawer"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-drawer
+    [closeOnEscape]="$any(pgState()['closeOnEscape'])"
+    [placement]="$any(pgState()['placement'])"
+    [size]="$any(pgState()['size'])"
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
+    [backdrop]="$any(pgState()['backdrop'])"
+    [closeOnBackdrop]="$any(pgState()['closeOnBackdrop'])"
+    [showClose]="$any(pgState()['showClose'])"
+    [isOpen]="$any(pgState()['isOpen'])"
+  >
+    <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
+    <p class="mt-4 text-sm text-body">Nội dung ngăn kéo đặt ở đây.</p>
+  </ol-drawer>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Ngăn kéo trượt từ một cạnh màn hình, phủ lên nội dung nhưng giữ ngữ cảnh phía sau."
+  [nenDung]="[
+    'Bộ lọc, cài đặt, giỏ hàng — nội dung dài cần cuộn',
+    'Menu điều hướng trên màn hình hẹp',
+    'Xem chi tiết một mục mà không rời danh sách',
+  ]"
+  [khongNen]="[
+    'Chỉ cần một câu hỏi có/không',
+    'Nội dung rất ngắn, một hai dòng',
+    'Người dùng cần so sánh với nội dung phía sau',
+  ]"
+  [dungThay]="[
+    { ten: 'Modal', duong: '/modal', vi: 'xác nhận ngắn, buộc trả lời' },
+    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn neo vào phần tử' },
+  ]"
+/>
+
+<!-- 1. Hướng dẫn & quy chuẩn -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-brand" />
+      <span>Định nghĩa</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Ngăn kéo trượt từ một trong bốn cạnh, có lớp phủ mờ dùng token
+      <code class="font-mono">bg-overlay-backdrop</code> dùng chung với hộp thoại.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="layers" size="xs" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Bộ lọc danh sách đề thi · Giao bài tập cho lớp · Menu điều hướng trên điện thoại · Xem nhanh
+      chi tiết học liệu.
+    </p>
+  </div>
+
+  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
+    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
+      <ol-icon name="info" size="xs" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs text-body leading-relaxed">
+      Luôn đặt <code class="font-mono">ariaLabel</code> để trình đọc màn hình gọi đúng tên. Ngăn kéo
+      bẫy tiêu điểm bàn phím khi mở, Esc đóng lại.
+    </p>
+  </div>
+</div>
+
+<!-- 2. Dùng cơ bản -->
+<app-doc-example
+  title="1. Dùng cơ bản"
+  description="Mở bằng nút, đóng bằng nút đóng, lớp phủ hoặc phím Esc."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <ol-button (btnClick)="basicOpen.set(true)">Mở ngăn kéo</ol-button>
+
+  <ol-drawer [(isOpen)]="basicOpen" ariaLabel="Bộ lọc đề thi">
+    <ol-drawer-header heading="Bộ lọc đề thi" helperText="Chọn môn và mức độ" />
+    <p class="mt-4 text-sm text-body">
+      Nội dung ngăn kéo đặt ở đây. Phần thân cuộn được khi nội dung dài hơn màn hình.
+    </p>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 3. Bốn hướng mở -->
+<app-doc-example
+  title="2. Bốn hướng mở"
+  description="Trục placement của Figma: trái · phải · trên · dưới."
+  [htmlCode]="placementHtml"
+>
+  <div class="flex flex-wrap gap-2">
+    @for (huong of PLACEMENTS; track huong) {
+      <ol-button color="tertiary" (btnClick)="moTheoHuong(huong)">{{ huong }}</ol-button>
+    }
+  </div>
+
+  <ol-drawer
+    [(isOpen)]="placementOpen"
+    [placement]="currentPlacement()"
+    size="md"
+    ariaLabel="Ngăn kéo demo"
+  >
+    <ol-drawer-header [heading]="'Mở từ ' + currentPlacement()" />
+    <p class="mt-4 text-sm text-body">Ngăn kéo bám cạnh {{ currentPlacement() }} của màn hình.</p>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 4. Đầy đủ đầu + thân + chân -->
+<app-doc-example
+  title="3. Đủ ba phần: đầu, thân, chân"
+  description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma."
+  [htmlCode]="dayDuHtml"
+>
+  <ol-button color="brand" (btnClick)="fullOpen.set(true)">Giao bài tập</ol-button>
+
+  <ol-drawer [(isOpen)]="fullOpen" placement="right" size="lg" ariaLabel="Giao bài tập">
+    <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
+
+    <div class="flex-1 space-y-3 py-4 text-sm text-body">
+      <p>Phần thân cuộn được khi nội dung dài.</p>
+      <p>Chân ngăn kéo giữ nguyên vị trí để nút hành động luôn trong tầm mắt.</p>
+    </div>
+
+    <ol-drawer-footer layout="two-buttons">
+      <ol-button color="tertiary" (btnClick)="fullOpen.set(false)">Huỷ</ol-button>
+      <ol-button color="brand" (btnClick)="fullOpen.set(false)">Giao bài</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 5. API -->
+<div class="space-y-8 mt-12">
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
+    <app-doc-api-table componentName="DrawerComponent (ol-drawer)" [properties]="drawerApi" />
+  </div>
+  <div>
+    <app-doc-api-table
+      componentName="DrawerHeaderComponent (ol-drawer-header)"
+      [properties]="headerApi"
+    />
+  </div>
+  <div>
+    <app-doc-api-table
+      componentName="DrawerFooterComponent (ol-drawer-footer)"
+      [properties]="footerApi"
+    />
+  </div>
+</div>

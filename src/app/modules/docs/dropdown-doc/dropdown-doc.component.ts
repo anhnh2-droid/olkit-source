@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
   DropdownComponent,
@@ -15,6 +17,11 @@ import {
   SelectOption,
   InputCounterComponent,
 } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -42,11 +49,69 @@ import {
     InputCounterComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './dropdown-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownDocComponent {
+  /**
+   * `autoClose` kiểu là `boolean | 'inside' | 'outside'` — bốn giá trị dùng
+   * được chứ không phải hai. Playground dùng `select` với chuỗi rồi quy đổi
+   * trong template, vì control `boolean` không biểu diễn được bốn nhánh.
+   */
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Menu thao tác', default: '' },
+    {
+      name: 'placement',
+      type: 'select',
+      options: [
+        'bottom-start',
+        'bottom',
+        'bottom-end',
+        'top-start',
+        'top',
+        'top-end',
+        'left',
+        'right',
+      ],
+      value: 'bottom-start',
+      default: 'bottom-start',
+    },
+    {
+      name: 'trigger',
+      type: 'select',
+      options: ['click', 'hover', 'context'],
+      value: 'click',
+      default: 'click',
+      hint: 'context = chuột phải',
+    },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixPlacements = [
+    'bottom-start',
+    'bottom',
+    'bottom-end',
+    'top-start',
+    'top',
+    'top-end',
+    'left',
+    'right',
+  ];
+  readonly matrixTriggers = ['click', 'hover', 'context'];
+
+  readonly triggerHints: Record<string, string> = {
+    click: 'Bấm để mở — mặc định',
+    hover: 'Di chuột để mở, có độ trễ mở/đóng',
+    context: 'Chuột phải để mở, neo tại con trỏ',
+  };
+
   // Demo states
   readonly isDarkMode = signal<boolean>(false);
   readonly selectedRadio = signal<string>('business');
@@ -105,7 +170,7 @@ export class DropdownDocComponent {
   <ol-dropdown-item icon="lock" label="Đổi mật khẩu" href="#security" />
   <ol-dropdown-item icon="bell" label="Thông báo" href="#notifications" />
   <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
-  <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
+  <div class="my-1 border-t border-default"></div>
   <ol-dropdown-item icon="arrow-right" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
 </ol-dropdown>`;
 
@@ -127,15 +192,15 @@ export class DefaultDropdownDemoComponent {
   // 2. User Profile Dropdown
   readonly userProfileHtml = `<ol-dropdown label="Tài khoản cá nhân" menuClass="w-72">
   <!-- Header Profile Card -->
-  <div class="p-3 bg-gray-50 dark:bg-slate-800/80 rounded-xl mb-1 flex items-center justify-between gap-3">
+  <div class="p-3 bg-neutral-secondary/80 rounded-md mb-1 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
       <ol-avatar text="MA" size="sm" class="shrink-0" />
       <div class="min-w-0">
-        <div class="text-sm font-semibold text-gray-900 dark:text-white truncate">Nguyễn Minh Anh</div>
-        <div class="text-xs text-gray-500 dark:text-gray-400 truncate">giaovien@onluyen.vn</div>
+        <div class="text-sm font-semibold text-heading truncate">Nguyễn Minh Anh</div>
+        <div class="text-xs text-body-subtle truncate">giaovien@onluyen.vn</div>
       </div>
     </div>
-    <ol-badge variant="brand" size="sm">Cơ bản</ol-badge>
+    <ol-badge theme="brand" size="sm">Cơ bản</ol-badge>
   </div>
 
   <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
@@ -145,18 +210,18 @@ export class DefaultDropdownDemoComponent {
   <ol-dropdown-item icon="question-circle" label="Trung tâm trợ giúp" href="#help" />
 
   <!-- Dark Mode Switch -->
-  <div class="flex items-center justify-between px-3 py-2 text-sm text-gray-700 dark:text-gray-200">
+  <div class="flex items-center justify-between px-3 py-2 text-sm text-body">
     <div class="flex items-center gap-2.5">
-      <ol-icon name="moon" size="sm" class="text-gray-500" />
+      <ol-icon name="moon" size="sm" class="text-body-subtle" />
       <span>Nền tối</span>
     </div>
     <ol-toggle [(checked)]="isDarkMode" />
   </div>
 
-  <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
+  <div class="my-1 border-t border-default"></div>
 
   <!-- PRO Upgrade CTA -->
-  <ol-dropdown-item icon="rocket" label="Nâng cấp PRO" href="#upgrade" class="text-brand-600 font-semibold" />
+  <ol-dropdown-item icon="rocket" label="Nâng cấp PRO" href="#upgrade" class="text-fg-brand font-semibold" />
   <ol-dropdown-item icon="arrow-right" label="Đăng xuất" [danger]="true" (itemClick)="onLogout()" />
 </ol-dropdown>`;
 
@@ -194,20 +259,20 @@ export class UserProfileDropdownDemoComponent {
   // 3. With Shortcuts & Submenu
   readonly shortcutsHtml = `<ol-dropdown label="Định dạng văn bản" menuClass="w-56">
   <ol-dropdown-item icon="letter-bold" label="Đậm" kbd="⌘B" />
-  <ol-dropdown-item icon="italic" label="Nghiêng" kbd="⌘I" />
-  <ol-dropdown-item icon="underline" label="Gạch chân" kbd="⌘U" />
-  <ol-dropdown-item icon="text-strike" label="Gạch ngang" kbd="⌘X" />
+  <ol-dropdown-item icon="letter" label="Nghiêng" kbd="⌘I" />
+  <ol-dropdown-item icon="letter" label="Gạch chân" kbd="⌘U" />
+  <ol-dropdown-item icon="letter" label="Gạch ngang" kbd="⌘X" />
   <ol-dropdown-item icon="link" label="Tạo liên kết" kbd="⌘K" />
 
-  <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
+  <div class="my-1 border-t border-default"></div>
 
-  <ol-dropdown-item icon="list-ol" label="Danh sách số" kbd="⌘8" [selected]="true" />
+  <ol-dropdown-item icon="list" label="Danh sách số" kbd="⌘8" [selected]="true" />
   <ol-dropdown-item icon="list" label="Danh sách chấm" kbd="⌘7" />
 
-  <div class="my-1 border-t border-gray-100 dark:border-slate-800"></div>
+  <div class="my-1 border-t border-default"></div>
 
-  <ol-dropdown-item icon="text" label="Phông chữ" suffixIcon="chevron-right" />
-  <ol-dropdown-item icon="font-size" label="Cỡ chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="document-text" label="Phông chữ" suffixIcon="chevron-right" />
+  <ol-dropdown-item icon="document-text" label="Cỡ chữ" suffixIcon="chevron-right" />
   <ol-dropdown-item icon="palette" label="Màu chữ" suffixIcon="chevron-right" />
 </ol-dropdown>`;
 
@@ -227,50 +292,50 @@ export class ShortcutsDropdownDemoComponent {}`;
   <div class="space-y-0.5">
     <div
       (click)="selectedRadio.set('personal')"
-      [class]="'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
-        (selectedRadio() === 'personal' ? 'bg-brand-50 dark:bg-blue-950/40 text-brand-700 font-semibold' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200')"
+      [class]="'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
+        (selectedRadio() === 'personal' ? 'bg-brand-softer text-fg-brand font-semibold' : 'hover:bg-neutral-secondary text-body')"
     >
       <div class="flex items-center gap-2.5">
         <ol-radio [checked]="selectedRadio() === 'personal'" />
         <span class="text-sm">Cá nhân</span>
       </div>
-      <span class="text-xs text-gray-400">(456)</span>
+      <span class="text-xs text-fg-disabled">(456)</span>
     </div>
 
     <div
       (click)="selectedRadio.set('school')"
-      [class]="'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
-        (selectedRadio() === 'school' ? 'bg-brand-50 dark:bg-blue-950/40 text-brand-700 font-semibold' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200')"
+      [class]="'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
+        (selectedRadio() === 'school' ? 'bg-brand-softer text-fg-brand font-semibold' : 'hover:bg-neutral-secondary text-body')"
     >
       <div class="flex items-center gap-2.5">
         <ol-radio [checked]="selectedRadio() === 'school'" />
         <span class="text-sm">Nhà trường</span>
       </div>
-      <span class="text-xs text-gray-400">(53)</span>
+      <span class="text-xs text-fg-disabled">(53)</span>
     </div>
 
     <div
       (click)="selectedRadio.set('business')"
-      [class]="'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
-        (selectedRadio() === 'business' ? 'bg-brand-50 dark:bg-blue-950/40 text-brand-700 font-semibold' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200')"
+      [class]="'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
+        (selectedRadio() === 'business' ? 'bg-brand-softer text-fg-brand font-semibold' : 'hover:bg-neutral-secondary text-body')"
     >
       <div class="flex items-center gap-2.5">
         <ol-radio [checked]="selectedRadio() === 'business'" />
         <span class="text-sm">Doanh nghiệp</span>
       </div>
-      <span class="text-xs text-brand-600 font-medium">(34)</span>
+      <span class="text-xs text-fg-brand font-medium">(34)</span>
     </div>
 
     <div
       (click)="selectedRadio.set('nonprofit')"
-      [class]="'flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition-colors ' +
-        (selectedRadio() === 'nonprofit' ? 'bg-brand-50 dark:bg-blue-950/40 text-brand-700 font-semibold' : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200')"
+      [class]="'flex items-center justify-between px-3 py-2 rounded-md cursor-pointer transition-colors ' +
+        (selectedRadio() === 'nonprofit' ? 'bg-brand-softer text-fg-brand font-semibold' : 'hover:bg-neutral-secondary text-body')"
     >
       <div class="flex items-center gap-2.5">
         <ol-radio [checked]="selectedRadio() === 'nonprofit'" />
         <span class="text-sm">Phi lợi nhuận</span>
       </div>
-      <span class="text-xs text-gray-400">(70)</span>
+      <span class="text-xs text-fg-disabled">(70)</span>
     </div>
   </div>
 </ol-dropdown>`;
@@ -293,32 +358,32 @@ export class RadioDropdownDemoComponent {
   <div class="space-y-3 p-2">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Bật thông báo</div>
-        <div class="text-xs text-gray-500">Không bỏ lỡ sự kiện, buổi học và hội thảo quan trọng.</div>
+        <div class="text-sm font-semibold text-heading">Bật thông báo</div>
+        <div class="text-xs text-body-subtle">Không bỏ lỡ sự kiện, buổi học và hội thảo quan trọng.</div>
       </div>
       <ol-toggle [(checked)]="notifyToggle" />
     </div>
 
     <div class="flex items-start justify-between gap-3">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Bật xác thực 2 lớp</div>
-        <div class="text-xs text-gray-500">Thêm một lớp bảo mật cho tài khoản của bạn.</div>
+        <div class="text-sm font-semibold text-heading">Bật xác thực 2 lớp</div>
+        <div class="text-xs text-body-subtle">Thêm một lớp bảo mật cho tài khoản của bạn.</div>
       </div>
       <ol-toggle [(checked)]="auth2FaToggle" />
     </div>
 
     <div class="flex items-start justify-between gap-3">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Ghi nhớ trên thiết bị này</div>
-        <div class="text-xs text-gray-500">Giữ đăng nhập mà không cần nhập lại mật khẩu.</div>
+        <div class="text-sm font-semibold text-heading">Ghi nhớ trên thiết bị này</div>
+        <div class="text-xs text-body-subtle">Giữ đăng nhập mà không cần nhập lại mật khẩu.</div>
       </div>
       <ol-toggle [(checked)]="rememberDeviceToggle" />
     </div>
 
     <div class="flex items-start justify-between gap-3">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Yêu cầu mật khẩu mỗi lần</div>
-        <div class="text-xs text-gray-500">Luôn yêu cầu xác nhận mật khẩu để bảo mật tối đa.</div>
+        <div class="text-sm font-semibold text-heading">Yêu cầu mật khẩu mỗi lần</div>
+        <div class="text-xs text-body-subtle">Luôn yêu cầu xác nhận mật khẩu để bảo mật tối đa.</div>
       </div>
       <ol-toggle [(checked)]="requirePasswordToggle" />
     </div>
@@ -347,24 +412,24 @@ export class ToggleDropdownDemoComponent {
     <div class="flex items-start gap-2.5">
       <ol-checkbox [(checked)]="rememberLogin" class="mt-0.5" />
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Ghi nhớ đăng nhập</div>
-        <div class="text-xs text-gray-500">Tự động đăng nhập vào các lần truy cập tiếp theo.</div>
+        <div class="text-sm font-semibold text-heading">Ghi nhớ đăng nhập</div>
+        <div class="text-xs text-body-subtle">Tự động đăng nhập vào các lần truy cập tiếp theo.</div>
       </div>
     </div>
 
     <div class="flex items-start gap-2.5">
       <ol-checkbox [(checked)]="savePassword" class="mt-0.5" />
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Lưu mật khẩu an toàn</div>
-        <div class="text-xs text-gray-500">Mã hóa mật khẩu trên trình duyệt hiện tại.</div>
+        <div class="text-sm font-semibold text-heading">Lưu mật khẩu an toàn</div>
+        <div class="text-xs text-body-subtle">Mã hóa mật khẩu trên trình duyệt hiện tại.</div>
       </div>
     </div>
 
     <div class="flex items-start gap-2.5">
       <ol-checkbox [(checked)]="emailNotify" class="mt-0.5" />
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Thông báo qua Email</div>
-        <div class="text-xs text-gray-500">Gửi cảnh báo bảo mật khi có đăng nhập lạ.</div>
+        <div class="text-sm font-semibold text-heading">Thông báo qua Email</div>
+        <div class="text-xs text-body-subtle">Gửi cảnh báo bảo mật khi có đăng nhập lạ.</div>
       </div>
     </div>
   </div>
@@ -388,55 +453,55 @@ export class CheckboxDropdownDemoComponent {
   // 7. Users Multi-Select Dropdown with Search
   readonly usersMultiSelectHtml = `<ol-dropdown label="Chọn thành viên" menuClass="w-64 p-0">
   <!-- Search Header -->
-  <div class="p-2.5 border-b border-gray-100 dark:border-slate-800">
+  <div class="p-2.5 border-b border-default">
     <div class="relative">
-      <ol-icon name="search" size="xs" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+      <ol-icon name="search" size="xs" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-disabled" />
       <input
         type="text"
         placeholder="Tìm người dùng..."
-        class="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white"
+        class="w-full pl-8 pr-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
       />
     </div>
   </div>
 
   <!-- User List -->
   <div class="p-1.5 max-h-60 overflow-y-auto space-y-0.5">
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
         <ol-avatar text="TB" size="xs" />
-        <span class="text-xs font-medium text-gray-800 dark:text-gray-200">Trần Gia Bảo</span>
+        <span class="text-xs font-medium text-heading">Trần Gia Bảo</span>
       </div>
       <ol-checkbox />
     </div>
 
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
         <ol-avatar text="TH" size="xs" />
-        <span class="text-xs font-medium text-gray-800 dark:text-gray-200">Phạm Thu Hà</span>
+        <span class="text-xs font-medium text-heading">Phạm Thu Hà</span>
       </div>
       <ol-checkbox />
     </div>
 
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-50/70 dark:bg-blue-950/40 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer">
       <div class="flex items-center gap-2">
         <ol-avatar text="NG" size="xs" />
-        <span class="text-xs font-semibold text-brand-700 dark:text-blue-300">Ngô Hoàng Giang</span>
+        <span class="text-xs font-semibold text-fg-brand">Ngô Hoàng Giang</span>
       </div>
       <ol-checkbox [checked]="true" />
     </div>
 
-    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-50/70 dark:bg-blue-950/40 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-brand-softer/70 cursor-pointer">
       <div class="flex items-center gap-2">
         <ol-avatar text="DL" size="xs" />
-        <span class="text-xs font-semibold text-brand-700 dark:text-blue-300">Đỗ Khánh Linh</span>
+        <span class="text-xs font-semibold text-fg-brand">Đỗ Khánh Linh</span>
       </div>
       <ol-checkbox [checked]="true" />
     </div>
   </div>
 
   <!-- Sticky Footer Action -->
-  <div class="p-2 border-t border-gray-100 dark:border-slate-800">
-    <button class="w-full py-1.5 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950/60 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+  <div class="p-2 border-t border-default">
+    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40/60 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
       <ol-icon name="trash" size="xs" />
       <span>Xoá người dùng đã chọn</span>
     </button>
@@ -457,37 +522,37 @@ export class UsersDropdownDemoComponent {}`;
   // 8. With Scroll Dropdown
   readonly withScrollHtml = `<ol-dropdown label="Danh sách cuộn (Scrollable)" menuClass="w-64 p-0">
   <!-- Sticky Header -->
-  <div class="p-2.5 border-b border-gray-100 dark:border-slate-800 sticky top-0 bg-white dark:bg-slate-900 z-10">
+  <div class="p-2.5 border-b border-default sticky top-0 bg-neutral-primary z-10">
     <input
       type="text"
       placeholder="Tìm người dùng..."
-      class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-500 text-gray-900 dark:text-white"
+      class="w-full px-3 py-1.5 text-xs bg-neutral-secondary border border-default rounded-lg focus:outline-hidden focus:ring-1 focus:ring-brand-subtle text-heading"
     />
   </div>
 
   <!-- Scroll Area -->
   <div class="p-1.5 max-h-52 overflow-y-auto space-y-0.5">
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer">
-      <span class="font-medium text-gray-800 dark:text-gray-200">1. Nguyễn Minh Anh</span>
+    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer">
+      <span class="font-medium text-heading">1. Nguyễn Minh Anh</span>
       <ol-checkbox />
     </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-50 text-brand-700 dark:bg-blue-950/50 dark:text-blue-300 font-semibold rounded-lg cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer">
       <span>2. Phạm Thu Hà</span>
       <ol-checkbox [checked]="true" />
     </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg cursor-pointer">
-      <span class="font-medium text-gray-800 dark:text-gray-200">3. Đỗ Khánh Linh</span>
+    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-neutral-secondary rounded-lg cursor-pointer">
+      <span class="font-medium text-heading">3. Đỗ Khánh Linh</span>
       <ol-checkbox />
     </div>
-    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-50 text-brand-700 dark:bg-blue-950/50 dark:text-blue-300 font-semibold rounded-lg cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-1.5 text-xs bg-brand-softer text-fg-brand font-semibold rounded-lg cursor-pointer">
       <span>4. Ngô Hoàng Giang</span>
       <ol-checkbox [checked]="true" />
     </div>
   </div>
 
   <!-- Sticky Footer -->
-  <div class="p-2 border-t border-gray-100 dark:border-slate-800 sticky bottom-0 bg-white dark:bg-slate-900">
-    <ol-button size="sm" variant="primary" class="w-full justify-center">
+  <div class="p-2 border-t border-default sticky bottom-0 bg-neutral-primary">
+    <ol-button size="sm" color="brand" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Thêm người dùng</span>
     </ol-button>
@@ -508,7 +573,7 @@ export class ScrollDropdownDemoComponent {}`;
   // 9. Heading & Button Dropdown
   readonly headingButtonHtml = `<ol-dropdown label="Bộ sưu tập bài giảng" menuClass="w-64">
   <!-- Group Heading -->
-  <div class="px-3 pt-2 pb-1 text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+  <div class="px-3 pt-2 pb-1 text-xs font-bold text-heading uppercase tracking-wider">
     Lưu vào bộ sưu tập
   </div>
 
@@ -520,8 +585,8 @@ export class ScrollDropdownDemoComponent {}`;
     <ol-dropdown-item icon="folder" label="Bài giảng tương tác" />
   </div>
 
-  <div class="p-2 border-t border-gray-100 dark:border-slate-800 mt-1">
-    <ol-button size="sm" variant="outline" class="w-full justify-center">
+  <div class="p-2 border-t border-default mt-1">
+    ="true" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Tạo bộ sưu tập mới</span>
     </ol-button>
@@ -542,43 +607,43 @@ export class HeadingButtonDropdownDemoComponent {}`;
   // 10. User Activity Selection Dropdown
   readonly userSelectionHtml = `<ol-dropdown label="Trạng thái hoạt động" menuClass="w-72">
   <div class="space-y-1 p-1">
-    <div class="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2.5">
         <ol-avatar text="NG" size="sm" />
         <div>
-          <div class="text-xs font-semibold text-gray-900 dark:text-white">Ngô Hoàng Giang</div>
-          <div class="text-[11px] text-gray-400">Hoạt động 3 giờ trước</div>
+          <div class="text-xs font-semibold text-heading">Ngô Hoàng Giang</div>
+          <div class="text-[11px] text-fg-disabled">Hoạt động 3 giờ trước</div>
         </div>
       </div>
     </div>
 
-    <div class="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2.5">
         <ol-avatar text="NL" size="sm" />
         <div>
-          <div class="text-xs font-semibold text-gray-900 dark:text-white">Nguyễn Thị Lan</div>
-          <div class="text-[11px] text-gray-400">Hoạt động tuần trước</div>
+          <div class="text-xs font-semibold text-heading">Nguyễn Thị Lan</div>
+          <div class="text-[11px] text-fg-disabled">Hoạt động tuần trước</div>
         </div>
       </div>
     </div>
 
-    <div class="flex items-center justify-between p-2 rounded-xl bg-brand-50 dark:bg-blue-950/40 cursor-pointer">
+    <div class="flex items-center justify-between p-2 rounded-md bg-brand-softer cursor-pointer">
       <div class="flex items-center gap-2.5">
         <ol-avatar text="DT" size="sm" />
         <div>
-          <div class="text-xs font-bold text-brand-700 dark:text-blue-300">Đặng Văn Toàn</div>
-          <div class="text-[11px] text-brand-600 dark:text-blue-400">Hoạt động 1 phút trước</div>
+          <div class="text-xs font-bold text-fg-brand">Đặng Văn Toàn</div>
+          <div class="text-[11px] text-fg-brand">Hoạt động 1 phút trước</div>
         </div>
       </div>
-      <ol-badge variant="brand" size="sm">Online</ol-badge>
+      <ol-badge theme="brand" size="sm">Online</ol-badge>
     </div>
 
-    <div class="flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2.5">
         <ol-avatar text="LT" size="sm" />
         <div>
-          <div class="text-xs font-semibold text-gray-900 dark:text-white">Lê Phương Trang</div>
-          <div class="text-[11px] text-gray-400">Hoạt động 1 tháng trước</div>
+          <div class="text-xs font-semibold text-heading">Lê Phương Trang</div>
+          <div class="text-[11px] text-fg-disabled">Hoạt động 1 tháng trước</div>
         </div>
       </div>
     </div>
@@ -602,8 +667,8 @@ export class UserSelectionDropdownDemoComponent {}`;
     <!-- Người lớn -->
     <div class="flex items-center justify-between">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Người lớn</div>
-        <div class="text-xs text-gray-400">Từ 13 tuổi trở lên</div>
+        <div class="text-sm font-semibold text-heading">Người lớn</div>
+        <div class="text-xs text-fg-disabled">Từ 13 tuổi trở lên</div>
       </div>
       <ol-input-counter [(value)]="adultCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -611,8 +676,8 @@ export class UserSelectionDropdownDemoComponent {}`;
     <!-- Trẻ em -->
     <div class="flex items-center justify-between">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Trẻ em</div>
-        <div class="text-xs text-gray-400">2 - 12 tuổi</div>
+        <div class="text-sm font-semibold text-heading">Trẻ em</div>
+        <div class="text-xs text-fg-disabled">2 - 12 tuổi</div>
       </div>
       <ol-input-counter [(value)]="childCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -620,8 +685,8 @@ export class UserSelectionDropdownDemoComponent {}`;
     <!-- Nhỏ tuổi -->
     <div class="flex items-center justify-between">
       <div>
-        <div class="text-sm font-semibold text-gray-900 dark:text-white">Nhỏ tuổi</div>
-        <div class="text-xs text-gray-400">Dưới 2 tuổi</div>
+        <div class="text-sm font-semibold text-heading">Nhỏ tuổi</div>
+        <div class="text-xs text-fg-disabled">Dưới 2 tuổi</div>
       </div>
       <ol-input-counter [(value)]="infantCount" [min]="0" [max]="10" size="sm" />
     </div>
@@ -646,7 +711,7 @@ export class CounterDropdownDemoComponent {
   // 12. With Forms (Date Range Filter using OL-Datepicker)
   readonly withFormsHtml = `<ol-dropdown label="Lọc theo khoảng ngày" menuClass="w-80 p-4">
   <div class="space-y-3">
-    <div class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+    <div class="text-xs font-bold text-heading uppercase tracking-wider">
       Chọn thời gian
     </div>
 
@@ -668,9 +733,9 @@ export class CounterDropdownDemoComponent {
       />
     </div>
 
-    <div class="flex justify-end gap-2 pt-2 border-t border-gray-100 dark:border-slate-800">
-      <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-      <ol-button size="sm" variant="primary">Áp dụng</ol-button>
+    <div class="flex justify-end gap-2 pt-2 border-t border-default">
+      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" color="brand">Áp dụng</ol-button>
     </div>
   </div>
 </ol-dropdown>`;
@@ -691,11 +756,11 @@ export class WithFormsDropdownDemoComponent {
 
   // 13. Text & Illustration (Empty Notification Dropdown)
   readonly illustrationHtml = `<ol-dropdown label="Thông báo hệ thống" menuClass="w-80 p-6 text-center">
-  <div class="w-16 h-16 rounded-full bg-brand-50 dark:bg-blue-950/50 flex items-center justify-center mx-auto mb-3 text-brand-600 dark:text-blue-400">
+  <div class="w-16 h-16 rounded-full bg-brand-softer flex items-center justify-center mx-auto mb-3 text-fg-brand">
     <ol-icon name="bell" size="xl" />
   </div>
-  <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Chưa có thông báo</h4>
-  <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed px-2">
+  <h4 class="text-sm font-bold text-heading mb-1">Chưa có thông báo</h4>
+  <p class="text-xs text-body-subtle leading-relaxed px-2">
     Bạn đã xem hết tất cả thông báo! Hãy quay lại sau để nhận các cập nhật mới nhất.
   </p>
 </ol-dropdown>`;
@@ -714,47 +779,47 @@ export class IllustrationDropdownDemoComponent {}`;
   // 14. Grid App Launcher Dropdown
   readonly gridHtml = `<ol-dropdown label="Ứng dụng & Dịch vụ" menuClass="w-72 p-2">
   <div class="grid grid-cols-3 gap-1.5">
-    <a href="#account" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#account" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="user" size="lg" />
       <span class="text-[11px] font-medium">Tài khoản</span>
     </a>
 
-    <a href="#settings" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#settings" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="cog" size="lg" />
       <span class="text-[11px] font-medium">Cài đặt</span>
     </a>
 
-    <a href="#inbox" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#inbox" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="mail" size="lg" />
       <span class="text-[11px] font-medium">Hộp thư</span>
     </a>
 
-    <a href="#calendar" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#calendar" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="calendar" size="lg" />
       <span class="text-[11px] font-medium">Lịch thi</span>
     </a>
 
-    <a href="#chat" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-brand-50 dark:bg-blue-950/50 text-brand-700 dark:text-blue-300 font-semibold transition-colors text-center">
-      <ol-icon name="message" size="lg" color="brand" />
+    <a href="#chat" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md bg-brand-softer text-fg-brand font-semibold transition-colors text-center">
+      <ol-icon name="chat-round" size="lg" color="brand" />
       <span class="text-[11px]">Trò chuyện</span>
     </a>
 
-    <a href="#revenue" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#revenue" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="credit-card" size="lg" />
       <span class="text-[11px] font-medium">Doanh thu</span>
     </a>
 
-    <a href="#assignments" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#assignments" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="book-open" size="lg" />
       <span class="text-[11px] font-medium">Bài tập</span>
     </a>
 
-    <a href="#reports" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#reports" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="chart-pie" size="lg" />
       <span class="text-[11px] font-medium">Báo cáo</span>
     </a>
 
-    <a href="#support" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 hover:text-brand-600 transition-colors text-center">
+    <a href="#support" class="p-2.5 flex flex-col items-center justify-center gap-1.5 rounded-md hover:bg-neutral-secondary text-body hover:text-fg-brand transition-colors text-center">
       <ol-icon name="headphones" size="lg" />
       <span class="text-[11px] font-medium">Hỗ trợ</span>
     </a>
@@ -798,67 +863,67 @@ export class LanguageDropdownDemoComponent {
   // 16. Menu with Promo Banner (Rich CTA Dropdown)
   readonly menuPromoHtml = `<ol-dropdown label="Khóa học & Môn học" menuClass="w-80 p-2.5">
   <!-- Promo CTA Top Card -->
-  <div class="p-3 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2.5 mb-2">
+  <div class="p-3 rounded-md border border-default bg-neutral-secondary/70/40 flex items-center justify-between gap-2.5 mb-2">
     <div class="min-w-0">
-      <div class="text-sm font-bold text-gray-900 dark:text-white leading-snug">
+      <div class="text-sm font-bold text-heading leading-snug">
         Mở khoá toàn bộ tính năng
       </div>
-      <button class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-lg shadow-2xs hover:bg-gray-50 dark:hover:bg-slate-600 cursor-pointer transition-colors">
+      <button class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-body bg-neutral-primary border border-default rounded-lg shadow-2xs hover:bg-neutral-secondary cursor-pointer transition-colors">
         <ol-icon name="rocket" size="xs" />
         <span>Nâng cấp ngay</span>
       </button>
     </div>
 
-    <div class="px-4 py-2.5 bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-xl text-center shadow-2xs flex flex-col items-center justify-center shrink-0">
-      <span class="text-base font-extrabold text-gray-900 dark:text-white leading-tight">$19</span>
-      <span class="text-2xs text-gray-500 dark:text-gray-400 mt-0.5">mỗi tháng</span>
+    <div class="px-4 py-2.5 bg-neutral-primary border border-default rounded-md text-center shadow-2xs flex flex-col items-center justify-center shrink-0">
+      <span class="text-base font-extrabold text-heading leading-tight">$19</span>
+      <span class="text-2xs text-body-subtle mt-0.5">mỗi tháng</span>
     </div>
   </div>
 
   <!-- Subject List with 3 Action Icon Badges -->
   <div class="space-y-0.5">
-    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-gray-400 font-bold text-xs">#</span>
-        <span class="text-xs font-medium text-gray-800 dark:text-gray-200">Toán học</span>
+        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-xs font-medium text-heading">Toán học</span>
       </div>
       <div class="flex items-center gap-1">
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="eye" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="file-text" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="globe" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="eye" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="file-text" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="globe" size="xs" /></button>
       </div>
     </div>
 
-    <div class="border-t border-gray-100 dark:border-slate-800/80"></div>
+    <div class="border-t border-default/80"></div>
 
-    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-neutral-tertiary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-gray-900 dark:text-white font-bold text-xs">#</span>
-        <span class="text-xs font-bold text-gray-900 dark:text-white">Ngữ văn</span>
+        <span class="text-heading font-bold text-xs">#</span>
+        <span class="text-xs font-bold text-heading">Ngữ văn</span>
       </div>
       <div class="flex items-center gap-1">
-        <button class="w-6 h-6 rounded-full bg-white dark:bg-slate-700 shadow-2xs flex items-center justify-center text-gray-700"><ol-icon name="eye" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-white dark:bg-slate-700 shadow-2xs flex items-center justify-center text-gray-700"><ol-icon name="file-text" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-white dark:bg-slate-700 shadow-2xs flex items-center justify-center text-gray-700"><ol-icon name="globe" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="eye" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="file-text" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-primary shadow-2xs flex items-center justify-center text-body"><ol-icon name="globe" size="xs" /></button>
       </div>
     </div>
 
-    <div class="border-t border-gray-100 dark:border-slate-800/80"></div>
+    <div class="border-t border-default/80"></div>
 
-    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer">
+    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-gray-400 font-bold text-xs">#</span>
-        <span class="text-xs font-medium text-gray-800 dark:text-gray-200">Tiếng Anh</span>
+        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-xs font-medium text-heading">Tiếng Anh</span>
       </div>
       <div class="flex items-center gap-1">
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="eye" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="file-text" size="xs" /></button>
-        <button class="w-6 h-6 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:text-gray-800"><ol-icon name="globe" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="eye" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="file-text" size="xs" /></button>
+        <button class="w-6 h-6 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle hover:text-heading"><ol-icon name="globe" size="xs" /></button>
       </div>
     </div>
   </div>
 
-  <button class="w-full mt-2 py-2 px-3 bg-gray-50/80 dark:bg-slate-800/80 hover:bg-gray-100 dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-gray-700 dark:text-gray-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+  <button class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
     <ol-icon name="eye" size="xs" />
     <span>Xem tất cả</span>
   </button>
@@ -892,9 +957,9 @@ export class MenuPromoDropdownDemoComponent {}`;
       size="sm"
     />
 
-    <div class="pt-2 border-t border-gray-100 dark:border-slate-800 flex justify-end gap-2">
-      <ol-button size="sm" variant="outline">Đặt lại</ol-button>
-      <ol-button size="sm" variant="primary">Lọc kết quả</ol-button>
+    <div class="pt-2 border-t border-default flex justify-end gap-2">
+      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" color="brand">Lọc kết quả</ol-button>
     </div>
   </div>
 </ol-dropdown>`;
@@ -938,7 +1003,7 @@ export class FormSelectsDropdownDemoComponent {
     <button
       slot="trigger"
       type="button"
-      class="w-10 h-10 inline-flex items-center justify-center rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-600 dark:text-gray-300 transition-colors cursor-pointer"
+      class="w-10 h-10 inline-flex items-center justify-center rounded-md hover:bg-neutral-tertiary text-body transition-colors cursor-pointer"
     >
       <ol-icon name="dots-vertical" size="sm" />
     </button>
@@ -951,9 +1016,9 @@ export class FormSelectsDropdownDemoComponent {
     <button
       slot="trigger"
       type="button"
-      class="w-10 h-10 inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300 shadow-2xs transition-colors cursor-pointer"
+      class="w-10 h-10 inline-flex items-center justify-center rounded-md border border-default bg-neutral-primary hover:bg-neutral-secondary text-body shadow-2xs transition-colors cursor-pointer"
     >
-      <ol-icon name="more-horizontal" size="sm" />
+      <ol-icon name="menu-dots" size="sm" />
     </button>
     <ol-dropdown-item icon="arrow-right" label="Chia sẻ link" />
     <ol-dropdown-item icon="download" label="Tải xuống tài liệu" />
@@ -964,7 +1029,7 @@ export class FormSelectsDropdownDemoComponent {
     <button
       slot="trigger"
       type="button"
-      class="cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/30 rounded-full transition-all"
+      class="cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-subtle/30 rounded-full transition-all"
     >
       <ol-avatar text="MA" size="sm" />
     </button>
@@ -978,11 +1043,11 @@ export class FormSelectsDropdownDemoComponent {
     <button
       slot="trigger"
       type="button"
-      class="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-700 text-xs font-semibold text-gray-900 dark:text-white shadow-2xs transition-colors cursor-pointer"
+      class="inline-flex items-center gap-2 px-3 py-1.5 bg-neutral-primary border border-default rounded-md hover:bg-neutral-secondary text-xs font-semibold text-heading shadow-2xs transition-colors cursor-pointer"
     >
       <ol-avatar text="MA" size="xs" />
       <span>Nguyễn Minh Anh</span>
-      <ol-icon name="chevron-down" size="xs" class="text-gray-400" />
+      <ol-icon name="chevron-down" size="xs" class="text-fg-disabled" />
     </button>
     <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" />
     <ol-dropdown-item icon="settings" label="Cài đặt" />
@@ -994,7 +1059,7 @@ export class FormSelectsDropdownDemoComponent {
     <button
       slot="trigger"
       type="button"
-      class="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 text-sm font-semibold hover:underline cursor-pointer"
+      class="inline-flex items-center gap-1.5 text-fg-brand hover:text-fg-brand text-sm font-semibold hover:underline cursor-pointer"
     >
       <span>31 Th11 - 31 Th12</span>
       <ol-icon name="chevron-down" size="xs" />
@@ -1030,44 +1095,44 @@ export class TriggersDropdownDemoComponent {}`;
   // 19. 4 System States (Ready to use)
   readonly systemStatesHtml = `<div class="grid grid-cols-1 md:grid-cols-4 gap-4 py-2">
   <!-- 1. Có dữ liệu -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">1 · Có dữ liệu</div>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
+    <div class="text-xs font-bold text-body-subtle uppercase tracking-wider mb-2">1 · Có dữ liệu</div>
     <div class="space-y-1">
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer text-gray-800 dark:text-gray-200">Tất cả lớp</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer text-gray-800 dark:text-gray-200">Lớp 12A1</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg bg-brand-50 text-brand-700 dark:bg-blue-950/50 dark:text-blue-300 font-semibold cursor-pointer">Lớp 11B1</div>
-      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer text-gray-800 dark:text-gray-200">Lớp 10C3</div>
+      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Tất cả lớp</div>
+      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Lớp 12A1</div>
+      <div class="px-3 py-1.5 text-xs rounded-lg bg-brand-softer text-fg-brand font-semibold cursor-pointer">Lớp 11B1</div>
+      <div class="px-3 py-1.5 text-xs rounded-lg hover:bg-neutral-secondary cursor-pointer text-heading">Lớp 10C3</div>
     </div>
   </div>
 
   <!-- 2. Đang tải -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">2 · Đang tải (Skeleton)</div>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary">
+    <div class="text-xs font-bold text-fg-brand uppercase tracking-wider mb-2">2 · Đang tải (Skeleton)</div>
     <div class="space-y-2.5 animate-pulse py-2">
-      <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded-md w-3/4"></div>
-      <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded-md w-full"></div>
-      <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded-md w-5/6"></div>
-      <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded-md w-2/3"></div>
+      <div class="h-4 bg-neutral-tertiary rounded-md w-3/4"></div>
+      <div class="h-4 bg-neutral-tertiary rounded-md w-full"></div>
+      <div class="h-4 bg-neutral-tertiary rounded-md w-5/6"></div>
+      <div class="h-4 bg-neutral-tertiary rounded-md w-2/3"></div>
     </div>
   </div>
 
   <!-- 3. Rỗng -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center">
-    <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">3 · Rỗng (Empty)</div>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
+    <div class="text-xs font-bold text-fg-warning uppercase tracking-wider mb-2">3 · Rỗng (Empty)</div>
     <div class="py-4">
-      <ol-icon name="folder" size="lg" class="text-gray-300 mx-auto mb-1" />
-      <div class="text-xs font-semibold text-gray-700 dark:text-gray-200">Chưa có dữ liệu</div>
-      <div class="text-[11px] text-gray-400">Danh sách hiện đang trống</div>
+      <ol-icon name="folder" size="lg" class="text-fg-disabled mx-auto mb-1" />
+      <div class="text-xs font-semibold text-body">Chưa có dữ liệu</div>
+      <div class="text-[11px] text-fg-disabled">Danh sách hiện đang trống</div>
     </div>
   </div>
 
   <!-- 4. Không có kết quả -->
-  <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center">
-    <div class="text-xs font-bold text-red-600 uppercase tracking-wider mb-2">4 · Không có kết quả</div>
+  <div class="p-4 rounded-md border border-default bg-neutral-primary text-center">
+    <div class="text-xs font-bold text-fg-danger uppercase tracking-wider mb-2">4 · Không có kết quả</div>
     <div class="py-4">
-      <ol-icon name="search" size="lg" class="text-gray-300 mx-auto mb-1" />
-      <div class="text-xs font-semibold text-gray-700 dark:text-gray-200">Không tìm thấy kết quả</div>
-      <div class="text-[11px] text-gray-400">Thử tìm kiếm với từ khoá khác</div>
+      <ol-icon name="search" size="lg" class="text-fg-disabled mx-auto mb-1" />
+      <div class="text-xs font-semibold text-body">Không tìm thấy kết quả</div>
+      <div class="text-[11px] text-fg-disabled">Thử tìm kiếm với từ khoá khác</div>
     </div>
   </div>
 </div>`;
@@ -1084,6 +1149,13 @@ import { IconComponent } from '@edmicro/olkit';
 export class SystemStatesDemoComponent {}`;
 
   // API Tables
+  readonly contextHtml = `<ol-dropdown trigger="context" menuClass="w-56">
+  <div trigger class="h-32 border border-dashed rounded-md">Bấm chuột phải vào đây</div>
+
+  <ol-dropdown-item icon="pen" label="Sửa bài tập" />
+  <ol-dropdown-item icon="trash" label="Xoá" [danger]="true" />
+</ol-dropdown>`;
+
   readonly dropdownProperties: DocApiProperty[] = [
     {
       name: 'label',
@@ -1101,13 +1173,15 @@ export class SystemStatesDemoComponent {}`;
       name: 'placement',
       type: 'DropdownPlacement',
       default: "'bottom-start'",
-      description: 'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end".',
+      description:
+        'Vị trí thả menu: "bottom", "top", "left", "right", "bottom-start", "bottom-end", "top-start", "top-end".',
     },
     {
       name: 'trigger',
-      type: "'click' | 'hover'",
+      type: "'click' | 'hover' | 'context'",
       default: "'click'",
-      description: 'Phương thức mở menu: nhấp chuột (click) hoặc di chuột qua (hover).',
+      description:
+        'Cách mở menu: click, hover, hoặc context (chuột phải). Kiểu context neo menu vào con trỏ chứ không vào nút, và chuột trái không mở nó.',
     },
     {
       name: 'autoClose',

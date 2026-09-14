@@ -1,12 +1,86 @@
 <header class="mb-8">
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Modal</h1>
-    <span class="bg-brand-100 text-brand-800 text-xs font-semibold px-2.5 py-0.5 rounded-full dark:bg-brand-950 dark:text-brand-300">Figma 3284:18927</span>
+    <app-figma-link nodeId="3284:23179" />
   </div>
-  <p class="text-base text-body">
-    Sử dụng component Modal tương tác với đầy đủ phương thức show(), hide(), toggle(), hỗ trợ phím Escape, backdrop blur và đa dạng vị trí placement.
+  <p class="text-base text-body leading-relaxed">
+    Sử dụng component Modal tương tác với đầy đủ phương thức show(), hide(), toggle(), hỗ trợ phím
+    Escape, backdrop blur và đa dạng vị trí placement.
   </p>
 </header>
+
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Xác nhận nộp bài · xem trước đề thi · biểu mẫu ngắn không đáng chuyển trang · cảnh báo xoá dữ
+      liệu.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Modal <strong>chặn mọi thao tác khác</strong> nên chỉ dùng khi thật sự cần quyết định ngay.
+      Biểu mẫu dài thì chuyển sang trang riêng. Luôn để đóng được bằng
+      <code class="font-mono text-fg-brand">Esc</code>; việc nguy hiểm thì dùng
+      <code class="font-mono text-fg-brand">role="alertdialog"</code> và
+      <code class="font-mono text-fg-brand">backdrop="static"</code>.
+    </p>
+  </div>
+</div>
+
+<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
+<app-doc-playground
+  title="Thử nhanh ol-modal"
+  description="Bật công tắc isOpen để mở modal thật — nó là lớp phủ toàn màn nên không xem trước thu nhỏ được. Bấm Esc hoặc nền để đóng."
+  tag="ol-modal"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-modal
+    [title]="$any(pgState()['title'])"
+    [size]="$any(pgState()['size'])"
+    [placement]="$any(pgState()['placement'])"
+    [backdrop]="$any(pgState()['backdrop'])"
+    [role]="$any(pgState()['role'])"
+    [dismissible]="$any(pgState()['dismissible'])"
+    [isOpen]="$any(pgState()['isOpen'])"
+  >
+    <p class="text-sm text-body">Em chắc chắn muốn nộp bài? Sau khi nộp không sửa được nữa.</p>
+  </ol-modal>
+</app-doc-playground>
+
+<app-doc-khi-nao-dung
+  tomTat="Lớp phủ toàn màn, chặn thao tác phía sau cho tới khi người dùng trả lời."
+  [nenDung]="[
+    'Cần xác nhận trước một hành động không lùi được',
+    'Biểu mẫu ngắn phải điền xong mới đi tiếp',
+    'Nội dung quan trọng hơn trang đang xem',
+  ]"
+  [khongNen]="[
+    'Chỉ báo kết quả một thao tác vừa xong',
+    'Nội dung dài, nhiều trường, cuộn nhiều',
+    'Thông tin phụ trợ cho một phần tử cụ thể',
+  ]"
+  [dungThay]="[
+    { ten: 'Toast', duong: '/toast', vi: 'báo kết quả, tự tắt, không chặn' },
+    { ten: 'Drawer', duong: '/drawer', vi: 'nội dung dài, trượt từ cạnh màn hình' },
+    { ten: 'Popover', duong: '/popover', vi: 'chú thích neo vào một phần tử' },
+  ]"
+/>
 
 <!-- 1. Default Modal -->
 <app-doc-example
@@ -25,7 +99,8 @@
       (closed)="logEvent('Đã đóng Modal Điều khoản')"
     >
       <p class="text-body leading-relaxed mb-2">
-        Với hơn 100,000 câu hỏi và hệ thống đánh giá năng lực thích ứng, Ôn Luyện cam kết cung cấp trải nghiệm học tập chuẩn xác và bảo mật thông tin tối đa cho học viên.
+        Với hơn 100,000 câu hỏi và hệ thống đánh giá năng lực thích ứng, Ôn Luyện cam kết cung cấp
+        trải nghiệm học tập chuẩn xác và bảo mật thông tin tối đa cho học viên.
       </p>
       <p class="text-body leading-relaxed">
         Hệ thống hỗ trợ ôn luyện đa dạng kỳ thi chuẩn quốc gia như THPT, ĐGNL, ĐGTD, IELTS, TOEIC.
@@ -33,7 +108,9 @@
 
       <div footer class="flex items-center gap-2">
         <ol-button color="brand" (click)="defaultModalOpen.set(false)">Tôi đồng ý</ol-button>
-        <ol-button color="secondary" [outline]="true" (click)="defaultModalOpen.set(false)">Từ chối</ol-button>
+        <ol-button color="secondary" [outline]="true" (click)="defaultModalOpen.set(false)"
+          >Từ chối</ol-button
+        >
       </div>
     </ol-modal>
   </div>
@@ -49,7 +126,9 @@
   <div class="space-y-4">
     <div class="flex flex-wrap gap-2">
       <ol-button color="brand" (click)="progModal.show()">Gọi method progModal.show()</ol-button>
-      <ol-button color="secondary" (click)="progModal.toggle()">Gọi method progModal.toggle()</ol-button>
+      <ol-button color="secondary" (click)="progModal.toggle()"
+        >Gọi method progModal.toggle()</ol-button
+      >
     </div>
 
     <ol-modal
@@ -59,7 +138,9 @@
       (closed)="logEvent('Gọi method hide() thành công')"
     >
       <p class="text-body">
-        Modal này được kích hoạt thông qua việc gọi trực tiếp method <code class="font-mono text-xs text-brand-600 dark:text-brand-400 font-semibold">progModal.show()</code> từ template reference hoặc ViewChild trong TypeScript.
+        Modal này được kích hoạt thông qua việc gọi trực tiếp method
+        <code class="font-mono text-xs text-fg-brand font-semibold">progModal.show()</code>
+        từ template reference hoặc ViewChild trong TypeScript.
       </p>
       <div footer>
         <ol-button color="danger" (click)="progModal.hide()">Đóng lại (hide)</ol-button>
@@ -67,8 +148,8 @@
     </ol-modal>
 
     @if (modalEventsLog().length > 0) {
-      <div class="p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl space-y-1">
-        <div class="text-slate-400 font-semibold mb-1">Event Logs:</div>
+      <div class="p-3 bg-gray-900 text-emerald-400 font-mono text-xs rounded-md space-y-1">
+        <div class="text-fg-disabled font-semibold mb-1">Event Logs:</div>
         @for (log of modalEventsLog(); track log) {
           <div>{{ log }}</div>
         }
@@ -92,8 +173,14 @@
       <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
     </div>
 
-    <ol-modal [size]="currentSize()" [title]="'Kích thước Modal: ' + currentSize()" [(isOpen)]="sizeModalOpen">
-      <p class="text-body">Khung modal co giãn linh hoạt theo tỷ lệ màn hình và kích thước mong muốn.</p>
+    <ol-modal
+      [size]="currentSize()"
+      [title]="'Kích thước Modal: ' + currentSize()"
+      [(isOpen)]="sizeModalOpen"
+    >
+      <p class="text-body">
+        Khung modal co giãn linh hoạt theo tỷ lệ màn hình và kích thước mong muốn.
+      </p>
       <div footer>
         <ol-button color="brand" (click)="sizeModalOpen.set(false)">Đã hiểu</ol-button>
       </div>
@@ -110,15 +197,31 @@
 >
   <div>
     <div class="grid grid-cols-3 gap-2 max-w-md">
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-left')">Top Left</ol-button>
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-center')">Top Center</ol-button>
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-right')">Top Right</ol-button>
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-left')">Bottom Left</ol-button>
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-center')">Bottom Center</ol-button>
-      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-right')">Bottom Right</ol-button>
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-left')"
+        >Top Left</ol-button
+      >
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-center')"
+        >Top Center</ol-button
+      >
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('top-right')"
+        >Top Right</ol-button
+      >
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-left')"
+        >Bottom Left</ol-button
+      >
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-center')"
+        >Bottom Center</ol-button
+      >
+      <ol-button size="xs" color="secondary" (click)="openWithPlacement('bottom-right')"
+        >Bottom Right</ol-button
+      >
     </div>
 
-    <ol-modal [placement]="currentPlacement()" [title]="'Vị trí: ' + currentPlacement()" [(isOpen)]="placementModalOpen">
+    <ol-modal
+      [placement]="currentPlacement()"
+      [title]="'Vị trí: ' + currentPlacement()"
+      [(isOpen)]="placementModalOpen"
+    >
       <p class="text-body">Hộp thoại hiển thị chuẩn xác tại vị trí {{ currentPlacement() }}.</p>
       <div footer>
         <ol-button color="brand" (click)="placementModalOpen.set(false)">Đóng</ol-button>
@@ -127,12 +230,43 @@
   </div>
 </app-doc-example>
 
+<!-- ol-alert-dialog -->
+<app-doc-example
+  title="Hộp thoại bắt buộc trả lời (ol-alert-dialog)"
+  description="Dựng trên ol-modal chứ không viết lại lớp phủ hay bẫy focus. Khác ba chỗ: role=alertdialog để bộ đọc màn hình đọc luôn phần mô tả; không đóng được bằng bấm ra ngoài và không có nút X; bố cục cố định hai nút. Cần nội dung tự do thì dùng thẳng ol-modal."
+  [code]="alertDialogCode"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="danger" size="sm" (click)="moAlertDialog('danger')">Xoá bài tập</ol-button>
+    <ol-button color="warning" size="sm" (click)="moAlertDialog('warning')">Rời trang</ol-button>
+    <ol-button color="brand" size="sm" (click)="moAlertDialog('brand')">Nộp bài</ol-button>
+
+    @if (alertDialogKetQua()) {
+      <span class="text-sm text-body">Đã chọn: {{ alertDialogKetQua() }}</span>
+    }
+  </div>
+
+  <ol-alert-dialog
+    [(isOpen)]="alertDialogOpen"
+    [tone]="alertDialogTone()"
+    heading="Xác nhận thao tác"
+    description="Thao tác này không hoàn tác được. Bạn chắc chứ?"
+    confirmText="Đồng ý"
+    (confirm)="alertDialogKetQua.set('Đồng ý')"
+    (cancel)="alertDialogKetQua.set('Huỷ')"
+  />
+</app-doc-example>
+
 <!-- API Reference -->
-<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+<div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">
     <h2 class="text-2xl font-bold tracking-tight text-heading mb-2">Modal Component API</h2>
     <p class="text-body text-sm">
-      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods) cho <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">&lt;ol-modal&gt;</code>.
+      Chi tiết các tham số đầu vào (Inputs), sự kiện (Outputs) và phương thức điều khiển (Methods)
+      cho
+      <code class="font-mono text-xs font-semibold px-2 py-0.5 bg-neutral-tertiary rounded"
+        >&lt;ol-modal&gt;</code
+      >.
     </p>
   </div>
 
@@ -141,5 +275,16 @@
     [properties]="modalProperties"
     [events]="modalEvents"
     [methods]="modalMethods"
+  />
+</div>
+
+<div class="mt-8">
+  <div class="flex items-center gap-3 mb-4">
+    <h2 class="text-xl font-bold text-heading">Alert dialog API Reference</h2>
+    <app-figma-link nodeId="5895:946" label="ol-alert-dialog" />
+  </div>
+  <app-doc-api-table
+    componentName="AlertDialogComponent (ol-alert-dialog)"
+    [properties]="alertDialogProperties"
   />
 </div>

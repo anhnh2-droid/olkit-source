@@ -1,0 +1,57 @@
+@if (entries().length) {
+  <!-- Hàng nút lọc. Số đếm cạnh tên nhóm học từ reui. -->
+  <div class="mb-4 flex flex-wrap gap-2">
+    <button
+      type="button"
+      (click)="chonNhom('')"
+      [attr.aria-pressed]="nhomDangChon() === ''"
+      class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer"
+      [class.bg-brand]="nhomDangChon() === ''"
+      [class.text-white]="nhomDangChon() === ''"
+      [class.border-brand]="nhomDangChon() === ''"
+      [class.border-default]="nhomDangChon() !== ''"
+      [class.text-body]="nhomDangChon() !== ''"
+      [class.hover:bg-neutral-secondary-medium]="nhomDangChon() !== ''"
+    >
+      Tất cả
+      <span class="text-xs opacity-70">{{ entries().length }}</span>
+    </button>
+
+    @for (n of nhomList(); track n.ten) {
+      <button
+        type="button"
+        (click)="chonNhom(n.ten)"
+        [attr.aria-pressed]="nhomDangChon() === n.ten"
+        class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer"
+        [class.bg-brand]="nhomDangChon() === n.ten"
+        [class.text-white]="nhomDangChon() === n.ten"
+        [class.border-brand]="nhomDangChon() === n.ten"
+        [class.border-default]="nhomDangChon() !== n.ten"
+        [class.text-body]="nhomDangChon() !== n.ten"
+        [class.hover:bg-neutral-secondary-medium]="nhomDangChon() !== n.ten"
+      >
+        {{ n.ten }}
+        <span class="text-xs opacity-70">{{ n.so }}</span>
+      </button>
+    }
+  </div>
+
+  <!--
+    Thẻ là LIÊN KẾT NEO tới khối demo thật cùng trang, không phải ảnh thumbnail
+    như reui. Ảnh tĩnh sẽ lệch khỏi thứ đang chạy ngay lần đầu component đổi
+    giao diện mà không ai biết.
+  -->
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    @for (e of dangHien(); track e.id) {
+      <a
+        [href]="'#' + e.id"
+        class="flex items-center gap-2.5 rounded-md border border-default bg-neutral-primary-soft p-3 text-sm text-body transition-colors hover:border-default-medium hover:bg-neutral-secondary-medium hover:text-heading"
+      >
+        @if (e.icon) {
+          <ol-icon [name]="e.icon" size="sm" class="shrink-0 text-fg-brand" />
+        }
+        <span class="min-w-0 truncate">{{ e.ten }}</span>
+      </a>
+    }
+  </div>
+}

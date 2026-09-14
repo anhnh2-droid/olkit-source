@@ -1,19 +1,31 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
-import { DocApiProperty, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 @Component({
   selector: 'app-jumbotron-doc',
   standalone: true,
   imports: [
-    CommonModule, 
-    JumbotronComponent, 
+    CommonModule,
+    JumbotronComponent,
     ButtonComponent,
     IconComponent,
     DocExampleComponent,
-    DocApiTableComponent
+    DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './jumbotron-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,8 +40,8 @@ export class JumbotronDocComponent {
     variant="gradient"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Luyện thi miễn phí ngay</ol-button>
-      <ol-button color="secondary" size="md">Xem lộ trình học</ol-button>
+      <ol-button color="brand" size="base">Luyện thi miễn phí ngay</ol-button>
+      <ol-button color="secondary" size="base">Xem lộ trình học</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -54,8 +66,8 @@ export class JumbotronGradientDemoComponent {}`;
     variant="brand"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="light" size="md">Tham gia ngay</ol-button>
-      <ol-button color="secondary" size="md">Tìm hiểu thêm</ol-button>
+      <ol-button color="light" size="base">Tham gia ngay</ol-button>
+      <ol-button color="secondary" size="base">Tìm hiểu thêm</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -80,8 +92,8 @@ export class JumbotronBrandDemoComponent {}`;
     variant="light"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Đăng ký miễn phí</ol-button>
-      <ol-button color="secondary" size="md">Xem bảng giá</ol-button>
+      <ol-button color="brand" size="base">Đăng ký miễn phí</ol-button>
+      <ol-button color="secondary" size="base">Xem bảng giá</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -106,7 +118,7 @@ export class JumbotronLightDemoComponent {}`;
     variant="dark"
   >
     <div slot="actions" class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="md">Vào phòng thi</ol-button>
+      <ol-button color="brand" size="base">Vào phòng thi</ol-button>
     </div>
   </ol-jumbotron>
 </div>`;
@@ -122,18 +134,18 @@ import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
 })
 export class JumbotronDarkDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
-  <div class="w-14 h-14 mb-3 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
-    <ol-icon name="image" size="md" class="text-gray-400 dark:text-slate-500" />
+  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
+    <ol-icon name="photo" size="md" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-gray-900 dark:text-white mb-1">Chưa có banner giới thiệu</h3>
-  <p class="text-xs text-gray-500 dark:text-slate-400 mb-4">
+  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có banner giới thiệu</h3>
+  <p class="text-xs text-body-subtle mb-4">
     Khối giới thiệu sẽ xuất hiện khi có chiến dịch mới.
   </p>
   <ol-button color="brand" size="sm">Tạo banner</ol-button>
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-gray-200 dark:bg-slate-800 rounded-3xl animate-pulse"></div>`;
+  readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-neutral-quaternary rounded-3xl animate-pulse"></div>`;
 
   readonly jumbotronApiProperties: DocApiProperty[] = [
     {
@@ -158,7 +170,8 @@ export class JumbotronDarkDemoComponent {}`;
       name: 'variant',
       type: "'gradient' | 'brand' | 'dark' | 'light'",
       default: "'gradient'",
-      description: 'Phong cách màu nền của Jumbotron (gradient chuyển sắc, brand solid, dark hoặc light).',
+      description:
+        'Phong cách màu nền của Jumbotron (gradient chuyển sắc, brand solid, dark hoặc light).',
     },
     {
       name: 'slot="actions"',
@@ -167,4 +180,24 @@ export class JumbotronDarkDemoComponent {}`;
       description: 'Khu vực đặt các nút hành động (Call-to-Action buttons).',
     },
   ];
+
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'title', type: 'text', value: 'Học tốt hơn mỗi ngày', default: '' },
+    {
+      name: 'subtitle',
+      type: 'text',
+      value: 'Hơn 2 triệu câu hỏi bám sát chương trình.',
+      default: '',
+    },
+    { name: 'badgeText', type: 'text', value: 'Mới', default: '' },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['brand', 'dark', 'gradient', 'light'],
+      value: 'gradient',
+      default: 'gradient',
+    },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
 }

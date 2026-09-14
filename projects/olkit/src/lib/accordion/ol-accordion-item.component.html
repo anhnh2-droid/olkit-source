@@ -1,4 +1,12 @@
-<div class="ol-accordion-item" [class.border]="isSeparated()" [class.border-gray-200]="isSeparated()" [class.dark:border-slate-700]="isSeparated()" [class.rounded-xl]="isSeparated()" [class.overflow-hidden]="isSeparated()" [class.bg-white]="isSeparated()" [class.dark:bg-slate-900]="isSeparated()" [class.shadow-2xs]="isSeparated()">
+<div
+  class="ol-accordion-item"
+  [class.border]="isSeparated()"
+  [class.border-default]="isSeparated()"
+  [class.rounded-md]="isSeparated()"
+  [class.overflow-hidden]="isSeparated()"
+  [class.bg-neutral-primary]="isSeparated()"
+  [class.shadow-2xs]="isSeparated()"
+>
   <!-- Header / Trigger -->
   <button
     type="button"
@@ -8,23 +16,19 @@
     [attr.aria-controls]="contentId()"
     [attr.aria-disabled]="disabled()"
     [disabled]="disabled()"
-    (click)="toggle()">
-    
+    (click)="toggle()"
+  >
     <span class="flex-1 text-left">{{ title() }}</span>
-    
     <!-- Chevron Icon -->
-    <ol-icon
-      name="chevron-down"
-      [size]="18"
-      [class]="chevronClasses()" />
+    <ol-icon name="chevron-down" [size]="18" [class]="chevronClasses()" />
   </button>
-  
   <!-- Content -->
   <div
     [class]="contentClasses()"
     [attr.id]="contentId()"
     role="region"
-    [attr.aria-labelledby]="headerId()">
+    [attr.aria-labelledby]="headerId()"
+  >
     <div class="accordion-content-inner">
       @if (isOpen()) {
         <div [class]="bodyClasses()">

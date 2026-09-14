@@ -1,5 +1,12 @@
-<footer class="bg-white rounded-lg shadow-sm m-4 dark:bg-gray-800">
-  <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
+<footer class="bg-neutral-primary rounded-lg shadow-sm m-4">
+  <!--
+    `container` quyết định có giới hạn bề ngang hay không. Bản trước khai input
+    này nhưng template không dùng — khung `max-w-screen-xl mx-auto` bật vô điều
+    kiện, nên `container=false` không đổi gì, trong khi bảng API của trang docs
+    vẫn công bố nó. Angular không kiểm input có được đọc hay không nên build vẫn
+    xanh.
+  -->
+  <div [class]="innerClasses()">
     <ng-content />
   </div>
 </footer>

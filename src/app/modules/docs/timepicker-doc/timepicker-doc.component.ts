@@ -1,9 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TimepickerComponent, IconComponent } from '@edmicro/olkit';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
-import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../common/doc-api-table/doc-api-table.component';
+import {
+  DocApiProperty,
+  DocApiEvent,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
 
 @Component({
   selector: 'app-timepicker-doc',
@@ -15,11 +26,62 @@ import { DocApiProperty, DocApiEvent, DocApiTableComponent } from '../../../comm
     IconComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    FigmaLinkComponent,
+    DocPlaygroundComponent,
+    DocVariantMatrixComponent,
+    DocKhiNaoDungComponent,
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimepickerDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Giờ vào lớp', default: '' },
+    { name: 'format', type: 'select', options: ['24h', '12h'], value: '24h', default: '24h' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    {
+      name: 'addonType',
+      type: 'select',
+      options: ['none', 'left', 'right'],
+      value: 'none',
+      default: 'none',
+      hint: 'Khối phụ dính bên cạnh ô nhập',
+    },
+    { name: 'minuteStep', type: 'number', value: 1, default: 1, min: 1, max: 30 },
+    { name: 'showPresets', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'placeholder', type: 'text', value: '00:00', default: '00:00' },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+  ];
+
+  readonly pgState = signal<Record<string, string | number | boolean>>({});
+
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
+  readonly matrixStates = ['default', 'error', 'success'];
+  readonly matrixFormats = ['24h', '12h'];
+  readonly matrixAddons = ['none', 'left', 'right'];
+
+  readonly stateHints: Record<string, string> = {
+    default: 'Viền xám, chưa xác thực',
+    error: 'Viền đỏ — giá trị không hợp lệ',
+    success: 'Viền xanh — đã xác thực xong',
+  };
+
   // Time models
   readonly time24 = signal<string>('08:30');
   readonly time12 = signal<string>('02:45 PM');
@@ -96,7 +158,7 @@ export class MyTimeComponent {
 
   readonly sizesHtml = `<!-- 3 Kích thước Timepicker -->
 <ol-timepicker size="sm" label="Small (32px)" [(value)]="smTime" />
-<ol-timepicker size="md" label="Medium (40px)" [(value)]="mdTime" />
+<ol-timepicker size="base" label="Medium (40px)" [(value)]="mdTime" />
 <ol-timepicker size="lg" label="Large (48px)" [(value)]="lgTime" />`;
 
   readonly addonHtml = `<!-- Khối Add-on Icon & Chữ (Figma Type=Left add-on / Right add-on) -->
@@ -112,7 +174,7 @@ export class MyTimeComponent {
 </div>`;
 
   readonly advancedHtml = `<!-- Bộ Chọn Giờ Nút Tăng Giảm & AM/PM (Figma Type=Advanced with buttons) -->
-<div class="p-4 bg-neutral-primary border border-default rounded-xl shadow-md max-w-sm">
+<div class="p-4 bg-neutral-primary border border-default rounded-md shadow-md max-w-sm">
   <div class="flex items-center justify-between gap-4">
     <!-- Hour Counter -->
     <div class="flex flex-col items-center">
@@ -129,8 +191,8 @@ export class MyTimeComponent {
     </div>
     <!-- AM / PM Switch -->
     <div class="flex rounded-lg border border-default overflow-hidden">
-      <button (click)="counterPeriod.set('AM')" [class.bg-brand-700]="counterPeriod() === 'AM'" [class.text-white]="counterPeriod() === 'AM'">AM</button>
-      <button (click)="counterPeriod.set('PM')" [class.bg-brand-700]="counterPeriod() === 'PM'" [class.text-white]="counterPeriod() === 'PM'">PM</button>
+      <button (click)="counterPeriod.set('AM')" [class.bg-brand]="counterPeriod() === 'AM'" [class.text-white]="counterPeriod() === 'AM'">AM</button>
+      <button (click)="counterPeriod.set('PM')" [class.bg-brand]="counterPeriod() === 'PM'" [class.text-white]="counterPeriod() === 'PM'">PM</button>
     </div>
   </div>
 </div>`;
@@ -147,7 +209,8 @@ export class MyTimeComponent {
       name: 'value',
       type: 'model<string>',
       default: "''",
-      description: 'Giá trị chuỗi thời gian hiện tại ("HH:mm" hoặc "hh:mm A") hỗ trợ two-way binding & CVA.',
+      description:
+        'Giá trị chuỗi thời gian hiện tại ("HH:mm" hoặc "hh:mm A") hỗ trợ two-way binding & CVA.',
     },
     {
       name: 'label',
@@ -175,9 +238,10 @@ export class MyTimeComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
-      description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description:
+        'Kích cỡ ô nhập theo trục Size của Figma: sm (36px), base (40px), lg (48px), xl (52px).',
     },
     {
       name: 'state',
@@ -236,9 +300,27 @@ export class MyTimeComponent {
 }`;
 
   readonly timepickerEvents: DocApiEvent[] = [
-    { name: 'timeChange', type: 'string', description: 'Sự kiện phát ra chuỗi thời gian định dạng (ví dụ "08:30" hoặc "02:45 PM").' },
-    { name: 'timestampChange', type: 'number | null', description: 'Sự kiện phát ra Unix Epoch timestamp (milliseconds) kết hợp ngày hiện tại với giờ/phút đã chọn.' },
-    { name: 'isoChange', type: 'string | null', description: 'Sự kiện phát ra chuỗi chuẩn ISO 8601 đầy đủ ngày giờ (ví dụ "2026-09-10T08:30:00.000Z").' },
-    { name: 'timeObjectChange', type: 'TimeObject | null', description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.' },
+    {
+      name: 'timeChange',
+      type: 'string',
+      description: 'Sự kiện phát ra chuỗi thời gian định dạng (ví dụ "08:30" hoặc "02:45 PM").',
+    },
+    {
+      name: 'timestampChange',
+      type: 'number | null',
+      description:
+        'Sự kiện phát ra Unix Epoch timestamp (milliseconds) kết hợp ngày hiện tại với giờ/phút đã chọn.',
+    },
+    {
+      name: 'isoChange',
+      type: 'string | null',
+      description:
+        'Sự kiện phát ra chuỗi chuẩn ISO 8601 đầy đủ ngày giờ (ví dụ "2026-09-10T08:30:00.000Z").',
+    },
+    {
+      name: 'timeObjectChange',
+      type: 'TimeObject | null',
+      description: 'Sự kiện phát ra đối tượng chi tiết: { hour, minute, period, formatted }.',
+    },
   ];
 }
