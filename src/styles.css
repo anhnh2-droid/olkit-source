@@ -1,12 +1,15 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
-@import "./styles/primitives.css";
-@import "./styles/layout.css";
-@import "./styles/tokens.css";
-@import "./styles/theme.css";
-@import "./styles/isolation.css";
-
+/* Năm lớp token nay nằm TRONG thư viện để vào được gói NPM — docs app dùng
+   chung đúng một nguồn với consumer. Thứ tự là bắt buộc: primitives khai bảng
+   màu gốc -> tokens đặt tên ngữ nghĩa -> theme đẩy sang engine Tailwind ->
+   isolation re-assert bằng !important. */
+@import '../projects/olkit/src/styles/primitives.css';
+@import '../projects/olkit/src/styles/layout.css';
+@import '../projects/olkit/src/styles/tokens.css';
+@import '../projects/olkit/src/styles/theme.css';
+@import '../projects/olkit/src/styles/isolation.css';
 
 /* Font mặc định đặt trên :root/body, KHÔNG dùng selector `*`.
    Trước đây `* { font-family: Inter }` (unlayered) đè lên @layer base của
@@ -20,6 +23,3 @@
 body {
   font-family: var(--font-sans);
 }
-
-
-
