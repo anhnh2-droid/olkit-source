@@ -26,23 +26,11 @@ describe('LayoutComponent — sidebar', () => {
     fixture.detectChanges();
   });
 
-  const moMoiNhom = () => {
-    for (const n of fixture.componentInstance.sidebarGroups) n.expanded.set(true);
-    fixture.detectChanges();
-  };
-
-  it('dựng đủ sáu nhóm, mỗi nhóm có tên và số đếm khớp danh sách', () => {
+  it('dựng hai nhóm phẳng, số đếm khớp danh sách', () => {
     const nhom = fixture.componentInstance.sidebarGroups;
-    expect(nhom.length).toBe(6);
-    expect(nhom.map((n) => n.label)).toEqual([
-      'NỀN TẢNG',
-      'CƠ BẢN',
-      'BIỂU MẪU',
-      'ĐIỀU HƯỚNG',
-      'HIỂN THỊ',
-      'PHẢN HỒI',
-    ]);
-    expect(nhom.map((n) => n.items.length)).toEqual([11, 8, 8, 8, 13, 12]);
+    expect(nhom.length).toBe(2);
+    expect(nhom.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
+    expect(nhom.map((n) => n.items.length)).toEqual([10, 50]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */
@@ -87,7 +75,6 @@ describe('LayoutComponent — sidebar', () => {
   });
 
   it('mở hết nhóm thì mỗi link đều có icon', () => {
-    moMoiNhom();
     // Angular biến [routerLink] thành href — trên DOM KHÔNG còn thuộc tính
     // routerLink nào để neo vào.
     const link = [...el.querySelectorAll('aside a[href]')];
@@ -96,14 +83,25 @@ describe('LayoutComponent — sidebar', () => {
     expect(khongIcon.length).toBe(0);
   });
 
-  it('nhóm gập lại thì không render mục nào của nhóm đó', () => {
-    const nhom = fixture.componentInstance.sidebarGroups;
-    moMoiNhom();
-    const truoc = el.querySelectorAll('aside a[href]').length;
+  /**
+   * COMPONENT xếp A→Z theo TÊN TIẾNG VIỆT. Khoá sắp xếp phải thay `đ` -> `d`
+   * bằng tay: `đ` không phải `d` cộng dấu phụ nên `NFD` không tách được, để
+   * nguyên thì "Đánh giá sao" nhảy lên trước "Autocomplete".
+   */
+  it('nhóm COMPONENT xếp A→Z theo tên tiếng Việt', () => {
+    const comp = fixture.componentInstance.componentList.map((m) => m.name);
+    const khoa = (t: string) =>
+      t
+        .toLowerCase()
+        .replace(/đ/g, 'd')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    const lech = comp.filter((x, i) => i > 0 && khoa(comp[i - 1]) > khoa(x));
+    expect(lech).toEqual([]);
 
-    nhom[0].expanded.set(false);
-    fixture.detectChanges();
-    expect(el.querySelectorAll('aside a[href]').length).toBe(truoc - nhom[0].items.length);
+    // ĐỐI CHỨNG DƯƠNG: phép kiểm thấy được thứ tự sai.
+    const xau = ['Zebra', 'Alpha'];
+    expect(xau.filter((x, i) => i > 0 && khoa(xau[i - 1]) > khoa(x))).toEqual(['Alpha']);
   });
 
   it('đường dẫn không trùng nhau trên toàn sidebar', () => {
@@ -114,9 +112,12 @@ describe('LayoutComponent — sidebar', () => {
     expect(path.length).toBe(new Set(path).size);
   });
 
-  it('bảng lệnh vẫn dựng đủ nhóm từ cùng nguồn dữ liệu', () => {
-    const g = fixture.componentInstance.commandGroups();
-    expect(g.length).toBeGreaterThanOrEqual(6);
+  it('bảng lệnh dựng từ cùng nguồn dữ liệu với sidebar', () => {
+    const c = fixture.componentInstance;
+    const g = c.commandGroups();
+    expect(g.map((x) => x.label)).toEqual(['Nền tảng', 'Component']);
+    // một nguồn, hai chỗ hiển thị: số mục phải khớp sidebar
+    expect(g.map((x) => x.items.length)).toEqual(c.sidebarGroups.map((n) => n.items.length));
   });
 
   /**
@@ -124,7 +125,7 @@ describe('LayoutComponent — sidebar', () => {
    * cấp — phân cấp thật đã có sẵn nhờ nhóm, nên mũi tên chỉ gây nhiễu khi đọc
    * và khi tìm trong bảng lệnh. Khoá ở NGUỒN chứ không ở chỗ hiển thị.
    */
-  it('không mục nào trong sáu nhóm mang ký tự mũi tên trang trí', () => {
+  it('không mục nào mang ký tự mũi tên trang trí', () => {
     const c = fixture.componentInstance;
     const moiMuc = c.sidebarGroups.flatMap((n) => n.items).concat(c.topLevel);
     expect(moiMuc.length).toBeGreaterThan(50);
@@ -132,12 +133,15 @@ describe('LayoutComponent — sidebar', () => {
   });
 
   /**
-   * Sáu nhóm phải mở sẵn. Đóng hết thì sidebar chỉ hiện 9 liên kết trên tổng
-   * 60 mục — đo DOM trước khi sửa.
+   * Sidebar không còn nút gập: sáu nhóm gập cũ bắt người đọc nhớ component nằm
+   * nhóm nào mới tìm được, và mỗi lần điều hướng lại đóng năm nhóm còn lại.
    */
-  it('sáu nhóm mở sẵn để thấy được phân cấp', () => {
+  it('mọi mục hiện sẵn, không có nút gập', () => {
     const c = fixture.componentInstance;
-    expect(c.sidebarGroups.length).toBe(6);
-    expect(c.sidebarGroups.filter((n) => !n.expanded())).toEqual([]);
+    expect(c.sidebarGroups.length).toBe(2);
+    expect(el.querySelectorAll('aside button[aria-expanded]').length).toBe(0);
+
+    const tong = c.sidebarGroups.reduce((a, n) => a + n.items.length, 0) + c.topLevel.length;
+    expect(el.querySelectorAll('aside a[href]').length).toBe(tong);
   });
 });
