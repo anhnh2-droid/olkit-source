@@ -10,6 +10,7 @@ import {
   model,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type CheckboxSize = 'sm' | 'md' | 'lg';
@@ -19,7 +20,7 @@ let uniqueCheckboxId = 0;
 @Component({
   selector: 'ol-checkbox',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [

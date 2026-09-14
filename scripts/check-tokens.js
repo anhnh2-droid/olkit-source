@@ -29,7 +29,7 @@ const NGUONG = {
   forms: [9, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
   jumbotron: [7, 'gradient và biến thể light/dark ngoài Figma'],
   spinner: [7, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
-  carousel: [4, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
+  carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
   tooltip: [1, 'theme light và brand ngoài Figma'],
   'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
   progress: [2, 'purple/indigo ngoài Figma'],

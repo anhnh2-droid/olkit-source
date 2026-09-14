@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { IconComponent } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
@@ -15,7 +16,7 @@ let nextInputId = 0;
 @Component({
   selector: 'ol-input',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, IconComponent],
   templateUrl: './input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

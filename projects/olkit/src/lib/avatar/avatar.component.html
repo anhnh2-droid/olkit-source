@@ -113,17 +113,7 @@
       >
         <ng-content>
           <!-- Default Figma User Placeholder Icon -->
-          <svg
-            class="w-full h-full p-1 fill-current opacity-80"
-            viewBox="0 0 20 20"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-              clip-rule="evenodd"
-            ></path>
-          </svg>
+          <ol-icon name="user" size="sm" />
         </ng-content>
       </div>
     }
@@ -175,23 +165,7 @@
         aria-label="Remove avatar"
         [ngClass]="{ 'w-3.5': size() === 'sm', 'h-3.5': size() === 'sm' }"
       >
-        <svg
-          class="shrink-0"
-          [class.w-2]="size() === 'xs' || size() === 'sm'"
-          [class.h-2]="size() === 'xs' || size() === 'sm'"
-          [class.w-3]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
-          [class.h-3]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          stroke-width="2.5"
-          [ngClass]="{
-            'w-2.5': size() === 'base',
-            'h-2.5': size() === 'base',
-          }"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <ol-icon name="close-circle" size="sm" />
       </button>
     }
   </div>

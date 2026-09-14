@@ -25,29 +25,9 @@
     [class.cursor-not-allowed]="disabled()"
     (click)="!disabled() && onModelChange(!checked())"
   >
-    <svg
-      class="w-3 h-3 text-white transition-transform duration-100"
-      [class.opacity-100]="checked() && !indeterminate()"
-      [class.scale-100]="checked() && !indeterminate()"
-      [class.opacity-0]="!checked() || indeterminate()"
-      [class.scale-75]="!checked() || indeterminate()"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      viewBox="0 0 24 24"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-    </svg>
+    <ol-icon name="check" size="xs" />
     @if (indeterminate()) {
-      <svg
-        class="w-3 h-3 text-white absolute"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
-      </svg>
+      <ol-icon name="minus" size="xs" />
     }
   </div>
 } @else if (card()) {
@@ -90,29 +70,9 @@
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"
       >
-        <svg
-          class="w-3 h-3 text-white transition-transform duration-100"
-          [class.opacity-100]="checked() && !indeterminate()"
-          [class.scale-100]="checked() && !indeterminate()"
-          [class.opacity-0]="!checked() || indeterminate()"
-          [class.scale-75]="!checked() || indeterminate()"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-        </svg>
+        <ol-icon name="check" size="xs" />
         @if (indeterminate()) {
-          <svg
-            class="w-3 h-3 text-white absolute"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
-          </svg>
+          <ol-icon name="minus" size="xs" />
         }
       </div>
     </div>
@@ -169,29 +129,9 @@
         [class.border-border-light]="disabled()"
         [class.opacity-50]="disabled()"
       >
-        <svg
-          class="w-3 h-3 text-white transition-transform duration-100"
-          [class.opacity-100]="checked() && !indeterminate()"
-          [class.scale-100]="checked() && !indeterminate()"
-          [class.opacity-0]="!checked() || indeterminate()"
-          [class.scale-75]="!checked() || indeterminate()"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-        </svg>
+        <ol-icon name="check" size="xs" />
         @if (indeterminate()) {
-          <svg
-            class="w-3 h-3 text-white absolute"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewBox="0 0 24 24"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
-          </svg>
+          <ol-icon name="minus" size="xs" />
         }
       </div>
     </div>

@@ -13,6 +13,7 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../icon/icon.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { DatepickerStateService } from './services/datepicker-state.service';
 import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
@@ -24,7 +25,7 @@ let uniqueDatepickerId = 0;
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatepickerPopupComponent],
+  imports: [CommonModule, FormsModule, DatepickerPopupComponent, IconComponent],
   providers: [
     DatepickerStateService,
     {

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { IconComponent } from '../../icon/icon.component';
 
 export type FileInputSize = 'sm' | 'md' | 'lg';
 
@@ -7,6 +8,7 @@ let nextFileInputId = 0;
 @Component({
   selector: 'ol-file-input',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './file-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

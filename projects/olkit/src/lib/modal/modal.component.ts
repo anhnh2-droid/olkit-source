@@ -13,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconComponent } from '../icon/icon.component';
 
 import { FocusTrapService } from '../shared/services/focus-trap.service';
 
@@ -29,7 +30,7 @@ export type ModalPlacement =
 @Component({
   selector: 'ol-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

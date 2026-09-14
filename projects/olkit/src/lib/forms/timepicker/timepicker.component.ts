@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ScrollAreaComponent } from '../../scroll-area/scroll-area.component';
+import { IconComponent } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -36,7 +37,7 @@ let uniqueTimepickerId = 0;
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, ScrollAreaComponent],
+  imports: [CommonModule, FormsModule, ScrollAreaComponent, IconComponent],
   templateUrl: './timepicker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [

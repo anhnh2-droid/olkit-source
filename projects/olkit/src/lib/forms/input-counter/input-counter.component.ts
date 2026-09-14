@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { IconComponent } from '../../icon/icon.component';
 
 export type InputCounterSize = 'sm' | 'md' | 'lg';
 
@@ -7,6 +8,7 @@ let nextInputCounterId = 0;
 @Component({
   selector: 'ol-input-counter',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './input-counter.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 let nextTagInputId = 0;
@@ -24,7 +25,7 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 @Component({
   selector: 'ol-tag-input',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './tag-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

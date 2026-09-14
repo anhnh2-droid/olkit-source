@@ -29,15 +29,7 @@
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>
         } @else {
-          <svg
-            class="w-4 h-4 text-body-subtle"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <circle cx="12" cy="12" r="10" stroke-width="2" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2" />
-          </svg>
+          <ol-icon name="clock-circle" size="sm" />
         }
       </div>
     }
@@ -79,15 +71,7 @@
       <div class="flex items-center gap-2.5 overflow-hidden min-w-0">
         @if (addonType() === 'none') {
           <!-- Clock Icon -->
-          <svg
-            class="w-4 h-4 text-body-subtle shrink-0"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <circle cx="12" cy="12" r="10" stroke-width="2" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2" />
-          </svg>
+          <ol-icon name="clock-circle" size="sm" />
         }
         <span
           class="truncate font-normal"
@@ -107,30 +91,10 @@
             (click)="clear($event)"
             class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer flex items-center justify-center"
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <ol-icon name="close-circle" size="xs" />
           </button>
         }
-        <svg
-          class="w-4 h-4 text-body-subtle transition-transform duration-200"
-          [class.rotate-180]="isOpen()"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
+        <ol-icon name="chevron-down" size="sm" />
       </div>
     </div>
 
@@ -145,15 +109,7 @@
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>
         } @else {
-          <svg
-            class="w-4 h-4 text-body-subtle"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <circle cx="12" cy="12" r="10" stroke-width="2" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2" />
-          </svg>
+          <ol-icon name="clock-circle" size="sm" />
         }
       </div>
     }

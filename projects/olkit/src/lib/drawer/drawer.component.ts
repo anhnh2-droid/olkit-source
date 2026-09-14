@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 
 import { FocusTrapService } from '../shared/services/focus-trap.service';
+import { IconComponent } from '../icon/icon.component';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
  *  With forms/Advanced/With alert/With list dùng cạnh trái–phải, Bottom dùng
@@ -25,6 +26,7 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 @Component({
   selector: 'ol-drawer',
   standalone: true,
+  imports: [IconComponent],
   templateUrl: './drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

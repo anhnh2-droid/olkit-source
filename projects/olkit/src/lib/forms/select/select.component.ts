@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { IconComponent } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
@@ -15,7 +16,7 @@ let nextSelectId = 0;
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, IconComponent],
   templateUrl: './select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

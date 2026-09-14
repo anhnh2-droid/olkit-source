@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
+import { IconComponent } from '../../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { DatepickerStateService } from '../../services/datepicker-state.service';
 import { formatDate } from '../../utils/date-utils';
@@ -6,7 +7,7 @@ import { formatDate } from '../../utils/date-utils';
 @Component({
   selector: 'ol-datepicker-footer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './datepicker-footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

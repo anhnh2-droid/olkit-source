@@ -8,6 +8,7 @@ import {
   model,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 let nextRichTextEditorId = 0;
@@ -15,7 +16,7 @@ let nextRichTextEditorId = 0;
 @Component({
   selector: 'ol-rich-text-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './rich-text-editor.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
