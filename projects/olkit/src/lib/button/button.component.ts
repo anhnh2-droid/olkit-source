@@ -276,9 +276,17 @@ export class OlButton {
             'hover:bg-dark',
             'hover:text-white',
             'focus:ring-gray-400',
-            'dark:border-gray-600',
+            // `dark:border-gray-600` và `dark:hover:bg-gray-700` đã bỏ: đo ra
+            // #000000, tức Tailwind KHÔNG sinh CSS cho chúng — nó chỉ emit
+            // class xuất hiện dạng chữ trong mã, mà hai cái này chỉ có sau
+            // tiền tố `dark:`. Đối chứng: `border-gray-800` thì sinh bình
+            // thường (#1e2939).
+            //
+            // `dark:text-gray-200` (#e5e7eb) GIỮ: không token nào khớp hex đó
+            // ở chế độ tối. Nhánh này còn là mã chết — Figma không vẽ
+            // `Color=Dark` + `Outline=True` (chỉ Success/Danger/Warning có
+            // Outline), và 0 nút nào trên docs dùng nó.
             'dark:text-gray-200',
-            'dark:hover:bg-gray-700',
             'dark:hover:text-white',
           );
           break;
@@ -375,7 +383,8 @@ export class OlButton {
             'focus:ring-border-light',
             'dark:bg-dark',
             'dark:text-white',
-            'dark:hover:bg-gray-700',
+            // #364153 ở dark = `bg-neutral-quaternary`, đo bằng getComputedStyle.
+            'dark:hover:bg-neutral-quaternary',
           );
           break;
         // Figma Color=Dark, Outline=False: nền #1E2939 (bg-dark), hover

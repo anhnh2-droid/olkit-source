@@ -25,7 +25,9 @@ const VARIANT_CLASSES: Record<BannerVariant, string> = {
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
   warning:
     'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-yellow-200 dark:border-yellow-900',
-  dark: 'bg-gray-900 text-white dark:bg-gray-950',
+  // #030712 ở dark = `bg-neutral-primary`. `bg-gray-900` (#101828) giữ vì
+  // không token nền nào khớp hex đó — `bg-dark-strong` đo ra #000000.
+  dark: 'bg-gray-900 text-white dark:bg-neutral-primary',
   subtle: 'bg-neutral-tertiary text-heading border-default-medium',
 };
 

@@ -275,3 +275,42 @@ describe('OlButton — secondary không tự chế class dark bậc số', () =>
     expect(c).toContain('bg-neutral-primary');
   });
 });
+
+/**
+ * Bốn lượt `dark:*-gray-N` còn lại trong `ol-button`, đo từng cái ở chế độ tối:
+ *
+ *   dark:hover:bg-gray-700   #364153  = `bg-neutral-quaternary`  -> thay được
+ *   dark:border-gray-600     KHÔNG sinh CSS (đo ra #000000)      -> class CHẾT
+ *   dark:text-gray-200       #e5e7eb  không token nào khớp       -> giữ, ghi lý do
+ *
+ * `border-gray-600` và `border-gray-700` đều không sinh CSS vì Tailwind chỉ
+ * emit class xuất hiện dạng CHỮ trong mã, mà hai cái này chỉ có sau tiền tố
+ * `dark:`. `border-gray-800` thì có — đối chứng cho thấy phép đo đúng.
+ *
+ * Nhánh `Color=Dark` + `Outline=True` **không tồn tại trong Figma** (chỉ
+ * Success/Danger/Warning có Outline) và **0 nút nào trên docs dùng nó** — mã
+ * chết chưa từng chạy.
+ */
+describe('OlButton — dark:*-gray còn lại', () => {
+  const cls = (color: string, outline = false) => {
+    const f = TestBed.createComponent(OlButton);
+    f.componentRef.setInput('color', color);
+    f.componentRef.setInput('outline', outline);
+    f.detectChanges();
+    return f.componentInstance.buttonClasses();
+  };
+
+  it('light: hover ở dark dùng token, không bậc số', () => {
+    const c = cls('light');
+    // ĐỐI CHỨNG DƯƠNG: phải đọc ra class
+    expect(c.length).toBeGreaterThan(0);
+    expect(c).not.toMatch(/dark:hover:bg-gray-\d/);
+    expect(c).toContain('dark:hover:bg-neutral-quaternary');
+  });
+
+  it('dark outline: bỏ hai class KHÔNG sinh CSS', () => {
+    const c = cls('dark', true);
+    expect(c).not.toContain('dark:border-gray-600');
+    expect(c).not.toMatch(/dark:hover:bg-gray-\d/);
+  });
+});

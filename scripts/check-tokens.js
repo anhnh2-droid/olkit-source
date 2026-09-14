@@ -23,12 +23,12 @@ const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
 /** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
 const NGUONG = {
   chart: [82, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
-  button: [24, 'purple/light và nhánh outline của dark — ngoài Figma'],
+  button: [21, 'purple/light và nhánh outline của dark — ngoài Figma'],
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
-  banner: [17, 'warning/dark/gradient ngoài Figma'],
+  banner: [16, 'warning/dark/gradient ngoài Figma'],
   forms: [9, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
-  jumbotron: [7, 'gradient và biến thể light/dark ngoài Figma'],
-  spinner: [7, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
+  jumbotron: [6, 'gradient và biến thể light/dark ngoài Figma'],
+  spinner: [3, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
   carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
   tooltip: [1, 'theme light và brand ngoài Figma'],
   'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
@@ -57,7 +57,14 @@ const chos = {};
 
 for (const f of duyet(GOC)) {
   const nhom = path.relative(GOC, f).split(path.sep)[0];
-  const noiDung = fs.readFileSync(f, 'utf8');
+  // Bỏ CHÚ THÍCH trước khi đếm: một dòng giải thích vì sao giữ `dark:bg-gray-900`
+  // cũng chứa chuỗi đó, và bị đếm như class đang dùng. Guard khi ấy đòi hạ
+  // ngưỡng vì một việc làm cho mã SẠCH hơn — đúng chiều ngược lại.
+  const noiDung = fs
+    .readFileSync(f, 'utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^\s*\/\/.*$/gm, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
   for (const dong of noiDung.split('\n').entries()) {
     const [i, text] = dong;
     const khop = text.match(MAU_THO);
