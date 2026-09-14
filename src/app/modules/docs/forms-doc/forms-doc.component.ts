@@ -359,7 +359,7 @@ export class MyComponent {
 
   readonly inputIconsAddonsCode = `<!-- Left Icon -->
 <ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+  <ol-icon name="letter" size="md" />
 </ol-input>
 
 <!-- Prefix Addon -->
@@ -371,7 +371,7 @@ export class MyComponent {
 <!-- Password Toggle -->
 <ol-input label="Mật khẩu" [type]="showPassword ? 'text' : 'password'" [rightIcon]="true" rightHelperText="Quên mật khẩu?">
   <button rightIcon type="button" (click)="showPassword = !showPassword">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+    <ol-icon name="eye" size="md" />
   </button>
 </ol-input>`;
 
@@ -392,9 +392,7 @@ export class MyComponent {
 
   readonly addOnIconCode = `<!-- Add-on Icon Box -->
 <ol-input label="Tìm kiếm hồ sơ" [addOnIcon]="true" placeholder="Nhập từ khóa...">
-  <svg addOnIcon class="w-4 h-4 text-body-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-  </svg>
+  <ol-icon name="magnifer" size="sm" />
 </ol-input>`;
 
   readonly addOnIconTs = `import { Component, signal } from '@angular/core';
@@ -413,11 +411,11 @@ export class MyComponent {
 <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>Tất cả danh mục</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
   <input type="text" placeholder="Tìm kiếm tài liệu, bài giảng..." class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
   <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-strong flex items-center gap-1.5 shrink-0">
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <ol-icon name="magnifer" size="sm" />
     <span>Tìm kiếm</span>
   </button>
 </div>
@@ -426,12 +424,12 @@ export class MyComponent {
 <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>Bán ra</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
   <input type="number" placeholder="500.000" class="w-full px-3.5 py-2 text-sm bg-neutral-secondary text-body outline-none" />
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-s border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
     <span>VNĐ</span>
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    <ol-icon name="chevron-down" size="xs" />
   </button>
 </div>
 
@@ -468,13 +466,13 @@ export class MyComponent {
 
   readonly searchCombinationsCode = `<!-- Simple Search -->
 <ol-input placeholder="Tìm kiếm khóa học, đề thi..." [leftIcon]="true">
-  <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+  <ol-icon name="magnifer" size="sm" />
 </ol-input>
 
 <!-- Search with Submit Button -->
 <div class="flex items-center gap-3">
   <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
-    <svg leftIcon class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <ol-icon name="magnifer" size="sm" />
   </ol-input>
   <ol-button color="brand" size="base">Tìm kiếm</ol-button>
 </div>`;
