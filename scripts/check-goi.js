@@ -68,6 +68,37 @@ if (fs.existsSync(BAT_DAU)) {
   }
 }
 
+// 6. Mọi component có selector `ol-*` phải XUẤT ĐƯỢC từ gói.
+//    Đọc `.d.ts` của bản build, KHÔNG đọc `public-api.ts`: file đó dùng
+//    `export *` từ 97 barrel nên quét tên class ở đó ra 105 "thiếu" — toàn
+//    dương tính giả. Chỉ bản build mới nói đúng người dùng nhận được gì.
+const DTS = path.join(GOI, 'types', 'edmicro-olkit.d.ts');
+if (fs.existsSync(DTS)) {
+  const xuat = new Set(
+    [...fs.readFileSync(DTS, 'utf8').matchAll(/\bdeclare class (\w+)\b/g)].map((m) => m[1]),
+  );
+  const LIB = path.join(__dirname, '..', 'projects/olkit/src/lib');
+  const duyet = (thuMuc) => {
+    for (const m of fs.readdirSync(thuMuc, { withFileTypes: true })) {
+      const p2 = path.join(thuMuc, m.name);
+      if (m.isDirectory()) {
+        duyet(p2);
+        continue;
+      }
+      if (!m.name.endsWith('.component.ts') || m.name.endsWith('.spec.ts')) continue;
+      const s2 = fs.readFileSync(p2, 'utf8');
+      const sel = s2.match(/selector:\s*'(ol-[\w-]+)'/);
+      if (!sel) continue;
+      for (const c of s2.matchAll(/export class (\w+Component)\b/g)) {
+        if (!xuat.has(c[1])) {
+          loi.push(`  ${c[1]} (${sel[1]}) không xuất được từ gói — người dùng không import được`);
+        }
+      }
+    }
+  };
+  duyet(LIB);
+}
+
 // ĐỐI CHỨNG trong chính script: phép kiểm hỏng và gói đủ trông giống hệt nhau.
 const soFile = fs.readdirSync(path.join(GOI, 'styles')).length;
 if (!co('package.json') || soFile < 1) {

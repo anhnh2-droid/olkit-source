@@ -6,10 +6,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '@edmicro/olkit';
-// `BottomNav*` chưa được export từ public-api nên phải import theo đường dẫn.
-import { BottomNavComponent } from '../../../../../projects/olkit/src/lib/bottom-nav/bottom-nav.component';
-import { BottomNavItemComponent } from '../../../../../projects/olkit/src/lib/bottom-nav/bottom-nav-item.component';
+import { IconComponent, BottomNavComponent, BottomNavItemComponent } from '@edmicro/olkit';
+
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -384,7 +382,11 @@ export class BottomNavVariantsComponent {
   // 2. Online Call Bar TypeScript Code
   readonly callBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '@edmicro/olkit';
+import {
+  IconComponent,
+  BottomNavComponent,
+  BottomNavItemComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-bottom-call-bar',
@@ -478,7 +480,11 @@ export class BottomCallBarComponent {
   // 3. Media Player Bar TypeScript Code
   readonly mediaPlayerBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '@edmicro/olkit';
+import {
+  IconComponent,
+  BottomNavComponent,
+  BottomNavItemComponent,
+} from '@edmicro/olkit';
 
 @Component({
   selector: 'app-bottom-media-player-bar',
