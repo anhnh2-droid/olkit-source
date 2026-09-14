@@ -13,11 +13,11 @@ Bấm "Mobile" thì khung hẹp lại, nhưng **component bên trong không đ�
 
 Đo thật trên `/card` (1440px, chốt chặn theme `#101828`):
 
-| | trước khi bấm | sau khi bấm Mobile |
-|---|---|---|
-| bề rộng khung | 1006px | **375px** |
-| bề rộng card | 752px | 325px |
-| `flex-direction` | `row` | **`row`** ← không đổi |
+|                  | trước khi bấm | sau khi bấm Mobile    |
+| ---------------- | ------------- | --------------------- |
+| bề rộng khung    | 1006px        | **375px**             |
+| bề rộng card     | 752px         | 325px                 |
+| `flex-direction` | `row`         | **`row`** ← không đổi |
 
 ## 2. Nguyên nhân
 
@@ -28,35 +28,30 @@ không có file nào dùng container query** — grep `@md:`/`@container` trong
 
 Nên `ol-card [horizontal]` giữ `md:flex-row`, navbar giữ bố cục desktop.
 
-## 3. Đã làm — phương án B
+## 3. Phương án B — đã GỠ
 
-Hiện dòng cảnh báo **trong khung**, ngay trên nội dung, khi chọn Tablet/Mobile:
+Bước trung gian: hiện dòng cảnh báo trong khung khi chọn Tablet/Mobile, nói rõ
+khung chỉ thu hẹp bề rộng chứ breakpoint không đổi.
 
-> Khung chỉ **thu hẹp bề rộng**. Component olkit dùng media query (`md:`,
-> `lg:`) nên breakpoint vẫn tính theo bề rộng cửa sổ thật — muốn xem bố cục
-> responsive đúng thì thu nhỏ cửa sổ trình duyệt.
+**Đã gỡ sau khi làm phương án A** — breakpoint nay đổi thật nên cảnh báo đó
+thành sai. Đo xác nhận: **0 cảnh báo** ở cả ba chế độ.
 
-Nghiệm thu: **0 cảnh báo ở Desktop · 1 ở Mobile · 1 ở Tablet · 0 khi về
-Desktop**, có icon.
-
-## 4. Còn tồn — phương án A
+## 4. Phương án A — ĐÃ LÀM
 
 Render khung preview qua `<iframe>` có `width` thật (375 / 768 / 100%), nội dung
-là chính ví dụ đó (route con `/preview/:id` hoặc `srcdoc` + stylesheet olkit).
-Media query khi đó chạy đúng.
+là chính ví dụ đó (`srcdoc` + stylesheet olkit). Media query khi đó chạy đúng.
 
 **Không** đổi thư viện sang container query — consumer dùng media query, lib
 phải giữ.
 
-Việc này đổi kiến trúc khung preview (mọi `app-doc-example` trên 61 trang) nên
-tách riêng, không gộp vào đợt rà soát.
+Chi tiết cách làm và ba lỗi gặp phải: xem "Kết quả" cuối file.
 
 ## 5. Ghi chú cho phép đo sau
 
-Kiểm thử responsive **phải resize viewport thật** (`emulate` của Chrome
-DevTools), không bấm ba nút này. Đã đo ở 390px và 768px: **22/22 lượt trang
+Kiểm thử responsive **của cả trang** vẫn phải resize viewport thật (`emulate`
+của Chrome DevTools) — ba nút này chỉ đổi bề rộng của KHUNG VÍ DỤ, không đổi
+viewport trang. Đã đo ở 390px và 768px: **22/22 lượt trang
 tràn ngang 0**, menu mobile mở được, rộng 288px, 60 mục, nằm trọn màn hình.
-
 
 ---
 
@@ -92,8 +87,8 @@ nên không có cách nào quan sát. Đã sửa: `[class.flex-col]="true"`.
 
 ### Nghiệm thu
 
-| khổ | viewport iframe | `md:` | `flex-direction` |
-|---|---|---|---|
-| Mobile | **375px** | tắt | **column** |
-| Tablet | **768px** | bật | **row** |
-| Desktop (không iframe) | 1440px | bật | row |
+| khổ                    | viewport iframe | `md:` | `flex-direction` |
+| ---------------------- | --------------- | ----- | ---------------- |
+| Mobile                 | **375px**       | tắt   | **column**       |
+| Tablet                 | **768px**       | bật   | **row**          |
+| Desktop (không iframe) | 1440px          | bật   | row              |
