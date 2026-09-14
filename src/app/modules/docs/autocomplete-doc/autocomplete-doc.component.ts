@@ -67,6 +67,8 @@ export class AutocompleteDocComponent {
     { name: 'required', type: 'boolean', value: false, default: false },
     { name: 'showAsterisk', type: 'boolean', value: false, default: false },
     { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
+    { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

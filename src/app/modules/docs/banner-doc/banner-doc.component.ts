@@ -53,6 +53,14 @@ export class BannerDocComponent {
     { name: 'showBadge', type: 'boolean', value: true, default: false },
     { name: 'badgeText', type: 'text', value: 'Mới', default: 'Mới' },
     { name: 'dismissible', type: 'boolean', value: true, default: true },
+    {
+      name: 'position',
+      type: 'select',
+      options: ['top-fixed', 'top-sticky', 'inline', 'bottom-floating'],
+      value: 'top-sticky',
+      default: 'top-sticky',
+    },
+    { name: 'storageKey', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

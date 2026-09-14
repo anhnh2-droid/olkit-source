@@ -67,6 +67,7 @@ export class DrawerDocComponent {
       default: false,
       hint: 'Bật để mở ngăn kéo thật',
     },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

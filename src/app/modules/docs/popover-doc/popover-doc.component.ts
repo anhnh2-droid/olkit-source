@@ -66,6 +66,10 @@ export class PopoverDocComponent {
       max: 1000,
       hint: 'Chỉ có tác dụng với trigger=hover',
     },
+    { name: 'closeDelay', type: 'number', value: 0, default: 0 },
+    { name: 'closeOnOutsideClick', type: 'boolean', value: true, default: true },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

@@ -262,6 +262,7 @@ export class GalleryInteractiveDemoComponent {
       default: 'square',
     },
     { name: 'alt', type: 'text', value: 'Ảnh lễ khai giảng', default: '' },
+    { name: 'src', type: 'text', value: 'https://picsum.photos/seed/olkit/600/600', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

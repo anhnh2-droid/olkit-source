@@ -19,8 +19,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-autocomplete
-    [value]="$any(pgState()['value'])"
-    [options]="$any(pgState()['options'])"
+    [options]="pgOptions"
     [labelKey]="$any(pgState()['labelKey'])"
     [valueKey]="$any(pgState()['valueKey'])"
     [helperText]="$any(pgState()['helperText'])"
@@ -37,7 +36,6 @@
     [loading]="$any(pgState()['loading'])"
     [allowCreate]="$any(pgState()['allowCreate'])"
     [disabled]="$any(pgState()['disabled'])"
-    [options]="pgOptions"
     [(value)]="pgValue"
   />
 </app-doc-playground>

@@ -101,6 +101,7 @@ export class AlertDocComponent {
       default: 'default',
     },
     { name: 'badge', type: 'text', value: '', default: '' },
+    { name: 'icon', type: 'boolean', value: true, default: true },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({

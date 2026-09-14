@@ -119,6 +119,12 @@ export class CardDocComponent {
       default: 'xl',
     },
     { name: 'horizontal', type: 'boolean', value: false, default: false },
+    { name: 'imgSrc', type: 'text', value: '', default: '' },
+    { name: 'imgAlt', type: 'text', value: '', default: '' },
+    { name: 'interactive', type: 'boolean', value: false, default: false },
+    { name: 'selected', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'href', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({

@@ -330,6 +330,10 @@ export class SpeedDialBasicDemoComponent {
     { name: 'ariaLabel', type: 'text', value: 'Mở menu hành động', default: 'Mở menu hành động' },
     { name: 'disabled', type: 'boolean', value: false, default: false },
     { name: 'tooltip', type: 'text', value: '', default: '' },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'backdrop', type: 'boolean', value: false, default: false },
+    { name: 'closeOnClickOutside', type: 'boolean', value: true, default: true },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

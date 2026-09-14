@@ -247,6 +247,7 @@ export class CarouselCustomDemoComponent {
     { name: 'indicators', type: 'boolean', value: true, default: true },
     { name: 'controls', type: 'boolean', value: true, default: true },
     { name: 'activeIndex', type: 'number', value: 0, default: 0, min: 0, max: 2 },
+    { name: 'slideCount', type: 'number', value: 0, default: 0 },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

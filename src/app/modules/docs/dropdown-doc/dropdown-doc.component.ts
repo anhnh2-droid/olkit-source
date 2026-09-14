@@ -90,6 +90,10 @@ export class DropdownDocComponent {
       hint: 'context = chuột phải',
     },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'autoClose', type: 'boolean', value: true, default: true },
+    { name: 'triggerClass', type: 'text', value: '', default: '' },
+    { name: 'menuClass', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

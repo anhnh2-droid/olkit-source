@@ -768,6 +768,8 @@ export class NavbarFloatingComponent {}`;
       value: 'Tìm bài tập…',
       default: 'Tìm kiếm toàn cục',
     },
+    { name: 'brandLogo', type: 'icon', value: '', default: '' },
+    { name: 'isCollapsed', type: 'boolean', value: true, default: true },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

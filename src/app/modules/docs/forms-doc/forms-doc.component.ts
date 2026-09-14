@@ -83,6 +83,10 @@ export class FormsDocComponent {
     { name: 'disabled', type: 'boolean', value: false, default: false },
     { name: 'readonly', type: 'boolean', value: false, default: false },
     { name: 'rightHelperText', type: 'text', value: '', default: '' },
+    { name: 'type', type: 'text', value: 'text', default: 'text' },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+    { name: 'labelIcon', type: 'boolean', value: false, default: false },
+    { name: 'labelTooltip', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

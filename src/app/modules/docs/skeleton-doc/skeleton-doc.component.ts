@@ -66,6 +66,14 @@ export class SkeletonDocComponent {
       default: '',
       hint: "Ví dụ '12rem' — bỏ trống là tự co",
     },
+    { name: 'height', type: 'text', value: '', default: '' },
+    {
+      name: 'aspectRatio',
+      type: 'select',
+      options: ['16/9', '4/3'],
+      value: '16/9',
+      default: '16/9',
+    },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

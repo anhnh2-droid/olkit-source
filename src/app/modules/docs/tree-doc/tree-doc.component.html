@@ -23,7 +23,6 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-tree
-    [nodes]="$any(pgState()['nodes'])"
     [nodes]="mathCurriculum()"
     [selectionMode]="$any(pgState()['selectionMode'])"
     [toggleIcon]="$any(pgState()['toggleIcon'])"

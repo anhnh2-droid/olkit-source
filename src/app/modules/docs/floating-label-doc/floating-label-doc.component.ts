@@ -68,6 +68,10 @@ export class FloatingLabelDocComponent {
       hint: 'Kiểu input HTML: text, email, password…',
     },
     { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'prefixIcon', type: 'icon', value: '', default: '' },
+    { name: 'suffixIcon', type: 'icon', value: '', default: '' },
+    { name: 'labelBg', type: 'text', value: '', default: '' },
+    { name: 'errorText', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

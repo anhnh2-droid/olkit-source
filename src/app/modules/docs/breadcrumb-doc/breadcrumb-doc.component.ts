@@ -64,6 +64,7 @@ export class BreadcrumbDocComponent {
       default: 'chevron',
       hint: 'Ký hiệu ngăn giữa các mục',
     },
+    { name: 'contained', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

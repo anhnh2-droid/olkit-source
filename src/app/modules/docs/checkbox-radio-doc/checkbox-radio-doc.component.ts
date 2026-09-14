@@ -88,6 +88,11 @@ export class CheckboxRadioDocComponent {
     },
     { name: 'checked', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'value', type: 'text', value: '', default: '' },
+    { name: 'name', type: 'text', value: '', default: '' },
+    { name: 'number', type: 'text', value: '', default: '' },
+    { name: 'icon', type: 'icon', value: '', default: '' },
+    { name: 'iconBoxed', type: 'boolean', value: false, default: false },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

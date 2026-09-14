@@ -102,6 +102,13 @@ export class ButtonsDocComponent {
     },
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['button', 'submit', 'reset'],
+      value: 'button',
+      default: 'button',
+    },
   ];
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
