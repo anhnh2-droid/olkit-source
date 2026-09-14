@@ -26,7 +26,26 @@
       <div [class]="bodyClasses()">
         @if (title()) {
           @if (layout() === 'complex') {
-            <h3 class="text-base font-semibold">{{ title() }}</h3>
+            @switch (headingLevel()) {
+              @case (1) {
+                <h1 class="text-base font-semibold">{{ title() }}</h1>
+              }
+              @case (2) {
+                <h2 class="text-base font-semibold">{{ title() }}</h2>
+              }
+              @case (4) {
+                <h4 class="text-base font-semibold">{{ title() }}</h4>
+              }
+              @case (5) {
+                <h5 class="text-base font-semibold">{{ title() }}</h5>
+              }
+              @case (6) {
+                <h6 class="text-base font-semibold">{{ title() }}</h6>
+              }
+              @default {
+                <h3 class="text-base font-semibold">{{ title() }}</h3>
+              }
+            }
           } @else if (layout() !== 'small') {
             @switch (headingLevel()) {
               @case (1) {

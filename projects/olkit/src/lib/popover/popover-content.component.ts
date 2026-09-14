@@ -12,7 +12,26 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `
     @if (heading()) {
       <div class="px-4 py-2.5 bg-surface-sunken/60 border-b border-border">
-        <h3 class="text-sm font-semibold text-heading">{{ heading() }}</h3>
+        @switch (headingLevel()) {
+          @case (1) {
+            <h1 class="text-sm font-semibold text-heading">{{ heading() }}</h1>
+          }
+          @case (2) {
+            <h2 class="text-sm font-semibold text-heading">{{ heading() }}</h2>
+          }
+          @case (4) {
+            <h4 class="text-sm font-semibold text-heading">{{ heading() }}</h4>
+          }
+          @case (5) {
+            <h5 class="text-sm font-semibold text-heading">{{ heading() }}</h5>
+          }
+          @case (6) {
+            <h6 class="text-sm font-semibold text-heading">{{ heading() }}</h6>
+          }
+          @default {
+            <h3 class="text-sm font-semibold text-heading">{{ heading() }}</h3>
+          }
+        }
       </div>
     }
     <div class="px-4 py-3 text-sm text-body">
@@ -28,6 +47,13 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   host: { class: 'block' },
 })
 export class OlPopoverContent {
+  /**
+   * Bậc thẻ tiêu đề (h1–h6). Mặc định 3 — giữ nguyên bậc đang chạy.
+   *
+   * Khoá cứng một bậc thì nơi gọi không sửa được: đặt component này sau
+   * `<h2>` của trang là nhảy bậc.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly heading = input<string>('');
   readonly hasFooter = input<boolean>(false);
 }

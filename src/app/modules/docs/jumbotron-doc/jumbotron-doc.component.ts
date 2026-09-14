@@ -149,6 +149,12 @@ export class JumbotronDarkDemoComponent {}`;
 
   readonly jumbotronApiProperties: DocApiProperty[] = [
     {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '1',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
+    {
       name: 'title',
       type: 'input<string>',
       default: "''",

@@ -6,7 +6,26 @@
     <time class="mb-1 text-sm font-normal leading-none text-fg-disabled">{{ date() }}</time>
   }
   @if (title()) {
-    <h3 class="text-lg font-semibold text-heading">{{ title() }}</h3>
+    @switch (headingLevel()) {
+      @case (1) {
+        <h1 class="text-lg font-semibold text-heading">{{ title() }}</h1>
+      }
+      @case (2) {
+        <h2 class="text-lg font-semibold text-heading">{{ title() }}</h2>
+      }
+      @case (4) {
+        <h4 class="text-lg font-semibold text-heading">{{ title() }}</h4>
+      }
+      @case (5) {
+        <h5 class="text-lg font-semibold text-heading">{{ title() }}</h5>
+      }
+      @case (6) {
+        <h6 class="text-lg font-semibold text-heading">{{ title() }}</h6>
+      }
+      @default {
+        <h3 class="text-lg font-semibold text-heading">{{ title() }}</h3>
+      }
+    }
   }
   <p class="mb-4 text-base font-normal text-body-subtle">
     <ng-content />

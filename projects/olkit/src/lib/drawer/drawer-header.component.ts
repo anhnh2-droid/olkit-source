@@ -16,7 +16,26 @@ import { OlIcon } from '../icon/icon.component';
     <div class="flex items-start justify-between gap-3 border-b border-default pb-4">
       <div class="min-w-0 flex-1">
         @if (heading()) {
-          <h2 class="truncate text-base font-semibold text-heading">{{ heading() }}</h2>
+          @switch (headingLevel()) {
+            @case (1) {
+              <h1 class="truncate text-base font-semibold text-heading">{{ heading() }}</h1>
+            }
+            @case (3) {
+              <h3 class="truncate text-base font-semibold text-heading">{{ heading() }}</h3>
+            }
+            @case (4) {
+              <h4 class="truncate text-base font-semibold text-heading">{{ heading() }}</h4>
+            }
+            @case (5) {
+              <h5 class="truncate text-base font-semibold text-heading">{{ heading() }}</h5>
+            }
+            @case (6) {
+              <h6 class="truncate text-base font-semibold text-heading">{{ heading() }}</h6>
+            }
+            @default {
+              <h2 class="truncate text-base font-semibold text-heading">{{ heading() }}</h2>
+            }
+          }
         }
         @if (helperText()) {
           <p class="mt-1 text-sm text-body">{{ helperText() }}</p>
@@ -40,6 +59,13 @@ import { OlIcon } from '../icon/icon.component';
   host: { class: 'block' },
 })
 export class OlDrawerHeader {
+  /**
+   * Bậc thẻ tiêu đề (h1–h6). Mặc định 2 — giữ nguyên bậc đang chạy.
+   *
+   * Khoá cứng một bậc thì nơi gọi không sửa được: đặt component này sau
+   * `<h2>` của trang là nhảy bậc.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(2);
   readonly heading = input<string>('');
   readonly helperText = input<string>('');
   readonly showClose = input<boolean>(true);

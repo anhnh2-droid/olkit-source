@@ -24,15 +24,23 @@ describe('OlIconService — bí danh', () => {
   const tra = (ten: string) => firstValueFrom(svc.getIcon(ten));
 
   it('đối chứng: tên có thật tra được, tên bịa thì không', async () => {
+    // Timeout 30s: spec này `await import()` registry icon THẬT — solar nặng
+    // 10,7 MB. Mốc 5s mặc định đủ khi máy rảnh nhưng trượt lúc máy bận, nên
+    // test đỏ chập chờn và che mất lỗi thật. Không phải mã chậm.
+
     expect(await tra('star')).toBeTruthy();
     expect(await tra('khong-he-ton-tai-xyz')).toBeFalsy();
-  });
+  }, 30000);
 
   /**
    * Đọc thẳng bảng trong service thay vì chép lại danh sách — chép lại thì spec
    * vẫn xanh khi ai đó thêm một bí danh hỏng.
    */
   it('mọi bí danh đều tra ra icon thật', async () => {
+    // Timeout 30s: spec này `await import()` registry icon THẬT — solar nặng
+    // 10,7 MB. Mốc 5s mặc định đủ khi máy rảnh nhưng trượt lúc máy bận, nên
+    // test đỏ chập chờn và che mất lỗi thật. Không phải mã chậm.
+
     const bang = (svc as unknown as { aliasMap: Record<string, string> }).aliasMap;
     const ten = Object.keys(bang);
     expect(ten.length).toBeGreaterThan(60);
@@ -42,5 +50,5 @@ describe('OlIconService — bí danh', () => {
       if (!(await tra(t))) hong.push(`${t} -> ${bang[t]}`);
     }
     expect(hong).toEqual([]);
-  });
+  }, 30000);
 });

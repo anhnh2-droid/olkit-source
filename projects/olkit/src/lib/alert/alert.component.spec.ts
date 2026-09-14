@@ -688,6 +688,10 @@ describe('OlAlert', () => {
  */
 describe('icon mặc định tra được trong registry', () => {
   it('mọi icon mặc định của ol-alert đều có khoá thật', async () => {
+    // Timeout 30s: spec này `await import()` registry icon THẬT — solar nặng
+    // 10,7 MB. Mốc 5s mặc định đủ khi máy rảnh nhưng trượt lúc máy bận, nên
+    // test đỏ chập chờn và che mất lỗi thật. Không phải mã chậm.
+
     vi.useRealTimers(); // getIcon() await import() thật, fake timers chặn mất
     const svc = TestBed.inject(OlIconService);
 
@@ -712,5 +716,5 @@ describe('icon mặc định tra được trong registry', () => {
       if (!(await tra(ten))) ma.push(`${l} -> ${ten}`);
     }
     expect(ma).toEqual([]);
-  });
+  }, 30000);
 });
