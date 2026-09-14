@@ -1,8 +1,11 @@
 /**
  * Lucide Icons Metadata
  * Tree-shakeable metadata for documentation page
- * Auto-generated: 2026-09-14T03:11:06.190Z
- * 
+ * Sinh tự động bởi scripts/gen-registry-metadata.js — đừng sửa tay.
+ *
+ * KHÔNG ghi dấu thời gian vào đây: nó làm mọi lần chạy sinh ra diff dù dữ liệu
+ * không đổi, nên không kiểm được script còn tái tạo đúng hay không.
+ *
  * Source: src/assets/iconify/lucide/catalog.json
  */
 
@@ -30,12 +33,12 @@ export const LUCIDE_METADATA: IconMetadata = {
   title: 'Lucide',
   total: 1829,
   license: {
-    "title": "ISC",
-    "spdx": "ISC",
-    "url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE"
+    title: 'ISC',
+    spdx: 'ISC',
+    url: 'https://github.com/lucide-icons/lucide/blob/main/LICENSE',
   },
   styles: {
-    "": "Regular"
+    '': 'Regular',
   },
   icons: [
     { name: 'a-arrow-down', category: 'other', style: 'regular' },
@@ -1866,6 +1869,6 @@ export const LUCIDE_METADATA: IconMetadata = {
     { name: 'zodiac-taurus', category: 'other', style: 'regular' },
     { name: 'zodiac-virgo', category: 'other', style: 'regular' },
     { name: 'zoom-in', category: 'other', style: 'regular' },
-    { name: 'zoom-out', category: 'other', style: 'regular' }
+    { name: 'zoom-out', category: 'other', style: 'regular' },
   ],
 };
