@@ -13,6 +13,39 @@
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Xác nhận thao tác vừa xong: đã lưu, đã nộp, đã sao chép · lỗi mạng tạm thời.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Toast <strong>tự tắt</strong> nên đừng đặt vào đó thông tin người dùng cần đọc kỹ hoặc thao
+      tác bắt buộc — dùng
+      <a routerLink="/alerts" class="text-fg-brand hover:underline">Cảnh báo</a> hoặc
+      <a routerLink="/modal" class="text-fg-brand hover:underline">Modal</a>. Có nút hành động (Hoàn
+      tác) thì để <code class="font-mono text-fg-brand">duration</code> dài hơn, hoặc 0 để không tự
+      tắt.
+    </p>
+  </div>
+</div>
+
 <!-- Playground: chỉnh thuộc tính, bấm nút để bắn toast thật -->
 <app-doc-playground
   title="Thử nhanh ol-toast"

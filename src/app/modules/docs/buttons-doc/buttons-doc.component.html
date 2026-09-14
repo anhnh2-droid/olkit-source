@@ -12,6 +12,42 @@
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Mọi hành động trong sản phẩm: nộp bài, lưu nháp, đăng nhập, mở bộ lọc, tải tài liệu.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Mỗi khu vực chỉ <strong>một nút chính</strong> (<code class="font-mono text-fg-brand"
+        >color="brand"</code
+      >); còn lại dùng <code class="font-mono text-fg-brand">secondary</code> hoặc
+      <code class="font-mono text-fg-brand">tertiary</code>. Nút chỉ có icon (<code
+        class="font-mono text-fg-brand"
+        >iconOnly</code
+      >) <strong>bắt buộc</strong> có <code class="font-mono text-fg-brand">ariaLabel</code>, không
+      thì trình đọc màn hình đọc ra nút trống. Điều hướng sang trang khác thì dùng thẻ liên kết,
+      đừng dùng nút.
+    </p>
+  </div>
+</div>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh ol-button"

@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAlertComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -30,6 +30,7 @@ import {
     FigmaLinkComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

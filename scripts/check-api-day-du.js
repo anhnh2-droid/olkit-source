@@ -59,7 +59,11 @@ function docThuVien() {
         const sel = s.match(/selector:\s*'(ol-[\w-]+)'/);
         if (!sel) continue;
         const truc = {};
-        const re = /readonly (\w+) = (?:input|model)(?:\.required)?<([^>]+)>/g;
+        // `readonly` là TUỲ CHỌN: `ol-speed-dial` khai `direction = input<...>` không
+        // có nó, nên mẫu cũ đọc ra 0 trục cho component đó -> `thuVien['ol-speed-dial']`
+        // rỗng -> guard rơi về dò tần suất và gán bảng API sang `ol-icon`, rồi báo
+        // `ol-icon.color` thiếu 5 giá trị. Dương tính giả mất công truy.
+        const re = /(?:readonly )?(\w+)\s*=\s*(?:input|model)(?:\.required)?<([^>]+)>/g;
         for (const t of s.matchAll(re)) {
           const [, ten, kieu] = t;
           let gt = [...kieu.matchAll(/'([^']+)'/g)].map((x) => x[1]);
@@ -68,7 +72,19 @@ function docThuVien() {
             // `string[]`), phải thoát — không thì `new RegExp` ném hoặc khớp bậy.
             const ten2 = kieu.replace(' | null', '').trim();
             if (/^[A-Za-z][\w]*$/.test(ten2)) {
-              const al = s.match(new RegExp(`export type ${ten2}\\s*=\\s*([^;]+);`));
+              // Tra alias trong CẢ THƯ MỤC, không chỉ file component: `ol-speed-dial`
+              // khai `SpeedDialDirection` ở `ol-speed-dial.interface.ts`. Chỉ tra
+              // cùng file thì 14 input đều ra rỗng -> selector không vào bảng tra ->
+              // guard gán nhầm bảng API sang `ol-icon`.
+              const reAl = new RegExp(`export type ${ten2}\\s*=\\s*([^;]+);`);
+              let al = s.match(reAl);
+              if (!al) {
+                for (const f of fs.readdirSync(path.dirname(p))) {
+                  if (!f.endsWith('.ts') || f.endsWith('.spec.ts')) continue;
+                  al = fs.readFileSync(path.join(path.dirname(p), f), 'utf8').match(reAl);
+                  if (al) break;
+                }
+              }
               if (al && al[1]) gt = [...al[1].matchAll(/'([^']+)'/g)].map((x) => x[1]);
             }
           }

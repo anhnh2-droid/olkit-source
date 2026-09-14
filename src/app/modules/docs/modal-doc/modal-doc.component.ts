@@ -8,6 +8,7 @@ import {
   ModalSize,
   ButtonComponent,
   AlertDialogComponent,
+  IconComponent,
 } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
@@ -34,6 +35,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

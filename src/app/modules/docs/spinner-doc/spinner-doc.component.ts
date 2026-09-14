@@ -165,7 +165,10 @@ export class ButtonLoadingDemoComponent {
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl'",
+      // `md`, KHÔNG phải `base`: `ol-spinner.size` khai
+      // `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Ghi `base` là dạy sai — truyền vào
+      // Angular coi là attribute HTML, build vẫn xanh mà cỡ ra mặc định.
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       default: "'md'",
       description: 'Kích cỡ đường kính: xs (12px), sm (16px), md (24px), lg (36px), xl (48px).',
     },

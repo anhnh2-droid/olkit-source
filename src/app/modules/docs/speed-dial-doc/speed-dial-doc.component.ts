@@ -14,6 +14,7 @@ import {
   SpeedDialTrigger,
   SpeedDialColor,
   OlToastService,
+  IconComponent,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -35,6 +36,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -197,7 +199,13 @@ export class SpeedDialBasicDemoComponent {
 </ol-speed-dial>`;
 
   // API Tables
-  readonly properties: DocApiProperty[] = [
+  /**
+   * Tên biến phải gợi ra component của bảng — `check:api:days` suy
+   * `speedDialProperties` -> `ol-speed-dial`. Tên trần `properties` không suy
+   * được nên guard rơi về dò theo TẦN SUẤT selector và gán nhầm `ol-icon`
+   * (trang này có icon trang trí), rồi báo `ol-icon.color` thiếu 5 giá trị.
+   */
+  readonly speedDialProperties: DocApiProperty[] = [
     {
       name: 'direction',
       type: "'top' | 'bottom' | 'left' | 'right'",

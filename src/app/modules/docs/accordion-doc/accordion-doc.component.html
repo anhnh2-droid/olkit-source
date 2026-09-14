@@ -13,6 +13,37 @@
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Câu hỏi thường gặp ở trang giới thiệu · mục lục bài giảng gập theo chương · bộ lọc nhiều nhóm
+      trên trang tìm đề thi.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Đừng dùng cho nội dung người đọc <strong>cần thấy ngay</strong> — gập đi là thêm một lần bấm.
+      Nội dung quan trọng thì để mở sẵn bằng <code class="font-mono text-fg-brand">isOpen</code>.
+      Nhiều hơn 7–8 mục thì cân nhắc tách trang thay vì gập tiếp.
+    </p>
+  </div>
+</div>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh ol-accordion-item"

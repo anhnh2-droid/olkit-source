@@ -82,6 +82,37 @@ interface BrowserIcon {
         </p>
       </header>
 
+      <!-- Khi nào dùng / Lưu ý — người đọc cần biết component này HỢP với
+           việc gì và SAI ở đâu, không chỉ có API. -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+        >
+          <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+            <ol-icon name="layers" size="sm" class="text-fg-success" />
+            <span>Dùng ở màn nào</span>
+          </div>
+          <p class="text-xs leading-relaxed text-body">
+            Khắp sản phẩm: nút, menu, trạng thái, nhãn, bảng biểu.
+          </p>
+        </div>
+
+        <div
+          class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+        >
+          <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+            <ol-icon name="info" size="sm" class="text-fg-warning" />
+            <span>Lưu ý khi dùng</span>
+          </div>
+          <p class="text-xs leading-relaxed text-body">
+            Tên icon tra trượt thì <strong>không báo lỗi</strong>, chỉ là một ô trống — chạy
+            <code class="font-mono text-fg-brand">npm run check:icons</code> trước khi commit. Icon
+            đứng một mình phải có nhãn đi kèm hoặc
+            <code class="font-mono text-fg-brand">ariaLabel</code> ở phần tử cha.
+          </p>
+        </div>
+      </div>
+
       <section class="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="Chọn bộ icon">
         @for (collection of collectionOptions; track collection.id) {
           <button
@@ -639,7 +670,7 @@ export class IconsDocComponent {
       // Lazy load metadata từ registry thay vì fetch JSON
       const metadata = await this.loadMetadata(collection);
       if (currentRequest !== this.requestId) return;
-      
+
       const labels = new Map(
         Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
       );
@@ -670,27 +701,23 @@ export class IconsDocComponent {
   private async loadMetadata(collection: IconCollectionId): Promise<IconMetadata> {
     switch (collection) {
       case 'solar': {
-        const { SOLAR_METADATA } = await import(
-          '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata'
-        );
+        const { SOLAR_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/solar.metadata');
         return SOLAR_METADATA;
       }
       case 'mynaui': {
-        const { MYNAUI_METADATA } = await import(
-          '../../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata'
-        );
+        const { MYNAUI_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/mynaui.metadata');
         return MYNAUI_METADATA;
       }
       case 'olkit': {
-        const { OLKIT_METADATA } = await import(
-          '../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata'
-        );
+        const { OLKIT_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/olkit.metadata');
         return OLKIT_METADATA;
       }
       case 'lucide': {
-        const { LUCIDE_METADATA } = await import(
-          '../../../../../projects/olkit/src/lib/icon/registries/lucide.metadata'
-        );
+        const { LUCIDE_METADATA } =
+          await import('../../../../../projects/olkit/src/lib/icon/registries/lucide.metadata');
         return LUCIDE_METADATA;
       }
     }

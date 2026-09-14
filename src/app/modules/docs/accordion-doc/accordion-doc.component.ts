@@ -6,7 +6,12 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordionComponent, OlAccordionItemComponent, ButtonComponent } from '@edmicro/olkit';
+import {
+  OlAccordionComponent,
+  OlAccordionItemComponent,
+  ButtonComponent,
+  IconComponent,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -28,6 +33,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    IconComponent,
   ],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

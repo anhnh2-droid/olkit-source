@@ -13,6 +13,36 @@
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Thông báo toàn hệ thống · nhắc gia hạn gói học · mời cài ứng dụng di động · chấp nhận cookie.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Dải chiếm hết bề ngang nên <strong>chỉ một dải mỗi lúc</strong> — hai dải chồng nhau đẩy nội
+      dung chính xuống quá sâu. Dải cố định trên cùng phải cho phép đóng, không thì người dùng mất
+      chỗ đọc.
+    </p>
+  </div>
+</div>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh ol-banner"

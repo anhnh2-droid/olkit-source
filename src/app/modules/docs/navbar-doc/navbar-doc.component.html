@@ -15,6 +15,36 @@
     </div>
   </div>
 
+  <!-- Khi nào dùng / Lưu ý — người đọc cần biết component này HỢP với
+       việc gì và SAI ở đâu, không chỉ có API. -->
+  <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div
+      class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+    >
+      <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+        <ol-icon name="layers" size="sm" class="text-fg-success" />
+        <span>Dùng ở màn nào</span>
+      </div>
+      <p class="text-xs leading-relaxed text-body">
+        Thanh trên cùng mọi trang: logo, điều hướng chính, tìm kiếm, tài khoản.
+      </p>
+    </div>
+
+    <div
+      class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+    >
+      <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+        <ol-icon name="info" size="sm" class="text-fg-warning" />
+        <span>Lưu ý khi dùng</span>
+      </div>
+      <p class="text-xs leading-relaxed text-body">
+        Quá 7 mục thì gom bớt vào menu — thanh chật làm người dùng không thấy mục mình cần.
+        <code class="font-mono text-fg-brand">sticky</code> hữu ích ở trang dài nhưng chiếm chiều
+        cao trên màn hình nhỏ, cân nhắc tắt ở di động.
+      </p>
+    </div>
+  </div>
+
   <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
   <app-doc-playground
     title="Thử nhanh ol-navbar"

@@ -15,6 +15,37 @@
   </p>
 </header>
 
+<!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
+       component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="layers" size="sm" class="text-fg-success" />
+      <span>Dùng ở màn nào</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Giải thích nút chỉ có icon · chú thích thuật ngữ · nói rõ vì sao một nút bị khoá.
+    </p>
+  </div>
+
+  <div
+    class="p-4 bg-neutral-secondary/60 rounded-md border border-default flex flex-col justify-start"
+  >
+    <div class="flex items-center gap-2 text-sm font-semibold text-heading mb-2">
+      <ol-icon name="info" size="sm" class="text-fg-warning" />
+      <span>Lưu ý khi dùng</span>
+    </div>
+    <p class="text-xs leading-relaxed text-body">
+      Chú thích <strong>không hiện trên thiết bị cảm ứng</strong> — đừng đặt vào đó thông tin bắt
+      buộc. Giữ một dòng ngắn; nội dung dài thì dùng
+      <a routerLink="/popover" class="text-fg-brand hover:underline">Popover</a>. Chú thích không
+      thay được nhãn: nút vẫn cần <code class="font-mono text-fg-brand">ariaLabel</code>.
+    </p>
+  </div>
+</div>
+
 <!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
   title="Thử nhanh [olTooltip]"
