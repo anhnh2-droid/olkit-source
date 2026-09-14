@@ -81,7 +81,7 @@ console.log('vuông?', Math.abs(r.width - r.height) < 3,   // phải true
 
 ---
 
-## 2. `ol-autocomplete` phình chiều rộng khi có giá trị / khi loading
+## 2. ✅ ĐÃ SỬA — `ol-autocomplete` phình chiều rộng khi có giá trị
 
 ### Đo trên `/autocomplete`
 
@@ -99,7 +99,34 @@ console.log('vuông?', Math.abs(r.width - r.height) < 3,   // phải true
 
 Host `ol-autocomplete` là `display: block` nhưng **không** có `w-full` ở cấp host — chỉ `<div class="relative w-full">` bên trong. Khi cha là `inline`/`flex` co giãn theo nội dung (trường hợp #0 trên trang), host lấy bề rộng theo nội dung → nội dung dài ra thì host rộng ra.
 
-### Sửa thế nào
+### ✅ Kết quả (đo DOM `/autocomplete`, cổng 4311, chốt chặn theme đạt)
+
+Đo **cả 13** autocomplete trên trang, không chỉ cái đầu:
+
+| | |
+|---|---|
+| trước | host 240 → **268px (+28)** khi gõ chữ |
+| sau | **4/4 autocomplete NGOÀI `<table>`: 0 phình** |
+| 9 cái còn "phình" | đều nằm trong `<table>`, ô `table-cell` **tự co giãn theo nội dung** — hành vi của bảng, không phải lỗi component |
+
+Nguyên nhân thật: **11 component form KHÔNG cái nào khai `host`**. Thẻ tuỳ biến
+mặc định `display: inline`, bề rộng chạy theo nội dung. Autocomplete lộ ra
+trước chỉ vì nó chèn thêm nút xoá / spinner vào cụm icon phải; `ol-select`,
+`ol-file-input`, `ol-textarea` đo ra cũng `display: inline`.
+
+Chốt **một quy ước cho cả họ** như đề xuất: thêm `host: { class: 'block w-full' }`
+cho **11 component** (input · select · timepicker · autocomplete · file-input ·
+textarea · tag-input · otp-input · range · floating-label · input-counter).
+Spec chung `forms/host-w-full.spec.ts` khoá quy ước, đối chứng dương là
+"host phải có class, rỗng nghĩa là chưa khai host".
+
+Việc (1) của kế hoạch — dành sẵn chỗ cho cụm icon phải — **không cần nữa**: khi
+host đã `w-full` thì bề rộng do cha quyết định, chèn bao nhiêu icon cũng không
+đẩy khung. Đã đo xác nhận.
+
+`ol-carousel` cùng bệnh, sửa ở [BUG-007 mục 2](BUG-007-dong-bo-toan-app-theo-olkit.md).
+
+### Sửa thế nào (kế hoạch ban đầu)
 
 Hai việc, làm cả hai:
 

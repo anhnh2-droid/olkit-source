@@ -27,6 +27,13 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
   standalone: true,
   imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './tag-input.component.html',
+  host: {
+    // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
+    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
+    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlTagInput {
