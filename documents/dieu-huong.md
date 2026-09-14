@@ -70,7 +70,7 @@ graph LR
 4. **Navbar Trong Suốt / Nổi Nền (Floating / Transparent Hero)**:
    - Nền `backdrop-blur-md bg-white/90` chống che khuất nội dung khi cuộn trang.
 
-### 2.3. Bảng Thuộc Tính & API (OlNavbarComponent)
+### 2.3. Bảng Thuộc Tính & API (OlNavbar)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -91,13 +91,13 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { 
-  OlNavbarComponent, 
+  OlNavbar, 
   OlNavItemComponent, 
-  OlNavDropdownComponent, 
-  OlAvatarComponent, 
-  OlBadgeComponent, 
-  OlButtonComponent, 
-  OlIconComponent 
+  OlNavDropdown, 
+  OlAvatar, 
+  OlBadge, 
+  OlButton, 
+  OlIcon 
 } from '@olkit/components';
 
 export interface UserProfile {
@@ -113,13 +113,13 @@ export interface UserProfile {
   imports: [
     CommonModule,
     RouterModule,
-    OlNavbarComponent,
+    OlNavbar,
     OlNavItemComponent,
-    OlNavDropdownComponent,
-    OlAvatarComponent,
-    OlBadgeComponent,
-    OlButtonComponent,
-    OlIconComponent
+    OlNavDropdown,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon
   ],
   templateUrl: './navbar-demo.component.html'
 })
@@ -257,7 +257,7 @@ graph TD
    - Hiển thị thanh tiến trình dung lượng học liệu (`65% - 6.5GB / 10GB`).
    - Nút nâng cấp gói "Nâng cấp Pro" hoặc chuyển đổi trường học.
 
-### 3.3. Bảng Thuộc Tính & API (OlSidebarComponent)
+### 3.3. Bảng Thuộc Tính & API (OlSidebar)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -275,13 +275,13 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { 
-  OlSidebarComponent, 
-  OlSidebarGroupComponent, 
-  OlSidebarItemComponent, 
-  OlSidebarSubmenuComponent, 
+  OlSidebar, 
+  OlSidebarGroup, 
+  OlSidebarItem, 
+  OlSidebarSubmenu, 
   OlProgressBarComponent, 
-  OlBadgeComponent, 
-  OlIconComponent 
+  OlBadge, 
+  OlIcon 
 } from '@olkit/components';
 
 @Component({
@@ -290,13 +290,13 @@ import {
   imports: [
     CommonModule,
     RouterModule,
-    OlSidebarComponent,
-    OlSidebarGroupComponent,
-    OlSidebarItemComponent,
-    OlSidebarSubmenuComponent,
+    OlSidebar,
+    OlSidebarGroup,
+    OlSidebarItem,
+    OlSidebarSubmenu,
     OlProgressBarComponent,
-    OlBadgeComponent,
-    OlIconComponent
+    OlBadge,
+    OlIcon
   ],
   templateUrl: './sidebar-demo.component.html'
 })
@@ -410,7 +410,7 @@ graph LR
 3. **Dạng Kèm Badge Thông Báo (Badge Counter / Alert Dot)**:
    - Góc trên bên phải của Icon có chấm đỏ thông báo hoặc số lượng tin nhắn chưa đọc.
 
-### 4.3. Bảng Thuộc Tính & API (OlBottomNavComponent)
+### 4.3. Bảng Thuộc Tính & API (OlBottomNav)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -466,7 +466,7 @@ Nav Tabs dùng để chuyển đổi linh hoạt giữa các khung nhìn nội d
 4. **Vertical Tabs (Thẻ Tab Dọc Bên Trái)**:
    - Bố trí theo cột dọc, phù hợp trang Cài đặt, Thông tin cá nhân, Chi tiết bài thi.
 
-### 5.2. Bảng Thuộc Tính & API (OlTabsComponent & OlTabItemComponent)
+### 5.2. Bảng Thuộc Tính & API (OlTabs & OlTabItem)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -538,7 +538,7 @@ Breadcrumbs giúp người dùng định vị vị trí hiện tại trong phân
 - **Dạng rút gọn (Collapsed / Truncated with Ellipsis)**: Khi cây thư mục sâu quá 4 cấp, tự động thu gọn các cấp giữa thành dấu `...` bấm vào bung dropdown danh sách cấp ẩn.
 - **Biến thể Nền Khung (Contained Bar Breadcrumb)**: Toàn bộ thanh Breadcrumb được bọc trong thanh màu xám nhẹ `#F9FAFB` có viền `#E5E7EB` và bo góc `10px`.
 
-### 6.2. Bảng Thuộc Tính & API (OlBreadcrumbComponent & OlBreadcrumbItemComponent)
+### 6.2. Bảng Thuộc Tính & API (OlBreadcrumb & OlBreadcrumbItem)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -594,7 +594,7 @@ graph LR
    - Chọn kích thước trang: Dropdown "10 bản ghi / trang", "20 / trang", "50 / trang".
    - Nhảy nhanh đến trang: Input số `[ 15 ]` + Nút "Đi".
 
-### 7.3. Bảng Thuộc Tính & API (OlPaginationComponent)
+### 7.3. Bảng Thuộc Tính & API (OlPagination)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -663,7 +663,7 @@ graph LR
 4. **Error / Warning (Bước Bị Lỗi Nhập Liệu)**:
    - Vòng tròn icon: Nền `#FEF0F2`, Viền `#FFCCD3`, Icon dấu chấm than `exclamation` màu `#C10007`.
 
-### 8.3. Bảng Thuộc Tính & API (OlStepperComponent & OlStepItemComponent)
+### 8.3. Bảng Thuộc Tính & API (OlStepper & OlStepItem)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |

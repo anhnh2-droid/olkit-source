@@ -92,12 +92,12 @@ graph TD
 ```typescript
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AlertComponent, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlAlert, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-demo',
   standalone: true,
-  imports: [CommonModule, AlertComponent, OlButton, OlIcon],
+  imports: [CommonModule, OlAlert, OlButton, OlIcon],
   template: `
     <div class="flex flex-col gap-4">
       <!-- Cảnh báo thành công có nút đóng -->
@@ -289,7 +289,7 @@ graph TD
    - `xl`: `max-w-2xl` (672px) - Quản lý dữ liệu.
    - `full`: `max-w-5xl` (1024px) - Báo cáo & Đề thi hoàn chỉnh.
 
-### 5.3. Bảng Thuộc Tính & API (`OlModalComponent`)
+### 5.3. Bảng Thuộc Tính & API (`OlModal`)
 
 | Thuộc tính (Input / Model) | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -372,7 +372,7 @@ graph TD
 3. **Bottom Drawer (Action Sheet đáy di động)**: Bảng chọn thao tác nhanh trên mobile, danh sách chia sẻ hoặc chọn môn học thi.
 4. **Backdrop & Non-Backdrop Mode**: Hỗ trợ chế độ có nền mờ khóa màn hình hoặc chế độ thanh bên trượt cho phép tương tác song song với nội dung phía sau.
 
-### 6.3. Bảng Thuộc Tính & API (`OlDrawerComponent`)
+### 6.3. Bảng Thuộc Tính & API (`OlDrawer`)
 
 | Thuộc tính (Input / Model) | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -406,7 +406,7 @@ graph TD
 3. **Confirmation Popover (Popconfirm)**: Thay vì mở modal to, hiển thị hộp hỏi *"Xóa câu này?"* kèm 2 nút [Hủy] [Xác nhận] ngay cạnh nút thùng rác.
 4. **Rich Form Popover**: Ô đổi nhanh nhãn bài học hoặc chọn màu đánh dấu câu hỏi khó.
 
-### 7.3. Bảng Thuộc Tính & API (`OlPopoverDirective` / `OlPopoverComponent`)
+### 7.3. Bảng Thuộc Tính & API (`OlPopoverDirective` / `OlPopover`)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -906,7 +906,7 @@ const isDismissed = localStorage.getItem(STORAGE_KEY);
 **Đặc điểm:** Most complex component, focus trap, backdrop, animation, service-based.
 
 **Checklist:**
-- [ ] Component: `OlModalComponent`
+- [ ] Component: `OlModal`
 - [ ] Service: `OlModalService`
 - [ ] Sizes: `sm`, `md`, `lg`, `xl`, `full`
 - [ ] Slots: header, body, footer
@@ -940,7 +940,7 @@ closeAll(): void;
 **Đặc điểm:** Similar to Modal, side-sliding, reuse overlay infrastructure.
 
 **Checklist:**
-- [ ] Component: `OlDrawerComponent`
+- [ ] Component: `OlDrawer`
 - [ ] Service: `OlDrawerService`
 - [ ] Placements: `left`, `right`, `top`, `bottom`
 - [ ] Sizes: `sm`, `md`, `lg`, `full` (cho left/right), height cho top/bottom
@@ -968,7 +968,7 @@ closeAll(): void;
 
 **Checklist:**
 - [ ] Directive: `[olPopover]`
-- [ ] Component: `OlPopoverComponent`
+- [ ] Component: `OlPopover`
 - [ ] Placements: `top`, `bottom`, `left`, `right`, `top-start`, `top-end`, `bottom-start`, `bottom-end`, v.v.
 - [ ] Triggers: `click`, `hover`, `focus`, `manual`
 - [ ] Arrow pointer: auto-positioned

@@ -261,7 +261,7 @@ export class FlushDemoComponent {}`;
     {
       name: 'getItem(indexOrId)',
       parameters: 'indexOrId: number | string',
-      returnType: 'AccordionItemComponent | undefined',
+      returnType: 'OlAccordionItem | undefined',
       description: 'Truy xuất instance của item theo index hoặc itemId.',
     },
   ];

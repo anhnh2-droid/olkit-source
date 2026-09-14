@@ -75,7 +75,7 @@ graph TD
 3. **Bảng rỗng (Empty State)**: Khi chưa có dữ liệu, hiển thị biểu tượng minh họa hình tròn, tiêu đề *"Chưa có bài tập nào"*, mô tả hướng dẫn và nút hành động chính *"Giao bài mới"*.
 4. **Rich Cell Table (Bảng Ô Dữ Liệu Nâng Cao)**: Cột chứa User Avatar + Tên + Email, cột Badge trạng thái, cột Tiến trình điểm số, cột Nút Thao tác (Sửa, Xóa, Xem chi tiết).
 
-### 2.3. Bảng Thuộc Tính & API (OlTableComponent)
+### 2.3. Bảng Thuộc Tính & API (OlTable)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -289,7 +289,7 @@ graph TD
 2. **Checkbox Selectable Tree (Cây Tích Chọn Đề Thi)**: Tích chọn cả chương tự động chọn tất cả các bài con.
 3. **Draggable Reorder Tree (Cây Kéo Thả Sắp Xếp)**: Cho phép giáo viên thay đổi thứ tự chương mục giảng dạy.
 
-### 4.3. Bảng Thuộc Tính & API (OlTreeComponent)
+### 4.3. Bảng Thuộc Tính & API (OlTree)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
