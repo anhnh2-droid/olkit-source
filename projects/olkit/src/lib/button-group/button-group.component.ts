@@ -105,8 +105,12 @@ export class ButtonGroupComponent {
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
       'rounded-md',
-      ...SIZE_CLASSES[this.size()],
-      ...COLOR_CLASSES[this.color()],
+      // Dùng mặc định khi nhận giá trị ngoài union. Người dùng truyền
+      // `[size]="undefined"` (binding vào state chưa có khoá) từng làm cả trang
+      // sập với `SIZE_CLASSES[...] is not iterable` — component không được ném
+      // lỗi vì một thuộc tính sai.
+      ...(SIZE_CLASSES[this.size()] ?? SIZE_CLASSES.sm),
+      ...(COLOR_CLASSES[this.color()] ?? COLOR_CLASSES.white),
     ];
 
     if (hasShadow) {

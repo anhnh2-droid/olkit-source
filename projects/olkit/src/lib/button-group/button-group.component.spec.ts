@@ -177,5 +177,33 @@ describe('ButtonGroupComponent', () => {
       }
       expect(thieu).toEqual([]);
     });
+
+    /**
+     * Giá trị ngoài union KHÔNG được làm sập trang.
+     *
+     * `docs` bind `[size]="pgState()['size']"` vào một state chưa có khoá đó ->
+     * `undefined` -> `SIZE_CLASSES[undefined]` -> `is not iterable`, và **cả
+     * trang `/button-group` trắng xoá**. TypeScript không chặn được vì giá trị
+     * đi qua `$any()` trong template.
+     */
+    it('giá trị ngoài union rơi về mặc định, không ném lỗi', () => {
+      for (const xau of [undefined, null, '', 'khong-co-that']) {
+        expect(() => {
+          setInputs({ size: xau, color: xau });
+          classes();
+        }).not.toThrow();
+      }
+
+      // rơi về mặc định: sm (h-9) và white
+      setInputs({ size: undefined, color: undefined });
+      const c = classes();
+      expect(c.some((x) => x.includes(']:h-9'))).toBe(true);
+      expect(c.some((x) => x.includes('bg-neutral-primary-soft'))).toBe(true);
+
+      // ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ vẫn ra đúng cỡ của nó.
+      setInputs({ size: 'l', color: 'gray' });
+      const d = classes();
+      expect(d.some((x) => x.includes(']:h-12'))).toBe(true);
+    });
   });
 });

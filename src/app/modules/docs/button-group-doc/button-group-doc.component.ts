@@ -60,6 +60,21 @@ export class ButtonGroupDocComponent {
       default: 'horizontal',
       hint: 'Hướng xếp — đổi cả cách bo góc đầu/cuối',
     },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['xs', 'sm', 'base', 'l'],
+      value: 'sm',
+      default: 'sm',
+      hint: 'Cao 28 / 36 / 40 / 48px theo Figma',
+    },
+    {
+      name: 'color',
+      type: 'select',
+      options: ['gray', 'white', 'brand'],
+      value: 'white',
+      default: 'white',
+    },
     { name: 'shadow', type: 'boolean', value: true, default: true },
     {
       name: 'fullWidth',
