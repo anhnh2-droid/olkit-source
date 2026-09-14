@@ -25,8 +25,8 @@
     [variant]="$any(pgState()['variant'])"
     [separator]="$any(pgState()['separator'])"
   >
-    <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-    <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
     <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>
   </ol-breadcrumb>
 </app-doc-playground>
@@ -99,9 +99,9 @@
           Type = Default (Figma #1148:31318)
         </h3>
         <ol-breadcrumb variant="default">
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Học sinh</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -111,9 +111,9 @@
           Type = Background (Figma #1148:31343)
         </h3>
         <ol-breadcrumb variant="background">
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Học sinh</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -129,9 +129,9 @@
   >
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
-        <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/database">Cơ sở dữ liệu</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Cài đặt</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Cơ sở dữ liệu</ol-breadcrumb-item>
         <li class="inline-flex items-center">
           <ol-button size="xs" color="tertiary">
             <ol-icon leftIcon name="database" size="xs" />
@@ -162,8 +162,8 @@
         </ol-button-group>
 
         <ol-breadcrumb>
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Cài đặt</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Cài đặt tài khoản</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -208,8 +208,8 @@
   >
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
-        <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/dev">phát triển</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">onluyen.vn</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">phát triển</ol-breadcrumb-item>
         <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
         <li class="inline-flex items-center gap-2 ml-1">
@@ -287,7 +287,7 @@
     >
       <ng-template #cell let-bienThe let-ngan="col">
         <ol-breadcrumb [variant]="$any(bienThe)" [separator]="$any(ngan)">
-          <ol-breadcrumb-item href="/">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Trang chủ</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Bài tập</ol-breadcrumb-item>
         </ol-breadcrumb>
       </ng-template>
