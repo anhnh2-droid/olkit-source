@@ -10,13 +10,15 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
   template: `
     <div class="space-y-8">
       <div>
+        <div class="mb-2">
+          <app-figma-link nodeId="1240:55097" label="Hoạ tiết (Patterns)" />
+        </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
         </div>
         <div class="flex items-center gap-3">
           <ol-icon name="widget" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hoạ tiết (Patterns)</h1>
-          <app-figma-link nodeId="1240:55097" label="Hoạ tiết (Patterns)" />
         </div>
         <p class="mt-2 text-sm text-body">
           Quy chuẩn hoạ tiết hình học và hiệu ứng bề mặt dùng cho Card, Banner và Background của Ôn

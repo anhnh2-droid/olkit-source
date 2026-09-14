@@ -113,6 +113,16 @@ export class OlButtonGroup {
       ...(COLOR_CLASSES[this.color()] ?? COLOR_CLASSES.white),
     ];
 
+    if (isFull) {
+      // Nhóm rộng 100% mà con vẫn co theo nội dung thì thừa một khoảng trống
+      // bên phải — đo `/button-group` ở 768px: nhóm 259 -> 303px trong khi
+      // tổng bề rộng con giữ nguyên 260px. Cho con chia đều phần dư.
+      //
+      // Hai đường như SIZE_CLASSES: `[&>*]` cho nút trần, `[&>ol-button]` cho
+      // nút bọc trong `ol-button` (bản thân thẻ bọc mới là con của nhóm).
+      classes.push('[&>*]:flex-1', '[&>ol-button]:flex-1');
+    }
+
     if (hasShadow) {
       classes.push('shadow-xs');
     }

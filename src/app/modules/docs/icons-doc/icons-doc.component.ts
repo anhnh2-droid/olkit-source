@@ -43,8 +43,8 @@ interface BrowserIcon {
         >
           <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
         </div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
         <app-figma-link nodeId="3210:20947" />
+        <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
       </header>
 
       <app-doc-playground

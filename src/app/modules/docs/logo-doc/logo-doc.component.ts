@@ -10,6 +10,9 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
   template: `
     <div class="space-y-8">
       <div>
+        <div class="mb-2">
+          <app-figma-link nodeId="3279:21066" />
+        </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
@@ -20,7 +23,6 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Biểu trưng & Logo (Brand Identity)
           </h1>
-          <app-figma-link nodeId="3279:21066" />
         </div>
         <p class="mt-2 text-sm text-body">
           Quy chuẩn hiển thị logo thương hiệu Ôn Luyện, tỉ lệ kích thước và các biến thể màu sắc.

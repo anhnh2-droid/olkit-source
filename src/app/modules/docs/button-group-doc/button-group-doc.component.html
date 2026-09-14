@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:31693" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhóm nút (Button group)</h1>
-    <app-figma-link nodeId="1149:31693" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Dãy các nút bấm dính liền nhau, dùng cho các lựa chọn cùng cấp, bộ lọc nhanh hoặc các thao tác
@@ -89,7 +91,7 @@
 <!-- 2. Bảng Tra Cứu Kích Thước & Màu Sắc Chuẩn (Group button Component Set) -->
 <app-doc-example
   title="1. Bảng Kích Thước & Màu Sắc (Component Set)"
-  description="Hỗ trợ 4 kích thước (xs: 28px, sm: 32px, base: 36px, l: 44px) và 2 màu nền (White & Gray)."
+  description="Hỗ trợ 4 kích thước (xs: 28px, sm: 36px, base: 40px, l: 48px) và 2 màu nền (White & Gray)."
   [htmlCode]="defaultExampleCode"
   [tsCode]="buttonGroupTs"
 >
@@ -107,23 +109,23 @@
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
-        <!-- sm (32px) -->
+        <!-- sm (36px) -->
         <ol-button-group size="sm">
-          <ol-button color="tertiary">sm (32px)</ol-button>
+          <ol-button color="tertiary">sm (36px)</ol-button>
           <ol-button color="tertiary">Nút 2</ol-button>
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
-        <!-- base (36px) -->
+        <!-- base (40px) -->
         <ol-button-group size="base">
-          <ol-button color="tertiary">base (36px)</ol-button>
+          <ol-button color="tertiary">base (40px)</ol-button>
           <ol-button color="tertiary">Nút 2</ol-button>
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
-        <!-- l (44px) -->
+        <!-- l (48px) -->
         <ol-button-group size="l">
-          <ol-button color="tertiary">l (44px)</ol-button>
+          <ol-button color="tertiary">l (48px)</ol-button>
           <ol-button color="tertiary">Nút 2</ol-button>
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
@@ -133,19 +135,19 @@
     <!-- Gray variant across sizes -->
     <div>
       <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-3">
-        Màu Gray (Nền xám nhạt #F9FAFB)
+        Màu Gray (nền bg-neutral-secondary-medium)
       </div>
       <div class="flex flex-wrap items-center gap-4">
-        <!-- sm (32px) -->
+        <!-- sm (36px) -->
         <ol-button-group size="sm">
-          <ol-button color="tertiary">sm (32px)</ol-button>
+          <ol-button color="tertiary">sm (36px)</ol-button>
           <ol-button color="tertiary">Nút 2</ol-button>
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>
 
-        <!-- base (36px) -->
+        <!-- base (40px) -->
         <ol-button-group size="base">
-          <ol-button color="tertiary">base (36px)</ol-button>
+          <ol-button color="tertiary">base (40px)</ol-button>
           <ol-button color="tertiary">Nút 2</ol-button>
           <ol-button color="tertiary">Nút 3</ol-button>
         </ol-button-group>

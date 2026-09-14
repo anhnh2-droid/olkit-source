@@ -207,3 +207,45 @@ describe('OlButtonGroup', () => {
     });
   });
 });
+
+/**
+ * `fullWidth` chỉ đặt `flex w-full` trên NHÓM mà không cho con giãn — nhóm
+ * rộng ra nhưng nút giữ nguyên bề rộng theo nội dung, chừa một khoảng trống
+ * bên phải. Đo `/button-group` ở 768px: nhóm 259 -> 303px trong khi tổng bề
+ * rộng con vẫn 260px, dư **43px**.
+ *
+ * Bảng API công bố *"Dãn rộng toàn bộ 100% chiều ngang thẻ cha"*, nên phải cho
+ * con chia đều phần dư.
+ *
+ * Figma #1149:31694 KHÔNG có trục full-width (mọi con `HUG`, `layoutGrow: 0`,
+ * `primaryAxisSizingMode: AUTO`) — đây là API riêng của code, mã là nguồn.
+ */
+describe('OlButtonGroup — fullWidth giãn cả con', () => {
+  const cls = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlButtonGroup);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance.containerClasses();
+  };
+
+  it('fullWidth=false: nhóm co theo nội dung, con KHÔNG giãn', () => {
+    const c = cls({ fullWidth: false });
+    expect(c).toContain('inline-flex');
+    expect(c).not.toContain('[&>*]:flex-1');
+  });
+
+  it('fullWidth=true: nhóm rộng 100% VÀ con chia đều phần dư', () => {
+    const c = cls({ fullWidth: true });
+    expect(c).toContain('w-full');
+    // Không có luật này thì nhóm rộng ra mà nút vẫn co — đúng lỗi đã đo.
+    expect(c).toContain('[&>*]:flex-1');
+    // nút bên trong `ol-button` cũng phải giãn theo, như lối SIZE_CLASSES
+    expect(c).toContain('[&>ol-button]:flex-1');
+  });
+
+  it('fullWidth dọc cũng giãn, nhưng theo trục dọc', () => {
+    const c = cls({ fullWidth: true, orientation: 'vertical' });
+    expect(c).toContain('w-full');
+    expect(c).toContain('[&>*]:flex-1');
+  });
+});
