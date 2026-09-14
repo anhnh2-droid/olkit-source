@@ -10,7 +10,6 @@ import {
   type ComputePositionReturn,
   type Placement,
   type Middleware,
-  type MiddlewareState,
 } from '@floating-ui/dom';
 
 /**

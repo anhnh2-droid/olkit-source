@@ -331,15 +331,13 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <ol-input
         label="Họ và tên lót"
-        [required]="true"
         placeholder="Nguyễn"
-        [(value)]="contactForm().lastName"
+        [formField]="contactForm.lastName"
       />
       <ol-input
         label="Tên học viên"
-        [required]="true"
         placeholder="Văn A"
-        [(value)]="contactForm().firstName"
+        [formField]="contactForm.firstName"
       />
     </div>
 
@@ -348,13 +346,13 @@
         label="Địa chỉ Email"
         type="email"
         placeholder="hocsinh@onluyen.vn"
-        [(value)]="contactForm().email"
+        [formField]="contactForm.email"
       />
       <ol-input
         label="Số điện thoại"
         type="tel"
         placeholder="0912 345 678"
-        [(value)]="contactForm().phone"
+        [formField]="contactForm.phone"
       />
     </div>
 
@@ -367,7 +365,7 @@
           { label: 'Vật lý 12 nâng cao', value: 'physics' },
           { label: 'Hóa học 12', value: 'chemistry' }
         ]"
-        [value]="contactForm().subject"
+        [formField]="contactForm.subject"
       />
     </div>
 
@@ -375,7 +373,7 @@
       <ol-textarea
         label="Mục tiêu điểm số hoặc khó khăn cần hỗ trợ"
         placeholder="Ví dụ: Em muốn đạt 9+ môn Toán khối A..."
-        [(value)]="contactForm().message"
+        [formField]="contactForm.message"
         [rows]="3"
       />
     </div>

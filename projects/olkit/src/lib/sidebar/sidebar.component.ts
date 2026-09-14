@@ -4,7 +4,6 @@ import {
   computed,
   input,
   model,
-  output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 

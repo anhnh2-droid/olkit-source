@@ -8,7 +8,6 @@ import {
   ApplicationRef,
   createComponent,
   ComponentRef,
-  ViewContainerRef,
   EnvironmentInjector,
   effect,
 } from '@angular/core';

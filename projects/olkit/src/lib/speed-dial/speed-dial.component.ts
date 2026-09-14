@@ -8,7 +8,6 @@ import {
   input,
   model,
   output,
-  signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
