@@ -17,6 +17,12 @@
     "tailwind",
     "components"
   ],
+  "files": [
+    "**/*",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES",
+    "LICENSES/**"
+  ],
   "peerDependencies": {
     "@angular/common": ">=18.0.0",
     "@angular/core": ">=18.0.0"

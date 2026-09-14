@@ -24,6 +24,9 @@ if %errorlevel% equ 0 (
 if %errorlevel% neq 0 exit /b %errorlevel%
 
 copy /Y "projects\olkit\README.md" "dist\olkit\README.md" > nul
+copy /Y "LICENSE" "dist\olkit\LICENSE" > nul
+copy /Y "THIRD-PARTY-NOTICES" "dist\olkit\THIRD-PARTY-NOTICES" > nul
+xcopy /E /I /Y "LICENSES" "dist\olkit\LICENSES\" > nul
 
 for /f "tokens=*" %%a in ('node -p "require('./projects/olkit/package.json').version"') do set VERSION=%%a
 

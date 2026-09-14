@@ -1,7 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { Toast, ToastConfig, ToastPosition } from './ol-toast.interface';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class OlToastService {
   private toasts = signal<Toast[]>([]);
   private maxToasts = 5;

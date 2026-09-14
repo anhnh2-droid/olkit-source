@@ -26,8 +26,11 @@ ng build olkit
 # 3. Compile standalone CSS
 npx @tailwindcss/cli -i src/styles.css -o dist/olkit/olkit.css --minify
 
-# 4. Copy README
+# 4. Copy README and License files
 cp projects/olkit/README.md dist/olkit/README.md
+cp LICENSE dist/olkit/LICENSE
+cp THIRD-PARTY-NOTICES dist/olkit/THIRD-PARTY-NOTICES
+cp -r LICENSES dist/olkit/LICENSES
 
 # 5. Generate version.txt
 VERSION=$(node -p "require('./projects/olkit/package.json').version")

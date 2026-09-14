@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
@@ -6,9 +6,13 @@ import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 type IconRegistry = Record<string, () => string>;
 // import { OL_ICONS } from './icons.data'; // REMOVED - using tree-shakeable lazy-loaded registries
 
-@Injectable({
-  providedIn: 'root',
-})
+/**
+ * Bốn interface `IconManifestEntry` / `IconifyIconData` / `IconifyAliasData` /
+ * `IconifyCollectionData` của bản master là tàn dư tầng fetch Iconify — chính
+ * ba hàm dùng chúng đã bị cắt ở `00652d6`. Quét cả hai cây: **0 chỗ tham
+ * chiếu** ngoài việc chúng khai lẫn nhau, nên không mang sang.
+ */
+@Service()
 export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();

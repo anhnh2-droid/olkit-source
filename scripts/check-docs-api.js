@@ -57,6 +57,11 @@ const DOI_CHUNG = [
  * KHÔNG phải input của component, nên có mặt hợp lệ. `formControl` và họ hàng
  * đến từ `ReactiveFormsModule`: `<ol-datepicker [formControl]="ctrl" />` là cách
  * dùng đúng, component chỉ cần cài `ControlValueAccessor`.
+ *
+ * `formField` cùng loại nhưng đến từ **Signal Forms** (`@angular/forms/signals`,
+ * Angular 22): `FormField` là DIRECTIVE gắn lên phần tử, không phải `input()`
+ * của component. Đo DOM xác nhận nó chạy thật — gõ vào ô "Họ và tên lót" trên
+ * `/forms` thì `contactFormModel().lastName` đổi theo.
  */
 const BO_QUA = new Set([
   'class',
@@ -68,6 +73,7 @@ const BO_QUA = new Set([
   'href',
   'target',
   'formControl',
+  'formField',
   'formControlName',
   'formGroup',
   'formGroupName',

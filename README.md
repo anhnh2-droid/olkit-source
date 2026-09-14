@@ -256,7 +256,51 @@ build.bat
 
 ---
 
-## 📄 Bản quyền & Liên hệ
-- **Đơn vị phát triển**: EDMICRO - Đội ngũ Frontend Ôn Luyện V4.
+## 📄 License & Bản quyền
+
+### Giấy phép chính
+Dự án này được cấp phép theo **MIT License**  
+Copyright (c) 2026 EDMicro
+
+### Thành phần bên thứ ba
+
+Dự án này tích hợp các thành phần mã nguồn mở từ bên thứ ba, mỗi thành phần giữ nguyên điều khoản giấy phép gốc:
+
+| Thành phần | License | Commercial Use | Attribution Required |
+|------------|---------|----------------|---------------------|
+| **Flowbite** | MIT | ✅ | Giữ copyright notice |
+| **Myna UI Icons** | MIT | ✅ | Giữ copyright notice |
+| **Solar Icons** | **CC BY 4.0** | ✅ | **✅ Bắt buộc** |
+
+#### ⚠️ Lưu ý quan trọng về Solar Icons
+
+**Solar Icon Set** của 480 Design được cấp phép theo **Creative Commons Attribution 4.0 International (CC BY 4.0)**. 
+
+Điều này có nghĩa:
+- ✅ Bạn có thể sử dụng cho mục đích thương mại
+- ✅ Bạn có thể chỉnh sửa, tùy biến màu sắc, kích thước
+- ⚠️ **BẮT BUỘC ghi công tác giả** (attribution) khi sử dụng
+
+**Attribution mẫu:**
+```
+Solar Icons by 480 Design
+Licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+```
+
+#### Chi tiết đầy đủ
+
+Xem chi tiết các giấy phép trong:
+- [`LICENSE`](./LICENSE) - Giấy phép MIT chính của dự án
+- [`THIRD-PARTY-NOTICES`](./THIRD-PARTY-NOTICES) - Thông báo đầy đủ về license bên thứ ba
+- [`LICENSES/`](./LICENSES/) - Bản gốc các giấy phép:
+  - `FLOWBITE-MIT.txt`
+  - `MYNAUI-MIT.txt`
+  - `SOLAR-CC-BY-4.0.txt`
+
+---
+
+## 📞 Liên hệ
+- **Đơn vị phát triển**: EDMICRO - Đội ngũ Frontend Ôn Luyện V4
 - **Figma Design System**: [Ôn Luyện Design System](https://www.figma.com/design/lip4g3PkcupVurtCxXCkEz/%C3%94n-Luy%E1%BB%87n-Design-System?node-id=2542-21012)
 - **GitLab Repository**: [https://gitlab.edmicro.io/onluyenpub/olkit-deploy](https://gitlab.edmicro.io/onluyenpub/olkit-deploy)
