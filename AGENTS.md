@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This Angular workspace contains the documentation application in `src/` and the reusable OLKit library in `projects/olkit/`. Add documentation pages under `src/app/modules/docs/`; keep library components grouped by feature under `projects/olkit/src/lib/` and export public APIs through `projects/olkit/src/public-api.ts`. Static files belong in `src/assets/`; icon collection data uses `src/assets/iconify/<collection>/catalog.json` (four collections: olkit, solar, mynaui, lucide), while the SVG payloads live in `projects/olkit/src/lib/icon/collections/` and are looked up through `projects/olkit/src/lib/icon/registries/`. Build output in `dist/` is generated and should not be edited.
+This Angular workspace contains the documentation application in `src/` and the reusable OLKit library in `projects/olkit/`. Add documentation pages under `src/app/modules/docs/`; keep library components grouped by feature under `projects/olkit/src/lib/` and export public APIs through `projects/olkit/src/public-api.ts`. Static files belong in `src/assets/`; icon catalogue data for the docs pages lives in `projects/olkit/src/lib/icon/registries/<collection>.metadata.ts` (four collections: olkit, solar, mynaui, lucide) and is loaded with `await import()` — the old `src/assets/iconify/<collection>/catalog.json` files are gone. SVG payloads live in `projects/olkit/src/lib/icon/collections/` and are looked up through `projects/olkit/src/lib/icon/registries/`. Build output in `dist/` is generated and should not be edited.
 
 ## Build, Test, and Development Commands
 
