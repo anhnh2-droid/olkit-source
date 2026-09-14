@@ -330,7 +330,7 @@ constructor(private iconService: OlIconService) {
 ## 📚 References
 
 - Migration Plan: `documents/MIGRATION-ICONS-TREE-SHAKING.md`
-- Migration Script: `scripts/migrate-icons-tree-shaking.ts`
+- Migration Script: `scripts/migrate-icons-tree-shaking.ts` — **đã xoá** (đọc `icons.data.ts` không còn); xem lịch sử git
 - Icon Service: `projects/olkit/src/lib/icon/icon.service.ts`
 - Registry: `projects/olkit/src/lib/icon/icons.registry.ts`
 

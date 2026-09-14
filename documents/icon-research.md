@@ -140,9 +140,14 @@ trong mọi bản sao → ghi vào `src/assets/iconify/THIRD_PARTY_NOTICES.md`.
 
 ## 5. Công thức viết script sinh bộ mới
 
-Script tham chiếu có sẵn: `scripts/migrate-icons-tree-shaking.ts` (sinh
-`collections/`), `scripts/split-icons-registry-v2.js` (sinh `registries/`),
-`scripts/generate-olkit-iconify.mjs` (sinh `catalog.json`).
+Ba script tham chiếu của cuộc di trú (`migrate-icons-tree-shaking.ts` sinh
+`collections/`, `split-icons-registry-v2.js` sinh `registries/`,
+`generate-olkit-iconify.mjs` sinh `catalog.json`) **đã xoá khỏi `scripts/`**:
+chúng đọc `icons.data.ts`/`icons.registry.ts` không còn tồn tại nên không chạy
+được nữa. Xem lại trong lịch sử git nếu cần.
+
+Script còn sống cho việc này: `scripts/gen-lucide-icons.js` (mẫu sinh một bộ
+mới trọn vẹn) và `scripts/gen-registry-metadata.js` (sinh metadata cho docs).
 
 Đầu vào chuẩn: Iconify collection JSON
 `{prefix, width, height, icons: {name: {body}}}`. Dựng SVG:

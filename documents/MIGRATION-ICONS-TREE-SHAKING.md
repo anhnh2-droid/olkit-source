@@ -180,6 +180,9 @@ OLKIT_BRAND_LOGO        // OLKit collection
 
 **Task 2.1: Viết script migration**
 
+> Script này **đã xoá khỏi `scripts/`** sau khi di trú xong — nó đọc
+> `icons.data.ts` không còn tồn tại. Đoạn mã dưới giữ lại làm biên bản.
+
 Tạo file: `scripts/migrate-icons-tree-shaking.ts`
 
 ```typescript
