@@ -62,9 +62,9 @@
                 "
               >
                 @if (step.effectiveState() === 'completed') {
-                  <ol-icon name="check" size="xs" color="white"></ol-icon>
+                  <ol-icon name="check" size="xs"></ol-icon>
                 } @else if (step.effectiveState() === 'error') {
-                  <ol-icon name="info-circle" size="xs" color="white"></ol-icon>
+                  <ol-icon name="info-circle" size="xs"></ol-icon>
                 } @else if (step.icon()) {
                   <ol-icon [name]="step.icon()!" size="xs"></ol-icon>
                 } @else {
@@ -159,7 +159,7 @@
               [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
             >
               @if (step.effectiveState() === 'completed') {
-                <ol-icon name="check" size="xs" color="white"></ol-icon>
+                <ol-icon name="check" size="xs"></ol-icon>
               } @else if (step.effectiveState() === 'error') {
                 <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
               } @else if (step.icon()) {
@@ -256,7 +256,7 @@
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
-                    <ol-icon name="check" size="sm" color="white"></ol-icon>
+                    <ol-icon name="check" size="sm"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
                     <ol-icon name="info-circle" size="sm" color="danger"></ol-icon>
                   } @else if (step.icon()) {
@@ -288,7 +288,7 @@
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
-                    <ol-icon name="check" size="xs" color="white"></ol-icon>
+                    <ol-icon name="check" size="xs"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
                     <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
                   } @else {

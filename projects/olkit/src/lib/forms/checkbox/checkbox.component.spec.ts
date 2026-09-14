@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { OlCheckbox } from './checkbox.component';
 
 /**
@@ -136,5 +137,50 @@ describe('OlCheckbox', () => {
     const the = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
     expect([...the.classList]).toContain('rounded-md');
     expect([...the.classList]).not.toContain('rounded-xl');
+  });
+});
+
+/**
+ * Icon `check`/`minus` nằm trên nền `bg-brand` đặc nhưng KHÔNG khai `color`,
+ * nên `ol-icon` lấy mặc định `color="current"` → kế thừa `text-body`
+ * (`#4A5565`). Đo `/checkbox-radio`: **24 icon** tương phản **1.27** trên nền
+ * `#2B4182` — icon hiện ra nhưng tàng hình, để lộ nền trơn.
+ *
+ * `ol-stepper` làm đúng từ đầu: `<ol-icon name="check" color="white" />`.
+ * Đây là 6 chỗ quên, không phải quyết định thiết kế.
+ *
+ * Dùng input `color` của `ol-icon`, KHÔNG đặt `text-white` cạnh thẻ — để một
+ * nguồn quyết định màu icon, như stepper.
+ */
+describe('OlCheckbox — icon trên nền brand phải trắng', () => {
+  const iconCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlCheckbox);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.debugElement.queryAll(By.css('ol-icon')).map((d) => ({
+      ten: (d.componentInstance as { name: () => string }).name(),
+      mau: (d.componentInstance as { color: () => string }).color(),
+    }));
+  };
+
+  it('check trên nền brand khai color="white"', () => {
+    const ic = iconCua({ checked: true });
+    const check = ic.find((x) => x.ten === 'check');
+    expect(check).toBeDefined();
+    expect(check!.mau).toBe('white');
+  });
+
+  it('minus (indeterminate) cũng trắng — cùng nền brand', () => {
+    const ic = iconCua({ indeterminate: true });
+    const minus = ic.find((x) => x.ten === 'minus');
+    expect(minus).toBeDefined();
+    expect(minus!.mau).toBe('white');
+  });
+
+  it('không chỗ nào còn để color mặc định "current"', () => {
+    // ĐỐI CHỨNG DƯƠNG: phải đọc được ít nhất một icon, nếu không phép kiểm vô nghĩa
+    const ic = iconCua({ checked: true });
+    expect(ic.length).toBeGreaterThan(0);
+    expect(ic.filter((x) => x.mau === 'current')).toEqual([]);
   });
 });

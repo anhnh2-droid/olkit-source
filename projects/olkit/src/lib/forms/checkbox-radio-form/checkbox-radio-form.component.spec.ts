@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { OlCheckboxRadioForm } from './checkbox-radio-form.component';
 
 /**
@@ -228,5 +229,29 @@ describe('OlCheckboxRadioForm — Figma ol-checkbox-radio-form', () => {
         ),
       );
     expect([...new Set(raw)]).toEqual([]);
+  });
+});
+
+/**
+ * Dấu tích dùng chung (`#mark`) chỉ render khi `checked`, và nền ô lúc đó là
+ * `bg-brand` ĐẶC. Không khai `color` thì `ol-icon` lấy mặc định `"current"` →
+ * kế thừa `text-body` (#4A5565) → tương phản **1.27**, icon tàng hình.
+ *
+ * Đo `/checkbox-radio`: 13 icon của component này dính lỗi, cùng họ với 6 chỗ
+ * trong `ol-checkbox`.
+ */
+describe('OlCheckboxRadioForm — dấu tích trên nền brand phải trắng', () => {
+  it('checked + control=checkbox: icon khai color="white"', () => {
+    const f = TestBed.createComponent(OlCheckboxRadioForm);
+    f.componentRef.setInput('checked', true);
+    f.componentRef.setInput('control', 'checkbox');
+    f.detectChanges();
+    const ic = f.debugElement
+      .queryAll(By.css('ol-icon'))
+      .map((d) => (d.componentInstance as { color: () => string }).color());
+    // ĐỐI CHỨNG DƯƠNG: phải có icon để đo
+    expect(ic.length).toBeGreaterThan(0);
+    expect(ic).toContain('white');
+    expect(ic.filter((c) => c === 'current')).toEqual([]);
   });
 });

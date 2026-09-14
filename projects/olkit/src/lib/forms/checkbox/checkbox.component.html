@@ -25,9 +25,9 @@
     [class.cursor-not-allowed]="disabled()"
     (click)="!disabled() && onModelChange(!checked())"
   >
-    <ol-icon name="check" size="xs" />
+    <ol-icon name="check" size="xs" color="white" />
     @if (indeterminate()) {
-      <ol-icon name="minus" size="xs" />
+      <ol-icon name="minus" size="xs" color="white" />
     }
   </div>
 } @else if (card()) {
@@ -70,9 +70,9 @@
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"
       >
-        <ol-icon name="check" size="xs" />
+        <ol-icon name="check" size="xs" color="white" />
         @if (indeterminate()) {
-          <ol-icon name="minus" size="xs" />
+          <ol-icon name="minus" size="xs" color="white" />
         }
       </div>
     </div>
@@ -129,9 +129,9 @@
         [class.border-border-light]="disabled()"
         [class.opacity-50]="disabled()"
       >
-        <ol-icon name="check" size="xs" />
+        <ol-icon name="check" size="xs" color="white" />
         @if (indeterminate()) {
-          <ol-icon name="minus" size="xs" />
+          <ol-icon name="minus" size="xs" color="white" />
         }
       </div>
     </div>
