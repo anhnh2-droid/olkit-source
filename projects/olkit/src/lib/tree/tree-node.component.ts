@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
-import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent } from '../badge/badge.component';
-import { CheckboxComponent } from '../forms/checkbox/checkbox.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlBadge } from '../badge/badge.component';
+import { OlCheckbox } from '../forms/checkbox/checkbox.component';
 
 @Component({
   selector: 'ol-tree-node',
   standalone: true,
-  imports: [CommonModule, IconComponent, BadgeComponent, CheckboxComponent],
+  imports: [CommonModule, OlIcon, OlBadge, OlCheckbox],
   templateUrl: './tree-node.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TreeNodeComponent {
+export class OlTreeNodeItem {
   readonly node = input.required<OlTreeNode>();
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<'single' | 'multiple'>('single');

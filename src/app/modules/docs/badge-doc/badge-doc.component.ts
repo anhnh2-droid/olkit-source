@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { BadgeComponent, IconComponent } from '@edmicro/olkit';
+import { OlBadge, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,8 +21,8 @@ import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/do
   imports: [
     DocPlaygroundComponent,
     CommonModule,
-    BadgeComponent,
-    IconComponent,
+    OlBadge,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -136,23 +136,23 @@ export class BadgeDocComponent {
 
   // TS Code Snippets
   readonly badgeTs = `import { Component } from '@angular/core';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-badge-demo',
   standalone: true,
-  imports: [BadgeComponent],
+  imports: [OlBadge],
   templateUrl: './badge-demo.component.html',
 })
 export class BadgeDemoComponent {}`;
 
   readonly removableTs = `import { Component, signal } from '@angular/core';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-removable-badge-demo',
   standalone: true,
-  imports: [BadgeComponent],
+  imports: [OlBadge],
   templateUrl: './removable-badge-demo.component.html',
 })
 export class RemovableBadgeDemoComponent {

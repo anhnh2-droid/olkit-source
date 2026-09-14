@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ScrollAreaComponent } from './scroll-area.component';
+import { OlScrollArea } from './scroll-area.component';
 
 /**
  * `ol-scroll-area` chưa có node Figma. Nó gom lại chuỗi
@@ -7,8 +7,8 @@ import { ScrollAreaComponent } from './scroll-area.component';
  * đang lặp ở hai chỗ, và đặt tên cho ý định thay vì để chuỗi biến thể tuỳ ý
  * nằm rải rác.
  */
-describe('ScrollAreaComponent — ol-scroll-area', () => {
-  let fixture: ComponentFixture<ScrollAreaComponent>;
+describe('OlScrollArea — ol-scroll-area', () => {
+  let fixture: ComponentFixture<OlScrollArea>;
   let el: HTMLElement;
 
   const box = () => el.querySelector('div') as HTMLElement;
@@ -18,8 +18,8 @@ describe('ScrollAreaComponent — ol-scroll-area', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ScrollAreaComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ScrollAreaComponent);
+    await TestBed.configureTestingModule({ imports: [OlScrollArea] }).compileComponents();
+    fixture = TestBed.createComponent(OlScrollArea);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 
 /**
  * Figma `ol-floating-label` #1149:50454 trục `Type` chỉ có
@@ -32,18 +32,18 @@ let uniqueFloatingId = 0;
 @Component({
   selector: 'ol-floating-label',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './floating-label.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => FloatingLabelComponent),
+      useExisting: forwardRef(() => OlFloatingLabel),
       multi: true,
     },
   ],
 })
-export class FloatingLabelComponent implements ControlValueAccessor {
+export class OlFloatingLabel implements ControlValueAccessor {
   readonly value = model<string>('');
   readonly label = input<string>('Floating label');
   readonly type = input<string>('text');

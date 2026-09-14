@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 /** Một khối demo trên trang Blocks. `id` phải trùng thuộc tính neo của khối. */
 export interface DocBlockEntry {
@@ -23,7 +23,7 @@ export interface DocBlockEntry {
 @Component({
   selector: 'app-doc-block-index',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './doc-block-index.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block w-full' },

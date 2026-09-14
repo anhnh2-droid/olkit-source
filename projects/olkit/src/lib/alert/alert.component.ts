@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Màu cảnh báo — khớp property `Color` của ol-alert trên Figma
@@ -62,7 +62,7 @@ const RADIUS: Record<AlertRounded, string> = {
 @Component({
   selector: 'ol-alert',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './alert.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

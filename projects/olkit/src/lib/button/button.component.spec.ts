@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ButtonComponent, ButtonSize } from './button.component';
+import { OlButton, ButtonSize } from './button.component';
 
 /** Bảng kích thước icon lấy từ Figma `ol-button` (node 1146:24616). */
 const ICON_PX_WITH_TEXT: Record<ButtonSize, number> = {
@@ -18,12 +18,12 @@ const ICON_PX_ICON_ONLY: Record<ButtonSize, number> = {
   xl: 20,
 };
 
-describe('ButtonComponent', () => {
-  let fixture: ComponentFixture<ButtonComponent>;
+describe('OlButton', () => {
+  let fixture: ComponentFixture<OlButton>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ButtonComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ButtonComponent);
+    await TestBed.configureTestingModule({ imports: [OlButton] }).compileComponents();
+    fixture = TestBed.createComponent(OlButton);
   });
 
   const sizes = Object.keys(ICON_PX_WITH_TEXT) as ButtonSize[];

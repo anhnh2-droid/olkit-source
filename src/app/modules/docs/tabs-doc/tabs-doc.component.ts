@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent, IconComponent, AvatarComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem, OlIcon, OlAvatar } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -21,15 +21,15 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    TabsComponent,
-    TabItemComponent,
-    IconComponent,
+    OlTabs,
+    OlTabItem,
+    OlIcon,
     DocExampleComponent,
     DocVariantMatrixComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
 
-    AvatarComponent,
+    OlAvatar,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
   ],
@@ -123,12 +123,12 @@ export class TabsDocComponent {
 
   readonly defaultAndBorderBottomTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-tabs-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './default-tabs-example.component.html'
 })
 export class DefaultTabsExampleComponent {
@@ -157,12 +157,12 @@ export class DefaultTabsExampleComponent {
 
   readonly pillsTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-pills-tabs-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './pills-tabs-example.component.html'
 })
 export class PillsTabsExampleComponent {
@@ -200,12 +200,12 @@ export class PillsTabsExampleComponent {
 
   readonly buttonAndGroupTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-tabs-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './button-tabs-example.component.html'
 })
 export class ButtonTabsExampleComponent {
@@ -254,12 +254,12 @@ export class ButtonTabsExampleComponent {
 
   readonly verticalTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-vertical-tabs-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './vertical-tabs-example.component.html'
 })
 export class VerticalTabsExampleComponent {
@@ -305,12 +305,12 @@ export class VerticalTabsExampleComponent {
 
   readonly mobileTabsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-tabs-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './mobile-tabs-example.component.html'
 })
 export class MobileTabsExampleComponent {
@@ -359,12 +359,12 @@ export class MobileTabsExampleComponent {
 
   readonly navItemStatesTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent, TabItemComponent } from '@edmicro/olkit';
+import { OlTabs, OlTabItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-nav-item-states-example',
   standalone: true,
-  imports: [CommonModule, TabsComponent, TabItemComponent],
+  imports: [CommonModule, OlTabs, OlTabItem],
   templateUrl: './nav-item-states-example.component.html'
 })
 export class NavItemStatesExampleComponent {

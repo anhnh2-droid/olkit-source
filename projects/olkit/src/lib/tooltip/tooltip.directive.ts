@@ -12,7 +12,7 @@ import {
   effect,
 } from '@angular/core';
 import { OlTooltip } from './tooltip.component';
-import { PositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 /**
  * Tooltip Directive
@@ -38,7 +38,7 @@ export class OlTooltipDirective implements OnDestroy {
   private readonly renderer = inject(Renderer2);
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
-  private readonly positioningService = inject(PositioningService);
+  private readonly positioningService = inject(OlPositioningService);
 
   /** Tooltip content */
   olTooltip = input.required<string>();

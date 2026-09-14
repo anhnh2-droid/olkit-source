@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
@@ -16,11 +16,11 @@ let nextInputId = 0;
 @Component({
   selector: 'ol-input',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [FormsModule, OlIcon],
   templateUrl: './input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InputComponent {
+export class OlInput {
   /** Id tự sinh, dùng khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-input-${nextInputId++}`;

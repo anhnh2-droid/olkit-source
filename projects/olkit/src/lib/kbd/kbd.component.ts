@@ -6,4 +6,4 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './kbd.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class KbdComponent {}
+export class OlKbd {}

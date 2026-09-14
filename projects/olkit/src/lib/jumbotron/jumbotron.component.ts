@@ -10,7 +10,7 @@ export type JumbotronVariant = 'brand' | 'dark' | 'gradient' | 'light';
   templateUrl: './jumbotron.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class JumbotronComponent {
+export class OlJumbotron {
   readonly title = input<string>('');
   readonly subtitle = input<string>('');
   readonly badgeText = input<string>('');

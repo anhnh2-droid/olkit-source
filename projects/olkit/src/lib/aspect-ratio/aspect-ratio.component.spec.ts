@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AspectRatioComponent } from './aspect-ratio.component';
+import { OlAspectRatio } from './aspect-ratio.component';
 
 /**
  * `ol-aspect-ratio` chưa có node Figma. Spec khoá hai quyết định của mã: dùng
  * thuộc tính CSS `aspect-ratio` thật (không phải mẹo `padding-bottom` phần
  * trăm), và ép con lấp đầy khung bằng biến thể `*:` của Tailwind v4.
  */
-describe('AspectRatioComponent — ol-aspect-ratio', () => {
-  let fixture: ComponentFixture<AspectRatioComponent>;
+describe('OlAspectRatio — ol-aspect-ratio', () => {
+  let fixture: ComponentFixture<OlAspectRatio>;
   let el: HTMLElement;
 
   const box = () => el.querySelector('div') as HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [AspectRatioComponent] }).compileComponents();
-    fixture = TestBed.createComponent(AspectRatioComponent);
+    await TestBed.configureTestingModule({ imports: [OlAspectRatio] }).compileComponents();
+    fixture = TestBed.createComponent(OlAspectRatio);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

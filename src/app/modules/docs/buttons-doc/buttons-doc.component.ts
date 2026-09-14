@@ -2,13 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  ButtonComponent,
-  ButtonColor,
-  ButtonSize,
-  DownloadAppButtonComponent,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -26,13 +20,13 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ButtonComponent,
-    DownloadAppButtonComponent,
+    OlButton,
+    OlDownloadAppButton,
     DocExampleComponent,
     DocVariantMatrixComponent,
     DocApiTableComponent,
     DocPlaygroundComponent,
-    IconComponent,
+    OlIcon,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
   ],
@@ -145,12 +139,12 @@ export class ButtonsDocComponent {
 
   // TS Code Snippets
   readonly buttonTs = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './button-demo.component.html',
 })
 export class ButtonDemoComponent {
@@ -160,23 +154,23 @@ export class ButtonDemoComponent {
 }`;
 
   readonly downloadAppTs = `import { Component } from '@angular/core';
-import { DownloadAppButtonComponent } from '@edmicro/olkit';
+import { OlDownloadAppButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-download-app-demo',
   standalone: true,
-  imports: [DownloadAppButtonComponent],
+  imports: [OlDownloadAppButton],
   templateUrl: './download-app-demo.component.html',
 })
 export class DownloadAppDemoComponent {}`;
 
   readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-interactive-button-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './interactive-button-demo.component.html',
 })
 export class InteractiveButtonDemoComponent {

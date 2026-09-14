@@ -7,7 +7,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { ListGroupComponent } from './list-group.component';
+import { OlListGroup } from './list-group.component';
 
 @Component({
   selector: 'ol-list-group-item',
@@ -15,7 +15,7 @@ import { ListGroupComponent } from './list-group.component';
   templateUrl: './list-group-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ListGroupItemComponent {
+export class OlListGroupItem {
   readonly active = input<boolean>(false);
   readonly disabled = input<boolean>(false);
   readonly href = input<string | null>(null);
@@ -28,7 +28,7 @@ export class ListGroupItemComponent {
    * vỏ) thì vẫn kẻ để giữ hành vi sẵn có.
    */
   private readonly parentListGroup = inject(
-    forwardRef(() => ListGroupComponent),
+    forwardRef(() => OlListGroup),
     { optional: true },
   );
 

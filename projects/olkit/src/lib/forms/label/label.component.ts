@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 
 /**
  * Nhãn cho ô nhập — khớp Figma `ol-label` (#1149:94727), trục
@@ -30,11 +30,11 @@ import { IconComponent } from '../../icon/icon.component';
 @Component({
   selector: 'ol-label',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './label.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LabelComponent {
+export class OlLabel {
   /** Chữ chính. Rỗng thì không render gì. */
   readonly label = input<string>('');
 

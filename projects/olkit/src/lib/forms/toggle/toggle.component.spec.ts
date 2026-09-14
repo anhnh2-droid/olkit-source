@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ToggleComponent } from './toggle.component';
+import { OlToggle } from './toggle.component';
 
 /**
  * Khoá theo Figma `ol-toggle` (14 variant, Size × Status × Checked).
@@ -8,12 +8,12 @@ import { ToggleComponent } from './toggle.component';
  *   bật      bg-brand  #2B4182
  *   Medium   bg-orange #FF8A4C  (orange-400, KHÔNG phải orange-500 #FF5A1F)
  */
-describe('ToggleComponent', () => {
-  let fixture: ComponentFixture<ToggleComponent>;
+describe('OlToggle', () => {
+  let fixture: ComponentFixture<OlToggle>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ToggleComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ToggleComponent);
+    await TestBed.configureTestingModule({ imports: [OlToggle] }).compileComponents();
+    fixture = TestBed.createComponent(OlToggle);
   });
 
   const track = () =>

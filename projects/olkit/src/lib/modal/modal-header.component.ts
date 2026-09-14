@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -10,7 +10,7 @@ import { IconComponent } from '../icon/icon.component';
 @Component({
   selector: 'ol-modal-header',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   template: `
     <div class="flex items-start justify-between gap-3 p-5 border-b border-default-subtle">
       <div class="min-w-0 flex-1">
@@ -37,7 +37,7 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class ModalHeaderComponent {
+export class OlModalHeader {
   readonly heading = input<string>('');
   readonly supportingText = input<string>('');
   readonly showClose = input<boolean>(true);

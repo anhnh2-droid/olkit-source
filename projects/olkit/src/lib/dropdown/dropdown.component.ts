@@ -13,8 +13,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { PositioningService } from '../shared/services/positioning.service';
+import { OlIcon } from '../icon/icon.component';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 export type DropdownPlacement =
   'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -31,17 +31,17 @@ const HOVER_HIDE_DELAY_MS = 150;
 @Component({
   selector: 'ol-dropdown',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './dropdown.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'relative inline-block text-left',
   },
 })
-export class DropdownComponent {
+export class OlDropdown {
   private readonly elementRef = inject(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly positioning = inject(PositioningService);
+  private readonly positioning = inject(OlPositioningService);
 
   private readonly uid = nextDropdownId++;
   readonly buttonId = `ol-dropdown-button-${this.uid}`;
@@ -106,7 +106,7 @@ export class DropdownComponent {
    * Neo để đo vị trí: với menu chuột phải là mốc ẩn đặt tại con trỏ, còn lại là
    * nút trigger, không có nút thì chính host.
    *
-   * Phải là HTMLElement thật vì `PositioningService.computeAndApply` nhận
+   * Phải là HTMLElement thật vì `OlPositioningService.computeAndApply` nhận
    * HTMLElement chứ không nhận toạ độ. Dựng mốc ẩn ở đây gọn hơn và không đụng
    * vào service mà năm component khác đang dùng chung.
    */

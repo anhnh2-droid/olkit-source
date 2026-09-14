@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { LabelComponent } from './label.component';
+import { OlLabel } from './label.component';
 
 /**
  * Spec khoá `ol-label` theo Figma #1149:94727, trục
@@ -11,8 +11,8 @@ import { LabelComponent } from './label.component';
  * Ba variant Figma là tổ hợp của input chứ không phải một trục riêng, nên spec
  * kiểm từng mảnh bật/tắt được độc lập.
  */
-describe('LabelComponent — Figma ol-label', () => {
-  let fixture: ComponentFixture<LabelComponent>;
+describe('OlLabel — Figma ol-label', () => {
+  let fixture: ComponentFixture<OlLabel>;
   let el: HTMLElement;
 
   const labelEl = () => el.querySelector('label') as HTMLLabelElement;
@@ -22,8 +22,8 @@ describe('LabelComponent — Figma ol-label', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [LabelComponent] }).compileComponents();
-    fixture = TestBed.createComponent(LabelComponent);
+    await TestBed.configureTestingModule({ imports: [OlLabel] }).compileComponents();
+    fixture = TestBed.createComponent(OlLabel);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

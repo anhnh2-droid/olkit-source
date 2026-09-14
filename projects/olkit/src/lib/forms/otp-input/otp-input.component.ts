@@ -31,7 +31,7 @@ export type OtpInputSize = 'sm' | 'base' | 'lg' | 'xl';
   templateUrl: './otp-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OtpInputComponent {
+export class OlOtpInput {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-otp-input-${nextOtpInputId++}`;

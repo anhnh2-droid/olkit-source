@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
 import { OlAlert } from '../alert/alert.component';
-import { ChartComponent } from '../chart/chart.component';
+import { OlChart } from '../chart/chart.component';
 
 /**
  * Tiêu đề của component KHÔNG được khoá cứng ở `<h4>`.
@@ -38,7 +38,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
   });
 
   it('ol-chart đổi được bậc, mặc định vẫn là H4', () => {
-    const f = TestBed.createComponent(ChartComponent);
+    const f = TestBed.createComponent(OlChart);
     f.componentRef.setInput('title', 'Biểu đồ');
     f.detectChanges();
     expect(bacCua(f.nativeElement)).toEqual(['H4']);
@@ -58,8 +58,8 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
  */
 describe('ol-button đặt được tên đọc được', () => {
   it('ariaLabel phát ra aria-label, rỗng thì không phát thuộc tính', async () => {
-    const { ButtonComponent } = await import('../button/button.component');
-    const f = TestBed.createComponent(ButtonComponent);
+    const { OlButton } = await import('../button/button.component');
+    const f = TestBed.createComponent(OlButton);
     f.detectChanges();
     const nut = (): HTMLElement => f.nativeElement.querySelector('button');
 

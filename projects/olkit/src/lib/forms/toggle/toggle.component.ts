@@ -27,12 +27,12 @@ let uniqueToggleId = 0;
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => ToggleComponent),
+      useExisting: forwardRef(() => OlToggle),
       multi: true,
     },
   ],
 })
-export class ToggleComponent implements ControlValueAccessor {
+export class OlToggle implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
   readonly description = input<string>('');

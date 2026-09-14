@@ -7,12 +7,12 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  SidebarComponent,
-  SidebarGroupComponent,
-  SidebarItemComponent,
-  SidebarSubmenuComponent,
-  AvatarComponent,
-  IconComponent,
+  OlSidebar,
+  OlSidebarGroup,
+  OlSidebarItem,
+  OlSidebarSubmenu,
+  OlAvatar,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -25,12 +25,12 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    SidebarComponent,
-    SidebarGroupComponent,
-    SidebarItemComponent,
-    SidebarSubmenuComponent,
-    AvatarComponent,
-    IconComponent,
+    OlSidebar,
+    OlSidebarGroup,
+    OlSidebarItem,
+    OlSidebarSubmenu,
+    OlAvatar,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -119,22 +119,22 @@ export class SidebarDocComponent {
 
   readonly defaultSidebarTs = `import { Component, signal } from '@angular/core';
 import { 
-  SidebarComponent, 
-  SidebarGroupComponent, 
-  SidebarItemComponent, 
-  SidebarSubmenuComponent, 
-  IconComponent 
+  OlSidebar, 
+  OlSidebarGroup, 
+  OlSidebarItem, 
+  OlSidebarSubmenu, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-sidebar',
   standalone: true,
   imports: [
-    SidebarComponent,
-    SidebarGroupComponent,
-    SidebarItemComponent,
-    SidebarSubmenuComponent,
-    IconComponent
+    OlSidebar,
+    OlSidebarGroup,
+    OlSidebarItem,
+    OlSidebarSubmenu,
+    OlIcon
   ],
   templateUrl: './default-sidebar.component.html'
 })
@@ -245,10 +245,10 @@ export class DefaultSidebarComponent {
   readonly doubleSidebarTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  SidebarItemComponent, 
-  SidebarSubmenuComponent, 
-  AvatarComponent, 
-  IconComponent 
+  OlSidebarItem, 
+  OlSidebarSubmenu, 
+  OlAvatar, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
@@ -256,10 +256,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    SidebarItemComponent,
-    SidebarSubmenuComponent,
-    AvatarComponent,
-    IconComponent
+    OlSidebarItem,
+    OlSidebarSubmenu,
+    OlAvatar,
+    OlIcon
   ],
   templateUrl: './double-sidebar.component.html'
 })
@@ -301,12 +301,12 @@ export class DoubleSidebarComponent {
 
   readonly sidebarHeadersTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-sidebar-headers',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, IconComponent],
+  imports: [CommonModule, OlAvatar, OlIcon],
   templateUrl: './sidebar-headers.component.html'
 })
 export class SidebarHeadersComponent {}`;
@@ -330,9 +330,9 @@ export class SidebarHeadersComponent {}`;
   readonly sidebarItemStatesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  SidebarGroupComponent, 
-  SidebarItemComponent, 
-  IconComponent 
+  OlSidebarGroup, 
+  OlSidebarItem, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
@@ -340,9 +340,9 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    SidebarGroupComponent,
-    SidebarItemComponent,
-    IconComponent
+    OlSidebarGroup,
+    OlSidebarItem,
+    OlIcon
   ],
   templateUrl: './sidebar-item-states.component.html'
 })

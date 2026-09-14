@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { StepItemComponent, type StepState } from './step-item.component';
-import { StepperComponent, type StepperVariant } from './stepper.component';
+import { OlStepItem, type StepState } from './step-item.component';
+import { OlStepper, type StepperVariant } from './stepper.component';
 
 /**
  * Spec khoá TOKEN màu của stepper theo Figma `ol-stepper` (#1149:84064) và
@@ -20,7 +20,7 @@ import { StepperComponent, type StepperVariant } from './stepper.component';
  */
 @Component({
   standalone: true,
-  imports: [StepperComponent, StepItemComponent],
+  imports: [OlStepper, OlStepItem],
   template: `
     <ol-stepper [currentStep]="step()" [variant]="variant()">
       <ol-step-item title="Một" [state]="state1()" />
@@ -36,7 +36,7 @@ class HostTest {
   readonly state2 = signal<StepState | null>(null);
 }
 
-describe('StepperComponent — token màu theo Figma', () => {
+describe('OlStepper — token màu theo Figma', () => {
   let fixture: ComponentFixture<HostTest>;
   let host: HostTest;
 

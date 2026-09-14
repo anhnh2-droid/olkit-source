@@ -8,8 +8,8 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { StepItemComponent } from './step-item.component';
-import { IconComponent } from '../icon/icon.component';
+import { OlStepItem } from './step-item.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type StepperVariant =
   'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards';
@@ -20,11 +20,11 @@ export type StepperBreakpoint = 'desktop' | 'mobile';
 @Component({
   selector: 'ol-stepper',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './stepper.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StepperComponent {
+export class OlStepper {
   readonly currentStep = model<number>(0);
   readonly variant = input<StepperVariant>('default');
   readonly orientation = input<StepperOrientation>('horizontal');
@@ -34,7 +34,7 @@ export class StepperComponent {
 
   readonly stepChange = output<number>();
 
-  readonly steps = contentChildren(StepItemComponent);
+  readonly steps = contentChildren(OlStepItem);
 
   readonly isVertical = computed(() => {
     return (

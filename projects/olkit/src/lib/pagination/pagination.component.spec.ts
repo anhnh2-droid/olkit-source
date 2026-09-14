@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PaginationComponent } from './pagination.component';
+import { OlPagination } from './pagination.component';
 
 /**
  * Spec khoá TOKEN màu của pagination theo Figma `ol-pagination` (#1149:81850).
@@ -14,17 +14,17 @@ import { PaginationComponent } from './pagination.component';
  *
  * Biến thể ngoài Figma (focus ring) vẫn giữ bậc số — xem ghi chú trong template.
  */
-describe('PaginationComponent — token màu theo Figma', () => {
-  let fixture: ComponentFixture<PaginationComponent>;
+describe('OlPagination — token màu theo Figma', () => {
+  let fixture: ComponentFixture<OlPagination>;
 
   const renderedHtml = () => fixture.nativeElement.innerHTML as string;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginationComponent],
+      imports: [OlPagination],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PaginationComponent);
+    fixture = TestBed.createComponent(OlPagination);
     fixture.componentRef.setInput('total', 100);
     fixture.componentRef.setInput('pageSize', 10);
     fixture.componentRef.setInput('pageIndex', 3);

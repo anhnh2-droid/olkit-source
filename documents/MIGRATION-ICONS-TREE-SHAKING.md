@@ -15,7 +15,7 @@
 
 ### Vấn đề hiện tại:
 - ❌ `icons.data.ts` là 1 object lớn (612KB) không tree-shakeable
-- ❌ User import `IconComponent` → bundle toàn bộ icons dù chỉ dùng vài icons
+- ❌ User import `OlIcon` → bundle toàn bộ icons dù chỉ dùng vài icons
 - ❌ Không tận dụng được modern build tools tree-shaking
 
 ### Kết quả mong muốn:
@@ -47,7 +47,7 @@ export const OL_ICONS: Record<string, { svg: string }> = {
 }
 
 // User code
-import { IconComponent } from 'olkit';
+import { OlIcon } from 'olkit';
 <ol-icon name="arrow-down" /> 
 // → Bundle tất cả 7,608 icons (~300KB)! 😱
 ```
@@ -135,7 +135,7 @@ export const ICONS_REGISTRY: Record<string, () => string> = {
 
 ```typescript
 // User code
-import { IconComponent } from 'olkit';
+import { OlIcon } from 'olkit';
 
 <ol-icon name="arrow-down" />
 <ol-icon name="home" />
@@ -330,7 +330,7 @@ npm run build:lib
 ng new test-tree-shaking --minimal
 
 # Import và dùng 2 icons
-import { IconComponent } from 'olkit';
+import { OlIcon } from 'olkit';
 
 <ol-icon name="arrow-down" />
 <ol-icon name="home" />
@@ -363,7 +363,7 @@ npx webpack-bundle-analyzer dist/test-tree-shaking/stats.json
 ### Usage
 
 ```typescript
-import { IconComponent } from 'olkit';
+import { OlIcon } from 'olkit';
 
 <ol-icon name="arrow-down" />
 <ol-icon name="mynaui:home" />

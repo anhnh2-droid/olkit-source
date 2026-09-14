@@ -3,13 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  IconShapeComponent,
-  IconShapeColor,
-  IconShapeSize,
-  IconShapeType,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -27,9 +21,9 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    IconShapeComponent,
+    OlIconShape,
     DocPlaygroundComponent,
-    IconComponent,
+    OlIcon,
     DocExampleComponent,
     DocVariantMatrixComponent,
     DocApiTableComponent,
@@ -105,34 +99,34 @@ export class IconShapeDocComponent {
 
   // TS Code Snippets
   readonly iconShapeTs = `import { Component } from '@angular/core';
-import { IconShapeComponent } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-icon-shape-demo',
   standalone: true,
-  imports: [IconShapeComponent],
+  imports: [OlIconShape],
   templateUrl: './icon-shape-demo.component.html',
 })
 export class IconShapeDemoComponent {}`;
 
   readonly statCardsTs = `import { Component } from '@angular/core';
-import { IconShapeComponent } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-stat-cards-demo',
   standalone: true,
-  imports: [IconShapeComponent],
+  imports: [OlIconShape],
   templateUrl: './stat-cards-demo.component.html',
 })
 export class StatCardsDemoComponent {}`;
 
   readonly materialsTs = `import { Component } from '@angular/core';
-import { IconShapeComponent } from '@edmicro/olkit';
+import { OlIconShape } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-learning-materials-demo',
   standalone: true,
-  imports: [IconShapeComponent],
+  imports: [OlIconShape],
   templateUrl: './learning-materials-demo.component.html',
 })
 export class LearningMaterialsDemoComponent {}`;

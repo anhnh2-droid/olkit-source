@@ -2,13 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  AvatarComponent,
-  AvatarGroupComponent,
-  AvatarSize,
-  AvatarStatus,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup, AvatarSize, AvatarStatus, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -35,15 +29,15 @@ interface DemoUser {
   standalone: true,
   imports: [
     CommonModule,
-    AvatarComponent,
-    AvatarGroupComponent,
+    OlAvatar,
+    OlAvatarGroup,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -276,11 +270,11 @@ export class AvatarDocComponent {
 />`;
 
   readonly commonTs = `import { Component } from '@angular/core';
-import { AvatarComponent, AvatarGroupComponent } from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [AvatarComponent, AvatarGroupComponent],
+  imports: [OlAvatar, OlAvatarGroup],
   template: \`<ol-avatar size="lg" src="avatar.jpg" status="online" />\`
 })
 export class MyAvatarComponent {}`;

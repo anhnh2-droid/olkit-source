@@ -4,17 +4,17 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  CardComponent,
+  OlCard,
   CardVariant,
   CardPadding,
   CardShadow,
   CardRadius,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  IconShapeComponent,
-  AvatarComponent,
-  DownloadAppButtonComponent,
+  OlBadge,
+  OlButton,
+  OlIcon,
+  OlIconShape,
+  OlAvatar,
+  OlDownloadAppButton,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -34,13 +34,13 @@ import {
     DocPlaygroundComponent,
     CommonModule,
     FormsModule,
-    CardComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    IconShapeComponent,
-    AvatarComponent,
-    DownloadAppButtonComponent,
+    OlCard,
+    OlBadge,
+    OlButton,
+    OlIcon,
+    OlIconShape,
+    OlAvatar,
+    OlDownloadAppButton,
     DocExampleComponent,
     DocApiTableComponent,
     DocVariantMatrixComponent,
@@ -145,12 +145,12 @@ export class CardDocComponent {
 
   // TypeScript Code Snippets for Doc Tabs
   readonly btvnTs = `import { Component, signal } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-btvn-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './btvn-card-demo.component.html',
 })
 export class BtvnCardDemoComponent {
@@ -166,12 +166,12 @@ export class BtvnCardDemoComponent {
 }`;
 
   readonly defaultCardTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-course-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './course-card-demo.component.html',
 })
 export class CourseCardDemoComponent {
@@ -181,34 +181,34 @@ export class CourseCardDemoComponent {
 }`;
 
   readonly splitCardTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-split-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './split-card-demo.component.html',
 })
 export class SplitCardDemoComponent {}`;
 
   readonly userProfileTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent, AvatarComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton, OlAvatar } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-user-profile-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent, AvatarComponent],
+  imports: [OlCard, OlBadge, OlButton, OlAvatar],
   templateUrl: './user-profile-demo.component.html',
 })
 export class UserProfileDemoComponent {}`;
 
   readonly navTabsCardTs = `import { Component, signal } from '@angular/core';
-import { CardComponent, IconComponent } from '@edmicro/olkit';
+import { OlCard, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-nav-tabs-card-demo',
   standalone: true,
-  imports: [CardComponent, IconComponent],
+  imports: [OlCard, OlIcon],
   templateUrl: './nav-tabs-card-demo.component.html',
 })
 export class NavTabsCardDemoComponent {
@@ -220,12 +220,12 @@ export class NavTabsCardDemoComponent {
 }`;
 
   readonly ctaCardTs = `import { Component } from '@angular/core';
-import { CardComponent, IconShapeComponent, DownloadAppButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlIconShape, OlDownloadAppButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-cta-card-demo',
   standalone: true,
-  imports: [CardComponent, IconShapeComponent, DownloadAppButtonComponent],
+  imports: [OlCard, OlIconShape, OlDownloadAppButton],
   templateUrl: './cta-card-demo.component.html',
 })
 export class CtaCardDemoComponent {}`;

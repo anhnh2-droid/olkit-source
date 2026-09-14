@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlAccordion, OlAccordionItem, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -22,13 +22,13 @@ import {
     CommonModule,
     OlAccordion,
     OlAccordionItem,
-    ButtonComponent,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './accordion-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -159,12 +159,12 @@ export class AlwaysOpenDemoComponent {
 </ol-accordion>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { OlAccordion, OlAccordionItem, ButtonComponent } from '@edmicro/olkit';
+import { OlAccordion, OlAccordionItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-actions-demo',
   standalone: true,
-  imports: [OlAccordion, OlAccordionItem, ButtonComponent],
+  imports: [OlAccordion, OlAccordionItem, OlButton],
   template: \`
     <div class="flex flex-wrap gap-2 mb-4">
       <ol-button size="sm" color="brand" (click)="programAcc.open(0)">Mở mục 1</ol-button>

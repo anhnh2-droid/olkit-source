@@ -13,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type AutocompleteSize = 'sm' | 'md' | 'lg';
@@ -35,18 +35,18 @@ let uniqueAutocompleteId = 0;
 @Component({
   selector: 'ol-autocomplete',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './autocomplete.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => AutocompleteComponent),
+      useExisting: forwardRef(() => OlAutocomplete),
       multi: true,
     },
   ],
 })
-export class AutocompleteComponent implements ControlValueAccessor {
+export class OlAutocomplete implements ControlValueAccessor {
   readonly value = model<any>(null);
   readonly options = input<any[]>([]);
   readonly label = input<string>('');

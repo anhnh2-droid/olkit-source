@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
-  FloatingLabelComponent,
+  OlFloatingLabel,
   type FloatingLabelSize,
   type FloatingLabelState,
   type FloatingLabelVariant,
@@ -18,8 +18,8 @@ import {
  * đó hai thẻ còn khai TRÙNG tên với chính `[class.border-default]` sẵn có.
  * Ba class viền phải loại trừ nhau ở mọi biến thể.
  */
-describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 biến thể', () => {
-  let fixture: ComponentFixture<FloatingLabelComponent>;
+describe('OlFloatingLabel — viền loại trừ theo state ở cả 3 biến thể', () => {
+  let fixture: ComponentFixture<OlFloatingLabel>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default', 'border-danger', 'border-success'] as const;
@@ -37,8 +37,8 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [FloatingLabelComponent] }).compileComponents();
-    fixture = TestBed.createComponent(FloatingLabelComponent);
+    await TestBed.configureTestingModule({ imports: [OlFloatingLabel] }).compileComponents();
+    fixture = TestBed.createComponent(OlFloatingLabel);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -83,8 +83,8 @@ describe('FloatingLabelComponent — viền loại trừ theo state ở cả 3 b
  * `lg` trừ chiều cao (48 -> 52px, tức h-12 -> h-13) và padding dọc
  * (12 -> 14px) — cùng gap 8, cùng icon 20px, cùng cỡ chữ 16px, cùng bo 12px.
  */
-describe('FloatingLabelComponent — trục Size khớp Figma', () => {
-  let fixture: ComponentFixture<FloatingLabelComponent>;
+describe('OlFloatingLabel — trục Size khớp Figma', () => {
+  let fixture: ComponentFixture<OlFloatingLabel>;
 
   const HEIGHTS: Record<FloatingLabelSize, string> = {
     sm: 'h-9',
@@ -94,8 +94,8 @@ describe('FloatingLabelComponent — trục Size khớp Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [FloatingLabelComponent] }).compileComponents();
-    fixture = TestBed.createComponent(FloatingLabelComponent);
+    await TestBed.configureTestingModule({ imports: [OlFloatingLabel] }).compileComponents();
+    fixture = TestBed.createComponent(OlFloatingLabel);
   });
 
   const control = () =>

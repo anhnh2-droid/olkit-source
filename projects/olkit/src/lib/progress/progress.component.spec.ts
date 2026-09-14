@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
-  ProgressComponent,
+  OlProgress,
   ProgressColor,
   ProgressLabelPosition,
   ProgressSize,
@@ -20,12 +20,12 @@ const HEIGHTS: Record<ProgressSize, string> = {
   xl: 'h-6',
 };
 
-describe('ProgressComponent', () => {
-  let fixture: ComponentFixture<ProgressComponent>;
+describe('OlProgress', () => {
+  let fixture: ComponentFixture<OlProgress>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ProgressComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ProgressComponent);
+    await TestBed.configureTestingModule({ imports: [OlProgress] }).compileComponents();
+    fixture = TestBed.createComponent(OlProgress);
   });
 
   const bar = () =>

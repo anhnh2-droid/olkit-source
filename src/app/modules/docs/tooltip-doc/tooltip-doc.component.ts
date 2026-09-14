@@ -7,7 +7,7 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
+import { OlTooltipDirective, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,7 +21,7 @@ import {
     CommonModule,
     FormsModule,
     OlTooltipDirective,
-    IconComponent,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -170,12 +170,12 @@ export class TooltipDelayDemoComponent {}`;
 
   readonly realWorldTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective, IconComponent } from '@edmicro/olkit';
+import { OlTooltipDirective, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tooltip-realworld-demo',
   standalone: true,
-  imports: [CommonModule, OlTooltipDirective, IconComponent],
+  imports: [CommonModule, OlTooltipDirective, OlIcon],
   templateUrl: './tooltip-realworld-demo.html',
 })
 export class TooltipRealworldDemoComponent {}`;

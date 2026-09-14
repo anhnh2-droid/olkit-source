@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChartComponent } from './chart.component';
+import { OlChart } from './chart.component';
 import type { ChartType } from './chart.types';
 
 /**
@@ -15,8 +15,8 @@ import type { ChartType } from './chart.types';
  * Spec này khoá phần KHÔNG phụ thuộc màu: mỗi kiểu dựng đúng một biểu đồ, và
  * màu chuỗi dữ liệu đi qua biến CSS chứ không phải hex cứng.
  */
-describe('ChartComponent', () => {
-  let fixture: ComponentFixture<ChartComponent>;
+describe('OlChart', () => {
+  let fixture: ComponentFixture<OlChart>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -25,8 +25,8 @@ describe('ChartComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ChartComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ChartComponent);
+    await TestBed.configureTestingModule({ imports: [OlChart] }).compileComponents();
+    fixture = TestBed.createComponent(OlChart);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -51,7 +51,7 @@ describe('ChartComponent', () => {
 
   it('màu chuỗi dữ liệu đi qua biến CSS, không hex cứng trong .ts', () => {
     // chart.component.ts khai bảng màu series bằng var(--color-brand-*)
-    const source = ChartComponent.toString();
+    const source = OlChart.toString();
     expect(source).not.toMatch(/#[0-9a-fA-F]{6}/);
   });
 });

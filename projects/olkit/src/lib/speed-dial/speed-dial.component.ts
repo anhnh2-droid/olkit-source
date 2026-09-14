@@ -10,7 +10,7 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import {
   SpeedDialAction,
@@ -40,7 +40,7 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
 @Component({
   selector: 'ol-speed-dial',
   standalone: true,
-  imports: [CommonModule, IconComponent, OlTooltipDirective],
+  imports: [CommonModule, OlIcon, OlTooltipDirective],
   templateUrl: './speed-dial.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [

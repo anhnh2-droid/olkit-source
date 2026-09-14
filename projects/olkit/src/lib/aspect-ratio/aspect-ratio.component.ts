@@ -29,7 +29,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AspectRatioComponent {
+export class OlAspectRatio {
   /** Rộng chia cao. Mặc định 16/9. */
   readonly ratio = input<number>(16 / 9);
 

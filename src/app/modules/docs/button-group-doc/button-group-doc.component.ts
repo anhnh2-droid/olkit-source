@@ -2,12 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  BadgeComponent,
-  ButtonGroupComponent,
-  IconComponent,
-  ButtonComponent,
-} from '@edmicro/olkit';
+import { OlBadge, OlButtonGroup, OlIcon, OlButton } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -24,15 +19,15 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ButtonGroupComponent,
-    BadgeComponent,
-    IconComponent,
+    OlButtonGroup,
+    OlBadge,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    ButtonComponent,
+    OlButton,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './button-group-doc.component.html',
@@ -136,23 +131,23 @@ export class ButtonGroupDocComponent {
 
   // TS Code Snippets
   readonly buttonGroupTs = `import { Component } from '@angular/core';
-import { ButtonGroupComponent, IconComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlButtonGroup, OlIcon, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-group-demo',
   standalone: true,
-  imports: [ButtonGroupComponent, IconComponent, BadgeComponent],
+  imports: [OlButtonGroup, OlIcon, OlBadge],
   templateUrl: './button-group-demo.component.html',
 })
 export class ButtonGroupDemoComponent {}`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
-import { ButtonGroupComponent, IconComponent } from '@edmicro/olkit';
+import { OlButtonGroup, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-counter-demo',
   standalone: true,
-  imports: [ButtonGroupComponent, IconComponent],
+  imports: [OlButtonGroup, OlIcon],
   templateUrl: './counter-demo.component.html',
 })
 export class CounterDemoComponent {
@@ -168,12 +163,12 @@ export class CounterDemoComponent {
 }`;
 
   readonly filterTs = `import { Component, signal } from '@angular/core';
-import { ButtonGroupComponent } from '@edmicro/olkit';
+import { OlButtonGroup } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-filter-group-demo',
   standalone: true,
-  imports: [ButtonGroupComponent],
+  imports: [OlButtonGroup],
   templateUrl: './filter-group-demo.component.html',
 })
 export class FilterGroupDemoComponent {

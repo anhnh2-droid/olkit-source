@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   templateUrl: './table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TableComponent {
+export class OlTable {
   readonly striped = input<boolean>(false);
   readonly hoverable = input<boolean>(false);
 

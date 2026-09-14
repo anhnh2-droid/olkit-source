@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import { SpeedDialType } from './speed-dial.interface';
 
 @Component({
   selector: 'ol-speed-dial-item',
   standalone: true,
-  imports: [CommonModule, IconComponent, OlTooltipDirective],
+  imports: [CommonModule, OlIcon, OlTooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (type() === 'menu') {

@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import {
-  DrawerComponent,
-  DrawerHeaderComponent,
-  DrawerFooterComponent,
-  ButtonComponent,
-  IconComponent,
+  OlDrawer,
+  OlDrawerHeader,
+  OlDrawerFooter,
+  OlButton,
+  OlIcon,
   type DrawerPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -25,11 +25,11 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    DrawerComponent,
-    DrawerHeaderComponent,
-    DrawerFooterComponent,
-    ButtonComponent,
-    IconComponent,
+    OlDrawer,
+    OlDrawerHeader,
+    OlDrawerFooter,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -92,11 +92,11 @@ export class DrawerDocComponent {
 </ol-drawer>`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { DrawerComponent, DrawerHeaderComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlDrawer, OlDrawerHeader, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [DrawerComponent, DrawerHeaderComponent, ButtonComponent],
+  imports: [OlDrawer, OlDrawerHeader, OlButton],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {

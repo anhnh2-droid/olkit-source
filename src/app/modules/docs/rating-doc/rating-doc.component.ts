@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { RatingComponent, IconComponent } from '@edmicro/olkit';
+import { OlRating, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -18,8 +18,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    RatingComponent,
-    IconComponent,
+    OlRating,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -63,12 +63,12 @@ export class RatingDocComponent {
 </div>`;
 
   readonly readonlyTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-readonly-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-readonly-demo.component.html',
 })
 export class RatingReadonlyDemoComponent {
@@ -87,12 +87,12 @@ export class RatingReadonlyDemoComponent {
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-interactive-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-interactive-demo.component.html',
 })
 export class RatingInteractiveDemoComponent {
@@ -110,12 +110,12 @@ export class RatingInteractiveDemoComponent {
 </div>`;
 
   readonly halfStarTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-half-star-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-half-star-demo.component.html',
 })
 export class RatingHalfStarDemoComponent {
@@ -136,12 +136,12 @@ export class RatingHalfStarDemoComponent {
 />`;
 
   readonly typeVariantsTs = `import { Component, signal } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-types-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-types-demo.component.html',
 })
 export class RatingTypesDemoComponent {
@@ -177,12 +177,12 @@ export class RatingTypesDemoComponent {
 </div>`;
 
   readonly withCountTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-with-count-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-with-count-demo.component.html',
 })
 export class RatingWithCountDemoComponent {
@@ -251,12 +251,12 @@ export class EmojiRatingDemoComponent {
 </div>`;
 
   readonly courseReviewCardTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-course-review-card-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './course-review-card-demo.component.html',
 })
 export class CourseReviewCardDemoComponent {

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CarouselComponent } from './carousel.component';
+import { OlCarousel } from './carousel.component';
 
 /**
  * Spec khoá `ol-carousel` (Figma trang ⤷ Carousel).
@@ -8,8 +8,8 @@ import { CarouselComponent } from './carousel.component';
  * Figma `ol-carousel-control` vẽ nền xám đặc nhưng nút ở đó không nằm trên
  * ảnh. Đã chốt giữ và đề nghị Figma bổ sung biến thể nút-trên-ảnh.
  */
-describe('CarouselComponent', () => {
-  let fixture: ComponentFixture<CarouselComponent>;
+describe('OlCarousel', () => {
+  let fixture: ComponentFixture<OlCarousel>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -20,8 +20,8 @@ describe('CarouselComponent', () => {
   const indicators = () => [...el.querySelectorAll('[aria-current]')] as HTMLElement[];
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CarouselComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CarouselComponent);
+    await TestBed.configureTestingModule({ imports: [OlCarousel] }).compileComponents();
+    fixture = TestBed.createComponent(OlCarousel);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

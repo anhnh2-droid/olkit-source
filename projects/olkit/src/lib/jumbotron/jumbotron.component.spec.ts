@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { JumbotronComponent, type JumbotronVariant } from './jumbotron.component';
+import { OlJumbotron, type JumbotronVariant } from './jumbotron.component';
 
 /**
  * Spec khoá `ol-jumbotron` (Figma trang ⤷ Jumbotron).
@@ -8,8 +8,8 @@ import { JumbotronComponent, type JumbotronVariant } from './jumbotron.component
  * rộng NGOÀI Figma nên giữ bậc số — khoá lại để lần rà sau không đổi nhầm sang
  * token rồi làm vỡ diện mạo.
  */
-describe('JumbotronComponent', () => {
-  let fixture: ComponentFixture<JumbotronComponent>;
+describe('OlJumbotron', () => {
+  let fixture: ComponentFixture<OlJumbotron>;
 
   const wrapper = () => (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
 
@@ -19,8 +19,8 @@ describe('JumbotronComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [JumbotronComponent] }).compileComponents();
-    fixture = TestBed.createComponent(JumbotronComponent);
+    await TestBed.configureTestingModule({ imports: [OlJumbotron] }).compileComponents();
+    fixture = TestBed.createComponent(OlJumbotron);
     fixture.detectChanges();
   });
 

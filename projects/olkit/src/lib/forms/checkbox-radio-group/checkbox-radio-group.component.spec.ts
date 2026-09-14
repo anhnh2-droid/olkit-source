@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CheckboxRadioGroupComponent } from './checkbox-radio-group.component';
+import { OlCheckboxRadioGroup } from './checkbox-radio-group.component';
 
 /**
  * Spec khoá `ol-checkbox-radio-group` theo Figma #1149:55022 — khung xếp, cách
  * nhau 16px. Figma khai đúng một trục `Type` và không property nào khác, nên
  * spec chỉ khoá phần component hoá được: hướng xếp, số cột, vai trò nhóm.
  */
-describe('CheckboxRadioGroupComponent — Figma ol-checkbox-radio-group', () => {
-  let fixture: ComponentFixture<CheckboxRadioGroupComponent>;
+describe('OlCheckboxRadioGroup — Figma ol-checkbox-radio-group', () => {
+  let fixture: ComponentFixture<OlCheckboxRadioGroup>;
   let el: HTMLElement;
 
   const list = () => el.querySelector('[role]') as HTMLElement;
@@ -18,9 +18,9 @@ describe('CheckboxRadioGroupComponent — Figma ol-checkbox-radio-group', () => 
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CheckboxRadioGroupComponent],
+      imports: [OlCheckboxRadioGroup],
     }).compileComponents();
-    fixture = TestBed.createComponent(CheckboxRadioGroupComponent);
+    fixture = TestBed.createComponent(OlCheckboxRadioGroup);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

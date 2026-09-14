@@ -7,7 +7,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
 import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
@@ -30,7 +30,7 @@ interface BrowserIcon {
   imports: [
     CommonModule,
     FormsModule,
-    IconComponent,
+    OlIcon,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,

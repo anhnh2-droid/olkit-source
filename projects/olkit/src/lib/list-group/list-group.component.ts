@@ -21,6 +21,6 @@ export type ListGroupType = 'divider' | 'default' | 'card' | 'cta';
   templateUrl: './list-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ListGroupComponent {
+export class OlListGroup {
   readonly type = input<ListGroupType>('divider');
 }

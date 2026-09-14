@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OtpInputComponent, type OtpInputSize } from './otp-input.component';
+import { OlOtpInput, type OtpInputSize } from './otp-input.component';
 
 /**
  * Spec khoá `ol-otp-input`.
@@ -7,8 +7,8 @@ import { OtpInputComponent, type OtpInputSize } from './otp-input.component';
  * Trục `Size=[sm|base|lg|xl]` của Figma `ol-otp-input` (#1149:49523) nay đã
  * có trong code.
  */
-describe('OtpInputComponent', () => {
-  let fixture: ComponentFixture<OtpInputComponent>;
+describe('OlOtpInput', () => {
+  let fixture: ComponentFixture<OlOtpInput>;
   let el: HTMLElement;
 
   const control = () => [...el.querySelectorAll('input')] as HTMLInputElement[];
@@ -19,8 +19,8 @@ describe('OtpInputComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [OtpInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(OtpInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlOtpInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlOtpInput);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -62,8 +62,8 @@ describe('OtpInputComponent', () => {
  * chữ số 16px cho sm+base và 24px cho lg+xl. Code trước đây không có trục
  * size, dùng `w-11 h-12 sm:w-12 sm:h-14` và `rounded-xl` (24px).
  */
-describe('OtpInputComponent — trục Size khớp Figma', () => {
-  let fixture: ComponentFixture<OtpInputComponent>;
+describe('OlOtpInput — trục Size khớp Figma', () => {
+  let fixture: ComponentFixture<OlOtpInput>;
 
   const SIZE_CLASSES: Record<OtpInputSize, string[]> = {
     sm: ['w-9', 'h-9', 'text-base'],
@@ -73,8 +73,8 @@ describe('OtpInputComponent — trục Size khớp Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [OtpInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(OtpInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlOtpInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlOtpInput);
   });
 
   const firstBox = () =>

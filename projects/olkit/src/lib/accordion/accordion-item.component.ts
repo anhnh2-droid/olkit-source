@@ -9,13 +9,13 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon';
+import { OlIcon } from '../icon';
 import { OlAccordion } from './accordion.component';
 let nextItemId = 0;
 @Component({
   selector: 'ol-accordion-item',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './accordion-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

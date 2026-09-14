@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { GalleryComponent } from './gallery.component';
+import { OlGallery } from './gallery.component';
 
 /**
  * Spec khoá lưới của `ol-gallery` (Figma trang ⤷ Gallery).
@@ -8,8 +8,8 @@ import { GalleryComponent } from './gallery.component';
  * không loại trừ nhau, nên phải kiểm theo tập hợp — sai một bậc thì lưới vỡ ở
  * đúng một khổ màn hình và rất khó thấy.
  */
-describe('GalleryComponent', () => {
-  let fixture: ComponentFixture<GalleryComponent>;
+describe('OlGallery', () => {
+  let fixture: ComponentFixture<OlGallery>;
 
   const classes = () => [
     ...((fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement).classList,
@@ -21,8 +21,8 @@ describe('GalleryComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [GalleryComponent] }).compileComponents();
-    fixture = TestBed.createComponent(GalleryComponent);
+    await TestBed.configureTestingModule({ imports: [OlGallery] }).compileComponents();
+    fixture = TestBed.createComponent(OlGallery);
     fixture.detectChanges();
   });
 

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type BannerVariant = 'brand' | 'gradient' | 'warning' | 'dark' | 'subtle';
 export type BannerPosition = 'top-fixed' | 'top-sticky' | 'inline' | 'bottom-floating';
@@ -77,7 +77,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
 @Component({
   selector: 'ol-banner',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [

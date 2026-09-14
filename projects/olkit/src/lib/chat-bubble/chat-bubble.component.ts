@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, computed } from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
-import { AvatarComponent } from '../avatar/avatar.component';
-import { IconComponent } from '../icon/icon.component';
+import { OlAvatar } from '../avatar/avatar.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type ChatSender = 'user' | 'bot' | 'other';
 
@@ -18,11 +18,11 @@ export const CHAT_BUBBLE_STATUS: Record<ChatBubbleStatus, { nhan: string; icon: 
 @Component({
   selector: 'ol-chat-bubble',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, IconComponent, NgTemplateOutlet],
+  imports: [CommonModule, OlAvatar, OlIcon, NgTemplateOutlet],
   templateUrl: './chat-bubble.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChatBubbleComponent {
+export class OlChatBubble {
   readonly sender = input<ChatSender>('bot');
   readonly senderName = input<string>('');
   readonly time = input<string>('');

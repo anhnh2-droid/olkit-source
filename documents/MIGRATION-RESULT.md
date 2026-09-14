@@ -178,7 +178,7 @@ chunk-Cui7946Q.js        | olkit-registry   | 514.30 kB | 68.29 kB
 ### How Tree-Shaking Works:
 ```typescript
 // User application code
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 // Uses 2 icons
 <ol-icon name="arrow-down" />
@@ -259,7 +259,7 @@ import { IconComponent } from '@edmicro/olkit';
 ### For End Users:
 ```typescript
 // Same API as before - no breaking changes!
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 // OLKit icons (default collection)
 <ol-icon name="arrow-down" />

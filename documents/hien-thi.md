@@ -91,13 +91,13 @@ graph TD
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  TableComponent, 
-  AvatarComponent, 
-  BadgeComponent, 
+  OlTable, 
+  OlAvatar, 
+  OlBadge, 
   ProgressBarComponent, 
-  ButtonComponent, 
-  IconComponent,
-  CheckboxComponent 
+  OlButton, 
+  OlIcon,
+  OlCheckbox 
 } from '@edmicro/olkit';
 
 export interface StudentScore {
@@ -118,13 +118,13 @@ export interface StudentScore {
   standalone: true,
   imports: [
     CommonModule,
-    TableComponent,
-    AvatarComponent,
-    BadgeComponent,
+    OlTable,
+    OlAvatar,
+    OlBadge,
     ProgressBarComponent,
-    ButtonComponent,
-    IconComponent,
-    CheckboxComponent
+    OlButton,
+    OlIcon,
+    OlCheckbox
   ],
   templateUrl: './table-demo.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush

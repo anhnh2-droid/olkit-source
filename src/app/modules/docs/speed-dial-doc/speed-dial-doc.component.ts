@@ -14,7 +14,7 @@ import {
   SpeedDialTrigger,
   SpeedDialColor,
   OlToastService,
-  IconComponent,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -36,7 +36,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

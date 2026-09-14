@@ -12,13 +12,13 @@
 
 | Component | File Path | Animation Type | Complexity |
 |-----------|-----------|----------------|------------|
-| **BackdropComponent** | `projects/olkit/src/lib/shared/overlay/backdrop.component.ts` | fade in/out | Đơn giản |
+| **OlBackdrop** | `projects/olkit/src/lib/shared/overlay/backdrop.component.ts` | fade in/out | Đơn giản |
 | **OlBanner** | `projects/olkit/src/lib/banner/ol-banner.component.ts` | slide down | Đơn giản |
 | **OlAlert** | `projects/olkit/src/lib/alert/ol-alert.component.ts` | fade out | Đơn giản |
 | **OlToast** | `projects/olkit/src/lib/toast/ol-toast.component.ts` | slide in from right | Trung bình |
 | **OlSpeedDial** | `projects/olkit/src/lib/speed-dial/speed-dial.component.ts` | menu scale | Trung bình |
 | **OlTooltip** | `projects/olkit/src/lib/tooltip/ol-tooltip.component.ts` | fade in | Đơn giản |
-| **DropdownComponent** | `projects/olkit/src/lib/dropdown/dropdown.component.ts` | Không có animation | N/A |
+| **OlDropdown** | `projects/olkit/src/lib/dropdown/dropdown.component.ts` | Không có animation | N/A |
 
 ### Utility file cần refactor
 
@@ -30,7 +30,7 @@
 
 ## 🎯 Chi tiết Animation cần migrate
 
-### 1. BackdropComponent
+### 1. OlBackdrop
 **Animation hiện tại:**
 ```typescript
 trigger('fadeInOut', [
@@ -232,7 +232,7 @@ File này chứa 337 dòng helper functions. Cần refactor thành CSS utility c
 - Tạo CSS utility classes
 - Định nghĩa CSS custom properties cho timing và duration
 
-### ✅ Task 2: Migrate BackdropComponent
+### ✅ Task 2: Migrate OlBackdrop
 - Xóa `animations: [fadeInOut]`
 - Thêm `animate.enter="fade-in"` và `animate.leave="fade-out"`
 - Xóa import `@angular/animations`
@@ -340,7 +340,7 @@ projects/olkit/src/lib/shared/styles/
 ## ✅ Checklist tổng hợp
 
 - [ ] Task 1: Tạo file CSS animations
-- [ ] Task 2: Migrate BackdropComponent
+- [ ] Task 2: Migrate OlBackdrop
 - [ ] Task 3: Migrate OlBanner
 - [ ] Task 4: Migrate OlAlert
 - [ ] Task 5: Migrate OlToast

@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 @Component({
   selector: 'ol-carousel',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './carousel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CarouselComponent {
+export class OlCarousel {
   readonly activeIndex = model<number>(0);
   readonly slideCount = input<number>(0);
   readonly indicators = input<boolean>(true);

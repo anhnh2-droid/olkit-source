@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type PaginationType =
   | 'default'
@@ -27,14 +27,14 @@ export type PaginationVariant = PaginationType | 'grouped' | 'separated';
 @Component({
   selector: 'ol-pagination',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './pagination.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block w-full',
   },
 })
-export class PaginationComponent {
+export class OlPagination {
   readonly type = input<PaginationType>('default');
   readonly variant = input<PaginationVariant>('default'); // compatibility alias
   readonly total = input<number>(100);

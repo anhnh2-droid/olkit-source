@@ -20,12 +20,12 @@ let uniqueRangeId = 0;
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => RangeComponent),
+      useExisting: forwardRef(() => OlRange),
       multi: true,
     },
   ],
 })
-export class RangeComponent implements ControlValueAccessor {
+export class OlRange implements ControlValueAccessor {
   readonly value = model<number>(50);
   readonly minValue = model<number>(20);
   readonly maxValue = model<number>(80);

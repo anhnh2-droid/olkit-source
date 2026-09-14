@@ -7,14 +7,14 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  NavbarComponent,
-  NavbarItemComponent,
-  NavDropdownComponent,
-  DropdownItemComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
+  OlNavbar,
+  OlNavbarItem,
+  OlNavDropdown,
+  OlDropdownItem,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -28,14 +28,14 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    DropdownItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlDropdownItem,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -194,26 +194,26 @@ export class NavbarDocComponent {
 
   readonly standardNavbarTs = `import { Component, signal } from '@angular/core';
 import { 
-  NavbarComponent, 
-  NavbarItemComponent, 
-  NavDropdownComponent, 
-  DropdownItemComponent, 
-  AvatarComponent, 
-  BadgeComponent, 
-  IconComponent 
+  OlNavbar, 
+  OlNavbarItem, 
+  OlNavDropdown, 
+  OlDropdownItem, 
+  OlAvatar, 
+  OlBadge, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-standard',
   standalone: true,
   imports: [
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    DropdownItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    IconComponent
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlDropdownItem,
+    OlAvatar,
+    OlBadge,
+    OlIcon
   ],
   templateUrl: './navbar-standard.component.html'
 })
@@ -316,12 +316,12 @@ export class NavbarStandardComponent {
 </div>`;
 
   readonly mobileMenuDefaultTs = `import { Component } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-menu-default',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './mobile-menu-default.component.html'
 })
 export class MobileMenuDefaultComponent {}`;
@@ -432,12 +432,12 @@ export class MobileMenuDefaultComponent {}`;
 </div>`;
 
   readonly mobileMenuBorderedTs = `import { Component, signal } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-menu-bordered',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './mobile-menu-bordered.component.html'
 })
 export class MobileMenuBorderedComponent {
@@ -488,12 +488,12 @@ export class MobileMenuBorderedComponent {
 </div>`;
 
   readonly tabletNavbarTs = `import { Component } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-tablet',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './navbar-tablet.component.html'
 })
 export class NavbarTabletComponent {}`;
@@ -539,12 +539,12 @@ export class NavbarTabletComponent {}`;
 </div>`;
 
   readonly centeredLogoNavbarTs = `import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-centered-logo',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './navbar-centered-logo.component.html'
 })
 export class NavbarCenteredLogoComponent {}`;
@@ -606,22 +606,22 @@ export class NavbarCenteredLogoComponent {}`;
 
   readonly megaMenuNavbarTs = `import { Component } from '@angular/core';
 import { 
-  NavbarComponent, 
-  NavbarItemComponent, 
-  NavDropdownComponent, 
-  ButtonComponent, 
-  IconComponent 
+  OlNavbar, 
+  OlNavbarItem, 
+  OlNavDropdown, 
+  OlButton, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-mega-menu',
   standalone: true,
   imports: [
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    ButtonComponent,
-    IconComponent
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlButton,
+    OlIcon
   ],
   templateUrl: './navbar-mega-menu.component.html'
 })
@@ -655,12 +655,12 @@ export class NavbarMegaMenuComponent {}`;
 </div>`;
 
   readonly floatingNavbarTs = `import { Component } from '@angular/core';
-import { NavbarComponent, NavbarItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlNavbar, OlNavbarItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-floating',
   standalone: true,
-  imports: [NavbarComponent, NavbarItemComponent, ButtonComponent],
+  imports: [OlNavbar, OlNavbarItem, OlButton],
   templateUrl: './navbar-floating.component.html'
 })
 export class NavbarFloatingComponent {}`;

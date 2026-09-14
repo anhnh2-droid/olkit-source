@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({
   selector: 'app-patterns-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent, FigmaLinkComponent],
+  imports: [CommonModule, OlIcon, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>

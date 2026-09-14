@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { EmptyComponent } from './empty.component';
+import { OlEmpty } from './empty.component';
 
 /**
  * `ol-empty` chưa có node Figma. Hình dạng rút từ chỗ duy nhất trong thư viện
  * đang tự dựng trạng thái rỗng — `ol-autocomplete` — nên spec khoá đúng hai cỡ:
  * `sm` cho bên trong bảng thả xuống, `base` cho giữa trang.
  */
-describe('EmptyComponent — ol-empty', () => {
-  let fixture: ComponentFixture<EmptyComponent>;
+describe('OlEmpty — ol-empty', () => {
+  let fixture: ComponentFixture<OlEmpty>;
   let el: HTMLElement;
 
   const wrapper = () => el.querySelector('div') as HTMLElement;
@@ -17,8 +17,8 @@ describe('EmptyComponent — ol-empty', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [EmptyComponent] }).compileComponents();
-    fixture = TestBed.createComponent(EmptyComponent);
+    await TestBed.configureTestingModule({ imports: [OlEmpty] }).compileComponents();
+    fixture = TestBed.createComponent(OlEmpty);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

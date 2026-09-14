@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ToggleInputComponent } from './toggle-input.component';
+import { OlToggleInput } from './toggle-input.component';
 
 /**
  * Spec khoá `ol-toggle-input` theo Figma #1149:54457.
@@ -9,8 +9,8 @@ import { ToggleInputComponent } from './toggle-input.component';
  * `border-default`. Công tắc cách chữ 10px (`gap-2.5`) khi đứng trái, 64px
  * (`gap-16`) khi đứng phải.
  */
-describe('ToggleInputComponent — Figma ol-toggle-input', () => {
-  let fixture: ComponentFixture<ToggleInputComponent>;
+describe('OlToggleInput — Figma ol-toggle-input', () => {
+  let fixture: ComponentFixture<OlToggleInput>;
   let el: HTMLElement;
 
   const card = () => el.querySelector('div') as HTMLElement;
@@ -20,8 +20,8 @@ describe('ToggleInputComponent — Figma ol-toggle-input', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ToggleInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ToggleInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlToggleInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlToggleInput);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

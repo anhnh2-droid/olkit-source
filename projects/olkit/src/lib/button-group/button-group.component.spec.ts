@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ButtonGroupComponent } from './button-group.component';
+import { OlButtonGroup } from './button-group.component';
 
 /**
  * Spec khoá bố cục của `ol-button-group` (Figma trang ⤷ Button group).
@@ -12,8 +12,8 @@ import { ButtonGroupComponent } from './button-group.component';
  * `ol-button-group`, khác `ol-button` đã chuyển sang `base`/`lg` — chênh lệch
  * nằm ở Figma, đã ghi vào danh sách cần thiết kế thống nhất.
  */
-describe('ButtonGroupComponent', () => {
-  let fixture: ComponentFixture<ButtonGroupComponent>;
+describe('OlButtonGroup', () => {
+  let fixture: ComponentFixture<OlButtonGroup>;
 
   const classes = () => fixture.componentInstance.containerClasses().split(/\s+/);
 
@@ -23,8 +23,8 @@ describe('ButtonGroupComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ButtonGroupComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ButtonGroupComponent);
+    await TestBed.configureTestingModule({ imports: [OlButtonGroup] }).compileComponents();
+    fixture = TestBed.createComponent(OlButtonGroup);
     fixture.detectChanges();
   });
 

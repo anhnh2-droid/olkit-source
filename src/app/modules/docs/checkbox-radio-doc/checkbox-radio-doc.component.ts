@@ -4,13 +4,13 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  CheckboxComponent,
-  RadioComponent,
-  AvatarComponent,
-  BadgeComponent,
-  IconComponent,
-  CheckboxRadioFormComponent,
-  CheckboxRadioGroupComponent,
+  OlCheckbox,
+  OlRadio,
+  OlAvatar,
+  OlBadge,
+  OlIcon,
+  OlCheckboxRadioForm,
+  OlCheckboxRadioGroup,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -29,13 +29,13 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    CheckboxComponent,
-    RadioComponent,
-    AvatarComponent,
-    BadgeComponent,
-    IconComponent,
-    CheckboxRadioFormComponent,
-    CheckboxRadioGroupComponent,
+    OlCheckbox,
+    OlRadio,
+    OlAvatar,
+    OlBadge,
+    OlIcon,
+    OlCheckboxRadioForm,
+    OlCheckboxRadioGroup,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -134,11 +134,11 @@ export class CheckboxRadioDocComponent {
   readonly cardFeature2 = signal<boolean>(false);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { CheckboxComponent, RadioComponent } from '@edmicro/olkit';
+import { OlCheckbox, OlRadio } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [CheckboxComponent, RadioComponent],
+  imports: [OlCheckbox, OlRadio],
   template: \`...\`
 })
 export class MyFormComponent {

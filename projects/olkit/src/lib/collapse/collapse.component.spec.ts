@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CollapseComponent } from './collapse.component';
+import { OlCollapse } from './collapse.component';
 
 /**
  * Spec khoá hành vi gập của `ol-collapse`.
@@ -9,15 +9,15 @@ import { CollapseComponent } from './collapse.component';
  * `[class.hidden]`. Không có trang docs nào cho component này nên không đo
  * được trên DOM thật — spec là chốt chặn duy nhất.
  */
-describe('CollapseComponent — gập mở', () => {
-  let fixture: ComponentFixture<CollapseComponent>;
+describe('OlCollapse — gập mở', () => {
+  let fixture: ComponentFixture<OlCollapse>;
   let el: HTMLElement;
 
   const box = () => el.querySelector('div') as HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CollapseComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CollapseComponent);
+    await TestBed.configureTestingModule({ imports: [OlCollapse] }).compileComponents();
+    fixture = TestBed.createComponent(OlCollapse);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

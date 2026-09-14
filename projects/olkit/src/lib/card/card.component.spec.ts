@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CardComponent, type CardVariant } from './card.component';
+import { OlCard, type CardVariant } from './card.component';
 
 /**
  * Spec khoá NỀN của card theo Figma `ol-card`.
@@ -15,8 +15,8 @@ import { CardComponent, type CardVariant } from './card.component';
  * `selected` bị `bg-neutral-primary` đè và mất nền brand. Đo trên DOM thật
  * mới lộ, đọc template thì hoàn toàn hợp lý.
  */
-describe('CardComponent — nền loại trừ theo biến thể', () => {
-  let fixture: ComponentFixture<CardComponent>;
+describe('OlCard — nền loại trừ theo biến thể', () => {
+  let fixture: ComponentFixture<OlCard>;
 
   const classes = () =>
     (fixture.nativeElement.firstElementChild?.getAttribute('class') ?? '') as string;
@@ -35,8 +35,8 @@ describe('CardComponent — nền loại trừ theo biến thể', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CardComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CardComponent);
+    await TestBed.configureTestingModule({ imports: [OlCard] }).compileComponents();
+    fixture = TestBed.createComponent(OlCard);
     fixture.detectChanges();
   });
 

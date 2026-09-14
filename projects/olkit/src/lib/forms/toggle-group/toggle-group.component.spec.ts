@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ToggleGroupComponent } from './toggle-group.component';
+import { OlToggleGroup } from './toggle-group.component';
 
 /**
  * Spec khoá `ol-toggle-group` theo Figma #1149:54513 — xếp dọc, cách nhau 16px.
@@ -8,15 +8,15 @@ import { ToggleGroupComponent } from './toggle-group.component';
  * trưng bày chứ không phải API; phần API thật nằm ở `ol-toggle-input`. Spec vì
  * vậy chỉ khoá hai thứ component hoá được: khoảng cách và vai trò nhóm.
  */
-describe('ToggleGroupComponent — Figma ol-toggle-group', () => {
-  let fixture: ComponentFixture<ToggleGroupComponent>;
+describe('OlToggleGroup — Figma ol-toggle-group', () => {
+  let fixture: ComponentFixture<OlToggleGroup>;
   let el: HTMLElement;
 
   const group = () => el.querySelector('[role=group]') as HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ToggleGroupComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ToggleGroupComponent);
+    await TestBed.configureTestingModule({ imports: [OlToggleGroup] }).compileComponents();
+    fixture = TestBed.createComponent(OlToggleGroup);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

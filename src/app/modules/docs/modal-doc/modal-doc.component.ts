@@ -3,12 +3,12 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  ModalComponent,
+  OlModal,
   ModalPlacement,
   ModalSize,
-  ButtonComponent,
-  AlertDialogComponent,
-  IconComponent,
+  OlButton,
+  OlAlertDialog,
+  OlIcon,
 } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
@@ -27,15 +27,15 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ModalComponent,
-    AlertDialogComponent,
-    ButtonComponent,
+    OlModal,
+    OlAlertDialog,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -166,7 +166,7 @@ export class ModalDocComponent {
   readonly placementModalOpen = signal<boolean>(false);
   readonly currentPlacement = signal<ModalPlacement>('center');
 
-  readonly actionModalRef = viewChild<ModalComponent>('actionModal');
+  readonly actionModalRef = viewChild<OlModal>('actionModal');
   readonly modalEventsLog = signal<string[]>([]);
 
   openWithSize(size: ModalSize): void {
@@ -206,12 +206,12 @@ export class ModalDocComponent {
 </ol-modal>`;
 
   readonly defaultModalTs = `import { Component, signal } from '@angular/core';
-import { ModalComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlModal, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-terms-demo',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent],
+  imports: [OlModal, OlButton],
   template: \`
     <ol-button color="brand" (click)="modalOpen.set(true)">Mở Modal Điều khoản</ol-button>
 
@@ -259,12 +259,12 @@ export class TermsDemoComponent {
 </ol-modal>`;
 
   readonly actionsTs = `import { Component, viewChild } from '@angular/core';
-import { ModalComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlModal, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-modal-actions-demo',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent],
+  imports: [OlModal, OlButton],
   template: \`
     <div class="flex flex-wrap gap-2 mb-4">
       <ol-button color="brand" (click)="modalRef()?.show()">Gọi method show()</ol-button>
@@ -280,7 +280,7 @@ import { ModalComponent, ButtonComponent } from '@edmicro/olkit';
   \`,
 })
 export class ModalActionsDemoComponent {
-  readonly modalRef = viewChild<ModalComponent>('progModal');
+  readonly modalRef = viewChild<OlModal>('progModal');
 }`;
 
   readonly sizesCode = `<div class="flex flex-wrap gap-2">
@@ -298,12 +298,12 @@ export class ModalActionsDemoComponent {
 </ol-modal>`;
 
   readonly sizesTs = `import { Component, signal } from '@angular/core';
-import { ModalComponent, ModalSize, ButtonComponent } from '@edmicro/olkit';
+import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-modal-sizes-demo',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent],
+  imports: [OlModal, OlButton],
   template: \`
     <div class="flex flex-wrap gap-2">
       <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
@@ -347,12 +347,12 @@ export class ModalSizesDemoComponent {
 </ol-modal>`;
 
   readonly placementTs = `import { Component, signal } from '@angular/core';
-import { ModalComponent, ModalPlacement, ButtonComponent } from '@edmicro/olkit';
+import { OlModal, ModalPlacement, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-modal-placement-demo',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent],
+  imports: [OlModal, OlButton],
   template: \`
     <div class="grid grid-cols-3 gap-2 max-w-md">
       <ol-button size="xs" color="secondary" (click)="open('top-left')">Top Left</ol-button>

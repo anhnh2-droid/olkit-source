@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 /** Một gợi ý "dùng thay" — trỏ sang component khác trong thư viện. */
 export interface DungThay {
@@ -26,7 +26,7 @@ export interface DungThay {
 @Component({
   selector: 'app-doc-khi-nao-dung',
   standalone: true,
-  imports: [CommonModule, RouterLink, IconComponent],
+  imports: [CommonModule, RouterLink, OlIcon],
   templateUrl: './doc-khi-nao-dung.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

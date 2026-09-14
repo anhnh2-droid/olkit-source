@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { StepperComponent } from './stepper.component';
+import { OlStepper } from './stepper.component';
 
 export type StepState = 'initial' | 'active' | 'completed' | 'error' | 'disabled';
 let nextStepId = 0;
@@ -22,7 +22,7 @@ let nextStepId = 0;
     class: 'block w-full',
   },
 })
-export class StepItemComponent {
+export class OlStepItem {
   readonly stepId = input<string>(`ol-step-${++nextStepId}`);
   readonly title = input<string>('');
   readonly subtitle = input<string>('');
@@ -33,7 +33,7 @@ export class StepItemComponent {
   readonly badge = input<string | null>(null);
 
   private readonly parentStepper = inject(
-    forwardRef(() => StepperComponent),
+    forwardRef(() => OlStepper),
     { optional: true },
   );
 

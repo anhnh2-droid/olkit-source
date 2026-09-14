@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, DebugElement, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { OlTooltipDirective } from './tooltip.directive';
-import { PositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 @Component({
   template: `
@@ -46,7 +46,7 @@ describe('OlTooltipDirective', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
   let triggerElement: DebugElement;
-  let positioningService: Mocked<PositioningService>;
+  let positioningService: Mocked<OlPositioningService>;
 
   beforeEach(async () => {
     const positioningSpy = {
@@ -70,15 +70,15 @@ describe('OlTooltipDirective', () => {
 
     await TestBed.configureTestingModule({
       imports: [TestHostComponent],
-      providers: [{ provide: PositioningService, useValue: positioningSpy }],
+      providers: [{ provide: OlPositioningService, useValue: positioningSpy }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
     component = fixture.componentInstance;
     triggerElement = fixture.debugElement.query(By.css('[data-testid="trigger"]'));
     positioningService = TestBed.inject(
-      PositioningService,
-    ) as unknown as Mocked<PositioningService>;
+      OlPositioningService,
+    ) as unknown as Mocked<OlPositioningService>;
 
     fixture.detectChanges();
   });

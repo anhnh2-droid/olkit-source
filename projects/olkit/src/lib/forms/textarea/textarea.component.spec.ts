@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TextareaComponent, type TextareaState } from './textarea.component';
+import { OlTextarea, type TextareaState } from './textarea.component';
 
 /**
  * Spec khoá VIỀN của textarea theo trục `state`.
@@ -12,8 +12,8 @@ import { TextareaComponent, type TextareaState } from './textarea.component';
  * `select.component.spec.ts`: class màu trong chuỗi `class` tĩnh và class gắn
  * qua `[class.X]` cùng tồn tại trên thẻ, thắng thua theo thứ tự luật CSS.
  */
-describe('TextareaComponent — viền loại trừ theo state', () => {
-  let fixture: ComponentFixture<TextareaComponent>;
+describe('OlTextarea — viền loại trừ theo state', () => {
+  let fixture: ComponentFixture<OlTextarea>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
@@ -31,8 +31,8 @@ describe('TextareaComponent — viền loại trừ theo state', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TextareaComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TextareaComponent);
+    await TestBed.configureTestingModule({ imports: [OlTextarea] }).compileComponents();
+    fixture = TestBed.createComponent(OlTextarea);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

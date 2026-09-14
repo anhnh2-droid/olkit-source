@@ -13,10 +13,10 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
-import { DatepickerStateService } from './services/datepicker-state.service';
-import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
+import { OlDatepickerStateService } from './services/datepicker-state.service';
+import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
@@ -25,12 +25,12 @@ let uniqueDatepickerId = 0;
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatepickerPopupComponent, IconComponent],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
   providers: [
-    DatepickerStateService,
+    OlDatepickerStateService,
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => DatepickerComponent),
+      useExisting: forwardRef(() => OlDatepicker),
       multi: true,
     },
   ],
@@ -41,8 +41,8 @@ let uniqueDatepickerId = 0;
     '[class.z-dropdown]': 'isOpen()',
   },
 })
-export class DatepickerComponent implements ControlValueAccessor {
-  readonly state = inject(DatepickerStateService);
+export class OlDatepicker implements ControlValueAccessor {
+  readonly state = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   /** Id do nơi gọi truyền; trống thì dùng id tự sinh bên dưới. */

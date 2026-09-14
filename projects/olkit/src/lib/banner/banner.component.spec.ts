@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlBanner } from './banner.component';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 describe('OlBanner', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của

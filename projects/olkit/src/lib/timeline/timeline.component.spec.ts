@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TimelineComponent } from './timeline.component';
-import { TimelineItemComponent } from './timeline-item.component';
+import { OlTimeline } from './timeline.component';
+import { OlTimelineItem } from './timeline-item.component';
 
 /**
  * Spec khoá `ol-timeline` (Figma trang ⤷ Timelines): đường dọc dùng
@@ -10,7 +10,7 @@ import { TimelineItemComponent } from './timeline-item.component';
  */
 @Component({
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent],
+  imports: [OlTimeline, OlTimelineItem],
   template: `
     <ol-timeline>
       <ol-timeline-item date="01/09" title="Bắt đầu">Nội dung</ol-timeline-item>
@@ -20,7 +20,7 @@ import { TimelineItemComponent } from './timeline-item.component';
 })
 class Host {}
 
-describe('TimelineComponent', () => {
+describe('OlTimeline', () => {
   it('đường dọc dùng token viền', () => {
     const f = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
     f.detectChanges();

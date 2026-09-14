@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BadgeComponent, BadgeTheme } from './badge.component';
+import { OlBadge, BadgeTheme } from './badge.component';
 
 /**
  * Bảng khoá theo Figma `ol-badge` (trang ⤷ Badges, 84 variant).
@@ -20,12 +20,12 @@ const THEME_CLASSES: Record<string, string[]> = {
   white: ['bg-neutral-primary-soft', 'border-default', 'text-heading'],
 };
 
-describe('BadgeComponent', () => {
-  let fixture: ComponentFixture<BadgeComponent>;
+describe('OlBadge', () => {
+  let fixture: ComponentFixture<OlBadge>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [BadgeComponent] }).compileComponents();
-    fixture = TestBed.createComponent(BadgeComponent);
+    await TestBed.configureTestingModule({ imports: [OlBadge] }).compileComponents();
+    fixture = TestBed.createComponent(OlBadge);
   });
 
   describe('bảng màu khớp Figma', () => {

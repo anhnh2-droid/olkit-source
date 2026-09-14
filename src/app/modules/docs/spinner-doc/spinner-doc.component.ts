@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSpinner, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSpinner, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -20,8 +20,8 @@ import {
   imports: [
     CommonModule,
     OlSpinner,
-    ButtonComponent,
-    IconComponent,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -111,12 +111,12 @@ import { OlSpinner } from '@edmicro/olkit';
 export class SpinnerColorsDemoComponent {}`;
 
   readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
-import { OlSpinner, ButtonComponent } from '@edmicro/olkit';
+import { OlSpinner, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-loading-demo',
   standalone: true,
-  imports: [OlSpinner, ButtonComponent],
+  imports: [OlSpinner, OlButton],
   template: \`
     <ol-button color="brand" size="base" [disabled]="loading()" (btnClick)="submit()">
       @if (loading()) {

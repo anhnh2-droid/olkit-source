@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SeparatorComponent } from './separator.component';
+import { OlSeparator } from './separator.component';
 
 /**
  * `ol-separator` chưa có node Figma — spec khoá quyết định của mã, không khoá
  * thiết kế. Điều đáng khoá nhất: MỘT token `bg-default` cho mọi hướng. Trước
  * khi có component này, kẻ dọc được dựng tay ở bốn chỗ với ba token khác nhau.
  */
-describe('SeparatorComponent — ol-separator', () => {
-  let fixture: ComponentFixture<SeparatorComponent>;
+describe('OlSeparator — ol-separator', () => {
+  let fixture: ComponentFixture<OlSeparator>;
   let el: HTMLElement;
 
   const sep = () => el.querySelector('[role=separator]') as HTMLElement;
@@ -17,8 +17,8 @@ describe('SeparatorComponent — ol-separator', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [SeparatorComponent] }).compileComponents();
-    fixture = TestBed.createComponent(SeparatorComponent);
+    await TestBed.configureTestingModule({ imports: [OlSeparator] }).compileComponents();
+    fixture = TestBed.createComponent(OlSeparator);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

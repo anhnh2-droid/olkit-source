@@ -1,9 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import {
-  TimepickerComponent,
-  type TimepickerSize,
-  type TimepickerState,
-} from './timepicker.component';
+import { OlTimepicker, type TimepickerSize, type TimepickerState } from './timepicker.component';
 
 /**
  * Spec khoá VIỀN của timepicker theo trục `state` và trạng thái mở.
@@ -17,8 +13,8 @@ import {
  * tĩnh nên chồng lên ba class kia; trình duyệt chọn theo thứ tự luật CSS chứ
  * không theo thứ tự class trên thẻ.
  */
-describe('TimepickerComponent — viền loại trừ theo state và trạng thái mở', () => {
-  let fixture: ComponentFixture<TimepickerComponent>;
+describe('OlTimepicker — viền loại trừ theo state và trạng thái mở', () => {
+  let fixture: ComponentFixture<OlTimepicker>;
   let el: HTMLElement;
 
   const BORDERS = [
@@ -42,8 +38,8 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TimepickerComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TimepickerComponent);
+    await TestBed.configureTestingModule({ imports: [OlTimepicker] }).compileComponents();
+    fixture = TestBed.createComponent(OlTimepicker);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -93,8 +89,8 @@ describe('TimepickerComponent — viền loại trừ theo state và trạng th�
  * BỐN size** — code trước đây dùng rounded-lg (16px) cho sm/base và
  * rounded-xl (24px) cho lg, đúng con lỗi đã sửa ở `ol-input`.
  */
-describe('TimepickerComponent — trục Size khớp Figma', () => {
-  let fixture: ComponentFixture<TimepickerComponent>;
+describe('OlTimepicker — trục Size khớp Figma', () => {
+  let fixture: ComponentFixture<OlTimepicker>;
 
   const HEIGHTS: Record<TimepickerSize, string> = {
     sm: 'h-9',
@@ -104,8 +100,8 @@ describe('TimepickerComponent — trục Size khớp Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TimepickerComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TimepickerComponent);
+    await TestBed.configureTestingModule({ imports: [OlTimepicker] }).compileComponents();
+    fixture = TestBed.createComponent(OlTimepicker);
   });
 
   const trigger = () =>

@@ -92,12 +92,12 @@ graph TD
 ```typescript
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AlertComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { AlertComponent, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-demo',
   standalone: true,
-  imports: [CommonModule, AlertComponent, ButtonComponent, IconComponent],
+  imports: [CommonModule, AlertComponent, OlButton, OlIcon],
   template: `
     <div class="flex flex-col gap-4">
       <!-- Cảnh báo thành công có nút đóng -->
@@ -178,12 +178,12 @@ export interface ToastConfig {
 
 ```typescript
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { ToastService, ButtonComponent } from '@edmicro/olkit';
+import { ToastService, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-toast-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   template: `
     <div class="flex flex-wrap gap-3">
       <ol-button variant="success" (onClick)="showSuccessToast()">Toast Thành công</ol-button>
@@ -306,12 +306,12 @@ graph TD
 ```typescript
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ModalComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlModal, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-modal-demo',
   standalone: true,
-  imports: [CommonModule, ModalComponent, ButtonComponent, IconComponent],
+  imports: [CommonModule, OlModal, OlButton, OlIcon],
   template: `
     <ol-button variant="danger" (onClick)="showConfirmModal.set(true)">
       Kết thúc bài thi

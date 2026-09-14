@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlert, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -24,13 +24,13 @@ import {
     CommonModule,
     FormsModule,
     OlAlert,
-    ButtonComponent,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -206,12 +206,12 @@ export class AlertTypesDemoComponent {}`;
 
   readonly layoutTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert, ButtonComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-layout-demo',
   standalone: true,
-  imports: [CommonModule, OlAlert, ButtonComponent],
+  imports: [CommonModule, OlAlert, OlButton],
   templateUrl: './alert-layout-demo.html',
 })
 export class AlertLayoutDemoComponent {}`;
@@ -287,12 +287,12 @@ export class DismissibleAlertDemoComponent {
 
   readonly actionsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlert, ButtonComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-actions-alert-demo',
   standalone: true,
-  imports: [CommonModule, OlAlert, ButtonComponent],
+  imports: [CommonModule, OlAlert, OlButton],
   templateUrl: './actions-alert-demo.html',
 })
 export class ActionsAlertDemoComponent {}`;

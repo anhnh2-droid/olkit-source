@@ -87,7 +87,7 @@ const COLOR_CLASSES: Record<ButtonGroupColor, string[]> = {
     role: 'group',
   },
 })
-export class ButtonGroupComponent {
+export class OlButtonGroup {
   readonly orientation = input<ButtonGroupOrientation>('horizontal');
   readonly size = input<ButtonGroupSize>('sm');
   readonly color = input<ButtonGroupColor>('white');

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, vi } from 'vitest';
-import { PopoverComponent, type PopoverTrigger } from './popover.component';
+import { OlPopover, type PopoverTrigger } from './popover.component';
 
 /**
  * Spec khoá `ol-popover` (Figma trang ⤷ Popovers — component này CHƯA có
@@ -10,8 +10,8 @@ import { PopoverComponent, type PopoverTrigger } from './popover.component';
  * chạy sẵn theo ngữ nghĩa gốc; đổi sang `<div>` thì mất trợ năng mà không có
  * lỗi nào báo.
  */
-describe('PopoverComponent', () => {
-  let fixture: ComponentFixture<PopoverComponent>;
+describe('OlPopover', () => {
+  let fixture: ComponentFixture<OlPopover>;
   let el: HTMLElement;
 
   const button = () => el.querySelector('button') as HTMLButtonElement;
@@ -22,8 +22,8 @@ describe('PopoverComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [PopoverComponent] }).compileComponents();
-    fixture = TestBed.createComponent(PopoverComponent);
+    await TestBed.configureTestingModule({ imports: [OlPopover] }).compileComponents();
+    fixture = TestBed.createComponent(OlPopover);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

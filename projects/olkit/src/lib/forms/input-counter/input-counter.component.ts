@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 
 export type InputCounterSize = 'sm' | 'md' | 'lg';
 
@@ -8,11 +8,11 @@ let nextInputCounterId = 0;
 @Component({
   selector: 'ol-input-counter',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './input-counter.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InputCounterComponent {
+export class OlInputCounter {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-input-counter-${nextInputCounterId++}`;

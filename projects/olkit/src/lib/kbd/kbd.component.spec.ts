@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { KbdComponent } from './kbd.component';
+import { OlKbd } from './kbd.component';
 
 /**
  * Spec khoá token của `ol-kbd` (Figma trang ⤷ KBD).
@@ -7,14 +7,14 @@ import { KbdComponent } from './kbd.component';
  * Spec khoá theo TÊN TOKEN chứ không theo hex — đổi token thì component đổi
  * theo mà không phải sửa test.
  */
-describe('KbdComponent', () => {
-  let fixture: ComponentFixture<KbdComponent>;
+describe('OlKbd', () => {
+  let fixture: ComponentFixture<OlKbd>;
 
   const element = () => (fixture.nativeElement as HTMLElement).querySelector('kbd') as HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [KbdComponent] }).compileComponents();
-    fixture = TestBed.createComponent(KbdComponent);
+    await TestBed.configureTestingModule({ imports: [OlKbd] }).compileComponents();
+    fixture = TestBed.createComponent(OlKbd);
     fixture.detectChanges();
   });
 

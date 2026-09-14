@@ -5,7 +5,7 @@ import {
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
-import { ClipboardComponent, IconComponent } from '@edmicro/olkit';
+import { OlClipboard, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
@@ -18,8 +18,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ClipboardComponent,
-    IconComponent,
+    OlClipboard,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -36,11 +36,11 @@ export class ClipboardDocComponent {
   readonly basicHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { ClipboardComponent } from '@edmicro/olkit';
+import { OlClipboard } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [ClipboardComponent],
+  imports: [OlClipboard],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {}`;

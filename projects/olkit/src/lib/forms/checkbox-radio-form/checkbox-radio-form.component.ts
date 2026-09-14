@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
-import { IconShapeComponent } from '../../icon-shape/icon-shape.component';
-import { HelperComponent } from '../helper/helper.component';
-import { LabelComponent } from '../label/label.component';
+import { OlIcon } from '../../icon/icon.component';
+import { OlIconShape } from '../../icon-shape/icon-shape.component';
+import { OlHelper } from '../helper/helper.component';
+import { OlLabel } from '../label/label.component';
 
 /** Ô điều khiển đứng đầu hàng. `none` cho thẻ chọn không hiện ô nào. */
 export type ChoiceControl = 'checkbox' | 'radio' | 'none';
@@ -64,11 +64,11 @@ export type ChoiceShape = 'card' | 'chip' | 'bare' | 'pill';
 @Component({
   selector: 'ol-checkbox-radio-form',
   standalone: true,
-  imports: [NgTemplateOutlet, IconComponent, IconShapeComponent, LabelComponent, HelperComponent],
+  imports: [NgTemplateOutlet, OlIcon, OlIconShape, OlLabel, OlHelper],
   templateUrl: './checkbox-radio-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CheckboxRadioFormComponent {
+export class OlCheckboxRadioForm {
   readonly checked = model<boolean>(false);
   readonly disabled = model<boolean>(false);
 

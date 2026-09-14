@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
-import { FooterComponent, IconComponent } from '@edmicro/olkit';
+import { OlFooter, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -13,8 +13,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    FooterComponent,
-    IconComponent,
+    OlFooter,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     DocKhiNaoDungComponent,
@@ -35,11 +35,11 @@ export class FooterDocComponent {
 </ol-footer>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { FooterComponent } from '@edmicro/olkit';
+import { OlFooter } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FooterComponent],
+  imports: [OlFooter],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {}`;

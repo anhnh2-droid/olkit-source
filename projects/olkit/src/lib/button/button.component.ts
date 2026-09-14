@@ -76,7 +76,7 @@ export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
     class: 'inline-flex shrink-0',
   },
 })
-export class ButtonComponent {
+export class OlButton {
   readonly color = input<ButtonColor>('brand');
   readonly size = input<ButtonSize>('base');
   readonly pill = input<boolean>(false);

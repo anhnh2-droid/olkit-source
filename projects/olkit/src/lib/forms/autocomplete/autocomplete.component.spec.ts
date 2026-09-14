@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AutocompleteComponent, type AutocompleteState } from './autocomplete.component';
+import { OlAutocomplete, type AutocompleteState } from './autocomplete.component';
 
 /**
  * Spec khoá VIỀN của autocomplete theo trục `state` và trạng thái mở.
@@ -13,8 +13,8 @@ import { AutocompleteComponent, type AutocompleteState } from './autocomplete.co
  * `class` tĩnh nên khi mở hoặc khi lỗi vẫn còn viền xám chồng lên, và trình
  * duyệt chọn theo thứ tự luật CSS — ô mất viền brand lúc mở và viền đỏ lúc lỗi.
  */
-describe('AutocompleteComponent — viền loại trừ theo state và trạng thái mở', () => {
-  let fixture: ComponentFixture<AutocompleteComponent>;
+describe('OlAutocomplete — viền loại trừ theo state và trạng thái mở', () => {
+  let fixture: ComponentFixture<OlAutocomplete>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default', 'border-brand', 'border-danger', 'border-success'] as const;
@@ -33,8 +33,8 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [AutocompleteComponent] }).compileComponents();
-    fixture = TestBed.createComponent(AutocompleteComponent);
+    await TestBed.configureTestingModule({ imports: [OlAutocomplete] }).compileComponents();
+    fixture = TestBed.createComponent(OlAutocomplete);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

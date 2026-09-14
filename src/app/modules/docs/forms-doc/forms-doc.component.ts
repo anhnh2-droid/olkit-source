@@ -4,18 +4,18 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
 import {
-  InputComponent,
-  SelectComponent,
-  TextareaComponent,
-  CheckboxComponent,
-  ButtonComponent,
-  IconComponent,
-  LabelComponent,
-  HelperComponent,
-  AvatarComponent,
-  ToggleInputComponent,
-  ToggleGroupComponent,
-  FileInputComponent,
+  OlInput,
+  OlSelect,
+  OlTextarea,
+  OlCheckbox,
+  OlButton,
+  OlIcon,
+  OlLabel,
+  OlHelper,
+  OlAvatar,
+  OlToggleInput,
+  OlToggleGroup,
+  OlFileInput,
   type HelperRule,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -35,23 +35,23 @@ import {
   imports: [
     CommonModule,
     FormField,
-    InputComponent,
-    SelectComponent,
-    TextareaComponent,
-    CheckboxComponent,
-    ButtonComponent,
-    IconComponent,
-    LabelComponent,
-    HelperComponent,
-    AvatarComponent,
-    ToggleInputComponent,
-    ToggleGroupComponent,
+    OlInput,
+    OlSelect,
+    OlTextarea,
+    OlCheckbox,
+    OlButton,
+    OlIcon,
+    OlLabel,
+    OlHelper,
+    OlAvatar,
+    OlToggleInput,
+    OlToggleGroup,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    FileInputComponent,
+    OlFileInput,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './forms-doc.component.html',
@@ -304,11 +304,11 @@ export class FormsDocComponent {
 <ol-input size="xl" label="Tiêu đề nổi bật (Extra Large)" placeholder="Nhập tiêu đề lớn..." />`;
 
   readonly inputSizesTs = `import { Component, signal } from '@angular/core';
-import { InputComponent } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent],
+  imports: [OlInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -338,11 +338,11 @@ export class MyComponent {
 <ol-input label="Email (Error)" state="error" [value]="'invalid-email'" helperText="Email không đúng định dạng." />`;
 
   readonly inputStatesTs = `import { Component, signal } from '@angular/core';
-import { InputComponent } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent],
+  imports: [OlInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -378,11 +378,11 @@ export class MyComponent {
 </ol-input>`;
 
   readonly inputIconsAddonsTs = `import { Component, signal } from '@angular/core';
-import { InputComponent } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent],
+  imports: [OlInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -398,11 +398,11 @@ export class MyComponent {
 </ol-input>`;
 
   readonly addOnIconTs = `import { Component, signal } from '@angular/core';
-import { InputComponent } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent],
+  imports: [OlInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -450,11 +450,11 @@ export class MyComponent {
 />`;
 
   readonly figmaAttachedCombinationsTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent, DateRangePickerComponent, DateRange } from '@edmicro/olkit';
+import { OlDatepicker, OlDateRangePicker, DateRange } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [DatepickerComponent, DateRangePickerComponent],
+  imports: [OlDatepicker, OlDateRangePicker],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -480,11 +480,11 @@ export class MyComponent {
 </div>`;
 
   readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
-import { InputComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlInput, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent, ButtonComponent],
+  imports: [OlInput, OlButton],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -517,11 +517,11 @@ export class MyComponent {
 </div>`;
 
   readonly phoneInputTs = `import { Component, signal } from '@angular/core';
-import { InputComponent, SelectComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlInput, OlSelect, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputComponent, SelectComponent, ButtonComponent],
+  imports: [OlInput, OlSelect, OlButton],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -571,11 +571,11 @@ export class MyComponent {
 />`;
 
   readonly selectDropdownTs = `import { Component, signal } from '@angular/core';
-import { SelectComponent } from '@edmicro/olkit';
+import { OlSelect } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [SelectComponent],
+  imports: [OlSelect],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -600,11 +600,11 @@ export class MyComponent {
 />`;
 
   readonly textareaTs = `import { Component, signal } from '@angular/core';
-import { TextareaComponent } from '@edmicro/olkit';
+import { OlTextarea } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [TextareaComponent],
+  imports: [OlTextarea],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -631,11 +631,11 @@ export class MyComponent {
 />`;
 
   readonly fileInputTs = `import { Component, signal } from '@angular/core';
-import { FileInputComponent } from '@edmicro/olkit';
+import { OlFileInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FileInputComponent],
+  imports: [OlFileInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -663,11 +663,11 @@ export class MyComponent {
 />`;
 
   readonly stepperCounterTs = `import { Component, signal } from '@angular/core';
-import { InputCounterComponent } from '@edmicro/olkit';
+import { OlInputCounter } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [InputCounterComponent],
+  imports: [OlInputCounter],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -691,11 +691,11 @@ export class MyComponent {
 />`;
 
   readonly otpTagsTs = `import { Component, signal } from '@angular/core';
-import { OtpInputComponent, TagInputComponent } from '@edmicro/olkit';
+import { OlOtpInput, OlTagInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [OtpInputComponent, TagInputComponent],
+  imports: [OlOtpInput, OlTagInput],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -721,11 +721,11 @@ export class MyComponent {
 <ol-range [(value)]="volumeVal" [min]="0" [max]="100" />`;
 
   readonly selectionControlsTs = `import { Component, signal } from '@angular/core';
-import { CheckboxComponent, RadioComponent, ToggleComponent, RangeComponent } from '@edmicro/olkit';
+import { OlCheckbox, OlRadio, OlToggle, OlRange } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [CheckboxComponent, RadioComponent, ToggleComponent, RangeComponent],
+  imports: [OlCheckbox, OlRadio, OlToggle, OlRange],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -745,11 +745,11 @@ export class MyComponent {
 <ol-floating-label variant="standard" label="Mật khẩu (Standard)" type="password" value="secret123" />`;
 
   readonly floatingLabelsTs = `import { Component, signal } from '@angular/core';
-import { FloatingLabelComponent } from '@edmicro/olkit';
+import { OlFloatingLabel } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FloatingLabelComponent],
+  imports: [OlFloatingLabel],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -765,11 +765,11 @@ export class MyComponent {
 />`;
 
   readonly richTextTs = `import { Component, signal } from '@angular/core';
-import { RichTextEditorComponent } from '@edmicro/olkit';
+import { OlRichTextEditor } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [RichTextEditorComponent],
+  imports: [OlRichTextEditor],
   templateUrl: './my-component.html'
 })
 export class MyComponent {
@@ -807,11 +807,11 @@ export class MyComponent {
 
   readonly contactFormTs = `import { Component, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
-import { InputComponent, SelectComponent, TextareaComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlInput, OlSelect, OlTextarea, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FormField, InputComponent, SelectComponent, TextareaComponent, ButtonComponent],
+  imports: [FormField, OlInput, OlSelect, OlTextarea, OlButton],
   templateUrl: './my-component.html'
 })
 export class MyComponent {

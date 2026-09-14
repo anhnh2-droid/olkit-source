@@ -8,14 +8,14 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  PaginationComponent,
-  RatingComponent,
-  ProgressComponent,
-  TableComponent,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlIcon,
+  OlPagination,
+  OlRating,
+  OlProgress,
+  OlTable,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -55,18 +55,18 @@ export interface StudentScoreRecord {
   imports: [
     CommonModule,
     FormsModule,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    PaginationComponent,
-    RatingComponent,
-    ProgressComponent,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon,
+    OlPagination,
+    OlRating,
+    OlProgress,
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    TableComponent,
+    OlTable,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './table-doc.component.html',
@@ -433,7 +433,7 @@ export class TableDocComponent {
   readonly interactiveTableTs = `import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, PaginationComponent } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlButton, OlIcon, OlPagination } from '@edmicro/olkit';
 
 interface AssignmentRecord {
   id: string;
@@ -450,7 +450,7 @@ interface AssignmentRecord {
 @Component({
   selector: 'app-interactive-table',
   standalone: true,
-  imports: [CommonModule, FormsModule, AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, PaginationComponent],
+  imports: [CommonModule, FormsModule, OlAvatar, OlBadge, OlButton, OlIcon, OlPagination],
   templateUrl: './interactive-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -621,7 +621,7 @@ export class InteractiveTableComponent {
 
   readonly stripedTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 interface ExamRecord {
   id: string;
@@ -636,7 +636,7 @@ interface ExamRecord {
 @Component({
   selector: 'app-striped-table',
   standalone: true,
-  imports: [CommonModule, BadgeComponent],
+  imports: [CommonModule, OlBadge],
   templateUrl: './striped-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -705,7 +705,7 @@ export class StripedTableComponent {
 
   readonly richCellTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AvatarComponent, BadgeComponent, ProgressComponent, RatingComponent } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlProgress, OlRating } from '@edmicro/olkit';
 
 interface StudentScoreRecord {
   id: string;
@@ -720,7 +720,7 @@ interface StudentScoreRecord {
 @Component({
   selector: 'app-rich-cell-table',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, BadgeComponent, ProgressComponent, RatingComponent],
+  imports: [CommonModule, OlAvatar, OlBadge, OlProgress, OlRating],
   templateUrl: './rich-cell-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -818,12 +818,12 @@ export class LoadingSkeletonTableComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state-table',
   standalone: true,
-  imports: [ButtonComponent, IconComponent],
+  imports: [OlButton, OlIcon],
   templateUrl: './empty-state-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

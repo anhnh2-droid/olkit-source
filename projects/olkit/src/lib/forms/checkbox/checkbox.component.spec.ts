@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CheckboxComponent } from './checkbox.component';
+import { OlCheckbox } from './checkbox.component';
 
 /**
  * Khoá theo Figma `ol-checkbox` (13 variant, Type × Size × Status × Checked).
@@ -8,12 +8,12 @@ import { CheckboxComponent } from './checkbox.component';
  *   Checked   nền bg-brand     #2B4182 · viền border-brand
  *   Disabled  nền #F9FAFB      · viền border-light #F3F4F6
  */
-describe('CheckboxComponent', () => {
-  let fixture: ComponentFixture<CheckboxComponent>;
+describe('OlCheckbox', () => {
+  let fixture: ComponentFixture<OlCheckbox>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CheckboxComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CheckboxComponent);
+    await TestBed.configureTestingModule({ imports: [OlCheckbox] }).compileComponents();
+    fixture = TestBed.createComponent(OlCheckbox);
   });
 
   /** Ô vuông đánh dấu (không phải khung bọc ngoài). */

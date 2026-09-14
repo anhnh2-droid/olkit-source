@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { SidebarSubmenuComponent } from './sidebar-submenu.component';
+import { OlSidebarSubmenu } from './sidebar-submenu.component';
 
 /**
  * Spec khoá class trạng thái của `ol-sidebar-submenu`.
@@ -10,8 +10,8 @@ import { SidebarSubmenuComponent } from './sidebar-submenu.component';
  * `font-semibold` gắn thêm — class trạng thái thắng nhờ thứ tự luật CSS
  * (đo DOM: #2B4182 thắng #4A5565, 600 thắng 500).
  */
-describe('SidebarSubmenuComponent — class trạng thái của nút mở nhóm', () => {
-  let fixture: ComponentFixture<SidebarSubmenuComponent>;
+describe('OlSidebarSubmenu — class trạng thái của nút mở nhóm', () => {
+  let fixture: ComponentFixture<OlSidebarSubmenu>;
   let el: HTMLElement;
 
   const button = () => el.querySelector('button') as HTMLButtonElement;
@@ -24,10 +24,10 @@ describe('SidebarSubmenuComponent — class trạng thái của nút mở nhóm'
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SidebarSubmenuComponent],
+      imports: [OlSidebarSubmenu],
       providers: [provideRouter([])],
     }).compileComponents();
-    fixture = TestBed.createComponent(SidebarSubmenuComponent);
+    fixture = TestBed.createComponent(OlSidebarSubmenu);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   templateUrl: './timeline-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TimelineItemComponent {
+export class OlTimelineItem {
   readonly date = input<string>('');
   readonly title = input<string>('');
 

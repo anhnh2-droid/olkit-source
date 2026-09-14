@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import type { IconMetadata } from '../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
@@ -41,7 +41,7 @@ export interface PlaygroundControl {
 @Component({
   selector: 'app-doc-playground',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [FormsModule, OlIcon],
   templateUrl: './doc-playground.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -150,39 +150,44 @@ export class DocPlaygroundComponent {
   readonly activeTab = signal<'html' | 'ts'>('html');
 
   /**
-   * Tên class KHÔNG suy được cho mọi selector. Chín component giữ tiền tố `Ol`
-   * trong tên class, nên luật `ol-icon-shape -> IconShapeComponent` sinh ra tên
-   * không tồn tại và người dùng copy code về sẽ lỗi build.
+   * Tên class Angular suy thẳng từ selector: `ol-icon-shape` -> `OlIconShape`.
    *
-   * Đo bằng chính TypeScript: `import { AlertComponent } from '@edmicro/olkit'`
-   * cho `TS2724: has no exported member named 'AlertComponent'. Did you mean
-   * 'OlAlert'?`. Trang `/alerts` đang hiện đúng dòng import hỏng đó.
+   * Trước đây phải mang một bảng ngoại lệ chín selector, vì chín component
+   * giữ tiền tố `Ol` còn số kia thì không. Sau lượt đổi tên toàn thư viện
+   * (mọi class là `Ol<Tên>`, không đuôi `Component`) luật này đúng cho tất cả,
+   * nên bảng đã xoá.
+   *
+   * Còn đúng MỘT ngoại lệ: `ol-tree-node` suy ra `OlTreeNode`, mà tên đó đã
+   * thuộc về interface dữ liệu của cây, nên class component là
+   * `OlTreeNodeItem`. Đối chiếu 105 selector với `dist/olkit/**.d.ts`: 104
+   * suy đúng, chỉ mình nó lệch.
+   *
+   * Sai ở đây không làm hỏng build docs — nó chỉ in ra dòng `import` sai cho
+   * người đọc copy về. Spec khoá lại vài selector tiêu biểu.
    */
   private static readonly TEN_CLASS_RIENG: Record<string, string> = {
-    'ol-accordion': 'OlAccordion',
-    'ol-accordion-item': 'OlAccordionItem',
-    'ol-alert': 'OlAlert',
-    'ol-banner': 'OlBanner',
-    'ol-skeleton': 'OlSkeleton',
-    'ol-speed-dial': 'OlSpeedDial',
-    'ol-toast': 'OlToast',
-    'ol-toast-container': 'OlToastContainer',
-    'ol-tooltip-internal': 'OlTooltip',
+    'ol-tree-node': 'OlTreeNodeItem',
   };
 
-  /** Tên class Angular suy từ selector: ol-icon-shape -> IconShapeComponent. */
   private readonly componentClass = computed(() => {
-    const tag = this.tag();
-    const rieng = DocPlaygroundComponent.TEN_CLASS_RIENG[tag];
+    const rieng = DocPlaygroundComponent.TEN_CLASS_RIENG[this.tag()];
     if (rieng) return rieng;
-    const parts = tag.replace(/^ol-/, '').split('-');
-    return parts.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('') + 'Component';
+    const tag = this.tag()
+      .replace(/^ol-/, '')
+      .replace(/-internal$/, '');
+    return (
+      'Ol' +
+      tag
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join('')
+    );
   });
 
   /** Code TypeScript: phần import cần thiết để dùng được đoạn HTML ở trên. */
   readonly generatedTs = computed<string>(() => {
     const names = [this.componentClass()];
-    // Chỉ import `IconComponent` khi code HTML THẬT SỰ sinh thẻ `<ol-icon>` —
+    // Chỉ import `OlIcon` khi code HTML THẬT SỰ sinh thẻ `<ol-icon>` —
     // control icon đang rỗng thì không sinh thẻ, import vào là thừa và người
     // copy sẽ nhận cảnh báo "imported but not used".
     const coIcon = this.activeAttrs().some(
@@ -192,7 +197,7 @@ export class DocPlaygroundComponent {
         value !== null &&
         value !== undefined,
     );
-    if (coIcon) names.push('IconComponent');
+    if (coIcon) names.push('OlIcon');
     const list = names.join(', ');
     return `import { Component } from '@angular/core';
 import { ${list} } from '@edmicro/olkit';

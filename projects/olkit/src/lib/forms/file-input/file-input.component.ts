@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 
 export type FileInputSize = 'sm' | 'md' | 'lg';
 
@@ -8,11 +8,11 @@ let nextFileInputId = 0;
 @Component({
   selector: 'ol-file-input',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './file-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FileInputComponent {
+export class OlFileInput {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-file-input-${nextFileInputId++}`;

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TableComponent } from './table.component';
+import { OlTable } from './table.component';
 
 /**
  * Spec khoá `ol-table` (Figma trang ⤷ Tables).
  * Vỏ bảng cuộn ngang được, chữ đi qua token `text-body-subtle`.
  */
-describe('TableComponent', () => {
-  let fixture: ComponentFixture<TableComponent>;
+describe('OlTable', () => {
+  let fixture: ComponentFixture<OlTable>;
   let el: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TableComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TableComponent);
+    await TestBed.configureTestingModule({ imports: [OlTable] }).compileComponents();
+    fixture = TestBed.createComponent(OlTable);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

@@ -8,13 +8,13 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  ListGroupComponent,
-  ListGroupItemComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  RatingComponent,
+  OlListGroup,
+  OlListGroupItem,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlIcon,
+  OlRating,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -55,13 +55,13 @@ interface MenuItem {
   imports: [
     CommonModule,
     FormsModule,
-    ListGroupComponent,
-    ListGroupItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    RatingComponent,
+    OlListGroup,
+    OlListGroupItem,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon,
+    OlRating,
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
@@ -190,12 +190,12 @@ export class ListGroupDocComponent {
 
   readonly interactiveListTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-list-example',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon, OlBadge],
   templateUrl: './list-example.component.html'
 })
 export class ListExampleComponent {
@@ -257,11 +257,11 @@ export class ListExampleComponent {
   readonly avatarListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  ListGroupComponent, 
-  ListGroupItemComponent, 
-  AvatarComponent, 
-  RatingComponent, 
-  ButtonComponent 
+  OlListGroup, 
+  OlListGroupItem, 
+  OlAvatar, 
+  OlRating, 
+  OlButton 
 } from '@edmicro/olkit';
 
 @Component({
@@ -269,11 +269,11 @@ import {
   standalone: true,
   imports: [
     CommonModule, 
-    ListGroupComponent, 
-    ListGroupItemComponent, 
-    AvatarComponent, 
-    RatingComponent, 
-    ButtonComponent
+    OlListGroup, 
+    OlListGroupItem, 
+    OlAvatar, 
+    OlRating, 
+    OlButton
   ],
   templateUrl: './teacher-list.component.html'
 })
@@ -309,7 +309,7 @@ export class TeacherListComponent {}`;
 
   readonly activityLogTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
 
 interface ActivityLog {
   id: string;
@@ -327,7 +327,7 @@ interface ActivityLog {
 @Component({
   selector: 'app-activity-log',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon],
   templateUrl: './activity-log.component.html'
 })
 export class ActivityLogComponent {
@@ -405,12 +405,12 @@ export class ActivityLogComponent {
 
   readonly badgeCounterTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-notification-list',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon, OlBadge],
   templateUrl: './notification-list.component.html'
 })
 export class NotificationListComponent {}`;
@@ -441,7 +441,7 @@ export class NotificationListComponent {}`;
   readonly checkboxListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ListGroupComponent, ListGroupItemComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
 
 interface Setting {
   id: string;
@@ -453,7 +453,7 @@ interface Setting {
 @Component({
   selector: 'app-settings-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ListGroupComponent, ListGroupItemComponent, BadgeComponent],
+  imports: [CommonModule, FormsModule, OlListGroup, OlListGroupItem, OlBadge],
   templateUrl: './settings-list.component.html'
 })
 export class SettingsListComponent {
@@ -491,7 +491,7 @@ export class SettingsListComponent {
 
   readonly navigationMenuTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
 
 interface MenuItem {
   id: string;
@@ -503,7 +503,7 @@ interface MenuItem {
 @Component({
   selector: 'app-navigation-menu',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon],
   templateUrl: './navigation-menu.component.html'
 })
 export class NavigationMenuComponent {
@@ -533,12 +533,12 @@ export class NavigationMenuComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './empty-state.component.html'
 })
 export class EmptyStateComponent {}`;

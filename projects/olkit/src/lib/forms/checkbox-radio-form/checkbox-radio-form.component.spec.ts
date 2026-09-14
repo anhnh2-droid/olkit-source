@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CheckboxRadioFormComponent } from './checkbox-radio-form.component';
+import { OlCheckboxRadioForm } from './checkbox-radio-form.component';
 
 /**
  * Spec khoá `ol-checkbox-radio-form` theo Figma #1149:54726.
@@ -8,8 +8,8 @@ import { CheckboxRadioFormComponent } from './checkbox-radio-form.component';
  * `Status`, mà `Status` chỉ là ba trạng thái CSS. Spec kiểm từng trục bật/tắt
  * được độc lập, cộng ba trạng thái nền/viền.
  */
-describe('CheckboxRadioFormComponent — Figma ol-checkbox-radio-form', () => {
-  let fixture: ComponentFixture<CheckboxRadioFormComponent>;
+describe('OlCheckboxRadioForm — Figma ol-checkbox-radio-form', () => {
+  let fixture: ComponentFixture<OlCheckboxRadioForm>;
   let el: HTMLElement;
 
   const card = () => el.firstElementChild as HTMLElement;
@@ -21,9 +21,9 @@ describe('CheckboxRadioFormComponent — Figma ol-checkbox-radio-form', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CheckboxRadioFormComponent],
+      imports: [OlCheckboxRadioForm],
     }).compileComponents();
-    fixture = TestBed.createComponent(CheckboxRadioFormComponent);
+    fixture = TestBed.createComponent(OlCheckboxRadioForm);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

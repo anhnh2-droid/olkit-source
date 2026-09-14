@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
 export type SelectSize = 'sm' | 'md' | 'lg';
@@ -16,11 +16,11 @@ let nextSelectId = 0;
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [FormsModule, OlIcon],
   templateUrl: './select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SelectComponent {
+export class OlSelect {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-select-${nextSelectId++}`;

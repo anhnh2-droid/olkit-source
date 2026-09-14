@@ -6,12 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  DeviceMockupComponent,
-  IconComponent,
-  ButtonComponent,
-  BadgeComponent,
-} from '@edmicro/olkit';
+import { OlDeviceMockup, OlIcon, OlButton, OlBadge } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -23,10 +18,10 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    DeviceMockupComponent,
-    IconComponent,
-    ButtonComponent,
-    BadgeComponent,
+    OlDeviceMockup,
+    OlIcon,
+    OlButton,
+    OlBadge,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -73,12 +68,12 @@ export class DeviceMockupDocComponent {
 </div>`;
 
   readonly browserTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlDeviceMockup, OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-browser-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent, IconComponent, ButtonComponent],
+  imports: [OlDeviceMockup, OlIcon, OlButton],
   templateUrl: './browser-mockup-demo.component.html'
 })
 export class BrowserMockupDemoComponent {}`;
@@ -106,12 +101,12 @@ export class BrowserMockupDemoComponent {}`;
 </div>`;
 
   readonly iphoneTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent } from '@edmicro/olkit';
+import { OlDeviceMockup } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-iphone-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent],
+  imports: [OlDeviceMockup],
   templateUrl: './iphone-mockup-demo.component.html'
 })
 export class IPhoneMockupDemoComponent {}`;
@@ -145,12 +140,12 @@ export class IPhoneMockupDemoComponent {}`;
 </div>`;
 
   readonly tabletTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlDeviceMockup, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tablet-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent, BadgeComponent],
+  imports: [OlDeviceMockup, OlBadge],
   templateUrl: './tablet-mockup-demo.component.html'
 })
 export class TabletMockupDemoComponent {}`;

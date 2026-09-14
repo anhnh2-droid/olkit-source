@@ -36,7 +36,7 @@ export type SeparatorOrientation = 'horizontal' | 'vertical';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SeparatorComponent {
+export class OlSeparator {
   readonly orientation = input<SeparatorOrientation>('horizontal');
 
   /** Chữ chen giữa đường kẻ. Chỉ có tác dụng khi nằm ngang. */

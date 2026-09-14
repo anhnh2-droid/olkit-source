@@ -27,7 +27,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class PopoverContentComponent {
+export class OlPopoverContent {
   readonly heading = input<string>('');
   readonly hasFooter = input<boolean>(false);
 }

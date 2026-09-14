@@ -21,7 +21,7 @@ export type RatingType = 'default' | 'with-badge' | 'radio-input';
   templateUrl: './rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RatingComponent {
+export class OlRating {
   readonly rating = input<number>(5);
   readonly max = input<number>(5);
   readonly type = input<RatingType>('default');

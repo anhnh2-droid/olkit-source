@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TagInputComponent, type TagInputSize } from './tag-input.component';
+import { OlTagInput, type TagInputSize } from './tag-input.component';
 
 /**
  * Spec khoá NỀN của tag-input theo trục `disabled`.
@@ -12,8 +12,8 @@ import { TagInputComponent, type TagInputSize } from './tag-input.component';
  * `class` tĩnh nên khi `disabled` cả hai cùng nằm trên thẻ và trình duyệt chọn
  * theo THỨ TỰ LUẬT trong file CSS — ô tắt mất nền xám, trông y như ô thường.
  */
-describe('TagInputComponent — nền loại trừ theo disabled', () => {
-  let fixture: ComponentFixture<TagInputComponent>;
+describe('OlTagInput — nền loại trừ theo disabled', () => {
+  let fixture: ComponentFixture<OlTagInput>;
   let el: HTMLElement;
 
   const BACKGROUNDS = ['bg-neutral-primary', 'bg-neutral-tertiary'] as const;
@@ -27,8 +27,8 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TagInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TagInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlTagInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlTagInput);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -62,8 +62,8 @@ describe('TagInputComponent — nền loại trừ theo disabled', () => {
  *
  * Dùng `min-h` chứ không `h`: vỏ phải cao thêm được khi thẻ xuống dòng.
  */
-describe('TagInputComponent — trục Size khớp Figma', () => {
-  let fixture: ComponentFixture<TagInputComponent>;
+describe('OlTagInput — trục Size khớp Figma', () => {
+  let fixture: ComponentFixture<OlTagInput>;
 
   const WRAPPER_CLASSES: Record<TagInputSize, string[]> = {
     sm: ['min-h-9', 'p-2'],
@@ -79,8 +79,8 @@ describe('TagInputComponent — trục Size khớp Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TagInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TagInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlTagInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlTagInput);
   });
 
   const el = () => fixture.nativeElement as HTMLElement;

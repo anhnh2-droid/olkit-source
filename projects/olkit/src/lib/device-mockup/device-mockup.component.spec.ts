@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DeviceMockupComponent, type DeviceType } from './device-mockup.component';
+import { OlDeviceMockup, type DeviceType } from './device-mockup.component';
 
 /**
  * Spec khoá ba khung thiết bị của `ol-device-mockup` (Figma trang
  * ⤷ Device mockups): browser · iphone · tablet. Mỗi kiểu render một khung
  * khác nhau, không kiểu nào được hiện cùng lúc với kiểu khác.
  */
-describe('DeviceMockupComponent', () => {
-  let fixture: ComponentFixture<DeviceMockupComponent>;
+describe('OlDeviceMockup', () => {
+  let fixture: ComponentFixture<OlDeviceMockup>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -17,8 +17,8 @@ describe('DeviceMockupComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [DeviceMockupComponent] }).compileComponents();
-    fixture = TestBed.createComponent(DeviceMockupComponent);
+    await TestBed.configureTestingModule({ imports: [OlDeviceMockup] }).compileComponents();
+    fixture = TestBed.createComponent(OlDeviceMockup);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -74,7 +74,7 @@ describe('DeviceMockupComponent', () => {
   it('nội dung lồng lọt vào khung ở cả ba kiểu', async () => {
     @Component({
       standalone: true,
-      imports: [DeviceMockupComponent],
+      imports: [OlDeviceMockup],
       template: `<ol-device-mockup [device]="device">
         <p class="noi-dung">Lớp 12A1</p>
       </ol-device-mockup>`,

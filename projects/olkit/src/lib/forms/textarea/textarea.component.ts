@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
 export type TextareaState = 'default' | 'error' | 'success';
@@ -9,11 +9,11 @@ let nextTextareaId = 0;
 @Component({
   selector: 'ol-textarea',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [FormsModule, OlIcon],
   templateUrl: './textarea.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TextareaComponent {
+export class OlTextarea {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-textarea-${nextTextareaId++}`;

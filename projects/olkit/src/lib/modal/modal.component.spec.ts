@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ModalComponent, type ModalPlacement, type ModalSize } from './modal.component';
+import { OlModal, type ModalPlacement, type ModalSize } from './modal.component';
 
 /**
  * Spec khoá `ol-modal` (Figma trang ⤷ Modals).
@@ -8,8 +8,8 @@ import { ModalComponent, type ModalPlacement, type ModalSize } from './modal.com
  * Lớp phủ dùng token `bg-overlay-backdrop` dùng chung với ol-drawer và
  * ol-backdrop — token này cố ý giữ cùng giá trị ở cả hai chế độ sáng/tối.
  */
-describe('ModalComponent', () => {
-  let fixture: ComponentFixture<ModalComponent>;
+describe('OlModal', () => {
+  let fixture: ComponentFixture<OlModal>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -18,8 +18,8 @@ describe('ModalComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ModalComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ModalComponent);
+    await TestBed.configureTestingModule({ imports: [OlModal] }).compileComponents();
+    fixture = TestBed.createComponent(OlModal);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

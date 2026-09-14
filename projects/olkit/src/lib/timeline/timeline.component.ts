@@ -6,6 +6,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './timeline.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TimelineComponent {
+export class OlTimeline {
   // Logic to be implemented
 }

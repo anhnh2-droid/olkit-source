@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FooterComponent {
+export class OlFooter {
   /**
    * Giới hạn nội dung trong khung rộng tối đa và căn giữa. Tắt đi thì chân
    * trang trải hết bề ngang — dùng khi trang đã có khung bao ngoài.

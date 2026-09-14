@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './gallery.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GalleryComponent {
+export class OlGallery {
   readonly cols = input<2 | 3 | 4 | 5>(3);
   readonly gap = input<'sm' | 'md' | 'lg'>('md');
 }

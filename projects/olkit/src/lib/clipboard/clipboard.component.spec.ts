@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ClipboardComponent } from './clipboard.component';
+import { OlClipboard } from './clipboard.component';
 
 /**
  * Spec khoá hành vi sao chép của `ol-clipboard`.
@@ -8,8 +8,8 @@ import { ClipboardComponent } from './clipboard.component';
  * "Copied!" trong template không bao giờ hiện vì `copied` không ai đặt.
  * Không có trang docs nào cho component này nên không đo được trên DOM thật.
  */
-describe('ClipboardComponent — sao chép', () => {
-  let fixture: ComponentFixture<ClipboardComponent>;
+describe('OlClipboard — sao chép', () => {
+  let fixture: ComponentFixture<OlClipboard>;
   let el: HTMLElement;
   let written: string[];
 
@@ -28,8 +28,8 @@ describe('ClipboardComponent — sao chép', () => {
       },
     });
 
-    await TestBed.configureTestingModule({ imports: [ClipboardComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ClipboardComponent);
+    await TestBed.configureTestingModule({ imports: [OlClipboard] }).compileComponents();
+    fixture = TestBed.createComponent(OlClipboard);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

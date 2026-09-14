@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { PositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverTrigger = 'click' | 'hover';
@@ -22,8 +22,8 @@ export type PopoverTrigger = 'click' | 'hover';
   templateUrl: './popover.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PopoverComponent {
-  private readonly positioning = inject(PositioningService);
+export class OlPopover {
+  private readonly positioning = inject(OlPositioningService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
 

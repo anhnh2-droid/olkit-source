@@ -34,7 +34,7 @@ export type ScrollAreaAxis = 'vertical' | 'horizontal' | 'both';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ScrollAreaComponent {
+export class OlScrollArea {
   readonly scrollbar = input<ScrollAreaScrollbar>('thin');
   readonly axis = input<ScrollAreaAxis>('vertical');
 

@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlBanner, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlBanner, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -23,14 +23,14 @@ import {
     CommonModule,
     FormsModule,
     OlBanner,
-    ButtonComponent,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './banner-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -257,12 +257,12 @@ import { OlBanner } from '@edmicro/olkit';
 export class BannerCtaDemoComponent {}`;
 
   readonly persistenceTs = `import { Component, signal } from '@angular/core';
-import { OlBanner, ButtonComponent } from '@edmicro/olkit';
+import { OlBanner, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-persistence-demo',
   standalone: true,
-  imports: [OlBanner, ButtonComponent],
+  imports: [OlBanner, OlButton],
   template: \`
     @if (showBanner()) {
       <ol-banner

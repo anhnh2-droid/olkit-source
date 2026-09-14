@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton, OlIcon } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -18,9 +18,9 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    JumbotronComponent,
-    ButtonComponent,
-    IconComponent,
+    OlJumbotron,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -47,12 +47,12 @@ export class JumbotronDocComponent {
 </div>`;
 
   readonly jumbotronGradientTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-gradient-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-gradient-demo.component.html',
 })
 export class JumbotronGradientDemoComponent {}`;
@@ -73,12 +73,12 @@ export class JumbotronGradientDemoComponent {}`;
 </div>`;
 
   readonly jumbotronBrandTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-brand-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-brand-demo.component.html',
 })
 export class JumbotronBrandDemoComponent {}`;
@@ -99,12 +99,12 @@ export class JumbotronBrandDemoComponent {}`;
 </div>`;
 
   readonly jumbotronLightTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-light-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-light-demo.component.html',
 })
 export class JumbotronLightDemoComponent {}`;
@@ -124,12 +124,12 @@ export class JumbotronLightDemoComponent {}`;
 </div>`;
 
   readonly jumbotronDarkTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-dark-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-dark-demo.component.html',
 })
 export class JumbotronDarkDemoComponent {}`;

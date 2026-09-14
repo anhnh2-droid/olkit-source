@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent, BottomNavComponent, BottomNavItemComponent } from '@edmicro/olkit';
+import { OlIcon, OlBottomNav, OlBottomNavItem } from '@edmicro/olkit';
 
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -19,13 +19,13 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    IconComponent,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    BottomNavComponent,
-    BottomNavItemComponent,
+    OlBottomNav,
+    OlBottomNavItem,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './bottom-nav-doc.component.html',
@@ -288,12 +288,12 @@ export class BottomNavDocComponent {
   // 1. Mobile Variants TypeScript Code
   readonly mobileVariantsTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BottomNavComponent, BottomNavItemComponent, IconComponent } from '@edmicro/olkit';
+import { OlBottomNav, OlBottomNavItem, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-bottom-nav-variants',
   standalone: true,
-  imports: [CommonModule, BottomNavComponent, BottomNavItemComponent, IconComponent],
+  imports: [CommonModule, OlBottomNav, OlBottomNavItem, OlIcon],
   templateUrl: './bottom-nav-variants.component.html'
 })
 export class BottomNavVariantsComponent {
@@ -383,15 +383,15 @@ export class BottomNavVariantsComponent {
   readonly callBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  IconComponent,
-  BottomNavComponent,
-  BottomNavItemComponent,
+  OlIcon,
+  OlBottomNav,
+  OlBottomNavItem,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-bottom-call-bar',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './bottom-call-bar.component.html'
 })
 export class BottomCallBarComponent {
@@ -481,15 +481,15 @@ export class BottomCallBarComponent {
   readonly mediaPlayerBarTsCode = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  IconComponent,
-  BottomNavComponent,
-  BottomNavItemComponent,
+  OlIcon,
+  OlBottomNav,
+  OlBottomNavItem,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-bottom-media-player-bar',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './bottom-media-player-bar.component.html'
 })
 export class BottomMediaPlayerBarComponent {

@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import {
-  PopoverComponent,
-  PopoverContentComponent,
-  ButtonComponent,
-  IconComponent,
+  OlPopover,
+  OlPopoverContent,
+  OlButton,
+  OlIcon,
   type PopoverPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -25,10 +25,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    PopoverComponent,
-    PopoverContentComponent,
-    ButtonComponent,
-    IconComponent,
+    OlPopover,
+    OlPopoverContent,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -86,11 +86,11 @@ export class PopoverDocComponent {
 </ol-popover>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { PopoverComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlPopover, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [PopoverComponent, ButtonComponent],
+  imports: [OlPopover, OlButton],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {}`;

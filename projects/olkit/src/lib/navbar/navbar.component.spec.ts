@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NavbarComponent } from './navbar.component';
+import { OlNavbar } from './navbar.component';
 
 /**
  * Spec khoá `ol-navbar`. Component này trước đó KHÔNG có spec nào — chỉ
  * `ol-navbar-item` có — nên lỗi nuốt tên thương hiệu nằm im cho tới khi dựng
  * block mới phát hiện.
  */
-describe('NavbarComponent', () => {
-  let fixture: ComponentFixture<NavbarComponent>;
+describe('OlNavbar', () => {
+  let fixture: ComponentFixture<OlNavbar>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -16,8 +16,8 @@ describe('NavbarComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [NavbarComponent] }).compileComponents();
-    fixture = TestBed.createComponent(NavbarComponent);
+    await TestBed.configureTestingModule({ imports: [OlNavbar] }).compileComponents();
+    fixture = TestBed.createComponent(OlNavbar);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

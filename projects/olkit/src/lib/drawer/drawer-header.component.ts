@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Tiêu đề của Drawer — khớp Figma `ol-drawer-header` (node 1149:37184).
@@ -11,7 +11,7 @@ import { IconComponent } from '../icon/icon.component';
 @Component({
   selector: 'ol-drawer-header',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   template: `
     <div class="flex items-start justify-between gap-3 border-b border-default pb-4">
       <div class="min-w-0 flex-1">
@@ -39,7 +39,7 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class DrawerHeaderComponent {
+export class OlDrawerHeader {
   readonly heading = input<string>('');
   readonly helperText = input<string>('');
   readonly showClose = input<boolean>(true);

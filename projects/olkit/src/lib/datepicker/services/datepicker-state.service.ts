@@ -10,7 +10,7 @@ import {
 } from '../utils/date-utils';
 
 @Injectable()
-export class DatepickerStateService {
+export class OlDatepickerStateService {
   readonly viewMode = signal<DatepickerViewMode>('day');
   readonly viewDate = signal<Date>(startOfDay(new Date()));
   readonly selectionMode = signal<DatepickerSelectionMode>('single');

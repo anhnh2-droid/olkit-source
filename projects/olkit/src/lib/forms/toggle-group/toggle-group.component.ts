@@ -26,7 +26,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ToggleGroupComponent {
+export class OlToggleGroup {
   /** Tiêu đề nhóm. Rỗng thì không render, nhưng nhóm vẫn giữ `role="group"`. */
   readonly label = input<string>('');
 }

@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
+import { OlFloatingLabel, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -21,8 +21,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    FloatingLabelComponent,
-    IconComponent,
+    OlFloatingLabel,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -110,11 +110,11 @@ export class FloatingLabelDocComponent {
   readonly iconLockVal = signal<string>('123456');
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { FloatingLabelComponent } from '@edmicro/olkit';
+import { OlFloatingLabel } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FloatingLabelComponent],
+  imports: [OlFloatingLabel],
   template: \`...\`
 })
 export class MyFormComponent {

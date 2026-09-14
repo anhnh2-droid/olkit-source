@@ -6,13 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  TimelineComponent,
-  TimelineItemComponent,
-  IconComponent,
-  BadgeComponent,
-  ButtonComponent,
-} from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlIcon, OlBadge, OlButton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -32,11 +26,11 @@ export interface TimelineEvent {
   standalone: true,
   imports: [
     CommonModule,
-    TimelineComponent,
-    TimelineItemComponent,
-    IconComponent,
-    BadgeComponent,
-    ButtonComponent,
+    OlTimeline,
+    OlTimelineItem,
+    OlIcon,
+    OlBadge,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -131,12 +125,12 @@ export class TimelineDocComponent {
 </div>`;
 
   readonly verticalTimelineTs = `import { Component } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent],
+  imports: [OlTimeline, OlTimelineItem],
   templateUrl: './timeline-demo.component.html'
 })
 export class TimelineDemoComponent {}`;
@@ -152,12 +146,12 @@ export class TimelineDemoComponent {}`;
 </div>`;
 
   readonly roadmapTimelineTs = `import { Component, signal } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-roadmap-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent],
+  imports: [OlTimeline, OlTimelineItem],
   templateUrl: './roadmap-timeline-demo.component.html'
 })
 export class RoadmapTimelineDemoComponent {
@@ -193,12 +187,12 @@ export class RoadmapTimelineDemoComponent {
 </div>`;
 
   readonly submissionHistoryTs = `import { Component } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-submission-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonComponent],
+  imports: [OlTimeline, OlTimelineItem, OlBadge, OlButton],
   templateUrl: './submission-timeline-demo.component.html'
 })
 export class SubmissionTimelineDemoComponent {}`;
@@ -215,12 +209,12 @@ export class SubmissionTimelineDemoComponent {}`;
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-timeline-empty-demo',
   standalone: true,
-  imports: [IconComponent, ButtonComponent],
+  imports: [OlIcon, OlButton],
   templateUrl: './timeline-empty-demo.component.html'
 })
 export class TimelineEmptyDemoComponent {}`;

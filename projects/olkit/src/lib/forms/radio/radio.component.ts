@@ -22,12 +22,12 @@ let uniqueRadioId = 0;
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => RadioComponent),
+      useExisting: forwardRef(() => OlRadio),
       multi: true,
     },
   ],
 })
-export class RadioComponent implements ControlValueAccessor {
+export class OlRadio implements ControlValueAccessor {
   readonly name = input<string>('');
   readonly value = input<any>(null);
   readonly selectedValue = model<any>(null);

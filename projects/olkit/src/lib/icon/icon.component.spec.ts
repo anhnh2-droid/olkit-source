@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IconComponent } from './icon.component';
+import { OlIcon } from './icon.component';
 
-describe('IconComponent — icon nhiều màu', () => {
-  let fixture: ComponentFixture<IconComponent>;
+describe('OlIcon — icon nhiều màu', () => {
+  let fixture: ComponentFixture<OlIcon>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [IconComponent] }).compileComponents();
-    fixture = TestBed.createComponent(IconComponent);
+    await TestBed.configureTestingModule({ imports: [OlIcon] }).compileComponents();
+    fixture = TestBed.createComponent(OlIcon);
   });
 
   // 11 icon theo catalog.json olkit (metadata.isMulticolor)

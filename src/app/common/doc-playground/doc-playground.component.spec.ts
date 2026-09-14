@@ -27,21 +27,28 @@ describe('DocPlaygroundComponent', () => {
 
   describe('tên class trong code TypeScript sinh ra', () => {
     /**
-     * Chín selector giữ tiền tố `Ol` trong tên class. Luật suy
-     * `ol-alert -> AlertComponent` sinh ra tên KHÔNG tồn tại; TypeScript báo
-     * `TS2724 ... Did you mean 'OlAlert'?`. Người dùng copy code từ
-     * playground về sẽ lỗi build, mà trang docs vẫn xanh.
+     * Sau lượt đổi tên toàn thư viện, mọi class là `Ol<Tên>` không đuôi
+     * `Component`, nên luật `ol-x-y -> OlXY` suy đúng cho 104/105 selector —
+     * đã đối chiếu với `declare class` trong `dist/olkit/**.d.ts`.
+     *
+     * Ngoại lệ duy nhất là `ol-tree-node`: tên `OlTreeNode` đã thuộc về
+     * interface dữ liệu của cây, nên class component phải là `OlTreeNodeItem`.
+     *
+     * Sai ở đây không làm hỏng build docs — nó chỉ in ra dòng `import` sai cho
+     * người đọc copy về, đúng thứ từng xảy ra khi bảng ngoại lệ cũ lạc hậu.
      */
     const RIENG: [string, string][] = [
+      ['ol-tree-node', 'OlTreeNodeItem'],
       ['ol-accordion', 'OlAccordion'],
       ['ol-accordion-item', 'OlAccordionItem'],
       ['ol-alert', 'OlAlert'],
       ['ol-banner', 'OlBanner'],
-      ['ol-skeleton', 'OlSkeleton'],
+      ['ol-icon-shape', 'OlIconShape'],
       ['ol-speed-dial', 'OlSpeedDial'],
-      ['ol-toast', 'OlToast'],
       ['ol-toast-container', 'OlToastContainer'],
       ['ol-tooltip-internal', 'OlTooltip'],
+      ['ol-button', 'OlButton'],
+      ['ol-checkbox-radio-form', 'OlCheckboxRadioForm'],
     ];
 
     it.each(RIENG)('%s dùng tên class thật %s', (tag, ten) => {
@@ -67,9 +74,9 @@ describe('DocPlaygroundComponent', () => {
 
     /** Đối chứng dương: luật suy vẫn đúng cho phần lớn selector còn lại. */
     it.each([
-      ['ol-button', 'ButtonComponent'],
-      ['ol-icon-shape', 'IconShapeComponent'],
-      ['ol-otp-input', 'OtpInputComponent'],
+      ['ol-button', 'OlButton'],
+      ['ol-icon-shape', 'OlIconShape'],
+      ['ol-otp-input', 'OlOtpInput'],
     ])('%s vẫn suy được thành %s', (tag, ten) => {
       dat({ tag: tag });
       expect(pg().generatedTs()).toContain(`import { ${ten} } from '@edmicro/olkit'`);
@@ -131,11 +138,11 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().valueOf('color')).toBe('brand');
     });
 
-    it('IconComponent chỉ thêm vào imports khi có control icon hoặc slot', () => {
-      expect(pg().generatedTs()).not.toContain('IconComponent');
+    it('OlIcon chỉ thêm vào imports khi có control icon hoặc slot', () => {
+      expect(pg().generatedTs()).not.toContain('OlIcon');
 
       dat({ controls: [{ name: 'icon', type: 'icon', value: 'star' }] });
-      expect(pg().generatedTs()).toContain('IconComponent');
+      expect(pg().generatedTs()).toContain('OlIcon');
     });
   });
   describe('popup chọn icon: bốn bộ, tên phải tra được', () => {

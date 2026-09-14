@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { AvatarComponent } from '../avatar/avatar.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlAvatar } from '../avatar/avatar.component';
 
 export type BadgeTheme =
   | 'brand'
@@ -31,14 +31,14 @@ export type BadgeType = 'default' | 'dot' | 'avatar' | 'loader' | 'secondary';
 @Component({
   selector: 'ol-badge',
   standalone: true,
-  imports: [CommonModule, IconComponent, AvatarComponent],
+  imports: [CommonModule, OlIcon, OlAvatar],
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'inline-flex align-middle max-w-full min-w-0',
   },
 })
-export class BadgeComponent {
+export class OlBadge {
   readonly theme = input<BadgeTheme>('gray');
   readonly color = input<BadgeTheme>('gray'); // alias for theme
   readonly size = input<BadgeSize>('sm');

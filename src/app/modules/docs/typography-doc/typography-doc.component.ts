@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 interface TypeScaleItem {
   name: string;
@@ -15,7 +15,7 @@ interface TypeScaleItem {
 @Component({
   selector: 'app-typography-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent, FigmaLinkComponent],
+  imports: [CommonModule, OlIcon, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>
