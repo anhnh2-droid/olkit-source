@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlButton, ButtonSize } from './button.component';
 
@@ -140,5 +141,58 @@ describe('OlButton', () => {
     const svg = fixture.nativeElement.querySelector('svg.animate-spin') as SVGElement;
     expect(svg.style.width).toBe('14px');
     expect(svg.style.height).toBe('14px');
+  });
+});
+
+/**
+ * `iconOnly` co nút thành ô vuông nhưng **KHÔNG ẩn chữ**. Đo `/buttons`:
+ * bật `iconOnly` thì nút 111×40 → **40×40** mà chữ `Button text` vẫn nằm đó,
+ * tràn ra ngoài khung.
+ *
+ * `iconOnly` chỉ đổi class (kích thước, đệm); template không hề biết tới nó nên
+ * `<ng-content />` vẫn chiếu chữ ra.
+ *
+ * Cách sửa: bọc `<ng-content />` trong `<span [class.sr-only]>` — KHÔNG bọc
+ * trong `@if`. Angular chiếu nội dung đúng một lần; đặt `ng-content` trong các
+ * nhánh loại trừ nhau là mất ruột ở mọi nhánh (bẫy đã mắc 4 lần trong repo).
+ *
+ * `sr-only` còn đúng về trợ năng: nút chỉ-icon **phải** có tên đọc được, và
+ * repo đã có đợt sửa "48 nút không tên đọc được → 0" — đừng phá lại.
+ */
+describe('OlButton — iconOnly ẩn chữ khỏi mắt, giữ cho trình đọc màn hình', () => {
+  @Component({
+    standalone: true,
+    imports: [OlButton],
+    template: `<ol-button [iconOnly]="chiIcon">Gửi bài</ol-button>`,
+  })
+  class Chu {
+    chiIcon = false;
+  }
+
+  const dung = (chiIcon: boolean) => {
+    const f = TestBed.createComponent(Chu);
+    f.componentInstance.chiIcon = chiIcon;
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('iconOnly=false: chữ hiện bình thường, không có sr-only', () => {
+    const el = dung(false);
+    const boc = el.querySelector('[data-noi-dung]') as HTMLElement;
+    expect(boc).not.toBeNull();
+    expect([...boc.classList]).not.toContain('sr-only');
+    expect(boc.textContent?.trim()).toBe('Gửi bài');
+  });
+
+  it('iconOnly=true: chữ ẩn khỏi mắt bằng sr-only', () => {
+    const boc = dung(true).querySelector('[data-noi-dung]') as HTMLElement;
+    expect([...boc.classList]).toContain('sr-only');
+  });
+
+  it('chữ VẪN CÒN trong DOM — nút chỉ-icon phải có tên đọc được', () => {
+    const el = dung(true);
+    // ĐỐI CHỨNG DƯƠNG: không được ẩn bằng cách xoá nội dung
+    expect(el.textContent?.trim()).toContain('Gửi bài');
+    expect(el.querySelector('button')?.textContent?.trim()).toContain('Gửi bài');
   });
 });

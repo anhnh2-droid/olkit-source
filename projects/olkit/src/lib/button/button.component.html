@@ -32,6 +32,14 @@
 
   <ng-content select="[leftIcon]" />
   <ng-content select="[logo]" />
-  <ng-content />
+  <!--
+    `iconOnly` ẩn chữ bằng `sr-only`, KHÔNG bằng `@if`: Angular chiếu nội dung
+    đúng một lần, đặt `<ng-content />` trong các nhánh loại trừ nhau là mất ruột
+    ở mọi nhánh. Giữ chữ trong DOM còn đúng về trợ năng — nút chỉ-icon phải có
+    tên đọc được.
+  -->
+  <span data-noi-dung [class.sr-only]="iconOnly()">
+    <ng-content />
+  </span>
   <ng-content select="[rightIcon]" />
 </button>
