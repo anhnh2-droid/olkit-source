@@ -55,7 +55,12 @@
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
-  <ol-table [striped]="$any(pgState()['striped'])" [hoverable]="$any(pgState()['hoverable'])">
+  <ol-table
+    [striped]="$any(pgState()['striped'])"
+    [stripedColumns]="$any(pgState()['stripedColumns'])"
+    [hoverable]="$any(pgState()['hoverable'])"
+    [caption]="$any(pgState()['caption'])"
+  >
     <thead>
       <tr>
         <th class="px-4 py-2 text-left">Học sinh</th>

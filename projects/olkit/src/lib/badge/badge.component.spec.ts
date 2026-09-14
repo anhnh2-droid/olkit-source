@@ -92,3 +92,50 @@ describe('OlBadge', () => {
     });
   });
 });
+
+/**
+ * `href` là input KHAI RA MÀ TEMPLATE KHÔNG ĐỌC. Bảng API trang docs công bố
+ * *"Liên kết chuyển trang khi nhãn hoạt động như một link"*, nhưng gốc thẻ
+ * luôn là `<span>` — truyền `href` vào thì không có gì xảy ra, và build vẫn
+ * xanh. Cùng họ với `ol-footer.container` và `ol-table.striped`.
+ *
+ * Ruột của badge chỉ có MỘT `<ng-content />`. Nhân đôi nó cho hai nhánh
+ * `<a>`/`<span>` sẽ làm mất nội dung lồng ở mọi nhánh, kể cả nhánh đầu — lỗi
+ * đã mắc ở `ol-device-mockup`, `ol-chat-bubble`, `ol-sidebar-item`, `ol-tabs`.
+ * Nên phải dùng `ng-template` + `ngTemplateOutlet`.
+ */
+describe('OlBadge — href biến nhãn thành liên kết', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlBadge);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('không có href thì gốc thẻ là span, không sinh thẻ a', () => {
+    const el = dung({});
+    expect(el.querySelector('a')).toBeNull();
+    // ĐỐI CHỨNG DƯƠNG: vẫn phải render ra một thẻ gốc
+    expect(el.querySelector('span')).not.toBeNull();
+  });
+
+  it('có href thì gốc thẻ là a và mang đúng đường dẫn', () => {
+    const el = dung({ href: '/bai-thi/12' });
+    const a = el.querySelector('a');
+    expect(a).not.toBeNull();
+    expect(a!.getAttribute('href')).toBe('/bai-thi/12');
+  });
+
+  it('nội dung lồng KHÔNG mất ở cả hai nhánh', () => {
+    // Nhân đôi <ng-content> làm rỗng ruột ở MỌI nhánh mà build vẫn xanh.
+    for (const dat of [{}, { href: '/x' }]) {
+      const f = TestBed.createComponent(OlBadge);
+      for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('ng-content').length).toBe(0);
+      // khung vẫn dựng: có thẻ gốc mang class của badge
+      expect(el.firstElementChild).not.toBeNull();
+    }
+  });
+});

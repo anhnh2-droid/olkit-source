@@ -271,22 +271,22 @@ export class TableDocComponent {
       description: 'Bật chế độ kẻ sọc xen kẽ các dòng bảng chẵn lẻ.',
     },
     {
+      name: 'stripedColumns',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật chế độ kẻ sọc xen kẽ theo CỘT (Figma Type=Striped columns).',
+    },
+    {
       name: 'hoverable',
       type: 'input<boolean>',
-      default: 'true',
+      default: 'false',
       description: 'Bật hiệu ứng sáng nền khi rê chuột vào từng dòng.',
     },
     {
-      name: 'bordered',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiển thị viền bao quanh bảng và giữa các ô.',
-    },
-    {
-      name: 'compact',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Giảm padding dọc các dòng để tiết kiệm không gian.',
+      name: 'caption',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề bảng, sinh thẻ <caption> ở đầu bảng. Rỗng thì không sinh.',
     },
   ];
 
@@ -833,7 +833,9 @@ export class EmptyStateTableComponent {
 
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'striped', type: 'boolean', value: true, default: false },
+    { name: 'stripedColumns', type: 'boolean', value: false, default: false },
     { name: 'hoverable', type: 'boolean', value: true, default: false },
+    { name: 'caption', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

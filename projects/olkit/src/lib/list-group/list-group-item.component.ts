@@ -7,11 +7,14 @@ import {
   input,
   output,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+
 import { OlListGroup } from './list-group.component';
 
 @Component({
   selector: 'ol-list-group-item',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './list-group-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

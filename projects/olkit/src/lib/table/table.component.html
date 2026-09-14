@@ -1,5 +1,13 @@
 <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-  <table class="w-full text-sm text-left rtl:text-right text-body-subtle">
+  <table [class]="tableClasses()">
+    <!-- HTML đòi <caption> đứng ngay đầu <table>, trước mọi thẻ khác. -->
+    @if (caption()) {
+      <caption class="px-4 py-3 text-left text-sm font-semibold text-heading">
+        {{
+          caption()
+        }}
+      </caption>
+    }
     <ng-content />
   </table>
 </div>
