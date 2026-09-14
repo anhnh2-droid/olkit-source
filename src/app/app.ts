@@ -9,8 +9,4 @@ import { OlToastContainer } from '@edmicro/olkit';
 })
 export class App {
   protected readonly title = signal('olkit-source');
-
-  constructor() {
-    console.log('Hello Kit!');
-  }
 }

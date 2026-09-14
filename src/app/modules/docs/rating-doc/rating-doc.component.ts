@@ -31,7 +31,7 @@ import {
 })
 export class RatingDocComponent {
   // Interactive rating values
-  readonly interactiveRating = signal<number>(0);
+  readonly interactiveRating = signal<number | null>(null);
   readonly courseRating = signal<number>(4.5);
 
   /** Kiểu `radio-input` vẽ 0..max nên thang 10 cho ra 11 nút. */
@@ -42,16 +42,6 @@ export class RatingDocComponent {
   readonly reviewCount = 128;
   readonly averageRating = 4.9;
   readonly totalReviews = 2450;
-
-  // Methods
-  onRatingChange(value: number): void {
-    this.interactiveRating.set(value);
-    console.log('Rating changed to:', value);
-  }
-
-  onCourseRatingChange(value: number): void {
-    this.courseRating.set(value);
-  }
 
   // Code examples & standalone TS components
   readonly readonlyCode = `<!-- Hiển thị điểm đánh giá -->
@@ -78,12 +68,18 @@ export class RatingReadonlyDemoComponent {
 
   readonly interactiveCode = `<!-- Điểm đánh giá lấy từ signal, đổi khi dữ liệu đổi -->
 <div class="space-y-2">
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="interactiveRating()" [max]="5" />
-    <span class="text-sm text-body-subtle">
-      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chưa có đánh giá' }}
-    </span>
-  </div>
+  <!-- type="radio-input" mới nhận được đầu vào; type mặc định chỉ hiển thị. -->
+  <ol-rating
+    type="radio-input"
+    [(value)]="interactiveRating"
+    [max]="5"
+    minLabel="Khó hiểu"
+    maxLabel="Rất dễ hiểu"
+    name="chatLuongBaiGiang"
+  />
+  <span class="text-sm text-body-subtle">
+    {{ interactiveRating() !== null ? interactiveRating() + ' điểm' : 'Chưa có đánh giá' }}
+  </span>
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
@@ -96,11 +92,8 @@ import { OlRating } from '@edmicro/olkit';
   templateUrl: './rating-interactive-demo.component.html',
 })
 export class RatingInteractiveDemoComponent {
-  readonly interactiveRating = signal<number>(0);
-
-  onRatingChange(value: number): void {
-    this.interactiveRating.set(value);
-  }
+  // [(value)] ràng buộc hai chiều nên không cần hàm xử lý riêng.
+  readonly interactiveRating = signal<number | null>(null);
 }`;
 
   readonly halfStarCode = `<!-- Điểm lẻ: 4.5 làm tròn xuống, bốn sao đầy -->

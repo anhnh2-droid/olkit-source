@@ -100,16 +100,23 @@
 <!-- 2. Interactive Rating -->
 <app-doc-example
   title="2. Interactive Rating (Đánh giá tương tác)"
-  description="Cho phép học sinh nhấp vào các ngôi sao để đánh giá chất lượng bài giảng hoặc độ khó của bài tập."
+  description="Người dùng tự chấm điểm. Dãy sao của type=default chỉ HIỂN THỊ — muốn nhận đầu vào thì dùng type=radio-input với [(value)], đúng trục Type của Figma ol-rating #1149:82444."
   [htmlCode]="interactiveCode"
   [tsCode]="interactiveTs"
 >
-  <div class="space-y-2 py-2">
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="interactiveRating()" [max]="5" />
-      <span class="text-sm text-body-subtle"> {{ interactiveRating() }} sao </span>
-    </div>
-    <p class="text-xs text-body-subtle">Nhấp vào sao để đánh giá chất lượng bài giảng</p>
+  <div class="space-y-3 py-2">
+    <ol-rating
+      type="radio-input"
+      [(value)]="interactiveRating"
+      [max]="5"
+      minLabel="Khó hiểu"
+      maxLabel="Rất dễ hiểu"
+      name="chatLuongBaiGiang"
+    />
+    <p class="text-xs text-body-subtle">
+      Đã chọn:
+      {{ interactiveRating() !== null ? interactiveRating() + ' điểm' : 'chưa chấm' }}
+    </p>
   </div>
 </app-doc-example>
 

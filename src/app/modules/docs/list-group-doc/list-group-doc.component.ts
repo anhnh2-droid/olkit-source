@@ -149,8 +149,11 @@ export class ListGroupDocComponent {
     { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' },
   ];
 
+  /** Demo: trang docs không điều hướng thật, chỉ ghi lại mục vừa bấm. */
+  readonly mucVuaBam = signal<string>('');
+
   navigateTo(path: string): void {
-    console.log('Navigate to:', path);
+    this.mucVuaBam.set(path);
   }
 
   // Code examples

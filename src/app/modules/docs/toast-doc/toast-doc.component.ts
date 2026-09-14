@@ -120,7 +120,7 @@ export class ToastDocComponent {
       avatar: 'https://i.pravatar.cc/150?img=11',
       position: 'top-right',
       actionLabel: 'Xem bài',
-      onAction: () => console.log('Mở trang xem nhận xét'),
+      onAction: () => this.toastService.info('Đang mở trang nhận xét…'),
     });
   }
 
