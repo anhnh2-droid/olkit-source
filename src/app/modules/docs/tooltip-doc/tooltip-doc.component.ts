@@ -7,7 +7,7 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlTooltipDirective, OlIcon } from '@edmicro/olkit';
+import { OlTooltipDirective, OlIcon, OlButton } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -22,6 +22,7 @@ import {
     FormsModule,
     OlTooltipDirective,
     OlIcon,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,

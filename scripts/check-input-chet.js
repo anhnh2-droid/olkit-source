@@ -13,6 +13,11 @@
  *      Đã làm SẬP `/button-group` (`SIZE_CLASSES[undefined] is not iterable`)
  *      và làm vỡ ảnh `/gallery` (`src` là `input.required`, không mặc định).
  *
+ *   D. Trang docs dùng thẻ `<ol-*>` mà KHÔNG import component tương ứng
+ *      Angular standalone bỏ qua thẻ lạ **không một lời cảnh báo**: build xanh,
+ *      thẻ vẫn nằm đó kèm chữ bên trong, chỉ là component không bao giờ dựng.
+ *      `/tooltip` từng trưng ra một "nút" cao 24px không có `<button>` nào.
+ *
  *   C. Một thẻ mang thuộc tính TRÙNG (bind-vs-bind, hoặc bind-vs-tĩnh)
  *      Angular gộp, cái sau thắng, cái trước mất im lặng. `/gallery` có cả
  *      `[src]` rỗng lẫn `src=` tĩnh nên ra `src=""`.
@@ -143,6 +148,57 @@ for (const f of [
   }
 }
 
+// ───────── D. docs dùng thẻ ol-* mà không import ─────────
+const loiD = [];
+let soTrangD = 0;
+for (const d of fs.existsSync(DOCS) ? fs.readdirSync(DOCS) : []) {
+  const thu = path.join(DOCS, d);
+  if (!fs.statSync(thu).isDirectory()) continue;
+  const fHtml = fs.readdirSync(thu).find((n) => n.endsWith('.component.html'));
+  const fTs = fs.readdirSync(thu).find((n) => n.endsWith('.component.ts'));
+  if (!fHtml || !fTs) continue;
+  soTrangD++;
+  const html = fs.readFileSync(path.join(thu, fHtml), 'utf8');
+  const ts = fs.readFileSync(path.join(thu, fTs), 'utf8');
+  const mImp = ts.match(/imports:\s*\[([\s\S]*?)\]/);
+  const imp = mImp ? mImp[1] : '';
+  // Chỉ lấy thẻ THẬT: `<ol-x` mở đầu một thẻ, không nằm trong giá trị thuộc
+  // tính. `description="Thêm <ol-toast-container /> vào app.html"` là CHỮ,
+  // không phải thẻ — lượt quét đầu bắt nhầm đúng ca này.
+  // Đọc từng ký tự để biết vị trí nào đang nằm TRONG chuỗi thuộc tính. Bản đầu
+  // đếm nháy kép trong cửa sổ 400 ký tự trước đó — cửa sổ cắt giữa chừng nên
+  // chẵn/lẻ sai ngẫu nhiên, guard bỏ qua đúng cái thẻ cần bắt.
+  const trongChuoi = new Array(html.length).fill(false);
+  let nhay = null;
+  for (let i = 0; i < html.length; i++) {
+    const c = html[i];
+    if (nhay) {
+      trongChuoi[i] = true;
+      if (c === nhay) nhay = null;
+    } else if (c === '"' || c === "'") {
+      nhay = c;
+      trongChuoi[i] = true;
+    }
+  }
+  const the = new Set();
+  for (const m of html.matchAll(/<(ol-[\w-]+)(?=[\s/>])/g)) {
+    if (trongChuoi[m.index]) continue;
+    the.add(m[1]);
+  }
+  for (const sel of [...the].sort()) {
+    const cls =
+      'Ol' +
+      sel
+        .slice(3)
+        .split('-')
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join('');
+    // tên class có thể lệch (ol-tree-node -> OlTreeNodeItem) nên khớp tiền tố
+    if (new RegExp(`\\b${cls}\\w*\\b`).test(imp)) continue;
+    loiD.push(`${d}: <${sel}> dùng mà không import (cần ${cls})`);
+  }
+}
+
 // ───────── ĐỐI CHỨNG trong chính script ─────────
 // Mẫu hỏng và cây mã sạch trông giống hệt nhau khi lệnh quét hỏng.
 const MAU_A_XAU = `export class X { readonly abc = input<string>(''); }`;
@@ -170,6 +226,7 @@ if (doC(MAU_C_TOT)) hong.push('C: báo nhầm thẻ sạch (dấu > trong chuỗ
 if (soComponent < 90) hong.push(`A: chỉ quét ${soComponent} component (phải > 90)`);
 if (soTrang < 30) hong.push(`B: chỉ quét ${soTrang} trang playground (phải > 30)`);
 if (soThe < 2000) hong.push(`C: chỉ quét ${soThe} thẻ (phải > 2000)`);
+if (soTrangD < 50) hong.push(`D: chỉ quét ${soTrangD} trang docs (phải > 50)`);
 if (hong.length) {
   console.error('SCRIPT HỎNG — đối chứng thất bại:');
   for (const h of hong) console.error(`  ${h}`);
@@ -177,10 +234,10 @@ if (hong.length) {
 }
 
 console.log(
-  `Quét ${soComponent} component · ${soTrang} trang playground · ${soThe} thẻ · đối chứng 4/4`,
+  `Quét ${soComponent} component · ${soTrang} trang playground · ${soThe} thẻ · ${soTrangD} trang · đối chứng 4/4`,
 );
 
-const tong = loiA.length + loiB.length + loiC.length;
+const tong = loiA.length + loiB.length + loiC.length + loiD.length;
 if (tong) {
   if (loiA.length) {
     console.error(`\nKHÔNG ĐẠT — ${loiA.length} input khai ra mà không template nào đọc:`);
@@ -197,6 +254,13 @@ if (tong) {
     for (const x of loiC) console.error(`  ${x}`);
     console.error('  → Angular gộp, cái sau thắng. Giữ đúng một.');
   }
+  if (loiD.length) {
+    console.error(`\nKHÔNG ĐẠT — ${loiD.length} thẻ ol-* dùng mà không import:`);
+    for (const x of loiD) console.error(`  ${x}`);
+    console.error('  → Angular standalone bỏ qua thẻ lạ KHÔNG cảnh báo; build vẫn xanh.');
+  }
   process.exit(1);
 }
-console.log('ĐẠT: 0 input chết · 0 khoá thiếu control · 0 thẻ trùng thuộc tính.');
+console.log(
+  'ĐẠT: 0 input chết · 0 khoá thiếu control · 0 thẻ trùng thuộc tính · 0 thẻ thiếu import.',
+);
