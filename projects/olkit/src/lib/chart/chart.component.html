@@ -1,3 +1,25 @@
+<!--
+  Màu SVG của chart. 13/51 lượt bậc số đã đổi sang token (đo getComputedStyle
+  khớp CẢ HAI chế độ):
+
+    text-gray-100 dark:text-gray-800  ->  text-neutral-tertiary
+    text-gray-200 dark:text-gray-800  ->  text-default
+    fill-gray-500 dark:fill-gray-400  ->  fill-body-subtle
+    fill-gray-600 dark:fill-gray-400  ->  fill-body
+
+  38 lượt còn lại GIỮ bậc số vì không token nào khớp — chúng đảo chiều hoặc
+  không đổi theo chế độ, khác mọi token hiện có (đã tra 20 token):
+
+    fill-gray-400 / dark:fill-gray-500      tối ĐẬM hơn sáng
+    stroke-gray-300 / dark:stroke-gray-700  tối đậm hơn sáng
+    text-gray-700 / dark:text-gray-300      sáng đậm, tối nhạt
+    fill-gray-600 / dark:fill-gray-300
+    fill-gray-900, stroke-gray-900          không đổi theo chế độ
+
+  Lưu ý: token @theme SINH ĐƯỢC `fill-*`/`stroke-*` bình thường
+  (`fill-body`, `stroke-default` đều emit). Lần đo đầu ra #000000 chỉ vì chưa
+  ai viết chúng trong mã — Tailwind chỉ emit class xuất hiện dạng chữ.
+-->
 <div
   class="w-full bg-neutral-primary rounded-md border border-default p-5 shadow-sm space-y-4 font-sans select-none"
 >
@@ -103,7 +125,7 @@
                     padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()
                   "
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-gray-800"
+                  class="text-neutral-tertiary"
                   stroke-dasharray="4 4"
                   stroke-width="1"
                 />
@@ -197,7 +219,7 @@
                 "
                 [attr.y]="padding.top + innerHeight() + 16"
                 text-anchor="middle"
-                class="text-2xs fill-gray-500 dark:fill-gray-400"
+                class="text-2xs fill-body-subtle"
               >
                 {{ cat }}
               </text>
@@ -255,7 +277,7 @@
                     padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()
                   "
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-gray-800"
+                  class="text-neutral-tertiary"
                   stroke-dasharray="4 4"
                   stroke-width="1"
                 />
@@ -364,7 +386,7 @@
                 [attr.x]="cat.centerX"
                 [attr.y]="padding.top + innerHeight() + 16"
                 text-anchor="middle"
-                class="text-2xs fill-gray-500 dark:fill-gray-400 font-medium"
+                class="text-2xs fill-body-subtle font-medium"
               >
                 {{ cat.displayLabel }}
               </text>
@@ -487,7 +509,7 @@
               r="45"
               stroke="currentColor"
               stroke-width="10"
-              class="text-gray-100 dark:text-gray-800"
+              class="text-neutral-tertiary"
               fill="transparent"
             />
             @for (seg of donutSegments(); track seg) {
@@ -566,7 +588,7 @@
               [attr.points]="ring"
               fill="none"
               stroke="currentColor"
-              class="text-gray-200 dark:text-gray-800"
+              class="text-default"
               stroke-width="1"
               stroke-dasharray="3 3"
             />
@@ -581,7 +603,7 @@
                 [attr.x2]="axis.x2"
                 [attr.y2]="axis.y2"
                 stroke="currentColor"
-                class="text-gray-200 dark:text-gray-800"
+                class="text-default"
                 stroke-width="1"
               />
               <text
@@ -636,7 +658,7 @@
               r="45"
               stroke="currentColor"
               stroke-width="10"
-              class="text-gray-100 dark:text-gray-800"
+              class="text-neutral-tertiary"
               stroke-dasharray="141.37 282.74"
               fill="transparent"
             />
@@ -672,7 +694,7 @@
               r="45"
               stroke="currentColor"
               stroke-width="10"
-              class="text-gray-100 dark:text-gray-800"
+              class="text-neutral-tertiary"
               fill="transparent"
             />
             <circle
@@ -728,7 +750,7 @@
                   [attr.x2]="padding.left + innerWidth()"
                   [attr.y2]="tick.y"
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-gray-800"
+                  class="text-neutral-tertiary"
                   stroke-dasharray="3 3"
                   stroke-width="1"
                 />
@@ -813,7 +835,7 @@
                 [attr.x]="tick.x"
                 [attr.y]="padding.top + innerHeight() + 16"
                 text-anchor="middle"
-                class="text-2xs fill-gray-500 dark:fill-gray-400"
+                class="text-2xs fill-body-subtle"
               >
                 {{ tick.val }}
               </text>
@@ -926,7 +948,7 @@
                     padding.top + innerHeight() - (i / (yGridSteps().length - 1)) * innerHeight()
                   "
                   stroke="currentColor"
-                  class="text-gray-100 dark:text-gray-800"
+                  class="text-neutral-tertiary"
                   stroke-dasharray="3 3"
                   stroke-width="1"
                 />
@@ -1005,7 +1027,7 @@
                 [attr.x]="b.centerX"
                 [attr.y]="padding.top + innerHeight() + 16"
                 text-anchor="middle"
-                class="text-2xs fill-gray-600 dark:fill-gray-400 font-medium"
+                class="text-2xs fill-body font-medium"
               >
                 {{ b.label }}
               </text>

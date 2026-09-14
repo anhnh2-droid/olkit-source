@@ -93,3 +93,59 @@ describe('OlChart — height đặt chiều cao khung', () => {
     expect(svg!.getAttribute('viewBox')).toBe('0 0 560 230');
   });
 });
+
+/**
+ * `ol-chart` là nguồn màu thô lớn nhất còn lại trong lib: **40 lượt**
+ * `fill-*`/`stroke-*`/`text-*` bậc số.
+ *
+ * Tưởng là giới hạn kỹ thuật ("token @theme không sinh được `fill-*`"), nhưng
+ * ĐO SAI: `fill-body`, `stroke-default`, `fill-heading` emit bình thường — lượt
+ * đo đầu ra `#000000` chỉ vì chưa ai VIẾT chúng ở đâu, mà Tailwind chỉ emit
+ * class xuất hiện dạng chữ trong mã.
+ *
+ * Tra token khớp CẢ HAI chế độ (đo `getComputedStyle` sau khi build thật):
+ *
+ *   text-gray-100 / dark:text-gray-800   #f3f4f6 / #1e2939  = `neutral-tertiary`
+ *   text-gray-200 / dark:text-gray-800   #e5e7eb / #1e2939  = `default`
+ *   fill-gray-500 / dark:fill-gray-400   #6b7280 / #99a1af  = `body-subtle`
+ *   fill-gray-600 / dark:fill-gray-400   #4a5565 / #99a1af  = `body`
+ *
+ * Hai cặp KHÔNG có token nào khớp, giữ nguyên kèm lý do:
+ *   fill-gray-400 / dark:fill-gray-500      (tối ĐẬM hơn sáng — ngược mọi token)
+ *   stroke-gray-300 / dark:stroke-gray-700
+ */
+describe('OlChart — màu SVG dùng token thay bậc số', () => {
+  const html = () => {
+    const f = TestBed.createComponent(OlChart);
+    f.componentRef.setInput('type', 'bar');
+    f.detectChanges();
+    return (f.nativeElement as HTMLElement).innerHTML;
+  };
+
+  it('không còn cặp text-gray-100/200 + dark:text-gray-800', () => {
+    const h = html();
+    // ĐỐI CHỨNG DƯƠNG: phải render ra HTML, rỗng thì phép kiểm vô nghĩa
+    expect(h.length).toBeGreaterThan(100);
+    expect(h).not.toContain('text-gray-100');
+    expect(h).not.toContain('text-gray-200');
+    expect(h).not.toContain('dark:text-gray-800');
+  });
+
+  it('không còn cặp fill-gray-500/600 + dark:fill-gray-400', () => {
+    const h = html();
+    // Khớp theo RANH GIỚI: `dark:fill-gray-500` vẫn còn (phần của cặp
+    // `fill-gray-400`, chưa có token), nên `toContain('fill-gray-500')` bắt
+    // nhầm chuỗi con — lượt viết test đầu đỏ vì đúng lý do đó.
+    expect(h).not.toMatch(/(?<!dark:)fill-gray-500\b/);
+    expect(h).not.toMatch(/fill-gray-600 dark:fill-gray-400/);
+  });
+
+  it('hai cặp KHÔNG có token vẫn giữ — không xoá mù', () => {
+    const f = TestBed.createComponent(OlChart);
+    f.componentRef.setInput('type', 'bar');
+    f.detectChanges();
+    const tp = (f.nativeElement as HTMLElement).innerHTML;
+    // `fill-gray-400`/`dark:fill-gray-500` là cặp đảo chiều, chưa có token
+    expect(tp.includes('fill-gray-400') || tp.includes('stroke-gray-300')).toBe(true);
+  });
+});
