@@ -100,7 +100,12 @@ export class DocPlaygroundComponent {
    * nhiêu. Tắt (mặc định) thì chỉ giữ thuộc tính khác mặc định, đúng thứ nên
    * copy vào dự án thật.
    */
-  readonly hienMacDinh = signal<boolean>(false);
+  /**
+   * Code mẫu có kèm giá trị mặc định hay không. **Mặc định BẬT**: trang tài
+   * liệu nên cho thấy toàn bộ API và giá trị mặc định của component, người đọc
+   * tự tắt nếu muốn code gọn.
+   */
+  readonly hienMacDinh = signal<boolean>(true);
 
   private readonly activeAttrs = computed(() =>
     this.controls()

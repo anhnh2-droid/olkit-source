@@ -207,7 +207,18 @@ Trong đó **7 trang là component thật, phải có**: chart, collapse, datepi
 
 ---
 
-## 4. "Chưa hiển thị giá trị mặc định" — ĐÃ CÓ, kiểm lại giúp
+## 4. ✅ ĐÃ LÀM — "Chưa hiển thị giá trị mặc định"
+
+> **Đã đổi `hienMacDinh` mặc định `false` -> `true`.** Công tắc vốn chạy đúng,
+> chỉ là mặc định tắt và nằm khuất dưới thanh tab code. Trang tài liệu nên cho
+> thấy toàn bộ API và giá trị mặc định; người đọc tự tắt nếu muốn code gọn.
+>
+> Đo DOM `/buttons` (cổng 4311, chốt chặn theme đạt): công tắc bật sẵn, mã mẫu
+> hiện đủ 8 thuộc tính kèm giá trị mặc định.
+>
+> Hai spec cũ giả định "mặc định tắt" đã sửa để tự đặt trạng thái thay vì dựa
+> vào mặc định.
+
 
 Playground **đã có** công tắc "Hiện cả giá trị mặc định" ([doc-playground.component.html:186](../../src/app/common/doc-playground/doc-playground.component.html#L186)). Đo thật:
 

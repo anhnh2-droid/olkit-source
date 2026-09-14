@@ -95,6 +95,10 @@ describe('DocPlaygroundComponent', () => {
           { name: 'color', type: 'select', value: 'danger', default: 'brand' },
         ],
       });
+      // `hienMacDinh` nay mặc định BẬT, nên test này phải tự tắt — nó kiểm
+      // đúng nhánh "ẩn thuộc tính trùng mặc định".
+      pg().hienMacDinh.set(false);
+      fixture.detectChanges();
       const html = pg().generatedCode();
       expect(html).toContain('color="danger"');
       expect(html).not.toContain('size=');
@@ -205,6 +209,9 @@ describe('DocPlaygroundComponent', () => {
         ],
       });
 
+      // `hienMacDinh` nay mặc định BẬT — test kiểm CẢ HAI nhánh nên phải tự
+      // tắt trước rồi mới bật lại.
+      pg().hienMacDinh.set(false);
       const tat = pg().generatedCode();
       expect(tat).toBe('<ol-button />');
 
@@ -264,6 +271,40 @@ describe('DocPlaygroundComponent', () => {
       // ĐỐI CHỨNG DƯƠNG: vẫn phải sinh ra dòng import
       expect(ts).toContain('@edmicro/olkit');
       expect(ts.match(/OlButton/g)?.length).toBe(2); // đúng 2: dòng import + imports[]
+    });
+  });
+
+  /**
+   * BUG-006 mục 4 / BUG-007 mục 5: người dùng yêu cầu code mẫu **hiện đủ giá
+   * trị mặc định**. Công tắc đã có và chạy đúng, chỉ là mặc định TẮT và nằm
+   * khuất dưới thanh tab code.
+   *
+   * Đổi mặc định sang BẬT: trang tài liệu nên cho thấy toàn bộ API và giá trị
+   * mặc định, người đọc tự tắt nếu muốn code gọn.
+   */
+  describe('hienMacDinh mặc định BẬT', () => {
+    // Phải khai `controls`: không có control thì không sinh thuộc tính nào,
+    // code ra `<ol-button />` dù bật hay tắt — lượt viết test đầu quên.
+    const BA_CONTROL = [
+      { name: 'size', type: 'select' as const, value: 'base', default: 'base' },
+      { name: 'color', type: 'select' as const, value: 'brand', default: 'brand' },
+    ];
+
+    it('mặc định bật, code sinh ra kèm giá trị mặc định', () => {
+      dat({ tag: 'ol-button', controls: BA_CONTROL });
+      expect(pg().hienMacDinh()).toBe(true);
+      const html = pg().generatedCode();
+      // ĐỐI CHỨNG DƯƠNG: phải sinh ra code, không rỗng
+      expect(html.length).toBeGreaterThan(10);
+      expect(html).toContain('color=');
+    });
+
+    it('tắt đi thì code gọn lại — công tắc vẫn chạy hai chiều', () => {
+      dat({ tag: 'ol-button', controls: BA_CONTROL });
+      const dai = pg().generatedCode().length;
+      pg().hienMacDinh.set(false);
+      fixture.detectChanges();
+      expect(pg().generatedCode().length).toBeLessThan(dai);
     });
   });
 });

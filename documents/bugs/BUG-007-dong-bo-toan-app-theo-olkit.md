@@ -264,7 +264,18 @@ hình vùng cụ thể — mọi phép đo hình học đều sạch.
 
 ---
 
-## 5. Playground: code mẫu phải hiện đủ giá trị mặc định
+## 5. ✅ ĐÃ LÀM — Playground hiện đủ giá trị mặc định
+
+> **Đã đổi `hienMacDinh` mặc định `false` -> `true`.** Công tắc vốn chạy đúng,
+> chỉ là mặc định tắt và nằm khuất dưới thanh tab code. Trang tài liệu nên cho
+> thấy toàn bộ API và giá trị mặc định; người đọc tự tắt nếu muốn code gọn.
+>
+> Đo DOM `/buttons` (cổng 4311, chốt chặn theme đạt): công tắc bật sẵn, mã mẫu
+> hiện đủ 8 thuộc tính kèm giá trị mặc định.
+>
+> Hai spec cũ giả định "mặc định tắt" đã sửa để tự đặt trạng thái thay vì dựa
+> vào mặc định.
+
 
 Công tắc **đã có và chạy đúng** ([doc-playground.component.html:186](../../src/app/common/doc-playground/doc-playground.component.html#L186)) — đo thật:
 
