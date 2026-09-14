@@ -90,7 +90,7 @@ console.log('icon tương phản thấp:', xau.length,           // phải 0
 
 ---
 
-## 2. `ol-carousel` không trượt — slide xếp chồng dọc, LỖI THƯ VIỆN NẶNG
+## 2. ✅ ĐÃ SỬA — `ol-carousel` không trượt, slide xếp chồng dọc
 
 ### Đo được `/carousel`
 
@@ -118,7 +118,30 @@ Cả 3: 0 slide đếm được, 0 ảnh
 
 Đây không phải lỗi CSS lặt vặt — **component chưa bao giờ trượt được**. `slideCount` phải truyền tay từ ngoài cũng là dấu hiệu: component không biết gì về nội dung nó chứa.
 
-### Sửa
+### ✅ Kết quả (đo DOM, cổng 4311, chốt chặn theme đạt)
+
+| | trước | sau |
+|---|---|---|
+| host carousel #0 | **58px** (cha 818px) | **753px** |
+| track | không có | có, `[data-track]` |
+| slide đếm được | **0** | **3**, mỗi slide rộng 753px = bề ngang host |
+| bấm Next | không đổi gì | slide dịch **−753px**, `translateX(0%)` → `-100%` |
+| bấm Previous | không đổi gì | về đúng 385px |
+
+Ba việc đã làm:
+1. Bọc `<ng-content />` trong track `flex transition-transform` dịch bằng
+   `translateX`, ép slide `[&>*]:w-full [&>*]:shrink-0` — slide do nơi gọi
+   chiếu vào nên component không sửa được class của chúng.
+2. Host `block w-full` — không có thì host co theo nội dung khi cha là `flex`.
+3. `slideCount` **tự đếm** con trong track, input chỉ để ghi đè.
+
+Một chi tiết nhỏ bị spec bắt: `'translateX(-' + idx*100 + '%)'` cho ra
+`translateX(-0%)` ở slide đầu. Ghép dấu trừ vào SỐ (`idx * -100`) thay vì vào
+chuỗi.
+
+Test 1216 → 1222 (6 test mới, gồm cả hai chiều của `slideCount` tự đếm).
+
+### Sửa (kế hoạch ban đầu)
 
 Viết lại phần hiển thị:
 

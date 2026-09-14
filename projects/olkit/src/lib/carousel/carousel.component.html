@@ -4,7 +4,21 @@
      nút-trên-ảnh. Các bậc số gray ở đây thuộc phần đó. -->
 <div class="relative w-full">
   <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
-    <ng-content />
+    <!--
+      Track trượt. Slide do NƠI GỌI chiếu vào nên component không sửa được
+      class của chúng — ép bề rộng qua biến thể con `[&>*]`, cùng kỹ thuật
+      `ol-button-group` dùng cho kích thước nút.
+
+      `<ng-content />` chỉ khai MỘT lần và nằm ngoài mọi `@if`: Angular chiếu
+      nội dung đúng một lần lúc khởi tạo, đặt trong khối điều kiện là mất ruột.
+    -->
+    <div
+      data-track
+      class="flex h-full transition-transform duration-300 ease-out [&>*]:w-full [&>*]:shrink-0"
+      [style.transform]="'translateX(' + activeIndex() * -100 + '%)'"
+    >
+      <ng-content />
+    </div>
   </div>
   @if (indicators()) {
     <div
