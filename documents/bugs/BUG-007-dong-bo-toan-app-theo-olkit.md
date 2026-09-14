@@ -170,7 +170,39 @@ console.log('dịch chuyển:', +(slide0.getBoundingClientRect().left - x0).toFi
 
 ---
 
-## 3. Màu thô khắp app — 2.700+ lượt trên 61 trang
+## 3. Màu thô khắp app — ✅ phần LIB xong, phần DOCS còn
+
+**Đã làm** (xem mục 3.1 và 3.4 bên dưới):
+
+| | trước | sau |
+|---|---|---|
+| màu thô trong LIB | 178 | **121** |
+| `dark:*-gray-N` trong lib | 51 | 46 → chart 40 xử 13 |
+| màu bậc số "lạ" trong lib | 73 | **48** |
+| màu thô `/dropdown` (DOM) | 114 | **54** |
+
+**Phần docs app còn lại — đã đo, chưa làm, có lý do:**
+
+`check:tokens:docs` hiện **ĐẠT** (491 lượt / 19 nhóm, không nhóm nào vượt
+ngưỡng). `/colors` 268 lượt `text-white` là **cố ý** — chữ trắng trên ô màu
+đậm, đúng như mục này ghi.
+
+**Thẻ thô thay component** (mục 5 của BUG-006, RA-SOAT mục 8): đo lại ra
+**430 thẻ**, nhưng phân tích kỹ thì:
+
+```
+222  nằm trong CHUỖI mã mẫu (.ts)  — người đọc copy, thẻ thô nhiều khi cố ý
+  2  mã chạy trong .ts
+216  mã chạy trong .html
+```
+
+Trong 216 thẻ mã chạy, đọc mẫu thật thì phần lớn là **nút bên trong khối demo**
+(ví dụ nút xoá trong dropdown demo, nút thanh công cụ breakpoint). Thay bằng
+`ol-button` sẽ **đổi hình dạng đang trưng bày** — đây là quyết định thiết kế
+từng ca, không thay máy móc được. Cần chốt riêng: khối demo nên dùng component
+thật hay giữ HTML thô cho gọn.
+
+### (Phân tích ban đầu)
 
 Quét class trong DOM thật (không phải grep file), đếm class màu thô: `bg-white`, `text-white`, `text-black`, và mọi bậc số `gray-500`, `purple-600`…
 
