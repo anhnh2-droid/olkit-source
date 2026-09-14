@@ -223,6 +223,10 @@ export class OlButton {
             'border-success',
             'hover:bg-success',
             'hover:text-white',
+            // Ở dark `bg-success` sáng lên (emerald-600 #009966) nên chữ trắng
+            // trên nền hover chỉ đạt 3.65. Cùng bệnh với `ol-alert` solid
+            // success — BUG-005 mục 6 dặn rà đúng chỗ này.
+            'dark:hover:text-fg-black',
             'active:bg-success-strong',
             'focus:ring-success-subtle',
           );

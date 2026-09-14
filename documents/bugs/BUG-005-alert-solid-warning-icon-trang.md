@@ -167,6 +167,25 @@ Chế độ tối: bật `.dark` rồi **chờ ≥ 800 ms** mới đọc màu. �
 - **Vitest** `alert.component.spec.ts`: với `variant="solid"`, khẳng định `iconClasses()` và `closeButtonClasses()` trả class chữ **tối** khi `type="warning"` và chữ **sáng** với 4 type còn lại. Đây là test chống tái phát đúng cho lỗi "sửa chữ quên icon".
 - **Playwright**: chạy chính phép đo mục 4 trên `/alerts`, sáng + tối, fail nếu có vi phạm.
 
-## 6. Rà chỗ khác cùng bệnh
+## 6. ✅ ĐÃ RÀ — tìm thêm một ca
+
+Quét `text-white` ép vô điều kiện trên nền do `type`/`color` quyết định, trong
+toàn lib. Ra thêm **một ca thật**: nhánh **outline** của `success`/`green` ở
+`ol-button` dùng `hover:bg-success` + `hover:text-white` — ở dark nền hover
+sáng lên nên chữ trắng chỉ đạt 3.65. Đã thêm `dark:hover:text-fg-black`.
+
+Các chỗ khác đo ra KHÔNG dính, có số đo ở chế độ tối:
+
+| nền | chữ trắng | kết luận |
+|---|---|---|
+| `bg-brand` (banner brand) | **5.35** | đạt |
+| `bg-gray-900` (banner dark) | **17.75** | đạt |
+| `bg-success` | **3.65** | dính — đã xử hết mọi nơi dùng |
+
+`ol-badge`, `ol-toast` không có `text-white` nào trên nền màu.
+`ol-button color="warning"` không tồn tại (chỉ `yellow`/`warning` outline, nền
+trong suốt).
+
+### (Hướng dẫn rà ban đầu)
 
 `grep -rn "text-white" projects/olkit/src/lib` — mọi chỗ ép chữ trắng vô điều kiện trên nền do `type`/`color` quyết định đều có nguy cơ y hệt. Ưu tiên kiểm `ol-badge`, `ol-banner`, `ol-toast`, `ol-button color="warning"` nếu có. Đo bằng script mục 4, mở rộng selector.

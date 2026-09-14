@@ -314,3 +314,36 @@ describe('OlButton — dark:*-gray còn lại', () => {
     expect(c).not.toMatch(/dark:hover:bg-gray-\d/);
   });
 });
+
+/**
+ * BUG-005 mục 6 dặn rà "mọi chỗ ép chữ trắng vô điều kiện trên nền do
+ * type/color quyết định". Quét ra một ca nữa: nhánh **outline** của
+ * `success`/`green` dùng `hover:bg-success` + `hover:text-white`.
+ *
+ * Cùng bệnh với `ol-alert` solid success: ở dark `bg-success` SÁNG LÊN
+ * (emerald-600 #009966 vs sáng emerald-700 #007A55) nên chữ trắng trên nền
+ * hover chỉ đạt **3.65**, trong khi chữ tối đạt 5.75.
+ *
+ * `danger` outline KHÔNG dính: `bg-danger` ở dark vẫn tối (trắng 6.03).
+ */
+describe('OlButton outline — hover success cũng lật chữ ở dark', () => {
+  const cls = (color: string) => {
+    const f = TestBed.createComponent(OlButton);
+    f.componentRef.setInput('color', color);
+    f.componentRef.setInput('outline', true);
+    f.detectChanges();
+    return f.componentInstance.buttonClasses();
+  };
+
+  it('success outline: hover ở dark dùng chữ tối', () => {
+    const c = cls('success');
+    // ĐỐI CHỨNG DƯƠNG: phải đọc ra class
+    expect(c.length).toBeGreaterThan(0);
+    expect(c).toContain('hover:text-white');
+    expect(c).toContain('dark:hover:text-fg-black');
+  });
+
+  it('danger outline KHÔNG lật — nền hover tối ở cả hai chế độ', () => {
+    expect(cls('danger')).not.toContain('dark:hover:text-fg-black');
+  });
+});
