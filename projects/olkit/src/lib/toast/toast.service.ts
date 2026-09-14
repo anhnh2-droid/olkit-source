@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { Toast, ToastConfig, ToastPosition } from './ol-toast.interface';
+import { Toast, ToastConfig, ToastPosition } from './toast.interface';
 
 @Service()
 export class OlToastService {

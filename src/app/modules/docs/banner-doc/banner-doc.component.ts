@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlBannerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlBanner, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -22,7 +22,7 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    OlBannerComponent,
+    OlBanner,
     ButtonComponent,
     DocExampleComponent,
     DocApiTableComponent,
@@ -172,12 +172,12 @@ localStorage.removeItem('ol-banner-dismissed-maintenance-2024-09');`;
 </ol-banner>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <ol-banner>
       Ôn Luyện ra mắt kho học liệu số mới
@@ -187,12 +187,12 @@ import { OlBannerComponent } from '@edmicro/olkit';
 export class BannerDemoComponent {}`;
 
   readonly variantsTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-variants-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <div class="space-y-3">
       <ol-banner variant="brand">Thông báo với màu brand</ol-banner>
@@ -206,12 +206,12 @@ import { OlBannerComponent } from '@edmicro/olkit';
 export class BannerVariantsDemoComponent {}`;
 
   readonly positionsTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-positions-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <ol-banner position="top-sticky" variant="brand">Sticky khi scroll</ol-banner>
     <ol-banner position="inline" variant="subtle">Trong flow content</ol-banner>
@@ -220,12 +220,12 @@ import { OlBannerComponent } from '@edmicro/olkit';
 export class BannerPositionsDemoComponent {}`;
 
   readonly withBadgeTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-badge-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <ol-banner
       variant="gradient"
@@ -239,12 +239,12 @@ import { OlBannerComponent } from '@edmicro/olkit';
 export class BannerBadgeDemoComponent {}`;
 
   readonly withCtaTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-cta-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <ol-banner variant="warning" position="inline">
       <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
@@ -257,12 +257,12 @@ import { OlBannerComponent } from '@edmicro/olkit';
 export class BannerCtaDemoComponent {}`;
 
   readonly persistenceTs = `import { Component, signal } from '@angular/core';
-import { OlBannerComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlBanner, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-persistence-demo',
   standalone: true,
-  imports: [OlBannerComponent, ButtonComponent],
+  imports: [OlBanner, ButtonComponent],
   template: \`
     @if (showBanner()) {
       <ol-banner
@@ -280,12 +280,12 @@ export class BannerPersistenceDemoComponent {
 }`;
 
   readonly nonDismissibleTs = `import { Component } from '@angular/core';
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-banner-nondismissible-demo',
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
   template: \`
     <ol-banner variant="dark" position="inline" [dismissible]="false">
       🎉 Chúc mừng năm học mới 2024-2025!

@@ -8,7 +8,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
-import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
+import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
 import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';

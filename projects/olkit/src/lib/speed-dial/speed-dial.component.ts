@@ -11,14 +11,14 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import { OlTooltipDirective } from '../tooltip/ol-tooltip.directive';
+import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import {
   SpeedDialAction,
   SpeedDialColor,
   SpeedDialDirection,
   SpeedDialTrigger,
   SpeedDialType,
-} from './ol-speed-dial.interface';
+} from './speed-dial.interface';
 
 /**
  * Màu nút chính. Figma `ol-speed-dial-examples` (#1149:84847) KHÔNG có trục
@@ -49,7 +49,7 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
     `,
   ],
 })
-export class OlSpeedDialComponent {
+export class OlSpeedDial {
   private readonly elementRef = inject(ElementRef);
 
   // Inputs

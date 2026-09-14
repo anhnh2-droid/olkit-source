@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import { Toast } from './ol-toast.interface';
+import { Toast } from './toast.interface';
 
 /**
  * Bảng màu theo ol-toast trên Figma. Hai loại có màu trạng thái là Warning
@@ -60,14 +60,14 @@ const ICON_CLASSES: Record<string, string> = {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, IconComponent],
-  templateUrl: './ol-toast.component.html',
+  templateUrl: './toast.component.html',
   styles: [
     `
       @import '../shared/styles/animations.css';
     `,
   ],
 })
-export class OlToastComponent implements OnInit, OnDestroy {
+export class OlToast implements OnInit, OnDestroy {
   config = input.required<Toast>();
 
   /**

@@ -13,11 +13,11 @@
 | Component | File Path | Animation Type | Complexity |
 |-----------|-----------|----------------|------------|
 | **BackdropComponent** | `projects/olkit/src/lib/shared/overlay/backdrop.component.ts` | fade in/out | Đơn giản |
-| **OlBannerComponent** | `projects/olkit/src/lib/banner/ol-banner.component.ts` | slide down | Đơn giản |
-| **OlAlertComponent** | `projects/olkit/src/lib/alert/ol-alert.component.ts` | fade out | Đơn giản |
-| **OlToastComponent** | `projects/olkit/src/lib/toast/ol-toast.component.ts` | slide in from right | Trung bình |
-| **OlSpeedDialComponent** | `projects/olkit/src/lib/speed-dial/speed-dial.component.ts` | menu scale | Trung bình |
-| **OlTooltipComponent** | `projects/olkit/src/lib/tooltip/ol-tooltip.component.ts` | fade in | Đơn giản |
+| **OlBanner** | `projects/olkit/src/lib/banner/ol-banner.component.ts` | slide down | Đơn giản |
+| **OlAlert** | `projects/olkit/src/lib/alert/ol-alert.component.ts` | fade out | Đơn giản |
+| **OlToast** | `projects/olkit/src/lib/toast/ol-toast.component.ts` | slide in from right | Trung bình |
+| **OlSpeedDial** | `projects/olkit/src/lib/speed-dial/speed-dial.component.ts` | menu scale | Trung bình |
+| **OlTooltip** | `projects/olkit/src/lib/tooltip/ol-tooltip.component.ts` | fade in | Đơn giản |
 | **DropdownComponent** | `projects/olkit/src/lib/dropdown/dropdown.component.ts` | Không có animation | N/A |
 
 ### Utility file cần refactor
@@ -57,7 +57,7 @@ trigger('fadeInOut', [
 
 ---
 
-### 2. OlBannerComponent
+### 2. OlBanner
 **Animation hiện tại:**
 ```typescript
 trigger('slideDown', [
@@ -90,7 +90,7 @@ trigger('slideDown', [
 
 ---
 
-### 3. OlAlertComponent
+### 3. OlAlert
 **Animation hiện tại:**
 ```typescript
 trigger('fadeOut', [
@@ -112,7 +112,7 @@ trigger('fadeOut', [
 
 ---
 
-### 4. OlToastComponent
+### 4. OlToast
 **Animation hiện tại:**
 ```typescript
 trigger('slideIn', [
@@ -145,7 +145,7 @@ trigger('slideIn', [
 
 ---
 
-### 5. OlSpeedDialComponent
+### 5. OlSpeedDial
 **Animation hiện tại:**
 ```typescript
 trigger('menuAnimation', [
@@ -178,7 +178,7 @@ trigger('menuAnimation', [
 
 ---
 
-### 6. OlTooltipComponent
+### 6. OlTooltip
 **Animation hiện tại:**
 ```typescript
 fadeIn(150) // from animation.utils.ts
@@ -237,27 +237,27 @@ File này chứa 337 dòng helper functions. Cần refactor thành CSS utility c
 - Thêm `animate.enter="fade-in"` và `animate.leave="fade-out"`
 - Xóa import `@angular/animations`
 
-### ✅ Task 3: Migrate OlBannerComponent
+### ✅ Task 3: Migrate OlBanner
 - Xóa `animations: [slideDown]`
 - Thêm `animate.enter="slide-down-enter"` và `animate.leave="slide-down-leave"`
 - Xóa trigger definition
 
-### ✅ Task 4: Migrate OlAlertComponent
+### ✅ Task 4: Migrate OlAlert
 - Xóa `animations: [fadeOut]`
 - Thêm `animate.leave="alert-fade-out"`
 - Update dismiss logic nếu cần
 
-### ✅ Task 5: Migrate OlToastComponent
+### ✅ Task 5: Migrate OlToast
 - Xóa `animations: [slideIn]`
 - Thêm `animate.enter="toast-slide-enter"` và `animate.leave="toast-slide-leave"`
 - Verify progress bar animation không bị ảnh hưởng
 
-### ✅ Task 6: Migrate OlSpeedDialComponent
+### ✅ Task 6: Migrate OlSpeedDial
 - Xóa `animations: [menuAnimation]`
 - Thêm `animate.enter="menu-scale-enter"` và `animate.leave="menu-scale-leave"`
 - Test hover và click triggers
 
-### ✅ Task 7: Migrate OlTooltipComponent
+### ✅ Task 7: Migrate OlTooltip
 - Xóa `animations: [fadeIn(150)]`
 - Thêm `animate.enter="tooltip-fade-enter"`
 - Xóa import animation.utils
@@ -341,11 +341,11 @@ projects/olkit/src/lib/shared/styles/
 
 - [ ] Task 1: Tạo file CSS animations
 - [ ] Task 2: Migrate BackdropComponent
-- [ ] Task 3: Migrate OlBannerComponent
-- [ ] Task 4: Migrate OlAlertComponent
-- [ ] Task 5: Migrate OlToastComponent
-- [ ] Task 6: Migrate OlSpeedDialComponent
-- [ ] Task 7: Migrate OlTooltipComponent
+- [ ] Task 3: Migrate OlBanner
+- [ ] Task 4: Migrate OlAlert
+- [ ] Task 5: Migrate OlToast
+- [ ] Task 6: Migrate OlSpeedDial
+- [ ] Task 7: Migrate OlTooltip
 - [ ] Task 8: Refactor animation.utils.ts
 - [ ] Task 9: Xóa @angular/animations imports
 - [ ] Task 10: Test và verify

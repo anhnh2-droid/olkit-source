@@ -1,3 +1,3 @@
 export * from './speed-dial.component';
-export * from './ol-speed-dial-item.component';
-export * from './ol-speed-dial.interface';
+export * from './speed-dial-item.component';
+export * from './speed-dial.interface';

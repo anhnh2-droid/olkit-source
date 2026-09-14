@@ -38,7 +38,7 @@ import { NgStyle } from '@angular/common';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OlSkeletonComponent {
+export class OlSkeleton {
   /**
    * Loại skeleton
    * - text: Thanh ngang cho text line

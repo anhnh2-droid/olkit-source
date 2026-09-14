@@ -78,7 +78,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
   selector: 'ol-banner',
   standalone: true,
   imports: [CommonModule, IconComponent],
-  templateUrl: './ol-banner.component.html',
+  templateUrl: './banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
@@ -86,7 +86,7 @@ const BADGE_CLASSES: Record<BannerVariant, string> = {
     `,
   ],
 })
-export class OlBannerComponent implements OnInit {
+export class OlBanner implements OnInit {
   // Inputs
   readonly variant = input<BannerVariant>('brand');
   readonly position = input<BannerPosition>('top-sticky');

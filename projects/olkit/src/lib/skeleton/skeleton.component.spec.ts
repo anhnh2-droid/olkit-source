@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlSkeletonComponent } from './ol-skeleton.component';
+import { OlSkeleton } from './skeleton.component';
 
-describe('OlSkeletonComponent', () => {
-  let component: OlSkeletonComponent;
-  let fixture: ComponentFixture<OlSkeletonComponent>;
+describe('OlSkeleton', () => {
+  let component: OlSkeleton;
+  let fixture: ComponentFixture<OlSkeleton>;
   let compiled: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlSkeletonComponent],
+      imports: [OlSkeleton],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlSkeletonComponent);
+    fixture = TestBed.createComponent(OlSkeleton);
     component = fixture.componentInstance;
     compiled = fixture.nativeElement;
     fixture.detectChanges();

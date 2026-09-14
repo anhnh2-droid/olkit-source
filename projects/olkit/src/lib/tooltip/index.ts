@@ -1,2 +1,2 @@
-export { OlTooltipDirective } from './ol-tooltip.directive';
-export { OlTooltipComponent } from './ol-tooltip.component';
+export { OlTooltipDirective } from './tooltip.directive';
+export { OlTooltip } from './tooltip.component';

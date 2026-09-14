@@ -75,7 +75,7 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OlSpinnerComponent {
+export class OlSpinner {
   /**
    * Variant của spinner
    * - circle: Vòng tròn xoay với viền khuyết (default)

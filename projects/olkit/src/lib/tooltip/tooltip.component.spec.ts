@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlTooltipComponent } from './ol-tooltip.component';
+import { OlTooltip } from './tooltip.component';
 import { Component, signal } from '@angular/core';
 
 @Component({
@@ -12,7 +12,7 @@ import { Component, signal } from '@angular/core';
     />
   `,
   standalone: true,
-  imports: [OlTooltipComponent],
+  imports: [OlTooltip],
 })
 class TestHostComponent {
   content = signal('Test content');
@@ -21,7 +21,7 @@ class TestHostComponent {
   arrow = signal(true);
 }
 
-describe('OlTooltipComponent', () => {
+describe('OlTooltip', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
 

@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlBannerComponent } from './ol-banner.component';
+import { OlBanner } from './banner.component';
 import { IconComponent } from '../icon/icon.component';
 
-describe('OlBannerComponent', () => {
+describe('OlBanner', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
   // Angular không dùng được. Thay bằng fake timers của Vitest.
   beforeEach(() => {
@@ -14,15 +14,15 @@ describe('OlBannerComponent', () => {
     vi.useRealTimers();
   });
 
-  let component: OlBannerComponent;
-  let fixture: ComponentFixture<OlBannerComponent>;
+  let component: OlBanner;
+  let fixture: ComponentFixture<OlBanner>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlBannerComponent],
+      imports: [OlBanner],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlBannerComponent);
+    fixture = TestBed.createComponent(OlBanner);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -252,7 +252,7 @@ describe('OlBannerComponent', () => {
     it('should hide banner on init if previously dismissed', () => {
       localStorage.setItem('ol-banner-dismissed-test-banner-2', 'true');
 
-      const newFixture = TestBed.createComponent(OlBannerComponent);
+      const newFixture = TestBed.createComponent(OlBanner);
       newFixture.componentRef.setInput('storageKey', 'test-banner-2');
       newFixture.detectChanges();
 
@@ -260,7 +260,7 @@ describe('OlBannerComponent', () => {
     });
 
     it('should show banner on init if not previously dismissed', () => {
-      const newFixture = TestBed.createComponent(OlBannerComponent);
+      const newFixture = TestBed.createComponent(OlBanner);
       newFixture.componentRef.setInput('storageKey', 'new-banner');
       newFixture.detectChanges();
 
@@ -285,7 +285,7 @@ describe('OlBannerComponent', () => {
         throw new Error('SecurityError');
       });
 
-      const newFixture = TestBed.createComponent(OlBannerComponent);
+      const newFixture = TestBed.createComponent(OlBanner);
       newFixture.componentRef.setInput('storageKey', 'error-banner');
 
       expect(() => {
@@ -298,7 +298,7 @@ describe('OlBannerComponent', () => {
 
   describe('Content Projection', () => {
     it('should project default content', () => {
-      const testFixture = TestBed.createComponent(OlBannerComponent);
+      const testFixture = TestBed.createComponent(OlBanner);
       const compiled = testFixture.nativeElement as HTMLElement;
       testFixture.detectChanges();
 
@@ -307,7 +307,7 @@ describe('OlBannerComponent', () => {
     });
 
     it('should project CTA button content', () => {
-      const testFixture = TestBed.createComponent(OlBannerComponent);
+      const testFixture = TestBed.createComponent(OlBanner);
       const compiled = testFixture.nativeElement as HTMLElement;
       testFixture.detectChanges();
 

@@ -156,18 +156,18 @@ export class DocPlaygroundComponent {
    *
    * Đo bằng chính TypeScript: `import { AlertComponent } from '@edmicro/olkit'`
    * cho `TS2724: has no exported member named 'AlertComponent'. Did you mean
-   * 'OlAlertComponent'?`. Trang `/alerts` đang hiện đúng dòng import hỏng đó.
+   * 'OlAlert'?`. Trang `/alerts` đang hiện đúng dòng import hỏng đó.
    */
   private static readonly TEN_CLASS_RIENG: Record<string, string> = {
     'ol-accordion': 'OlAccordion',
     'ol-accordion-item': 'OlAccordionItem',
-    'ol-alert': 'OlAlertComponent',
-    'ol-banner': 'OlBannerComponent',
-    'ol-skeleton': 'OlSkeletonComponent',
-    'ol-speed-dial': 'OlSpeedDialComponent',
-    'ol-toast': 'OlToastComponent',
-    'ol-toast-container': 'OlToastContainerComponent',
-    'ol-tooltip-internal': 'OlTooltipComponent',
+    'ol-alert': 'OlAlert',
+    'ol-banner': 'OlBanner',
+    'ol-skeleton': 'OlSkeleton',
+    'ol-speed-dial': 'OlSpeedDial',
+    'ol-toast': 'OlToast',
+    'ol-toast-container': 'OlToastContainer',
+    'ol-tooltip-internal': 'OlTooltip',
   };
 
   /** Tên class Angular suy từ selector: ol-icon-shape -> IconShapeComponent. */

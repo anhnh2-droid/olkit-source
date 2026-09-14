@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import { OlTooltipDirective } from '../tooltip/ol-tooltip.directive';
-import { SpeedDialType } from './ol-speed-dial.interface';
+import { OlTooltipDirective } from '../tooltip/tooltip.directive';
+import { SpeedDialType } from './speed-dial.interface';
 
 @Component({
   selector: 'ol-speed-dial-item',
@@ -49,7 +49,7 @@ import { SpeedDialType } from './ol-speed-dial.interface';
     }
   `,
 })
-export class OlSpeedDialItemComponent {
+export class OlSpeedDialItem {
   label = input.required<string>();
   icon = input<string>();
   tooltip = input<string>();

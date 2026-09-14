@@ -11,7 +11,7 @@ import {
   EnvironmentInjector,
   effect,
 } from '@angular/core';
-import { OlTooltipComponent } from './ol-tooltip.component';
+import { OlTooltip } from './tooltip.component';
 import { PositioningService } from '../shared/services/positioning.service';
 
 /**
@@ -61,7 +61,7 @@ export class OlTooltipDirective implements OnDestroy {
   private showTimeout?: ReturnType<typeof setTimeout>;
   private hideTimeout?: ReturnType<typeof setTimeout>;
   private touchTimeout?: ReturnType<typeof setTimeout>;
-  private tooltipComponent?: ComponentRef<OlTooltipComponent>;
+  private tooltipComponent?: ComponentRef<OlTooltip>;
   private tooltipElement?: HTMLElement;
   private cleanupAutoUpdate?: () => void;
   private tooltipId = `ol-tooltip-${Math.random().toString(36).substr(2, 9)}`;
@@ -215,7 +215,7 @@ export class OlTooltipDirective implements OnDestroy {
     }
 
     // Create tooltip component
-    this.tooltipComponent = createComponent(OlTooltipComponent, {
+    this.tooltipComponent = createComponent(OlTooltip, {
       environmentInjector: this.injector,
     });
 

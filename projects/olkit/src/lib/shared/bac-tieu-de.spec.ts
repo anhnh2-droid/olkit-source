@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { OlAlertComponent } from '../alert/ol-alert.component';
+import { OlAlert } from '../alert/alert.component';
 import { ChartComponent } from '../chart/chart.component';
 
 /**
@@ -26,7 +26,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
     [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
 
   it('ol-alert đổi được bậc, mặc định vẫn là H4', () => {
-    const f = TestBed.createComponent(OlAlertComponent);
+    const f = TestBed.createComponent(OlAlert);
     f.componentRef.setInput('title', 'Cảnh báo');
     f.detectChanges();
     // ĐỐI CHỨNG DƯƠNG: mặc định phải render ra tiêu đề, không phải rỗng

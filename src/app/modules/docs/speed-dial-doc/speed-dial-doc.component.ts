@@ -6,8 +6,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  OlSpeedDialComponent,
-  OlSpeedDialItemComponent,
+  OlSpeedDial,
+  OlSpeedDialItem,
   SpeedDialAction,
   SpeedDialDirection,
   SpeedDialType,
@@ -29,8 +29,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    OlSpeedDialComponent,
-    OlSpeedDialItemComponent,
+    OlSpeedDial,
+    OlSpeedDialItem,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -130,12 +130,12 @@ export class SpeedDialDocComponent {
 ></ol-speed-dial>`;
 
   readonly basicTs = `import { Component, inject } from '@angular/core';
-import { OlSpeedDialComponent, SpeedDialAction, OlToastService } from '@edmicro/olkit';
+import { OlSpeedDial, SpeedDialAction, OlToastService } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-speed-dial-basic-demo',
   standalone: true,
-  imports: [OlSpeedDialComponent],
+  imports: [OlSpeedDial],
   templateUrl: './speed-dial-basic-demo.html',
 })
 export class SpeedDialBasicDemoComponent {

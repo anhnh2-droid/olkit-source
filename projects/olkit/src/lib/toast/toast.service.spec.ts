@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { OlToastService } from './ol-toast.service';
+import { OlToastService } from './toast.service';
 
 describe('OlToastService', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của

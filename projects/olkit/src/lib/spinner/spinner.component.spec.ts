@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlSpinnerComponent } from './ol-spinner.component';
+import { OlSpinner } from './spinner.component';
 import { DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 
-describe('OlSpinnerComponent', () => {
-  let component: OlSpinnerComponent;
-  let fixture: ComponentFixture<OlSpinnerComponent>;
+describe('OlSpinner', () => {
+  let component: OlSpinner;
+  let fixture: ComponentFixture<OlSpinner>;
   let compiled: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlSpinnerComponent],
+      imports: [OlSpinner],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlSpinnerComponent);
+    fixture = TestBed.createComponent(OlSpinner);
     component = fixture.componentInstance;
     compiled = fixture.nativeElement;
     fixture.detectChanges();

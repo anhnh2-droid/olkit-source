@@ -167,12 +167,12 @@ export class ToastDocComponent {
   readonly setupTs = `// app.ts
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { OlToastContainerComponent } from '@edmicro/olkit';
+import { OlToastContainer } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, OlToastContainerComponent],
+  imports: [RouterOutlet, OlToastContainer],
   templateUrl: './app.html',
 })
 export class App {}`;

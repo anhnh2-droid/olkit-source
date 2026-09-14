@@ -29,19 +29,19 @@ describe('DocPlaygroundComponent', () => {
     /**
      * Chín selector giữ tiền tố `Ol` trong tên class. Luật suy
      * `ol-alert -> AlertComponent` sinh ra tên KHÔNG tồn tại; TypeScript báo
-     * `TS2724 ... Did you mean 'OlAlertComponent'?`. Người dùng copy code từ
+     * `TS2724 ... Did you mean 'OlAlert'?`. Người dùng copy code từ
      * playground về sẽ lỗi build, mà trang docs vẫn xanh.
      */
     const RIENG: [string, string][] = [
       ['ol-accordion', 'OlAccordion'],
       ['ol-accordion-item', 'OlAccordionItem'],
-      ['ol-alert', 'OlAlertComponent'],
-      ['ol-banner', 'OlBannerComponent'],
-      ['ol-skeleton', 'OlSkeletonComponent'],
-      ['ol-speed-dial', 'OlSpeedDialComponent'],
-      ['ol-toast', 'OlToastComponent'],
-      ['ol-toast-container', 'OlToastContainerComponent'],
-      ['ol-tooltip-internal', 'OlTooltipComponent'],
+      ['ol-alert', 'OlAlert'],
+      ['ol-banner', 'OlBanner'],
+      ['ol-skeleton', 'OlSkeleton'],
+      ['ol-speed-dial', 'OlSpeedDial'],
+      ['ol-toast', 'OlToast'],
+      ['ol-toast-container', 'OlToastContainer'],
+      ['ol-tooltip-internal', 'OlTooltip'],
     ];
 
     it.each(RIENG)('%s dùng tên class thật %s', (tag, ten) => {
@@ -53,7 +53,7 @@ describe('DocPlaygroundComponent', () => {
 
     /**
      * Đối chứng âm. Phải khoá theo RANH GIỚI từ: `'AlertComponent }'` là chuỗi
-     * con của `'OlAlertComponent }'` nên `toContain` báo sai — cùng họ bẫy
+     * con của `'OlAlert }'` nên `toContain` báo sai — cùng họ bẫy
      * "kiểm chuỗi thô" đã ghi ở [[kiem-class-sinh-css-bang-chuoi-tho]].
      */
     it('không sinh tên suy sai cho ol-alert', () => {
@@ -62,7 +62,7 @@ describe('DocPlaygroundComponent', () => {
       expect(ts).not.toMatch(/\bimport \{ AlertComponent \}/);
       expect(ts).not.toMatch(/\bimports: \[AlertComponent\]/);
       // và đối chứng dương đi kèm: tên đúng phải có mặt
-      expect(ts).toMatch(/\bimport \{ OlAlertComponent \}/);
+      expect(ts).toMatch(/\bimport \{ OlAlert \}/);
     });
 
     /** Đối chứng dương: luật suy vẫn đúng cho phần lớn selector còn lại. */

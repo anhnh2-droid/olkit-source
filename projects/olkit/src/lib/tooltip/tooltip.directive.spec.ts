@@ -2,7 +2,7 @@ import type { Mocked } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, DebugElement, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
-import { OlTooltipDirective } from './ol-tooltip.directive';
+import { OlTooltipDirective } from './tooltip.directive';
 import { PositioningService } from '../shared/services/positioning.service';
 
 @Component({

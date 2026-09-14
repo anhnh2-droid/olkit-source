@@ -63,10 +63,10 @@ const RADIUS: Record<AlertRounded, string> = {
   selector: 'ol-alert',
   standalone: true,
   imports: [CommonModule, IconComponent],
-  templateUrl: './ol-alert.component.html',
+  templateUrl: './alert.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OlAlertComponent {
+export class OlAlert {
   readonly type = input<AlertType>('info');
 
   /**

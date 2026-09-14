@@ -75,7 +75,7 @@ graph TD
 5. **Dismissible Alert**: Có nút [X] góc phải cho phép người dùng tắt thông báo kèm hiệu ứng trượt mờ dần (`fade-out`).
 6. **Card / Rich Content Alert**: Chứa tiêu đề lớn, mô tả dài, danh sách lưu ý dạng bullet point và cụm 2 nút hành động (Ví dụ: *"Nâng cấp tài khoản"* & *"Để sau"*).
 
-### 2.3. Bảng Thuộc Tính & API (`OlAlertComponent`)
+### 2.3. Bảng Thuộc Tính & API (`OlAlert`)
 
 | Thuộc tính (Input) | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -246,7 +246,7 @@ graph TD
 4. **Floating Marketing Banner**: Nổi góc đáy màn hình với bo góc lớn và bóng đổ `shadow-2xl`.
 5. **Dismiss Persistence**: Lưu trạng thái đã tắt vào `localStorage` theo key để không hiển thị lại cho cùng một phiên người dùng.
 
-### 4.3. Bảng Thuộc Tính & API (`OlBannerComponent`)
+### 4.3. Bảng Thuộc Tính & API (`OlBanner`)
 
 | Thuộc tính (Input) | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -462,7 +462,7 @@ Vòng quay tải dùng để thông báo trạng thái hệ thống đang chờ 
    - `lg`: `36px` (`w-9 h-9`) - Tải bảng dữ liệu.
    - `xl`: `48px` (`w-12 h-12`) - Tải toàn trang (Full Page Loader).
 
-### 9.3. Bảng Thuộc Tính & API (`OlSpinnerComponent`)
+### 9.3. Bảng Thuộc Tính & API (`OlSpinner`)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -485,7 +485,7 @@ Khung chờ giữ nguyên bố cục cấu trúc giao diện tương lai bằng 
 3. **Skeleton Card (Thẻ bài giảng)**: Khối hình chữ nhật ảnh bìa + 2 dòng tiêu đề + nút bấm bên dưới.
 4. **Skeleton Table Rows**: Các dòng bảng giả lập giữ đúng số cột thực tế để chống giật bố cục (CLS - Cumulative Layout Shift).
 
-### 10.3. Bảng Thuộc Tính & API (`OlSkeletonComponent`)
+### 10.3. Bảng Thuộc Tính & API (`OlSkeleton`)
 
 | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -556,7 +556,7 @@ graph TD
    - `trigger="hover"`: Rê chuột để bung tỏa mượt mà.
 4. **Biến đổi Icon**: Khi mở, icon dấu cộng `+` tự động xoay `rotate-45` biến thành dấu nhân `x` để đóng.
 
-### 12.3. Bảng Thuộc Tính & API (`OlSpeedDialComponent` & `OlSpeedDialItemComponent`)
+### 12.3. Bảng Thuộc Tính & API (`OlSpeedDial` & `OlSpeedDialItem`)
 
 | Thành phần | Thuộc tính | Kiểu dữ liệu | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- | :--- |
@@ -845,7 +845,7 @@ src/app/modules/docs/spinner-doc/
 **Đặc điểm:** Service-based, queue management, auto-dismiss, stacking.
 
 **Checklist:**
-- [ ] Component: `OlToastComponent`
+- [ ] Component: `OlToast`
 - [ ] Service: `OlToastService` với singleton
 - [ ] Types: `success`, `danger`, `warning`, `info`, `neutral`
 - [ ] Positions: `top-right`, `top-left`, `top-center`, `bottom-right`, `bottom-left`, `bottom-center`
@@ -1220,7 +1220,7 @@ Viết unit tests cho tất cả 11 components.
 
 **Example Test Suite:**
 ```typescript
-describe('OlAlertComponent', () => {
+describe('OlAlert', () => {
   it('should render with default props', () => {});
   it('should apply correct color class based on type', () => {});
   it('should show/hide icon based on icon prop', () => {});

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSpinner, ButtonComponent, IconComponent } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -19,7 +19,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    OlSpinnerComponent,
+    OlSpinner,
     ButtonComponent,
     IconComponent,
     DocExampleComponent,
@@ -73,12 +73,12 @@ export class SpinnerDocComponent {
 
   // TS Code Snippets
   readonly sizesTs = `import { Component } from '@angular/core';
-import { OlSpinnerComponent } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-spinner-sizes-demo',
   standalone: true,
-  imports: [OlSpinnerComponent],
+  imports: [OlSpinner],
   template: \`
     <div class="flex items-center gap-6">
       <ol-spinner size="xs" color="brand" />
@@ -92,12 +92,12 @@ import { OlSpinnerComponent } from '@edmicro/olkit';
 export class SpinnerSizesDemoComponent {}`;
 
   readonly colorsTs = `import { Component } from '@angular/core';
-import { OlSpinnerComponent } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-spinner-colors-demo',
   standalone: true,
-  imports: [OlSpinnerComponent],
+  imports: [OlSpinner],
   template: \`
     <div class="flex items-center gap-6">
       <ol-spinner size="md" color="brand" />
@@ -111,12 +111,12 @@ import { OlSpinnerComponent } from '@edmicro/olkit';
 export class SpinnerColorsDemoComponent {}`;
 
   readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
-import { OlSpinnerComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlSpinner, ButtonComponent } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-loading-demo',
   standalone: true,
-  imports: [OlSpinnerComponent, ButtonComponent],
+  imports: [OlSpinner, ButtonComponent],
   template: \`
     <ol-button color="brand" size="base" [disabled]="loading()" (btnClick)="submit()">
       @if (loading()) {

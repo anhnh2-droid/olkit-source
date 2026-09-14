@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlToastComponent } from './ol-toast.component';
-import { OlToastService } from './ol-toast.service';
-import { ToastPosition } from './ol-toast.interface';
+import { OlToast } from './toast.component';
+import { OlToastService } from './toast.service';
+import { ToastPosition } from './toast.interface';
 
 @Component({
   selector: 'ol-toast-container',
   standalone: true,
-  imports: [CommonModule, OlToastComponent],
+  imports: [CommonModule, OlToast],
   template: `
     @for (position of positions; track position) {
       <div [class]="getContainerClasses(position)">
@@ -28,7 +28,7 @@ import { ToastPosition } from './ol-toast.interface';
     `,
   ],
 })
-export class OlToastContainerComponent {
+export class OlToastContainer {
   toastService = inject(OlToastService);
 
   positions: ToastPosition[] = [

@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlAlertComponent } from './ol-alert.component';
+import { OlAlert } from './alert.component';
 import { Component } from '@angular/core';
 import { OlIconService } from '../icon/icon.service';
 import { firstValueFrom } from 'rxjs';
 
-describe('OlAlertComponent', () => {
+describe('OlAlert', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
   // Angular không dùng được. Thay bằng fake timers của Vitest.
   beforeEach(() => {
@@ -16,16 +16,16 @@ describe('OlAlertComponent', () => {
     vi.useRealTimers();
   });
 
-  let component: OlAlertComponent;
-  let fixture: ComponentFixture<OlAlertComponent>;
+  let component: OlAlert;
+  let fixture: ComponentFixture<OlAlert>;
   let compiled: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlAlertComponent],
+      imports: [OlAlert],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlAlertComponent);
+    fixture = TestBed.createComponent(OlAlert);
     component = fixture.componentInstance;
     compiled = fixture.nativeElement;
     fixture.detectChanges();
@@ -409,7 +409,7 @@ describe('OlAlertComponent', () => {
       @Component({
         template: `<ol-alert>Alert message content</ol-alert>`,
         standalone: true,
-        imports: [OlAlertComponent],
+        imports: [OlAlert],
       })
       class TestComponent {}
 
@@ -431,7 +431,7 @@ describe('OlAlertComponent', () => {
           </ol-alert>
         `,
         standalone: true,
-        imports: [OlAlertComponent],
+        imports: [OlAlert],
       })
       class TestComponent {}
 
@@ -704,7 +704,7 @@ describe('icon mặc định tra được trong registry', () => {
     const loai = ['info', 'success', 'warning', 'danger', 'neutral'] as const;
     const ma: string[] = [];
     for (const l of loai) {
-      const f = TestBed.createComponent(OlAlertComponent);
+      const f = TestBed.createComponent(OlAlert);
       f.componentRef.setInput('type', l);
       f.detectChanges();
       const ten = f.componentInstance.iconName();

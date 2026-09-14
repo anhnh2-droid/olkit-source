@@ -28,7 +28,7 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OlTooltipComponent {
+export class OlTooltip {
   /** Tooltip content text */
   content = input.required<string>();
 

@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlToastComponent } from './ol-toast.component';
-import { Toast } from './ol-toast.interface';
+import { OlToast } from './toast.component';
+import { Toast } from './toast.interface';
 import { signal } from '@angular/core';
 
-describe('OlToastComponent', () => {
+describe('OlToast', () => {
   // Dự án chạy zoneless nên không có zone.js/testing -> fakeAsync/tick của
   // Angular không dùng được. Thay bằng fake timers của Vitest.
   beforeEach(() => {
@@ -15,8 +15,8 @@ describe('OlToastComponent', () => {
     vi.useRealTimers();
   });
 
-  let component: OlToastComponent;
-  let fixture: ComponentFixture<OlToastComponent>;
+  let component: OlToast;
+  let fixture: ComponentFixture<OlToast>;
 
   const createToast = (overrides?: Partial<Toast>): Toast => ({
     id: 'test-1',
@@ -34,10 +34,10 @@ describe('OlToastComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OlToastComponent],
+      imports: [OlToast],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OlToastComponent);
+    fixture = TestBed.createComponent(OlToast);
     component = fixture.componentInstance;
   });
 
