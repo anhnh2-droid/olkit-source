@@ -231,7 +231,7 @@ Quét class trong DOM thật (không phải grep file), đếm class màu thô: 
 
 ---
 
-## 4. `/range-slider` — KHÔNG tìm thấy lỗi responsive như mô tả
+## 4. ✅ ĐÓNG — `/range-slider` KHÔNG có lỗi
 
 Đo ở 390px và 768px:
 
@@ -241,7 +241,26 @@ Quét class trong DOM thật (không phải grep file), đếm class màu thô: 
 12 input[type=range] trên trang
 ```
 
-Không tràn, không vỡ. **Cần người báo xác nhận lại**: chụp màn hình vùng lỗi, hoặc nói rõ bề rộng nào. Có thể lỗi là "hai nút kéo chồng lên nhau" hoặc "nhãn Min/Max đè nhau" — những thứ phép đo tràn không bắt được. Đừng sửa mù.
+### Đo lần hai, kỹ hơn — vẫn sạch
+
+Lượt đầu chỉ đo tràn ngang. Lần này đo thêm đúng hai thứ nghi ngờ trong mục
+này ("hai nút kéo chồng lên nhau", "nhãn Min/Max đè nhau"), ở cả 390px
+(mobile+touch) và 768px, chốt chặn theme đạt:
+
+```
+390px: 5 ol-range · tràn 0 · ra ngoài màn 0 · nhãn đè nhau 0 · nút kéo chồng 0
+768px: 5 ol-range · tràn 0 · ra ngoài màn 0 · nhãn đè nhau 0 · nút kéo chồng 0
+```
+
+Một điểm dễ tưởng là lỗi: hai `<input type=range>` của dual range **chồng khít
+nhau** — nhưng đó là kỹ thuật chuẩn. Track đặt `pointer-events-none`, riêng
+`::-webkit-slider-thumb` đặt `pointer-events-auto`, nên chỉ nút kéo nhận chuột.
+Nút kéo thật nằm ở 229px và 329px, tách biệt rõ.
+
+**Kết luận: không có lỗi để sửa.** Nếu người báo vẫn thấy sai, cần chụp màn
+hình vùng cụ thể — mọi phép đo hình học đều sạch.
+
+(Ghi chú cũ) Không tràn, không vỡ. **Cần người báo xác nhận lại**: chụp màn hình vùng lỗi, hoặc nói rõ bề rộng nào. Có thể lỗi là "hai nút kéo chồng lên nhau" hoặc "nhãn Min/Max đè nhau" — những thứ phép đo tràn không bắt được. Đừng sửa mù.
 
 ---
 

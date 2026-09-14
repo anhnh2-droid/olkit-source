@@ -59,7 +59,17 @@ Chọn phương án 2: lật chữ ở dark bằng `dark:text-black` (không là
 > hình, và nút là icon 28×28 nên ngưỡng đúng là 3.0 chứ không phải 4.5. Phép
 > đo tính cả chữ ẩn. Lọc `sr-only` rồi mới còn đúng 1 ca thật.
 
-Mục 3.3 (token `text-black`, `text-white/80`) **chưa làm** — cần thêm token mới
+✅ **Mục 3.3 ĐÃ LÀM**: `text-black` (#000000 thuần) đổi sang `text-fg-black`
+(= `gray-900` **#101828**, refined black của design system) ở 5 chỗ. Đo tương
+phản trước khi đổi, vẫn thừa ngưỡng: 12.81 -> 10.83 (sáng), 11.46 -> 9.69
+(tối), 4.86 trên nền success dark.
+
+Giữ `text-white` vì `--color-fg-white` cũng là #ffffff — đổi tên không đổi gì.
+Giữ `text-white/80`, `bg-white/20`, `ring-white/50`: Tailwind chỉ cho cú pháp
+alpha `/N` trên MÀU, không trên biến `@theme` (`text-fg-white/80` không sinh
+CSS).
+
+(Ghi chú cũ) Mục 3.3 **chưa làm** — cần thêm token mới
 trong `tokens.css` cho cả sáng lẫn `.dark`, tách thành việc riêng.
 
 ## 2. Nguyên nhân

@@ -151,7 +151,27 @@ Làm cho **cả 13** `ol-autocomplete` trên trang, cả khi bật `loading`, c�
 
 ---
 
-## 3. Playground thiếu control — 14/44 trang, tổng 31 input không điều khiển được
+## 3. ✅ ĐÃ LÀM — Playground thiếu control
+
+Bù **19 control / 15 trang**, nối binding cho 7 trang chưa có.
+Thiếu **32 -> 19**, trang đủ control **29 -> 36/44**.
+
+Thêm input `importThem` cho `doc-playground` để giải đúng ca `/tooltip` mà mục
+này nêu: trang đặt `tag="ol-button"` vì playground dựng một nút để rê chuột
+vào, nhưng thứ nó điều khiển là directive `[olTooltip]`. Mã mẫu trước chỉ
+`import { OlButton }` — người copy về THIẾU directive nên tooltip không chạy mà
+build vẫn xanh. Nay sinh đủ `import { OlButton, OlTooltipDirective }`.
+
+19 input còn thiếu đều có lý do, **không bù bừa**: `/tooltip` so nhầm đối
+tượng (8, đúng như mục này cảnh báo), `forms` leftIcon/rightIcon/addOnIcon đi
+qua `ng-content` (3), mảng dữ liệu `config`/`actions`/`nodes`/`pageSizeOptions`,
+thuộc tính kỹ thuật `id`/`customClass`/`autocomplete`, và
+`slideCountInput`/`totalPagesInput` nay component tự suy.
+
+Gỡ control `headingLevel` khỏi `toast-doc`: trang đó bắn toast qua service,
+không có thẻ `<ol-toast>` nào để nối.
+
+### (Bảng khảo sát ban đầu)
 
 Script `pg-du-control.js` so `input()`/`model()` public của component với `name:` khai trong playground. Đối chứng dương: biết 105 selector, `ol-button` đọc ra 9 input.
 
