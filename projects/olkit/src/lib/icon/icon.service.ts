@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
@@ -35,9 +35,7 @@ interface IconifyCollectionData {
   aliases?: Record<string, IconifyAliasData>;
 }
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class OlIconService {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly cache = new Map<string, SafeHtml>();

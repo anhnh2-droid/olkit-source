@@ -1,13 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
 /**
  * Focus Trap Service
  * Quản lý focus trapping cho overlay components (Modal, Drawer, etc.)
  * Tự động focus vào element đầu tiên và trap tab navigation
  */
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class FocusTrapService {
   private previousActiveElement: HTMLElement | null = null;
   private trapElement: HTMLElement | null = null;

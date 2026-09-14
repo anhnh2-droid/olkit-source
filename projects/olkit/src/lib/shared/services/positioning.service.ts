@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import {
   computePosition,
   autoUpdate,
@@ -41,9 +41,7 @@ export interface PositionedCoordinates {
  * Injectable wrapper cho @floating-ui/dom
  * Cung cấp positioning logic cho Popover, Tooltip, Dropdown, etc.
  */
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class PositioningService {
   /**
    * Compute position cho floating element
