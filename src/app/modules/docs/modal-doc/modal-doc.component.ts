@@ -87,6 +87,7 @@ export class ModalDocComponent {
     },
     { name: 'dismissible', type: 'boolean', value: true, default: true },
     { name: 'isOpen', type: 'boolean', value: false, default: false, hint: 'Bật để mở modal thật' },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

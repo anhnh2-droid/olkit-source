@@ -53,6 +53,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-alert
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [icon]="$any(pgState()['icon'])"
     [layout]="$any(pgState()['layout'])"
     [badge]="$any(pgState()['badge'])"
@@ -61,7 +62,6 @@
     [title]="$any(pgState()['title'])"
     [rounded]="$any(pgState()['rounded'])"
     [dismissible]="$any(pgState()['dismissible'])"
-    [headingLevel]="3"
     >Nội dung thông báo</ol-alert
   >
 </app-doc-playground>

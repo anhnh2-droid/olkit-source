@@ -109,6 +109,7 @@ export class ButtonsDocComponent {
       value: 'button',
       default: 'button',
     },
+    { name: 'ariaLabel', type: 'text', value: '', default: '' },
   ];
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */

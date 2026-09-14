@@ -72,6 +72,8 @@ export class FloatingLabelDocComponent {
     { name: 'suffixIcon', type: 'icon', value: '', default: '' },
     { name: 'labelBg', type: 'text', value: '', default: '' },
     { name: 'errorText', type: 'text', value: '', default: '' },
+    { name: 'prefixVariant', type: 'text', value: 'linear', default: 'linear' },
+    { name: 'suffixVariant', type: 'text', value: 'linear', default: 'linear' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

@@ -487,6 +487,7 @@ export class IconsDocComponent {
       value: 'linear',
       default: 'linear',
     },
+    { name: 'strokeWidth', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

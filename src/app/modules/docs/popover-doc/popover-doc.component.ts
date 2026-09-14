@@ -70,6 +70,7 @@ export class PopoverDocComponent {
     { name: 'closeOnOutsideClick', type: 'boolean', value: true, default: true },
     { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
     { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

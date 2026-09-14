@@ -21,6 +21,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-timepicker
+    [addonIcon]="$any(pgState()['addonIcon'])"
     [value]="$any(pgState()['value'])"
     [addonText]="$any(pgState()['addonText'])"
     [helperText]="$any(pgState()['helperText'])"

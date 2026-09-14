@@ -203,6 +203,7 @@ export class JumbotronDarkDemoComponent {}`;
       value: 'gradient',
       default: 'gradient',
     },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

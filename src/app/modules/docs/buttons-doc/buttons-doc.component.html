@@ -60,6 +60,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-button
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
     [type]="$any(pgState()['type'])"
     [color]="$any(pgState()['color'])"
     [size]="$any(pgState()['size'])"

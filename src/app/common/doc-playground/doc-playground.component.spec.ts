@@ -234,4 +234,36 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().generatedCode()).toContain('<ol-icon leftIcon name="star" />');
     });
   });
+
+  /**
+   * Trang `/tooltip` đặt `tag="ol-button"` vì playground dựng một nút để rê
+   * chuột vào, nhưng thứ nó điều khiển là **directive** `[olTooltip]`. Mã mẫu
+   * sinh ra chỉ `import { OlButton }` — người copy về sẽ KHÔNG có directive nên
+   * tooltip không chạy, mà build vẫn xanh.
+   *
+   * Thêm input `importThem` để trang khai lớp phụ cần import.
+   */
+  describe('DocPlaygroundComponent — importThem', () => {
+    it('không khai thì mã mẫu chỉ import lớp của tag', () => {
+      dat({ tag: 'ol-button' });
+      const ts = pg().generatedTs();
+      expect(ts).toContain("import { OlButton } from '@edmicro/olkit'");
+      expect(ts).toContain('imports: [OlButton]');
+    });
+
+    it('khai importThem thì lớp đó vào cả import lẫn imports[]', () => {
+      dat({ tag: 'ol-button', importThem: ['OlTooltipDirective'] });
+      const ts = pg().generatedTs();
+      expect(ts).toContain("import { OlButton, OlTooltipDirective } from '@edmicro/olkit'");
+      expect(ts).toContain('imports: [OlButton, OlTooltipDirective]');
+    });
+
+    it('không trùng lặp nếu khai lại chính lớp của tag', () => {
+      dat({ tag: 'ol-button', importThem: ['OlButton'] });
+      const ts = pg().generatedTs();
+      // ĐỐI CHỨNG DƯƠNG: vẫn phải sinh ra dòng import
+      expect(ts).toContain('@edmicro/olkit');
+      expect(ts.match(/OlButton/g)?.length).toBe(2); // đúng 2: dòng import + imports[]
+    });
+  });
 });

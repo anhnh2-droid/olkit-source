@@ -22,7 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-jumbotron
-    [headingLevel]="2"
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [title]="$any(pgState()['title'])"
     [subtitle]="$any(pgState()['subtitle'])"
     [badgeText]="$any(pgState()['badgeText'])"

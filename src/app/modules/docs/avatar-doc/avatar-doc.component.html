@@ -54,6 +54,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-avatar
+    [helper]="$any(pgState()['helper'])"
+    [showHelper]="$any(pgState()['showHelper'])"
     [src]="$any(pgState()['src'])"
     [alt]="$any(pgState()['alt'])"
     [removable]="$any(pgState()['removable'])"

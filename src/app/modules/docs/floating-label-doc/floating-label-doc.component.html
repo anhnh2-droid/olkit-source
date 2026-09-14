@@ -24,6 +24,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-floating-label
+    [prefixVariant]="$any(pgState()['prefixVariant'])"
+    [suffixVariant]="$any(pgState()['suffixVariant'])"
     [prefixIcon]="$any(pgState()['prefixIcon'])"
     [suffixIcon]="$any(pgState()['suffixIcon'])"
     [labelBg]="$any(pgState()['labelBg'])"

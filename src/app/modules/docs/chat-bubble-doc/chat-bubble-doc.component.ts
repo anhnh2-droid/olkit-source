@@ -68,6 +68,7 @@ export class ChatBubbleDocComponent {
       value: 'read',
       default: 'read',
     },
+    { name: 'avatar', type: 'icon', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

@@ -71,6 +71,7 @@ export class TimepickerDocComponent {
     { name: 'addonText', type: 'text', value: '', default: '' },
     { name: 'helperText', type: 'text', value: '', default: '' },
     { name: 'errorText', type: 'text', value: '', default: '' },
+    { name: 'addonIcon', type: 'icon', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

@@ -22,6 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-chat-bubble
+    [avatar]="$any(pgState()['avatar'])"
     [sender]="$any(pgState()['sender'])"
     [senderName]="$any(pgState()['senderName'])"
     [time]="$any(pgState()['time'])"

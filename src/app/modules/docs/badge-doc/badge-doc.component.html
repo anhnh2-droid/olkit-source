@@ -22,6 +22,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-badge
+    [color]="$any(pgState()['color'])"
+    [avatar]="$any(pgState()['avatar'])"
     [secondaryText]="$any(pgState()['secondaryText'])"
     [loading]="$any(pgState()['loading'])"
     [removable]="$any(pgState()['removable'])"

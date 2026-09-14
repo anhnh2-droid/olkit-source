@@ -21,6 +21,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-autocomplete
+    [groupBy]="$any(pgState()['groupBy'])"
     [options]="pgOptions"
     [labelKey]="$any(pgState()['labelKey'])"
     [valueKey]="$any(pgState()['valueKey'])"

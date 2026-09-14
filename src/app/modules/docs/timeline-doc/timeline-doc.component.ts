@@ -259,6 +259,7 @@ export class TimelineEmptyDemoComponent {}`;
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'title', type: 'text', value: 'Nộp bài tập tuần 3', default: '' },
     { name: 'date', type: 'text', value: '12/09/2026', default: '' },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

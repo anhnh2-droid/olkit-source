@@ -53,6 +53,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-modal
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [title]="$any(pgState()['title'])"
     [size]="$any(pgState()['size'])"
     [placement]="$any(pgState()['placement'])"

@@ -120,6 +120,26 @@ export class BadgeDocComponent {
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'removable', type: 'boolean', value: false, default: false },
     { name: 'href', type: 'text', value: '', default: '' },
+    {
+      name: 'color',
+      type: 'select',
+      options: [
+        'brand',
+        'gray',
+        'white',
+        'danger',
+        'warning',
+        'success',
+        'default',
+        'dark',
+        'red',
+        'yellow',
+        'green',
+      ],
+      value: 'gray',
+      default: 'gray',
+    },
+    { name: 'avatar', type: 'icon', value: '', default: '' },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({

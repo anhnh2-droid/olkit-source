@@ -743,14 +743,14 @@ describe('OlAlert solid — nền sáng thì icon và nút đóng phải tối',
   it('solid + warning: icon KHÔNG trắng (nền vàng tươi)', () => {
     const c = dung({ variant: 'solid', type: 'warning' });
     expect(c.iconClasses()).not.toContain('text-white');
-    expect(c.iconClasses()).toContain('text-black');
+    expect(c.iconClasses()).toContain('text-fg-black');
   });
 
   it('solid + warning: nút đóng theo hệ màu tối', () => {
     const c = dung({ variant: 'solid', type: 'warning', dismissible: true });
     const cls = c.closeButtonClasses();
     expect(cls).not.toMatch(/text-white/);
-    expect(cls).toMatch(/text-black/);
+    expect(cls).toMatch(/text-fg-black/);
   });
 
   it('solid + 4 type còn lại: icon và nút đóng VẪN trắng', () => {
@@ -765,7 +765,7 @@ describe('OlAlert solid — nền sáng thì icon và nút đóng phải tối',
 
   it('không phải solid thì warning giữ màu icon theo type', () => {
     const c = dung({ variant: 'default', type: 'warning' });
-    expect(c.iconClasses()).not.toContain('text-black');
+    expect(c.iconClasses()).not.toContain('text-fg-black');
   });
 });
 
@@ -797,19 +797,64 @@ describe('OlAlert solid — chế độ tối: nền success sáng lên', () => 
     const cls = c.alertClasses();
     expect(cls).toContain('text-white');
     // ở dark nền sáng lên nên phải lật
-    expect(cls).toContain('dark:text-black');
+    expect(cls).toContain('dark:text-fg-black');
   });
 
   it('solid + success: icon cũng lật theo', () => {
     const c = dung({ variant: 'solid', type: 'success' });
     expect(c.iconClasses()).toContain('text-white');
-    expect(c.iconClasses()).toContain('dark:text-black');
+    expect(c.iconClasses()).toContain('dark:text-fg-black');
   });
 
   it('solid + danger KHÔNG lật — nền tối ở cả hai chế độ', () => {
     const c = dung({ variant: 'solid', type: 'danger' });
     // ĐỐI CHỨNG DƯƠNG: phải đọc ra class, không rỗng
     expect(c.alertClasses().length).toBeGreaterThan(0);
-    expect(c.alertClasses()).not.toContain('dark:text-black');
+    expect(c.alertClasses()).not.toContain('dark:text-fg-black');
+  });
+});
+
+/**
+ * BUG-005 mục 3.3: `text-black` là màu THÔ `#000000`, trong khi design system
+ * dùng refined black. Repo có sẵn `--color-fg-black` = `gray-900` **#101828**.
+ *
+ * Đo tương phản trước khi đổi — vẫn thừa ngưỡng nên đổi được:
+ *
+ *   text-black    trên #FFC022 (sáng)  12.81   -> text-fg-black  10.83
+ *   text-black    trên #FFB000 (tối)   11.46   -> text-fg-black   9.69
+ *   text-fg-black trên #009966 (success dark)   4.86
+ *
+ * `text-white` GIỮ: `--color-fg-white` cũng là #ffffff, đổi tên không đổi gì,
+ * mà `text-white` là class chuẩn Tailwind ai đọc cũng hiểu.
+ *
+ * `text-white/80`, `bg-white/20`, `ring-white/50` GIỮ: Tailwind chỉ cho cú
+ * pháp alpha `/N` trên màu, không trên biến `@theme` — `text-fg-white/80`
+ * không sinh CSS.
+ */
+describe('OlAlert — dùng refined black thay #000 thuần', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlAlert);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance;
+  };
+
+  it('solid warning: icon dùng text-fg-black, không phải text-black', () => {
+    const c = dung({ variant: 'solid', type: 'warning' });
+    expect(c.iconClasses()).toContain('text-fg-black');
+    expect(c.iconClasses()).not.toMatch(/(?<!-)\btext-black\b/);
+  });
+
+  it('solid success: nhánh dark cũng dùng refined black', () => {
+    const c = dung({ variant: 'solid', type: 'success' });
+    expect(c.alertClasses()).toContain('dark:text-fg-black');
+  });
+
+  it('nút đóng solid warning: hệ màu tối dùng refined black', () => {
+    const c = dung({ variant: 'solid', type: 'warning', dismissible: true });
+    const cls = c.closeButtonClasses();
+    // ĐỐI CHỨNG DƯƠNG: phải đọc ra class
+    expect(cls.length).toBeGreaterThan(0);
+    expect(cls).toContain('text-fg-black');
   });
 });

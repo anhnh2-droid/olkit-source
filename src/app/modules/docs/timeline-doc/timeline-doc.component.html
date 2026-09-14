@@ -20,7 +20,11 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-timeline>
-    <ol-timeline-item [title]="$any(pgState()['title'])" [date]="$any(pgState()['date'])">
+    <ol-timeline-item
+      [headingLevel]="$any(pgState()['headingLevel'])"
+      [title]="$any(pgState()['title'])"
+      [date]="$any(pgState()['date'])"
+    >
       Bài đã được chấm, xem nhận xét của giáo viên.
     </ol-timeline-item>
   </ol-timeline>

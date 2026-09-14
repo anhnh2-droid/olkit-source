@@ -165,6 +165,16 @@ export class DocPlaygroundComponent {
    * Sai ở đây không làm hỏng build docs — nó chỉ in ra dòng `import` sai cho
    * người đọc copy về. Spec khoá lại vài selector tiêu biểu.
    */
+  /**
+   * Lớp cần import THÊM ngoài lớp suy từ `tag`.
+   *
+   * `/tooltip` đặt `tag="ol-button"` vì playground dựng một nút để rê chuột
+   * vào, nhưng thứ nó điều khiển là directive `[olTooltip]`. Không khai thêm
+   * thì mã mẫu chỉ `import { OlButton }` và người copy về sẽ thiếu directive —
+   * tooltip không chạy mà build vẫn xanh.
+   */
+  readonly importThem = input<string[]>([]);
+
   private static readonly TEN_CLASS_RIENG: Record<string, string> = {
     'ol-tree-node': 'OlTreeNodeItem',
   };
@@ -198,6 +208,7 @@ export class DocPlaygroundComponent {
         value !== undefined,
     );
     if (coIcon) names.push('OlIcon');
+    for (const x of this.importThem()) if (!names.includes(x)) names.push(x);
     const list = names.join(', ');
     return `import { Component } from '@angular/core';
 import { ${list} } from '@edmicro/olkit';

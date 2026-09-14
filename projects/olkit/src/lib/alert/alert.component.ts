@@ -187,8 +187,8 @@ export class OlAlert {
   readonly iconClasses = computed(() => {
     const classes = ['shrink-0'];
     if (this.variant() === 'solid') {
-      classes.push(this.solidNenSang() ? 'text-black' : 'text-white');
-      if (this.solidNenSangODark()) classes.push('dark:text-black');
+      classes.push(this.solidNenSang() ? 'text-fg-black' : 'text-white');
+      if (this.solidNenSangODark()) classes.push('dark:text-fg-black');
       return classes.join(' ');
     }
     classes.push(ICON_COLORS[this.type()]);
@@ -219,7 +219,7 @@ export class OlAlert {
     if (this.variant() === 'solid') {
       // Nền sáng (warning) phải dùng hệ màu tối, xem `solidNenSang`.
       return this.solidNenSang()
-        ? `${base} text-black/70 hover:text-black hover:bg-black/10 focus:ring-black/40`
+        ? `${base} text-fg-black hover:text-fg-black hover:bg-black/10 focus:ring-black/40`
         : `${base} text-white/80 hover:text-white hover:bg-white/20 focus:ring-white/50`;
     }
 
@@ -257,14 +257,14 @@ export class OlAlert {
     switch (t) {
       case 'warning':
         // Nền vàng tươi nên chữ phải tối, không dùng trắng (1.64:1).
-        classes.push('text-black', 'bg-warning-surface');
+        classes.push('text-fg-black', 'bg-warning-surface');
         break;
       case 'success':
         // Ở CHẾ ĐỘ TỐI nền sáng lên (Figma cố ý: bg-success dark = emerald-600
         // #009966 vs sáng emerald-700 #007A55) nên chữ trắng chỉ đạt 3.65,
         // trong khi chữ đen đạt 5.75. Lật bằng biến thể `dark:` — `computed()`
         // không đọc được theme.
-        classes.push('text-white', 'dark:text-black', 'bg-success-surface');
+        classes.push('text-white', 'dark:text-fg-black', 'bg-success-surface');
         break;
       case 'danger':
         classes.push('text-white', 'bg-danger-surface');

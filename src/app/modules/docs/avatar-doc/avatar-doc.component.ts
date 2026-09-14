@@ -84,6 +84,8 @@ export class AvatarDocComponent {
     { name: 'src', type: 'text', value: '', default: '' },
     { name: 'alt', type: 'text', value: '', default: '' },
     { name: 'removable', type: 'boolean', value: false, default: false },
+    { name: 'helper', type: 'text', value: '', default: '' },
+    { name: 'showHelper', type: 'boolean', value: true, default: true },
   ];
 
   readonly pgState = signal<Record<string, string | number | boolean>>({});

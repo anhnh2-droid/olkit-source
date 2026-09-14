@@ -20,6 +20,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-popover
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [closeDelay]="$any(pgState()['closeDelay'])"
     [closeOnOutsideClick]="$any(pgState()['closeOnOutsideClick'])"
     [closeOnEscape]="$any(pgState()['closeOnEscape'])"
