@@ -23,8 +23,7 @@ export type BannerPosition = 'top-fixed' | 'top-sticky' | 'inline' | 'bottom-flo
 const VARIANT_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-brand text-white',
   gradient: 'bg-gradient-to-r from-brand-600 to-purple-600 text-white',
-  warning:
-    'bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-950/40 dark:text-yellow-200 dark:border-yellow-900',
+  warning: 'bg-warning-soft text-fg-warning border-warning-subtle',
   // #030712 ở dark = `bg-neutral-primary`. `bg-gray-900` (#101828) giữ vì
   // không token nền nào khớp hex đó — `bg-dark-strong` đo ra #000000.
   dark: 'bg-gray-900 text-white dark:bg-neutral-primary',
@@ -42,7 +41,7 @@ const POSITION_CLASSES: Record<BannerPosition, string> = {
 const BADGE_CLASSES: Record<BannerVariant, string> = {
   brand: 'bg-white/20 text-white',
   gradient: 'bg-white/20 text-white',
-  warning: 'bg-yellow-200 text-yellow-950 dark:bg-yellow-900 dark:text-yellow-200',
+  warning: 'bg-warning-medium text-fg-warning-strong',
   dark: 'bg-white/10 text-white',
   subtle: 'bg-neutral-quaternary text-heading',
 };
@@ -124,7 +123,7 @@ export class OlBanner implements OnInit {
     const variant = this.variant();
 
     if (variant === 'warning') {
-      return 'text-yellow-800 hover:bg-yellow-100 dark:text-yellow-300 dark:hover:bg-yellow-900/40';
+      return 'text-fg-warning hover:bg-warning-medium';
     }
 
     if (variant === 'subtle') {

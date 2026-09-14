@@ -91,9 +91,9 @@ describe('OlBanner', () => {
       fixture.detectChanges();
 
       const classes = component.bannerClasses();
-      expect(classes).toContain('bg-yellow-50');
-      expect(classes).toContain('text-yellow-800');
-      expect(classes).toContain('border-yellow-200');
+      expect(classes).toContain('bg-warning-soft');
+      expect(classes).toContain('text-fg-warning');
+      expect(classes).toContain('border-warning-subtle');
       expect(classes).toContain('border-b');
     });
 
@@ -187,8 +187,8 @@ describe('OlBanner', () => {
       fixture.detectChanges();
 
       const badgeClasses = component.badgeClasses();
-      expect(badgeClasses).toContain('bg-yellow-200');
-      expect(badgeClasses).toContain('text-yellow-950');
+      expect(badgeClasses).toContain('bg-warning-medium');
+      expect(badgeClasses).toContain('text-fg-warning-strong');
     });
   });
 
@@ -357,8 +357,8 @@ describe('OlBanner', () => {
       fixture.detectChanges();
 
       const classes = component.dismissButtonClasses();
-      expect(classes).toContain('text-yellow-800');
-      expect(classes).toContain('hover:bg-yellow-100');
+      expect(classes).toContain('text-fg-warning');
+      expect(classes).toContain('hover:bg-warning-medium');
     });
 
     it('should apply correct dismiss button classes for subtle variant', () => {
@@ -398,5 +398,36 @@ describe('OlBanner', () => {
       expect(classes).toContain('gap-3');
       expect(classes).toContain('sm:gap-4');
     });
+  });
+});
+
+/**
+ * `type="warning"` dùng cả thang `yellow-*` bậc số, trong khi token ngữ nghĩa
+ * đã có đủ và tự đổi theo chế độ. Đo `getComputedStyle` (sáng / tối):
+ *
+ *   bg-yellow-50   + dark:bg-yellow-950    #fffbeb / #3d2900  = `bg-warning-soft`
+ *   bg-yellow-200  + dark:bg-yellow-900    #ffe79a / #6b4700  = `bg-warning-medium`
+ *   border-yellow-200 + dark:border-*-900  #ffe79a / #6b4700  = `border-warning-subtle`
+ *   text-yellow-800 + dark:text-yellow-300 #8f5f00 / #ffd666  = `text-fg-warning`
+ *   text-yellow-950                        #3d2900            = `text-fg-warning-strong`
+ *
+ * Bậc số KHÔNG đổi theo chế độ (`bg-yellow-50` ra #fffbeb ở cả hai), nên phải
+ * viết tay cặp `dark:`; token thì tự lo.
+ */
+describe('OlBanner — warning dùng token thay thang yellow', () => {
+  const cls = () => {
+    const f = TestBed.createComponent(OlBanner);
+    f.componentRef.setInput('type', 'warning');
+    f.detectChanges();
+    // Chỉ đọc DOM. `JSON.stringify(componentInstance)` kéo theo cả bảng class
+    // nội bộ của mọi type, nên bắt nhầm màu của type khác.
+    return (f.nativeElement as HTMLElement).innerHTML;
+  };
+
+  it('không còn bậc số yellow-*', () => {
+    const h = cls();
+    // ĐỐI CHỨNG DƯƠNG: phải render ra HTML
+    expect(h.length).toBeGreaterThan(50);
+    expect(h).not.toMatch(/yellow-\d{2,3}/);
   });
 });
