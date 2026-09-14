@@ -65,6 +65,8 @@ CLAUDE.md
 # Ảnh chụp màn hình tạm khi đo giao diện — không phải tài sản dự án
 /*-1440.png
 /*-390.png
+# Ảnh chụp khác ở gốc repo (Chrome DevTools lưu khi đo DOM) — cùng lý do
+/*.png
 # Báo cáo icon sinh tự động — dùng `npm run check:icons` thay cho file tĩnh
 /missing-icons-report.txt
 
