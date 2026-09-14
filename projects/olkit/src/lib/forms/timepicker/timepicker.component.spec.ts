@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { OlTimepicker, type TimepickerSize, type TimepickerState } from './timepicker.component';
 
 /**
@@ -153,5 +154,46 @@ describe('OlTimepicker — trục Size khớp Figma', () => {
       return [...trigger().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
     };
     expect(get('xl')).toEqual(get('lg'));
+  });
+});
+
+/**
+ * `addonIcon` là input KHAI RA MÀ TEMPLATE KHÔNG ĐỌC — icon bị khoá cứng
+ * `clock-circle` ở ba chỗ. `addonText` ngay cạnh nó thì render bình thường,
+ * nên đây là bỏ sót chứ không phải quyết định thiết kế.
+ */
+describe('OlTimepicker — addonIcon đổi được icon', () => {
+  /**
+   * Icon đặt qua `[name]` binding nên `getAttribute('name')` trả `null` —
+   * phải đọc qua instance của component con. Lượt đo đầu dùng attribute và
+   * trả `[null, 'chevron-down']`, trông y như "component không render icon".
+   */
+  const tenIcon = (f: ComponentFixture<OlTimepicker>) =>
+    f.debugElement
+      .queryAll(By.css('ol-icon'))
+      .map((d) => (d.componentInstance as { name: () => string }).name());
+
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlTimepicker);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  it('không đặt thì giữ icon mặc định clock-circle', () => {
+    expect(tenIcon(dung({}))).toContain('clock-circle');
+  });
+
+  it('đặt addonIcon thì đổi thật, và KHÔNG còn icon mặc định', () => {
+    const ten = tenIcon(dung({ addonIcon: 'calendar' }));
+    // ĐỐI CHỨNG DƯƠNG: phải render ra ít nhất một icon
+    expect(ten.length).toBeGreaterThan(0);
+    expect(ten).toContain('calendar');
+    expect(ten).not.toContain('clock-circle');
+  });
+
+  it('addonText vẫn thắng addonIcon ở ô addon — chữ thay cho icon', () => {
+    const f = dung({ addonType: 'left', addonText: 'GMT', addonIcon: 'calendar' });
+    expect((f.nativeElement as HTMLElement).textContent).toContain('GMT');
   });
 });

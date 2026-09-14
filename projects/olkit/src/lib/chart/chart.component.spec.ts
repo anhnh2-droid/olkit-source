@@ -55,3 +55,41 @@ describe('OlChart', () => {
     expect(source).not.toMatch(/#[0-9a-fA-F]{6}/);
   });
 });
+
+/**
+ * `height` là input KHAI RA MÀ TEMPLATE KHÔNG ĐỌC. Trong mã có hai con số
+ * chiều cao không liên quan gì nhau: hằng `svgHeight = 230` (hệ toạ độ của
+ * `viewBox`, dùng để tính vị trí điểm) và input `height = 260` chưa ai đọc.
+ *
+ * Nên `height` đặt chiều cao HIỂN THỊ của khung, không đụng `viewBox` — sửa
+ * `viewBox` sẽ làm lệch mọi toạ độ đã tính.
+ *
+ * Figma chưa vẽ trục chiều cao cho `ol-chart`, nên đây là chiều MÃ ĐI TRƯỚC:
+ * mã là nguồn, Figma chép lại sau.
+ */
+describe('OlChart — height đặt chiều cao khung', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlChart);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('height đổi chiều cao khung vẽ', () => {
+    const khung = dung({ height: 400 }).querySelector('[data-vung-ve]') as HTMLElement;
+    expect(khung).not.toBeNull();
+    expect(khung.style.height).toBe('400px');
+  });
+
+  it('mặc định 260px', () => {
+    const khung = dung({}).querySelector('[data-vung-ve]') as HTMLElement;
+    expect(khung.style.height).toBe('260px');
+  });
+
+  it('KHÔNG đụng viewBox — toạ độ SVG giữ nguyên hệ 560x230', () => {
+    const svg = dung({ height: 400 }).querySelector('svg');
+    // ĐỐI CHỨNG DƯƠNG: có svg thật để đọc
+    expect(svg).not.toBeNull();
+    expect(svg!.getAttribute('viewBox')).toBe('0 0 560 230');
+  });
+});

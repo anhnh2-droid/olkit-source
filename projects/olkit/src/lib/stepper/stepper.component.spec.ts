@@ -157,3 +157,52 @@ describe('OlStepper — token màu theo Figma', () => {
     expect(stepperClasses()).toContain('bg-brand');
   });
 });
+
+/**
+ * `badge` trên `ol-step-item` là input KHAI RA MÀ KHÔNG AI ĐỌC — bảng API docs
+ * cũng không công bố, docs không truyền, và Figma `ol-step-item` #1149:84155
+ * khai `Text`/`Icon`/`Helper text`/`Number`/`Type`/`State` chứ KHÔNG có Badge.
+ *
+ * Chú ý đừng lẫn với `Number` của Figma: đó là con số THỨ TỰ nằm trong vòng
+ * tròn 36px thay cho icon, và template đã render sẵn qua `{{ i + 1 }}`.
+ * `badge` là nhãn phụ gắn cạnh tiêu đề bước (ví dụ "Mới", "2 việc").
+ *
+ * Figma chưa vẽ, nên đây là chiều MÃ ĐI TRƯỚC. Dùng `ol-badge` thật, không vẽ
+ * lại hình dạng huy hiệu.
+ */
+describe('OlStepper — badge trên từng bước', () => {
+  @Component({
+    standalone: true,
+    imports: [OlStepper, OlStepItem],
+    template: `
+      <ol-stepper>
+        <ol-step-item title="Nhập thông tin" [badge]="b1" />
+        <ol-step-item title="Xác nhận" />
+      </ol-stepper>
+    `,
+  })
+  class Chu {
+    b1: string | null = 'Mới';
+  }
+
+  const dung = (b1: string | null) => {
+    const f = TestBed.createComponent(Chu);
+    f.componentInstance.b1 = b1;
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('bước có badge thì render ol-badge thật, đúng chữ', () => {
+    const el = dung('Mới');
+    const bd = el.querySelectorAll('ol-badge');
+    expect(bd.length).toBe(1);
+    expect(bd[0].textContent).toContain('Mới');
+  });
+
+  it('bước không có badge thì không sinh thẻ rỗng', () => {
+    const el = dung(null);
+    expect(el.querySelectorAll('ol-badge').length).toBe(0);
+    // ĐỐI CHỨNG DƯƠNG: các bước vẫn render, chữ vẫn còn
+    expect(el.textContent).toContain('Xác nhận');
+  });
+});

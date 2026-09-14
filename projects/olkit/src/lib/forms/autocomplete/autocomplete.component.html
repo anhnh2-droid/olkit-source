@@ -135,6 +135,15 @@
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {
+          <!-- Tiêu đề nhóm chèn giữa vòng lặp phẳng, xem `tenNhomTaiVitri`. -->
+          @if (tenNhomTaiVitri(idx); as tenNhom) {
+            <div
+              role="presentation"
+              class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-body-subtle"
+            >
+              {{ tenNhom }}
+            </div>
+          }
           <div
             [id]="optionId(idx)"
             role="option"

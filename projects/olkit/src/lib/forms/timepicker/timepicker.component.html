@@ -29,7 +29,7 @@
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>
         } @else {
-          <ol-icon name="clock-circle" size="sm" />
+          <ol-icon [name]="addonIcon() || 'clock-circle'" size="sm" />
         }
       </div>
     }
@@ -70,8 +70,8 @@
     >
       <div class="flex items-center gap-2.5 overflow-hidden min-w-0">
         @if (addonType() === 'none') {
-          <!-- Clock Icon -->
-          <ol-icon name="clock-circle" size="sm" />
+          <!-- Icon trong ô khi không có addon; `addonIcon` đổi được. -->
+          <ol-icon [name]="addonIcon() || 'clock-circle'" size="sm" />
         }
         <span
           class="truncate font-normal"
@@ -109,7 +109,7 @@
         @if (addonText()) {
           <span class="text-xs font-medium">{{ addonText() }}</span>
         } @else {
-          <ol-icon name="clock-circle" size="sm" />
+          <ol-icon [name]="addonIcon() || 'clock-circle'" size="sm" />
         }
       </div>
     }

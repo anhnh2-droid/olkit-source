@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlStepItem } from './step-item.component';
+import { OlBadge } from '../badge/badge.component';
 import { OlIcon } from '../icon/icon.component';
 
 export type StepperVariant =
@@ -20,7 +21,7 @@ export type StepperBreakpoint = 'desktop' | 'mobile';
 @Component({
   selector: 'ol-stepper',
   standalone: true,
-  imports: [CommonModule, OlIcon],
+  imports: [CommonModule, OlIcon, OlBadge],
   templateUrl: './stepper.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

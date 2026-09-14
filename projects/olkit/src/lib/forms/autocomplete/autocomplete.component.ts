@@ -124,6 +124,48 @@ export class OlAutocomplete implements ControlValueAccessor {
     });
   });
 
+  /**
+   * Gom gợi ý thành nhóm theo khoá `groupBy`, cùng lối với `labelKey`/`valueKey`
+   * — giá trị của khoá ấy là tên nhóm.
+   *
+   * Nhóm giữ đúng THỨ TỰ XUẤT HIỆN đầu tiên trong `options`, không tự sắp xếp:
+   * nơi gọi đã sắp rồi thì sắp lại là phá ý định của họ.
+   *
+   * Không đặt `groupBy` thì trả về đúng một nhóm tên rỗng, để template chỉ có
+   * một đường render thay vì hai nhánh song song.
+   */
+  readonly groupedOptions = computed<{ ten: string; items: any[] }[]>(() => {
+    const list = this.filteredOptions();
+    const khoa = this.groupBy();
+    if (!khoa) return [{ ten: '', items: list }];
+
+    const nhom = new Map<string, any[]>();
+    for (const item of list) {
+      const ten = `${item?.[khoa] ?? ''}`;
+      const cu = nhom.get(ten);
+      if (cu) cu.push(item);
+      else nhom.set(ten, [item]);
+    }
+    return [...nhom].map(([ten, items]) => ({ ten, items }));
+  });
+
+  /**
+   * Tên nhóm cần chèn TRƯỚC phần tử ở chỉ số `idx`, hoặc `null` nếu không.
+   *
+   * Template giữ vòng lặp PHẲNG rồi chèn tiêu đề, không lồng hai `@for` theo
+   * nhóm: `activeIndex()` và `optionId(idx)` đều đánh theo chỉ số phẳng, lồng
+   * vào thì `$index` reset mỗi nhóm và điều hướng bàn phím sai hết.
+   */
+  tenNhomTaiVitri(idx: number): string | null {
+    const khoa = this.groupBy();
+    if (!khoa) return null;
+    const list = this.filteredOptions();
+    const ten = `${list[idx]?.[khoa] ?? ''}`;
+    if (!ten) return null;
+    const truoc = idx > 0 ? `${list[idx - 1]?.[khoa] ?? ''}` : null;
+    return ten === truoc ? null : ten;
+  }
+
   getItemLabel(item: any): string {
     if (!item) return '';
     if (typeof item === 'string' || typeof item === 'number') return `${item}`;

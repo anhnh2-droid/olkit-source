@@ -583,6 +583,12 @@ export class ExamFlowStepperDemoComponent {
       description: 'Tên icon vector tùy biến cho bước.',
     },
     {
+      name: 'badge',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Nhãn phụ gắn cạnh tiêu đề bước, ví dụ "Mới" hay "2 việc".',
+    },
+    {
       name: 'state',
       type: "input<'initial' | 'active' | 'completed' | 'error' | 'disabled' | null>",
       default: 'null',

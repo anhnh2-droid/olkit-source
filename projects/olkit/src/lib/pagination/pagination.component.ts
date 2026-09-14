@@ -53,13 +53,27 @@ export class OlPagination {
 
   jumpPageValue = signal<number | null>(null);
 
+  /**
+   * Ba cờ `showInfo`/`showSizeChanger`/`showQuickJumper` là lối tắt sang bố cục
+   * đã có sẵn trong template, ánh xạ theo Figma `ol-pagination` #1149:81850:
+   * `Buttons & helper text` · `With dropdown` · `With input`.
+   *
+   * Trước đây chúng được khai ra mà không nhánh nào đọc — bật lên không có gì
+   * xảy ra. `type` đặt tường minh vẫn thắng; cờ chỉ điền vào chỗ trống.
+   */
   readonly effectiveType = computed<PaginationType>(() => {
     const t = this.type();
     if (t && t !== 'default') return t;
     const v = this.variant();
     if (v === 'grouped') return 'default';
     if (v === 'separated') return 'text-buttons';
-    return (v as PaginationType) || 'default';
+    if (v && v !== 'default') return v as PaginationType;
+
+    // Xét sau `type`/`variant` nên không bao giờ đè lựa chọn tường minh.
+    if (this.showQuickJumper()) return 'with-input';
+    if (this.showSizeChanger()) return 'with-dropdown';
+    if (this.showInfo()) return 'buttons-helper';
+    return 'default';
   });
 
   readonly effectivePageIndex = computed(() => {
