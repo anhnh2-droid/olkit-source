@@ -25,9 +25,17 @@
     [class.cursor-not-allowed]="disabled()"
     (click)="!disabled() && onModelChange(!checked())"
   >
-    <ol-icon name="check" size="xs" color="white" />
+    <!--
+      Ba trạng thái loại trừ nhau. Trước đây `check` render VÔ ĐIỀU KIỆN rồi
+      `minus` chồng thêm khi indeterminate: đo /checkbox-radio thấy hai icon
+      14px nằm CẠNH nhau (x=371 và x=385) trong ô 16px — ô "một phần" hiện cả
+      tick lẫn gạch và tràn ra ngoài. Ô chưa chọn cũng luôn có tick trắng, chỉ
+      tình cờ trùng màu nền trắng nên không ai thấy.
+    -->
     @if (indeterminate()) {
       <ol-icon name="minus" size="xs" color="white" />
+    } @else if (checked()) {
+      <ol-icon name="check" size="xs" color="white" />
     }
   </div>
 } @else if (card()) {
@@ -70,9 +78,17 @@
         [class.bg-neutral-secondary-strong]="disabled()"
         [class.border-border-light]="disabled()"
       >
-        <ol-icon name="check" size="xs" color="white" />
+        <!--
+          Ba trạng thái loại trừ nhau. Trước đây `check` render VÔ ĐIỀU KIỆN rồi
+          `minus` chồng thêm khi indeterminate: đo /checkbox-radio thấy hai icon
+          14px nằm CẠNH nhau (x=371 và x=385) trong ô 16px — ô "một phần" hiện cả
+          tick lẫn gạch và tràn ra ngoài. Ô chưa chọn cũng luôn có tick trắng, chỉ
+          tình cờ trùng màu nền trắng nên không ai thấy.
+        -->
         @if (indeterminate()) {
           <ol-icon name="minus" size="xs" color="white" />
+        } @else if (checked()) {
+          <ol-icon name="check" size="xs" color="white" />
         }
       </div>
     </div>
@@ -129,9 +145,17 @@
         [class.border-border-light]="disabled()"
         [class.opacity-50]="disabled()"
       >
-        <ol-icon name="check" size="xs" color="white" />
+        <!--
+          Ba trạng thái loại trừ nhau. Trước đây `check` render VÔ ĐIỀU KIỆN rồi
+          `minus` chồng thêm khi indeterminate: đo /checkbox-radio thấy hai icon
+          14px nằm CẠNH nhau (x=371 và x=385) trong ô 16px — ô "một phần" hiện cả
+          tick lẫn gạch và tràn ra ngoài. Ô chưa chọn cũng luôn có tick trắng, chỉ
+          tình cờ trùng màu nền trắng nên không ai thấy.
+        -->
         @if (indeterminate()) {
           <ol-icon name="minus" size="xs" color="white" />
+        } @else if (checked()) {
+          <ol-icon name="check" size="xs" color="white" />
         }
       </div>
     </div>

@@ -183,4 +183,74 @@ describe('OlCheckbox — icon trên nền brand phải trắng', () => {
     expect(ic.length).toBeGreaterThan(0);
     expect(ic.filter((x) => x.mau === 'current')).toEqual([]);
   });
+  /**
+   * Ba trạng thái loại trừ nhau, nên trong ô luôn CHỈ có tối đa một icon.
+   *
+   * Trước bản sửa 2026-09-15 `check` render vô điều kiện: đo /checkbox-radio
+   * thấy ô "Chọn tất cả lớp học (Indeterminate)" chứa HAI icon 14px nằm cạnh
+   * nhau (x=371 và x=385) trong ô rộng 16px. Ô chưa chọn cũng luôn có tick,
+   * chỉ trùng màu trắng với nền trắng nên không ai thấy — đổi nền một cái là
+   * lộ ngay. 1258 test cũ không cái nào bắt được vì chỉ kiểm MÀU icon, không
+   * kiểm SỐ LƯỢNG.
+   */
+  it('chưa chọn thì không có icon nào trong ô', () => {
+    expect(iconCua({ checked: false })).toEqual([]);
+  });
+
+  it('đã chọn thì đúng một icon check, không kèm minus', () => {
+    const ic = iconCua({ checked: true });
+    expect(ic.map((x) => x.ten)).toEqual(['check']);
+  });
+
+  it('indeterminate thì đúng một icon minus, tick phải nhường chỗ', () => {
+    // Kể cả khi checked cũng bật — một phần thắng đã chọn.
+    for (const dat of [{ indeterminate: true }, { indeterminate: true, checked: true }]) {
+      expect(iconCua(dat).map((x) => x.ten)).toEqual(['minus']);
+    }
+  });
+
+  it('cả ba bố cục standalone/card/standard đều theo luật trên', () => {
+    // Template lặp khối icon ba lần; sửa sót một nhánh thì ba mục trên vẫn
+    // xanh vì chúng chỉ chạy nhánh mặc định (standard).
+    for (const bo of [{ standalone: true }, { card: true }, {}]) {
+      expect(iconCua({ ...bo, checked: false })).toEqual([]);
+      expect(iconCua({ ...bo, checked: true }).map((x) => x.ten)).toEqual(['check']);
+      expect(iconCua({ ...bo, indeterminate: true }).map((x) => x.ten)).toEqual(['minus']);
+    }
+  });
+});
+
+describe('OlCheckbox — cờ indeterminate xuống input gốc', () => {
+  /**
+   * Vẽ dấu gạch mà `input.indeterminate` vẫn false thì trình đọc màn hình đọc
+   * là "chưa chọn" — người dùng bàn phím và người khiếm thị nhận thông tin
+   * SAI, trong khi người nhìn được thấy đúng.
+   *
+   * Bản cũ dùng `@ViewChild` + `effect`: effect chạy lần đầu trước
+   * `ngAfterViewInit` nên phần tử còn undefined, và vì `indeterminate()` không
+   * đổi về sau nên effect không chạy lại. Đo /checkbox-radio xác nhận: ô "Chọn
+   * tất cả lớp học (Indeterminate)" vẽ gạch, input.indeterminate = false.
+   */
+  const dungVoi = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlCheckbox);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.nativeElement.querySelector('input[type=checkbox]') as HTMLInputElement;
+  };
+
+  it('indeterminate=true đặt cờ lên input gốc ngay lần dựng đầu', () => {
+    expect(dungVoi({ indeterminate: true }).indeterminate).toBe(true);
+  });
+
+  it('ĐỐI CHỨNG ÂM: không indeterminate thì cờ phải tắt', () => {
+    // Thiếu mục này thì một cài đặt "luôn bật cờ" cũng làm mục trên xanh.
+    expect(dungVoi({ indeterminate: false }).indeterminate).toBe(false);
+    expect(dungVoi({ checked: true }).indeterminate).toBe(false);
+  });
+
+  it('cả ba bố cục đều đặt được cờ', () => {
+    for (const bo of [{ standalone: true }, { card: true }, {}]) {
+      expect(dungVoi({ ...bo, indeterminate: true }).indeterminate).toBe(true);
+    }
+  });
 });

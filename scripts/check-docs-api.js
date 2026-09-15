@@ -122,6 +122,54 @@ function traInput() {
 
 const bang = traInput();
 
+/**
+ * Directive thuộc tính trong lib (`selector: '[olTooltip]'`) gắn lên BẤT KỲ thẻ
+ * nào, kể cả `<ol-button>`. Input của chúng là thuộc tính hợp lệ trên thẻ đó
+ * mà component không khai — không đọc phần này thì guard báo sai dương.
+ *
+ * Quét từ mã thật thay vì gõ tay vào BO_QUA: thêm directive mới mà quên cập
+ * nhật bảng tay là guard lại kêu oan, và người sửa sẽ gỡ đúng phần mã đang
+ * chạy tốt.
+ */
+function traDirective() {
+  const ten = new Set();
+  const sel = new Set();
+  let soDirective = 0;
+  for (const f of duyet(LIB, /\.ts$/)) {
+    if (f.endsWith('.spec.ts')) continue;
+    const src = fs.readFileSync(f, 'utf8');
+    const khop = src.match(/selector:\s*'\[([a-zA-Z0-9_]+)\]'/);
+    if (!khop) continue;
+    soDirective++;
+    sel.add(khop[1]); // chính tên directive, ví dụ olTooltip
+    ten.add(khop[1]);
+    for (const m of src.matchAll(
+      /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*(?:input|model|output)(?:\.required)?\s*[<(]/g,
+    )) {
+      ten.add(m[1]);
+    }
+  }
+  return { ten, sel, soDirective };
+}
+
+const { ten: tenDirective, sel: selTimDuoc, soDirective } = traDirective();
+
+// Đối chứng dương cho chính phép quét trên.
+//
+// `selTimDuoc` tách riêng khỏi `tenDirective`: lượt vá đầu chỉ kiểm
+// `tenDirective.has('olTooltip')`, mà tên đó vào tập qua HAI đường — selector
+// `[olTooltip]` và input `olTooltip = input.required()`. Thử đổi selector
+// thành `[olTooltipXX]` thì guard vẫn báo ĐẠT: đối chứng vô dụng. Kiểm đúng
+// cái mà chỉ phép quét selector mới sinh ra.
+const selMong = 'olTooltip';
+if (soDirective < 1 || !selTimDuoc.has(selMong) || !tenDirective.has('tooltipPosition')) {
+  console.error('SCRIPT HỎNG — không tra được directive thuộc tính của lib.');
+  console.error(`  số directive tìm được: ${soDirective} (mong >= 1)`);
+  console.error(`  selector [${selMong}]: ${selTimDuoc.has(selMong)}`);
+  console.error(`  input tooltipPosition: ${tenDirective.has('tooltipPosition')}`);
+  process.exit(2);
+}
+
 const doiChungHong = DOI_CHUNG.filter(([sel, tt]) => !(bang.get(sel) || new Set()).has(tt));
 if (doiChungHong.length) {
   console.error('SCRIPT HỎNG — đối chứng dương thất bại:');
@@ -143,7 +191,8 @@ for (const f of duyet(DOCS, /\.(html|ts)$/)) {
         if (!khai) continue; // không tra được selector -> bỏ, tránh sai dương
         for (const tt of the[2].matchAll(THUOC_TINH)) {
           const ten = tt[2];
-          if (BO_QUA.has(ten) || /^(ng|attr|data|aria)/.test(ten)) continue;
+          if (BO_QUA.has(ten) || tenDirective.has(ten)) continue;
+          if (/^(ng|attr|data|aria)/.test(ten)) continue;
           if (tt[1] === '[' && tt[3] !== ']') continue; // `[` không đóng -> không phải binding
           if (!khai.has(ten)) loi.push({ the: the[1], ten, cho: `${duong}:${i + 1}` });
         }

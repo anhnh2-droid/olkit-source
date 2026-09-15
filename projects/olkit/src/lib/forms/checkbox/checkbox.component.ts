@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  ViewChild,
+  viewChild,
   computed,
   effect,
   forwardRef,
@@ -47,7 +47,18 @@ export class OlCheckbox implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly standalone = input<boolean>(false);
 
-  @ViewChild('nativeInput') nativeInput?: ElementRef<HTMLInputElement>;
+  /**
+   * `viewChild()` dạng signal, KHÔNG phải `@ViewChild` thường.
+   *
+   * Bản cũ dùng `@ViewChild` + `effect`: effect chạy lần đầu TRƯỚC
+   * `ngAfterViewInit` nên `nativeInput` còn `undefined`, nhánh `if` trượt, và
+   * vì `indeterminate()` không đổi về sau nên effect không bao giờ chạy lại —
+   * cờ mất vĩnh viễn. Đo /checkbox-radio: ô "Chọn tất cả lớp học" vẽ dấu gạch
+   * mà `input.indeterminate` vẫn `false`, tức trình đọc màn hình đọc là "chưa
+   * chọn". Dạng signal là phụ thuộc của effect nên effect chạy lại đúng lúc
+   * phần tử xuất hiện.
+   */
+  readonly nativeInput = viewChild<ElementRef<HTMLInputElement>>('nativeInput');
 
   private readonly generatedId = `ol-checkbox-${uniqueCheckboxId++}`;
   protected readonly inputId = computed(() => this.id() || this.generatedId);
@@ -58,8 +69,9 @@ export class OlCheckbox implements ControlValueAccessor {
   constructor() {
     effect(() => {
       const isInd = this.indeterminate();
-      if (this.nativeInput?.nativeElement) {
-        this.nativeInput.nativeElement.indeterminate = isInd;
+      const inp = this.nativeInput();
+      if (inp) {
+        inp.nativeElement.indeterminate = isInd;
       }
     });
   }
