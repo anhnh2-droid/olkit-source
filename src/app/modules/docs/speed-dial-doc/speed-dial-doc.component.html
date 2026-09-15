@@ -49,6 +49,8 @@
   title="Thử nhanh ol-speed-dial"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-speed-dial"
+  slotContent='<ol-speed-dial-item label="Giao bài mới" icon="plus" />
+<ol-speed-dial-item label="Tạo đề thi" icon="document-text" />'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

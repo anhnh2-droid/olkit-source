@@ -153,6 +153,30 @@ describe('OlRating — trục Type khớp Figma', () => {
       expect(stars().length).toBe(0);
     });
 
+    /**
+     * Thang dài (0..10 = 11 ô × 36px = 396px) phải CUỘN được khi hẹp, không
+     * tràn ra ngoài khung xén. Đo /rating ở 500px trước khi sửa: 1 ô nằm ngoài
+     * `<main>` (overflow-x: hidden); ở 360px là 5/11 ô không bấm tới.
+     *
+     * Phải là CUỘN chứ không phải xuống dòng: các ô chồng viền bằng `-ms-px`
+     * nên `flex-wrap` phá bo góc đầu/cuối hàng. Figma `Radio input` cũng đặt
+     * `NO_WRAP`.
+     */
+    it('cụm nút cuộn ngang được, ô không co lại', () => {
+      const cum = el.querySelector('[role=radiogroup] > div');
+      expect(cum).toBeTruthy();
+      const cls = [...(cum as HTMLElement).classList];
+      expect(cls).toContain('overflow-x-auto');
+      expect(cls).toContain('min-w-0');
+      // KHÔNG được cho xuống dòng
+      expect(cls).not.toContain('flex-wrap');
+
+      // mỗi ô giữ nguyên bề rộng khi cụm chật
+      for (const o of el.querySelectorAll('[role=radiogroup] label')) {
+        expect([...o.classList]).toContain('shrink-0');
+      }
+    });
+
     it('nhãn hai đầu hiển thị đúng', () => {
       const labels = [...el.querySelectorAll('span')]
         .map((x) => x.textContent?.trim())

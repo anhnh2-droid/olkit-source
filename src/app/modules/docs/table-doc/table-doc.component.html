@@ -51,6 +51,12 @@
   title="Thử nhanh ol-table"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-table"
+  slotContent="<thead>
+  <tr><th>Học sinh</th><th>Điểm</th></tr>
+</thead>
+<tbody>
+  <tr><td>Nguyễn Hoàng Giang</td><td>9,5</td></tr>
+</tbody>"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

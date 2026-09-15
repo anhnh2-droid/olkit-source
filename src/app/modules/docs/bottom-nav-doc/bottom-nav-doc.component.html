@@ -35,6 +35,9 @@
   title="Thử nhanh ol-bottom-nav"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-bottom-nav"
+  slotContent='<ol-bottom-nav-item icon="home" label="Trang chủ" [active]="true" />
+<ol-bottom-nav-item icon="book" label="Bài học" />
+<ol-bottom-nav-item icon="user-circle" label="Cá nhân" />'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

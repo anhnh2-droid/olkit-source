@@ -46,6 +46,9 @@
   title="Thử nhanh ol-stepper"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-stepper"
+  slotContent='<ol-step-item title="Chọn môn" />
+<ol-step-item title="Chọn bài" />
+<ol-step-item title="Nộp bài" />'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

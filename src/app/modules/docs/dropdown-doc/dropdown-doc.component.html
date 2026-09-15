@@ -46,6 +46,9 @@
   title="Thử nhanh ol-dropdown"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-dropdown"
+  slotContent='<ol-dropdown-item label="Sửa bài tập" icon="pen" />
+<ol-dropdown-item label="Nhân bản" icon="solar:copy-linear" />
+<ol-dropdown-item label="Xoá" icon="trash" />'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

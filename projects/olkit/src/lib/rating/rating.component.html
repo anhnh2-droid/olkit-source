@@ -30,14 +30,24 @@
   }
 
   @case ('radio-input') {
-    <div class="flex items-center gap-4" role="radiogroup" [attr.aria-label]="minLabel() || null">
+    <div
+      class="flex min-w-0 max-w-full items-center gap-4"
+      role="radiogroup"
+      [attr.aria-label]="minLabel() || null"
+    >
       @if (minLabel()) {
         <span class="text-sm text-heading shrink-0">{{ minLabel() }}</span>
       }
-      <div class="inline-flex items-center">
+      <!-- Cuộn ngang, KHÔNG xuống dòng: các ô chồng viền bằng `-ms-px` nên
+           `flex-wrap` sẽ phá bo góc đầu/cuối hàng. Figma `Radio input` cũng
+           đặt `NO_WRAP` (420px, cụm nút 211px).
+
+           Trước đây cụm không co được: đo /rating ở 500px đã có 1 ô nằm ngoài
+           `<main>` (overflow-x: hidden) — ở 360px là 5/11 ô không bấm tới. -->
+      <div class="flex min-w-0 items-center overflow-x-auto">
         @for (v of radioValues(); track v) {
           <label
-            class="relative inline-flex items-center justify-center w-9 h-9 border text-sm font-medium cursor-pointer transition-colors focus-within:z-10 focus-within:ring-2 focus-within:ring-brand-subtle"
+            class="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border text-sm font-medium transition-colors focus-within:z-10 focus-within:ring-2 focus-within:ring-brand-subtle"
             [class]="radioClass(v)"
             [class.rounded-s-md]="$first"
             [class.rounded-e-md]="$last"

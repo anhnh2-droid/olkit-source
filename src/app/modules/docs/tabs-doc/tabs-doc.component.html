@@ -19,6 +19,8 @@
   title="Thử nhanh ol-tabs"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-tabs"
+  slotContent='<ol-tab-item label="Bài học" icon="book">Danh sách bài học</ol-tab-item>
+<ol-tab-item label="Bài tập" icon="document-text">Danh sách bài tập</ol-tab-item>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
