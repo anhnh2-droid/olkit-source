@@ -545,22 +545,23 @@ import { OlIcon } from '@edmicro/olkit';
 export class EmptyStateComponent {}`;
 
   // API Properties
-  readonly listApiProperties: DocApiProperty[] = [
+  /**
+   * `bordered` và `flush` đã BỎ: hai thuộc tính đó chưa bao giờ tồn tại trong
+   * `ol-list-group` (chỉ có `type`), và Figma `ol-list-group-item` cũng không
+   * có trục nào như vậy — chỉ `Type` và `State`. Cùng loại lỗi với
+   * `bordered`/`compact` của /table đã xử trước đây: bảng API hứa thứ không
+   * có, người đọc viết theo thì không hiệu lực mà build vẫn xanh.
+   */
+  readonly listGroupApiProperties: DocApiProperty[] = [
     {
-      name: 'bordered',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiển thị viền bao quanh toàn bộ danh sách.',
-    },
-    {
-      name: 'flush',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Bỏ viền ngoài và bo góc (dùng khi nhúng lồng vào thẻ card khác).',
+      name: 'type',
+      type: "input<'divider' | 'default' | 'card' | 'cta'>",
+      default: "'divider'",
+      description: 'Kiểu danh sách — quyết định đường kẻ ngăn cách và cách bố trí mục.',
     },
   ];
 
-  readonly itemApiProperties: DocApiProperty[] = [
+  readonly listGroupItemApiProperties: DocApiProperty[] = [
     {
       name: 'active',
       type: 'input<boolean>',
@@ -574,10 +575,10 @@ export class EmptyStateComponent {}`;
       description: 'Vô hiệu hóa mục danh sách, không cho phép click.',
     },
     {
-      name: 'interactive',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Bật hiệu ứng hover và con trỏ chuột pointer.',
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Có giá trị thì mục render thành thẻ <a>; bỏ trống thì là <div>.',
     },
     {
       name: 'itemClick',
