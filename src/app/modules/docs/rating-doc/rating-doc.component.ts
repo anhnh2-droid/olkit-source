@@ -271,56 +271,56 @@ export class CourseReviewCardDemoComponent {
    */
   readonly ratingApiProperties: DocApiProperty[] = [
     {
-      name: '[rating]',
+      name: 'rating',
       type: 'number',
       default: '5',
       description:
         'Số sao được tô. Điểm lẻ làm tròn xuống — 4.5 tô bốn sao đầy, component không vẽ nửa sao.',
     },
     {
-      name: '[max]',
+      name: 'max',
       type: 'number',
       default: '5',
       description: 'Số lượng sao tối đa của thang điểm.',
     },
     {
-      name: '[type]',
+      name: 'type',
       type: "'default' | 'with-badge' | 'radio-input'",
       default: "'default'",
       description: 'Trục Type của Figma: dãy sao kèm điểm, kèm huy hiệu, hoặc dãy nút số 0..max.',
     },
     {
-      name: '[score]',
+      name: 'score',
       type: 'string',
       default: "''",
       description: 'Chữ điểm cạnh dãy sao ở kiểu default. Figma hiển thị "5.0". Rỗng thì ẩn.',
     },
     {
-      name: '[badgeText]',
+      name: 'badgeText',
       type: 'string',
       default: "''",
       description: 'Chữ trong huy hiệu ở kiểu with-badge. Figma hiển thị "4,8 trên 5".',
     },
     {
-      name: '[minLabel]',
+      name: 'minLabel',
       type: 'string',
       default: "''",
       description: 'Nhãn đầu thang ở kiểu radio-input. Figma: "Không hài lòng".',
     },
     {
-      name: '[maxLabel]',
+      name: 'maxLabel',
       type: 'string',
       default: "''",
       description: 'Nhãn cuối thang ở kiểu radio-input. Figma: "Rất hài lòng".',
     },
     {
-      name: '[name]',
+      name: 'name',
       type: 'string',
       default: "''",
       description: 'Tên nhóm radio ở kiểu radio-input. Bỏ trống thì component tự sinh tên riêng.',
     },
     {
-      name: '[(value)]',
+      name: 'value',
       type: 'number | null',
       default: 'null',
       description:

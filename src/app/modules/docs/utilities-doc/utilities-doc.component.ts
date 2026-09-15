@@ -268,7 +268,7 @@ export class UtilitiesDocComponent {
       description: 'sm cho bên trong bảng thả xuống (đệm 12px), base cho giữa trang (đệm 32px).',
     },
     {
-      name: '[actions]',
+      name: 'actions',
       type: 'slot',
       default: '-',
       description: 'Nút hành động. Dùng slot để nơi gọi tự đặt ol-button.',

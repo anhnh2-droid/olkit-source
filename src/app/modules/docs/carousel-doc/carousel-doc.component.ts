@@ -200,7 +200,7 @@ export class CarouselCustomDemoComponent {
 
   readonly carouselApiProperties: DocApiProperty[] = [
     {
-      name: '[(activeIndex)]',
+      name: 'activeIndex',
       type: 'model<number>',
       default: '0',
       description: 'Chỉ số slide hiện tại đang được hiển thị (0-based index).',

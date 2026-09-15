@@ -1090,7 +1090,7 @@ export class MyComponent {
         'Con số dạt phải — Figma ol-label-choice variant With number. Có số thì nhãn giãn hết bề ngang. Số 0 vẫn hiện.',
     },
     {
-      name: '[avatar]',
+      name: 'avatar',
       type: 'slot',
       default: '-',
       description:
@@ -1248,7 +1248,7 @@ export class MyComponent {
       description: 'Canh dọc trong thẻ. Figma variant Settings dùng center.',
     },
     {
-      name: '[logo]',
+      name: 'logo',
       type: 'slot',
       default: '-',
       description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',

@@ -399,7 +399,7 @@ export class ModalPlacementDemoComponent {
   // API Reference Metadata
   readonly modalProperties: DocApiProperty[] = [
     {
-      name: '[(isOpen)]',
+      name: 'isOpen',
       type: 'boolean (model signal)',
       default: 'false',
       description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).',

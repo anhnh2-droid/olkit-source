@@ -280,7 +280,7 @@ export class FlushDemoComponent {}`;
       description: 'Tiêu đề hiển thị trên thanh header của accordion item.',
     },
     {
-      name: '[(isOpen)]',
+      name: 'isOpen',
       type: 'boolean (model signal)',
       default: 'false',
       description: 'Trạng thái đóng/mở của mục (hỗ trợ two-way binding).',
