@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAlertComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -23,14 +23,14 @@ import {
     DocPlaygroundComponent,
     CommonModule,
     FormsModule,
-    OlAlertComponent,
-    ButtonComponent,
+    OlAlert,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './alert-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -101,15 +101,19 @@ export class AlertDocComponent {
       default: 'default',
     },
     { name: 'badge', type: 'text', value: '', default: '' },
+    { name: 'icon', type: 'boolean', value: true, default: true },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({
-    type: 'info',
-    variant: 'subtle',
-    title: 'Tiêu đề thông báo',
-    rounded: 'lg',
-    dismissible: false,
-  });
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   // Playground controls
   readonly alertType = signal<'info' | 'success' | 'warning' | 'danger' | 'neutral'>('success');
@@ -132,12 +136,12 @@ export class AlertDocComponent {
 
   readonly basicTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-basic-alert-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent],
+  imports: [CommonModule, OlAlert],
   templateUrl: './basic-alert-demo.html',
 })
 export class BasicAlertDemoComponent {}`;
@@ -170,12 +174,12 @@ export class BasicAlertDemoComponent {}`;
 
   readonly typesTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-types-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent],
+  imports: [CommonModule, OlAlert],
   templateUrl: './alert-types-demo.html',
 })
 export class AlertTypesDemoComponent {}`;
@@ -206,12 +210,12 @@ export class AlertTypesDemoComponent {}`;
 
   readonly layoutTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-layout-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent, ButtonComponent],
+  imports: [CommonModule, OlAlert, OlButton],
   templateUrl: './alert-layout-demo.html',
 })
 export class AlertLayoutDemoComponent {}`;
@@ -239,12 +243,12 @@ export class AlertLayoutDemoComponent {}`;
 
   readonly variantsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-alert-variants-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent],
+  imports: [CommonModule, OlAlert],
   templateUrl: './alert-variants-demo.html',
 })
 export class AlertVariantsDemoComponent {}`;
@@ -260,12 +264,12 @@ export class AlertVariantsDemoComponent {}`;
 
   readonly dismissibleTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-dismissible-alert-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent],
+  imports: [CommonModule, OlAlert],
   templateUrl: './dismissible-alert-demo.html',
 })
 export class DismissibleAlertDemoComponent {
@@ -287,12 +291,12 @@ export class DismissibleAlertDemoComponent {
 
   readonly actionsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlAlert, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-actions-alert-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent, ButtonComponent],
+  imports: [CommonModule, OlAlert, OlButton],
   templateUrl: './actions-alert-demo.html',
 })
 export class ActionsAlertDemoComponent {}`;
@@ -315,12 +319,12 @@ export class ActionsAlertDemoComponent {}`;
 
   readonly customIconTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlAlertComponent } from '@edmicro/olkit';
+import { OlAlert } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-custom-icon-alert-demo',
   standalone: true,
-  imports: [CommonModule, OlAlertComponent],
+  imports: [CommonModule, OlAlert],
   templateUrl: './custom-icon-alert-demo.html',
 })
 export class CustomIconAlertDemoComponent {}`;

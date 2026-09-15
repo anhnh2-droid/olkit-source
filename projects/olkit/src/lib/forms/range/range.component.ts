@@ -16,16 +16,23 @@ let uniqueRangeId = 0;
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './range.component.html',
+  host: {
+    // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
+    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
+    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => RangeComponent),
+      useExisting: forwardRef(() => OlRange),
       multi: true,
     },
   ],
 })
-export class RangeComponent implements ControlValueAccessor {
+export class OlRange implements ControlValueAccessor {
   readonly value = model<number>(50);
   readonly minValue = model<number>(20);
   readonly maxValue = model<number>(80);

@@ -7,8 +7,8 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
-import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/ol-toast.service';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
 import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
@@ -30,7 +30,7 @@ interface BrowserIcon {
   imports: [
     CommonModule,
     FormsModule,
-    IconComponent,
+    OlIcon,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
@@ -43,8 +43,8 @@ interface BrowserIcon {
         >
           <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
         </div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
         <app-figma-link nodeId="3210:20947" />
+        <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
       </header>
 
       <app-doc-playground
@@ -487,9 +487,18 @@ export class IconsDocComponent {
       value: 'linear',
       default: 'linear',
     },
+    { name: 'strokeWidth', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
   readonly matrixColors = [

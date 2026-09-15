@@ -87,7 +87,7 @@ const COLOR_CLASSES: Record<ButtonGroupColor, string[]> = {
     role: 'group',
   },
 })
-export class ButtonGroupComponent {
+export class OlButtonGroup {
   readonly orientation = input<ButtonGroupOrientation>('horizontal');
   readonly size = input<ButtonGroupSize>('sm');
   readonly color = input<ButtonGroupColor>('white');
@@ -105,6 +105,26 @@ export class ButtonGroupComponent {
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
       'rounded-md',
+      // Nhóm ngang KHÔNG được nở quá khung cha. Đo /button-group ở 360px:
+      // nhóm 11 nút phân trang rộng 386px trong cha 306px — vượt 80px, tràn
+      // ra ngoài thẻ demo.
+      //
+      // Không cho xuống dòng: `-space-x-px` gặp `flex-wrap` là hỏng bo góc
+      // (BUG-004) — hàng thứ hai vẫn bị kéo âm 1px trong khi bo góc tính theo
+      // `:first-child`/`:last-child` của CẢ nhóm. Cho cuộn ngang thay vào đó:
+      // đo thử cả hai cách, cuộn giữ nguyên bề rộng nút (147/102/102) và bo
+      // góc đúng, còn xuống dòng làm nhóm cao gấp đôi.
+      //
+      // Figma `ol-button-group` là `NO_WRAP` và không có trục Breakpoint —
+      // thiết kế không quy định hành vi khi hẹp, nên đây là lựa chọn của mã,
+      // ghi lại để lượt sau không tưởng là bỏ sót.
+      // `max-w-full` cho CẢ HAI hướng; riêng hướng ngang thêm cuộn.
+      // Nhóm dọc cũng tràn: đo /button-group ở 768px, nhóm `orientation="vertical"`
+      // rộng 192px trong cha 130px và ra NGOÀI màn hình (right 773 > 768).
+      // Với `max-w-full` nó về đúng 130px, bo góc giữ nguyên
+      // (`12px 12px 0 0` / `0 0 12px 12px`), chiều cao không đổi, chữ không bị cắt.
+      'max-w-full',
+      ...(isVertical ? [] : ['overflow-x-auto']),
       // Dùng mặc định khi nhận giá trị ngoài union. Người dùng truyền
       // `[size]="undefined"` (binding vào state chưa có khoá) từng làm cả trang
       // sập với `SIZE_CLASSES[...] is not iterable` — component không được ném
@@ -112,6 +132,16 @@ export class ButtonGroupComponent {
       ...(SIZE_CLASSES[this.size()] ?? SIZE_CLASSES.sm),
       ...(COLOR_CLASSES[this.color()] ?? COLOR_CLASSES.white),
     ];
+
+    if (isFull) {
+      // Nhóm rộng 100% mà con vẫn co theo nội dung thì thừa một khoảng trống
+      // bên phải — đo `/button-group` ở 768px: nhóm 259 -> 303px trong khi
+      // tổng bề rộng con giữ nguyên 260px. Cho con chia đều phần dư.
+      //
+      // Hai đường như SIZE_CLASSES: `[&>*]` cho nút trần, `[&>ol-button]` cho
+      // nút bọc trong `ol-button` (bản thân thẻ bọc mới là con của nhóm).
+      classes.push('[&>*]:flex-1', '[&>ol-button]:flex-1');
+    }
 
     if (hasShadow) {
       classes.push('shadow-xs');

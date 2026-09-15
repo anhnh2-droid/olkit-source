@@ -13,22 +13,22 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
-import { DatepickerStateService } from './services/datepicker-state.service';
-import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
+import { OlDatepickerStateService } from './services/datepicker-state.service';
+import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
 @Component({
   selector: 'ol-date-range-picker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatepickerPopupComponent, IconComponent],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
   providers: [
-    DatepickerStateService,
+    OlDatepickerStateService,
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => DateRangePickerComponent),
+      useExisting: forwardRef(() => OlDateRangePicker),
       multi: true,
     },
   ],
@@ -39,8 +39,8 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
     '[class.z-dropdown]': 'isOpen()',
   },
 })
-export class DateRangePickerComponent implements ControlValueAccessor {
-  readonly state = inject(DatepickerStateService);
+export class OlDateRangePicker implements ControlValueAccessor {
+  readonly state = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   // Inputs & Models
@@ -104,6 +104,22 @@ export class DateRangePickerComponent implements ControlValueAccessor {
       this.endInputValue.set(end);
     });
   }
+
+  /**
+   * Cỡ icon lịch theo `size` — cùng luật với `ol-datepicker`, xem chú thích
+   * đầy đủ ở đó. Bốn icon lịch trong template này từng khoá cứng `size="sm"`
+   * trong khi ô nhập co giãn theo `inputSizeClasses()`.
+   */
+  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'xs';
+      case 'lg':
+        return 'md';
+      default:
+        return 'sm';
+    }
+  });
 
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {

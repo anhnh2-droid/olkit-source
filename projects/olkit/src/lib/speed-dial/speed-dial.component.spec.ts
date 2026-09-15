@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlSpeedDialComponent } from './speed-dial.component';
-import type { SpeedDialColor } from './ol-speed-dial.interface';
+import { OlSpeedDial } from './speed-dial.component';
+import type { SpeedDialColor } from './speed-dial.interface';
 
 /**
  * Spec khoá TOKEN màu của speed-dial theo Figma `ol-speed-dial-examples`
@@ -16,8 +16,8 @@ import type { SpeedDialColor } from './ol-speed-dial.interface';
  * hình. KHÔNG viết lại tên lớp cũ ở đây: Tailwind quét cả chú thích, nhắc tên
  * là nó sinh CSS trở lại và phép đo "lớp này chết chưa" sẽ sai.
  */
-describe('OlSpeedDialComponent — token màu theo Figma', () => {
-  let fixture: ComponentFixture<OlSpeedDialComponent>;
+describe('OlSpeedDial — token màu theo Figma', () => {
+  let fixture: ComponentFixture<OlSpeedDial>;
 
   const mainButtonClasses = () => {
     const el = fixture.nativeElement as HTMLElement;
@@ -26,8 +26,8 @@ describe('OlSpeedDialComponent — token màu theo Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [OlSpeedDialComponent] }).compileComponents();
-    fixture = TestBed.createComponent(OlSpeedDialComponent);
+    await TestBed.configureTestingModule({ imports: [OlSpeedDial] }).compileComponents();
+    fixture = TestBed.createComponent(OlSpeedDial);
     fixture.detectChanges();
   });
 

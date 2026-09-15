@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="5007:22406" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Cây Phân Cấp (Tree View)</h1>
-    <app-figma-link nodeId="5007:22406" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #5007:22406</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Cây mục lục hiển thị cấu trúc phân cấp học liệu theo chương trình SGK, ngân hàng câu hỏi và sơ
@@ -23,7 +21,6 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-tree
-    [nodes]="$any(pgState()['nodes'])"
     [nodes]="mathCurriculum()"
     [selectionMode]="$any(pgState()['selectionMode'])"
     [toggleIcon]="$any(pgState()['toggleIcon'])"
@@ -196,6 +193,6 @@
 </app-doc-variant-matrix>
 
 <app-doc-api-table
-  title="Đặc Tả API TreeComponent (ol-tree)"
+  title="Đặc Tả API OlTree (ol-tree)"
   [properties]="treeApiProperties"
 ></app-doc-api-table>

@@ -151,9 +151,15 @@
                   <span class="truncate font-medium text-xs leading-tight text-heading">{{
                     item.displayLabel()
                   }}</span>
-                  @if (item.helper()) {
+                  <!--
+                    Đọc `displaySubtitle()` chứ không phải `item.helper()`:
+                    `subtitle` và `helper` là bí danh của nhau (chú thích ngay
+                    chỗ khai trong tab-item), nhưng render thẳng `helper` thì
+                    đặt `subtitle="..."` không hiện gì.
+                  -->
+                  @if (item.displaySubtitle()) {
                     <span class="truncate text-[11px] text-body-subtle font-normal leading-tight">{{
-                      item.helper()
+                      item.displaySubtitle()
                     }}</span>
                   }
                 </div>

@@ -4,17 +4,17 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  CardComponent,
+  OlCard,
   CardVariant,
   CardPadding,
   CardShadow,
   CardRadius,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  IconShapeComponent,
-  AvatarComponent,
-  DownloadAppButtonComponent,
+  OlBadge,
+  OlButton,
+  OlIcon,
+  OlIconShape,
+  OlAvatar,
+  OlDownloadAppButton,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -34,13 +34,13 @@ import {
     DocPlaygroundComponent,
     CommonModule,
     FormsModule,
-    CardComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    IconShapeComponent,
-    AvatarComponent,
-    DownloadAppButtonComponent,
+    OlCard,
+    OlBadge,
+    OlButton,
+    OlIcon,
+    OlIconShape,
+    OlAvatar,
+    OlDownloadAppButton,
     DocExampleComponent,
     DocApiTableComponent,
     DocVariantMatrixComponent,
@@ -119,15 +119,23 @@ export class CardDocComponent {
       default: 'xl',
     },
     { name: 'horizontal', type: 'boolean', value: false, default: false },
+    { name: 'imgSrc', type: 'text', value: '', default: '' },
+    { name: 'imgAlt', type: 'text', value: '', default: '' },
+    { name: 'interactive', type: 'boolean', value: false, default: false },
+    { name: 'selected', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'href', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({
-    variant: 'default',
-    padding: 'md',
-    shadow: 'xs',
-    rounded: 'xl',
-    horizontal: false,
-  });
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   // Playground state
   readonly selectedVariant = signal<CardVariant>('default');
@@ -145,12 +153,12 @@ export class CardDocComponent {
 
   // TypeScript Code Snippets for Doc Tabs
   readonly btvnTs = `import { Component, signal } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-btvn-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './btvn-card-demo.component.html',
 })
 export class BtvnCardDemoComponent {
@@ -166,12 +174,12 @@ export class BtvnCardDemoComponent {
 }`;
 
   readonly defaultCardTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-course-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './course-card-demo.component.html',
 })
 export class CourseCardDemoComponent {
@@ -181,34 +189,34 @@ export class CourseCardDemoComponent {
 }`;
 
   readonly splitCardTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-split-card-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCard, OlBadge, OlButton],
   templateUrl: './split-card-demo.component.html',
 })
 export class SplitCardDemoComponent {}`;
 
   readonly userProfileTs = `import { Component } from '@angular/core';
-import { CardComponent, BadgeComponent, ButtonComponent, AvatarComponent } from '@edmicro/olkit';
+import { OlCard, OlBadge, OlButton, OlAvatar } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-user-profile-demo',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ButtonComponent, AvatarComponent],
+  imports: [OlCard, OlBadge, OlButton, OlAvatar],
   templateUrl: './user-profile-demo.component.html',
 })
 export class UserProfileDemoComponent {}`;
 
   readonly navTabsCardTs = `import { Component, signal } from '@angular/core';
-import { CardComponent, IconComponent } from '@edmicro/olkit';
+import { OlCard, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-nav-tabs-card-demo',
   standalone: true,
-  imports: [CardComponent, IconComponent],
+  imports: [OlCard, OlIcon],
   templateUrl: './nav-tabs-card-demo.component.html',
 })
 export class NavTabsCardDemoComponent {
@@ -220,12 +228,12 @@ export class NavTabsCardDemoComponent {
 }`;
 
   readonly ctaCardTs = `import { Component } from '@angular/core';
-import { CardComponent, IconShapeComponent, DownloadAppButtonComponent } from '@edmicro/olkit';
+import { OlCard, OlIconShape, OlDownloadAppButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-cta-card-demo',
   standalone: true,
-  imports: [CardComponent, IconShapeComponent, DownloadAppButtonComponent],
+  imports: [OlCard, OlIconShape, OlDownloadAppButton],
   templateUrl: './cta-card-demo.component.html',
 })
 export class CtaCardDemoComponent {}`;
@@ -263,7 +271,7 @@ export class CtaCardDemoComponent {}`;
 <ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
-    <span class="text-xs text-fg-disabled">45 bài học</span>
+    <span class="text-xs text-body-subtle">45 bài học</span>
   </div>
   <h4 class="text-lg font-bold text-heading mb-2">
     Toán học nâng cao THPT Quốc Gia

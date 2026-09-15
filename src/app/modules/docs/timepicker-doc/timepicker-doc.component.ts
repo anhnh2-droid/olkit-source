@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TimepickerComponent, IconComponent } from '@edmicro/olkit';
+import { OlTimepicker, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -22,8 +22,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    TimepickerComponent,
-    IconComponent,
+    OlTimepicker,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -67,9 +67,22 @@ export class TimepickerDocComponent {
     { name: 'readonly', type: 'boolean', value: false, default: false },
     { name: 'required', type: 'boolean', value: false, default: false },
     { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+    { name: 'value', type: 'text', value: '', default: '' },
+    { name: 'addonText', type: 'text', value: '', default: '' },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'errorText', type: 'text', value: '', default: '' },
+    { name: 'addonIcon', type: 'icon', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
   readonly matrixStates = ['default', 'error', 'success'];
@@ -140,11 +153,11 @@ export class TimepickerDocComponent {
   }
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { TimepickerComponent } from '@edmicro/olkit';
+import { OlTimepicker } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [TimepickerComponent],
+  imports: [OlTimepicker],
   template: \`...\`
 })
 export class MyTimeComponent {
@@ -285,11 +298,11 @@ export class MyTimeComponent {
 />`;
 
   readonly dataTypesTs = `import { Component, signal } from '@angular/core';
-import { TimepickerComponent, TimeObject } from '@edmicro/olkit';
+import { OlTimepicker, TimeObject } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [TimepickerComponent],
+  imports: [OlTimepicker],
   template: \`...\`
 })
 export class MyTimeComponent {

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ButtonGroupComponent } from './button-group.component';
+import { OlButtonGroup } from './button-group.component';
 
 /**
  * Spec khoá bố cục của `ol-button-group` (Figma trang ⤷ Button group).
@@ -12,8 +12,8 @@ import { ButtonGroupComponent } from './button-group.component';
  * `ol-button-group`, khác `ol-button` đã chuyển sang `base`/`lg` — chênh lệch
  * nằm ở Figma, đã ghi vào danh sách cần thiết kế thống nhất.
  */
-describe('ButtonGroupComponent', () => {
-  let fixture: ComponentFixture<ButtonGroupComponent>;
+describe('OlButtonGroup', () => {
+  let fixture: ComponentFixture<OlButtonGroup>;
 
   const classes = () => fixture.componentInstance.containerClasses().split(/\s+/);
 
@@ -23,8 +23,8 @@ describe('ButtonGroupComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ButtonGroupComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ButtonGroupComponent);
+    await TestBed.configureTestingModule({ imports: [OlButtonGroup] }).compileComponents();
+    fixture = TestBed.createComponent(OlButtonGroup);
     fixture.detectChanges();
   });
 
@@ -205,5 +205,89 @@ describe('ButtonGroupComponent', () => {
       const d = classes();
       expect(d.some((x) => x.includes(']:h-12'))).toBe(true);
     });
+  });
+});
+
+/**
+ * `fullWidth` chỉ đặt `flex w-full` trên NHÓM mà không cho con giãn — nhóm
+ * rộng ra nhưng nút giữ nguyên bề rộng theo nội dung, chừa một khoảng trống
+ * bên phải. Đo `/button-group` ở 768px: nhóm 259 -> 303px trong khi tổng bề
+ * rộng con vẫn 260px, dư **43px**.
+ *
+ * Bảng API công bố *"Dãn rộng toàn bộ 100% chiều ngang thẻ cha"*, nên phải cho
+ * con chia đều phần dư.
+ *
+ * Figma #1149:31694 KHÔNG có trục full-width (mọi con `HUG`, `layoutGrow: 0`,
+ * `primaryAxisSizingMode: AUTO`) — đây là API riêng của code, mã là nguồn.
+ */
+describe('OlButtonGroup — fullWidth giãn cả con', () => {
+  const cls = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlButtonGroup);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.componentInstance.containerClasses();
+  };
+
+  it('fullWidth=false: nhóm co theo nội dung, con KHÔNG giãn', () => {
+    const c = cls({ fullWidth: false });
+    expect(c).toContain('inline-flex');
+    expect(c).not.toContain('[&>*]:flex-1');
+  });
+
+  it('fullWidth=true: nhóm rộng 100% VÀ con chia đều phần dư', () => {
+    const c = cls({ fullWidth: true });
+    expect(c).toContain('w-full');
+    // Không có luật này thì nhóm rộng ra mà nút vẫn co — đúng lỗi đã đo.
+    expect(c).toContain('[&>*]:flex-1');
+    // nút bên trong `ol-button` cũng phải giãn theo, như lối SIZE_CLASSES
+    expect(c).toContain('[&>ol-button]:flex-1');
+  });
+
+  it('fullWidth dọc cũng giãn, nhưng theo trục dọc', () => {
+    const c = cls({ fullWidth: true, orientation: 'vertical' });
+    expect(c).toContain('w-full');
+    expect(c).toContain('[&>*]:flex-1');
+  });
+});
+
+describe('OlButtonGroup — không nở quá khung cha', () => {
+  /**
+   * Đo /button-group ở 360px trước khi sửa: nhóm 11 nút phân trang rộng 386px
+   * trong cha 306px — vượt 80px, tràn khỏi thẻ demo. Ở 768px, nhóm
+   * `orientation="vertical"` rộng 192px trong cha 130px và ra NGOÀI màn hình
+   * (right 773 > khung 768).
+   *
+   * KHÔNG dùng `flex-wrap`: `-space-x-px` gặp wrap là hỏng bo góc (BUG-004) —
+   * hàng thứ hai vẫn bị kéo âm 1px trong khi bo góc tính theo
+   * `:first-child`/`:last-child` của CẢ nhóm. Thử cả hai cách trên DOM: cuộn
+   * giữ nguyên bề rộng nút (147/102/102) và bo góc đúng, còn wrap làm nhóm
+   * cao gấp đôi.
+   *
+   * Figma `ol-button-group` là NO_WRAP và không có trục Breakpoint — thiết kế
+   * không quy định hành vi khi hẹp, nên đây là lựa chọn của mã.
+   */
+  const classCua = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlButtonGroup);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.nativeElement as HTMLElement).className.split(/\s+/);
+  };
+
+  it('cả hai hướng đều có max-w-full', () => {
+    expect(classCua()).toContain('max-w-full');
+    expect(classCua({ orientation: 'vertical' })).toContain('max-w-full');
+  });
+
+  it('hướng ngang cuộn được; hướng dọc KHÔNG cần cuộn', () => {
+    expect(classCua({ orientation: 'horizontal' })).toContain('overflow-x-auto');
+    expect(classCua({ orientation: 'vertical' })).not.toContain('overflow-x-auto');
+  });
+
+  it('KHÔNG cho xuống dòng — wrap phá bo góc của -space-x-px', () => {
+    for (const h of ['horizontal', 'vertical']) {
+      const cls = classCua({ orientation: h });
+      expect(cls).not.toContain('flex-wrap');
+      expect(cls).not.toContain('wrap');
+    }
   });
 });

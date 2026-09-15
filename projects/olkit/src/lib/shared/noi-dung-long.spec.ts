@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { ChatBubbleComponent, type ChatSender } from '../chat-bubble/chat-bubble.component';
-import { SidebarItemComponent } from '../sidebar/sidebar-item.component';
-import { TabsComponent } from '../tabs/tabs.component';
+import { OlChatBubble, type ChatSender } from '../chat-bubble/chat-bubble.component';
+import { OlSidebarItem } from '../sidebar/sidebar-item.component';
+import { OlTabs } from '../tabs/tabs.component';
 
 /**
  * Một component chỉ được có MỘT `<ng-content>` không `select`. Khai nhiều cái —
@@ -17,7 +17,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
   it('ol-chat-bubble — cả ba kiểu người gửi', async () => {
     @Component({
       standalone: true,
-      imports: [ChatBubbleComponent],
+      imports: [OlChatBubble],
       template: `<ol-chat-bubble [sender]="sender"
         ><p class="noi-dung">Xin chào</p></ol-chat-bubble
       >`,
@@ -37,7 +37,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
   it('ol-sidebar-item — cả ba kiểu liên kết', async () => {
     @Component({
       standalone: true,
-      imports: [SidebarItemComponent],
+      imports: [OlSidebarItem],
       template: `<ol-sidebar-item [routerLink]="rl" [href]="hr"
         ><span class="noi-dung">Lớp học</span></ol-sidebar-item
       >`,
@@ -66,7 +66,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
   it('ol-tabs — cả bản thường lẫn bản chọn trên di động', async () => {
     @Component({
       standalone: true,
-      imports: [TabsComponent],
+      imports: [OlTabs],
       template: `<ol-tabs [mobileDropdown]="md"><p class="noi-dung">Nội dung thẻ</p></ol-tabs>`,
     })
     class Host {

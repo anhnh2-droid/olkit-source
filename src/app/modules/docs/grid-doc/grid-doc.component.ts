@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({
   selector: 'app-grid-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent, FigmaLinkComponent],
+  imports: [CommonModule, OlIcon, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>
+        <div class="mb-2">
+          <app-figma-link nodeId="3210:20952" />
+        </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
@@ -20,7 +23,6 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Lưới bố cục (Grid Layout)
           </h1>
-          <app-figma-link nodeId="3210:20952" />
         </div>
         <p class="mt-2 text-sm text-body">
           Hệ thống lưới Responsive 12 cột, Breakpoints và Container specs từ Figma Ôn Luyện Design

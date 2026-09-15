@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({
   selector: 'app-radius-shadow-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent, FigmaLinkComponent],
+  imports: [CommonModule, OlIcon, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>
+        <div class="mb-2">
+          <app-figma-link nodeId="3201:20979" />
+        </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
@@ -20,7 +23,6 @@ import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.c
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">
             Bo góc & Đổ bóng (Border Radius & Shadow)
           </h1>
-          <app-figma-link nodeId="3201:20979" />
         </div>
         <p class="mt-2 text-sm text-body">
           Quy chuẩn các mức độ bo góc và đổ bóng (Elevation) chuẩn Figma Ôn Luyện Design System.

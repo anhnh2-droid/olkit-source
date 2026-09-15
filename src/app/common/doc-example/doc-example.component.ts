@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlButton, OlIcon } from '@edmicro/olkit';
 
 export interface CodeLine {
   number: number;
@@ -20,7 +20,7 @@ export interface CodeLine {
 @Component({
   selector: 'app-doc-example',
   standalone: true,
-  imports: [CommonModule, ButtonComponent, IconComponent],
+  imports: [CommonModule, OlButton, OlIcon],
   templateUrl: './doc-example.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

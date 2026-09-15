@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FloatingLabelComponent, IconComponent } from '@edmicro/olkit';
+import { OlFloatingLabel, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -21,8 +21,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    FloatingLabelComponent,
-    IconComponent,
+    OlFloatingLabel,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -68,9 +68,23 @@ export class FloatingLabelDocComponent {
       hint: 'Kiểu input HTML: text, email, password…',
     },
     { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'prefixIcon', type: 'icon', value: '', default: '' },
+    { name: 'suffixIcon', type: 'icon', value: '', default: '' },
+    { name: 'labelBg', type: 'text', value: '', default: '' },
+    { name: 'errorText', type: 'text', value: '', default: '' },
+    { name: 'prefixVariant', type: 'text', value: 'linear', default: 'linear' },
+    { name: 'suffixVariant', type: 'text', value: 'linear', default: 'linear' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   /** `value` là `model()` hai chiều nên giữ riêng, không đưa vào playground. */
   readonly pgValue = signal<string>('');
@@ -110,11 +124,11 @@ export class FloatingLabelDocComponent {
   readonly iconLockVal = signal<string>('123456');
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { FloatingLabelComponent } from '@edmicro/olkit';
+import { OlFloatingLabel } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [FloatingLabelComponent],
+  imports: [OlFloatingLabel],
   template: \`...\`
 })
 export class MyFormComponent {

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TextareaComponent, type TextareaState } from './textarea.component';
+import { OlTextarea, type TextareaState } from './textarea.component';
 
 /**
  * Spec khoá VIỀN của textarea theo trục `state`.
@@ -12,8 +12,8 @@ import { TextareaComponent, type TextareaState } from './textarea.component';
  * `select.component.spec.ts`: class màu trong chuỗi `class` tĩnh và class gắn
  * qua `[class.X]` cùng tồn tại trên thẻ, thắng thua theo thứ tự luật CSS.
  */
-describe('TextareaComponent — viền loại trừ theo state', () => {
-  let fixture: ComponentFixture<TextareaComponent>;
+describe('OlTextarea — viền loại trừ theo state', () => {
+  let fixture: ComponentFixture<OlTextarea>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
@@ -31,8 +31,8 @@ describe('TextareaComponent — viền loại trừ theo state', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TextareaComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TextareaComponent);
+    await TestBed.configureTestingModule({ imports: [OlTextarea] }).compileComponents();
+    fixture = TestBed.createComponent(OlTextarea);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -71,5 +71,43 @@ describe('TextareaComponent — viền loại trừ theo state', () => {
         });
       }
     }
+  });
+});
+
+describe('OlTextarea — value undefined không làm nổ onSubmit (BUG-009)', () => {
+  /**
+   * Cùng lớp lỗi với `ol-badge`: `value` khai mặc định `''`, nhưng bind
+   * `[value]="undefined"` đè mất giá trị mặc định (Angular chỉ dùng default
+   * khi input KHÔNG được bind), rồi `.trim()` ném.
+   *
+   * Chưa nổ trên docs vì `/forms` không bind `value` từ playground — nhưng
+   * consumer bind là nổ ngay.
+   */
+  it('gọi onSubmit với value undefined không ném', () => {
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', undefined);
+    f.detectChanges();
+    expect(() => f.componentInstance.onSubmit()).not.toThrow();
+  });
+
+  it('value undefined thì KHÔNG phát submitComment', () => {
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', undefined);
+    f.detectChanges();
+    let phat = 0;
+    f.componentInstance.submitComment.subscribe(() => phat++);
+    f.componentInstance.onSubmit();
+    expect(phat).toBe(0);
+  });
+
+  it('ĐỐI CHỨNG DƯƠNG: có chữ thì vẫn phát bình thường', () => {
+    // Thiếu mục này thì một cài đặt "không bao giờ phát" cũng làm mục trên xanh.
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', 'Bài làm của em');
+    f.detectChanges();
+    const ra: string[] = [];
+    f.componentInstance.submitComment.subscribe((v) => ra.push(v));
+    f.componentInstance.onSubmit();
+    expect(ra).toEqual(['Bài làm của em']);
   });
 });

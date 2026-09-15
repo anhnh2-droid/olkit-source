@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CheckboxComponent } from './checkbox.component';
+import { By } from '@angular/platform-browser';
+import { OlCheckbox } from './checkbox.component';
 
 /**
  * Khoá theo Figma `ol-checkbox` (13 variant, Type × Size × Status × Checked).
@@ -8,12 +9,12 @@ import { CheckboxComponent } from './checkbox.component';
  *   Checked   nền bg-brand     #2B4182 · viền border-brand
  *   Disabled  nền #F9FAFB      · viền border-light #F3F4F6
  */
-describe('CheckboxComponent', () => {
-  let fixture: ComponentFixture<CheckboxComponent>;
+describe('OlCheckbox', () => {
+  let fixture: ComponentFixture<OlCheckbox>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CheckboxComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CheckboxComponent);
+    await TestBed.configureTestingModule({ imports: [OlCheckbox] }).compileComponents();
+    fixture = TestBed.createComponent(OlCheckbox);
   });
 
   /** Ô vuông đánh dấu (không phải khung bọc ngoài). */
@@ -136,5 +137,120 @@ describe('CheckboxComponent', () => {
     const the = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
     expect([...the.classList]).toContain('rounded-md');
     expect([...the.classList]).not.toContain('rounded-xl');
+  });
+});
+
+/**
+ * Icon `check`/`minus` nằm trên nền `bg-brand` đặc nhưng KHÔNG khai `color`,
+ * nên `ol-icon` lấy mặc định `color="current"` → kế thừa `text-body`
+ * (`#4A5565`). Đo `/checkbox-radio`: **24 icon** tương phản **1.27** trên nền
+ * `#2B4182` — icon hiện ra nhưng tàng hình, để lộ nền trơn.
+ *
+ * `ol-stepper` làm đúng từ đầu: `<ol-icon name="check" color="white" />`.
+ * Đây là 6 chỗ quên, không phải quyết định thiết kế.
+ *
+ * Dùng input `color` của `ol-icon`, KHÔNG đặt `text-white` cạnh thẻ — để một
+ * nguồn quyết định màu icon, như stepper.
+ */
+describe('OlCheckbox — icon trên nền brand phải trắng', () => {
+  const iconCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlCheckbox);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.debugElement.queryAll(By.css('ol-icon')).map((d) => ({
+      ten: (d.componentInstance as { name: () => string }).name(),
+      mau: (d.componentInstance as { color: () => string }).color(),
+    }));
+  };
+
+  it('check trên nền brand khai color="white"', () => {
+    const ic = iconCua({ checked: true });
+    const check = ic.find((x) => x.ten === 'check');
+    expect(check).toBeDefined();
+    expect(check!.mau).toBe('white');
+  });
+
+  it('minus (indeterminate) cũng trắng — cùng nền brand', () => {
+    const ic = iconCua({ indeterminate: true });
+    const minus = ic.find((x) => x.ten === 'minus');
+    expect(minus).toBeDefined();
+    expect(minus!.mau).toBe('white');
+  });
+
+  it('không chỗ nào còn để color mặc định "current"', () => {
+    // ĐỐI CHỨNG DƯƠNG: phải đọc được ít nhất một icon, nếu không phép kiểm vô nghĩa
+    const ic = iconCua({ checked: true });
+    expect(ic.length).toBeGreaterThan(0);
+    expect(ic.filter((x) => x.mau === 'current')).toEqual([]);
+  });
+  /**
+   * Ba trạng thái loại trừ nhau, nên trong ô luôn CHỈ có tối đa một icon.
+   *
+   * Trước bản sửa 2026-09-15 `check` render vô điều kiện: đo /checkbox-radio
+   * thấy ô "Chọn tất cả lớp học (Indeterminate)" chứa HAI icon 14px nằm cạnh
+   * nhau (x=371 và x=385) trong ô rộng 16px. Ô chưa chọn cũng luôn có tick,
+   * chỉ trùng màu trắng với nền trắng nên không ai thấy — đổi nền một cái là
+   * lộ ngay. 1258 test cũ không cái nào bắt được vì chỉ kiểm MÀU icon, không
+   * kiểm SỐ LƯỢNG.
+   */
+  it('chưa chọn thì không có icon nào trong ô', () => {
+    expect(iconCua({ checked: false })).toEqual([]);
+  });
+
+  it('đã chọn thì đúng một icon check, không kèm minus', () => {
+    const ic = iconCua({ checked: true });
+    expect(ic.map((x) => x.ten)).toEqual(['check']);
+  });
+
+  it('indeterminate thì đúng một icon minus, tick phải nhường chỗ', () => {
+    // Kể cả khi checked cũng bật — một phần thắng đã chọn.
+    for (const dat of [{ indeterminate: true }, { indeterminate: true, checked: true }]) {
+      expect(iconCua(dat).map((x) => x.ten)).toEqual(['minus']);
+    }
+  });
+
+  it('cả ba bố cục standalone/card/standard đều theo luật trên', () => {
+    // Template lặp khối icon ba lần; sửa sót một nhánh thì ba mục trên vẫn
+    // xanh vì chúng chỉ chạy nhánh mặc định (standard).
+    for (const bo of [{ standalone: true }, { card: true }, {}]) {
+      expect(iconCua({ ...bo, checked: false })).toEqual([]);
+      expect(iconCua({ ...bo, checked: true }).map((x) => x.ten)).toEqual(['check']);
+      expect(iconCua({ ...bo, indeterminate: true }).map((x) => x.ten)).toEqual(['minus']);
+    }
+  });
+});
+
+describe('OlCheckbox — cờ indeterminate xuống input gốc', () => {
+  /**
+   * Vẽ dấu gạch mà `input.indeterminate` vẫn false thì trình đọc màn hình đọc
+   * là "chưa chọn" — người dùng bàn phím và người khiếm thị nhận thông tin
+   * SAI, trong khi người nhìn được thấy đúng.
+   *
+   * Bản cũ dùng `@ViewChild` + `effect`: effect chạy lần đầu trước
+   * `ngAfterViewInit` nên phần tử còn undefined, và vì `indeterminate()` không
+   * đổi về sau nên effect không chạy lại. Đo /checkbox-radio xác nhận: ô "Chọn
+   * tất cả lớp học (Indeterminate)" vẽ gạch, input.indeterminate = false.
+   */
+  const dungVoi = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlCheckbox);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.nativeElement.querySelector('input[type=checkbox]') as HTMLInputElement;
+  };
+
+  it('indeterminate=true đặt cờ lên input gốc ngay lần dựng đầu', () => {
+    expect(dungVoi({ indeterminate: true }).indeterminate).toBe(true);
+  });
+
+  it('ĐỐI CHỨNG ÂM: không indeterminate thì cờ phải tắt', () => {
+    // Thiếu mục này thì một cài đặt "luôn bật cờ" cũng làm mục trên xanh.
+    expect(dungVoi({ indeterminate: false }).indeterminate).toBe(false);
+    expect(dungVoi({ checked: true }).indeterminate).toBe(false);
+  });
+
+  it('cả ba bố cục đều đặt được cờ', () => {
+    for (const bo of [{ standalone: true }, { card: true }, {}]) {
+      expect(dungVoi({ ...bo, indeterminate: true }).indeterminate).toBe(true);
+    }
   });
 });

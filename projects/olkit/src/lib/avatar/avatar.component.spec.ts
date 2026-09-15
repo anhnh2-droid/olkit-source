@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AvatarComponent, AvatarSize } from './avatar.component';
+import { OlAvatar, AvatarSize } from './avatar.component';
 
 /**
  * Khoá kích thước theo Figma `ol-avatar` (221 variant, 6 size).
@@ -41,12 +41,12 @@ const INITIALS_SIZES: Partial<Record<AvatarSize, string>> = {
   '2xl': 'text-2xl',
 };
 
-describe('AvatarComponent', () => {
-  let fixture: ComponentFixture<AvatarComponent>;
+describe('OlAvatar', () => {
+  let fixture: ComponentFixture<OlAvatar>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [AvatarComponent] }).compileComponents();
-    fixture = TestBed.createComponent(AvatarComponent);
+    await TestBed.configureTestingModule({ imports: [OlAvatar] }).compileComponents();
+    fixture = TestBed.createComponent(OlAvatar);
   });
 
   /** Ô vuông chứa ảnh/chữ cái — phần tử mang class kích thước. */

@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
   templateUrl: './clipboard.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ClipboardComponent {
+export class OlClipboard {
   readonly targetValue = input<string>('');
   readonly copied = signal<boolean>(false);
 

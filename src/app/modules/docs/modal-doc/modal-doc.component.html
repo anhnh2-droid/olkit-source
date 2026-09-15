@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:23179" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Modal</h1>
-    <app-figma-link nodeId="3284:23179" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Sử dụng component Modal tương tác với đầy đủ phương thức show(), hide(), toggle(), hỗ trợ phím
@@ -51,6 +53,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-modal
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [title]="$any(pgState()['title'])"
     [size]="$any(pgState()['size'])"
     [placement]="$any(pgState()['placement'])"
@@ -149,7 +152,7 @@
 
     @if (modalEventsLog().length > 0) {
       <div class="p-3 bg-gray-900 text-emerald-400 font-mono text-xs rounded-md space-y-1">
-        <div class="text-fg-disabled font-semibold mb-1">Event Logs:</div>
+        <div class="text-body-subtle font-semibold mb-1">Event Logs:</div>
         @for (log of modalEventsLog(); track log) {
           <div>{{ log }}</div>
         }
@@ -284,7 +287,7 @@
     <app-figma-link nodeId="5895:946" label="ol-alert-dialog" />
   </div>
   <app-doc-api-table
-    componentName="AlertDialogComponent (ol-alert-dialog)"
+    componentName="OlAlertDialog (ol-alert-dialog)"
     [properties]="alertDialogProperties"
   />
 </div>

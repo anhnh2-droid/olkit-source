@@ -3,12 +3,12 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  IconComponent,
-  ButtonComponent,
-  ButtonGroupComponent,
-  BadgeComponent,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+  OlIcon,
+  OlButton,
+  OlButtonGroup,
+  OlBadge,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -26,17 +26,17 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    BreadcrumbComponent,
-    BreadcrumbItemComponent,
-    IconComponent,
+    OlBreadcrumb,
+    OlBreadcrumbItem,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    ButtonComponent,
-    ButtonGroupComponent,
-    BadgeComponent,
+    OlButton,
+    OlButtonGroup,
+    OlBadge,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './breadcrumb-doc.component.html',
@@ -64,9 +64,18 @@ export class BreadcrumbDocComponent {
       default: 'chevron',
       hint: 'Ký hiệu ngăn giữa các mục',
     },
+    { name: 'contained', type: 'boolean', value: false, default: false },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixVariants = [
     'default',
@@ -102,12 +111,12 @@ export class BreadcrumbDocComponent {
 
   readonly defaultAndBackgroundTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, BreadcrumbItemComponent } from '@edmicro/olkit';
+import { OlBreadcrumb, OlBreadcrumbItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-breadcrumb-example',
   standalone: true,
-  imports: [CommonModule, BreadcrumbComponent, BreadcrumbItemComponent],
+  imports: [CommonModule, OlBreadcrumb, OlBreadcrumbItem],
   templateUrl: './default-breadcrumb-example.component.html'
 })
 export class DefaultBreadcrumbExampleComponent {}`;
@@ -133,18 +142,18 @@ export class DefaultBreadcrumbExampleComponent {}`;
   readonly withDropdownTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  IconComponent,
-  ButtonComponent,
-  ButtonGroupComponent,
-  BadgeComponent,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+  OlIcon,
+  OlButton,
+  OlButtonGroup,
+  OlBadge,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-dropdown-example',
   standalone: true,
-  imports: [CommonModule, BreadcrumbComponent, BreadcrumbItemComponent, IconComponent],
+  imports: [CommonModule, OlBreadcrumb, OlBreadcrumbItem, OlIcon],
   templateUrl: './breadcrumb-dropdown-example.component.html'
 })
 export class BreadcrumbDropdownExampleComponent {}`;
@@ -172,18 +181,18 @@ export class BreadcrumbDropdownExampleComponent {}`;
   readonly withGroupButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  IconComponent,
-  ButtonComponent,
-  ButtonGroupComponent,
-  BadgeComponent,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+  OlIcon,
+  OlButton,
+  OlButtonGroup,
+  OlBadge,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-group-buttons-example',
   standalone: true,
-  imports: [CommonModule, BreadcrumbComponent, BreadcrumbItemComponent, IconComponent],
+  imports: [CommonModule, OlBreadcrumb, OlBreadcrumbItem, OlIcon],
   templateUrl: './breadcrumb-group-buttons-example.component.html'
 })
 export class BreadcrumbGroupButtonsExampleComponent {}`;
@@ -217,12 +226,12 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
 
   readonly onlyButtonsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BreadcrumbComponent, IconComponent } from '@edmicro/olkit';
+import { OlBreadcrumb, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-only-buttons-example',
   standalone: true,
-  imports: [CommonModule, BreadcrumbComponent, IconComponent],
+  imports: [CommonModule, OlBreadcrumb, OlIcon],
   templateUrl: './breadcrumb-only-buttons-example.component.html'
 })
 export class BreadcrumbOnlyButtonsExampleComponent {}`;
@@ -253,18 +262,18 @@ export class BreadcrumbOnlyButtonsExampleComponent {}`;
   readonly withBadgeTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  IconComponent,
-  ButtonComponent,
-  ButtonGroupComponent,
-  BadgeComponent,
+  OlBreadcrumb,
+  OlBreadcrumbItem,
+  OlIcon,
+  OlButton,
+  OlButtonGroup,
+  OlBadge,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-breadcrumb-with-badge-example',
   standalone: true,
-  imports: [CommonModule, BreadcrumbComponent, BreadcrumbItemComponent, IconComponent],
+  imports: [CommonModule, OlBreadcrumb, OlBreadcrumbItem, OlIcon],
   templateUrl: './breadcrumb-with-badge-example.component.html'
 })
 export class BreadcrumbWithBadgeExampleComponent {}`;

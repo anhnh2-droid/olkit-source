@@ -8,7 +8,7 @@ import {
   model,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 let nextRichTextEditorId = 0;
@@ -16,11 +16,11 @@ let nextRichTextEditorId = 0;
 @Component({
   selector: 'ol-rich-text-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './rich-text-editor.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RichTextEditorComponent {
+export class OlRichTextEditor {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-rich-text-editor-${nextRichTextEditorId++}`;

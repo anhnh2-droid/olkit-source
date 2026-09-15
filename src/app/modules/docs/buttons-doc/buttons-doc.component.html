@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="2542:21012" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Buttons</h1>
-    <app-figma-link nodeId="2542:21012" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Toàn bộ hệ thống Button được chuyển đổi đầy đủ và chuẩn xác 100% từ Figma Ôn Luyện Design System
@@ -58,6 +60,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-button
+    [ariaLabel]="$any(pgState()['ariaLabel'])"
     [type]="$any(pgState()['type'])"
     [color]="$any(pgState()['color'])"
     [size]="$any(pgState()['size'])"

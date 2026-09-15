@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { PositioningService } from '../shared/services/positioning.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverTrigger = 'click' | 'hover';
@@ -22,8 +22,8 @@ export type PopoverTrigger = 'click' | 'hover';
   templateUrl: './popover.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PopoverComponent {
-  private readonly positioning = inject(PositioningService);
+export class OlPopover {
+  private readonly positioning = inject(OlPositioningService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
 
@@ -32,6 +32,14 @@ export class PopoverComponent {
   private readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerEl');
   private readonly panelRef = viewChild<ElementRef<HTMLElement>>('panel');
 
+  /**
+   * Bậc thẻ tiêu đề (h1–h6). Mặc định 3 — giữ nguyên bậc đang chạy.
+   *
+   * Khoá cứng một bậc thì nơi gọi không sửa được: đặt component này sau
+   * `<h2>` của trang là nhảy bậc, và nhiều instance trên một trang sinh ra
+   * nhiều thẻ cùng bậc.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly title = input<string>('');
   readonly placement = input<PopoverPlacement>('bottom');
   readonly trigger = input<PopoverTrigger>('click');

@@ -20,7 +20,7 @@ export type DrawerFooterLayout = 'two-buttons' | 'three-buttons' | 'stacked' | '
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block mt-auto' },
 })
-export class DrawerFooterComponent {
+export class OlDrawerFooter {
   readonly layout = input<DrawerFooterLayout>('two-buttons');
 
   readonly layoutClasses = computed(() => {

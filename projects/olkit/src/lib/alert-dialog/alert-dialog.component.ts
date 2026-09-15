@@ -7,9 +7,9 @@ import {
   model,
   output,
 } from '@angular/core';
-import { ButtonComponent, type ButtonColor } from '../button/button.component';
-import { IconShapeComponent, type IconShapeColor } from '../icon-shape/icon-shape.component';
-import { ModalComponent } from '../modal/modal.component';
+import { OlButton, type ButtonColor } from '../button/button.component';
+import { OlIconShape, type IconShapeColor } from '../icon-shape/icon-shape.component';
+import { OlModal } from '../modal/modal.component';
 
 /** Mức độ nặng nhẹ của việc sắp làm — quyết định màu icon và màu nút xác nhận. */
 export type AlertDialogTone = 'danger' | 'warning' | 'brand';
@@ -40,7 +40,7 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
 @Component({
   selector: 'ol-alert-dialog',
   standalone: true,
-  imports: [ModalComponent, ButtonComponent, IconShapeComponent],
+  imports: [OlModal, OlButton, OlIconShape],
   template: `
     <ol-modal
       [isOpen]="isOpen()"
@@ -75,7 +75,7 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AlertDialogComponent {
+export class OlAlertDialog {
   readonly isOpen = model<boolean>(false);
 
   /**

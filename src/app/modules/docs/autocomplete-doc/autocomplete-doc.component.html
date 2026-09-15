@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:53107" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ô nhập gợi ý (Autocomplete)</h1>
-    <app-figma-link nodeId="1149:53107" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Ô tìm kiếm thông minh tự động gợi ý danh sách kết quả phù hợp với từ khóa gõ vào. Hỗ trợ đa chọn
@@ -19,8 +21,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-autocomplete
-    [value]="$any(pgState()['value'])"
-    [options]="$any(pgState()['options'])"
+    [groupBy]="$any(pgState()['groupBy'])"
+    [options]="pgOptions"
     [labelKey]="$any(pgState()['labelKey'])"
     [valueKey]="$any(pgState()['valueKey'])"
     [helperText]="$any(pgState()['helperText'])"
@@ -37,7 +39,6 @@
     [loading]="$any(pgState()['loading'])"
     [allowCreate]="$any(pgState()['allowCreate'])"
     [disabled]="$any(pgState()['disabled'])"
-    [options]="pgOptions"
     [(value)]="pgValue"
   />
 </app-doc-playground>
@@ -189,7 +190,7 @@
     </app-doc-variant-matrix>
 
     <app-doc-api-table
-      componentName="AutocompleteComponent (ol-autocomplete)"
+      componentName="OlAutocomplete (ol-autocomplete)"
       [properties]="autocompleteApiProperties"
       [events]="autocompleteEvents"
     />

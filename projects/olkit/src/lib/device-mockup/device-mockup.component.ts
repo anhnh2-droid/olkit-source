@@ -10,7 +10,7 @@ export type DeviceType = 'browser' | 'iphone' | 'tablet';
   templateUrl: './device-mockup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DeviceMockupComponent {
+export class OlDeviceMockup {
   readonly device = input<DeviceType>('browser');
   readonly url = input<string>('https://app.onluyen.vn');
 }

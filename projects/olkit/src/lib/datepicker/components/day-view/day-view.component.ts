@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DatepickerStateService } from '../../services/datepicker-state.service';
+import { OlDatepickerStateService } from '../../services/datepicker-state.service';
 import { DayCell } from '../../datepicker.types';
-import { WEEKDAYS_SHORT_EN } from '../../utils/date-utils';
+import { WEEKDAYS_SHORT_VI } from '../../utils/date-utils';
 
 @Component({
   selector: 'ol-day-view',
@@ -11,11 +11,12 @@ import { WEEKDAYS_SHORT_EN } from '../../utils/date-utils';
   templateUrl: './day-view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DayViewComponent {
-  readonly state = inject(DatepickerStateService);
+export class OlDayView {
+  readonly state = inject(OlDatepickerStateService);
   readonly customMatrix = input<DayCell[][] | null>(null);
   readonly daySelect = output<Date>();
-  readonly weekdays = WEEKDAYS_SHORT_EN;
+  /** Nhãn thứ tiếng Việt theo Figma #1149:51169: CN · T2…T7. */
+  readonly weekdays = WEEKDAYS_SHORT_VI;
 
   onCellClick(cell: DayCell): void {
     if (cell.isDisabled) return;

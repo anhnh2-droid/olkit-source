@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DrawerComponent, type DrawerPlacement } from './drawer.component';
+import { OlDrawer, type DrawerPlacement } from './drawer.component';
 
 /**
  * Spec khoá `ol-drawer` (Figma trang ⤷ Drawer — component này CHƯA có trang
@@ -7,8 +7,8 @@ import { DrawerComponent, type DrawerPlacement } from './drawer.component';
  *
  * Lớp phủ dùng chung token `bg-overlay-backdrop` với ol-modal và ol-backdrop.
  */
-describe('DrawerComponent', () => {
-  let fixture: ComponentFixture<DrawerComponent>;
+describe('OlDrawer', () => {
+  let fixture: ComponentFixture<OlDrawer>;
   let el: HTMLElement;
 
   /**
@@ -25,8 +25,8 @@ describe('DrawerComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [DrawerComponent] }).compileComponents();
-    fixture = TestBed.createComponent(DrawerComponent);
+    await TestBed.configureTestingModule({ imports: [OlDrawer] }).compileComponents();
+    fixture = TestBed.createComponent(OlDrawer);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

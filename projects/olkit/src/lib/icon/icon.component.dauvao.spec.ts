@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { IconComponent } from './icon.component';
+import { OlIcon } from './icon.component';
 
 /**
  * `ol-icon` phải chịu được `color` và `name` là `undefined`.
@@ -11,7 +11,7 @@ import { IconComponent } from './icon.component';
  *   TypeError: Cannot read properties of undefined (reading 'trim')
  *     at OlIconService.normalizeKey
  *   TypeError: Cannot read properties of undefined (reading 'startsWith')
- *     at IconComponent.colorClasses
+ *     at OlIcon.colorClasses
  *
  * `input<IconColor>('current')` có mặc định, `input.required<string>()` là bắt
  * buộc — **cả hai đều không chặn được `undefined` lúc chạy**: `[color]="bieuThuc"`
@@ -22,7 +22,7 @@ import { IconComponent } from './icon.component';
  */
 describe('ol-icon chịu được đầu vào undefined', () => {
   it('color undefined không làm sập colorClasses', () => {
-    const f = TestBed.createComponent(IconComponent);
+    const f = TestBed.createComponent(OlIcon);
     f.componentRef.setInput('name', 'star');
 
     // ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ cho ra class đúng
@@ -37,7 +37,7 @@ describe('ol-icon chịu được đầu vào undefined', () => {
   });
 
   it('name undefined không làm sập svgContent', () => {
-    const f = TestBed.createComponent(IconComponent);
+    const f = TestBed.createComponent(OlIcon);
     f.componentRef.setInput('name', undefined);
     expect(() => f.componentInstance.svgContent()).not.toThrow();
     expect(() => f.detectChanges()).not.toThrow();

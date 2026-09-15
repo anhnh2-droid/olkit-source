@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AutocompleteComponent, type AutocompleteState } from './autocomplete.component';
+import { OlAutocomplete, type AutocompleteState } from './autocomplete.component';
 
 /**
  * Spec khoá VIỀN của autocomplete theo trục `state` và trạng thái mở.
@@ -13,8 +13,8 @@ import { AutocompleteComponent, type AutocompleteState } from './autocomplete.co
  * `class` tĩnh nên khi mở hoặc khi lỗi vẫn còn viền xám chồng lên, và trình
  * duyệt chọn theo thứ tự luật CSS — ô mất viền brand lúc mở và viền đỏ lúc lỗi.
  */
-describe('AutocompleteComponent — viền loại trừ theo state và trạng thái mở', () => {
-  let fixture: ComponentFixture<AutocompleteComponent>;
+describe('OlAutocomplete — viền loại trừ theo state và trạng thái mở', () => {
+  let fixture: ComponentFixture<OlAutocomplete>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default', 'border-brand', 'border-danger', 'border-success'] as const;
@@ -33,8 +33,8 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [AutocompleteComponent] }).compileComponents();
-    fixture = TestBed.createComponent(AutocompleteComponent);
+    await TestBed.configureTestingModule({ imports: [OlAutocomplete] }).compileComponents();
+    fixture = TestBed.createComponent(OlAutocomplete);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -75,5 +75,60 @@ describe('AutocompleteComponent — viền loại trừ theo state và trạng t
         });
       }
     }
+  });
+});
+
+/**
+ * `groupBy` là input KHAI RA MÀ KHÔNG AI ĐỌC. Nó đi cùng bộ với `labelKey` và
+ * `valueKey` — đều là TÊN KHOÁ trên mỗi phần tử, nên bám đúng lối đó: giá trị
+ * của khoá ấy là tên nhóm.
+ *
+ * Figma chưa vẽ node danh sách có nhóm, nên đây là chiều MÃ ĐI TRƯỚC.
+ * Nhóm giữ đúng THỨ TỰ XUẤT HIỆN đầu tiên trong `options`, không tự sắp xếp —
+ * nơi gọi đã sắp thì sắp lại là phá ý định của họ.
+ */
+describe('OlAutocomplete — groupBy gom nhóm gợi ý', () => {
+  const DATA = [
+    { label: 'Toán 10', mon: 'Toán' },
+    { label: 'Văn 10', mon: 'Ngữ văn' },
+    { label: 'Toán 11', mon: 'Toán' },
+    { label: 'Văn 11', mon: 'Ngữ văn' },
+  ];
+
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlAutocomplete);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  it('không đặt groupBy thì một nhóm rỗng tên, giữ nguyên danh sách phẳng', () => {
+    const nhom = dung({ options: DATA }).componentInstance.groupedOptions();
+    expect(nhom.length).toBe(1);
+    expect(nhom[0].ten).toBe('');
+    expect(nhom[0].items.length).toBe(4);
+  });
+
+  it('đặt groupBy thì gom theo giá trị khoá đó', () => {
+    const nhom = dung({ options: DATA, groupBy: 'mon' }).componentInstance.groupedOptions();
+    expect(nhom.map((g) => g.ten)).toEqual(['Toán', 'Ngữ văn']);
+    expect(nhom.map((g) => g.items.length)).toEqual([2, 2]);
+  });
+
+  it('nhóm theo THỨ TỰ xuất hiện đầu tiên, không sắp xếp lại', () => {
+    const dao = [DATA[1], DATA[0], DATA[3]];
+    const nhom = dung({ options: dao, groupBy: 'mon' }).componentInstance.groupedOptions();
+    // "Ngữ văn" đứng trước vì xuất hiện trước, dù xếp chữ cái thì "Toán" sau
+    expect(nhom.map((g) => g.ten)).toEqual(['Ngữ văn', 'Toán']);
+  });
+
+  it('lọc theo chữ vẫn chạy, nhóm rỗng thì biến mất', () => {
+    const f = dung({ options: DATA, groupBy: 'mon' });
+    f.componentInstance.searchQuery.set('Toán 1');
+    f.detectChanges();
+    const nhom = f.componentInstance.groupedOptions();
+    // ĐỐI CHỨNG DƯƠNG: vẫn còn nhóm Toán với 2 mục
+    expect(nhom.map((g) => g.ten)).toEqual(['Toán']);
+    expect(nhom[0].items.length).toBe(2);
   });
 });

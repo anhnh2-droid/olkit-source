@@ -41,7 +41,7 @@ export interface PositionedCoordinates {
  * Cung cấp positioning logic cho Popover, Tooltip, Dropdown, etc.
  */
 @Service()
-export class PositioningService {
+export class OlPositioningService {
   /**
    * Compute position cho floating element
    * @param reference Reference element (anchor)

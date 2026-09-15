@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RadioComponent } from './radio.component';
+import { OlRadio } from './radio.component';
 
 /**
  * Khoá theo Figma `ol-checkbox` variant Type=Radio input (16×16px, bo tròn).
@@ -7,12 +7,12 @@ import { RadioComponent } from './radio.component';
  *   Checked   viền border-brand #2B4182
  *   Disabled  nền #F9FAFB  · viền #F3F4F6
  */
-describe('RadioComponent', () => {
-  let fixture: ComponentFixture<RadioComponent>;
+describe('OlRadio', () => {
+  let fixture: ComponentFixture<OlRadio>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [RadioComponent] }).compileComponents();
-    fixture = TestBed.createComponent(RadioComponent);
+    await TestBed.configureTestingModule({ imports: [OlRadio] }).compileComponents();
+    fixture = TestBed.createComponent(OlRadio);
   });
 
   /** Vòng tròn chọn (không phải khung bọc ngoài). */

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TreeComponent } from './tree.component';
+import { OlTree } from './tree.component';
 import type { OlTreeNode } from './tree.types';
 
 /**
@@ -9,8 +9,8 @@ import type { OlTreeNode } from './tree.types';
  * khoá: số nút dựng đúng theo dữ liệu, nhánh con chỉ hiện khi `expanded`,
  * biến thể `bordered` đi qua token, và không còn tên màu thô.
  */
-describe('TreeComponent', () => {
-  let fixture: ComponentFixture<TreeComponent>;
+describe('OlTree', () => {
+  let fixture: ComponentFixture<OlTree>;
   let el: HTMLElement;
 
   const DATA: OlTreeNode[] = [
@@ -38,8 +38,8 @@ describe('TreeComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [TreeComponent] }).compileComponents();
-    fixture = TestBed.createComponent(TreeComponent);
+    await TestBed.configureTestingModule({ imports: [OlTree] }).compileComponents();
+    fixture = TestBed.createComponent(OlTree);
     el = fixture.nativeElement as HTMLElement;
     fixture.componentRef.setInput('nodes', DATA);
     fixture.detectChanges();

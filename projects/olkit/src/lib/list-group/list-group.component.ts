@@ -19,8 +19,15 @@ export type ListGroupType = 'divider' | 'default' | 'card' | 'cta';
   selector: 'ol-list-group',
   standalone: true,
   templateUrl: './list-group.component.html',
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /list-group ở khung 360px: host rộng 306px trong khi cha rộng 306px; con ol-list-group-item hụt 2px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ListGroupComponent {
+export class OlListGroup {
   readonly type = input<ListGroupType>('divider');
 }

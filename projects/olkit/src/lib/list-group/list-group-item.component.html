@@ -1,6 +1,6 @@
 <li
   (click)="handleClick($event)"
-  class="w-full px-4 py-2"
+  class="w-full"
   [class.border-b]="hasDivider()"
   [class.border-default-strong]="hasDivider()"
   [class.last:border-b-0]="hasDivider()"
@@ -9,5 +9,20 @@
   [class.cursor-not-allowed]="disabled()"
   [class.text-fg-disabled]="disabled()"
 >
-  <ng-content />
+  <!--
+    `href` biến mục thành liên kết. Thẻ `<a>` nằm BÊN TRONG `<li>`, không thay
+    thế nó — `<a>` trực tiếp trong `<ul>` là HTML hỏng. Đệm chuyển xuống thẻ
+    trong cùng để vùng bấm phủ trọn mục.
+  -->
+  @if (href() && !disabled()) {
+    <a [href]="href()" class="block w-full px-4 py-2">
+      <ng-container [ngTemplateOutlet]="ruot" />
+    </a>
+  } @else {
+    <span class="block w-full px-4 py-2" [attr.aria-disabled]="disabled() ? 'true' : null">
+      <ng-container [ngTemplateOutlet]="ruot" />
+    </span>
+  }
 </li>
+
+<ng-template #ruot><ng-content /></ng-template>

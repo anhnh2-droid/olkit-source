@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlBadge, BadgeTheme } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-bottom-nav-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, RouterModule, OlIcon, OlBadge],
   templateUrl: './bottom-nav-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BottomNavItemComponent {
+export class OlBottomNavItem {
   readonly routerLink = input<string | any[] | null>(null);
   readonly routerLinkActive = input<string>('active');
   readonly routerLinkActiveOptions = input<{ exact: boolean }>({ exact: false });

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ListGroupComponent, type ListGroupType } from './list-group.component';
-import { ListGroupItemComponent } from './list-group-item.component';
+import { OlListGroup, type ListGroupType } from './list-group.component';
+import { OlListGroupItem } from './list-group-item.component';
 
 /**
  * Spec khoá trục `Type` của Figma `ol-list-group` (#1149:70444):
@@ -17,7 +17,7 @@ import { ListGroupItemComponent } from './list-group-item.component';
  */
 @Component({
   standalone: true,
-  imports: [ListGroupComponent, ListGroupItemComponent],
+  imports: [OlListGroup, OlListGroupItem],
   template: `
     <ol-list-group [type]="type">
       <ol-list-group-item>Một</ol-list-group-item>
@@ -29,7 +29,7 @@ class Host {
   type: ListGroupType = 'divider';
 }
 
-describe('ListGroupComponent — trục Type theo Figma', () => {
+describe('OlListGroup — trục Type theo Figma', () => {
   beforeEach(() => {
     // Cấu hình MỘT lần mỗi test; gọi lại giữa chừng sẽ ném
     // "Cannot configure the test module when ... already been instantiated".

@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:82443" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đánh Giá Sao (Rating)</h1>
-    <app-figma-link nodeId="1149:82443" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Đánh giá mức độ hài lòng và chất lượng bài giảng khóa học bằng hệ thống thang điểm 5 sao màu
@@ -100,16 +102,23 @@
 <!-- 2. Interactive Rating -->
 <app-doc-example
   title="2. Interactive Rating (Đánh giá tương tác)"
-  description="Cho phép học sinh nhấp vào các ngôi sao để đánh giá chất lượng bài giảng hoặc độ khó của bài tập."
+  description="Người dùng tự chấm điểm. Dãy sao của type=default chỉ HIỂN THỊ — muốn nhận đầu vào thì dùng type=radio-input với [(value)], đúng trục Type của Figma ol-rating #1149:82444."
   [htmlCode]="interactiveCode"
   [tsCode]="interactiveTs"
 >
-  <div class="space-y-2 py-2">
-    <div class="flex items-center gap-2">
-      <ol-rating [rating]="interactiveRating()" [max]="5" />
-      <span class="text-sm text-body-subtle"> {{ interactiveRating() }} sao </span>
-    </div>
-    <p class="text-xs text-body-subtle">Nhấp vào sao để đánh giá chất lượng bài giảng</p>
+  <div class="space-y-3 py-2">
+    <ol-rating
+      type="radio-input"
+      [(value)]="interactiveRating"
+      [max]="5"
+      minLabel="Khó hiểu"
+      maxLabel="Rất dễ hiểu"
+      name="chatLuongBaiGiang"
+    />
+    <p class="text-xs text-body-subtle">
+      Đã chọn:
+      {{ interactiveRating() !== null ? interactiveRating() + ' điểm' : 'chưa chấm' }}
+    </p>
   </div>
 </app-doc-example>
 
@@ -274,9 +283,6 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Rating API Reference</h2>
-    <app-doc-api-table
-      componentName="RatingComponent (ol-rating)"
-      [properties]="ratingApiProperties"
-    />
+    <app-doc-api-table componentName="OlRating (ol-rating)" [properties]="ratingApiProperties" />
   </div>
 </div>

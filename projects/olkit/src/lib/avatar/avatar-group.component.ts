@@ -9,7 +9,7 @@ import { AvatarSize } from './avatar.component';
   templateUrl: './avatar-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AvatarGroupComponent {
+export class OlAvatarGroup {
   readonly size = input<AvatarSize>('base');
   readonly counter = input<string | number | null>(null);
   readonly counterAriaLabel = input<string>('Thành viên khác');

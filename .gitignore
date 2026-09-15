@@ -65,5 +65,13 @@ CLAUDE.md
 # Ảnh chụp màn hình tạm khi đo giao diện — không phải tài sản dự án
 /*-1440.png
 /*-390.png
+# Ảnh chụp khác ở gốc repo (Chrome DevTools lưu khi đo DOM) — cùng lý do
+/*.png
 # Báo cáo icon sinh tự động — dùng `npm run check:icons` thay cho file tĩnh
 /missing-icons-report.txt
+
+# Danh mục icon: dữ liệu SUY RA ĐƯỢC từ projects/olkit/src/lib/icon/registries/
+# *.metadata.ts, không phải nguồn gốc. Dựng lại bằng:
+#   node scripts/khoi-phuc-catalog.js
+# Chỉ cần khi muốn chạy lại scripts/gen-registry-metadata.js.
+src/assets/iconify/

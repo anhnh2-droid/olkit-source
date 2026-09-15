@@ -1,3 +1,9 @@
+<!--
+  Ba class `dark:*` bậc số còn lại, đo hex ở chế độ tối rồi mới quyết:
+    dark:border-gray-800  #1e2939 = `border-default`     -> ĐÃ THAY
+    dark:bg-gray-900      #101828  không token nào khớp  -> giữ
+    dark:text-gray-300    #d1d5db  không token nào khớp  -> giữ
+-->
 <!-- Figma trang Jumbotron chỉ định nghĩa biến thể nền brand; các biến thể
      `gradient`, `dark`, `light` bên dưới là mở rộng NGOÀI Figma nên giữ
      bậc số cho tới khi thiết kế định nghĩa. -->
@@ -16,7 +22,7 @@
   [class.bg-neutral-secondary]="variant() === 'light'"
   [class.dark:bg-gray-900]="variant() === 'light'"
   [class.border-default]="variant() === 'light'"
-  [class.dark:border-gray-800]="variant() === 'light'"
+  [class.dark:border-default]="variant() === 'light'"
   [class.text-heading]="variant() === 'light'"
   [class.dark:text-white]="variant() === 'light'"
 >
@@ -33,9 +39,38 @@
 
     <!-- Title -->
     @if (title()) {
-      <h1 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
-        {{ title() }}
-      </h1>
+      @switch (headingLevel()) {
+        @case (2) {
+          <h2 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h2>
+        }
+        @case (3) {
+          <h3 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h3>
+        }
+        @case (4) {
+          <h4 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h4>
+        }
+        @case (5) {
+          <h5 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h5>
+        }
+        @case (6) {
+          <h6 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h6>
+        }
+        @default {
+          <h1 class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight leading-tight">
+            {{ title() }}
+          </h1>
+        }
+      }
     }
 
     <!-- Subtitle / Description -->

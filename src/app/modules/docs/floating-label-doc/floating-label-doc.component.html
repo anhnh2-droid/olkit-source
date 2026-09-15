@@ -1,9 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:50453" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Ô nhập nhãn nổi (Floating label)
     </h1>
-    <app-figma-link nodeId="1149:50453" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Thành phần ô nhập với nhãn nổi chuyển động mượt mà (Floating transition) từ vị trí placeholder
@@ -22,7 +24,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-floating-label
-    [value]="$any(pgState()['value'])"
+    [prefixVariant]="$any(pgState()['prefixVariant'])"
+    [suffixVariant]="$any(pgState()['suffixVariant'])"
     [prefixIcon]="$any(pgState()['prefixIcon'])"
     [suffixIcon]="$any(pgState()['suffixIcon'])"
     [labelBg]="$any(pgState()['labelBg'])"
@@ -292,7 +295,7 @@
 </app-doc-variant-matrix>
 
 <app-doc-api-table
-  title="FloatingLabelComponent API Reference"
-  componentName="FloatingLabelComponent"
+  title="OlFloatingLabel API Reference"
+  componentName="OlFloatingLabel"
   [properties]="apiProperties"
 />

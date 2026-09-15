@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { ProgressComponent, IconComponent, ButtonComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlProgress, OlIcon, OlButton, OlBadge } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -19,10 +19,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ProgressComponent,
-    IconComponent,
-    ButtonComponent,
-    BadgeComponent,
+    OlProgress,
+    OlIcon,
+    OlButton,
+    OlBadge,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -63,7 +63,15 @@ export class ProgressDocComponent {
     },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixColors = [
     'brand',
@@ -110,12 +118,12 @@ export class ProgressDocComponent {
 </div>`;
 
   readonly basicProgressTs = `import { Component, signal } from '@angular/core';
-import { ProgressComponent } from '@edmicro/olkit';
+import { OlProgress } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-progress-basic-demo',
   standalone: true,
-  imports: [ProgressComponent],
+  imports: [OlProgress],
   templateUrl: './progress-basic-demo.component.html',
 })
 export class ProgressBasicDemoComponent {
@@ -132,12 +140,12 @@ export class ProgressBasicDemoComponent {
 </div>`;
 
   readonly interactiveProgressTs = `import { Component, signal } from '@angular/core';
-import { ProgressComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlProgress, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-progress-interactive-demo',
   standalone: true,
-  imports: [ProgressComponent, ButtonComponent],
+  imports: [OlProgress, OlButton],
   templateUrl: './progress-interactive-demo.component.html',
 })
 export class ProgressInteractiveDemoComponent {
@@ -161,12 +169,12 @@ export class ProgressInteractiveDemoComponent {
 </div>`;
 
   readonly themeVariantsTs = `import { Component } from '@angular/core';
-import { ProgressComponent } from '@edmicro/olkit';
+import { OlProgress } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-progress-theme-demo',
   standalone: true,
-  imports: [ProgressComponent],
+  imports: [OlProgress],
   templateUrl: './progress-theme-demo.component.html',
 })
 export class ProgressThemeDemoComponent {}`;
@@ -191,12 +199,12 @@ export class ProgressThemeDemoComponent {}`;
 </div>`;
 
   readonly sizeVariantsTs = `import { Component } from '@angular/core';
-import { ProgressComponent } from '@edmicro/olkit';
+import { OlProgress } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-progress-size-demo',
   standalone: true,
-  imports: [ProgressComponent],
+  imports: [OlProgress],
   templateUrl: './progress-size-demo.component.html',
 })
 export class ProgressSizeDemoComponent {}`;
@@ -229,7 +237,7 @@ export class ProgressSizeDemoComponent {}`;
 
   readonly multiSubjectTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProgressComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlProgress, OlBadge } from '@edmicro/olkit';
 
 interface SubjectProgress {
   name: string;
@@ -241,7 +249,7 @@ interface SubjectProgress {
 @Component({
   selector: 'app-progress-multi-subject-demo',
   standalone: true,
-  imports: [CommonModule, ProgressComponent, BadgeComponent],
+  imports: [CommonModule, OlProgress, OlBadge],
   templateUrl: './progress-multi-subject-demo.component.html',
 })
 export class ProgressMultiSubjectDemoComponent {
@@ -264,12 +272,12 @@ export class ProgressMultiSubjectDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-progress-empty-demo',
   standalone: true,
-  imports: [IconComponent, ButtonComponent],
+  imports: [OlIcon, OlButton],
   templateUrl: './progress-empty-demo.component.html',
 })
 export class ProgressEmptyDemoComponent {}`;

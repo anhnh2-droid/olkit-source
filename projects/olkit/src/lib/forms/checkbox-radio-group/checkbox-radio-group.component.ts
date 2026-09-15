@@ -36,7 +36,7 @@ export type ChoiceGroupLayout = 'stack' | 'row' | 'grid';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CheckboxRadioGroupComponent {
+export class OlCheckboxRadioGroup {
   /** Tiêu đề nhóm. Rỗng thì không render, nhưng nhóm vẫn giữ vai trò. */
   readonly label = input<string>('');
 
@@ -65,7 +65,7 @@ export class CheckboxRadioGroupComponent {
   readonly listClasses = computed(() => {
     if (this.layout() === 'row') return 'flex flex-wrap gap-4';
     if (this.layout() === 'grid') {
-      const cols = CheckboxRadioGroupComponent.COLUMN_CLASSES[this.columns()] ?? 'grid-cols-2';
+      const cols = OlCheckboxRadioGroup.COLUMN_CLASSES[this.columns()] ?? 'grid-cols-2';
       return `grid gap-4 ${cols}`;
     }
     return 'flex flex-col gap-4';

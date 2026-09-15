@@ -2,13 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  ButtonComponent,
-  ButtonColor,
-  ButtonSize,
-  DownloadAppButtonComponent,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlButton, ButtonColor, ButtonSize, OlDownloadAppButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -26,13 +20,13 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ButtonComponent,
-    DownloadAppButtonComponent,
+    OlButton,
+    OlDownloadAppButton,
     DocExampleComponent,
     DocVariantMatrixComponent,
     DocApiTableComponent,
     DocPlaygroundComponent,
-    IconComponent,
+    OlIcon,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
   ],
@@ -108,20 +102,26 @@ export class ButtonsDocComponent {
     },
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    {
+      name: 'type',
+      type: 'select',
+      options: ['button', 'submit', 'reset'],
+      value: 'button',
+      default: 'button',
+    },
+    { name: 'ariaLabel', type: 'text', value: '', default: '' },
   ];
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
-  readonly pgState = signal<Record<string, string | number | boolean>>({
-    color: 'brand',
-    size: 'base',
-    pill: false,
-    outline: false,
-    iconOnly: false,
-    leftIcon: '',
-    rightIcon: '',
-    loading: false,
-    disabled: false,
-  });
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly isLoading = signal<boolean>(false);
   readonly dynamicColor = signal<ButtonColor>('brand');
@@ -145,12 +145,12 @@ export class ButtonsDocComponent {
 
   // TS Code Snippets
   readonly buttonTs = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './button-demo.component.html',
 })
 export class ButtonDemoComponent {
@@ -160,23 +160,23 @@ export class ButtonDemoComponent {
 }`;
 
   readonly downloadAppTs = `import { Component } from '@angular/core';
-import { DownloadAppButtonComponent } from '@edmicro/olkit';
+import { OlDownloadAppButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-download-app-demo',
   standalone: true,
-  imports: [DownloadAppButtonComponent],
+  imports: [OlDownloadAppButton],
   templateUrl: './download-app-demo.component.html',
 })
 export class DownloadAppDemoComponent {}`;
 
   readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@edmicro/olkit';
+import { OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-interactive-button-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './interactive-button-demo.component.html',
 })
 export class InteractiveButtonDemoComponent {

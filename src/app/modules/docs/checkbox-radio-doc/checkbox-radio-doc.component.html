@@ -1,9 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:54696" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Ô đánh dấu & lựa chọn (Checkbox & Radio)
     </h1>
-    <app-figma-link nodeId="1149:54696" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Hệ thống thành phần lựa chọn đa mục (Checkbox) và lựa chọn đơn mục (Radio) chuẩn mực từ Figma.
@@ -26,8 +28,6 @@
     [number]="$any(pgState()['number'])"
     [icon]="$any(pgState()['icon'])"
     [iconBoxed]="$any(pgState()['iconBoxed'])"
-    [name]="$any(pgState()['name'])"
-    [value]="$any(pgState()['value'])"
     [label]="$any(pgState()['label'])"
     [helper]="$any(pgState()['helper'])"
     [control]="$any(pgState()['control'])"
@@ -620,23 +620,20 @@
     </app-doc-variant-matrix>
 
     <app-doc-api-table
-      componentName="CheckboxComponent (ol-checkbox)"
+      componentName="OlCheckbox (ol-checkbox)"
       [properties]="checkboxApiProperties"
     />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Radio API Reference</h2>
-    <app-doc-api-table
-      componentName="RadioComponent (ol-radio)"
-      [properties]="radioApiProperties"
-    />
+    <app-doc-api-table componentName="OlRadio (ol-radio)" [properties]="radioApiProperties" />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Choice Form API Reference</h2>
     <app-doc-api-table
-      componentName="CheckboxRadioFormComponent (ol-checkbox-radio-form)"
+      componentName="OlCheckboxRadioForm (ol-checkbox-radio-form)"
       [properties]="choiceApiProperties"
     />
   </div>
@@ -644,7 +641,7 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Choice Group API Reference</h2>
     <app-doc-api-table
-      componentName="CheckboxRadioGroupComponent (ol-checkbox-radio-group)"
+      componentName="OlCheckboxRadioGroup (ol-checkbox-radio-group)"
       [properties]="choiceGroupApiProperties"
     />
   </div>

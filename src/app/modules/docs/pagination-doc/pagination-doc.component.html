@@ -1,10 +1,12 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:22482" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <span class="text-xs font-semibold uppercase tracking-wider text-fg-brand">ĐIỀU HƯỚNG</span>
   </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Phân trang (Pagination)</h1>
-    <app-figma-link nodeId="3284:22482" />
   </div>
   <p class="text-base text-body leading-relaxed">Chuyển trang cho danh sách dài.</p>
 </header>
@@ -19,8 +21,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-pagination
-    [pageIndex]="$any(pgState()['pageIndex'])"
-    [pageSizeOptions]="$any(pgState()['pageSizeOptions'])"
+    [variant]="$any(pgState()['variant'])"
+    [text]="$any(pgState()['text'])"
     [currentPage]="$any(pgState()['currentPage'])"
     [showQuickJumper]="$any(pgState()['showQuickJumper'])"
     [type]="$any(pgState()['type'])"
@@ -230,7 +232,7 @@
     </app-doc-variant-matrix>
 
     <app-doc-api-table
-      componentName="PaginationComponent (ol-pagination)"
+      componentName="OlPagination (ol-pagination)"
       [properties]="paginationApiProperties"
       [events]="paginationEvents"
     />

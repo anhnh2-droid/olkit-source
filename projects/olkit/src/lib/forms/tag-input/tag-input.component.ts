@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 let nextTagInputId = 0;
@@ -25,11 +25,18 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 @Component({
   selector: 'ol-tag-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './tag-input.component.html',
+  host: {
+    // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
+    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
+    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TagInputComponent {
+export class OlTagInput {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-tag-input-${nextTagInputId++}`;
@@ -91,12 +98,17 @@ export class TagInputComponent {
     const clean = tagText.replace(/,/g, '').trim();
     if (!clean) return;
 
-    if (this.maxTags() !== undefined && this.tags().length >= (this.maxTags() ?? 0)) {
+    // `?? []`: `tags` là `model<string[]>([])`, nhưng bind `[tags]="undefined"`
+    // ĐÈ MẤT giá trị mặc định — Angular chỉ dùng default khi input KHÔNG được
+    // bind. Cùng lớp lỗi với `ol-badge`/`ol-textarea` — BUG-009.
+    const hienTai = this.tags() ?? [];
+
+    if (this.maxTags() !== undefined && hienTai.length >= (this.maxTags() ?? 0)) {
       return;
     }
 
-    if (!this.tags().includes(clean)) {
-      this.tags.update((current) => [...current, clean]);
+    if (!hienTai.includes(clean)) {
+      this.tags.update((current) => [...(current ?? []), clean]);
     }
     this.inputValue.set('');
   }

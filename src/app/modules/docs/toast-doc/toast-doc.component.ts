@@ -7,7 +7,7 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,8 +21,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    ButtonComponent,
-    IconComponent,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -120,7 +120,7 @@ export class ToastDocComponent {
       avatar: 'https://i.pravatar.cc/150?img=11',
       position: 'top-right',
       actionLabel: 'Xem bài',
-      onAction: () => console.log('Mở trang xem nhận xét'),
+      onAction: () => this.toastService.info('Đang mở trang nhận xét…'),
     });
   }
 
@@ -167,12 +167,12 @@ export class ToastDocComponent {
   readonly setupTs = `// app.ts
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { OlToastContainerComponent } from '@edmicro/olkit';
+import { OlToastContainer } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, OlToastContainerComponent],
+  imports: [RouterOutlet, OlToastContainer],
   templateUrl: './app.html',
 })
 export class App {}`;
@@ -186,12 +186,12 @@ export class App {}`;
 </div>`;
 
   readonly typesTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, ButtonComponent } from '@edmicro/olkit';
+import { OlToastService, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-toast-types-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './toast-types-demo.html',
 })
 export class ToastTypesDemoComponent {
@@ -221,12 +221,12 @@ export class ToastTypesDemoComponent {
 </ol-button>`;
 
   readonly actionToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-action-toast-demo',
   standalone: true,
-  imports: [ButtonComponent, IconComponent],
+  imports: [OlButton, OlIcon],
   templateUrl: './action-toast-demo.html',
 })
 export class ActionToastDemoComponent {
@@ -250,12 +250,12 @@ export class ActionToastDemoComponent {
 </ol-button>`;
 
   readonly avatarToastTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-avatar-toast-demo',
   standalone: true,
-  imports: [ButtonComponent, IconComponent],
+  imports: [OlButton, OlIcon],
   templateUrl: './avatar-toast-demo.html',
 })
 export class AvatarToastDemoComponent {
@@ -286,12 +286,12 @@ export class AvatarToastDemoComponent {
 </div>`;
 
   readonly positionsTs = `import { Component, inject } from '@angular/core';
-import { OlToastService, ButtonComponent } from '@edmicro/olkit';
+import { OlToastService, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-positions-demo',
   standalone: true,
-  imports: [ButtonComponent],
+  imports: [OlButton],
   templateUrl: './positions-demo.html',
 })
 export class PositionsDemoComponent {

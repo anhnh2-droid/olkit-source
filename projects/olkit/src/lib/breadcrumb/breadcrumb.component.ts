@@ -28,7 +28,7 @@ export type BreadcrumbSeparator = 'chevron' | 'slash' | 'arrow' | 'dot';
     class: 'block w-full',
   },
 })
-export class BreadcrumbComponent {
+export class OlBreadcrumb {
   readonly variant = input<BreadcrumbVariant>('default');
   readonly separator = input<BreadcrumbSeparator>('chevron');
   readonly contained = input<boolean>(false); // alias for variant="background"

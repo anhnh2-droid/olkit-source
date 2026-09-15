@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './bottom-nav.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BottomNavComponent {
+export class OlBottomNav {
   readonly bordered = input<boolean>(true);
   readonly shadow = input<boolean>(true);
   readonly safeArea = input<boolean>(true);

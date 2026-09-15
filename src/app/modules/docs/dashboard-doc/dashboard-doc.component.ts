@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 export interface ComponentCard {
   name: string;
@@ -15,7 +15,7 @@ export interface ComponentCard {
 @Component({
   selector: 'app-dashboard-doc',
   standalone: true,
-  imports: [CommonModule, RouterLink, IconComponent],
+  imports: [CommonModule, RouterLink, OlIcon],
   templateUrl: './dashboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

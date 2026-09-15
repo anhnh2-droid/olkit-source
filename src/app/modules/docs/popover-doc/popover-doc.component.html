@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3303:16685" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bảng nổi (Popover)</h1>
-    <app-figma-link nodeId="3303:16685" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Bảng nhỏ nổi cạnh một nút, chứa nội dung phụ trợ hoặc thao tác nhanh. Khác chú thích ở chỗ bảng
@@ -18,6 +20,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-popover
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [closeDelay]="$any(pgState()['closeDelay'])"
     [closeOnOutsideClick]="$any(pgState()['closeOnOutsideClick'])"
     [closeOnEscape]="$any(pgState()['closeOnEscape'])"
@@ -183,11 +186,11 @@
       </ng-template>
     </app-doc-variant-matrix>
 
-    <app-doc-api-table componentName="PopoverComponent (ol-popover)" [properties]="popoverApi" />
+    <app-doc-api-table componentName="OlPopover (ol-popover)" [properties]="popoverApi" />
   </div>
   <div>
     <app-doc-api-table
-      componentName="PopoverContentComponent (ol-popover-content)"
+      componentName="OlPopoverContent (ol-popover-content)"
       [properties]="contentApi"
     />
   </div>

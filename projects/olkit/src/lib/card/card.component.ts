@@ -13,7 +13,7 @@ export type CardRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   templateUrl: './card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CardComponent {
+export class OlCard {
   readonly variant = input<CardVariant>('default');
   readonly padding = input<CardPadding>('md');
   readonly shadow = input<CardShadow>('xs');

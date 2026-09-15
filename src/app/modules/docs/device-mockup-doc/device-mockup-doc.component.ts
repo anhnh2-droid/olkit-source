@@ -6,12 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  DeviceMockupComponent,
-  IconComponent,
-  ButtonComponent,
-  BadgeComponent,
-} from '@edmicro/olkit';
+import { OlDeviceMockup, OlIcon, OlButton, OlBadge } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -23,10 +18,10 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    DeviceMockupComponent,
-    IconComponent,
-    ButtonComponent,
-    BadgeComponent,
+    OlDeviceMockup,
+    OlIcon,
+    OlButton,
+    OlBadge,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -73,12 +68,12 @@ export class DeviceMockupDocComponent {
 </div>`;
 
   readonly browserTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlDeviceMockup, OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-browser-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent, IconComponent, ButtonComponent],
+  imports: [OlDeviceMockup, OlIcon, OlButton],
   templateUrl: './browser-mockup-demo.component.html'
 })
 export class BrowserMockupDemoComponent {}`;
@@ -90,15 +85,15 @@ export class BrowserMockupDemoComponent {}`;
         ÔL
       </div>
       <h5 class="text-xs font-bold text-heading dark:text-white">Ôn Luyện Mobile App</h5>
-      <p class="text-2xs text-fg-disabled">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
+      <p class="text-2xs text-body-subtle">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
       <div class="grid grid-cols-2 gap-2 mt-2">
         <div class="p-2 rounded-lg bg-brand-softer">
           <div class="text-sm font-bold text-fg-brand">1,247</div>
-          <div class="text-2xs text-fg-disabled">Câu đã làm</div>
+          <div class="text-2xs text-body-subtle">Câu đã làm</div>
         </div>
         <div class="p-2 rounded-lg bg-success-soft/50">
           <div class="text-sm font-bold text-fg-success">8.6</div>
-          <div class="text-2xs text-fg-disabled">Điểm TB</div>
+          <div class="text-2xs text-body-subtle">Điểm TB</div>
         </div>
       </div>
     </div>
@@ -106,12 +101,12 @@ export class BrowserMockupDemoComponent {}`;
 </div>`;
 
   readonly iphoneTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent } from '@edmicro/olkit';
+import { OlDeviceMockup } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-iphone-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent],
+  imports: [OlDeviceMockup],
   templateUrl: './iphone-mockup-demo.component.html'
 })
 export class IPhoneMockupDemoComponent {}`;
@@ -122,22 +117,22 @@ export class IPhoneMockupDemoComponent {}`;
       <div class="flex items-center justify-between pb-3 border-b border-default">
         <div>
           <h4 class="text-sm font-bold text-heading dark:text-white">Bảng Điều Khiển Giáo Viên</h4>
-          <p class="text-2xs text-fg-disabled">Lớp 12A1 - Môn Toán</p>
+          <p class="text-2xs text-body-subtle">Lớp 12A1 - Môn Toán</p>
         </div>
         <ol-badge theme="green" size="xs">45 học sinh</ol-badge>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center text-xs">
         <div class="p-2 rounded-lg bg-brand-softer">
           <div class="font-bold text-fg-brand">245</div>
-          <div class="text-2xs text-fg-disabled">Bài đã giao</div>
+          <div class="text-2xs text-body-subtle">Bài đã giao</div>
         </div>
         <div class="p-2 rounded-lg bg-success-soft/30">
           <div class="font-bold text-fg-success">92%</div>
-          <div class="text-2xs text-fg-disabled">Tỷ lệ xong</div>
+          <div class="text-2xs text-body-subtle">Tỷ lệ xong</div>
         </div>
         <div class="p-2 rounded-lg bg-warning-soft/30">
           <div class="font-bold text-fg-warning">8.4</div>
-          <div class="text-2xs text-fg-disabled">Điểm TB lớp</div>
+          <div class="text-2xs text-body-subtle">Điểm TB lớp</div>
         </div>
       </div>
     </div>
@@ -145,12 +140,12 @@ export class IPhoneMockupDemoComponent {}`;
 </div>`;
 
   readonly tabletTsCode = `import { Component } from '@angular/core';
-import { DeviceMockupComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlDeviceMockup, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tablet-mockup-demo',
   standalone: true,
-  imports: [DeviceMockupComponent, BadgeComponent],
+  imports: [OlDeviceMockup, OlBadge],
   templateUrl: './tablet-mockup-demo.component.html'
 })
 export class TabletMockupDemoComponent {}`;
@@ -179,5 +174,13 @@ export class TabletMockupDemoComponent {}`;
     { name: 'url', type: 'text', value: 'https://onluyen.vn', default: 'https://app.onluyen.vn' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

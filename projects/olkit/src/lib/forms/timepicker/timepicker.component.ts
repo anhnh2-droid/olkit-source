@@ -11,8 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ScrollAreaComponent } from '../../scroll-area/scroll-area.component';
-import { IconComponent } from '../../icon/icon.component';
+import { OlScrollArea } from '../../scroll-area/scroll-area.component';
+import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -37,18 +37,25 @@ let uniqueTimepickerId = 0;
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, ScrollAreaComponent, IconComponent],
+  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon],
   templateUrl: './timepicker.component.html',
+  host: {
+    // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
+    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
+    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => TimepickerComponent),
+      useExisting: forwardRef(() => OlTimepicker),
       multi: true,
     },
   ],
 })
-export class TimepickerComponent implements ControlValueAccessor {
+export class OlTimepicker implements ControlValueAccessor {
   readonly value = model<string>('');
   readonly label = input<string>('');
   readonly placeholder = input<string>('00:00');
@@ -117,8 +124,8 @@ export class TimepickerComponent implements ControlValueAccessor {
    * đây lặp nguyên chuỗi `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden`.
    * Phần tử cuộn thật lấy qua `viewportElement`.
    */
-  readonly hourAreaRef = viewChild<ScrollAreaComponent>('hourArea');
-  readonly minuteAreaRef = viewChild<ScrollAreaComponent>('minuteArea');
+  readonly hourAreaRef = viewChild<OlScrollArea>('hourArea');
+  readonly minuteAreaRef = viewChild<OlScrollArea>('minuteArea');
 
   // Outputs for multiple data formats
   readonly timeChange = output<string>();

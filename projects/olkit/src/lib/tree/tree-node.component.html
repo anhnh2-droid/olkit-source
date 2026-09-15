@@ -46,6 +46,7 @@
         <ol-checkbox
           [standalone]="true"
           [checked]="node().selected ?? false"
+          [indeterminate]="motPhan()"
           [disabled]="node().disabled ?? false"
           (checkedChange)="handleCheck($event)"
           size="md"

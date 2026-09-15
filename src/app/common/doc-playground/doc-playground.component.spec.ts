@@ -27,21 +27,28 @@ describe('DocPlaygroundComponent', () => {
 
   describe('tên class trong code TypeScript sinh ra', () => {
     /**
-     * Chín selector giữ tiền tố `Ol` trong tên class. Luật suy
-     * `ol-alert -> AlertComponent` sinh ra tên KHÔNG tồn tại; TypeScript báo
-     * `TS2724 ... Did you mean 'OlAlertComponent'?`. Người dùng copy code từ
-     * playground về sẽ lỗi build, mà trang docs vẫn xanh.
+     * Sau lượt đổi tên toàn thư viện, mọi class là `Ol<Tên>` không đuôi
+     * `Component`, nên luật `ol-x-y -> OlXY` suy đúng cho 104/105 selector —
+     * đã đối chiếu với `declare class` trong `dist/olkit/**.d.ts`.
+     *
+     * Ngoại lệ duy nhất là `ol-tree-node`: tên `OlTreeNode` đã thuộc về
+     * interface dữ liệu của cây, nên class component phải là `OlTreeNodeItem`.
+     *
+     * Sai ở đây không làm hỏng build docs — nó chỉ in ra dòng `import` sai cho
+     * người đọc copy về, đúng thứ từng xảy ra khi bảng ngoại lệ cũ lạc hậu.
      */
     const RIENG: [string, string][] = [
-      ['ol-accordion', 'OlAccordionComponent'],
-      ['ol-accordion-item', 'OlAccordionItemComponent'],
-      ['ol-alert', 'OlAlertComponent'],
-      ['ol-banner', 'OlBannerComponent'],
-      ['ol-skeleton', 'OlSkeletonComponent'],
-      ['ol-speed-dial', 'OlSpeedDialComponent'],
-      ['ol-toast', 'OlToastComponent'],
-      ['ol-toast-container', 'OlToastContainerComponent'],
-      ['ol-tooltip-internal', 'OlTooltipComponent'],
+      ['ol-tree-node', 'OlTreeNodeItem'],
+      ['ol-accordion', 'OlAccordion'],
+      ['ol-accordion-item', 'OlAccordionItem'],
+      ['ol-alert', 'OlAlert'],
+      ['ol-banner', 'OlBanner'],
+      ['ol-icon-shape', 'OlIconShape'],
+      ['ol-speed-dial', 'OlSpeedDial'],
+      ['ol-toast-container', 'OlToastContainer'],
+      ['ol-tooltip-internal', 'OlTooltip'],
+      ['ol-button', 'OlButton'],
+      ['ol-checkbox-radio-form', 'OlCheckboxRadioForm'],
     ];
 
     it.each(RIENG)('%s dùng tên class thật %s', (tag, ten) => {
@@ -53,7 +60,7 @@ describe('DocPlaygroundComponent', () => {
 
     /**
      * Đối chứng âm. Phải khoá theo RANH GIỚI từ: `'AlertComponent }'` là chuỗi
-     * con của `'OlAlertComponent }'` nên `toContain` báo sai — cùng họ bẫy
+     * con của `'OlAlert }'` nên `toContain` báo sai — cùng họ bẫy
      * "kiểm chuỗi thô" đã ghi ở [[kiem-class-sinh-css-bang-chuoi-tho]].
      */
     it('không sinh tên suy sai cho ol-alert', () => {
@@ -62,14 +69,14 @@ describe('DocPlaygroundComponent', () => {
       expect(ts).not.toMatch(/\bimport \{ AlertComponent \}/);
       expect(ts).not.toMatch(/\bimports: \[AlertComponent\]/);
       // và đối chứng dương đi kèm: tên đúng phải có mặt
-      expect(ts).toMatch(/\bimport \{ OlAlertComponent \}/);
+      expect(ts).toMatch(/\bimport \{ OlAlert \}/);
     });
 
     /** Đối chứng dương: luật suy vẫn đúng cho phần lớn selector còn lại. */
     it.each([
-      ['ol-button', 'ButtonComponent'],
-      ['ol-icon-shape', 'IconShapeComponent'],
-      ['ol-otp-input', 'OtpInputComponent'],
+      ['ol-button', 'OlButton'],
+      ['ol-icon-shape', 'OlIconShape'],
+      ['ol-otp-input', 'OlOtpInput'],
     ])('%s vẫn suy được thành %s', (tag, ten) => {
       dat({ tag: tag });
       expect(pg().generatedTs()).toContain(`import { ${ten} } from '@edmicro/olkit'`);
@@ -88,6 +95,10 @@ describe('DocPlaygroundComponent', () => {
           { name: 'color', type: 'select', value: 'danger', default: 'brand' },
         ],
       });
+      // `hienMacDinh` nay mặc định BẬT, nên test này phải tự tắt — nó kiểm
+      // đúng nhánh "ẩn thuộc tính trùng mặc định".
+      pg().hienMacDinh.set(false);
+      fixture.detectChanges();
       const html = pg().generatedCode();
       expect(html).toContain('color="danger"');
       expect(html).not.toContain('size=');
@@ -131,11 +142,11 @@ describe('DocPlaygroundComponent', () => {
       expect(pg().valueOf('color')).toBe('brand');
     });
 
-    it('IconComponent chỉ thêm vào imports khi có control icon hoặc slot', () => {
-      expect(pg().generatedTs()).not.toContain('IconComponent');
+    it('OlIcon chỉ thêm vào imports khi có control icon hoặc slot', () => {
+      expect(pg().generatedTs()).not.toContain('OlIcon');
 
       dat({ controls: [{ name: 'icon', type: 'icon', value: 'star' }] });
-      expect(pg().generatedTs()).toContain('IconComponent');
+      expect(pg().generatedTs()).toContain('OlIcon');
     });
   });
   describe('popup chọn icon: bốn bộ, tên phải tra được', () => {
@@ -198,6 +209,9 @@ describe('DocPlaygroundComponent', () => {
         ],
       });
 
+      // `hienMacDinh` nay mặc định BẬT — test kiểm CẢ HAI nhánh nên phải tự
+      // tắt trước rồi mới bật lại.
+      pg().hienMacDinh.set(false);
       const tat = pg().generatedCode();
       expect(tat).toBe('<ol-button />');
 
@@ -225,6 +239,72 @@ describe('DocPlaygroundComponent', () => {
       // ĐỐI CHỨNG DƯƠNG: có giá trị thì phải sinh thẻ.
       dat({ controls: [{ name: 'leftIcon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
       expect(pg().generatedCode()).toContain('<ol-icon leftIcon name="star" />');
+    });
+  });
+
+  /**
+   * Trang `/tooltip` đặt `tag="ol-button"` vì playground dựng một nút để rê
+   * chuột vào, nhưng thứ nó điều khiển là **directive** `[olTooltip]`. Mã mẫu
+   * sinh ra chỉ `import { OlButton }` — người copy về sẽ KHÔNG có directive nên
+   * tooltip không chạy, mà build vẫn xanh.
+   *
+   * Thêm input `importThem` để trang khai lớp phụ cần import.
+   */
+  describe('DocPlaygroundComponent — importThem', () => {
+    it('không khai thì mã mẫu chỉ import lớp của tag', () => {
+      dat({ tag: 'ol-button' });
+      const ts = pg().generatedTs();
+      expect(ts).toContain("import { OlButton } from '@edmicro/olkit'");
+      expect(ts).toContain('imports: [OlButton]');
+    });
+
+    it('khai importThem thì lớp đó vào cả import lẫn imports[]', () => {
+      dat({ tag: 'ol-button', importThem: ['OlTooltipDirective'] });
+      const ts = pg().generatedTs();
+      expect(ts).toContain("import { OlButton, OlTooltipDirective } from '@edmicro/olkit'");
+      expect(ts).toContain('imports: [OlButton, OlTooltipDirective]');
+    });
+
+    it('không trùng lặp nếu khai lại chính lớp của tag', () => {
+      dat({ tag: 'ol-button', importThem: ['OlButton'] });
+      const ts = pg().generatedTs();
+      // ĐỐI CHỨNG DƯƠNG: vẫn phải sinh ra dòng import
+      expect(ts).toContain('@edmicro/olkit');
+      expect(ts.match(/OlButton/g)?.length).toBe(2); // đúng 2: dòng import + imports[]
+    });
+  });
+
+  /**
+   * BUG-006 mục 4 / BUG-007 mục 5: người dùng yêu cầu code mẫu **hiện đủ giá
+   * trị mặc định**. Công tắc đã có và chạy đúng, chỉ là mặc định TẮT và nằm
+   * khuất dưới thanh tab code.
+   *
+   * Đổi mặc định sang BẬT: trang tài liệu nên cho thấy toàn bộ API và giá trị
+   * mặc định, người đọc tự tắt nếu muốn code gọn.
+   */
+  describe('hienMacDinh mặc định BẬT', () => {
+    // Phải khai `controls`: không có control thì không sinh thuộc tính nào,
+    // code ra `<ol-button />` dù bật hay tắt — lượt viết test đầu quên.
+    const BA_CONTROL = [
+      { name: 'size', type: 'select' as const, value: 'base', default: 'base' },
+      { name: 'color', type: 'select' as const, value: 'brand', default: 'brand' },
+    ];
+
+    it('mặc định bật, code sinh ra kèm giá trị mặc định', () => {
+      dat({ tag: 'ol-button', controls: BA_CONTROL });
+      expect(pg().hienMacDinh()).toBe(true);
+      const html = pg().generatedCode();
+      // ĐỐI CHỨNG DƯƠNG: phải sinh ra code, không rỗng
+      expect(html.length).toBeGreaterThan(10);
+      expect(html).toContain('color=');
+    });
+
+    it('tắt đi thì code gọn lại — công tắc vẫn chạy hai chiều', () => {
+      dat({ tag: 'ol-button', controls: BA_CONTROL });
+      const dai = pg().generatedCode().length;
+      pg().hienMacDinh.set(false);
+      fixture.detectChanges();
+      expect(pg().generatedCode().length).toBeLessThan(dai);
     });
   });
 });

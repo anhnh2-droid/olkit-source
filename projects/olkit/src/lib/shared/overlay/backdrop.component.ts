@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
     }
   `,
 })
-export class BackdropComponent {
+export class OlBackdrop {
   /**
    * Input signal kiểm soát visibility của backdrop
    */

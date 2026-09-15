@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type IconShapeSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type IconShapeColor = 'brand' | 'white' | 'dark' | 'red' | 'gray' | 'green' | 'yellow';
@@ -9,11 +9,11 @@ export type IconShapeType = 'circle' | 'square';
 @Component({
   selector: 'ol-icon-shape',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './icon-shape.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IconShapeComponent {
+export class OlIconShape {
   readonly icon = input<string>('');
   readonly size = input<IconShapeSize>('base');
   readonly color = input<IconShapeColor>('brand');

@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="320:17990" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thư Viện Ảnh (Gallery)</h1>
-    <app-figma-link nodeId="320:17990" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #320:17990</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Lưới trưng bày hình ảnh tài liệu, infographic công thức, sự kiện ngoại khóa và phòng truyền
@@ -24,7 +22,6 @@
   <div class="max-w-xs">
     <ol-gallery-item
       [src]="$any(pgState()['src'])"
-      src="https://picsum.photos/seed/olkit/600/600"
       [alt]="$any(pgState()['alt'])"
       [title]="$any(pgState()['title'])"
       [subtitle]="$any(pgState()['subtitle'])"
@@ -245,10 +242,10 @@
 
 <!-- API Reference Table -->
 <app-doc-api-table
-  title="Đặc Tả API GalleryComponent (ol-gallery)"
+  title="Đặc Tả API OlGallery (ol-gallery)"
   [properties]="galleryApiProperties"
 ></app-doc-api-table>
 <app-doc-api-table
-  title="Đặc Tả API GalleryItemComponent (ol-gallery-item)"
+  title="Đặc Tả API OlGalleryItem (ol-gallery-item)"
   [properties]="galleryItemApiProperties"
 ></app-doc-api-table>

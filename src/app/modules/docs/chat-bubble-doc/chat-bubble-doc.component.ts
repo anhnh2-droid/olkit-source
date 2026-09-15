@@ -2,14 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  ChatBubbleComponent,
-  ChatContainerComponent,
-  IconComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-} from '@edmicro/olkit';
+import { OlChatBubble, OlChatContainer, OlIcon, OlAvatar, OlBadge, OlButton } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -37,12 +30,12 @@ export interface Message {
   standalone: true,
   imports: [
     CommonModule,
-    ChatBubbleComponent,
-    ChatContainerComponent,
-    IconComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
+    OlChatBubble,
+    OlChatContainer,
+    OlIcon,
+    OlAvatar,
+    OlBadge,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -75,9 +68,18 @@ export class ChatBubbleDocComponent {
       value: 'read',
       default: 'read',
     },
+    { name: 'avatar', type: 'icon', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixSenders = ['user', 'bot', 'other'];
   readonly matrixStatuses = ['sending', 'sent', 'delivered', 'read'];
@@ -157,7 +159,7 @@ export class ChatBubbleDocComponent {
     <div class="rounded-md rounded-br-sm px-4 py-3 bg-brand">
       <p class="text-sm text-white">{{ message.content }}</p>
     </div>
-    <p class="text-xs text-fg-disabled mt-1 px-2">{{ message.time }}</p>
+    <p class="text-xs text-body-subtle mt-1 px-2">{{ message.time }}</p>
   </div>
   <ol-avatar [text]="message.avatarText" size="sm" />
 </div>`;
@@ -171,7 +173,7 @@ export class ChatBubbleDocComponent {
     <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
       <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
     </div>
-    <p class="text-xs text-fg-disabled mt-1 px-2">{{ botMessage.time }}</p>
+    <p class="text-xs text-body-subtle mt-1 px-2">{{ botMessage.time }}</p>
   </div>
 </div>`;
 
@@ -225,12 +227,12 @@ export class ChatBubbleDocComponent {
 
   // Standalone TS code for each example
   readonly example1Ts = `import { Component } from '@angular/core';
-import { AvatarComponent } from '@edmicro/olkit';
+import { OlAvatar } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-outgoing-demo',
   standalone: true,
-  imports: [AvatarComponent],
+  imports: [OlAvatar],
   templateUrl: './chat-outgoing-demo.component.html'
 })
 export class ChatOutgoingDemoComponent {
@@ -244,12 +246,12 @@ export class ChatOutgoingDemoComponent {
 }`;
 
   readonly example2Ts = `import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-incoming-demo',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './chat-incoming-demo.component.html'
 })
 export class ChatIncomingDemoComponent {
@@ -262,7 +264,7 @@ export class ChatIncomingDemoComponent {
 
   readonly example3Ts = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ChatBubbleComponent } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit';
 
 export interface Message {
   id: string;
@@ -277,7 +279,7 @@ export interface Message {
 @Component({
   selector: 'app-chat-history-demo',
   standalone: true,
-  imports: [CommonModule, ChatBubbleComponent],
+  imports: [CommonModule, OlChatBubble],
   templateUrl: './chat-history-demo.component.html'
 })
 export class ChatHistoryDemoComponent {
@@ -313,23 +315,23 @@ export class ChatHistoryDemoComponent {
 }`;
 
   readonly example4Ts = `import { Component } from '@angular/core';
-import { ChatBubbleComponent } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-dialog-demo',
   standalone: true,
-  imports: [ChatBubbleComponent],
+  imports: [OlChatBubble],
   templateUrl: './chat-dialog-demo.component.html'
 })
 export class ChatDialogDemoComponent {}`;
 
   readonly example5Ts = `import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-typing-demo',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './chat-typing-demo.component.html'
 })
 export class ChatTypingDemoComponent {
@@ -337,19 +339,19 @@ export class ChatTypingDemoComponent {
 }`;
 
   readonly example6Ts = `import { Component } from '@angular/core';
-import { ChatBubbleComponent } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-status-demo',
   standalone: true,
-  imports: [ChatBubbleComponent],
+  imports: [OlChatBubble],
   templateUrl: './chat-status-demo.component.html'
 })
 export class ChatStatusDemoComponent {}`;
 
   readonly example7Ts = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ChatBubbleComponent } from '@edmicro/olkit';
+import { OlChatBubble } from '@edmicro/olkit';
 
 export interface GroupMessage {
   id: string;
@@ -364,7 +366,7 @@ export interface GroupMessage {
 @Component({
   selector: 'app-chat-group-demo',
   standalone: true,
-  imports: [CommonModule, ChatBubbleComponent],
+  imports: [CommonModule, OlChatBubble],
   templateUrl: './chat-group-demo.component.html'
 })
 export class ChatGroupDemoComponent {
@@ -411,12 +413,12 @@ export class ChatGroupDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-empty-demo',
   standalone: true,
-  imports: [IconComponent, ButtonComponent],
+  imports: [OlIcon, OlButton],
   templateUrl: './chat-empty-demo.component.html'
 })
 export class ChatEmptyDemoComponent {}`;
@@ -449,16 +451,16 @@ export class ChatEmptyDemoComponent {}`;
 
   readonly containerTs = `import { Component } from '@angular/core';
 import {
-  ChatContainerComponent,
-  ChatBubbleComponent,
-  ButtonComponent,
-  IconComponent,
+  OlChatContainer,
+  OlChatBubble,
+  OlButton,
+  OlIcon,
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chat-container-demo',
   standalone: true,
-  imports: [ChatContainerComponent, ChatBubbleComponent, ButtonComponent, IconComponent],
+  imports: [OlChatContainer, OlChatBubble, OlButton, OlIcon],
   templateUrl: './chat-container-demo.component.html'
 })
 export class ChatContainerDemoComponent {
@@ -474,7 +476,7 @@ export class ChatContainerDemoComponent {
   ];
 }`;
 
-  // API Properties cho ChatBubbleComponent
+  // API Properties cho OlChatBubble
   readonly chatApiProperties: DocApiProperty[] = [
     {
       name: 'sender',
@@ -508,7 +510,7 @@ export class ChatContainerDemoComponent {
     },
   ];
 
-  // API Properties cho ChatContainerComponent
+  // API Properties cho OlChatContainer
   readonly containerApiProperties: DocApiProperty[] = [
     {
       name: 'title',

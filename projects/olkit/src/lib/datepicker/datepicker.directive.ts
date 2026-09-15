@@ -9,20 +9,20 @@ import {
   ComponentRef,
   OnDestroy,
 } from '@angular/core';
-import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
-import { DatepickerStateService } from './services/datepicker-state.service';
+import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
+import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { formatDate, parseDate } from './utils/date-utils';
 
 @Directive({
   selector: 'input[olDatepicker]',
   standalone: true,
-  providers: [DatepickerStateService],
+  providers: [OlDatepickerStateService],
   exportAs: 'olDatepicker',
 })
-export class DatepickerDirective implements OnDestroy {
+export class OlDatepickerDirective implements OnDestroy {
   private readonly el = inject(ElementRef<HTMLInputElement>);
   private readonly vcr = inject(ViewContainerRef);
-  readonly state = inject(DatepickerStateService);
+  readonly state = inject(OlDatepickerStateService);
 
   readonly format = input<string>('DD/MM/YYYY');
   readonly minDate = input<Date | null>(null);
@@ -30,7 +30,7 @@ export class DatepickerDirective implements OnDestroy {
 
   readonly dateChange = output<Date | null>();
 
-  private popupRef: ComponentRef<DatepickerPopupComponent> | null = null;
+  private popupRef: ComponentRef<OlDatepickerPopup> | null = null;
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent): void {
@@ -62,7 +62,7 @@ export class DatepickerDirective implements OnDestroy {
     const currentVal = parseDate(this.el.nativeElement.value, this.format());
     this.state.initSingle(currentVal);
 
-    this.popupRef = this.vcr.createComponent(DatepickerPopupComponent);
+    this.popupRef = this.vcr.createComponent(OlDatepickerPopup);
     const popupEl = this.popupRef.location.nativeElement as HTMLElement;
     popupEl.classList.add('absolute', 'z-dropdown', 'mt-1.5');
 

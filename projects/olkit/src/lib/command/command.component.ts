@@ -13,9 +13,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { EmptyComponent } from '../empty/empty.component';
-import { IconComponent } from '../icon/icon.component';
-import { FocusTrapService } from '../shared/services/focus-trap.service';
+import { OlEmpty } from '../empty/empty.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 
 /** Một lệnh trong bảng. `keywords` để tìm được bằng từ khác với chữ hiển thị. */
 export interface CommandItem {
@@ -59,17 +59,17 @@ export function boDau(chu: string): string {
  *
  * Dựng lớp phủ riêng chứ không bọc `ol-modal`: bảng lệnh không có thanh tiêu
  * đề, không có chân, và phải dính sát đỉnh màn hình — bọc modal rồi tắt hết
- * phần thừa còn dài hơn tự dựng. Bẫy focus thì dùng lại `FocusTrapService`.
+ * phần thừa còn dài hơn tự dựng. Bẫy focus thì dùng lại `OlFocusTrapService`.
  */
 @Component({
   selector: 'ol-command',
   standalone: true,
-  imports: [IconComponent, EmptyComponent],
+  imports: [OlIcon, OlEmpty],
   templateUrl: './command.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CommandComponent {
-  private readonly focusTrap = inject(FocusTrapService);
+export class OlCommand {
+  private readonly focusTrap = inject(OlFocusTrapService);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');

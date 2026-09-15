@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RichTextEditorComponent } from './rich-text-editor.component';
+import { OlRichTextEditor } from './rich-text-editor.component';
 
 /**
  * Spec khoá `ol-rich-text-editor` (Figma `ol-rich-text-editor` #1149:49749,
@@ -8,8 +8,8 @@ import { RichTextEditorComponent } from './rich-text-editor.component';
  * Thanh công cụ, hover nút và vạch ngăn đã chuyển sang thang neutral ở vòng
  * dọn token; trước đó dùng bg-gray-50/200/300 kèm bốn cặp `dark:` viết tay.
  */
-describe('RichTextEditorComponent', () => {
-  let fixture: ComponentFixture<RichTextEditorComponent>;
+describe('OlRichTextEditor', () => {
+  let fixture: ComponentFixture<OlRichTextEditor>;
   let el: HTMLElement;
 
   const toolbar = () => el.querySelector('div[class*="flex-wrap"]') as HTMLElement;
@@ -22,9 +22,9 @@ describe('RichTextEditorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RichTextEditorComponent],
+      imports: [OlRichTextEditor],
     }).compileComponents();
-    fixture = TestBed.createComponent(RichTextEditorComponent);
+    fixture = TestBed.createComponent(OlRichTextEditor);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

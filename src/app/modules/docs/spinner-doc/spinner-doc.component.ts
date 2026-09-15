@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSpinnerComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSpinner, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -19,9 +19,9 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    OlSpinnerComponent,
-    ButtonComponent,
-    IconComponent,
+    OlSpinner,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -59,7 +59,15 @@ export class SpinnerDocComponent {
     { name: 'ariaLabel', type: 'text', value: 'Đang tải', default: 'Đang tải' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixVariants = ['circle', 'dots', 'pulse'];
   readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl'];
@@ -73,12 +81,12 @@ export class SpinnerDocComponent {
 
   // TS Code Snippets
   readonly sizesTs = `import { Component } from '@angular/core';
-import { OlSpinnerComponent } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-spinner-sizes-demo',
   standalone: true,
-  imports: [OlSpinnerComponent],
+  imports: [OlSpinner],
   template: \`
     <div class="flex items-center gap-6">
       <ol-spinner size="xs" color="brand" />
@@ -92,12 +100,12 @@ import { OlSpinnerComponent } from '@edmicro/olkit';
 export class SpinnerSizesDemoComponent {}`;
 
   readonly colorsTs = `import { Component } from '@angular/core';
-import { OlSpinnerComponent } from '@edmicro/olkit';
+import { OlSpinner } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-spinner-colors-demo',
   standalone: true,
-  imports: [OlSpinnerComponent],
+  imports: [OlSpinner],
   template: \`
     <div class="flex items-center gap-6">
       <ol-spinner size="md" color="brand" />
@@ -111,12 +119,12 @@ import { OlSpinnerComponent } from '@edmicro/olkit';
 export class SpinnerColorsDemoComponent {}`;
 
   readonly buttonLoadingTs = `import { Component, signal } from '@angular/core';
-import { OlSpinnerComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlSpinner, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-button-loading-demo',
   standalone: true,
-  imports: [OlSpinnerComponent, ButtonComponent],
+  imports: [OlSpinner, OlButton],
   template: \`
     <ol-button color="brand" size="base" [disabled]="loading()" (btnClick)="submit()">
       @if (loading()) {

@@ -17,7 +17,7 @@ import {
   templateUrl: './chart.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChartComponent {
+export class OlChart {
   /** Chủng loại biểu đồ */
   readonly type = input<ChartType>('bar');
   /** Tiêu đề chính */

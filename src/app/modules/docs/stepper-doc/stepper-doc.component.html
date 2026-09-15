@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="110:14549" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Các bước (Stepper)</h1>
-    <app-figma-link nodeId="110:14549" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Hiển thị tiến độ quy trình nhiều bước, dẫn dắt người dùng qua các quy trình có cấu trúc như tạo
@@ -56,7 +58,7 @@
     [clickable]="$any(pgState()['clickable'])"
   >
     <ol-step-item title="Thông tin" subtitle="Họ tên & Email" icon="user" />
-    <ol-step-item title="Cấu hình" subtitle="Mật khẩu" icon="lock" />
+    <ol-step-item title="Cấu hình" subtitle="Mật khẩu" icon="lock" badge="Mới" />
     <ol-step-item title="Hoàn tất" subtitle="Kích hoạt" icon="check-circle" />
   </ol-stepper>
 </app-doc-playground>
@@ -484,7 +486,7 @@
 
         <!-- 5. Disabled State -->
         <div class="p-4 rounded-md border border-default bg-neutral-secondary/50 opacity-60">
-          <span class="text-xs font-bold text-fg-disabled block mb-3 uppercase tracking-wider"
+          <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider"
             >5. Disabled (Vô hiệu)</span
           >
           <ol-stepper [currentStep]="0" [clickable]="false">
@@ -602,16 +604,13 @@
       </ng-template>
     </app-doc-variant-matrix>
 
-    <app-doc-api-table
-      componentName="StepperComponent (ol-stepper)"
-      [properties]="stepperApiProperties"
-    />
+    <app-doc-api-table componentName="OlStepper (ol-stepper)" [properties]="stepperApiProperties" />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Step Item API Reference</h2>
     <app-doc-api-table
-      componentName="StepItemComponent (ol-step-item)"
+      componentName="OlStepItem (ol-step-item)"
       [properties]="stepItemApiProperties"
     />
   </div>

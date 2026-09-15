@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './gallery-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GalleryItemComponent {
+export class OlGalleryItem {
   readonly src = input.required<string>();
   readonly alt = input<string>('');
   readonly title = input<string>('');

@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RangeComponent, IconComponent } from '@edmicro/olkit';
+import { OlRange, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -16,8 +16,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    RangeComponent,
-    IconComponent,
+    OlRange,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -39,11 +39,11 @@ export class RangeSliderDocComponent {
   readonly scoreMax = signal<number>(9);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { RangeComponent } from '@edmicro/olkit';
+import { OlRange } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [RangeComponent],
+  imports: [OlRange],
   template: \`...\`
 })
 export class MyRangeComponent {

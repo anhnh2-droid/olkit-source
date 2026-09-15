@@ -62,12 +62,12 @@ Vì vậy Lucide **bắt buộc gọi kèm tiền tố**: `name="lucide:check"`.
 
 ```typescript
 import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-my-feature',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './my-feature.component.html',
 })
 export class MyFeatureComponent {}
@@ -160,6 +160,6 @@ Chạy guard này trước mỗi lần commit có đụng tên icon.
 
 ## 6. Dung lượng
 
-- Không import `IconComponent` → **0 KB**, tree-shake sạch.
+- Không import `OlIcon` → **0 KB**, tree-shake sạch.
 - Có import nhưng chỉ dùng vài icon → chỉ chunk của bộ chứa icon đó được tải.
 - Bốn bộ là bốn chunk lazy tách rời, không bộ nào kéo theo bộ nào.

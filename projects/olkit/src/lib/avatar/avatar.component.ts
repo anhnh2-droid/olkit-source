@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
@@ -9,11 +9,11 @@ export type AvatarStatus = 'online' | 'offline' | 'alternative' | 'busy' | 'away
 @Component({
   selector: 'ol-avatar',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AvatarComponent {
+export class OlAvatar {
   readonly src = input<string>('');
   readonly alt = input<string>('');
   readonly text = input<string>('');

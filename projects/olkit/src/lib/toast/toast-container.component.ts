@@ -1,0 +1,61 @@
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OlToast } from './toast.component';
+import { OlToastService } from './toast.service';
+import { ToastPosition } from './toast.interface';
+
+@Component({
+  selector: 'ol-toast-container',
+  standalone: true,
+  imports: [CommonModule, OlToast],
+  template: `
+    @for (position of positions; track position) {
+      <div [class]="getContainerClasses(position)">
+        @for (toast of getToastsByPosition(position); track toast.id) {
+          <ol-toast [config]="toast" (dismiss)="toastService.dismiss(toast.id)" />
+        }
+      </div>
+    }
+  `,
+  styles: [
+    `
+      :host {
+        pointer-events: none;
+      }
+      :host > div {
+        pointer-events: auto;
+      }
+    `,
+  ],
+})
+export class OlToastContainer {
+  toastService = inject(OlToastService);
+
+  positions: ToastPosition[] = [
+    'top-left',
+    'top-center',
+    'top-right',
+    'bottom-left',
+    'bottom-center',
+    'bottom-right',
+  ];
+
+  getToastsByPosition(position: ToastPosition) {
+    return this.toastService.toasts$().filter((t) => t.position === position);
+  }
+
+  getContainerClasses(position: ToastPosition): string {
+    const base = 'fixed z-toast flex flex-col gap-3 p-4';
+
+    const positionClasses: Record<ToastPosition, string> = {
+      'top-left': 'top-0 left-0',
+      'top-center': 'top-0 left-1/2 -translate-x-1/2',
+      'top-right': 'top-0 right-0',
+      'bottom-left': 'bottom-0 left-0',
+      'bottom-center': 'bottom-0 left-1/2 -translate-x-1/2',
+      'bottom-right': 'bottom-0 right-0',
+    };
+
+    return `${base} ${positionClasses[position]}`;
+  }
+}

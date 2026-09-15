@@ -19,7 +19,7 @@
 - ✅ Memory Leaks: **0** (-5, 100% fixed)
 - ✅ Hardcoded Values: **0** (-36, 100% fixed)
 - ✅ Missing States: **3** (-73, 96% fixed)
-- ✅ Import Errors: **0** (fixed 13 IconComponent imports)
+- ✅ Import Errors: **0** (fixed 13 OlIcon imports)
 - **Total Issues**: **3** (-114, 97.4% fixed!)
 - Clean Pages: **50/52 (96%!)**
 
@@ -90,7 +90,7 @@ constructor() {
 ---
 
 ### **4. Bonus: Icon Import Fix** ✅
-**Fixed 13 components with missing IconComponent import:**
+**Fixed 13 components with missing OlIcon import:**
 - accordion-doc, alerts-doc, avatar-doc, buttons-doc
 - carousel-doc, chart-doc, gallery-doc, jumbotron-doc
 - modal-doc, timeline-doc, toast-doc, tooltip-doc, tree-doc
@@ -141,7 +141,7 @@ Auto-add Empty State và Loading Skeleton examples:
 ---
 
 ### **4. fix-icon-imports.ps1**
-Auto-add missing IconComponent imports:
+Auto-add missing OlIcon imports:
 
 **Usage:**
 ```powershell

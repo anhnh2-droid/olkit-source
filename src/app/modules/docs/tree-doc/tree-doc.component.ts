@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { TreeComponent, OlTreeNode, IconComponent } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -19,8 +19,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    TreeComponent,
-    IconComponent,
+    OlTree,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -56,7 +56,15 @@ export class TreeDocComponent {
     { name: 'bordered', type: 'boolean', value: false, default: false },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixSelection = ['single', 'multiple'];
   readonly matrixToggleIcons = ['chevron', 'plus-minus'];
@@ -183,12 +191,12 @@ export class TreeDocComponent {
 </div>`;
 
   readonly basicTreeTs = `import { Component, signal } from '@angular/core';
-import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+import { OlTree, OlTreeNode } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tree-example',
   standalone: true,
-  imports: [TreeComponent],
+  imports: [OlTree],
   templateUrl: './tree-example.component.html',
 })
 export class TreeExampleComponent {
@@ -231,12 +239,12 @@ export class TreeExampleComponent {
 </div>`;
 
   readonly plusMinusTreeTs = `import { Component, signal } from '@angular/core';
-import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+import { OlTree, OlTreeNode } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tree-plus-minus-demo',
   standalone: true,
-  imports: [TreeComponent],
+  imports: [OlTree],
   templateUrl: './tree-plus-minus-demo.component.html',
 })
 export class TreePlusMinusDemoComponent {
@@ -275,12 +283,12 @@ export class TreePlusMinusDemoComponent {
 </div>`;
 
   readonly checkableTreeTs = `import { Component, signal } from '@angular/core';
-import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+import { OlTree, OlTreeNode } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tree-checkable-demo',
   standalone: true,
-  imports: [TreeComponent],
+  imports: [OlTree],
   templateUrl: './tree-checkable-demo.component.html',
 })
 export class TreeCheckableDemoComponent {
@@ -311,12 +319,12 @@ export class TreeCheckableDemoComponent {
 </div>`;
 
   readonly borderedTreeTs = `import { Component, signal } from '@angular/core';
-import { TreeComponent, OlTreeNode } from '@edmicro/olkit';
+import { OlTree, OlTreeNode } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tree-bordered-demo',
   standalone: true,
-  imports: [TreeComponent],
+  imports: [OlTree],
   templateUrl: './tree-bordered-demo.component.html',
 })
 export class TreeBorderedDemoComponent {

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RangeComponent } from './range.component';
+import { OlRange } from './range.component';
 
 /**
  * Spec khoá hành vi của `ol-range` (Figma trang ⤷ Range slider).
@@ -7,10 +7,10 @@ import { RangeComponent } from './range.component';
  * Phần dễ sai lặng lẽ là phép tính phần trăm và chế độ hai đầu: kéo đầu nhỏ
  * vượt qua đầu lớn (hoặc ngược lại) phải bị kẹp chứ không được đảo nhau.
  */
-describe('RangeComponent', () => {
-  let fixture: ComponentFixture<RangeComponent>;
+describe('OlRange', () => {
+  let fixture: ComponentFixture<OlRange>;
   let el: HTMLElement;
-  let c: RangeComponent;
+  let c: OlRange;
 
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
@@ -18,8 +18,8 @@ describe('RangeComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [RangeComponent] }).compileComponents();
-    fixture = TestBed.createComponent(RangeComponent);
+    await TestBed.configureTestingModule({ imports: [OlRange] }).compileComponents();
+    fixture = TestBed.createComponent(OlRange);
     el = fixture.nativeElement as HTMLElement;
     c = fixture.componentInstance;
     fixture.detectChanges();

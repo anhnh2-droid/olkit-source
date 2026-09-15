@@ -2,12 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  StepperComponent,
-  StepItemComponent,
-  ButtonComponent,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -24,10 +19,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    StepperComponent,
-    StepItemComponent,
-    ButtonComponent,
-    IconComponent,
+    OlStepper,
+    OlStepItem,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -68,7 +63,15 @@ export class StepperDocComponent {
     { name: 'clickable', type: 'boolean', value: true, default: true },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixVariants = [
     'default',
@@ -119,12 +122,12 @@ export class StepperDocComponent {
 </div>`;
 
   readonly defaultTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent, IconComponent],
+  imports: [OlStepper, OlStepItem, OlButton, OlIcon],
   templateUrl: './default-stepper-demo.component.html'
 })
 export class DefaultStepperDemoComponent {
@@ -157,12 +160,12 @@ export class DefaultStepperDemoComponent {
 </div>`;
 
   readonly iconTextTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-icon-text-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './icon-text-stepper-demo.component.html'
 })
 export class IconTextStepperDemoComponent {
@@ -191,12 +194,12 @@ export class IconTextStepperDemoComponent {
 </div>`;
 
   readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-only-icons-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './only-icons-stepper-demo.component.html'
 })
 export class OnlyIconsStepperDemoComponent {
@@ -225,12 +228,12 @@ export class OnlyIconsStepperDemoComponent {
 </div>`;
 
   readonly withDotsTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-with-dots-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './with-dots-stepper-demo.component.html'
 })
 export class WithDotsStepperDemoComponent {
@@ -270,12 +273,12 @@ export class WithDotsStepperDemoComponent {
 </div>`;
 
   readonly verticalTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-vertical-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './vertical-stepper-demo.component.html'
 })
 export class VerticalStepperDemoComponent {
@@ -315,12 +318,12 @@ export class VerticalStepperDemoComponent {
 </div>`;
 
   readonly cardsTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-cards-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './cards-stepper-demo.component.html'
 })
 export class CardsStepperDemoComponent {
@@ -360,12 +363,12 @@ export class CardsStepperDemoComponent {
 </div>`;
 
   readonly mobileTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent],
+  imports: [OlStepper, OlStepItem, OlButton],
   templateUrl: './mobile-stepper-demo.component.html'
 })
 export class MobileStepperDemoComponent {
@@ -416,7 +419,7 @@ export class MobileStepperDemoComponent {
 
   <!-- 5. Disabled State -->
   <div class="p-4 rounded-md border border-default bg-neutral-secondary/50 opacity-60">
-    <span class="text-xs font-bold text-fg-disabled block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
+    <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xuất bản đề" subtitle="Chưa mở khóa" [disabled]="true" />
     </ol-stepper>
@@ -424,12 +427,12 @@ export class MobileStepperDemoComponent {
 </div>`;
 
   readonly statesTs = `import { Component } from '@angular/core';
-import { StepperComponent, StepItemComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-stepper-states-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent],
+  imports: [OlStepper, OlStepItem],
   templateUrl: './stepper-states-demo.component.html'
 })
 export class StepperStatesDemoComponent {}`;
@@ -496,12 +499,12 @@ export class StepperStatesDemoComponent {}`;
 </div>`;
 
   readonly fullFlowTs = `import { Component, signal } from '@angular/core';
-import { StepperComponent, StepItemComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlStepper, OlStepItem, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-exam-flow-stepper-demo',
   standalone: true,
-  imports: [StepperComponent, StepItemComponent, ButtonComponent, IconComponent],
+  imports: [OlStepper, OlStepItem, OlButton, OlIcon],
   templateUrl: './exam-flow-stepper-demo.component.html'
 })
 export class ExamFlowStepperDemoComponent {
@@ -586,6 +589,12 @@ export class ExamFlowStepperDemoComponent {
       type: 'input<string | null>',
       default: 'null',
       description: 'Tên icon vector tùy biến cho bước.',
+    },
+    {
+      name: 'badge',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Nhãn phụ gắn cạnh tiêu đề bước, ví dụ "Mới" hay "2 việc".',
     },
     {
       name: 'state',

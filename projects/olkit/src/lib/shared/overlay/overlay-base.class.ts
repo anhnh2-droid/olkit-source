@@ -5,7 +5,7 @@ import { Directive, effect, OnDestroy, signal, WritableSignal } from '@angular/c
  * Cung cấp functionality chung cho việc mở/đóng và xử lý interactions
  */
 @Directive()
-export abstract class OverlayBase implements OnDestroy {
+export abstract class OlOverlayBase implements OnDestroy {
   /**
    * Signal tracking trạng thái mở/đóng của overlay
    */

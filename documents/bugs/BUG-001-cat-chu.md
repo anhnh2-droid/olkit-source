@@ -1,6 +1,6 @@
 # BUG-001 — Chữ bị cắt (truncate) sai chỗ trên toàn bộ docs app
 
-Trạng thái: **ĐÃ SỬA** 2026-09-14 — xem phần "Kết quả" cuối file
+Trạng thái: **ĐÃ SỬA** 2026-09-14 (phần chính) · Loại C rà xong và mục 5 sửa xong 2026-09-15
 Ngày ghi: 2026-09-13
 Nguồn: ảnh chụp bảng "Typographic Scale" — mọi dòng preview đều cụt thành "…"
 
@@ -8,7 +8,7 @@ Nguồn: ảnh chụp bảng "Typographic Scale" — mọi dòng preview đều 
 
 ## 1. Hiện tượng
 
-Trang `/typography`, bảng **Typographic Scale**, cột *Preview Sample*: từ `.text-sm`
+Trang `/typography`, bảng **Typographic Scale**, cột _Preview Sample_: từ `.text-sm`
 trở lên chữ mẫu bị cắt thành `Nâng cao chất lượng học tập với hệ thống Ôn Luyện Desi...`.
 Người đọc không thấy được mẫu chữ đầy đủ — đúng cái mà bảng này tồn tại để trưng bày.
 
@@ -17,7 +17,7 @@ Người đọc không thấy được mẫu chữ đầy đủ — đúng cái 
 [typography-doc.component.ts:93](../../src/app/modules/docs/typography-doc/typography-doc.component.ts#L93)
 
 ```html
-<p [class]="item.className + ' text-heading font-medium truncate max-w-md'">
+<p [class]="item.className + ' text-heading font-medium truncate max-w-md'"></p>
 ```
 
 `truncate max-w-md` khoá cứng 28rem cho **mọi** bậc chữ. Bậc càng lớn, cắt càng sớm.
@@ -32,13 +32,13 @@ lọt vào giữa một trang vốn dùng token ngữ nghĩa.
 
 Chữ ở đây là **nội dung cần đọc**, không phải nhãn trong ô hẹp:
 
-| File | Dòng | Class hiện tại |
-|---|---|---|
-| `src/app/modules/docs/typography-doc/typography-doc.component.ts` | 93 | `truncate max-w-md` |
-| `src/app/modules/docs/timepicker-doc/timepicker-doc.component.html` | 420 | `truncate max-w-xs` |
-| `src/app/modules/docs/timepicker-doc/timepicker-doc.component.html` | 429 | `truncate max-w-xs` |
-| `src/app/modules/docs/datepicker-doc/datepicker-doc.component.html` | 237 | `truncate max-w-xs` |
-| `src/app/modules/docs/datepicker-doc/datepicker-doc.component.html` | 253 | `truncate max-w-xs` |
+| File                                                                | Dòng | Class hiện tại      |
+| ------------------------------------------------------------------- | ---- | ------------------- |
+| `src/app/modules/docs/typography-doc/typography-doc.component.ts`   | 93   | `truncate max-w-md` |
+| `src/app/modules/docs/timepicker-doc/timepicker-doc.component.html` | 420  | `truncate max-w-xs` |
+| `src/app/modules/docs/timepicker-doc/timepicker-doc.component.html` | 429  | `truncate max-w-xs` |
+| `src/app/modules/docs/datepicker-doc/datepicker-doc.component.html` | 237  | `truncate max-w-xs` |
+| `src/app/modules/docs/datepicker-doc/datepicker-doc.component.html` | 253  | `truncate max-w-xs` |
 
 `layout.html:63` (`truncate max-w-[90px] sm:max-w-none`) **giữ nguyên** — đó là
 nhãn theme trong thanh bar hẹp, có nhánh `sm:` mở ra rồi. Không đụng.
@@ -52,10 +52,25 @@ device-mockup, datepicker-footer, timepicker, alert.
 Đây là nhãn trong khung có bề rộng cố định — cắt là hành vi đúng. **Không sửa
 thư viện trong bug này.** Nếu phát hiện chỗ nào cắt oan thì mở bug riêng.
 
-### Loại C — cần rà thêm (chưa kết luận)
+### Loại C — ĐÃ RÀ XONG (2026-09-15)
 
-- 91 lượt `whitespace-nowrap` trong `src/app` + `projects/olkit/src`: nowrap không
-  tự cắt chữ, nhưng nowrap + cha `overflow-hidden` thì có. Rà xem có cặp nào không.
+Không đếm class nữa mà **đo DOM thật** trên 62 route: phần tử nào có
+`scrollWidth > clientWidth` trong khi `overflow-x` là `hidden/clip` (bỏ qua
+`auto/scroll` vì cuộn được thì không mất chữ). Đối chứng dương nhúng trong
+script: dựng một phần tử chắc chắn bị cắt, phép đo phải bắt được nó trước.
+
+Kết quả **18 phần tử / 7 route**, phân loại:
+
+| loại                                                     | số  | kết luận                                                                               |
+| -------------------------------------------------------- | --- | -------------------------------------------------------------------------------------- |
+| `<input>` (forms 10, floating-label, gallery, jumbotron) | 13  | sai dương — input luôn `scrollWidth > clientWidth` khi chữ dài, cuộn được bằng con trỏ |
+| `truncate` có chủ ý (bottom-nav 2, card 2, stepper 1)    | 5   | **cả 5 đều có dấu ba chấm** — người dùng thấy rõ chữ bị cắt                            |
+
+Không ca nào cắt lén. 90 lượt `whitespace-nowrap` hiện tại không tạo ra cặp
+nowrap + cha `overflow-hidden` nào gây mất chữ.
+
+**Nhưng một trong 5 ca đó lộ ra lỗi thư viện** — xem mục 5 dưới đây.
+
 - 4 lượt `line-clamp-2` (card-doc, dashboard-doc): là chủ ý thiết kế card, giữ.
 
 ## 4. Cách sửa
@@ -99,11 +114,14 @@ Build + mở docs app, rồi chạy trong console (**nhớ in `location.port` v�
 
 ```js
 // 1. Chốt chặn: đúng cổng, đúng trang, đúng theme
-console.log(location.port, location.pathname,
-            document.documentElement.dataset.theme ?? '(mặc định)');
+console.log(
+  location.port,
+  location.pathname,
+  document.documentElement.dataset.theme ?? '(mặc định)',
+);
 
 // 2. Không còn phần tử nào bị cắt chữ trong vùng nội dung
-const cat = [...document.querySelectorAll('main *')].filter(el => {
+const cat = [...document.querySelectorAll('main *')].filter((el) => {
   const s = getComputedStyle(el);
   return s.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1;
 });
@@ -111,8 +129,7 @@ console.log('Số phần tử đang cắt chữ:', cat.length, cat);
 
 // 3. Đối chứng DƯƠNG — phải thấy bảng thật sự có dữ liệu, nếu 0 hàng thì
 //    phép đo trên vô nghĩa
-console.log('Số hàng bảng type scale:',
-  document.querySelectorAll('table tbody tr').length);
+console.log('Số hàng bảng type scale:', document.querySelectorAll('table tbody tr').length);
 ```
 
 Đạt khi: mục 2 trả `0` **và** mục 3 trả `11`. Chỉ mục 2 trả 0 thôi thì chưa tin —
@@ -141,7 +158,6 @@ nó tìm thấy 0 test.
 - Sửa target test của `angular.json` / `tsconfig.spec.json` → bug riêng.
 - Rà truncate trong `projects/olkit/src/lib/` → chỉ mở nếu mục 3 loại C tìm ra chỗ cắt oan.
 
-
 ---
 
 ## Kết quả (2026-09-14)
@@ -152,11 +168,11 @@ chốt chặn `text-heading = #101828`.
 
 ### Sửa
 
-| chỗ | trước | sau |
-|---|---|---|
+| chỗ                                  | trước                                    | sau                                                                        |
+| ------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------- |
 | `/typography` bảng Typographic Scale | **5 dòng cắt**, `.text-lg` mất **122px** | bỏ `truncate max-w-md`, đổi ô thành `min-w-md` — **11/11 mẫu chữ hiện đủ** |
-| `/datepicker` khối giá trị đầu ra | 2 `code` cắt, mất 41px | bỏ `truncate max-w-xs`, dùng `break-all` (đây là giá trị cần ĐỌC) |
-| sidebar + menu mobile | mục dài cắt, không xem được tên đầy đủ | giữ `truncate` (đúng cho menu hẹp) nhưng thêm `[title]` |
+| `/datepicker` khối giá trị đầu ra    | 2 `code` cắt, mất 41px                   | bỏ `truncate max-w-xs`, dùng `break-all` (đây là giá trị cần ĐỌC)          |
+| sidebar + menu mobile                | mục dài cắt, không xem được tên đầy đủ   | giữ `truncate` (đúng cho menu hẹp) nhưng thêm `[title]`                    |
 
 ### KHÔNG sửa, có lý do
 
@@ -175,5 +191,32 @@ datepicker — một lượt của mục 17.
 
 > **Bẫy dính khi sửa**: `typography-doc` dùng **template literal inline**, nên
 > chú thích chứa dấu backtick làm đứt chuỗi → `NG1002: Incorrect number of
-> arguments to @Component decorator`. Không viết backtick trong chú thích của
+arguments to @Component decorator`. Không viết backtick trong chú thích của
 > template inline.
+
+---
+
+## 5. `ol-badge` cắt chữ oan vì `min-w-0` trên host — ĐÃ SỬA 2026-09-15
+
+Tìm ra khi rà Loại C: badge "Master" ở `/card` bị cắt thành "Maste…" dù chữ
+chỉ cần 40px.
+
+Đo: badge rộng **51px**, phần chữ được **37px** (đệm 6+6), trong khi cha vẫn
+**thừa 8px**. Thủ phạm là `min-w-0` ở `host` — nó cho badge co xuống DƯỚI bề
+rộng nội dung ngay cả khi còn chỗ.
+
+Thử trực tiếp trên DOM để khoanh đúng thủ phạm, không đoán:
+
+| thử                           | badge      | chữ       | còn cắt   |
+| ----------------------------- | ---------- | --------- | --------- |
+| nguyên trạng                  | 51px       | 37/40     | có        |
+| bỏ `min-w-0` **trên host**    | **53,9px** | **40/40** | **không** |
+| bỏ `min-w-0` ở span bên trong | 51px       | 37/40     | có        |
+| bỏ `truncate` ở phần tử chữ   | 51px       | 37/40     | có        |
+
+`min-w-0` có nhiệm vụ gì không? Thử nghiệm có kiểm soát — khung 60px, badge
+chữ dài: **có hay không có `min-w-0`, badge đều dừng đúng 60px**. `max-w-full`
+một mình đã đủ chặn tràn.
+
+Sửa: gỡ `min-w-0` khỏi `host`, giữ `max-w-full`. Đo lại **151 badge / 19
+route: 0 cắt chữ, 0 tràn khỏi cha**. Spec khoá lại; tiêm `min-w-0` về → đỏ.

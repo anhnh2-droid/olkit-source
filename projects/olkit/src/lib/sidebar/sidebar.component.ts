@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './sidebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SidebarComponent {
+export class OlSidebar {
   readonly collapsed = model<boolean>(false);
   readonly width = input<string>('260px');
   readonly collapsedWidth = input<string>('72px');

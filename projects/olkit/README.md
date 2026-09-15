@@ -61,28 +61,28 @@ Do tất cả component đều là **Standalone**, bạn chỉ cần import comp
 ```typescript
 import { Component } from '@angular/core';
 import { 
-  ButtonComponent, 
-  DownloadAppButtonComponent,
-  AlertComponent, 
-  AccordionComponent, 
-  AccordionItemComponent,
-  ModalComponent,
-  TabsComponent,
-  TabItemComponent
+  OlButton, 
+  OlDownloadAppButton,
+  OlAlert, 
+  OlAccordion, 
+  OlAccordionItem,
+  OlModal,
+  OlTabs,
+  OlTabItem
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [
-    ButtonComponent,
-    DownloadAppButtonComponent,
-    AlertComponent,
-    AccordionComponent,
-    AccordionItemComponent,
-    ModalComponent,
-    TabsComponent,
-    TabItemComponent
+    OlButton,
+    OlDownloadAppButton,
+    OlAlert,
+    OlAccordion,
+    OlAccordionItem,
+    OlModal,
+    OlTabs,
+    OlTabItem
   ],
   templateUrl: './dashboard.component.html'
 })

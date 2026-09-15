@@ -180,12 +180,12 @@ readonly basicLineHtml = `<ol-chart
 ></ol-chart>`;
 
 readonly basicLineTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-basic-line-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './basic-line-demo.component.html'
 })
 export class BasicLineDemoComponent {
@@ -343,12 +343,12 @@ export class ChartDocComponent {
 ></ol-chart>`;
 
   readonly liveDataTs = `import { Component, signal, computed, DestroyRef, inject } from '@angular/core';
-import { ChartComponent } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-live-chart-demo',
   standalone: true,
-  imports: [ChartComponent]
+  imports: [OlChart]
 })
 export class LiveChartDemoComponent {
   private destroyRef = inject(DestroyRef);

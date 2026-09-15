@@ -1,10 +1,12 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3283:24214" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <span class="text-xs font-semibold uppercase tracking-wider text-fg-brand">ĐIỀU HƯỚNG</span>
   </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thẻ tab (Nav tabs)</h1>
-    <app-figma-link nodeId="3283:24214" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Thanh tab hoàn chỉnh, chuyển giữa các mục nội dung trong cùng một màn.
@@ -21,7 +23,6 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-tabs
-    [selectedIndex]="$any(pgState()['selectedIndex'])"
     [mobileDropdown]="$any(pgState()['mobileDropdown'])"
     [activeTab]="$any(pgState()['activeTab'])"
     [variant]="$any(pgState()['variant'])"
@@ -448,7 +449,7 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Tabs Component API (ol-tabs)</h2>
     <app-doc-api-table
-      componentName="TabsComponent (ol-tabs)"
+      componentName="OlTabs (ol-tabs)"
       [properties]="tabsProperties"
       [events]="tabsEvents"
       [methods]="tabsMethods"
@@ -457,9 +458,6 @@
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Tab Item Component API (ol-tab-item)</h2>
-    <app-doc-api-table
-      componentName="TabItemComponent (ol-tab-item)"
-      [properties]="itemProperties"
-    />
+    <app-doc-api-table componentName="OlTabItem (ol-tab-item)" [properties]="itemProperties" />
   </div>
 </div>

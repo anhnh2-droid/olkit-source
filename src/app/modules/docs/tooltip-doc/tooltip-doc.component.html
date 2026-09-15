@@ -1,13 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3283:24170" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Tooltips - Gợi Ý & Chú Thích
     </h1>
-    <app-figma-link nodeId="3283:24170" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #3283:24170</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Directive gợi ý nhãn giải thích ngắn gọn xuất hiện khi hover hoặc focus bàn phím, tự động định
@@ -51,6 +49,7 @@
   title="Thử nhanh [olTooltip]"
   description="Directive gắn lên phần tử bất kỳ. Rê chuột vào nút để xem chú giải."
   tag="ol-button"
+  [importThem]="['OlTooltipDirective']"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -111,38 +110,18 @@
   [tsCode]="positionsTs"
 >
   <div class="flex flex-wrap gap-3">
-    <button
-      type="button"
-      olTooltip="Vị trí phía trên"
-      tooltipPosition="top"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
-    >
+    <ol-button color="secondary" size="sm" olTooltip="Vị trí phía trên" tooltipPosition="top">
       Phía trên (Top)
-    </button>
-    <button
-      type="button"
-      olTooltip="Vị trí phía dưới"
-      tooltipPosition="bottom"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
-    >
+    </ol-button>
+    <ol-button color="secondary" size="sm" olTooltip="Vị trí phía dưới" tooltipPosition="bottom">
       Phía dưới (Bottom)
-    </button>
-    <button
-      type="button"
-      olTooltip="Vị trí bên trái"
-      tooltipPosition="left"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
-    >
+    </ol-button>
+    <ol-button color="secondary" size="sm" olTooltip="Vị trí bên trái" tooltipPosition="left">
       Bên trái (Left)
-    </button>
-    <button
-      type="button"
-      olTooltip="Vị trí bên phải"
-      tooltipPosition="right"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg hover:bg-neutral-tertiary cursor-pointer"
-    >
+    </ol-button>
+    <ol-button color="secondary" size="sm" olTooltip="Vị trí bên phải" tooltipPosition="right">
       Bên phải (Right)
-    </button>
+    </ol-button>
   </div>
 </app-doc-example>
 
@@ -189,30 +168,15 @@
   [tsCode]="delayTs"
 >
   <div class="flex flex-wrap gap-3">
-    <button
-      type="button"
-      olTooltip="Xuất hiện tức thì"
-      [tooltipDelay]="0"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
-    >
+    <ol-button color="secondary" size="sm" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0">
       Hiện ngay (0ms)
-    </button>
-    <button
-      type="button"
-      olTooltip="Độ trễ tiêu chuẩn"
-      [tooltipDelay]="150"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
-    >
+    </ol-button>
+    <ol-button color="secondary" size="sm" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150">
       Tiêu chuẩn (150ms)
-    </button>
-    <button
-      type="button"
-      olTooltip="Độ trễ dài 500ms"
-      [tooltipDelay]="500"
-      class="px-4 py-2 border border-default-medium text-body rounded-lg cursor-pointer"
-    >
+    </ol-button>
+    <ol-button color="secondary" size="sm" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500">
       Trễ chậm (500ms)
-    </button>
+    </ol-button>
   </div>
 </app-doc-example>
 

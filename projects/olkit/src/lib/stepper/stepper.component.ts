@@ -8,8 +8,9 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { StepItemComponent } from './step-item.component';
-import { IconComponent } from '../icon/icon.component';
+import { OlStepItem } from './step-item.component';
+import { OlBadge } from '../badge/badge.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type StepperVariant =
   'default' | 'only-icons' | 'icons-text' | 'with-dots' | 'vertical' | 'cards';
@@ -20,11 +21,18 @@ export type StepperBreakpoint = 'desktop' | 'mobile';
 @Component({
   selector: 'ol-stepper',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon, OlBadge],
   templateUrl: './stepper.component.html',
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /stepper ở khung 360px: host rộng 256px trong khi cha rộng 306px — hụt 50px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StepperComponent {
+export class OlStepper {
   readonly currentStep = model<number>(0);
   readonly variant = input<StepperVariant>('default');
   readonly orientation = input<StepperOrientation>('horizontal');
@@ -34,7 +42,7 @@ export class StepperComponent {
 
   readonly stepChange = output<number>();
 
-  readonly steps = contentChildren(StepItemComponent);
+  readonly steps = contentChildren(OlStepItem);
 
   readonly isVertical = computed(() => {
     return (

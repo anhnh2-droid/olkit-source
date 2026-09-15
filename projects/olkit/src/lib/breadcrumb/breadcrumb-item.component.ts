@@ -8,19 +8,19 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { BreadcrumbComponent, BreadcrumbSeparator } from './breadcrumb.component';
-import { IconComponent } from '../icon/icon.component';
+import { OlBreadcrumb, BreadcrumbSeparator } from './breadcrumb.component';
+import { OlIcon } from '../icon/icon.component';
 
 export type BreadcrumbItemStatus = 'initial' | 'hover' | 'active';
 
 @Component({
   selector: 'ol-breadcrumb-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent],
+  imports: [CommonModule, RouterModule, OlIcon],
   templateUrl: './breadcrumb-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BreadcrumbItemComponent {
+export class OlBreadcrumbItem {
   readonly label = input<string>('');
   readonly routerLink = input<string | any[] | null>(null);
   readonly href = input<string | null>(null);
@@ -32,7 +32,7 @@ export class BreadcrumbItemComponent {
   readonly separator = input<BreadcrumbSeparator | null>(null);
 
   private readonly parentBreadcrumb = inject(
-    forwardRef(() => BreadcrumbComponent),
+    forwardRef(() => OlBreadcrumb),
     {
       optional: true,
     },

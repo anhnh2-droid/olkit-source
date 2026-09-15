@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChatBubbleComponent, type ChatSender } from './chat-bubble.component';
+import { OlChatBubble, type ChatSender } from './chat-bubble.component';
 
 /**
  * Spec khoá `ol-chat-bubble` (Figma trang ⤷ Chat bubble).
@@ -14,8 +14,8 @@ import { ChatBubbleComponent, type ChatSender } from './chat-bubble.component';
  * `colors/text/text-white` — đổi nền mà không đổi chữ thì mất tương phản.
  * Hai variant `Clean=True` không có nền nên giữ nguyên.
  */
-describe('ChatBubbleComponent', () => {
-  let fixture: ComponentFixture<ChatBubbleComponent>;
+describe('OlChatBubble', () => {
+  let fixture: ComponentFixture<OlChatBubble>;
   let el: HTMLElement;
 
   // Neo theo `p-3.5` — lớp riêng của bong bóng. Neo theo `rounded-md` thì ở
@@ -28,8 +28,8 @@ describe('ChatBubbleComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ChatBubbleComponent] }).compileComponents();
-    fixture = TestBed.createComponent(ChatBubbleComponent);
+    await TestBed.configureTestingModule({ imports: [OlChatBubble] }).compileComponents();
+    fixture = TestBed.createComponent(OlChatBubble);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

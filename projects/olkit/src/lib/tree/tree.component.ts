@@ -1,16 +1,23 @@
 import { ChangeDetectionStrategy, Component, input, output, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
-import { TreeNodeComponent } from './tree-node.component';
+import { OlTreeNodeItem } from './tree-node.component';
 
 @Component({
   selector: 'ol-tree',
   standalone: true,
-  imports: [CommonModule, TreeNodeComponent],
+  imports: [CommonModule, OlTreeNodeItem],
   templateUrl: './tree.component.html',
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /tree ở khung 360px: host rộng 272px trong khi cha rộng 306px — hụt 34px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TreeComponent {
+export class OlTree {
   readonly nodes = model<OlTreeNode[]>([]);
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<'single' | 'multiple'>('single');

@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import {
-  DrawerComponent,
-  DrawerHeaderComponent,
-  DrawerFooterComponent,
-  ButtonComponent,
-  IconComponent,
+  OlDrawer,
+  OlDrawerHeader,
+  OlDrawerFooter,
+  OlButton,
+  OlIcon,
   type DrawerPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -25,11 +25,11 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    DrawerComponent,
-    DrawerHeaderComponent,
-    DrawerFooterComponent,
-    ButtonComponent,
-    IconComponent,
+    OlDrawer,
+    OlDrawerHeader,
+    OlDrawerFooter,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -67,9 +67,18 @@ export class DrawerDocComponent {
       default: false,
       hint: 'Bật để mở ngăn kéo thật',
     },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   /** Mỗi demo một cờ riêng để mở nhiều ngăn kéo không đè nhau. */
   readonly basicOpen = signal(false);
@@ -92,11 +101,11 @@ export class DrawerDocComponent {
 </ol-drawer>`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { DrawerComponent, DrawerHeaderComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlDrawer, OlDrawerHeader, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [DrawerComponent, DrawerHeaderComponent, ButtonComponent],
+  imports: [OlDrawer, OlDrawerHeader, OlButton],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {
@@ -122,6 +131,12 @@ export class DemoComponent {
 </ol-drawer>`;
 
   readonly drawerApi: DocApiProperty[] = [
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '2',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
     {
       name: 'isOpen',
       type: 'model<boolean>',

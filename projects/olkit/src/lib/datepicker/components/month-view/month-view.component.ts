@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DatepickerStateService } from '../../services/datepicker-state.service';
+import { OlDatepickerStateService } from '../../services/datepicker-state.service';
 import { MonthCell } from '../../datepicker.types';
 
 @Component({
@@ -10,8 +10,8 @@ import { MonthCell } from '../../datepicker.types';
   templateUrl: './month-view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MonthViewComponent {
-  readonly state = inject(DatepickerStateService);
+export class OlMonthView {
+  readonly state = inject(OlDatepickerStateService);
 
   onMonthClick(cell: MonthCell): void {
     if (cell.isDisabled) return;

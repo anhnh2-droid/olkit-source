@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { DropdownItemComponent } from './dropdown-item.component';
+import { OlDropdownItem } from './dropdown-item.component';
 
 /**
  * Spec khoá class trạng thái của `ol-dropdown-item`.
@@ -18,8 +18,8 @@ import { DropdownItemComponent } from './dropdown-item.component';
  * đo trên DOM thật thì `font-semibold` (600) thắng `font-medium` (500), đúng ý
  * người viết, nhưng nhờ thứ tự luật CSS chứ không nhờ loại trừ tường minh.
  */
-describe('DropdownItemComponent — class trạng thái', () => {
-  let fixture: ComponentFixture<DropdownItemComponent>;
+describe('OlDropdownItem — class trạng thái', () => {
+  let fixture: ComponentFixture<OlDropdownItem>;
   let el: HTMLElement;
 
   /** Ba class màu chữ của ba nhánh — chỉ được có đúng một. */
@@ -38,10 +38,10 @@ describe('DropdownItemComponent — class trạng thái', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DropdownItemComponent],
+      imports: [OlDropdownItem],
       providers: [provideRouter([])],
     }).compileComponents();
-    fixture = TestBed.createComponent(DropdownItemComponent);
+    fixture = TestBed.createComponent(OlDropdownItem);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

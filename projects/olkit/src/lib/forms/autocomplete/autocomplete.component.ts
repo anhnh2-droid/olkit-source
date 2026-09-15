@@ -13,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../icon/icon.component';
+import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type AutocompleteSize = 'sm' | 'md' | 'lg';
@@ -35,18 +35,25 @@ let uniqueAutocompleteId = 0;
 @Component({
   selector: 'ol-autocomplete',
   standalone: true,
-  imports: [CommonModule, FormsModule, IconComponent],
+  imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './autocomplete.component.html',
+  host: {
+    // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
+    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
+    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => AutocompleteComponent),
+      useExisting: forwardRef(() => OlAutocomplete),
       multi: true,
     },
   ],
 })
-export class AutocompleteComponent implements ControlValueAccessor {
+export class OlAutocomplete implements ControlValueAccessor {
   readonly value = model<any>(null);
   readonly options = input<any[]>([]);
   readonly label = input<string>('');
@@ -123,6 +130,48 @@ export class AutocompleteComponent implements ControlValueAccessor {
       return text.includes(query) || sub.includes(query);
     });
   });
+
+  /**
+   * Gom gợi ý thành nhóm theo khoá `groupBy`, cùng lối với `labelKey`/`valueKey`
+   * — giá trị của khoá ấy là tên nhóm.
+   *
+   * Nhóm giữ đúng THỨ TỰ XUẤT HIỆN đầu tiên trong `options`, không tự sắp xếp:
+   * nơi gọi đã sắp rồi thì sắp lại là phá ý định của họ.
+   *
+   * Không đặt `groupBy` thì trả về đúng một nhóm tên rỗng, để template chỉ có
+   * một đường render thay vì hai nhánh song song.
+   */
+  readonly groupedOptions = computed<{ ten: string; items: any[] }[]>(() => {
+    const list = this.filteredOptions();
+    const khoa = this.groupBy();
+    if (!khoa) return [{ ten: '', items: list }];
+
+    const nhom = new Map<string, any[]>();
+    for (const item of list) {
+      const ten = `${item?.[khoa] ?? ''}`;
+      const cu = nhom.get(ten);
+      if (cu) cu.push(item);
+      else nhom.set(ten, [item]);
+    }
+    return [...nhom].map(([ten, items]) => ({ ten, items }));
+  });
+
+  /**
+   * Tên nhóm cần chèn TRƯỚC phần tử ở chỉ số `idx`, hoặc `null` nếu không.
+   *
+   * Template giữ vòng lặp PHẲNG rồi chèn tiêu đề, không lồng hai `@for` theo
+   * nhóm: `activeIndex()` và `optionId(idx)` đều đánh theo chỉ số phẳng, lồng
+   * vào thì `$index` reset mỗi nhóm và điều hướng bàn phím sai hết.
+   */
+  tenNhomTaiVitri(idx: number): string | null {
+    const khoa = this.groupBy();
+    if (!khoa) return null;
+    const list = this.filteredOptions();
+    const ten = `${list[idx]?.[khoa] ?? ''}`;
+    if (!ten) return null;
+    const truoc = idx > 0 ? `${list[idx - 1]?.[khoa] ?? ''}` : null;
+    return ten === truoc ? null : ten;
+  }
 
   getItemLabel(item: any): string {
     if (!item) return '';

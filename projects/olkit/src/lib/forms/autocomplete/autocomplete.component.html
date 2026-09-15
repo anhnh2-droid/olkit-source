@@ -55,6 +55,7 @@
             <button
               type="button"
               (click)="removeTag(itemVal, $event)"
+              [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
               class="text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
             >
               <ol-icon name="close-circle" size="xs" />
@@ -115,6 +116,7 @@
         <button
           type="button"
           (click)="clearAll($event)"
+          aria-label="Xoá toàn bộ lựa chọn"
           class="p-1 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors"
         >
           <ol-icon name="close-circle" size="xs" />
@@ -135,6 +137,15 @@
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {
+          <!-- Tiêu đề nhóm chèn giữa vòng lặp phẳng, xem `tenNhomTaiVitri`. -->
+          @if (tenNhomTaiVitri(idx); as tenNhom) {
+            <div
+              role="presentation"
+              class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-body-subtle"
+            >
+              {{ tenNhom }}
+            </div>
+          }
           <div
             [id]="optionId(idx)"
             role="option"

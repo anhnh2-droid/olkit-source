@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { IconShapeComponent, type IconShapeSize } from '../icon-shape/icon-shape.component';
+import { OlIconShape, type IconShapeSize } from '../icon-shape/icon-shape.component';
 
 export type EmptySize = 'sm' | 'base';
 
@@ -17,7 +17,7 @@ export type EmptySize = 'sm' | 'base';
 @Component({
   selector: 'ol-empty',
   standalone: true,
-  imports: [IconShapeComponent],
+  imports: [OlIconShape],
   template: `
     <div [class]="wrapperClasses()">
       @if (icon()) {
@@ -37,7 +37,7 @@ export type EmptySize = 'sm' | 'base';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EmptyComponent {
+export class OlEmpty {
   readonly icon = input<string>('');
   readonly title = input<string>('');
   readonly description = input<string>('');

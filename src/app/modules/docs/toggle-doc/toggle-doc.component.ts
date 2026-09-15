@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ToggleComponent, IconComponent } from '@edmicro/olkit';
+import { OlToggle, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -21,8 +21,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    ToggleComponent,
-    IconComponent,
+    OlToggle,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -51,7 +51,15 @@ export class ToggleDocComponent {
     { name: 'justifyBetween', type: 'boolean', value: false, default: false },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixColors = ['brand', 'orange', 'green', 'red'];
   readonly matrixSizes = ['base', 'lg'];
@@ -84,11 +92,11 @@ export class ToggleDocComponent {
   readonly settingSound = signal<boolean>(true);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { ToggleComponent } from '@edmicro/olkit';
+import { OlToggle } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [ToggleComponent],
+  imports: [OlToggle],
   template: \`...\`
 })
 export class MyComponent {

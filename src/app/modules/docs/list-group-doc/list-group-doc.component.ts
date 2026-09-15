@@ -8,13 +8,14 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  ListGroupComponent,
-  ListGroupItemComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  RatingComponent,
+  OlCheckbox,
+  OlListGroup,
+  OlListGroupItem,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlIcon,
+  OlRating,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -55,13 +56,14 @@ interface MenuItem {
   imports: [
     CommonModule,
     FormsModule,
-    ListGroupComponent,
-    ListGroupItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    RatingComponent,
+    OlCheckbox,
+    OlListGroup,
+    OlListGroupItem,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon,
+    OlRating,
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
@@ -149,8 +151,11 @@ export class ListGroupDocComponent {
     { id: '6', label: 'Trợ giúp & Hỗ trợ', icon: 'question-circle', path: '/support' },
   ];
 
+  /** Demo: trang docs không điều hướng thật, chỉ ghi lại mục vừa bấm. */
+  readonly mucVuaBam = signal<string>('');
+
   navigateTo(path: string): void {
-    console.log('Navigate to:', path);
+    this.mucVuaBam.set(path);
   }
 
   // Code examples
@@ -177,7 +182,7 @@ export class ListGroupDocComponent {
     </ol-list-group-item>
 
     <ol-list-group-item [disabled]="true">
-      <div class="flex items-center justify-between w-full text-fg-disabled">
+      <div class="flex items-center justify-between w-full text-body-subtle">
         <div class="flex items-center gap-3">
           <ol-icon name="lock" size="sm"></ol-icon>
           <span>Chuyên đề 3: Tích phân ứng dụng (Chưa mở)</span>
@@ -190,12 +195,12 @@ export class ListGroupDocComponent {
 
   readonly interactiveListTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-list-example',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon, OlBadge],
   templateUrl: './list-example.component.html'
 })
 export class ListExampleComponent {
@@ -210,7 +215,7 @@ export class ListExampleComponent {
           <ol-avatar text="NL" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
-            <div class="text-xs text-fg-disabled truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
+            <div class="text-xs text-body-subtle truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -226,7 +231,7 @@ export class ListExampleComponent {
           <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Cô Trần Minh Anh</div>
-            <div class="text-xs text-fg-disabled truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
+            <div class="text-xs text-body-subtle truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -242,7 +247,7 @@ export class ListExampleComponent {
           <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Thầy Lê Hải Triều</div>
-            <div class="text-xs text-fg-disabled truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
+            <div class="text-xs text-body-subtle truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -257,11 +262,11 @@ export class ListExampleComponent {
   readonly avatarListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  ListGroupComponent, 
-  ListGroupItemComponent, 
-  AvatarComponent, 
-  RatingComponent, 
-  ButtonComponent 
+  OlListGroup, 
+  OlListGroupItem, 
+  OlAvatar, 
+  OlRating, 
+  OlButton 
 } from '@edmicro/olkit';
 
 @Component({
@@ -269,11 +274,11 @@ import {
   standalone: true,
   imports: [
     CommonModule, 
-    ListGroupComponent, 
-    ListGroupItemComponent, 
-    AvatarComponent, 
-    RatingComponent, 
-    ButtonComponent
+    OlListGroup, 
+    OlListGroupItem, 
+    OlAvatar, 
+    OlRating, 
+    OlButton
   ],
   templateUrl: './teacher-list.component.html'
 })
@@ -291,7 +296,7 @@ export class TeacherListComponent {}`;
             </div>
             <div>
               <div class="font-semibold text-heading dark:text-white">{{ activity.title }}</div>
-              <div class="text-xs text-fg-disabled">{{ activity.time }}</div>
+              <div class="text-xs text-body-subtle">{{ activity.time }}</div>
             </div>
           </div>
           <div class="text-right shrink-0">
@@ -309,7 +314,7 @@ export class TeacherListComponent {}`;
 
   readonly activityLogTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
 
 interface ActivityLog {
   id: string;
@@ -327,7 +332,7 @@ interface ActivityLog {
 @Component({
   selector: 'app-activity-log',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon],
   templateUrl: './activity-log.component.html'
 })
 export class ActivityLogComponent {
@@ -405,12 +410,12 @@ export class ActivityLogComponent {
 
   readonly badgeCounterTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-notification-list',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent, BadgeComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon, OlBadge],
   templateUrl: './notification-list.component.html'
 })
 export class NotificationListComponent {}`;
@@ -419,20 +424,16 @@ export class NotificationListComponent {}`;
   <ol-list-group>
     @for (setting of settings; track setting.id) {
       <ol-list-group-item>
-        <label class="flex items-center gap-3 w-full cursor-pointer">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="setting.enabled" 
-            class="rounded text-fg-brand focus:ring-brand-subtle" 
-          />
+        <div class="flex items-center gap-3 w-full">
+          <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
           <div class="flex-1">
             <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
-            <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
+            <div class="text-xs text-body-subtle">{{ setting.description }}</div>
           </div>
           @if (setting.enabled) {
             <ol-badge theme="green" size="xs">Đang bật</ol-badge>
           }
-        </label>
+        </div>
       </ol-list-group-item>
     }
   </ol-list-group>
@@ -441,7 +442,7 @@ export class NotificationListComponent {}`;
   readonly checkboxListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ListGroupComponent, ListGroupItemComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlCheckbox, OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
 
 interface Setting {
   id: string;
@@ -453,7 +454,7 @@ interface Setting {
 @Component({
   selector: 'app-settings-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ListGroupComponent, ListGroupItemComponent, BadgeComponent],
+  imports: [CommonModule, OlCheckbox, OlListGroup, OlListGroupItem, OlBadge],
   templateUrl: './settings-list.component.html'
 })
 export class SettingsListComponent {
@@ -491,7 +492,7 @@ export class SettingsListComponent {
 
   readonly navigationMenuTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ListGroupComponent, ListGroupItemComponent, IconComponent } from '@edmicro/olkit';
+import { OlListGroup, OlListGroupItem, OlIcon } from '@edmicro/olkit';
 
 interface MenuItem {
   id: string;
@@ -503,7 +504,7 @@ interface MenuItem {
 @Component({
   selector: 'app-navigation-menu',
   standalone: true,
-  imports: [CommonModule, ListGroupComponent, ListGroupItemComponent, IconComponent],
+  imports: [CommonModule, OlListGroup, OlListGroupItem, OlIcon],
   templateUrl: './navigation-menu.component.html'
 })
 export class NavigationMenuComponent {
@@ -533,33 +534,34 @@ export class NavigationMenuComponent {
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './empty-state.component.html'
 })
 export class EmptyStateComponent {}`;
 
   // API Properties
-  readonly listApiProperties: DocApiProperty[] = [
+  /**
+   * `bordered` và `flush` đã BỎ: hai thuộc tính đó chưa bao giờ tồn tại trong
+   * `ol-list-group` (chỉ có `type`), và Figma `ol-list-group-item` cũng không
+   * có trục nào như vậy — chỉ `Type` và `State`. Cùng loại lỗi với
+   * `bordered`/`compact` của /table đã xử trước đây: bảng API hứa thứ không
+   * có, người đọc viết theo thì không hiệu lực mà build vẫn xanh.
+   */
+  readonly listGroupApiProperties: DocApiProperty[] = [
     {
-      name: 'bordered',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiển thị viền bao quanh toàn bộ danh sách.',
-    },
-    {
-      name: 'flush',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Bỏ viền ngoài và bo góc (dùng khi nhúng lồng vào thẻ card khác).',
+      name: 'type',
+      type: "input<'divider' | 'default' | 'card' | 'cta'>",
+      default: "'divider'",
+      description: 'Kiểu danh sách — quyết định đường kẻ ngăn cách và cách bố trí mục.',
     },
   ];
 
-  readonly itemApiProperties: DocApiProperty[] = [
+  readonly listGroupItemApiProperties: DocApiProperty[] = [
     {
       name: 'active',
       type: 'input<boolean>',
@@ -573,10 +575,10 @@ export class EmptyStateComponent {}`;
       description: 'Vô hiệu hóa mục danh sách, không cho phép click.',
     },
     {
-      name: 'interactive',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Bật hiệu ứng hover và con trỏ chuột pointer.',
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Có giá trị thì mục render thành thẻ <a>; bỏ trống thì là <div>.',
     },
     {
       name: 'itemClick',
@@ -592,5 +594,13 @@ export class EmptyStateComponent {}`;
     { name: 'href', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

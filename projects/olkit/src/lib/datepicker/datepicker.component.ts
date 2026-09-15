@@ -13,10 +13,10 @@ import {
   effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
-import { DatepickerStateService } from './services/datepicker-state.service';
-import { DatepickerPopupComponent } from './components/datepicker-popup/datepicker-popup.component';
+import { OlDatepickerStateService } from './services/datepicker-state.service';
+import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
@@ -25,12 +25,12 @@ let uniqueDatepickerId = 0;
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatepickerPopupComponent, IconComponent],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
   providers: [
-    DatepickerStateService,
+    OlDatepickerStateService,
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => DatepickerComponent),
+      useExisting: forwardRef(() => OlDatepicker),
       multi: true,
     },
   ],
@@ -41,8 +41,8 @@ let uniqueDatepickerId = 0;
     '[class.z-dropdown]': 'isOpen()',
   },
 })
-export class DatepickerComponent implements ControlValueAccessor {
-  readonly state = inject(DatepickerStateService);
+export class OlDatepicker implements ControlValueAccessor {
+  readonly state = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   /** Id do nơi gọi truyền; trống thì dùng id tự sinh bên dưới. */
@@ -129,15 +129,26 @@ export class DatepickerComponent implements ControlValueAccessor {
     }
   });
 
-  readonly iconSizeClasses = computed(() => {
+  /**
+   * Cỡ icon lịch theo `size` của ô nhập.
+   *
+   * Bản cũ là `iconSizeClasses` trả chuỗi class trộn hai việc — kích thước
+   * (`w-3.5 h-3.5`) lẫn đệm trái (`inset-s-3`) — và KHÔNG ai đọc: template khoá
+   * cứng `size="sm"`. Đo /datepicker ngày 2026-09-15: ô cao 34/42/54 theo size
+   * mà icon luôn 16×16, nên ở `lg` ô cao gấp rưỡi còn icon giữ nguyên.
+   *
+   * Trả tên cỡ của `ol-icon` thay vì chuỗi class: `xs`→w-3.5, `sm`→w-4,
+   * `md`→w-5 khớp đúng ba giá trị bản cũ định dùng, và phần đệm để nguyên cho
+   * div bọc (`ps-3.5`) lo — trộn vào đây là chỗ sinh lệch.
+   */
+  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
     switch (this.size()) {
       case 'sm':
-        return 'w-3.5 h-3.5 text-body-subtle inset-s-3';
+        return 'xs';
       case 'lg':
-        return 'w-5 h-5 text-body-subtle inset-s-3.5';
-      case 'md':
+        return 'md';
       default:
-        return 'w-4 h-4 text-body-subtle inset-s-3.5';
+        return 'sm';
     }
   });
 

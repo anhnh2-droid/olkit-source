@@ -95,7 +95,7 @@ export type IconVariant =
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IconComponent {
+export class OlIcon {
   private readonly iconService = inject(OlIconService);
 
   readonly name = input.required<string>();

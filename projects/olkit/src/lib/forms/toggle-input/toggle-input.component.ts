@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { IconShapeComponent } from '../../icon-shape/icon-shape.component';
-import { HelperComponent } from '../helper/helper.component';
-import { LabelComponent } from '../label/label.component';
-import { ToggleComponent } from '../toggle/toggle.component';
+import { OlIconShape } from '../../icon-shape/icon-shape.component';
+import { OlHelper } from '../helper/helper.component';
+import { OlLabel } from '../label/label.component';
+import { OlToggle } from '../toggle/toggle.component';
 
 /** Công tắc đứng bên nào của hàng. Figma `Type=Default` để bên trái. */
 export type TogglePosition = 'start' | 'end';
@@ -34,11 +34,11 @@ export type TogglePosition = 'start' | 'end';
 @Component({
   selector: 'ol-toggle-input',
   standalone: true,
-  imports: [ToggleComponent, LabelComponent, HelperComponent, IconShapeComponent],
+  imports: [OlToggle, OlLabel, OlHelper, OlIconShape],
   templateUrl: './toggle-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ToggleInputComponent {
+export class OlToggleInput {
   readonly checked = model<boolean>(false);
   readonly disabled = model<boolean>(false);
 

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { IconComponent } from '../../icon/icon.component';
-import { ProgressComponent } from '../../progress/progress.component';
+import { OlIcon } from '../../icon/icon.component';
+import { OlProgress } from '../../progress/progress.component';
 
 /**
  * Trạng thái màu của chữ gợi ý — theo cách `ol-input` đang dùng
@@ -53,11 +53,11 @@ export interface HelperFeature {
 @Component({
   selector: 'ol-helper',
   standalone: true,
-  imports: [IconComponent, ProgressComponent],
+  imports: [OlIcon, OlProgress],
   templateUrl: './helper.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HelperComponent {
+export class OlHelper {
   readonly type = input<'default' | 'action' | 'strength' | 'tags' | 'features'>('default');
 
   /** Chữ gợi ý chính — dùng ở `default`, `action`. */

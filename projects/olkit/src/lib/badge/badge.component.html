@@ -1,4 +1,19 @@
-<span [class]="badgeClasses()">
+<!--
+  `href` biến nhãn thành liên kết. Ruột chỉ có MỘT `<ng-content />` nên không
+  được nhân đôi cho hai nhánh — Angular chỉ chiếu nội dung vào một chỗ, nhân
+  đôi là mất ruột ở MỌI nhánh mà build vẫn xanh.
+-->
+@if (href()) {
+  <a [href]="href()" [class]="badgeClasses()">
+    <ng-container [ngTemplateOutlet]="ruot" />
+  </a>
+} @else {
+  <span [class]="badgeClasses()">
+    <ng-container [ngTemplateOutlet]="ruot" />
+  </span>
+}
+
+<ng-template #ruot>
   <!-- 1. Dot indicator -->
   @if (dot() || type() === 'dot') {
     <span class="w-1.5 h-1.5 rounded-full shrink-0" [class]="dotClasses()"></span>
@@ -77,4 +92,4 @@
       </svg>
     </button>
   }
-</span>
+</ng-template>
