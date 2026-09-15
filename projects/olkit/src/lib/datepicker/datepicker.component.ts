@@ -58,7 +58,7 @@ export class OlDatepicker implements ControlValueAccessor {
 
   // Inputs & Models
   readonly value = model<Date | null>(null);
-  readonly placeholder = input<string>('Select date');
+  readonly placeholder = input<string>('Chọn ngày');
   readonly label = input<string>('');
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);

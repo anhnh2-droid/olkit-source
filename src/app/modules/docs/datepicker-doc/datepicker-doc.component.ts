@@ -319,7 +319,7 @@ export class ExampleComponent {
     {
       name: 'placeholder',
       type: 'string',
-      default: "'Select date'",
+      default: "'Chọn ngày'",
       description: 'Văn bản gợi ý trong ô input.',
     },
     {
@@ -442,14 +442,26 @@ export class ExampleComponent {
     {
       name: 'startPlaceholder',
       type: 'string',
-      default: "'Start date'",
+      default: "'Ngày bắt đầu'",
       description: 'Placeholder cho ô ngày bắt đầu.',
     },
     {
       name: 'endPlaceholder',
       type: 'string',
-      default: "'End date'",
+      default: "'Ngày kết thúc'",
       description: 'Placeholder cho ô ngày kết thúc.',
+    },
+    {
+      name: 'fromLabel',
+      type: 'string',
+      default: "'Từ'",
+      description: 'Nhãn nhỏ phía trước ô ngày bắt đầu (biến thể single-input).',
+    },
+    {
+      name: 'toLabel',
+      type: 'string',
+      default: "'Đến'",
+      description: 'Nhãn nhỏ ngăn giữa hai ô ngày (biến thể single-input).',
     },
     {
       name: 'presets',

@@ -35,7 +35,7 @@ import {
 })
 export class FloatingLabelDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Floating label' },
+    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Nhãn nổi' },
     {
       name: 'variant',
       type: 'select',
@@ -186,7 +186,7 @@ export class MyFormComponent {
     {
       name: 'label',
       type: 'input<string>',
-      default: "'Floating label'",
+      default: "'Nhãn nổi'",
       description: 'Tiêu đề nhãn hiển thị, tự động nổi lên trên khi focus hoặc có giá trị.',
     },
     {

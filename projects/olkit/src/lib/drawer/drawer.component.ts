@@ -44,7 +44,7 @@ export class OlDrawer {
   readonly closeOnEscape = input<boolean>(true);
   readonly showClose = input<boolean>(true);
   /** Nhãn cho trình đọc màn hình khi drawer không có tiêu đề nhìn thấy được. */
-  readonly ariaLabel = input<string>('Drawer');
+  readonly ariaLabel = input<string>('Ngăn kéo');
 
   readonly closed = output<void>();
 

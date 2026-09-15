@@ -47,11 +47,11 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   // Inputs & Models
   readonly value = model<DateRange | null>(null);
-  readonly startPlaceholder = input<string>('Start date');
-  readonly endPlaceholder = input<string>('End date');
+  readonly startPlaceholder = input<string>('Ngày bắt đầu');
+  readonly endPlaceholder = input<string>('Ngày kết thúc');
   readonly label = input<string>('');
-  readonly fromLabel = input<string>('From');
-  readonly toLabel = input<string>('To');
+  readonly fromLabel = input<string>('Từ');
+  readonly toLabel = input<string>('Đến');
   readonly showInfoIcon = input<boolean>(false);
   readonly variant = input<OlDateRangePickerVariant>('dual-inputs');
   readonly dualMonth = input<boolean>(true);

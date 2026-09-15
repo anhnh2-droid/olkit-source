@@ -390,6 +390,24 @@ export class SidebarItemStatesComponent {}`;
       description: 'Đường dẫn liên kết Angular router.',
     },
     {
+      name: 'routerLinkActive',
+      type: 'input<string>',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: 'input<{ exact: boolean }>',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Liên kết ngoài. Đặt href thì mục render thẻ <a> thường thay vì routerLink.',
+    },
+    {
       name: 'icon',
       type: 'input<string>',
       default: 'null',
@@ -425,6 +443,54 @@ export class SidebarItemStatesComponent {}`;
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hoá tương tác và làm mờ (Figma State=Disabled).',
+    },
+  ];
+
+  readonly sidebarGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhóm hiển thị phía trên danh sách mục con.',
+    },
+  ];
+
+  readonly sidebarSubmenuApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn của menu con — dòng chữ bấm vào để mở/đóng.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Tên icon hiển thị bên trái nhãn.',
+    },
+    {
+      name: 'badge',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Nội dung huy hiệu đếm bên phải nhãn.',
+    },
+    {
+      name: 'badgeTheme',
+      type: 'input<BadgeTheme>',
+      default: "'brand'",
+      description: "Màu sắc huy hiệu: 'brand' | 'danger' | 'success' | 'warning' | 'neutral'.",
+    },
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái mở/đóng, hai chiều — dùng [(isOpen)] để điều khiển từ ngoài.',
+    },
+    {
+      name: 'active',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Đánh dấu menu con đang chứa route hiện tại.',
     },
   ];
 

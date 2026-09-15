@@ -56,7 +56,7 @@ export class DrawerDocComponent {
       value: 'md',
       default: 'md',
     },
-    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Drawer' },
+    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Ngăn kéo' },
     { name: 'backdrop', type: 'boolean', value: true, default: true },
     { name: 'closeOnBackdrop', type: 'boolean', value: true, default: true },
     { name: 'showClose', type: 'boolean', value: true, default: true },
@@ -182,7 +182,7 @@ export class DemoComponent {
     {
       name: 'ariaLabel',
       type: 'input<string>',
-      default: "''",
+      default: "'Ngăn kéo'",
       description: 'Nhãn trợ năng cho hộp thoại. Nên đặt để trình đọc màn hình gọi đúng tên.',
     },
     {

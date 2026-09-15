@@ -52,7 +52,7 @@ let uniqueFloatingId = 0;
 })
 export class OlFloatingLabel implements ControlValueAccessor {
   readonly value = model<string>('');
-  readonly label = input<string>('Floating label');
+  readonly label = input<string>('Nhãn nổi');
   readonly type = input<string>('text');
   readonly variant = input<FloatingLabelVariant>('outlined');
   readonly size = input<FloatingLabelSize>('base');
