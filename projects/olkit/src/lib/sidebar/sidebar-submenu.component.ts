@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlBadge, BadgeTheme } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-sidebar-submenu',
   standalone: true,
-  imports: [CommonModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, OlIcon, OlBadge],
   templateUrl: './sidebar-submenu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SidebarSubmenuComponent {
+export class OlSidebarSubmenu {
   readonly label = input<string>('');
   readonly icon = input<string | null>(null);
   readonly badge = input<string | number | null>(null);

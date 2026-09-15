@@ -1,13 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="380:18014" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Bong Bóng Chat (Chat Bubble)
     </h1>
-    <app-figma-link nodeId="380:18014" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #380:18014</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Giao diện tin nhắn hội thoại giữa học sinh với giáo viên và trợ lý AI giải bài tập thông minh,
@@ -24,6 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-chat-bubble
+    [avatar]="$any(pgState()['avatar'])"
     [sender]="$any(pgState()['sender'])"
     [senderName]="$any(pgState()['senderName'])"
     [time]="$any(pgState()['time'])"
@@ -98,7 +97,7 @@
   <div class="max-w-xl mx-auto bg-neutral-primary rounded-lg border border-default p-4">
     <div class="flex items-start justify-end gap-2.5">
       <div class="space-y-1 text-right">
-        <div class="text-2xs text-fg-disabled font-medium">Bạn • 09:16</div>
+        <div class="text-2xs text-body-subtle font-medium">Bạn • 09:16</div>
         <div
           class="p-3.5 rounded-lg rounded-tr-sm bg-brand text-white text-xs leading-relaxed text-left max-w-xs"
         >
@@ -125,7 +124,7 @@
         <ol-icon name="sparkles" size="xs"></ol-icon>
       </div>
       <div class="space-y-1">
-        <div class="text-2xs text-fg-disabled font-medium">Trợ lý AI Ôn Luyện • 09:15</div>
+        <div class="text-2xs text-body-subtle font-medium">Trợ lý AI Ôn Luyện • 09:15</div>
         <div
           class="p-3.5 rounded-lg rounded-bl-sm bg-neutral-tertiary text-heading text-xs leading-relaxed max-w-md"
         >
@@ -173,7 +172,7 @@
         <ol-icon name="sparkles" size="xs"></ol-icon>
       </div>
       <div class="space-y-1">
-        <div class="text-2xs text-fg-disabled font-medium">Trợ lý AI đang trả lời...</div>
+        <div class="text-2xs text-body-subtle font-medium">Trợ lý AI đang trả lời...</div>
         <div class="p-3.5 rounded-md rounded-bl-sm bg-neutral-tertiary flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-neutral-quaternary animate-bounce"></span>
           <span class="w-2 h-2 rounded-full bg-neutral-quaternary animate-bounce"></span>
@@ -316,13 +315,13 @@
 </app-doc-variant-matrix>
 
 <app-doc-api-table
-  title="Đặc Tả API ChatBubbleComponent (ol-chat-bubble)"
+  title="Đặc Tả API OlChatBubble (ol-chat-bubble)"
   [properties]="chatApiProperties"
 >
 </app-doc-api-table>
 
 <app-doc-api-table
-  title="Đặc Tả API ChatContainerComponent (ol-chat-container)"
+  title="Đặc Tả API OlChatContainer (ol-chat-container)"
   [properties]="containerApiProperties"
 >
 </app-doc-api-table>

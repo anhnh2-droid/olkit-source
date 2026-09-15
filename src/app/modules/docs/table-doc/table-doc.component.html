@@ -1,10 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:22719" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Bảng Dữ Liệu (Tables)</h1>
-    <app-figma-link nodeId="3284:22719" />
-    <span class="bg-brand-soft text-fg-brand text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #3284:22719</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Bảng quản lý học sinh, danh sách bài tập, bảng điểm chi tiết với bộ lọc tìm kiếm, checkbox chọn
@@ -55,7 +54,12 @@
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
-  <ol-table [striped]="$any(pgState()['striped'])" [hoverable]="$any(pgState()['hoverable'])">
+  <ol-table
+    [striped]="$any(pgState()['striped'])"
+    [stripedColumns]="$any(pgState()['stripedColumns'])"
+    [hoverable]="$any(pgState()['hoverable'])"
+    [caption]="$any(pgState()['caption'])"
+  >
     <thead>
       <tr>
         <th class="px-4 py-2 text-left">Học sinh</th>
@@ -113,7 +117,7 @@
         <ol-icon
           name="search"
           size="xs"
-          class="absolute left-3 top-1/2 -translate-y-1/2 text-fg-disabled"
+          class="absolute left-3 top-1/2 -translate-y-1/2 text-body-subtle"
         ></ol-icon>
         <input
           type="text"
@@ -144,7 +148,7 @@
           <ol-icon
             name="chevron-down"
             size="xs"
-            class="text-fg-disabled pointer-events-none -ml-3"
+            class="text-body-subtle pointer-events-none -ml-3"
           ></ol-icon>
         </div>
 
@@ -163,11 +167,12 @@
         >
           <tr>
             <th class="p-3.5 w-12 text-center">
-              <input
-                type="checkbox"
-                [checked]="selectAll()"
-                (change)="toggleSelectAll()"
-                class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer"
+              <ol-checkbox
+                [standalone]="true"
+                size="sm"
+                [checked]="chonHetTrang()"
+                [indeterminate]="chonMotPhan()"
+                (checkedChange)="toggleSelectAll()"
               />
             </th>
             <th class="py-3 px-4">
@@ -201,11 +206,11 @@
           @for (item of pagedAssignments(); track item.id) {
             <tr class="hover:bg-neutral-secondary/80 transition-colors">
               <td class="p-3.5 text-center">
-                <input
-                  type="checkbox"
-                  [checked]="item.selected"
-                  (change)="toggleItem(item.id)"
-                  class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer"
+                <ol-checkbox
+                  [standalone]="true"
+                  size="sm"
+                  [checked]="!!item.selected"
+                  (checkedChange)="toggleItem(item.id)"
                 />
               </td>
               <td class="py-3 px-4">
@@ -215,7 +220,7 @@
                     <div class="font-semibold text-heading truncate">
                       {{ item.title }}
                     </div>
-                    <div class="text-2xs text-fg-disabled mt-0.5">
+                    <div class="text-2xs text-body-subtle mt-0.5">
                       {{ item.studentName }} • {{ item.studentEmail }}
                     </div>
                   </div>
@@ -249,14 +254,14 @@
               <td class="py-3 px-4 text-right space-x-1">
                 <button
                   type="button"
-                  class="p-1.5 text-fg-disabled hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer"
+                  class="p-1.5 text-body-subtle hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer"
                   title="Chỉnh sửa"
                 >
                   <ol-icon name="edit" size="xs"></ol-icon>
                 </button>
                 <button
                   type="button"
-                  class="p-1.5 text-fg-disabled hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer"
+                  class="p-1.5 text-body-subtle hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer"
                   title="Xóa"
                 >
                   <ol-icon name="trash" size="xs"></ol-icon>
@@ -265,7 +270,7 @@
             </tr>
           } @empty {
             <tr>
-              <td colspan="6" class="py-8 text-center text-fg-disabled text-xs">
+              <td colspan="6" class="py-8 text-center text-body-subtle text-xs">
                 Không tìm thấy bài tập nào phù hợp với bộ lọc.
               </td>
             </tr>
@@ -471,7 +476,7 @@
     class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
   >
     <div
-      class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-fg-disabled mb-3"
+      class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3"
     >
       <ol-icon name="document-text" size="lg"></ol-icon>
     </div>
@@ -489,7 +494,4 @@
 </app-doc-example>
 
 <!-- API Reference Table -->
-<app-doc-api-table
-  title="Đặc Tả API TableComponent"
-  [properties]="tableApiProperties"
-></app-doc-api-table>
+<app-doc-api-table title="Đặc Tả API OlTable" [properties]="tableApiProperties"></app-doc-api-table>

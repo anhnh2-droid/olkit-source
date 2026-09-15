@@ -1,9 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3279:34616" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Sidebar (Thanh điều hướng bên)
     </h1>
-    <app-figma-link nodeId="3279:34616" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Thanh điều hướng dọc ứng dụng học tập và quản trị LMS theo chuẩn thiết kế Figma 3279:34616. Hỗ
@@ -145,7 +147,7 @@
                 </div>
                 <div>
                   <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-                  <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
+                  <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
                 </div>
               </div>
             } @else {
@@ -158,7 +160,7 @@
             <button
               type="button"
               (click)="toggleCollapse()"
-              class="p-1.5 text-fg-disabled hover:text-heading hover:bg-neutral-tertiary rounded-lg cursor-pointer"
+              class="p-1.5 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-lg cursor-pointer"
               [class.mx-auto]="isSidebarCollapsed()"
               [title]="
                 isSidebarCollapsed() ? 'Mở rộng (Contracted=False)' : 'Thu gọn (Contracted=True)'
@@ -197,21 +199,21 @@
               <div class="flex items-center justify-center gap-2">
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Cài đặt"
                 >
                   <ol-icon name="cog" size="sm"></ol-icon>
                 </button>
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Ngôn ngữ"
                 >
                   <ol-icon name="globe" size="sm"></ol-icon>
                 </button>
                 <button
                   type="button"
-                  class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer"
+                  class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer"
                   title="Tuỳ chỉnh"
                 >
                   <ol-icon name="cog" size="sm"></ol-icon>
@@ -219,7 +221,7 @@
               </div>
             } @else {
               <div class="flex flex-col items-center gap-2">
-                <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Cài đặt">
+                <button type="button" class="p-2 text-body-subtle hover:text-body" title="Cài đặt">
                   <ol-icon name="cog" size="sm"></ol-icon>
                 </button>
               </div>
@@ -230,7 +232,7 @@
         <div class="flex-1 bg-neutral-primary p-6 min-w-70">
           <div class="flex items-center justify-between pb-4 border-b border-default mb-4">
             <h3 class="text-base font-bold text-heading">Khu vực hiển thị nội dung</h3>
-            <span class="text-xs text-fg-disabled"
+            <span class="text-xs text-body-subtle"
               >Trạng thái: {{ isSidebarCollapsed() ? 'Thu gọn (64px)' : 'Mở rộng (260px)' }}</span
             >
           </div>
@@ -361,19 +363,19 @@
           <div class="flex flex-col items-center gap-2">
             <button
               type="button"
-              class="p-2 text-fg-disabled hover:text-body"
+              class="p-2 text-body-subtle hover:text-body"
               title="Sách giáo trình"
             >
               <ol-icon name="book" size="sm"></ol-icon>
             </button>
             <button
               type="button"
-              class="p-2 text-fg-disabled hover:text-body"
+              class="p-2 text-body-subtle hover:text-body"
               title="Cơ sở dữ liệu"
             >
               <ol-icon name="database" size="sm"></ol-icon>
             </button>
-            <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Trợ giúp">
+            <button type="button" class="p-2 text-body-subtle hover:text-body" title="Trợ giúp">
               <ol-icon name="question-circle" size="sm"></ol-icon>
             </button>
           </div>
@@ -389,7 +391,7 @@
             <!-- Search Box -->
             <div class="relative w-full">
               <div
-                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-disabled"
+                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle"
               >
                 <ol-icon name="search" size="sm"></ol-icon>
               </div>
@@ -426,7 +428,7 @@
               <ol-avatar text="JM" size="sm"></ol-avatar>
               <div class="truncate">
                 <div class="text-xs font-bold text-heading truncate">Joseph McFall</div>
-                <div class="text-2xs text-fg-disabled truncate">Giáo viên Toán</div>
+                <div class="text-2xs text-body-subtle truncate">Giáo viên Toán</div>
               </div>
             </div>
             <ol-icon name="sort" size="xs" class="text-fg-disabled shrink-0"></ol-icon>
@@ -466,10 +468,10 @@
             </div>
             <div>
               <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-              <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
+              <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
             </div>
           </div>
-          <p class="text-2xs text-fg-disabled">Header logo dài đặt ở đỉnh Sidebar chính</p>
+          <p class="text-2xs text-body-subtle">Header logo dài đặt ở đỉnh Sidebar chính</p>
         </div>
 
         <!-- Variant 2: Type=Heading -->
@@ -481,7 +483,7 @@
             <ol-icon name="info-circle" size="md" class="text-body-subtle"></ol-icon>
             <span class="font-medium text-base text-body">Tiêu đề ngăn kéo</span>
           </div>
-          <p class="text-2xs text-fg-disabled">Dùng cho Drawer hoặc sidebar thông tin phụ</p>
+          <p class="text-2xs text-body-subtle">Dùng cho Drawer hoặc sidebar thông tin phụ</p>
         </div>
 
         <!-- Variant 3: Type=User select -->
@@ -496,12 +498,12 @@
               <ol-avatar text="JM" size="sm"></ol-avatar>
               <div>
                 <div class="text-xs font-bold text-heading">Joseph McFall</div>
-                <div class="text-2xs text-fg-disabled">Giáo viên Toán</div>
+                <div class="text-2xs text-body-subtle">Giáo viên Toán</div>
               </div>
             </div>
             <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
           </div>
-          <p class="text-2xs text-fg-disabled">Card người dùng chuyển đổi tài khoản</p>
+          <p class="text-2xs text-body-subtle">Card người dùng chuyển đổi tài khoản</p>
         </div>
       </div>
     </div>
@@ -518,7 +520,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. State=Initial -->
         <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
-          <div class="text-2xs font-semibold text-fg-disabled uppercase">State=Initial</div>
+          <div class="text-2xs font-semibold text-body-subtle uppercase">State=Initial</div>
           <div
             class="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-secondary text-body cursor-pointer"
           >
@@ -563,7 +565,7 @@
 
         <!-- 4. State=Title -->
         <div class="p-3 bg-neutral-primary rounded-md border border-default space-y-2">
-          <div class="text-2xs font-semibold text-fg-disabled uppercase">
+          <div class="text-2xs font-semibold text-body-subtle uppercase">
             State=Title (#3197:18998)
           </div>
           <div class="p-2.5 text-2xs font-bold uppercase tracking-wider text-heading">
@@ -579,16 +581,13 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Sidebar API Reference</h2>
-    <app-doc-api-table
-      componentName="SidebarComponent (ol-sidebar)"
-      [properties]="sidebarApiProperties"
-    />
+    <app-doc-api-table componentName="OlSidebar (ol-sidebar)" [properties]="sidebarApiProperties" />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Sidebar Item API Reference</h2>
     <app-doc-api-table
-      componentName="SidebarItemComponent (ol-sidebar-item)"
+      componentName="OlSidebarItem (ol-sidebar-item)"
       [properties]="sidebarItemApiProperties"
     />
   </div>

@@ -1,16 +1,16 @@
 <header class="mb-8">
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiện ích (Utilities)</h1>
-  <p class="text-base text-body leading-relaxed">
-    Năm component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, trạng thái rỗng, bảng
-    lệnh ⌘K và vùng cuộn.
-  </p>
-  <div class="flex flex-wrap items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2 mb-2">
     <app-figma-link nodeId="5890:195" label="ol-separator" />
     <app-figma-link nodeId="5891:9" label="ol-aspect-ratio" />
     <app-figma-link nodeId="5891:23" label="ol-empty" />
     <app-figma-link nodeId="5899:35" label="ol-command" />
     <app-figma-link nodeId="5899:86" label="ol-scroll-area" />
   </div>
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading">Tiện ích (Utilities)</h1>
+  <p class="text-base text-body leading-relaxed">
+    Năm component nhỏ dùng để ghép vào chỗ khác: đường ngăn, khung giữ tỉ lệ, trạng thái rỗng, bảng
+    lệnh ⌘K và vùng cuộn.
+  </p>
 </header>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -207,16 +207,13 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Command API Reference</h2>
-    <app-doc-api-table
-      componentName="CommandComponent (ol-command)"
-      [properties]="commandApiProperties"
-    />
+    <app-doc-api-table componentName="OlCommand (ol-command)" [properties]="commandApiProperties" />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Scroll area API Reference</h2>
     <app-doc-api-table
-      componentName="ScrollAreaComponent (ol-scroll-area)"
+      componentName="OlScrollArea (ol-scroll-area)"
       [properties]="scrollAreaApiProperties"
     />
   </div>
@@ -224,7 +221,7 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Separator API Reference</h2>
     <app-doc-api-table
-      componentName="SeparatorComponent (ol-separator)"
+      componentName="OlSeparator (ol-separator)"
       [properties]="separatorApiProperties"
     />
   </div>
@@ -232,16 +229,13 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Aspect ratio API Reference</h2>
     <app-doc-api-table
-      componentName="AspectRatioComponent (ol-aspect-ratio)"
+      componentName="OlAspectRatio (ol-aspect-ratio)"
       [properties]="aspectRatioApiProperties"
     />
   </div>
 
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Empty API Reference</h2>
-    <app-doc-api-table
-      componentName="EmptyComponent (ol-empty)"
-      [properties]="emptyApiProperties"
-    />
+    <app-doc-api-table componentName="OlEmpty (ol-empty)" [properties]="emptyApiProperties" />
   </div>
 </div>

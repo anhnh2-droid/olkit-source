@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { IconComponent } from '../../../icon/icon.component';
+import { OlIcon } from '../../../icon/icon.component';
 import { CommonModule } from '@angular/common';
-import { DatepickerStateService } from '../../services/datepicker-state.service';
-import { DatepickerHeaderComponent } from '../datepicker-header/datepicker-header.component';
-import { DayViewComponent } from '../day-view/day-view.component';
-import { MonthViewComponent } from '../month-view/month-view.component';
-import { YearViewComponent } from '../year-view/year-view.component';
-import { DatepickerFooterComponent } from '../datepicker-footer/datepicker-footer.component';
+import { OlDatepickerStateService } from '../../services/datepicker-state.service';
+import { OlDatepickerHeader } from '../datepicker-header/datepicker-header.component';
+import { OlDayView } from '../day-view/day-view.component';
+import { OlMonthView } from '../month-view/month-view.component';
+import { OlYearView } from '../year-view/year-view.component';
+import { OlDatepickerFooter } from '../datepicker-footer/datepicker-footer.component';
 import { DatepickerPreset } from '../../datepicker.types';
 
 @Component({
@@ -14,18 +14,18 @@ import { DatepickerPreset } from '../../datepicker.types';
   standalone: true,
   imports: [
     CommonModule,
-    DatepickerHeaderComponent,
-    DayViewComponent,
-    MonthViewComponent,
-    YearViewComponent,
-    DatepickerFooterComponent,
-    IconComponent,
+    OlDatepickerHeader,
+    OlDayView,
+    OlMonthView,
+    OlYearView,
+    OlDatepickerFooter,
+    OlIcon,
   ],
   templateUrl: './datepicker-popup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DatepickerPopupComponent {
-  readonly state = inject(DatepickerStateService);
+export class OlDatepickerPopup {
+  readonly state = inject(OlDatepickerStateService);
   readonly showFooter = input<boolean>(true);
   readonly dualMonth = input<boolean>(false);
   readonly presets = input<DatepickerPreset[]>([]);

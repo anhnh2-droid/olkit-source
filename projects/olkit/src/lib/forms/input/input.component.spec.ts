@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { InputComponent, InputSize } from './input.component';
+import { OlInput, InputSize } from './input.component';
 
 /**
  * Bảng khoá theo Figma `ol-input` (trang ⤷ Forms, 140 variant —
@@ -17,13 +17,13 @@ const SIZE_SPEC: Record<InputSize, { cao: string; padding: string; chu: string }
   xl: { cao: 'h-13', padding: 'px-4', chu: 'text-base' },
 };
 
-describe('InputComponent', () => {
-  let fixture: ComponentFixture<InputComponent>;
+describe('OlInput', () => {
+  let fixture: ComponentFixture<OlInput>;
   let el: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [InputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(InputComponent);
+    await TestBed.configureTestingModule({ imports: [OlInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlInput);
     el = fixture.nativeElement as HTMLElement;
   });
 

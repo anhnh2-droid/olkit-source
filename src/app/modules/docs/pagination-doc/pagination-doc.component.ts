@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent, IconComponent } from '@edmicro/olkit';
+import { OlPagination, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -20,8 +20,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    PaginationComponent,
-    IconComponent,
+    OlPagination,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -64,9 +64,25 @@ export class PaginationDocComponent {
     { name: 'showSizeChanger', type: 'boolean', value: false, default: false },
     { name: 'currentPage', type: 'number', value: 1, default: 1, min: 1, max: 20 },
     { name: 'showQuickJumper', type: 'boolean', value: false, default: false },
+    {
+      name: 'variant',
+      type: 'select',
+      options: ['grouped', 'separated'],
+      value: 'grouped',
+      default: 'grouped',
+    },
+    { name: 'text', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
   readonly pgPage = signal<number>(1);
 
   readonly matrixTypes = [
@@ -115,12 +131,12 @@ export class PaginationDocComponent {
 
   readonly typeDefaultTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-pagination-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './default-pagination-example.component.html'
 })
 export class DefaultPaginationExampleComponent {
@@ -138,12 +154,12 @@ export class DefaultPaginationExampleComponent {
 
   readonly typeArrowsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-arrows-pagination-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './arrows-pagination-example.component.html'
 })
 export class ArrowsPaginationExampleComponent {
@@ -161,12 +177,12 @@ export class ArrowsPaginationExampleComponent {
 
   readonly typeDropdownButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-dropdown-buttons-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './dropdown-buttons-example.component.html'
 })
 export class DropdownButtonsExampleComponent {
@@ -184,12 +200,12 @@ export class DropdownButtonsExampleComponent {
 
   readonly typeTextButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-text-buttons-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './text-buttons-example.component.html'
 })
 export class TextButtonsExampleComponent {
@@ -207,12 +223,12 @@ export class TextButtonsExampleComponent {
 
   readonly typeTwoButtonsTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-two-buttons-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './two-buttons-example.component.html'
 })
 export class TwoButtonsExampleComponent {
@@ -231,12 +247,12 @@ export class TwoButtonsExampleComponent {
 
   readonly typeButtonsHelperTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-buttons-helper-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './buttons-helper-example.component.html'
 })
 export class ButtonsHelperExampleComponent {
@@ -255,12 +271,12 @@ export class ButtonsHelperExampleComponent {
 
   readonly typeWithDropdownTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-with-dropdown-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './with-dropdown-example.component.html'
 })
 export class WithDropdownExampleComponent {
@@ -278,12 +294,12 @@ export class WithDropdownExampleComponent {
 
   readonly typeWithInputTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-with-input-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './with-input-example.component.html'
 })
 export class WithInputExampleComponent {
@@ -301,12 +317,12 @@ export class WithInputExampleComponent {
 
   readonly typeSimpleInputTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PaginationComponent } from '@edmicro/olkit';
+import { OlPagination } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-simple-input-example',
   standalone: true,
-  imports: [CommonModule, PaginationComponent],
+  imports: [CommonModule, OlPagination],
   templateUrl: './simple-input-example.component.html'
 })
 export class SimpleInputExampleComponent {

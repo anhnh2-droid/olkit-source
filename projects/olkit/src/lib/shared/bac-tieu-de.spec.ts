@@ -1,8 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
-import { OlAlertComponent } from '../alert/ol-alert.component';
-import { ChartComponent } from '../chart/chart.component';
+import { OlAlert } from '../alert/alert.component';
+import { OlChart } from '../chart/chart.component';
+import { OlDrawerHeader } from '../drawer/drawer-header.component';
+import { OlJumbotron } from '../jumbotron/jumbotron.component';
+import { OlModal } from '../modal/modal.component';
+import { OlModalHeader } from '../modal/modal-header.component';
+import { OlPopover } from '../popover/popover.component';
+import { OlPopoverContent } from '../popover/popover-content.component';
+import { OlTimelineItem } from '../timeline/timeline-item.component';
 
 /**
  * Tiêu đề của component KHÔNG được khoá cứng ở `<h4>`.
@@ -26,7 +33,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
     [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
 
   it('ol-alert đổi được bậc, mặc định vẫn là H4', () => {
-    const f = TestBed.createComponent(OlAlertComponent);
+    const f = TestBed.createComponent(OlAlert);
     f.componentRef.setInput('title', 'Cảnh báo');
     f.detectChanges();
     // ĐỐI CHỨNG DƯƠNG: mặc định phải render ra tiêu đề, không phải rỗng
@@ -38,7 +45,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
   });
 
   it('ol-chart đổi được bậc, mặc định vẫn là H4', () => {
-    const f = TestBed.createComponent(ChartComponent);
+    const f = TestBed.createComponent(OlChart);
     f.componentRef.setInput('title', 'Biểu đồ');
     f.detectChanges();
     expect(bacCua(f.nativeElement)).toEqual(['H4']);
@@ -58,8 +65,8 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
  */
 describe('ol-button đặt được tên đọc được', () => {
   it('ariaLabel phát ra aria-label, rỗng thì không phát thuộc tính', async () => {
-    const { ButtonComponent } = await import('../button/button.component');
-    const f = TestBed.createComponent(ButtonComponent);
+    const { OlButton } = await import('../button/button.component');
+    const f = TestBed.createComponent(OlButton);
     f.detectChanges();
     const nut = (): HTMLElement => f.nativeElement.querySelector('button');
 
@@ -69,5 +76,95 @@ describe('ol-button đặt được tên đọc được', () => {
     f.componentRef.setInput('ariaLabel', 'Thêm tuỳ chọn');
     f.detectChanges();
     expect(nut().getAttribute('aria-label')).toBe('Thêm tuỳ chọn');
+  });
+});
+
+/**
+ * Quét lại toàn thư viện sau lượt đầu: KHÔNG chỉ `ol-alert`/`ol-chart`/
+ * `ol-toast` khoá cứng bậc tiêu đề. Còn **bảy** chỗ nữa, trong đó có ba nằm
+ * trong template NỘI TUYẾN của `.ts` nên lượt quét `.html` đầu tiên bỏ sót.
+ *
+ * | component            | thẻ cứng | hậu quả                                  |
+ * |----------------------|----------|------------------------------------------|
+ * | `ol-jumbotron`       | `<h1>`   | nặng nhất — `/jumbotron` render SÁU `<h1>` |
+ * | `ol-modal`           | `<h3>`   | nhảy bậc khi đặt sau `<h2>`               |
+ * | `ol-modal-header`    | `<h3>`   | (template nội tuyến)                      |
+ * | `ol-drawer-header`   | `<h2>`   | (template nội tuyến)                      |
+ * | `ol-popover`         | `<h3>`   |                                           |
+ * | `ol-popover-content` | `<h3>`   | (template nội tuyến)                      |
+ * | `ol-timeline-item`   | `<h3>`   |                                           |
+ *
+ * Mỗi trang HTML chỉ nên có MỘT `<h1>`; năm instance `ol-jumbotron` trên một
+ * trang là năm `<h1>` mà nơi gọi không có cách nào sửa.
+ *
+ * Mặc định giữ NGUYÊN bậc đang chạy để không đổi giao diện hiện có.
+ */
+describe('bậc tiêu đề — bảy component còn khoá cứng', () => {
+  const bac = (el: HTMLElement): string[] =>
+    [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
+
+  const kiem = async (
+    Comp: unknown,
+    dat: Record<string, unknown>,
+    macDinh: string,
+    doiSang: number,
+    mong: string,
+  ) => {
+    const f = TestBed.createComponent(Comp as never);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    // ĐỐI CHỨNG DƯƠNG: mặc định phải render ra tiêu đề, không phải rỗng
+    expect(bac(f.nativeElement)).toContain(macDinh);
+
+    f.componentRef.setInput('headingLevel', doiSang);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const sau = bac(f.nativeElement);
+    expect(sau).toContain(mong);
+    expect(sau).not.toContain(macDinh);
+  };
+
+  it('ol-jumbotron: mặc định H1, đổi được', async () => {
+    await kiem(OlJumbotron, { title: 'Ôn Luyện' }, 'H1', 2, 'H2');
+  });
+
+  it('ol-timeline-item: mặc định H3, đổi được', async () => {
+    await kiem(OlTimelineItem, { title: 'Mốc 1' }, 'H3', 2, 'H2');
+  });
+
+  it('ol-modal: mặc định H3, đổi được', async () => {
+    await kiem(OlModal, { title: 'Xác nhận', isOpen: true }, 'H3', 2, 'H2');
+  });
+
+  it('ol-modal-header: mặc định H3, đổi được', async () => {
+    await kiem(OlModalHeader, { heading: 'Xác nhận' }, 'H3', 2, 'H2');
+  });
+
+  it('ol-drawer-header: mặc định H2, đổi được', async () => {
+    await kiem(OlDrawerHeader, { heading: 'Bộ lọc' }, 'H2', 4, 'H4');
+  });
+
+  it('ol-popover: mặc định H3, đổi được', async () => {
+    await kiem(OlPopover, { title: 'Gợi ý', isOpen: true }, 'H3', 5, 'H5');
+  });
+
+  it('ol-popover-content: mặc định H3, đổi được', async () => {
+    await kiem(OlPopoverContent, { heading: 'Gợi ý' }, 'H3', 5, 'H5');
+  });
+
+  /**
+   * `ol-alert` với `layout="complex"` đi qua NHÁNH RIÊNG khoá cứng `<h3>`,
+   * bỏ qua `headingLevel` — lỗi sót ngay trong chính component làm mẫu.
+   *
+   * Mặc định của `ol-alert` là **4** (đặt từ lượt trước), nên nhánh `complex`
+   * nay cũng phải ra `H4` chứ không phải `H3` của thẻ cứng cũ. Lượt viết test
+   * đầu mong `H3` và đỏ ở ĐỐI CHỨNG DƯƠNG — dấu hiệu test sai kỳ vọng chứ
+   * không phải mã sai.
+   */
+  it('ol-alert layout=complex cũng theo headingLevel', async () => {
+    await kiem(OlAlert, { title: 'Cảnh báo', layout: 'complex' }, 'H4', 2, 'H2');
   });
 });

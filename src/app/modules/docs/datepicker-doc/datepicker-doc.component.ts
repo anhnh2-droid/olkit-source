@@ -4,12 +4,12 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import {
-  DatepickerComponent,
-  DateRangePickerComponent,
+  OlDatepicker,
+  OlDateRangePicker,
   DatepickerPreset,
   DateRange,
   formatDate,
-  IconComponent,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -25,9 +25,9 @@ import {
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    DatepickerComponent,
-    DateRangePickerComponent,
-    IconComponent,
+    OlDatepicker,
+    OlDateRangePicker,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -66,11 +66,11 @@ export class DatepickerDocComponent {
 />`;
 
   readonly dataTypesTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [DatepickerComponent],
+  imports: [OlDatepicker],
   template: \`...\`
 })
 export class MyDateComponent {
@@ -193,12 +193,12 @@ export class MyDateComponent {
 <ol-datepicker [formControl]="reactiveControl" label="Chọn ngày đăng ký" />`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DatepickerComponent],
+  imports: [OlDatepicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
@@ -206,12 +206,12 @@ export class ExampleComponent {
 }`;
 
   readonly rangeTs = `import { Component, signal } from '@angular/core';
-import { DateRangePickerComponent, DatepickerPreset, DateRange } from '@edmicro/olkit';
+import { OlDateRangePicker, DatepickerPreset, DateRange } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DateRangePickerComponent],
+  imports: [OlDateRangePicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
@@ -252,12 +252,12 @@ export class ExampleComponent {
 }`;
 
   readonly constraintsTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DatepickerComponent],
+  imports: [OlDatepicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
@@ -269,12 +269,12 @@ export class ExampleComponent {
 }`;
 
   readonly inlineSingleTs = `import { Component, signal } from '@angular/core';
-import { DatepickerComponent } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DatepickerComponent],
+  imports: [OlDatepicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
@@ -282,12 +282,12 @@ export class ExampleComponent {
 }`;
 
   readonly inlineRangeTs = `import { Component, signal } from '@angular/core';
-import { DateRangePickerComponent, DateRange } from '@edmicro/olkit';
+import { OlDateRangePicker, DateRange } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [DateRangePickerComponent],
+  imports: [OlDateRangePicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {
@@ -296,12 +296,12 @@ export class ExampleComponent {
 
   readonly reactiveTs = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { DatepickerComponent } from '@edmicro/olkit';
+import { OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  imports: [ReactiveFormsModule, DatepickerComponent],
+  imports: [ReactiveFormsModule, OlDatepicker],
   templateUrl: './example.component.html',
 })
 export class ExampleComponent {

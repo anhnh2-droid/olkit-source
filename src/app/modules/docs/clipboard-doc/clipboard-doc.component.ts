@@ -5,7 +5,7 @@ import {
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
 import { CommonModule } from '@angular/common';
-import { ClipboardComponent, IconComponent } from '@edmicro/olkit';
+import { OlClipboard, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import {
@@ -18,8 +18,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ClipboardComponent,
-    IconComponent,
+    OlClipboard,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -36,11 +36,11 @@ export class ClipboardDocComponent {
   readonly basicHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { ClipboardComponent } from '@edmicro/olkit';
+import { OlClipboard } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [ClipboardComponent],
+  imports: [OlClipboard],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {}`;
@@ -81,5 +81,13 @@ export class DemoComponent {}`;
     },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

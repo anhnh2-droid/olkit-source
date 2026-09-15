@@ -3,7 +3,7 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AutocompleteComponent, IconComponent } from '@edmicro/olkit';
+import { OlAutocomplete, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -22,8 +22,8 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    AutocompleteComponent,
-    IconComponent,
+    OlAutocomplete,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -67,9 +67,20 @@ export class AutocompleteDocComponent {
     { name: 'required', type: 'boolean', value: false, default: false },
     { name: 'showAsterisk', type: 'boolean', value: false, default: false },
     { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
+    { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
+    { name: 'groupBy', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
   readonly pgValue = signal<unknown>(null);
 
   readonly pgOptions = [
@@ -170,11 +181,11 @@ export class AutocompleteDocComponent {
   ]);
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { AutocompleteComponent } from '@edmicro/olkit';
+import { OlAutocomplete } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [AutocompleteComponent],
+  imports: [OlAutocomplete],
   template: \`...\`
 })
 export class MyAutocompleteComponent {

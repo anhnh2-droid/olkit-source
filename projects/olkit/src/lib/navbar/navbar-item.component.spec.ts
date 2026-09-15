@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { NavbarItemComponent } from './navbar-item.component';
+import { OlNavbarItem } from './navbar-item.component';
 
 /**
  * Spec khoá class trạng thái của `ol-navbar-item`.
@@ -16,8 +16,8 @@ import { NavbarItemComponent } from './navbar-item.component';
  * `[&.active]:*` cũng đã kiểm là SINH CSS thật (thêm class `active` vào thẻ
  * làm màu đổi #4A5565 -> #2B4182), nên `routerLinkActive` có tác dụng.
  */
-describe('NavbarItemComponent — class trạng thái', () => {
-  let fixture: ComponentFixture<NavbarItemComponent>;
+describe('OlNavbarItem — class trạng thái', () => {
+  let fixture: ComponentFixture<OlNavbarItem>;
   let el: HTMLElement;
 
   const link = () => el.querySelector('a') as HTMLAnchorElement;
@@ -30,10 +30,10 @@ describe('NavbarItemComponent — class trạng thái', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NavbarItemComponent],
+      imports: [OlNavbarItem],
       providers: [provideRouter([])],
     }).compileComponents();
-    fixture = TestBed.createComponent(NavbarItemComponent);
+    fixture = TestBed.createComponent(OlNavbarItem);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

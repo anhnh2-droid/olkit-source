@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   templateUrl: './carousel-slide.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CarouselSlideComponent {
+export class OlCarouselSlide {
   readonly active = input<boolean>(false);
 
   // Logic to be implemented

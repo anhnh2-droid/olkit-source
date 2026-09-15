@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="248:16106" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Banner</h1>
-    <app-figma-link nodeId="248:16106" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #248:16106</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Dải thông báo toàn chiều rộng cho announcements hệ thống như bảo trì, promotion, hoặc cập nhật
@@ -54,7 +52,6 @@
   <ol-banner
     [position]="$any(pgState()['position'])"
     [storageKey]="$any(pgState()['storageKey'])"
-    position="inline"
     [variant]="$any(pgState()['variant'])"
     [icon]="$any(pgState()['icon'])"
     [showBadge]="$any(pgState()['showBadge'])"

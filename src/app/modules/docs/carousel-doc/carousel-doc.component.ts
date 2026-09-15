@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { CarouselComponent, BadgeComponent, IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCarousel, OlBadge, OlIcon, OlButton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -27,10 +27,10 @@ export interface PromoSlide {
   standalone: true,
   imports: [
     CommonModule,
-    CarouselComponent,
-    BadgeComponent,
-    IconComponent,
-    ButtonComponent,
+    OlCarousel,
+    OlBadge,
+    OlIcon,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -105,12 +105,12 @@ export class CarouselDocComponent {
 </div>`;
 
   readonly heroCarouselTs = `import { Component, signal } from '@angular/core';
-import { CarouselComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCarousel, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-carousel-hero-demo',
   standalone: true,
-  imports: [CarouselComponent, BadgeComponent, ButtonComponent],
+  imports: [OlCarousel, OlBadge, OlButton],
   templateUrl: './carousel-hero-demo.component.html'
 })
 export class CarouselHeroDemoComponent {
@@ -173,12 +173,12 @@ export class CarouselHeroDemoComponent {
 </div>`;
 
   readonly customCarouselTs = `import { Component, signal } from '@angular/core';
-import { CarouselComponent } from '@edmicro/olkit';
+import { OlCarousel } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-carousel-custom-demo',
   standalone: true,
-  imports: [CarouselComponent],
+  imports: [OlCarousel],
   templateUrl: './carousel-custom-demo.component.html'
 })
 export class CarouselCustomDemoComponent {
@@ -247,7 +247,16 @@ export class CarouselCustomDemoComponent {
     { name: 'indicators', type: 'boolean', value: true, default: true },
     { name: 'controls', type: 'boolean', value: true, default: true },
     { name: 'activeIndex', type: 'number', value: 0, default: 0, min: 0, max: 2 },
+    { name: 'slideCount', type: 'number', value: 0, default: 0 },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

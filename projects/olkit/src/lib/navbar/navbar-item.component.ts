@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 @Component({
   selector: 'ol-navbar-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent],
+  imports: [CommonModule, RouterModule, OlIcon],
   templateUrl: './navbar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NavbarItemComponent {
+export class OlNavbarItem {
   readonly routerLink = input<string | any[] | null>(null);
   readonly routerLinkActive = input<string>('active');
   readonly routerLinkActiveOptions = input<{ exact: boolean }>({ exact: false });

@@ -76,7 +76,7 @@ export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
     class: 'inline-flex shrink-0',
   },
 })
-export class ButtonComponent {
+export class OlButton {
   readonly color = input<ButtonColor>('brand');
   readonly size = input<ButtonSize>('base');
   readonly pill = input<boolean>(false);
@@ -223,6 +223,10 @@ export class ButtonComponent {
             'border-success',
             'hover:bg-success',
             'hover:text-white',
+            // Ở dark `bg-success` sáng lên (emerald-600 #009966) nên chữ trắng
+            // trên nền hover chỉ đạt 3.65. Cùng bệnh với `ol-alert` solid
+            // success — BUG-005 mục 6 dặn rà đúng chỗ này.
+            'dark:hover:text-fg-black',
             'active:bg-success-strong',
             'focus:ring-success-subtle',
           );
@@ -276,9 +280,17 @@ export class ButtonComponent {
             'hover:bg-dark',
             'hover:text-white',
             'focus:ring-gray-400',
-            'dark:border-gray-600',
+            // `dark:border-gray-600` và `dark:hover:bg-gray-700` đã bỏ: đo ra
+            // #000000, tức Tailwind KHÔNG sinh CSS cho chúng — nó chỉ emit
+            // class xuất hiện dạng chữ trong mã, mà hai cái này chỉ có sau
+            // tiền tố `dark:`. Đối chứng: `border-gray-800` thì sinh bình
+            // thường (#1e2939).
+            //
+            // `dark:text-gray-200` (#e5e7eb) GIỮ: không token nào khớp hex đó
+            // ở chế độ tối. Nhánh này còn là mã chết — Figma không vẽ
+            // `Color=Dark` + `Outline=True` (chỉ Success/Danger/Warning có
+            // Outline), và 0 nút nào trên docs dùng nó.
             'dark:text-gray-200',
-            'dark:hover:bg-gray-700',
             'dark:hover:text-white',
           );
           break;
@@ -293,9 +305,12 @@ export class ButtonComponent {
             'hover:bg-neutral-secondary',
             'active:bg-neutral-tertiary',
             'focus:ring-brand-subtle',
-            'dark:bg-gray-900',
-            'dark:border-gray-700',
-            'dark:text-gray-200',
+            // Bốn class `dark:*` bậc số đã bỏ: token tự lo cả hai chế độ.
+            // Đọc Figma `Color=Secondary` — nền `bg-neutral-secondary-medium`
+            // (sáng #f9fafb / tối #1e2939), viền `border-default-medium`
+            // (#e5e7eb / #364153), chữ `text-heading` (#101828 / #ffffff).
+            // Mã cũ ép ở dark: nền #101828 (SAI, phải #1e2939), chữ #e5e7eb
+            // (SAI, phải #ffffff), viền #364153 (trùng nên thừa).
             'dark:hover:bg-dark',
           );
           break;
@@ -372,7 +387,8 @@ export class ButtonComponent {
             'focus:ring-border-light',
             'dark:bg-dark',
             'dark:text-white',
-            'dark:hover:bg-gray-700',
+            // #364153 ở dark = `bg-neutral-quaternary`, đo bằng getComputedStyle.
+            'dark:hover:bg-neutral-quaternary',
           );
           break;
         // Figma Color=Dark, Outline=False: nền #1E2939 (bg-dark), hover
@@ -394,6 +410,10 @@ export class ButtonComponent {
           // (truoc day active hardcode #004D37 — khong co trong thang mau)
           classes.push(
             'text-white',
+            // Ở dark nền sáng lên (Figma: bg-success dark = emerald-600 #009966
+            // vs sáng emerald-700 #007A55) nên chữ trắng chỉ đạt 3.65. Cùng
+            // nguyên nhân với `ol-alert` solid success.
+            'dark:text-black',
             'bg-success',
             'border-transparent',
             'hover:bg-success-strong',

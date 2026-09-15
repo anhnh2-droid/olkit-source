@@ -8,14 +8,15 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
-  PaginationComponent,
-  RatingComponent,
-  ProgressComponent,
-  TableComponent,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlCheckbox,
+  OlIcon,
+  OlPagination,
+  OlRating,
+  OlProgress,
+  OlTable,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -55,18 +56,19 @@ export interface StudentScoreRecord {
   imports: [
     CommonModule,
     FormsModule,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
-    PaginationComponent,
-    RatingComponent,
-    ProgressComponent,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlCheckbox,
+    OlIcon,
+    OlPagination,
+    OlRating,
+    OlProgress,
     DocApiTableComponent,
     DocExampleComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    TableComponent,
+    OlTable,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './table-doc.component.html',
@@ -75,7 +77,6 @@ export interface StudentScoreRecord {
 export class TableDocComponent {
   readonly searchQuery = signal<string>('');
   readonly selectedFilter = signal<string>('all');
-  readonly selectAll = signal<boolean>(false);
   readonly currentPage = signal<number>(1);
   readonly pageSize = signal<number>(5);
 
@@ -249,18 +250,43 @@ export class TableDocComponent {
     return list.slice(start, start + this.pageSize());
   });
 
+  /**
+   * Ba trạng thái của ô "chọn tất cả" đều tính theo TRANG ĐANG HIỆN, không
+   * theo toàn bộ danh sách — người dùng chỉ nhìn thấy và bấm được 5 hàng của
+   * trang này.
+   *
+   * Đo /table ngày 2026-09-15: chọn đủ cả 5 hàng đang hiện mà ô đầu bảng vẫn
+   * là dấu gạch, vì `selectAll` cũ so với `assignments()` (10 bản ghi) nên
+   * không bao giờ đủ. Ô "một phần" cũng không có: `<input type=checkbox>` thô
+   * chỉ có hai trạng thái, chọn 2/5 hàng thì đầu bảng hiện y như chưa chọn gì.
+   */
+  private readonly soDaChonTrongTrang = computed(
+    () => this.pagedAssignments().filter((x) => x.selected).length,
+  );
+
+  readonly chonHetTrang = computed(() => {
+    const n = this.pagedAssignments().length;
+    return n > 0 && this.soDaChonTrongTrang() === n;
+  });
+
+  readonly chonMotPhan = computed(() => {
+    const daChon = this.soDaChonTrongTrang();
+    return daChon > 0 && daChon < this.pagedAssignments().length;
+  });
+
   toggleSelectAll(): void {
-    const next = !this.selectAll();
-    this.selectAll.set(next);
-    this.assignments.update((list) => list.map((item) => ({ ...item, selected: next })));
+    // Chỉ đụng các hàng đang hiện; hàng ở trang khác giữ nguyên lựa chọn.
+    const next = !this.chonHetTrang();
+    const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
+    this.assignments.update((list) =>
+      list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item)),
+    );
   }
 
   toggleItem(id: string): void {
     this.assignments.update((list) =>
       list.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item)),
     );
-    const allChecked = this.assignments().every((item) => item.selected);
-    this.selectAll.set(allChecked);
   }
 
   readonly tableApiProperties: DocApiProperty[] = [
@@ -271,22 +297,22 @@ export class TableDocComponent {
       description: 'Bật chế độ kẻ sọc xen kẽ các dòng bảng chẵn lẻ.',
     },
     {
+      name: 'stripedColumns',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật chế độ kẻ sọc xen kẽ theo CỘT (Figma Type=Striped columns).',
+    },
+    {
       name: 'hoverable',
       type: 'input<boolean>',
-      default: 'true',
+      default: 'false',
       description: 'Bật hiệu ứng sáng nền khi rê chuột vào từng dòng.',
     },
     {
-      name: 'bordered',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiển thị viền bao quanh bảng và giữa các ô.',
-    },
-    {
-      name: 'compact',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Giảm padding dọc các dòng để tiết kiệm không gian.',
+      name: 'caption',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề bảng, sinh thẻ <caption> ở đầu bảng. Rỗng thì không sinh.',
     },
   ];
 
@@ -337,7 +363,7 @@ export class TableDocComponent {
       <thead class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer" />
+            <ol-checkbox [standalone]="true" size="sm" [checked]="chonHetTrang()" [indeterminate]="chonMotPhan()" (checkedChange)="toggleSelectAll()" />
           </th>
           <th class="py-3 px-4">
             <div class="flex items-center gap-1.5">
@@ -370,14 +396,14 @@ export class TableDocComponent {
         @for (item of pagedAssignments(); track item.id) {
           <tr class="hover:bg-neutral-secondary/80 transition-colors">
             <td class="p-3.5 text-center">
-              <input type="checkbox" [checked]="item.selected" (change)="toggleItem(item.id)" class="rounded text-fg-brand focus:ring-brand-subtle cursor-pointer" />
+              <ol-checkbox [standalone]="true" size="sm" [checked]="!!item.selected" (checkedChange)="toggleItem(item.id)" />
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">
                 <ol-avatar [text]="item.avatarText" size="sm" shape="circle"></ol-avatar>
                 <div class="min-w-0">
                   <div class="font-semibold text-heading truncate">{{ item.title }}</div>
-                  <div class="text-2xs text-fg-disabled mt-0.5">{{ item.studentName }} • {{ item.studentEmail }}</div>
+                  <div class="text-2xs text-body-subtle mt-0.5">{{ item.studentName }} • {{ item.studentEmail }}</div>
                 </div>
               </div>
             </td>
@@ -405,10 +431,10 @@ export class TableDocComponent {
               }
             </td>
             <td class="py-3 px-4 text-right space-x-1">
-              <button type="button" class="p-1.5 text-fg-disabled hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer" title="Chỉnh sửa">
+              <button type="button" class="p-1.5 text-body-subtle hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer" title="Chỉnh sửa">
                 <ol-icon name="edit" size="xs"></ol-icon>
               </button>
-              <button type="button" class="p-1.5 text-fg-disabled hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer" title="Xóa">
+              <button type="button" class="p-1.5 text-body-subtle hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer" title="Xóa">
                 <ol-icon name="trash" size="xs"></ol-icon>
               </button>
             </td>
@@ -433,7 +459,7 @@ export class TableDocComponent {
   readonly interactiveTableTs = `import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, PaginationComponent } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlIcon, OlPagination } from '@edmicro/olkit';
 
 interface AssignmentRecord {
   id: string;
@@ -450,14 +476,13 @@ interface AssignmentRecord {
 @Component({
   selector: 'app-interactive-table',
   standalone: true,
-  imports: [CommonModule, FormsModule, AvatarComponent, BadgeComponent, ButtonComponent, IconComponent, PaginationComponent],
+  imports: [CommonModule, FormsModule, OlAvatar, OlBadge, OlButton, OlCheckbox, OlIcon, OlPagination],
   templateUrl: './interactive-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InteractiveTableComponent {
   readonly searchQuery = signal<string>('');
   readonly selectedFilter = signal<string>('all');
-  readonly selectAll = signal<boolean>(false);
   readonly currentPage = signal<number>(1);
   readonly pageSize = signal<number>(5);
 
@@ -572,18 +597,32 @@ export class InteractiveTableComponent {
     return list.slice(start, start + this.pageSize());
   });
 
+  private readonly soDaChonTrongTrang = computed(
+    () => this.pagedAssignments().filter((x) => x.selected).length
+  );
+
+  readonly chonHetTrang = computed(() => {
+    const n = this.pagedAssignments().length;
+    return n > 0 && this.soDaChonTrongTrang() === n;
+  });
+
+  readonly chonMotPhan = computed(() => {
+    const daChon = this.soDaChonTrongTrang();
+    return daChon > 0 && daChon < this.pagedAssignments().length;
+  });
+
   toggleSelectAll(): void {
-    const next = !this.selectAll();
-    this.selectAll.set(next);
-    this.assignments.update((list) => list.map((item) => ({ ...item, selected: next })));
+    const next = !this.chonHetTrang();
+    const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
+    this.assignments.update((list) =>
+      list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item))
+    );
   }
 
   toggleItem(id: string): void {
     this.assignments.update((list) =>
       list.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item))
     );
-    const allChecked = this.assignments().every((item) => item.selected);
-    this.selectAll.set(allChecked);
   }
 }`;
 
@@ -621,7 +660,7 @@ export class InteractiveTableComponent {
 
   readonly stripedTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 interface ExamRecord {
   id: string;
@@ -636,7 +675,7 @@ interface ExamRecord {
 @Component({
   selector: 'app-striped-table',
   standalone: true,
-  imports: [CommonModule, BadgeComponent],
+  imports: [CommonModule, OlBadge],
   templateUrl: './striped-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -705,7 +744,7 @@ export class StripedTableComponent {
 
   readonly richCellTableTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AvatarComponent, BadgeComponent, ProgressComponent, RatingComponent } from '@edmicro/olkit';
+import { OlAvatar, OlBadge, OlProgress, OlRating } from '@edmicro/olkit';
 
 interface StudentScoreRecord {
   id: string;
@@ -720,7 +759,7 @@ interface StudentScoreRecord {
 @Component({
   selector: 'app-rich-cell-table',
   standalone: true,
-  imports: [CommonModule, AvatarComponent, BadgeComponent, ProgressComponent, RatingComponent],
+  imports: [CommonModule, OlAvatar, OlBadge, OlProgress, OlRating],
   templateUrl: './rich-cell-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -802,7 +841,7 @@ export class LoadingSkeletonTableComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-fg-disabled mb-3">
+  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3">
     <ol-icon name="document-text" size="lg"></ol-icon>
   </div>
   <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>
@@ -818,12 +857,12 @@ export class LoadingSkeletonTableComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state-table',
   standalone: true,
-  imports: [ButtonComponent, IconComponent],
+  imports: [OlButton, OlIcon],
   templateUrl: './empty-state-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -833,8 +872,18 @@ export class EmptyStateTableComponent {
 
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'striped', type: 'boolean', value: true, default: false },
+    { name: 'stripedColumns', type: 'boolean', value: false, default: false },
     { name: 'hoverable', type: 'boolean', value: true, default: false },
+    { name: 'caption', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

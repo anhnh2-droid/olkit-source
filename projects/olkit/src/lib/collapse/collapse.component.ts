@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, model } from '@angular/core';
   templateUrl: './collapse.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CollapseComponent {
+export class OlCollapse {
   readonly collapsed = model<boolean>(true);
 
   toggle(): void {

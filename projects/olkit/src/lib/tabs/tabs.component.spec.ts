@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TabsComponent, type TabsVariant } from './tabs.component';
-import { TabItemComponent } from './tab-item.component';
+import { OlTabs, type TabsVariant } from './tabs.component';
+import { OlTabItem } from './tab-item.component';
 
 /**
  * Spec khoá bảng màu 11 biến thể của `ol-tabs` theo Figma `ol-tabs`
@@ -18,7 +18,7 @@ import { TabItemComponent } from './tab-item.component';
  */
 @Component({
   standalone: true,
-  imports: [TabsComponent, TabItemComponent],
+  imports: [OlTabs, OlTabItem],
   template: `
     <ol-tabs [variant]="variant()" [selectedIndex]="0">
       <ol-tab-item label="Một">A</ol-tab-item>
@@ -32,7 +32,7 @@ class Host {
   readonly variant = signal<TabsVariant>('default');
 }
 
-describe('TabsComponent — bảng màu theo Figma', () => {
+describe('OlTabs — bảng màu theo Figma', () => {
   const render = (variant: TabsVariant) => {
     const f = TestBed.createComponent(Host);
     f.componentInstance.variant.set(variant);

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { BadgeComponent, IconComponent } from '@edmicro/olkit';
+import { OlBadge, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -21,8 +21,8 @@ import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/do
   imports: [
     DocPlaygroundComponent,
     CommonModule,
-    BadgeComponent,
-    IconComponent,
+    OlBadge,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -116,16 +116,41 @@ export class BadgeDocComponent {
     },
     { name: 'rounded', type: 'boolean', value: false, default: false },
     { name: 'avatarText', type: 'text', value: '', default: '' },
+    { name: 'secondaryText', type: 'text', value: '', default: '' },
+    { name: 'loading', type: 'boolean', value: false, default: false },
+    { name: 'removable', type: 'boolean', value: false, default: false },
+    { name: 'href', type: 'text', value: '', default: '' },
+    {
+      name: 'color',
+      type: 'select',
+      options: [
+        'brand',
+        'gray',
+        'white',
+        'danger',
+        'warning',
+        'success',
+        'default',
+        'dark',
+        'red',
+        'yellow',
+        'green',
+      ],
+      value: 'gray',
+      default: 'gray',
+    },
+    { name: 'avatar', type: 'icon', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({
-    theme: 'gray',
-    size: 'sm',
-    shape: 'square',
-    leftIcon: '',
-    rightIcon: '',
-    dot: false,
-  });
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly visibleBadges = signal<Record<string, boolean>>({
     badge1: true,
@@ -136,23 +161,23 @@ export class BadgeDocComponent {
 
   // TS Code Snippets
   readonly badgeTs = `import { Component } from '@angular/core';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-badge-demo',
   standalone: true,
-  imports: [BadgeComponent],
+  imports: [OlBadge],
   templateUrl: './badge-demo.component.html',
 })
 export class BadgeDemoComponent {}`;
 
   readonly removableTs = `import { Component, signal } from '@angular/core';
-import { BadgeComponent } from '@edmicro/olkit';
+import { OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-removable-badge-demo',
   standalone: true,
-  imports: [BadgeComponent],
+  imports: [OlBadge],
   templateUrl: './removable-badge-demo.component.html',
 })
 export class RemovableBadgeDemoComponent {

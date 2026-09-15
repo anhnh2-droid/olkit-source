@@ -6,12 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  GalleryComponent,
-  GalleryItemComponent,
-  IconComponent,
-  ButtonComponent,
-} from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem, OlIcon, OlButton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -23,10 +18,10 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    GalleryComponent,
-    GalleryItemComponent,
-    IconComponent,
-    ButtonComponent,
+    OlGallery,
+    OlGalleryItem,
+    OlIcon,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -70,12 +65,12 @@ export class GalleryDocComponent {
 </div>`;
 
   readonly gallery3ColsTs = `import { Component } from '@angular/core';
-import { GalleryComponent, GalleryItemComponent } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-gallery-square-demo',
   standalone: true,
-  imports: [GalleryComponent, GalleryItemComponent],
+  imports: [OlGallery, OlGalleryItem],
   templateUrl: './gallery-square-demo.component.html'
 })
 export class GallerySquareDemoComponent {}`;
@@ -99,12 +94,12 @@ export class GallerySquareDemoComponent {}`;
 </div>`;
 
   readonly galleryVideoTs = `import { Component } from '@angular/core';
-import { GalleryComponent, GalleryItemComponent } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-gallery-video-demo',
   standalone: true,
-  imports: [GalleryComponent, GalleryItemComponent],
+  imports: [OlGallery, OlGalleryItem],
   templateUrl: './gallery-video-demo.component.html'
 })
 export class GalleryVideoDemoComponent {}`;
@@ -135,12 +130,12 @@ export class GalleryVideoDemoComponent {}`;
 </div>`;
 
   readonly galleryPortraitTs = `import { Component } from '@angular/core';
-import { GalleryComponent, GalleryItemComponent } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-gallery-portrait-demo',
   standalone: true,
-  imports: [GalleryComponent, GalleryItemComponent],
+  imports: [OlGallery, OlGalleryItem],
   templateUrl: './gallery-portrait-demo.component.html'
 })
 export class GalleryPortraitDemoComponent {}`;
@@ -175,12 +170,12 @@ export class GalleryPortraitDemoComponent {}`;
 </div>`;
 
   readonly galleryInteractiveTs = `import { Component, signal } from '@angular/core';
-import { GalleryComponent, GalleryItemComponent } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-gallery-interactive-demo',
   standalone: true,
-  imports: [GalleryComponent, GalleryItemComponent],
+  imports: [OlGallery, OlGalleryItem],
   templateUrl: './gallery-interactive-demo.component.html'
 })
 export class GalleryInteractiveDemoComponent {
@@ -267,7 +262,16 @@ export class GalleryInteractiveDemoComponent {
       default: 'square',
     },
     { name: 'alt', type: 'text', value: 'Ảnh lễ khai giảng', default: '' },
+    { name: 'src', type: 'text', value: 'https://picsum.photos/seed/olkit/600/600', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

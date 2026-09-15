@@ -8,9 +8,9 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
-import { TabItemComponent } from './tab-item.component';
-import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent } from '../badge/badge.component';
+import { OlTabItem } from './tab-item.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlBadge } from '../badge/badge.component';
 
 export type TabsVariant =
   | 'default'
@@ -29,14 +29,14 @@ export type TabsSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'ol-tabs',
   standalone: true,
-  imports: [CommonModule, IconComponent, BadgeComponent, NgTemplateOutlet],
+  imports: [CommonModule, OlIcon, OlBadge, NgTemplateOutlet],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block w-full',
   },
 })
-export class TabsComponent {
+export class OlTabs {
   readonly variant = input<TabsVariant>('default');
   readonly size = input<TabsSize>('md');
   readonly fullWidth = input<boolean>(false);
@@ -47,7 +47,7 @@ export class TabsComponent {
 
   readonly tabChange = output<{ index: number; id?: string; title: string }>();
 
-  readonly items = contentChildren(TabItemComponent);
+  readonly items = contentChildren(OlTabItem);
 
   readonly currentIndex = computed(() => {
     const sel = this.selectedIndex();

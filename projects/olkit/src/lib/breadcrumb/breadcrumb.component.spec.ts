@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BreadcrumbComponent } from './breadcrumb.component';
+import { OlBreadcrumb } from './breadcrumb.component';
 
 /**
  * Spec khoá hai biến thể của `ol-breadcrumb` (Figma trang ⤷ Breadcrumbs):
  * `default` không vỏ, `background` có nền + viền + bo góc.
  * `contained` là bí danh của `variant="background"`.
  */
-describe('BreadcrumbComponent', () => {
-  let fixture: ComponentFixture<BreadcrumbComponent>;
+describe('OlBreadcrumb', () => {
+  let fixture: ComponentFixture<OlBreadcrumb>;
 
   const classes = () => fixture.componentInstance.navClasses().split(/\s+/);
 
@@ -17,8 +17,8 @@ describe('BreadcrumbComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [BreadcrumbComponent] }).compileComponents();
-    fixture = TestBed.createComponent(BreadcrumbComponent);
+    await TestBed.configureTestingModule({ imports: [OlBreadcrumb] }).compileComponents();
+    fixture = TestBed.createComponent(OlBreadcrumb);
     fixture.detectChanges();
   });
 

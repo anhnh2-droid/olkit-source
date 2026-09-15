@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:23924" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Băng Chuyền (Carousel)</h1>
-    <app-figma-link nodeId="3284:23924" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #3284:23924</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Trình chiếu banner khóa học nổi bật, sự kiện vinh danh thủ khoa, khuyến mãi học tập và tin tức
@@ -26,7 +24,6 @@
     [activeIndex]="$any(pgState()['activeIndex'])"
     [indicators]="$any(pgState()['indicators'])"
     [controls]="$any(pgState()['controls'])"
-    [slideCount]="3"
   >
     <div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
     <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
@@ -199,6 +196,6 @@
 
 <!-- API Reference Table -->
 <app-doc-api-table
-  title="Đặc Tả API CarouselComponent (ol-carousel)"
+  title="Đặc Tả API OlCarousel (ol-carousel)"
   [properties]="carouselApiProperties"
 ></app-doc-api-table>

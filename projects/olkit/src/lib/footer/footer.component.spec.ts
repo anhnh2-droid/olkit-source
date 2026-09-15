@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FooterComponent } from './footer.component';
+import { OlFooter } from './footer.component';
 
 /**
  * Spec khoá `ol-footer`. Component này trước đó KHÔNG có spec nào — là thư mục
@@ -9,8 +9,8 @@ import { FooterComponent } from './footer.component';
  * `ol-drawer-footer`, là hai thứ khác hẳn. Nên spec khoá theo **hành vi đang
  * công bố trong bảng API của trang docs**, không khoá theo thiết kế.
  */
-describe('FooterComponent', () => {
-  let fixture: ComponentFixture<FooterComponent>;
+describe('OlFooter', () => {
+  let fixture: ComponentFixture<OlFooter>;
   let el: HTMLElement;
 
   const khung = () => el.querySelector('footer > div') as HTMLElement;
@@ -21,8 +21,8 @@ describe('FooterComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [FooterComponent] }).compileComponents();
-    fixture = TestBed.createComponent(FooterComponent);
+    await TestBed.configureTestingModule({ imports: [OlFooter] }).compileComponents();
+    fixture = TestBed.createComponent(OlFooter);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

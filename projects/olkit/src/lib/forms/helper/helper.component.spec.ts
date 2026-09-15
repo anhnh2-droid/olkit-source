@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HelperComponent, type HelperRule } from './helper.component';
+import { OlHelper, type HelperRule } from './helper.component';
 
 /**
  * Spec khoá `ol-helper` theo Figma #1149:94741, trục
@@ -12,8 +12,8 @@ import { HelperComponent, type HelperRule } from './helper.component';
  * đó (cả ba bộ đều 0 khoá, aliasMap cũng không) — component dùng `close-circle`.
  * Spec khoá lại để không ai đổi ngược về `close` rồi icon biến mất im lặng.
  */
-describe('HelperComponent — Figma ol-helper', () => {
-  let fixture: ComponentFixture<HelperComponent>;
+describe('OlHelper — Figma ol-helper', () => {
+  let fixture: ComponentFixture<OlHelper>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -22,8 +22,8 @@ describe('HelperComponent — Figma ol-helper', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [HelperComponent] }).compileComponents();
-    fixture = TestBed.createComponent(HelperComponent);
+    await TestBed.configureTestingModule({ imports: [OlHelper] }).compileComponents();
+    fixture = TestBed.createComponent(OlHelper);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

@@ -1,8 +1,11 @@
 /**
  * Myna UI Icons Icons Metadata
  * Tree-shakeable metadata for documentation page
- * Auto-generated: 2026-09-14T03:11:06.183Z
- * 
+ * Sinh tự động bởi scripts/gen-registry-metadata.js — đừng sửa tay.
+ *
+ * KHÔNG ghi dấu thời gian vào đây: nó làm mọi lần chạy sinh ra diff dù dữ liệu
+ * không đổi, nên không kiểm được script còn tái tạo đúng hay không.
+ *
  * Source: src/assets/iconify/mynaui/catalog.json
  */
 
@@ -30,13 +33,13 @@ export const MYNAUI_METADATA: IconMetadata = {
   title: 'Myna UI Icons',
   total: 2620,
   license: {
-    "title": "MIT",
-    "spdx": "MIT",
-    "url": "https://github.com/praveenjuge/mynaui-icons/blob/main/LICENSE"
+    title: 'MIT',
+    spdx: 'MIT',
+    url: 'https://github.com/praveenjuge/mynaui-icons/blob/main/LICENSE',
   },
   styles: {
-    "": "Regular",
-    "solid": "Solid"
+    '': 'Regular',
+    solid: 'Solid',
   },
   icons: [
     { name: 'a-arrow-down', category: 'Arrows & Navigation', style: 'regular' },
@@ -2658,6 +2661,6 @@ export const MYNAUI_METADATA: IconMetadata = {
     { name: 'zero-square', category: 'Shapes & Symbols', style: 'regular' },
     { name: 'zero-square-solid', category: 'Shapes & Symbols', style: 'solid' },
     { name: 'zero-waves', category: 'Other', style: 'regular' },
-    { name: 'zero-waves-solid', category: 'Other', style: 'solid' }
+    { name: 'zero-waves-solid', category: 'Other', style: 'solid' },
   ],
 };

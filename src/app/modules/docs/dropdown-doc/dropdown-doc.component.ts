@@ -3,19 +3,19 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  DropdownComponent,
-  DropdownItemComponent,
-  ButtonComponent,
-  IconComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ToggleComponent,
-  CheckboxComponent,
-  RadioComponent,
-  DatepickerComponent,
-  SelectComponent,
+  OlDropdown,
+  OlDropdownItem,
+  OlButton,
+  OlIcon,
+  OlAvatar,
+  OlBadge,
+  OlToggle,
+  OlCheckbox,
+  OlRadio,
+  OlDatepicker,
+  OlSelect,
   SelectOption,
-  InputCounterComponent,
+  OlInputCounter,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -35,18 +35,18 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    DropdownComponent,
-    DropdownItemComponent,
-    ButtonComponent,
-    IconComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ToggleComponent,
-    CheckboxComponent,
-    RadioComponent,
-    DatepickerComponent,
-    SelectComponent,
-    InputCounterComponent,
+    OlDropdown,
+    OlDropdownItem,
+    OlButton,
+    OlIcon,
+    OlAvatar,
+    OlBadge,
+    OlToggle,
+    OlCheckbox,
+    OlRadio,
+    OlDatepicker,
+    OlSelect,
+    OlInputCounter,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -90,9 +90,21 @@ export class DropdownDocComponent {
       hint: 'context = chuột phải',
     },
     { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'autoClose', type: 'boolean', value: true, default: true },
+    { name: 'triggerClass', type: 'text', value: '', default: '' },
+    { name: 'menuClass', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixPlacements = [
     'bottom-start',
@@ -175,12 +187,12 @@ export class DropdownDocComponent {
 </ol-dropdown>`;
 
   readonly defaultTs = `import { Component } from '@angular/core';
-import { DropdownComponent, DropdownItemComponent } from '@edmicro/olkit';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-default-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, DropdownItemComponent],
+  imports: [OlDropdown, OlDropdownItem],
   templateUrl: './default-dropdown-demo.component.html'
 })
 export class DefaultDropdownDemoComponent {
@@ -227,24 +239,24 @@ export class DefaultDropdownDemoComponent {
 
   readonly userProfileTs = `import { Component, signal } from '@angular/core';
 import {
-  DropdownComponent,
-  DropdownItemComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ToggleComponent,
-  IconComponent
+  OlDropdown,
+  OlDropdownItem,
+  OlAvatar,
+  OlBadge,
+  OlToggle,
+  OlIcon
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-user-profile-dropdown-demo',
   standalone: true,
   imports: [
-    DropdownComponent,
-    DropdownItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ToggleComponent,
-    IconComponent
+    OlDropdown,
+    OlDropdownItem,
+    OlAvatar,
+    OlBadge,
+    OlToggle,
+    OlIcon
   ],
   templateUrl: './user-profile-dropdown-demo.component.html'
 })
@@ -277,12 +289,12 @@ export class UserProfileDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly shortcutsTs = `import { Component } from '@angular/core';
-import { DropdownComponent, DropdownItemComponent } from '@edmicro/olkit';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-shortcuts-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, DropdownItemComponent],
+  imports: [OlDropdown, OlDropdownItem],
   templateUrl: './shortcuts-dropdown-demo.component.html'
 })
 export class ShortcutsDropdownDemoComponent {}`;
@@ -299,7 +311,7 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'personal'" />
         <span class="text-sm">Cá nhân</span>
       </div>
-      <span class="text-xs text-fg-disabled">(456)</span>
+      <span class="text-xs text-body-subtle">(456)</span>
     </div>
 
     <div
@@ -311,7 +323,7 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'school'" />
         <span class="text-sm">Nhà trường</span>
       </div>
-      <span class="text-xs text-fg-disabled">(53)</span>
+      <span class="text-xs text-body-subtle">(53)</span>
     </div>
 
     <div
@@ -335,18 +347,18 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'nonprofit'" />
         <span class="text-sm">Phi lợi nhuận</span>
       </div>
-      <span class="text-xs text-fg-disabled">(70)</span>
+      <span class="text-xs text-body-subtle">(70)</span>
     </div>
   </div>
 </ol-dropdown>`;
 
   readonly radioTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, RadioComponent } from '@edmicro/olkit';
+import { OlDropdown, OlRadio } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-radio-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, RadioComponent],
+  imports: [OlDropdown, OlRadio],
   templateUrl: './radio-dropdown-demo.component.html'
 })
 export class RadioDropdownDemoComponent {
@@ -391,12 +403,12 @@ export class RadioDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly toggleTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, ToggleComponent } from '@edmicro/olkit';
+import { OlDropdown, OlToggle } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-toggle-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, ToggleComponent],
+  imports: [OlDropdown, OlToggle],
   templateUrl: './toggle-dropdown-demo.component.html'
 })
 export class ToggleDropdownDemoComponent {
@@ -436,12 +448,12 @@ export class ToggleDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly checkboxTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, CheckboxComponent } from '@edmicro/olkit';
+import { OlDropdown, OlCheckbox } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-checkbox-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, CheckboxComponent],
+  imports: [OlDropdown, OlCheckbox],
   templateUrl: './checkbox-dropdown-demo.component.html'
 })
 export class CheckboxDropdownDemoComponent {
@@ -509,12 +521,12 @@ export class CheckboxDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly usersMultiSelectTs = `import { Component } from '@angular/core';
-import { DropdownComponent, AvatarComponent, CheckboxComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlAvatar, OlCheckbox, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-users-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, AvatarComponent, CheckboxComponent, IconComponent],
+  imports: [OlDropdown, OlAvatar, OlCheckbox, OlIcon],
   templateUrl: './users-dropdown-demo.component.html'
 })
 export class UsersDropdownDemoComponent {}`;
@@ -560,12 +572,12 @@ export class UsersDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly withScrollTs = `import { Component } from '@angular/core';
-import { DropdownComponent, ButtonComponent, CheckboxComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlButton, OlCheckbox, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-scroll-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, ButtonComponent, CheckboxComponent, IconComponent],
+  imports: [OlDropdown, OlButton, OlCheckbox, OlIcon],
   templateUrl: './scroll-dropdown-demo.component.html'
 })
 export class ScrollDropdownDemoComponent {}`;
@@ -594,12 +606,12 @@ export class ScrollDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly headingButtonTs = `import { Component } from '@angular/core';
-import { DropdownComponent, DropdownItemComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlDropdownItem, OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-heading-button-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, DropdownItemComponent, ButtonComponent, IconComponent],
+  imports: [OlDropdown, OlDropdownItem, OlButton, OlIcon],
   templateUrl: './heading-button-dropdown-demo.component.html'
 })
 export class HeadingButtonDropdownDemoComponent {}`;
@@ -612,7 +624,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="NG" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Ngô Hoàng Giang</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động 3 giờ trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động 3 giờ trước</div>
         </div>
       </div>
     </div>
@@ -622,7 +634,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="NL" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Nguyễn Thị Lan</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động tuần trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động tuần trước</div>
         </div>
       </div>
     </div>
@@ -643,7 +655,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="LT" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Lê Phương Trang</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động 1 tháng trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động 1 tháng trước</div>
         </div>
       </div>
     </div>
@@ -651,12 +663,12 @@ export class HeadingButtonDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly userSelectionTs = `import { Component } from '@angular/core';
-import { DropdownComponent, AvatarComponent, BadgeComponent } from '@edmicro/olkit';
+import { OlDropdown, OlAvatar, OlBadge } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-user-selection-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, AvatarComponent, BadgeComponent],
+  imports: [OlDropdown, OlAvatar, OlBadge],
   templateUrl: './user-selection-dropdown-demo.component.html'
 })
 export class UserSelectionDropdownDemoComponent {}`;
@@ -668,7 +680,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Người lớn</div>
-        <div class="text-xs text-fg-disabled">Từ 13 tuổi trở lên</div>
+        <div class="text-xs text-body-subtle">Từ 13 tuổi trở lên</div>
       </div>
       <ol-input-counter [(value)]="adultCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -677,7 +689,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Trẻ em</div>
-        <div class="text-xs text-fg-disabled">2 - 12 tuổi</div>
+        <div class="text-xs text-body-subtle">2 - 12 tuổi</div>
       </div>
       <ol-input-counter [(value)]="childCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -686,7 +698,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Nhỏ tuổi</div>
-        <div class="text-xs text-fg-disabled">Dưới 2 tuổi</div>
+        <div class="text-xs text-body-subtle">Dưới 2 tuổi</div>
       </div>
       <ol-input-counter [(value)]="infantCount" [min]="0" [max]="10" size="sm" />
     </div>
@@ -694,12 +706,12 @@ export class UserSelectionDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly counterTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, InputCounterComponent } from '@edmicro/olkit';
+import { OlDropdown, OlInputCounter } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-counter-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, InputCounterComponent],
+  imports: [OlDropdown, OlInputCounter],
   templateUrl: './counter-dropdown-demo.component.html'
 })
 export class CounterDropdownDemoComponent {
@@ -741,12 +753,12 @@ export class CounterDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly withFormsTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, ButtonComponent, DatepickerComponent } from '@edmicro/olkit';
+import { OlDropdown, OlButton, OlDatepicker } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-with-forms-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, ButtonComponent, DatepickerComponent],
+  imports: [OlDropdown, OlButton, OlDatepicker],
   templateUrl: './with-forms-dropdown-demo.component.html'
 })
 export class WithFormsDropdownDemoComponent {
@@ -766,12 +778,12 @@ export class WithFormsDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly illustrationTs = `import { Component } from '@angular/core';
-import { DropdownComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-illustration-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, IconComponent],
+  imports: [OlDropdown, OlIcon],
   templateUrl: './illustration-dropdown-demo.component.html'
 })
 export class IllustrationDropdownDemoComponent {}`;
@@ -827,12 +839,12 @@ export class IllustrationDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly gridTs = `import { Component } from '@angular/core';
-import { DropdownComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-grid-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, IconComponent],
+  imports: [OlDropdown, OlIcon],
   templateUrl: './grid-dropdown-demo.component.html'
 })
 export class GridDropdownDemoComponent {}`;
@@ -848,12 +860,12 @@ export class GridDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly languageTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, DropdownItemComponent } from '@edmicro/olkit';
+import { OlDropdown, OlDropdownItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-language-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, DropdownItemComponent],
+  imports: [OlDropdown, OlDropdownItem],
   templateUrl: './language-dropdown-demo.component.html'
 })
 export class LanguageDropdownDemoComponent {
@@ -884,7 +896,7 @@ export class LanguageDropdownDemoComponent {
   <div class="space-y-0.5">
     <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-body-subtle font-bold text-xs">#</span>
         <span class="text-xs font-medium text-heading">Toán học</span>
       </div>
       <div class="flex items-center gap-1">
@@ -912,7 +924,7 @@ export class LanguageDropdownDemoComponent {
 
     <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-body-subtle font-bold text-xs">#</span>
         <span class="text-xs font-medium text-heading">Tiếng Anh</span>
       </div>
       <div class="flex items-center gap-1">
@@ -930,12 +942,12 @@ export class LanguageDropdownDemoComponent {
 </ol-dropdown>`;
 
   readonly menuPromoTs = `import { Component } from '@angular/core';
-import { DropdownComponent, IconComponent } from '@edmicro/olkit';
+import { OlDropdown, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-menu-promo-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, IconComponent],
+  imports: [OlDropdown, OlIcon],
   templateUrl: './menu-promo-dropdown-demo.component.html'
 })
 export class MenuPromoDropdownDemoComponent {}`;
@@ -965,12 +977,12 @@ export class MenuPromoDropdownDemoComponent {}`;
 </ol-dropdown>`;
 
   readonly formSelectsTs = `import { Component, signal } from '@angular/core';
-import { DropdownComponent, ButtonComponent, SelectComponent, SelectOption } from '@edmicro/olkit';
+import { OlDropdown, OlButton, OlSelect, SelectOption } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-form-selects-dropdown-demo',
   standalone: true,
-  imports: [DropdownComponent, ButtonComponent, SelectComponent],
+  imports: [OlDropdown, OlButton, OlSelect],
   templateUrl: './form-selects-dropdown-demo.component.html'
 })
 export class FormSelectsDropdownDemoComponent {
@@ -1073,20 +1085,20 @@ export class FormSelectsDropdownDemoComponent {
 
   readonly triggersTs = `import { Component } from '@angular/core';
 import {
-  DropdownComponent,
-  DropdownItemComponent,
-  IconComponent,
-  AvatarComponent
+  OlDropdown,
+  OlDropdownItem,
+  OlIcon,
+  OlAvatar
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-triggers-dropdown-demo',
   standalone: true,
   imports: [
-    DropdownComponent,
-    DropdownItemComponent,
-    IconComponent,
-    AvatarComponent
+    OlDropdown,
+    OlDropdownItem,
+    OlIcon,
+    OlAvatar
   ],
   templateUrl: './triggers-dropdown-demo.component.html'
 })
@@ -1122,7 +1134,7 @@ export class TriggersDropdownDemoComponent {}`;
     <div class="py-4">
       <ol-icon name="folder" size="lg" class="text-fg-disabled mx-auto mb-1" />
       <div class="text-xs font-semibold text-body">Chưa có dữ liệu</div>
-      <div class="text-[11px] text-fg-disabled">Danh sách hiện đang trống</div>
+      <div class="text-[11px] text-body-subtle">Danh sách hiện đang trống</div>
     </div>
   </div>
 
@@ -1132,18 +1144,18 @@ export class TriggersDropdownDemoComponent {}`;
     <div class="py-4">
       <ol-icon name="search" size="lg" class="text-fg-disabled mx-auto mb-1" />
       <div class="text-xs font-semibold text-body">Không tìm thấy kết quả</div>
-      <div class="text-[11px] text-fg-disabled">Thử tìm kiếm với từ khoá khác</div>
+      <div class="text-[11px] text-body-subtle">Thử tìm kiếm với từ khoá khác</div>
     </div>
   </div>
 </div>`;
 
   readonly systemStatesTs = `import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-system-states-demo',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './system-states-demo.component.html'
 })
 export class SystemStatesDemoComponent {}`;

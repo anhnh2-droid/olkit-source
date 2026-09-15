@@ -12,8 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { FocusTrapService } from '../shared/services/focus-trap.service';
-import { IconComponent } from '../icon/icon.component';
+import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlIcon } from '../icon/icon.component';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
  *  With forms/Advanced/With alert/With list dùng cạnh trái–phải, Bottom dùng
@@ -26,12 +26,12 @@ export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 @Component({
   selector: 'ol-drawer',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './drawer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DrawerComponent {
-  private readonly focusTrap = inject(FocusTrapService);
+export class OlDrawer {
+  private readonly focusTrap = inject(OlFocusTrapService);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');

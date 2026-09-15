@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CollapseComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlCollapse, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -15,9 +15,9 @@ import {
   imports: [
     CommonModule,
     RouterLink,
-    CollapseComponent,
-    ButtonComponent,
-    IconComponent,
+    OlCollapse,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     DocKhiNaoDungComponent,
@@ -38,11 +38,11 @@ export class CollapseDocComponent {
 </ol-collapse>`;
 
   readonly basicTs = `import { Component, signal } from '@angular/core';
-import { CollapseComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlCollapse, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [CollapseComponent, ButtonComponent],
+  imports: [OlCollapse, OlButton],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {

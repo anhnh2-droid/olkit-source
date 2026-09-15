@@ -13,9 +13,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
-import { FocusTrapService } from '../shared/services/focus-trap.service';
+import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement =
@@ -30,16 +30,24 @@ export type ModalPlacement =
 @Component({
   selector: 'ol-modal',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ModalComponent {
-  private readonly focusTrap = inject(FocusTrapService);
+export class OlModal {
+  private readonly focusTrap = inject(OlFocusTrapService);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
+  /**
+   * Bậc thẻ tiêu đề (h1–h6). Mặc định 3 — giữ nguyên bậc đang chạy.
+   *
+   * Khoá cứng một bậc thì nơi gọi không sửa được: đặt component này sau
+   * `<h2>` của trang là nhảy bậc, và nhiều instance trên một trang sinh ra
+   * nhiều thẻ cùng bậc.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
   readonly size = input<ModalSize>('md');
@@ -60,7 +68,7 @@ export class ModalComponent {
   constructor() {
     // Giữ focus trong modal khi mở, trả focus về nơi cũ khi đóng.
     // Trước đây modal có role="dialog" aria-modal="true" nhưng Tab vẫn thoát
-    // ra ngoài — lỗi a11y, trong khi FocusTrapService đã có sẵn mà không ai dùng.
+    // ra ngoài — lỗi a11y, trong khi OlFocusTrapService đã có sẵn mà không ai dùng.
     effect(() => {
       const el = this.panel()?.nativeElement;
       if (this.isOpen() && el) {

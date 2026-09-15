@@ -28,7 +28,7 @@
       <div class="relative w-full">
         <!-- Calendar Icon Prefix -->
         <div class="absolute inset-y-0 inset-s-0 flex items-center pointer-events-none ps-3.5">
-          <ol-icon name="calendar" size="sm" />
+          <ol-icon name="calendar" [size]="iconSize()" />
         </div>
 
         <input
@@ -50,7 +50,7 @@
               type="button"
               (click)="clearInput($event)"
               class="text-body-subtle hover:text-heading p-0.5 rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer"
-              aria-label="Clear date"
+              aria-label="Xoá ngày đã chọn"
             >
               <ol-icon name="close-circle" size="xs" />
             </button>

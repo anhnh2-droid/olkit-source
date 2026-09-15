@@ -14,7 +14,7 @@ export type AppTheme = 'light' | 'dark' | 'auto';
     class: 'inline-block',
   },
 })
-export class DownloadAppButtonComponent {
+export class OlDownloadAppButton {
   readonly store = input<AppDevice>('appstore');
   readonly theme = input<AppTheme>('auto');
   readonly href = input<string>('#');

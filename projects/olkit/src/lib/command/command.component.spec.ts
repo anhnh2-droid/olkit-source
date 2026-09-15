@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CommandComponent, boDau, type CommandGroup } from './command.component';
+import { OlCommand, boDau, type CommandGroup } from './command.component';
 
 /**
  * `ol-command` chưa có node Figma.
@@ -8,8 +8,8 @@ import { CommandComponent, boDau, type CommandGroup } from './command.component'
  * riêng vì nó không phải `d` cộng dấu phụ, `NFD` không tách ra được — bỏ bước
  * đó thì "đăng nhập" không khớp "dang nhap" mà chẳng có lỗi nào báo.
  */
-describe('CommandComponent — ol-command', () => {
-  let fixture: ComponentFixture<CommandComponent>;
+describe('OlCommand — ol-command', () => {
+  let fixture: ComponentFixture<OlCommand>;
   let el: HTMLElement;
 
   const NHOM: CommandGroup[] = [
@@ -44,8 +44,8 @@ describe('CommandComponent — ol-command', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CommandComponent] }).compileComponents();
-    fixture = TestBed.createComponent(CommandComponent);
+    await TestBed.configureTestingModule({ imports: [OlCommand] }).compileComponents();
+    fixture = TestBed.createComponent(OlCommand);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

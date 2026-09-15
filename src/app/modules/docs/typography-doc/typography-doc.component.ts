@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 
 interface TypeScaleItem {
   name: string;
@@ -15,10 +15,13 @@ interface TypeScaleItem {
 @Component({
   selector: 'app-typography-doc',
   standalone: true,
-  imports: [CommonModule, IconComponent, FigmaLinkComponent],
+  imports: [CommonModule, OlIcon, FigmaLinkComponent],
   template: `
     <div class="space-y-8">
       <div>
+        <div class="mb-2">
+          <app-figma-link nodeId="2701:21012" />
+        </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
           <span class="text-neutral-400">•</span>
@@ -27,7 +30,6 @@ interface TypeScaleItem {
         <div class="flex items-center gap-3">
           <ol-icon name="book-open" size="xl" class="text-fg-brand" />
           <h1 class="text-3xl font-extrabold tracking-tight text-heading">Kiểu chữ (Typography)</h1>
-          <app-figma-link nodeId="2701:21012" />
         </div>
         <p class="mt-2 text-sm text-body">
           Hệ thống typographic scale chuẩn Figma Ôn Luyện Design System. Font chính thức:

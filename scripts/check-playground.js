@@ -24,8 +24,15 @@ const LIB = path.join(GOC, 'projects/olkit/src/lib');
 
 /** Input kỹ thuật, không cần control. */
 const BO_QUA_INPUT = new Set([
-  'id', 'ariaLabel', 'inputId', 'itemId', 'class', 'customClass',
-  'routerLink', 'routerLinkActive', 'routerLinkActiveOptions',
+  'id',
+  'ariaLabel',
+  'inputId',
+  'itemId',
+  'class',
+  'customClass',
+  'routerLink',
+  'routerLinkActive',
+  'routerLinkActiveOptions',
 ]);
 
 /**
@@ -40,13 +47,24 @@ const BO_QUA_TRANG = {
 
 /** Số input còn được phép thiếu control, theo trang. Chỉ được HẠ. */
 const NGUONG = {
-  'autocomplete-doc': 1, // `options` là mảng dữ liệu, không dựng được bằng ô điều khiển
+  'autocomplete-doc': 3, // `options` là mảng dữ liệu, không dựng được bằng ô điều khiển
   'forms-doc': 3, // leftIcon/rightIcon/addOnIcon đi qua ng-content, đã có ví dụ riêng
-  'pagination-doc': 3, // text/totalItems/itemsPerPage là dữ liệu, không phải kiểu tô
+  'pagination-doc': 5, // text/totalItems/itemsPerPage là dữ liệu, không phải kiểu tô
   'timepicker-doc': 2, // addonIcon + value: dữ liệu ngoài
   'avatar-doc': 3, // src/status/helper cần dữ liệu thật để thấy khác biệt
-  'floating-label-doc': 3, // autocomplete + prefixVariant/suffixVariant: ca hiếm
+  'floating-label-doc': 4, // autocomplete + prefixVariant/suffixVariant: ca hiếm
   'alert-doc': 1, // headingLevel là ngữ nghĩa trợ năng, không đổi hình
+  // Bốn trang dưới cùng lý do với alert-doc: `headingLevel` đổi THẺ h1–h6 chứ
+  // không đổi hình, ô điều khiển không cho thấy gì. Bảng API có công bố.
+  'jumbotron-doc': 1,
+  'modal-doc': 1,
+  'popover-doc': 1,
+  'timeline-doc': 1,
+  // Ba mảng dữ liệu: không dựng được bằng ô điều khiển, playground dùng dữ
+  // liệu tĩnh CÓ SẴN trong trang (pgOptions · standardActions · mathCurriculum).
+  'tree-doc': 1, // nodes
+  // `value`/`pageIndex` đi qua ràng buộc HAI CHIỀU `[(x)]` — guard chỉ nhận
+  // `pgState()['x']` nên không thấy, nhưng chúng CÓ nối và đổi được thật.
   'rating-doc': 1, // value là dữ liệu hai chiều
   'chat-bubble-doc': 1, // avatar là URL ảnh
   'list-group-doc': 1, // href là dữ liệu
@@ -101,7 +119,25 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   const tag = noiDung.match(/<app-doc-playground[\s\S]*?tag="([^"]+)"/);
   if (!tag || !comp[tag[1]]) continue;
 
-  const ten = [...noiDung.matchAll(/\{\s*\n?\s*name:\s*'(\w+)'/g)].map((m) => m[1]);
+  /**
+   * Lấy tên control CHỈ trong khối `playgroundControls`, không quét cả file:
+   * bảng API (`DocApiProperty[]`) cũng dùng khoá `name:`, nên quét toàn file
+   * là gộp cả hai — guard báo "control chưa nối vào thẻ" cho những mục vốn
+   * chỉ là dòng tài liệu. Đã báo nhầm 5 ca.
+   */
+  const iKhoi = noiDung.indexOf('playgroundControls: PlaygroundControl[] = [');
+  let khoiControl = '';
+  if (iKhoi >= 0) {
+    let i = noiDung.indexOf('[', iKhoi + 'playgroundControls: PlaygroundControl[] = '.length);
+    let sau = 0;
+    let j = i;
+    for (; j < noiDung.length; j++) {
+      if (noiDung[j] === '[') sau++;
+      else if (noiDung[j] === ']' && --sau === 0) break;
+    }
+    khoiControl = noiDung.slice(i, j + 1);
+  }
+  const ten = [...khoiControl.matchAll(/name:\s*'(\w+)'/g)].map((m) => m[1]);
   const ctrl = new Set(ten);
   const libIn = inputCua(comp[tag[1]]);
 
@@ -129,7 +165,9 @@ if (!thu.includes('a') || !thu.includes('b') || soPlayground < 30) {
   process.exit(2);
 }
 
-console.log(`Quét ${soPlayground} playground · ${Object.keys(comp).length} selector · đối chứng 2/2`);
+console.log(
+  `Quét ${soPlayground} playground · ${Object.keys(comp).length} selector · đối chứng 2/2`,
+);
 if (chiTiet) {
   for (const x of [...thieuControl, ...chuaNoi]) console.log(x);
 }

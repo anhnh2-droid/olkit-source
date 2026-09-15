@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { InputCounterComponent, type InputCounterSize } from './input-counter.component';
+import { OlInputCounter, type InputCounterSize } from './input-counter.component';
 
 /**
  * Spec khoá hành vi đếm của `ol-input-counter`.
@@ -8,8 +8,8 @@ import { InputCounterComponent, type InputCounterSize } from './input-counter.co
  * ngoài Figma — spec chỉ khoá kích thước hiện có để không trôi thêm, phần
  * chính là logic tăng giảm: chặn `disabled`, kẹp `min`/`max`, bước `step`.
  */
-describe('InputCounterComponent', () => {
-  let fixture: ComponentFixture<InputCounterComponent>;
+describe('OlInputCounter', () => {
+  let fixture: ComponentFixture<OlInputCounter>;
   let el: HTMLElement;
 
   const decrementButton = () => el.querySelectorAll('button')[0] as HTMLButtonElement;
@@ -22,8 +22,8 @@ describe('InputCounterComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [InputCounterComponent] }).compileComponents();
-    fixture = TestBed.createComponent(InputCounterComponent);
+    await TestBed.configureTestingModule({ imports: [OlInputCounter] }).compileComponents();
+    fixture = TestBed.createComponent(OlInputCounter);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

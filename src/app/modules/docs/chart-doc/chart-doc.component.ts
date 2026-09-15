@@ -3,15 +3,15 @@ import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  ChartComponent,
+  OlChart,
   ChartSeries,
   ChartDataPoint,
   RadarIndicator,
   ScatterSeries,
   HeatmapData,
   BoxplotDataPoint,
-  IconComponent,
-  ButtonComponent,
+  OlIcon,
+  OlButton,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -24,9 +24,9 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    ChartComponent,
-    IconComponent,
-    ButtonComponent,
+    OlChart,
+    OlIcon,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -197,12 +197,12 @@ export class ChartDocComponent {
 </div>`;
 
   readonly smoothAreaTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-smooth-area-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './smooth-area-demo.component.html',
 })
 export class SmoothAreaDemoComponent {
@@ -229,12 +229,12 @@ export class SmoothAreaDemoComponent {
 </div>`;
 
   readonly stepLineTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-step-line-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './step-line-demo.component.html',
 })
 export class StepLineDemoComponent {
@@ -260,12 +260,12 @@ export class StepLineDemoComponent {
 </div>`;
 
   readonly groupedBarTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-grouped-bar-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './grouped-bar-demo.component.html',
 })
 export class GroupedBarDemoComponent {
@@ -299,12 +299,12 @@ export class GroupedBarDemoComponent {
 </div>`;
 
   readonly stackedBarTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-stacked-bar-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './stacked-bar-demo.component.html',
 })
 export class StackedBarDemoComponent {
@@ -336,12 +336,12 @@ export class StackedBarDemoComponent {
 </div>`;
 
   readonly horizontalBarTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-horizontal-bar-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './horizontal-bar-demo.component.html',
 })
 export class HorizontalBarDemoComponent {
@@ -371,12 +371,12 @@ export class HorizontalBarDemoComponent {
 </div>`;
 
   readonly divergingBarTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries } from '@edmicro/olkit';
+import { OlChart, ChartSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-diverging-bar-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './diverging-bar-demo.component.html',
 })
 export class DivergingBarDemoComponent {
@@ -405,12 +405,12 @@ export class DivergingBarDemoComponent {
 </div>`;
 
   readonly pieTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart, ChartDataPoint } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-pie-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './pie-chart-demo.component.html',
 })
 export class PieChartDemoComponent {
@@ -434,12 +434,12 @@ export class PieChartDemoComponent {
 </div>`;
 
   readonly donutTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart, ChartDataPoint } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-donut-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './donut-chart-demo.component.html',
 })
 export class DonutChartDemoComponent {
@@ -463,12 +463,12 @@ export class DonutChartDemoComponent {
 </div>`;
 
   readonly roseTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartDataPoint } from '@edmicro/olkit';
+import { OlChart, ChartDataPoint } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rose-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './rose-chart-demo.component.html',
 })
 export class RoseChartDemoComponent {
@@ -494,12 +494,12 @@ export class RoseChartDemoComponent {
 </div>`;
 
   readonly radarTs = `import { Component } from '@angular/core';
-import { ChartComponent, ChartSeries, RadarIndicator } from '@edmicro/olkit';
+import { OlChart, ChartSeries, RadarIndicator } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-radar-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './radar-chart-demo.component.html',
 })
 export class RadarChartDemoComponent {
@@ -535,12 +535,12 @@ export class RadarChartDemoComponent {
 </div>`;
 
   readonly gaugeTs = `import { Component } from '@angular/core';
-import { ChartComponent } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-gauge-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './gauge-chart-demo.component.html',
 })
 export class GaugeChartDemoComponent {
@@ -561,12 +561,12 @@ export class GaugeChartDemoComponent {
 </div>`;
 
   readonly radialTs = `import { Component } from '@angular/core';
-import { ChartComponent } from '@edmicro/olkit';
+import { OlChart } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-radial-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './radial-chart-demo.component.html',
 })
 export class RadialChartDemoComponent {
@@ -587,12 +587,12 @@ export class RadialChartDemoComponent {
 </div>`;
 
   readonly scatterTs = `import { Component } from '@angular/core';
-import { ChartComponent, ScatterSeries } from '@edmicro/olkit';
+import { OlChart, ScatterSeries } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-scatter-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './scatter-chart-demo.component.html',
 })
 export class ScatterChartDemoComponent {
@@ -637,12 +637,12 @@ export class ScatterChartDemoComponent {
 </div>`;
 
   readonly heatmapTs = `import { Component } from '@angular/core';
-import { ChartComponent, HeatmapData } from '@edmicro/olkit';
+import { OlChart, HeatmapData } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-heatmap-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './heatmap-chart-demo.component.html',
 })
 export class HeatmapChartDemoComponent {
@@ -673,12 +673,12 @@ export class HeatmapChartDemoComponent {
 </div>`;
 
   readonly boxplotTs = `import { Component } from '@angular/core';
-import { ChartComponent, BoxplotDataPoint } from '@edmicro/olkit';
+import { OlChart, BoxplotDataPoint } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-boxplot-chart-demo',
   standalone: true,
-  imports: [ChartComponent],
+  imports: [OlChart],
   templateUrl: './boxplot-chart-demo.component.html',
 })
 export class BoxplotChartDemoComponent {
@@ -703,12 +703,12 @@ export class BoxplotChartDemoComponent {
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-chart-empty-demo',
   standalone: true,
-  imports: [IconComponent, ButtonComponent],
+  imports: [OlIcon, OlButton],
   templateUrl: './chart-empty-demo.component.html',
 })
 export class ChartEmptyDemoComponent {}`;

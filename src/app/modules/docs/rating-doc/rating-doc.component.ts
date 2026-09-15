@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { RatingComponent, IconComponent } from '@edmicro/olkit';
+import { OlRating, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
@@ -18,8 +18,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    RatingComponent,
-    IconComponent,
+    OlRating,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -31,7 +31,7 @@ import {
 })
 export class RatingDocComponent {
   // Interactive rating values
-  readonly interactiveRating = signal<number>(0);
+  readonly interactiveRating = signal<number | null>(null);
   readonly courseRating = signal<number>(4.5);
 
   /** Kiểu `radio-input` vẽ 0..max nên thang 10 cho ra 11 nút. */
@@ -43,16 +43,6 @@ export class RatingDocComponent {
   readonly averageRating = 4.9;
   readonly totalReviews = 2450;
 
-  // Methods
-  onRatingChange(value: number): void {
-    this.interactiveRating.set(value);
-    console.log('Rating changed to:', value);
-  }
-
-  onCourseRatingChange(value: number): void {
-    this.courseRating.set(value);
-  }
-
   // Code examples & standalone TS components
   readonly readonlyCode = `<!-- Hiển thị điểm đánh giá -->
 <div class="flex items-center gap-2">
@@ -63,12 +53,12 @@ export class RatingDocComponent {
 </div>`;
 
   readonly readonlyTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-readonly-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-readonly-demo.component.html',
 })
 export class RatingReadonlyDemoComponent {
@@ -78,29 +68,32 @@ export class RatingReadonlyDemoComponent {
 
   readonly interactiveCode = `<!-- Điểm đánh giá lấy từ signal, đổi khi dữ liệu đổi -->
 <div class="space-y-2">
-  <div class="flex items-center gap-2">
-    <ol-rating [rating]="interactiveRating()" [max]="5" />
-    <span class="text-sm text-body-subtle">
-      {{ interactiveRating() > 0 ? interactiveRating() + ' sao' : 'Chưa có đánh giá' }}
-    </span>
-  </div>
+  <!-- type="radio-input" mới nhận được đầu vào; type mặc định chỉ hiển thị. -->
+  <ol-rating
+    type="radio-input"
+    [(value)]="interactiveRating"
+    [max]="5"
+    minLabel="Khó hiểu"
+    maxLabel="Rất dễ hiểu"
+    name="chatLuongBaiGiang"
+  />
+  <span class="text-sm text-body-subtle">
+    {{ interactiveRating() !== null ? interactiveRating() + ' điểm' : 'Chưa có đánh giá' }}
+  </span>
 </div>`;
 
   readonly interactiveTs = `import { Component, signal } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-interactive-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-interactive-demo.component.html',
 })
 export class RatingInteractiveDemoComponent {
-  readonly interactiveRating = signal<number>(0);
-
-  onRatingChange(value: number): void {
-    this.interactiveRating.set(value);
-  }
+  // [(value)] ràng buộc hai chiều nên không cần hàm xử lý riêng.
+  readonly interactiveRating = signal<number | null>(null);
 }`;
 
   readonly halfStarCode = `<!-- Điểm lẻ: 4.5 làm tròn xuống, bốn sao đầy -->
@@ -110,12 +103,12 @@ export class RatingInteractiveDemoComponent {
 </div>`;
 
   readonly halfStarTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-half-star-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-half-star-demo.component.html',
 })
 export class RatingHalfStarDemoComponent {
@@ -136,12 +129,12 @@ export class RatingHalfStarDemoComponent {
 />`;
 
   readonly typeVariantsTs = `import { Component, signal } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-types-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-types-demo.component.html',
 })
 export class RatingTypesDemoComponent {
@@ -177,12 +170,12 @@ export class RatingTypesDemoComponent {
 </div>`;
 
   readonly withCountTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-rating-with-count-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './rating-with-count-demo.component.html',
 })
 export class RatingWithCountDemoComponent {
@@ -251,12 +244,12 @@ export class EmojiRatingDemoComponent {
 </div>`;
 
   readonly courseReviewCardTs = `import { Component } from '@angular/core';
-import { RatingComponent } from '@edmicro/olkit';
+import { OlRating } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-course-review-card-demo',
   standalone: true,
-  imports: [RatingComponent],
+  imports: [OlRating],
   templateUrl: './course-review-card-demo.component.html',
 })
 export class CourseReviewCardDemoComponent {
@@ -356,5 +349,13 @@ export class CourseReviewCardDemoComponent {
     { name: 'maxLabel', type: 'text', value: 'Rất dễ hiểu', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

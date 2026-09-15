@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { SidebarItemComponent } from './sidebar-item.component';
+import { OlSidebarItem } from './sidebar-item.component';
 
 /**
  * Spec khoá class trạng thái của `ol-sidebar-item`.
@@ -15,8 +15,8 @@ import { SidebarItemComponent } from './sidebar-item.component';
  * Spec đặt sẵn `routerLink` để luôn render nhánh `<a>` — nhánh mặc định dựng
  * ra một `<div>`, chọn nhầm thẻ thì phép đo vô nghĩa.
  */
-describe('SidebarItemComponent — class trạng thái', () => {
-  let fixture: ComponentFixture<SidebarItemComponent>;
+describe('OlSidebarItem — class trạng thái', () => {
+  let fixture: ComponentFixture<OlSidebarItem>;
   let el: HTMLElement;
 
   const link = () => el.querySelector('a') as HTMLAnchorElement;
@@ -29,10 +29,10 @@ describe('SidebarItemComponent — class trạng thái', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SidebarItemComponent],
+      imports: [OlSidebarItem],
       providers: [provideRouter([])],
     }).compileComponents();
-    fixture = TestBed.createComponent(SidebarItemComponent);
+    fixture = TestBed.createComponent(OlSidebarItem);
     el = fixture.nativeElement as HTMLElement;
     fixture.componentRef.setInput('routerLink', '/trang-chu');
     fixture.detectChanges();

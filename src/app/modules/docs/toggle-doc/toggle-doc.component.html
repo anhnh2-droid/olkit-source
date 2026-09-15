@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:54431" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Công tắc (Toggle / Switch)</h1>
-    <app-figma-link nodeId="1149:54431" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Công tắc chuyển đổi trạng thái Bật / Tắt (On / Off) với hiệu ứng trượt mượt mà. Hỗ trợ 3 cấp
@@ -227,9 +229,6 @@
       </ng-template>
     </app-doc-variant-matrix>
 
-    <app-doc-api-table
-      componentName="ToggleComponent (ol-toggle)"
-      [properties]="toggleApiProperties"
-    />
+    <app-doc-api-table componentName="OlToggle (ol-toggle)" [properties]="toggleApiProperties" />
   </div>
 </div>

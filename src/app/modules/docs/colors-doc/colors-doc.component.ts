@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 
@@ -18,7 +18,7 @@ interface ColorPalette {
 @Component({
   selector: 'app-colors-doc',
   standalone: true,
-  imports: [CommonModule, FigmaLinkComponent, IconComponent],
+  imports: [CommonModule, FigmaLinkComponent, OlIcon],
   templateUrl: './colors-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

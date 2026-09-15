@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IconShapeComponent, type IconShapeColor } from './icon-shape.component';
+import { OlIconShape, type IconShapeColor } from './icon-shape.component';
 
 /**
  * Spec khoá TOKEN màu của icon-shape theo Figma `ol-icon-shape` (#1149:56577,
@@ -15,8 +15,8 @@ import { IconShapeComponent, type IconShapeColor } from './icon-shape.component'
  *
  * Riêng `dark` CỐ Ý LỆCH Figma — xem test cuối.
  */
-describe('IconShapeComponent — token màu theo Figma', () => {
-  let fixture: ComponentFixture<IconShapeComponent>;
+describe('OlIconShape — token màu theo Figma', () => {
+  let fixture: ComponentFixture<OlIconShape>;
 
   const classes = () =>
     (fixture.nativeElement.firstElementChild?.getAttribute('class') ?? '') as string;
@@ -27,8 +27,8 @@ describe('IconShapeComponent — token màu theo Figma', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [IconShapeComponent] }).compileComponents();
-    fixture = TestBed.createComponent(IconShapeComponent);
+    await TestBed.configureTestingModule({ imports: [OlIconShape] }).compileComponents();
+    fixture = TestBed.createComponent(OlIconShape);
     fixture.detectChanges();
   });
 

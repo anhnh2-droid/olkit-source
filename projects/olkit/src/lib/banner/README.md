@@ -22,11 +22,11 @@ Full-width announcement component với nhiều variants, positions và localSto
 ## Installation
 
 ```typescript
-import { OlBannerComponent } from '@edmicro/olkit';
+import { OlBanner } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [OlBannerComponent],
+  imports: [OlBanner],
 })
 export class AppComponent {}
 ```

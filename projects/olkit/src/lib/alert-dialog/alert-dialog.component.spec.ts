@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AlertDialogComponent } from './alert-dialog.component';
+import { OlAlertDialog } from './alert-dialog.component';
 
 /**
  * `ol-alert-dialog` chưa có node Figma. Nó dựng trên `ol-modal` nên spec KHÔNG
@@ -10,8 +10,8 @@ import { AlertDialogComponent } from './alert-dialog.component';
  *   2. không đóng được bằng bấm ra ngoài, không có nút X
  *   3. bố cục cố định, hai nút, huỷ đứng trước
  */
-describe('AlertDialogComponent — ol-alert-dialog', () => {
-  let fixture: ComponentFixture<AlertDialogComponent>;
+describe('OlAlertDialog — ol-alert-dialog', () => {
+  let fixture: ComponentFixture<OlAlertDialog>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -22,8 +22,8 @@ describe('AlertDialogComponent — ol-alert-dialog', () => {
   const nut = () => [...el.querySelectorAll('ol-button button')] as HTMLButtonElement[];
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [AlertDialogComponent] }).compileComponents();
-    fixture = TestBed.createComponent(AlertDialogComponent);
+    await TestBed.configureTestingModule({ imports: [OlAlertDialog] }).compileComponents();
+    fixture = TestBed.createComponent(OlAlertDialog);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

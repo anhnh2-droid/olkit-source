@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -10,12 +10,31 @@ import { IconComponent } from '../icon/icon.component';
 @Component({
   selector: 'ol-modal-header',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   template: `
     <div class="flex items-start justify-between gap-3 p-5 border-b border-default-subtle">
       <div class="min-w-0 flex-1">
         @if (heading()) {
-          <h3 class="truncate text-xl font-bold text-heading">{{ heading() }}</h3>
+          @switch (headingLevel()) {
+            @case (1) {
+              <h1 class="truncate text-xl font-bold text-heading">{{ heading() }}</h1>
+            }
+            @case (2) {
+              <h2 class="truncate text-xl font-bold text-heading">{{ heading() }}</h2>
+            }
+            @case (4) {
+              <h4 class="truncate text-xl font-bold text-heading">{{ heading() }}</h4>
+            }
+            @case (5) {
+              <h5 class="truncate text-xl font-bold text-heading">{{ heading() }}</h5>
+            }
+            @case (6) {
+              <h6 class="truncate text-xl font-bold text-heading">{{ heading() }}</h6>
+            }
+            @default {
+              <h3 class="truncate text-xl font-bold text-heading">{{ heading() }}</h3>
+            }
+          }
         }
         @if (supportingText()) {
           <p class="mt-1 text-sm text-body">{{ supportingText() }}</p>
@@ -37,7 +56,14 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class ModalHeaderComponent {
+export class OlModalHeader {
+  /**
+   * Bậc thẻ tiêu đề (h1–h6). Mặc định 3 — giữ nguyên bậc đang chạy.
+   *
+   * Khoá cứng một bậc thì nơi gọi không sửa được: đặt component này sau
+   * `<h2>` của trang là nhảy bậc.
+   */
+  readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly heading = input<string>('');
   readonly supportingText = input<string>('');
   readonly showClose = input<boolean>(true);

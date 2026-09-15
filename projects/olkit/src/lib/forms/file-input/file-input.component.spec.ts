@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FileInputComponent } from './file-input.component';
+import { OlFileInput } from './file-input.component';
 
 /**
  * Spec khoá `ol-file-input`. Figma trang Forms có `ol-file-input` nhưng KHÔNG
@@ -9,8 +9,8 @@ import { FileInputComponent } from './file-input.component';
  * Màu đã chuyển sang thang neutral ở vòng dọn token: nút chọn tệp dùng
  * `file:bg-neutral-tertiary`, vùng kéo thả dùng `bg-neutral-secondary-medium`.
  */
-describe('FileInputComponent', () => {
-  let fixture: ComponentFixture<FileInputComponent>;
+describe('OlFileInput', () => {
+  let fixture: ComponentFixture<OlFileInput>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -19,8 +19,8 @@ describe('FileInputComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [FileInputComponent] }).compileComponents();
-    fixture = TestBed.createComponent(FileInputComponent);
+    await TestBed.configureTestingModule({ imports: [OlFileInput] }).compileComponents();
+    fixture = TestBed.createComponent(OlFileInput);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

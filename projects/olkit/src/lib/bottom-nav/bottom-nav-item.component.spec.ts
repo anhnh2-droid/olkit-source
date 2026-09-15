@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BottomNavItemComponent } from './bottom-nav-item.component';
+import { OlBottomNavItem } from './bottom-nav-item.component';
 
 /**
  * Spec khoá class trạng thái của `ol-bottom-nav-item`.
@@ -14,8 +14,8 @@ import { BottomNavItemComponent } from './bottom-nav-item.component';
  * Template có hai nhánh: `routerLink` dựng `<a>`, còn lại dựng `<button>`;
  * cả hai dùng chung `itemClasses()`.
  */
-describe('BottomNavItemComponent — class trạng thái', () => {
-  let fixture: ComponentFixture<BottomNavItemComponent>;
+describe('OlBottomNavItem — class trạng thái', () => {
+  let fixture: ComponentFixture<OlBottomNavItem>;
   let el: HTMLElement;
 
   const link = () => el.querySelector('a, button') as HTMLElement;
@@ -28,10 +28,10 @@ describe('BottomNavItemComponent — class trạng thái', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BottomNavItemComponent],
+      imports: [OlBottomNavItem],
       providers: [provideRouter([])],
     }).compileComponents();
-    fixture = TestBed.createComponent(BottomNavItemComponent);
+    fixture = TestBed.createComponent(OlBottomNavItem);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

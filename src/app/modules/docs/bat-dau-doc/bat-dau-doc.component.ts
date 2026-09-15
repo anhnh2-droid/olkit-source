@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
 /**
@@ -15,7 +15,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
 @Component({
   selector: 'app-bat-dau-doc',
   standalone: true,
-  imports: [CommonModule, RouterLink, ButtonComponent, IconComponent, DocExampleComponent],
+  imports: [CommonModule, RouterLink, OlButton, OlIcon, DocExampleComponent],
   templateUrl: './bat-dau-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -26,12 +26,12 @@ npm install @edmicro/olkit
 # Peer dependencies: Angular >= 18 (đã có sẵn trong dự án Angular)`;
 
   readonly dungCode = `import { Component } from '@angular/core';
-import { ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-vi-du',
   standalone: true,
-  imports: [ButtonComponent, IconComponent],
+  imports: [OlButton, OlIcon],
   template: \`
     <ol-button color="brand" size="base">
       <ol-icon leftIcon name="check-circle" />

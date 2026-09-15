@@ -2,13 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  AvatarComponent,
-  AvatarGroupComponent,
-  AvatarSize,
-  AvatarStatus,
-  IconComponent,
-} from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup, AvatarSize, AvatarStatus, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -35,15 +29,15 @@ interface DemoUser {
   standalone: true,
   imports: [
     CommonModule,
-    AvatarComponent,
-    AvatarGroupComponent,
+    OlAvatar,
+    OlAvatarGroup,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './avatar-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -87,9 +81,22 @@ export class AvatarDocComponent {
     { name: 'bordered', type: 'boolean', value: false, default: false },
     { name: 'initials', type: 'text', value: '', default: '' },
     { name: 'name', type: 'text', value: '', default: '' },
+    { name: 'src', type: 'text', value: '', default: '' },
+    { name: 'alt', type: 'text', value: '', default: '' },
+    { name: 'removable', type: 'boolean', value: false, default: false },
+    { name: 'helper', type: 'text', value: '', default: '' },
+    { name: 'showHelper', type: 'boolean', value: true, default: true },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   /**
    * Bảy giá trị `AvatarSize`, đo trên DOM (cổng 4219): 2xs chưa xuất hiện ở ví
@@ -276,11 +283,11 @@ export class AvatarDocComponent {
 />`;
 
   readonly commonTs = `import { Component } from '@angular/core';
-import { AvatarComponent, AvatarGroupComponent } from '@edmicro/olkit';
+import { OlAvatar, OlAvatarGroup } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [AvatarComponent, AvatarGroupComponent],
+  imports: [OlAvatar, OlAvatarGroup],
   template: \`<ol-avatar size="lg" src="avatar.jpg" status="online" />\`
 })
 export class MyAvatarComponent {}`;

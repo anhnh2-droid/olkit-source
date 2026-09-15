@@ -1,13 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="267:16342" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Khối Giới Thiệu (Jumbotron / Hero Banner)
     </h1>
-    <app-figma-link nodeId="267:16342" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #267:16342</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Banner giới thiệu trang chủ, thông điệp truyền thông chính, chiến dịch ôn thi và các nút kêu gọi
@@ -24,6 +22,7 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-jumbotron
+    [headingLevel]="$any(pgState()['headingLevel'])"
     [title]="$any(pgState()['title'])"
     [subtitle]="$any(pgState()['subtitle'])"
     [badgeText]="$any(pgState()['badgeText'])"
@@ -94,6 +93,7 @@
 >
   <div class="max-w-3xl">
     <ol-jumbotron
+      [headingLevel]="2"
       title="Học Tập Chủ Động, Bứt Phá Điểm Số Cùng Ôn Luyện"
       subtitle="Hệ thống ngân hàng hơn 500.000 câu hỏi trắc nghiệm chuẩn hóa, chấm chữa chi tiết từng bước bằng trí tuệ nhân tạo AI."
       badgeText="Trợ lý học tập AI thế hệ mới"
@@ -116,6 +116,7 @@
 >
   <div class="max-w-3xl">
     <ol-jumbotron
+      [headingLevel]="2"
       title="Chinh Phục Kỳ Thi THPT Quốc Gia Cùng 2 Triệu Học Sinh"
       subtitle="Phương pháp học thông minh với lộ trình cá nhân hóa, bám sát cấu trúc đề thi mới nhất từ Bộ Giáo Dục."
       badgeText="Khóa học nổi bật 2026"
@@ -138,6 +139,7 @@
 >
   <div class="max-w-3xl">
     <ol-jumbotron
+      [headingLevel]="2"
       title="Bắt Đầu Hành Trình Luyện Đề Hôm Nay"
       subtitle="Tham gia cộng đồng học tập thông minh nhất Việt Nam. Học mọi lúc, mọi nơi với đội ngũ giáo viên chuyên nghiệp."
       badgeText="Ưu đãi tháng 9"
@@ -160,6 +162,7 @@
 >
   <div class="max-w-3xl">
     <ol-jumbotron
+      [headingLevel]="2"
       title="Đấu Trường Tri Thức Trực Tuyến Toàn Quốc"
       subtitle="Tham gia thi đấu cùng 10.000+ bạn học sinh, xếp hạng thời gian thực và nhận học bổng giá trị."
       badgeText="Sự kiện hàng tuần"
@@ -199,6 +202,6 @@
 
 <!-- API Reference Table -->
 <app-doc-api-table
-  title="Đặc Tả API JumbotronComponent (ol-jumbotron)"
+  title="Đặc Tả API OlJumbotron (ol-jumbotron)"
   [properties]="jumbotronApiProperties"
 ></app-doc-api-table>

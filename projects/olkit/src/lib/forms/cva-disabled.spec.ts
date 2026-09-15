@@ -2,15 +2,15 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
-import { ToggleComponent } from './toggle/toggle.component';
-import { RangeComponent } from './range/range.component';
-import { CheckboxComponent } from './checkbox/checkbox.component';
-import { RadioComponent } from './radio/radio.component';
-import { FloatingLabelComponent } from './floating-label/floating-label.component';
-import { AutocompleteComponent } from './autocomplete/autocomplete.component';
-import { TimepickerComponent } from './timepicker/timepicker.component';
-import { DatepickerComponent } from '../datepicker/datepicker.component';
-import { DateRangePickerComponent } from '../datepicker/date-range-picker.component';
+import { OlToggle } from './toggle/toggle.component';
+import { OlRange } from './range/range.component';
+import { OlCheckbox } from './checkbox/checkbox.component';
+import { OlRadio } from './radio/radio.component';
+import { OlFloatingLabel } from './floating-label/floating-label.component';
+import { OlAutocomplete } from './autocomplete/autocomplete.component';
+import { OlTimepicker } from './timepicker/timepicker.component';
+import { OlDatepicker } from '../datepicker/datepicker.component';
+import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
 
 /**
  * Spec khoá khả năng khoá component qua Reactive Forms.
@@ -32,15 +32,15 @@ import { DateRangePickerComponent } from '../datepicker/date-range-picker.compon
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    ToggleComponent,
-    RangeComponent,
-    CheckboxComponent,
-    RadioComponent,
-    FloatingLabelComponent,
-    AutocompleteComponent,
-    TimepickerComponent,
-    DatepickerComponent,
-    DateRangePickerComponent,
+    OlToggle,
+    OlRange,
+    OlCheckbox,
+    OlRadio,
+    OlFloatingLabel,
+    OlAutocomplete,
+    OlTimepicker,
+    OlDatepicker,
+    OlDateRangePicker,
   ],
   template: `
     <ol-toggle [formControl]="c" />
@@ -60,7 +60,7 @@ class HostTatCa {
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, ToggleComponent],
+  imports: [ReactiveFormsModule, OlToggle],
   template: `<ol-toggle [formControl]="c" />`,
 })
 class HostKhoaSan {

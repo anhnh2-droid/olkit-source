@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import {
-  PopoverComponent,
-  PopoverContentComponent,
-  ButtonComponent,
-  IconComponent,
+  OlPopover,
+  OlPopoverContent,
+  OlButton,
+  OlIcon,
   type PopoverPlacement,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
@@ -25,10 +25,10 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    PopoverComponent,
-    PopoverContentComponent,
-    ButtonComponent,
-    IconComponent,
+    OlPopover,
+    OlPopoverContent,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -66,9 +66,22 @@ export class PopoverDocComponent {
       max: 1000,
       hint: 'Chỉ có tác dụng với trigger=hover',
     },
+    { name: 'closeDelay', type: 'number', value: 0, default: 0 },
+    { name: 'closeOnOutsideClick', type: 'boolean', value: true, default: true },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixPlacements = ['top', 'bottom', 'left', 'right'];
   readonly matrixTriggers = ['click', 'hover'];
@@ -86,11 +99,11 @@ export class PopoverDocComponent {
 </ol-popover>`;
 
   readonly basicTs = `import { Component } from '@angular/core';
-import { PopoverComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlPopover, OlButton } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [PopoverComponent, ButtonComponent],
+  imports: [OlPopover, OlButton],
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {}`;
@@ -126,6 +139,12 @@ export class DemoComponent {}`;
 </ol-popover>`;
 
   readonly popoverApi: DocApiProperty[] = [
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '3',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
     {
       name: 'title',
       type: 'input<string>',

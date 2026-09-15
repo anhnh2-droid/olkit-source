@@ -1,0 +1,66 @@
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+
+import { OlNavDropdown } from './nav-dropdown.component';
+
+/**
+ * `ol-nav-dropdown` khai 3 API mà trước đây KHÔNG spec nào chạm — thư mục
+ * `navbar/` có spec nhưng chỉ phủ `ol-navbar` và `ol-navbar-item`.
+ *
+ * Hai lối đóng (Escape và bấm ra ngoài) là thứ **chỉ lộ khi đo trên trình
+ * duyệt thật**: build xanh, menu vẫn vẽ, chỉ là bấm ra ngoài không đóng. Đã
+ * mắc đúng kiểu này ở `ol-alert-dialog` (Esc không đóng được).
+ */
+describe('OlNavDropdown', () => {
+  const dung = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlNavDropdown);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  it('toggle() mở rồi đóng', () => {
+    const f = dung();
+    expect(f.componentInstance.isOpen()).toBe(false);
+    f.componentInstance.toggle();
+    expect(f.componentInstance.isOpen()).toBe(true);
+    f.componentInstance.toggle();
+    expect(f.componentInstance.isOpen()).toBe(false);
+  });
+
+  it('Escape đóng menu đang mở', () => {
+    const f = dung();
+    f.componentInstance.toggle();
+    f.componentInstance.handleEscape();
+    expect(f.componentInstance.isOpen()).toBe(false);
+  });
+
+  it('bấm RA NGOÀI thì đóng, bấm BÊN TRONG thì không', () => {
+    const f = dung();
+    f.componentInstance.toggle();
+    // bên trong: phần tử gốc của chính component
+    f.componentInstance.handleClickOutside({ target: f.nativeElement } as unknown as MouseEvent);
+    expect(f.componentInstance.isOpen()).toBe(true);
+    // bên ngoài: một phần tử rời
+    f.componentInstance.handleClickOutside({
+      target: document.createElement('div'),
+    } as unknown as MouseEvent);
+    expect(f.componentInstance.isOpen()).toBe(false);
+  });
+
+  it('label và icon render khi có', () => {
+    const el = dung({ label: 'Tài khoản', icon: 'user' }).nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Tài khoản');
+    expect(el.querySelectorAll('ol-icon').length).toBeGreaterThan(0);
+  });
+
+  it('alignRight đổi phía neo của menu', () => {
+    const html = (p: boolean) => {
+      const f = dung({ alignRight: p });
+      f.componentInstance.toggle();
+      f.detectChanges();
+      return (f.nativeElement as HTMLElement).innerHTML;
+    };
+    expect(html(true)).not.toBe(html(false));
+  });
+});

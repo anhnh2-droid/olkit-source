@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SelectComponent, type SelectState } from './select.component';
+import { OlSelect, type SelectState } from './select.component';
 
 /**
  * Spec khoá VIỀN của select theo trục `state` của Figma `ol-select`.
@@ -14,8 +14,8 @@ import { SelectComponent, type SelectState } from './select.component';
  * không theo thứ tự class — trạng thái `error` mất viền đỏ. Đo trên DOM thật
  * mới lộ; đọc template thì hoàn toàn hợp lý.
  */
-describe('SelectComponent — viền loại trừ theo state', () => {
-  let fixture: ComponentFixture<SelectComponent>;
+describe('OlSelect — viền loại trừ theo state', () => {
+  let fixture: ComponentFixture<OlSelect>;
   let el: HTMLElement;
 
   const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
@@ -33,8 +33,8 @@ describe('SelectComponent — viền loại trừ theo state', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [SelectComponent] }).compileComponents();
-    fixture = TestBed.createComponent(SelectComponent);
+    await TestBed.configureTestingModule({ imports: [OlSelect] }).compileComponents();
+    fixture = TestBed.createComponent(OlSelect);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

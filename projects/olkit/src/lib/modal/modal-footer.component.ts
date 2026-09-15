@@ -19,7 +19,7 @@ export type ModalFooterLayout = 'buttons' | 'three-buttons' | 'buttons-links' | 
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class ModalFooterComponent {
+export class OlModalFooter {
   readonly layout = input<ModalFooterLayout>('buttons');
 
   readonly layoutClasses = computed(() => {

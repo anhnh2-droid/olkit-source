@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:91247" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Dòng Thời Gian (Timelines)</h1>
-    <app-figma-link nodeId="1149:91247" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #1149:91247</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Hiển thị nhật ký học tập, lịch sử nộp bài thi, thông báo chấm điểm và lộ trình các mốc thời gian
@@ -22,7 +20,11 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-timeline>
-    <ol-timeline-item [title]="$any(pgState()['title'])" [date]="$any(pgState()['date'])">
+    <ol-timeline-item
+      [headingLevel]="$any(pgState()['headingLevel'])"
+      [title]="$any(pgState()['title'])"
+      [date]="$any(pgState()['date'])"
+    >
       Bài đã được chấm, xem nhận xét của giáo viên.
     </ol-timeline-item>
   </ol-timeline>
@@ -149,7 +151,7 @@
           <div class="grid grid-cols-3 gap-2 text-center text-2xs py-1">
             <div><span class="font-bold text-fg-success">43 câu</span> Đúng</div>
             <div><span class="font-bold text-fg-danger">5 câu</span> Sai</div>
-            <div><span class="font-bold text-fg-disabled">2 câu</span> Bỏ qua</div>
+            <div><span class="font-bold text-body-subtle">2 câu</span> Bỏ qua</div>
           </div>
           <ol-button color="brand" size="xs" class="mt-2 w-full">Xem chi tiết bài giải</ol-button>
         </div>
@@ -191,10 +193,10 @@
 
 <!-- API Reference Table -->
 <app-doc-api-table
-  title="Đặc Tả API TimelineComponent (ol-timeline)"
+  title="Đặc Tả API OlTimeline (ol-timeline)"
   [properties]="timelineComponentApiProperties"
 ></app-doc-api-table>
 <app-doc-api-table
-  title="Đặc Tả API TimelineItemComponent (ol-timeline-item)"
+  title="Đặc Tả API OlTimelineItem (ol-timeline-item)"
   [properties]="timelineItemApiProperties"
 ></app-doc-api-table>

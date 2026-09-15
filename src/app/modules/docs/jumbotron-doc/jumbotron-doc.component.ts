@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { JumbotronComponent, ButtonComponent, IconComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton, OlIcon } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -18,9 +18,9 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   standalone: true,
   imports: [
     CommonModule,
-    JumbotronComponent,
-    ButtonComponent,
-    IconComponent,
+    OlJumbotron,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -47,12 +47,12 @@ export class JumbotronDocComponent {
 </div>`;
 
   readonly jumbotronGradientTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-gradient-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-gradient-demo.component.html',
 })
 export class JumbotronGradientDemoComponent {}`;
@@ -73,12 +73,12 @@ export class JumbotronGradientDemoComponent {}`;
 </div>`;
 
   readonly jumbotronBrandTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-brand-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-brand-demo.component.html',
 })
 export class JumbotronBrandDemoComponent {}`;
@@ -99,12 +99,12 @@ export class JumbotronBrandDemoComponent {}`;
 </div>`;
 
   readonly jumbotronLightTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-light-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-light-demo.component.html',
 })
 export class JumbotronLightDemoComponent {}`;
@@ -124,12 +124,12 @@ export class JumbotronLightDemoComponent {}`;
 </div>`;
 
   readonly jumbotronDarkTs = `import { Component } from '@angular/core';
-import { JumbotronComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlJumbotron, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-jumbotron-dark-demo',
   standalone: true,
-  imports: [JumbotronComponent, ButtonComponent],
+  imports: [OlJumbotron, OlButton],
   templateUrl: './jumbotron-dark-demo.component.html',
 })
 export class JumbotronDarkDemoComponent {}`;
@@ -148,6 +148,12 @@ export class JumbotronDarkDemoComponent {}`;
   readonly skeletonStateHtml = `<div class="w-full max-w-3xl h-64 bg-neutral-quaternary rounded-3xl animate-pulse"></div>`;
 
   readonly jumbotronApiProperties: DocApiProperty[] = [
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '1',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
     {
       name: 'title',
       type: 'input<string>',
@@ -197,7 +203,16 @@ export class JumbotronDarkDemoComponent {}`;
       value: 'gradient',
       default: 'gradient',
     },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

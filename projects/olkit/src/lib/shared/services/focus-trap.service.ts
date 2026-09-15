@@ -6,7 +6,7 @@ import { Service } from '@angular/core';
  * Tự động focus vào element đầu tiên và trap tab navigation
  */
 @Service()
-export class FocusTrapService {
+export class OlFocusTrapService {
   private previousActiveElement: HTMLElement | null = null;
   private trapElement: HTMLElement | null = null;
   private focusableElements: HTMLElement[] = [];

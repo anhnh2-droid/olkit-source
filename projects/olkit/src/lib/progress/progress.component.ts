@@ -27,7 +27,7 @@ export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
   templateUrl: './progress.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProgressComponent {
+export class OlProgress {
   readonly progress = input<number>(0);
   readonly color = input<ProgressColor>('brand');
   readonly size = input<ProgressSize>('md');

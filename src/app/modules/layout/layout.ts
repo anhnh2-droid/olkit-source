@@ -12,9 +12,9 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { IconComponent } from '../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../projects/olkit/src/lib/icon/icon.component';
 import {
-  CommandComponent,
+  OlCommand,
   type CommandGroup,
   type CommandItem,
 } from '../../../../projects/olkit/src/lib/command/command.component';
@@ -47,14 +47,7 @@ export interface ThemeOption {
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
-    IconComponent,
-    CommandComponent,
-  ],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, OlIcon, OlCommand],
   templateUrl: './layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

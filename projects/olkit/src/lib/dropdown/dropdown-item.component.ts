@@ -9,20 +9,20 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { IconComponent } from '../icon/icon.component';
-import { DropdownComponent } from './dropdown.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlDropdown } from './dropdown.component';
 
 @Component({
   selector: 'ol-dropdown-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent],
+  imports: [CommonModule, RouterModule, OlIcon],
   templateUrl: './dropdown-item.component.html',
   host: {
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DropdownItemComponent {
+export class OlDropdownItem {
   readonly routerLink = input<string | any[] | null>(null);
   readonly href = input<string | null>(null);
   readonly icon = input<string | null>(null);
@@ -38,7 +38,7 @@ export class DropdownItemComponent {
   readonly itemClick = output<MouseEvent>();
 
   private readonly parentDropdown = inject(
-    forwardRef(() => DropdownComponent),
+    forwardRef(() => OlDropdown),
     { optional: true },
   );
 

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DropdownComponent } from './dropdown.component';
+import { OlDropdown } from './dropdown.component';
 
 /**
  * Spec cho `ol-dropdown` — trước đây component này KHÔNG có spec nào, chỉ
@@ -7,12 +7,12 @@ import { DropdownComponent } from './dropdown.component';
  *
  * Trọng tâm là kiểu `context` (menu chuột phải) vừa thêm. Nó khác hai kiểu kia
  * ở chỗ neo: không neo vào nút trigger mà neo vào con trỏ, qua một mốc ẩn 0×0.
- * `PositioningService.computeAndApply` nhận HTMLElement chứ không nhận toạ độ,
+ * `OlPositioningService.computeAndApply` nhận HTMLElement chứ không nhận toạ độ,
  * nên phải có mốc thật; dựng ở đây thay vì sửa service mà năm component khác
  * đang dùng chung.
  */
-describe('DropdownComponent — kiểu context', () => {
-  let fixture: ComponentFixture<DropdownComponent>;
+describe('OlDropdown — kiểu context', () => {
+  let fixture: ComponentFixture<OlDropdown>;
   let el: HTMLElement;
 
   const moc = () => el.querySelector('[aria-hidden=true]') as HTMLElement | null;
@@ -28,8 +28,8 @@ describe('DropdownComponent — kiểu context', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [DropdownComponent] }).compileComponents();
-    fixture = TestBed.createComponent(DropdownComponent);
+    await TestBed.configureTestingModule({ imports: [OlDropdown] }).compileComponents();
+    fixture = TestBed.createComponent(OlDropdown);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

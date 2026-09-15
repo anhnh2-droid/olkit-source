@@ -8,6 +8,6 @@ import { CommonModule } from '@angular/common';
   templateUrl: './sidebar-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SidebarGroupComponent {
+export class OlSidebarGroup {
   readonly title = input<string>('');
 }

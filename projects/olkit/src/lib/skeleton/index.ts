@@ -1,1 +1,1 @@
-export * from './ol-skeleton.component';
+export * from './skeleton.component';

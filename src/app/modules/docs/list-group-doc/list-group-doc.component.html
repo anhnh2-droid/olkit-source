@@ -1,11 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:24113" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Danh Sách (List Group)</h1>
-    <app-figma-link nodeId="3284:24113" />
-    <span
-      class="bg-brand-soft text-fg-brand-strong text-xs font-semibold px-2.5 py-0.5 rounded-full"
-      >Figma #3284:24113</span
-    >
   </div>
   <p class="text-base text-body leading-relaxed">
     Hiển thị danh sách nhiệm vụ học tập, hồ sơ giáo viên, thông báo, nhật ký điểm thưởng và các menu
@@ -115,7 +113,7 @@
       </ol-list-group-item>
 
       <ol-list-group-item [disabled]="true">
-        <div class="flex items-center justify-between w-full text-fg-disabled">
+        <div class="flex items-center justify-between w-full text-body-subtle">
           <div class="flex items-center gap-3">
             <ol-icon name="lock" size="sm"></ol-icon>
             <span>Chuyên đề 3: Tích phân ứng dụng (Chưa mở)</span>
@@ -144,7 +142,7 @@
               <div class="font-bold text-heading dark:text-white truncate">
                 Thầy Nguyễn Hoàng Long
               </div>
-              <div class="text-xs text-fg-disabled truncate">
+              <div class="text-xs text-body-subtle truncate">
                 Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN
               </div>
             </div>
@@ -162,7 +160,7 @@
             <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
             <div class="min-w-0">
               <div class="font-bold text-heading dark:text-white truncate">Cô Trần Minh Anh</div>
-              <div class="text-xs text-fg-disabled truncate">
+              <div class="text-xs text-body-subtle truncate">
                 Giáo viên Luyện thi THPT môn Tiếng Anh
               </div>
             </div>
@@ -180,7 +178,7 @@
             <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
             <div class="min-w-0">
               <div class="font-bold text-heading dark:text-white truncate">Thầy Lê Hải Triều</div>
-              <div class="text-xs text-fg-disabled truncate">
+              <div class="text-xs text-body-subtle truncate">
                 Chuyên gia Vật Lý THPT • Tác giả sách tham khảo
               </div>
             </div>
@@ -216,7 +214,7 @@
               </div>
               <div>
                 <div class="font-semibold text-heading dark:text-white">{{ activity.title }}</div>
-                <div class="text-xs text-fg-disabled">{{ activity.time }}</div>
+                <div class="text-xs text-body-subtle">{{ activity.time }}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -301,20 +299,21 @@
     <ol-list-group>
       @for (setting of settings; track setting.id) {
         <ol-list-group-item>
-          <label class="flex items-center gap-3 w-full cursor-pointer">
-            <input
-              type="checkbox"
-              [(ngModel)]="setting.enabled"
-              class="rounded text-fg-brand focus:ring-brand-subtle"
-            />
+          <!--
+            Dùng <div> chứ KHÔNG phải <label>: `ol-checkbox` standalone tự gắn
+            (click) lên ô vẽ của nó. Bọc trong <label> thì nhãn CŨNG chuyển
+            click xuống input, thành tích hai lần và huỷ nhau.
+          -->
+          <div class="flex items-center gap-3 w-full">
+            <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
             <div class="flex-1">
               <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
-              <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
+              <div class="text-xs text-body-subtle">{{ setting.description }}</div>
             </div>
             @if (setting.enabled) {
               <ol-badge theme="green" size="xs">Đang bật</ol-badge>
             }
-          </label>
+          </div>
         </ol-list-group-item>
       }
     </ol-list-group>
@@ -369,10 +368,10 @@
 
 <!-- API Reference Tables -->
 <app-doc-api-table
-  title="Đặc Tả API ListGroupComponent (ol-list-group)"
-  [properties]="listApiProperties"
+  title="Đặc Tả API OlListGroup (ol-list-group)"
+  [properties]="listGroupApiProperties"
 ></app-doc-api-table>
 <app-doc-api-table
-  title="Đặc Tả API ListGroupItemComponent (ol-list-group-item)"
-  [properties]="itemApiProperties"
+  title="Đặc Tả API OlListGroupItem (ol-list-group-item)"
+  [properties]="listGroupItemApiProperties"
 ></app-doc-api-table>

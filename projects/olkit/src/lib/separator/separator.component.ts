@@ -34,9 +34,16 @@ export type SeparatorOrientation = 'horizontal' | 'vertical';
       <div role="separator" [attr.aria-orientation]="orientation()" [class]="lineClasses()"></div>
     }
   `,
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /blocks ở khung 360px: host rộng 272px trong khi cha rộng 304px — hụt 32px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SeparatorComponent {
+export class OlSeparator {
   readonly orientation = input<SeparatorOrientation>('horizontal');
 
   /** Chữ chen giữa đường kẻ. Chỉ có tác dụng khi nằm ngang. */

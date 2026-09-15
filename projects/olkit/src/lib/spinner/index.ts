@@ -1,1 +1,1 @@
-export { OlSpinnerComponent } from './ol-spinner.component';
+export { OlSpinner } from './spinner.component';

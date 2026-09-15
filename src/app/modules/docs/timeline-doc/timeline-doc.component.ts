@@ -6,13 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import {
-  TimelineComponent,
-  TimelineItemComponent,
-  IconComponent,
-  BadgeComponent,
-  ButtonComponent,
-} from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlIcon, OlBadge, OlButton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -32,11 +26,11 @@ export interface TimelineEvent {
   standalone: true,
   imports: [
     CommonModule,
-    TimelineComponent,
-    TimelineItemComponent,
-    IconComponent,
-    BadgeComponent,
-    ButtonComponent,
+    OlTimeline,
+    OlTimelineItem,
+    OlIcon,
+    OlBadge,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -131,12 +125,12 @@ export class TimelineDocComponent {
 </div>`;
 
   readonly verticalTimelineTs = `import { Component } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent],
+  imports: [OlTimeline, OlTimelineItem],
   templateUrl: './timeline-demo.component.html'
 })
 export class TimelineDemoComponent {}`;
@@ -152,12 +146,12 @@ export class TimelineDemoComponent {}`;
 </div>`;
 
   readonly roadmapTimelineTs = `import { Component, signal } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-roadmap-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent],
+  imports: [OlTimeline, OlTimelineItem],
   templateUrl: './roadmap-timeline-demo.component.html'
 })
 export class RoadmapTimelineDemoComponent {
@@ -180,7 +174,7 @@ export class RoadmapTimelineDemoComponent {
         <div class="grid grid-cols-3 gap-2 text-center text-2xs py-1">
           <div><span class="font-bold text-fg-success">43 câu</span> Đúng</div>
           <div><span class="font-bold text-fg-danger">5 câu</span> Sai</div>
-          <div><span class="font-bold text-fg-disabled">2 câu</span> Bỏ qua</div>
+          <div><span class="font-bold text-body-subtle">2 câu</span> Bỏ qua</div>
         </div>
         <ol-button color="brand" size="xs" class="mt-2 w-full">Xem chi tiết bài giải</ol-button>
       </div>
@@ -193,12 +187,12 @@ export class RoadmapTimelineDemoComponent {
 </div>`;
 
   readonly submissionHistoryTs = `import { Component } from '@angular/core';
-import { TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-submission-timeline-demo',
   standalone: true,
-  imports: [TimelineComponent, TimelineItemComponent, BadgeComponent, ButtonComponent],
+  imports: [OlTimeline, OlTimelineItem, OlBadge, OlButton],
   templateUrl: './submission-timeline-demo.component.html'
 })
 export class SubmissionTimelineDemoComponent {}`;
@@ -215,12 +209,12 @@ export class SubmissionTimelineDemoComponent {}`;
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
-import { IconComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlIcon, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-timeline-empty-demo',
   standalone: true,
-  imports: [IconComponent, ButtonComponent],
+  imports: [OlIcon, OlButton],
   templateUrl: './timeline-empty-demo.component.html'
 })
 export class TimelineEmptyDemoComponent {}`;
@@ -233,6 +227,12 @@ export class TimelineEmptyDemoComponent {}`;
 
   // API Tables
   readonly timelineComponentApiProperties: DocApiProperty[] = [
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '3',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
     {
       name: 'ng-content',
       type: 'Template Slot',
@@ -259,7 +259,16 @@ export class TimelineEmptyDemoComponent {}`;
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'title', type: 'text', value: 'Nộp bài tập tuần 3', default: '' },
     { name: 'date', type: 'text', value: '12/09/2026', default: '' },
+    { name: 'headingLevel', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PaginationComponent } from './pagination.component';
+import { OlPagination } from './pagination.component';
 
 /**
  * Spec khoá TOKEN màu của pagination theo Figma `ol-pagination` (#1149:81850).
@@ -14,17 +14,17 @@ import { PaginationComponent } from './pagination.component';
  *
  * Biến thể ngoài Figma (focus ring) vẫn giữ bậc số — xem ghi chú trong template.
  */
-describe('PaginationComponent — token màu theo Figma', () => {
-  let fixture: ComponentFixture<PaginationComponent>;
+describe('OlPagination — token màu theo Figma', () => {
+  let fixture: ComponentFixture<OlPagination>;
 
   const renderedHtml = () => fixture.nativeElement.innerHTML as string;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginationComponent],
+      imports: [OlPagination],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PaginationComponent);
+    fixture = TestBed.createComponent(OlPagination);
     fixture.componentRef.setInput('total', 100);
     fixture.componentRef.setInput('pageSize', 10);
     fixture.componentRef.setInput('pageIndex', 3);
@@ -87,5 +87,56 @@ describe('PaginationComponent — token màu theo Figma', () => {
   it('không dùng rounded-xl (24px) — Figma là 12px', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.innerHTML).not.toContain('rounded-xl');
+  });
+});
+
+/**
+ * `showInfo`, `showSizeChanger`, `showQuickJumper` là ba input KHAI RA MÀ
+ * KHÔNG NHÁNH NÀO ĐỌC. Bật lên không có gì xảy ra, build vẫn xanh.
+ *
+ * Éo le ở chỗ template ĐÃ có đủ ba bố cục đó rồi — chỉ là chúng đi qua trục
+ * `type`, còn ba cờ này là API song song bị bỏ quên. Nên không phải viết mới,
+ * chỉ nối chúng vào `effectiveType()`.
+ *
+ * Ánh xạ theo Figma `ol-pagination` #1149:81850 (trục `Type`, 9 variant):
+ *
+ * | cờ                | variant Figma              | nội dung                          |
+ * |-------------------|----------------------------|-----------------------------------|
+ * | `showInfo`        | `Buttons & helper text`    | "Hiển thị từ 1 đến 10 trong 100…" |
+ * | `showSizeChanger` | `With dropdown`            | ô chọn "10 mỗi trang"             |
+ * | `showQuickJumper` | `With input`               | ô nhập "Đi tới … trang"           |
+ *
+ * `type` đặt tường minh vẫn THẮNG — cờ chỉ là lối tắt.
+ */
+describe('OlPagination — ba cờ show* nối vào bố cục có sẵn', () => {
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlPagination);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  it('không bật cờ nào thì vẫn là bố cục default', () => {
+    expect(dung({}).componentInstance.effectiveType()).toBe('default');
+  });
+
+  it('showInfo -> buttons-helper, và dòng chữ hiện ra thật', () => {
+    const f = dung({ showInfo: true, total: 100, pageSize: 10 });
+    expect(f.componentInstance.effectiveType()).toBe('buttons-helper');
+    // ĐỐI CHỨNG DƯƠNG: không chỉ đổi nhãn, chữ phải có mặt trong DOM
+    expect((f.nativeElement as HTMLElement).textContent).toContain('100');
+  });
+
+  it('showSizeChanger -> with-dropdown', () => {
+    expect(dung({ showSizeChanger: true }).componentInstance.effectiveType()).toBe('with-dropdown');
+  });
+
+  it('showQuickJumper -> with-input', () => {
+    expect(dung({ showQuickJumper: true }).componentInstance.effectiveType()).toBe('with-input');
+  });
+
+  it('type đặt tường minh THẮNG cờ', () => {
+    const f = dung({ type: 'arrows', showQuickJumper: true });
+    expect(f.componentInstance.effectiveType()).toBe('arrows');
   });
 });

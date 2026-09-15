@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { IconComponent } from '../../../../projects/olkit/src/lib/icon/icon.component';
+import { OlIcon } from '../../../../projects/olkit/src/lib/icon/icon.component';
 
 @Component({
   selector: 'app-colors',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './colors.html',
 })
 export class ColorsComponent {

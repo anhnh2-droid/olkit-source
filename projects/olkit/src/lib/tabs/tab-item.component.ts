@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TabsComponent } from './tabs.component';
+import { OlTabs } from './tabs.component';
 import { BadgeTheme } from '../badge/badge.component';
 
 let nextTabId = 0;
@@ -22,7 +22,7 @@ let nextTabId = 0;
     '[class]': 'hostClass()',
   },
 })
-export class TabItemComponent {
+export class OlTabItem {
   readonly tabId = input<string>(`ol-tab-${++nextTabId}`);
   readonly label = input<string>('');
   readonly title = input<string>(''); // fallback/alias for label
@@ -42,7 +42,7 @@ export class TabItemComponent {
   );
 
   private readonly parentTabs = inject(
-    forwardRef(() => TabsComponent),
+    forwardRef(() => OlTabs),
     { optional: true },
   );
 

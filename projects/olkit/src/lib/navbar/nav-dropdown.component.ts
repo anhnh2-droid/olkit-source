@@ -8,16 +8,16 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
+import { OlIcon } from '../icon/icon.component';
 
 @Component({
   selector: 'ol-nav-dropdown',
   standalone: true,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, OlIcon],
   templateUrl: './nav-dropdown.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NavDropdownComponent {
+export class OlNavDropdown {
   readonly label = input<string>('');
   readonly icon = input<string | null>(null);
   readonly alignRight = input<boolean>(false);

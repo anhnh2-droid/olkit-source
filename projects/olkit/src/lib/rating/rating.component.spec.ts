@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RatingComponent, type RatingType } from './rating.component';
+import { OlRating, type RatingType } from './rating.component';
 
 /**
  * Spec khoá màu stars của `ol-rating` theo Figma `ol-rating` (#1149:82444):
@@ -10,8 +10,8 @@ import { RatingComponent, type RatingType } from './rating.component';
  * viền. Nay trùng hex nên không lộ, nhưng tách ra là stars đổi màu theo viền.
  * Sao rỗng dùng `text-fg-disabled`.
  */
-describe('RatingComponent', () => {
-  let fixture: ComponentFixture<RatingComponent>;
+describe('OlRating', () => {
+  let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
   const stars = () => [...el.querySelectorAll('svg')] as SVGElement[];
@@ -22,8 +22,8 @@ describe('RatingComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [RatingComponent] }).compileComponents();
-    fixture = TestBed.createComponent(RatingComponent);
+    await TestBed.configureTestingModule({ imports: [OlRating] }).compileComponents();
+    fixture = TestBed.createComponent(OlRating);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -80,13 +80,13 @@ describe('RatingComponent', () => {
  * Màu nút số lấy từ Figma `ol-checkbox-radio-form` Type=Simple
  * (#1149:54756 Initial · #1149:54787 Hover · #1149:54818 Checked).
  */
-describe('RatingComponent — trục Type khớp Figma', () => {
-  let fixture: ComponentFixture<RatingComponent>;
+describe('OlRating — trục Type khớp Figma', () => {
+  let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [RatingComponent] }).compileComponents();
-    fixture = TestBed.createComponent(RatingComponent);
+    await TestBed.configureTestingModule({ imports: [OlRating] }).compileComponents();
+    fixture = TestBed.createComponent(OlRating);
     el = fixture.nativeElement as HTMLElement;
   });
 

@@ -3,10 +3,39 @@
     class="absolute w-3 h-3 bg-neutral-quaternary rounded-full mt-1.5 -inset-s-1.5 border border-buffer-medium"
   ></div>
   @if (date()) {
-    <time class="mb-1 text-sm font-normal leading-none text-fg-disabled">{{ date() }}</time>
+    <!--
+      Theo Figma `ol-timeline-item`: ngày là 12px Medium, màu text-heading —
+      CÙNG màu với tiêu đề (18px Semi Bold), phân cấp bằng cỡ chữ và độ đậm
+      chứ không bằng màu nhạt.
+
+      Mã cũ dùng `text-fg-disabled`, mà token đó ở chế độ tối TỐI ĐI
+      (#99a1af sáng -> #4a5565 tối) vì nó dành cho trạng thái vô hiệu. Đo
+      /timeline ở dark: tương phản 2,66 trên chuẩn 4,5 — ngày gần như đọc
+      không được, trong khi đây là chữ người dùng cần đọc.
+    -->
+    <time class="mb-1 text-xs font-medium leading-none text-heading">{{ date() }}</time>
   }
   @if (title()) {
-    <h3 class="text-lg font-semibold text-heading">{{ title() }}</h3>
+    @switch (headingLevel()) {
+      @case (1) {
+        <h1 class="text-lg font-semibold text-heading">{{ title() }}</h1>
+      }
+      @case (2) {
+        <h2 class="text-lg font-semibold text-heading">{{ title() }}</h2>
+      }
+      @case (4) {
+        <h4 class="text-lg font-semibold text-heading">{{ title() }}</h4>
+      }
+      @case (5) {
+        <h5 class="text-lg font-semibold text-heading">{{ title() }}</h5>
+      }
+      @case (6) {
+        <h6 class="text-lg font-semibold text-heading">{{ title() }}</h6>
+      }
+      @default {
+        <h3 class="text-lg font-semibold text-heading">{{ title() }}</h3>
+      }
+    }
   }
   <p class="mb-4 text-base font-normal text-body-subtle">
     <ng-content />

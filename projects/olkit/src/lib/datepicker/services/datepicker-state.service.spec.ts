@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { DatepickerStateService } from './datepicker-state.service';
+import { OlDatepickerStateService } from './datepicker-state.service';
 import { isSameDay, startOfDay } from '../utils/date-utils';
 
 /**
@@ -10,14 +10,14 @@ import { isSameDay, startOfDay } from '../utils/date-utils';
  * ngày→tháng→năm, xem trước dải khi rê chuột), nên sáu view con chỉ còn việc
  * hiển thị. Không đụng DOM, không đụng token màu.
  */
-describe('DatepickerStateService', () => {
-  let s: DatepickerStateService;
+describe('OlDatepickerStateService', () => {
+  let s: OlDatepickerStateService;
 
   const d = (y: number, m: number, day: number) => new Date(y, m - 1, day);
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [DatepickerStateService] });
-    s = TestBed.inject(DatepickerStateService);
+    TestBed.configureTestingModule({ providers: [OlDatepickerStateService] });
+    s = TestBed.inject(OlDatepickerStateService);
   });
 
   describe('khởi tạo', () => {

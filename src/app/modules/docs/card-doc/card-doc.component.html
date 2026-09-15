@@ -4,11 +4,10 @@
       class="text-xs font-bold uppercase tracking-wider text-fg-brand bg-brand-soft px-2.5 py-1 rounded-md"
       >CƠ BẢN</span
     >
-    <span class="text-xs text-body-subtle font-mono">Figma #13559:76418</span>
   </div>
 
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thẻ (Cards)</h1>
   <app-figma-link nodeId="13559:76418" />
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thẻ (Cards)</h1>
   <p class="text-base text-body leading-relaxed">
     Khung chứa gom một cụm nội dung liên quan thành một khối đọc được độc lập.
   </p>
@@ -128,7 +127,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-body">1. Mặc định (Default)</span>
-          <span class="text-[11px] text-fg-disabled font-mono">border-default shadow-xs</span>
+          <span class="text-[11px] text-body-subtle font-mono">border-default shadow-xs</span>
         </div>
         <ol-card [interactive]="true" padding="md" rounded="xl" shadow="xs">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
@@ -143,7 +142,9 @@
             Khảo sát sự biến thiên và vẽ đồ thị hàm số
           </h3>
           <p class="text-xs text-body-subtle mb-4 truncate">Thầy Nguyễn Văn Nam · Lớp 12A1</p>
-          <div class="flex items-center justify-between pt-3 border-t border-default/60">
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+          >
             <span class="text-xs text-body-subtle">Hạn: 23:59 Hôm nay</span>
             <ol-button size="sm">Làm bài</ol-button>
           </div>
@@ -154,7 +155,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-fg-brand">2. Di chuột (Hover State)</span>
-          <span class="text-[11px] text-fg-disabled font-mono">border-brand-subtle shadow-md</span>
+          <span class="text-[11px] text-body-subtle font-mono">border-brand-subtle shadow-md</span>
         </div>
         <ol-card
           padding="md"
@@ -173,7 +174,9 @@
             Dao động cơ & Sóng cơ học nâng cao
           </h3>
           <p class="text-xs text-body-subtle mb-4 truncate">Cô Trần Thu Hà · Lớp 12A2</p>
-          <div class="flex items-center justify-between pt-3 border-t border-default/60">
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+          >
             <span class="text-xs text-fg-danger font-medium">Còn 2 giờ</span>
             <ol-button size="sm">Nộp bài</ol-button>
           </div>
@@ -184,7 +187,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-fg-brand">3. Đã chọn (Selected)</span>
-          <span class="text-[11px] text-fg-disabled font-mono"
+          <span class="text-[11px] text-body-subtle font-mono"
             >bg-brand-softer border-2 border-brand</span
           >
         </div>
@@ -210,7 +213,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-body">4. Tiêu điểm (Focus)</span>
-          <span class="text-[11px] text-fg-disabled font-mono">border-2 border-brand</span>
+          <span class="text-[11px] text-body-subtle font-mono">border-2 border-brand</span>
         </div>
         <ol-card padding="md" rounded="xl" class="border-2! border-brand! ring-4 ring-brand-subtle">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
@@ -223,7 +226,9 @@
             Reading Comprehension & Grammar Practice
           </h3>
           <p class="text-xs text-body-subtle mb-4 truncate">Ms. Hoàng Yến · Lớp 12A3</p>
-          <div class="flex items-center justify-between pt-3 border-t border-default/60">
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+          >
             <span class="text-xs text-body-subtle">Hạn: 18/09/2026</span>
             <ol-button size="sm">Làm bài</ol-button>
           </div>
@@ -234,7 +239,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-body-subtle">5. Vô hiệu (Disabled)</span>
-          <span class="text-[11px] text-fg-disabled font-mono"
+          <span class="text-[11px] text-body-subtle font-mono"
             >opacity-55 bg-neutral-secondary</span
           >
         </div>
@@ -250,7 +255,7 @@
           </h3>
           <p class="text-xs text-body-subtle mb-4 truncate">Cô Phạm Thanh Hương · Lớp 12A1</p>
           <div class="flex items-center justify-between pt-3 border-t border-default">
-            <span class="text-xs text-fg-disabled">Đã hết hạn nộp</span>
+            <span class="text-xs text-body-subtle">Đã hết hạn nộp</span>
             <ol-button size="sm" [disabled]="true">Đã đóng</ol-button>
           </div>
         </ol-card>
@@ -260,7 +265,7 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-bold text-fg-brand">6. Trải nghiệm bấm chọn trực tiếp</span>
-          <span class="text-[11px] text-fg-disabled font-mono">Click to toggle</span>
+          <span class="text-[11px] text-body-subtle font-mono">Click to toggle</span>
         </div>
         <ol-card
           [selected]="selectedBtvnCard() === 99"
@@ -286,7 +291,9 @@
           <p class="text-xs text-body-subtle mb-4 truncate">
             Nhấn vào thẻ này để thử hiệu ứng chọn thẻ bài tập
           </p>
-          <div class="flex items-center justify-between pt-3 border-t border-default/60">
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+          >
             <span class="text-xs text-fg-brand font-medium">
               {{ selectedBtvnCard() === 99 ? '✓ Đã kích hoạt' : 'Nhấp để chọn' }}
             </span>
@@ -319,13 +326,15 @@
     >
       <div class="flex items-center gap-2 mb-2">
         <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
-        <span class="text-xs text-fg-disabled">45 bài học</span>
+        <span class="text-xs text-body-subtle">45 bài học</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Toán học nâng cao THPT Quốc Gia</h3>
       <p class="text-xs text-body mb-4 leading-relaxed line-clamp-2">
         Phương pháp giải nhanh trắc nghiệm 8+ và các dạng bài trọng tâm đề thi chính thức.
       </p>
-      <div class="flex items-center justify-between pt-3 border-t border-default/60">
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+      >
         <span class="text-base font-bold text-fg-brand">499.000đ</span>
         <ol-button size="sm">Đăng ký học</ol-button>
       </div>
@@ -338,13 +347,15 @@
     >
       <div class="flex items-center gap-2 mb-2">
         <ol-badge theme="success" size="sm">IELTS Intensive</ol-badge>
-        <span class="text-xs text-fg-disabled">Band 7.0+</span>
+        <span class="text-xs text-body-subtle">Band 7.0+</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Luyện thi IELTS Cấp tốc 30 ngày</h3>
       <p class="text-xs text-body mb-4 leading-relaxed line-clamp-2">
         Bộ đề thi thử thực chiến độc quyền kèm phân tích chi tiết lỗi sai thường gặp.
       </p>
-      <div class="flex items-center justify-between pt-3 border-t border-default/60">
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+      >
         <span class="text-base font-bold text-fg-brand">899.000đ</span>
         <ol-button size="sm">Đăng ký học</ol-button>
       </div>
@@ -357,13 +368,15 @@
     >
       <div class="flex items-center gap-2 mb-2">
         <ol-badge theme="warning" size="sm">Vật lý 12</ol-badge>
-        <span class="text-xs text-fg-disabled">Trọng tâm</span>
+        <span class="text-xs text-body-subtle">Trọng tâm</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Tổng ôn Vật lý 12 Toàn diện</h3>
       <p class="text-xs text-body mb-4 leading-relaxed line-clamp-2">
         Nắm chắc toàn bộ kiến thức 7 chương vật lý 12 và kỹ thuật bấm máy tính Casio.
       </p>
-      <div class="flex items-center justify-between pt-3 border-t border-default/60">
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-default/60"
+      >
         <span class="text-base font-bold text-fg-brand">399.000đ</span>
         <ol-button size="sm">Đăng ký học</ol-button>
       </div>
@@ -393,7 +406,7 @@
         Hệ thống lý thuyết cô đọng, bài tập tự luyện tương tác và phân tích chi tiết từng đáp án từ
         các chuyên gia giáo dục.
       </p>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3">
         <ol-button size="sm">Xem chi tiết</ol-button>
         <ol-button size="sm" [outline]="true">Học thử</ol-button>
       </div>
@@ -664,6 +677,6 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Card API Reference</h2>
-    <app-doc-api-table componentName="CardComponent (ol-card)" [properties]="cardApiProperties" />
+    <app-doc-api-table componentName="OlCard (ol-card)" [properties]="cardApiProperties" />
   </div>
 </div>

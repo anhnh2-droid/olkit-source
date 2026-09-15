@@ -62,9 +62,9 @@
                 "
               >
                 @if (step.effectiveState() === 'completed') {
-                  <ol-icon name="check" size="xs" color="white"></ol-icon>
+                  <ol-icon name="check" size="xs"></ol-icon>
                 } @else if (step.effectiveState() === 'error') {
-                  <ol-icon name="info-circle" size="xs" color="white"></ol-icon>
+                  <ol-icon name="info-circle" size="xs"></ol-icon>
                 } @else if (step.icon()) {
                   <ol-icon [name]="step.icon()!" size="xs"></ol-icon>
                 } @else {
@@ -88,6 +88,9 @@
                 >
                   {{ step.title() }}
                 </div>
+                @if (step.badge()) {
+                  <ol-badge size="sm" theme="brand" class="shrink-0">{{ step.badge() }}</ol-badge>
+                }
                 @if (step.effectiveSubtitle()) {
                   <div class="text-xs text-fg-disabled truncate">
                     {{ step.effectiveSubtitle() }}
@@ -156,7 +159,7 @@
               [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
             >
               @if (step.effectiveState() === 'completed') {
-                <ol-icon name="check" size="xs" color="white"></ol-icon>
+                <ol-icon name="check" size="xs"></ol-icon>
               } @else if (step.effectiveState() === 'error') {
                 <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
               } @else if (step.icon()) {
@@ -182,6 +185,9 @@
               >
                 {{ step.title() }}
               </div>
+              @if (step.badge()) {
+                <ol-badge size="sm" theme="brand" class="shrink-0">{{ step.badge() }}</ol-badge>
+              }
               @if (step.effectiveSubtitle()) {
                 <div class="text-xs text-fg-disabled mt-0.5">
                   {{ step.effectiveSubtitle() }}
@@ -250,7 +256,7 @@
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
-                    <ol-icon name="check" size="sm" color="white"></ol-icon>
+                    <ol-icon name="check" size="sm"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
                     <ol-icon name="info-circle" size="sm" color="danger"></ol-icon>
                   } @else if (step.icon()) {
@@ -282,7 +288,7 @@
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
-                    <ol-icon name="check" size="xs" color="white"></ol-icon>
+                    <ol-icon name="check" size="xs"></ol-icon>
                   } @else if (step.effectiveState() === 'error') {
                     <ol-icon name="info-circle" size="xs" color="danger"></ol-icon>
                   } @else {
@@ -308,6 +314,9 @@
                   >
                     {{ step.title() }}
                   </div>
+                  @if (step.badge()) {
+                    <ol-badge size="sm" theme="brand" class="shrink-0">{{ step.badge() }}</ol-badge>
+                  }
                   @if (step.effectiveSubtitle()) {
                     <div class="text-xs text-fg-disabled hidden md:block">
                       {{ step.effectiveSubtitle() }}

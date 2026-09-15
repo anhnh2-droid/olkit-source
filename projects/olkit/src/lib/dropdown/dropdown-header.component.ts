@@ -24,7 +24,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class DropdownHeaderComponent {
+export class OlDropdownHeader {
   readonly heading = input<string>('');
   readonly helperText = input<string>('');
 }

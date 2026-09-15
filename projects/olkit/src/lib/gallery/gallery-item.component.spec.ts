@@ -1,0 +1,79 @@
+import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+
+import { OlGalleryItem } from './gallery-item.component';
+
+/**
+ * `ol-gallery-item` khai **6 API** mà trước đây KHÔNG spec nào chạm — thư mục
+ * `gallery/` có spec nhưng chỉ phủ component cha.
+ *
+ * `src` là `input.required` nên KHÔNG có mặc định để rơi về. Chính chỗ này
+ * từng làm vỡ ảnh trên `/gallery`: playground bind `[src]` vào một khoá không
+ * có control nên truyền `undefined`, ra `src=""`, và binding còn đè cả thuộc
+ * tính `src=` tĩnh viết ngay bên cạnh.
+ */
+describe('OlGalleryItem', () => {
+  const ANH = 'https://picsum.photos/seed/olkit/600/600';
+
+  const dung = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlGalleryItem);
+    f.componentRef.setInput('src', ANH);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('src đi thẳng vào thẻ img', () => {
+    expect(dung({}).querySelector('img')?.getAttribute('src')).toBe(ANH);
+  });
+
+  it('alt phát ra thuộc tính alt', () => {
+    expect(dung({ alt: 'Lễ khai giảng' }).querySelector('img')?.getAttribute('alt')).toBe(
+      'Lễ khai giảng',
+    );
+  });
+
+  it('ảnh tải lười để không chặn hiển thị trang', () => {
+    expect(dung({}).querySelector('img')?.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('không có title lẫn subtitle thì KHÔNG sinh lớp phủ rỗng', () => {
+    const khong = dung({});
+    expect(khong.querySelectorAll('div').length).toBe(1);
+    // ĐỐI CHỨNG DƯƠNG: có title thì lớp phủ xuất hiện và mang đúng chữ
+    const co = dung({ title: 'Khai giảng' });
+    expect(co.querySelectorAll('div').length).toBeGreaterThan(1);
+    expect(co.textContent).toContain('Khai giảng');
+  });
+
+  it('chỉ có subtitle cũng đủ dựng lớp phủ', () => {
+    expect(dung({ subtitle: '12/09/2026' }).textContent).toContain('12/09/2026');
+  });
+
+  it('bấm vào ảnh phát itemClick đúng một lần', () => {
+    const f = TestBed.createComponent(OlGalleryItem);
+    f.componentRef.setInput('src', ANH);
+    f.detectChanges();
+    let dem = 0;
+    f.componentInstance.itemClick.subscribe(() => dem++);
+    (f.nativeElement as HTMLElement).querySelector('div')!.click();
+    expect(dem).toBe(1);
+  });
+
+  /**
+   * Bốn tỉ lệ đi qua `[class.X]`. `aspect-3/4` có dấu `/` trong TÊN class —
+   * Angular cắt tên ở dấu CHẤM (`[class.h-1.5]` ra `h-1`), dấu `/` thì không,
+   * nhưng đáng khoá lại vì trông giống hệt cái bẫy đã mắc.
+   */
+  it('mỗi tỉ lệ ra đúng một class, và các tỉ lệ loại trừ nhau', () => {
+    const cls = (r: string) => [...(dung({ ratio: r }).firstElementChild?.classList ?? [])];
+    expect(cls('square')).toContain('aspect-square');
+    expect(cls('video')).toContain('aspect-video');
+    expect(cls('portrait')).toContain('aspect-3/4');
+    // `auto` không tô tỉ lệ nào
+    const auto = cls('auto');
+    expect(auto.filter((c) => c.startsWith('aspect-'))).toEqual([]);
+    // và square không kéo theo class của video
+    expect(cls('square')).not.toContain('aspect-video');
+  });
+});

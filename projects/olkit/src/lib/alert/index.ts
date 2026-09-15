@@ -1,1 +1,1 @@
-export * from './ol-alert.component';
+export * from './alert.component';

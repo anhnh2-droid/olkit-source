@@ -58,7 +58,8 @@
     @if (control() === 'radio') {
       <span class="size-2 rounded-full bg-white"></span>
     } @else {
-      <ol-icon name="check" size="sm" />
+      <!-- Nền ô là `bg-brand` đặc; không khai color thì icon kế thừa text-body và tàng hình. -->
+      <ol-icon name="check" size="sm" color="white" />
     }
   }
 </ng-template>

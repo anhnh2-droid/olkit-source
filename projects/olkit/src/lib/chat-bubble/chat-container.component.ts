@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './chat-container.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ChatContainerComponent {
+export class OlChatContainer {
   readonly title = input<string>('Hội thoại trực tuyến');
   readonly status = input<string>('Đang hoạt động');
 }

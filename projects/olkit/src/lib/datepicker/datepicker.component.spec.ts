@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DatepickerComponent } from './datepicker.component';
+import { OlDatepicker } from './datepicker.component';
 
 /**
  * Spec khoá `ol-datepicker` (Figma trang ⤷ Datepicker).
@@ -10,8 +10,8 @@ import { DatepickerComponent } from './datepicker.component';
  *
  * Khả năng khoá qua Reactive Forms được kiểm riêng ở `forms/cva-disabled.spec`.
  */
-describe('DatepickerComponent', () => {
-  let fixture: ComponentFixture<DatepickerComponent>;
+describe('OlDatepicker', () => {
+  let fixture: ComponentFixture<OlDatepicker>;
   let el: HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -20,8 +20,8 @@ describe('DatepickerComponent', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [DatepickerComponent] }).compileComponents();
-    fixture = TestBed.createComponent(DatepickerComponent);
+    await TestBed.configureTestingModule({ imports: [OlDatepicker] }).compileComponents();
+    fixture = TestBed.createComponent(OlDatepicker);
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });

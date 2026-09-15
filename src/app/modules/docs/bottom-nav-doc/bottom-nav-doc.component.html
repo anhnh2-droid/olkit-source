@@ -1,9 +1,11 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="208:15901" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">
       Bottom Navigation (Thanh điều hướng dưới)
     </h1>
-    <app-figma-link nodeId="208:15901" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Thanh điều hướng đáy theo chuẩn thiết kế Figma 208:15901, bao gồm các biến thể di động (Default,
@@ -140,7 +142,7 @@
             [class]="
               activeDefaultTab() === 'materials'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="wallet" size="md"></ol-icon>
@@ -153,7 +155,7 @@
             [class]="
               activeDefaultTab() === 'classes'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="bookmark" size="md"></ol-icon>
@@ -166,7 +168,7 @@
             [class]="
               activeDefaultTab() === 'assignments'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="bookmark" size="md"></ol-icon>
@@ -179,7 +181,7 @@
             [class]="
               activeDefaultTab() === 'profile'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="user-circle" size="md"></ol-icon>
@@ -203,7 +205,7 @@
             [class]="
               activeBorderedTab() === 'materials'
                 ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="wallet" size="md"></ol-icon>
@@ -216,7 +218,7 @@
             [class]="
               activeBorderedTab() === 'classes'
                 ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="bookmark" size="md"></ol-icon>
@@ -229,7 +231,7 @@
             [class]="
               activeBorderedTab() === 'assignments'
                 ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="bookmark" size="md"></ol-icon>
@@ -242,7 +244,7 @@
             [class]="
               activeBorderedTab() === 'profile'
                 ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
           >
             <ol-icon name="user-circle" size="md"></ol-icon>
@@ -266,7 +268,7 @@
             [class]="
               activeActionTab() === 'home'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
             title="Trang chủ"
           >
@@ -279,7 +281,7 @@
             [class]="
               activeActionTab() === 'wallet'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
             title="Học liệu"
           >
@@ -302,7 +304,7 @@
             [class]="
               activeActionTab() === 'adjust'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
             title="Tuỳ chỉnh"
           >
@@ -315,7 +317,7 @@
             [class]="
               activeActionTab() === 'messages'
                 ? 'text-fg-brand font-semibold'
-                : 'text-body-subtle hover:text-heading dark:text-fg-disabled'
+                : 'text-body-subtle hover:text-heading'
             "
             title="Tin nhắn"
           >
@@ -334,14 +336,14 @@
         >
           <button
             type="button"
-            class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+            class="p-2 text-body-subtle hover:text-heading cursor-pointer"
             title="Tạo mới"
           >
             <ol-icon name="file" size="md"></ol-icon>
           </button>
           <button
             type="button"
-            class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+            class="p-2 text-body-subtle hover:text-heading cursor-pointer"
             title="Đánh dấu"
           >
             <ol-icon name="bookmark" size="md"></ol-icon>
@@ -374,14 +376,14 @@
 
           <button
             type="button"
-            class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+            class="p-2 text-body-subtle hover:text-heading cursor-pointer"
             title="Cài đặt"
           >
             <ol-icon name="cog" size="md"></ol-icon>
           </button>
           <button
             type="button"
-            class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+            class="p-2 text-body-subtle hover:text-heading cursor-pointer"
             title="Tài khoản"
           >
             <ol-icon name="user-circle" size="md"></ol-icon>
@@ -441,14 +443,14 @@
           <div class="flex items-center justify-between pt-1 border-t border-default">
             <button
               type="button"
-              class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              class="p-2 text-body-subtle hover:text-heading cursor-pointer"
               aria-label="Ví"
             >
               <ol-icon name="wallet" size="md"></ol-icon>
             </button>
             <button
               type="button"
-              class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              class="p-2 text-body-subtle hover:text-heading cursor-pointer"
               aria-label="Đã lưu"
             >
               <ol-icon name="bookmark" size="md"></ol-icon>
@@ -462,14 +464,14 @@
             </button>
             <button
               type="button"
-              class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              class="p-2 text-body-subtle hover:text-heading cursor-pointer"
               aria-label="Cài đặt"
             >
               <ol-icon name="cog" size="md"></ol-icon>
             </button>
             <button
               type="button"
-              class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled cursor-pointer"
+              class="p-2 text-body-subtle hover:text-heading cursor-pointer"
               aria-label="Tài khoản"
             >
               <ol-icon name="user-circle" size="md"></ol-icon>
@@ -585,7 +587,7 @@
             <div class="text-xs sm:text-sm font-semibold text-heading truncate">
               Hướng dẫn nhanh trong 20 phút
             </div>
-            <div class="text-2xs text-fg-disabled truncate">Khóa ôn thi THPT Quốc Gia môn Toán</div>
+            <div class="text-2xs text-body-subtle truncate">Khóa ôn thi THPT Quốc Gia môn Toán</div>
           </div>
         </div>
 
@@ -594,7 +596,7 @@
           <div class="flex items-center gap-4 sm:gap-6">
             <button
               type="button"
-              class="text-fg-disabled hover:text-body cursor-pointer"
+              class="text-body-subtle hover:text-body cursor-pointer"
               title="Trộn"
             >
               <ol-icon name="shuffle" size="sm"></ol-icon>
@@ -623,7 +625,7 @@
             </button>
             <button
               type="button"
-              class="text-fg-disabled hover:text-body cursor-pointer"
+              class="text-body-subtle hover:text-body cursor-pointer"
               title="Lặp lại"
             >
               <ol-icon name="refresh" size="sm"></ol-icon>
@@ -641,7 +643,7 @@
         </div>
 
         <!-- Phải: Tiện ích bài giảng -->
-        <div class="hidden md:flex items-center gap-3 text-fg-disabled shrink-0">
+        <div class="hidden md:flex items-center gap-3 text-body-subtle shrink-0">
           <button type="button" class="hover:text-body cursor-pointer" title="Danh sách phát">
             <ol-icon name="list" size="sm"></ol-icon>
           </button>
@@ -665,7 +667,7 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Bottom Nav API Reference</h2>
     <app-doc-api-table
-      componentName="BottomNavComponent (ol-bottom-nav)"
+      componentName="OlBottomNav (ol-bottom-nav)"
       [properties]="bottomNavApiProperties"
     />
   </div>
@@ -673,7 +675,7 @@
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Bottom Nav Item API Reference</h2>
     <app-doc-api-table
-      componentName="BottomNavItemComponent (ol-bottom-nav-item)"
+      componentName="OlBottomNavItem (ol-bottom-nav-item)"
       [properties]="bottomNavItemApiProperties"
     />
   </div>

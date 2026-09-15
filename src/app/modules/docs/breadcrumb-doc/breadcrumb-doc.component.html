@@ -1,10 +1,12 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="3284:24206" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <span class="text-xs font-semibold uppercase tracking-wider text-fg-brand">ĐIỀU HƯỚNG</span>
   </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Đường dẫn (Breadcrumbs)</h1>
-    <app-figma-link nodeId="3284:24206" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Chỉ vị trí người dùng đang đứng trong cây nội dung.
@@ -25,8 +27,8 @@
     [variant]="$any(pgState()['variant'])"
     [separator]="$any(pgState()['separator'])"
   >
-    <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-    <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+    <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
     <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>
   </ol-breadcrumb>
 </app-doc-playground>
@@ -99,9 +101,9 @@
           Type = Default (Figma #1148:31318)
         </h3>
         <ol-breadcrumb variant="default">
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Học sinh</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -111,9 +113,9 @@
           Type = Background (Figma #1148:31343)
         </h3>
         <ol-breadcrumb variant="background">
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/exercises">Bài tập</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/students">Học sinh</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Học sinh</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Tất cả học sinh</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -129,9 +131,9 @@
   >
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
-        <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/database">Cơ sở dữ liệu</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Cài đặt</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Cơ sở dữ liệu</ol-breadcrumb-item>
         <li class="inline-flex items-center">
           <ol-button size="xs" color="tertiary">
             <ol-icon leftIcon name="database" size="xs" />
@@ -162,8 +164,8 @@
         </ol-button-group>
 
         <ol-breadcrumb>
-          <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
-          <ol-breadcrumb-item href="/settings">Cài đặt</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Cài đặt</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Cài đặt tài khoản</ol-breadcrumb-item>
         </ol-breadcrumb>
       </div>
@@ -208,8 +210,8 @@
   >
     <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
       <ol-breadcrumb>
-        <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
-        <ol-breadcrumb-item href="/dev">phát triển</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">onluyen.vn</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">phát triển</ol-breadcrumb-item>
         <ol-breadcrumb-item [current]="true">Vấn đề #312</ol-breadcrumb-item>
 
         <li class="inline-flex items-center gap-2 ml-1">
@@ -259,7 +261,7 @@
 
         <!-- Active -->
         <div class="p-4 rounded-md bg-neutral-secondary/60 border border-default space-y-2">
-          <span class="text-xs font-bold text-fg-disabled uppercase"
+          <span class="text-xs font-bold text-body-subtle uppercase"
             >Status = Active (Trang hiện tại)</span
           >
           <div class="flex items-center gap-1.5 text-sm text-body-subtle font-medium">
@@ -287,14 +289,14 @@
     >
       <ng-template #cell let-bienThe let-ngan="col">
         <ol-breadcrumb [variant]="$any(bienThe)" [separator]="$any(ngan)">
-          <ol-breadcrumb-item href="/">Trang chủ</ol-breadcrumb-item>
+          <ol-breadcrumb-item href="#">Trang chủ</ol-breadcrumb-item>
           <ol-breadcrumb-item [current]="true">Bài tập</ol-breadcrumb-item>
         </ol-breadcrumb>
       </ng-template>
     </app-doc-variant-matrix>
 
     <app-doc-api-table
-      componentName="BreadcrumbComponent (ol-breadcrumb)"
+      componentName="OlBreadcrumb (ol-breadcrumb)"
       [properties]="breadcrumbApiProperties"
     />
   </div>
@@ -304,7 +306,7 @@
       Breadcrumb Item Component API (ol-breadcrumb-item)
     </h2>
     <app-doc-api-table
-      componentName="BreadcrumbItemComponent (ol-breadcrumb-item)"
+      componentName="OlBreadcrumbItem (ol-breadcrumb-item)"
       [properties]="breadcrumbItemApiProperties"
     />
   </div>

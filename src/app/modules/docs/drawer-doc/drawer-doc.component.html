@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="13261:80923" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Ngăn kéo (Drawer)</h1>
-    <app-figma-link nodeId="13261:80923" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Bảng trượt ra từ một cạnh màn hình, dùng cho bộ lọc, biểu mẫu phụ hoặc menu điều hướng trên
@@ -153,18 +155,12 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>
-    <app-doc-api-table componentName="DrawerComponent (ol-drawer)" [properties]="drawerApi" />
+    <app-doc-api-table componentName="OlDrawer (ol-drawer)" [properties]="drawerApi" />
   </div>
   <div>
-    <app-doc-api-table
-      componentName="DrawerHeaderComponent (ol-drawer-header)"
-      [properties]="headerApi"
-    />
+    <app-doc-api-table componentName="OlDrawerHeader (ol-drawer-header)" [properties]="headerApi" />
   </div>
   <div>
-    <app-doc-api-table
-      componentName="DrawerFooterComponent (ol-drawer-footer)"
-      [properties]="footerApi"
-    />
+    <app-doc-api-table componentName="OlDrawerFooter (ol-drawer-footer)" [properties]="footerApi" />
   </div>
 </div>

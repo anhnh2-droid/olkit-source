@@ -1,7 +1,9 @@
 <header class="mb-8">
+  <div class="mb-2">
+    <app-figma-link nodeId="1149:54339" />
+  </div>
   <div class="flex items-center gap-3 mb-2">
     <h1 class="text-3xl font-extrabold tracking-tight text-heading">Thanh trượt (Range slider)</h1>
-    <app-figma-link nodeId="1149:54339" />
   </div>
   <p class="text-base text-body leading-relaxed">
     Thanh trượt điều chỉnh giá trị số liên tục hoặc theo bước nhảy (Step). Hỗ trợ thanh trượt đơn
@@ -157,9 +159,6 @@
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Range Slider API Reference</h2>
-    <app-doc-api-table
-      componentName="RangeComponent (ol-range)"
-      [properties]="rangeApiProperties"
-    />
+    <app-doc-api-table componentName="OlRange (ol-range)" [properties]="rangeApiProperties" />
   </div>
 </div>

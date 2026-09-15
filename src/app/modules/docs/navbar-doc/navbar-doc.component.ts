@@ -7,14 +7,14 @@ import {
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
-  NavbarComponent,
-  NavbarItemComponent,
-  NavDropdownComponent,
-  DropdownItemComponent,
-  AvatarComponent,
-  BadgeComponent,
-  ButtonComponent,
-  IconComponent,
+  OlNavbar,
+  OlNavbarItem,
+  OlNavDropdown,
+  OlDropdownItem,
+  OlAvatar,
+  OlBadge,
+  OlButton,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -28,14 +28,14 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    DropdownItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    ButtonComponent,
-    IconComponent,
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlDropdownItem,
+    OlAvatar,
+    OlBadge,
+    OlButton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -74,7 +74,7 @@ export class NavbarDocComponent {
     <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
     <div>
       <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-      <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
+      <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
     </div>
   </div>
 
@@ -98,7 +98,7 @@ export class NavbarDocComponent {
 
   <!-- 3. Actions Slot (Notification + User Dropdown) -->
   <div slot="actions" class="flex items-center gap-3">
-    <button type="button" class="relative p-2 text-body-subtle hover:text-heading dark:text-fg-disabled rounded-md hover:bg-neutral-tertiary">
+    <button type="button" class="relative p-2 text-body-subtle hover:text-heading rounded-md hover:bg-neutral-tertiary">
       <ol-icon name="bell" size="sm"></ol-icon>
       <span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-2xs font-bold text-white">3</span>
     </button>
@@ -108,14 +108,14 @@ export class NavbarDocComponent {
         <ol-avatar text="HL" size="sm"></ol-avatar>
         <div class="hidden sm:block text-left">
           <div class="text-xs font-bold text-heading">Hoàng Long</div>
-          <div class="text-2xs text-fg-disabled">Giáo viên Toán</div>
+          <div class="text-2xs text-body-subtle">Giáo viên Toán</div>
         </div>
         <ol-icon name="chevron-down" size="xs" class="text-fg-disabled"></ol-icon>
       </div>
 
       <div class="px-4 py-2.5 border-b border-default">
         <div class="text-xs font-semibold text-heading">Hoàng Long</div>
-        <div class="text-xs text-fg-disabled">long.nh@onluyen.vn</div>
+        <div class="text-xs text-body-subtle">long.nh@onluyen.vn</div>
       </div>
       <ol-dropdown-item icon="user">Hồ sơ cá nhân</ol-dropdown-item>
       <ol-dropdown-item icon="cog">Cài đặt tài khoản</ol-dropdown-item>
@@ -130,7 +130,7 @@ export class NavbarDocComponent {
     <ol-avatar text="HL" size="base"></ol-avatar>
     <div>
       <div class="text-sm font-semibold text-heading">Hoàng Long</div>
-      <div class="text-xs text-fg-disabled">long.nh@onluyen.vn (Giáo viên)</div>
+      <div class="text-xs text-body-subtle">long.nh@onluyen.vn (Giáo viên)</div>
     </div>
   </div>
 
@@ -150,7 +150,7 @@ export class NavbarDocComponent {
         <ol-icon
           name="chevron-down"
           size="xs"
-          class="text-fg-disabled transition-transform duration-200"
+          class="text-body-subtle transition-transform duration-200"
           [class.rotate-180]="isMobileCoursesExpanded()"
         ></ol-icon>
       </button>
@@ -194,26 +194,26 @@ export class NavbarDocComponent {
 
   readonly standardNavbarTs = `import { Component, signal } from '@angular/core';
 import { 
-  NavbarComponent, 
-  NavbarItemComponent, 
-  NavDropdownComponent, 
-  DropdownItemComponent, 
-  AvatarComponent, 
-  BadgeComponent, 
-  IconComponent 
+  OlNavbar, 
+  OlNavbarItem, 
+  OlNavDropdown, 
+  OlDropdownItem, 
+  OlAvatar, 
+  OlBadge, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-standard',
   standalone: true,
   imports: [
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    DropdownItemComponent,
-    AvatarComponent,
-    BadgeComponent,
-    IconComponent
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlDropdownItem,
+    OlAvatar,
+    OlBadge,
+    OlIcon
   ],
   templateUrl: './navbar-standard.component.html'
 })
@@ -245,7 +245,7 @@ export class NavbarStandardComponent {
 
   <!-- 2. Search Field -->
   <div class="relative w-full">
-    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-disabled">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle">
       <ol-icon name="search" size="sm"></ol-icon>
     </div>
     <input
@@ -277,7 +277,7 @@ export class NavbarStandardComponent {
         <ol-icon
           name="chevron-down"
           size="xs"
-          class="text-fg-disabled transition-transform duration-200"
+          class="text-body-subtle transition-transform duration-200"
           [class.rotate-180]="isMobileExercisesExpanded()"
         ></ol-icon>
       </button>
@@ -316,12 +316,12 @@ export class NavbarStandardComponent {
 </div>`;
 
   readonly mobileMenuDefaultTs = `import { Component } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-menu-default',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './mobile-menu-default.component.html'
 })
 export class MobileMenuDefaultComponent {}`;
@@ -335,7 +335,7 @@ export class MobileMenuDefaultComponent {}`;
       <ol-avatar text="MA" size="sm"></ol-avatar>
       <div>
         <div class="text-xs font-bold text-heading leading-tight">Nguyễn Minh Anh</div>
-        <div class="text-xs text-fg-disabled">giaovien@onluyen.vn</div>
+        <div class="text-xs text-body-subtle">giaovien@onluyen.vn</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5">
@@ -350,7 +350,7 @@ export class MobileMenuDefaultComponent {}`;
 
   <!-- 2. Search Field -->
   <div class="relative w-full">
-    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-disabled">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle">
       <ol-icon name="search" size="sm"></ol-icon>
     </div>
     <input
@@ -383,7 +383,7 @@ export class MobileMenuDefaultComponent {}`;
         <ol-icon
           name="chevron-down"
           size="xs"
-          class="text-fg-disabled transition-transform duration-200"
+          class="text-body-subtle transition-transform duration-200"
           [class.rotate-180]="isMobileBorderedCoursesExpanded()"
         ></ol-icon>
       </button>
@@ -432,12 +432,12 @@ export class MobileMenuDefaultComponent {}`;
 </div>`;
 
   readonly mobileMenuBorderedTs = `import { Component, signal } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-mobile-menu-bordered',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './mobile-menu-bordered.component.html'
 })
 export class MobileMenuBorderedComponent {
@@ -488,12 +488,12 @@ export class MobileMenuBorderedComponent {
 </div>`;
 
   readonly tabletNavbarTs = `import { Component } from '@angular/core';
-import { AvatarComponent, IconComponent } from '@edmicro/olkit';
+import { OlAvatar, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-tablet',
   standalone: true,
-  imports: [AvatarComponent, IconComponent],
+  imports: [OlAvatar, OlIcon],
   templateUrl: './navbar-tablet.component.html'
 })
 export class NavbarTabletComponent {}`;
@@ -531,7 +531,7 @@ export class NavbarTabletComponent {}`;
       <button type="button" class="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand shadow-xs">
         Nâng cấp PRO
       </button>
-      <button type="button" aria-label="Mở menu" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary dark:text-fg-disabled">
+      <button type="button" aria-label="Mở menu" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary">
         <ol-icon name="menu" size="md"></ol-icon>
       </button>
     </div>
@@ -539,12 +539,12 @@ export class NavbarTabletComponent {}`;
 </div>`;
 
   readonly centeredLogoNavbarTs = `import { Component } from '@angular/core';
-import { IconComponent } from '@edmicro/olkit';
+import { OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-centered-logo',
   standalone: true,
-  imports: [IconComponent],
+  imports: [OlIcon],
   templateUrl: './navbar-centered-logo.component.html'
 })
 export class NavbarCenteredLogoComponent {}`;
@@ -606,22 +606,22 @@ export class NavbarCenteredLogoComponent {}`;
 
   readonly megaMenuNavbarTs = `import { Component } from '@angular/core';
 import { 
-  NavbarComponent, 
-  NavbarItemComponent, 
-  NavDropdownComponent, 
-  ButtonComponent, 
-  IconComponent 
+  OlNavbar, 
+  OlNavbarItem, 
+  OlNavDropdown, 
+  OlButton, 
+  OlIcon 
 } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-mega-menu',
   standalone: true,
   imports: [
-    NavbarComponent,
-    NavbarItemComponent,
-    NavDropdownComponent,
-    ButtonComponent,
-    IconComponent
+    OlNavbar,
+    OlNavbarItem,
+    OlNavDropdown,
+    OlButton,
+    OlIcon
   ],
   templateUrl: './navbar-mega-menu.component.html'
 })
@@ -655,12 +655,12 @@ export class NavbarMegaMenuComponent {}`;
 </div>`;
 
   readonly floatingNavbarTs = `import { Component } from '@angular/core';
-import { NavbarComponent, NavbarItemComponent, ButtonComponent } from '@edmicro/olkit';
+import { OlNavbar, OlNavbarItem, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-navbar-floating',
   standalone: true,
-  imports: [NavbarComponent, NavbarItemComponent, ButtonComponent],
+  imports: [OlNavbar, OlNavbarItem, OlButton],
   templateUrl: './navbar-floating.component.html'
 })
 export class NavbarFloatingComponent {}`;
@@ -768,7 +768,17 @@ export class NavbarFloatingComponent {}`;
       value: 'Tìm bài tập…',
       default: 'Tìm kiếm toàn cục',
     },
+    { name: 'brandLogo', type: 'icon', value: '', default: '' },
+    { name: 'isCollapsed', type: 'boolean', value: true, default: true },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

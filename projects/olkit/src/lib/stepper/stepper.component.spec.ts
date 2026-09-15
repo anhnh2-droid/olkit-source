@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { StepItemComponent, type StepState } from './step-item.component';
-import { StepperComponent, type StepperVariant } from './stepper.component';
+import { By } from '@angular/platform-browser';
+import { OlStepItem, type StepState } from './step-item.component';
+import { OlStepper, type StepperVariant } from './stepper.component';
 
 /**
  * Spec khoá TOKEN màu của stepper theo Figma `ol-stepper` (#1149:84064) và
@@ -20,7 +21,7 @@ import { StepperComponent, type StepperVariant } from './stepper.component';
  */
 @Component({
   standalone: true,
-  imports: [StepperComponent, StepItemComponent],
+  imports: [OlStepper, OlStepItem],
   template: `
     <ol-stepper [currentStep]="step()" [variant]="variant()">
       <ol-step-item title="Một" [state]="state1()" />
@@ -36,7 +37,7 @@ class HostTest {
   readonly state2 = signal<StepState | null>(null);
 }
 
-describe('StepperComponent — token màu theo Figma', () => {
+describe('OlStepper — token màu theo Figma', () => {
   let fixture: ComponentFixture<HostTest>;
   let host: HostTest;
 
@@ -155,5 +156,115 @@ describe('StepperComponent — token màu theo Figma', () => {
     host.variant.set('default');
     fixture.detectChanges();
     expect(stepperClasses()).toContain('bg-brand');
+  });
+});
+
+/**
+ * `badge` trên `ol-step-item` là input KHAI RA MÀ KHÔNG AI ĐỌC — bảng API docs
+ * cũng không công bố, docs không truyền, và Figma `ol-step-item` #1149:84155
+ * khai `Text`/`Icon`/`Helper text`/`Number`/`Type`/`State` chứ KHÔNG có Badge.
+ *
+ * Chú ý đừng lẫn với `Number` của Figma: đó là con số THỨ TỰ nằm trong vòng
+ * tròn 36px thay cho icon, và template đã render sẵn qua `{{ i + 1 }}`.
+ * `badge` là nhãn phụ gắn cạnh tiêu đề bước (ví dụ "Mới", "2 việc").
+ *
+ * Figma chưa vẽ, nên đây là chiều MÃ ĐI TRƯỚC. Dùng `ol-badge` thật, không vẽ
+ * lại hình dạng huy hiệu.
+ */
+describe('OlStepper — badge trên từng bước', () => {
+  @Component({
+    standalone: true,
+    imports: [OlStepper, OlStepItem],
+    template: `
+      <ol-stepper>
+        <ol-step-item title="Nhập thông tin" [badge]="b1" />
+        <ol-step-item title="Xác nhận" />
+      </ol-stepper>
+    `,
+  })
+  class Chu {
+    b1: string | null = 'Mới';
+  }
+
+  const dung = (b1: string | null) => {
+    const f = TestBed.createComponent(Chu);
+    f.componentInstance.b1 = b1;
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('bước có badge thì render ol-badge thật, đúng chữ', () => {
+    const el = dung('Mới');
+    const bd = el.querySelectorAll('ol-badge');
+    expect(bd.length).toBe(1);
+    expect(bd[0].textContent).toContain('Mới');
+  });
+
+  it('bước không có badge thì không sinh thẻ rỗng', () => {
+    const el = dung(null);
+    expect(el.querySelectorAll('ol-badge').length).toBe(0);
+    // ĐỐI CHỨNG DƯƠNG: các bước vẫn render, chữ vẫn còn
+    expect(el.textContent).toContain('Xác nhận');
+  });
+});
+
+/**
+ * Icon `check`/`info-circle` khai `color="white"` nhưng nền của chúng là
+ * `bg-brand-softer` (#F5F8FF) và `bg-danger-soft` — **nền NHẠT**. Đo
+ * `/stepper`: 20 icon tương phản **1.06**, trắng trên gần-trắng.
+ *
+ * Cặp class nền/chữ ngay trên đó đã đúng (`text-fg-brand-strong`,
+ * `text-fg-danger-strong`); chỉ icon bị ép trắng rời rạc. Bỏ `color` để icon
+ * kế thừa `currentColor` của cha — một nguồn quyết định màu, như nhánh
+ * `step.icon()` bên dưới vốn đã làm.
+ */
+describe('OlStepper — icon trên nền NHẠT không được ép trắng', () => {
+  @Component({
+    standalone: true,
+    imports: [OlStepper, OlStepItem],
+    template: `
+      <ol-stepper [currentStep]="1">
+        <ol-step-item title="Xong" />
+        <ol-step-item title="Đang làm" />
+      </ol-stepper>
+    `,
+  })
+  class Chu {}
+
+  it('biến thể mặc định: icon KHÔNG ép trắng (nền bg-brand-softer nhạt)', () => {
+    const f = TestBed.createComponent(Chu);
+    f.detectChanges();
+    const ic = f.debugElement
+      .queryAll(By.css('ol-icon'))
+      .map((d) => (d.componentInstance as { color: () => string }).color());
+    // ĐỐI CHỨNG DƯƠNG: phải có icon để đo
+    expect(ic.length).toBeGreaterThan(0);
+    expect(ic.filter((c) => c === 'white')).toEqual([]);
+  });
+
+  /**
+   * Biến thể `with-dots` là ngoại lệ DUY NHẤT được giữ `color="white"`: chấm
+   * `completed` dùng nền `bg-brand` ĐẶC, không phải `bg-brand-softer`. Khoá
+   * lại để lần dọn sau không xoá nhầm.
+   */
+  it('biến thể with-dots: chấm completed nền ĐẶC nên icon vẫn trắng', () => {
+    @Component({
+      standalone: true,
+      imports: [OlStepper, OlStepItem],
+      template: `
+        <ol-stepper variant="with-dots" [currentStep]="1">
+          <ol-step-item title="Xong" />
+          <ol-step-item title="Đang làm" />
+        </ol-stepper>
+      `,
+    })
+    class ChuDots {}
+    const f = TestBed.createComponent(ChuDots);
+    f.detectChanges();
+    const ic = f.debugElement
+      .queryAll(By.css('ol-icon'))
+      .map((d) => (d.componentInstance as { color: () => string }).color());
+    expect(ic.length).toBeGreaterThan(0);
+    expect(ic).toContain('white');
   });
 });

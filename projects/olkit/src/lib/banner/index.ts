@@ -1,1 +1,1 @@
-export * from './ol-banner.component';
+export * from './banner.component';

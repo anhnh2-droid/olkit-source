@@ -6,15 +6,15 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-  OlSpeedDialComponent,
-  OlSpeedDialItemComponent,
+  OlSpeedDial,
+  OlSpeedDialItem,
   SpeedDialAction,
   SpeedDialDirection,
   SpeedDialType,
   SpeedDialTrigger,
   SpeedDialColor,
   OlToastService,
-  IconComponent,
+  OlIcon,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -29,14 +29,14 @@ import {
   imports: [
     CommonModule,
     FormsModule,
-    OlSpeedDialComponent,
-    OlSpeedDialItemComponent,
+    OlSpeedDial,
+    OlSpeedDialItem,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
-    IconComponent,
+    OlIcon,
   ],
   templateUrl: './speed-dial-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -130,12 +130,12 @@ export class SpeedDialDocComponent {
 ></ol-speed-dial>`;
 
   readonly basicTs = `import { Component, inject } from '@angular/core';
-import { OlSpeedDialComponent, SpeedDialAction, OlToastService } from '@edmicro/olkit';
+import { OlSpeedDial, SpeedDialAction, OlToastService } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-speed-dial-basic-demo',
   standalone: true,
-  imports: [OlSpeedDialComponent],
+  imports: [OlSpeedDial],
   templateUrl: './speed-dial-basic-demo.html',
 })
 export class SpeedDialBasicDemoComponent {
@@ -330,7 +330,19 @@ export class SpeedDialBasicDemoComponent {
     { name: 'ariaLabel', type: 'text', value: 'Mở menu hành động', default: 'Mở menu hành động' },
     { name: 'disabled', type: 'boolean', value: false, default: false },
     { name: 'tooltip', type: 'text', value: '', default: '' },
+    { name: 'isOpen', type: 'boolean', value: false, default: false },
+    { name: 'backdrop', type: 'boolean', value: false, default: false },
+    { name: 'closeOnClickOutside', type: 'boolean', value: true, default: true },
+    { name: 'closeOnEscape', type: 'boolean', value: true, default: true },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 }

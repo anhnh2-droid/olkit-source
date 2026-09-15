@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlSkeletonComponent, IconComponent } from '@edmicro/olkit';
+import { OlSkeleton, OlIcon } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -19,8 +19,8 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    OlSkeletonComponent,
-    IconComponent,
+    OlSkeleton,
+    OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -66,9 +66,25 @@ export class SkeletonDocComponent {
       default: '',
       hint: "Ví dụ '12rem' — bỏ trống là tự co",
     },
+    { name: 'height', type: 'text', value: '', default: '' },
+    {
+      name: 'aspectRatio',
+      type: 'select',
+      options: ['16/9', '4/3'],
+      value: '16/9',
+      default: '16/9',
+    },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({});
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   readonly matrixTypes = ['text', 'avatar', 'card', 'button', 'image', 'custom'];
   readonly matrixAnimations = ['pulse', 'wave', 'none'];
@@ -85,12 +101,12 @@ export class SkeletonDocComponent {
 
   // TS Code Snippets
   readonly basicTs = `import { Component } from '@angular/core';
-import { OlSkeletonComponent } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-skeleton-basic-demo',
   standalone: true,
-  imports: [OlSkeletonComponent],
+  imports: [OlSkeleton],
   template: \`
     <div class="max-w-md space-y-2">
       <ol-skeleton type="text" width="100%" />
@@ -102,12 +118,12 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
 export class SkeletonBasicDemoComponent {}`;
 
   readonly typesTs = `import { Component } from '@angular/core';
-import { OlSkeletonComponent } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-skeleton-types-demo',
   standalone: true,
-  imports: [OlSkeletonComponent],
+  imports: [OlSkeleton],
   template: \`
     <div class="flex items-center gap-4">
       <ol-skeleton type="avatar" rounded="full" />
@@ -121,12 +137,12 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
 export class SkeletonTypesDemoComponent {}`;
 
   readonly animationsTs = `import { Component } from '@angular/core';
-import { OlSkeletonComponent } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-skeleton-animations-demo',
   standalone: true,
-  imports: [OlSkeletonComponent],
+  imports: [OlSkeleton],
   template: \`
     <div class="space-y-3">
       <ol-skeleton type="text" animation="pulse" width="100%" />
@@ -138,12 +154,12 @@ import { OlSkeletonComponent } from '@edmicro/olkit';
 export class SkeletonAnimationsDemoComponent {}`;
 
   readonly cardSkeletonTs = `import { Component } from '@angular/core';
-import { OlSkeletonComponent } from '@edmicro/olkit';
+import { OlSkeleton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-skeleton-card-demo',
   standalone: true,
-  imports: [OlSkeletonComponent],
+  imports: [OlSkeleton],
   template: \`
     <div class="p-4 border border-default rounded-md bg-neutral-primary space-y-4 max-w-sm">
       <ol-skeleton type="card" height="120px" rounded="lg" />

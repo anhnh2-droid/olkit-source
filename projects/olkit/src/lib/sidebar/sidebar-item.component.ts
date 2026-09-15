@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent, BadgeTheme } from '../badge/badge.component';
+import { OlIcon } from '../icon/icon.component';
+import { OlBadge, BadgeTheme } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-sidebar-item',
   standalone: true,
-  imports: [CommonModule, RouterModule, IconComponent, BadgeComponent, NgTemplateOutlet],
+  imports: [CommonModule, RouterModule, OlIcon, OlBadge, NgTemplateOutlet],
   templateUrl: './sidebar-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SidebarItemComponent {
+export class OlSidebarItem {
   readonly routerLink = input<string | any[] | null>(null);
   readonly routerLinkActive = input<string>('active');
   readonly routerLinkActiveOptions = input<{ exact: boolean }>({ exact: false });
