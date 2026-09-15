@@ -23,6 +23,13 @@ export type StepperBreakpoint = 'desktop' | 'mobile';
   standalone: true,
   imports: [CommonModule, OlIcon, OlBadge],
   templateUrl: './stepper.component.html',
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /stepper ở khung 360px: host rộng 256px trong khi cha rộng 306px — hụt 50px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlStepper {

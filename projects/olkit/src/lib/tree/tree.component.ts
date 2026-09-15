@@ -8,6 +8,13 @@ import { OlTreeNodeItem } from './tree-node.component';
   standalone: true,
   imports: [CommonModule, OlTreeNodeItem],
   templateUrl: './tree.component.html',
+  // Thẻ tuỳ biến mặc định là `display: inline`, bề rộng chạy theo NỘI DUNG —
+  // nên `w-full` của khối gốc bên trong tính theo chính nó, không theo cha.
+  // Đo /tree ở khung 360px: host rộng 272px trong khi cha rộng 306px — hụt 34px. Cùng quy ước
+  // với họ form (18 component đang dùng `block w-full`).
+  host: {
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlTree {

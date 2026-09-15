@@ -249,3 +249,45 @@ describe('OlButtonGroup — fullWidth giãn cả con', () => {
     expect(c).toContain('[&>*]:flex-1');
   });
 });
+
+describe('OlButtonGroup — không nở quá khung cha', () => {
+  /**
+   * Đo /button-group ở 360px trước khi sửa: nhóm 11 nút phân trang rộng 386px
+   * trong cha 306px — vượt 80px, tràn khỏi thẻ demo. Ở 768px, nhóm
+   * `orientation="vertical"` rộng 192px trong cha 130px và ra NGOÀI màn hình
+   * (right 773 > khung 768).
+   *
+   * KHÔNG dùng `flex-wrap`: `-space-x-px` gặp wrap là hỏng bo góc (BUG-004) —
+   * hàng thứ hai vẫn bị kéo âm 1px trong khi bo góc tính theo
+   * `:first-child`/`:last-child` của CẢ nhóm. Thử cả hai cách trên DOM: cuộn
+   * giữ nguyên bề rộng nút (147/102/102) và bo góc đúng, còn wrap làm nhóm
+   * cao gấp đôi.
+   *
+   * Figma `ol-button-group` là NO_WRAP và không có trục Breakpoint — thiết kế
+   * không quy định hành vi khi hẹp, nên đây là lựa chọn của mã.
+   */
+  const classCua = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlButtonGroup);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.nativeElement as HTMLElement).className.split(/\s+/);
+  };
+
+  it('cả hai hướng đều có max-w-full', () => {
+    expect(classCua()).toContain('max-w-full');
+    expect(classCua({ orientation: 'vertical' })).toContain('max-w-full');
+  });
+
+  it('hướng ngang cuộn được; hướng dọc KHÔNG cần cuộn', () => {
+    expect(classCua({ orientation: 'horizontal' })).toContain('overflow-x-auto');
+    expect(classCua({ orientation: 'vertical' })).not.toContain('overflow-x-auto');
+  });
+
+  it('KHÔNG cho xuống dòng — wrap phá bo góc của -space-x-px', () => {
+    for (const h of ['horizontal', 'vertical']) {
+      const cls = classCua({ orientation: h });
+      expect(cls).not.toContain('flex-wrap');
+      expect(cls).not.toContain('wrap');
+    }
+  });
+});

@@ -12,7 +12,14 @@
       }
     </div>
 
-    <div class="flex items-center gap-1.5 sm:gap-2">
+    <!--
+      `flex-wrap` ở đây, không chỉ ở hàng bao ngoài: cụm công cụ (nút
+      breakpoint, đổi sáng/tối, Xem Code) rộng 241px và là một khối CỨNG, nên
+      trong bố cục hai cột `md:grid-cols-2` ở 768px nó đẩy nút "Xem Code" ra
+      ngoài màn hình — đo được right 818 > khung 768, và
+      `elementFromPoint` xác nhận người dùng không nhìn thấy nút.
+    -->
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <!-- Responsive Viewport Switcher -->
       @if (enableViewport()) {
         <div
