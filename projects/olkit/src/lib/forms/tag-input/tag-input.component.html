@@ -1,3 +1,9 @@
+<!--
+  Bậc số `brand-*` ở đây GIỮ có chủ đích — `brand` là bảng Figma CÓ:
+    dark:focus-within:ring-brand-950   token ring-brand-softer không sinh CSS
+    dark:bg-brand-950/50               token không mang được opacity /50
+    dark:border-brand-800/60           cùng lý do
+-->
 <div class="w-full">
   @if (label()) {
     <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">

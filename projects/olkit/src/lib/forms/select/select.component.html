@@ -20,6 +20,10 @@
         <ng-content select="[leftIcon]" />
       </div>
     }
+    <!-- `dark:focus:ring-brand-950` GIỮ bậc số: `brand` là bảng Figma CÓ nên
+         bậc số hợp lệ, và `ring-brand-softer` (token duy nhất trỏ brand-950 ở
+         chế độ tối) chưa nơi nào dùng nên Tailwind không sinh CSS — thay vào là
+         class CHẾT mà build vẫn xanh (đo 2026-09-15). -->
     <select
       [id]="inputId()"
       [attr.aria-invalid]="ariaInvalid()"

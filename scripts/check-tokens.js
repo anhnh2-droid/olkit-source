@@ -42,6 +42,9 @@ const NGUONG = {
 const MAU_THO =
   /(?:[a-z-]+(?:\[[^\]]*\])?:)*(?:bg|text|border(?:-[trblxyse]{1,2})?|ring|shadow|from|to|via|divide|outline|decoration|accent|caret|fill|stroke|placeholder)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo|orange|pink|teal|cyan|lime|emerald|violet|fuchsia|rose|sky|stone|zinc)-\d{2,3}(?![\w-])/g;
 
+/** Bản sao không cờ /g, chỉ để `test` — xem chú thích ở chỗ dùng. */
+const MAU_THO_DON = new RegExp(MAU_THO.source);
+
 const BO_QUA = (ten) => ten.endsWith('.spec.ts') || ten === 'DEMO.html' || ten === 'README.md';
 
 function duyet(thuMuc, ra = []) {
@@ -57,16 +60,30 @@ const chiTiet = process.argv.includes('--chi-tiet');
 const dem = {};
 const chos = {};
 
+/**
+ * Dấu hiệu file đã được RÀ: chú thích nhắc tới Figma, token, hoặc phép đo.
+ * Ngưỡng theo thư mục chỉ chặn số lượng TĂNG — nó không nói vì sao từng chỗ
+ * còn bậc số. Đòi thêm chú thích để người sau không phải đo lại từ đầu, và để
+ * bậc số mới lén vào không trốn được dưới ngưỡng đang dư.
+ */
+const CO_LY_DO = /Figma|token|getComputedStyle|đo ra|GIỮ bậc số|ngoài Figma|hình vẽ|minh ho/i;
+const thieuLyDo = [];
+
 for (const f of duyet(GOC)) {
   const nhom = path.relative(GOC, f).split(path.sep)[0];
   // Bỏ CHÚ THÍCH trước khi đếm: một dòng giải thích vì sao giữ `dark:bg-gray-900`
   // cũng chứa chuỗi đó, và bị đếm như class đang dùng. Guard khi ấy đòi hạ
   // ngưỡng vì một việc làm cho mã SẠCH hơn — đúng chiều ngược lại.
-  const noiDung = fs
-    .readFileSync(f, 'utf8')
+  const gocFile = fs.readFileSync(f, 'utf8');
+  const noiDung = gocFile
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^\s*\/\/.*$/gm, '')
     .replace(/\/\*[\s\S]*?\*\//g, '');
+  // Dùng BẢN SAO KHÔNG CỜ /g: `RegExp.test` trên regex có /g giữ lastIndex
+  // giữa các lần gọi, nên cứ file thứ hai lại trả false oan (đã mắc thật).
+  if (MAU_THO_DON.test(noiDung) && !CO_LY_DO.test(gocFile)) {
+    thieuLyDo.push(path.relative(GOC, f));
+  }
   for (const dong of noiDung.split('\n').entries()) {
     const [i, text] = dong;
     const khop = text.match(MAU_THO);
@@ -93,6 +110,10 @@ for (const [nhom, muc] of Object.entries(NGUONG)) {
       `  ${nhom}: còn ${so} lượt, thấp hơn ngưỡng ${muc[0]} — hạ ngưỡng trong scripts/check-tokens.js`,
     );
   }
+}
+
+for (const t of thieuLyDo) {
+  loi.push(`  ${t}: có bậc số nhưng KHÔNG chú thích vì sao giữ`);
 }
 
 const tong = Object.values(dem).reduce((a, b) => a + b, 0);

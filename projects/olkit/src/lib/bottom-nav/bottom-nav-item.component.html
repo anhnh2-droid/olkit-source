@@ -5,6 +5,9 @@
     [routerLinkActiveOptions]="routerLinkActiveOptions()"
     [class]="itemClasses()"
   >
+    <!-- Gradient nút hành động giữa: `from-brand-700 to-brand-500` GIỮ bậc số.
+     `brand` là bảng Figma CÓ, và họ `from-`/`to-` không có token ngữ nghĩa
+     nào được @theme emit (đo 2026-09-15). -->
     @if (isCenterAction()) {
       <div
         class="w-12 h-12 rounded-full bg-linear-to-tr from-brand-700 to-brand-500 text-white shadow-lg shadow-md/30 flex items-center justify-center transform group-hover:scale-105 group-active:scale-95 transition-all"
