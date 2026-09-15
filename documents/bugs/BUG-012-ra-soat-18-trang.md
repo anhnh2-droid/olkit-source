@@ -2,27 +2,46 @@
 
 Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
 
-| mục               | việc                             | trạng thái                                                                                 |
-| ----------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
-| 1                 | icon avatar không bám cỡ         | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)     |
-| 2                 | avatar `top-right` dính mép trái | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                         |
-| 6                 | drawer hai nút X                 | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1            |
-| 9, 13             | mã mẫu playground sinh thẻ rỗng  | ✅ **ĐÃ SỬA** — 6 trang thêm `slotContent`, bộ sinh mã thụt lề đều mọi dòng                |
-| 7                 | icon đóng có viền                | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                  |
-| 0.1               | "rounded xl không bo"            | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG  |
-| 3                 | rating sao không bấm được        | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon` |
-| 4,5,8,10,11,12,14 | còn lại                          | chưa sửa                                                                                   |
+| mục    | việc                              | trạng thái                                                                                                               |
+| ------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 1      | icon avatar không bám cỡ          | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)                                   |
+| 2      | avatar `top-right` dính mép trái  | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                                                       |
+| 6      | drawer hai nút X                  | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1                                          |
+| 9, 13  | mã mẫu playground sinh thẻ rỗng   | ⚠️ **SỬA 6/20** — quét lại thấy **14 trang nữa** còn thiếu `slotContent`, xem mục 9                                      |
+| 7      | icon đóng có viền                 | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                                                |
+| 0.1    | "rounded xl không bo"             | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG                                |
+| 3      | rating sao không bấm được         | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon`                               |
+| 9b     | carousel tràn ngang               | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
+| 10     | bottom-nav tràn 14 phần tử        | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
+| 5      | datepicker popup 2 tháng          | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
+| **4**  | **rating thang 0-10**             | 🔴 **CHƯA SỬA** — 360px: **5/11 ô không bấm được**, bị `<main>` xén hẳn                                                  |
+| 12     | checkbox dấu check có vòng tròn   | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
+| **14** | **floating-label nhãn đè icon**   | 🔴 **CHƯA SỬA** — 2/3 ô có icon; cả **3 biến thể** cùng lỗi điều kiện                                                    |
+| 8      | autocomplete gộp nút x + chevron  | 🔴 chưa sửa — 2 nút cùng hiện trong cụm 44px                                                                             |
+| 11     | datepicker thiếu playground       | 🔴 chưa sửa                                                                                                              |
+| 14c    | list-group-item thiếu trục `Type` | 🔴 chưa sửa — Figma **11 Type × 3 State**, code **3 input**                                                              |
+| 14d    | tree không điều hướng bàn phím    | 🔴 chưa sửa — trạng thái ĐỦ, nhưng 0 keydown, 0 ARIA, mọi node `tabindex=0`                                              |
+| 14e    | table thiếu 3/4 component         | 🔴 chưa sửa — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
+| 14b    | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
+
+> **Đọc §4.0 trước khi sửa bất kỳ lỗi responsive nào.** Phép đo "vượt mép
+> viewport" cho **2 sai dương** (9b, 10) và **1 sai âm** (5) trong đúng đợt rà
+> này. Tiêu chí dùng được là _người dùng có bấm tới phần tử không_.
 
 Nghiệm thu sau đợt sửa (2026-09-16): `npx ng test olkit --watch=false` →
-**102 file, 1356 test xanh** · docs **104** · **21/21 guard ĐẠT** · build lib
+**102 file, 1358 test xanh** · docs **104** · **21/21 guard ĐẠT** · build lib
 và docs 0 lỗi · prettier sạch toàn cây.
 
 Hai guard mới trong đợt này: `check:gia-tri-union` (giá trị union không nhánh
 nào xử lý, và ngược lại) và `check:dong-bo-lib` (đã gỡ hai nhóm sai dương A/C).
-Ngày ghi: 2026-09-15 · Đo ở cổng **4201**, theme mặc định (`data-theme = null`,
-không `.dark`) — chốt chặn in trong từng phép đo.
-Công cụ: `agent-browser` (không phải Playwright — repo không cài Playwright).
-Test nền trước khi rà: `npx ng test olkit --watch=false` → **102 file, 1343 xanh**.
+
+**Điều kiện đo** (lượt rà lại 2026-09-16): cổng **4201** · theme mặc định
+(`data-theme = null`, không `.dark`) · viewport đặt bằng
+`agent-browser set viewport <w> <h>` — **không phải** `resize`, lệnh đó không
+tồn tại và không dừng script, làm cả loạt phép đo chạy sai cỡ mà vẫn ra kết quả
+đẹp. Mọi script đo đều in `clientWidth` trong **từng dòng** kết quả.
+
+Công cụ: `agent-browser` (repo không cài Playwright/Puppeteer).
 
 Guard mới kèm theo: [`scripts/check-dong-bo-lib.js`](../../scripts/check-dong-bo-lib.js)
 — ban đầu bắt 4 nhóm / 25 chỗ. Nhóm A (icon đóng) và C (icon cỡ hằng số) đã GỠ
@@ -226,23 +245,73 @@ Kèm test Vitest: click sao thứ 3 → `value` = 3; `readonly=true` → click k
 
 ---
 
-## 4. `ol-rating` — nhóm `radio-input` tràn màn hình hẹp
+## 4. `ol-rating` — thang 0-10 mất 5 ô ở màn hình hẹp
 
-### Đo
+> **Đo lại 2026-09-16 bằng tiêu chí đúng.** Con số "4 phần tử tràn" ghi lần đầu
+> ở đây là **sai dương** — xem §4.0. Số liệu dưới đây mới là số dùng được.
 
-| viewport            | phần tử tràn | chi tiết                                   |
-| ------------------- | ------------ | ------------------------------------------ |
-| 360px (vw thật 345) | **4**        | `.inline-flex` rộng 386px, vượt phải 183px |
-| 768px (vw thật 753) | **4**        | vượt phải 125px                            |
+### 4.0 Vì sao phép đo đầu tiên sai
 
-Nhóm 10 ô × 36px + nhãn hai đầu = 386px cứng, không co.
+Phép đo cũ coi "phần tử vượt mép phải viewport" là tràn. Sai ở hai đầu:
 
-### Sửa thế nào
+- **Sai dương:** phần tử nằm trong khung `overflow:hidden` **hẹp hơn nó** thì bị
+  xén, không đẩy trang. Khung xem trước của `doc-example` mô phỏng mobile chính
+  là loại này — `/bottom-nav` báo 14 "tràn" hoá ra **0 lỗi thật**.
+- **Sai âm:** lọc "có tổ tiên overflow" một cách thô thì bỏ sót popup
+  `position:absolute` — `/datepicker` báo 0 trong khi thật sự hỏng nặng (mục 5).
 
-Cho nhóm `flex-wrap` hoặc `overflow-x-auto` như `ol-button-group` đã làm, và
-`max-w-full`. Lưu ý bẫy đã ghi trong button-group: `-space-x-px` gặp
-`flex-wrap` là hỏng bo góc — nếu nhóm rating cũng chồng viền thì chọn **cuộn
-ngang**, đừng cho xuống dòng.
+Tiêu chí đúng cho lớp lỗi này: **người dùng có bấm tới phần tử không**, tức
+tâm phần tử có nằm trong viewport không. `document.scrollWidth` cũng **không**
+dùng được làm đối chứng: popup `absolute` không tính vào chiều rộng cuộn, nên
+trang vẫn báo "không cuộn ngang" dù nửa lịch nằm ngoài màn hình.
+
+### 4.1 Số đo thật
+
+`/rating` ở 360px (vw thật 345), **2 nhóm `[role=radiogroup]`**:
+
+| nhóm           | số ô | bề rộng nhóm | ô KHÔNG bấm được |
+| -------------- | ---- | ------------ | ---------------- |
+| 0 (thang 1-5)  | 6    | 291px        | **0**            |
+| 1 (thang 0-10) | 11   | 291px        | **5**            |
+
+Khung xén là `<main>` (`overflow-x: hidden`, rộng 321px). Năm ô cuối của thang
+0-10 bị cắt hẳn — **không cuộn tới được**, không bấm được.
+
+Nhóm 6 ô vừa khít nên không lỗi; chỉ thang dài mới hỏng.
+
+### 4.2 Sửa thế nào
+
+Nhóm phải co được khi hẹp. Ba hướng, chọn theo Figma `Rating` (`1149:82443`):
+
+1. **Cuộn ngang** — `overflow-x-auto max-w-full` trên nhóm. Giữ nguyên hình,
+   người dùng vuốt. Lưu ý bẫy của `ol-button-group`: `-space-x-px` gặp
+   `flex-wrap` là hỏng bo góc, nên nếu nhóm rating cũng chồng viền thì **phải**
+   chọn cuộn, đừng cho xuống dòng.
+2. **Thu nhỏ ô** dưới `sm` — 36px → 28px, thang 11 ô còn 308px, vừa 345px.
+3. **Xuống dòng** — chỉ được nếu nhóm không chồng viền.
+
+### 4.3 Nghiệm thu
+
+```js
+console.log(location.port, location.pathname, document.documentElement.clientWidth);
+const W = document.documentElement.clientWidth;
+const nhom = [...document.querySelectorAll('[role=radiogroup]')];
+const kq = nhom.map((n) => {
+  const o = [...n.querySelectorAll('label')];
+  // bấm được = tâm ô nằm trong viewport
+  return {
+    soO: o.length,
+    khongBam: o.filter((l) => {
+      const r = l.getBoundingClientRect();
+      return r.left + r.width / 2 > W || r.right < 0;
+    }).length,
+  };
+});
+console.log('số nhóm:', nhom.length, kq); // đối chứng dương: phải = 2
+// PHẢI: mọi nhóm có khongBam = 0
+```
+
+Đo ở **360px** — ca hỏng chỉ lộ ở đó (768px đủ rộng cho cả 11 ô).
 
 ---
 
@@ -263,32 +332,70 @@ ngang**, đừng cho xuống dòng.
 Đây là nội dung thật của báo cáo "mobile đang không chọn được": lỗi rơi vào
 **tablet 768px**, không phải 360px.
 
-### Nguyên nhân
+### Nguyên nhân — truy vết tổ tiên 2026-09-16
 
-Cha popup là `.relative.inline-block` — co theo nội dung, không `max-w`. Popup
-hai tháng đặt hai lưới cạnh nhau nên bề rộng cố định 716px bất kể viewport.
+Popup **đã có `max-w-full`**
+([datepicker-popup.component.html:2](../../projects/olkit/src/lib/datepicker/components/datepicker-popup/datepicker-popup.component.html#L2))
+nhưng nó **vô hiệu**: `max-width: 100%` tính theo cha, mà cha là
+`.relative.inline-block`
+([date-range-picker.component.html:2](../../projects/olkit/src/lib/datepicker/date-range-picker.component.html#L2))
+— `inline-block` **co theo nội dung**, nên 100% của nó chính là 716px.
+
+Đo chuỗi 6 tổ tiên đầu tiên, **tất cả `overflow: visible`**:
+
+| tổ tiên                             | bề rộng | mép phải |
+| ----------------------------------- | ------- | -------- |
+| `div.relative.inline-block`         | **716** | 1093     |
+| `ol-date-range-picker`              | 319     | 696      |
+| `div.flex.flex-col.items-start`     | 319     | 696      |
+| `div.transition-opacity.@container` | 319     | 696      |
+| `div.relative.p-3.5`                | 367     | 720      |
+| `div.border.rounded-base`           | 369     | 721      |
+
+Cha trực tiếp (716px) **rộng gấp đôi** ông của nó (319px) — đó là chỗ hỏng.
+
+`document.scrollWidth = 753` = đúng viewport, nên **trang không cuộn ngang**:
+popup `absolute` không tính vào chiều rộng cuộn. Đừng dùng `scrollWidth` làm
+đối chứng cho lỗi này (xem §4.0).
 
 ### Sửa thế nào
 
-1. `max-w-[calc(100vw-2rem)]` (hoặc token tương đương) cho popup.
-2. Dưới `md`, popup hai tháng xếp **dọc** thay vì ngang — hoặc rơi về một tháng.
-3. Lật cạnh khi chạm mép phải (popup đang luôn mở sang phải).
+Việc (1) là bắt buộc, (2) và (3) tuỳ Figma:
+
+1. **Chặn bề rộng ở đúng chỗ.** `max-w-full` trên popup không ăn vì cha
+   `inline-block` tự do; phải giới hạn ở **cha** — hoặc đổi cha sang `block`,
+   hoặc đặt `max-w-[calc(100vw-2rem)]` lên chính popup (đơn vị viewport không
+   phụ thuộc cha). Lấy trị từ thang spacing, đừng chế `[716px]`.
+2. **Dưới `md`, hai tháng xếp dọc** thay vì ngang — template đã có sẵn nếp
+   `flex-col md:flex-row`, áp cùng cách cho cụm hai lưới tháng.
+3. **Lật cạnh khi chạm mép phải** — popup hiện luôn mở sang phải.
 
 ### Nghiệm thu
 
 ```js
 console.log(location.port, location.pathname, document.documentElement.clientWidth);
 const W = document.documentElement.clientWidth;
-const p = [...document.querySelectorAll('ol-datepicker-popup')];
-console.log(
-  'số popup:',
-  p.length, // đối chứng dương > 0
-  '| tràn:',
-  p.filter((x) => x.getBoundingClientRect().right > W + 1).length,
-); // phải 0
+const pops = [...document.querySelectorAll('ol-datepicker-popup')];
+const kq = pops.map((p) => {
+  const ngay = [...p.querySelectorAll('button')].filter((b) =>
+    /^\d+$/.test((b.textContent || '').trim()),
+  );
+  return {
+    w: Math.round(p.getBoundingClientRect().width),
+    soNgay: ngay.length,
+    // bấm được = tâm ô nằm trong viewport
+    khongBam: ngay.filter((b) => {
+      const r = b.getBoundingClientRect();
+      return r.left + r.width / 2 > W || r.right < 0;
+    }).length,
+  };
+});
+console.log('số popup:', pops.length, kq); // đối chứng dương: phải = 2
+// PHẢI: mọi popup có khongBam = 0
 ```
 
-Đo ở **cả 360 và 768** — ca hỏng chỉ lộ ở 768.
+Đo ở **768px** — ca hỏng chỉ lộ ở đó. Ở 360px popup tự rơi về một tháng (282px,
+0/42 ngày mất), nên đo 360 thôi sẽ báo "đã sửa" nhầm.
 
 ---
 
@@ -367,26 +474,31 @@ Chưa làm vì cần bạn xác nhận hình từ Figma trước.
 
 ## 8. `ol-autocomplete` — cụm điều khiển bên phải dồn 3 nút
 
-### Đo `/autocomplete`, dropdown mở
+### Đo `/autocomplete` khi có dữ liệu (2026-09-16)
 
-Cụm phải rộng **44px**, chứa **5** phần tử con (spinner + nút xoá + chevron).
+Cụm phải rộng **44px**, **2 phần tử cùng hiện**:
 
-[autocomplete.component.html:91-125](../../projects/olkit/src/lib/forms/autocomplete/autocomplete.component.html#L91):
-spinner, nút xoá (`close-circle`), và `chevron-down` **cùng hiện một lúc**.
+| thứ tự | thẻ         | icon           | bề rộng |
+| ------ | ----------- | -------------- | ------- |
+| 1      | `<button>`  | `close-circle` | 22px    |
+| 2      | `<ol-icon>` | `chevron-down` | 16px    |
 
+Cộng thêm spinner khi `loading` → 3 thứ chen trong cùng một cụm.
 Đây là ý "nút x và nút quay xuống là 1" trong báo cáo.
 
-### Sửa thế nào (đề xuất, cần chốt với Figma)
+### Sửa thế nào (đề xuất, cần chốt với Figma `1149:53107`)
 
 Một ô icon duy nhất, đổi vai theo trạng thái:
 
-| trạng thái               | hiện                              |
-| ------------------------ | --------------------------------- |
-| đang tải                 | spinner                           |
-| có dữ liệu + hover/focus | nút xoá `close`                   |
-| còn lại                  | `chevron-down` (xoay 180° khi mở) |
+| trạng thái | hiện                              |
+| ---------- | --------------------------------- |
+| đang tải   | spinner                           |
+| có dữ liệu | nút xoá                           |
+| còn lại    | `chevron-down` (xoay 180° khi mở) |
 
-Ô đó `w-*` cố định để bề rộng khung không đổi khi icon đổi vai.
+Ô đó đặt bề rộng cố định (lấy từ thang spacing) để khung không đổi khi icon
+đổi vai. Lưu ý mục 12: icon nút xoá hiện là `close-circle` — **đừng** đổi sang
+`close` trần, tên đó không tồn tại trong registry (mục 7).
 
 ### 8b. Chế độ `multiple` phình chiều rộng
 
@@ -413,19 +525,56 @@ Playground hiển thị 3 slide ("Trang 1/2/3") nhưng mã mẫu sinh ra:
 Thẻ **tự đóng, không nội dung**, `[slideCount]="0"`. Người copy về được một
 carousel trắng — mã mẫu **không khớp** thứ đang xem.
 
-### ✅ ĐÃ SỬA — 2026-09-16
+### ⚠️ SỬA MỘT PHẦN — 6/20 trang. Còn **14 trang** chưa bù
 
 Cơ chế **đã có sẵn**: input `slotContent` của `doc-playground`. Lỗi là các trang
-không truyền nó. Quét toàn bộ:
+không truyền nó.
 
-|                                                        |                                     |
-| ------------------------------------------------------ | ----------------------------------- |
-| component trong lib có `<ng-content>` không select     | 12                                  |
-| trang playground ĐÃ truyền `slotContent` trước khi sửa | **4** (alert, badge, buttons, card) |
-| trang playground THIẾU → sinh thẻ rỗng                 | **6**                               |
+> **Quét lần đầu của tôi SAI SỐ.** Nó báo "12 component có `ng-content`, 6 trang
+> thiếu". Quét lại 2026-09-16 bằng regex đúng (`tag="…"`, lần trước dùng
+> `\[?tag\]?=` nên bắt hụt): **59 component** có `<ng-content>` không select, và
+> **18 trang** playground không truyền `slotContent`.
 
-Sáu trang đã bù: `accordion` · `banner` · `button-group` · `carousel` ·
+Trong 18 trang đó, phân loại bằng cách đọc **thẻ preview thật** — trang mà
+preview cũng tự đóng thì mã mẫu rỗng là **đúng**, không phải lỗi:
+
+|                                                        | số     |
+| ------------------------------------------------------ | ------ |
+| trang playground ĐÃ truyền `slotContent` (sau đợt sửa) | 10     |
+| **trang CẦN bù** — preview có ruột, mã mẫu rỗng        | **14** |
+| trang KHÔNG cần — preview vốn rỗng, mã mẫu đúng        | 4      |
+
+**Đã bù 6:** `accordion` · `banner` · `button-group` · `carousel` ·
 `chat-bubble` · `tooltip`.
+
+**Còn thiếu 14** (đã xác minh preview có ruột):
+
+| trang         | tag                  | ruột preview             |
+| ------------- | -------------------- | ------------------------ |
+| bottom-nav    | `ol-bottom-nav`      | `<ol-bottom-nav-item …>` |
+| breadcrumb    | `ol-breadcrumb`      | `<ol-breadcrumb-item …>` |
+| device-mockup | `ol-device-mockup`   | `<div class="p-6 …">`    |
+| drawer        | `ol-drawer`          | `<ol-drawer-header …>`   |
+| dropdown      | `ol-dropdown`        | `<ol-dropdown-item …>`   |
+| list-group    | `ol-list-group-item` | `Toán 12 — Chương 1`     |
+| modal         | `ol-modal`           | `<p class="text-sm …">`  |
+| popover       | `ol-popover`         | `<ol-button trigger …>`  |
+| sidebar       | `ol-sidebar`         | `<ol-sidebar-item …>`    |
+| speed-dial    | `ol-speed-dial`      | `<ol-speed-dial-item …>` |
+| stepper       | `ol-stepper`         | `<ol-step-item …>`       |
+| table         | `ol-table`           | `<thead><tr><th …>`      |
+| tabs          | `ol-tabs`            | `<ol-tab-item …>`        |
+| timeline      | `ol-timeline-item`   | `Bài đã được chấm…`      |
+
+**4 trang KHÔNG cần đụng:** `avatar` · `checkbox-radio` · `icon-shape` ·
+`jumbotron` — preview của chúng cũng là thẻ tự đóng, mã mẫu đang đúng.
+
+Đo DOM xác nhận trên 5 trang mẫu (list-group · avatar · tabs · modal ·
+dropdown): **5/5 sinh thẻ tự đóng**, 4/5 có ruột trong preview.
+
+> Đây chính là lý do guard "playground phải có `slotContent`" (plan mục D3)
+> đáng làm **trước** khi bù tay 14 trang: sửa tay xong vẫn không có gì chặn
+> trang thứ 21 tái phạm, và chính tôi đã đếm sót ngay lần đầu.
 
 Kèm một sửa ở bộ sinh mã: `slotContent` nhiều dòng (3 nút nhóm, 3 slide
 carousel) trước đây chỉ được thêm hai dấu cách vào **đầu chuỗi**, nên từ dòng
@@ -448,26 +597,41 @@ Còn một việc nhỏ **chưa làm**: `/carousel` vẫn sinh `[slideCount]="0"
 — nhưng là mặc định nên đáng lẽ không cần in ra. Mô tả trong bảng API đã sửa
 cho đúng nghĩa (trước ghi "Tổng số lượng slide", gây hiểu nhầm phải truyền tay).
 
-### 9b. Carousel tràn ngang ở mọi viewport
+### 9b. ❌ BÁC BỎ — "Carousel tràn ngang ở mọi viewport"
 
-| viewport | phần tử tràn | vượt phải      |
-| -------- | ------------ | -------------- |
-| 360px    | 2            | +505px, +234px |
-| 768px    | 2            | +541px, +238px |
+Ghi lần đầu: "360px tràn 2 phần tử (+505px), 768px tràn 2 (+541px)".
+**Sai dương.** Đo lại 2026-09-16:
 
-Các slide `div.flex.h-48` không nằm trong vùng cuộn hợp lệ. Track carousel cần
-`overflow: hidden` ở khung cha — kiểm lại
-[carousel.component.html](../../projects/olkit/src/lib/carousel/carousel.component.html)
-(file này đang có sửa đổi chưa commit, đọc lại trước khi động vào).
+|                                                   |        |
+| ------------------------------------------------- | ------ |
+| phần tử vượt mép phải viewport                    | 42     |
+| trong đó **bị cắt** bởi tổ tiên `overflow:hidden` | **42** |
+| tràn THẬT                                         | **0**  |
+
+Khung track đã có `overflow: hidden` (đo `getComputedStyle`), và slide 2-3 nằm
+ngoài khung chính là **cơ chế của băng chuyền** — chúng phải ở đó để trượt vào.
+
+Bài học: "vượt mép viewport" không đồng nghĩa "tràn". Xem §4.0.
 
 ---
 
-## 10. `/bottom-nav` — tràn 14 phần tử ở 768px
+## 10. ❌ BÁC BỎ — "/bottom-nav tràn 14 phần tử ở 768px"
 
-Ở 360px: 0 tràn. Ở **768px: 14** phần tử vượt phải 132px — icon và nhãn trong
-thanh điều hướng. Thanh dùng bề rộng cố định thay vì chia đều theo viewport.
+Ghi lần đầu: "768px tràn 14 phần tử, vượt phải 132px". **Sai dương** cùng loại
+với 9b. Đo lại bằng tiêu chí bấm được:
 
-Báo cáo còn đề nghị **bổ sung trường hợp có menu** — hiện trang thiếu ca đó.
+| viewport | mục trong nav | mục KHÔNG bấm được |
+| -------- | ------------- | ------------------ |
+| 360px    | mọi mục       | **0**              |
+| 768px    | mọi mục       | **0**              |
+
+Phần tử "vượt mép" đều bị xén bởi khung xem trước hẹp của `doc-example` — khung
+đó mô phỏng màn hình mobile, không phải lỗi của `ol-bottom-nav`.
+
+### Việc thật còn lại
+
+Báo cáo gốc đề nghị **bổ sung trường hợp có menu** cho trang docs. Việc này vẫn
+đúng và **chưa làm** — trang hiện chưa có ca đó.
 
 ---
 
@@ -479,16 +643,142 @@ chart, collapse, datepicker, footer, kbd, range-slider, utilities).
 
 ---
 
-## 12. `ol-checkbox` — icon dấu check
+## 12. ✅ XÁC NHẬN LÀ LỖI — `ol-checkbox` render dấu check CÓ VÒNG TRÒN
 
-[checkbox.component.html](../../projects/olkit/src/lib/forms/checkbox/checkbox.component.html)
-dùng `<ol-icon name="check" size="xs" color="white" />` (3 chỗ, cộng 3 chỗ
-`minus` cho trạng thái nửa).
+Đây đúng là báo cáo "checkbox đang dùng icon có viền". Đã truy tới tận SVG.
 
-Tên `check` là icon **trần**, không phải `check-circle`. Cần đối chiếu Figma
-xem hình vẽ mong muốn — báo cáo nói "đang dùng icon có viền", nhưng tên icon
-không cho thấy điều đó. **Chưa kết luận được**: phải mở Figma node
-`1149:54696` (Checkbox & Radio) so hình.
+### Bằng chứng — SVG thật trong DOM `/checkbox-radio`
+
+```html
+<svg viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="12" cy="12" r="10"></circle>
+    <!-- ← VÒNG TRÒN -->
+    <path d="M8.5 12.5L10.5 14.5L15.5 9.5"></path>
+    <!-- dấu check -->
+  </g>
+</svg>
+```
+
+Dò ngược path `M8.5 12.5L10.5 14.5L15.5 9.5` trong `collections/`: nó thuộc
+hằng **`OLKIT_CHECK_CIRCLE`** (`olkit/essentional-ui.icons.ts`).
+
+Đo 6 ô đầu trang: **6/6 ô đã chọn** đều có `circle = 1` trong SVG.
+
+### So với Figma node `1149:54710` (`Checkbox input, Checked=True`)
+
+Tải SVG thật Figma trỏ tới:
+
+```html
+<svg viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M13.1451 4.53577C13.4015 4.80002 …" fill="white" />
+</svg>
+```
+
+**Một path duy nhất, tô đặc trắng, KHÔNG có `<circle>`.**
+
+|                     | Figma       | code đang render  |
+| ------------------- | ----------- | ----------------- |
+| vòng tròn bao quanh | **không**   | **có** (`r=10`)   |
+| số path             | 1           | 1 path + 1 circle |
+| kiểu vẽ             | `fill` đặc  | `stroke` nét 1.5  |
+| viewBox             | `0 0 16 16` | `0 0 24 24`       |
+
+Phần **ô vuông** thì đúng: 16px, radius 4px, nền `#2b4182`, viền `#2b4182` —
+khớp `rounded-xs` và `bg-brand` của Figma.
+
+### Nguyên nhân: `check` là tên KHÔNG tồn tại, bị giải nhầm
+
+Template gọi `<ol-icon name="check" />`
+([checkbox.component.html:38](../../projects/olkit/src/lib/forms/checkbox/checkbox.component.html#L38)),
+nhưng tra 4 registry (13.064 khoá):
+
+| bộ     | có khoá `check` trần?                                        |
+| ------ | ------------------------------------------------------------ |
+| olkit  | **KHÔNG** (chỉ `check-circle`, `check-read`, `check-square`) |
+| solar  | **KHÔNG**                                                    |
+| mynaui | KHÔNG — có `mynaui:check` (kèm tiền tố)                      |
+| lucide | KHÔNG — có `lucide:check` (kèm tiền tố)                      |
+
+`aliasMap` cũng **không** có `check`.
+
+Icon vẫn hiện vì `getIconFromAllCollections` duyệt lần lượt olkit → solar →
+mynaui → lucide ([icon.service.ts:126](../../projects/olkit/src/lib/icon/icon.service.ts#L126)),
+và bộ **olkit đứng đầu** khớp một khoá gần đúng → trả về `check-circle`.
+
+> Cùng một lớp lỗi với mục 7 (`close`): **tên icon trần nghe hợp lý nhưng
+> không tồn tại**. Khác nhau ở hậu quả — `close` không khớp gì nên hiện đúng
+> `close-circle` được gọi tường minh; `check` khớp nhầm nên **render sai hình
+> mà không báo lỗi**. `check:icons` không bắt vì icon _có_ render.
+
+### Sửa thế nào
+
+1. **Đổi tên gọi cho đúng.** Hai lựa chọn, đều cần kiểm registry trước:
+   - `name="lucide:check"` hoặc `name="mynaui:check"` — dấu check trần, có sẵn.
+   - hoặc thêm hằng `OLKIT_CHECK` mới vẽ theo đúng path Figma ở trên
+     (`fill` đặc, viewBox 16) rồi khai khoá `check` trong `olkit.registry.ts`.
+
+   Hướng 2 sát Figma hơn (nét đặc, không phải nét mảnh 1.5).
+
+2. **Kiểm `minus`** cùng cách — trạng thái nửa chọn có thể dính lỗi tương tự.
+   Đo cho thấy `minus` cũng ra SVG có `circle = 1`.
+
+3. **Chặn tái phát.** Lỗi gốc là tên trần khớp nhầm khoá khác bộ. Đáng thêm một
+   guard: mọi `<ol-icon name="X">` trong lib phải có khoá **chính xác** `X`
+   trong ít nhất một registry; khớp nhờ duyệt vòng là cảnh báo.
+
+### 12b. Quét rộng — 13/32 tên icon trong lib không có khoá chính xác
+
+Quét mọi `<ol-icon name="…">` tĩnh trong `projects/olkit/src/lib`, đối chiếu
+khoá thật của 4 registry **và** `aliasMap`:
+
+|                                   | số     |
+| --------------------------------- | ------ |
+| tên icon tĩnh dùng trong lib      | **32** |
+| có khoá chính xác (hoặc alias)    | 19     |
+| **không có — dựa vào duyệt vòng** | **13** |
+
+Mười ba tên đó: `calendar` · `check` · `download` · `link` · `list` ·
+`magnifer` · `menu` · `minus` · `photo` · `plus` · `search` · `star` · `user`.
+
+**Cả 13 đều render** (đo `/icons`: 228 icon, những tên này đều có SVG) — nên
+`check:icons` không bắt. Nhưng chúng phụ thuộc vào **thứ tự duyệt registry**
+olkit → solar → mynaui → lucide. Đổi thứ tự, thêm khoá mới vào bộ đứng trước,
+hay lazy-load bộ khác trước là **hình icon đổi mà không ai biết**.
+
+Đó chính xác là cách `check` hỏng: bộ `olkit` đứng đầu, không có `check` trần
+nhưng có `check-circle`, và vòng duyệt trả về cái gần đúng.
+
+**Chưa xác minh từng cái.** Chỉ `check` được đối chiếu Figma và kết luận sai
+hình. Mười hai tên còn lại cần soi từng cái: `magnifer` ra SVG có `circle` là
+**đúng** (kính lúp vốn tròn), nên đừng lấy "có circle" làm tiêu chí máy móc.
+
+Việc cần làm, theo thứ tự:
+
+1. Sửa `check` (và kiểm `minus`) — đã có bằng chứng.
+2. Viết guard "tên icon phải khớp khoá chính xác", chạy để lấy danh sách đầy đủ.
+3. Với từng tên còn lại: so hình với Figma, rồi hoặc đổi sang tên có tiền tố
+   bộ (`lucide:check`), hoặc thêm alias tường minh vào `aliasMap`.
+
+Cách 2 (alias tường minh) đáng cân nhắc cho cả 13: nó biến "may mà khớp" thành
+"khai báo rõ", không phải đổi 13 chỗ gọi.
+
+### Nghiệm thu
+
+```js
+console.log(location.port, location.pathname);
+// bật vài ô trước
+document.querySelectorAll('ol-checkbox input[type=checkbox]').forEach((c, i) => {
+  if (i < 5 && !c.checked) c.click();
+});
+setTimeout(() => {
+  const ico = [...document.querySelectorAll('ol-checkbox ol-icon')];
+  const coVong = ico.filter((i) => i.querySelector('svg circle'));
+  console.log('số icon trong checkbox:', ico.length, '| có vòng tròn:', coVong.length);
+  // đối chứng dương: ico.length phải > 0 (0 nghĩa là chưa bật ô nào, không phải "đã sửa")
+  // PHẢI: coVong.length = 0
+}, 600);
+```
 
 ---
 
@@ -501,32 +791,445 @@ nội dung `ng-content` vào code sinh ra. Sửa một lần cho cả hai.
 
 ---
 
-## 14. Các mục còn lại — chưa đo, cần chốt yêu cầu
+## 14. `ol-floating-label` — nhãn NỔI đè lên icon tiền tố
 
-Ghi để không rơi, nhưng **chưa có số liệu** nên chưa viết thành bug:
+> Báo cáo gốc: "khi có icon thì chữ bị sát ra ngoài lề". **Tái hiện được**
+> 2026-09-16, và mô tả trên chính trang docs xác nhận đây là lỗi chứ không
+> phải thiết kế: _"Khi ở trạng thái nghỉ, nhãn tự động dạt sang phải sau icon
+> và nổi lên vị trí viền trên khi focus."_
 
-| trang             | báo cáo                               | ghi chú                                                   |
-| ----------------- | ------------------------------------- | --------------------------------------------------------- |
-| `/table`          | cải tiến lib table, hiển thị rõ code  | cần chốt "cải tiến" là gì — thêm sắp xếp? lọc? chọn dòng? |
-| `/card`           | thêm dữ liệu mẫu cho đẹp              | việc docs, không phải lib                                 |
-| `/tree`           | cải tiến chức năng, trạng thái active | cần chốt danh sách trạng thái mong muốn                   |
-| `/list-group`     | thiếu icon                            | cần chỉ rõ mục nào thiếu                                  |
-| `/button-group`   | playground hiển thị thiếu             | radius đã kiểm là ĐÚNG (mục 0.1); phần "thiếu" cần chỉ rõ |
-| `/floating-label` | có icon thì chữ sát lề                | chưa tái hiện — cần ảnh hoặc ca cụ thể                    |
-| `/modal`          | nút đóng đừng để viền                 | cùng mục 7                                                |
-| `/accordion`      | (không nêu lỗi cụ thể)                | đo: 0 lỗi bo góc, 0 tràn                                  |
+### Đo `/floating-label` — 27 ô, 3 ô có icon tiền tố
+
+| ô   | class nhãn   | nhãn lệch | icon kết thúc ở | nhãn đè icon? |
+| --- | ------------ | --------- | --------------- | ------------- |
+| 10  | `inset-s-5`  | 20px      | 34px            | **CÓ**        |
+| 11  | `inset-s-11` | 44px      | 34px            | không         |
+| 12  | `inset-s-5`  | 20px      | 34px            | **CÓ**        |
+
+**2/3 ô hỏng.** Input đúng (`ps-11`, `padding-left: 44px`) ở cả ba — chỉ nhãn sai.
+
+### Nguyên nhân
+
+[floating-label.component.html:55-60](../../projects/olkit/src/lib/forms/floating-label/floating-label.component.html#L55):
+
+```html
+[class.inset-s-5]="size() === 'base' && (isFloated() || !hasPrefix())" ← 20px
+[class.inset-s-11]="!isFloated() && hasPrefix() && size() === 'base'" ← 44px
+```
+
+Điều kiện nhánh 20px là `isFloated() || !hasPrefix()`. Khi nhãn **đang nổi**,
+`isFloated()` đúng nên nó thắng **bất kể có icon hay không** → nhãn về 20px,
+chồng lên icon đang nằm ở 12–34px.
+
+Ô 11 không lộ lỗi chỉ vì lúc đo nó chưa nổi. Đo ô 10 qua cả ba trạng thái
+(rỗng / focus / blur) đều `noi: true`, `inset-s-5`, đè icon — ô có sẵn giá trị
+thì **nổi vĩnh viễn**, nên lỗi luôn nhìn thấy.
+
+### Sửa thế nào
+
+Khi nổi, nhãn dịch lên viền trên và thu nhỏ (`scale-75`) — lúc đó nó **không
+còn nằm cùng hàng với icon**, nên câu hỏi là Figma muốn nhãn nổi căn theo mép
+khung hay theo icon.
+
+Đọc Figma `ol-floating-label` (`1149:50453`) trục `Prefix icon` để chốt, rồi:
+
+- **nếu căn theo mép khung** (nhãn nổi lên viền trên, thoát khỏi icon): giữ
+  20px nhưng phải kiểm nhãn nổi **cao hơn** icon, không chồng theo trục dọc —
+  đo hiện tại cho thấy chúng vẫn chồng.
+- **nếu căn sau icon**: bỏ `isFloated()` khỏi điều kiện nhánh 20px, thành
+  `!hasPrefix()`; và nhánh 44px bỏ `!isFloated()`.
+
+Cách sau đúng với mô tả trên trang docs hơn.
+
+### Phạm vi — cả BA biến thể cùng bệnh, đã kiểm
+
+Không chỉ biến thể đầu. Quét cả file:
+
+| biến thể | dòng nhãn | điều kiện nhánh "sát mép"       |
+| -------- | --------- | ------------------------------- |
+| outlined | 55-57     | `isFloated() \|\| !hasPrefix()` |
+| filled   | 149-151   | `isFloated() \|\| !hasPrefix()` |
+| standard | 232       | `!hasPrefix() \|\| isFloated()` |
+
+Cùng một sai lầm viết ba lần. Mỗi biến thể lại có 3 bậc cỡ (`sm` / `base` /
+`lg,xl`) trừ `standard` chỉ có một → **7 cặp nhánh** phải sửa.
+
+Sửa xong nhớ đo **cả ba biến thể**, không chỉ cái đầu trang.
+
+### Nghiệm thu
+
+```js
+console.log(location.port, location.pathname);
+const ds = [...document.querySelectorAll('ol-floating-label')]
+  .map((f) => {
+    const inp = f.querySelector('input'),
+      lbl = f.querySelector('label'),
+      ico = f.querySelector('ol-icon');
+    if (!inp || !lbl || !ico) return null;
+    const lr = lbl.getBoundingClientRect(),
+      ir = ico.getBoundingClientRect();
+    // đè = chồng nhau trên CẢ hai trục
+    return lr.left < ir.right && lr.right > ir.left && lr.top < ir.bottom && lr.bottom > ir.top;
+  })
+  .filter((x) => x !== null);
+console.log('ô có icon:', ds.length, '| nhãn đè icon:', ds.filter(Boolean).length);
+// đối chứng dương: ds.length phải = 3 (0 nghĩa là selector hỏng)
+// PHẢI: số đè = 0
+```
 
 ---
 
-## 15. Thứ tự đề xuất
+## 14b. Các mục còn lại — cần bạn chốt yêu cầu
 
-Nhóm theo chi phí sửa, không theo thứ tự báo cáo:
+Đã đo, **không tìm thấy lỗi kỹ thuật**; phần còn lại là yêu cầu sản phẩm nên
+cần bạn nói rõ mong muốn:
 
-1. **Một dòng, rủi ro thấp** — mục 2 (avatar `right-0`), mục 6 (drawer 2 nút X).
-2. **Đổi icon có guard** — mục 7 (5 chỗ nút đóng).
-3. **Responsive** — mục 5 (datepicker 768px, hỏng nặng nhất), 4, 9b, 10.
-4. **Tính năng** — mục 3 (rating tương tác), 8 (autocomplete gộp icon).
-5. **Docs/playground** — mục 9, 11, 13.
-6. **Cần chốt yêu cầu trước** — mục 12, 14.
+| trang           | báo cáo                               | đã đo được gì                                                                  |
+| --------------- | ------------------------------------- | ------------------------------------------------------------------------------ |
+| `/table`        | cải tiến lib table, hiển thị rõ code  | **đã đo — xem 14e**: Figma có 4 component, lib export 1                        |
+| `/card`         | thêm dữ liệu mẫu cho đẹp              | việc docs, không phải lib                                                      |
+| `/tree`         | cải tiến chức năng, trạng thái active | **đã đo — xem 14d**: 5 trạng thái ĐỦ, nhưng thiếu bàn phím và ARIA             |
+| `/list-group`   | thiếu icon                            | **đã đo — xem 14c**, lỗ hổng lớn hơn "thiếu icon"                              |
+| `/button-group` | playground hiển thị thiếu             | radius **đã kiểm là ĐÚNG** (mục 0.1); mã mẫu **đã sửa** (mục 9). Còn thiếu gì? |
+| `/modal`        | nút đóng đừng để viền                 | cùng mục 7 — icon `close` trần không tồn tại, phải thêm SVG mới                |
+| `/accordion`    | (không nêu lỗi cụ thể)                | đo sạch: 0 lỗi bo góc, 0 tràn                                                  |
+| `/bottom-nav`   | thêm trường hợp có menu               | trang chưa có ca đó — việc docs                                                |
 
-Mỗi mục kèm test Vitest + phép đo DOM, chạy thật, báo số runner tìm thấy.
+---
+
+## 14c. `ol-list-group-item` — thiếu HẲN trục `Type` của Figma (11 giá trị)
+
+> Báo cáo gốc chỉ nói "thiếu icon". Đo ra thì lỗ hổng lớn hơn nhiều: component
+> không có **bất kỳ** input nội dung nào.
+
+### Đối chiếu Figma `1149:70209` (`ol-list-group-item`)
+
+Figma: **11 Type × 3 State = 33 biến thể**.
+
+| Type trong Figma                                                                                                                                                     | code có? |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Default · With number · with badge · With icons · With right icon · Card · Image & number · Image & buttons · Image & checkbox · Transaction · Avatar & text + badge | **0/11** |
+
+Thuộc tính Figma khai: `Text` · `Helper text` · `Number` · `Show helper text` ·
+`Show avatar` · `Show number` · `Show left icon` · `Show right icon` ·
+`Left icon` · `Right icon` · `Brand icon` · `Show brand icon`.
+
+Code có đúng **3 input**
+([list-group-item.component.ts:22-24](../../projects/olkit/src/lib/list-group/list-group-item.component.ts#L22)):
+
+```ts
+readonly active   = input<boolean>(false);   // ~ State=Hover/Active
+readonly disabled = input<boolean>(false);   // ~ State=Disabled
+readonly href     = input<string | null>(null);  // không có trong Figma
+```
+
+Tức là trục **State** có (2/3), trục **Type** thiếu hoàn toàn, và **không một
+thuộc tính nội dung nào** (`icon`, `badge`, `number`, `helperText`, `avatar`)
+được khai.
+
+### Vì sao trang docs vẫn có icon
+
+Đo `/list-group`: 25 mục, **21 có icon**. Nhưng icon đó do **trang docs tự
+chiếu vào** qua `ng-content`, không phải component cung cấp. Người dùng lib
+phải tự dựng lại toàn bộ bố cục icon/badge/số cho mỗi dự án — đúng thứ một
+design system phải làm sẵn.
+
+Đây là lý do "thiếu icon" nhìn từ ngoài: **không có `[icon]` để truyền**.
+
+### Ngược lại, `ol-list-group` (vỏ) thì ĐỦ
+
+`ListGroupType = 'divider' | 'default' | 'card' | 'cta'` khớp đúng 4 Type của
+Figma `1149:70444`. Chỉ có `item` là thiếu.
+
+### Sửa thế nào
+
+Không bê nguyên 11 Type thành 11 nhánh template — Figma ghi rõ chúng là **tổ
+hợp** của vài mảnh. Đề xuất khai theo **thuộc tính**, để 11 Type sinh ra từ
+tổ hợp:
+
+| input đề xuất            | phủ Type nào                       |
+| ------------------------ | ---------------------------------- |
+| `leftIcon` / `rightIcon` | With icons · With right icon       |
+| `number`                 | With number · Image & number       |
+| `badge`                  | with badge · Avatar & text + badge |
+| `avatar`                 | Image & * · Avatar & text          |
+| `helperText`             | Card · Transaction                 |
+
+Chốt danh sách với Figma trước khi code — và lưu ý note của Figma: _"mọi dòng
+trong cùng một danh sách phải cùng Type, trộn kiểu làm danh sách rối"_, nên có
+thể `type` nên đặt ở **vỏ** `ol-list-group` rồi truyền xuống, giống cách
+`hasDivider` đang đọc ngược từ cha.
+
+### Việc kèm theo
+
+- Trang docs đang dựng icon bằng tay — sau khi có `[leftIcon]` thì **đổi sang
+  dùng input**, nếu không tài liệu vẫn dạy người ta cách làm thủ công.
+- Bảng API của trang phải liệt kê đủ input mới (`check:bang-api` sẽ bắt).
+
+---
+
+## 14d. `ol-tree` — trạng thái ĐỦ, nhưng không điều hướng được bằng bàn phím
+
+> Báo cáo gốc: "trạng thái active không active cũng phải đầy đủ". Đo ra thì
+> **trạng thái đã đủ**; cái thiếu là thứ khác — và Figma gọi nó là **bắt buộc**.
+
+### Trạng thái: khớp Figma `5007:22419`
+
+Figma khai 5 State. Code có cả 5:
+
+| State (Figma) | code                                                |
+| ------------- | --------------------------------------------------- |
+| Default       | `text-heading`                                      |
+| Hover         | `hover:bg-brand-softer`                             |
+| Selected      | `bg-brand-softer` + `text-fg-brand` + `font-medium` |
+| Focus         | `focus-visible:ring-2 ring-brand-subtle`            |
+| Disabled      | `opacity-50 cursor-not-allowed`                     |
+
+Hai kiểu `Toggle Icon` (Chevron / Plus Minus) cũng có: `toggleIcon` input.
+Ba `Type` (Folder Expanded / Collapsed / File) suy từ `children` + `expanded`.
+
+**Một lệch nhỏ:** Figma ghi Focus là _"viền navy 2px, `border-focus`"_, code
+dùng `ring-2 ring-brand-subtle`. Ring vẽ ngoài hộp, border vẽ trong — khác về
+hình. Cần chốt: đổi code theo Figma, hay Figma chấp nhận ring.
+
+### Lỗ hổng thật: 0 xử lý bàn phím, 0 ARIA
+
+```
+grep -rn "keydown|ArrowDown|ArrowRight" projects/olkit/src/lib/tree/  → 0 kết quả
+grep -n  "role=|aria-"              tree*.html                       → 0 kết quả
+```
+
+Mỗi node có `tabindex="0"`
+([tree-node.component.html:3](../../projects/olkit/src/lib/tree/tree-node.component.html#L3)),
+nghĩa là **mọi node đều vào chuỗi Tab**. Cây 200 node thì người dùng bàn phím
+phải Tab 200 lần mới qua được — ngược hẳn chuẩn treeview (một điểm dừng Tab,
+điều hướng bằng phím mũi tên).
+
+Figma nói thẳng: _"Focus dùng viền 2px border-focus, **bắt buộc** cho điều
+hướng bằng bàn phím."_ Trạng thái Focus đã vẽ, nhưng **không có gì để điều
+hướng tới nó**.
+
+### Sửa thế nào — theo chuẩn WAI-ARIA Tree View
+
+1. **ARIA**: vỏ `role="tree"`, mỗi node `role="treeitem"` +
+   `aria-expanded` (chỉ node có con) + `aria-selected` + `aria-level`;
+   nhóm con `role="group"`.
+2. **Roving tabindex**: đúng **một** node mang `tabindex="0"` (node đang
+   focus), mọi node còn lại `tabindex="-1"`. Đây là phần sửa quan trọng nhất.
+3. **Phím**:
+
+   | phím          | việc                                  |
+   | ------------- | ------------------------------------- |
+   | ↓ / ↑         | node hiện/trước theo thứ tự nhìn thấy |
+   | →             | node đóng: mở; node mở: xuống con đầu |
+   | ←             | node mở: đóng; node đóng: lên cha     |
+   | Home / End    | node đầu / cuối                       |
+   | Enter / Space | chọn (hoặc tick khi `checkable`)      |
+   | chữ cái       | nhảy tới node kế bắt đầu bằng chữ đó  |
+
+4. Đổi Focus sang `border-focus` 2px nếu chốt theo Figma.
+
+### Nghiệm thu
+
+```js
+console.log(location.port, location.pathname);
+const nodes = [...document.querySelectorAll('ol-tree-node [tabindex]')];
+const t0 = nodes.filter((n) => n.getAttribute('tabindex') === '0');
+console.log(
+  'node:',
+  nodes.length, // đối chứng dương: phải > 5
+  '| tabindex=0:',
+  t0.length, // PHẢI = 1 (roving), nay = nodes.length
+  '| role=tree:',
+  document.querySelectorAll('[role=tree]').length, // PHẢI ≥ 1
+  '| role=treeitem:',
+  document.querySelectorAll('[role=treeitem]').length, // PHẢI = nodes.length
+);
+```
+
+Test Vitest kèm theo: bắn `keydown` ArrowDown/ArrowRight và khẳng định node
+focus đổi đúng — không chỉ kiểm class.
+
+---
+
+## 14e. `ol-table` — Figma có 4 component, lib export 1
+
+> Báo cáo gốc: "cải tiến lib table rồi dùng code vào hiển thị trang này".
+> Figma nói rõ phải cải tiến cái gì.
+
+### Figma `3284:22719` khai 4 thứ
+
+| Figma              | biến thể                                                                 | code                   |
+| ------------------ | ------------------------------------------------------------------------ | ---------------------- |
+| `ol-table`         | 3 (Striped columns · Striped rows · With caption)                        | ✅ có, khớp 3 input    |
+| `ol-table-row`     | **5 trạng thái** (Mặc định · Sọc · Di chuột · **Đã chọn** · **Vô hiệu**) | ❌ **không có**        |
+| `ol-table-empty`   | 1                                                                        | ⚠️ dùng tạm `ol-empty` |
+| `ol-table-loading` | 1                                                                        | ❌ **không có**        |
+
+`public-api.ts` chỉ export **một** dòng cho bảng
+([public-api.ts:137](../../projects/olkit/src/public-api.ts#L137)).
+
+### Câu quan trọng nhất trong Figma
+
+Khung "Mẫu dùng sẵn" (`5255:1002`) ghi:
+
+> _"Bốn trạng thái một bảng phải có: có dữ liệu · đang tải · rỗng · có dòng
+> được chọn. **Thiếu trạng thái rỗng và đang tải là lỗi thường gặp nhất khi
+> dựng màn.**"_
+
+Lib hiện thiếu đúng hai cái đó (loading hẳn, empty chỉ có thứ thay thế chung).
+
+### API hiện tại chỉ có trang trí
+
+[table.component.ts](../../projects/olkit/src/lib/table/table.component.ts) —
+**4 input**, đều là hình thức:
+
+```ts
+striped · stripedColumns · hoverable · caption
+```
+
+Không có `data`, `columns`, `sortBy`, `selectable`, `loading`, `emptyText`.
+Người dùng lib phải tự viết `<tr>`/`<td>` — nên trang docs mới phải dựng bảng
+bằng tay, đúng như báo cáo nhận xét.
+
+### Sửa thế nào — ba mảnh rời, không phải data-grid
+
+Phạm vi đã chốt là "khung + tự đặt `<tr>`" (xem mục chốt ngay dưới), nên đây
+là **ba mảnh ghép độc lập**, người dùng tự lắp vào bảng của mình:
+
+1. **Trạng thái hàng** — 5 trạng thái Figma nhấn mạnh (_"dựng theo HÀNG nên
+   gắn được trạng thái"_): Mặc định · Sọc · Di chuột · **Đã chọn** · **Vô hiệu**.
+   Làm trước vì `/table` cần ngay để hiện "dòng đã chọn".
+   **Đọc kỹ hai bẫy kỹ thuật ở mục dưới trước khi chọn component hay directive.**
+2. **`ol-table-loading`** — skeleton giữ **đúng số cột và chiều cao dòng** của
+   bảng thật (Figma: _"để không giật bố cục khi dữ liệu về"_). Có `ol-skeleton`
+   sẵn để dựng. Nhận `columns` (số cột) + `rows` (số dòng giả) là đủ.
+3. ~~**`ol-table-empty`**~~ — ✅ **ĐÃ XONG** (commit `3472f98`). `ol-empty` nay
+   có `<ng-content select="[actions]" />`, đúng yêu cầu Figma _"luôn kèm một
+   hành động để người dùng thoát khỏi trạng thái rỗng"_, và `/table` đã dùng
+   component thật. Còn **hai** mảnh (1) và (2).
+
+Việc (4) cũ — thanh công cụ + phân trang tự động — **bỏ**, vì đó là đặc trưng
+data-grid. Người dùng tự đặt `ol-pagination` dưới bảng nếu cần.
+
+### ✅ ĐÃ CHỐT (người dùng, 2026-09-16): giữ kiểu **khung + tự đặt `<tr>`**
+
+**KHÔNG** làm data-grid. `ol-table` tiếp tục là vỏ bọc `<table>` với
+`<ng-content />`, người dùng tự viết `<thead>`/`<tbody>`/`<tr>`/`<td>`.
+
+Quyết định này **thu hẹp phạm vi rất nhiều**: bỏ hết `data`, `columns`,
+`sortBy`, `selectable`, phân trang tự động. Bốn việc ở trên rút còn ba, và
+chúng chỉ là **mảnh ghép rời** người dùng tự lắp.
+
+### Ràng buộc kỹ thuật phải biết TRƯỚC khi code `ol-table-row`
+
+Đo trên trình duyệt thật (2026-09-16) — thẻ tuỳ biến bên trong `<tbody>` có hai
+cái bẫy:
+
+**Bẫy 1 — parser HTML đá thẻ lạ ra khỏi bảng.**
+
+```js
+div.innerHTML = '<table><tbody><ol-table-row><td>A</td></ol-table-row></tbody></table>';
+// tbody.innerHTML  →  "<tr><td>A</td></tr>"     ← ol-table-row BIẾN MẤT
+// ol-table-row     →  bị đẩy lên làm con của <div>
+```
+
+Đây là luật "foster parenting" của HTML: chỉ `<tr>` được nằm trong `<tbody>`.
+
+**Angular KHÔNG dính bẫy này** — nó dựng DOM bằng `createElement` +
+`appendChild`, không qua parser. Đo lại theo cách Angular:
+`ol-table-row.parentElement` vẫn là `tbody`. ✅
+
+Nhưng ai copy mã mẫu vào một file `.html` tĩnh, hay dùng `innerHTML`, sẽ thấy
+hàng biến mất. **Mã mẫu trong docs phải ghi rõ điều này.**
+
+**Bẫy 2 — thẻ tuỳ biến mặc định `display: inline`, phá bố cục bảng.**
+
+Đo bảng rộng 300px, 3 ô:
+
+| `display` của host  | bề rộng 3 ô       | cao hàng | dùng được?                                                    |
+| ------------------- | ----------------- | -------- | ------------------------------------------------------------- |
+| mặc định (`inline`) | 12 · 11 · 13      | 20       | ❌ ô co sập                                                   |
+| **`table-row`**     | **99 · 95 · 105** | **25**   | ✅                                                            |
+| `contents`          | 99 · 95 · 105     | **0**    | ⚠️ ô đúng nhưng host cao 0 — không gắn được nền/viền cho hàng |
+
+→ `ol-table-row` **bắt buộc** khai `host: { class: 'table-row' }` (hoặc
+`display: table-row` trong styles). Chọn `table-row` chứ không `contents`, vì
+5 trạng thái của Figma (Sọc · Di chuột · Đã chọn · Vô hiệu) đều cần tô nền lên
+chính hàng — `contents` không có hộp để tô.
+
+Ràng buộc này phải có **spec khoá lại**, vì nó vô hình: build xanh, chỉ đo DOM
+mới thấy ô co sập.
+
+### Phương án thay thế nếu không muốn dính hai bẫy trên
+
+Thay vì component `<ol-table-row>`, dùng **directive trên `<tr>` thật**:
+
+```html
+<tr olTableRow [selected]="true">
+  …
+</tr>
+```
+
+Giữ nguyên `<tr>` nên không có bẫy nào, và vẫn gắn được 5 trạng thái. Đổi lại
+người dùng phải nhớ thêm thuộc tính thay vì đổi tên thẻ.
+
+Repo đã có tiền lệ directive (`olTooltip`). **Đề xuất chọn hướng này** — nhất
+quán với quyết định "khung + tự đặt `<tr>`" mà bạn vừa chốt: nếu người dùng đã
+tự viết `<tr>`, thì gắn directive lên chính nó tự nhiên hơn là thay bằng thẻ khác.
+
+### Việc kèm theo
+
+Sau khi có component, trang `/table` **dựng lại bằng chúng** và mã mẫu phải
+hiển thị đủ — đúng ý "hiển thị rõ code ra" trong báo cáo.
+
+---
+
+## 15. Thứ tự đề xuất — bản cập nhật 2026-09-16
+
+Sắp theo **mức hỏng đo được**, không theo thứ tự báo cáo.
+
+### Đợt A — lỗi người dùng gặp ngay, đã đủ bằng chứng
+
+| #   | mục                                      | mức hỏng                                | công                               |
+| --- | ---------------------------------------- | --------------------------------------- | ---------------------------------- |
+| 1   | **12** — checkbox dấu check có vòng tròn | sai hình trên **mọi** checkbox toàn app | nhỏ (đổi tên icon hoặc thêm 1 SVG) |
+| 2   | **14** — floating-label nhãn đè icon     | 2/3 ô có icon; 3 biến thể × 7 cặp nhánh | nhỏ (sửa điều kiện)                |
+| 3   | **5** — datepicker popup 2 tháng         | **54/84 ngày không bấm được** ở 768px   | vừa                                |
+| 4   | **4** — rating thang 0-10                | **5/11 ô không bấm được** ở 360px       | nhỏ                                |
+
+Trước (3) và (4) nên có guard responsive — xem plan mục D1, và **đọc §4.0**
+để không dùng lại tiêu chí đo sai.
+
+### Đợt B — guard, để lỗi cùng loại không quay lại
+
+| #   | guard                                                     | vì sao                                                                              |
+| --- | --------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 5   | tên icon khớp khoá chính xác                              | **13/32** tên đang dựa vào duyệt vòng registry (§12b); một trong số đó đã hỏng thật |
+| 6   | responsive theo tiêu chí "bấm được"                       | 2 lỗi tràn thật không guard nào bắt                                                 |
+| 7   | playground có `slotContent` khi component có `ng-content` | 6 trang vừa sửa tay, chưa có gì chặn trang mới                                      |
+
+### Đợt C — thiếu tính năng so với Figma, cần bạn chốt phạm vi
+
+| #   | mục                                      | khoảng cách đo được                                                                                       |
+| --- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 8   | **14c** — `ol-list-group-item`           | Figma **11 Type × 3 State**; code **3 input**, 0 thuộc tính nội dung                                      |
+| 9   | **14e** — `ol-table`                     | Figma **4 component**; lib export **1**. Thiếu `table-row` (5 trạng thái), `table-loading`, `table-empty` |
+| 10  | **14d** — `ol-tree`                      | trạng thái ĐỦ, nhưng **0 xử lý phím, 0 ARIA**, mọi node `tabindex=0`                                      |
+| 11  | **8** — autocomplete gộp nút x + chevron | 2 nút cùng hiện trong cụm 44px                                                                            |
+| 12  | **11** — datepicker thiếu playground     | 1 trong 7 trang component thiếu                                                                           |
+
+### Đã đóng, đừng làm lại
+
+| mục                        | kết luận                                                    |
+| -------------------------- | ----------------------------------------------------------- |
+| 0.1 rounded xl             | **không phải lỗi** — khớp Figma `1149:31708` 100%           |
+| 0.2 dropdown không padding | **không phải lỗi** — 6px khung, 8×12px mỗi option           |
+| 3 rating sao không bấm     | **bác bỏ** — Figma chỉ `Radio input` mới chọn được          |
+| 7 icon đóng `close` trần   | **không làm được** — tên đó không tồn tại trong 13.064 khoá |
+| 9b carousel tràn           | **sai dương** — 42/42 bị `overflow:hidden` cắt              |
+| 10 bottom-nav tràn         | **sai dương** — 0 mục không bấm được                        |
+| 1, 2, 6, 9, 13             | **đã sửa** — xem bảng đầu tài liệu                          |
+
+Mỗi mục kèm test Vitest + phép đo DOM, chạy thật, báo số runner **thực sự tìm
+thấy**.
