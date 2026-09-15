@@ -58,7 +58,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
             </div>
             <span class="text-2xl font-bold tracking-tight text-white">Ôn Luyện</span>
           </div>
-          <span class="text-xs font-semibold text-fg-disabled">Inverted Logo (Nền tối)</span>
+          <span class="text-xs font-semibold text-body-subtle">Inverted Logo (Nền tối)</span>
         </div>
 
         <!-- Variant 3: Monochrome Logo -->

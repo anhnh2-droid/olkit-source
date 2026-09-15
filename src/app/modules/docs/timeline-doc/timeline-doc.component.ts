@@ -174,7 +174,7 @@ export class RoadmapTimelineDemoComponent {
         <div class="grid grid-cols-3 gap-2 text-center text-2xs py-1">
           <div><span class="font-bold text-fg-success">43 câu</span> Đúng</div>
           <div><span class="font-bold text-fg-danger">5 câu</span> Sai</div>
-          <div><span class="font-bold text-fg-disabled">2 câu</span> Bỏ qua</div>
+          <div><span class="font-bold text-body-subtle">2 câu</span> Bỏ qua</div>
         </div>
         <ol-button color="brand" size="xs" class="mt-2 w-full">Xem chi tiết bài giải</ol-button>
       </div>

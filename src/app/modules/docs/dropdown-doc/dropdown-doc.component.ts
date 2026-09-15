@@ -303,7 +303,7 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'personal'" />
         <span class="text-sm">Cá nhân</span>
       </div>
-      <span class="text-xs text-fg-disabled">(456)</span>
+      <span class="text-xs text-body-subtle">(456)</span>
     </div>
 
     <div
@@ -315,7 +315,7 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'school'" />
         <span class="text-sm">Nhà trường</span>
       </div>
-      <span class="text-xs text-fg-disabled">(53)</span>
+      <span class="text-xs text-body-subtle">(53)</span>
     </div>
 
     <div
@@ -339,7 +339,7 @@ export class ShortcutsDropdownDemoComponent {}`;
         <ol-radio [checked]="selectedRadio() === 'nonprofit'" />
         <span class="text-sm">Phi lợi nhuận</span>
       </div>
-      <span class="text-xs text-fg-disabled">(70)</span>
+      <span class="text-xs text-body-subtle">(70)</span>
     </div>
   </div>
 </ol-dropdown>`;
@@ -616,7 +616,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="NG" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Ngô Hoàng Giang</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động 3 giờ trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động 3 giờ trước</div>
         </div>
       </div>
     </div>
@@ -626,7 +626,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="NL" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Nguyễn Thị Lan</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động tuần trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động tuần trước</div>
         </div>
       </div>
     </div>
@@ -647,7 +647,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
         <ol-avatar text="LT" size="sm" />
         <div>
           <div class="text-xs font-semibold text-heading">Lê Phương Trang</div>
-          <div class="text-[11px] text-fg-disabled">Hoạt động 1 tháng trước</div>
+          <div class="text-[11px] text-body-subtle">Hoạt động 1 tháng trước</div>
         </div>
       </div>
     </div>
@@ -672,7 +672,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Người lớn</div>
-        <div class="text-xs text-fg-disabled">Từ 13 tuổi trở lên</div>
+        <div class="text-xs text-body-subtle">Từ 13 tuổi trở lên</div>
       </div>
       <ol-input-counter [(value)]="adultCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -681,7 +681,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Trẻ em</div>
-        <div class="text-xs text-fg-disabled">2 - 12 tuổi</div>
+        <div class="text-xs text-body-subtle">2 - 12 tuổi</div>
       </div>
       <ol-input-counter [(value)]="childCount" [min]="0" [max]="20" size="sm" />
     </div>
@@ -690,7 +690,7 @@ export class UserSelectionDropdownDemoComponent {}`;
     <div class="flex items-center justify-between">
       <div>
         <div class="text-sm font-semibold text-heading">Nhỏ tuổi</div>
-        <div class="text-xs text-fg-disabled">Dưới 2 tuổi</div>
+        <div class="text-xs text-body-subtle">Dưới 2 tuổi</div>
       </div>
       <ol-input-counter [(value)]="infantCount" [min]="0" [max]="10" size="sm" />
     </div>
@@ -888,7 +888,7 @@ export class LanguageDropdownDemoComponent {
   <div class="space-y-0.5">
     <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-body-subtle font-bold text-xs">#</span>
         <span class="text-xs font-medium text-heading">Toán học</span>
       </div>
       <div class="flex items-center gap-1">
@@ -916,7 +916,7 @@ export class LanguageDropdownDemoComponent {
 
     <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-neutral-secondary cursor-pointer">
       <div class="flex items-center gap-2">
-        <span class="text-fg-disabled font-bold text-xs">#</span>
+        <span class="text-body-subtle font-bold text-xs">#</span>
         <span class="text-xs font-medium text-heading">Tiếng Anh</span>
       </div>
       <div class="flex items-center gap-1">
@@ -1126,7 +1126,7 @@ export class TriggersDropdownDemoComponent {}`;
     <div class="py-4">
       <ol-icon name="folder" size="lg" class="text-fg-disabled mx-auto mb-1" />
       <div class="text-xs font-semibold text-body">Chưa có dữ liệu</div>
-      <div class="text-[11px] text-fg-disabled">Danh sách hiện đang trống</div>
+      <div class="text-[11px] text-body-subtle">Danh sách hiện đang trống</div>
     </div>
   </div>
 
@@ -1136,7 +1136,7 @@ export class TriggersDropdownDemoComponent {}`;
     <div class="py-4">
       <ol-icon name="search" size="lg" class="text-fg-disabled mx-auto mb-1" />
       <div class="text-xs font-semibold text-body">Không tìm thấy kết quả</div>
-      <div class="text-[11px] text-fg-disabled">Thử tìm kiếm với từ khoá khác</div>
+      <div class="text-[11px] text-body-subtle">Thử tìm kiếm với từ khoá khác</div>
     </div>
   </div>
 </div>`;

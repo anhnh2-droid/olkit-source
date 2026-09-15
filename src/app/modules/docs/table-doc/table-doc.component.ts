@@ -403,7 +403,7 @@ export class TableDocComponent {
                 <ol-avatar [text]="item.avatarText" size="sm" shape="circle"></ol-avatar>
                 <div class="min-w-0">
                   <div class="font-semibold text-heading truncate">{{ item.title }}</div>
-                  <div class="text-2xs text-fg-disabled mt-0.5">{{ item.studentName }} • {{ item.studentEmail }}</div>
+                  <div class="text-2xs text-body-subtle mt-0.5">{{ item.studentName }} • {{ item.studentEmail }}</div>
                 </div>
               </div>
             </td>
@@ -431,10 +431,10 @@ export class TableDocComponent {
               }
             </td>
             <td class="py-3 px-4 text-right space-x-1">
-              <button type="button" class="p-1.5 text-fg-disabled hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer" title="Chỉnh sửa">
+              <button type="button" class="p-1.5 text-body-subtle hover:text-fg-brand rounded-lg hover:bg-neutral-tertiary cursor-pointer" title="Chỉnh sửa">
                 <ol-icon name="edit" size="xs"></ol-icon>
               </button>
-              <button type="button" class="p-1.5 text-fg-disabled hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer" title="Xóa">
+              <button type="button" class="p-1.5 text-body-subtle hover:text-fg-danger rounded-lg hover:bg-danger-soft/40 cursor-pointer" title="Xóa">
                 <ol-icon name="trash" size="xs"></ol-icon>
               </button>
             </td>
@@ -841,7 +841,7 @@ export class LoadingSkeletonTableComponent {
 }`;
 
   readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-fg-disabled mb-3">
+  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3">
     <ol-icon name="document-text" size="lg"></ol-icon>
   </div>
   <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>

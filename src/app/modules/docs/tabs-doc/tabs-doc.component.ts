@@ -513,7 +513,7 @@ export class NavItemStatesExampleComponent {
     'Default|Focus':
       'inline-flex items-center gap-1.5 rounded-xs border-2 border-brand bg-brand-softer px-2 py-1 text-sm font-medium text-body',
     'Default|Disabled':
-      'inline-flex items-center gap-1.5 text-sm font-medium text-fg-disabled opacity-50',
+      'inline-flex items-center gap-1.5 text-sm font-medium text-body-subtle opacity-50',
 
     'Pill|Initial':
       'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-body',
@@ -522,7 +522,7 @@ export class NavItemStatesExampleComponent {
     'Pill|Focus':
       'inline-flex items-center gap-1.5 rounded-full border-2 border-brand bg-brand-softer px-3.5 py-2 text-sm font-medium text-body',
     'Pill|Disabled':
-      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-fg-disabled opacity-50',
+      'inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-medium text-body-subtle opacity-50',
 
     'Border bottom|Initial': 'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-body',
     'Border bottom|Hover / Active':
@@ -530,7 +530,7 @@ export class NavItemStatesExampleComponent {
     'Border bottom|Focus':
       'inline-flex items-center gap-1.5 border-b-2 border-brand pb-3 text-sm font-medium text-body',
     'Border bottom|Disabled':
-      'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-fg-disabled opacity-50',
+      'inline-flex items-center gap-1.5 pb-4 text-sm font-medium text-body-subtle opacity-50',
 
     'User select|Initial': 'inline-flex items-center gap-2 rounded-md p-2',
     'User select|Hover / Active':

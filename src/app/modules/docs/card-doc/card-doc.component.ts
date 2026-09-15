@@ -269,7 +269,7 @@ export class CtaCardDemoComponent {}`;
 <ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
   <div class="flex items-center gap-2 mb-2">
     <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
-    <span class="text-xs text-fg-disabled">45 bài học</span>
+    <span class="text-xs text-body-subtle">45 bài học</span>
   </div>
   <h4 class="text-lg font-bold text-heading mb-2">
     Toán học nâng cao THPT Quốc Gia

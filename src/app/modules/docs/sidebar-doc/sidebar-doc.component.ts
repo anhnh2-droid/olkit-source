@@ -66,7 +66,7 @@ export class SidebarDocComponent {
         <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
         <div>
           <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-          <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
+          <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
         </div>
       </div>
     } @else {
@@ -75,7 +75,7 @@ export class SidebarDocComponent {
     <button
       type="button"
       (click)="toggleCollapse()"
-      class="p-1.5 text-fg-disabled hover:text-heading hover:bg-neutral-tertiary rounded-lg cursor-pointer"
+      class="p-1.5 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-lg cursor-pointer"
       [class.mx-auto]="isSidebarCollapsed()"
       [title]="isSidebarCollapsed() ? 'Mở rộng' : 'Thu gọn'"
     >
@@ -104,13 +104,13 @@ export class SidebarDocComponent {
   <!-- 3. Footer: Action Buttons (bố cục tự dựng — Figma chưa vẽ node cho khối này) -->
   <div slot="footer" class="p-3 border-t border-default">
     <div class="flex items-center justify-center gap-2">
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Cài đặt">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Cài đặt">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Ngôn ngữ">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Ngôn ngữ">
         <ol-icon name="globe" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-body-subtle hover:text-heading dark:text-fg-disabled hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Tuỳ chỉnh">
+      <button type="button" class="p-2 text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md cursor-pointer" title="Tuỳ chỉnh">
         <ol-icon name="cog" size="sm"></ol-icon>
       </button>
     </div>
@@ -183,13 +183,13 @@ export class DefaultSidebarComponent {
 
     <!-- Bottom Action Rail Icons -->
     <div class="flex flex-col items-center gap-2">
-      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Sách giáo trình">
+      <button type="button" class="p-2 text-body-subtle hover:text-body" title="Sách giáo trình">
         <ol-icon name="book" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Cơ sở dữ liệu">
+      <button type="button" class="p-2 text-body-subtle hover:text-body" title="Cơ sở dữ liệu">
         <ol-icon name="database" size="sm"></ol-icon>
       </button>
-      <button type="button" class="p-2 text-fg-disabled hover:text-body" title="Trợ giúp">
+      <button type="button" class="p-2 text-body-subtle hover:text-body" title="Trợ giúp">
         <ol-icon name="question-circle" size="sm"></ol-icon>
       </button>
     </div>
@@ -202,7 +202,7 @@ export class DefaultSidebarComponent {
 
       <!-- Search Box -->
       <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-fg-disabled">
+        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-body-subtle">
           <ol-icon name="search" size="sm"></ol-icon>
         </div>
         <input
@@ -234,7 +234,7 @@ export class DefaultSidebarComponent {
         <ol-avatar text="JM" size="sm"></ol-avatar>
         <div class="truncate">
           <div class="text-xs font-bold text-heading truncate">Joseph McFall</div>
-          <div class="text-2xs text-fg-disabled truncate">Giáo viên Toán</div>
+          <div class="text-2xs text-body-subtle truncate">Giáo viên Toán</div>
         </div>
       </div>
       <ol-icon name="sort" size="xs" class="text-fg-disabled shrink-0"></ol-icon>
@@ -277,7 +277,7 @@ export class DoubleSidebarComponent {
   <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
   <div>
     <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-    <span class="text-2xs text-fg-disabled font-medium">Hệ Thống Luyện Thi AI</span>
+    <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
   </div>
 </div>
 
@@ -293,7 +293,7 @@ export class DoubleSidebarComponent {
     <ol-avatar text="JM" size="sm"></ol-avatar>
     <div>
       <div class="text-xs font-bold text-heading">Joseph McFall</div>
-      <div class="text-2xs text-fg-disabled">Giáo viên Toán</div>
+      <div class="text-2xs text-body-subtle">Giáo viên Toán</div>
     </div>
   </div>
   <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>

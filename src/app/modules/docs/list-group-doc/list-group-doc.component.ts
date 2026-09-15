@@ -182,7 +182,7 @@ export class ListGroupDocComponent {
     </ol-list-group-item>
 
     <ol-list-group-item [disabled]="true">
-      <div class="flex items-center justify-between w-full text-fg-disabled">
+      <div class="flex items-center justify-between w-full text-body-subtle">
         <div class="flex items-center gap-3">
           <ol-icon name="lock" size="sm"></ol-icon>
           <span>Chuyên đề 3: Tích phân ứng dụng (Chưa mở)</span>
@@ -215,7 +215,7 @@ export class ListExampleComponent {
           <ol-avatar text="NL" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
-            <div class="text-xs text-fg-disabled truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
+            <div class="text-xs text-body-subtle truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -231,7 +231,7 @@ export class ListExampleComponent {
           <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Cô Trần Minh Anh</div>
-            <div class="text-xs text-fg-disabled truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
+            <div class="text-xs text-body-subtle truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -247,7 +247,7 @@ export class ListExampleComponent {
           <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
             <div class="font-bold text-heading dark:text-white truncate">Thầy Lê Hải Triều</div>
-            <div class="text-xs text-fg-disabled truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
+            <div class="text-xs text-body-subtle truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
           </div>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -296,7 +296,7 @@ export class TeacherListComponent {}`;
             </div>
             <div>
               <div class="font-semibold text-heading dark:text-white">{{ activity.title }}</div>
-              <div class="text-xs text-fg-disabled">{{ activity.time }}</div>
+              <div class="text-xs text-body-subtle">{{ activity.time }}</div>
             </div>
           </div>
           <div class="text-right shrink-0">
@@ -428,7 +428,7 @@ export class NotificationListComponent {}`;
           <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
           <div class="flex-1">
             <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
-            <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
+            <div class="text-xs text-body-subtle">{{ setting.description }}</div>
           </div>
           @if (setting.enabled) {
             <ol-badge theme="green" size="xs">Đang bật</ol-badge>

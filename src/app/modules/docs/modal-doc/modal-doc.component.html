@@ -152,7 +152,7 @@
 
     @if (modalEventsLog().length > 0) {
       <div class="p-3 bg-gray-900 text-emerald-400 font-mono text-xs rounded-md space-y-1">
-        <div class="text-fg-disabled font-semibold mb-1">Event Logs:</div>
+        <div class="text-body-subtle font-semibold mb-1">Event Logs:</div>
         @for (log of modalEventsLog(); track log) {
           <div>{{ log }}</div>
         }

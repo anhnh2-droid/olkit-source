@@ -411,7 +411,7 @@ export class MobileStepperDemoComponent {
 
   <!-- 5. Disabled State -->
   <div class="p-4 rounded-md border border-default bg-neutral-secondary/50 opacity-60">
-    <span class="text-xs font-bold text-fg-disabled block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
+    <span class="text-xs font-bold text-body-subtle block mb-3 uppercase tracking-wider">5. Disabled (Vô hiệu)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Xuất bản đề" subtitle="Chưa mở khóa" [disabled]="true" />
     </ol-stepper>

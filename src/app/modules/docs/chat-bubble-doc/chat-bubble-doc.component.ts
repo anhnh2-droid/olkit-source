@@ -151,7 +151,7 @@ export class ChatBubbleDocComponent {
     <div class="rounded-md rounded-br-sm px-4 py-3 bg-brand">
       <p class="text-sm text-white">{{ message.content }}</p>
     </div>
-    <p class="text-xs text-fg-disabled mt-1 px-2">{{ message.time }}</p>
+    <p class="text-xs text-body-subtle mt-1 px-2">{{ message.time }}</p>
   </div>
   <ol-avatar [text]="message.avatarText" size="sm" />
 </div>`;
@@ -165,7 +165,7 @@ export class ChatBubbleDocComponent {
     <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
       <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
     </div>
-    <p class="text-xs text-fg-disabled mt-1 px-2">{{ botMessage.time }}</p>
+    <p class="text-xs text-body-subtle mt-1 px-2">{{ botMessage.time }}</p>
   </div>
 </div>`;
 
