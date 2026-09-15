@@ -26,7 +26,8 @@
     "check:bang-api": "node scripts/check-bang-api.js",
     "check:mac-dinh": "node scripts/check-mac-dinh.js",
     "check:figma-token": "node scripts/check-figma-token.js",
-    "check:kich-thuoc-nut": "node scripts/check-kich-thuoc-nut.js"
+    "check:kich-thuoc-nut": "node scripts/check-kich-thuoc-nut.js",
+    "check:chuoi-viet": "node scripts/check-chuoi-tieng-viet.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
