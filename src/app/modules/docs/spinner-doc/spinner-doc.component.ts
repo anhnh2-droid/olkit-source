@@ -45,7 +45,7 @@ export class SpinnerDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['xs', 'sm', 'base', 'lg', 'xl'],
       value: 'md',
       default: 'md',
     },
@@ -70,7 +70,7 @@ export class SpinnerDocComponent {
   );
 
   readonly matrixVariants = ['circle', 'dots', 'pulse'];
-  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+  readonly matrixSizes = ['xs', 'sm', 'base', 'lg', 'xl'];
   readonly matrixColors = ['brand', 'white', 'success', 'warning', 'danger', 'gray'];
 
   readonly variantHints: Record<string, string> = {
@@ -91,7 +91,7 @@ import { OlSpinner } from '@edmicro/olkit';
     <div class="flex items-center gap-6">
       <ol-spinner size="xs" color="brand" />
       <ol-spinner size="sm" color="brand" />
-      <ol-spinner size="md" color="brand" />
+      <ol-spinner size="base" color="brand" />
       <ol-spinner size="lg" color="brand" />
       <ol-spinner size="xl" color="brand" />
     </div>
@@ -108,11 +108,11 @@ import { OlSpinner } from '@edmicro/olkit';
   imports: [OlSpinner],
   template: \`
     <div class="flex items-center gap-6">
-      <ol-spinner size="md" color="brand" />
-      <ol-spinner size="md" color="success" />
-      <ol-spinner size="md" color="warning" />
-      <ol-spinner size="md" color="danger" />
-      <ol-spinner size="md" color="gray" />
+      <ol-spinner size="base" color="brand" />
+      <ol-spinner size="base" color="success" />
+      <ol-spinner size="base" color="warning" />
+      <ol-spinner size="base" color="danger" />
+      <ol-spinner size="base" color="gray" />
     </div>
   \`,
 })
@@ -143,19 +143,19 @@ export class ButtonLoadingDemoComponent {
   }
 }`;
 
-  readonly sizesCode = `<!-- 5 Cấp kích thước: xs (12px), sm (16px), md (24px), lg (36px), xl (48px) -->
+  readonly sizesCode = `<!-- 5 Cấp kích thước: xs (12px), sm (16px), base (24px), lg (36px), xl (48px) -->
 <ol-spinner size="xs" color="brand" />
 <ol-spinner size="sm" color="brand" />
-<ol-spinner size="md" color="brand" />
+<ol-spinner size="base" color="brand" />
 <ol-spinner size="lg" color="brand" />
 <ol-spinner size="xl" color="brand" />`;
 
   readonly colorsCode = `<!-- Bảng màu sắc tương ứng với ngữ cảnh sử dụng -->
-<ol-spinner size="md" color="brand" />
-<ol-spinner size="md" color="success" />
-<ol-spinner size="md" color="warning" />
-<ol-spinner size="md" color="danger" />
-<ol-spinner size="md" color="gray" />`;
+<ol-spinner size="base" color="brand" />
+<ol-spinner size="base" color="success" />
+<ol-spinner size="base" color="warning" />
+<ol-spinner size="base" color="danger" />
+<ol-spinner size="base" color="gray" />`;
 
   readonly buttonLoadingCode = `<!-- Spinner lồng ghép bên trong nút bấm gửi dữ liệu -->
 <ol-button color="brand" size="base">
@@ -173,12 +173,9 @@ export class ButtonLoadingDemoComponent {
     },
     {
       name: 'size',
-      // `md`, KHÔNG phải `base`: `ol-spinner.size` khai
-      // `'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Ghi `base` là dạy sai — truyền vào
-      // Angular coi là attribute HTML, build vẫn xanh mà cỡ ra mặc định.
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Kích cỡ đường kính: xs (12px), sm (16px), md (24px), lg (36px), xl (48px).',
+      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description: 'Kích cỡ đường kính: xs (12px), sm (16px), base (24px), lg (36px), xl (48px).',
     },
     {
       name: 'color',

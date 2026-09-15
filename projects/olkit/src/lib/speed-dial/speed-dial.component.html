@@ -54,7 +54,7 @@
               @if (action.icon) {
                 <ol-icon
                   [name]="action.icon"
-                  size="md"
+                  size="base"
                   class="transition-transform group-hover:scale-110"
                 ></ol-icon>
               }
@@ -81,7 +81,7 @@
   >
     <ol-icon
       [name]="icon()"
-      size="md"
+      size="base"
       class="transition-transform duration-200"
       [class.rotate-45]="isOpen() && icon() === 'plus'"
     ></ol-icon>

@@ -21,7 +21,7 @@ import { OlIcon } from '../icon/icon.component';
 export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
 
 /** Bề rộng (với left/right) hoặc chiều cao (với top/bottom). */
-export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type DrawerSize = 'sm' | 'base' | 'lg' | 'xl' | 'full';
 
 @Component({
   selector: 'ol-drawer',
@@ -38,7 +38,7 @@ export class OlDrawer {
 
   readonly isOpen = model<boolean>(false);
   readonly placement = input<DrawerPlacement>('left');
-  readonly size = input<DrawerSize>('md');
+  readonly size = input<DrawerSize>('base');
   readonly backdrop = input<boolean>(true);
   readonly closeOnBackdrop = input<boolean>(true);
   readonly closeOnEscape = input<boolean>(true);
@@ -84,14 +84,14 @@ export class OlDrawer {
     const horizontal = place === 'left' || place === 'right';
     const SIZE_X: Record<DrawerSize, string> = {
       sm: 'w-64',
-      md: 'w-80',
+      base: 'w-80',
       lg: 'w-96',
       xl: 'w-[32rem]',
       full: 'w-screen',
     };
     const SIZE_Y: Record<DrawerSize, string> = {
       sm: 'h-48',
-      md: 'h-64',
+      base: 'h-64',
       lg: 'h-96',
       xl: 'h-[32rem]',
       full: 'h-screen',

@@ -16,7 +16,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export type ProgressColor =
   'brand' | 'gray' | 'dark' | 'success' | 'danger' | 'warning' | 'purple' | 'indigo';
 
-export type ProgressSize = 'sm' | 'md' | 'lg' | 'xl';
+export type ProgressSize = 'sm' | 'base' | 'lg' | 'xl';
 
 /** Trục `Type` của Figma: nhãn nằm trên, cùng hàng, hay dưới thanh. */
 export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
@@ -30,7 +30,7 @@ export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
 export class OlProgress {
   readonly progress = input<number>(0);
   readonly color = input<ProgressColor>('brand');
-  readonly size = input<ProgressSize>('md');
+  readonly size = input<ProgressSize>('base');
   readonly labelPosition = input<ProgressLabelPosition>('top');
 
   /**

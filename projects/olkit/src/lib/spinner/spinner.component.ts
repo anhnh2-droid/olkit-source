@@ -16,7 +16,7 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
  * <ol-spinner variant="pulse" size="xl" color="success" />
  */
 export type OlSpinnerVariant = 'circle' | 'dots' | 'pulse';
-export type OlSpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OlSpinnerSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
 export type OlSpinnerColor = 'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray';
 
 @Component({
@@ -96,7 +96,7 @@ export class OlSpinner {
    * - lg: 36px (w-9 h-9)
    * - xl: 48px (w-12 h-12)
    */
-  size = input<OlSpinnerSize>('md');
+  size = input<OlSpinnerSize>('base');
 
   /**
    * Màu sắc của spinner.
@@ -163,7 +163,7 @@ export class OlSpinner {
         return 'w-3 h-3';
       case 'sm':
         return 'w-4 h-4';
-      case 'md':
+      case 'base':
         return 'w-6 h-6';
       case 'lg':
         return 'w-9 h-9';
@@ -188,7 +188,7 @@ export class OlSpinner {
       case 'sm':
         classes.push('w-1.5 h-1.5');
         break;
-      case 'md':
+      case 'base':
         classes.push('w-2 h-2');
         break;
       case 'lg':
@@ -216,7 +216,7 @@ export class OlSpinner {
       case 'sm':
         classes.push('w-4 h-4');
         break;
-      case 'md':
+      case 'base':
         classes.push('w-6 h-6');
         break;
       case 'lg':

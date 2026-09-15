@@ -162,22 +162,22 @@ export class DefaultSidebarComponent {
 
       <!-- Main Navigation Rail Icons -->
       <button type="button" class="p-2.5 rounded-md bg-brand-softer text-fg-brand cursor-pointer" title="Trang chủ">
-        <ol-icon name="home" size="md"></ol-icon>
+        <ol-icon name="home" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài liệu">
-        <ol-icon name="folder" size="md"></ol-icon>
+        <ol-icon name="folder" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Giao dịch">
-        <ol-icon name="calculator" size="md"></ol-icon>
+        <ol-icon name="calculator" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Bảng điểm">
-        <ol-icon name="widget" size="md"></ol-icon>
+        <ol-icon name="widget" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài khoản">
-        <ol-icon name="user-circle" size="md"></ol-icon>
+        <ol-icon name="user-circle" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Cửa hàng">
-        <ol-icon name="store" size="md"></ol-icon>
+        <ol-icon name="store" size="base"></ol-icon>
       </button>
     </div>
 
@@ -283,7 +283,7 @@ export class DoubleSidebarComponent {
 
 <!-- 2. Header Type: Heading (Figma #1149:82738) -->
 <div class="flex items-center gap-2 pb-4 border-b border-default">
-  <ol-icon name="info-circle" size="md" class="text-body-subtle"></ol-icon>
+  <ol-icon name="info-circle" size="base" class="text-body-subtle"></ol-icon>
   <span class="font-medium text-lg text-body">Tiêu đề ngăn kéo</span>
 </div>
 

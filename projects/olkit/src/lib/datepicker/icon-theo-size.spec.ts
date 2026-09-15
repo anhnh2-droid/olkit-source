@@ -11,12 +11,12 @@ import { OlDateRangePicker } from './date-range-picker.component';
  *
  * Component đã có sẵn `iconSizeClasses` viết đúng cho việc này mà KHÔNG ai
  * đọc; nay thay bằng `iconSize()` trả tên cỡ của `ol-icon` (xs→w-3.5,
- * sm→w-4, md→w-5 — khớp đúng ba giá trị bản cũ định dùng).
+ * sm→w-4, base→w-5 — khớp đúng ba giá trị bản cũ định dùng).
  */
 const cacCo = [
   ['sm', 'xs'],
-  ['md', 'sm'],
-  ['lg', 'md'],
+  ['base', 'sm'],
+  ['lg', 'base'],
 ] as const;
 
 describe('Datepicker — icon lịch co theo size của ô', () => {

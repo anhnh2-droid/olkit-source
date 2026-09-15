@@ -76,7 +76,7 @@ export class OlDatepicker implements ControlValueAccessor {
   readonly datesEnabled = input<Date[]>([]);
   readonly showFooter = input<boolean>(true);
   readonly inline = input<boolean>(false);
-  readonly size = input<DatepickerSize>('md');
+  readonly size = input<DatepickerSize>('base');
   readonly clearable = input<boolean>(true);
 
   // Outputs
@@ -123,7 +123,7 @@ export class OlDatepicker implements ControlValueAccessor {
         return 'py-2 px-3 ps-9 text-xs rounded-lg';
       case 'lg':
         return 'py-3.5 px-4 ps-11 text-base rounded-md';
-      case 'md':
+      case 'base':
       default:
         return 'py-2.5 px-3.5 ps-10 text-sm rounded-md';
     }
@@ -141,12 +141,12 @@ export class OlDatepicker implements ControlValueAccessor {
    * `md`→w-5 khớp đúng ba giá trị bản cũ định dùng, và phần đệm để nguyên cho
    * div bọc (`ps-3.5`) lo — trộn vào đây là chỗ sinh lệch.
    */
-  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
+  readonly iconSize = computed<'xs' | 'sm' | 'base'>(() => {
     switch (this.size()) {
       case 'sm':
         return 'xs';
       case 'lg':
-        return 'md';
+        return 'base';
       default:
         return 'sm';
     }

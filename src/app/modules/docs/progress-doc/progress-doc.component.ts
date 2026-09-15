@@ -44,7 +44,13 @@ export class ProgressDocComponent {
       value: 'brand',
       default: 'brand',
     },
-    { name: 'size', type: 'select', options: ['sm', 'md', 'lg', 'xl'], value: 'md', default: 'md' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
     {
       name: 'labelPosition',
       type: 'select',
@@ -83,7 +89,7 @@ export class ProgressDocComponent {
     'purple',
     'indigo',
   ];
-  readonly matrixSizes = ['sm', 'md', 'lg', 'xl'];
+  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
   readonly matrixLabelPositions = ['top', 'side', 'bottom'];
 
   readonly colorHints: Record<string, string> = {
@@ -186,7 +192,7 @@ export class ProgressThemeDemoComponent {}`;
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Medium (md - 10px)</span>
-    <ol-progress [progress]="50" size="md" color="brand" />
+    <ol-progress [progress]="50" size="base" color="brand" />
   </div>
   <div>
     <span class="text-xs text-body font-mono block mb-1">Large (lg - 16px)</span>
@@ -262,7 +268,7 @@ export class ProgressMultiSubjectDemoComponent {
 
   readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
+    <ol-icon name="chart-bar" size="base" class="text-fg-disabled" />
   </div>
   <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có tiến độ học tập</h3>
   <p class="text-xs text-body-subtle mb-3">
@@ -310,9 +316,9 @@ export class ProgressEmptyDemoComponent {}`;
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Độ dày thanh tiến độ: sm (6px), md (10px), lg (16px), xl (24px).',
+      type: "'sm' | 'base' | 'lg' | 'xl'",
+      default: "'base'",
+      description: 'Độ dày thanh tiến độ: sm (6px), base (10px), lg (16px), xl (24px).',
     },
     {
       name: 'label',

@@ -17,7 +17,7 @@ import { OlIcon } from '../icon/icon.component';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type ModalSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement =
   | 'center'
   | 'top-left'
@@ -53,7 +53,7 @@ export class OlModal {
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
-  readonly size = input<ModalSize>('md');
+  readonly size = input<ModalSize>('base');
   readonly dismissible = input<boolean>(true);
   readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');
@@ -114,7 +114,7 @@ export class OlModal {
         return 'max-w-6xl';
       case '2xl':
         return 'max-w-7xl';
-      case 'md':
+      case 'base':
       default:
         return 'max-w-2xl';
     }

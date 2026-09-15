@@ -24,7 +24,7 @@ export type TabsVariant =
   | 'vertical-pills'
   | 'vertical-list'
   | 'card';
-export type TabsSize = 'sm' | 'md' | 'lg';
+export type TabsSize = 'sm' | 'base' | 'lg';
 
 @Component({
   selector: 'ol-tabs',
@@ -38,7 +38,7 @@ export type TabsSize = 'sm' | 'md' | 'lg';
 })
 export class OlTabs {
   readonly variant = input<TabsVariant>('default');
-  readonly size = input<TabsSize>('md');
+  readonly size = input<TabsSize>('base');
   readonly fullWidth = input<boolean>(false);
   readonly mobile = input<boolean>(false);
   readonly mobileDropdown = input<boolean>(false);
@@ -121,7 +121,7 @@ export class OlTabs {
         return 'py-1.5 px-3 text-xs gap-1.5';
       case 'lg':
         return 'py-3.5 px-6 text-base gap-2.5';
-      case 'md':
+      case 'base':
       default:
         return 'py-2.5 px-4 text-sm gap-2';
     }

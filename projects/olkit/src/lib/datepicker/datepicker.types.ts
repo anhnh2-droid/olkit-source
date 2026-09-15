@@ -2,7 +2,7 @@ export type DatepickerViewMode = 'day' | 'month' | 'year';
 
 export type DatepickerSelectionMode = 'single' | 'range';
 
-export type DatepickerSize = 'sm' | 'md' | 'lg';
+export type DatepickerSize = 'sm' | 'base' | 'lg';
 
 export type DateRange = [Date | null, Date | null];
 

@@ -38,7 +38,7 @@ export class AutocompleteDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Gõ để tìm…', default: '' },
-    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
     {
       name: 'state',
       type: 'select',
@@ -90,7 +90,7 @@ export class AutocompleteDocComponent {
     { label: 'Vật lí', value: 'li' },
   ];
 
-  readonly matrixSizes = ['sm', 'md', 'lg'];
+  readonly matrixSizes = ['sm', 'base', 'lg'];
   readonly matrixStates = ['default', 'error', 'success'];
 
   readonly acStateHints: Record<string, string> = {

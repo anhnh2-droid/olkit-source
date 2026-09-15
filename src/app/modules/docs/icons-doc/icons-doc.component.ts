@@ -395,7 +395,7 @@ interface BrowserIcon {
               <div class="flex min-w-0 items-center gap-4">
                 <span
                   class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base border border-default bg-neutral-secondary"
-                  ><ol-icon [name]="icon.id" size="md" [color]="selectedColor()"
+                  ><ol-icon [name]="icon.id" size="base" [color]="selectedColor()"
                 /></span>
                 <span class="min-w-0"
                   ><span class="block truncate font-mono text-sm font-semibold text-heading">{{
@@ -465,9 +465,9 @@ export class IconsDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
-      value: 'md',
-      default: 'md',
+      options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'],
+      value: 'base',
+      default: 'base',
     },
     {
       name: 'color',
@@ -507,7 +507,7 @@ export class IconsDocComponent {
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 
-  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
+  readonly matrixSizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'];
   readonly matrixColors = [
     'current',
     'brand',
@@ -806,9 +806,9 @@ export class IconsDocComponent {
     {
       name: 'size',
       type: 'input<IconSize>',
-      default: "'md'",
+      default: "'base'",
       description:
-        'Cỡ icon theo thang xs 14px · sm 16 · md 20 · lg 24 · xl 32 · 2xl 40 · 3xl 48. Truyền số để đặt px tự do.',
+        'Cỡ icon theo thang xs 14px · sm 16 · base 20 · lg 24 · xl 32 · 2xl 40 · 3xl 48. Truyền số để đặt px tự do.',
     },
     {
       name: 'color',

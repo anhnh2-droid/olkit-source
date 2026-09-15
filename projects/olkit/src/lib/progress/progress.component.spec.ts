@@ -15,7 +15,7 @@ import {
  */
 const HEIGHTS: Record<ProgressSize, string> = {
   sm: 'h-1.5',
-  md: 'h-2.5',
+  base: 'h-2.5',
   lg: 'h-4',
   xl: 'h-6',
 };

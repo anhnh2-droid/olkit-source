@@ -52,7 +52,7 @@ export class DrawerDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['sm', 'md', 'lg', 'xl', 'full'],
+      options: ['sm', 'base', 'lg', 'xl', 'full'],
       value: 'md',
       default: 'md',
     },
@@ -112,7 +112,7 @@ export class DemoComponent {
   readonly mo = signal(false);
 }`;
 
-  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="md">
+  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="base">
   <ol-drawer-header heading="Ngăn kéo" />
   <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
 </ol-drawer>`;
@@ -152,7 +152,7 @@ export class DemoComponent {
     {
       name: 'size',
       type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>",
-      default: "'md'",
+      default: "'base'",
       description: 'Bề rộng (trái/phải) hoặc chiều cao (trên/dưới) của ngăn kéo.',
     },
     {

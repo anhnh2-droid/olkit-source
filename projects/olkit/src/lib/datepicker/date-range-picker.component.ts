@@ -72,7 +72,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly showFooter = input<boolean>(true);
   readonly presets = input<DatepickerPreset[]>([]);
   readonly inline = input<boolean>(false);
-  readonly size = input<DatepickerSize>('md');
+  readonly size = input<DatepickerSize>('base');
   readonly clearable = input<boolean>(true);
 
   // Outputs
@@ -112,12 +112,12 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * đầy đủ ở đó. Bốn icon lịch trong template này từng khoá cứng `size="sm"`
    * trong khi ô nhập co giãn theo `inputSizeClasses()`.
    */
-  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
+  readonly iconSize = computed<'xs' | 'sm' | 'base'>(() => {
     switch (this.size()) {
       case 'sm':
         return 'xs';
       case 'lg':
-        return 'md';
+        return 'base';
       default:
         return 'sm';
     }
@@ -129,7 +129,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
         return 'py-2 px-3 text-xs rounded-lg';
       case 'lg':
         return 'py-3.5 px-4 text-base rounded-md';
-      case 'md':
+      case 'base':
       default:
         return 'py-2.5 px-3.5 text-sm rounded-md';
     }

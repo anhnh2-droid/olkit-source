@@ -374,7 +374,7 @@ export class MyComponent {
 
   readonly inputIconsAddonsCode = `<!-- Left Icon -->
 <ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
-  <ol-icon name="letter" size="md" />
+  <ol-icon name="letter" size="base" />
 </ol-input>
 
 <!-- Prefix Addon -->
@@ -386,7 +386,7 @@ export class MyComponent {
 <!-- Password Toggle -->
 <ol-input label="Mật khẩu" [type]="showPassword ? 'text' : 'password'" [rightIcon]="true" rightHelperText="Quên mật khẩu?">
   <button rightIcon type="button" (click)="showPassword = !showPassword">
-    <ol-icon name="eye" size="md" />
+    <ol-icon name="eye" size="base" />
   </button>
 </ol-input>`;
 

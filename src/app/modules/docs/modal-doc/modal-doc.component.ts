@@ -51,7 +51,7 @@ export class ModalDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['sm', 'md', 'lg', 'xl', '2xl'],
+      options: ['sm', 'base', 'lg', 'xl', '2xl'],
       value: 'md',
       default: 'md',
     },
@@ -218,7 +218,7 @@ export class ModalDocComponent {
   readonly defaultModalOpen = signal<boolean>(false);
   readonly staticModalOpen = signal<boolean>(false);
   readonly sizeModalOpen = signal<boolean>(false);
-  readonly currentSize = signal<ModalSize>('md');
+  readonly currentSize = signal<ModalSize>('base');
 
   readonly placementModalOpen = signal<boolean>(false);
   readonly currentPlacement = signal<ModalPlacement>('center');
@@ -342,7 +342,7 @@ export class ModalActionsDemoComponent {
 
   readonly sizesCode = `<div class="flex flex-wrap gap-2">
   <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
-  <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+  <ol-button size="sm" color="brand" (click)="openWithSize('base')">Vừa (base)</ol-button>
   <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
   <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
 </div>
@@ -364,7 +364,7 @@ import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
   template: \`
     <div class="flex flex-wrap gap-2">
       <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
-      <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('base')">Vừa (base)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
     </div>
@@ -379,7 +379,7 @@ import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
 })
 export class ModalSizesDemoComponent {
   readonly isOpen = signal(false);
-  readonly currentSize = signal<ModalSize>('md');
+  readonly currentSize = signal<ModalSize>('base');
 
   openWithSize(size: ModalSize): void {
     this.currentSize.set(size);
@@ -454,8 +454,8 @@ export class ModalPlacementDemoComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      default: "'base'",
       description: 'Kích thước chiều rộng tối đa của modal.',
     },
     {

@@ -41,7 +41,7 @@ export type OlSpeedDialTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
         @if (icon()) {
           <ol-icon
             [name]="icon()!"
-            size="md"
+            size="base"
             class="transition-transform group-hover:scale-110"
           ></ol-icon>
         } @else {

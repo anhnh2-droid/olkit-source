@@ -481,7 +481,7 @@ export class MobileMenuBorderedComponent {
         Đăng nhập
       </button>
       <button type="button" class="lg:hidden p-1.5 rounded-lg text-body-subtle hover:bg-neutral-tertiary">
-        <ol-icon name="menu" size="md"></ol-icon>
+        <ol-icon name="menu" size="base"></ol-icon>
       </button>
     </div>
   </div>
@@ -532,7 +532,7 @@ export class NavbarTabletComponent {}`;
         Nâng cấp PRO
       </button>
       <button type="button" aria-label="Mở menu" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary">
-        <ol-icon name="menu" size="md"></ol-icon>
+        <ol-icon name="menu" size="base"></ol-icon>
       </button>
     </div>
   </div>

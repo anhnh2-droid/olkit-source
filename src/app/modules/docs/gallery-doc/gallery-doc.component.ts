@@ -188,7 +188,7 @@ export class GalleryInteractiveDemoComponent {
 
   readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="photo" size="md" class="text-fg-disabled" />
+    <ol-icon name="photo" size="base" class="text-fg-disabled" />
   </div>
   <h3 class="text-base font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
   <p class="text-xs text-body-subtle mb-4">

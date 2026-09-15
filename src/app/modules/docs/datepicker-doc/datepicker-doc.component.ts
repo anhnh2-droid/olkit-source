@@ -396,9 +396,10 @@ export class ExampleComponent {
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number",
-      default: "'md'",
-      description: 'Kích thước của ô input.',
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
+      description:
+        'Kích thước ô nhập. Bảng cũ ghi nhầm kiểu của IconSize (có cả number) — ol-datepicker dùng DatepickerSize.',
     },
     {
       name: 'clearable',

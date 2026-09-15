@@ -57,7 +57,7 @@ export class TabsDocComponent {
       value: 'default',
       default: 'default',
     },
-    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
     { name: 'fullWidth', type: 'boolean', value: false, default: false },
     { name: 'mobile', type: 'boolean', value: false, default: false, hint: 'Bố cục thu gọn' },
     { name: 'activeTab', type: 'number', value: 0, default: 0, min: 0, max: 3 },
@@ -398,8 +398,8 @@ export class NavItemStatesExampleComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích thước padding, font-size của nút tab.',
     },
     {
