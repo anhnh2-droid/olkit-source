@@ -31,7 +31,7 @@ const RE = /export type (\w*Size)\s*=\s*([^;]+);/g;
  * Union CỐ Ý không có `base`, kèm lý do. Thêm vào đây phải đọc Figma trước.
  */
 const KHONG_CO_BASE = {
-  BadgeSize: 'Figma ol-badge chỉ có trục Size = sm | lg',
+  BadgeSize: 'Figma ol-badge trục Size = sm | lg | xs (xs vẽ thêm 2026-09-15)',
 };
 
 function duyet(thuMuc, ra = []) {

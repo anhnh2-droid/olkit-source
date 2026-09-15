@@ -15,11 +15,10 @@ export type ButtonColor =
   | 'red'
   | 'warning'
   | 'yellow'
-  | 'purple'
   | 'dark'
   | 'light';
 
-export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+export type ButtonSize = 'xs' | 'sm' | 'base' | 'l' | 'xl';
 
 export type OlButtonType = 'button' | 'submit' | 'reset';
 
@@ -173,7 +172,7 @@ export class OlButton {
         case 'sm':
           classes.push('w-9', 'h-9', 'p-2', 'text-sm');
           break;
-        case 'lg':
+        case 'l':
           classes.push('w-11', 'h-11', 'p-3', 'text-base');
           break;
         case 'xl':
@@ -192,7 +191,7 @@ export class OlButton {
         case 'sm':
           classes.push('px-3', 'py-2', 'text-sm', 'h-9');
           break;
-        case 'lg':
+        case 'l':
           classes.push('px-5', 'py-3', 'text-base', 'h-12');
           break;
         case 'xl':
@@ -271,23 +270,6 @@ export class OlButton {
             'hover:text-black',
             'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-          );
-          break;
-        // `purple` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
-        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
-        // cho tới khi thiết kế định nghĩa.
-        case 'purple':
-          classes.push(
-            'text-purple-700',
-            'border',
-            'border-purple-600',
-            'hover:bg-purple-600',
-            'hover:text-white',
-            'focus:ring-purple-300',
-            'dark:border-purple-400',
-            'dark:text-purple-400',
-            'dark:hover:bg-purple-600',
-            'dark:hover:text-white',
           );
           break;
         case 'dark':
@@ -392,9 +374,11 @@ export class OlButton {
             'focus:ring-brand-subtle',
           );
           break;
-        // `light` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
-        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
-        // cho tới khi thiết kế định nghĩa.
+        // `light` NAY CÓ trong Figma: đã vẽ thêm 75 biến thể `Color=Light`
+        // vào component set `ol-button` ngày 2026-09-15 (nền gray-100 #f3f4f6,
+        // hover gray-200 #e5e7eb — lấy đúng từ mã này). Trục Color: Brand ·
+        // Secondary · Tertiary · Success · Danger · Warning · Dark · Ghost ·
+        // Light. Nhánh outline của `light` vẫn dùng chung với Secondary.
         case 'light':
           classes.push(
             'text-heading',
@@ -464,18 +448,6 @@ export class OlButton {
             'hover:bg-warning-strongest',
             'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-          );
-          break;
-        case 'purple':
-          classes.push(
-            'text-white',
-            'bg-purple-600',
-            'border-transparent',
-            'hover:bg-purple-700',
-            'active:bg-purple-800',
-            'focus:ring-purple-300',
-            'dark:bg-purple-600',
-            'dark:hover:bg-purple-700',
           );
           break;
         case 'brand':

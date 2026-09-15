@@ -23,7 +23,9 @@ const GOC = path.join(__dirname, '..', 'projects', 'olkit', 'src', 'lib');
 /** Bậc số còn được phép, kèm lý do. Giảm được thì hạ xuống, đừng nâng lên. */
 const NGUONG = {
   chart: [56, 'SVG vẽ tay; Figma trang Charts không bind biến nào (0/1710 fill)'],
-  button: [21, 'purple/light và nhánh outline của dark — ngoài Figma'],
+  // `purple` đã gỡ (BUG-011, 2026-09-15): 0 lượt dùng trong repo, Figma
+  // không có. `light` nay CÓ trong Figma (đã vẽ thêm Color=Light).
+  button: [8, 'nhánh outline của dark và light — chưa bind token trong Figma'],
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
   banner: [2, 'warning/dark/gradient ngoài Figma'],
   forms: [1, 'vòng focus + nền disabled của tag-input, ngoài Figma'],

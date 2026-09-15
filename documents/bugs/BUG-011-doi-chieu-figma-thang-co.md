@@ -1,8 +1,23 @@
 # BUG-011 — Đối chiếu Figma: thang cỡ không nhất quán trong cùng họ component
 
-Trạng thái: **MỤC 1 ĐÃ SỬA** (họ form đồng bộ Figma, giữ bí danh) · mục 2-4 còn.
-Ngày ghi: 2026-09-15 · Đo ở cổng **4311**, 1440×900, chế độ sáng.
-Nguồn: đọc trục `VARIANT` của component set trên Figma `lip4g3PkcupVurtCxXCkEz`.
+Trạng thái: **ĐÃ SỬA HẾT** (2026-09-15). Bốn mục xử lý như sau:
+
+| mục                  | cách xử lý                                               | chốt bởi               |
+| -------------------- | -------------------------------------------------------- | ---------------------- |
+| 1. họ form hai thang | đồng bộ `base`, giữ `md` làm bí danh                     | `check:thang-co`       |
+| 2. `lg` vs `l`       | `ButtonSize` đổi sang `l` theo Figma (14 lượt)           | `check:kich-thuoc-nut` |
+| 3. 16 màu vs 8       | gỡ `purple` (0 lượt dùng); `light` **vẽ thêm vào Figma** | `check:tokens`         |
+| 4. badge thừa `xs`   | `xs` thành cỡ THẬT 16px + **vẽ 42 biến thể vào Figma**   | `check:mac-dinh`       |
+
+Hai phát hiện ngoài dự kiến khi làm:
+
+- `ol-badge size="xs"` là **cỡ chết** — khai trong union mà không có nhánh
+  nào xử lý, truyền vào rơi xuống `else` và render y hệt `sm`. 63 lượt docs
+  đang gọi một cỡ không tồn tại.
+- Ma trận biến thể Figma **thưa** (ol-badge đủ tổ hợp là 240, thực có 84) nên
+  thêm một giá trị trục không bắt buộc vẽ đủ mọi tổ hợp.
+  Ngày ghi: 2026-09-15 · Đo ở cổng **4311**, 1440×900, chế độ sáng.
+  Nguồn: đọc trục `VARIANT` của component set trên Figma `lip4g3PkcupVurtCxXCkEz`.
 
 ---
 

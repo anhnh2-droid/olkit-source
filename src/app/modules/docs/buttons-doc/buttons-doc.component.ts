@@ -64,10 +64,10 @@ export class ButtonsDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['xs', 'sm', 'base', 'lg', 'xl'],
+      options: ['xs', 'sm', 'base', 'l', 'xl'],
       value: 'base',
       default: 'base',
-      hint: 'xs 32px · sm 36px · base 40px · lg 48px · xl 52px',
+      hint: 'có chữ: xs 28 · sm 36 · base 40 · l 48 · xl 52px',
     },
     { name: 'pill', type: 'boolean', value: false, default: false, hint: 'Bo tròn hoàn toàn' },
     {
@@ -222,7 +222,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button [pill]="true" color="success" size="xs">Button text</ol-button>
 <ol-button [pill]="true" color="success" size="sm">Button text</ol-button>
 <ol-button [pill]="true" color="success" size="base">Button text</ol-button>
-<ol-button [pill]="true" color="success" size="lg">Button text</ol-button>
+<ol-button [pill]="true" color="success" size="l">Button text</ol-button>
 <ol-button [pill]="true" color="success" size="xl">Button text</ol-button>`;
 
   // 4. Crimson / Danger Matrix Code Snippets
@@ -230,7 +230,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button [pill]="true" color="danger" size="xs">Button text</ol-button>
 <ol-button [pill]="true" color="danger" size="sm">Button text</ol-button>
 <ol-button [pill]="true" color="danger" size="base">Button text</ol-button>
-<ol-button [pill]="true" color="danger" size="lg">Button text</ol-button>
+<ol-button [pill]="true" color="danger" size="l">Button text</ol-button>
 <ol-button [pill]="true" color="danger" size="xl">Button text</ol-button>`;
 
   // 5. Orange / Warning Matrix Code Snippets
@@ -238,7 +238,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button [pill]="true" color="warning" size="xs">Button text</ol-button>
 <ol-button [pill]="true" color="warning" size="sm">Button text</ol-button>
 <ol-button [pill]="true" color="warning" size="base">Button text</ol-button>
-<ol-button [pill]="true" color="warning" size="lg">Button text</ol-button>
+<ol-button [pill]="true" color="warning" size="l">Button text</ol-button>
 <ol-button [pill]="true" color="warning" size="xl">Button text</ol-button>`;
 
   // 6. Brand Primary Blue Full Matrix Code Snippets
@@ -299,12 +299,12 @@ export class InteractiveButtonDemoComponent {
 </ol-button>
 
 <!-- Real-world Action Buttons in Figma: Bắt đầu, Thoát, Phóng to, Thu nhỏ -->
-<ol-button [pill]="false" color="brand" size="lg">
+<ol-button [pill]="false" color="brand" size="l">
   <ol-icon name="arrow-left" size="sm" />
   Bắt đầu
   <ol-icon name="arrow-right" size="sm" />
 </ol-button>
-<ol-button [pill]="false" color="secondary" size="lg">
+<ol-button [pill]="false" color="secondary" size="l">
   <ol-icon name="arrow-left" size="sm" />
   Thoát
   <ol-icon name="arrow-right" size="sm" />
@@ -323,7 +323,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button color="ghost" size="xs">Button text</ol-button>
 <ol-button color="ghost" size="sm">Button text</ol-button>
 <ol-button color="ghost" size="base">Button text</ol-button>
-<ol-button color="ghost" size="lg">Button text</ol-button>
+<ol-button color="ghost" size="l">Button text</ol-button>
 <ol-button color="ghost" size="xl">Button text</ol-button>`;
 
   // 8. Dark Slate Matrix Code Snippets
@@ -331,7 +331,7 @@ export class InteractiveButtonDemoComponent {
 <ol-button color="dark" size="xs">Button text</ol-button>
 <ol-button color="dark" size="sm">Button text</ol-button>
 <ol-button color="dark" size="base">Button text</ol-button>
-<ol-button color="dark" size="lg">Button text</ol-button>
+<ol-button color="dark" size="l">Button text</ol-button>
 <ol-button color="dark" size="xl">Button text</ol-button>`;
 
   // 9. Full Outline Matrices Code Snippets
@@ -378,10 +378,10 @@ export class InteractiveButtonDemoComponent {
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'base' | 'lg' | 'xl'",
+      type: "'xs' | 'sm' | 'base' | 'l' | 'xl'",
       default: "'base'",
       description:
-        '5 kích thước chuẩn Figma: xs (32px), sm (36px), md (40px), lg (44px), xl (48px).',
+        'Nút có chữ cao 28 · 36 · 40 · 48 · 52px; nút chỉ-icon vuông 32 · 36 · 40 · 44 · 48px. Figma đặt tên cỡ thứ tư là l, không phải lg.',
     },
     {
       name: 'pill',
@@ -471,7 +471,7 @@ export class InteractiveButtonDemoComponent {
    * Năm kích thước thật của `ol-button`, khớp `ButtonSize`. Chú thích px lấy
    * từ Figma.
    */
-  readonly btnSizes = ['xs', 'sm', 'base', 'lg', 'xl'];
+  readonly btnSizes = ['xs', 'sm', 'base', 'l', 'xl'];
   readonly btnSizeHints: Record<string, string> = {
     xs: '32px',
     sm: '36px',

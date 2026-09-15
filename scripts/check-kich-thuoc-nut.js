@@ -12,7 +12,10 @@
  *                             outline stroke OUTSIDE — padding vẫn 16), và
  *                             `box-sizing: border-box` đã tính viền vào rồi
  *   xs cao 32 (Figma 28)      nhầm sang bảng icon-only
- *   icon-only lg 48 (Figma 44), xl 52 (Figma 48)   cùng nguyên nhân
+ *   icon-only l 48 (Figma 44), xl 52 (Figma 48)    cùng nguyên nhân
+ *
+ * Trục Size của Figma là `xs|sm|base|l|xl` — chữ `l`, không phải `lg`.
+ * `ButtonSize` đã đổi theo (BUG-011 mục 2, 2026-09-15).
  *
  * Bảng Figma đọc qua Plugin API, file `lip4g3PkcupVurtCxXCkEz`, component set
  * `ol-button` (625 biến thể), lọc State=Initial · Logo inside=False. Figma đổi
@@ -29,12 +32,12 @@ const FIGMA_TEXT = {
   xs: [28, 12, 6],
   sm: [36, 12, 8],
   base: [40, 16, 10],
-  lg: [48, 20, 12], // Figma đặt tên trục là `l`, code dùng `lg` — xem BUG-011
+  l: [48, 20, 12],
   xl: [52, 24, 14],
 };
 
 /** Figma: nút ICON-ONLY (Icon only=True) — cạnh hình vuông, px. */
-const FIGMA_ICON = { xs: 32, sm: 36, base: 40, lg: 44, xl: 48 };
+const FIGMA_ICON = { xs: 32, sm: 36, base: 40, l: 44, xl: 48 };
 
 /** Bo góc mọi cỡ, mọi màu (px). `pill` là trục riêng, không tính ở đây. */
 const FIGMA_BO_GOC = 12;

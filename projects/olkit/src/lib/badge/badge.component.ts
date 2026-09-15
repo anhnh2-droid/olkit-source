@@ -16,7 +16,7 @@ export type BadgeTheme =
   | 'yellow'
   | 'green';
 
-export type BadgeSize = 'sm' | 'lg' | 'xs';
+export type BadgeSize = 'xs' | 'sm' | 'lg';
 export type BadgeShape = 'square' | 'pill';
 /**
  * Figma `ol-badge` #1146:22250 trục `Type` = `Default | With avatar | With dot |
@@ -124,13 +124,27 @@ export class OlBadge {
       classes.push('rounded-sm');
     }
 
-    // Sizes (Matching Figma node 3283:24168)
-    if (s === 'lg') {
-      // Figma lg: cao 28px, padding ngang 6px (trước đây 24px / 8px)
-      classes.push('text-sm', 'py-1', 'px-1.5', 'gap-1.5', 'h-7');
-    } else {
-      // Figma sm: cao 20px, padding 6/2px
-      classes.push('text-xs', 'py-0.5', 'px-1.5', 'gap-1', 'h-5');
+    /*
+     * Thang cỡ. Figma `ol-badge` trục Size = `sm | lg` (đọc 2026-09-15,
+     * 84 biến thể): sm cao 20px, lg cao 28px — cách nhau 8px.
+     *
+     * `xs` cao 16px, chữ 10px. Trước đây nó khai trong union mà KHÔNG có
+     * nhánh nào xử lý — truyền vào rơi thẳng xuống `else` và render y hệt
+     * `sm`, tức 63 lượt docs đang gọi một cỡ không tồn tại.
+     *
+     * Nay đã vẽ thêm 42 biến thể `Size=xs` vào Figma (2026-09-15) nên trục
+     * Size là `sm | lg | xs`, và `xs` có nguồn thiết kế thật.
+     */
+    switch (s) {
+      case 'lg':
+        classes.push('text-sm', 'py-1', 'px-1.5', 'gap-1.5', 'h-7');
+        break;
+      case 'xs':
+        classes.push('text-[10px]', 'py-0', 'px-1', 'gap-0.5', 'h-4');
+        break;
+      default:
+        classes.push('text-xs', 'py-0.5', 'px-1.5', 'gap-1', 'h-5');
+        break;
     }
 
     // Themes (Exact Figma color codes)
