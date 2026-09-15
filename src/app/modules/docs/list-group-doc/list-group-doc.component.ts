@@ -8,6 +8,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
+  OlCheckbox,
   OlListGroup,
   OlListGroupItem,
   OlAvatar,
@@ -55,6 +56,7 @@ interface MenuItem {
   imports: [
     CommonModule,
     FormsModule,
+    OlCheckbox,
     OlListGroup,
     OlListGroupItem,
     OlAvatar,
@@ -422,12 +424,8 @@ export class NotificationListComponent {}`;
   <ol-list-group>
     @for (setting of settings; track setting.id) {
       <ol-list-group-item>
-        <label class="flex items-center gap-3 w-full cursor-pointer">
-          <input 
-            type="checkbox" 
-            [(ngModel)]="setting.enabled" 
-            class="rounded text-fg-brand focus:ring-brand-subtle" 
-          />
+        <div class="flex items-center gap-3 w-full">
+          <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
           <div class="flex-1">
             <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
             <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
@@ -435,7 +433,7 @@ export class NotificationListComponent {}`;
           @if (setting.enabled) {
             <ol-badge theme="green" size="xs">Đang bật</ol-badge>
           }
-        </label>
+        </div>
       </ol-list-group-item>
     }
   </ol-list-group>
@@ -444,7 +442,7 @@ export class NotificationListComponent {}`;
   readonly checkboxListTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
+import { OlCheckbox, OlListGroup, OlListGroupItem, OlBadge } from '@edmicro/olkit';
 
 interface Setting {
   id: string;
@@ -456,7 +454,7 @@ interface Setting {
 @Component({
   selector: 'app-settings-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlListGroup, OlListGroupItem, OlBadge],
+  imports: [CommonModule, OlCheckbox, OlListGroup, OlListGroupItem, OlBadge],
   templateUrl: './settings-list.component.html'
 })
 export class SettingsListComponent {

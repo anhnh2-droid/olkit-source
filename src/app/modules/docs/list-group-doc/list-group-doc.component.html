@@ -299,12 +299,13 @@
     <ol-list-group>
       @for (setting of settings; track setting.id) {
         <ol-list-group-item>
-          <label class="flex items-center gap-3 w-full cursor-pointer">
-            <input
-              type="checkbox"
-              [(ngModel)]="setting.enabled"
-              class="rounded text-fg-brand focus:ring-brand-subtle"
-            />
+          <!--
+            Dùng <div> chứ KHÔNG phải <label>: `ol-checkbox` standalone tự gắn
+            (click) lên ô vẽ của nó. Bọc trong <label> thì nhãn CŨNG chuyển
+            click xuống input, thành tích hai lần và huỷ nhau.
+          -->
+          <div class="flex items-center gap-3 w-full">
+            <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
             <div class="flex-1">
               <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
               <div class="text-xs text-fg-disabled">{{ setting.description }}</div>
@@ -312,7 +313,7 @@
             @if (setting.enabled) {
               <ol-badge theme="green" size="xs">Đang bật</ol-badge>
             }
-          </label>
+          </div>
         </ol-list-group-item>
       }
     </ol-list-group>
