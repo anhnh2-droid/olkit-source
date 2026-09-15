@@ -209,7 +209,8 @@ export class CarouselCustomDemoComponent {
       name: 'slideCount',
       type: 'input<number>',
       default: '0',
-      description: 'Tổng số lượng slide trong carousel.',
+      description:
+        'Tổng số slide. Để 0 (mặc định) thì component tự đếm số phần tử chiếu vào — chỉ cần truyền khi dựng slide động mà phép đếm không ra đúng. Giá trị âm bị bỏ qua, trần 200.',
     },
     {
       name: 'indicators',

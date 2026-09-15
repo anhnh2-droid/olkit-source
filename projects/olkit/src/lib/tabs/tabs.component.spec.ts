@@ -130,7 +130,6 @@ describe('OlTabs — bảng màu theo Figma', () => {
       'vertical',
       'vertical-pills',
       'vertical-list',
-      'card',
     ];
     const hong = variants.filter((v) => {
       const f = TestBed.createComponent(Host);

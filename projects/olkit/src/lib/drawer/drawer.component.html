@@ -15,7 +15,7 @@
     class="fixed z-drawer flex flex-col overflow-y-auto bg-neutral-primary border-default p-4 transition-transform duration-300 ease-out"
     [class]="panelClasses()"
   >
-    @if (showClose()) {
+    @if (hienNutDong()) {
       <button
         type="button"
         (click)="close()"

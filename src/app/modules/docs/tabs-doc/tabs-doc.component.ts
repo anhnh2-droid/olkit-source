@@ -52,7 +52,6 @@ export class TabsDocComponent {
         'vertical',
         'vertical-pills',
         'vertical-list',
-        'card',
       ],
       value: 'default',
       default: 'default',
@@ -88,18 +87,17 @@ export class TabsDocComponent {
   readonly activeMobileButtonGroupTab = signal<number>(0);
 
   // Bốn variant `TabsVariant` khai mà chưa có ví dụ nào — đo DOM trang /tabs:
-  // 10 thẻ ol-tabs, không thẻ nào dùng underline/boxed/vertical/card.
+  // 10 thẻ ol-tabs, không thẻ nào dùng boxed/vertical.
   readonly activeUnderlineTab = signal<number>(0);
   readonly activeBoxedTab = signal<number>(1);
   readonly activeVerticalTab = signal<number>(0);
-  readonly activeCardTab = signal<number>(1);
 
   readonly bonVariantConLaiCode = `<ol-tabs variant="underline" [(selectedIndex)]="tab">
   <ol-tab-item label="Bài học" icon="book">…</ol-tab-item>
   <ol-tab-item label="Bài tập" icon="document-text">…</ol-tab-item>
 </ol-tabs>
 
-<!-- đổi variant sang boxed | vertical | card, cấu trúc con giữ nguyên -->`;
+<!-- đổi variant sang boxed | vertical | underline, cấu trúc con giữ nguyên -->`;
 
   // 1. Default & Border Bottom Code & TS
   readonly defaultAndBorderBottomCode = `<!-- 1.1 Type = Default, Mobile = False (Figma #1149:80531) -->
@@ -384,7 +382,7 @@ export class NavItemStatesExampleComponent {
   readonly tabsProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list' | 'card'",
+      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list'",
       default: "'default'",
       description:
         'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).',

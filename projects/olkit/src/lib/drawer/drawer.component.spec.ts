@@ -1,5 +1,7 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlDrawer, type DrawerPlacement } from './drawer.component';
+import { OlDrawerHeader } from './drawer-header.component';
 
 /**
  * Spec khoá `ol-drawer` (Figma trang ⤷ Drawer — component này CHƯA có trang
@@ -72,5 +74,47 @@ describe('OlDrawer', () => {
         );
       expect({ placement, mauTho: [...new Set(rawColors)] }).toEqual({ placement, mauTho: [] });
     }
+  });
+
+  /**
+   * `ol-drawer` và `ol-drawer-header` cùng tự vẽ nút đóng và cùng mặc định
+   * bật — dùng chung là HIỆN HAI CHỮ X. Đo DOM /drawer 2026-09-16 đếm được 2
+   * nút trong cùng một ngăn kéo. Nay có header thì drawer nhường nút cho nó.
+   */
+  describe('không hiện hai nút đóng', () => {
+    const demNutDong = (el: HTMLElement) =>
+      [...el.querySelectorAll('button')].filter(
+        (b) => /đóng/i.test(b.getAttribute('aria-label') ?? '') || b.querySelector('ol-icon'),
+      ).length;
+
+    it('KHÔNG có header: drawer tự vẽ một nút', async () => {
+      @Component({
+        standalone: true,
+        imports: [OlDrawer],
+        template: `<ol-drawer [isOpen]="true"><p>Nội dung</p></ol-drawer>`,
+      })
+      class HostKhongHeader {}
+
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [HostKhongHeader] }).compileComponents();
+      const f = TestBed.createComponent(HostKhongHeader);
+      f.detectChanges();
+      expect(demNutDong(f.nativeElement as HTMLElement)).toBe(1);
+    });
+
+    it('CÓ header: drawer nhường nút, tổng vẫn là một', async () => {
+      @Component({
+        standalone: true,
+        imports: [OlDrawer, OlDrawerHeader],
+        template: `<ol-drawer [isOpen]="true"><ol-drawer-header heading="Tiêu đề" /></ol-drawer>`,
+      })
+      class HostCoHeader {}
+
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({ imports: [HostCoHeader] }).compileComponents();
+      const f = TestBed.createComponent(HostCoHeader);
+      f.detectChanges();
+      expect(demNutDong(f.nativeElement as HTMLElement)).toBe(1);
+    });
   });
 });

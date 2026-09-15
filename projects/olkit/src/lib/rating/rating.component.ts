@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Trục `Type` của Figma `ol-rating` (#1149:82444). Code trước đây chỉ làm
@@ -17,7 +18,7 @@ export type RatingType = 'default' | 'with-badge' | 'radio-input';
 @Component({
   selector: 'ol-rating',
   standalone: true,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, OlIcon],
   templateUrl: './rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

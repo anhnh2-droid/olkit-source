@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -13,6 +14,7 @@ import {
 } from '@angular/core';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlDrawerHeader } from './drawer-header.component';
 import { OlIcon } from '../icon/icon.component';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
@@ -43,6 +45,18 @@ export class OlDrawer {
   readonly closeOnBackdrop = input<boolean>(true);
   readonly closeOnEscape = input<boolean>(true);
   readonly showClose = input<boolean>(true);
+
+  /**
+   * `ol-drawer-header` cũng tự vẽ nút đóng và cũng mặc định bật. Dùng chung
+   * hai component là HIỆN HAI CHỮ X chồng nhau — đo DOM /drawer ngày
+   * 2026-09-16 đếm được 2 nút trong cùng một ngăn kéo.
+   *
+   * Có header thì nhường nút đóng cho nó: header đặt nút trong hàng tiêu đề,
+   * đúng chỗ người dùng tìm, còn nút của `ol-drawer` neo tuyệt đối vào góc.
+   */
+  private readonly header = contentChild(OlDrawerHeader);
+
+  protected readonly hienNutDong = computed(() => this.showClose() && !this.header());
   /** Nhãn cho trình đọc màn hình khi drawer không có tiêu đề nhìn thấy được. */
   readonly ariaLabel = input<string>('Ngăn kéo');
 

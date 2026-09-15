@@ -139,8 +139,17 @@ export class DocPlaygroundComponent {
       .filter(({ value }) => value !== '' && value !== null && value !== undefined)
       .map(({ control, value }) => `  <ol-icon ${control.slot} name="${value}" />`);
 
-    const text = this.slotContent();
-    const children = [...slotEls, ...(text ? [`  ${text}`] : [])];
+    // `slotContent` có thể nhiều dòng (nhóm nút, slide carousel). Thụt đều MỌI
+    // dòng — trước đây chỉ thêm hai dấu cách vào đầu chuỗi nên từ dòng thứ hai
+    // mã mẫu mất thụt lề, copy về đọc lệch bậc.
+    const text = this.slotContent().trim();
+    const noiDung = text
+      ? text
+          .split('\n')
+          .map((d) => `  ${d.trim()}`)
+          .join('\n')
+      : '';
+    const children = [...slotEls, ...(noiDung ? [noiDung] : [])];
 
     if (!attrs.length && !children.length) return `<${tag} />`;
     if (!attrs.length) return `<${tag}>\n${children.join('\n')}\n</${tag}>`;

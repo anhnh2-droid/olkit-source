@@ -113,7 +113,7 @@
       >
         <ng-content>
           <!-- Default Figma User Placeholder Icon -->
-          <ol-icon name="user" size="sm" />
+          <ol-icon name="user" [size]="iconPx()" />
         </ng-content>
       </div>
     }
@@ -128,10 +128,13 @@
       <!-- offline và busy dùng CHUNG bg-danger-surface. Tách thành hai
            [class.bg-danger-surface] là hỏng: Angular gộp binding trùng tên,
            cái cuối thắng và cái trước mất im lặng. -->
+      <!-- `right-0` là class TĨNH: cả hai giá trị statusPosition đều neo mép
+           phải, chỉ khác trục dọc. Trước đây `right-0` bị buộc vào riêng nhánh
+           `bottom-right` nên `top-right` thiếu trục ngang và chấm rơi về góc
+           trên TRÁI (đo DOM 2026-09-16). -->
       <span
-        class="absolute rounded-full ring-2 ring-buffer shrink-0"
+        class="absolute right-0 rounded-full ring-2 ring-buffer shrink-0"
         [class.bottom-0]="statusPosition() === 'bottom-right'"
-        [class.right-0]="statusPosition() === 'bottom-right'"
         [class.top-0]="statusPosition() === 'top-right'"
         [class.w-2]="size() === 'base'"
         [class.h-2]="size() === 'base'"

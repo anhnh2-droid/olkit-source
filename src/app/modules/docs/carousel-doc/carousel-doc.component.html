@@ -16,6 +16,9 @@
   title="Thử nhanh ol-carousel"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-carousel"
+  slotContent='<div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
+<div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
+<div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">Trang 3</div>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

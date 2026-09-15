@@ -14,7 +14,13 @@ describe('OlRating', () => {
   let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
-  const stars = () => [...el.querySelectorAll('svg')] as SVGElement[];
+  // Sao nay dùng `ol-icon` (đổi từ SVG thô 2026-09-16) — đếm theo thẻ
+  // component, không theo `svg`: mọi icon đều render một `svg` bên trong.
+  // Sao nay là `<span class="text-fg-*"><ol-icon name="star" /></span>` (đổi từ
+  // SVG thô 2026-09-16). Class MÀU nằm ở `span` bọc chứ không phải `ol-icon`,
+  // nên trả về span — vừa đếm được số sao, vừa đọc được màu.
+  const stars = () =>
+    [...el.querySelectorAll('ol-icon[name="star"]')].map((i) => i.parentElement as HTMLElement);
 
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
@@ -84,6 +90,13 @@ describe('OlRating — trục Type khớp Figma', () => {
   let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
+  // Sao nay dùng `ol-icon` (đổi từ SVG thô 2026-09-16).
+  // Sao nay là `<span class="text-fg-*"><ol-icon name="star" /></span>` (đổi từ
+  // SVG thô 2026-09-16). Class MÀU nằm ở `span` bọc chứ không phải `ol-icon`,
+  // nên trả về span — vừa đếm được số sao, vừa đọc được màu.
+  const stars = () =>
+    [...el.querySelectorAll('ol-icon[name="star"]')].map((i) => i.parentElement as HTMLElement);
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlRating] }).compileComponents();
     fixture = TestBed.createComponent(OlRating);
@@ -97,24 +110,26 @@ describe('OlRating — trục Type khớp Figma', () => {
 
   it('default — dãy stars, kèm chữ điểm khi có score', () => {
     setInputs({ type: 'default', score: '5.0' });
-    expect(el.querySelectorAll('svg').length).toBe(5);
-    expect(el.querySelector('span')?.textContent?.trim()).toBe('5.0');
+    expect(stars().length).toBe(5);
+    expect(el.querySelector('span.text-sm, span.text-xs')?.textContent?.trim()).toBe('5.0');
     expect(el.querySelectorAll('input[type=radio]').length).toBe(0);
   });
 
   it('default — không có score thì không render chữ thừa', () => {
     setInputs({ type: 'default' });
-    expect(el.querySelectorAll('span').length).toBe(0);
+    // `ol-icon` tự bọc một `span`, nên chỉ đếm span MANG CHỮ.
+    const coChu = [...el.querySelectorAll('span')].filter((x) => x.textContent?.trim());
+    expect(coChu.length).toBe(0);
   });
 
   it('with-badge — badge hiệu dùng bg-brand-softer và text-fg-brand-strong', () => {
     setInputs({ type: 'with-badge', badgeText: '4,8 trên 5' });
-    const badge = el.querySelector('span') as HTMLElement;
+    const badge = el.querySelector('span.rounded-md') as HTMLElement;
     expect(badge.textContent?.trim()).toBe('4,8 trên 5');
     expect(badge.classList.contains('bg-brand-softer')).toBe(true);
     expect(badge.classList.contains('text-fg-brand-strong')).toBe(true);
     // stars vẫn còn
-    expect(el.querySelectorAll('svg').length).toBe(5);
+    expect(stars().length).toBe(5);
   });
 
   describe('radio-input', () => {
@@ -135,11 +150,13 @@ describe('OlRating — trục Type khớp Figma', () => {
     });
 
     it('không render stars ở kiểu này', () => {
-      expect(el.querySelectorAll('svg').length).toBe(0);
+      expect(stars().length).toBe(0);
     });
 
     it('nhãn hai đầu hiển thị đúng', () => {
-      const labels = [...el.querySelectorAll('span')].map((x) => x.textContent?.trim());
+      const labels = [...el.querySelectorAll('span')]
+        .map((x) => x.textContent?.trim())
+        .filter(Boolean);
       expect(labels).toEqual(['Không hài lòng', 'Rất hài lòng']);
     });
 

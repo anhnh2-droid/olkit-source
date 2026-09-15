@@ -28,7 +28,10 @@
     "check:figma-token": "node scripts/check-figma-token.js",
     "check:kich-thuoc-nut": "node scripts/check-kich-thuoc-nut.js",
     "check:chuoi-viet": "node scripts/check-chuoi-tieng-viet.js",
-    "check:thang-co": "node scripts/check-thang-co.js"
+    "check:thang-co": "node scripts/check-thang-co.js",
+    "check:gia-tri-union": "node scripts/check-gia-tri-union.js",
+    "check:dong-bo-lib": "node scripts/check-dong-bo-lib.js",
+    "check:dong-bo": "node scripts/check-dong-bo-lib.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

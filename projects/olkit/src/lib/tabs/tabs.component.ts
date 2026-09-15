@@ -12,6 +12,23 @@ import { OlTabItem } from './tab-item.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlBadge } from '../badge/badge.component';
 
+/**
+ * Kiểu hiển thị nhóm tab.
+ *
+ * Figma `ol-tabs` trục Type có 7 giá trị (đọc 2026-09-16):
+ *   Default · Pills · Button · Button group · Border bottom ·
+ *   Vertical with list item · Vertical pills
+ *
+ * `boxed` và `vertical` là biến thể code THÊM — ngoài Figma nhưng CÓ nhánh
+ * xử lý thật, giữ lại.
+ *
+ * `underline` là BÍ DANH của `border-bottom`: template đã xử lý nó ở 3 chỗ
+ * (`variant() === 'border-bottom' || variant() === 'underline'`) mà union
+ * lại thiếu — truyền vào là build đỏ dù mã chạy đúng. Nay khai đủ.
+ *
+ * `card` đã GỠ: chỉ khai trong union, KHÔNG nhánh nào xử lý. Đo DOM
+ * (/tabs, 2026-09-16): `variant="card"` render class y hệt `default`.
+ */
 export type TabsVariant =
   | 'default'
   | 'underline'
@@ -22,8 +39,7 @@ export type TabsVariant =
   | 'button-group'
   | 'vertical'
   | 'vertical-pills'
-  | 'vertical-list'
-  | 'card';
+  | 'vertical-list';
 export type TabsSize = 'sm' | 'base' | 'lg';
 
 @Component({
