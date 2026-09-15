@@ -62,33 +62,33 @@ export class BasicTooltipDemoComponent {}`;
 
   // 2. Positions
   readonly positionsHtml = `<!-- Top (Mặc định) -->
-<button type="button" olTooltip="Vị trí phía trên" tooltipPosition="top" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Vị trí phía trên" tooltipPosition="top">
   Phía trên (Top)
-</button>
+</ol-button>
 
 <!-- Bottom -->
-<button type="button" olTooltip="Vị trí phía dưới" tooltipPosition="bottom" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Vị trí phía dưới" tooltipPosition="bottom">
   Phía dưới (Bottom)
-</button>
+</ol-button>
 
 <!-- Left -->
-<button type="button" olTooltip="Vị trí bên trái" tooltipPosition="left" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Vị trí bên trái" tooltipPosition="left">
   Bên trái (Left)
-</button>
+</ol-button>
 
 <!-- Right -->
-<button type="button" olTooltip="Vị trí bên phải" tooltipPosition="right" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Vị trí bên phải" tooltipPosition="right">
   Bên phải (Right)
-</button>`;
+</ol-button>`;
 
   readonly positionsTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective } from '@edmicro/olkit';
+import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tooltip-positions-demo',
   standalone: true,
-  imports: [CommonModule, OlTooltipDirective],
+  imports: [CommonModule, OlTooltipDirective, OlButton],
   templateUrl: './tooltip-positions-demo.html',
 })
 export class TooltipPositionsDemoComponent {}`;
@@ -123,28 +123,28 @@ export class TooltipThemesDemoComponent {}`;
 
   // 4. Delay
   readonly delayHtml = `<!-- Không trễ (0ms) -->
-<button type="button" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Xuất hiện tức thì" [tooltipDelay]="0">
   Hiện ngay (0ms)
-</button>
+</ol-button>
 
 <!-- Mặc định (150ms) -->
-<button type="button" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Độ trễ tiêu chuẩn" [tooltipDelay]="150">
   Tiêu chuẩn (150ms)
-</button>
+</ol-button>
 
 <!-- Trễ 500ms -->
-<button type="button" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500" class="px-3 py-2 border border-default-medium rounded-lg">
+<ol-button color="secondary" size="sm" olTooltip="Độ trễ dài 500ms" [tooltipDelay]="500">
   Trễ chậm (500ms)
-</button>`;
+</ol-button>`;
 
   readonly delayTs = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlTooltipDirective } from '@edmicro/olkit';
+import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-tooltip-delay-demo',
   standalone: true,
-  imports: [CommonModule, OlTooltipDirective],
+  imports: [CommonModule, OlTooltipDirective, OlButton],
   templateUrl: './tooltip-delay-demo.html',
 })
 export class TooltipDelayDemoComponent {}`;
