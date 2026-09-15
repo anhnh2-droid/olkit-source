@@ -147,29 +147,34 @@ export class OlButtonGroup {
       classes.push('shadow-xs');
     }
 
+    // Bo góc: luật cho `_button` phải mang `!`, cùng lý do với SIZE_CLASSES ở
+    // trên — `ol-button` tự dựng `rounded-md` trong `computed()` riêng, và
+    // class trực tiếp trên phần tử THẮNG selector hậu duệ cùng độ đặc hiệu.
+    //
+    // Đo /buttons trước khi thêm `!`: nhóm đặt đúng `12px 0 0 12px` trên thẻ
+    // `<ol-button>`, nhưng `<button>` bên trong vẫn `12px` bốn phía — cả ba
+    // nút tròn đều, không ra hình nhóm liền như Figma `Tab button`.
     if (isVertical) {
-      // Vertical corner radiuses
       classes.push(
         '[&>*:first-child]:rounded-t-md [&>*:first-child]:rounded-b-none',
-        '[&>*:first-child_button]:rounded-t-md [&>*:first-child_button]:rounded-b-none',
+        '[&>*:first-child_button]:rounded-t-md! [&>*:first-child_button]:rounded-b-none!',
         '[&>*:last-child]:rounded-b-md [&>*:last-child]:rounded-t-none',
-        '[&>*:last-child_button]:rounded-b-md [&>*:last-child_button]:rounded-t-none',
+        '[&>*:last-child_button]:rounded-b-md! [&>*:last-child_button]:rounded-t-none!',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
-        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
+        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none!',
         '[&>*:only-child]:rounded-md',
-        '[&>*:only-child_button]:rounded-md',
+        '[&>*:only-child_button]:rounded-md!',
       );
     } else {
-      // Horizontal corner radiuses
       classes.push(
         '[&>*:first-child]:rounded-s-md [&>*:first-child]:rounded-e-none',
-        '[&>*:first-child_button]:rounded-s-md [&>*:first-child_button]:rounded-e-none',
+        '[&>*:first-child_button]:rounded-s-md! [&>*:first-child_button]:rounded-e-none!',
         '[&>*:last-child]:rounded-e-md [&>*:last-child]:rounded-s-none',
-        '[&>*:last-child_button]:rounded-e-md [&>*:last-child_button]:rounded-s-none',
+        '[&>*:last-child_button]:rounded-e-md! [&>*:last-child_button]:rounded-s-none!',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
-        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
+        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none!',
         '[&>*:only-child]:rounded-md',
-        '[&>*:only-child_button]:rounded-md',
+        '[&>*:only-child_button]:rounded-md!',
       );
     }
 

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlButtonGroup, OlIcon } from '@edmicro/olkit';
 
 export interface CodeLine {
   number: number;
@@ -20,7 +20,7 @@ export interface CodeLine {
 @Component({
   selector: 'app-doc-example',
   standalone: true,
-  imports: [CommonModule, OlButton, OlIcon],
+  imports: [CommonModule, OlButton, OlButtonGroup, OlIcon],
   templateUrl: './doc-example.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,6 +36,16 @@ export class DocExampleComponent {
 
   readonly enableViewport = input<boolean>(true);
   readonly viewport = signal<'desktop' | 'tablet' | 'mobile'>('desktop');
+
+  /**
+   * Ba chế độ khung xem, gom thành bảng để template dùng `@for` thay vì lặp
+   * ba khối `<button>` giống hệt nhau chỉ khác tên và icon.
+   */
+  readonly cacKhungXem = [
+    { ma: 'desktop' as const, nhan: 'Desktop (100%)', icon: 'solar:laptop-minimalistic-linear' },
+    { ma: 'tablet' as const, nhan: 'Tablet (768px)', icon: 'solar:tablet-linear' },
+    { ma: 'mobile' as const, nhan: 'Mobile (375px)', icon: 'solar:smartphone-linear' },
+  ];
 
   /**
    * Khung nội dung thật, để đọc HTML đã render mà đổ sang iframe.
