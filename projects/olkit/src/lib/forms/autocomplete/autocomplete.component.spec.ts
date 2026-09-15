@@ -132,3 +132,52 @@ describe('OlAutocomplete — groupBy gom nhóm gợi ý', () => {
     expect(nhom[0].items.length).toBe(2);
   });
 });
+
+/**
+ * Cụm điều khiển bên phải có ĐÚNG MỘT ô, đổi vai theo trạng thái.
+ *
+ * Trước đây nút xoá và `chevron-down` CÙNG hiện — đo /autocomplete ngày
+ * 2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading` là
+ * bốn. Nay `@if / @else if / @else` nên mỗi lúc chỉ một thứ, và ô rộng cố
+ * định `w-7` để khung không nhảy khi icon đổi vai.
+ */
+describe('OlAutocomplete — cụm điều khiển một ô', () => {
+  let fixture: ComponentFixture<OlAutocomplete>;
+  let el: HTMLElement;
+
+  beforeEach(async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [OlAutocomplete] }).compileComponents();
+    fixture = TestBed.createComponent(OlAutocomplete);
+    el = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  const cum = () => el.querySelector('div.w-7');
+
+  it('rỗng: chỉ có chevron-down', () => {
+    const c = cum();
+    expect(c).toBeTruthy();
+    expect(c!.children.length).toBe(1);
+    expect(c!.querySelector('ol-icon')?.getAttribute('name')).toBe('chevron-down');
+    expect(c!.querySelector('button')).toBeNull();
+  });
+
+  it('đang tải: chỉ có spinner, KHÔNG có chevron', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const c = cum()!;
+    expect(c.children.length).toBe(1);
+    expect(c.querySelector('ol-spinner')).toBeTruthy();
+    expect(c.querySelector('ol-icon[name="chevron-down"]')).toBeNull();
+  });
+
+  it('có giá trị: chỉ có nút xoá, KHÔNG có chevron', () => {
+    fixture.componentRef.setInput('value', { id: 1, label: 'Toán' });
+    fixture.detectChanges();
+    const c = cum()!;
+    expect(c.children.length).toBe(1);
+    expect(c.querySelector('button[aria-label="Xoá toàn bộ lựa chọn"]')).toBeTruthy();
+    expect(c.querySelector('ol-icon[name="chevron-down"]')).toBeNull();
+  });
+});

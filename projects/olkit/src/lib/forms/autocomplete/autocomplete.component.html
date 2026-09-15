@@ -88,27 +88,14 @@
       [class.text-base]="resolvedSize() === 'lg'"
     />
 
-    <!-- Right Controls: Spinner, Clear, Arrow -->
-    <div class="flex items-center gap-1.5 ms-auto shrink-0">
+    <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
+         Trước đây nút xoá và `chevron-down` CÙNG hiện: đo /autocomplete ngày
+         2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading`
+         là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai. -->
+    <div class="ms-auto flex w-7 shrink-0 items-center justify-center">
       @if (loading()) {
-        <svg class="w-4 h-4 text-fg-brand animate-spin" fill="none" viewBox="0 0 24 24">
-          <circle
-            class="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="4"
-          ></circle>
-          <path
-            class="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-          ></path>
-        </svg>
-      }
-
-      @if (
+        <ol-spinner size="xs" color="brand" />
+      } @else if (
         (searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) &&
         !disabled() &&
         !readonly()
@@ -117,13 +104,18 @@
           type="button"
           (click)="clearAll($event)"
           aria-label="Xoá toàn bộ lựa chọn"
-          class="p-1 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors"
+          class="rounded-full p-1 text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
         >
           <ol-icon name="close-circle" size="xs" />
         </button>
+      } @else {
+        <ol-icon
+          name="chevron-down"
+          size="sm"
+          class="transition-transform"
+          [class.rotate-180]="isOpen()"
+        />
       }
-
-      <ol-icon name="chevron-down" size="sm" />
     </div>
   </div>
 

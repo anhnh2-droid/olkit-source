@@ -2,34 +2,34 @@
 
 Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
 
-| mục    | việc                              | trạng thái                                                                                                               |
-| ------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 1      | icon avatar không bám cỡ          | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)                                   |
-| 2      | avatar `top-right` dính mép trái  | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                                                       |
-| 6      | drawer hai nút X                  | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1                                          |
-| 9, 13  | mã mẫu playground sinh thẻ rỗng   | ✅ **ĐÃ SỬA HẾT** — thêm `slotContent` cho 17 trang; guard `check:pg-slot` gác 43 playground                             |
-| 7      | icon đóng có viền                 | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                                                |
-| 0.1    | "rounded xl không bo"             | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG                                |
-| 3      | rating sao không bấm được         | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon`                               |
-| 9b     | carousel tràn ngang               | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
-| 10     | bottom-nav tràn 14 phần tử        | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
-| 5      | datepicker popup 2 tháng          | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
-| 4      | rating thang 0-10                 | ✅ **ĐÃ SỬA** — cụm nút `overflow-x-auto`, ô `shrink-0`; đo lại 500px: **0 ô không bấm được**                            |
-| 12     | checkbox dấu check có vòng tròn   | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
-| **14** | **floating-label nhãn đè icon**   | 🔴 **CHƯA SỬA** — 2/3 ô có icon; cả **3 biến thể** cùng lỗi điều kiện                                                    |
-| 8      | autocomplete gộp nút x + chevron  | 🔴 chưa sửa — 2 nút cùng hiện trong cụm 44px                                                                             |
-| 11     | datepicker thiếu playground       | 🔴 chưa sửa                                                                                                              |
-| 14c    | list-group-item thiếu trục `Type` | 🔴 chưa sửa — Figma **11 Type × 3 State**, code **3 input**                                                              |
-| 14d    | tree không điều hướng bàn phím    | 🔴 chưa sửa — trạng thái ĐỦ, nhưng 0 keydown, 0 ARIA, mọi node `tabindex=0`                                              |
-| 14e    | table thiếu 3/4 component         | 🔴 chưa sửa — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
-| 14b    | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
+| mục   | việc                              | trạng thái                                                                                                               |
+| ----- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 1     | icon avatar không bám cỡ          | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)                                   |
+| 2     | avatar `top-right` dính mép trái  | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                                                       |
+| 6     | drawer hai nút X                  | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1                                          |
+| 9, 13 | mã mẫu playground sinh thẻ rỗng   | ✅ **ĐÃ SỬA HẾT** — thêm `slotContent` cho 17 trang; guard `check:pg-slot` gác 43 playground                             |
+| 7     | icon đóng có viền                 | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                                                |
+| 0.1   | "rounded xl không bo"             | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG                                |
+| 3     | rating sao không bấm được         | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon`                               |
+| 9b    | carousel tràn ngang               | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
+| 10    | bottom-nav tràn 14 phần tử        | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
+| 5     | datepicker popup 2 tháng          | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
+| 4     | rating thang 0-10                 | ✅ **ĐÃ SỬA** — cụm nút `overflow-x-auto`, ô `shrink-0`; đo lại 500px: **0 ô không bấm được**                            |
+| 12    | checkbox dấu check có vòng tròn   | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
+| 14    | floating-label nhãn đè icon       | ❌ **BÁC BỎ** — Figma `State=Filled` đặt nhãn ở y=0 (viền trên), icon y=32; đo lại **0/3 ô đè**                          |
+| 8     | autocomplete gộp nút x + chevron  | ✅ **ĐÃ SỬA** — một ô `w-7` đổi vai spinner/xoá/chevron; đo lại **1 con** ở mọi trạng thái                               |
+| 11    | datepicker thiếu playground       | 🔴 chưa sửa                                                                                                              |
+| 14c   | list-group-item thiếu trục `Type` | 🔴 chưa sửa — Figma **11 Type × 3 State**, code **3 input**                                                              |
+| 14d   | tree không điều hướng bàn phím    | 🔴 chưa sửa — trạng thái ĐỦ, nhưng 0 keydown, 0 ARIA, mọi node `tabindex=0`                                              |
+| 14e   | table thiếu 3/4 component         | 🔴 chưa sửa — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
+| 14b   | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
 
 > **Đọc §4.0 trước khi sửa bất kỳ lỗi responsive nào.** Phép đo "vượt mép
 > viewport" cho **2 sai dương** (9b, 10) và **1 sai âm** (5) trong đúng đợt rà
 > này. Tiêu chí dùng được là _người dùng có bấm tới phần tử không_.
 
 Nghiệm thu sau đợt sửa (2026-09-16): `npx ng test olkit --watch=false` →
-**102 file, 1359 test xanh** · docs **104** · **22/22 guard ĐẠT** · build lib
+**102 file, 1362 test xanh** · docs **104** · **22/22 guard ĐẠT** · build lib
 và docs 0 lỗi · prettier sạch toàn cây.
 
 Hai guard mới trong đợt này: `check:gia-tri-union` (giá trị union không nhánh
