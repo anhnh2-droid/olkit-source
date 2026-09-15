@@ -246,5 +246,43 @@ export class MyFormComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác và làm mờ giao diện ô nhập.',
     },
+    {
+      name: 'type',
+      type: 'input<string>',
+      default: "'text'",
+      description: "Kiểu ô nhập HTML: 'text', 'email', 'password', 'number'…",
+    },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Chỉ đọc — vẫn nhận focus và chọn chữ được, khác `disabled`.',
+    },
+    {
+      name: 'id',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'autocomplete',
+      type: 'input<string>',
+      default: "'off'",
+      description:
+        'Giá trị thuộc tính `autocomplete` của trình duyệt, ví dụ `email` hay `current-password`.',
+    },
+    {
+      name: 'prefixVariant',
+      type: 'input<string>',
+      default: "'linear'",
+      description: 'Kiểu nét của icon bên trái, truyền thẳng xuống `ol-icon`.',
+    },
+    {
+      name: 'suffixVariant',
+      type: 'input<string>',
+      default: "'linear'",
+      description: 'Kiểu nét của icon bên phải, truyền thẳng xuống `ol-icon`.',
+    },
   ];
 }

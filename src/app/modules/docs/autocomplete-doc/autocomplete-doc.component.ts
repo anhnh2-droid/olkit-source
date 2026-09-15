@@ -305,6 +305,57 @@ export class MyAutocompleteComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác người dùng.',
     },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Chỉ đọc — vẫn chọn được bằng bàn phím nhưng không gõ sửa được, khác `disabled`.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Đánh dấu trường bắt buộc cho form và trình đọc màn hình.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện dấu sao đỏ cạnh nhãn. Tách khỏi `required` để dùng được riêng.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng gợi ý dưới ô nhập. Bị `errorText` che khi có lỗi.',
+    },
+    {
+      name: 'errorText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng báo lỗi dưới ô nhập, ưu tiên hơn `helperText`.',
+    },
+    {
+      name: 'id',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'emptyText',
+      type: 'input<string>',
+      default: "'Không tìm thấy kết quả phù hợp'",
+      description: 'Chữ hiện trong danh sách khi không còn gợi ý nào khớp.',
+    },
+    {
+      name: 'groupBy',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên khoá để gom gợi ý thành nhóm, chèn tiêu đề giữa danh sách. Bỏ trống thì không gom.',
+    },
   ];
 
   readonly autocompleteEvents: DocApiEvent[] = [

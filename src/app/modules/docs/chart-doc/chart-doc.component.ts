@@ -796,5 +796,42 @@ export class ChartEmptyDemoComponent {}`;
       default: '100',
       description: 'Giá trị tối đa của thang đo Gauge / Radial.',
     },
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '4',
+      description:
+        'Bậc thẻ tiêu đề của `title`. Đặt đúng bậc theo cấu trúc trang để trình đọc màn hình đi đúng thứ tự.',
+    },
+    {
+      name: 'height',
+      type: 'input<number>',
+      default: '260',
+      description: 'Chiều cao vùng vẽ, tính bằng px.',
+    },
+    {
+      name: 'showLegend',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện chú giải các chuỗi dữ liệu.',
+    },
+    {
+      name: 'showGrid',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện lưới nền giúp đọc giá trị dễ hơn.',
+    },
+    {
+      name: 'xAxisTitle',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn trục ngang. Bỏ trống thì không hiện.',
+    },
+    {
+      name: 'yAxisTitle',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn trục dọc. Bỏ trống thì không hiện.',
+    },
   ];
 }

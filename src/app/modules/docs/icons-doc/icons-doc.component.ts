@@ -2,6 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
+  DocApiTableComponent,
+  type DocApiProperty,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
@@ -32,6 +36,7 @@ interface BrowserIcon {
     FormsModule,
     OlIcon,
     FigmaLinkComponent,
+    DocApiTableComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
   ],
@@ -448,6 +453,8 @@ interface BrowserIcon {
           </div>
         </nav>
       }
+
+      <app-doc-api-table componentName="ol-icon" [properties]="iconApiProperties" />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -783,6 +790,47 @@ export class IconsDocComponent {
     });
   }
 
+  /**
+   * Bảng API của `ol-icon`. Trang này trước đây KHÔNG có bảng nào — `ol-icon`
+   * là component được dùng nhiều nhất trong thư viện mà người đọc không biết
+   * nó nhận gì.
+   */
+  readonly iconApiProperties: DocApiProperty[] = [
+    {
+      name: 'name',
+      type: 'input.required<string>',
+      default: '—',
+      description:
+        'Tên icon. Dạng ngắn (`star`, `check`) tra qua bí danh, hoặc có tiền tố bộ (`solar:star-bold`). Bắt buộc.',
+    },
+    {
+      name: 'size',
+      type: 'input<IconSize>',
+      default: "'md'",
+      description:
+        "Cỡ icon: 'xs' 14px · 'sm' 16 · 'md' 20 · 'lg' 24 · 'xl' 32 · '2xl' 40 · '3xl' 48. Truyền số để đặt px tự do.",
+    },
+    {
+      name: 'color',
+      type: 'input<IconColor>',
+      default: "'current'",
+      description:
+        "Màu icon theo token: 'current' thừa hưởng màu chữ cha · 'brand' · 'success' · 'danger' · 'warning' · 'white' · 'muted'.",
+    },
+    {
+      name: 'variant',
+      type: 'input<IconVariant>',
+      default: "'linear'",
+      description:
+        "Kiểu nét của bộ Solar: 'linear' nét mảnh · 'bold' nét đậm · 'line-duotone' hai tông. Bộ khác bỏ qua giá trị này.",
+    },
+    {
+      name: 'strokeWidth',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Ghi đè độ dày nét của SVG. Để `null` thì giữ nguyên độ dày mà bộ icon vẽ sẵn.',
+    },
+  ];
   private toLabel(value: string): string {
     return value.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
