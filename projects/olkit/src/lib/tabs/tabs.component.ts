@@ -49,13 +49,34 @@ export class OlTabs {
 
   readonly items = contentChildren(OlTabItem);
 
+  /**
+   * Tab đang xem — gộp `selectedIndex` và bí danh `activeTab`.
+   *
+   * Bản cũ kiểm `typeof sel === 'number'` rồi trả luôn. Nhưng
+   * `selectedIndex` khai `model<number>(0)` nên điều kiện đó LUÔN đúng —
+   * `activeTab` không bao giờ được đọc. Hệ quả: đặt `activeTab = 2` ra tab 0,
+   * và đường chọn theo ID (`activeTab = 'tab-c'`) — tính năng RIÊNG của bí
+   * danh này — chưa bao giờ chạy.
+   *
+   * Cùng lỗi với `currentPage` của `ol-pagination`: alias công khai mà vô
+   * dụng vì vế trái luôn có giá trị thật.
+   *
+   * Nay so với MẶC ĐỊNH (0): cái nào khác 0 thì đó là ý người dùng.
+   * `selectTab` đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau.
+   */
   readonly currentIndex = computed(() => {
     const sel = this.selectedIndex();
-    if (typeof sel === 'number') return sel;
     const act = this.activeTab();
-    if (typeof act === 'number') return act;
-    const found = this.items().findIndex((item) => item.tabId() === act);
-    return found >= 0 ? found : 0;
+
+    if (typeof sel === 'number' && sel !== 0) return sel;
+
+    if (typeof act === 'number' && act !== 0) return act;
+    if (typeof act === 'string' && act) {
+      const found = this.items().findIndex((item) => item.tabId() === act);
+      if (found >= 0) return found;
+    }
+
+    return typeof sel === 'number' ? sel : 0;
   });
 
   readonly currentItem = computed(() => {

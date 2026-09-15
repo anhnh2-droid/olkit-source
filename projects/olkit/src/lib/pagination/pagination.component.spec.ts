@@ -202,3 +202,43 @@ describe('OlPagination — total/totalPages ngoài miền', () => {
     expect((f.nativeElement as HTMLElement).innerHTML).not.toContain('constructor(');
   });
 });
+
+describe('OlPagination — bí danh currentPage phải có tác dụng', () => {
+  /**
+   * Bản cũ viết `pageIndex() || currentPage() || 1`. Vì `pageIndex` mặc định
+   * là **1** (giá trị thật, không phải 0), vế trái LUÔN đúng — nên
+   * `currentPage` chỉ có tác dụng khi `pageIndex` bằng 0, tức không bao giờ
+   * trong cách dùng bình thường.
+   *
+   * Đo /pagination ngày 2026-09-15: đặt `[currentPage]="5"` mà trang vẫn ở 1.
+   * Bí danh công khai nhưng vô dụng — người dùng theo tài liệu sẽ không hiểu
+   * vì sao không ăn, mà build vẫn xanh.
+   */
+  const trangCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlPagination);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { effectivePageIndex: () => number }).effectivePageIndex();
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: pageIndex vẫn là đường chính', () => {
+    expect(trangCua({ pageIndex: 3 })).toBe(3);
+    expect(trangCua({})).toBe(1);
+  });
+
+  it('currentPage một mình PHẢI có tác dụng', () => {
+    expect(trangCua({ currentPage: 5 })).toBe(5);
+    expect(trangCua({ currentPage: 2 })).toBe(2);
+  });
+
+  it('goToPage đặt cả hai nên không có xung đột', () => {
+    expect(trangCua({ pageIndex: 4, currentPage: 4 })).toBe(4);
+  });
+
+  it('giá trị rác không làm hỏng — rơi về bí danh hoặc 1', () => {
+    expect(trangCua({ pageIndex: 'abc', currentPage: 5 })).toBe(5);
+    expect(trangCua({ pageIndex: 0, currentPage: 5 })).toBe(5);
+    expect(trangCua({ pageIndex: undefined, currentPage: undefined })).toBe(1);
+    expect(trangCua({ pageIndex: -3 })).toBe(1);
+  });
+});

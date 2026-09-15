@@ -83,7 +83,6 @@ export class PaginationDocComponent {
   readonly pgState = signal<Record<string, string | number | boolean>>(
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
-  readonly pgPage = signal<number>(1);
 
   readonly matrixTypes = [
     'default',

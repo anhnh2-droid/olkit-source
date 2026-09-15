@@ -76,8 +76,28 @@ export class OlPagination {
     return 'default';
   });
 
+  /**
+   * Trang đang xem — gộp `pageIndex` và bí danh `currentPage`.
+   *
+   * Bản cũ viết `pageIndex() || currentPage() || 1`. Vì `pageIndex` mặc định
+   * là **1** (giá trị thật, không phải 0), vế trái LUÔN đúng, nên
+   * `currentPage` chỉ có tác dụng khi `pageIndex` bằng 0 — tức không bao giờ
+   * trong cách dùng bình thường. Đo /pagination: đặt `[currentPage]="5"` mà
+   * trang vẫn ở 1, bí danh công khai nhưng vô dụng.
+   *
+   * Nay so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. `goToPage`
+   * đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau, không có xung đột.
+   */
   readonly effectivePageIndex = computed(() => {
-    return this.pageIndex() || this.currentPage() || 1;
+    const sach = (v: unknown) => {
+      const n = Math.floor(Number(v));
+      return Number.isFinite(n) && n >= 1 ? n : null;
+    };
+    const idx = sach(this.pageIndex());
+    const cur = sach(this.currentPage());
+    if (idx !== null && idx !== 1) return idx;
+    if (cur !== null && cur !== 1) return cur;
+    return idx ?? cur ?? 1;
   });
 
   /**
