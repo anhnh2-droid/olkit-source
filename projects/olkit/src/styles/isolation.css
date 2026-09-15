@@ -24,26 +24,23 @@ ol-button > button {
   border-style: solid;
 }
 
-/* Specific button size paddings (bảo vệ khỏi * { padding: 0 }) */
-ol-button > button.px-3\.5 {
-  padding-left: var(--spacing-3_5, 0.875rem) !important;
-  padding-right: var(--spacing-3_5, 0.875rem) !important;
+/* Padding ngang nút có chữ (bảo vệ khỏi `* { padding: 0 }`).
+   Figma 2026-09-15: xs=12 sm=12 base=16 l=20 xl=24 — KHÔNG cộng bù viền. */
+ol-button > button.px-3 {
+  padding-left: var(--spacing-3, 0.75rem) !important;
+  padding-right: var(--spacing-3, 0.75rem) !important;
 }
 ol-button > button.px-4 {
   padding-left: var(--spacing-4, 1rem) !important;
   padding-right: var(--spacing-4, 1rem) !important;
 }
-ol-button > button.px-4\.5 {
-  padding-left: var(--spacing-4_5, 1.125rem) !important;
-  padding-right: var(--spacing-4_5, 1.125rem) !important;
+ol-button > button.px-5 {
+  padding-left: var(--spacing-5, 1.25rem) !important;
+  padding-right: var(--spacing-5, 1.25rem) !important;
 }
 ol-button > button.px-6 {
   padding-left: var(--spacing-6, 1.5rem) !important;
   padding-right: var(--spacing-6, 1.5rem) !important;
-}
-ol-button > button.px-6\.5 {
-  padding-left: 1.625rem !important;
-  padding-right: 1.625rem !important;
 }
 
 ol-button > button.py-1\.5 {
@@ -67,9 +64,18 @@ ol-button > button.py-3\.5 {
   padding-bottom: var(--spacing-3_5, 0.875rem) !important;
 }
 
-/* Button Heights — khớp Figma: xs=32 sm=36 md=40 lg=48 xl=52 */
+/* Chiều cao nút. HAI BẢNG (Figma 2026-09-15):
+     có chữ    28 · 36 · 40 · 48 · 52
+     icon-only 32 · 36 · 40 · 44 · 48  (vuông)
+   Nên `h-8` (32px) và `h-11` (44px) chỉ icon-only dùng. */
+ol-button > button.h-7 {
+  height: 1.75rem !important;
+}
 ol-button > button.h-8 {
   height: 2rem !important;
+}
+ol-button > button.h-11 {
+  height: 2.75rem !important;
 }
 ol-button > button.h-9 {
   height: 2.25rem !important;
@@ -84,7 +90,7 @@ ol-button > button.h-13 {
   height: 3.25rem !important;
 }
 
-/* Icon-only (vuông) */
+/* Icon-only (vuông) — Figma 32 · 36 · 40 · 44 · 48 */
 ol-button > button.w-8 {
   width: 2rem !important;
 }
@@ -94,11 +100,11 @@ ol-button > button.w-9 {
 ol-button > button.w-10 {
   width: 2.5rem !important;
 }
+ol-button > button.w-11 {
+  width: 2.75rem !important;
+}
 ol-button > button.w-12 {
   width: 3rem !important;
-}
-ol-button > button.w-13 {
-  width: 3.25rem !important;
 }
 
 /* Button Gap & Radii
