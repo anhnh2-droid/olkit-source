@@ -472,24 +472,17 @@
   description="Khi chưa có dữ liệu, hiển thị icon minh họa, tiêu đề thân thiện và nút hành động chính. Chuẩn Figma #5255:1002."
   [htmlCode]="emptyStateHtml"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
-  >
-    <div
-      class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3"
+  <div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden">
+    <ol-empty
+      icon="document-text"
+      title="Chưa có bài tập nào"
+      description="Bấm Giao bài mới để tạo bài tập đầu tiên cho lớp học của bạn."
     >
-      <ol-icon name="document-text" size="lg"></ol-icon>
-    </div>
-    <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>
-    <p class="text-xs text-body-subtle mt-1 max-w-sm">
-      Bấm "Giao bài mới" để tạo bài tập đầu tiên cho lớp học của bạn.
-    </p>
-    <div class="mt-4">
-      <ol-button color="brand" size="base">
-        <ol-icon name="plus" size="xs" class="mr-1.5"></ol-icon>
+      <ol-button actions color="brand" size="base">
+        <ol-icon name="plus" size="xs" class="mr-1.5" />
         <span>Giao bài mới</span>
       </ol-button>
-    </div>
+    </ol-empty>
   </div>
 </app-doc-example>
 

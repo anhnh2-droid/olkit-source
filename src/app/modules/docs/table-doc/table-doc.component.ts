@@ -12,6 +12,7 @@ import {
   OlBadge,
   OlButton,
   OlCheckbox,
+  OlEmpty,
   OlIcon,
   OlPagination,
   OlRating,
@@ -60,6 +61,7 @@ export interface StudentScoreRecord {
     OlBadge,
     OlButton,
     OlCheckbox,
+    OlEmpty,
     OlIcon,
     OlPagination,
     OlRating,
@@ -840,29 +842,26 @@ export class LoadingSkeletonTableComponent {
   // Không cần data, chỉ render skeleton UI với animate-pulse
 }`;
 
-  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3">
-    <ol-icon name="document-text" size="lg"></ol-icon>
-  </div>
-  <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>
-  <p class="text-xs text-body-subtle mt-1 max-w-sm">
-    Bấm "Giao bài mới" để tạo bài tập đầu tiên cho lớp học của bạn.
-  </p>
-  <div class="mt-4">
-    <ol-button color="brand" size="base">
-      <ol-icon name="plus" size="xs" class="mr-1.5"></ol-icon>
+  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden">
+  <ol-empty
+    icon="document-text"
+    title="Chưa có bài tập nào"
+    description="Bấm Giao bài mới để tạo bài tập đầu tiên cho lớp học của bạn."
+  >
+    <ol-button actions color="brand" size="base">
+      <ol-icon name="plus" size="xs" class="mr-1.5" />
       <span>Giao bài mới</span>
     </ol-button>
-  </div>
+  </ol-empty>
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlEmpty, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state-table',
   standalone: true,
-  imports: [OlButton, OlIcon],
+  imports: [OlButton, OlEmpty, OlIcon],
   templateUrl: './empty-state-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
