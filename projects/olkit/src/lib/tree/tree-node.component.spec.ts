@@ -113,4 +113,68 @@ describe('OlTreeNodeItem', () => {
     expect(co).toBeGreaterThan(0);
     expect(khong).toBe(0);
   });
+  /**
+   * Nút cha có con chọn một phần phải hiện dấu gạch. `tree.component.ts` đặt
+   * `n.selected = n.children.every(c => c.selected)`, nên chọn 1/3 con thì cha
+   * về false — hiện y như chưa chọn gì. Đo /tree ngày 2026-09-15: nút "Toán học
+   * 12 — Học kỳ I" trống trong khi con "Chuyên đề 1" đã chọn.
+   */
+  const oCua = (f: ReturnType<typeof dung>) =>
+    (f.nativeElement as HTMLElement).querySelector('input[type=checkbox]') as HTMLInputElement;
+
+  /** Tên các icon đang vẽ trong ô — thứ người dùng thật sự nhìn thấy. */
+  const veIcon = (f: ReturnType<typeof dung>) => {
+    const ve = [...(f.nativeElement as HTMLElement).querySelectorAll('div')].find((d) =>
+      /w-4|w-5/.test(d.className),
+    );
+    return [...(ve?.querySelectorAll('ol-icon') ?? [])].map((x) => x.getAttribute('name'));
+  };
+
+  const conVoi = (chon: boolean[]) =>
+    chon.map((s, i) => nut({ id: `c${i}`, label: `Bài ${i}`, selected: s }));
+
+  it('con chọn một phần thì cha là indeterminate', () => {
+    const f = dung({ node: nut({ children: conVoi([true, false, false]) }), checkable: true });
+    expect(oCua(f).indeterminate).toBe(true);
+    expect(oCua(f).checked).toBe(false);
+  });
+
+  it('ĐỐI CHỨNG ÂM: không con nào chọn, hoặc chọn hết, thì KHÔNG indeterminate', () => {
+    // Thiếu mục này thì một cài đặt "hễ có con là gạch" cũng làm mục trên xanh.
+    const khong = dung({ node: nut({ children: conVoi([false, false]) }), checkable: true });
+    expect(oCua(khong).indeterminate).toBe(false);
+
+    const het = dung({
+      node: nut({ selected: true, children: conVoi([true, true]) }),
+      checkable: true,
+    });
+    expect(oCua(het).indeterminate).toBe(false);
+    // Kiểm HÌNH VẼ chứ không phải `input.checked`: `ol-checkbox` đẩy giá trị
+    // xuống input `sr-only` qua `[ngModel]`, và trong TestBed nó chưa kịp
+    // đồng bộ sau detectChanges (đo được false dù icon đã là "check"). Ở trình
+    // duyệt thật thì khớp — đo /checkbox-radio: 14/14 ô không lệch.
+    expect(veIcon(het)).toEqual(['check']);
+  });
+
+  it('nút lá (không con) không bao giờ indeterminate', () => {
+    for (const s of [true, false]) {
+      expect(oCua(dung({ node: nut({ selected: s }), checkable: true })).indeterminate).toBe(false);
+    }
+  });
+
+  it('đếm đệ quy: cháu chọn mà con chưa thì cha vẫn là gạch', () => {
+    // Đếm nông (chỉ con trực tiếp) sẽ trả false ở đây — cả hai con đều
+    // selected=false — và mục này là cái duy nhất phân biệt hai cách đếm.
+    const con = nut({
+      id: 'c0',
+      label: 'Chương',
+      selected: false,
+      children: conVoi([true, false]),
+    });
+    const f = dung({
+      node: nut({ children: [con, nut({ id: 'c9', selected: false })] }),
+      checkable: true,
+    });
+    expect(oCua(f).indeterminate).toBe(true);
+  });
 });
