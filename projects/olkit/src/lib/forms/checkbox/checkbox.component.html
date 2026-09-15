@@ -12,10 +12,10 @@
   <div
     class="rounded border transition-colors duration-150 flex items-center justify-center shrink-0 cursor-pointer"
     [style.border-radius.px]="4"
-    [class.w-4]="size() === 'sm' || size() === 'md'"
-    [class.h-4]="size() === 'sm' || size() === 'md'"
-    [class.w-5]="size() === 'lg'"
-    [class.h-5]="size() === 'lg'"
+    [class.w-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+    [class.h-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+    [class.w-5]="resolvedSize() === 'lg'"
+    [class.h-5]="resolvedSize() === 'lg'"
     [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
     [class.border-brand]="(checked() || indeterminate()) && !disabled()"
     [class.bg-white]="!checked() && !indeterminate() && !disabled()"
@@ -67,10 +67,10 @@
     <div class="flex items-center h-5 mt-0.5 shrink-0">
       <div
         class="rounded-xs border transition-colors duration-150 flex items-center justify-center shrink-0"
-        [class.w-4]="size() === 'sm' || size() === 'md'"
-        [class.h-4]="size() === 'sm' || size() === 'md'"
-        [class.w-5]="size() === 'lg'"
-        [class.h-5]="size() === 'lg'"
+        [class.w-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.h-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.w-5]="resolvedSize() === 'lg'"
+        [class.h-5]="resolvedSize() === 'lg'"
         [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
         [class.border-brand]="(checked() || indeterminate()) && !disabled()"
         [class.bg-white]="!checked() && !indeterminate() && !disabled()"
@@ -98,8 +98,8 @@
       @if (label()) {
         <span
           class="font-medium block select-none"
-          [class.text-sm]="size() === 'sm' || size() === 'md'"
-          [class.text-base]="size() === 'lg'"
+          [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+          [class.text-base]="resolvedSize() === 'lg'"
           [class.text-heading]="!disabled()"
           [class.text-fg-disabled]="disabled()"
         >
@@ -133,10 +133,10 @@
     <div class="flex items-center h-5 shrink-0">
       <div
         class="rounded-xs border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand"
-        [class.w-4]="size() === 'sm' || size() === 'md'"
-        [class.h-4]="size() === 'sm' || size() === 'md'"
-        [class.w-5]="size() === 'lg'"
-        [class.h-5]="size() === 'lg'"
+        [class.w-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.h-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.w-5]="resolvedSize() === 'lg'"
+        [class.h-5]="resolvedSize() === 'lg'"
         [class.bg-brand]="(checked() || indeterminate()) && !disabled()"
         [class.border-brand]="(checked() || indeterminate()) && !disabled()"
         [class.bg-white]="!checked() && !indeterminate() && !disabled()"
@@ -165,8 +165,8 @@
         @if (label()) {
           <span
             class="font-medium block transition-colors group-hover:text-fg-brand"
-            [class.text-sm]="size() === 'sm' || size() === 'md'"
-            [class.text-base]="size() === 'lg'"
+            [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+            [class.text-base]="resolvedSize() === 'lg'"
             [class.text-heading]="!disabled()"
             [class.text-fg-disabled]="disabled()"
           >

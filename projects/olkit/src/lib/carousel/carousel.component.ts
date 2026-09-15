@@ -36,7 +36,7 @@ export class OlCarousel implements AfterContentInit {
    */
   readonly slideCountInput = input<number>(0, { alias: 'slideCount' });
 
-  private readonly soConDaDem = signal<number>(0);
+  private readonly countedSlides = signal<number>(0);
 
   /**
    * Làm sạch TRƯỚC khi ai đó dựng mảng từ nó.
@@ -49,7 +49,7 @@ export class OlCarousel implements AfterContentInit {
    * Trần 200 chặn `slideCount = 999999` dựng gần một triệu nút chỉ báo.
    */
   readonly slideCount = computed(() => {
-    const raw = this.slideCountInput() || this.soConDaDem();
+    const raw = this.slideCountInput() || this.countedSlides();
     const n = Math.floor(Number(raw));
     if (!Number.isFinite(n) || n < 0) return 0;
     return Math.min(n, 200);
@@ -60,7 +60,7 @@ export class OlCarousel implements AfterContentInit {
 
   ngAfterContentInit(): void {
     const track = (this.el.nativeElement as HTMLElement).querySelector('[data-track]');
-    this.soConDaDem.set(track ? track.children.length : 0);
+    this.countedSlides.set(track ? track.children.length : 0);
   }
   readonly indicators = input<boolean>(true);
   readonly controls = input<boolean>(true);

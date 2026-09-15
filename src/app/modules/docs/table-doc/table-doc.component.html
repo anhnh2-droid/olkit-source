@@ -170,8 +170,8 @@
               <ol-checkbox
                 [standalone]="true"
                 size="sm"
-                [checked]="chonHetTrang()"
-                [indeterminate]="chonMotPhan()"
+                [checked]="allOnPageSelected()"
+                [indeterminate]="partiallySelected()"
                 (checkedChange)="toggleSelectAll()"
               />
             </th>

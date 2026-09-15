@@ -53,15 +53,15 @@ export class OlRating {
    * Cũng chặn số quá lớn: `max = 999999` dựng gần một triệu phần tử và treo
    * trang. Trần 50 sao là quá đủ cho mọi thang đánh giá.
    */
-  private readonly maxSach = computed(() => {
+  private readonly safeMax = computed(() => {
     const n = Math.floor(Number(this.max()));
     if (!Number.isFinite(n) || n < 0) return 0;
     return Math.min(n, 50);
   });
 
-  readonly stars = computed(() => [...Array(this.maxSach()).keys()]);
+  readonly stars = computed(() => [...Array(this.safeMax()).keys()]);
   /** Figma vẽ 0..max, tức max + 1 nút. */
-  readonly radioValues = computed(() => [...Array(this.maxSach() + 1).keys()]);
+  readonly radioValues = computed(() => [...Array(this.safeMax() + 1).keys()]);
 
   /**
    * Gom lớp của một nút số vào MỘT chuỗi: nền và viền của trạng thái chọn /

@@ -16,7 +16,11 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-export type AutocompleteSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'md';
 export type AutocompleteState = 'default' | 'error' | 'success';
 
 export interface AutocompleteOption {
@@ -70,6 +74,10 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly readonly = input<boolean>(false);
   readonly loading = input<boolean>(false);
   readonly size = input<AutocompleteSize>('md');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly state = input<AutocompleteState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);

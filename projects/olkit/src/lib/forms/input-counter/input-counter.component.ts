@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 
-export type InputCounterSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type InputCounterSize = 'sm' | 'base' | 'lg' | 'md';
 
 let nextInputCounterId = 0;
 
@@ -35,6 +39,10 @@ export class OlInputCounter {
   readonly step = input<number>(1);
   readonly disabled = input<boolean>(false);
   readonly size = input<InputCounterSize>('md');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly label = input<string>('');
   readonly helperText = input<string>('');
   readonly id = input<string>('');

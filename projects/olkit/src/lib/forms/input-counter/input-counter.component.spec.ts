@@ -87,8 +87,14 @@ describe('OlInputCounter', () => {
   });
 
   describe('kích thước', () => {
+    /**
+     * `base` là cỡ chuẩn theo Figma, `md` là BÍ DANH của nó — hai khoá phải
+     * cho cùng lớp. Bảng liệt kê cả hai nên vòng `for` dưới kiểm luôn cả
+     * hai, không cần mục riêng. Xem BUG-011.
+     */
     const EXPECTED: Record<InputCounterSize, { button: string; input: string; text: string }> = {
       sm: { button: 'w-9', input: 'w-14', text: 'text-xs' },
+      base: { button: 'w-10', input: 'w-16', text: 'text-sm' },
       md: { button: 'w-10', input: 'w-16', text: 'text-sm' },
       lg: { button: 'w-12', input: 'w-20', text: 'text-base' },
     };

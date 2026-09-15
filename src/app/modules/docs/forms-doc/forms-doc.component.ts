@@ -933,7 +933,12 @@ export class MyComponent {
       default: "''",
       description: 'Tiêu đề nhãn phía trên dropdown.',
     },
-    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích cỡ dropdown.' },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
+      description: 'Kích cỡ dropdown.',
+    },
     {
       name: 'disabled',
       type: 'input<boolean>',

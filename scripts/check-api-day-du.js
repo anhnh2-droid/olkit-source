@@ -39,6 +39,16 @@ const BO_QUA = {
   'ol-button.color': ['primary', 'default', 'red', 'green', 'yellow', 'alternative'],
   // `ol-download-app-button.store` nhận cả tên ngắn lẫn tên đầy đủ.
   'ol-download-app-button.store': ['apple', 'google', 'google-play'],
+  // Sáu component form nhận `'md'` làm BÍ DANH của `'base'` — thang cỡ đồng
+  // bộ với Figma (`sm | base | lg | xl`), bí danh giữ cho mã cũ chạy tiếp và
+  // sẽ bỏ ở bản sau. Bảng API chỉ công bố cỡ CHUẨN; liệt kê cả `md` là quảng
+  // cáo một tên sắp bỏ. Xem BUG-011.
+  'ol-select.size': ['md'],
+  'ol-file-input.size': ['md'],
+  'ol-autocomplete.size': ['md'],
+  'ol-input-counter.size': ['md'],
+  'ol-checkbox.size': ['md'],
+  'ol-radio.size': ['md'],
 };
 
 /**

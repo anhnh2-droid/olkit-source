@@ -277,8 +277,8 @@ export class MyAutocompleteComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
     },
     {

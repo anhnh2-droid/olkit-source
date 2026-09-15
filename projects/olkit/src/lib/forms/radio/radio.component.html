@@ -28,10 +28,10 @@
     <div class="flex items-center h-5 mt-0.5 shrink-0">
       <div
         class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0"
-        [class.w-4]="size() === 'sm' || size() === 'md'"
-        [class.h-4]="size() === 'sm' || size() === 'md'"
-        [class.w-5]="size() === 'lg'"
-        [class.h-5]="size() === 'lg'"
+        [class.w-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.h-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.w-5]="resolvedSize() === 'lg'"
+        [class.h-5]="resolvedSize() === 'lg'"
         [class.border-brand]="isChecked && !disabled()"
         [class.bg-white]="!disabled()"
         [class.border-default-strong]="!isChecked && !disabled()"
@@ -40,14 +40,14 @@
       >
         <div
           class="rounded-full bg-brand transition-transform duration-100 shrink-0"
-          [class.w-2]="size() === 'sm' || size() === 'md'"
-          [class.h-2]="size() === 'sm' || size() === 'md'"
+          [class.w-2]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+          [class.h-2]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
-          [ngClass]="{ 'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg' }"
+          [ngClass]="{ 'w-2.5': resolvedSize() === 'lg', 'h-2.5': resolvedSize() === 'lg' }"
         ></div>
       </div>
     </div>
@@ -57,8 +57,8 @@
       @if (label()) {
         <span
           class="font-medium block select-none"
-          [class.text-sm]="size() === 'sm' || size() === 'md'"
-          [class.text-base]="size() === 'lg'"
+          [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+          [class.text-base]="resolvedSize() === 'lg'"
           [class.text-heading]="!disabled()"
           [class.text-fg-disabled]="disabled()"
         >
@@ -93,10 +93,10 @@
     <div class="flex items-center h-5 shrink-0">
       <div
         class="rounded-full border transition-colors duration-150 flex items-center justify-center shrink-0 group-hover:border-brand"
-        [class.w-4]="size() === 'sm' || size() === 'md'"
-        [class.h-4]="size() === 'sm' || size() === 'md'"
-        [class.w-5]="size() === 'lg'"
-        [class.h-5]="size() === 'lg'"
+        [class.w-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.h-4]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+        [class.w-5]="resolvedSize() === 'lg'"
+        [class.h-5]="resolvedSize() === 'lg'"
         [class.border-brand]="isChecked && !disabled()"
         [class.bg-white]="!disabled()"
         [class.border-default-strong]="!isChecked && !disabled()"
@@ -106,14 +106,14 @@
       >
         <div
           class="rounded-full bg-brand transition-transform duration-100 shrink-0"
-          [class.w-2]="size() === 'sm' || size() === 'md'"
-          [class.h-2]="size() === 'sm' || size() === 'md'"
+          [class.w-2]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+          [class.h-2]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
           [class.opacity-100]="isChecked"
           [class.scale-100]="isChecked"
           [class.opacity-0]="!isChecked"
           [class.scale-0]="!isChecked"
           [class.opacity-50]="disabled()"
-          [ngClass]="{ 'w-2.5': size() === 'lg', 'h-2.5': size() === 'lg' }"
+          [ngClass]="{ 'w-2.5': resolvedSize() === 'lg', 'h-2.5': resolvedSize() === 'lg' }"
         ></div>
       </div>
     </div>
@@ -123,8 +123,8 @@
         @if (label()) {
           <span
             class="font-medium block transition-colors group-hover:text-fg-brand"
-            [class.text-sm]="size() === 'sm' || size() === 'md'"
-            [class.text-base]="size() === 'lg'"
+            [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+            [class.text-base]="resolvedSize() === 'lg'"
             [class.text-heading]="!disabled()"
             [class.text-fg-disabled]="disabled()"
           >

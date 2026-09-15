@@ -40,7 +40,7 @@ export class OlTreeNodeItem {
    * Đếm ĐỆ QUY, không chỉ con trực tiếp: cháu chọn mà con chưa, thì con vẫn
    * phải là gạch chứ không phải trống.
    */
-  readonly motPhan = computed(() => {
+  readonly indeterminate = computed(() => {
     const con = this.node().children;
     if (!con?.length || this.node().selected) return false;
     const dem = (ds: OlTreeNode[]): { chon: number; tong: number } =>

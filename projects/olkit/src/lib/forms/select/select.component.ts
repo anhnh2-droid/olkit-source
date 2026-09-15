@@ -2,7 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, input, model } from '@ang
 import { OlIcon } from '../../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
-export type SelectSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type SelectSize = 'sm' | 'base' | 'lg' | 'md';
 export type SelectState = 'default' | 'error' | 'success';
 
 export interface SelectOption {
@@ -42,6 +46,10 @@ export class OlSelect {
   readonly label = input<string>('');
   readonly disabled = input<boolean>(false);
   readonly size = input<SelectSize>('md');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly helperText = input<string>('');
   readonly state = input<SelectState>('default');
   readonly required = input<boolean>(false);

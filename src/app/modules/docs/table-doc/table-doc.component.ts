@@ -260,23 +260,23 @@ export class TableDocComponent {
    * không bao giờ đủ. Ô "một phần" cũng không có: `<input type=checkbox>` thô
    * chỉ có hai trạng thái, chọn 2/5 hàng thì đầu bảng hiện y như chưa chọn gì.
    */
-  private readonly soDaChonTrongTrang = computed(
+  private readonly selectedOnPageCount = computed(
     () => this.pagedAssignments().filter((x) => x.selected).length,
   );
 
-  readonly chonHetTrang = computed(() => {
+  readonly allOnPageSelected = computed(() => {
     const n = this.pagedAssignments().length;
-    return n > 0 && this.soDaChonTrongTrang() === n;
+    return n > 0 && this.selectedOnPageCount() === n;
   });
 
-  readonly chonMotPhan = computed(() => {
-    const daChon = this.soDaChonTrongTrang();
+  readonly partiallySelected = computed(() => {
+    const daChon = this.selectedOnPageCount();
     return daChon > 0 && daChon < this.pagedAssignments().length;
   });
 
   toggleSelectAll(): void {
     // Chỉ đụng các hàng đang hiện; hàng ở trang khác giữ nguyên lựa chọn.
-    const next = !this.chonHetTrang();
+    const next = !this.allOnPageSelected();
     const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
     this.assignments.update((list) =>
       list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item)),
@@ -363,7 +363,7 @@ export class TableDocComponent {
       <thead class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <ol-checkbox [standalone]="true" size="sm" [checked]="chonHetTrang()" [indeterminate]="chonMotPhan()" (checkedChange)="toggleSelectAll()" />
+            <ol-checkbox [standalone]="true" size="sm" [checked]="allOnPageSelected()" [indeterminate]="partiallySelected()" (checkedChange)="toggleSelectAll()" />
           </th>
           <th class="py-3 px-4">
             <div class="flex items-center gap-1.5">
@@ -597,22 +597,22 @@ export class InteractiveTableComponent {
     return list.slice(start, start + this.pageSize());
   });
 
-  private readonly soDaChonTrongTrang = computed(
+  private readonly selectedOnPageCount = computed(
     () => this.pagedAssignments().filter((x) => x.selected).length
   );
 
-  readonly chonHetTrang = computed(() => {
+  readonly allOnPageSelected = computed(() => {
     const n = this.pagedAssignments().length;
-    return n > 0 && this.soDaChonTrongTrang() === n;
+    return n > 0 && this.selectedOnPageCount() === n;
   });
 
-  readonly chonMotPhan = computed(() => {
-    const daChon = this.soDaChonTrongTrang();
+  readonly partiallySelected = computed(() => {
+    const daChon = this.selectedOnPageCount();
     return daChon > 0 && daChon < this.pagedAssignments().length;
   });
 
   toggleSelectAll(): void {
-    const next = !this.chonHetTrang();
+    const next = !this.allOnPageSelected();
     const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
     this.assignments.update((list) =>
       list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item))

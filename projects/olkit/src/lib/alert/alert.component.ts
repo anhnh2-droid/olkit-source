@@ -175,20 +175,20 @@ export class OlAlert {
    * phần chữ cho `warning` thì icon và nút đóng bị bỏ quên — icon trắng trên
    * nền `#FFC022` tương phản **1.64**, gần như không nhìn thấy.
    */
-  private readonly solidNenSang = computed(() => this.type() === 'warning');
+  private readonly solidHasLightBg = computed(() => this.type() === 'warning');
 
   /**
    * Nền solid nào SÁNG LÊN ở chế độ tối đến mức phải lật chữ. Chỉ `success`:
    * đo được trắng 3.65 / đen 5.75 trên nền `#009966`. `danger` ở dark vẫn tối
    * (trắng 6.03) nên giữ nguyên.
    */
-  private readonly solidNenSangODark = computed(() => this.type() === 'success');
+  private readonly solidHasLightBgInDark = computed(() => this.type() === 'success');
 
   readonly iconClasses = computed(() => {
     const classes = ['shrink-0'];
     if (this.variant() === 'solid') {
-      classes.push(this.solidNenSang() ? 'text-fg-black' : 'text-white');
-      if (this.solidNenSangODark()) classes.push('dark:text-fg-black');
+      classes.push(this.solidHasLightBg() ? 'text-fg-black' : 'text-white');
+      if (this.solidHasLightBgInDark()) classes.push('dark:text-fg-black');
       return classes.join(' ');
     }
     classes.push(ICON_COLORS[this.type()]);
@@ -217,8 +217,8 @@ export class OlAlert {
       'ms-auto -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex items-center justify-center shrink-0 transition-colors focus:outline-hidden focus:ring-2 cursor-pointer';
 
     if (this.variant() === 'solid') {
-      // Nền sáng (warning) phải dùng hệ màu tối, xem `solidNenSang`.
-      return this.solidNenSang()
+      // Nền sáng (warning) phải dùng hệ màu tối, xem `solidHasLightBg`.
+      return this.solidHasLightBg()
         ? `${base} text-fg-black hover:text-fg-black hover:bg-black/10 focus:ring-black/40`
         : `${base} text-white/80 hover:text-white hover:bg-white/20 focus:ring-white/50`;
     }

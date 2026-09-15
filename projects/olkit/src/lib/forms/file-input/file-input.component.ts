@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 
-export type FileInputSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type FileInputSize = 'sm' | 'base' | 'lg' | 'md';
 
 let nextFileInputId = 0;
 
@@ -37,12 +41,16 @@ export class OlFileInput {
   readonly description = input<string>('Hỗ trợ SVG, PNG, JPG hoặc GIF (Tối đa 800x400px)');
   readonly size = input<FileInputSize>('md');
 
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
+
   /**
    * Padding theo size. Không dùng [class.p-1.5] trên template vì Angular
    * cắt phần sau dấu chấm — nó render ra "p-1" (4px thay vì 6px).
    */
   readonly paddingClass = computed(() => {
-    switch (this.size()) {
+    switch (this.resolvedSize()) {
       case 'sm':
         return 'p-1';
       case 'lg':

@@ -808,7 +808,7 @@ export class IconsDocComponent {
       type: 'input<IconSize>',
       default: "'md'",
       description:
-        "Cỡ icon: 'xs' 14px · 'sm' 16 · 'md' 20 · 'lg' 24 · 'xl' 32 · '2xl' 40 · '3xl' 48. Truyền số để đặt px tự do.",
+        'Cỡ icon theo thang xs 14px · sm 16 · md 20 · lg 24 · xl 32 · 2xl 40 · 3xl 48. Truyền số để đặt px tự do.',
     },
     {
       name: 'color',

@@ -210,8 +210,8 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích cỡ ô vuông: sm (16x16px), md (20x20px).',
     },
     {
@@ -267,8 +267,8 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích thước nút tròn: sm (16px), md (20px).',
     },
     {

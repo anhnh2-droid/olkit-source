@@ -17,12 +17,12 @@
   <div
     class="relative flex items-center flex-wrap gap-1.5 w-full border shadow-xs"
     [class.border-default]="!isOpen() && state() === 'default'"
-    [class.rounded-lg]="size() === 'sm' || size() === 'md'"
-    [class.rounded-md]="size() === 'lg'"
-    [class.min-h-9]="size() === 'sm'"
-    [class.min-h-10]="size() === 'md'"
-    [class.min-h-12]="size() === 'lg'"
-    [class.px-3]="!multiple() && size() === 'sm'"
+    [class.rounded-lg]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+    [class.rounded-md]="resolvedSize() === 'lg'"
+    [class.min-h-9]="resolvedSize() === 'sm'"
+    [class.min-h-10]="resolvedSize() === 'base'"
+    [class.min-h-12]="resolvedSize() === 'lg'"
+    [class.px-3]="!multiple() && resolvedSize() === 'sm'"
     [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
     [class.border-brand]="isOpen() && state() === 'default'"
     [class.ring-2]="isOpen()"
@@ -36,7 +36,7 @@
     [class.opacity-60]="disabled()"
     [ngClass]="{
       'p-1.5': multiple(),
-      'px-3.5': !multiple() && (size() === 'md' || size() === 'lg'),
+      'px-3.5': !multiple() && (resolvedSize() === 'base' || resolvedSize() === 'lg'),
     }"
   >
     <!-- Search Icon -->
@@ -84,8 +84,8 @@
       (focus)="onInputFocus()"
       (keydown)="onKeyDown($event)"
       class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
-      [class.text-sm]="size() === 'sm' || size() === 'md'"
-      [class.text-base]="size() === 'lg'"
+      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+      [class.text-base]="resolvedSize() === 'lg'"
     />
 
     <!-- Right Controls: Spinner, Clear, Arrow -->
