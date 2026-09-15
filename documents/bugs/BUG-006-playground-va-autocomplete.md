@@ -1,6 +1,12 @@
 # BUG-006 — Playground thiếu control · `iconOnly` vẫn hiện chữ · autocomplete phình chiều rộng
 
-Trạng thái: CHƯA SỬA
+Trạng thái: **ĐÃ SỬA** — bốn mục 1-4 đều đóng, xem dấu ✅ ở từng mục.
+Mục 5 không phải việc phải làm mà là bảng số liệu tham chiếu sang BUG-007 §3.
+
+Kiểm lại ngày 2026-09-15 bằng mã thật, không đọc nhãn:
+`sr-only` trong `button.component.html` (mục 1) · `host: block w-full` trong
+`autocomplete.component.ts` (mục 2) · `check:playground` ĐẠT (mục 3) ·
+`hienMacDinh` mặc định `true` (mục 4).
 Ngày ghi: 2026-09-14 · Đo ở cổng **4202** (4311 đã tắt giữa lượt — luôn in `location.port`)
 Nguồn: người dùng báo 4 việc trong một lượt; tách thành 4 mục dưới đây.
 
@@ -10,10 +16,10 @@ Nguồn: người dùng báo 4 việc trong một lượt; tách thành 4 mục 
 
 ### Đo trên `/buttons`, playground
 
-| | bề rộng × cao | chữ còn hiện | code sinh ra |
-|---|---|---|---|
-| trước | 111 × 40 | `Button text` | `<ol-button>Button text</ol-button>` |
-| bật `iconOnly` | **40 × 40** | **`Button text` VẪN HIỆN** | `<ol-button [iconOnly]="true">Button text</ol-button>` |
+|                | bề rộng × cao | chữ còn hiện               | code sinh ra                                           |
+| -------------- | ------------- | -------------------------- | ------------------------------------------------------ |
+| trước          | 111 × 40      | `Button text`              | `<ol-button>Button text</ol-button>`                   |
+| bật `iconOnly` | **40 × 40**   | **`Button text` VẪN HIỆN** | `<ol-button [iconOnly]="true">Button text</ol-button>` |
 
 Nút co thành ô vuông 40×40 nhưng chữ vẫn nằm đó, tràn ra ngoài khung.
 
@@ -24,19 +30,18 @@ Nút co thành ô vuông 40×40 nhưng chữ vẫn nằm đó, tràn ra ngoài k
 ```html
 <ng-content select="[leftIcon]" />
 <ng-content select="[logo]" />
-<ng-content />          ← chiếu nội dung ra vô điều kiện
-<ng-content select="[rightIcon]" />
+<ng-content /> ← chiếu nội dung ra vô điều kiện <ng-content select="[rightIcon]" />
 ```
 
 `iconOnly` chỉ đổi **class** (`buttonClasses` dòng 121, `iconPx` dòng 104) — kích thước và padding. Template không hề biết tới `iconOnly`, nên `<ng-content />` vẫn chiếu chữ ra.
 
 ### ✅ Kết quả (đo DOM `/buttons`, cổng 4311, chốt chặn theme đạt)
 
-| | nút | chữ còn hiện | tên đọc được |
-|---|---|---|---|
-| tắt `iconOnly` | 111×40 | 1 | `Button text` |
-| bật (trước sửa) | 40×40 | **1 — chữ tràn ra ngoài** | `Button text` |
-| bật (sau sửa) | 40×40 vuông | **0** | `Button text` ✓ |
+|                 | nút         | chữ còn hiện              | tên đọc được    |
+| --------------- | ----------- | ------------------------- | --------------- |
+| tắt `iconOnly`  | 111×40      | 1                         | `Button text`   |
+| bật (trước sửa) | 40×40       | **1 — chữ tràn ra ngoài** | `Button text`   |
+| bật (sau sửa)   | 40×40 vuông | **0**                     | `Button text` ✓ |
 
 Chọn **cách A**: bọc `<ng-content />` trong `<span data-noi-dung
 [class.sr-only]="iconOnly()">`. Chữ biến mất khỏi mắt nhưng còn trong DOM cho
@@ -64,13 +69,22 @@ console.log(location.port, location.pathname);
 // bật iconOnly trong playground rồi:
 const b = document.querySelector('app-doc-playground ol-button');
 const r = b.querySelector('button').getBoundingClientRect();
-const chuHien = [...b.querySelectorAll('*')].filter(e =>
-  e.children.length === 0 && e.textContent.trim() &&
-  !/sr-only/.test(e.className) && e.getBoundingClientRect().width > 0);
-console.log('vuông?', Math.abs(r.width - r.height) < 3,   // phải true
-            '| chữ còn hiện:', chuHien.length,             // phải 0
-            '| tên đọc được:', b.querySelector('button').textContent.trim() ||
-                               b.querySelector('button').getAttribute('aria-label')); // phải KHÁC rỗng
+const chuHien = [...b.querySelectorAll('*')].filter(
+  (e) =>
+    e.children.length === 0 &&
+    e.textContent.trim() &&
+    !/sr-only/.test(e.className) &&
+    e.getBoundingClientRect().width > 0,
+);
+console.log(
+  'vuông?',
+  Math.abs(r.width - r.height) < 3, // phải true
+  '| chữ còn hiện:',
+  chuHien.length, // phải 0
+  '| tên đọc được:',
+  b.querySelector('button').textContent.trim() ||
+    b.querySelector('button').getAttribute('aria-label'),
+); // phải KHÁC rỗng
 ```
 
 Đối chứng dương: khi **tắt** `iconOnly`, `chuHien.length` phải > 0. Chỉ đo lúc bật thì selector gõ sai cũng ra 0.
@@ -85,11 +99,11 @@ console.log('vuông?', Math.abs(r.width - r.height) < 3,   // phải true
 
 ### Đo trên `/autocomplete`
 
-| Tình huống | Bề rộng host | Chênh |
-|---|---|---|
-| rỗng | **233px** | — |
-| gõ `To` | **261px** | **+28** |
-| bật `loading` trong playground | **255px** | **+22** |
+| Tình huống                     | Bề rộng host | Chênh   |
+| ------------------------------ | ------------ | ------- |
+| rỗng                           | **233px**    | —       |
+| gõ `To`                        | **261px**    | **+28** |
+| bật `loading` trong playground | **255px**    | **+22** |
 
 `input` bên trong **không** đổi (159px cả trước lẫn sau). Phần tử phình là **cụm icon bên phải**: 16px → 44px.
 
@@ -103,10 +117,10 @@ Host `ol-autocomplete` là `display: block` nhưng **không** có `w-full` ở c
 
 Đo **cả 13** autocomplete trên trang, không chỉ cái đầu:
 
-| | |
-|---|---|
-| trước | host 240 → **268px (+28)** khi gõ chữ |
-| sau | **4/4 autocomplete NGOÀI `<table>`: 0 phình** |
+|                   |                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| trước             | host 240 → **268px (+28)** khi gõ chữ                                                                             |
+| sau               | **4/4 autocomplete NGOÀI `<table>`: 0 phình**                                                                     |
 | 9 cái còn "phình" | đều nằm trong `<table>`, ô `table-cell` **tự co giãn theo nội dung** — hành vi của bảng, không phải lỗi component |
 
 Nguyên nhân thật: **11 component form KHÔNG cái nào khai `host`**. Thẻ tuỳ biến
@@ -142,9 +156,15 @@ const a = document.querySelector('ol-autocomplete');
 const w0 = a.getBoundingClientRect().width;
 a.querySelector('input').value = 'Toán học nâng cao lớp 12';
 a.querySelector('input').dispatchEvent(new Event('input', { bubbles: true }));
-await new Promise(r => setTimeout(r, 600));
-console.log('trước', w0, 'sau', a.getBoundingClientRect().width,
-            '| chênh:', +(a.getBoundingClientRect().width - w0).toFixed(1)); // phải = 0
+await new Promise((r) => setTimeout(r, 600));
+console.log(
+  'trước',
+  w0,
+  'sau',
+  a.getBoundingClientRect().width,
+  '| chênh:',
+  +(a.getBoundingClientRect().width - w0).toFixed(1),
+); // phải = 0
 ```
 
 Làm cho **cả 13** `ol-autocomplete` trên trang, cả khi bật `loading`, cả `multiple` (chip nhiều dòng). Đối chứng dương: in `document.querySelectorAll('ol-autocomplete').length` phải = 13.
@@ -175,26 +195,27 @@ không có thẻ `<ol-toast>` nào để nối.
 
 Script `pg-du-control.js` so `input()`/`model()` public của component với `name:` khai trong playground. Đối chứng dương: biết 105 selector, `ol-button` đọc ra 9 input.
 
-| Trang | tag | số input | thiếu | Danh sách thiếu |
-|---|---|---|---|---|
-| **tooltip** | `ol-button` | 9 | **8** | color, size, pill, outline, iconOnly, loading, disabled, type |
-| floating-label | `ol-floating-label` | 17 | 3 | autocomplete, prefixVariant, suffixVariant |
-| forms | `ol-input` | 20 | 3 | addOnIcon, leftIcon, rightIcon |
-| pagination | `ol-pagination` | 13 | 3 | variant, totalPagesInput, text |
-| avatar | `ol-avatar` | 13 | 2 | helper, showHelper |
-| badge | `ol-badge` | 15 | 2 | color, avatar |
-| rating | `ol-rating` | 9 | 2 | name, value |
-| toast | `ol-toast` | 2 | 2 | config, headingLevel |
-| alert | `ol-alert` | 9 | 1 | headingLevel |
-| autocomplete | `ol-autocomplete` | 20 | 1 | groupBy |
-| chat-bubble | `ol-chat-bubble` | 6 | 1 | avatar |
-| icons | `ol-icon` | 5 | 1 | strokeWidth |
-| speed-dial | `ol-speed-dial` | 14 | 1 | customClass |
-| timepicker | `ol-timepicker` | 18 | 1 | addonIcon |
+| Trang          | tag                 | số input | thiếu | Danh sách thiếu                                               |
+| -------------- | ------------------- | -------- | ----- | ------------------------------------------------------------- |
+| **tooltip**    | `ol-button`         | 9        | **8** | color, size, pill, outline, iconOnly, loading, disabled, type |
+| floating-label | `ol-floating-label` | 17       | 3     | autocomplete, prefixVariant, suffixVariant                    |
+| forms          | `ol-input`          | 20       | 3     | addOnIcon, leftIcon, rightIcon                                |
+| pagination     | `ol-pagination`     | 13       | 3     | variant, totalPagesInput, text                                |
+| avatar         | `ol-avatar`         | 13       | 2     | helper, showHelper                                            |
+| badge          | `ol-badge`          | 15       | 2     | color, avatar                                                 |
+| rating         | `ol-rating`         | 9        | 2     | name, value                                                   |
+| toast          | `ol-toast`          | 2        | 2     | config, headingLevel                                          |
+| alert          | `ol-alert`          | 9        | 1     | headingLevel                                                  |
+| autocomplete   | `ol-autocomplete`   | 20       | 1     | groupBy                                                       |
+| chat-bubble    | `ol-chat-bubble`    | 6        | 1     | avatar                                                        |
+| icons          | `ol-icon`           | 5        | 1     | strokeWidth                                                   |
+| speed-dial     | `ol-speed-dial`     | 14       | 1     | customClass                                                   |
+| timepicker     | `ol-timepicker`     | 18       | 1     | addonIcon                                                     |
 
 **Đủ control: 30/44 trang.**
 
 Lưu ý khi sửa:
+
 - `/tooltip` và `/toast` dùng `tag="ol-button"` — playground đang điều khiển cái nút kích hoạt chứ không phải chính tooltip/toast. Phải quyết: hoặc đổi `tag` sang `ol-tooltip`/`ol-toast` và điều khiển đúng component, hoặc giữ nguyên nhưng ghi rõ trong mô tả playground. Con số "thiếu 8" ở tooltip là hệ quả của việc so nhầm đối tượng, **không phải 8 lỗi riêng**.
 - `forms` thiếu `leftIcon`/`rightIcon`/`addOnIcon` — trùng với [RA-SOAT mục 3.1](RA-SOAT-TOAN-BO-DOCS.md), làm một lần.
 - Input kỹ thuật (`config`, `customClass`, `labelKey`, `valueKey`) có thể **cố ý** không đưa vào playground. Với mỗi dòng, ghi kết luận: thêm control / bỏ qua vì lý do X. Không im lặng bỏ.
@@ -218,7 +239,6 @@ Trong đó **7 trang là component thật, phải có**: chart, collapse, datepi
 >
 > Hai spec cũ giả định "mặc định tắt" đã sửa để tự đặt trạng thái thay vì dựa
 > vào mặc định.
-
 
 Playground **đã có** công tắc "Hiện cả giá trị mặc định" ([doc-playground.component.html:186](../../src/app/common/doc-playground/doc-playground.component.html#L186)). Đo thật:
 

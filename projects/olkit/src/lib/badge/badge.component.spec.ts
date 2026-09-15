@@ -139,3 +139,25 @@ describe('OlBadge — href biến nhãn thành liên kết', () => {
     }
   });
 });
+
+describe('OlBadge — host không co dưới bề rộng nội dung', () => {
+  /**
+   * `min-w-0` trên host cho badge co xuống DƯỚI bề rộng nội dung ngay cả khi
+   * cha còn chỗ trống, nên `truncate` bên trong cắt chữ oan.
+   *
+   * Đo /card ngày 2026-09-15: badge "Master" rộng 51px, chữ cần 40px mà chỉ
+   * được 37px (đệm 6+6), trong khi cha vẫn thừa 8px — hiện ra "Maste…". Gỡ
+   * `min-w-0` thì badge 53,9px, chữ đủ 40px.
+   *
+   * `max-w-full` một mình đã chặn tràn: thử khung 60px với chữ dài, có hay
+   * không có `min-w-0` badge đều dừng đúng 60px. Đo lại 151 badge trên 19
+   * route: 0 cắt chữ, 0 tràn khỏi cha.
+   */
+  it('host giữ max-w-full nhưng KHÔNG có min-w-0', () => {
+    const f = TestBed.createComponent(OlBadge);
+    f.detectChanges();
+    const cls = (f.nativeElement as HTMLElement).className.split(/\s+/);
+    expect(cls).toContain('max-w-full');
+    expect(cls).not.toContain('min-w-0');
+  });
+});

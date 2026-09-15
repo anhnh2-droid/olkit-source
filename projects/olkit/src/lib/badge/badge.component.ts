@@ -35,7 +35,15 @@ export type BadgeType = 'default' | 'dot' | 'avatar' | 'loader' | 'secondary';
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'inline-flex align-middle max-w-full min-w-0',
+    // KHÔNG có `min-w-0`: nó cho badge co xuống DƯỚI bề rộng nội dung ngay cả
+    // khi cha còn chỗ trống, nên chữ bị `truncate` cắt oan. Đo /card ngày
+    // 2026-09-15: badge "Master" rộng 51px trong khi chữ cần 40px mà chỉ được
+    // 37px (đệm 6+6), cha vẫn thừa 8px — hiện ra "Maste…". Gỡ đi thì badge
+    // 53,9px và chữ đủ 40px.
+    //
+    // `max-w-full` một mình đã đủ chặn tràn: thử khung 60px với chữ dài, có
+    // hay không có `min-w-0` badge đều dừng đúng 60px.
+    class: 'inline-flex align-middle max-w-full',
   },
 })
 export class OlBadge {
