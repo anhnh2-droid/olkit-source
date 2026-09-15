@@ -20,7 +20,8 @@
     "check:thu-tu": "node scripts/check-thu-tu-trang.js",
     "check:playground": "node scripts/check-playground.js",
     "check:goi": "node scripts/check-goi.js",
-    "check:input-chet": "node scripts/check-input-chet.js"
+    "check:input-chet": "node scripts/check-input-chet.js",
+    "check:nut-nhan": "node scripts/check-nut-khong-nhan.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
