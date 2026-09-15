@@ -27,14 +27,16 @@ const NGUONG = {
   'speed-dial': [21, 'Figma không có trục màu cho component này'],
   banner: [2, 'warning/dark/gradient ngoài Figma'],
   forms: [1, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
-  jumbotron: [6, 'gradient và biến thể light/dark ngoài Figma'],
+  jumbotron: [5, 'gradient và biến thể light/dark ngoài Figma'],
   spinner: [3, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
   carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
   tooltip: [1, 'theme light và brand ngoài Figma'],
   'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
   progress: [2, 'purple/indigo ngoài Figma'],
-  avatar: [2, 'trạng thái busy/away; Figma chỉ có Online/Offline/Alternative'],
-  datepicker: [1, 'vòng focus, Figma không bind'],
+  // busy/away vẫn ngoài Figma nhưng nay dùng token ngữ nghĩa
+  // (bg-danger-surface / bg-warning-surface) như ba trạng thái Figma có.
+  avatar: [0, 'đã hết màu thô — trạng thái busy/away dùng token ngữ nghĩa'],
+  datepicker: [0, 'đã hết màu thô — chấm trạng thái dùng bg-warning-strong'],
 };
 
 const MAU_THO =

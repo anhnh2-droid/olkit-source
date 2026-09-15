@@ -57,8 +57,8 @@ describe('OlDeviceMockup', () => {
   it('ba chấm cửa sổ macOS giữ bậc số có chủ đích', () => {
     setInputs({ device: 'browser' });
     const html = el.innerHTML;
-    expect(html).toContain('bg-red-500');
-    expect(html).toContain('bg-amber-500');
+    expect(html).toContain('bg-rose-500');
+    expect(html).toContain('bg-yellow-500');
     expect(html).toContain('bg-emerald-500');
   });
 

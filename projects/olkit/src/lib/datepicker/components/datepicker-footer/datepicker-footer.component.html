@@ -8,7 +8,7 @@
       <div
         class="w-2 h-2 rounded-full"
         [class.bg-success-surface]="canApply()"
-        [class.bg-amber-500]="!canApply() && state.rangeStart()"
+        [class.bg-warning-strong]="!canApply() && state.rangeStart()"
         [class.bg-neutral-quaternary]="!state.rangeStart()"
       ></div>
       <span class="font-medium truncate select-none">{{ rangeSummaryText() }}</span>

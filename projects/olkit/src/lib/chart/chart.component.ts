@@ -73,10 +73,10 @@ export class OlChart {
     'var(--color-brand-700)', // brand primary
     'var(--color-indigo-500)', // indigo
     'var(--color-sky-300)', // sky
-    'var(--color-green-600)', // green
+    'var(--color-emerald-600)', // green
     'var(--color-pink-500)', // pink
-    'var(--color-amber-500)', // amber
-    'var(--color-red-500)', // red
+    'var(--color-yellow-500)', // amber
+    'var(--color-rose-500)', // red
     'var(--color-violet-500)', // violet
     'var(--color-cyan-500)', // cyan
   ];
@@ -751,7 +751,7 @@ export class OlChart {
         const zeroPct = (Math.abs(minVal) / range) * 100;
         const items = series.map((s, sIdx) => {
           const val = s.data[cIdx] || 0;
-          const color = val >= 0 ? s.color || 'var(--color-green-600)' : 'var(--color-red-600)';
+          const color = val >= 0 ? s.color || 'var(--color-emerald-600)' : 'var(--color-rose-600)';
           const widthPct = (Math.abs(val) / range) * 100;
           const leftPct = val >= 0 ? zeroPct : zeroPct - widthPct;
           return { name: s.name, value: val, widthPct, leftPct, color };

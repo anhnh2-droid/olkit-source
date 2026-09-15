@@ -125,6 +125,9 @@
          bậc số cho tới khi thiết kế định nghĩa, cùng cách đã áp cho
          ol-speed-dial và ol-spinner. -->
     @if (status()) {
+      <!-- offline và busy dùng CHUNG bg-danger-surface. Tách thành hai
+           [class.bg-danger-surface] là hỏng: Angular gộp binding trùng tên,
+           cái cuối thắng và cái trước mất im lặng. -->
       <span
         class="absolute rounded-full ring-2 ring-buffer shrink-0"
         [class.bottom-0]="statusPosition() === 'bottom-right'"
@@ -137,10 +140,9 @@
         [class.w-4]="size() === 'xl' || size() === '2xl'"
         [class.h-4]="size() === 'xl' || size() === '2xl'"
         [class.bg-success-surface]="status() === 'online'"
-        [class.bg-danger-surface]="status() === 'offline'"
+        [class.bg-danger-surface]="status() === 'offline' || status() === 'busy'"
         [class.bg-gray-surface]="status() === 'alternative'"
-        [class.bg-red-500]="status() === 'busy'"
-        [class.bg-amber-400]="status() === 'away'"
+        [class.bg-warning-surface]="status() === 'away'"
         [ngClass]="{
           'w-1.5': size() === 'xs',
           'h-1.5': size() === 'xs',

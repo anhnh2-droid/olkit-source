@@ -24,7 +24,8 @@
     "check:nut-nhan": "node scripts/check-nut-khong-nhan.js",
     "check:input-undefined": "node scripts/check-input-undefined.js",
     "check:bang-api": "node scripts/check-bang-api.js",
-    "check:mac-dinh": "node scripts/check-mac-dinh.js"
+    "check:mac-dinh": "node scripts/check-mac-dinh.js",
+    "check:figma-token": "node scripts/check-figma-token.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

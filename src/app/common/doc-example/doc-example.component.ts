@@ -237,7 +237,7 @@ export class DocExampleComponent {
     );
     res = res.replace(
       /([@#\(\)\[\]\w-]+)=(&quot;.*?&quot;)/g,
-      '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>',
+      '<span class="text-yellow-300">$1</span>=<span class="text-emerald-300">$2</span>',
     );
     res = res.replace(/(&quot;.*?&quot;)/g, '<span class="text-emerald-300">$1</span>');
     res = res.replace(/(&lt;!--.*?--&gt;)/g, '<span class="text-gray-500 italic">$1</span>');
@@ -271,7 +271,7 @@ export class DocExampleComponent {
     const kwRegex = new RegExp(`\\b(${keywords.join('|')})\\b`, 'g');
     res = res.replace(kwRegex, '<span class="text-purple-400 font-semibold">$1</span>');
 
-    res = res.replace(/(@[\w]+)/g, '<span class="text-amber-400 font-semibold">$1</span>');
+    res = res.replace(/(@[\w]+)/g, '<span class="text-yellow-400 font-semibold">$1</span>');
     res = res.replace(
       /(&quot;.*?&quot;|&#39;.*?&#39;|`.*?`)/g,
       '<span class="text-emerald-300">$1</span>',

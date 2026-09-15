@@ -161,13 +161,13 @@
   --color-neutral-secondary: var(--bg-secondary, #f9fafb);
   --color-neutral-secondary-soft: var(--bg-secondary-soft, #f9fafb);
   --color-neutral-secondary-medium: var(--bg-secondary-medium, #f9fafb);
-  --color-neutral-secondary-strong: var(--bg-secondary-strong, #e5e7eb);
+  --color-neutral-secondary-strong: var(--bg-secondary-strong, #f9fafb);
 
   /* Tertiary — theo Figma colors/background/bg-neutral-tertiary (gray/100).
      Trước đây thiếu khiến active state của ol-button không render. */
   --color-neutral-tertiary: var(--bg-tertiary, #f3f4f6);
-  --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #e5e7eb);
-  --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #f9fafb);
+  --color-neutral-tertiary-medium: var(--bg-tertiary-medium, #f3f4f6);
+  --color-neutral-tertiary-soft: var(--bg-tertiary-soft, #f3f4f6);
   --color-neutral-quaternary: var(--bg-quaternary, #e5e7eb);
 
   --color-brand: var(--bg-brand, #2b4182);
@@ -224,16 +224,16 @@
      Nền lấy các biến thể -soft/-medium/-strong/-surface, map về --bg-*.
      Đầy đủ hai kênh nên không còn phải chọn giữa chữ và nền. */
   --color-warning: var(--border-warning, #ffc022);
-  --color-fg-warning-subtle: var(--text-warning-subtle, #d03801);
-  --color-warning-surface: var(--bg-warning, #ff5a1f);
-  --color-warning-soft: var(--bg-warning-soft, #fff8f1);
-  --color-warning-medium: var(--bg-warning-medium, #feecdc);
+  --color-fg-warning-subtle: var(--text-warning-subtle, #b87a00);
+  --color-warning-surface: var(--bg-warning, #ffc022);
+  --color-warning-soft: var(--bg-warning-soft, #fffbeb);
+  --color-warning-medium: var(--bg-warning-medium, #fff3c4);
   --color-warning-strong: var(--bg-warning-strong, #ffb000);
-  --color-warning-strongest: var(--bg-warning-strongest, #8a2c0d);
+  --color-warning-strongest: var(--bg-warning-strongest, #ffa000);
 
   --color-success: var(--border-success, #007a55);
   --color-success-strong: var(--bg-success-strong, #006045);
-  --color-success-surface: var(--bg-success, #009966);
+  --color-success-surface: var(--bg-success, #007a55);
   --color-success-soft: var(--bg-success-soft, #ecfdf5);
   --color-success-medium: var(--bg-success-medium, #d0fae5);
 
@@ -248,7 +248,7 @@
   /* Typography & Text Tokens */
   --color-heading: var(--text-heading, #101828);
   --color-body: var(--text-body, #4a5565);
-  --color-body-subtle: var(--text-body-subtle, #6a7282);
+  --color-body-subtle: var(--text-body-subtle, #6b7280);
   --color-fg-danger: var(--text-danger, #ec003f);
   --color-fg-danger-strong: var(--text-danger-strong, #8b0836);
   --color-fg-success: var(--text-success, #007a55);
@@ -267,14 +267,14 @@
 
   /* Border Tokens */
   --color-default: var(--border-default, #e5e7eb);
-  --color-default-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-default-subtle: var(--border-default-subtle, #e5e7eb);
   --color-default-medium: var(--border-default-medium, #e5e7eb);
-  --color-default-strong: var(--border-default-strong, #99a1af);
+  --color-default-strong: var(--border-default-strong, #e5e7eb);
   --color-border: var(--border-default, #e5e7eb);
-  --color-border-subtle: var(--border-default-subtle, #f3f4f6);
+  --color-border-subtle: var(--border-default-subtle, #e5e7eb);
   --color-border-light: var(--border-light, #f3f4f6);
-  --color-border-medium: var(--border-default-medium, #d1d5dc);
-  --color-border-strong: var(--border-default-strong, #99a1af);
+  --color-border-medium: var(--border-default-medium, #e5e7eb);
+  --color-border-strong: var(--border-default-strong, #e5e7eb);
   --color-border-brand: var(--border-brand, #2b4182);
   --color-focus: var(--border-focus, #2b4182);
   --color-focus-ring: var(--bg-focus-ring, #d2dcfa);
@@ -282,7 +282,7 @@
   --color-brand-light: var(--border-brand-light, #6d7fb3);
   --color-success-subtle: var(--border-success-subtle, #a4f4cf);
   --color-danger-subtle: var(--border-danger-subtle, #ffccd3);
-  --color-warning-subtle: var(--border-warning-subtle, #fcd9bd);
+  --color-warning-subtle: var(--border-warning-subtle, #ffe79a);
 
   /* ---- 20 token Figma bổ sung (2026-09-11) ---- */
   --color-white-surface: var(--bg-white, #ffffff);

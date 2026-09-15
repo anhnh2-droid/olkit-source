@@ -163,7 +163,7 @@ export class BannerDocComponent {
 
   readonly withCTAExample = `<ol-banner variant="warning" position="bottom-floating">
   <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
-  <button bannerCta class="px-4 py-1.5 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+  <button bannerCta class="px-4 py-1.5 bg-yellow-600 text-white rounded-lg text-sm font-semibold hover:bg-yellow-700 transition-colors">
     Gia hạn ngay
   </button>
 </ol-banner>`;
@@ -264,7 +264,7 @@ import { OlBanner } from '@edmicro/olkit';
   template: \`
     <ol-banner variant="warning" position="inline">
       <span>Tài khoản sẽ hết hạn sau 3 ngày</span>
-      <button bannerCta class="px-4 py-1.5 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 transition-colors">
+      <button bannerCta class="px-4 py-1.5 bg-yellow-600 text-white rounded-lg text-sm font-semibold hover:bg-yellow-700 transition-colors">
         Gia hạn ngay
       </button>
     </ol-banner>

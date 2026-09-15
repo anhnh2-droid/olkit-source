@@ -52,7 +52,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-warning-soft/30 flex items-center justify-center mb-4 border border-amber-200 text-fg-warning"
+            class="w-20 h-20 rounded-full bg-warning-soft/30 flex items-center justify-center mb-4 border border-yellow-200 text-fg-warning"
           >
             <ol-icon name="minimalistic-magnifer-zoom-out" [size]="36" />
           </div>

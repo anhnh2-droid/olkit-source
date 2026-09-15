@@ -103,7 +103,7 @@ describe('OlToggle', () => {
  * (#ff8a4c). `green`/`red` là API ngoài thiết kế.
  *
  * Dù vậy chúng vẫn phải dùng TOKEN ngữ nghĩa thay bậc số: đo
- * `bg-red-600` = #ec003f = `bg-danger` khớp cả hai chế độ. `bg-green-600`
+ * `bg-rose-600` = #ec003f = `bg-danger` khớp cả hai chế độ. `bg-emerald-600`
  * (#009966) không đổi theo chế độ còn `bg-success` có (#007a55 -> #009966) —
  * công tắc bật thì màu NÊN theo chế độ, nên đổi là đúng hướng.
  */
@@ -119,8 +119,8 @@ describe('OlToggle — màu dùng token thay bậc số', () => {
     const h = cls('green') + cls('red');
     // ĐỐI CHỨNG DƯƠNG: phải render ra HTML
     expect(h.length).toBeGreaterThan(100);
-    expect(h).not.toContain('bg-green-600');
-    expect(h).not.toContain('bg-red-600');
+    expect(h).not.toContain('bg-emerald-600');
+    expect(h).not.toContain('bg-rose-600');
   });
 
   it('green -> bg-success, red -> bg-danger', () => {

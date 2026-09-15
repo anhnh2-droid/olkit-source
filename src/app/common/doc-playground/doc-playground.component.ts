@@ -421,7 +421,7 @@ export class ViDuComponent {}`;
       .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-rose-400 font-semibold">$2</span>')
       .replace(
         /([@#[\]()\w-]+)=(&quot;.*?&quot;)/g,
-        '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>',
+        '<span class="text-yellow-300">$1</span>=<span class="text-emerald-300">$2</span>',
       );
   }
 
@@ -433,7 +433,7 @@ export class ViDuComponent {}`;
         /\b(import|from|export|class|standalone|selector|imports|templateUrl)\b/g,
         '<span class="text-purple-400 font-semibold">$1</span>',
       )
-      .replace(/(@Component)/g, '<span class="text-amber-400 font-semibold">$1</span>')
+      .replace(/(@Component)/g, '<span class="text-yellow-400 font-semibold">$1</span>')
       .replace(/('[^']*')/g, '<span class="text-emerald-300">$1</span>');
   }
 }

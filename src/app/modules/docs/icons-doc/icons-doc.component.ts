@@ -328,11 +328,11 @@ interface BrowserIcon {
         </div>
       } @else if (loadError()) {
         <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center/30">
-          <p class="text-sm font-bold text-red-700">Không tải được bộ icon.</p>
+          <p class="text-sm font-bold text-rose-700">Không tải được bộ icon.</p>
           <button
             type="button"
             (click)="selectCollection(selectedCollection(), true)"
-            class="mt-3 rounded-base bg-red-600 px-4 py-2 text-xs font-bold text-white"
+            class="mt-3 rounded-base bg-rose-600 px-4 py-2 text-xs font-bold text-white"
           >
             Thử lại
           </button>
