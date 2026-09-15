@@ -419,6 +419,13 @@ export class InteractiveButtonDemoComponent {
       default: "'button'",
       description: 'Thuộc tính type native của thẻ button.',
     },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "''",
+      description:
+        'Nhãn trợ năng. BẮT BUỘC khi nút chỉ có icon, nếu không trình đọc màn hình không gọi được tên nút.',
+    },
   ];
 
   readonly buttonEvents: DocApiEvent[] = [

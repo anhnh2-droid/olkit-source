@@ -307,6 +307,25 @@ export class RemovableBadgeDemoComponent {
       default: 'null',
       description: 'Liên kết chuyển trang khi nhãn hoạt động như một link.',
     },
+    {
+      name: 'type',
+      type: "'default' | 'dot' | 'avatar' | 'loader' | 'secondary'",
+      default: "'default'",
+      description:
+        'Kiểu nhãn theo trục Type của Figma: chấm tròn, kèm ảnh đại diện, kèm vòng quay tải hoặc kèm chữ phụ.',
+    },
+    {
+      name: 'color',
+      type: 'BadgeTheme',
+      default: "'gray'",
+      description: 'Bí danh của theme, giữ để tương thích ngược. Nên dùng theme.',
+    },
+    {
+      name: 'rounded',
+      type: 'boolean',
+      default: 'false',
+      description: "Bí danh của shape === 'pill', giữ để tương thích ngược. Nên dùng shape.",
+    },
   ];
 
   readonly badgeEvents: DocApiEvent[] = [

@@ -11,6 +11,7 @@ import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
+  DocApiEvent,
   DocApiMethod,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -351,6 +352,31 @@ export class PositionsDemoComponent {
       parameters: 'position?: ToastPosition',
       returnType: 'void',
       description: 'Xóa tất cả toasts hiện có (hoặc chỉ xóa toasts tại một vị trí cụ thể).',
+    },
+  ];
+
+  readonly toastApiProperties: DocApiProperty[] = [
+    {
+      name: 'config',
+      type: 'Toast',
+      description:
+        'BẮT BUỘC. Toàn bộ cấu hình của một thông báo nổi — xem bảng ToastConfig bên dưới.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '4',
+      description:
+        'Bậc thẻ tiêu đề HTML của tiêu đề toast, đặt theo thứ bậc h1–h6 của trang đang hiển thị.',
+    },
+  ];
+
+  readonly toastEvents: DocApiEvent[] = [
+    {
+      name: 'dismiss',
+      type: 'void',
+      description:
+        'Phát khi thông báo bị đóng — do người dùng bấm nút đóng hoặc hết thời gian tự ẩn.',
     },
   ];
 

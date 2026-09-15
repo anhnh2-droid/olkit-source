@@ -285,6 +285,12 @@ export class FlushDemoComponent {}`;
       default: 'false',
       description: 'Trạng thái đóng/mở của mục (hỗ trợ two-way binding).',
     },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Vô hiệu hoá mục — không mở/đóng được và hiển thị mờ.',
+    },
   ];
 
   readonly itemEvents: DocApiEvent[] = [

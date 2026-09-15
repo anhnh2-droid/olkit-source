@@ -163,5 +163,11 @@ export class MyRangeComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác thanh trượt.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
   ];
 }

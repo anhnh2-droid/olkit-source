@@ -345,5 +345,11 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       default: 'true',
       description: 'Bật/tắt biểu tượng phân cách theo sau mục tab.',
     },
+    {
+      name: 'active',
+      type: 'boolean',
+      default: 'false',
+      description: 'Đánh dấu mục cuối — trang hiện tại; mục này không còn là liên kết bấm được.',
+    },
   ];
 }

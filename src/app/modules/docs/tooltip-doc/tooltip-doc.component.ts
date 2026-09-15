@@ -182,6 +182,32 @@ import { OlTooltipDirective, OlIcon } from '@edmicro/olkit';
 export class TooltipRealworldDemoComponent {}`;
 
   // API Table Properties
+  readonly tooltipComponentApiProperties: DocApiProperty[] = [
+    {
+      name: 'content',
+      type: 'string',
+      description: 'BẮT BUỘC. Nội dung chữ trong bong bóng gợi ý.',
+    },
+    {
+      name: 'theme',
+      type: "'dark' | 'light' | 'brand'",
+      default: "'dark'",
+      description: 'Bảng màu của bong bóng.',
+    },
+    {
+      name: 'tooltipId',
+      type: 'string',
+      default: "''",
+      description: 'Id của bong bóng, dùng để phần tử kích hoạt trỏ aria-describedby tới.',
+    },
+    {
+      name: 'arrow',
+      type: 'boolean',
+      default: 'true',
+      description: 'Vẽ mũi nhọn chỉ về phần tử kích hoạt.',
+    },
+  ];
+
   readonly tooltipApiProperties: DocApiProperty[] = [
     {
       name: 'olTooltip',

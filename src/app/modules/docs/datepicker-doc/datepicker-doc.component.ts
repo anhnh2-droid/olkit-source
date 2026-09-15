@@ -406,6 +406,12 @@ export class ExampleComponent {
       default: 'true',
       description: 'Cho phép nút xóa nhanh bên trong input.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
   ];
 
   readonly datepickerEvents: DocApiEvent[] = [
@@ -480,6 +486,25 @@ export class ExampleComponent {
       type: 'Date | null',
       default: 'null',
       description: 'Giới hạn khoảng ngày khả dụng.',
+    },
+    {
+      name: 'variant',
+      type: "'dual-inputs' | 'joined'",
+      default: "'dual-inputs'",
+      description:
+        "Bố cục ô nhập: 'dual-inputs' là hai ô rời, 'joined' là một ô gộp có nhãn Từ/Đến bên trong.",
+    },
+    {
+      name: 'dualMonth',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện hai tháng cạnh nhau trong bảng lịch, giúp chọn dải ngày vắt qua tháng.',
+    },
+    {
+      name: 'showInfoIcon',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện icon chú thích cạnh nhãn để gắn gợi ý thêm cho người dùng.',
     },
   ];
 

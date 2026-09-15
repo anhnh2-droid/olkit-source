@@ -708,6 +708,12 @@ export class NavbarFloatingComponent {}`;
       default: 'true',
       description: 'Trạng thái thu gọn/mở rộng menu trên di động.',
     },
+    {
+      name: 'searchPlaceholder',
+      type: 'string',
+      default: "'Tìm kiếm toàn cục (Ctrl + K)...'",
+      description: 'Chữ gợi ý trong ô tìm kiếm, chỉ hiện khi showSearch bật.',
+    },
   ];
 
   readonly navbarEvents: DocApiEvent[] = [
@@ -748,6 +754,51 @@ export class NavbarFloatingComponent {}`;
       default: 'false',
       description: 'Trạng thái kích hoạt của mục.',
     },
+    {
+      name: 'routerLinkActive',
+      type: 'input<string>',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: 'input<{ exact: boolean }>',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'label',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Nhãn chữ của mục. Bỏ trống thì mục lấy nội dung chiếu từ ng-content.',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hoá tương tác và làm mờ mục.',
+    },
+  ];
+
+  readonly navDropdownApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn của mục thả xuống trên thanh điều hướng.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Tên icon hiển thị trước nhãn.',
+    },
+    {
+      name: 'alignRight',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Neo bảng thả xuống về mép phải — dùng cho mục nằm sát cạnh phải navbar.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [
@@ -766,7 +817,7 @@ export class NavbarFloatingComponent {}`;
       name: 'searchPlaceholder',
       type: 'text',
       value: 'Tìm bài tập…',
-      default: 'Tìm kiếm toàn cục',
+      default: 'Tìm kiếm toàn cục (Ctrl + K)...',
     },
     { name: 'brandLogo', type: 'icon', value: '', default: '' },
     { name: 'isCollapsed', type: 'boolean', value: true, default: true },

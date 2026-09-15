@@ -206,6 +206,16 @@ export class DemoComponent {}`;
       default: '—',
       description: 'Phát ra khi bảng nổi mở ra hoặc đóng lại.',
     },
+    {
+      name: 'opened',
+      type: 'output<void>',
+      description: 'Phát khi bảng nổi vừa mở.',
+    },
+    {
+      name: 'closed',
+      type: 'output<void>',
+      description: 'Phát khi bảng nổi vừa đóng.',
+    },
   ];
 
   readonly contentApi: DocApiProperty[] = [

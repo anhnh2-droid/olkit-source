@@ -508,6 +508,12 @@ export class ChatContainerDemoComponent {
       default: "'sent'",
       description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
     },
+    {
+      name: 'avatar',
+      type: 'string',
+      default: "''",
+      description: 'Đường dẫn ảnh đại diện của người gửi, hiển thị cạnh bong bóng.',
+    },
   ];
 
   // API Properties cho OlChatContainer

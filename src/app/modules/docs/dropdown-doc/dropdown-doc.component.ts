@@ -1255,6 +1255,21 @@ export class SystemStatesDemoComponent {}`;
     },
   ];
 
+  readonly headerProperties: DocApiProperty[] = [
+    {
+      name: 'heading',
+      type: 'string',
+      default: "''",
+      description: 'Dòng tiêu đề của khối đầu menu (thường là tên người dùng).',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng phụ nhỏ dưới tiêu đề, ví dụ địa chỉ email.',
+    },
+  ];
+
   readonly itemProperties: DocApiProperty[] = [
     {
       name: 'label',
@@ -1309,6 +1324,18 @@ export class SystemStatesDemoComponent {}`;
       type: 'string | null',
       default: 'null',
       description: 'Đường dẫn liên kết (chuyển sang thẻ <a> thay vì <button>).',
+    },
+    {
+      name: 'routerLink',
+      type: 'string | any[] | null',
+      default: 'null',
+      description: 'Đường dẫn Angular router; đặt thì mục render thành liên kết điều hướng.',
+    },
+    {
+      name: 'active',
+      type: 'boolean',
+      default: 'false',
+      description: 'Đánh dấu mục đang được chọn trong danh sách.',
     },
   ];
 

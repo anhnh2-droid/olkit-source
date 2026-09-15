@@ -232,6 +232,18 @@ export class MyFormComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác người dùng.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
+    {
+      name: 'standalone',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dùng ô đánh dấu một mình, không kèm nhãn và mô tả bên cạnh.',
+    },
   ];
 
   readonly radioApiProperties: DocApiProperty[] = [
@@ -282,6 +294,13 @@ export class MyFormComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác.',
+    },
+    {
+      name: 'modelValue',
+      type: 'model<any>',
+      default: 'null',
+      description:
+        'Giá trị đang chọn của cả nhóm, hai chiều. Nút nào có value trùng thì nút đó sáng.',
     },
   ];
 

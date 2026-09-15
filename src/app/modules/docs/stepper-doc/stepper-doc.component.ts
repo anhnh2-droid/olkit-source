@@ -563,6 +563,11 @@ export class ExamFlowStepperDemoComponent {
       default: 'true',
       description: 'Cho phép người dùng bấm trực tiếp vào các bước để chuyển đổi nhanh.',
     },
+    {
+      name: 'stepChange',
+      type: 'output<number>',
+      description: 'Phát chỉ số bước mới mỗi khi người dùng chuyển bước.',
+    },
   ];
 
   readonly stepItemApiProperties: DocApiProperty[] = [
@@ -607,6 +612,12 @@ export class ExamFlowStepperDemoComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Khóa không cho phép tương tác bước này.',
+    },
+    {
+      name: 'stepId',
+      type: 'string',
+      default: "'ol-step-<n>' tự sinh",
+      description: 'Id duy nhất của bước. Bỏ trống thì component tự sinh id tăng dần.',
     },
   ];
 }

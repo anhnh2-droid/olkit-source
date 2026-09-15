@@ -249,6 +249,12 @@ export class GalleryInteractiveDemoComponent {
       default: '-',
       description: 'Sự kiện phát ra khi người dùng nhấp vào ô ảnh.',
     },
+    {
+      name: 'alt',
+      type: 'string',
+      default: "''",
+      description: 'Chữ thay thế của ảnh — cần cho trình đọc màn hình và khi ảnh lỗi.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [

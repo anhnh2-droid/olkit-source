@@ -573,6 +573,24 @@ export class BottomMediaPlayerBarComponent {
       default: 'false',
       description: 'Trạng thái kích hoạt của mục (chuyển sang màu thương hiệu text-fg-brand).',
     },
+    {
+      name: 'routerLinkActive',
+      type: 'string',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: '{ exact: boolean }',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'href',
+      type: 'string | null',
+      default: 'null',
+      description: 'Liên kết ngoài. Đặt href thì mục render thẻ a thường thay vì routerLink.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [

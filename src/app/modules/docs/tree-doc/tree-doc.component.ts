@@ -363,6 +363,56 @@ export class TreeBorderedDemoComponent {
   <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-12"></div>
 </div>`;
 
+  readonly treeNodeApiProperties: DocApiProperty[] = [
+    {
+      name: 'node',
+      type: 'OlTreeNode',
+      default: 'bắt buộc',
+      description:
+        'Dữ liệu của nút: id, label, icon, count, badge, children, expanded, selected, disabled.',
+    },
+    {
+      name: 'level',
+      type: 'number',
+      default: '0',
+      description:
+        'Độ sâu của nút, quyết định khoảng thụt vào bên trái. ol-tree tự truyền khi dựng cây.',
+    },
+    {
+      name: 'checkable',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện ô đánh dấu trước nhãn nút.',
+    },
+    {
+      name: 'selectionMode',
+      type: "'single' | 'multiple'",
+      default: "'single'",
+      description: 'Cho chọn một nút hay nhiều nút cùng lúc.',
+    },
+    {
+      name: 'toggleIcon',
+      type: "'chevron' | 'plus-minus'",
+      default: "'chevron'",
+      description: 'Kiểu icon mở/đóng nhánh con.',
+    },
+    {
+      name: 'nodeClick',
+      type: 'output<OlTreeNode>',
+      description: 'Phát nút vừa được bấm.',
+    },
+    {
+      name: 'nodeCheck',
+      type: 'output<{ node: OlTreeNode; checked: boolean }>',
+      description: 'Phát nút và trạng thái đánh dấu mới khi người dùng tích ô.',
+    },
+    {
+      name: 'toggleExpand',
+      type: 'output<OlTreeNode>',
+      description: 'Phát nút vừa được mở hoặc đóng nhánh con.',
+    },
+  ];
+
   readonly treeApiProperties: DocApiProperty[] = [
     {
       name: 'nodes',

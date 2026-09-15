@@ -241,6 +241,12 @@ export class CarouselCustomDemoComponent {
       default: '-',
       description: 'Hàm nhảy trực tiếp đến slide có chỉ số chỉ định.',
     },
+    {
+      name: 'active',
+      type: 'number',
+      default: '0',
+      description: 'Chỉ số slide đang hiện, tính từ 0.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [

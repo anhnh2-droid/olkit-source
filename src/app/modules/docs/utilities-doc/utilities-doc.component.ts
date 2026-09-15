@@ -16,6 +16,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
+  DocApiEvent,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
 
@@ -141,6 +142,14 @@ export class UtilitiesDocComponent {
 
   /** Khai kiểu rõ ràng: `@for` trên mảng chữ trần suy ra `string`, không khớp union. */
   readonly scrollbarKinds: ScrollAreaScrollbar[] = ['thin', 'hidden', 'auto'];
+
+  readonly commandEvents: DocApiEvent[] = [
+    {
+      name: 'closed',
+      type: 'void',
+      description: 'Phát khi bảng lệnh đóng lại — do chọn một mục, bấm ra ngoài hoặc nhấn Esc.',
+    },
+  ];
 
   readonly commandApiProperties: DocApiProperty[] = [
     {

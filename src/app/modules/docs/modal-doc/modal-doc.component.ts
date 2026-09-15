@@ -121,6 +121,48 @@ export class ModalDocComponent {
     this.alertDialogOpen.set(true);
   }
 
+  readonly modalHeaderProperties: DocApiProperty[] = [
+    {
+      name: 'heading',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề hộp thoại.',
+    },
+    {
+      name: 'supportingText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng mô tả phụ ngay dưới tiêu đề.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '3',
+      description:
+        'Bậc thẻ tiêu đề HTML, đặt theo vị trí hộp thoại trong cây tài liệu để không phá thứ bậc h1–h6.',
+    },
+    {
+      name: 'showClose',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện nút đóng ở góc phải tiêu đề.',
+    },
+    {
+      name: 'closeClick',
+      type: 'output<void>',
+      description: 'Phát khi người dùng bấm nút đóng.',
+    },
+  ];
+
+  readonly modalFooterProperties: DocApiProperty[] = [
+    {
+      name: 'layout',
+      type: "'buttons' | 'three-buttons' | 'buttons-links' | 'pagination'",
+      default: "'buttons'",
+      description: 'Bố cục hàng chân hộp thoại theo trục Type của Figma.',
+    },
+  ];
+
   readonly alertDialogProperties: DocApiProperty[] = [
     {
       name: 'headingLevel',
@@ -434,6 +476,12 @@ export class ModalPlacementDemoComponent {
       type: 'boolean',
       default: 'true',
       description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.',
+    },
+    {
+      name: 'role',
+      type: "'dialog' | 'alertdialog'",
+      default: "'dialog'",
+      description: "Vai trò ARIA. Dùng 'alertdialog' cho hộp thoại buộc người dùng trả lời ngay.",
     },
   ];
 

@@ -420,6 +420,13 @@ export class NavItemStatesExampleComponent {
       default: 'false',
       description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.',
     },
+    {
+      name: 'activeTab',
+      type: 'number | string',
+      default: '0',
+      description:
+        'Bí danh hai chiều của selectedIndex, nhận thêm tabId dạng chuỗi. Giữ để tương thích ngược.',
+    },
   ];
 
   readonly tabsEvents: DocApiEvent[] = [
@@ -492,6 +499,31 @@ export class NavItemStatesExampleComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).',
+    },
+    {
+      name: 'tabId',
+      type: 'string',
+      default: "'ol-tab-<n>' tự sinh",
+      description:
+        'Id duy nhất của tab, dùng để trỏ activeTab. Bỏ trống thì component tự sinh id tăng dần.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn chữ trên đầu tab.',
+    },
+    {
+      name: 'subtitle',
+      type: 'string',
+      default: "''",
+      description: 'Dòng phụ nhỏ dưới nhãn, dùng cho tab hai dòng.',
+    },
+    {
+      name: 'badgeTheme',
+      type: "'brand' | 'danger' | 'success' | 'warning' | 'neutral'",
+      default: "'brand'",
+      description: 'Màu huy hiệu đếm hiển thị bên phải nhãn tab.',
     },
   ];
 

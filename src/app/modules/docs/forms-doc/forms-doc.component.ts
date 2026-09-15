@@ -912,6 +912,24 @@ export class MyComponent {
       default: 'false',
       description: 'Hiển thị dấu hoa thị bắt buộc điền.',
     },
+    {
+      name: 'addOnIcon',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện icon trong khối phụ gắn liền mép ô nhập (Figma: add-on).',
+    },
+    {
+      name: 'rightHelperText',
+      type: 'string',
+      default: "''",
+      description: 'Chữ phụ căn phải dưới ô nhập, thường dùng đếm ký tự hoặc ghi chú ngắn.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
   ];
 
   readonly selectApiProperties: DocApiProperty[] = [
@@ -962,6 +980,23 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.',
+    },
+    {
+      name: 'maxLength',
+      type: 'number | undefined',
+      default: 'undefined',
+      description: 'Số ký tự tối đa. Đặt cùng showCharCount để hiện bộ đếm còn lại.',
+    },
+    {
+      name: 'showCharCount',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện bộ đếm ký tự ở góc dưới ô nhập.',
+    },
+    {
+      name: 'submitComment',
+      type: 'output<string>',
+      description: 'Phát nội dung khi người dùng bấm nút gửi của biến thể bình luận.',
     },
   ];
 
@@ -1257,6 +1292,25 @@ export class MyComponent {
       type: 'slot',
       default: '-',
       description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',
+    },
+    {
+      name: 'color',
+      type: "'brand' | 'orange' | 'green' | 'red'",
+      default: "'brand'",
+      description: 'Màu của công tắc khi bật.',
+    },
+    {
+      name: 'justifyBetween',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Đẩy công tắc sang mép phải, nhãn ở mép trái — dùng cho hàng thiết lập full-width.',
+    },
+    {
+      name: 'description',
+      type: 'string',
+      default: "''",
+      description: 'Dòng mô tả nhỏ dưới nhãn công tắc.',
     },
   ];
 
