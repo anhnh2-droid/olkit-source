@@ -128,3 +128,34 @@ describe('OlOtpInput — trục Size khớp Figma', () => {
     }
   });
 });
+
+describe('OlOtpInput — length ngoài miền', () => {
+  /**
+   * `Array.from({length})` KHÔNG ném với số âm hay chuỗi (trả mảng rỗng), nên
+   * chỗ này an toàn hơn `Array(n)` của `ol-rating`/`ol-carousel` — đó là lý do
+   * nó chưa bao giờ nổ. Nhưng `length = 999999` vẫn dựng gần một triệu ô nhập
+   * và treo trang, nên vẫn phải chặn trần.
+   */
+  const soO = (v: unknown) => {
+    const f = TestBed.createComponent(OlOtpInput);
+    f.componentRef.setInput('length', v);
+    f.detectChanges();
+    return (f.componentInstance as { lengthArray: number[] }).lengthArray.length;
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: length hợp lệ cho đúng số ô', () => {
+    expect(soO(6)).toBe(6);
+    expect(soO(4)).toBe(4);
+  });
+
+  it('âm / undefined / chuỗi không ném, ra 0 ô', () => {
+    for (const v of [-1, -999999, undefined, null, 'abc']) {
+      expect(() => soO(v)).not.toThrow();
+      expect(soO(v)).toBe(0);
+    }
+  });
+
+  it('quá lớn bị chặn ở 24', () => {
+    expect(soO(999999)).toBe(24);
+  });
+});

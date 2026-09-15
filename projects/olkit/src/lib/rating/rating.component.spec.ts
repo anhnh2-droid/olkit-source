@@ -207,3 +207,52 @@ describe('OlRating — trục Type khớp Figma', () => {
     }
   });
 });
+
+describe('OlRating — max ngoài miền không làm nổ Array()', () => {
+  /**
+   * `Array(n)` NÉM "Invalid array length" với n âm hoặc n lẻ (1.5), và
+   * `undefined` từ binding cũng lọt xuống đây (Angular chỉ dùng giá trị mặc
+   * định khi input KHÔNG được bind — xem BUG-009).
+   *
+   * Đo /rating ngày 2026-09-15: đặt `max = -1` MỘT lần là component hỏng
+   * VĨNH VIỄN — Angular ngừng cập nhật computed sau lỗi, nên đặt lại `max = 3`
+   * hợp lệ vẫn ném và bề rộng kẹt ở 29px thay vì 85px.
+   *
+   * Cũng chặn trần: `max = 999999` dựng gần một triệu phần tử và treo trang.
+   */
+  const soSaoVoi = (max: unknown) => {
+    const f = TestBed.createComponent(OlRating);
+    f.componentRef.setInput('max', max);
+    f.detectChanges();
+    return (f.componentInstance as { stars: () => number[] }).stars().length;
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: max hợp lệ cho đúng số sao', () => {
+    expect(soSaoVoi(5)).toBe(5);
+    expect(soSaoVoi(3)).toBe(3);
+  });
+
+  it('max âm / 0 / undefined không ném, trả mảng rỗng', () => {
+    for (const v of [-1, 0, -999999, undefined, null, 'abc']) {
+      expect(() => soSaoVoi(v)).not.toThrow();
+      expect(soSaoVoi(v)).toBe(0);
+    }
+  });
+
+  it('max lẻ làm tròn xuống', () => {
+    expect(soSaoVoi(1.5)).toBe(1);
+    expect(soSaoVoi(4.9)).toBe(4);
+  });
+
+  it('max quá lớn bị chặn ở 50, không dựng triệu phần tử', () => {
+    expect(soSaoVoi(999999)).toBe(50);
+  });
+
+  it('radioValues cũng an toàn — max+1 không vượt miền', () => {
+    const f = TestBed.createComponent(OlRating);
+    f.componentRef.setInput('max', -1);
+    f.detectChanges();
+    const rv = (f.componentInstance as { radioValues: () => number[] }).radioValues();
+    expect(rv).toEqual([0]); // 0..0
+  });
+});

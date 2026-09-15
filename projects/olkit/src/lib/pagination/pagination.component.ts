@@ -80,14 +80,34 @@ export class OlPagination {
     return this.pageIndex() || this.currentPage() || 1;
   });
 
+  /**
+   * Luôn trả số nguyên trong [1, 5000].
+   *
+   * Template dựng danh sách nút từ giá trị này, mà `Array(n)` NÉM
+   * "Invalid array length" với `NaN`. Đo được hai lối ra `NaN`:
+   * `total="abc"` và `total=undefined` (binding `undefined` đè mất giá trị
+   * mặc định — BUG-009) đều cho `Math.ceil(NaN/10) = NaN`.
+   *
+   * Trần 5000 chặn `totalPages=999999` và `total=999999 pageSize=1` — cả hai
+   * dựng gần một triệu nút và treo trang. Cùng lớp lỗi với `ol-rating` và
+   * `ol-carousel`.
+   */
   readonly calculatedTotalPages = computed(() => {
-    if (this.totalPagesInput() !== null && this.totalPagesInput()! > 0) {
-      return this.totalPagesInput()!;
-    }
-    const tot = this.total();
-    const sz = this.pageSize() || 10;
-    return Math.max(1, Math.ceil(tot / sz));
+    const chotVe = (n: number) => Math.min(Math.max(1, Math.floor(n)), 5000);
+
+    const chiDinh = Number(this.totalPagesInput());
+    if (Number.isFinite(chiDinh) && chiDinh > 0) return chotVe(chiDinh);
+
+    const tot = Number(this.total());
+    const sz = Number(this.pageSize()) || 10;
+    if (!Number.isFinite(tot) || !Number.isFinite(sz) || sz <= 0) return 1;
+    return chotVe(Math.ceil(tot / sz));
   });
+
+  /** Mảng cho `@for` — dựng ở đây thay vì `[].constructor()` trong template. */
+  readonly pageList = computed(() =>
+    Array.from({ length: this.calculatedTotalPages() }, (_, i) => i + 1),
+  );
 
   readonly startRecord = computed(() => {
     const tot = this.total();

@@ -89,8 +89,16 @@ export class OlOtpInput {
     return result;
   }
 
+  /**
+   * `Array.from({length})` KHÔNG ném với số âm hay chuỗi (trả mảng rỗng), nên
+   * chỗ này an toàn hơn `Array(n)` của `ol-rating`/`ol-carousel` — nhưng
+   * `length = 999999` vẫn dựng gần một triệu ô nhập và treo trang. Trần 24 là
+   * quá đủ cho mọi mã OTP.
+   */
   get lengthArray(): number[] {
-    return Array.from({ length: this.length() }, (_, i) => i);
+    const n = Math.floor(Number(this.length()));
+    if (!Number.isFinite(n) || n < 0) return [];
+    return Array.from({ length: Math.min(n, 24) }, (_, i) => i);
   }
 
   onInput(event: Event, index: number): void {

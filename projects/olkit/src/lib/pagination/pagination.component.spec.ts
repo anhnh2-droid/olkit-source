@@ -140,3 +140,65 @@ describe('OlPagination — ba cờ show* nối vào bố cục có sẵn', () =>
     expect(f.componentInstance.effectiveType()).toBe('arrows');
   });
 });
+
+describe('OlPagination — total/totalPages ngoài miền', () => {
+  /**
+   * Template dựng danh sách nút từ `calculatedTotalPages()`. `Array(n)` NÉM
+   * "Invalid array length" với `NaN`, và có HAI lối ra `NaN`: `total="abc"`
+   * và `total=undefined` (binding `undefined` đè mất giá trị mặc định —
+   * BUG-009) đều cho `Math.ceil(NaN / 10) = NaN`.
+   *
+   * Trần 5000 chặn `totalPages=999999` và `total=999999 pageSize=1` — cả hai
+   * dựng gần một triệu nút và treo trang. Cùng lớp lỗi với `ol-rating` và
+   * `ol-carousel`.
+   */
+  const soTrang = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlPagination);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { calculatedTotalPages: () => number }).calculatedTotalPages();
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ tính đúng', () => {
+    expect(soTrang({ total: 100, pageSize: 10 })).toBe(10);
+    expect(soTrang({ total: 95, pageSize: 10 })).toBe(10);
+    expect(soTrang({ totalPages: 7 })).toBe(7);
+  });
+
+  it('total không phải số không cho ra NaN', () => {
+    for (const v of ['abc', undefined, null, NaN]) {
+      const n = soTrang({ total: v, pageSize: 10 });
+      expect(Number.isFinite(n)).toBe(true);
+      expect(n).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('pageSize = 0 không chia cho 0', () => {
+    const n = soTrang({ total: 100, pageSize: 0 });
+    expect(Number.isFinite(n)).toBe(true);
+    expect(n).toBeGreaterThanOrEqual(1);
+  });
+
+  it('quá lớn bị chặn ở 5000 — không dựng triệu nút', () => {
+    expect(soTrang({ totalPages: 999999 })).toBe(5000);
+    expect(soTrang({ total: 999999, pageSize: 1 })).toBe(5000);
+  });
+
+  it('pageList dựng được mảng cho mọi giá trị, không ném', () => {
+    for (const v of ['abc', undefined, -1, 999999]) {
+      const f = TestBed.createComponent(OlPagination);
+      f.componentRef.setInput('total', v);
+      f.detectChanges();
+      const ins = f.componentInstance as { pageList: () => number[] };
+      expect(() => ins.pageList()).not.toThrow();
+      expect(ins.pageList().length).toBeLessThanOrEqual(5000);
+    }
+  });
+
+  it('template KHÔNG còn dựng mảng bằng [].constructor()', () => {
+    const f = TestBed.createComponent(OlPagination);
+    f.componentRef.setInput('total', 30);
+    f.detectChanges();
+    expect((f.nativeElement as HTMLElement).innerHTML).not.toContain('constructor(');
+  });
+});
