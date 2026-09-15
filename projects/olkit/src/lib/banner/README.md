@@ -15,7 +15,7 @@ Full-width announcement component với nhiều variants, positions và localSto
 ✅ Smooth animations (slide down/up)  
 ✅ Dark mode support  
 ✅ Accessibility compliant (ARIA attributes)  
-✅ Dismissible/non-dismissible modes  
+✅ Dismissible/non-dismissible modes
 
 ---
 
@@ -38,31 +38,21 @@ export class AppComponent {}
 ### Simple Banner
 
 ```html
-<ol-banner>
-  Ôn Luyện ra mắt kho học liệu số mới cho giáo viên
-</ol-banner>
+<ol-banner> Ôn Luyện ra mắt kho học liệu số mới cho giáo viên </ol-banner>
 ```
 
 ### With Variant
 
 ```html
-<ol-banner variant="gradient">
-  Chào mừng năm học mới 2024-2025! 🎉
-</ol-banner>
+<ol-banner variant="gradient"> Chào mừng năm học mới 2024-2025! 🎉 </ol-banner>
 
-<ol-banner variant="warning">
-  Hệ thống sẽ bảo trì vào 20:00 tối nay
-</ol-banner>
+<ol-banner variant="warning"> Hệ thống sẽ bảo trì vào 20:00 tối nay </ol-banner>
 ```
 
 ### With Icon and Badge
 
 ```html
-<ol-banner
-  variant="brand"
-  icon="bullhorn"
-  [showBadge]="true"
-  badgeText="Mới">
+<ol-banner variant="brand" icon="bullhorn" [showBadge]="true" badgeText="Mới">
   Tính năng AI chấm bài tự động đã có mặt!
 </ol-banner>
 ```
@@ -72,19 +62,14 @@ export class AppComponent {}
 ```html
 <ol-banner variant="warning" icon="exclamation-triangle">
   <span>Tài khoản của bạn sẽ hết hạn sau 3 ngày</span>
-  <button bannerCta class="btn btn-warning">
-    Gia hạn ngay
-  </button>
+  <button bannerCta class="btn btn-warning">Gia hạn ngay</button>
 </ol-banner>
 ```
 
 ### With localStorage Persistence
 
 ```html
-<ol-banner
-  variant="subtle"
-  storageKey="maintenance-2024-09"
-  (onDismiss)="handleDismiss()">
+<ol-banner variant="subtle" storageKey="maintenance-2024-09" (onDismiss)="handleDismiss()">
   Hệ thống sẽ bảo trì vào 20:00 tối nay (khoảng 30 phút)
 </ol-banner>
 ```
@@ -94,10 +79,7 @@ Sau khi user dismiss, banner sẽ không hiển thị lại cho đến khi clear
 ### Non-dismissible
 
 ```html
-<ol-banner
-  variant="dark"
-  [dismissible]="false"
-  icon="bell">
+<ol-banner variant="dark" [dismissible]="false" icon="bell">
   Thông báo quan trọng không thể đóng
 </ol-banner>
 ```
@@ -108,20 +90,20 @@ Sau khi user dismiss, banner sẽ không hiển thị lại cho đến khi clear
 
 ### Inputs
 
-| Input | Type | Default | Description |
-|-------|------|---------|-------------|
-| `variant` | `'brand' \| 'gradient' \| 'warning' \| 'dark' \| 'subtle'` | `'brand'` | Banner color variant |
-| `position` | `'top-fixed' \| 'top-sticky' \| 'inline' \| 'bottom-floating'` | `'top-sticky'` | Banner positioning |
-| `storageKey` | `string` | `''` | LocalStorage key for persistence |
-| `dismissible` | `boolean` | `true` | Show/hide dismiss button |
-| `showBadge` | `boolean` | `false` | Show badge label |
-| `badgeText` | `string` | `'Mới'` | Badge text content |
-| `icon` | `string` | `''` | Icon name (from icon library) |
+| Input         | Type                                                           | Default        | Description                      |
+| ------------- | -------------------------------------------------------------- | -------------- | -------------------------------- |
+| `variant`     | `'brand' \| 'gradient' \| 'warning' \| 'dark' \| 'subtle'`     | `'brand'`      | Banner color variant             |
+| `position`    | `'top-fixed' \| 'top-sticky' \| 'inline' \| 'bottom-floating'` | `'top-sticky'` | Banner positioning               |
+| `storageKey`  | `string`                                                       | `''`           | LocalStorage key for persistence |
+| `dismissible` | `boolean`                                                      | `true`         | Show/hide dismiss button         |
+| `showBadge`   | `boolean`                                                      | `false`        | Show badge label                 |
+| `badgeText`   | `string`                                                       | `'Mới'`        | Badge text content               |
+| `icon`        | `string`                                                       | `''`           | Icon name (from icon library)    |
 
 ### Outputs
 
-| Output | Type | Description |
-|--------|------|-------------|
+| Output      | Type   | Description                               |
+| ----------- | ------ | ----------------------------------------- |
 | `onDismiss` | `void` | Emitted after dismiss animation completes |
 
 ### Content Projection
@@ -130,7 +112,7 @@ Sau khi user dismiss, banner sẽ không hiển thị lại cho đến khi clear
 <ol-banner>
   <!-- Default slot: Main content -->
   <span>Banner message here</span>
-  
+
   <!-- Named slot: CTA button -->
   <button bannerCta>Action</button>
 </ol-banner>
@@ -141,29 +123,34 @@ Sau khi user dismiss, banner sẽ không hiển thị lại cho đến khi clear
 ## Variants
 
 ### Brand (default)
+
 ```typescript
 bg-brand-700 text-white
 dark:bg-brand-800
 ```
 
 ### Gradient
+
 ```typescript
 bg-gradient-to-r from-brand-600 to-purple-600 text-white
 ```
 
 ### Warning
+
 ```typescript
 bg-amber-50 text-amber-900 border-amber-200
 dark:bg-amber-950/40 dark:text-amber-100 dark:border-amber-900
 ```
 
 ### Dark
+
 ```typescript
 bg-slate-900 text-white
 dark:bg-slate-950
 ```
 
 ### Subtle
+
 ```typescript
 bg-gray-50 text-gray-900 border-gray-200
 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700
@@ -174,25 +161,33 @@ dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700
 ## Positions
 
 ### top-fixed
+
 Fixed at top of viewport, always visible when scrolling.
+
 ```typescript
 fixed top-0 left-0 right-0 z-50
 ```
 
 ### top-sticky (default)
+
 Sticks to top when scrolling.
+
 ```typescript
 sticky top-0 z-40
 ```
 
 ### inline
+
 Normal document flow.
+
 ```typescript
-relative
+relative;
 ```
 
 ### bottom-floating
+
 Fixed at bottom with rounded corners and shadow.
+
 ```typescript
 fixed bottom-4 left-4 right-4 z-50 rounded-xl shadow-lg
 max-w-screen-xl mx-auto
@@ -203,23 +198,25 @@ max-w-screen-xl mx-auto
 ## LocalStorage Persistence
 
 ### Key Format
+
 ```typescript
-`ol-banner-dismissed-${storageKey}`
+`ol-banner-dismissed-${storageKey}`;
 ```
 
 ### Example
+
 ```html
-<ol-banner storageKey="cookie-consent">
-  We use cookies...
-</ol-banner>
+<ol-banner storageKey="cookie-consent"> We use cookies... </ol-banner>
 ```
 
 Dismissed state saved as:
+
 ```
 localStorage: ol-banner-dismissed-cookie-consent = "true"
 ```
 
 ### Clear Dismissed State (for testing)
+
 ```typescript
 localStorage.removeItem('ol-banner-dismissed-cookie-consent');
 ```
@@ -229,12 +226,14 @@ localStorage.removeItem('ol-banner-dismissed-cookie-consent');
 ## Responsive Behavior
 
 ### Mobile (< 640px)
+
 - Stack layout (column)
 - Text size: `text-sm`
 - Full-width buttons
 - Vertical spacing: `gap-3`
 
 ### Desktop (≥ 640px)
+
 - Horizontal layout (row)
 - Text size: `text-base`
 - Auto-width buttons
@@ -245,15 +244,13 @@ localStorage.removeItem('ol-banner-dismissed-cookie-consent');
 ## Accessibility
 
 ```html
-role="banner"
-aria-live="polite"
-aria-label="Thông báo hệ thống"
+role="banner" aria-live="polite" aria-label="Thông báo hệ thống"
 ```
 
 Dismiss button:
+
 ```html
-aria-label="Đóng banner"
-focus:ring-2 focus:ring-brand-500
+aria-label="Đóng banner" focus:ring-2 focus:ring-brand-500
 ```
 
 ---
@@ -261,55 +258,42 @@ focus:ring-2 focus:ring-brand-500
 ## Real-world Examples
 
 ### Cookie Consent
+
 ```html
-<ol-banner
-  variant="dark"
-  position="bottom-floating"
-  storageKey="cookie-consent"
-  icon="cookie">
+<ol-banner variant="dark" position="bottom-floating" storageKey="cookie-consent" icon="cookie">
   <span>Chúng tôi sử dụng cookies để cải thiện trải nghiệm</span>
-  <button bannerCta class="btn btn-brand">
-    Chấp nhận
-  </button>
+  <button bannerCta class="btn btn-brand">Chấp nhận</button>
 </ol-banner>
 ```
 
 ### App Update Available
+
 ```html
-<ol-banner
-  variant="gradient"
-  icon="download"
-  [showBadge]="true"
-  badgeText="v2.0">
+<ol-banner variant="gradient" icon="download" [showBadge]="true" badgeText="v2.0">
   <span>Phiên bản mới đã sẵn sàng!</span>
-  <button bannerCta class="btn btn-white">
-    Cập nhật
-  </button>
+  <button bannerCta class="btn btn-white">Cập nhật</button>
 </ol-banner>
 ```
 
 ### Flash Sale
+
 ```html
 <ol-banner
   variant="warning"
   icon="clock"
   [showBadge]="true"
   badgeText="Hot"
-  storageKey="flash-sale-2024-09">
+  storageKey="flash-sale-2024-09"
+>
   <span>Flash Sale - Giảm 50% trong 2 giờ!</span>
-  <button bannerCta class="btn btn-warning">
-    Mua ngay
-  </button>
+  <button bannerCta class="btn btn-warning">Mua ngay</button>
 </ol-banner>
 ```
 
 ### System Maintenance (Non-dismissible)
+
 ```html
-<ol-banner
-  variant="subtle"
-  position="top-fixed"
-  icon="wrench"
-  [dismissible]="false">
+<ol-banner variant="subtle" position="top-fixed" icon="wrench" [dismissible]="false">
   Hệ thống đang bảo trì. Một số tính năng có thể bị gián đoạn.
 </ol-banner>
 ```
@@ -329,6 +313,7 @@ focus:ring-2 focus:ring-brand-500
 ## Testing
 
 Unit tests coverage > 80%:
+
 - ✅ Variant classes
 - ✅ Position classes
 - ✅ Dismiss functionality
@@ -341,6 +326,7 @@ Unit tests coverage > 80%:
 - ✅ Animations
 
 Run tests:
+
 ```bash
 npm test -- ol-banner.component.spec
 ```
@@ -363,6 +349,7 @@ Component #5: Banner
 Figma: `#248:16106`
 
 **Related Components:**
+
 - Alert (inline notifications)
 - Toast (temporary notifications)
 - Modal (dialogs)

@@ -34,6 +34,8 @@ export interface TimeObject {
 
 let uniqueTimepickerId = 0;
 
+export type OlTimepickerAddonType = 'none' | 'left' | 'right';
+
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
@@ -76,7 +78,7 @@ export class OlTimepicker implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly minuteStep = input<number>(1);
   readonly showPresets = input<boolean>(false);
-  readonly addonType = input<'none' | 'left' | 'right'>('none');
+  readonly addonType = input<OlTimepickerAddonType>('none');
   readonly addonText = input<string>('');
   readonly addonIcon = input<string>('');
 

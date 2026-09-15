@@ -27,6 +27,9 @@ export type ModalPlacement =
   | 'bottom-center'
   | 'bottom-right';
 
+export type OlModalBackdrop = 'static' | 'dynamic';
+export type OlModalRole = 'dialog' | 'alertdialog';
+
 @Component({
   selector: 'ol-modal',
   standalone: true,
@@ -52,7 +55,7 @@ export class OlModal {
   readonly title = input<string>('');
   readonly size = input<ModalSize>('md');
   readonly dismissible = input<boolean>(true);
-  readonly backdrop = input<'static' | 'dynamic'>('dynamic');
+  readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');
 
   /**
@@ -60,7 +63,7 @@ export class OlModal {
    * màn hình đọc luôn phần mô tả và không cho lướt qua như `dialog` thường.
    * `ol-alert-dialog` đặt giá trị này; nơi khác cứ để mặc định.
    */
-  readonly role = input<'dialog' | 'alertdialog'>('dialog');
+  readonly role = input<OlModalRole>('dialog');
 
   readonly opened = output<void>();
   readonly closed = output<void>();

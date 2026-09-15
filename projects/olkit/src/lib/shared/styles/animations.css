@@ -37,7 +37,8 @@
 
 /* Slide Down (từ trên xuống) */
 .slide-down-enter {
-  animation: slideDown var(--anim-duration-normal, 300ms) var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
+  animation: slideDown var(--anim-duration-normal, 300ms)
+    var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
 }
 
 .slide-down-leave {
@@ -59,7 +60,8 @@
 
 /* Slide In from Right (Toast) */
 .toast-slide-enter {
-  animation: toastSlideIn var(--anim-duration-normal, 300ms) var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
+  animation: toastSlideIn var(--anim-duration-normal, 300ms)
+    var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
 }
 
 .toast-slide-leave {
@@ -172,7 +174,8 @@
 
 /* Menu Scale (Speed Dial) */
 .menu-scale-enter {
-  animation: menuScaleIn var(--anim-duration-fast, 150ms) var(--anim-ease-out, cubic-bezier(0, 0, 0.2, 1)) forwards;
+  animation: menuScaleIn var(--anim-duration-fast, 150ms)
+    var(--anim-ease-out, cubic-bezier(0, 0, 0.2, 1)) forwards;
 }
 
 .menu-scale-leave {
@@ -276,7 +279,8 @@
    ======================================== */
 
 .rotate {
-  transition: transform var(--anim-duration-normal, 300ms) var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
+  transition: transform var(--anim-duration-normal, 300ms)
+    var(--anim-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 /* ========================================
@@ -284,16 +288,32 @@
    ======================================== */
 
 /* Stagger delay utilities */
-.stagger-delay-1 { animation-delay: 50ms; }
-.stagger-delay-2 { animation-delay: 100ms; }
-.stagger-delay-3 { animation-delay: 150ms; }
-.stagger-delay-4 { animation-delay: 200ms; }
-.stagger-delay-5 { animation-delay: 250ms; }
+.stagger-delay-1 {
+  animation-delay: 50ms;
+}
+.stagger-delay-2 {
+  animation-delay: 100ms;
+}
+.stagger-delay-3 {
+  animation-delay: 150ms;
+}
+.stagger-delay-4 {
+  animation-delay: 200ms;
+}
+.stagger-delay-5 {
+  animation-delay: 250ms;
+}
 
 /* Animation fill mode utilities */
-.anim-forwards { animation-fill-mode: forwards; }
-.anim-backwards { animation-fill-mode: backwards; }
-.anim-both { animation-fill-mode: both; }
+.anim-forwards {
+  animation-fill-mode: forwards;
+}
+.anim-backwards {
+  animation-fill-mode: backwards;
+}
+.anim-both {
+  animation-fill-mode: both;
+}
 
 /* Prevent animation on prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {

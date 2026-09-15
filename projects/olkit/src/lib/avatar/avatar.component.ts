@@ -6,6 +6,8 @@ export type AvatarSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type AvatarShape = 'rounded' | 'circle';
 export type AvatarStatus = 'online' | 'offline' | 'alternative' | 'busy' | 'away';
 
+export type OlAvatarStatusPosition = 'bottom-right' | 'top-right';
+
 @Component({
   selector: 'ol-avatar',
   standalone: true,
@@ -22,7 +24,7 @@ export class OlAvatar {
   readonly shape = input<AvatarShape>('circle');
   readonly bordered = input<boolean>(false);
   readonly status = input<AvatarStatus | null>(null);
-  readonly statusPosition = input<'bottom-right' | 'top-right'>('bottom-right');
+  readonly statusPosition = input<OlAvatarStatusPosition>('bottom-right');
   readonly removable = input<boolean>(false);
 
   // Group label props

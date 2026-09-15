@@ -61,6 +61,8 @@ export type ChoiceShape = 'card' | 'chip' | 'bare' | 'pill';
  * `ol-toggle` mà `ol-toggle` tự dựng thẻ `<label>` — lồng hai `<label>` là HTML
  * hỏng. Bốn kiểu này để lô sau.
  */
+export type OlCheckboxRadioFormAlign = 'start' | 'center';
+
 @Component({
   selector: 'ol-checkbox-radio-form',
   standalone: true,
@@ -78,7 +80,7 @@ export class OlCheckboxRadioForm {
   readonly shape = input<ChoiceShape>('card');
 
   /** Figma canh giữa ở `Icons & text` và `Payment`, canh đầu ở các kiểu còn lại. */
-  readonly align = input<'start' | 'center'>('start');
+  readonly align = input<OlCheckboxRadioFormAlign>('start');
 
   readonly label = input<string>('');
   readonly helper = input<string>('');

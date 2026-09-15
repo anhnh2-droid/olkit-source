@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
 import { OlTreeNodeItem } from './tree-node.component';
 
+export type OlTreeSelectionMode = 'single' | 'multiple';
+export type OlTreeToggleIcon = 'chevron' | 'plus-minus';
+
 @Component({
   selector: 'ol-tree',
   standalone: true,
@@ -20,9 +23,9 @@ import { OlTreeNodeItem } from './tree-node.component';
 export class OlTree {
   readonly nodes = model<OlTreeNode[]>([]);
   readonly checkable = input<boolean>(false);
-  readonly selectionMode = input<'single' | 'multiple'>('single');
+  readonly selectionMode = input<OlTreeSelectionMode>('single');
   readonly bordered = input<boolean>(false);
-  readonly toggleIcon = input<'chevron' | 'plus-minus'>('chevron');
+  readonly toggleIcon = input<OlTreeToggleIcon>('chevron');
 
   readonly nodeSelect = output<OlTreeNode>();
   readonly nodeCheck = output<{ node: OlTreeNode; checked: boolean }>();

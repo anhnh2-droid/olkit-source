@@ -21,6 +21,8 @@ export type ButtonColor =
 
 export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
 
+export type OlButtonType = 'button' | 'submit' | 'reset';
+
 @Component({
   selector: 'ol-button',
   standalone: true,
@@ -84,7 +86,7 @@ export class OlButton {
   readonly iconOnly = input<boolean>(false);
   readonly loading = input<boolean>(false);
   readonly disabled = input<boolean>(false);
-  readonly type = input<'button' | 'submit' | 'reset'>('button');
+  readonly type = input<OlButtonType>('button');
 
   /**
    * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình

@@ -5,6 +5,9 @@ import { OlIcon } from '../icon/icon.component';
 import { OlBadge } from '../badge/badge.component';
 import { OlCheckbox } from '../forms/checkbox/checkbox.component';
 
+export type OlTreeNodeSelectionMode = 'single' | 'multiple';
+export type OlTreeNodeToggleIcon = 'chevron' | 'plus-minus';
+
 @Component({
   selector: 'ol-tree-node',
   standalone: true,
@@ -15,8 +18,8 @@ import { OlCheckbox } from '../forms/checkbox/checkbox.component';
 export class OlTreeNodeItem {
   readonly node = input.required<OlTreeNode>();
   readonly checkable = input<boolean>(false);
-  readonly selectionMode = input<'single' | 'multiple'>('single');
-  readonly toggleIcon = input<'chevron' | 'plus-minus'>('chevron');
+  readonly selectionMode = input<OlTreeNodeSelectionMode>('single');
+  readonly toggleIcon = input<OlTreeNodeToggleIcon>('chevron');
   readonly level = input<number>(0);
 
   readonly nodeClick = output<OlTreeNode>();

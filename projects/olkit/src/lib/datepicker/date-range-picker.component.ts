@@ -20,6 +20,8 @@ import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popu
 import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 
+export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
+
 @Component({
   selector: 'ol-date-range-picker',
   standalone: true,
@@ -51,7 +53,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly fromLabel = input<string>('From');
   readonly toLabel = input<string>('To');
   readonly showInfoIcon = input<boolean>(false);
-  readonly variant = input<'dual-inputs' | 'joined'>('dual-inputs');
+  readonly variant = input<OlDateRangePickerVariant>('dual-inputs');
   readonly dualMonth = input<boolean>(true);
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);

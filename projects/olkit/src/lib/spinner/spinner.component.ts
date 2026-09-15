@@ -15,6 +15,10 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
  * // Pulse spinner
  * <ol-spinner variant="pulse" size="xl" color="success" />
  */
+export type OlSpinnerVariant = 'circle' | 'dots' | 'pulse';
+export type OlSpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type OlSpinnerColor = 'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray';
+
 @Component({
   selector: 'ol-spinner',
   standalone: true,
@@ -82,7 +86,7 @@ export class OlSpinner {
    * - dots: 3 chấm tròn nhấp nhô
    * - pulse: Hình tròn nhấp nháy scale
    */
-  variant = input<'circle' | 'dots' | 'pulse'>('circle');
+  variant = input<OlSpinnerVariant>('circle');
 
   /**
    * Kích thước spinner
@@ -92,7 +96,7 @@ export class OlSpinner {
    * - lg: 36px (w-9 h-9)
    * - xl: 48px (w-12 h-12)
    */
-  size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
+  size = input<OlSpinnerSize>('md');
 
   /**
    * Màu sắc của spinner.
@@ -110,7 +114,7 @@ export class OlSpinner {
    * - danger: border-rose-600      (ngoài Figma)
    * - gray: border-gray-400        (ngoài Figma)
    */
-  color = input<'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'>('brand');
+  color = input<OlSpinnerColor>('brand');
 
   /**
    * Aria label cho accessibility

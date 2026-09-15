@@ -21,6 +21,11 @@ import { NgStyle } from '@angular/common';
  *   <ol-skeleton type="text" [width]="i === 4 ? '60%' : '100%'" />
  * }
  */
+export type OlSkeletonType = 'text' | 'avatar' | 'card' | 'button' | 'image' | 'custom';
+export type OlSkeletonRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type OlSkeletonAnimation = 'pulse' | 'wave' | 'none';
+export type OlSkeletonAspectRatio = '16/9' | '4/3';
+
 @Component({
   selector: 'ol-skeleton',
   standalone: true,
@@ -48,7 +53,7 @@ export class OlSkeleton {
    * - image: Tỷ lệ 16:9 hoặc 4:3
    * - custom: Tùy chỉnh width/height
    */
-  type = input<'text' | 'avatar' | 'card' | 'button' | 'image' | 'custom'>('text');
+  type = input<OlSkeletonType>('text');
 
   /**
    * Chiều rộng của skeleton
@@ -71,7 +76,7 @@ export class OlSkeleton {
    * - xl: rounded-xl
    * - full: rounded-full (cho avatar)
    */
-  rounded = input<'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'>('md');
+  rounded = input<OlSkeletonRounded>('md');
 
   /**
    * Loại animation
@@ -79,14 +84,14 @@ export class OlSkeleton {
    * - wave: Gradient di chuyển ngang
    * - none: Static không animation
    */
-  animation = input<'pulse' | 'wave' | 'none'>('pulse');
+  animation = input<OlSkeletonAnimation>('pulse');
 
   /**
    * Aspect ratio cho image type
    * - 16/9: Landscape (default)
    * - 4/3: Standard
    */
-  aspectRatio = input<'16/9' | '4/3'>('16/9');
+  aspectRatio = input<OlSkeletonAspectRatio>('16/9');
 
   /**
    * Computed classes cho skeleton

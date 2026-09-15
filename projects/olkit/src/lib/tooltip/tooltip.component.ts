@@ -5,6 +5,16 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
  * Renders the actual tooltip content with theme and arrow support
  * Used internally by OlTooltipDirective
  */
+/**
+ * Tông màu tooltip. Khai ở ĐÂY và `OlTooltipDirective` dùng lại — hai nơi
+ * cùng một union, tách thành hai kiểu riêng là để người dùng phải nhớ chúng
+ * bằng nhau.
+ */
+export type OlTooltipTheme = 'dark' | 'light' | 'brand';
+
+/** Hướng hiện tooltip so với phần tử đích. */
+export type OlTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+
 @Component({
   selector: 'ol-tooltip-internal',
   standalone: true,
@@ -33,7 +43,7 @@ export class OlTooltip {
   content = input.required<string>();
 
   /** Theme variant */
-  theme = input<'dark' | 'light' | 'brand'>('dark');
+  theme = input<OlTooltipTheme>('dark');
 
   /** Tooltip ID for ARIA */
   tooltipId = input<string>('');

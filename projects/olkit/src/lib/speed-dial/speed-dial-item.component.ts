@@ -4,6 +4,8 @@ import { OlIcon } from '../icon/icon.component';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import { SpeedDialType } from './speed-dial.interface';
 
+export type OlSpeedDialTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+
 @Component({
   selector: 'ol-speed-dial-item',
   standalone: true,
@@ -53,7 +55,7 @@ export class OlSpeedDialItem {
   label = input.required<string>();
   icon = input<string>();
   tooltip = input<string>();
-  tooltipPosition = input<'top' | 'bottom' | 'left' | 'right'>('left');
+  tooltipPosition = input<OlSpeedDialTooltipPosition>('left');
   disabled = input<boolean>(false);
   type = input<SpeedDialType>('default');
   customClass = input<string>('', { alias: 'class' });

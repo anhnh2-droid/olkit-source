@@ -31,6 +31,8 @@ export type TogglePosition = 'start' | 'end';
  * `Settings`, và đoạn mô tả của `Integration` là 16px thay vì 14px. Ở đây dùng
  * 4px và 14px cho cả ba — thiết kế tự mâu thuẫn, không có bản đúng để theo.
  */
+export type OlToggleInputAlign = 'start' | 'center';
+
 @Component({
   selector: 'ol-toggle-input',
   standalone: true,
@@ -54,7 +56,7 @@ export class OlToggleInput {
   readonly togglePosition = input<TogglePosition>('start');
 
   /** Figma `Settings` canh giữa theo chiều dọc, hai variant kia canh đầu. */
-  readonly align = input<'start' | 'center'>('start');
+  readonly align = input<OlToggleInputAlign>('start');
 
   readonly cardClasses = computed(
     () =>
