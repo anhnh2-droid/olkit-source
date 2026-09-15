@@ -241,48 +241,8 @@ if (hong.length) {
  */
 const BO_QUA_B = new Set([]);
 
-/**
- * Trang tài liệu hoá thêm component ở THƯ MỤC KHÁC — trang: [selector, ...].
- * Chỉ thêm khi trang thật sự có bảng riêng cho component đó.
- */
-const KEO_THEM = {
-  'modal-doc': ['ol-alert-dialog'],
-};
-
-/**
- * Trang GỘP nhiều component, tên thư mục docs KHÔNG phải một selector nào.
- * Không khai ở đây thì guard lặng lẽ bỏ qua cả trang — 17 bảng trên 4 trang
- * từng nằm ngoài vùng quét mà không ai biết (xem [[guard-vung-quet-hep-hon-ma]]).
- * Selector đầu danh sách đóng vai component "chính" khi in lỗi.
- */
-const TRANG_GOP = {
-  'checkbox-radio-doc': [
-    'ol-checkbox',
-    'ol-radio',
-    'ol-checkbox-radio-form',
-    'ol-checkbox-radio-group',
-  ],
-  'forms-doc': [
-    'ol-input',
-    'ol-toggle-input',
-    'ol-select',
-    'ol-textarea',
-    'ol-label',
-    'ol-helper',
-    'ol-toggle',
-    'ol-toggle-group',
-  ],
-  'range-slider-doc': ['ol-range'],
-  'utilities-doc': ['ol-command', 'ol-scroll-area', 'ol-separator', 'ol-aspect-ratio', 'ol-empty'],
-};
-
-/**
- * Bảng mô tả TRƯỜNG CỦA INTERFACE chứ không phải input của component.
- * `toastConfigProperties` liệt kê `ToastConfig` — thứ truyền vào
- * `OlToastService.show()`, không có `input()` nào mang tên đó. Chiều A và B
- * đều bỏ qua các bảng này.
- */
-const BANG_INTERFACE = new Set(['toastConfigProperties']);
+// Ba bảng dưới dùng CHUNG với check-mac-dinh.js — xem ban-do-trang-docs.js.
+const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');
 
 // ── Quét thật ─────────────────────────────────────────────────────────────
 const loi = [];

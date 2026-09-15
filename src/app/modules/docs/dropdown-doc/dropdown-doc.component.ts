@@ -1273,8 +1273,8 @@ export class SystemStatesDemoComponent {}`;
   readonly itemProperties: DocApiProperty[] = [
     {
       name: 'label',
-      type: 'string',
-      default: "''",
+      type: 'string | null',
+      default: 'null',
       description: 'Văn bản tiêu đề hiển thị chính của mục menu.',
     },
     {

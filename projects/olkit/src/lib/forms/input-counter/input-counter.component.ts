@@ -38,7 +38,7 @@ export class OlInputCounter {
   readonly max = input<number>(100);
   readonly step = input<number>(1);
   readonly disabled = input<boolean>(false);
-  readonly size = input<InputCounterSize>('md');
+  readonly size = input<InputCounterSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

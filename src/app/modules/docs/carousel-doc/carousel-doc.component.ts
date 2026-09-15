@@ -243,9 +243,10 @@ export class CarouselCustomDemoComponent {
     },
     {
       name: 'active',
-      type: 'number',
-      default: '0',
-      description: 'Chỉ số slide đang hiện, tính từ 0.',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Của ol-carousel-slide: đánh dấu slide này đang hiện. Băng chuyền tự đặt theo activeIndex, nơi gọi hiếm khi phải truyền tay.',
     },
   ];
 

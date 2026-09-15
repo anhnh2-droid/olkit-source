@@ -153,8 +153,8 @@ export class MyComponent {
     {
       name: 'size',
       type: "'base' | 'lg'",
-      default: "'md'",
-      description: 'Kích cỡ công tắc: sm (36x20px), md (44x24px), lg (56x28px).',
+      default: "'base'",
+      description: 'Kích cỡ công tắc: base (44x24px), lg (56x28px).',
     },
     {
       name: 'color',

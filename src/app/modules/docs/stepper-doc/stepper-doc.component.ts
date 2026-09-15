@@ -616,8 +616,9 @@ export class ExamFlowStepperDemoComponent {
     {
       name: 'stepId',
       type: 'string',
-      default: "'ol-step-<n>' tự sinh",
-      description: 'Id duy nhất của bước. Bỏ trống thì component tự sinh id tăng dần.',
+      default: 'tự sinh',
+      description:
+        'Id duy nhất của bước. Bỏ trống thì component tự sinh dạng ol-step-1, ol-step-2…',
     },
   ];
 }

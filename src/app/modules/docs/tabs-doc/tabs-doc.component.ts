@@ -484,8 +484,8 @@ export class NavItemStatesExampleComponent {
     },
     {
       name: 'helper',
-      type: 'input<string | null>',
-      default: 'null',
+      type: 'input<string>',
+      default: "''",
       description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).',
     },
     {
@@ -503,9 +503,9 @@ export class NavItemStatesExampleComponent {
     {
       name: 'tabId',
       type: 'string',
-      default: "'ol-tab-<n>' tự sinh",
+      default: 'tự sinh',
       description:
-        'Id duy nhất của tab, dùng để trỏ activeTab. Bỏ trống thì component tự sinh id tăng dần.',
+        'Id duy nhất của tab, dùng để trỏ activeTab. Bỏ trống thì component tự sinh dạng ol-tab-1, ol-tab-2…',
     },
     {
       name: 'title',

@@ -73,7 +73,7 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly loading = input<boolean>(false);
-  readonly size = input<AutocompleteSize>('md');
+  readonly size = input<AutocompleteSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

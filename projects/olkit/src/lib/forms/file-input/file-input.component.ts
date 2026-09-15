@@ -39,7 +39,7 @@ export class OlFileInput {
   readonly dropzone = input<boolean>(false);
   readonly title = input<string>('Nhấp để tải lên hoặc kéo và thả vào đây');
   readonly description = input<string>('Hỗ trợ SVG, PNG, JPG hoặc GIF (Tối đa 800x400px)');
-  readonly size = input<FileInputSize>('md');
+  readonly size = input<FileInputSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

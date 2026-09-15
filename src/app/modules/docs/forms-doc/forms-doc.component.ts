@@ -564,7 +564,7 @@ export class MyComponent {
 <!-- Medium Select (Default) -->
 <ol-select
   label="Mục tiêu điểm số (Medium)"
-  size="md"
+  size="base"
   [options]="[
     { label: 'Mục tiêu 8+ điểm', value: '8' },
     { label: 'Mục tiêu 9+ điểm (VIP)', value: '9' }
@@ -1113,7 +1113,7 @@ export class MyComponent {
     {
       name: 'labelTooltip',
       type: 'input<string>',
-      default: "'Trợ giúp'",
+      default: "''",
       description: 'Chữ hiện khi rê chuột lên icon.',
     },
     {

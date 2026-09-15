@@ -45,7 +45,7 @@ export class OlSelect {
   readonly options = input<SelectOption[]>([]);
   readonly label = input<string>('');
   readonly disabled = input<boolean>(false);
-  readonly size = input<SelectSize>('md');
+  readonly size = input<SelectSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

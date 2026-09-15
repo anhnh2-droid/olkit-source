@@ -481,7 +481,7 @@ export class ChatContainerDemoComponent {
     {
       name: 'sender',
       type: "'user' | 'bot' | 'other'",
-      default: "'user'",
+      default: "'bot'",
       description: 'Đối tượng gửi tin nhắn (quy định màu nền và hướng căn lề).',
     },
     {
@@ -505,7 +505,7 @@ export class ChatContainerDemoComponent {
     {
       name: 'status',
       type: "'sending' | 'sent' | 'delivered' | 'read'",
-      default: "'sent'",
+      default: "'read'",
       description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
     },
     {

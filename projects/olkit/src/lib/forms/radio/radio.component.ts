@@ -44,7 +44,7 @@ export class OlRadio implements ControlValueAccessor {
    * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
    */
   readonly disabled = model<boolean>(false);
-  readonly size = input<RadioSize>('md');
+  readonly size = input<RadioSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

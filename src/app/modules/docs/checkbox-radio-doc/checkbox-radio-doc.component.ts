@@ -250,13 +250,13 @@ export class MyFormComponent {
     {
       name: 'selectedValue',
       type: 'model<any>',
-      default: 'undefined',
+      default: 'null',
       description: 'Giá trị đang được chọn trong nhóm radio (two-way binding).',
     },
     {
       name: 'value',
       type: 'input<any>',
-      default: 'undefined',
+      default: 'null',
       description: 'Giá trị định danh của riêng nút radio này.',
     },
     {

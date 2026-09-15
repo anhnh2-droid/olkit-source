@@ -45,7 +45,7 @@ export class OlCheckbox implements ControlValueAccessor {
    * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
    */
   readonly disabled = model<boolean>(false);
-  readonly size = input<CheckboxSize>('md');
+  readonly size = input<CheckboxSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 

@@ -372,8 +372,8 @@ export class MyAvatarComponent {}`;
     },
     {
       name: 'counter',
-      type: 'input<string>',
-      default: "''",
+      type: 'input<string | number | null>',
+      default: 'null',
       description: 'Số lượng thành viên còn lại chưa hiển thị (ví dụ: "+10", "+99").',
     },
     {
