@@ -105,6 +105,22 @@ export class OlDateRangePicker implements ControlValueAccessor {
     });
   }
 
+  /**
+   * Cỡ icon lịch theo `size` — cùng luật với `ol-datepicker`, xem chú thích
+   * đầy đủ ở đó. Bốn icon lịch trong template này từng khoá cứng `size="sm"`
+   * trong khi ô nhập co giãn theo `inputSizeClasses()`.
+   */
+  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'xs';
+      case 'lg':
+        return 'md';
+      default:
+        return 'sm';
+    }
+  });
+
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
