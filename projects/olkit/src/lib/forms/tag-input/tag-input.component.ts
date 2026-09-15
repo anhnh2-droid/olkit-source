@@ -98,12 +98,17 @@ export class OlTagInput {
     const clean = tagText.replace(/,/g, '').trim();
     if (!clean) return;
 
-    if (this.maxTags() !== undefined && this.tags().length >= (this.maxTags() ?? 0)) {
+    // `?? []`: `tags` là `model<string[]>([])`, nhưng bind `[tags]="undefined"`
+    // ĐÈ MẤT giá trị mặc định — Angular chỉ dùng default khi input KHÔNG được
+    // bind. Cùng lớp lỗi với `ol-badge`/`ol-textarea` — BUG-009.
+    const hienTai = this.tags() ?? [];
+
+    if (this.maxTags() !== undefined && hienTai.length >= (this.maxTags() ?? 0)) {
       return;
     }
 
-    if (!this.tags().includes(clean)) {
-      this.tags.update((current) => [...current, clean]);
+    if (!hienTai.includes(clean)) {
+      this.tags.update((current) => [...(current ?? []), clean]);
     }
     this.inputValue.set('');
   }

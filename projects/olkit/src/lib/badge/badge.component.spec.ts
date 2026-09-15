@@ -161,3 +161,43 @@ describe('OlBadge — host không co dưới bề rộng nội dung', () => {
     expect(cls).not.toContain('min-w-0');
   });
 });
+
+describe('OlBadge — input undefined không làm nổ computed (BUG-009)', () => {
+  /**
+   * `theme` và `color` đều khai mặc định `'gray'`, nhưng Angular CHỈ dùng giá
+   * trị mặc định khi input KHÔNG được bind — bind ra `undefined` thì đè mất.
+   *
+   * Playground `/badge` bind `[theme]="$any(pgState()['theme'])"` trong khi
+   * `pgState` thiếu khoá `color`, nên `.toLowerCase()` nổ ngay lúc tải trang:
+   * "Cannot read properties of undefined (reading 'toLowerCase')" — route duy
+   * nhất trong 61 route có lỗi console. `$any()` tắt kiểm tra kiểu nên build
+   * vẫn xanh.
+   */
+  const themeCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlBadge);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { normalizedTheme: () => string }).normalizedTheme();
+  };
+
+  it('theme undefined không ném, rơi về gray', () => {
+    expect(() => themeCua({ theme: undefined })).not.toThrow();
+    expect(themeCua({ theme: undefined })).toBe('gray');
+  });
+
+  it('cả theme lẫn color undefined cũng không ném', () => {
+    expect(() => themeCua({ theme: undefined, color: undefined })).not.toThrow();
+    expect(themeCua({ theme: undefined, color: undefined })).toBe('gray');
+  });
+
+  it('theme undefined thì color được dùng', () => {
+    expect(themeCua({ theme: undefined, color: 'danger' })).toBe('danger');
+  });
+
+  it('ĐỐI CHỨNG DƯƠNG: logic cũ vẫn đúng — theme thắng trừ khi là gray', () => {
+    // Thiếu mục này thì một cài đặt "luôn trả gray" cũng làm ba mục trên xanh.
+    expect(themeCua({ theme: 'success' })).toBe('success');
+    expect(themeCua({ theme: 'gray', color: 'danger' })).toBe('danger');
+    expect(themeCua({ theme: 'red' })).toBe('danger');
+  });
+});

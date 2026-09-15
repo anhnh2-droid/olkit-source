@@ -47,7 +47,10 @@ export class OlTextarea {
   readonly submitComment = output<string>();
 
   onSubmit(): void {
-    if (this.value().trim()) {
+    // `?.` chứ không phải `.`: bind `[value]="undefined"` đè mất giá trị mặc
+    // định của input (Angular chỉ dùng default khi KHÔNG bind). Cùng lớp lỗi
+    // với `ol-badge` — BUG-009.
+    if (this.value()?.trim()) {
       this.submitComment.emit(this.value());
     }
   }

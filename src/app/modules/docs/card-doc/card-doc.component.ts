@@ -127,13 +127,15 @@ export class CardDocComponent {
     { name: 'href', type: 'text', value: '', default: '' },
   ];
 
-  readonly pgState = signal<Record<string, string | number | boolean>>({
-    variant: 'default',
-    padding: 'md',
-    shadow: 'xs',
-    rounded: 'xl',
-    horizontal: false,
-  });
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
 
   // Playground state
   readonly selectedVariant = signal<CardVariant>('default');

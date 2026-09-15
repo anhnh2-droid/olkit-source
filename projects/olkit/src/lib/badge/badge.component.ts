@@ -67,7 +67,16 @@ export class OlBadge {
   readonly dismiss = output<MouseEvent>();
 
   readonly normalizedTheme = computed<string>(() => {
-    const raw = (this.theme() !== 'gray' ? this.theme() : this.color()).toLowerCase();
+    // `theme` và `color` đều khai mặc định 'gray', nhưng Angular CHỈ dùng giá
+    // trị mặc định khi input không được bind — bind ra `undefined` thì đè mất.
+    // Playground `/badge` bind `[theme]="$any(pgState()['theme'])"` với
+    // `pgState` thiếu khoá `color`, nên `.toLowerCase()` nổ ngay lúc tải trang.
+    //
+    // Giữ nguyên ý cũ — "theme thắng trừ khi nó là giá trị mặc định" — nhưng
+    // chặn undefined ở cả hai nhánh.
+    const t = this.theme();
+    const c = this.color();
+    const raw = (t && t !== 'gray' ? t : (c ?? 'gray')).toLowerCase();
     switch (raw) {
       case 'red':
         return 'danger';

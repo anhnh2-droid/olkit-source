@@ -73,3 +73,41 @@ describe('OlTextarea — viền loại trừ theo state', () => {
     }
   });
 });
+
+describe('OlTextarea — value undefined không làm nổ onSubmit (BUG-009)', () => {
+  /**
+   * Cùng lớp lỗi với `ol-badge`: `value` khai mặc định `''`, nhưng bind
+   * `[value]="undefined"` đè mất giá trị mặc định (Angular chỉ dùng default
+   * khi input KHÔNG được bind), rồi `.trim()` ném.
+   *
+   * Chưa nổ trên docs vì `/forms` không bind `value` từ playground — nhưng
+   * consumer bind là nổ ngay.
+   */
+  it('gọi onSubmit với value undefined không ném', () => {
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', undefined);
+    f.detectChanges();
+    expect(() => f.componentInstance.onSubmit()).not.toThrow();
+  });
+
+  it('value undefined thì KHÔNG phát submitComment', () => {
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', undefined);
+    f.detectChanges();
+    let phat = 0;
+    f.componentInstance.submitComment.subscribe(() => phat++);
+    f.componentInstance.onSubmit();
+    expect(phat).toBe(0);
+  });
+
+  it('ĐỐI CHỨNG DƯƠNG: có chữ thì vẫn phát bình thường', () => {
+    // Thiếu mục này thì một cài đặt "không bao giờ phát" cũng làm mục trên xanh.
+    const f = TestBed.createComponent(OlTextarea);
+    f.componentRef.setInput('value', 'Bài làm của em');
+    f.detectChanges();
+    const ra: string[] = [];
+    f.componentInstance.submitComment.subscribe((v) => ra.push(v));
+    f.componentInstance.onSubmit();
+    expect(ra).toEqual(['Bài làm của em']);
+  });
+});
