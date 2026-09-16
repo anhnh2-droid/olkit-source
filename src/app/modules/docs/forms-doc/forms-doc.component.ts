@@ -199,6 +199,24 @@ export class FormsDocComponent {
    *  TRƯỚC 2026-09-16 không trang docs nào render — người dùng `@edmicro/olkit`
    *  không có cách nào biết chúng tồn tại. Mã mẫu thì đã viết sẵn từ lâu mà
    *  không demo nào nối vào. */
+  /** `ol-select` và `ol-textarea` KHÔNG có trang docs riêng và trước
+   *  2026-09-16 chỉ xuất hiện lồng trong demo "Form thực tế" — không ai thấy
+   *  được các cỡ, trạng thái hay hộp bình luận của chúng. Mã mẫu
+   *  `selectDropdownCode` (32 dòng) và `textareaCode` đã viết sẵn từ lâu mà
+   *  không demo nào nối vào. */
+  /** Ba mã mẫu `inputIconsAddonsCode` · `addOnIconCode` · `phoneInputCode`
+   *  đã viết sẵn nhưng không demo nào nối vào, và đo DOM thì nội dung chúng
+   *  dạy CHƯA demo nào phủ: demo 3 có prefix mà không có icon trái, demo 4 có
+   *  nút tìm mà 0 `ol-input` và 0 `ol-select`. */
+  readonly hoSoVal = signal<string>('');
+  readonly timKiemVal = signal<string>('');
+  readonly phoneVal = signal<string>('');
+
+  readonly khoiThi = signal<string>('A01');
+  readonly mucTieu = signal<string>('9');
+  readonly hinhThuc = signal<string>('online');
+  readonly phanHoi = signal<string>('');
+
   readonly richContent = signal<string>(
     'Kế hoạch ôn tập tuần này: luyện 2 đề Toán, đọc lại chuyên đề dao động.',
   );

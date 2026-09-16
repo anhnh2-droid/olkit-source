@@ -103,6 +103,7 @@
   title="1. Ma Trận Kích Thước & Trạng Thái Nhập Liệu (Figma Specs)"
   description="Bảng ma trận linh kiện Input chuẩn Figma gồm các kích thước (sm 32px, md 40px, lg 48px) x các trạng thái (Placeholder, Đang gõ chữ Focus, Đã nhập đầy đủ, Vô hiệu hóa) kèm Icon trái / phải."
   [htmlCode]="inputSizesCode"
+  [tsCode]="inputSizesTs"
 >
   <div class="overflow-x-auto pb-4">
     <div class="min-w-212.5 space-y-3">
@@ -170,6 +171,7 @@
   title="2. Trạng Thái Xác Thực Dữ Liệu (Validation & Feedback States)"
   description="Các trạng thái phản hồi trực quan: Mặc định, Focus, Đã điền, Chỉ đọc (Read-only), Vô hiệu hóa (Disabled), Thành công (Success #007A55) và Báo lỗi (Error #C70036)."
   [htmlCode]="inputStatesCode"
+  [tsCode]="inputStatesTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2">
     <ol-input
@@ -651,6 +653,128 @@
       placeholder="Nhập tên môn và nhấn Enter..."
       [(tags)]="sampleTags"
       helperText="Nhấn Enter hoặc dấu phẩy để thêm thẻ mới."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập kèm biểu tượng (leftIcon · addOnIcon)"
+  description="Biểu tượng đi qua ng-content, còn vị trí do cờ quyết định: leftIcon đặt icon TRONG ô, addOnIcon dựng thêm một hộp liền kề bên trái. Hai cờ khác nhau về khung nền, không chỉ về khoảng cách."
+  [htmlCode]="inputIconsAddonsCode"
+  [tsCode]="inputIconsAddonsTs"
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-input
+      label="Địa chỉ hòm thư"
+      placeholder="email@domain.com"
+      [leftIcon]="true"
+      [(value)]="emailVal"
+    >
+      <ol-icon name="letter" size="base" />
+    </ol-input>
+
+    <ol-input
+      label="Đường dẫn hồ sơ"
+      prefixText="https://onluyen.vn/u/"
+      placeholder="username"
+      [(value)]="hoSoVal"
+      helperText="prefixText dựng hộp chữ dính liền mép trái."
+    />
+
+    <ol-input
+      label="Tìm kiếm hồ sơ"
+      [addOnIcon]="true"
+      placeholder="Nhập từ khoá..."
+      [(value)]="timKiemVal"
+      helperText="addOnIcon dựng hộp biểu tượng riêng, có nền và viền."
+    >
+      <ol-icon name="magnifer" size="sm" />
+    </ol-input>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập số điện thoại (ghép ol-select + ol-input)"
+  description="Mã vùng và số thuê bao là hai component rời ghép lại, không phải một component riêng — nên nơi dùng tự chọn danh sách mã vùng."
+  [htmlCode]="phoneInputCode"
+  [tsCode]="phoneInputTs"
+>
+  <div class="flex max-w-md items-end gap-2 py-2">
+    <div class="w-32 shrink-0">
+      <ol-select
+        label="Mã vùng"
+        [(value)]="phoneCountryCode"
+        [options]="[
+          { label: '🇻🇳 +84', value: '+84' },
+          { label: '🇺🇸 +1', value: '+1' },
+          { label: '🇯🇵 +81', value: '+81' },
+        ]"
+      />
+    </div>
+    <div class="flex-1">
+      <ol-input label="Số điện thoại" placeholder="912 345 678" [(value)]="phoneVal" />
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô chọn (ol-select) — ba cỡ"
+  description="Ô chọn một giá trị từ danh sách. Ba cỡ sm · base · lg khác nhau ở chiều cao và cỡ chữ; danh sách đi qua input options dạng { label, value }."
+  [htmlCode]="selectDropdownCode"
+  [tsCode]="selectDropdownTs"
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-select
+      label="Khối thi (sm)"
+      size="sm"
+      [(value)]="khoiThi"
+      [options]="[
+        { label: 'Khối A00 (Toán, Lý, Hoá)', value: 'A00' },
+        { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' },
+      ]"
+    />
+    <ol-select
+      label="Mục tiêu điểm số (base)"
+      [(value)]="mucTieu"
+      [options]="[
+        { label: 'Mục tiêu 8+ điểm', value: '8' },
+        { label: 'Mục tiêu 9+ điểm', value: '9' },
+      ]"
+      helperText="Cỡ base là mặc định."
+    />
+    <ol-select
+      label="Hình thức học (lg)"
+      size="lg"
+      [(value)]="hinhThuc"
+      [options]="[
+        { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
+        { label: 'Kèm 1-1 cùng gia sư', value: '1on1' },
+      ]"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập nhiều dòng (ol-textarea)"
+  description="Ô nhập văn bản dài. Bật commentBox để có thanh công cụ và nút gửi — khi đó component phát (submitComment) thay vì chỉ giữ giá trị."
+  [htmlCode]="textareaCode"
+  [tsCode]="textareaTs"
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-textarea
+      label="Ý kiến phản hồi"
+      placeholder="Nhập nhận xét hoặc câu hỏi của bạn..."
+      [rows]="4"
+      [(value)]="phanHoi"
+      [maxLength]="300"
+      [showCharCount]="true"
+      helperText="Phản hồi của bạn giúp chúng tôi hoàn thiện hơn."
+    />
+    <ol-textarea
+      [commentBox]="true"
+      placeholder="Viết bình luận hoặc trao đổi với giáo viên..."
+      [rows]="3"
+      (submitComment)="onPostComment($event)"
     />
   </div>
 </app-doc-example>
