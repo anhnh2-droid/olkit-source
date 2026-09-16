@@ -14,6 +14,36 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-chart"
+  description="Đổi kiểu biểu đồ để xem 19 dạng. Dữ liệu mẫu tự đổi theo kiểu — mỗi kiểu ăn một nguồn khác nhau."
+  tag="ol-chart"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-chart
+    [type]="$any(pgState()['type'])"
+    [title]="$any(pgState()['title'])"
+    [subtitle]="$any(pgState()['subtitle'])"
+    [height]="$any(pgState()['height'])"
+    [showLegend]="$any(pgState()['showLegend'])"
+    [showGrid]="$any(pgState()['showGrid'])"
+    [xAxisTitle]="$any(pgState()['xAxisTitle'])"
+    [yAxisTitle]="$any(pgState()['yAxisTitle'])"
+    [unit]="$any(pgState()['unit'])"
+    [value]="$any(pgState()['value'])"
+    [max]="$any(pgState()['max'])"
+    [headingLevel]="$any(pgState()['headingLevel'])"
+    [categories]="pgCategories()"
+    [series]="pgSeries()"
+    [dataPoints]="pgDataPoints()"
+    [indicators]="pgIndicators()"
+    [scatterSeries]="pgScatter()"
+    [heatmapData]="pgHeatmap()"
+    [boxplotData]="pgBoxplot()"
+  />
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Biểu đồ trực quan hoá số liệu."
   [nenDung]="[

@@ -14,6 +14,27 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-datepicker"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-datepicker"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-datepicker
+    [size]="$any(pgState()['size'])"
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [format]="$any(pgState()['format'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [required]="$any(pgState()['required'])"
+    [clearable]="$any(pgState()['clearable'])"
+    [showFooter]="$any(pgState()['showFooter'])"
+    [inline]="$any(pgState()['inline'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Chọn ngày từ lịch, tránh gõ sai định dạng."
   [nenDung]="[

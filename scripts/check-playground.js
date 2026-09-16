@@ -76,6 +76,15 @@ const NGUONG = {
   //                 chỉ một dạng); `avatar` là URL ảnh
   'rating-doc': 2, // `name` chỉ là thuộc tính form của radio, mà radio chỉ có ở
   //                 type="radio-input"; `value` là dữ liệu hai chiều
+  // Bảy nguồn dữ liệu của biểu đồ: mỗi KIỂU ăn một nguồn khác nhau (bar đọc
+  // `series`, pie đọc `dataPoints`, radar đọc `indicators`…). Không dựng được
+  // bằng ô điều khiển. Playground dùng dữ liệu tĩnh có sẵn trong trang và TỰ
+  // ĐỔI nguồn theo kiểu đang chọn — xem `pgSeries`/`pgDataPoints`… ở chart-doc.
+  'chart-doc': 7,
+  // Sáu thứ đều là ngày tháng / mảng ngày: `value` là `Date | null` hai chiều,
+  // còn minDate · maxDate · daysDisabled · datesDisabled · datesEnabled là dữ
+  // liệu miền hợp lệ. Trang đã có ví dụ riêng cho từng cái.
+  'datepicker-doc': 6,
 };
 
 const doc = (p) => fs.readFileSync(p, 'utf8');

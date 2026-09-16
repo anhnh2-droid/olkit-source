@@ -13,6 +13,10 @@ import {
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import {
   DocApiProperty,
   DocApiEvent,
   DocApiTableComponent,
@@ -29,6 +33,7 @@ import {
     OlDateRangePicker,
     OlIcon,
     DocExampleComponent,
+    DocPlaygroundComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
@@ -37,6 +42,61 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatepickerDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'size',
+      label: 'Cỡ',
+      type: 'select',
+      options: ['sm', 'base', 'lg'],
+      value: 'base',
+      default: 'base',
+    },
+    { name: 'label', label: 'Nhãn', type: 'text', value: 'Ngày sinh', default: '' },
+    {
+      name: 'placeholder',
+      label: 'Gợi ý trống',
+      type: 'text',
+      value: 'Chọn ngày',
+      default: 'Chọn ngày',
+    },
+    {
+      name: 'format',
+      label: 'Định dạng',
+      type: 'select',
+      options: ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
+      value: 'DD/MM/YYYY',
+      default: 'DD/MM/YYYY',
+    },
+    { name: 'helperText', label: 'Chữ gợi ý', type: 'text', value: '', default: '' },
+    { name: 'required', label: 'Bắt buộc', type: 'boolean', value: false, default: false },
+    { name: 'clearable', label: 'Cho xoá', type: 'boolean', value: true, default: true },
+    {
+      name: 'showFooter',
+      label: 'Hiện chân lịch',
+      type: 'boolean',
+      value: true,
+      default: true,
+      hint: 'Hàng nút Hôm nay / Xoá dưới đáy bảng lịch.',
+    },
+    {
+      name: 'inline',
+      label: 'Lịch mở sẵn',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Vẽ thẳng bảng lịch thay vì ô nhập bung popup.',
+    },
+    { name: 'disabled', label: 'Vô hiệu', type: 'boolean', value: false, default: false },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: khởi tạo rỗng thì lượt render
+   * đầu tiên mọi input nhận `undefined`.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
   // Live states for demos
   readonly singleDate = signal<Date | null>(new Date());
   readonly rangeDate = signal<DateRange | null>([new Date(2025, 5, 10), new Date(2025, 5, 20)]);
