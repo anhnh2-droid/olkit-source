@@ -439,23 +439,6 @@ export class MyComponent {
   }
 }`;
 
-  readonly addOnIconCode = `<!-- Add-on Icon Box -->
-<ol-input label="Tìm kiếm hồ sơ" [addOnIcon]="true" placeholder="Nhập từ khóa...">
-  <ol-icon name="magnifer" size="sm" />
-</ol-input>`;
-
-  readonly addOnIconTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlInput],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  searchKeyword = signal('');
-}`;
-
   readonly figmaAttachedCombinationsCode = `<!-- 1. Figma: Search with Category Dropdown + Attached Action Button -->
 <div class="flex items-center shadow-xs rounded-lg overflow-hidden border border-default">
   <button type="button" class="px-3.5 py-2 text-sm font-medium text-body bg-neutral-secondary border-e border-default hover:bg-neutral-tertiary flex items-center gap-1.5 shrink-0">
@@ -511,34 +494,6 @@ export class MyComponent {
     start: new Date(2026, 8, 1),
     end: new Date(2026, 8, 30)
   });
-}`;
-
-  readonly searchCombinationsCode = `<!-- Simple Search -->
-<ol-input placeholder="Tìm kiếm khóa học, đề thi..." [leftIcon]="true">
-  <ol-icon name="magnifer" size="sm" />
-</ol-input>
-
-<!-- Search with Submit Button -->
-<div class="flex items-center gap-3">
-  <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
-    <ol-icon name="magnifer" size="sm" />
-  </ol-input>
-  <ol-button color="brand" size="base">Tìm kiếm</ol-button>
-</div>`;
-
-  readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlButton } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlInput, OlButton],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  searchQuery = signal('');
-  onSearch(): void {
-    console.log('Searching for:', this.searchQuery());
-  }
 }`;
 
   readonly phoneInputCode = `<!-- Phone with Country Select -->
@@ -776,56 +731,6 @@ export class MyComponent {
   }
 }`;
 
-  readonly selectionControlsCode = `<!-- Checkbox -->
-<ol-checkbox label="Nhận thông báo bài học mới" [(checked)]="cbValue" />
-
-<!-- Radio Group -->
-<ol-radio name="examType" value="easy" label="Mức độ Cơ bản" [(selectedValue)]="selectedRadio" />
-<ol-radio name="examType" value="hard" label="Mức độ Nâng cao (9+)" [(selectedValue)]="selectedRadio" />
-
-<!-- Toggle Switch -->
-<ol-toggle label="Chế độ nền tối (Dark mode)" [(checked)]="darkModeVal" />
-
-<!-- Range Slider -->
-<ol-range [(value)]="volumeVal" [min]="0" [max]="100" />`;
-
-  readonly selectionControlsTs = `import { Component, signal } from '@angular/core';
-import { OlCheckbox, OlRadio, OlToggle, OlRange } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlCheckbox, OlRadio, OlToggle, OlRange],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  cbValue = signal(true);
-  selectedRadio = signal('hard');
-  darkModeVal = signal(false);
-  volumeVal = signal(75);
-}`;
-
-  readonly floatingLabelsCode = `<!-- Floating Label (Outlined) -->
-<ol-floating-label variant="outlined" label="Tên tài khoản (Outlined)" value="nguyen_van_a" />
-
-<!-- Floating Label (Filled) -->
-<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" value="contact@onluyen.vn" />
-
-<!-- Floating Label (Standard) -->
-<ol-floating-label variant="standard" label="Mật khẩu (Standard)" type="password" value="secret123" />`;
-
-  readonly floatingLabelsTs = `import { Component, signal } from '@angular/core';
-import { OlFloatingLabel } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlFloatingLabel],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  username = signal('nguyen_van_a');
-  email = signal('contact@onluyen.vn');
-}`;
-
   readonly richTextCode = `<!-- Rich Text Editor -->
 <ol-rich-text-editor
   label="Nội dung bài viết / Thảo luận"
@@ -900,6 +805,18 @@ export class MyComponent {
     console.log('Submitted form data:', this.contactForm().value());
   }
 }`;
+
+  // Đã xoá 8 chuỗi mã mẫu chết (2026-09-16) — không chuỗi nào được demo nào
+  // nối vào, và nội dung chúng dạy đều đã có chỗ khác phủ:
+  //
+  //   addOnIconCode · addOnIconTs
+  //     nội dung đã nằm trong demo "Ô nhập kèm biểu tượng"
+  //   searchCombinationsCode · searchCombinationsTs
+  //     ô tìm kiếm = ol-input + [leftIcon] + ol-icon, demo "Ô nhập kèm biểu tượng" đã dạy đúng cơ chế đó; phần xếp cạnh nút là bố cục Tailwind thường
+  //   selectionControlsCode · selectionControlsTs
+  //     ol-checkbox/ol-radio/ol-toggle/ol-range đều có trang riêng
+  //   floatingLabelsCode · floatingLabelsTs
+  //     ol-floating-label có trang riêng /floating-label
 
   readonly inputApiProperties: DocApiProperty[] = [
     {

@@ -39,10 +39,19 @@ const PROGRESS_BAR_CLASSES: Record<string, string> = {
   neutral: 'bg-neutral-quaternary',
 };
 
+/**
+ * `exclamation-circle` và `exclamation-triangle` KHÔNG tồn tại trong bất kỳ
+ * registry nào (tra 4 bộ, 13.179 khoá). Icon không tra được thì
+ * `OlIconService` rơi về mặc định, nên toast lỗi hiện DẤU TÍCH — sai nghĩa
+ * hoàn toàn, tệ hơn cả icon trống. Đo /toast (2026-09-16): toast
+ * `type: 'danger'` render `check-circle`.
+ *
+ * Dùng đúng cặp mà `ol-alert` đã dùng: `danger-circle` / `danger-triangle`.
+ */
 const AUTO_ICONS: Record<string, string> = {
   success: 'check-circle',
-  danger: 'exclamation-circle',
-  warning: 'exclamation-triangle',
+  danger: 'danger-circle',
+  warning: 'danger-triangle',
   info: 'info-circle',
   neutral: 'info-circle',
 };

@@ -302,15 +302,21 @@ if (!luotGoi.length) {
  * `danger-circle`/`danger-triangle`, cả hai có thật trong registry. Đo DOM
  * trang `/alerts` xác nhận **21/54 `ol-icon` rỗng -> 0/54**.
  *
- * `ol-toast` GIỮ NGUYÊN hai tên đó, và đây KHÔNG phải nợ. Nó không gọi
- * `ol-icon`: template dựng svg nội tuyến bằng `@switch (iconName())` khớp theo
- * tên chuỗi, không tra registry lần nào. Đo thật trên `/toast`: 6 toast hiện
- * ra, **0 `ol-icon`, 6 svg nội tuyến, cả 6 đều vẽ được hình**. Đổi sang tên
- * registry sẽ làm rơi hết `@case` và bẻ gãy thứ đang chạy.
+ * MIỄN TRỪ ĐÃ GỠ (2026-09-16) — căn cứ của nó KHÔNG CÒN ĐÚNG.
+ *
+ * Chú thích cũ nói `ol-toast` dựng svg nội tuyến bằng `@switch (iconName())`
+ * nên không tra registry. Đọc template hôm nay thì không có `@switch` nào cho
+ * icon: nó khoá cứng `<ol-icon name="check-circle">`, còn `iconName()` và
+ * `iconClasses()` là MÃ CHẾT (html tham chiếu 0 lần). Hệ quả: mọi toast — kể
+ * cả lỗi và cảnh báo — đều hiện DẤU TÍCH.
+ *
+ * Đã sửa template dùng `[name]="iconName()"`, và `AUTO_ICONS` đổi sang
+ * `danger-circle`/`danger-triangle` (có thật trong registry, cùng cặp
+ * `ol-alert` dùng). Guard nay gác được cả bảng tra của toast.
  *
  * Danh sách này chỉ được RÚT NGẮN, và mỗi mục phải kèm lý do đo được.
  */
-const BO_QUA_TOAST_NHAN_SWITCH = new Set(['exclamation-circle', 'exclamation-triangle']);
+const BO_QUA_TOAST_NHAN_SWITCH = new Set();
 
 const ma = luotGoi.filter(
   (g) =>

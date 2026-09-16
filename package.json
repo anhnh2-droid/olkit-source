@@ -22,6 +22,7 @@
     "check:playground": "node scripts/check-playground.js",
     "check:goi": "node scripts/check-goi.js",
     "check:input-chet": "node scripts/check-input-chet.js",
+    "check:computed-chet": "node scripts/check-computed-chet.js",
     "check:nut-nhan": "node scripts/check-nut-khong-nhan.js",
     "check:input-undefined": "node scripts/check-input-undefined.js",
     "check:bang-api": "node scripts/check-bang-api.js",
