@@ -362,9 +362,10 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() > 1 ? bedroomsCount() - 1 : 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
+          aria-label="Giảm số phòng"
         >
-          -
+          <ol-icon name="minus" size="xs" />
         </button>
         <div class="flex-1 -ms-px py-1 px-3 text-center bg-neutral-secondary border border-default">
           <div class="text-sm font-bold text-heading">{{ bedroomsCount() }}</div>
@@ -373,9 +374,10 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() + 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 -ms-px"
+          aria-label="Tăng số phòng"
         >
-          +
+          <ol-icon name="plus" size="xs" />
         </button>
       </div>
       <p class="mt-1.5 text-xs text-body-subtle">Phù hợp đặt phòng thi hoặc phòng học nhóm</p>
