@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
  * Một hàng dữ liệu trong `ol-table`, mang được 5 trạng thái của Figma
  * `ol-table-row` (trục `Trạng thái`, đọc 2026-09-16):
  *
- *   Mặc định  nền `bg-white`                    · viền dưới `border-default-subtle`
+ *   Mặc định  nền `bg-neutral-primary`          · viền dưới `border-default-subtle`
  *   Sọc       nền `bg-neutral-secondary-medium` (#f9fafb)
  *   Di chuột  nền `bg-neutral-tertiary`         (#f3f4f6)
  *   Đã chọn   nền `bg-brand-softer`             (#f5f8ff)
@@ -58,7 +58,12 @@ export class OlTableRow {
     // Thứ tự quan trọng: Đã chọn thắng Sọc, Vô hiệu thắng cả hai về tương tác.
     if (this.selected()) cls.push('bg-brand-softer');
     else if (this.striped()) cls.push('bg-neutral-secondary-medium');
-    else cls.push('bg-white-surface');
+    // `bg-white-surface` ánh xạ `--bg-white`, khai `var(--color-white)` ở CẢ HAI
+    // chế độ — trắng cứng theo thiết kế. Hàng giữ nguyên trắng khi bật chế độ
+    // tối trong khi chữ đã sáng lên: đo /table ra tương phản 2,6 (ngưỡng 4,5).
+    // `bg-neutral-primary` ánh xạ `--bg-primary` nên đổi sang gray-950; đây
+    // cũng là nền 143 chỗ khác trong thư viện đang dùng.
+    else cls.push('bg-neutral-primary');
 
     if (this.disabled()) {
       // Figma ghi 0,55 nhưng thang Tailwind chỉ có 50 và 60; `opacity-50` là

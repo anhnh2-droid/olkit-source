@@ -73,9 +73,15 @@ describe('OlTableRow', () => {
     }
   });
 
-  it('mặc định: nền trắng, có viền dưới', () => {
+  /**
+   * Nền phải là token ĐỔI THEO CHẾ ĐỘ. `bg-white-surface` ánh xạ `--bg-white`
+   * = `var(--color-white)` ở cả hai chế độ, nên hàng vẫn trắng khi bật chế độ
+   * tối còn chữ đã sáng — đo /table ra tương phản 2,6 (ngưỡng WCAG 4,5).
+   */
+  it('mặc định: nền theo token đổi được chế độ, có viền dưới', () => {
     const cls = [...rows()[0].classList];
-    expect(cls).toContain('bg-white-surface');
+    expect(cls).toContain('bg-neutral-primary');
+    expect(cls).not.toContain('bg-white-surface');
     expect(cls).toContain('border-b');
     expect(cls).toContain('border-default-subtle');
   });

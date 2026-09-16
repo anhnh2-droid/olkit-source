@@ -59,9 +59,11 @@
         (click)="togglePreviewDark()"
         [attr.aria-pressed]="previewDark()"
         [attr.title]="previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'"
-        class="inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer"
-        [class.bg-neutral-tertiary]="previewDark()"
-        [class.text-heading]="previewDark()"
+        [class]="
+          previewDark()
+            ? 'inline-flex size-7 items-center justify-center rounded-base border border-default bg-neutral-tertiary text-heading transition-colors cursor-pointer'
+            : 'inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer'
+        "
       >
         <ol-icon [name]="previewDark() ? 'sun' : 'moon'" size="sm" />
       </button>
@@ -192,7 +194,7 @@
             @for (line of codeLines(); track line.number) {
               <tr class="hover:bg-gray-800/30 group">
                 <td
-                  class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono"
+                  class="w-8 pr-4 text-right text-gray-400 group-hover:text-gray-200 select-none align-top text-[11px] font-mono"
                 >
                   {{ line.number }}
                 </td>

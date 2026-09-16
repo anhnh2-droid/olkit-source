@@ -270,9 +270,11 @@ export class FilterGroupDemoComponent {
     <button
       type="button"
       (click)="setPage(p)"
-      [class.bg-neutral-secondary]="selectedPage() === p"
-      [class.font-semibold]="selectedPage() === p"
-      class="w-9 h-9 flex items-center justify-center text-sm border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary"
+      [class]="
+        selectedPage() === p
+          ? 'w-9 h-9 flex items-center justify-center text-sm border border-default bg-brand-softer font-semibold text-fg-brand'
+          : 'w-9 h-9 flex items-center justify-center text-sm border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary'
+      "
     >
       {{ p }}
     </button>

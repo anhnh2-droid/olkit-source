@@ -17,6 +17,7 @@
     "check:radius:docs": "node scripts/check-radius-docs.js",
     "check:api:days": "node scripts/check-api-day-du.js",
     "check:binding": "node scripts/check-binding-trung.js",
+    "check:class-de": "node scripts/check-class-de-nhau.js",
     "check:thu-tu": "node scripts/check-thu-tu-trang.js",
     "check:playground": "node scripts/check-playground.js",
     "check:goi": "node scripts/check-goi.js",
