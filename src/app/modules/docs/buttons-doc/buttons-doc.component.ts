@@ -170,6 +170,19 @@ import { OlDownloadAppButton } from '@edmicro/olkit';
 })
 export class DownloadAppDemoComponent {}`;
 
+  /** Cặp HTML của `buttonInteractiveTs` — chuỗi Ts đã viết sẵn từ lâu mà demo
+   *  không nối vào, nên demo 12 là demo DUY NHẤT của trang không có khối mã để
+   *  người đọc copy. */
+  readonly buttonInteractiveCode = `<!-- Nút có trạng thái đang tải -->
+<ol-button color="brand" [loading]="isLoading()" (click)="toggleLoading()">
+  {{ isLoading() ? 'Đang tải dữ liệu...' : 'Bấm để thử Loading' }}
+</ol-button>
+
+<!-- Bắt sự kiện bấm -->
+<ol-button color="success" (click)="incrementClick()">
+  Đã bấm: {{ clickCount() }} lần
+</ol-button>`;
+
   readonly buttonInteractiveTs = `import { Component, signal } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
 

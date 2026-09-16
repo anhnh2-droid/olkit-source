@@ -127,7 +127,7 @@
   title="3. Half-star Rating (Đánh giá nửa sao)"
   description="Hỗ trợ hiển thị điểm số chính xác hơn với nửa sao (ví dụ: 4.5 sao)."
   [htmlCode]="halfStarCode"
-  [tsCode]="interactiveTs"
+  [tsCode]="halfStarTs"
 >
   <div class="flex items-center gap-2 py-2">
     <ol-rating [rating]="4.5" [max]="5" />
@@ -140,7 +140,7 @@
   title="4. Rating with Count/Reviews (Kèm số lượt đánh giá)"
   description="Hiển thị điểm đánh giá kèm tổng số lượt đánh giá và tỷ lệ phần trăm hài lòng."
   [htmlCode]="withCountCode"
-  [tsCode]="readonlyTs"
+  [tsCode]="withCountTs"
 >
   <div class="space-y-4 py-2">
     <!-- Compact format -->
@@ -208,7 +208,7 @@
   title="6. Emoji Rating (Đánh giá bằng emoji)"
   description="Phương án thay thế cho ngôi sao, sử dụng emoji để đánh giá mức độ khó hoặc cảm xúc."
   [htmlCode]="emojiRatingCode"
-  [tsCode]="interactiveTs"
+  [tsCode]="emojiRatingTs"
 >
   <div class="space-y-3 py-2">
     <div class="text-sm font-semibold text-heading mb-2">Đánh giá mức độ khó của bài tập này:</div>
@@ -257,7 +257,7 @@
   title="Bonus: Course Review Card (Thẻ đánh giá khóa học)"
   description="Mẫu bố cục đầy đủ hiển thị đánh giá chất lượng khóa học với tên giáo viên và tỷ lệ hài lòng."
   [htmlCode]="courseReviewCardCode"
-  [tsCode]="readonlyTs"
+  [tsCode]="courseReviewCardTs"
 >
   <div class="py-2">
     <div class="p-4 bg-neutral-secondary border border-default rounded-md max-w-md space-y-3">
