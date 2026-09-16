@@ -212,6 +212,10 @@ export class FormsDocComponent {
   readonly timKiemVal = signal<string>('');
   readonly phoneVal = signal<string>('');
 
+  readonly soVe = signal<number>(2);
+  readonly soPhut = signal<number>(30);
+  readonly soLuot = signal<number>(1);
+
   readonly khoiThi = signal<string>('A01');
   readonly mucTieu = signal<string>('9');
   readonly hinhThuc = signal<string>('online');
@@ -666,6 +670,95 @@ import { OlLabel, OlHelper, OlAvatar } from '@edmicro/olkit';
   templateUrl: './my-component.html',
 })
 export class MyComponent {}`;
+
+  readonly counterTypeCode = `<!-- Inline: nhãn nằm CẠNH khối, không nằm trên -->
+<ol-input-counter label="Số vé" [inline]="true" [(value)]="soVe" [min]="1" [max]="10" />
+
+<!-- Ghost: bỏ nền, viền và đổ bóng — dùng khi đã có khung bao ngoài -->
+<ol-input-counter label="Số phút" [ghost]="true" [(value)]="soPhut" [step]="5" />
+
+<!-- One button: chỉ nút tăng, dùng cho "thêm vào giỏ" -->
+<ol-input-counter label="Số lượt thi thử" [oneButton]="true" [(value)]="soLuot" [max]="5" />`;
+
+  readonly counterTypeTs = `import { Component, signal } from '@angular/core';
+import { OlInputCounter } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlInputCounter],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {
+  readonly soVe = signal(2);
+  readonly soPhut = signal(30);
+  readonly soLuot = signal(1);
+}`;
+
+  readonly inputCounterApiProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'number',
+      default: '0',
+      description: 'Giá trị hiện tại, ràng buộc hai chiều.',
+    },
+    {
+      name: 'min',
+      type: 'number',
+      default: '0',
+      description: 'Chặn dưới — nút giảm tự khoá khi chạm.',
+    },
+    {
+      name: 'max',
+      type: 'number',
+      default: '100',
+      description: 'Chặn trên — nút tăng tự khoá khi chạm.',
+    },
+    { name: 'step', type: 'number', default: '1', description: 'Bước nhảy mỗi lần bấm.' },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
+      description:
+        'Cỡ khối. Figma không có trục Size cho component này — đây là mở rộng của thư viện.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Khoá cả hai nút và ô nhập.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn phía trên khối, hoặc bên cạnh khi bật inline.',
+    },
+    { name: 'helperText', type: 'string', default: "''", description: 'Chữ gợi ý dưới khối.' },
+    {
+      name: 'inline',
+      type: 'boolean',
+      default: 'false',
+      description: 'Nhãn nằm CẠNH khối thay vì phía trên (Figma Type=Inline).',
+    },
+    {
+      name: 'ghost',
+      type: 'boolean',
+      default: 'false',
+      description: 'Bỏ nền, viền và đổ bóng của khối (Figma Type=Ghost input).',
+    },
+    {
+      name: 'oneButton',
+      type: 'boolean',
+      default: 'false',
+      description: 'Chỉ hiện nút tăng, bỏ nút giảm (Figma Type=One button).',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập; bỏ trống thì tự sinh và nối với nhãn.',
+    },
+  ];
 
   readonly stepperCounterCode = `<!-- Stepper Quantity Counter -->
 <ol-input-counter

@@ -121,4 +121,78 @@ describe('OlInputCounter', () => {
     expect(label.getAttribute('for')).toBe(input().id);
     expect(input().id).toBeTruthy();
   });
+
+  /**
+   * Ba cờ khớp trục `Type` của Figma (13 Type, đọc 2026-09-16). Phần lớn Type
+   * chỉ khác BỀ RỘNG nên không cần input — `With buttons` 144px ·
+   * `Stacked placeholder` 192px · `With spaced buttons` 320px đều là một ô hai
+   * nút. Ba cái dưới đây khác CẤU TRÚC thật, đo từ Figma:
+   *
+   *   Inline        variant HORIZONTAL, nhãn cạnh khối
+   *   Ghost input   ô nhập không nền không viền, gap 0 thay vì -1
+   *   One button    một nút thay vì hai
+   */
+  describe('ba Type của Figma', () => {
+    // Khối nút+ô là CHA của <input>, không phải `div > div` — vỏ ngoài cũng
+    // khớp selector đó nên bản đầu lấy nhầm và test đỏ trên mã đúng.
+    const khoi = () => (el.querySelector('input') as HTMLElement).parentElement!;
+
+    it('inline: vỏ xếp NGANG, nhãn bỏ margin dưới', () => {
+      setInputs({ label: 'Số lượng', inline: true });
+      const vo = el.firstElementChild as HTMLElement;
+      expect([...vo.classList]).toContain('flex');
+      expect([...vo.classList]).toContain('items-center');
+      const label = el.querySelector('label') as HTMLElement;
+      expect([...label.classList]).toContain('shrink-0');
+      expect([...label.classList]).not.toContain('mb-1.5');
+    });
+
+    it('mặc định: vỏ xếp DỌC, nhãn có margin dưới', () => {
+      setInputs({ label: 'Số lượng' });
+      const vo = el.firstElementChild as HTMLElement;
+      expect([...vo.classList]).toContain('w-full');
+      expect([...vo.classList]).not.toContain('flex');
+      expect([...(el.querySelector('label') as HTMLElement).classList]).toContain('mb-1.5');
+    });
+
+    it('ghost: khối bỏ nền, viền và đổ bóng', () => {
+      setInputs({ ghost: true });
+      const cls = [...khoi().classList];
+      expect(cls).not.toContain('border');
+      expect(cls).not.toContain('bg-neutral-primary');
+      expect(cls).not.toContain('shadow-xs');
+    });
+
+    it('mặc định: khối CÓ nền, viền và đổ bóng', () => {
+      setInputs({});
+      const cls = [...khoi().classList];
+      expect(cls).toContain('border');
+      expect(cls).toContain('bg-neutral-primary');
+      expect(cls).toContain('shadow-xs');
+    });
+
+    it('oneButton: chỉ còn nút tăng', () => {
+      setInputs({ oneButton: true });
+      const nut = el.querySelectorAll('button');
+      expect(nut.length).toBe(1);
+      expect(nut[0].getAttribute('aria-label')).toBe('Tăng giá trị');
+    });
+
+    it('mặc định: đủ hai nút', () => {
+      setInputs({});
+      expect(el.querySelectorAll('button').length).toBe(2);
+    });
+
+    /**
+     * `oneButton` bỏ nút GIẢM nên các helper `decrementButton()` ở đầu file
+     * (lấy `buttons[0]`) sẽ trỏ nhầm sang nút tăng. Khoá lại để ai sửa template
+     * biết thứ tự nút là hợp đồng.
+     */
+    it('thứ tự nút: giảm trước, tăng sau', () => {
+      setInputs({});
+      const nut = el.querySelectorAll('button');
+      expect(nut[0].getAttribute('aria-label')).toBe('Giảm giá trị');
+      expect(nut[1].getAttribute('aria-label')).toBe('Tăng giá trị');
+    });
+  });
 });

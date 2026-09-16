@@ -720,6 +720,35 @@
 </app-doc-example>
 
 <app-doc-example
+  title="Bộ đếm — ba biến thể Figma (inline · ghost · oneButton)"
+  description="Figma ol-input-counter có 13 Type, phần lớn chỉ khác BỀ RỘNG nên dùng chung một component. Ba cái dưới đây khác cấu trúc thật nên có cờ riêng."
+  [htmlCode]="counterTypeCode"
+  [tsCode]="counterTypeTs"
+>
+  <div class="flex max-w-xl flex-col gap-5 py-2">
+    <ol-input-counter label="Số vé" [inline]="true" [(value)]="soVe" [min]="1" [max]="10" />
+
+    <div class="rounded-md border border-default bg-neutral-secondary p-3">
+      <ol-input-counter
+        label="Số phút"
+        [ghost]="true"
+        [(value)]="soPhut"
+        [step]="5"
+        helperText="Ghost bỏ nền và viền — dùng khi đã có khung bao ngoài."
+      />
+    </div>
+
+    <ol-input-counter
+      label="Số lượt thi thử"
+      [oneButton]="true"
+      [(value)]="soLuot"
+      [max]="5"
+      helperText="Chỉ nút tăng — dùng cho thao tác kiểu thêm vào giỏ."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
   title="Ô chọn (ol-select) — ba cỡ"
   description="Ô chọn một giá trị từ danh sách. Ba cỡ sm · base · lg khác nhau ở chiều cao và cỡ chữ; danh sách đi qua input options dạng { label, value }."
   [htmlCode]="selectDropdownCode"
@@ -812,6 +841,11 @@
         <ol-input [state]="$any(trangThai)" [size]="$any(co)" label="Nhãn" placeholder="Nhập…" />
       </ng-template>
     </app-doc-variant-matrix>
+
+    <app-doc-api-table
+      componentName="OlInputCounter (ol-input-counter)"
+      [properties]="inputCounterApiProperties"
+    />
 
     <app-doc-api-table componentName="OlInput (ol-input)" [properties]="inputApiProperties" />
   </div>

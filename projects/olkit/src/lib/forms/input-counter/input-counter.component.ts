@@ -47,6 +47,48 @@ export class OlInputCounter {
   readonly helperText = input<string>('');
   readonly id = input<string>('');
 
+  /**
+   * Ba cờ dưới đây khớp trục `Type` của Figma `ol-input-counter` (13 Type,
+   * đọc 2026-09-16). Phần lớn Type chỉ khác BỀ RỘNG nên không cần input —
+   * `With buttons` 144px · `Stacked placeholder` 192px · `With spaced buttons`
+   * 320px đều là một ô hai nút. Ba cái này thì khác CẤU TRÚC thật:
+   *
+   *   Inline        variant HORIZONTAL — nhãn nằm CẠNH khối, không nằm trên
+   *   Ghost input   ô nhập không nền không viền, khối gap 0 thay vì -1
+   *   One button    một nút bên phải thay vì hai
+   */
+
+  /** Nhãn nằm cạnh khối thay vì phía trên (Figma Type=Inline). */
+  readonly inline = input<boolean>(false);
+
+  /** Bỏ nền và viền của khối (Figma Type=Ghost input). */
+  readonly ghost = input<boolean>(false);
+
+  /** Chỉ hiện nút tăng, bỏ nút giảm (Figma Type=One button). */
+  readonly oneButton = input<boolean>(false);
+
+  /** Vỏ ngoài: `inline` xếp ngang, mặc định xếp dọc. */
+  protected readonly wrapperClasses = computed(() =>
+    this.inline() ? 'flex w-full items-center gap-3' : 'w-full',
+  );
+
+  /** Nhãn: `inline` bỏ margin dưới vì nó nằm cạnh, không nằm trên. */
+  protected readonly labelClasses = computed(() =>
+    this.inline()
+      ? 'shrink-0 text-sm font-medium text-heading'
+      : 'block mb-1.5 text-sm font-medium text-heading',
+  );
+
+  /** Khối nút+ô: `ghost` bỏ nền, viền và đổ bóng. */
+  protected readonly groupClasses = computed(() =>
+    this.ghost()
+      ? 'relative inline-flex items-center overflow-hidden'
+      : 'relative inline-flex items-center rounded-md shadow-xs border border-default bg-neutral-primary overflow-hidden',
+  );
+
+  /** Nút trong chế độ `ghost` cũng phải bỏ nền và đường ngăn. */
+  protected readonly ghostNut = computed(() => (this.ghost() ? 'bg-transparent border-0' : ''));
+
   increment(): void {
     if (this.disabled()) return;
     const current = this.value() ?? 0;

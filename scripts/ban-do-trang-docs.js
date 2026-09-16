@@ -29,6 +29,7 @@ const TRANG_GOP = {
   ],
   'forms-doc': [
     'ol-input',
+    'ol-input-counter',
     'ol-toggle-input',
     'ol-select',
     'ol-textarea',
