@@ -94,6 +94,7 @@
   title="1. Kích thước (Avatar Sizes)"
   description="6 kích cỡ chuẩn thiết kế Figma: xs (18px), sm (24px), base (32px), lg (44px), xl (56px), 2xl (64px). Dùng xs/sm cho danh sách dày, base/md cho bảng & danh sách thông thường, xl/2xl cho hồ sơ cá nhân."
   [htmlCode]="sizesCode"
+  [tsCode]="commonTs"
 >
   <div class="flex flex-wrap items-end gap-6 p-2">
     <div class="flex flex-col items-center gap-2">
@@ -128,6 +129,7 @@
   title="2. Hình dạng (Shapes)"
   description="Mặc định là hình tròn (circle). Có thể chuyển sang hình bo góc vuông mềm (rounded) khi phù hợp với ngữ cảnh hiển thị thẻ hoặc avatar tổ chức."
   [htmlCode]="shapesCode"
+  [tsCode]="commonTs"
 >
   <div class="flex items-center gap-8 p-2">
     <div class="flex items-center gap-3">
@@ -152,6 +154,7 @@
   title="3. Chấm trạng thái hoạt động (Status Dots)"
   description="Chấm tròn nhỏ gắn ở góc dưới báo trạng thái hoạt động: Trực tuyến (Online: #007A55), Ngoại tuyến (Offline: #C70036), Tạm vắng/Chờ (Alternative: #D1D5DB). Kích thước chấm tự động đồng bộ theo kích cỡ avatar."
   [htmlCode]="statusCode"
+  [tsCode]="commonTs"
 >
   <div class="space-y-6 p-2">
     <!-- Variants of status -->
@@ -196,6 +199,7 @@
   title="4. Ảnh đại diện có nút gỡ bỏ (With Remove Button)"
   description="Dùng trong các ô chọn học sinh khi giao bài tập, thêm/bớt thành viên trong lớp học, danh sách tag người nhận thông báo. Cho phép bấm nút chữ 'X' để gỡ."
   [htmlCode]="removableCode"
+  [tsCode]="commonTs"
 >
   <div class="space-y-4 p-2">
     <div class="flex items-center justify-between">
@@ -257,6 +261,7 @@
   title="5. Chữ viết tắt & Biểu tượng thay thế (Placeholder / Initials)"
   description="Khi người dùng chưa cập nhật ảnh đại diện, hiển thị chữ viết tắt họ tên (ví dụ 'NH' cho Nguyễn Hoàng, 'BG' cho Bonnie Green) hoặc biểu tượng người dùng mặc định theo chuẩn Figma."
   [htmlCode]="initialsCode"
+  [tsCode]="commonTs"
 >
   <div class="space-y-6 p-2">
     <div class="flex flex-wrap items-end gap-6">
@@ -308,6 +313,7 @@
   title="6. Nhóm ảnh đại diện & Huy hiệu đếm (Avatar Group & Counter)"
   description="Xếp chồng nhiều avatar để thể hiện nhóm học sinh đã nộp bài, thành viên trong lớp hoặc người cùng xem đề. Hỗ trợ viền border cách ly tự động và nút đếm số lượng '+N'."
   [htmlCode]="groupCode"
+  [tsCode]="commonTs"
 >
   <div class="space-y-6 p-2">
     <!-- Group Large -->
@@ -362,6 +368,7 @@
   title="7. Ảnh đại diện kèm thông tin (Avatar with Label)"
   description="Ảnh đại diện đặt cạnh tên và dòng thông tin phụ (email, lớp, chức vụ) theo chuẩn component 'Avatar group label' trong Figma."
   [htmlCode]="labelCode"
+  [tsCode]="commonTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-2">
     <!-- Heading & Helper Type -->

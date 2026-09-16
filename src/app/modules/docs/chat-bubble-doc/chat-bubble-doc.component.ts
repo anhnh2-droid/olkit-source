@@ -314,16 +314,12 @@ export class ChatHistoryDemoComponent {
   ];
 }`;
 
-  readonly example4Ts = `import { Component } from '@angular/core';
-import { OlChatBubble } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-chat-dialog-demo',
-  standalone: true,
-  imports: [OlChatBubble],
-  templateUrl: './chat-dialog-demo.component.html'
-})
-export class ChatDialogDemoComponent {}`;
+  // `example4Ts` đã gỡ: mã mẫu MỒ CÔI. Dãy chuỗi `Code` nhảy từ 3 sang 5
+  // (không có `example4Code`), nên số thứ tự Ts lệch một bậc so với số demo.
+  // Đối chiếu bằng selector trong từng chuỗi thì mọi demo ĐÃ có Ts đúng của
+  // mình: demo 3 -> example3Ts (chat-history), demo 4 -> example5Ts
+  // (chat-typing), demo 5 -> example6Ts (chat-status), demo 6 -> example7Ts
+  // (chat-group). Riêng example4Ts (chat-dialog) không ứng với demo nào.
 
   readonly example5Ts = `import { Component } from '@angular/core';
 import { OlIcon } from '@edmicro/olkit';

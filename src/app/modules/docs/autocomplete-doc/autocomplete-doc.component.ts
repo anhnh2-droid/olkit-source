@@ -199,9 +199,9 @@ export class MyAutocompleteComponent {
   [options]="subjectList"
   [(value)]="selectedSubject"
   placeholder="Nhập tên môn học..."
-/>`;
+/>
 
-  readonly multiHtml = `<!-- Autocomplete Đa chọn (Multi-select dạng Tag Chips) -->
+<!-- Autocomplete Đa chọn (Multi-select dạng Tag Chips) -->
 <ol-autocomplete
   label="Chọn danh sách môn học"
   [options]="subjectList"
@@ -209,6 +209,10 @@ export class MyAutocompleteComponent {
   [multiple]="true"
   placeholder="Chọn thêm môn..."
 />`;
+
+  // `multiHtml` đã GỘP vào `singleHtml`: demo 1 tên "Đơn Chọn & Đa Chọn"
+  // dựng CẢ HAI, nhưng `doc-example` nhận đúng MỘT `htmlCode` nên nửa đa
+  // chọn không bao giờ hiện cho người đọc copy.
 
   readonly customHtml = `<!-- Autocomplete Template Giàu Thông Tin (Avatar + Email + Role) -->
 <ol-autocomplete

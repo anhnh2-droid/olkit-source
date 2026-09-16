@@ -144,7 +144,7 @@ export class ButtonsDocComponent {
   }
 
   // TS Code Snippets
-  readonly buttonTs = `import { Component } from '@angular/core';
+  readonly buttonTs = `import { Component, signal } from '@angular/core';
 import { OlButton } from '@edmicro/olkit';
 
 @Component({
@@ -154,8 +154,10 @@ import { OlButton } from '@edmicro/olkit';
   templateUrl: './button-demo.component.html',
 })
 export class ButtonDemoComponent {
-  handleClick(event: MouseEvent): void {
-    console.log('Button clicked:', event);
+  readonly soLanBam = signal<number>(0);
+
+  handleClick(): void {
+    this.soLanBam.update((n) => n + 1);
   }
 }`;
 

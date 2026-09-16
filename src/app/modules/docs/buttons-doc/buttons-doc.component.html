@@ -117,6 +117,7 @@
   title="2. Ma trận nút White / Secondary (Figma Specs)"
   description="Nút bo tròn hoàn toàn qua 5 kích thước (xs 32px → xl 52px), bốn kiểu trình bày: hai icon, chỉ chữ, vô hiệu, chỉ icon."
   [htmlCode]="whiteMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -135,6 +136,7 @@
   title="3. Ma trận nút Brand Green / Success (#007A55)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="greenMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -153,6 +155,7 @@
   title="4. Ma trận nút Crimson Red / Danger (#C70036)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="redMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -171,6 +174,7 @@
   title="5. Ma trận nút Orange / Warning (#FF5A1F)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="orangeMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -189,6 +193,7 @@
   title="6. Ma trận nút Brand Primary Blue (#2B4182)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="brandMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -207,6 +212,7 @@
   title="Figma Left Panel: Frame 1, Frame 3 & Action Examples"
   description="Các bộ nút điều hướng và hành động thực tế từ cụm bên trái của Figma: Frame 1 (Điều hướng mũi tên), Frame 3 (Nút tài liệu, Làm mới) và các nút Bắt đầu, Thoát, Phóng to, Thu nhỏ."
   [htmlCode]="frame1And3Code"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-6">
     <!-- Group 1: Frame 1 & Frame 3 Component Sets -->
@@ -301,6 +307,7 @@
   title="7. Ma trận nút Ghost trong suốt"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="ghostMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -319,6 +326,7 @@
   title="8. Ma trận nút Dark / Slate (#1E2939)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="darkMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -337,6 +345,7 @@
   title="9. Full Outline Modes (Toàn bộ các ma trận viền màu)"
   description="Bộ nút viền trong suốt đổi màu nền khi hover theo đầy đủ các bảng màu Figma (Green, Red, Orange, Brand Blue, Secondary)."
   [htmlCode]="outlineMatricesCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4 overflow-x-auto py-2">
     <!-- Green Outline across 5 sizes -->
@@ -400,6 +409,7 @@
   title="10. Logo Inside Buttons (Figma Logo Slots)"
   description="Bộ nút chứa logo thương hiệu / công nghệ (HTML5, Apple, Google, GitHub, v.v.) qua 5 cấp kích thước."
   [htmlCode]="logoInsideCode"
+  [tsCode]="buttonTs"
 >
   <div class="flex flex-wrap items-center gap-4">
     <ol-button [iconOnly]="true" size="xs" color="secondary" ariaLabel="Huy hiệu">
@@ -425,6 +435,7 @@
   title="11. Button Shapes (Standard 12px vs Pill full-rounded)"
   description="Lựa chọn linh hoạt giữa chuẩn bo góc 12px (rounded-md) hoặc Pill (rounded-full)."
   [htmlCode]="iconOnlyCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4">
     <div class="flex flex-wrap items-center gap-4">
@@ -482,6 +493,7 @@
   title="13. Outline Toggle Stability (Live Test)"
   description="Bấm nút bên dưới để bật/tắt outline trực tiếp. Chiều rộng, chiều cao và padding của nút (kể cả icon-only) không được thay đổi giữa 2 chế độ — chỉ màu viền đổi. Khung viền chấm (dashed) xung quanh dùng làm mốc tham chiếu cố định để dễ nhận ra nếu có sự dịch chuyển."
   [htmlCode]="outlineToggleCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4">
     <ol-button color="secondary" size="sm" (click)="toggleOutlineTest()">
