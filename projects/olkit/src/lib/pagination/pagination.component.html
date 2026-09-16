@@ -96,7 +96,7 @@
         <select
           [value]="effectivePageIndex()"
           (change)="goToPage(+$any($event.target).value)"
-          class="appearance-none px-3.5 py-2 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
+          class="appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
         >
           @for (p of pageList(); track $index; let i = $index) {
             <option [value]="i + 1">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</option>
@@ -111,7 +111,7 @@
 
       <!-- Helper info -->
       <span
-        class="px-3.5 py-2 bg-neutral-tertiary/60 rounded-md text-sm font-medium text-fg-disabled select-none whitespace-nowrap"
+        class="inline-flex items-center h-9 px-3.5 bg-neutral-tertiary/60 rounded-md text-sm font-medium text-fg-disabled select-none whitespace-nowrap"
       >
         của {{ calculatedTotalPages() }} trang
       </span>
@@ -304,7 +304,7 @@
         <select
           [value]="pageSize()"
           (change)="onPageSizeSelect($event)"
-          class="appearance-none px-3.5 py-2 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
+          class="appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
         >
           @for (opt of pageSizeOptions(); track opt) {
             <option [value]="opt">{{ opt }} mỗi trang</option>
