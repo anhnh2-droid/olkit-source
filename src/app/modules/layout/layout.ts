@@ -91,6 +91,23 @@ export class LayoutComponent {
 
   readonly isDarkMode = signal<boolean>(false);
   readonly sidebarOpen = signal<boolean>(false);
+
+  /**
+   * Khung có đang ở bậc `md:` trở lên không (48rem = 768px — đúng mốc Tailwind).
+   *
+   * Cần riêng một signal vì sidebar ẩn bằng `-translate-x-full`: nó chỉ DỊCH
+   * HÌNH ẢNH, không gỡ khỏi luồng tiêu điểm. Đo khung hẹp (2026-09-16): 62 liên
+   * kết nằm ngoài mép trái vẫn `visibility: visible`, vẫn nhận `.focus()` thật
+   * — người dùng bàn phím phải Tab qua 62 mục vô hình mới tới được nội dung.
+   *
+   * Không thể chỉ dựa vào `!sidebarOpen()`: ở bậc `md:` sidebar LUÔN hiện nhờ
+   * `md:translate-x-0` dù cờ đó là `false`, nên khoá theo cờ sẽ chặn nhầm
+   * sidebar trên desktop.
+   */
+  readonly desktop = signal<boolean>(true);
+
+  /** Sidebar bị gỡ khỏi luồng tiêu điểm khi nó đang trượt ra ngoài màn. */
+  readonly sidebarInert = computed(() => !this.desktop() && !this.sidebarOpen());
   readonly selectedTheme = signal<string>('default');
 
   // Mở sẵn cả sáu. Đóng hết thì sidebar chỉ còn 6 dòng tiêu đề và 1 mục Blocks —
@@ -314,6 +331,14 @@ export class LayoutComponent {
       } else {
         document.documentElement.classList.remove('dark');
       }
+    }
+
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const mq = window.matchMedia('(min-width: 48rem)');
+      this.desktop.set(mq.matches);
+      const doi = (e: MediaQueryListEvent) => this.desktop.set(e.matches);
+      mq.addEventListener('change', doi);
+      this.destroyRef.onDestroy(() => mq.removeEventListener('change', doi));
     }
 
     this.router.events
