@@ -591,8 +591,17 @@ thứ hai mã mẫu mất thụt lề. Nay thụt đều mọi dòng
 </ol-button-group>
 ```
 
-Còn một việc nhỏ **chưa làm**: `/carousel` vẫn sinh `[slideCount]="0"`. Giá trị
-đó **đúng** — `0` nghĩa là "tự đếm slide chiếu vào"
+**❌ BÁC BỎ (2026-09-16)** — không phải việc phải làm. `/carousel` sinh
+`[slideCount]="0"` là vì ô **"Hiện cả giá trị mặc định"** BẬT sẵn, mà đó là
+hành vi anh đã YÊU CẦU và chốt ở [BUG-006 mục 4](BUG-006-playground-va-autocomplete.md)
+/ BUG-007 mục 5: _"code mẫu hiện đủ giá trị mặc định"_. Có spec khoá lại
+(`doc-playground.component.spec.ts` → `hienMacDinh mặc định BẬT`).
+
+Đã thử đổi sang tắt sẵn rồi HOÀN TÁC khi spec đỏ — spec ghi đúng lý do, mã
+không sai. Tắt ô đi thì mã gọn còn `<ol-carousel>` trần, cơ chế chạy đúng cả
+hai chiều (đo /carousel · /badge · /buttons · /table · /datepicker).
+
+Giá trị `0` bản thân nó **đúng** — `0` nghĩa là "tự đếm slide chiếu vào"
 ([carousel.component.ts:52](../../projects/olkit/src/lib/carousel/carousel.component.ts#L52))
 — nhưng là mặc định nên đáng lẽ không cần in ra. Mô tả trong bảng API đã sửa
 cho đúng nghĩa (trước ghi "Tổng số lượng slide", gây hiểu nhầm phải truyền tay).
@@ -630,8 +639,19 @@ Phần tử "vượt mép" đều bị xén bởi khung xem trước hẹp của
 
 ### Việc thật còn lại
 
-Báo cáo gốc đề nghị **bổ sung trường hợp có menu** cho trang docs. Việc này vẫn
-đúng và **chưa làm** — trang hiện chưa có ca đó.
+**✅ ĐÃ CÓ SẴN (đo lại 2026-09-16)** — trang đã phủ **đủ 5 Style** của Figma
+`ol-bottom-nav` #1146:27386 (`Default · Bordered · Action button · Pagination ·
+Segment controls`), khai ngay ở `description` của demo 1. Báo cáo lạc hậu.
+
+Nhưng đo kỹ thì lộ một việc THẬT khác, nặng hơn: demo 1 dựng bằng **markup thô**
+— 0 lần `<ol-bottom-nav>` và **27 `<button>`** trong khoảng dòng 126–486. Người
+đọc thấy 5 biến thể đẹp nhưng mã đó không dùng component của thư viện.
+
+Đọc Figma thì 5 Style khác nhau ở NỘI DUNG nhét vào, không ở vỏ: bốn cái đầu
+cùng `380×64`, `HORIZONTAL`, nền trắng; chỉ `Segment controls` khác thật
+(`VERTICAL`, cao 116, kèm `ol-toggle-input`). Nên vỏ `ol-bottom-nav` hiện tại
+đủ dùng cho 4/5 và `ng-content` dựng được nội dung — KHÔNG cần thêm trục
+`Style` vào component.
 
 ---
 

@@ -77,4 +77,44 @@ describe('OlBottomNavItem — class trạng thái', () => {
       }
     }
   });
+
+  /**
+   * Ba nhánh `routerLink` / `href` / `button` chỉ khác nhau ở THẺ BỌC, ruột y
+   * hệt. Ruột từng được chép ba lần (105 dòng) nên sửa gradient hay badge phải
+   * sửa đủ ba chỗ — quên một là lệch âm thầm. Nay gom vào `ng-template`.
+   *
+   * Khoá cả ba nhánh: gom nhầm chỗ thì thẻ vẫn dựng, chỉ RUỘT trống — build
+   * xanh, khung vẫn vẽ, chỉ đo DOM mới thấy.
+   */
+  describe('ruột dùng chung cho cả ba nhánh thẻ bọc', () => {
+    const CA = [
+      { ten: 'routerLink -> <a>', props: { routerLink: '/x' }, the: 'a' },
+      { ten: 'href -> <a>', props: { href: 'https://x' }, the: 'a' },
+      { ten: 'không gì -> <button>', props: {}, the: 'button' },
+    ];
+
+    for (const { ten, props, the } of CA) {
+      it(`${ten}: dựng đúng thẻ và ruột KHÔNG trống`, () => {
+        setInputs({ icon: 'home', label: 'Trang chủ', ...props });
+        const boc = el.querySelector(the) as HTMLElement;
+        expect(boc).toBeTruthy();
+        expect(boc.querySelector('ol-icon')).toBeTruthy();
+        expect(boc.textContent).toContain('Trang chủ');
+      });
+
+      it(`${ten}: nhánh nút hành động giữa cũng có ruột`, () => {
+        setInputs({ icon: 'plus', label: 'Tạo', isCenterAction: true, ...props });
+        const boc = el.querySelector(the) as HTMLElement;
+        expect(boc.querySelector('ol-icon')).toBeTruthy();
+        expect(boc.textContent).toContain('Tạo');
+      });
+
+      it(`${ten}: badge hiện được`, () => {
+        setInputs({ icon: 'bell', label: 'Thông báo', badge: 5, ...props });
+        const boc = el.querySelector(the) as HTMLElement;
+        expect(boc.querySelector('ol-badge')).toBeTruthy();
+        expect(boc.textContent).toContain('5');
+      });
+    }
+  });
 });
