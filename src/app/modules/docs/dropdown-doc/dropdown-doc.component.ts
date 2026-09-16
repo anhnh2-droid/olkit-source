@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import {
   OlDropdown,
   OlDropdownItem,
+  OlDropdownHeader,
   OlButton,
   OlIcon,
   OlAvatar,
@@ -37,6 +38,7 @@ import {
     CommonModule,
     OlDropdown,
     OlDropdownItem,
+    OlDropdownHeader,
     OlButton,
     OlIcon,
     OlAvatar,
@@ -1254,6 +1256,40 @@ export class SystemStatesDemoComponent {}`;
       description: 'Chuyển đổi trạng thái đóng/mở của menu.',
     },
   ];
+
+  readonly headerDemoHtml = `<ol-dropdown label="Tài khoản" menuClass="w-64 p-0">
+  <ol-dropdown-header heading="Nguyễn Minh Anh" helperText="giaovien@onluyen.vn" />
+
+  <div class="p-1.5">
+    <ol-dropdown-item icon="user" label="Hồ sơ của tôi" />
+    <ol-dropdown-item icon="settings" label="Cài đặt" />
+  </div>
+</ol-dropdown>
+
+<!-- Nội dung giàu hơn (avatar, form, ô chọn) lắp qua ng-content -->
+<ol-dropdown label="Lớp đang dạy" menuClass="w-64 p-0">
+  <ol-dropdown-header heading="Chọn lớp">
+    <div class="mt-1.5 flex items-center gap-2">
+      <ol-avatar text="12A" size="xs" />
+      <span class="text-xs text-body-subtle">Đang dạy 3 lớp</span>
+    </div>
+  </ol-dropdown-header>
+
+  <div class="p-1.5">
+    <ol-dropdown-item icon="users-group-rounded" label="Lớp 12A1" />
+    <ol-dropdown-item icon="users-group-rounded" label="Lớp 12A2" />
+  </div>
+</ol-dropdown>`;
+
+  readonly headerDemoTs = `import { Component } from '@angular/core';
+import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {}`;
 
   readonly headerProperties: DocApiProperty[] = [
     {
