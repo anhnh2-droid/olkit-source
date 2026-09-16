@@ -37,7 +37,17 @@ export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
   templateUrl: './date-range-picker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'relative inline-block w-full max-w-md',
+    /**
+     * KHÔNG đặt `w-full` / `max-w-*` ở đây. Template đã khai chúng CÓ ĐIỀU KIỆN
+     * (`[class.w-full]="!inline()"`, `[class.max-w-xl]="!inline()"`) vì chế độ
+     * inline dựng lịch thật, rộng hơn ô nhập nhiều. Đặt thêm ở host là áp VÔ
+     * ĐIỀU KIỆN và đè mất ý định đó.
+     *
+     * Hệ quả đo được trên /datepicker (2026-09-16): host `max-w-md` ghim 448px
+     * trong khi popup dải ngày cần 716px — popup phá khung cha, mép phải 1093px
+     * ở khung 768px, **54 nút ngày nằm ngoài màn không bấm được**.
+     */
+    class: 'relative inline-block',
     '[class.z-dropdown]': 'isOpen()',
   },
 })

@@ -286,7 +286,7 @@ Cập nhật 2026-09-16 — đợt 1 và một phần đợt 6 **đã xong**.
 | ----- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | ~~1~~ | avatar `right-0`, avatar icon bám cỡ, drawer 2 nút X    | ✅ **xong**                                                                                        |
 | ~~6~~ | `slotContent` cho 6 trang playground                    | ✅ **xong** (guard chặn tái phát thì chưa)                                                         |
-| **2** | **Sửa `check` → dấu check trần** (BUG-012 mục 12)       | 🔴 **làm trước nhất**: đang render sai hình trên mọi checkbox, đã có bằng chứng Figma              |
+| ~~2~~ | ~~Sửa `check` → dấu check trần~~ (BUG-012 mục 12)       | ✅ **xong** — alias `check: 'lucide:check'` + `minus: 'lucide:minus'` trong `icon.service.ts`. Đo /checkbox-radio 2026-09-16: `check` ra `M20 6L9 17l-5-5`, `minus` ra `M5 12h14`, **0 vòng tròn thừa** |
 | 3     | Guard tên icon khớp khoá chính xác (mục D2)             | ngay sau (2) — 12 tên còn lại cùng lớp lỗi, cần danh sách đầy đủ trước khi sửa tiếp                |
 | 4     | Guard responsive (mục D1)                               | **phải có trước** (5); không có nó thì sửa xong không biết đã hết, và tiêu chí sai sẽ báo xanh giả |
 | 5     | Hai lỗi tràn thật: datepicker 768px, rating 360px       | datepicker nặng hơn (54/84 ngày mất)                                                               |
