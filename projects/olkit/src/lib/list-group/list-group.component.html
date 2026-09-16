@@ -1,5 +1,12 @@
+<!--
+  Mục CUỐI không kẻ đường dưới, nếu không nó chồng lên viền của chính `<ul>`.
+  Quy tắc phải nằm ở ĐÂY chứ không phải trên `<li>`: `<li>` là con duy nhất của
+  thẻ `<ol-list-group-item>`, nên `last:` đặt trên `<li>` khớp với MỌI mục và
+  xoá sạch đường kẻ. Viết literal trong nguồn — Tailwind chỉ sinh CSS cho class
+  có mặt thật trong mã, class ghép lúc chạy không bao giờ có CSS.
+-->
 <ul
-  class="w-full text-sm font-medium text-heading bg-neutral-primary border border-default-strong rounded-lg"
+  class="w-full text-sm font-medium text-heading bg-neutral-primary border border-default-strong rounded-lg [&>ol-list-group-item:last-child>li]:border-b-0"
   [class.flex]="type() !== 'divider'"
   [class.flex-col]="type() !== 'divider'"
   [class.gap-4]="type() === 'default' || type() === 'cta'"

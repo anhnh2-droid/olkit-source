@@ -15,6 +15,7 @@ import {
   OlBadge,
   OlButton,
   OlIcon,
+  OlIconShape,
   OlRating,
 } from '@edmicro/olkit';
 import {
@@ -63,6 +64,7 @@ interface MenuItem {
     OlBadge,
     OlButton,
     OlIcon,
+    OlIconShape,
     OlRating,
     DocApiTableComponent,
     DocExampleComponent,
@@ -587,6 +589,85 @@ export class EmptyStateComponent {}`;
       description: 'Sự kiện phát ra khi người dùng bấm vào mục danh sách.',
     },
   ];
+
+  /** Dữ liệu cho hai Type Figma trước đây chưa có ví dụ: Card · Image & number. */
+  readonly khoaHocNoiBat = [
+    {
+      id: 1,
+      icon: 'book',
+      title: 'Toán 12 — Luyện đề THPT',
+      description: '32 đề · cập nhật hàng tuần',
+    },
+    {
+      id: 2,
+      icon: 'book-open',
+      title: 'Vật lý 12 — Chuyên đề dao động',
+      description: '18 bài giảng · có lời giải chi tiết',
+    },
+  ];
+
+  readonly goiHoc = [
+    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
+    { id: 2, ten: 'Gói 6 tháng', mo: 'Tiết kiệm 25% so với gói tháng', gia: '899.000đ' },
+    { id: 3, ten: 'Gói 1 năm', mo: 'Kèm 4 buổi tư vấn lộ trình', gia: '1.590.000đ' },
+  ];
+
+  readonly cardListHtml = `<ol-list-group type="card">
+  @for (item of khoaHocNoiBat; track item.id) {
+    <ol-list-group-item>
+      <div class="flex w-full items-center gap-4">
+        <ol-icon-shape [icon]="item.icon" color="brand" size="base" />
+        <div class="flex-1">
+          <div class="font-semibold text-heading">{{ item.title }}</div>
+          <div class="text-xs text-body-subtle">{{ item.description }}</div>
+        </div>
+        <ol-icon name="arrow-right" size="base" />
+      </div>
+    </ol-list-group-item>
+  }
+</ol-list-group>`;
+
+  readonly cardListTs = `import { Component } from '@angular/core';
+import { OlListGroup, OlListGroupItem, OlIcon, OlIconShape } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlListGroup, OlListGroupItem, OlIcon, OlIconShape],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {
+  readonly khoaHocNoiBat = [
+    { id: 1, icon: 'book', title: 'Toán 12 — Luyện đề THPT', description: '32 đề · cập nhật hàng tuần' },
+  ];
+}`;
+
+  readonly priceListHtml = `<ol-list-group>
+  @for (goi of goiHoc; track goi.id) {
+    <ol-list-group-item>
+      <div class="flex w-full items-center justify-between gap-4">
+        <div>
+          <div class="font-medium text-heading">{{ goi.ten }}</div>
+          <div class="text-xs text-body-subtle">{{ goi.mo }}</div>
+        </div>
+        <span class="shrink-0 font-semibold text-heading">{{ goi.gia }}</span>
+      </div>
+    </ol-list-group-item>
+  }
+</ol-list-group>`;
+
+  readonly priceListTs = `import { Component } from '@angular/core';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlListGroup, OlListGroupItem],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {
+  readonly goiHoc = [
+    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
+  ];
+}`;
 
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'active', type: 'boolean', value: false, default: false },

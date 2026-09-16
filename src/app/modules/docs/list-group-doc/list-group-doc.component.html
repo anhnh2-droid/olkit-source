@@ -368,6 +368,53 @@
 </app-doc-example>
 
 <!-- API Reference Tables -->
+<app-doc-example
+  title="8. Danh Sách Dạng Thẻ (Card List)"
+  description='Figma Type=Card: mỗi mục là một khối có đệm 16px, khoảng cách trong 24px; vỏ dùng type="card" nên không kẻ đường ngăn.'
+  [htmlCode]="cardListHtml"
+  [tsCode]="cardListTs"
+>
+  <div class="w-full max-w-xl">
+    <ol-list-group type="card">
+      @for (item of khoaHocNoiBat; track item.id) {
+        <ol-list-group-item>
+          <div class="flex w-full items-center gap-4">
+            <ol-icon-shape [icon]="item.icon" color="brand" size="base" />
+            <div class="flex-1">
+              <div class="font-semibold text-heading">{{ item.title }}</div>
+              <div class="text-xs text-body-subtle">{{ item.description }}</div>
+            </div>
+            <ol-icon name="arrow-right" size="base" />
+          </div>
+        </ol-list-group-item>
+      }
+    </ol-list-group>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="9. Danh Sách Kèm Số Tiền (Number List)"
+  description="Figma Type=Image &amp; number / With number: nội dung bên trái, con số căn phải. Số phải có shrink-0, nếu không chữ dài sẽ ép nó xuống dòng."
+  [htmlCode]="priceListHtml"
+  [tsCode]="priceListTs"
+>
+  <div class="w-full max-w-lg">
+    <ol-list-group>
+      @for (goi of goiHoc; track goi.id) {
+        <ol-list-group-item>
+          <div class="flex w-full items-center justify-between gap-4">
+            <div>
+              <div class="font-medium text-heading">{{ goi.ten }}</div>
+              <div class="text-xs text-body-subtle">{{ goi.mo }}</div>
+            </div>
+            <span class="shrink-0 font-semibold text-heading">{{ goi.gia }}</span>
+          </div>
+        </ol-list-group-item>
+      }
+    </ol-list-group>
+  </div>
+</app-doc-example>
+
 <app-doc-api-table
   title="Đặc Tả API OlListGroup (ol-list-group)"
   [properties]="listGroupApiProperties"

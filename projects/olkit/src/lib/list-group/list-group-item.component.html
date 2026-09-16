@@ -1,13 +1,9 @@
 <li
   (click)="handleClick($event)"
-  class="w-full"
+  class="w-full transition-colors"
+  [class]="textClasses()"
   [class.border-b]="hasDivider()"
   [class.border-default-strong]="hasDivider()"
-  [class.last:border-b-0]="hasDivider()"
-  [class.text-heading]="active() && !disabled()"
-  [class.font-semibold]="active() && !disabled()"
-  [class.cursor-not-allowed]="disabled()"
-  [class.text-fg-disabled]="disabled()"
 >
   <!--
     `href` biến mục thành liên kết. Thẻ `<a>` nằm BÊN TRONG `<li>`, không thay
