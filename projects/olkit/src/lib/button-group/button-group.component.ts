@@ -25,7 +25,7 @@ export type ButtonGroupColor = 'gray' | 'white' | 'brand';
 const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   xs: [
     '[&>*]:h-7',
-    '[&>*]:px-3',
+    '[&>button]:px-3',
     '[&>*]:text-xs',
     '[&>*_button]:h-7',
     '[&>*_button]:px-3',
@@ -35,7 +35,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   sm: [
     '[&>*]:h-9',
-    '[&>*]:px-3',
+    '[&>button]:px-3',
     '[&>*]:text-sm',
     '[&>*_button]:h-9',
     '[&>*_button]:px-3',
@@ -45,7 +45,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   base: [
     '[&>*]:h-10',
-    '[&>*]:px-4',
+    '[&>button]:px-4',
     '[&>*]:text-sm',
     '[&>*_button]:h-10',
     '[&>*_button]:px-4',
@@ -55,7 +55,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   l: [
     '[&>*]:h-12',
-    '[&>*]:px-5',
+    '[&>button]:px-5',
     '[&>*]:text-base',
     '[&>*_button]:h-12',
     '[&>*_button]:px-5',

@@ -327,6 +327,37 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
     }
   });
 
+  /**
+   * `[&>*]:px-N` áp đệm lên MỌI con — kể cả thẻ bọc `<ol-button>`, trong khi
+   * `[&>ol-button>button]:px-N!` đã lo nút thật bên trong. Thẻ bọc bị đệm 12px
+   * mỗi bên nên hai nút liền kề HỞ 23px (24 đệm − 1 chồng mép), mất hẳn hình
+   * khối liền.
+   *
+   * Đo /button-group (2026-09-16) trước khi sửa: nút "Ngày" mép phải 488, nút
+   * "Tuần" mép trái 511. Phép đo ĐẦU TIÊN của tôi đo `g.children` (thẻ bọc) ra
+   * −1px nên kết luận "liền khít" — sai. Phải đo `<button>` BÊN TRONG mới thấy.
+   *
+   * `h-N` và `text-*` thì giữ `[&>*]`: thẻ bọc là `inline-flex` nên con giãn
+   * theo, không đẩy ngang.
+   */
+  it('đệm ngang chỉ nhắm nút TRẦN, không nhắm thẻ bọc ol-button', () => {
+    for (const size of ['xs', 'sm', 'base', 'l'] as const) {
+      const c = lop({ size });
+      // không luật px nào dùng `[&>*]` — nó sẽ đệm cả thẻ bọc
+      expect(c.filter((x) => /^\[&>\*\]:px-/.test(x))).toEqual([]);
+      // phải có luật cho nút trần và cho nút trong ol-button
+      expect(c.some((x) => /^\[&>button\]:px-\d/.test(x))).toBe(true);
+      expect(c.some((x) => /^\[&>ol-button>button\]:px-\d!$/.test(x))).toBe(true);
+    }
+  });
+
+  it('chiều cao vẫn áp cho MỌI con — thẻ bọc phải cao bằng nút', () => {
+    for (const size of ['xs', 'sm', 'base', 'l'] as const) {
+      const c = lop({ size });
+      expect(c.some((x) => /^\[&>\*\]:h-\d/.test(x))).toBe(true);
+    }
+  });
+
   it('cả hai hướng đều có đủ luật cho đầu, giữa, cuối và con duy nhất', () => {
     for (const huong of ['horizontal', 'vertical']) {
       const c = lop({ orientation: huong }).filter((x) => x.includes('_button]:rounded'));
