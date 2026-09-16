@@ -7,6 +7,12 @@ import { OlIcon } from '../icon/icon.component';
  * helper text, With Logo, Logo & icons, Avatar group, Breadcrumb.
  * Component lo phần khung dùng chung; nội dung giàu hơn lắp qua <ng-content>.
  */
+/*
+ * GHÉP VỚI `ol-modal`: phần đầu của `ol-modal` nằm trong `@if (title() ||
+ * dismissible())`, nên muốn dùng component này thì phải TẮT nó đi —
+ * `title=""` kèm `[dismissible]="false"` — rồi lắp vào `<ng-content />` trần
+ * của phần thân. Để nguyên `title` là lồng hai khung `p-5 border-b`.
+ */
 @Component({
   selector: 'ol-modal-header',
   standalone: true,
