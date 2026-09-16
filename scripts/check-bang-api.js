@@ -239,7 +239,14 @@ if (hong.length) {
  * Miễn trừ chiều B: thuộc tính CÓ THẬT nhưng cố ý không công bố.
  * Thêm vào đây phải kèm lý do — danh sách này là chỗ dễ nhất để giấu nợ.
  */
-const BO_QUA_B = new Set([]);
+const BO_QUA_B = new Set([
+  // API NỘI BỘ giữa `ol-tree` và `ol-tree-node` — cây tự truyền xuống để
+  // dựng roving tabindex (WAI-ARIA Tree View). Người dùng KHÔNG truyền tay,
+  // công bố ra bảng API là dạy sai cách dùng.
+  'tabbableId',
+  'focusedId',
+  'nodeFocus',
+]);
 
 // Ba bảng dưới dùng CHUNG với check-mac-dinh.js — xem ban-do-trang-docs.js.
 const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');

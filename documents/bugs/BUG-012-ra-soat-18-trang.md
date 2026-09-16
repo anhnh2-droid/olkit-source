@@ -20,7 +20,7 @@ Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
 | 8     | autocomplete gộp nút x + chevron  | ✅ **ĐÃ SỬA** — một ô `w-7` đổi vai spinner/xoá/chevron; đo lại **1 con** ở mọi trạng thái                               |
 | 11    | datepicker thiếu playground       | 🔴 chưa sửa                                                                                                              |
 | 14c   | list-group-item thiếu trục `Type` | 🔴 chưa sửa — Figma **11 Type × 3 State**, code **3 input**                                                              |
-| 14d   | tree không điều hướng bàn phím    | 🔴 chưa sửa — trạng thái ĐỦ, nhưng 0 keydown, 0 ARIA, mọi node `tabindex=0`                                              |
+| 14d   | tree không điều hướng bàn phím    | ✅ **ĐÃ SỬA** — role tree/treeitem/group, roving tabindex, 8 phím, focus viền 2px theo Figma                             |
 | 14e   | table thiếu 3/4 component         | 🔴 chưa sửa — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
 | 14b   | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
 
@@ -29,7 +29,7 @@ Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
 > này. Tiêu chí dùng được là _người dùng có bấm tới phần tử không_.
 
 Nghiệm thu sau đợt sửa (2026-09-16): `npx ng test olkit --watch=false` →
-**102 file, 1362 test xanh** · docs **104** · **22/22 guard ĐẠT** · build lib
+**102 file, 1373 test xanh** · docs **104** · **22/22 guard ĐẠT** · build lib
 và docs 0 lỗi · prettier sạch toàn cây.
 
 Hai guard mới trong đợt này: `check:gia-tri-union` (giá trị union không nhánh

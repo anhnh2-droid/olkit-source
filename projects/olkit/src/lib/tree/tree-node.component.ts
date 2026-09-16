@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
 import { OlIcon } from '../icon/icon.component';
@@ -22,9 +31,39 @@ export class OlTreeNodeItem {
   readonly toggleIcon = input<OlTreeNodeToggleIcon>('chevron');
   readonly level = input<number>(0);
 
+  /** Node nào giữ điểm dừng Tab — xem `focusedId` trong `ol-tree`. */
+  readonly tabbableId = input<string | null>(null);
+  /** Node nào đang được điều hướng tới; dùng để gọi `.focus()` thật. */
+  readonly focusedId = input<string | null>(null);
+
   readonly nodeClick = output<OlTreeNode>();
   readonly nodeCheck = output<{ node: OlTreeNode; checked: boolean }>();
   readonly toggleExpand = output<OlTreeNode>();
+  /** Người dùng bấm hoặc Tab vào node này — vỏ cây ghi lại làm điểm dừng. */
+  readonly nodeFocus = output<string>();
+
+  private readonly hang = viewChild<ElementRef<HTMLElement>>('hang');
+
+  /** Roving tabindex: đúng một node trong cả cây mang `0`. */
+  protected readonly tabIndex = computed(() => (this.tabbableId() === this.node().id ? 0 : -1));
+
+  /** Mức sâu cho `aria-level` — WAI-ARIA đếm từ 1, `level` đếm từ 0. */
+  protected readonly ariaLevel = computed(() => this.level() + 1);
+
+  /** `aria-expanded` CHỈ đặt cho node có con; node lá để `null`. */
+  protected readonly ariaExpanded = computed<boolean | null>(() =>
+    this.node().children?.length ? !!this.node().expanded : null,
+  );
+
+  constructor() {
+    // Điều hướng bằng phím chỉ đổi `focusedId`; phải gọi `.focus()` thật thì
+    // trình duyệt mới chuyển con trỏ và vẽ vòng focus.
+    effect(() => {
+      if (this.focusedId() !== this.node().id) return;
+      const el = this.hang()?.nativeElement;
+      if (el && document.activeElement !== el) el.focus();
+    });
+  }
 
   /**
    * Nút cha có con chọn một phần thì ô của nó phải là dấu gạch.

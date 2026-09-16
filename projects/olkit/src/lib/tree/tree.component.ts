@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, output, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  output,
+  model,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTreeNode } from './tree.types';
 import { OlTreeNodeItem } from './tree-node.component';
@@ -29,6 +37,131 @@ export class OlTree {
 
   readonly nodeSelect = output<OlTreeNode>();
   readonly nodeCheck = output<{ node: OlTreeNode; checked: boolean }>();
+
+  /**
+   * Node đang giữ điểm dừng Tab — ROVING TABINDEX theo chuẩn WAI-ARIA Tree
+   * View: đúng MỘT node mang `tabindex="0"`, mọi node còn lại `-1`.
+   *
+   * Trước đây mọi node đều `tabindex="0"`: cây 200 node thì người dùng bàn
+   * phím phải Tab 200 lần mới qua được. Figma ghi thẳng trong phần lưu ý —
+   * "Focus dùng viền 2px border-focus, BẮT BUỘC cho điều hướng bằng bàn phím"
+   * — nhưng mã không có một `keydown` nào (đo 2026-09-16).
+   *
+   * `null` nghĩa là chưa ai focus: khi đó node ĐẦU TIÊN giữ điểm dừng.
+   */
+  readonly focusedId = signal<string | null>(null);
+
+  /** Danh sách node ĐANG NHÌN THẤY, theo đúng thứ tự trên màn hình. */
+  private readonly visibleNodes = computed<OlTreeNode[]>(() => {
+    const ra: OlTreeNode[] = [];
+    const duyet = (ds: OlTreeNode[]) => {
+      for (const n of ds) {
+        ra.push(n);
+        if (n.expanded && n.children?.length) duyet(n.children);
+      }
+    };
+    duyet(this.nodes());
+    return ra;
+  });
+
+  /** Node nào thật sự giữ `tabindex="0"` lúc này. */
+  readonly tabbableId = computed<string | null>(() => {
+    const hienTai = this.focusedId();
+    const thay = this.visibleNodes();
+    if (hienTai && thay.some((n) => n.id === hienTai)) return hienTai;
+    // node đang focus bị đóng lại hoặc chưa ai focus -> node đầu tiên
+    return thay[0]?.id ?? null;
+  });
+
+  /**
+   * Điều hướng bàn phím theo WAI-ARIA Tree View.
+   *
+   * Không dùng `preventDefault` cho phím không nhận: Tab phải thoát khỏi cây
+   * được, và chữ cái không khớp thì để nguyên cho trình duyệt.
+   */
+  handleKeydown(event: KeyboardEvent): void {
+    const thay = this.visibleNodes();
+    if (!thay.length) return;
+    const hienTai = this.tabbableId();
+    const i = thay.findIndex((n) => n.id === hienTai);
+    if (i < 0) return;
+    const node = thay[i];
+
+    const den = (j: number) => {
+      const muc = thay[Math.max(0, Math.min(j, thay.length - 1))];
+      if (muc) this.focusedId.set(muc.id);
+      event.preventDefault();
+    };
+
+    switch (event.key) {
+      case 'ArrowDown':
+        den(i + 1);
+        return;
+      case 'ArrowUp':
+        den(i - 1);
+        return;
+      case 'Home':
+        den(0);
+        return;
+      case 'End':
+        den(thay.length - 1);
+        return;
+      case 'ArrowRight':
+        // đóng -> mở; đang mở -> xuống con đầu
+        if (node.children?.length && !node.expanded) {
+          this.handleToggleExpand(node);
+          event.preventDefault();
+        } else if (node.children?.length && node.expanded) {
+          den(i + 1);
+        }
+        return;
+      case 'ArrowLeft':
+        // đang mở -> đóng; đã đóng -> lên cha
+        if (node.children?.length && node.expanded) {
+          this.handleToggleExpand(node);
+          event.preventDefault();
+        } else {
+          const cha = this.timCha(this.nodes(), node.id);
+          if (cha) {
+            this.focusedId.set(cha.id);
+            event.preventDefault();
+          }
+        }
+        return;
+      case 'Enter':
+      case ' ':
+        this.handleNodeClick(node);
+        event.preventDefault();
+        return;
+      default:
+        break;
+    }
+
+    // Gõ một chữ cái: nhảy tới node KẾ TIẾP bắt đầu bằng chữ đó, vòng lại đầu.
+    if (event.key.length === 1 && /\S/.test(event.key) && !event.ctrlKey && !event.metaKey) {
+      const chu = event.key.toLowerCase();
+      for (let b = 1; b <= thay.length; b++) {
+        const muc = thay[(i + b) % thay.length];
+        if ((muc.label ?? '').toLowerCase().startsWith(chu)) {
+          this.focusedId.set(muc.id);
+          event.preventDefault();
+          return;
+        }
+      }
+    }
+  }
+
+  /** Cha trực tiếp của một node, `null` nếu node ở mức gốc. */
+  private timCha(ds: OlTreeNode[], id: string, cha: OlTreeNode | null = null): OlTreeNode | null {
+    for (const n of ds) {
+      if (n.id === id) return cha;
+      if (n.children?.length) {
+        const found = this.timCha(n.children, id, n);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
 
   handleNodeClick(node: OlTreeNode): void {
     if (node.disabled) {
