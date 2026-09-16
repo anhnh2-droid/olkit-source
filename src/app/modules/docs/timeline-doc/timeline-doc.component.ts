@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTimeline, OlTimelineItem, OlIcon, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlTimeline, OlTimelineItem, OlIcon, OlBadge, OlButton, OlSkeleton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -36,6 +36,7 @@ export interface TimelineEvent {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './timeline-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -197,7 +198,8 @@ import { OlTimeline, OlTimelineItem, OlBadge, OlButton } from '@edmicro/olkit';
 })
 export class SubmissionTimelineDemoComponent {}`;
 
-  readonly emptyStateCode = `<div class="max-w-lg bg-neutral-primary p-10 rounded-lg border border-default shadow-sm text-center">
+  readonly emptyStateCode = `<!-- Trạng thái RỖNG -->
+<div class="max-w-lg bg-neutral-primary p-10 rounded-lg border border-default shadow-sm text-center">
   <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="clock" size="base" class="text-fg-disabled"></ol-icon>
   </div>
@@ -206,6 +208,16 @@ export class SubmissionTimelineDemoComponent {}`;
     Lịch sử học tập và nộp bài thi của bạn sẽ hiển thị ở đây.
   </p>
   <ol-button color="brand" size="sm">Bắt đầu luyện đề ngay</ol-button>
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<div class="space-y-4 p-6 bg-neutral-primary rounded-lg border border-default">
+  <ol-skeleton type="text" width="6rem" height="0.75rem" />
+  <ol-skeleton type="text" width="75%" height="1rem" />
+  <ol-skeleton type="card" width="100%" height="4rem" rounded="md" />
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
@@ -219,11 +231,9 @@ import { OlIcon, OlButton } from '@edmicro/olkit';
 })
 export class TimelineEmptyDemoComponent {}`;
 
-  readonly skeletonStateCode = `<div class="space-y-4 max-w-lg p-6 bg-neutral-primary rounded-lg border border-default animate-pulse">
-  <div class="h-3 bg-neutral-quaternary rounded w-24"></div>
-  <div class="h-4 bg-neutral-quaternary rounded w-3/4"></div>
-  <div class="h-16 bg-neutral-quaternary rounded-md"></div>
-</div>`;
+  // `skeletonStateCode` đã GỘP vào `emptyStateCode`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   // API Tables
   readonly timelineComponentApiProperties: DocApiProperty[] = [

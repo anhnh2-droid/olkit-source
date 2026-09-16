@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTree, OlTreeNode, OlIcon } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlIcon, OlSkeleton } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -27,6 +27,7 @@ import {
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -346,7 +347,8 @@ export class TreeBorderedDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="inbox" size="lg" class="text-fg-disabled" />
   </div>
@@ -354,14 +356,22 @@ export class TreeBorderedDemoComponent {
   <p class="text-xs text-body-subtle">
     Học liệu hoặc cây chương trình môn học sẽ xuất hiện ở đây khi được tạo mới.
   </p>
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<div class="space-y-3 p-4 bg-neutral-primary rounded-md border border-default">
+  <ol-skeleton type="text" width="66%" height="1rem" />
+  <div class="ml-6"><ol-skeleton type="text" width="50%" height="1rem" /></div>
+  <div class="ml-12"><ol-skeleton type="text" width="75%" height="1rem" /></div>
+  <div class="ml-12"><ol-skeleton type="text" width="50%" height="1rem" /></div>
 </div>`;
 
-  readonly skeletonHtml = `<div class="space-y-3 p-4 bg-neutral-primary rounded-lg border border-default max-w-md animate-pulse">
-  <div class="h-4 bg-neutral-quaternary rounded w-2/3"></div>
-  <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-6"></div>
-  <div class="h-4 bg-neutral-quaternary rounded w-3/4 ml-12"></div>
-  <div class="h-4 bg-neutral-quaternary rounded w-1/2 ml-12"></div>
-</div>`;
+  // `skeletonHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   readonly treeNodeApiProperties: DocApiProperty[] = [
     {

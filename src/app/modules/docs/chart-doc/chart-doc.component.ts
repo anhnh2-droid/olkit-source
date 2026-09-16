@@ -12,6 +12,7 @@ import {
   BoxplotDataPoint,
   OlIcon,
   OlButton,
+  OlSkeleton,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -36,6 +37,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -828,7 +830,8 @@ export class BoxplotChartDemoComponent {
 }`;
 
   // 16. Empty & Loading
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chart-bar" size="base" class="text-fg-disabled" />
   </div>
@@ -837,7 +840,13 @@ export class BoxplotChartDemoComponent {
     Dữ liệu biểu đồ sẽ xuất hiện sau khi học sinh hoàn thành bài thi.
   </p>
   <ol-button color="brand" size="sm">Bắt đầu làm bài</ol-button>
-</div>`;
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlIcon, OlButton } from '@edmicro/olkit';
@@ -850,7 +859,9 @@ import { OlIcon, OlButton } from '@edmicro/olkit';
 })
 export class ChartEmptyDemoComponent {}`;
 
-  readonly skeletonStateHtml = `<div class="w-full h-64 bg-neutral-quaternary rounded-md animate-pulse"></div>`;
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   // API DOCUMENTATION TABLE
   readonly chartApiProperties: DocApiProperty[] = [

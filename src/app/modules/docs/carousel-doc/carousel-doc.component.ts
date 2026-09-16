@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlCarousel, OlCarouselSlide, OlBadge, OlIcon, OlButton } from '@edmicro/olkit';
+import { OlCarousel, OlCarouselSlide, OlBadge, OlIcon, OlButton, OlSkeleton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -37,6 +37,7 @@ export interface PromoSlide {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './carousel-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -186,7 +187,8 @@ export class CarouselCustomDemoComponent {
   readonly customIndex = signal<number>(0);
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="photo" size="base" class="text-fg-disabled" />
   </div>
@@ -195,9 +197,17 @@ export class CarouselCustomDemoComponent {
     Các slide quảng bá sự kiện sẽ hiển thị ở đây khi được thiết lập.
   </p>
   <ol-button color="brand" size="sm">Tạo slide mới</ol-button>
-</div>`;
+</div>
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-neutral-quaternary rounded-lg animate-pulse"></div>`;
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
+
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   readonly carouselApiProperties: DocApiProperty[] = [
     {

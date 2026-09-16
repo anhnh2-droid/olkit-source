@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlProgress, OlIcon, OlButton, OlBadge } from '@edmicro/olkit';
+import { OlProgress, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -29,6 +29,7 @@ import {
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './progress-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -266,7 +267,8 @@ export class ProgressMultiSubjectDemoComponent {
   ];
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chart-bar" size="base" class="text-fg-disabled" />
   </div>
@@ -275,6 +277,15 @@ export class ProgressMultiSubjectDemoComponent {
     Thanh tiến độ sẽ bắt đầu khi bạn làm bài học đầu tiên.
   </p>
   <ol-button color="brand" size="xs">Bắt đầu học ngay</ol-button>
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<div class="w-full max-w-xl space-y-3 p-6 bg-neutral-primary rounded-lg border border-default">
+  <ol-skeleton type="text" width="33%" height="0.75rem" />
+  <ol-skeleton type="text" width="100%" height="0.625rem" rounded="full" />
 </div>`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
@@ -288,10 +299,9 @@ import { OlIcon, OlButton } from '@edmicro/olkit';
 })
 export class ProgressEmptyDemoComponent {}`;
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-xl space-y-2 animate-pulse">
-  <div class="h-3 bg-neutral-quaternary rounded w-1/3"></div>
-  <div class="h-2.5 bg-neutral-quaternary rounded-full w-full"></div>
-</div>`;
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   // API Properties
   readonly progressApiProperties: DocApiProperty[] = [
