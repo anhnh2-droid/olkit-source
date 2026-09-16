@@ -102,12 +102,12 @@
       [indicators]="true"
       [controls]="true"
     >
-      @for (slide of heroSlides(); track slide.id; let i = $index) {
-        @if (heroIndex() === i) {
+      @for (slide of heroSlides(); track slide.id) {
+        <ol-carousel-slide>
           <div
             class="w-full h-full flex items-center justify-center rounded-md bg-linear-to-r {{
               slide.bgGradient
-            }} text-white p-8 md:p-12 transition-all"
+            }} text-white p-8 md:p-12"
           >
             <div class="max-w-md space-y-3 text-center sm:text-left">
               <ol-badge [theme]="slide.badgeTheme" size="xs">{{ slide.badge }}</ol-badge>
@@ -118,7 +118,7 @@
               </div>
             </div>
           </div>
-        }
+        </ol-carousel-slide>
       }
     </ol-carousel>
   </div>
@@ -138,7 +138,7 @@
       [indicators]="true"
       [controls]="false"
     >
-      @if (customIndex() === 0) {
+      <ol-carousel-slide>
         <div
           class="w-full h-full flex items-center justify-center bg-brand text-white p-8 rounded-lg"
         >
@@ -149,8 +149,8 @@
             </p>
           </div>
         </div>
-      }
-      @if (customIndex() === 1) {
+      </ol-carousel-slide>
+      <ol-carousel-slide>
         <div
           class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg"
         >
@@ -159,8 +159,8 @@
             <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
           </div>
         </div>
-      }
-      @if (customIndex() === 2) {
+      </ol-carousel-slide>
+      <ol-carousel-slide>
         <div
           class="w-full h-full flex items-center justify-center bg-purple-600 text-white p-8 rounded-lg"
         >
@@ -169,7 +169,7 @@
             <p class="text-xs text-purple-100">Hỗ trợ two-way binding [(activeIndex)].</p>
           </div>
         </div>
-      }
+      </ol-carousel-slide>
     </ol-carousel>
   </div>
 </app-doc-example>

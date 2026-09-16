@@ -14,27 +14,27 @@ Phạm vi: **62 trang docs** · **105 selector `ol-*`** · 3.483 icon · 41.421 
 
 Tách riêng **markup thật** (render ra màn) và **chuỗi code mẫu** (người đọc copy về):
 
-| | thẻ olkit | thẻ thô | % dùng olkit |
-|---|---|---|---|
-| **Markup thật** | 1.847 | **234** | **88.8%** |
-| **Code mẫu** (copy về dùng) | 1.321 | **204** | **86.6%** |
+|                             | thẻ olkit | thẻ thô | % dùng olkit |
+| --------------------------- | --------- | ------- | ------------ |
+| **Markup thật**             | 1.847     | **234** | **88.8%**    |
+| **Code mẫu** (copy về dùng) | 1.321     | **204** | **86.6%**    |
 
 **43/62 trang sạch tuyệt đối** (0 thẻ thô). 19 trang còn lại:
 
-| Trang | ol thật | thô thật | % | thô trong code mẫu |
-|---|---|---|---|---|
-| **tooltip** | 4 | 12 | **25%** | 12 |
-| **icons** | 10 | 18 | **36%** | 0 |
-| **bottom-nav** | 50 | 41 | **55%** | 41 |
-| **navbar** | 74 | 46 | **62%** | 46 |
-| rating | 13 | 5 | 72% | 5 |
-| button-group | 84 | 29 | 74% | 39 |
-| sidebar | 55 | 15 | 79% | 14 |
-| timepicker | 28 | 6 | 82% | 6 |
-| table | 32 | 6 | 84% | 6 |
-| forms | 61 | 11 | 85% | 7 |
-| dropdown | 184 | 31 | 86% | 19 |
-| icon-shape, card, banner, chat-bubble, badge, list-group, avatar, dashboard | | 1–4 mỗi trang | 89–99% | |
+| Trang                                                                       | ol thật | thô thật      | %       | thô trong code mẫu |
+| --------------------------------------------------------------------------- | ------- | ------------- | ------- | ------------------ |
+| **tooltip**                                                                 | 4       | 12            | **25%** | 12                 |
+| **icons**                                                                   | 10      | 18            | **36%** | 0                  |
+| **bottom-nav**                                                              | 50      | 41            | **55%** | 41                 |
+| **navbar**                                                                  | 74      | 46            | **62%** | 46                 |
+| rating                                                                      | 13      | 5             | 72%     | 5                  |
+| button-group                                                                | 84      | 29            | 74%     | 39                 |
+| sidebar                                                                     | 55      | 15            | 79%     | 14                 |
+| timepicker                                                                  | 28      | 6             | 82%     | 6                  |
+| table                                                                       | 32      | 6             | 84%     | 6                  |
+| forms                                                                       | 61      | 11            | 85%     | 7                  |
+| dropdown                                                                    | 184     | 31            | 86%     | 19                 |
+| icon-shape, card, banner, chat-bubble, badge, list-group, avatar, dashboard |         | 1–4 mỗi trang | 89–99%  |                    |
 
 ### Nghiêm trọng: `navbar` và `bottom-nav` tự vẽ dù component ĐÃ CÓ
 
@@ -46,24 +46,24 @@ Tách riêng **markup thật** (render ra màn) và **chuỗi code mẫu** (ngư
 
 ## A2. Đã ĐẠT trên toàn bộ 61 route
 
-| Kiểm tra | Kết quả |
-|---|---|
-| Bo góc ngoài thang token | **0** |
-| Tràn ngang @1440 | **0/61** |
-| Route lỗi / không tải | **0/61** |
-| Icon ma (không render svg) | **0** |
-| Selector docs dùng mà lib không có | **0** |
-| Selector lib không được `public-api` export | **0** |
+| Kiểm tra                                    | Kết quả  |
+| ------------------------------------------- | -------- |
+| Bo góc ngoài thang token                    | **0**    |
+| Tràn ngang @1440                            | **0/61** |
+| Route lỗi / không tải                       | **0/61** |
+| Icon ma (không render svg)                  | **0**    |
+| Selector docs dùng mà lib không có          | **0**    |
+| Selector lib không được `public-api` export | **0**    |
 
 ## A3. CHƯA ĐẠT
 
-| Vấn đề | Số lượng | Chi tiết |
-|---|---|---|
-| Icon `check` tương phản < 2.5 | **46** | [BUG-007](BUG-007-dong-bo-toan-app-theo-olkit.md) mục 1 |
-| Màu thô trong DOM | **2.700+** | [BUG-007](BUG-007-dong-bo-toan-app-theo-olkit.md) mục 3 |
-| Thẻ thô thay component | **234** thật + **204** mẫu | A1 trên |
-| Playground thiếu control | 31 input / 14 trang | [BUG-006](BUG-006-playground-va-autocomplete.md) mục 3 |
-| Trang component chưa có playground | 7 | chart, collapse, datepicker, footer, kbd, range-slider, utilities |
+| Vấn đề                             | Số lượng                   | Chi tiết                                                          |
+| ---------------------------------- | -------------------------- | ----------------------------------------------------------------- |
+| Icon `check` tương phản < 2.5      | **46**                     | [BUG-007](BUG-007-dong-bo-toan-app-theo-olkit.md) mục 1           |
+| Màu thô trong DOM                  | **2.700+**                 | [BUG-007](BUG-007-dong-bo-toan-app-theo-olkit.md) mục 3           |
+| Thẻ thô thay component             | **234** thật + **204** mẫu | A1 trên                                                           |
+| Playground thiếu control           | 31 input / 14 trang        | [BUG-006](BUG-006-playground-va-autocomplete.md) mục 3            |
+| Trang component chưa có playground | 7                          | chart, collapse, datepicker, footer, kbd, range-slider, utilities |
 
 ---
 
@@ -84,6 +84,28 @@ export class OlCarouselSlide {
 
 Đây là **gốc rễ** lỗi carousel anh báo: `ol-carousel` không có track trượt vì slide lẽ ra phải là `ol-carousel-slide` nhưng component đó chưa làm, nên docs chiếu `<div>` thô vào và chúng xếp chồng dọc.
 
+**✅ ĐÃ SỬA 2026-09-16.** `ol-carousel` nay CÓ track trượt (`translateX` +
+`[&>*]:w-full`), nhưng `ol-carousel-slide` vẫn nằm ở kiểu cũ: template là
+`<div class="absolute inset-0">` kèm `opacity-100/0`. Hai cơ chế xung khắc.
+Đo /carousel, chiếu 3 slide vào track:
+
+|             | slide 1 | slide 2 | slide 3 |
+| ----------- | ------- | ------- | ------- |
+| host `left` | 385     | 1439    | 2493    | (xếp ngang ĐÚNG) |
+| ruột `left` | 385     | **385** | **385** | (CHỒNG NHAU)     |
+
+`absolute inset-0` neo theo tổ tiên `position: relative` gần nhất — khung ngoài
+của carousel, KHÔNG phải host.
+
+Và lỗi nặng hơn ở docs: 2/3 carousel dùng `@if (index === i)` nên track chỉ có
+**1 con** trong khi có **3 chỉ báo**. Bấm chỉ báo 1 hoặc 2 thì track trượt
+`-768px`/`-1536px` đẩy slide duy nhất ra ngoài khung — **carousel trống trơn**,
+nội dung đổi đúng nhưng người dùng không thấy gì.
+
+Đã viết lại slide thành vỏ ngữ nghĩa (`host: block h-full`, không tự định vị),
+sửa cả 3 demo dùng nó. Đo lại: 3/3 carousel mỗi bước đúng 1 slide trong khung.
+6 spec mới; đối chứng âm khôi phục template cũ thì 2 test đỏ đúng chỗ.
+
 **❓ CHỐT:** làm `ol-carousel-slide` cho hoàn chỉnh (mỗi slide `w-full shrink-0`, nhận `active`), rồi `ol-carousel` dùng `contentChildren` để đếm và trượt? Hay giữ API `<ng-content>` hiện tại và chỉ thêm track CSS (ít breaking hơn)?
 
 ### Hai cái có `// Logic to be implemented` nhưng THỰC RA CHẠY ĐƯỢC
@@ -96,28 +118,29 @@ export class OlCarouselSlide {
 
 ### Nhóm 1 — chỉ là **tên cũ**, đã có tương đương (không cần làm gì)
 
-| Tên trong tài liệu | Tương đương đã có |
-|---|---|
-| `ol-range-slider`, `ol-slider` | `ol-range` |
-| `ol-number-stepper` | `ol-input-counter` |
-| `ol-radio-group` | `ol-checkbox-radio-group` |
-| `ol-progress-bar` | `ol-progress` |
-| `ol-nav-item` | `ol-navbar-item` |
-| `ol-dropdown-menu` | `ol-dropdown` |
-| `ol-tooltip` | directive `[olTooltip]` |
+| Tên trong tài liệu                                         | Tương đương đã có                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| `ol-range-slider`, `ol-slider`                             | `ol-range`                                             |
+| `ol-number-stepper`                                        | `ol-input-counter`                                     |
+| `ol-radio-group`                                           | `ol-checkbox-radio-group`                              |
+| `ol-progress-bar`                                          | `ol-progress`                                          |
+| `ol-nav-item`                                              | `ol-navbar-item`                                       |
+| `ol-dropdown-menu`                                         | `ol-dropdown`                                          |
+| `ol-tooltip`                                               | directive `[olTooltip]`                                |
 | `ol-btn*`, `ol-input-group`, `ol-form-field`, `ol-addon-*` | `ol-button`, `ol-input` (có `prefixText`/`suffixText`) |
 
 **❓ CHỐT:** em cập nhật lại tài liệu `documents/*.md` cho khớp tên thật chứ? Tài liệu đang dạy người đọc gọi tên không tồn tại.
 
 ### Nhóm 2 — **thật sự thiếu**, Figma/spec có mô tả
 
-| Component | Spec ở đâu | Mô tả |
-|---|---|---|
-| **`ol-card-checkbox`** | [bieu-mau.md:231](../../documents/bieu-mau.md#L231) | Checkbox dạng thẻ chọn gói dịch vụ — cả khối card bấm được, chứa avatar + tiêu đề + badge. Hiện phải tự ghép `ol-card` + `ol-checkbox`. |
-| **`ol-time-range-picker`** | [bieu-mau.md:404](../../documents/bieu-mau.md#L404) | Chọn khoảng giờ (từ–đến). Có `ol-timepicker` (một giờ) và `ol-date-range-picker` (khoảng ngày), thiếu đúng cặp giờ. |
-| **`ol-table-row`** | naming-convention.md | Hàng bảng có API riêng. `ol-table` hiện nhận nội dung thô. |
+| Component                  | Spec ở đâu                                          | Mô tả                                                                                                                                   |
+| -------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **`ol-card-checkbox`**     | [bieu-mau.md:231](../../documents/bieu-mau.md#L231) | Checkbox dạng thẻ chọn gói dịch vụ — cả khối card bấm được, chứa avatar + tiêu đề + badge. Hiện phải tự ghép `ol-card` + `ol-checkbox`. |
+| **`ol-time-range-picker`** | [bieu-mau.md:404](../../documents/bieu-mau.md#L404) | Chọn khoảng giờ (từ–đến). Có `ol-timepicker` (một giờ) và `ol-date-range-picker` (khoảng ngày), thiếu đúng cặp giờ.                     |
+| **`ol-table-row`**         | naming-convention.md                                | Hàng bảng có API riêng. `ol-table` hiện nhận nội dung thô.                                                                              |
 
 **❓ CHỐT 3 cái này:** làm cái nào, bỏ cái nào? Em nghiêng về:
+
 - `ol-card-checkbox` — **nên làm**, mẫu chọn gói dùng nhiều trong sản phẩm thật.
 - `ol-time-range-picker` — **nên làm**, đối xứng với `ol-date-range-picker` đã có.
 - `ol-table-row` — **khoan**, `ol-table` đang dùng được; thêm vào là breaking change cho consumer.
@@ -128,7 +151,7 @@ export class OlCarouselSlide {
 
 Nhưng 2 cái đáng chú ý:
 
-- **`ol-carousel-slide`** — không dùng vì chưa làm xong (B1).
+- **`ol-carousel-slide`** — ✅ đã làm xong và docs đã dùng (2026-09-16, xem B1).
 - **`ol-toast`** — trang `/toast` dùng service chứ không dùng thẻ. Hợp lý, nhưng bảng API nên ghi rõ.
 
 **❓ CHỐT:** có cần trang docs cho các thành phần con (`ol-modal-header`, `ol-dropdown-header`…) không, hay chỉ ghi trong bảng API của component cha?
@@ -165,10 +188,10 @@ Những việc dưới đây rõ đúng/sai, không có lựa chọn kiến trú
 
 # D. HAI CHỖ ANH BÁO MÀ ĐO KHÔNG RA LỖI
 
-| Anh báo | Đo được | Cần gì |
-|---|---|---|
-| `/button-group` nút cách xa | 58 cặp nút, **0 cặp có khe** (đều −1px, dính liền) | Ảnh chụp vùng lỗi. Em đoán anh nhìn khối demo có `gap-4` giữa **4 nhóm** cạnh nhau — [BUG-004](BUG-004-button-group-nut-cach-xa.md) |
-| `/range-slider` chưa responsive | 390px và 768px đều **tràn = 0** | Ảnh chụp. Có thể lỗi là 2 nút kéo chồng nhau hoặc nhãn Min/Max đè nhau — phép đo tràn không bắt được |
+| Anh báo                         | Đo được                                            | Cần gì                                                                                                                              |
+| ------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `/button-group` nút cách xa     | 58 cặp nút, **0 cặp có khe** (đều −1px, dính liền) | Ảnh chụp vùng lỗi. Em đoán anh nhìn khối demo có `gap-4` giữa **4 nhóm** cạnh nhau — [BUG-004](BUG-004-button-group-nut-cach-xa.md) |
+| `/range-slider` chưa responsive | 390px và 768px đều **tràn = 0**                    | Ảnh chụp. Có thể lỗi là 2 nút kéo chồng nhau hoặc nhãn Min/Max đè nhau — phép đo tràn không bắt được                                |
 
 ---
 

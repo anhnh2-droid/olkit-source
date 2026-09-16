@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlCarousel, OlBadge, OlIcon, OlButton } from '@edmicro/olkit';
+import { OlCarousel, OlCarouselSlide, OlBadge, OlIcon, OlButton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -28,6 +28,7 @@ export interface PromoSlide {
   imports: [
     CommonModule,
     OlCarousel,
+    OlCarouselSlide,
     OlBadge,
     OlIcon,
     OlButton,
@@ -241,13 +242,6 @@ export class CarouselCustomDemoComponent {
       type: 'method (index: number) => void',
       default: '-',
       description: 'Hàm nhảy trực tiếp đến slide có chỉ số chỉ định.',
-    },
-    {
-      name: 'active',
-      type: 'boolean',
-      default: 'false',
-      description:
-        'Của ol-carousel-slide: đánh dấu slide này đang hiện. Băng chuyền tự đặt theo activeIndex, nơi gọi hiếm khi phải truyền tay.',
     },
   ];
 
