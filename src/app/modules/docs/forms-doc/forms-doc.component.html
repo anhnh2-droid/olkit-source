@@ -256,6 +256,8 @@
 <app-doc-example
   title="4. Khối Nhập Ghép Nút Bấm Liền Mạch (Attached Buttons & Dropdowns)"
   description="Các khối nhập liệu ghép với nút Dropdown bên trái (ví dụ: 'Việt Nam', 'Tất cả môn') và nút hành động bên phải ('Tìm kiếm', 'Xoá', 'Bán')."
+  [htmlCode]="figmaAttachedCombinationsCode"
+  [tsCode]="figmaAttachedCombinationsTs"
 >
   <div class="space-y-6 max-w-3xl py-2">
     <!-- Search Bar with Category Dropdown + Search Button -->
@@ -332,36 +334,23 @@
 <app-doc-example
   title="5. Bộ Tăng Giảm Số Lượng (Stepper) & Khối 2 Dòng Xếp Chồng (Figma Specs)"
   description="Linh kiện đếm số lượng kèm nút [-] và [+] và khối hiển thị 2 tầng (Ví dụ: '3 Phòng ngủ')."
+  [htmlCode]="stepperCounterCode"
+  [tsCode]="stepperCounterTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
-    <div>
-      <label class="block text-sm font-medium text-heading mb-1.5">Số lượng thành viên</label>
-      <div class="flex items-center shadow-xs">
-        <button
-          type="button"
-          (click)="counterVal1.set(counterVal1() > 1 ? counterVal1() - 1 : 1)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
-        >
-          -
-        </button>
-        <div class="flex-1 -ms-px">
-          <input
-            type="text"
-            [value]="counterVal1()"
-            readonly
-            class="w-full h-10 text-center text-sm font-bold bg-neutral-secondary border border-default text-heading"
-          />
-        </div>
-        <button
-          type="button"
-          (click)="counterVal1.set(counterVal1() < 999 ? counterVal1() + 1 : 999)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
-        >
-          +
-        </button>
-      </div>
-      <p class="mt-1.5 text-xs text-body-subtle">Tối đa 999 thành viên</p>
-    </div>
+    <!--
+      Dùng ĐÚNG component thay vì dựng tay bằng <button> + <input>: mã mẫu bên
+      dưới (`stepperCounterCode`) vốn đã dạy `<ol-input-counter>`, nhưng bản
+      render lại dựng thủ công — người đọc copy mã mẫu sẽ ra giao diện khác
+      thứ họ thấy.
+    -->
+    <ol-input-counter
+      label="Số lượng thành viên"
+      [(value)]="counterVal1"
+      [min]="1"
+      [max]="999"
+      helperText="Tối đa 999 thành viên"
+    />
 
     <div>
       <label class="block text-sm font-medium text-heading mb-1.5"
@@ -556,6 +545,8 @@
 <app-doc-example
   title="Nhãn có số và có ảnh đại diện"
   description="Figma tách riêng component set ol-label-choice (#1149:55119) cho checkbox/radio/toggle, nhưng đo ra nó trùng ol-label ở mọi token và khoảng cách — khác đúng hai variant. Gộp vào đây: con số đi qua input number, ảnh đại diện đi qua slot [avatar]."
+  [htmlCode]="labelChoiceCode"
+  [tsCode]="labelChoiceTs"
 >
   <div class="flex flex-col gap-4 max-w-sm">
     <div class="flex flex-col gap-1.5">
@@ -638,6 +629,43 @@
       description="SVG, PNG, JPG hoặc PDF (Tối đa 800x400px)"
       helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
       (filesChanged)="uploadedFiles2.set($event)"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Mã xác thực (ol-otp-input) & Ô nhập thẻ (ol-tag-input)"
+  description="Ô nhập mã OTP chia ô rời và ô nhập thẻ từ khoá. Cả hai đều nhận Enter/dấu phẩy để chốt giá trị; ol-otp-input phát (completed) khi điền đủ số ô."
+  [htmlCode]="otpTagsCode"
+  [tsCode]="otpTagsTs"
+>
+  <div class="flex max-w-xl flex-col gap-6 py-2">
+    <ol-otp-input
+      label="Mã xác thực"
+      [length]="6"
+      [(value)]="otpVal"
+      helperText="Mã xác thực đã gửi tới số điện thoại."
+    />
+    <ol-tag-input
+      label="Môn học quan tâm"
+      placeholder="Nhập tên môn và nhấn Enter..."
+      [(tags)]="sampleTags"
+      helperText="Nhấn Enter hoặc dấu phẩy để thêm thẻ mới."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Trình soạn thảo (ol-rich-text-editor)"
+  description="Ô soạn thảo có thanh công cụ in đậm, in nghiêng, trích dẫn, danh sách và liên kết. Nội dung đi qua ràng buộc hai chiều [(content)]."
+  [htmlCode]="richTextCode"
+  [tsCode]="richTextTs"
+>
+  <div class="max-w-2xl py-2">
+    <ol-rich-text-editor
+      label="Nội dung bài viết / Thảo luận"
+      [(content)]="richContent"
+      helperText="Hỗ trợ in đậm, in nghiêng, trích dẫn, danh sách và liên kết."
     />
   </div>
 </app-doc-example>

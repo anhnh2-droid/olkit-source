@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
 import {
   OlInput,
+  OlInputCounter,
   OlSelect,
   OlTextarea,
   OlCheckbox,
@@ -16,6 +17,9 @@ import {
   OlToggleInput,
   OlToggleGroup,
   OlFileInput,
+  OlOtpInput,
+  OlTagInput,
+  OlRichTextEditor,
   type HelperRule,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -36,6 +40,7 @@ import {
     CommonModule,
     FormField,
     OlInput,
+    OlInputCounter,
     OlSelect,
     OlTextarea,
     OlCheckbox,
@@ -52,6 +57,9 @@ import {
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     OlFileInput,
+    OlOtpInput,
+    OlTagInput,
+    OlRichTextEditor,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './forms-doc.component.html',
@@ -186,6 +194,14 @@ export class FormsDocComponent {
   readonly otp4Val = signal<string>('');
   readonly otp6Val = signal<string>('246810');
   readonly otpStatusMsg = signal<string>('');
+
+  /** Ba component dưới đây có thật, được export công khai và có spec, nhưng
+   *  TRƯỚC 2026-09-16 không trang docs nào render — người dùng `@edmicro/olkit`
+   *  không có cách nào biết chúng tồn tại. Mã mẫu thì đã viết sẵn từ lâu mà
+   *  không demo nào nối vào. */
+  readonly richContent = signal<string>(
+    'Kế hoạch ôn tập tuần này: luyện 2 đề Toán, đọc lại chuyên đề dao động.',
+  );
   readonly sampleTags = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
   readonly selectedSkills = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
 
@@ -655,6 +671,28 @@ export class MyComponent {
   uploadedFiles1 = signal<File[]>([]);
   uploadedFiles2 = signal<File[]>([]);
 }`;
+
+  readonly labelChoiceCode = `<!-- Type=With number: con số đi qua input \`number\` -->
+<ol-label label="Bài đã nộp" [number]="3" />
+
+<!-- Type=With avatar: ảnh đại diện đi qua slot [avatar] -->
+<ol-label label="Nguyễn Văn An">
+  <ol-avatar avatar size="2xs" initials="NA" />
+</ol-label>
+
+<!-- Chữ gợi ý cạnh ô lựa chọn: size="base" là 14px, mặc định nhỏ hơn -->
+<ol-helper text="Nhập gợi ý tại đây" size="base" />
+<ol-helper text="Nhập gợi ý tại đây" />`;
+
+  readonly labelChoiceTs = `import { Component } from '@angular/core';
+import { OlLabel, OlHelper, OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlLabel, OlHelper, OlAvatar],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {}`;
 
   readonly stepperCounterCode = `<!-- Stepper Quantity Counter -->
 <ol-input-counter
