@@ -6,6 +6,7 @@ import { OlTagInput } from './tag-input/tag-input.component';
 import { OlTextarea } from './textarea/textarea.component';
 import { OlInputCounter } from './input-counter/input-counter.component';
 import { OlSelect } from './select/select.component';
+import { OlAutocomplete } from './autocomplete/autocomplete.component';
 import { OlIconService } from '../icon/icon.service';
 
 /**
@@ -152,6 +153,62 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
    * `TestBed.configureTestingModule` lần thứ hai ném "test module has already
    * been instantiated". Bản đầu của test này đỏ đúng vì lý do đó.
    */
+  /**
+   * Anh báo 2026-09-17 (kèm ảnh): "icon kính lúp với icon x đang cách đều
+   * thành field chưa đồng bộ".
+   *
+   * Đo 13 ô trên /autocomplete: lề trái 15px, lề phải **21px** — lệch đúng 6px
+   * ở MỌI ô, cả đơn chọn lẫn đa chọn. Con số không đổi theo nội dung nên là
+   * lỗi cấu trúc. Hai nguyên nhân chồng nhau:
+   *
+   *   1. cụm phải `w-7` (28px) dùng `justify-center` — icon 16px bị đẩy vào
+   *      giữa, dư 6px mỗi bên.
+   *   2. nút xoá `size-6` (24px) bọc SVG 16px — dư thêm 4px mỗi bên, nên ô
+   *      đang hiện nút xoá lệch nhiều hơn ô hiện chevron trần.
+   *
+   * Sửa cả hai: `justify-end` + nút `size-4` đúng bằng icon. Đo lại:
+   * /autocomplete 13/13 cân (15/15 · 13/13 · 7/7), /forms 5/5 cân (15/15).
+   */
+  it('cụm icon phải căn SÁT MÉP, không căn giữa ô', () => {
+    // Cấu hình MỘT lần rồi dựng cả hai — gọi `dung()` hai lần trong cùng một
+    // `it` thì `configureTestingModule` lần hai ném "already instantiated".
+    TestBed.configureTestingModule({ imports: [OlAutocomplete, OlSelect] });
+    for (const t of [OlAutocomplete, OlSelect]) {
+      const f = TestBed.createComponent(t as never);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      const cum = el.querySelector('.ms-auto, [class*="inset-e-0"]') as HTMLElement;
+      expect(cum).toBeTruthy(); // đối chứng dương
+      const cls = [...cum.classList];
+      expect(cls).toContain('justify-end');
+      // căn giữa là nguyên nhân icon lệch 6px
+      expect(cls).not.toContain('justify-center');
+    }
+  });
+
+  /**
+   * Nút xoá phải ĐÚNG BẰNG icon. `size-6` (24px) bọc SVG 16px thì dư 4px mỗi
+   * bên — cùng một component mà trạng thái "có nút xoá" lệch 4px so với trạng
+   * thái "chỉ chevron".
+   */
+  it('nút xoá size-4 đúng bằng icon, không size-6', () => {
+    TestBed.configureTestingModule({ imports: [OlAutocomplete, OlSelect] });
+    let daKiem = 0;
+    for (const t of [OlAutocomplete, OlSelect]) {
+      const f = TestBed.createComponent(t as never);
+      f.componentRef.setInput('value', 'x');
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      const nut = el.querySelector('.ms-auto button, [class*="inset-e-0"] button');
+      if (!nut) continue;
+      daKiem++;
+      const cls = [...nut.classList];
+      expect(cls).toContain('size-4');
+      expect(cls).not.toContain('size-6');
+    }
+    expect(daKiem).toBeGreaterThan(0); // đối chứng dương: có kiểm được nút nào
+  });
+
   it('mọi ô nhập dùng bậc bo góc rounded-md, không ai lệch bậc', () => {
     TestBed.configureTestingModule({ imports: [OlInput, OlOtpInput, OlTagInput, OlTextarea] });
 

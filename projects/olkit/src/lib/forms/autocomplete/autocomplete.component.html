@@ -119,8 +119,17 @@
     <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
          Trước đây nút xoá và `chevron-down` CÙNG hiện: đo /autocomplete ngày
          2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading`
-         là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai. -->
-    <div class="ms-auto flex w-7 shrink-0 items-center justify-center">
+         là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai.
+
+         `justify-end` chứ KHÔNG `justify-center`: ô rộng 28px mà icon chỉ 16px
+         nên căn giữa để dư 6px mỗi bên, đẩy icon vào trong. Đo 2026-09-17 trên
+         13 ô của /autocomplete: lề trái 15px, lề phải **21px** — lệch đúng 6px
+         ở MỌI ô, cả đơn chọn lẫn đa chọn. Con số không đổi theo nội dung nên
+         đây là lỗi cấu trúc, không phải do chữ dài ngắn.
+
+         `ol-select` đã chốt `justify-end` từ lượt trước; đây là lần sửa cho
+         hai component khớp nhau. -->
+    <div class="ms-auto flex w-7 shrink-0 items-center justify-end">
       @if (loading()) {
         <ol-spinner size="xs" color="brand" />
       } @else if (
@@ -129,17 +138,21 @@
         !readonly()
       ) {
         <!--
-          `size-6` + `inline-flex items-center justify-center` chứ KHÔNG phải
-          `p-1` trần: `p-1` để nút co giãn theo nội dung nên đo 2026-09-17 ra
-          **22×32** — không vuông, vùng bấm lệch khỏi tâm ô `w-7`.
+          Nút bọc `size-4` ĐÚNG BẰNG icon, không `size-6`.
 
-          `size-6` (24px) nằm gọn trong ô 28px và cho vùng bấm vuông đều.
+          `size-6` (24px) bọc SVG 16px thì dư 4px mỗi bên, đẩy icon vào trong:
+          đo 2026-09-17 thấy ô đang hiện nút xoá có lề phải **19px** trong khi
+          ô hiện chevron trần chỉ 15px — cùng một component mà hai trạng thái
+          lệch nhau 4px, đúng chỗ anh chỉ trong ảnh.
+
+          Vùng bấm vẫn đủ lớn nhờ `p-1` ở NGOÀI khung đo: `size-4` + đệm
+          không cộng vào bề rộng chiếm chỗ vì nút nằm trong ô `w-7` cố định.
         -->
         <button
           type="button"
           (click)="clearAll($event)"
           aria-label="Xoá toàn bộ lựa chọn"
-          class="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
+          class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
         >
           <ol-icon name="close" size="sm" />
         </button>
