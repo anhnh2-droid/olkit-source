@@ -13,6 +13,10 @@ import { OlSelect, type SelectState } from './select.component';
  * cùng nằm trên thẻ và trình duyệt chọn theo THỨ TỰ LUẬT trong file CSS chứ
  * không theo thứ tự class — trạng thái `error` mất viền đỏ. Đo trên DOM thật
  * mới lộ; đọc template thì hoàn toàn hợp lý.
+ *
+ * 2026-09-17: `ol-select` viết lại thành combobox (tìm kiếm + đa chọn + cuộn
+ * ảo) nên KHÔNG còn thẻ `<select>` gốc. Ràng buộc viền vẫn y nguyên, chỉ đổi
+ * cách trỏ tới ô điều khiển: `[role=combobox]`.
  */
 describe('OlSelect — viền loại trừ theo state', () => {
   let fixture: ComponentFixture<OlSelect>;
@@ -20,7 +24,7 @@ describe('OlSelect — viền loại trừ theo state', () => {
 
   const BORDERS = ['border-default-medium', 'border-danger', 'border-success'] as const;
 
-  const control = () => el.querySelector('select') as HTMLSelectElement;
+  const control = () => el.querySelector('[role=combobox]') as HTMLElement;
 
   const currentBorders = () => {
     const found = [...control().classList];

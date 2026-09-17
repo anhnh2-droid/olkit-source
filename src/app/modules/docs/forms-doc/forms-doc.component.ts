@@ -29,6 +29,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
+  DocApiEvent,
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -1028,6 +1029,160 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa dropdown.',
+    },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "'Chọn...'",
+      description: 'Chữ mờ khi chưa chọn gì.',
+    },
+    {
+      name: 'multiple',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Cho chọn nhiều giá trị, hiện dạng thẻ bên trong ô.',
+    },
+    {
+      name: 'searchable',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện ô gõ tìm khi danh sách mở. Tắt thì chỉ chọn bằng chuột/bàn phím.',
+    },
+    {
+      name: 'clearable',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện nút xoá trắng khi đã có giá trị.',
+    },
+    {
+      name: 'loading',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện vòng quay thay nút xoá — dùng khi đang chờ API.',
+    },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Chỉ đọc: vẫn hiện giá trị nhưng không mở được danh sách.',
+    },
+    {
+      name: 'labelKey',
+      type: 'input<string>',
+      default: "'label'",
+      description: 'Tên trường dùng làm nhãn hiển thị của mỗi mục.',
+    },
+    {
+      name: 'valueKey',
+      type: 'input<string>',
+      default: "'value'",
+      description: 'Tên trường dùng làm giá trị của mỗi mục.',
+    },
+    {
+      name: 'groupBy',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên trường để gom mục thành nhóm, chèn tiêu đề giữa danh sách.',
+    },
+    {
+      name: 'emptyText',
+      type: 'input<string>',
+      default: "'Không tìm thấy kết quả phù hợp'",
+      description: 'Chữ hiện khi lọc xong không còn mục nào.',
+    },
+    {
+      name: 'searchPlaceholder',
+      type: 'input<string>',
+      default: "'Tìm kiếm...'",
+      description: 'Chữ mờ trong ô gõ tìm.',
+    },
+    {
+      name: 'maxSelectedItems',
+      type: 'input<number>',
+      default: '0',
+      description: 'Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn.',
+    },
+    {
+      name: 'closeOnSelect',
+      type: 'input<boolean | null>',
+      default: 'null',
+      description:
+        'Đóng danh sách ngay sau khi chọn. Để null thì đơn chọn đóng, đa chọn không đóng.',
+    },
+    {
+      name: 'hideSelected',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Ẩn mục đã chọn khỏi danh sách. Chỉ có nghĩa ở chế độ đa chọn.',
+    },
+    {
+      name: 'remoteSearch',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Lọc TỪ XA. Bật thì component ngừng tự lọc options — nó chỉ phát (search) và hiển thị đúng những gì bạn truyền lại. Dùng khi danh sách đến từ API.',
+    },
+    {
+      name: 'minTermLength',
+      type: 'input<number>',
+      default: '0',
+      description: 'Số ký tự tối thiểu mới phát (search). Chưa đủ thì hiện typeToSearchText.',
+    },
+    {
+      name: 'debounceMs',
+      type: 'input<number>',
+      default: '300',
+      description: 'Chờ ngừng gõ bao lâu (ms) mới phát (search) — gõ 12 phím chỉ gọi API một lần.',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'input<string>',
+      default: "'Gõ để tìm kiếm...'",
+      description: 'Chữ hiện khi remoteSearch đang chờ đủ minTermLength.',
+    },
+    {
+      name: 'virtualScroll',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Chỉ vẽ những mục trong tầm nhìn. Bật khi danh sách vài nghìn mục — vẽ hết thì trình duyệt đơ.',
+    },
+    {
+      name: 'itemHeight',
+      type: 'input<number>',
+      default: '40',
+      description:
+        'Chiều cao một dòng (px) khi bật virtualScroll. Phải khớp thật, sai là mục nhảy chỗ khi cuộn.',
+    },
+    {
+      name: 'bufferAmount',
+      type: 'input<number>',
+      default: '4',
+      description: 'Vẽ dư bao nhiêu dòng trên/dưới tầm nhìn cho đỡ giật khi cuộn.',
+    },
+  ];
+
+  readonly selectApiEvents: DocApiEvent[] = [
+    {
+      name: 'search',
+      type: 'output<string>',
+      description:
+        'Từ khoá vừa gõ, đã gỡ nảy theo debounceMs. Bắt sự kiện này để gọi API rồi truyền kết quả lại vào options.',
+    },
+    { name: 'opened', type: 'output<void>', description: 'Danh sách vừa mở.' },
+    { name: 'closed', type: 'output<void>', description: 'Danh sách vừa đóng.' },
+    { name: 'cleared', type: 'output<void>', description: 'Vừa bấm nút xoá trắng.' },
+    { name: 'added', type: 'output<any>', description: 'Một giá trị vừa được chọn thêm.' },
+    {
+      name: 'removed',
+      type: 'output<any>',
+      description: 'Một giá trị vừa bị gỡ — bấm nút xoá trên thẻ, hoặc bấm lại chính mục đã chọn.',
+    },
+    {
+      name: 'selectionChange',
+      type: 'output<any>',
+      description:
+        'Giá trị SAU MỖI thay đổi, dù thêm, gỡ hay xoá trắng. Dùng khi chỉ cần kết quả cuối.',
     },
   ];
 

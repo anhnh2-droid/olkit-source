@@ -1,0 +1,418 @@
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { OlSelect } from './select.component';
+
+/**
+ * `ol-select` viết lại thành combobox đầy đủ: tìm kiếm, đa chọn, gom nhóm,
+ * cuộn ảo, lọc từ xa.
+ *
+ * ĐỌC `ng-select` 24.1.2 ĐỂ HỌC CÁCH LÀM — tải gói từ npm, đọc `.d.ts` và
+ * `fesm2022/*.mjs`. KHÔNG cài nó, KHÔNG chép mã, KHÔNG thêm dependency nào.
+ *
+ * Thứ học được, ghi rõ để lượt sau biết nguồn:
+ *   · Cuộn ảo: `calculateItems` của nó tính
+ *     `indexByScrollTop = scrollTop / itemHeight`, lấy
+ *     `end = ceil(index) + itemsPerViewport + 1`, rồi chèn đệm trên/dưới cho
+ *     thanh cuộn đúng độ dài. Ở đây làm cùng nguyên lý bằng `computed`.
+ *   · ARIA: `role="listbox"` + `role="option"` + `aria-activedescendant`.
+ *
+ * CỐ Ý KHÁC nó: `typeahead` của ng-select nhận một `Subject` để nơi gọi tự
+ * nối toán tử RxJS; ở đây là `output` + `debounceMs` sẵn, nơi gọi chỉ cần một
+ * hàm — hợp lối signal của olkit.
+ */
+@Component({
+  standalone: true,
+  imports: [OlSelect],
+  template: `
+    <ol-select
+      [options]="opts()"
+      [(value)]="val"
+      [multiple]="multi()"
+      [groupBy]="nhom()"
+      [remoteSearch]="remote()"
+      [minTermLength]="minLen()"
+      [maxSelectedItems]="tran()"
+      [virtualScroll]="ao()"
+      [itemHeight]="40"
+      [bufferAmount]="2"
+      (search)="tuKhoa.push($event)"
+      (opened)="mo = mo + 1"
+      (closed)="dong = dong + 1"
+      (cleared)="xoa = xoa + 1"
+      (added)="them.push($event)"
+      (removed)="go.push($event)"
+    />
+  `,
+})
+class Host {
+  opts = signal([
+    { label: 'Toán học', value: 'toan', mon: 'Tự nhiên' },
+    { label: 'Vật lý', value: 'ly', mon: 'Tự nhiên' },
+    { label: 'Ngữ văn', value: 'van', mon: 'Xã hội' },
+    { label: 'Lịch sử', value: 'su', mon: 'Xã hội', disabled: true },
+  ]);
+  val = signal<any>(null);
+  multi = signal(false);
+  nhom = signal('');
+  remote = signal(false);
+  minLen = signal(0);
+  tran = signal(0);
+  ao = signal(false);
+
+  tuKhoa: string[] = [];
+  them: unknown[] = [];
+  go: unknown[] = [];
+  mo = 0;
+  dong = 0;
+  xoa = 0;
+}
+
+describe('OlSelect — combobox', () => {
+  let f: ComponentFixture<Host>;
+  let el: HTMLElement;
+  let cmp: OlSelect;
+
+  beforeEach(async () => {
+    // Repo chạy ZONELESS nên `fakeAsync`/`tick` của Angular không dùng được
+    // ("zone-testing.js is needed"). Hẹn giờ giả của Vitest thay thế.
+    vi.useFakeTimers();
+    await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
+    f = TestBed.createComponent(Host);
+    el = f.nativeElement as HTMLElement;
+    f.detectChanges();
+    cmp = f.debugElement.children[0].componentInstance as OlSelect;
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  const h = () => f.componentInstance;
+  const on = () => f.detectChanges();
+  const combo = () => el.querySelector('[role=combobox]') as HTMLElement;
+  const opts = () => [...el.querySelectorAll('[role=option]')] as HTMLElement[];
+
+  describe('mở / đóng và ARIA', () => {
+    it('đối chứng dương: dựng được combobox, đóng thì KHÔNG có listbox', () => {
+      expect(combo()).toBeTruthy();
+      expect(el.querySelector('[role=listbox]')).toBeNull();
+    });
+
+    it('bấm thì mở, hiện listbox đủ mục, phát opened', () => {
+      combo().click();
+      on();
+      expect(el.querySelector('[role=listbox]')).toBeTruthy();
+      expect(opts().length).toBe(4);
+      expect(h().mo).toBe(1);
+    });
+
+    it('aria-expanded theo đúng trạng thái', () => {
+      expect(combo().getAttribute('aria-expanded')).toBe('false');
+      cmp.mo();
+      on();
+      expect(combo().getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('aria-activedescendant trỏ mục đang đánh dấu', () => {
+      cmp.mo();
+      on();
+      const id = combo().getAttribute('aria-activedescendant');
+      expect(id).toBeTruthy();
+      expect(opts()[0].id).toBe(id);
+    });
+
+    it('opened/closed chỉ phát khi ĐỔI trạng thái', () => {
+      cmp.mo();
+      on();
+      cmp.isOpen.set(true); // cùng giá trị
+      on();
+      expect(h().mo).toBe(1);
+      cmp.dong();
+      on();
+      expect(h().dong).toBe(1);
+    });
+  });
+
+  describe('tìm kiếm', () => {
+    it('lọc theo nhãn, không phân biệt hoa thường', () => {
+      cmp.mo();
+      cmp.onSearchInput('VĂN');
+      on();
+      expect(cmp.filteredOptions().map((o) => o['value'])).toEqual(['van']);
+    });
+
+    it('không khớp thì hiện emptyText, 0 mục', () => {
+      cmp.mo();
+      cmp.onSearchInput('zzz');
+      on();
+      expect(opts().length).toBe(0);
+      expect(el.textContent).toContain('Không tìm thấy kết quả');
+    });
+  });
+
+  describe('đơn chọn', () => {
+    it('chọn thì đặt value, phát added, ĐÓNG danh sách', () => {
+      cmp.mo();
+      on();
+      cmp.selectItem(h().opts()[0]);
+      on();
+      expect(h().val()).toBe('toan');
+      expect(h().them).toEqual(['toan']);
+      expect(cmp.isOpen()).toBe(false);
+    });
+
+    it('mục disabled thì KHÔNG chọn được', () => {
+      cmp.mo();
+      on();
+      cmp.selectItem(h().opts()[3]);
+      on();
+      expect(h().val()).toBeNull();
+      expect(h().them).toEqual([]);
+    });
+
+    it('nút xoá đưa về null và phát cleared', () => {
+      cmp.selectItem(h().opts()[0]);
+      on();
+      cmp.clear(new MouseEvent('click'));
+      on();
+      expect(h().val()).toBeNull();
+      expect(h().xoa).toBe(1);
+    });
+  });
+
+  describe('đa chọn', () => {
+    beforeEach(() => {
+      h().multi.set(true);
+      on();
+    });
+
+    it('chọn nhiều mục, KHÔNG đóng danh sách', () => {
+      cmp.mo();
+      cmp.selectItem(h().opts()[0]);
+      cmp.selectItem(h().opts()[1]);
+      on();
+      expect(h().val()).toEqual(['toan', 'ly']);
+      expect(cmp.isOpen()).toBe(true);
+    });
+
+    /** Bấm lại mục đã chọn là GỠ — hai sự kiện khác nhau. */
+    it('bấm lại mục đã chọn thì gỡ, phát removed', () => {
+      cmp.selectItem(h().opts()[0]);
+      on();
+      h().them = [];
+      cmp.selectItem(h().opts()[0]);
+      on();
+      expect(h().val()).toEqual([]);
+      expect(h().go).toEqual(['toan']);
+      expect(h().them).toEqual([]);
+    });
+
+    it('chạm maxSelectedItems thì không thêm nữa và KHÔNG phát added', () => {
+      h().tran.set(2);
+      on();
+      cmp.selectItem(h().opts()[0]);
+      cmp.selectItem(h().opts()[1]);
+      on();
+      h().them = [];
+      cmp.selectItem(h().opts()[2]);
+      on();
+      expect(h().val()).toEqual(['toan', 'ly']);
+      expect(h().them).toEqual([]);
+    });
+
+    it('mỗi giá trị hiện một thẻ có nút gỡ', () => {
+      cmp.selectItem(h().opts()[0]);
+      cmp.selectItem(h().opts()[1]);
+      on();
+      const the = [...el.querySelectorAll('[class*="bg-brand-softer"]')];
+      expect(the.length).toBe(2);
+      expect(the[0].querySelector('button')).toBeTruthy();
+    });
+  });
+
+  describe('gom nhóm', () => {
+    it('chèn tiêu đề nhóm, giữ chỉ số MỤC liên tục', () => {
+      h().nhom.set('mon');
+      cmp.mo();
+      on();
+      const rows = cmp.rows();
+      expect(rows.filter((r) => r.loai === 'nhom').map((r) => r.ten)).toEqual([
+        'Tự nhiên',
+        'Xã hội',
+      ]);
+      // Tiêu đề KHÔNG được chiếm chỉ số: bàn phím chạy trên danh sách mục.
+      expect(rows.filter((r) => r.loai === 'muc').map((r) => r.chiSo)).toEqual([0, 1, 2, 3]);
+    });
+  });
+
+  describe('bàn phím', () => {
+    it('ArrowDown mở danh sách khi đang đóng', () => {
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      on();
+      expect(cmp.isOpen()).toBe(true);
+    });
+
+    it('ArrowDown/Up di chuyển và NHẢY QUA mục disabled', () => {
+      cmp.mo();
+      on();
+      expect(cmp.activeIndex()).toBe(0);
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      expect(cmp.activeIndex()).toBe(1);
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      expect(cmp.activeIndex()).toBe(2);
+      // mục 3 disabled -> vòng về 0
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      expect(cmp.activeIndex()).toBe(0);
+    });
+
+    it('Enter chọn mục đang đánh dấu', () => {
+      cmp.mo();
+      on();
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      on();
+      expect(h().val()).toBe('toan');
+    });
+
+    it('Escape đóng danh sách', () => {
+      cmp.mo();
+      on();
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      on();
+      expect(cmp.isOpen()).toBe(false);
+    });
+
+    /** Ô tìm còn chữ thì Backspace là xoá chữ, không phải gỡ thẻ. */
+    it('Backspace gỡ thẻ cuối CHỈ KHI ô tìm rỗng', () => {
+      h().multi.set(true);
+      on();
+      cmp.selectItem(h().opts()[0]);
+      cmp.selectItem(h().opts()[1]);
+      on();
+
+      cmp.searchQuery.set('abc');
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' }));
+      on();
+      expect(h().val()).toEqual(['toan', 'ly']); // còn chữ -> không gỡ
+
+      cmp.searchQuery.set('');
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' }));
+      on();
+      expect(h().val()).toEqual(['toan']);
+    });
+  });
+
+  describe('lọc từ xa', () => {
+    beforeEach(() => {
+      h().remote.set(true);
+      on();
+    });
+
+    it('KHÔNG tự lọc — giữ nguyên options nhận được', () => {
+      cmp.mo();
+      cmp.onSearchInput('chuỗi không khớp nhãn nào');
+      on();
+      expect(cmp.filteredOptions().length).toBe(4);
+    });
+
+    it('gộp nhiều phím thành MỘT lượt phát search', () => {
+      for (const t of ['n', 'ng', 'ngu']) cmp.onSearchInput(t);
+      expect(h().tuKhoa).toEqual([]);
+      vi.advanceTimersByTime(300);
+      expect(h().tuKhoa).toEqual(['ngu']);
+    });
+
+    it('dưới minTermLength thì không phát, danh sách trống, hiện typeToSearchText', () => {
+      h().minLen.set(3);
+      on();
+      cmp.mo();
+      cmp.onSearchInput('ab');
+      vi.advanceTimersByTime(300);
+      on();
+      expect(h().tuKhoa).toEqual([]);
+      expect(cmp.waitingForTerm()).toBe(true);
+      expect(el.textContent).toContain('Gõ để tìm kiếm');
+    });
+
+    it('huỷ component thì GỠ hẹn giờ đang chờ', () => {
+      cmp.onSearchInput('abc');
+      const truoc = vi.getTimerCount();
+      f.destroy();
+      expect(vi.getTimerCount()).toBe(truoc - 1);
+    });
+  });
+
+  describe('cuộn ảo', () => {
+    beforeEach(() => {
+      h().ao.set(true);
+      h().opts.set(
+        Array.from({ length: 1000 }, (_, i) => ({ label: `Mục ${i}`, value: `v${i}`, mon: '' })),
+      );
+      on();
+    });
+
+    /**
+     * Điểm chính: 1000 mục mà chỉ vẽ vài chục. Vẽ hết thì trình duyệt đơ —
+     * đó là lý do `ng-select` có `virtualScroll`.
+     */
+    it('1000 mục nhưng chỉ vẽ phần trong tầm nhìn', () => {
+      cmp.mo();
+      on();
+      expect(cmp.rows().length).toBe(1000);
+      const ve = cmp.viewport().rows.length;
+      expect(ve).toBeGreaterThan(0);
+      expect(ve).toBeLessThan(30);
+    });
+
+    it('cuộn xuống thì đổi khoảng vẽ và chèn đệm TRÊN', () => {
+      cmp.mo();
+      on();
+      expect(cmp.viewport().dauPad).toBe(0);
+
+      cmp.scrollTop.set(4000); // 100 dòng × 40px
+      on();
+      const vp = cmp.viewport();
+      // buffer 2 -> bắt đầu từ dòng 98
+      expect(vp.dauPad).toBe(98 * 40);
+      expect(vp.rows[0].ten).toBe('Mục 98');
+    });
+
+    /** Thiếu đệm dưới thì thanh cuộn ngắn lại, kéo tới đáy là hết mục sớm. */
+    it('tổng đệm + phần vẽ luôn bằng chiều cao thật của danh sách', () => {
+      cmp.mo();
+      cmp.scrollTop.set(4000);
+      on();
+      const vp = cmp.viewport();
+      const tong = vp.dauPad + vp.rows.length * 40 + vp.cuoiPad;
+      expect(tong).toBe(1000 * 40);
+    });
+
+    it('TẮT virtualScroll thì vẽ trọn danh sách, không đệm', () => {
+      h().ao.set(false);
+      cmp.mo();
+      on();
+      const vp = cmp.viewport();
+      expect(vp.rows.length).toBe(1000);
+      expect(vp.dauPad).toBe(0);
+      expect(vp.cuoiPad).toBe(0);
+    });
+  });
+
+  describe('input số nhận undefined', () => {
+    /**
+     * `[minTermLength]="undefined"` (bind vào khoá state chưa có) đè mất giá
+     * trị mặc định, và `x < undefined` ra `NaN` — luôn `false`. Cùng lớp lỗi
+     * BUG-009.
+     */
+    it('undefined không làm hỏng phép so sánh', () => {
+      // Đặt qua signal của HOST, không `setInput` thẳng lên OlSelect: host mới
+      // là nơi người dùng thật bind (`[minTermLength]="state['x']"` với khoá
+      // chưa có), và `setInput` trên Host ném NG0303 vì Host không khai input.
+      h().remote.set(true);
+      h().minLen.set(undefined as unknown as number);
+      h().tran.set(undefined as unknown as number);
+      on();
+      expect(cmp.waitingForTerm()).toBe(false);
+      expect(cmp.safeMaxSelected()).toBe(0);
+      expect(() => cmp.viewport()).not.toThrow();
+    });
+  });
+});

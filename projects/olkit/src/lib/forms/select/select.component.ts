@@ -1,6 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ContentChild,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  TemplateRef,
+  computed,
+  effect,
+  forwardRef,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
-import { FormsModule } from '@angular/forms';
+import { OlSpinner } from '../../spinner/spinner.component';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -13,54 +32,584 @@ export interface SelectOption {
   label: string;
   value: any;
   disabled?: boolean;
+  [key: string]: any;
+}
+
+/** Một dòng trong danh sách đã dựng phẳng — tiêu đề nhóm hoặc mục chọn được. */
+interface Dong {
+  loai: 'nhom' | 'muc';
+  ten: string;
+  item?: any;
+  /** Chỉ số trong danh sách MỤC (bỏ qua tiêu đề) — dùng cho bàn phím và aria. */
+  chiSo: number;
 }
 
 let nextSelectId = 0;
 
+/**
+ * `ol-select` — ô chọn có TÌM KIẾM, ĐA CHỌN, GOM NHÓM và CUỘN ẢO.
+ *
+ * Bản trước là thẻ `<select>` HTML gốc bọc khung Figma: 11 input, 0 output,
+ * không tìm kiếm, không đa chọn. Bản này dựng danh sách riêng nên làm được
+ * những việc `<select>` gốc không cho phép.
+ *
+ * ĐỌC `ng-select` 24.1.2 ĐỂ HỌC CÁCH LÀM, KHÔNG CHÉP MÃ và KHÔNG CÀI NÓ:
+ *
+ *   · Cuộn ảo — nó tính `indexByScrollTop = scrollTop / itemHeight`, lấy
+ *     `end = ceil(index) + itemsPerViewport + 1`, rồi chèn đệm trên/dưới cho
+ *     thanh cuộn đúng độ dài. Ở đây làm y hệt nguyên lý ấy bằng `computed`,
+ *     không cần `@angular/cdk`.
+ *   · Vai trò ARIA — `role="listbox"` cho danh sách, `role="option"` cho mục,
+ *     `aria-activedescendant` trỏ mục đang đánh dấu.
+ *   · Gỡ nảy cho ô tìm — gộp nhiều phím thành một lượt gọi.
+ *
+ * KHÁC ng-select ở hai chỗ, cố ý:
+ *   · nó nhận `typeahead` là một `Subject` để nơi gọi tự nối toán tử RxJS;
+ *     ở đây là `output` + `debounceMs` sẵn, nơi gọi chỉ cần một hàm.
+ *   · nó là ô chọn trần, phần nhãn/lỗi người dùng tự dựng; ở đây `label`,
+ *     `helperText`, `state`, `required` nằm sẵn trong component theo Figma.
+ */
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner],
   templateUrl: './select.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
-    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
-    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
-    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG.
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlSelect),
+      multi: true,
+    },
+  ],
 })
-export class OlSelect {
-  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
-   *  aria-describedby luôn nối được với ô nhập. */
-  private readonly uid = `ol-select-${nextSelectId++}`;
-
-  readonly inputId = computed(() => this.id() || this.uid);
-  readonly helperId = computed(() => `${this.inputId()}-helper`);
-  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
-  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
-
+export class OlSelect implements ControlValueAccessor {
+  // ── API cũ, GIỮ NGUYÊN tên và ý nghĩa ────────────────────────────
   readonly value = model<any>(null);
   readonly options = input<SelectOption[]>([]);
   readonly label = input<string>('');
-  readonly disabled = input<boolean>(false);
   readonly size = input<SelectSize>('base');
-
-  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
-
-  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly helperText = input<string>('');
   readonly state = input<SelectState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
   readonly leftIcon = input<boolean>(false);
+  readonly id = input<string>('');
+
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()`,
+   * cần `set()` được. Cách dùng từ ngoài không đổi.
+   */
+  readonly disabled = model<boolean>(false);
+
+  // ── API mới ──────────────────────────────────────────────────────
+  readonly placeholder = input<string>('Chọn...');
+  readonly multiple = input<boolean>(false);
+  readonly searchable = input<boolean>(true);
+  readonly clearable = input<boolean>(true);
+  readonly loading = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
+  readonly labelKey = input<string>('label');
+  readonly valueKey = input<string>('value');
+  readonly groupBy = input<string>('');
+  readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  readonly searchPlaceholder = input<string>('Tìm kiếm...');
+
+  /** Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn. */
+  readonly maxSelectedItems = input<number>(0);
+
+  /** Đóng danh sách ngay sau khi chọn. Mặc định: đơn chọn đóng, đa chọn không. */
+  readonly closeOnSelect = input<boolean | null>(null);
+
+  /** Ẩn mục đã chọn khỏi danh sách (chỉ có nghĩa ở chế độ đa chọn). */
+  readonly hideSelected = input<boolean>(false);
+
+  // ── Lọc từ xa ────────────────────────────────────────────────────
+  /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
+  readonly remoteSearch = input<boolean>(false);
+  readonly minTermLength = input<number>(0);
+  readonly debounceMs = input<number>(300);
+  readonly typeToSearchText = input<string>('Gõ để tìm kiếm...');
+
+  // ── Cuộn ảo ──────────────────────────────────────────────────────
+  /**
+   * Chỉ vẽ những mục trong tầm nhìn. Danh sách vài nghìn trường/học sinh mà
+   * vẽ hết thì trình duyệt đơ.
+   *
+   * Nguyên lý học từ `ng-select`: biết `itemHeight` cố định thì suy ra được
+   * mục đầu từ `scrollTop`, rồi chèn đệm trên/dưới cho thanh cuộn đúng độ
+   * dài. Không cần `@angular/cdk`.
+   */
+  readonly virtualScroll = input<boolean>(false);
+
+  /** Chiều cao MỘT dòng (px). Phải khớp thật, sai là nhảy chỗ khi cuộn. */
+  readonly itemHeight = input<number>(40);
+
+  /** Vẽ dư bao nhiêu dòng trên/dưới tầm nhìn cho đỡ giật. */
+  readonly bufferAmount = input<number>(4);
+
+  // ── Sự kiện ──────────────────────────────────────────────────────
+  readonly search = output<string>();
+  readonly opened = output<void>();
+  readonly closed = output<void>();
+  readonly cleared = output<void>();
+  readonly added = output<any>();
+  readonly removed = output<any>();
+  readonly selectionChange = output<any>();
+
+  @ContentChild('optionTemplate') optionTemplate?: TemplateRef<any>;
+  @ContentChild('labelTemplate') labelTemplate?: TemplateRef<any>;
+
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+
+  // ── Trạng thái ───────────────────────────────────────────────────
+  readonly isOpen = signal(false);
+  readonly searchQuery = signal('');
+  readonly activeIndex = signal(-1);
+  readonly scrollTop = signal(0);
+  readonly panelHeight = signal(240);
+
+  private readonly uid = `ol-select-${nextSelectId++}`;
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
 
   /**
    * Padding trái: 10 khi có icon, 3.5 khi không.
-   * Không dùng [class.ps-3.5] trên template vì Angular cắt phần sau dấu
-   * chấm — nó render ra "ps-3" (12px thay vì 14px).
+   * Không dùng `[class.ps-3.5]` vì Angular cắt phần sau dấu chấm — nó render
+   * ra `ps-3` (12px thay vì 14px).
    */
   readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
-  readonly id = input<string>('');
+
+  private onChange: (val: any) => void = () => {};
+  private onTouched: () => void = () => {};
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly elementRef = inject(ElementRef);
+  private daMo = false;
+  private hengio: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    /**
+     * Phát `opened`/`closed` từ MỘT chỗ. `isOpen` được `set()` ở nhiều nơi
+     * (bấm, gõ, chọn, Escape, bấm ra ngoài) — gọi `emit` tại từng nơi thì
+     * chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      if (mo === this.daMo) return;
+      this.daMo = mo;
+      if (mo) this.opened.emit();
+      else this.closed.emit();
+    });
+
+    this.destroyRef.onDestroy(() => {
+      if (this.hengio) clearTimeout(this.hengio);
+    });
+  }
+
+  // ── Số đã lọc sạch ───────────────────────────────────────────────
+  /**
+   * `[minTermLength]="undefined"` (bind vào khoá state chưa có) đè mất giá
+   * trị mặc định, và `x < undefined` ra `NaN` — luôn `false`. Cùng lớp lỗi
+   * BUG-009, nên mọi input số đều đi qua một hàm lọc.
+   */
+  private soDuong(v: unknown, mac: number): number {
+    const n = Math.floor(Number(v));
+    return Number.isFinite(n) && n > 0 ? n : mac;
+  }
+
+  private readonly safeMinTerm = computed(() => this.soDuong(this.minTermLength(), 0));
+  private readonly safeDebounce = computed(() => this.soDuong(this.debounceMs(), 0));
+  private readonly safeItemHeight = computed(() => this.soDuong(this.itemHeight(), 40));
+  private readonly safeBuffer = computed(() => this.soDuong(this.bufferAmount(), 4));
+  readonly safeMaxSelected = computed(() => this.soDuong(this.maxSelectedItems(), 0));
+
+  // ── Đọc nhãn / giá trị của một mục ───────────────────────────────
+  getItemLabel(item: any): string {
+    if (item === null || item === undefined) return '';
+    if (typeof item !== 'object') return `${item}`;
+    return `${item[this.labelKey()] ?? ''}`;
+  }
+
+  getItemValue(item: any): any {
+    if (item === null || item === undefined) return item;
+    if (typeof item !== 'object') return item;
+    const k = this.valueKey();
+    return k in item ? item[k] : item;
+  }
+
+  private bangNhau(a: any, b: any): boolean {
+    if (a === b) return true;
+    if (a === null || b === null || a === undefined || b === undefined) return false;
+    if (typeof a === 'object' && typeof b === 'object') {
+      const k = this.valueKey();
+      if (a[k] !== undefined && b[k] !== undefined) return a[k] === b[k];
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    return false;
+  }
+
+  /** Giá trị đang chọn, LUÔN trả mảng — template chỉ có một đường đọc. */
+  readonly selectedValues = computed<any[]>(() => {
+    const v = this.value();
+    if (this.multiple()) return Array.isArray(v) ? v : [];
+    return v === null || v === undefined ? [] : [v];
+  });
+
+  isSelected(item: any): boolean {
+    const val = this.getItemValue(item);
+    return this.selectedValues().some((v) => this.bangNhau(v, val));
+  }
+
+  /** Nhãn hiển thị cho một giá trị — tra ngược trong `options`. */
+  getDisplayLabel(val: any): string {
+    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    return found ? this.getItemLabel(found) : `${val ?? ''}`;
+  }
+
+  /** Nhãn của ô khi đơn chọn: có giá trị thì hiện nhãn, không thì để trống. */
+  readonly singleLabel = computed(() => {
+    if (this.multiple()) return '';
+    const v = this.selectedValues()[0];
+    return v === undefined ? '' : this.getDisplayLabel(v);
+  });
+
+  readonly hasValue = computed(() => this.selectedValues().length > 0);
+
+  // ── Lọc ──────────────────────────────────────────────────────────
+  readonly waitingForTerm = computed(
+    () => this.remoteSearch() && (this.searchQuery() ?? '').trim().length < this.safeMinTerm(),
+  );
+
+  readonly filteredOptions = computed(() => {
+    let list = this.options() || [];
+
+    // Ẩn mục đã chọn — chỉ có nghĩa khi đa chọn, đơn chọn mà ẩn thì ô rỗng
+    // ngay sau khi chọn, người dùng tưởng mất dữ liệu.
+    if (this.hideSelected() && this.multiple()) {
+      list = list.filter((o) => !this.isSelected(o));
+    }
+
+    // LỌC TỪ XA: nơi gọi đã lọc rồi. Lọc lại ở đây cắt mất kết quả hợp lệ —
+    // ví dụ tìm theo mã học sinh trong khi nhãn hiện tên.
+    if (this.remoteSearch()) {
+      return this.waitingForTerm() ? [] : list;
+    }
+
+    const q = (this.searchQuery() ?? '').trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((o) => {
+      const nhan = this.getItemLabel(o).toLowerCase();
+      const phu = `${o?.['subLabel'] ?? ''}`.toLowerCase();
+      return nhan.includes(q) || phu.includes(q);
+    });
+  });
+
+  /**
+   * Danh sách PHẲNG gồm tiêu đề nhóm xen giữa các mục.
+   *
+   * Phẳng chứ không lồng hai vòng lặp: `activeIndex` và id của mục đều đánh
+   * theo chỉ số phẳng; lồng vào thì `$index` reset mỗi nhóm và điều hướng bàn
+   * phím sai hết. Cùng lý do đã ghi ở `ol-autocomplete`.
+   */
+  readonly rows = computed<Dong[]>(() => {
+    const list = this.filteredOptions();
+    const khoa = this.groupBy();
+    const ra: Dong[] = [];
+    let chiSo = 0;
+    let nhomTruoc: string | null = null;
+
+    for (const item of list) {
+      if (khoa) {
+        const ten = `${item?.[khoa] ?? ''}`;
+        if (ten && ten !== nhomTruoc) {
+          ra.push({ loai: 'nhom', ten, chiSo: -1 });
+          nhomTruoc = ten;
+        }
+      }
+      ra.push({ loai: 'muc', ten: this.getItemLabel(item), item, chiSo: chiSo++ });
+    }
+    return ra;
+  });
+
+  /** Chỉ các dòng CHỌN ĐƯỢC — bàn phím chạy trên danh sách này. */
+  readonly selectableItems = computed(() => this.filteredOptions());
+
+  // ── Cuộn ảo ──────────────────────────────────────────────────────
+  /**
+   * Khoảng dòng thật sự được vẽ. Nguyên lý lấy từ `ng-select`:
+   * `scrollTop / itemHeight` cho mục đầu trong tầm nhìn, cộng thêm số dòng
+   * lọt màn hình và vùng đệm hai đầu.
+   *
+   * Tắt `virtualScroll` thì trả trọn danh sách — không có nhánh thứ hai nào
+   * trong template.
+   */
+  readonly viewport = computed(() => {
+    const tat = this.rows();
+    if (!this.virtualScroll()) return { rows: tat, dauPad: 0, cuoiPad: 0 };
+
+    const h = this.safeItemHeight();
+    const buf = this.safeBuffer();
+    const trongTam = Math.ceil(this.panelHeight() / h);
+    const dauTho = Math.floor(this.scrollTop() / h);
+
+    const dau = Math.max(0, dauTho - buf);
+    const cuoi = Math.min(tat.length, dauTho + trongTam + buf);
+
+    return {
+      rows: tat.slice(dau, cuoi),
+      // Đệm giả để thanh cuộn dài đúng như khi vẽ hết.
+      dauPad: dau * h,
+      cuoiPad: Math.max(0, (tat.length - cuoi) * h),
+    };
+  });
+
+  onPanelScroll(e: Event): void {
+    if (!this.virtualScroll()) return;
+    const el = e.target as HTMLElement;
+    this.scrollTop.set(el.scrollTop);
+    this.panelHeight.set(el.clientHeight);
+  }
+
+  // ── Mở / đóng ────────────────────────────────────────────────────
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(e: MouseEvent): void {
+    if (!this.elementRef.nativeElement.contains(e.target)) {
+      this.dong();
+    }
+  }
+
+  toggle(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isOpen() ? this.dong() : this.mo();
+  }
+
+  mo(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isOpen.set(true);
+    this.activeIndex.set(this.selectableItems().length ? 0 : -1);
+  }
+
+  dong(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.activeIndex.set(-1);
+    this.searchQuery.set('');
+    this.onTouched();
+  }
+
+  // ── Tìm kiếm ─────────────────────────────────────────────────────
+  onSearchInput(val: string): void {
+    this.searchQuery.set(val);
+    this.activeIndex.set(0);
+    this.scrollTop.set(0);
+    this.phatSearch(val);
+  }
+
+  /**
+   * Phát `search` có GỠ NẢY. Gõ "nguyễn văn a" là 12 phím — không gỡ nảy thì
+   * 12 lượt gọi API, mà chỉ lượt cuối có ích.
+   */
+  private phatSearch(val: string): void {
+    if (this.hengio) {
+      clearTimeout(this.hengio);
+      this.hengio = null;
+    }
+    const term = (val ?? '').trim();
+    if (term.length < this.safeMinTerm()) return;
+
+    const cho = this.safeDebounce();
+    if (cho <= 0) {
+      this.search.emit(term);
+      return;
+    }
+    this.hengio = setTimeout(() => {
+      this.hengio = null;
+      this.search.emit(term);
+    }, cho);
+  }
+
+  // ── Chọn ─────────────────────────────────────────────────────────
+  /** Đơn chọn đóng sau khi chọn, đa chọn thì không — trừ khi nơi gọi chốt khác. */
+  private nenDong(): boolean {
+    const chot = this.closeOnSelect();
+    return chot === null ? !this.multiple() : chot;
+  }
+
+  selectItem(item: any): void {
+    if (item?.disabled || this.disabled() || this.readonly()) return;
+    const val = this.getItemValue(item);
+
+    if (this.multiple()) {
+      const hienTai = [...this.selectedValues()];
+      const idx = hienTai.findIndex((v) => this.bangNhau(v, val));
+
+      if (idx >= 0) {
+        hienTai.splice(idx, 1);
+        this.datGiaTri(hienTai);
+        this.removed.emit(val);
+      } else {
+        // Chạm trần thì KHÔNG thêm và cũng không phát sự kiện — nơi gọi không
+        // phải tự kiểm lại.
+        const tran = this.safeMaxSelected();
+        if (tran > 0 && hienTai.length >= tran) return;
+        hienTai.push(val);
+        this.datGiaTri(hienTai);
+        this.added.emit(val);
+      }
+    } else {
+      this.datGiaTri(val);
+      this.added.emit(val);
+    }
+
+    if (this.nenDong()) this.dong();
+    else this.searchQuery.set('');
+  }
+
+  removeValue(val: any, e: Event): void {
+    e.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    const con = this.selectedValues().filter((v) => !this.bangNhau(v, val));
+    this.datGiaTri(this.multiple() ? con : null);
+    this.removed.emit(val);
+  }
+
+  clear(e: Event): void {
+    e.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    this.datGiaTri(this.multiple() ? [] : null);
+    this.searchQuery.set('');
+    this.cleared.emit();
+  }
+
+  private datGiaTri(v: any): void {
+    this.value.set(v);
+    this.onChange(v);
+    this.onTouched();
+    this.selectionChange.emit(v);
+  }
+
+  // ── Bàn phím ─────────────────────────────────────────────────────
+  onKeyDown(e: KeyboardEvent): void {
+    if (this.disabled() || this.readonly()) return;
+    const ds = this.selectableItems();
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (!this.isOpen()) return this.mo();
+        this.diChuyen(1, ds.length);
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (!this.isOpen()) return this.mo();
+        this.diChuyen(-1, ds.length);
+        break;
+      case 'Enter':
+        if (!this.isOpen()) {
+          e.preventDefault();
+          return this.mo();
+        }
+        e.preventDefault();
+        {
+          const item = ds[this.activeIndex()];
+          if (item) this.selectItem(item);
+        }
+        break;
+      case 'Escape':
+        if (this.isOpen()) {
+          e.preventDefault();
+          this.dong();
+        }
+        break;
+      case 'Backspace':
+        // Ô tìm còn chữ thì Backspace là xoá chữ, không phải gỡ thẻ.
+        if (this.multiple() && !this.searchQuery() && this.selectedValues().length) {
+          const cuoi = this.selectedValues()[this.selectedValues().length - 1];
+          this.removeValue(cuoi, e);
+        }
+        break;
+      case ' ':
+        // Space MỞ danh sách chỉ khi KHÔNG tìm kiếm được — nếu không thì nó là
+        // một ký tự hợp lệ trong từ khoá.
+        if (!this.isOpen() && !this.searchable()) {
+          e.preventDefault();
+          this.mo();
+        }
+        break;
+    }
+  }
+
+  private diChuyen(huong: 1 | -1, tong: number): void {
+    if (!tong) return;
+    let i = this.activeIndex();
+    // Vòng qua mục bị vô hiệu, dừng khi quay đủ một vòng để không lặp vô tận.
+    for (let d = 0; d < tong; d++) {
+      i = (i + huong + tong) % tong;
+      if (!this.selectableItems()[i]?.disabled) break;
+    }
+    this.activeIndex.set(i);
+    this.cuonToiMuc(i);
+  }
+
+  /**
+   * Kéo mục đang đánh dấu vào tầm nhìn.
+   *
+   * Cuộn ảo thì KHÔNG dùng `scrollIntoView` được — mục có thể chưa được vẽ.
+   * Tính thẳng `chiSo * itemHeight` mới đúng.
+   */
+  private cuonToiMuc(i: number): void {
+    const el = this.panel()?.nativeElement;
+    if (!el) return;
+
+    if (this.virtualScroll()) {
+      const h = this.safeItemHeight();
+      const dong = this.rows().findIndex((r) => r.loai === 'muc' && r.chiSo === i);
+      if (dong < 0) return;
+      const top = dong * h;
+      if (top < el.scrollTop) el.scrollTop = top;
+      else if (top + h > el.scrollTop + el.clientHeight) el.scrollTop = top + h - el.clientHeight;
+      return;
+    }
+
+    const muc = el.querySelector(`[data-chi-so="${i}"]`) as HTMLElement | null;
+    // jsdom KHÔNG cài `scrollIntoView` — kiểm kiểu hàm chứ không bọc `try`,
+    // vì `try` sẽ nuốt luôn lỗi thật trên trình duyệt.
+    if (typeof muc?.scrollIntoView === 'function') muc.scrollIntoView({ block: 'nearest' });
+  }
+
+  optionId(i: number): string {
+    return `${this.listboxId()}-option-${i}`;
+  }
+
+  readonly activeOptionId = computed(() => {
+    const i = this.activeIndex();
+    return i >= 0 ? this.optionId(i) : null;
+  });
+
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  writeValue(val: any): void {
+    this.value.set(val);
+  }
+
+  registerOnChange(fn: (val: any) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }
