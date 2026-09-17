@@ -12,9 +12,20 @@
 @if (isMobileDropdown()) {
   <div class="w-full max-w-md">
     <div class="relative">
+      <!--
+        `[ngModel]` chứ KHÔNG phải `[value]`: `[value]` trên <select> đặt thuộc
+        tính DOM NGAY, lúc các <option> của @for chưa tồn tại, nên trình duyệt
+        hoàn nguyên về mục đầu. Đo 2026-09-17 với `[selectedIndex]="2"`: tab
+        đang chọn là "Ba" mà ô chọn hiện "Một". Build xanh, không cảnh báo.
+
+        Và `selectTab($event)` chứ không phải `.selectedIndex` — cái sau là vị
+        trí trong danh sách DOM, trùng với chỉ số tab chỉ khi mọi tab đều được
+        vẽ; lọc bớt một tab là lệch ngay. `[value]` của option mới là nguồn.
+      -->
       <select
-        [value]="currentIndex()"
-        (change)="selectTab($any($event.target).selectedIndex)"
+        [ngModel]="currentIndex()"
+        (ngModelChange)="selectTab(+$event)"
+        aria-label="Chọn tab"
         class="w-full appearance-none rounded-lg border border-default-medium bg-neutral-primary py-2.5 pl-3.5 pr-10 text-sm font-medium text-heading shadow-xs focus:border-brand-light focus:outline-hidden focus:ring-1 focus:ring-brand-subtle cursor-pointer"
       >
         @for (item of items(); track item.tabId(); let i = $index) {

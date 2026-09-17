@@ -8,6 +8,7 @@ import {
   output,
 } from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { OlTabItem } from './tab-item.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlBadge } from '../badge/badge.component';
@@ -45,7 +46,7 @@ export type TabsSize = 'sm' | 'base' | 'lg';
 @Component({
   selector: 'ol-tabs',
   standalone: true,
-  imports: [CommonModule, OlIcon, OlBadge, NgTemplateOutlet],
+  imports: [CommonModule, FormsModule, OlIcon, OlBadge, NgTemplateOutlet],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

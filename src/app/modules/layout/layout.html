@@ -56,14 +56,23 @@
             <label for="theme-select" class="text-xs text-body-subtle font-medium hidden lg:inline"
               >Theme:</label
             >
+            <!--
+              `[selected]` trên từng <option>, KHÔNG phải `[value]` trên
+              <select>: `[value]` đặt thuộc tính DOM ngay, lúc các <option> của
+              @for chưa tồn tại, nên trình duyệt hoàn nguyên về mục đầu — ô chọn
+              luôn hiện "Default" dù theme đang là cái khác. Cùng bẫy đã đo ở
+              `ol-pagination` và `ol-tabs` (2026-09-17). Dùng `[selected]` thay
+              `[ngModel]` vì docs app không nhập `FormsModule`.
+            -->
             <select
               id="theme-select"
-              [value]="selectedTheme()"
               (change)="onThemeChange($event)"
               class="text-xs font-semibold text-heading bg-transparent border-none focus:outline-hidden focus:ring-0 cursor-pointer p-0 truncate max-w-[90px] sm:max-w-none"
             >
               @for (theme of themes; track theme.id) {
-                <option [value]="theme.id">{{ theme.name }}</option>
+                <option [value]="theme.id" [selected]="theme.id === selectedTheme()">
+                  {{ theme.name }}
+                </option>
               }
             </select>
           </div>
