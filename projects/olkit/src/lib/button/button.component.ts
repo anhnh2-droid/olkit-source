@@ -47,6 +47,34 @@ export type OlButtonType = 'button' | 'submit' | 'reset';
         width: 20px !important;
         height: 20px !important;
       }
+      /* iconOnly ẩn slot mặc định bằng sr-only để nút chỉ-icon vẫn có tên đọc
+         được. Nhưng phần lớn nơi dùng đặt CHÍNH ICON ở slot đó (ol-button
+         [iconOnly] bọc một ol-icon trần — 16/17 chỗ trong repo), nên icon bị
+         ẩn theo và nút TRỐNG TRƠN. Đo 2026-09-17 trên nhóm chọn khung xem của
+         docs: 3 nút, 0 icon nhìn thấy.
+
+         sr-only đặt position:absolute + clip-path trên chính span, con không
+         tự thoát ra được — phải trả span về luồng bình thường khi nó CÓ icon,
+         rồi ẩn riêng node văn bản bằng font-size 0. Selector :has() làm được
+         việc này mà không cần đọc DOM từ TypeScript.
+
+         Không dùng contentChildren(OlIcon): nó bắt CẢ icon có leftIcon (đo
+         được 1 và 1) vì không biết icon rơi vào slot nào. */
+      [data-noi-dung].sr-only:has(ol-icon, svg, img) {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+        white-space: normal;
+        /* Node văn bản trần (nếu có) vẫn phải biến mất — nút chỉ-icon không
+           được hiện chữ. Icon con lấy lại cỡ thật từ .ol-btn-ico-* . */
+        font-size: 0;
+        line-height: 0;
+      }
       /* Loading: spinner đứng thay icon, nên mọi icon từ ng-content bị ẩn.
          Vẫn giữ chữ để người dùng biết nút đang làm gì. */
       .ol-btn-loading ::ng-deep ol-icon,
