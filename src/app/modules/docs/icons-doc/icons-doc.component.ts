@@ -315,7 +315,7 @@ interface BrowserIcon {
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
         </div>
       } @else if (loadError()) {
-        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center/30">
+        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center">
           <p class="text-sm font-bold text-rose-700">Không tải được bộ icon.</p>
           <button
             type="button"
