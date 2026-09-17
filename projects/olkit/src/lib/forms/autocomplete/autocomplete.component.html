@@ -154,13 +154,24 @@
     </div>
   </div>
 
-  <!-- Dropdown Suggestions Menu -->
+  <!--
+    Dropdown Suggestions Menu.
+
+    Token đọc từ Figma `ol-autocomplete-menu` (#1149:53147, Type=Default):
+    bo góc 12px · đệm 8px · nền `bg-neutral-primary-medium` · viền
+    `border-default-medium`.
+
+    Hai token nền/viền TRÙNG NHAU ở chế độ sáng nên đổi hay không nhìn cũng
+    thế — nhưng CHẾ ĐỘ TỐI khác hẳn: `bg-primary` là gray-950 (gần đen, panel
+    chìm vào nền) còn `bg-primary-medium` là gray-800 (panel nổi lên).
+    `ol-select` cùng lệch này, sửa chung một lượt.
+  -->
   @if (isOpen()) {
     <div
       [id]="listboxId()"
       role="listbox"
       [attr.aria-label]="label() || 'Gợi ý'"
-      class="absolute z-dropdown w-full mt-1 bg-neutral-primary border border-default rounded-md shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
+      class="absolute z-dropdown w-full mt-1 bg-neutral-primary-medium border border-default-medium rounded-md shadow-lg max-h-60 overflow-y-auto p-2 animate-in fade-in zoom-in-95 duration-150"
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {

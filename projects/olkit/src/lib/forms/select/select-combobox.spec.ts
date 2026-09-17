@@ -396,6 +396,79 @@ describe('OlSelect — combobox', () => {
     });
   });
 
+  describe('token của dropdown theo design system', () => {
+    /**
+     * Token đọc thẳng từ Figma `ol-autocomplete-menu` (#1149:53147,
+     * `Type=Default`) — dropdown chuẩn của design system:
+     *
+     *   PANEL   bo góc 12px · đệm 8px
+     *           nền  `bg-neutral-primary-medium`  (#FFFFFF sáng)
+     *           viền `border-default-medium`      (#E5E7EB sáng)
+     *   MỤC     bo góc 8px
+     *   NHÓM    đệm [8, 10, 0, 10]
+     *
+     * Bản đầu của tôi lệch bốn chỗ: nền `bg-neutral-primary`, viền
+     * `border-default`, đệm `p-1.5` (6px), mục `rounded-md` (12px).
+     *
+     * Hai token nền/viền TRÙNG NHAU ở chế độ sáng (#ffffff / #e5e7eb) nên
+     * nhìn không ra. CHẾ ĐỘ TỐI mới lộ:
+     *   bg-primary        gray-950  panel CHÌM vào nền trang
+     *   bg-primary-medium gray-800  panel nổi lên
+     *   border-default        gray-800
+     *   border-default-medium gray-700
+     * Đo trên Chrome sau khi sửa: tối -> nền rgb(30,41,57), viền rgb(54,65,83).
+     *
+     * `ol-autocomplete` cùng lệch y hệt, đã sửa chung một lượt.
+     */
+    it('panel dùng token -medium, KHÔNG dùng bậc thường', () => {
+      cmp.mo();
+      on();
+      const p = el.querySelector('[role=listbox]') as HTMLElement;
+      const cls = [...p.classList];
+      expect(cls).toContain('bg-neutral-primary-medium');
+      expect(cls).toContain('border-default-medium');
+      // hai cái này trùng màu ở chế độ sáng nhưng SAI ở chế độ tối
+      expect(cls).not.toContain('bg-neutral-primary');
+      expect(cls).not.toContain('border-default');
+    });
+
+    it('panel bo 12px và đệm 8px theo Figma', () => {
+      cmp.mo();
+      on();
+      const cls = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
+      expect(cls).toContain('rounded-md'); // --radius-md = 12px
+      expect(cls).toContain('p-2'); // 8px
+      expect(cls).not.toContain('p-1.5'); // 6px — lệch Figma
+    });
+
+    /**
+     * Figma vẽ mục bo 8px, mà thang token không có bậc 8
+     * (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT thay vì
+     * `rounded-[8px]`: giá trị thô nằm ngoài hệ token thì đổi theme không
+     * theo được. `ol-dropdown-item` cũng đã chốt `rounded-sm`.
+     */
+    it('mục bo rounded-sm — bậc token gần 8px nhất, không dùng giá trị thô', () => {
+      cmp.mo();
+      on();
+      const cls = [...opts()[0].classList];
+      expect(cls).toContain('rounded-sm');
+      expect(cls).not.toContain('rounded-md');
+      expect(cls.some((c) => /rounded-\[/.test(c))).toBe(false);
+    });
+
+    it('tiêu đề nhóm đệm theo Figma [8, 10, 0, 10]', () => {
+      h().nhom.set('mon');
+      cmp.mo();
+      on();
+      const tieuDe = el.querySelector('[role=presentation]') as HTMLElement;
+      expect(tieuDe).toBeTruthy(); // đối chứng dương
+      const cls = [...tieuDe.classList];
+      expect(cls).toContain('px-2.5'); // 10px
+      expect(cls).toContain('pt-2'); // 8px
+      expect(cls).toContain('pb-0'); // 0
+    });
+  });
+
   describe('trạng thái hover / active của mục', () => {
     /**
      * Figma `ol-autocomplete-item` (#1149:53218) có trục

@@ -167,7 +167,25 @@
       </div>
     </div>
 
-    <!-- DANH SÁCH -->
+    <!--
+      DANH SÁCH. Token đọc thẳng từ Figma `ol-autocomplete-menu` (#1149:53147),
+      biến thể `Type=Default` — đó là dropdown chuẩn của design system:
+
+        bo góc  12px            -> rounded-md
+        đệm      8px            -> p-2         (trước là p-1.5 = 6px)
+        nền     bg-neutral-primary-medium      (trước là bg-neutral-primary)
+        viền    border-default-medium          (trước là border-default)
+
+      Hai token nền/viền TRÙNG NHAU ở chế độ sáng (#ffffff / #e5e7eb) nên đổi
+      hay không nhìn cũng thế — nhưng CHẾ ĐỘ TỐI thì khác hẳn:
+
+        bg-primary        gray-950  ← đang dùng, gần đen, panel CHÌM vào nền
+        bg-primary-medium gray-800  ← Figma, panel nổi lên
+        border-default        gray-800
+        border-default-medium gray-700
+
+      Đây đúng loại lỗi chỉ lộ ở chế độ tối mà chế độ sáng không bao giờ thấy.
+    -->
     @if (isOpen()) {
       <div
         #panel
@@ -175,7 +193,7 @@
         [id]="listboxId()"
         [attr.aria-multiselectable]="multiple() ? 'true' : null"
         (scroll)="onPanelScroll($event)"
-        class="absolute z-dropdown mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-default bg-neutral-primary p-1.5 shadow-lg"
+        class="absolute z-dropdown mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-default-medium bg-neutral-primary-medium p-2 shadow-lg"
       >
         @if (waitingForTerm()) {
           <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
@@ -193,11 +211,21 @@
             @if (row.loai === 'nhom') {
               <div
                 role="presentation"
-                class="px-3 pb-1 pt-2 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
+                class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
               >
                 {{ row.ten }}
               </div>
             } @else {
+              <!--
+                `rounded-sm` (6px) chứ không `rounded-md` (12px): Figma vẽ
+                `ol-autocomplete-item` bo **8px**, mà thang token của lib không
+                có bậc 8 (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT
+                thay vì viết `rounded-[8px]` — giá trị thô nằm ngoài hệ token
+                thì đổi theme không theo được.
+
+                `ol-dropdown-item` cũng đã chốt `rounded-sm` cho mục menu, nên
+                đây còn là giữ nhất quán trong lib.
+              -->
               <div
                 role="option"
                 [id]="optionId(row.chiSo)"
@@ -206,7 +234,7 @@
                 [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
                 (click)="selectItem(row.item); $event.stopPropagation()"
                 [style.height.px]="virtualScroll() ? itemHeight() : null"
-                class="flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors"
+                class="flex items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
                 [class.cursor-pointer]="!row.item?.disabled"
                 [class.cursor-not-allowed]="row.item?.disabled"
                 [class.bg-neutral-tertiary-medium]="
