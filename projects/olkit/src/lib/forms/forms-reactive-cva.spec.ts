@@ -8,6 +8,10 @@ import { OlTagInput } from './tag-input/tag-input.component';
 import { OlOtpInput } from './otp-input/otp-input.component';
 import { OlRange } from './range/range.component';
 import { OlRichTextEditor } from './rich-text-editor/rich-text-editor.component';
+import { OlCheckboxRadioForm } from './checkbox-radio-form/checkbox-radio-form.component';
+import { OlInputCounter } from './input-counter/input-counter.component';
+import { OlToggleInput } from './toggle-input/toggle-input.component';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Rà 21 component `forms/` ngày 2026-09-17 lộ ba khoảng trống, sửa cả ba.
@@ -161,6 +165,134 @@ describe('forms — tên đọc được và con trỏ khi disabled', () => {
     expect(nut.length).toBeGreaterThan(0); // đối chứng dương
     for (const b of nut) {
       expect([...b.classList]).toContain('disabled:cursor-not-allowed');
+    }
+  });
+});
+
+/**
+ * Lượt rà thứ HAI (cùng ngày) phát hiện script rà đầu dùng danh sách tên hẹp
+ * hơn nên bỏ sót 5 component: `ol-checkbox-radio-form`, `ol-input-counter`,
+ * `ol-otp-input`, `ol-rich-text-editor`, `ol-toggle-input` — đều có `value`
+ * hoặc `checked` là `model()` mà không có CVA.
+ *
+ * Nay 16/21 component trong `forms/` có CVA. Năm cái còn lại KHÔNG cần:
+ * `ol-label`, `ol-helper` (chỉ hiển thị), `ol-checkbox-radio-group`,
+ * `ol-toggle-group`, `ol-floating-label` (vỏ bố cục, giá trị nằm ở con).
+ */
+@Component({
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    OlCheckboxRadioForm,
+    OlInputCounter,
+    OlOtpInput,
+    OlRichTextEditor,
+    OlToggleInput,
+  ],
+  template: `
+    <ol-checkbox-radio-form [formControl]="oCard" label="Thẻ" />
+    <ol-input-counter [formControl]="oDem" />
+    <ol-otp-input [formControl]="oOtp" />
+    <ol-rich-text-editor [formControl]="oRte" />
+    <ol-toggle-input [formControl]="oToggle" label="Bật" />
+  `,
+})
+class Host2 {
+  oCard = new FormControl(false);
+  oDem = new FormControl(0);
+  oOtp = new FormControl('');
+  oRte = new FormControl('');
+  oToggle = new FormControl(false);
+}
+
+describe('forms — 5 component còn lại cũng gắn được Reactive Forms', () => {
+  let f: ReturnType<typeof TestBed.createComponent<Host2>>;
+  let h: Host2;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [Host2] }).compileComponents();
+    f = TestBed.createComponent(Host2);
+    h = f.componentInstance;
+    f.detectChanges();
+  });
+
+  /** Dựng được mà không ném "No value accessor" đã là đối chứng dương. */
+  it('đối chứng dương: dựng đủ 5 component trong Reactive Forms', () => {
+    for (const t of [
+      'ol-checkbox-radio-form',
+      'ol-input-counter',
+      'ol-otp-input',
+      'ol-rich-text-editor',
+      'ol-toggle-input',
+    ]) {
+      expect(f.nativeElement.querySelector(t)).toBeTruthy();
+    }
+  });
+
+  /**
+   * Khoá CHÍNH `providers` chứ không chỉ "form có đồng bộ không".
+   *
+   * Đối chứng âm lộ ra: gỡ hẳn `NG_VALUE_ACCESSOR` của `ol-input-counter` mà
+   * test đồng bộ VẪN XANH — vì `<input>` bên trong template cũng nhận
+   * `formControl` qua `DefaultValueAccessor` sẵn có của Angular. Giá trị vẫn
+   * chạy, nhưng đó là accessor của thẻ con chứ không phải của component: mọi
+   * logic `writeValue`/`setDisabledState` của ta bị bỏ qua.
+   *
+   * Vì thế phải khoá trực tiếp bảng `providers` — thứ duy nhất chứng minh
+   * component TỰ đăng ký làm accessor.
+   */
+  it('cả 5 component TỰ đăng ký NG_VALUE_ACCESSOR', () => {
+    // Angular biên dịch `providers` thành HÀM `providersResolver`, không giữ
+    // mảng gốc — đọc `ɵcmp.providers` ra `undefined` (đã đo bằng probe riêng).
+    const coProvider = (t: unknown) =>
+      typeof (t as { ɵcmp?: { providersResolver?: unknown } }).ɵcmp?.providersResolver ===
+      'function';
+    for (const t of [
+      OlCheckboxRadioForm,
+      OlInputCounter,
+      OlOtpInput,
+      OlRichTextEditor,
+      OlToggleInput,
+    ]) {
+      expect(coProvider(t)).toBe(true);
+    }
+    // ĐỐI CHỨNG ÂM ngay trong test: component không khai `providers` -> false
+    expect(coProvider(OlIcon)).toBe(false);
+  });
+
+  it('form ghi giá trị XUỐNG cả 5', () => {
+    h.oCard.setValue(true);
+    h.oDem.setValue(7);
+    h.oOtp.setValue('123456');
+    h.oRte.setValue('nội dung');
+    h.oToggle.setValue(true);
+    f.detectChanges();
+
+    const [card, dem, otp, rte, tg] = f.debugElement.children.map((c) => c.componentInstance);
+    expect((card as OlCheckboxRadioForm).checked()).toBe(true);
+    expect((dem as OlInputCounter).value()).toBe(7);
+    expect((otp as OlOtpInput).value()).toBe('123456');
+    expect((rte as OlRichTextEditor).value()).toBe('nội dung');
+    expect((tg as OlToggleInput).checked()).toBe(true);
+  });
+
+  it('component đẩy giá trị LÊN form', () => {
+    const dem = f.debugElement.children[1].componentInstance as OlInputCounter;
+    dem.value.set(42);
+    f.detectChanges();
+    expect(h.oDem.value).toBe(42);
+
+    const tg = f.debugElement.children[4].componentInstance as OlToggleInput;
+    tg.checked.set(true);
+    f.detectChanges();
+    expect(h.oToggle.value).toBe(true);
+  });
+
+  it('form khoá control thì cả 5 disabled theo', () => {
+    for (const c of [h.oCard, h.oDem, h.oOtp, h.oRte, h.oToggle]) c.disable();
+    f.detectChanges();
+    for (const c of f.debugElement.children) {
+      expect((c.componentInstance as { disabled: () => boolean }).disabled()).toBe(true);
     }
   });
 });

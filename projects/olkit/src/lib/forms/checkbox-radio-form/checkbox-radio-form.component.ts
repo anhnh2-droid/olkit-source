@@ -1,5 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  output,
+  forwardRef,
+  effect,
+} from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 import { OlIconShape } from '../../icon-shape/icon-shape.component';
 import { OlHelper } from '../helper/helper.component';
@@ -63,14 +72,23 @@ export type ChoiceShape = 'card' | 'chip' | 'bare' | 'pill';
  */
 export type OlCheckboxRadioFormAlign = 'start' | 'center';
 
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
 @Component({
   selector: 'ol-checkbox-radio-form',
   standalone: true,
   imports: [NgTemplateOutlet, OlIcon, OlIconShape, OlLabel, OlHelper],
   templateUrl: './checkbox-radio-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlCheckboxRadioForm),
+      multi: true,
+    },
+  ],
 })
-export class OlCheckboxRadioForm {
+export class OlCheckboxRadioForm implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly disabled = model<boolean>(false);
 
@@ -157,5 +175,48 @@ export class OlCheckboxRadioForm {
     const next = !this.checked();
     this.checked.set(next);
     this.changed.emit(next);
+  }
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Thiếu bốn phương thức này thì `formControlName` / `[formControl]` KHÔNG
+   * gắn được — dùng trong Reactive Forms là lỗi runtime "No value accessor
+   * for form control".
+   */
+  private onChange: (val: boolean) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ thay vì gọi tại từng nơi `checked` đổi — gọi
+     * rải rác thì chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp. Cùng cách
+     * đã chốt cho `isOpen` của `ol-select` và `tags` của `ol-tag-input`.
+     */
+    effect(() => {
+      const v = this.checked();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: boolean): void {
+    this.checked.set(val ?? false);
+  }
+
+  registerOnChange(fn: (val: boolean) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

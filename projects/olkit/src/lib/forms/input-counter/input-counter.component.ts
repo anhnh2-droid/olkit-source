@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  forwardRef,
+  effect,
+} from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 
 /**
@@ -8,6 +16,8 @@ import { OlIcon } from '../../icon/icon.component';
 export type InputCounterSize = 'sm' | 'base' | 'lg' | 'md';
 
 let nextInputCounterId = 0;
+
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'ol-input-counter',
@@ -22,8 +32,15 @@ let nextInputCounterId = 0;
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlInputCounter),
+      multi: true,
+    },
+  ],
 })
-export class OlInputCounter {
+export class OlInputCounter implements ControlValueAccessor {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-input-counter-${nextInputCounterId++}`;
@@ -37,7 +54,12 @@ export class OlInputCounter {
   readonly min = input<number>(0);
   readonly max = input<number>(100);
   readonly step = input<number>(1);
-  readonly disabled = input<boolean>(false);
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()` khi
+   * form khoá/mở control, mà `input()` chỉ đọc nên không ghi được. Cách dùng
+   * từ ngoài KHÔNG đổi.
+   */
+  readonly disabled = model<boolean>(false);
   readonly size = input<InputCounterSize>('base');
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
@@ -105,5 +127,48 @@ export class OlInputCounter {
     if (nextVal >= this.min()) {
       this.value.set(nextVal);
     }
+  }
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Thiếu bốn phương thức này thì `formControlName` / `[formControl]` KHÔNG
+   * gắn được — dùng trong Reactive Forms là lỗi runtime "No value accessor
+   * for form control".
+   */
+  private onChange: (val: number) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ thay vì gọi tại từng nơi `value` đổi — gọi
+     * rải rác thì chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp. Cùng cách
+     * đã chốt cho `isOpen` của `ol-select` và `tags` của `ol-tag-input`.
+     */
+    effect(() => {
+      const v = this.value();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: number): void {
+    this.value.set(val ?? 0);
+  }
+
+  registerOnChange(fn: (val: number) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

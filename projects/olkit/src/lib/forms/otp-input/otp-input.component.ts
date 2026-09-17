@@ -8,6 +8,8 @@ import {
   input,
   model,
   output,
+  forwardRef,
+  effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -24,6 +26,8 @@ let nextOtpInputId = 0;
  */
 export type OtpInputSize = 'sm' | 'base' | 'lg' | 'xl';
 
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
 @Component({
   selector: 'ol-otp-input',
   standalone: true,
@@ -37,8 +41,15 @@ export type OtpInputSize = 'sm' | 'base' | 'lg' | 'xl';
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlOtpInput),
+      multi: true,
+    },
+  ],
 })
-export class OlOtpInput {
+export class OlOtpInput implements ControlValueAccessor {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-otp-input-${nextOtpInputId++}`;
@@ -50,7 +61,12 @@ export class OlOtpInput {
 
   readonly length = input<number>(6);
   readonly value = model<string>('');
-  readonly disabled = input<boolean>(false);
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()` khi
+   * form khoá/mở control, mà `input()` chỉ đọc nên không ghi được. Cách dùng
+   * từ ngoài KHÔNG đổi.
+   */
+  readonly disabled = model<boolean>(false);
   readonly label = input<string>('');
   readonly helperText = input<string>('');
   readonly masked = input<boolean>(false);
@@ -174,5 +190,48 @@ export class OlOtpInput {
         elements[idx].nativeElement.select();
       }
     }, 10);
+  }
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Thiếu bốn phương thức này thì `formControlName` / `[formControl]` KHÔNG
+   * gắn được — dùng trong Reactive Forms là lỗi runtime "No value accessor
+   * for form control".
+   */
+  private onChange: (val: string) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ thay vì gọi tại từng nơi `value` đổi — gọi
+     * rải rác thì chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp. Cùng cách
+     * đã chốt cho `isOpen` của `ol-select` và `tags` của `ol-tag-input`.
+     */
+    effect(() => {
+      const v = this.value();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: string): void {
+    this.value.set(val ?? '');
+  }
+
+  registerOnChange(fn: (val: string) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }
