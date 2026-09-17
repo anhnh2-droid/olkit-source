@@ -25,6 +25,16 @@ export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
   selector: 'ol-progress',
   standalone: true,
   templateUrl: './progress.component.html',
+  host: {
+    // Thẻ tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG.
+    // Đo 2026-09-17 trên playground `/progress`: host rộng **140px** trong khi
+    // khung cha 831px, nên hàng nhãn `justify-between` cũng chỉ 140px và
+    // "Tiến độ ôn tập" dính liền "65%" — trông như nhãn và phần trăm lệch nhau.
+    // Thanh thì vẫn vẽ đúng 65% (đo 91/140), lỗi nằm ở BỀ RỘNG HOST.
+    //
+    // Cùng quy ước với họ form (`ol-range`, `ol-autocomplete`): host `block w-full`.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlProgress {
