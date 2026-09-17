@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  forwardRef,
+} from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
-import { FormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
 /**
@@ -26,8 +33,15 @@ let nextInputId = 0;
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlInput),
+      multi: true,
+    },
+  ],
 })
-export class OlInput {
+export class OlInput implements ControlValueAccessor {
   /** Id tự sinh, dùng khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-input-${nextInputId++}`;
@@ -37,7 +51,12 @@ export class OlInput {
   readonly label = input<string>('');
   readonly placeholder = input<string>('');
   readonly helperText = input<string>('');
-  readonly disabled = input<boolean>(false);
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()` khi
+   * form khoá/mở control, mà `input()` chỉ đọc nên không ghi được. Cách dùng
+   * từ ngoài KHÔNG đổi — `[disabled]="true"` và `disabled()` vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly size = input<InputSize>('base');
   readonly state = input<InputState>('default');
@@ -97,4 +116,39 @@ export class OlInput {
 
     return classes.join(' ');
   });
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Bốn phương thức này là thứ Angular Forms gọi tới. Thiếu chúng thì
+   * `formControlName` / `[formControl]` KHÔNG gắn được — dùng component trong
+   * Reactive Forms là lỗi runtime "No value accessor for form control".
+   */
+  private onChange: (val: string) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  writeValue(val: string): void {
+    this.value.set(val ?? '');
+  }
+
+  registerOnChange(fn: (val: string) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
+
+  /** Gọi từ template mỗi khi giá trị đổi, để form biết. */
+  protected phatThayDoi(val: string): void {
+    this.value.set(val);
+    this.onChange(val);
+  }
+
+  /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */
+  protected danhDauCham(): void {
+    this.onTouched();
+  }
 }

@@ -4,11 +4,13 @@ import {
   ElementRef,
   ViewChild,
   computed,
+  effect,
   input,
   model,
   signal,
+  forwardRef,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
@@ -35,8 +37,15 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlTagInput),
+      multi: true,
+    },
+  ],
 })
-export class OlTagInput {
+export class OlTagInput implements ControlValueAccessor {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-tag-input-${nextTagInputId++}`;
@@ -49,7 +58,12 @@ export class OlTagInput {
   readonly tags = model<string[]>([]);
   readonly label = input<string>('');
   readonly placeholder = input<string>('Nhập từ khóa và nhấn Enter...');
-  readonly disabled = input<boolean>(false);
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()` khi
+   * form khoá/mở control, mà `input()` chỉ đọc nên không ghi được. Cách dùng
+   * từ ngoài KHÔNG đổi — `[disabled]="true"` và `disabled()` vẫn như cũ.
+   */
+  readonly disabled = model<boolean>(false);
   readonly helperText = input<string>('');
   readonly maxTags = input<number | undefined>(undefined);
   readonly id = input<string>('');
@@ -122,5 +136,57 @@ export class OlTagInput {
     if (!this.disabled() && this.tagInputEl) {
       this.tagInputEl.nativeElement.focus();
     }
+  }
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Bốn phương thức này là thứ Angular Forms gọi tới. Thiếu chúng thì
+   * `formControlName` / `[formControl]` KHÔNG gắn được — dùng component trong
+   * Reactive Forms là lỗi runtime "No value accessor for form control".
+   */
+  private onChange: (val: string[]) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` không phải người dùng đổi — bỏ qua. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ. `tags` được `set()`/`update()` ở ba nơi
+     * (thêm thẻ, gỡ thẻ, Backspace) — gọi `onChange` tại từng nơi thì chắc
+     * chắn sót, và ai thêm nhánh thứ tư cũng sót tiếp. Cùng cách đã chốt cho
+     * `isOpen` của `ol-select`.
+     *
+     * Bỏ qua lần chạy ĐẦU: `effect` chạy ngay khi dựng, mà lúc đó form chưa
+     * đăng ký `onChange` và cũng chưa có thao tác nào của người dùng.
+     */
+    effect(() => {
+      const v = this.tags();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: string[]): void {
+    this.tags.set(val ?? []);
+  }
+
+  registerOnChange(fn: (val: string[]) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
+
+  /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */
+  protected danhDauCham(): void {
+    this.onTouched();
   }
 }

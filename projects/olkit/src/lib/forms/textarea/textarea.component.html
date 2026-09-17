@@ -23,7 +23,9 @@
         [disabled]="disabled()"
         [placeholder]="placeholder()"
         [maxLength]="maxLength() ?? 5000"
-        [(ngModel)]="value"
+        [ngModel]="value()"
+        (ngModelChange)="phatThayDoi($event)"
+        (blur)="danhDauCham()"
         class="block w-full p-3.5 text-sm rounded-base outline-none border font-normal shadow-xs"
         [class.border-default-medium]="state() === 'default' || disabled()"
         [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
@@ -67,7 +69,9 @@
         [rows]="rows()"
         [disabled]="disabled()"
         [placeholder]="placeholder() || 'Viết bình luận hoặc phản hồi...'"
-        [(ngModel)]="value"
+        [ngModel]="value()"
+        (ngModelChange)="phatThayDoi($event)"
+        (blur)="danhDauCham()"
         class="block w-full p-3.5 text-sm text-body bg-transparent border-0 outline-none resize-none placeholder:text-body-subtle"
       ></textarea>
       <!-- Bottom Action Bar -->
