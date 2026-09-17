@@ -228,6 +228,15 @@
             }
           </div>
         }
+      } @else if (waitingForTerm()) {
+        <!--
+          Chế độ LỌC TỪ XA, chưa gõ đủ `minTermLength`. Phải là thông báo RIÊNG
+          chứ không dùng `emptyText`: "Không tìm thấy kết quả" là sai sự thật —
+          chưa tìm gì cả. Cùng lối với `typeToSearchText` của ng-select.
+        -->
+        <div class="p-3 text-center text-sm text-body-subtle">
+          <p>{{ typeToSearchText() }}</p>
+        </div>
       } @else {
         <!-- Empty State & Allow Create Option -->
         <div class="p-3 text-center text-sm text-body-subtle">

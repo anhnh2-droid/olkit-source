@@ -70,6 +70,33 @@ export class AutocompleteDocComponent {
     { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
     { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
     { name: 'groupBy', type: 'text', value: '', default: '' },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Ngừng tự lọc, chỉ phát (search) để nơi gọi tự tìm qua API',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      value: 0,
+      default: 0,
+      hint: 'Số ký tự tối thiểu mới phát (search)',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      value: 300,
+      default: 300,
+      hint: 'Chờ ngừng gõ bao lâu mới phát (search)',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'text',
+      value: 'Gõ để tìm kiếm...',
+      default: 'Gõ để tìm kiếm...',
+    },
   ];
 
   /**
@@ -360,6 +387,34 @@ export class MyAutocompleteComponent {
       description:
         'Tên khoá để gom gợi ý thành nhóm, chèn tiêu đề giữa danh sách. Bỏ trống thì không gom.',
     },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Lọc TỪ XA. Bật lên thì component ngừng tự lọc options — nó chỉ phát (search) và hiển thị đúng những gì bạn truyền lại vào options. Dùng khi danh sách đến từ API.',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      default: '0',
+      description:
+        'Số ký tự tối thiểu mới phát (search). Chưa đủ thì danh sách để trống và hiện typeToSearchText.',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      default: '300',
+      description:
+        'Chờ ngừng gõ bao lâu (ms) mới phát (search) — gõ 12 phím chỉ gọi API một lần. Đặt 0 để phát ngay mỗi phím.',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'string',
+      default: "'Gõ để tìm kiếm...'",
+      description:
+        'Chữ hiện khi remoteSearch đang chờ đủ minTermLength. Khác emptyText: chưa tìm gì thì không thể nói "không tìm thấy".',
+    },
   ];
 
   readonly autocompleteEvents: DocApiEvent[] = [
@@ -367,6 +422,44 @@ export class MyAutocompleteComponent {
       name: 'createOption',
       type: 'output<string>',
       description: 'Phát ra khi người dùng ấn nút tạo mục mới với từ khóa vừa gõ.',
+    },
+    {
+      name: 'search',
+      type: 'output<string>',
+      description:
+        'Từ khoá người dùng vừa gõ, đã gỡ nảy theo debounceMs. Bắt sự kiện này để gọi API rồi truyền kết quả lại vào options.',
+    },
+    {
+      name: 'opened',
+      type: 'output<void>',
+      description: 'Danh sách gợi ý vừa mở.',
+    },
+    {
+      name: 'closed',
+      type: 'output<void>',
+      description: 'Danh sách gợi ý vừa đóng.',
+    },
+    {
+      name: 'cleared',
+      type: 'output<void>',
+      description: 'Người dùng vừa bấm nút xoá trắng toàn bộ lựa chọn.',
+    },
+    {
+      name: 'added',
+      type: 'output<any>',
+      description: 'Một giá trị vừa được chọn thêm.',
+    },
+    {
+      name: 'removed',
+      type: 'output<any>',
+      description:
+        'Một giá trị vừa bị gỡ — do bấm nút xoá trên thẻ, hoặc bấm lại chính mục đã chọn.',
+    },
+    {
+      name: 'selectionChange',
+      type: 'output<any>',
+      description:
+        'Giá trị SAU MỖI thay đổi, dù thêm, gỡ hay xoá trắng. Dùng khi chỉ cần kết quả cuối, không quan tâm thao tác nào gây ra.',
     },
   ];
 }
