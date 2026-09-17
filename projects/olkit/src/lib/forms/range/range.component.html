@@ -22,7 +22,23 @@
     </div>
   }
 
-  <!-- Range Slider Container -->
+  <!--
+    Range Slider Container.
+
+    Hai lý do `ol-range` KHÔNG kéo được trên di động, đo 2026-09-17 ở viewport
+    390×844 (mobile + touch):
+
+    1. `touch-action: auto` — mặc định của trình duyệt. Ngón tay vuốt trên thanh
+       trượt bị Chrome hiểu là cử chỉ cuộn/pan trang, nó thu lấy thao tác và
+       input không nhận được gì. `touch-none` trả quyền xử lý về cho input.
+
+    2. Chính thẻ `<input type=range>` cao `h-2` (8px) — dưới xa mức 24px tối
+       thiểu cho ngón tay. Nâng lên `h-6` (24px); rãnh NHÌN THẤY vẫn 8px vì nó
+       là `<div>` riêng vẽ phía sau, chỉ vùng CHẠM rộng ra.
+
+    Kèm `::-moz-range-thumb` song song với `::-webkit-slider-thumb`: bản cũ chỉ
+    có webkit nên Firefox mất hoàn toàn kiểu núm kéo.
+  -->
   <div class="relative flex items-center gap-3 w-full my-2">
     <!-- Prefix Icon Slot -->
     <ng-content select="[slot=prefix]" />
@@ -48,7 +64,7 @@
           [ngModel]="minValue()"
           (ngModelChange)="onMinChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-6 touch-none bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:bg-neutral-primary-medium [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-default-medium [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:cursor-pointer [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
 
         <!-- Max Input Thumb -->
@@ -60,7 +76,7 @@
           [ngModel]="maxValue()"
           (ngModelChange)="onMaxChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-6 touch-none bg-transparent appearance-none pointer-events-none cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:bg-neutral-primary-medium [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-default-medium [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:cursor-pointer [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
       } @else {
         <!-- Single Active Fill Bar -->
@@ -78,7 +94,7 @@
           [ngModel]="value()"
           (ngModelChange)="onSingleChange($event)"
           [disabled]="disabled()"
-          class="absolute w-full h-2 bg-transparent appearance-none cursor-pointer [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
+          class="absolute w-full h-6 touch-none bg-transparent appearance-none cursor-pointer [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-neutral-primary-medium [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-default-medium [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:bg-neutral-primary-medium [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-default-medium [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:cursor-pointer [&:hover::-webkit-slider-thumb]:border-brand [&:focus::-webkit-slider-thumb]:border-brand [&:active::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110"
         />
 
         @if (showTooltip()) {
