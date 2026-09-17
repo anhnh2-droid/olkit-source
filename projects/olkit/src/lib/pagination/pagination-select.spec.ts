@@ -153,6 +153,37 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
       }
     });
 
+    /**
+     * `track $index` khiến Angular tái dùng CÙNG phần tử DOM cho ý nghĩa khác.
+     * Nội dung vẫn vẽ đúng nên nhìn không ra — chỉ FOCUS mới lộ.
+     *
+     * Đo 2026-09-17 trước khi sửa: người dùng tab tới nút "4", đổi sang trang
+     * 10, `document.activeElement` VẪN là đúng phần tử ấy nhưng nó giờ mang số
+     * **"10"**. Bấm Enter là nhảy tới trang khác hẳn trang đang nhìn.
+     */
+    it('đổi trang KHÔNG để focus mắc trên nút đã đổi số', async () => {
+      const g = TestBed.createComponent(OlPagination);
+      document.body.appendChild(g.nativeElement);
+      g.componentRef.setInput('total', 200);
+      g.componentRef.setInput('pageIndex', 1);
+      g.detectChanges();
+
+      const nut4 = [...(g.nativeElement as HTMLElement).querySelectorAll('button')].find(
+        (b) => (b.textContent || '').trim() === '4',
+      )!;
+      expect(nut4).toBeTruthy(); // đối chứng dương
+      nut4.focus();
+      expect((document.activeElement as HTMLElement).textContent?.trim()).toBe('4');
+
+      g.componentRef.setInput('pageIndex', 10);
+      g.detectChanges();
+
+      // Nút "4" không còn trong danh sách của trang 10, nên nó phải bị GỠ —
+      // không được ở lại và đổi nhãn thành "10".
+      expect((g.nativeElement as HTMLElement).contains(nut4)).toBe(false);
+      g.nativeElement.remove();
+    });
+
     it('`...` bị ẩn khỏi trình đọc màn hình', async () => {
       f.componentRef.setInput('total', 2000); // đủ nhiều để có ellipsis
       await on();

@@ -17,7 +17,7 @@
       </button>
 
       <!-- Pages Array -->
-      @for (page of visiblePages(); track $index) {
+      @for (page of visiblePages(); track trackPage($index, page)) {
         @if (page === 'ellipsis') {
           <span
             class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
@@ -166,7 +166,7 @@
       </button>
 
       <!-- Pages -->
-      @for (page of visiblePages(); track $index) {
+      @for (page of visiblePages(); track trackPage($index, page)) {
         @if (page === 'ellipsis') {
           <span
             class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
@@ -276,7 +276,7 @@
           Trang trước
         </button>
 
-        @for (page of visiblePages(); track $index) {
+        @for (page of visiblePages(); track trackPage($index, page)) {
           @if (page === 'ellipsis') {
             <span
               class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
@@ -351,7 +351,7 @@
           Trang trước
         </button>
 
-        @for (page of visiblePages(); track $index) {
+        @for (page of visiblePages(); track trackPage($index, page)) {
           @if (page === 'ellipsis') {
             <span
               class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"

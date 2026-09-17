@@ -187,6 +187,23 @@ export class OlPagination {
     return pages;
   });
 
+  /**
+   * Khoá `track` cho dãy nút số.
+   *
+   * `track $index` khiến Angular tái dùng CÙNG phần tử DOM cho một ý nghĩa
+   * khác. Nội dung vẫn vẽ đúng nên nhìn không ra, nhưng FOCUS thì ở lại:
+   * đo 2026-09-17 — người dùng tab tới nút "4", đổi sang trang 10, focus vẫn
+   * nằm trên đúng phần tử đó mà nút giờ mang số **"10"**. Bấm Enter là nhảy
+   * tới một trang khác hẳn trang mình đang nhìn.
+   *
+   * Không track thuần theo `page` được: `'ellipsis'` xuất hiện HAI lần trong
+   * cùng một danh sách (`[1, …, 9, 10, 11, …, 20]`) nên khoá sẽ trùng. Ghép
+   * thêm vị trí cho riêng nó là đủ phân biệt mà vẫn giữ khoá ổn định cho số.
+   */
+  trackPage(index: number, page: number | 'ellipsis'): string {
+    return page === 'ellipsis' ? 'e' + index : 'p' + page;
+  }
+
   goToPage(page: number): void {
     if (page >= 1 && page <= this.calculatedTotalPages() && page !== this.effectivePageIndex()) {
       this.pageIndex.set(page);
