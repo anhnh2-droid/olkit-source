@@ -108,7 +108,19 @@ export class OlBadge {
       'justify-center',
       'font-medium',
       'border',
-      'leading-none',
+      /*
+       * KHÔNG dùng `leading-none` (line-height: 1). Chữ cỡ 12px cần ~16px mới
+       * chứa đủ cả phần trên và phần DƯỚI đường cơ sở; line-height bằng đúng
+       * font-size thì đuôi các chữ g, y, p bị cắt — và `truncate` ở thẻ chữ có
+       * `overflow: hidden` nên cắt thật, không chỉ tràn.
+       *
+       * Figma `ol-badge` quy định line-height RỜI khỏi font-size:
+       *   Size=sm  font 12 -> line-height 16
+       *   Size=lg  font 14 -> line-height 20
+       * Token `text-xs`/`text-sm` đã mang sẵn đúng hai cặp đó
+       * (`--text-xs--line-height` = 1/0.75 = 16px), nên chỉ cần BỎ
+       * `leading-none` là khớp Figma, không phải khai thêm gì.
+       */
       'select-none',
       'whitespace-nowrap',
       'max-w-full',
