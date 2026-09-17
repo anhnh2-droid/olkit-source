@@ -15,7 +15,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
         </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
-          <span class="text-neutral-400">•</span>
+          <span class="text-body-subtle">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3279:21066</span>
         </div>
         <div class="flex items-center gap-3">
@@ -52,7 +52,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-warning-soft/30 flex items-center justify-center mb-4 border border-yellow-200 text-fg-warning"
+            class="w-20 h-20 rounded-full bg-warning-soft/30 flex items-center justify-center mb-4 border border-warning-subtle text-fg-warning"
           >
             <ol-icon name="minimalistic-magnifer-zoom-out" [size]="36" />
           </div>
@@ -65,7 +65,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-success-soft/30 flex items-center justify-center mb-4 border border-emerald-200 text-fg-success"
+            class="w-20 h-20 rounded-full bg-success-soft/30 flex items-center justify-center mb-4 border border-success-subtle text-fg-success"
           >
             <ol-icon name="medal-star" [size]="36" />
           </div>
@@ -78,7 +78,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="p-6 bg-neutral-primary rounded-base border border-default shadow-2xs flex flex-col items-center text-center"
         >
           <div
-            class="w-20 h-20 rounded-full bg-purple-50/30 flex items-center justify-center mb-4 border border-purple-200 text-purple-600"
+            class="w-20 h-20 rounded-full bg-purple-50/30 flex items-center justify-center mb-4 border border-purple-line text-fg-purple"
           >
             <ol-icon name="tuning-4" [size]="36" />
           </div>

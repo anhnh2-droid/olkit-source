@@ -24,7 +24,7 @@ interface TypeScaleItem {
         </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
-          <span class="text-neutral-400">•</span>
+          <span class="text-body-subtle">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3212:21096</span>
         </div>
         <div class="flex items-center gap-3">

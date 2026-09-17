@@ -46,7 +46,7 @@ interface BrowserIcon {
         <div
           class="flex items-center gap-2 text-xs font-semibold tracking-wider text-fg-brand uppercase"
         >
-          <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
+          <span>Nền tảng</span><span class="text-body-subtle">•</span><span>Icon library</span>
         </div>
         <app-figma-link nodeId="3210:20947" />
         <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
