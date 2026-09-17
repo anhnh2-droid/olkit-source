@@ -95,6 +95,34 @@ describe('OlAutocomplete multiple — không được cao hơn đơn chọn', ()
     expect([...nut!.classList]).toContain('inline-flex');
   });
 
+  /**
+   * Bản cũ ẩn icon kính lúp khi `multiple` đã có giá trị:
+   * `@if (!multiple() || !value() || value()?.length === 0)`. Chọn một thẻ là
+   * icon biến mất, xoá hết thẻ thì nó quay lại.
+   *
+   * Đo 2026-09-17 trên `/autocomplete`: ô đơn chọn 1 icon `magnifer`, ô đa
+   * chọn **0 icon** khi có 2 thẻ.
+   *
+   * Figma không có cơ sở cho việc ẩn: `ol-autocomplete-examples` (#1149:53126)
+   * có **6/6 Type đều mang `search` trong `ol-input`**, không Type nào bỏ.
+   */
+  it('icon kính lúp hiện ở CẢ hai chế độ, kể cả khi đã chọn thẻ', () => {
+    for (const i of [0, 1]) {
+      const con = [...box(i).children];
+      const iIn = con.findIndex((c) => c.tagName === 'INPUT');
+      const dau = con.slice(0, iIn < 0 ? con.length : iIn).filter((c) => c.tagName === 'OL-ICON');
+      expect(dau.length).toBe(1);
+      expect(dau[0].getAttribute('name')).toBe('magnifer');
+    }
+    // đối chứng dương: ô thứ hai THẬT SỰ đang có thẻ
+    expect(ac()[1].querySelectorAll('[class*="bg-brand-softer"]').length).toBe(2);
+  });
+
+  it('icon kính lúp có shrink-0 — nhiều thẻ không ép bẹp nó', () => {
+    const ico = box(1).querySelector(':scope > ol-icon') as HTMLElement;
+    expect([...ico.classList]).toContain('shrink-0');
+  });
+
   it('flex-wrap đi kèm content-center — nhiều dòng thẻ vẫn căn giữa', () => {
     const cls = box(1).className;
     expect(cls).toContain('flex-wrap');

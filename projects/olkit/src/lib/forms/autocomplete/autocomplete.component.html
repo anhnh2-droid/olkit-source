@@ -50,10 +50,21 @@
       'px-3.5': !multiple() && (resolvedSize() === 'base' || resolvedSize() === 'lg'),
     }"
   >
-    <!-- Search Icon -->
-    @if (!multiple() || !value() || value()?.length === 0) {
-      <ol-icon name="magnifer" size="sm" />
-    }
+    <!--
+      Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
+      (`@if (!multiple() || !value() || value()?.length === 0)`) — chọn một thẻ
+      là icon biến mất, xoá hết thẻ thì nó quay lại. Đo 2026-09-17 trên
+      `/autocomplete`: ô đơn chọn 1 icon `magnifer`, ô đa chọn **0 icon** khi
+      có 2 thẻ.
+
+      Figma không có cơ sở cho việc ẩn: đọc `ol-autocomplete-examples`
+      (#1149:53126) thì **6/6 Type đều có `search` trong `ol-input`**, không
+      Type nào bỏ. Figma cũng không vẽ biến thể đa chọn có thẻ, nên đây là lựa
+      chọn của code chứ không phải thiết kế.
+
+      `shrink-0` để icon không bị các thẻ ép bẹp khi ô chật.
+    -->
+    <ol-icon name="magnifer" size="sm" class="shrink-0" />
 
     <!-- Multiple Selected Tags / Chips -->
     @if (multiple() && value() && value()?.length > 0) {
