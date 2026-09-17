@@ -194,8 +194,10 @@ describe('OlBanner', () => {
 
   describe('Icon', () => {
     it('should not show icon by default', () => {
-      // Loai tru icon cua nut dong (luon render) — chi kiem tra icon noi dung
-      const icon = fixture.nativeElement.querySelector('ol-icon:not([name="close-circle"])');
+      // Loại trừ icon của nút đóng (luôn render) — chỉ kiểm tra icon nội dung.
+      // Tên là `close` từ 2026-09-17: Figma vẽ dấu X TRẦN (ellipse = 0), còn
+      // `close-circle` có `<circle r="10">`. Bí danh `close` -> `lucide:x`.
+      const icon = fixture.nativeElement.querySelector('ol-icon:not([name="close"])');
       expect(icon).toBeNull();
     });
 

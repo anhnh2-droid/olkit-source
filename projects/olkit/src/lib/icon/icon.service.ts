@@ -222,6 +222,27 @@ export class OlIconService {
      * 19 chỗ trong repo dùng `name="check"` đều là ngữ cảnh dấu tích.
      */
     check: 'lucide:check',
+
+    /**
+     * `close` phải là DẤU X THUẦN, không vòng tròn bao quanh — cùng lớp lỗi
+     * với `check` ngay trên.
+     *
+     * Registry KHÔNG có khoá `close` trần (tra cả 13.064 khoá: chỉ có
+     * `close-circle`, `close-square`, và `lucide:x` / `mynaui:x`). Nên 17 chỗ
+     * trong repo phải viết `name="close-circle"` — icon có `<circle r="10">`.
+     *
+     * Đọc Figma 2026-09-17: mọi node `close` trong `ol-select`, `ol-tag-input`,
+     * `ol-autocomplete-menu`, `ol-autocomplete-item`, `ol-alert`,
+     * `ol-modal-header`, `ol-modal-footer`, `ol-drawer-header` đều có
+     * **ellipse = 0** và đúng **1 VECTOR** — dấu X trần, KHÔNG vòng tròn.
+     * Code lệch Figma ở cả 7 component đo được.
+     *
+     * Sửa ở đây chứ không sửa registry: registry do
+     * `scripts/gen-registry-metadata.js` sinh lại, vá tay sẽ mất.
+     */
+    close: 'lucide:x',
+    x: 'lucide:x',
+
     minus: 'lucide:minus',
     share: 'screen-share',
     'share-nodes': 'screen-share',

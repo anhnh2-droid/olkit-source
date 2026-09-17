@@ -98,7 +98,7 @@
                 [attr.aria-label]="'Gỡ ' + getDisplayLabel(val)"
                 class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
               >
-                <ol-icon name="close-circle" size="xs" />
+                <ol-icon name="close" size="xs" />
               </button>
             }
           </span>
@@ -134,10 +134,17 @@
       }
 
       <!--
-        Ô bên phải rộng CỐ ĐỊNH để khung không nhảy khi icon đổi vai
-        (spinner / nút xoá / chevron). Cùng cách đã chốt ở `ol-autocomplete`.
+        MỘT ô điều khiển, ĐỔI VAI theo trạng thái — không xếp cạnh nhau.
+        Bản đầu của tôi để nút xoá và `chevron-down` CÙNG hiện: đo 2026-09-17
+        trên `/forms` đếm **2 icon bên phải ở MỌI trạng thái**, kể cả khi danh
+        sách đang mở. Cụm bên phải chật, hai icon 16px chen nhau trông rối.
+
+        `ol-autocomplete` đã chốt lối này từ trước (ô `w-7` đổi vai
+        spinner / xoá / chevron); `ol-select` phải theo cho nhất quán.
+
+        Ô rộng CỐ ĐỊNH `w-7` để khung không nhảy mỗi lần icon đổi vai.
       -->
-      <div class="absolute inset-y-0 inset-e-0 flex items-center gap-0.5 pe-3.5">
+      <div class="absolute inset-y-0 inset-e-0 flex w-7 items-center justify-center">
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
         } @else if (clearable() && hasValue() && !disabled() && !readonly()) {
@@ -145,17 +152,18 @@
             type="button"
             (click)="clear($event)"
             aria-label="Xoá lựa chọn"
-            class="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
+            class="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
           >
-            <ol-icon name="close-circle" size="xs" />
+            <ol-icon name="close" size="sm" />
           </button>
+        } @else {
+          <ol-icon
+            name="chevron-down"
+            size="sm"
+            class="pointer-events-none shrink-0 text-body-subtle transition-transform"
+            [class.rotate-180]="isOpen()"
+          />
         }
-        <ol-icon
-          name="chevron-down"
-          size="sm"
-          class="pointer-events-none shrink-0 text-body-subtle transition-transform"
-          [class.rotate-180]="isOpen()"
-        />
       </div>
     </div>
 

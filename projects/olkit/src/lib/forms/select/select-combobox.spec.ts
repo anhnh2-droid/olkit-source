@@ -396,6 +396,61 @@ describe('OlSelect — combobox', () => {
     });
   });
 
+  describe('cụm icon bên phải', () => {
+    /**
+     * Bản đầu của tôi để nút xoá và `chevron-down` CÙNG hiện — đo 2026-09-17
+     * trên `/forms` đếm **2 icon bên phải ở MỌI trạng thái**, kể cả khi danh
+     * sách đang mở. Cụm bên phải chật, hai icon 16px chen nhau trông rối.
+     *
+     * `ol-autocomplete` đã chốt lối MỘT Ô ĐỔI VAI từ trước; `ol-select` phải
+     * theo cho nhất quán.
+     */
+    it('LUÔN đúng MỘT icon bên phải, ở mọi trạng thái', () => {
+      const cum = () => el.querySelector('[class*="inset-e-0"]') as HTMLElement;
+      const dem = () => cum().querySelectorAll('ol-icon').length;
+
+      expect(dem()).toBe(1); // chưa chọn
+      cmp.mo();
+      on();
+      expect(dem()).toBe(1); // đang mở
+      cmp.selectItem(h().opts()[0]);
+      on();
+      expect(dem()).toBe(1); // đã chọn
+      cmp.mo();
+      on();
+      expect(dem()).toBe(1); // đã chọn + đang mở
+    });
+
+    it('chưa chọn thì là chevron, có giá trị thì đổi thành nút xoá', () => {
+      const ten = () =>
+        [...el.querySelectorAll('[class*="inset-e-0"] ol-icon')].map((i) => i.getAttribute('name'));
+      expect(ten()).toEqual(['chevron-down']);
+      cmp.selectItem(h().opts()[0]);
+      on();
+      expect(ten()).toEqual(['close']);
+      cmp.clear(new MouseEvent('click'));
+      on();
+      expect(ten()).toEqual(['chevron-down']);
+    });
+
+    /**
+     * Icon phải KHÔNG VIỀN. `close-circle` có `<circle r="10">`; Figma vẽ mọi
+     * node `close` với **ellipse = 0** và đúng 1 VECTOR — dấu X trần.
+     * Bí danh `close` -> `lucide:x` lo việc này, spec khoá TÊN dùng ở template.
+     */
+    it('dùng tên `close` (X trần), KHÔNG dùng `close-circle`', () => {
+      // Bật multiple TRƯỚC khi chọn: đơn chọn đóng danh sách ngay nên thẻ
+      // không kịp dựng, và bản đầu của test này đỏ đúng vì lý do đó.
+      h().multi.set(true);
+      on();
+      cmp.selectItem(h().opts()[0]);
+      on();
+      const ten = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
+      expect(ten).toContain('close');
+      expect(ten).not.toContain('close-circle');
+    });
+  });
+
   describe('input số nhận undefined', () => {
     /**
      * `[minTermLength]="undefined"` (bind vào khoá state chưa có) đè mất giá

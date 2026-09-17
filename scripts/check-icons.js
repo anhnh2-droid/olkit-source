@@ -30,13 +30,26 @@ function docKhoaRegistry() {
   return khoa;
 }
 
-/** Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ. */
+/**
+ * Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ.
+ *
+ * Bắt CẢ HAI cách viết khoá. Bản cũ chỉ khớp `'ten': …` có nháy, nên mọi khoá
+ * viết trần (`check: 'lucide:check'`, `close: 'lucide:x'` — hợp lệ trong JS vì
+ * không có dấu gạch nối) đều lọt. Đo 2026-09-17: regex cũ chạy trên file thật
+ * bắt được **0 bí danh**, tức nhánh này chưa từng bảo vệ gì — `check` đã nằm
+ * đó từ lâu mà guard vẫn xanh chỉ vì `check` cũng có trong registry.
+ */
 function docBiDanh() {
   const biDanh = new Set();
   const noiDung = fs.readFileSync(DICH_VU_ICON, 'utf8');
-  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\}/);
+  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\};/);
   if (!khoi) return biDanh;
-  for (const m of khoi[1].matchAll(/'([^']+)'\s*:/g)) biDanh.add(m[1]);
+  // `'ten-co-gach':` hoặc `tenTran:` — bỏ qua dòng trong chú thích.
+  for (const dong of khoi[1].split('\n')) {
+    const sach = dong.replace(/^\s*(\*|\/\/).*$/, '');
+    const m = sach.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/);
+    if (m) biDanh.add(m[1] ?? m[2]);
+  }
   return biDanh;
 }
 

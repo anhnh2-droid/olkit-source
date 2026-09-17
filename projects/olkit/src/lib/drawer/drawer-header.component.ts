@@ -49,7 +49,7 @@ import { OlIcon } from '../icon/icon.component';
           aria-label="Đóng"
           class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >
-          <ol-icon name="close-circle" size="xs" />
+          <ol-icon name="close" size="xs" />
           <span class="sr-only">Đóng</span>
         </button>
       }
