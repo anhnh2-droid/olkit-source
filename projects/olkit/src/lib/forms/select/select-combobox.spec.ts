@@ -396,6 +396,77 @@ describe('OlSelect — combobox', () => {
     });
   });
 
+  describe('trạng thái hover / active của mục', () => {
+    /**
+     * Figma `ol-autocomplete-item` (#1149:53218) có trục
+     * **State: Initial | Hover | Disabled**, đọc màu thật ra:
+     *
+     *   Initial   nền: không       chữ: text-body        #4A5565
+     *   Hover     nền: #F3F4F6     chữ: text-heading     #101828
+     *   Disabled  nền: không       chữ: text-fg-disabled #99A1AF
+     *
+     * Bản đầu của tôi KHÔNG có `hover:` nào trên mục — đo trên Chrome ra
+     * `class_hover: []`, di chuột không đổi gì. Và nền mục đang đánh dấu dùng
+     * `bg-neutral-secondary` (#F9FAFB) trong khi Figma quy định #F3F4F6.
+     *
+     * Ô ĐIỀU KHIỂN thì KHÔNG thêm hover: Figma `ol-input` (#1149:46826) có
+     * trục State gồm Initial/Focus/Filled/Disabled/Read-only/Success/Danger —
+     * **không có Hover**. Quét cả 169 component set: chỉ 16 cái có Hover và 8
+     * cái có Active, đều là thứ BẤM ĐƯỢC (nút, mục danh sách, ô lịch), không
+     * component ô nhập nào.
+     */
+    it('mục thường có class hover đổi CẢ nền lẫn màu chữ', () => {
+      cmp.mo();
+      on();
+      const m = opts()[1];
+      const cls = [...m.classList];
+      expect(cls).toContain('hover:bg-neutral-tertiary-medium');
+      expect(cls).toContain('hover:text-heading');
+    });
+
+    it('mục ĐANG ĐÁNH DẤU dùng đúng token Figma, không phải neutral-secondary', () => {
+      cmp.mo();
+      on();
+      const cls = [...opts()[0].classList];
+      expect(cls).toContain('bg-neutral-tertiary-medium');
+      // #F9FAFB — sai màu, lệch Figma một bậc
+      expect(cls).not.toContain('bg-neutral-secondary');
+      expect(cls).toContain('text-heading');
+    });
+
+    it('mục disabled dùng text-fg-disabled, KHÔNG nhận hover', () => {
+      cmp.mo();
+      on();
+      const m = opts()[3]; // 'Lịch sử' disabled
+      const cls = [...m.classList];
+      expect(cls).toContain('text-fg-disabled');
+      expect(cls).not.toContain('hover:bg-neutral-tertiary-medium');
+      expect(cls).toContain('cursor-not-allowed');
+    });
+
+    it('đánh dấu chạy theo bàn phím, mỗi lúc chỉ MỘT mục có nền', () => {
+      cmp.mo();
+      on();
+      const nenSang = () =>
+        opts().filter((m) => [...m.classList].includes('bg-neutral-tertiary-medium')).length;
+      expect(nenSang()).toBe(1);
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      on();
+      expect(nenSang()).toBe(1);
+      expect([...opts()[1].classList]).toContain('bg-neutral-tertiary-medium');
+      expect([...opts()[0].classList]).not.toContain('bg-neutral-tertiary-medium');
+    });
+
+    /**
+     * Ô điều khiển KHÔNG được có hover — xem lý do Figma ở đầu khối này.
+     * Thêm vào là tự bịa trạng thái thiết kế không có.
+     */
+    it('Ô ĐIỀU KHIỂN không mang class hover nào', () => {
+      const cls = [...combo().classList];
+      expect(cls.filter((x) => x.startsWith('hover:'))).toEqual([]);
+    });
+  });
+
   describe('cụm icon bên phải', () => {
     /**
      * Bản đầu của tôi để nút xoá và `chevron-down` CÙNG hiện — đo 2026-09-17

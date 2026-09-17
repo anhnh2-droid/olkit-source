@@ -209,11 +209,17 @@
                 class="flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors"
                 [class.cursor-pointer]="!row.item?.disabled"
                 [class.cursor-not-allowed]="row.item?.disabled"
-                [class.opacity-50]="row.item?.disabled"
-                [class.bg-neutral-secondary]="activeIndex() === row.chiSo && !row.item?.disabled"
-                [class.text-heading]="isSelected(row.item)"
+                [class.bg-neutral-tertiary-medium]="
+                  activeIndex() === row.chiSo && !row.item?.disabled
+                "
+                [class.hover:bg-neutral-tertiary-medium]="
+                  !row.item?.disabled && activeIndex() !== row.chiSo
+                "
+                [class.text-heading]="isSelected(row.item) || activeIndex() === row.chiSo"
+                [class.hover:text-heading]="!row.item?.disabled"
                 [class.font-medium]="isSelected(row.item)"
-                [class.text-body]="!isSelected(row.item)"
+                [class.text-body]="!isSelected(row.item) && activeIndex() !== row.chiSo"
+                [class.text-fg-disabled]="row.item?.disabled"
               >
                 @if (optionTemplate) {
                   <ng-container
