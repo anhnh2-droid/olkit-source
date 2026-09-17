@@ -37,12 +37,19 @@ describe('OlGalleryItem', () => {
     expect(dung({}).querySelector('img')?.getAttribute('loading')).toBe('lazy');
   });
 
+  /**
+   * Đếm `<div>` trong lớp phủ, KHÔNG đếm toàn bộ thẻ: gốc component nay là
+   * `<button>` chứ không còn là `<div>` (đổi 2026-09-17 vì bản cũ có
+   * `cursor-pointer` mà 0 phần tử nào tab tới được). Neo test vào tên thẻ gốc
+   * làm nó đỏ mỗi lần đổi thẻ, dù ý định — "không có chữ thì không dựng lớp
+   * phủ" — chẳng đổi gì.
+   */
   it('không có title lẫn subtitle thì KHÔNG sinh lớp phủ rỗng', () => {
     const khong = dung({});
-    expect(khong.querySelectorAll('div').length).toBe(1);
+    expect(khong.querySelectorAll('div').length).toBe(0);
     // ĐỐI CHỨNG DƯƠNG: có title thì lớp phủ xuất hiện và mang đúng chữ
     const co = dung({ title: 'Khai giảng' });
-    expect(co.querySelectorAll('div').length).toBeGreaterThan(1);
+    expect(co.querySelectorAll('div').length).toBeGreaterThan(0);
     expect(co.textContent).toContain('Khai giảng');
   });
 
@@ -56,7 +63,8 @@ describe('OlGalleryItem', () => {
     f.detectChanges();
     let dem = 0;
     f.componentInstance.itemClick.subscribe(() => dem++);
-    (f.nativeElement as HTMLElement).querySelector('div')!.click();
+    // Gốc là `<button>` — xem chú thích ở test lớp phủ phía trên.
+    (f.nativeElement as HTMLElement).querySelector('button')!.click();
     expect(dem).toBe(1);
   });
 

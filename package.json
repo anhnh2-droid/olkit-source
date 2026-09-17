@@ -37,7 +37,8 @@
     "check:pg-slot": "node scripts/check-playground-slot.js",
     "check:dong-bo": "node scripts/check-dong-bo-lib.js",
     "check:readonly": "node scripts/check-readonly-api.js",
-    "check:select": "node scripts/check-select-value.js"
+    "check:select": "node scripts/check-select-value.js",
+    "check:click-ban-phim": "node scripts/check-click-ban-phim.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

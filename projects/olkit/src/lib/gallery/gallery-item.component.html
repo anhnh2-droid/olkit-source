@@ -1,5 +1,15 @@
-<div
-  class="group relative overflow-hidden rounded-md border border-default shadow-xs cursor-pointer bg-neutral-tertiary"
+<!--
+  `<button>` chứ KHÔNG phải `<div (click)>`: bản cũ mang `cursor-pointer` mời
+  người dùng bấm nhưng đo 2026-09-17 ra **0 phần tử tab tới được** — bàn phím
+  và trình đọc màn hình hoàn toàn không dùng nổi. `<button>` cho sẵn tiêu điểm,
+  Enter/Space và vai trò ngữ nghĩa, không phải chắp `tabindex` + `(keydown)`.
+
+  `text-left` và `w-full` để nút không thừa hưởng canh giữa mặc định của button.
+-->
+<button
+  type="button"
+  [attr.aria-label]="title() || alt() || null"
+  class="group relative block w-full text-left overflow-hidden rounded-md border border-default shadow-xs cursor-pointer bg-neutral-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
   [class.aspect-square]="ratio() === 'square'"
   [class.aspect-video]="ratio() === 'video'"
   [class.aspect-3/4]="ratio() === 'portrait'"
@@ -25,4 +35,4 @@
       }
     </div>
   }
-</div>
+</button>
