@@ -330,6 +330,13 @@ export class MyTimeComponent {
       default: "''",
       description: 'Tên icon cho khối phụ ghép cạnh ô, dùng cùng `addonType`.',
     },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy bảng chọn giờ ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly dataTypesSnippet = `<!-- Timepicker hỗ trợ lấy đầy đủ các loại dữ liệu đầu ra -->

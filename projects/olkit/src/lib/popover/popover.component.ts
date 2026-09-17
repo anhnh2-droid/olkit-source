@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 
 import { OlPositioningService } from '../shared/services/positioning.service';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverTrigger = 'click' | 'hover';
@@ -41,6 +42,20 @@ export class OlPopover {
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly title = input<string>('');
+  /**
+   * Đẩy panel ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly placement = input<PopoverPlacement>('bottom');
   readonly trigger = input<PopoverTrigger>('click');
   readonly offset = input<number>(8);
@@ -58,7 +73,10 @@ export class OlPopover {
   readonly opened = output<void>();
   readonly closed = output<void>();
 
+  private readonly overlayContainer = inject(OlOverlayContainer);
   private cleanupAutoUpdate: (() => void) | null = null;
+  /** Hàm trả panel về chỗ cũ khi đóng. */
+  private goPanel: (() => void) | null = null;
 
   constructor() {
     // Định vị thật bằng floating-ui: có flip + shift nên không bị cắt ở mép
@@ -71,6 +89,22 @@ export class OlPopover {
 
       this.stopAutoUpdate();
       if (!open || !reference || !floating) return;
+
+      /**
+       * Đẩy panel ra `<body>` khi `appendTo === 'body'`.
+       *
+       * Cần khi popover nằm trong modal / drawer / bảng có `overflow: hidden`:
+       * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT
+       * (z-index của panel không thoát ra được), và `overflow: hidden` CẮT luôn
+       * phần tràn. Hai lỗi chồng nhau — xem chú thích đầy đủ trong
+       * `OlOverlayContainer`.
+       *
+       * Gắn TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong DOM, đổi
+       * cha sau khi tính toạ độ là lệch chỗ.
+       */
+      if (this.appendTo() === 'body' && !this.goPanel) {
+        this.goPanel = this.overlayContainer.gan(floating);
+      }
 
       const options = {
         placement: this.placement(),
@@ -180,5 +214,7 @@ export class OlPopover {
   private stopAutoUpdate(): void {
     this.cleanupAutoUpdate?.();
     this.cleanupAutoUpdate = null;
+    this.goPanel?.();
+    this.goPanel = null;
   }
 }

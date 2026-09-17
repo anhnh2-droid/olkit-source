@@ -181,6 +181,7 @@
   -->
   @if (isOpen()) {
     <div
+      #panel
       [id]="listboxId()"
       role="listbox"
       [attr.aria-label]="label() || 'Gợi ý'"

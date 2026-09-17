@@ -415,6 +415,13 @@ export class MyAutocompleteComponent {
       description:
         'Chữ hiện khi remoteSearch đang chờ đủ minTermLength. Khác emptyText: chưa tìm gì thì không thể nói "không tìm thấy".',
     },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy danh sách gợi ý ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly autocompleteEvents: DocApiEvent[] = [

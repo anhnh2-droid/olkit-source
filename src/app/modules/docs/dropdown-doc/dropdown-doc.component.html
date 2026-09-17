@@ -61,6 +61,7 @@
     [placement]="$any(pgState()['placement'])"
     [trigger]="$any(pgState()['trigger'])"
     [disabled]="$any(pgState()['disabled'])"
+    [appendTo]="$any(pgState()['appendTo']) || null"
   >
     <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" />
     <ol-dropdown-item icon="cog" label="Cài đặt" />

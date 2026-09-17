@@ -15,6 +15,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 import { OlPositioningService } from '../shared/services/positioning.service';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 export type DropdownPlacement =
   'bottom' | 'top' | 'left' | 'right' | 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -52,10 +53,27 @@ export class OlDropdown {
   private readonly cursorAnchorRef = viewChild<ElementRef<HTMLElement>>('cursorAnchor');
 
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private readonly overlayContainer = inject(OlOverlayContainer);
   private cleanupAutoUpdate: (() => void) | null = null;
+  /** Hàm trả menu về chỗ cũ khi đóng. */
+  private goMenu: (() => void) | null = null;
 
   readonly label = input<string | null>(null);
   readonly isOpen = model<boolean>(false);
+  /**
+   * Đẩy menu ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly placement = input<DropdownPlacement>('bottom-start');
   readonly trigger = input<DropdownTrigger>('click');
   readonly autoClose = input<DropdownAutoClose>(true);
@@ -77,6 +95,12 @@ export class OlDropdown {
 
       this.stopAutoUpdate();
       if (!open || !reference || !floating) return;
+
+      // Gắn ra body TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong
+      // DOM, đổi cha sau khi tính toạ độ là lệch chỗ.
+      if (this.appendTo() === 'body' && !this.goMenu) {
+        this.goMenu = this.overlayContainer.gan(floating);
+      }
 
       const options = {
         placement: this.placement(),
@@ -121,6 +145,8 @@ export class OlDropdown {
   private stopAutoUpdate(): void {
     this.cleanupAutoUpdate?.();
     this.cleanupAutoUpdate = null;
+    this.goMenu?.();
+    this.goMenu = null;
   }
 
   @HostListener('document:click', ['$event'])

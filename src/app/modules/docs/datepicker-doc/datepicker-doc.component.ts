@@ -87,6 +87,14 @@ export class DatepickerDocComponent {
       hint: 'Vẽ thẳng bảng lịch thay vì ô nhập bung popup.',
     },
     { name: 'disabled', label: 'Vô hiệu', type: 'boolean', value: false, default: false },
+    {
+      name: 'appendTo',
+      type: 'select',
+      options: ['', 'body'],
+      value: '',
+      default: '',
+      hint: "Đặt 'body' khi component nằm trong modal/drawer có overflow:hidden",
+    },
   ];
 
   /**
@@ -473,6 +481,13 @@ export class ExampleComponent {
       default: "''",
       description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
     },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly datepickerEvents: DocApiEvent[] = [
@@ -566,6 +581,13 @@ export class ExampleComponent {
       type: 'boolean',
       default: 'false',
       description: 'Hiện icon chú thích cạnh nhãn để gắn gợi ý thêm cho người dùng.',
+    },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
     },
   ];
 

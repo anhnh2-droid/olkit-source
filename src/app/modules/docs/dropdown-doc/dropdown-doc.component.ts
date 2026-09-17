@@ -96,6 +96,14 @@ export class DropdownDocComponent {
     { name: 'autoClose', type: 'boolean', value: true, default: true },
     { name: 'triggerClass', type: 'text', value: '', default: '' },
     { name: 'menuClass', type: 'text', value: '', default: '' },
+    {
+      name: 'appendTo',
+      type: 'select',
+      options: ['', 'body'],
+      value: '',
+      default: '',
+      hint: "Đặt 'body' khi component nằm trong modal/drawer có overflow:hidden",
+    },
   ];
 
   /**
@@ -1220,6 +1228,13 @@ export class SystemStatesDemoComponent {}`;
       type: 'string',
       default: "''",
       description: 'Lớp CSS tuỳ biến cho khung popup menu (e.g. w-64, w-80, p-0, p-4).',
+    },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy menu ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
     },
   ];
 

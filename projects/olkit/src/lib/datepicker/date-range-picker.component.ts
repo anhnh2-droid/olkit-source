@@ -9,6 +9,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
   computed,
   effect,
 } from '@angular/core';
@@ -19,6 +20,8 @@ import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
 
 export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
 
@@ -79,6 +82,20 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly daysDisabled = input<number[]>([]);
   readonly datesDisabled = input<Date[]>([]);
   readonly datesEnabled = input<Date[]>([]);
+  /**
+   * Đẩy khung lịch ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly showFooter = input<boolean>(true);
   readonly presets = input<DatepickerPreset[]>([]);
   readonly inline = input<boolean>(false);
@@ -89,6 +106,13 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly rangeChange = output<DateRange | null>();
 
   // Internal state
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
+
   readonly isOpen = signal<boolean>(false);
   readonly startInputValue = signal<string>('');
   readonly endInputValue = signal<string>('');
@@ -97,6 +121,36 @@ export class OlDateRangePicker implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   constructor() {
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi lúc mở: panel chỉ tồn tại khi `@if` đã dựng
+     * xong, mà `viewChild` cập nhật SAU khi `isOpen` đổi — đọc `panel()` ngay
+     * lúc mở sẽ ra `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return;
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Ra khỏi cây DOM thì `absolute` không neo theo ô nữa — phải tự định vị.
+      const neoEl = this.hostEl.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neoEl,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 6, flip: true, shift: true },
+      );
+    });
+
     // Sync external constraints into state
     effect(() => {
       this.state.minDate.set(this.minDate());
@@ -278,6 +332,18 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.onChange(null);
     this.rangeChange.emit(null);
     this.state.clear();
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
   }
 
   @HostListener('document:click', ['$event'])

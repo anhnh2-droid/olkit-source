@@ -14,11 +14,14 @@ import {
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
+import { OlPositioningService } from '../../shared/services/positioning.service';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -90,6 +93,20 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly allowCreate = input<boolean>(false);
   readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  /**
+   * Đẩy danh sách gợi ý ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly groupBy = input<string>('');
 
   /**
@@ -155,6 +172,13 @@ export class OlAutocomplete implements ControlValueAccessor {
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};
 
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
+
   private readonly destroyRef = inject(DestroyRef);
 
   /** Trạng thái mở ở lượt chạy trước — để `effect` chỉ phát khi ĐỔI. */
@@ -180,9 +204,54 @@ export class OlAutocomplete implements ControlValueAccessor {
       else this.closed.emit();
     });
 
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi trong `onInputFocus()`: panel chỉ tồn tại
+     * khi `@if (isOpen())` đã dựng xong, mà `viewChild` cập nhật SAU khi
+     * `isOpen` đổi — đọc `panel()` ngay lúc mở sẽ ra `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return;
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Panel ra khỏi cây DOM thì `absolute` không còn neo theo ô nữa — phải
+      // tự định vị. `autoUpdate` bám theo khi trang cuộn hoặc đổi cỡ.
+      const neoEl = this.elementRef.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      el.style.width = neoEl.getBoundingClientRect().width + 'px';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neoEl,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 4, flip: true, shift: true },
+      );
+    });
+
     this.destroyRef.onDestroy(() => {
       if (this.hengio) clearTimeout(this.hengio);
+      this.donDepPanel();
     });
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
   }
 
   @HostListener('document:click', ['$event'])
