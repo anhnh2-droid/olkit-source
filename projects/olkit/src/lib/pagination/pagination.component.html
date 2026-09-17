@@ -21,6 +21,7 @@
         @if (page === 'ellipsis') {
           <span
             class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+            aria-hidden="true"
           >
             ...
           </span>
@@ -29,6 +30,7 @@
             type="button"
             (click)="goToPage(page)"
             [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+            [attr.aria-label]="'Trang ' + page"
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
@@ -93,13 +95,20 @@
     <div class="inline-flex items-center gap-3 select-none flex-wrap">
       <!-- Dropdown button -->
       <div class="relative inline-flex items-center">
+        <!--
+          `[ngModel]` chứ KHÔNG phải `[value]`: `[value]` trên <select> đặt
+          thuộc tính DOM NGAY, lúc các <option> của @for chưa tồn tại, nên trình
+          duyệt hoàn nguyên về option đầu. Đo 2026-09-17: trang hiện tại là 3 mà
+          ô chọn vẫn hiện "01". Build xanh, không cảnh báo nào.
+        -->
         <select
-          [value]="effectivePageIndex()"
-          (change)="goToPage(+$any($event.target).value)"
+          [ngModel]="effectivePageIndex()"
+          (ngModelChange)="goToPage(+$event)"
+          aria-label="Chọn trang"
           class="appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
         >
-          @for (p of pageList(); track $index; let i = $index) {
-            <option [value]="i + 1">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</option>
+          @for (p of pageList(); track p) {
+            <option [value]="p">{{ p < 10 ? '0' + p : p }}</option>
           }
         </select>
         <ol-icon
@@ -161,6 +170,7 @@
         @if (page === 'ellipsis') {
           <span
             class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+            aria-hidden="true"
           >
             ...
           </span>
@@ -169,6 +179,7 @@
             type="button"
             (click)="goToPage(page)"
             [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+            [attr.aria-label]="'Trang ' + page"
             [class]="
               'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
               (page === effectivePageIndex()
@@ -269,6 +280,7 @@
           @if (page === 'ellipsis') {
             <span
               class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+              aria-hidden="true"
             >
               ...
             </span>
@@ -277,6 +289,8 @@
               type="button"
               (click)="goToPage(page)"
               [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+              [attr.aria-label]="'Trang ' + page"
+              [attr.aria-label]="'Trang ' + page"
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()
@@ -301,9 +315,11 @@
 
       <!-- Dropdown select size -->
       <div class="relative inline-flex items-center shrink-0">
+        <!-- `[ngModel]` — xem lý do ở ô chọn trang của Type `Dropdown & buttons`. -->
         <select
-          [value]="pageSize()"
-          (change)="onPageSizeSelect($event)"
+          [ngModel]="pageSize()"
+          (ngModelChange)="onPageSizeChange(+$event)"
+          aria-label="Số dòng mỗi trang"
           class="appearance-none h-9 px-3.5 py-0 bg-neutral-tertiary border border-default rounded-md text-sm font-medium text-body pr-8 shadow-xs cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-brand-subtle whitespace-nowrap"
         >
           @for (opt of pageSizeOptions(); track opt) {
@@ -339,6 +355,7 @@
           @if (page === 'ellipsis') {
             <span
               class="relative inline-flex items-center justify-center px-3 h-9 text-sm text-fg-disabled bg-neutral-primary border border-default select-none whitespace-nowrap shrink-0"
+              aria-hidden="true"
             >
               ...
             </span>
@@ -347,6 +364,8 @@
               type="button"
               (click)="goToPage(page)"
               [attr.aria-current]="page === effectivePageIndex() ? 'page' : null"
+              [attr.aria-label]="'Trang ' + page"
+              [attr.aria-label]="'Trang ' + page"
               [class]="
                 'relative inline-flex items-center justify-center min-w-9 h-9 px-3 text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ' +
                 (page === effectivePageIndex()

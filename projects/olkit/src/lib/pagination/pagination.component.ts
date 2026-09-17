@@ -124,10 +124,26 @@ export class OlPagination {
     return chotVe(Math.ceil(tot / sz));
   });
 
-  /** Mảng cho `@for` — dựng ở đây thay vì `[].constructor()` trong template. */
-  readonly pageList = computed(() =>
-    Array.from({ length: this.calculatedTotalPages() }, (_, i) => i + 1),
-  );
+  /**
+   * Mảng cho `@for` của ô chọn trang — dựng ở đây thay vì `[].constructor()`.
+   *
+   * CHẶN TRẦN 200 mục. `calculatedTotalPages` đã chặn ở 5000, đủ để không treo
+   * trang, nhưng 5000 `<option>` trong MỘT `<select>` thì không ai chọn nổi:
+   * đo 2026-09-17 với `total=100000` ra đúng 5000 thẻ `<option>`.
+   *
+   * Khi vượt trần, ô chọn chỉ liệt kê cửa sổ quanh trang hiện tại — người dùng
+   * vẫn nhảy xa được bằng Type `With input` (ô nhập số trang). Luôn kèm trang
+   * hiện tại, nếu không `[ngModel]` không khớp option nào và ô chọn hiện rỗng.
+   */
+  readonly pageList = computed(() => {
+    const tong = this.calculatedTotalPages();
+    const TRAN = 200;
+    if (tong <= TRAN) return Array.from({ length: tong }, (_, i) => i + 1);
+
+    const hienTai = Math.min(this.effectivePageIndex(), tong);
+    const dau = Math.min(Math.max(1, hienTai - TRAN / 2), tong - TRAN + 1);
+    return Array.from({ length: TRAN }, (_, i) => dau + i);
+  });
 
   readonly startRecord = computed(() => {
     const tot = this.total();
@@ -187,10 +203,25 @@ export class OlPagination {
     this.goToPage(this.effectivePageIndex() + 1);
   }
 
-  onPageSizeSelect(event: Event): void {
-    const newSize = Number((event.target as HTMLSelectElement).value);
+  /**
+   * Đổi số dòng mỗi trang. Nhận thẳng SỐ vì template dùng `(ngModelChange)`,
+   * không còn `(change)` với `event.target`.
+   *
+   * `goToPage(1)` KHÔNG phát được sự kiện khi đang ở trang 1 (nó bỏ qua nếu
+   * trang không đổi), nên đặt `pageIndex` trực tiếp: đổi cỡ trang luôn phải
+   * đưa về trang đầu, còn đang ở đâu thì đưa về không phải việc của người gọi.
+   */
+  onPageSizeChange(newSize: number): void {
+    if (!Number.isFinite(newSize) || newSize <= 0) return;
     this.pageSize.set(newSize);
-    this.goToPage(1);
+    this.pageIndex.set(1);
+    this.currentPage.set(1);
+    this.pageChange.emit(1);
+  }
+
+  /** @deprecated Dùng `onPageSizeChange(number)`. Giữ cho mã ngoài đang gọi. */
+  onPageSizeSelect(event: Event): void {
+    this.onPageSizeChange(Number((event.target as HTMLSelectElement).value));
   }
 
   handleJump(): void {
