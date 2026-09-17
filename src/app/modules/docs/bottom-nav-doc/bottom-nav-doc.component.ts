@@ -113,7 +113,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('materials')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'materials' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'materials' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
     <ol-icon name="wallet" size="base"></ol-icon>
     <span class="text-2xs mt-1">Học liệu</span>
@@ -122,7 +122,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('classes')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'classes' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'classes' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
     <ol-icon name="file-text" size="base"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
@@ -131,7 +131,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('assignments')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'assignments' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'assignments' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
     <ol-icon name="bookmark" size="base"></ol-icon>
     <span class="text-2xs mt-1">Bài tập</span>
@@ -140,7 +140,7 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('profile')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'profile' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'profile' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
     <ol-icon name="user-circle" size="base"></ol-icon>
     <span class="text-2xs mt-1">Cá nhân</span>

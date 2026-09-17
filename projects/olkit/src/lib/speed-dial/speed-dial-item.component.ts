@@ -52,7 +52,7 @@ export type OlSpeedDialTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
   `,
 })
 export class OlSpeedDialItem {
-  label = input.required<string>();
+  readonly label = input.required<string>();
   readonly icon = input<string>();
   readonly tooltip = input<string>();
   readonly tooltipPosition = input<OlSpeedDialTooltipPosition>('left');

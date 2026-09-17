@@ -20,10 +20,21 @@ const path = require('path');
 const GOC = path.join(__dirname, '..');
 const LIB = path.join(GOC, 'projects/olkit/src/lib');
 
-/** Thành viên lớp (thụt 2) khai signal API mà KHÔNG có `readonly`. */
-const THIEU = /^ {2}(?!readonly )(\w+)\s*=\s*(?:input|model|output)[<(]/gm;
+/**
+ * Thành viên lớp (thụt 2) khai signal API mà KHÔNG có `readonly`.
+ *
+ * `(?:\.required)?` là bản vá ngày 2026-09-18. Bản cũ viết `(?:input|model|
+ * output)[<(]` — đòi ngay sau tên phải là `<` hoặc `(`, nên **`input.required<`
+ * lọt hết**. Guard báo "ĐẠT: mọi input đều readonly" trong khi còn 4 chỗ
+ * thiếu (tooltip ×2 · toast · speed-dial-item).
+ *
+ * Cùng lớp lỗi với lỗ hổng `check:icons` vá hôm trước: regex bỏ sót MỘT DẠNG
+ * VIẾT, và vì phép đo trả 0 nên không ai thấy. Mẫu thử dưới đây khoá cả hai
+ * dạng — thêm dạng viết mới thì phải thêm mẫu thử tương ứng.
+ */
+const THIEU = /^ {2}(?!readonly )(\w+)\s*=\s*(?:input|model|output)(?:\.required)?[<(]/gm;
 /** Đối chứng dương: đếm cả những khai báo ĐÃ đúng, để biết regex còn sống. */
-const DA_DUNG = /^ {2}readonly \w+\s*=\s*(?:input|model|output)[<(]/gm;
+const DA_DUNG = /^ {2}readonly \w+\s*=\s*(?:input|model|output)(?:\.required)?[<(]/gm;
 
 // ── mẫu thử nhúng: kiểm CƠ CHẾ ───────────────────────────────────────
 {
@@ -37,6 +48,16 @@ const DA_DUNG = /^ {2}readonly \w+\s*=\s*(?:input|model|output)[<(]/gm;
   if (dem('    local = input(1);', THIEU) !== 0) hong.push('đụng vào thụt 4 (thân hàm)');
   if (dem('  handler = computed(() => 1);', THIEU) !== 0) hong.push('nhận nhầm computed');
   if (dem('  readonly size = input<string>();', DA_DUNG) !== 1) hong.push('đối chứng dương hỏng');
+
+  // Dạng `.required` — chính là lỗ hổng để 4 chỗ lọt qua. Bản cũ ra 0 ở cả
+  // hai phép dưới đây.
+  if (dem('  content = input.required<string>();', THIEU) !== 1)
+    hong.push('bỏ sót input.required thiếu readonly');
+  if (dem('  value = model.required<number>();', THIEU) !== 1) hong.push('bỏ sót model.required');
+  if (dem('  readonly content = input.required<string>();', THIEU) !== 0)
+    hong.push('báo nhầm input.required đã đúng');
+  if (dem('  readonly content = input.required<string>();', DA_DUNG) !== 1)
+    hong.push('đối chứng dương không thấy input.required');
 
   if (hong.length) {
     console.error('SCRIPT HỎNG — mẫu thử nhúng không đạt:');
@@ -73,7 +94,7 @@ if (daDung < 100) {
   process.exit(2);
 }
 
-console.log(`Quét ${daDung} khai báo signal API đã có readonly · mẫu thử 7/7`);
+console.log(`Quét ${daDung} khai báo signal API đã có readonly · mẫu thử 11/11`);
 if (loi.length) {
   console.error(`\nKHÔNG ĐẠT: ${loi.length} khai báo input()/model()/output() thiếu readonly\n`);
   for (const l of loi) console.error(`  ${l.f}:${l.dong}\n    ${l.ten}`);

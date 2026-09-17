@@ -41,7 +41,7 @@ export class OlTooltipDirective implements OnDestroy {
   private readonly positioningService = inject(OlPositioningService);
 
   /** Tooltip content */
-  olTooltip = input.required<string>();
+  readonly olTooltip = input.required<string>();
 
   /** Tooltip position */
   readonly tooltipPosition = input<OlTooltipPosition>('top');

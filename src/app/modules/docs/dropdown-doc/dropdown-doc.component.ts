@@ -523,7 +523,7 @@ export class CheckboxDropdownDemoComponent {
 
   <!-- Sticky Footer Action -->
   <div class="p-2 border-t border-default">
-    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40/60 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
       <ol-icon name="trash" size="xs" />
       <span>Xoá người dùng đã chọn</span>
     </button>
@@ -608,7 +608,7 @@ export class ScrollDropdownDemoComponent {}`;
   </div>
 
   <div class="p-2 border-t border-default mt-1">
-    ="true" class="w-full justify-center">
+    <ol-button size="sm" [outline]="true" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Tạo bộ sưu tập mới</span>
     </ol-button>
@@ -756,7 +756,7 @@ export class CounterDropdownDemoComponent {
     </div>
 
     <div class="flex justify-end gap-2 pt-2 border-t border-default">
-      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
       <ol-button size="sm" color="brand">Áp dụng</ol-button>
     </div>
   </div>
@@ -885,7 +885,7 @@ export class LanguageDropdownDemoComponent {
   // 16. Menu with Promo Banner (Rich CTA Dropdown)
   readonly menuPromoHtml = `<ol-dropdown label="Khóa học & Môn học" menuClass="w-80 p-2.5">
   <!-- Promo CTA Top Card -->
-  <div class="p-3 rounded-md border border-default bg-neutral-secondary/70/40 flex items-center justify-between gap-2.5 mb-2">
+  <div class="p-3 rounded-md border border-default bg-neutral-secondary/70 flex items-center justify-between gap-2.5 mb-2">
     <div class="min-w-0">
       <div class="text-sm font-bold text-heading leading-snug">
         Mở khoá toàn bộ tính năng
@@ -945,7 +945,7 @@ export class LanguageDropdownDemoComponent {
     </div>
   </div>
 
-  <button class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+  <button class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
     <ol-icon name="eye" size="xs" />
     <span>Xem tất cả</span>
   </button>
@@ -980,7 +980,7 @@ export class MenuPromoDropdownDemoComponent {}`;
     />
 
     <div class="pt-2 border-t border-default flex justify-end gap-2">
-      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
       <ol-button size="sm" color="brand">Lọc kết quả</ol-button>
     </div>
   </div>

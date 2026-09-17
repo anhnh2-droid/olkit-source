@@ -40,7 +40,7 @@ export type OlTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 })
 export class OlTooltip {
   /** Tooltip content text */
-  content = input.required<string>();
+  readonly content = input.required<string>();
 
   /** Theme variant */
   readonly theme = input<OlTooltipTheme>('dark');

@@ -111,7 +111,7 @@ export class StepperDocComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  ="true" (click)="prev()" [disabled]="currentStep() === 0">
+  <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">
     <ol-icon name="chevron-left" size="xs" class="mr-1" />
     <span>Trước</span>
   </ol-button>
@@ -151,7 +151,7 @@ export class DefaultStepperDemoComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  ="true" (click)="prev()" [disabled]="currentStep() === 0">
+  <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">
     <span>← Trước</span>
   </ol-button>
   <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">
@@ -189,7 +189,7 @@ export class IconTextStepperDemoComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+  <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
   <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
 </div>`;
 
@@ -223,7 +223,7 @@ export class OnlyIconsStepperDemoComponent {
 </ol-stepper>
 
 <div class="flex items-center justify-between mt-6">
-  ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+  <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
   <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
 </div>`;
 
@@ -266,7 +266,7 @@ export class WithDotsStepperDemoComponent {
       Thực hiện hoàn thành các thông tin yêu cầu cho bước hiện tại để kích hoạt bước tiếp theo.
     </p>
     <div class="flex items-center gap-3">
-      ="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
+      <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
       <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp tục</ol-button>
     </div>
   </div>
@@ -311,7 +311,7 @@ export class VerticalStepperDemoComponent {
       Giao diện dạng thẻ Cards giúp người dùng dễ dàng theo dõi trạng thái từng bước trên thanh bên.
     </p>
     <div class="flex items-center gap-3">
-      ="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
+      <ol-button [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">Quay lại</ol-button>
       <ol-button color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp theo</ol-button>
     </div>
   </div>
@@ -357,7 +357,7 @@ export class CardsStepperDemoComponent {
   </div>
 
   <div class="flex items-center justify-between">
-    ="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
+    <ol-button size="sm" [outline]="true" (click)="prev()" [disabled]="currentStep() === 0">Trước</ol-button>
     <ol-button size="sm" color="brand" (click)="next()" [disabled]="currentStep() === 3">Tiếp</ol-button>
   </div>
 </div>`;
@@ -410,7 +410,7 @@ export class MobileStepperDemoComponent {
   </div>
 
   <!-- 4. Error State -->
-  <div class="p-4 rounded-md border border-danger-subtle bg-danger-soft/30/20">
+  <div class="p-4 rounded-md border border-danger-subtle bg-danger-soft/30">
     <span class="text-xs font-bold text-fg-danger block mb-3 uppercase tracking-wider">4. Error (Có lỗi)</span>
     <ol-stepper [currentStep]="0" [clickable]="false">
       <ol-step-item title="Thanh toán" subtitle="Thất bại, thử lại" state="error" />
@@ -460,7 +460,7 @@ export class StepperStatesDemoComponent {}`;
         <h4 class="font-bold text-heading dark:text-white mb-2">2. Thiết lập ma trận câu hỏi</h4>
         <p class="text-sm text-body-subtle mb-6">Chọn số lượng câu nhận biết, thông hiểu, vận dụng.</p>
         <div class="flex justify-between">
-          ="true" (click)="prev()">Quay lại</ol-button>
+          <ol-button [outline]="true" (click)="prev()">Quay lại</ol-button>
           <ol-button color="brand" (click)="next()">
             <span>Tiếp tục: Cài đặt ca thi</span>
             <ol-icon name="chevron-right" size="xs" class="ml-1" />
@@ -475,7 +475,7 @@ export class StepperStatesDemoComponent {}`;
         <h4 class="font-bold text-heading dark:text-white mb-2">3. Thiết lập thời gian & mã bảo mật</h4>
         <p class="text-sm text-body-subtle mb-6">Cài đặt mật khẩu đề thi, xáo trộn câu hỏi và đảo đáp án.</p>
         <div class="flex justify-between">
-          ="true" (click)="prev()">Quay lại</ol-button>
+          <ol-button [outline]="true" (click)="prev()">Quay lại</ol-button>
           <ol-button color="brand" (click)="next()">
             <span>Hoàn tất & Xuất bản</span>
             <ol-icon name="check" size="xs" class="ml-1" />
@@ -492,7 +492,7 @@ export class StepperStatesDemoComponent {}`;
         </div>
         <h4 class="text-lg font-bold text-heading dark:text-white">Xuất bản đề thi thành công!</h4>
         <p class="text-sm text-body-subtle mt-1 mb-4">Mã bài thi trực tuyến đã sẵn sàng để gửi tới học sinh.</p>
-        ="true" (click)="reset()">Tạo đề mới</ol-button>
+        <ol-button [outline]="true" (click)="reset()">Tạo đề mới</ol-button>
       </div>
     </ol-step-item>
   </ol-stepper>

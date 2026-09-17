@@ -135,10 +135,9 @@ export class MyFormComponent {
   readonly val = signal('');
 }`;
 
-  readonly basicHtml = `<!-- 3 Kiểu giao diện Floating Label -->
+  readonly basicHtml = `<!-- 2 Kiểu giao diện Floating Label -->
 <ol-floating-label variant="outlined" label="Họ và tên (Outlined)" [(value)]="name" />
-<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />
-<ol-floating-label variant="standard" label="Số điện thoại (Standard)" [(value)]="phone" />`;
+<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />`;
 
   readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
 <ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />

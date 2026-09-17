@@ -77,7 +77,7 @@ const ICON_CLASSES: Record<string, string> = {
   ],
 })
 export class OlToast implements OnInit, OnDestroy {
-  config = input.required<Toast>();
+  readonly config = input.required<Toast>();
 
   /**
    * Bậc thẻ tiêu đề (`<h1>`..`<h6>`). Mặc định **4** để giữ nguyên hành vi cũ.

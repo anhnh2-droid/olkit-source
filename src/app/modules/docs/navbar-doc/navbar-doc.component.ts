@@ -135,7 +135,7 @@ export class NavbarDocComponent {
   </div>
 
   <div slot="mobile-links" class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Trang chủ</span>
     </button>
 
@@ -144,7 +144,7 @@ export class NavbarDocComponent {
       <button
         type="button"
         (click)="toggleMobileCourses()"
-        class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
+        class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
       >
         <span>Khóa học trực tuyến</span>
         <ol-icon
@@ -173,7 +173,7 @@ export class NavbarDocComponent {
       }
     </div>
 
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Ngân hàng đề thi</span>
     </button>
 
@@ -257,13 +257,13 @@ export class NavbarStandardComponent {
 
   <!-- 3. Nav Links Card with Collapsible Exercises -->
   <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Nhà trường</span>
     </button>
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Học liệu số</span>
     </button>
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Tính năng</span>
     </button>
 
@@ -271,7 +271,7 @@ export class NavbarStandardComponent {
       <button
         type="button"
         (click)="toggleMobileExercises()"
-        class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
+        class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
       >
         <span>Bài tập</span>
         <ol-icon
@@ -296,7 +296,7 @@ export class NavbarStandardComponent {
       }
     </div>
 
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Giáo viên</span>
     </button>
     <button type="button" class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
