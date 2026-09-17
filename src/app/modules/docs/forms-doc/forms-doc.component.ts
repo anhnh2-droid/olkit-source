@@ -1155,6 +1155,13 @@ export class MyComponent {
         'Chiều cao một dòng (px) khi bật virtualScroll. Phải khớp thật, sai là mục nhảy chỗ khi cuộn.',
     },
     {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy danh sách ra ngoài cây DOM của component. Cần khi ô chọn nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
+    {
       name: 'bufferAmount',
       type: 'input<number>',
       default: '4',

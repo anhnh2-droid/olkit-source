@@ -20,6 +20,8 @@ import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
 import { OlSpinner } from '../../spinner/spinner.component';
+import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
+import { OlPositioningService } from '../../shared/services/positioning.service';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -120,6 +122,20 @@ export class OlSelect implements ControlValueAccessor {
   readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
   readonly searchPlaceholder = input<string>('Tìm kiếm...');
 
+  /**
+   * Đẩy danh sách ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi ô chọn nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * đo /modal ngày 2026-09-17 thấy khung modal có `z-index: 80` +
+   * `backdrop-filter` nên TẠO STACKING CONTEXT — `z-dropdown: 50` không thoát
+   * ra được — và hộp thoại `overflow: hidden` CẮT luôn phần tràn. Hai lỗi
+   * chồng nhau, z-index một mình không chữa nổi cái thứ hai.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Bật khi gặp cảnh trên.
+   * Cùng tên và cùng ý nghĩa với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   /** Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn. */
   readonly maxSelectedItems = input<number>(0);
 
@@ -194,6 +210,11 @@ export class OlSelect implements ControlValueAccessor {
   private onTouched: () => void = () => {};
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject(ElementRef);
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
   private daMo = false;
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
@@ -211,9 +232,55 @@ export class OlSelect implements ControlValueAccessor {
       else this.closed.emit();
     });
 
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi trong `mo()`/`dong()`: panel chỉ tồn tại
+     * trong DOM khi `@if (isOpen())` đã dựng xong, mà `viewChild` cập nhật
+     * SAU khi `isOpen` đổi. Đọc `panel()` ngay trong `mo()` sẽ ra
+     * `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return; // đã gắn rồi
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Panel ra khỏi cây DOM thì `absolute` không còn neo theo ô nữa —
+      // phải tự định vị. `autoUpdate` bám theo khi trang cuộn hoặc đổi cỡ.
+      const neo = this.elementRef.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      el.style.width = neo.getBoundingClientRect().width + 'px';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neo,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 4, flip: true, shift: true },
+      );
+    });
+
     this.destroyRef.onDestroy(() => {
       if (this.hengio) clearTimeout(this.hengio);
+      this.donDepPanel();
     });
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
   }
 
   // ── Số đã lọc sạch ───────────────────────────────────────────────
