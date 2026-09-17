@@ -27,6 +27,7 @@
     "check:nut-nhan": "node scripts/check-nut-khong-nhan.js",
     "check:input-undefined": "node scripts/check-input-undefined.js",
     "check:bang-api": "node scripts/check-bang-api.js",
+    "check:ma-mau": "node scripts/check-ma-mau.js",
     "check:mac-dinh": "node scripts/check-mac-dinh.js",
     "check:figma-token": "node scripts/check-figma-token.js",
     "check:kich-thuoc-nut": "node scripts/check-kich-thuoc-nut.js",
