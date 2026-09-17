@@ -150,7 +150,13 @@ export class OlCommand {
       // tại trong jsdom — test của người dùng sẽ nổ `Cannot read properties of
       // undefined`. `getElementById` nhận id thô, không qua bộ phân tích selector.
       queueMicrotask(() => {
-        document.getElementById('ol-command-' + id)?.scrollIntoView({ block: 'nearest' });
+        const el = document.getElementById('ol-command-' + id);
+        // jsdom KHÔNG cài `scrollIntoView` (cùng họ thiếu hụt với `CSS.escape`).
+        // Không chắn thì mỗi lần di chuyển con trỏ ném `TypeError` ra ngoài
+        // effect — đo 2026-09-17: 23 unhandled error trong một lượt chạy test,
+        // đủ để Vitest cảnh báo "có thể gây sai dương". Kiểm KIỂU HÀM chứ không
+        // bọc `try` mù: `try` sẽ nuốt luôn lỗi thật trên trình duyệt.
+        if (typeof el?.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' });
       });
     });
 

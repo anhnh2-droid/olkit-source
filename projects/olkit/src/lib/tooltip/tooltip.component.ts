@@ -43,13 +43,13 @@ export class OlTooltip {
   content = input.required<string>();
 
   /** Theme variant */
-  theme = input<OlTooltipTheme>('dark');
+  readonly theme = input<OlTooltipTheme>('dark');
 
   /** Tooltip ID for ARIA */
-  tooltipId = input<string>('');
+  readonly tooltipId = input<string>('');
 
   /** Show arrow */
-  arrow = input<boolean>(true);
+  readonly arrow = input<boolean>(true);
 
   /**
    * Computed tooltip classes based on theme

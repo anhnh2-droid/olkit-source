@@ -44,19 +44,19 @@ export class OlTooltipDirective implements OnDestroy {
   olTooltip = input.required<string>();
 
   /** Tooltip position */
-  tooltipPosition = input<OlTooltipPosition>('top');
+  readonly tooltipPosition = input<OlTooltipPosition>('top');
 
   /** Tooltip theme */
-  tooltipTheme = input<OlTooltipTheme>('dark');
+  readonly tooltipTheme = input<OlTooltipTheme>('dark');
 
   /** Delay before showing tooltip (ms) */
-  tooltipDelay = input<number>(150);
+  readonly tooltipDelay = input<number>(150);
 
   /** Disable tooltip */
-  tooltipDisabled = input<boolean>(false);
+  readonly tooltipDisabled = input<boolean>(false);
 
   /** Show arrow */
-  tooltipArrow = input<boolean>(true);
+  readonly tooltipArrow = input<boolean>(true);
 
   private showTimeout?: ReturnType<typeof setTimeout>;
   private hideTimeout?: ReturnType<typeof setTimeout>;

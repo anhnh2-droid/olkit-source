@@ -53,19 +53,19 @@ export class OlSkeleton {
    * - image: Tỷ lệ 16:9 hoặc 4:3
    * - custom: Tùy chỉnh width/height
    */
-  type = input<OlSkeletonType>('text');
+  readonly type = input<OlSkeletonType>('text');
 
   /**
    * Chiều rộng của skeleton
    * Mặc định: 100% (hoặc theo preset của type)
    */
-  width = input<string>();
+  readonly width = input<string>();
 
   /**
    * Chiều cao của skeleton
    * Mặc định: theo preset của type
    */
-  height = input<string>();
+  readonly height = input<string>();
 
   /**
    * Bo tròn góc
@@ -76,7 +76,7 @@ export class OlSkeleton {
    * - xl: rounded-xl
    * - full: rounded-full (cho avatar)
    */
-  rounded = input<OlSkeletonRounded>('md');
+  readonly rounded = input<OlSkeletonRounded>('md');
 
   /**
    * Loại animation
@@ -84,14 +84,14 @@ export class OlSkeleton {
    * - wave: Gradient di chuyển ngang
    * - none: Static không animation
    */
-  animation = input<OlSkeletonAnimation>('pulse');
+  readonly animation = input<OlSkeletonAnimation>('pulse');
 
   /**
    * Aspect ratio cho image type
    * - 16/9: Landscape (default)
    * - 4/3: Standard
    */
-  aspectRatio = input<OlSkeletonAspectRatio>('16/9');
+  readonly aspectRatio = input<OlSkeletonAspectRatio>('16/9');
 
   /**
    * Computed classes cho skeleton

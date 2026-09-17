@@ -53,14 +53,14 @@ export type OlSpeedDialTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 })
 export class OlSpeedDialItem {
   label = input.required<string>();
-  icon = input<string>();
-  tooltip = input<string>();
-  tooltipPosition = input<OlSpeedDialTooltipPosition>('left');
-  disabled = input<boolean>(false);
-  type = input<SpeedDialType>('default');
-  customClass = input<string>('', { alias: 'class' });
+  readonly icon = input<string>();
+  readonly tooltip = input<string>();
+  readonly tooltipPosition = input<OlSpeedDialTooltipPosition>('left');
+  readonly disabled = input<boolean>(false);
+  readonly type = input<SpeedDialType>('default');
+  readonly customClass = input<string>('', { alias: 'class' });
 
-  onClick = output<MouseEvent>();
+  readonly onClick = output<MouseEvent>();
 
   handleClick(event: MouseEvent): void {
     if (!this.disabled()) {

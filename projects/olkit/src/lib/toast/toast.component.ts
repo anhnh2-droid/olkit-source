@@ -86,7 +86,7 @@ export class OlToast implements OnInit, OnDestroy {
    * nhảy bậc và nơi gọi không sửa được.
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(4);
-  dismiss = output<void>();
+  readonly dismiss = output<void>();
 
   // Progress bar
   progress = signal(100);

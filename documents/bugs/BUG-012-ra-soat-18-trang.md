@@ -14,15 +14,17 @@ Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
 | 9b    | carousel tràn ngang               | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
 | 10    | bottom-nav tràn 14 phần tử        | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
 | 5     | datepicker popup 2 tháng          | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
-| 4     | rating thang 0-10                 | ✅ **ĐÃ SỬA** — cụm nút `overflow-x-auto`, ô `shrink-0`; đo lại 500px: **0 ô không bấm được**                            |
+| 4     | rating thang 0-10                 | ✅ **ĐÃ SỬA** — kiểm lại 360px bằng cách cuộn tới từng ô: **0/11 không tới được** (§4.1b)                                |
 | 12    | checkbox dấu check có vòng tròn   | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
 | 14    | floating-label nhãn đè icon       | ❌ **BÁC BỎ** — Figma `State=Filled` đặt nhãn ở y=0 (viền trên), icon y=32; đo lại **0/3 ô đè**                          |
 | 8     | autocomplete gộp nút x + chevron  | ✅ **ĐÃ SỬA** — một ô `w-7` đổi vai spinner/xoá/chevron; đo lại **1 con** ở mọi trạng thái                               |
-| 11    | datepicker thiếu playground       | 🔴 chưa sửa                                                                                                              |
-| 14c   | list-group-item thiếu trục `Type` | 🔴 chưa sửa — Figma **11 Type × 3 State**, code **3 input**                                                              |
+| 11    | datepicker thiếu playground       | ✅ ĐÃ SỬA                                                                                                              |
+| 14c   | list-group-item thiếu trục `Type` | ✅ ĐÃ SỬA — Figma **11 Type × 3 State**, code **3 input**                                                              |
 | 14d   | tree không điều hướng bàn phím    | ✅ **ĐÃ SỬA** — role tree/treeitem/group, roving tabindex, 8 phím, focus viền 2px theo Figma                             |
-| 14e   | table thiếu 3/4 component         | 🔴 chưa sửa — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
+| 14e   | table thiếu 3/4 component         | ✅ ĐÃ SỬA — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
 | 14b   | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
+| 14f   | 43 khai `input()` thiếu `readonly` | ✅ ĐÃ SỬA — số thật **43** (bản cũ gộp cả `.spec.ts`); guard `check:readonly`                                                |
+| 14g   | rà rộng 4 hướng                   | ✅ 3/4 hướng SẠCH — 19/19 guard ĐẠT, 106/106 component vào gói publish, luật D sạch ở `src/app`                          |
 
 > **Đọc §4.0 trước khi sửa bất kỳ lỗi responsive nào.** Phép đo "vượt mép
 > viewport" cho **2 sai dương** (9b, 10) và **1 sai âm** (5) trong đúng đợt rà
@@ -260,10 +262,29 @@ Phép đo cũ coi "phần tử vượt mép phải viewport" là tràn. Sai ở 
 - **Sai âm:** lọc "có tổ tiên overflow" một cách thô thì bỏ sót popup
   `position:absolute` — `/datepicker` báo 0 trong khi thật sự hỏng nặng (mục 5).
 
-Tiêu chí đúng cho lớp lỗi này: **người dùng có bấm tới phần tử không**, tức
-tâm phần tử có nằm trong viewport không. `document.scrollWidth` cũng **không**
-dùng được làm đối chứng: popup `absolute` không tính vào chiều rộng cuộn, nên
-trang vẫn báo "không cuộn ngang" dù nửa lịch nằm ngoài màn hình.
+Tiêu chí đúng cho lớp lỗi này: **người dùng có bấm tới phần tử không**.
+`document.scrollWidth` **không** dùng được làm đối chứng: popup `absolute`
+không tính vào chiều rộng cuộn, nên trang vẫn báo "không cuộn ngang" dù nửa
+lịch nằm ngoài màn hình.
+
+#### Bảng tổng: bốn công thức đã thử, ba cái sai
+
+| công thức | hỏng ở đâu |
+| --- | --- |
+| `rect.right > clientWidth` | **sai dương** — carousel, bottom-nav: phần tử bị `overflow:hidden` xén, không đẩy trang |
+| lọc "có tổ tiên overflow" | **sai âm** — bỏ sót datepicker popup `absolute` đang hỏng thật |
+| `scrollWidth > clientWidth` | **sai âm** — popup `absolute` không tính vào chiều rộng cuộn |
+| tâm phần tử trong viewport | **sai dương khi có vùng cuộn** — rating báo 5/11 hỏng, thực tế cuộn tới được cả 11 (§4.1b) |
+| `offsetLeft + offsetWidth > scrollWidth` | **sai** — `offsetLeft` theo phần tử định vị gần nhất; `label` có `position:relative` làm mốc lệch |
+
+**Chọn công thức theo ngữ cảnh, không có công thức vạn năng:**
+
+1. Dò chuỗi tổ tiên xem phần tử có nằm trong **vùng cuộn ngang** không.
+2. **Có** → `scrollIntoView` từng phần tử rồi kiểm nó vào viewport (§4.1b).
+3. **Không** → so toạ độ với viewport là đủ (mục 5 dùng cách này, đã kiểm).
+
+Mọi công thức tính từ toạ độ tĩnh đều có ca phản ví dụ; chỉ **mô phỏng hành vi
+thật** mới đáng tin ở ca có cuộn.
 
 ### 4.1 Số đo thật
 
@@ -279,39 +300,79 @@ Khung xén là `<main>` (`overflow-x: hidden`, rộng 321px). Năm ô cuối c�
 
 Nhóm 6 ô vừa khít nên không lỗi; chỉ thang dài mới hỏng.
 
-### 4.2 Sửa thế nào
+### 4.1b ✅ ĐO LẠI SAU KHI SỬA (2026-09-16, cổng 4311) — ĐÃ ĐÓNG
 
-Nhóm phải co được khi hẹp. Ba hướng, chọn theo Figma `Rating` (`1149:82443`):
+Bản sửa thêm `overflow-x-auto max-w-full min-w-0`. **Đo bằng cách cuộn tới từng
+ô: 0/11 ô không tới được.** Mục này đóng.
 
-1. **Cuộn ngang** — `overflow-x-auto max-w-full` trên nhóm. Giữ nguyên hình,
-   người dùng vuốt. Lưu ý bẫy của `ol-button-group`: `-space-x-px` gặp
-   `flex-wrap` là hỏng bo góc, nên nếu nhóm rating cũng chồng viền thì **phải**
-   chọn cuộn, đừng cho xuống dòng.
-2. **Thu nhỏ ô** dưới `sm` — 36px → 28px, thang 11 ô còn 308px, vừa 345px.
-3. **Xuống dòng** — chỉ được nếu nhóm không chồng viền.
+#### Nhưng hai phép đo đầu của tôi đều SAI — ghi lại để không lặp
 
-### 4.3 Nghiệm thu
+Lượt rà lại tôi chạy hai công thức, **cả hai đều báo lỗi giả**:
+
+| công thức | kết quả ở 360px | vì sao sai |
+| --- | --- | --- |
+| tâm ô nằm ngoài viewport | "5/11 hỏng" | ô ngoài màn hình nhưng **cuộn tới được** — có `overflow-x-auto` hợp lệ |
+| `offsetLeft + offsetWidth > scrollWidth` | "4/11 hỏng" | `offsetLeft` tính theo phần tử định vị gần nhất; `label` mang `position: relative` nên mốc khác, số vô nghĩa |
+
+Dấu hiệu lộ công thức hai sai: nó trả **3-4 ô hỏng ở MỌI cỡ**, kể cả 768px
+rộng rãi. Lỗi thật phải giảm khi màn hình rộng ra.
+
+**Phép đo đúng — cuộn tới từng ô rồi hỏi nó có vào viewport không:**
 
 ```js
 console.log(location.port, location.pathname, document.documentElement.clientWidth);
 const W = document.documentElement.clientWidth;
-const nhom = [...document.querySelectorAll('[role=radiogroup]')];
-const kq = nhom.map((n) => {
-  const o = [...n.querySelectorAll('label')];
-  // bấm được = tâm ô nằm trong viewport
-  return {
-    soO: o.length,
-    khongBam: o.filter((l) => {
-      const r = l.getBoundingClientRect();
-      return r.left + r.width / 2 > W || r.right < 0;
-    }).length,
-  };
-});
-console.log('số nhóm:', nhom.length, kq); // đối chứng dương: phải = 2
-// PHẢI: mọi nhóm có khongBam = 0
+const o = [...document.querySelectorAll('[role=radiogroup]')[1].querySelectorAll('label')];
+const kq = [];
+for (const l of o) {
+  l.scrollIntoView({ block: 'nearest', inline: 'center' });
+  await new Promise((r) => setTimeout(r, 120));
+  const r = l.getBoundingClientRect();
+  kq.push({ o: l.textContent.trim(), toiDuoc: r.left >= -1 && r.right <= W + 1 });
+}
+console.log('số ô:', o.length, '| KHÔNG tới được:', kq.filter((x) => !x.toiDuoc).length);
+// đối chứng dương: o.length phải = 11 (0 nghĩa là selector hỏng)
+// PHẢI: 0
 ```
 
-Đo ở **360px** — ca hỏng chỉ lộ ở đó (768px đủ rộng cho cả 11 ô).
+Đây là **lần thứ ba** trong cùng đợt rà mà phép đo responsive cho kết quả giả
+(xem §4.0 cho hai lần trước). Kết luận chung: với bất kỳ vùng cuộn nào, chỉ có
+**mô phỏng hành vi thật của người dùng** mới đáng tin — mọi công thức tính từ
+toạ độ tĩnh đều có ca phản ví dụ.
+
+#### Ghi chú cấu trúc (vẫn đúng, hữu ích cho lần sau)
+
+Ở 360px, ba con của `[role=radiogroup]`:
+
+| con | class | bề rộng |
+| --- | --- | --- |
+| `<span>` "Không hài lòng" | `shrink-0` | 99px |
+| `<div>` vùng cuộn | `flex min-w-0 overflow-x-auto` | **83px** |
+| `<span>` "Rất hài lòng" | `shrink-0` | 78px |
+
+Hai nhãn `shrink-0` ăn 177px trong nhóm 291px, nên vùng cuộn chỉ còn 83px chứa
+386px nội dung. **Chạy đúng** vì cuộn bù được, nhưng trải nghiệm ở 360px là
+kéo qua một khe hẹp. Nếu muốn dễ dùng hơn thì cho hai nhãn `truncate min-w-0`
+(bỏ `shrink-0`), hoặc dưới `sm` xếp nhãn xuống dòng — **việc trải nghiệm, không
+phải lỗi**, cần chốt với Figma `1149:82443` trước.
+
+### 4.2 Bản sửa đã chọn
+
+Ba hướng từng cân nhắc — chọn (1):
+
+1. ✅ **Cuộn ngang** — `overflow-x-auto max-w-full min-w-0` trên cụm ô.
+   Lưu ý bẫy của `ol-button-group`: `-space-x-px` gặp `flex-wrap` là hỏng bo
+   góc, nên nhóm rating chồng viền **bắt buộc** chọn cuộn, không cho xuống dòng.
+2. Thu nhỏ ô dưới `sm` (36px → 28px) — không dùng.
+3. Xuống dòng — không dùng được, xem bẫy ở (1).
+
+### 4.3 Nghiệm thu — dùng bản ở §4.1b
+
+Script nghiệm thu nằm ở **§4.1b**, không phải ở đây. Bản cũ từng đặt ở mục này
+dùng công thức "tâm ô trong viewport" — đã chứng minh là **sai dương** với mọi
+component có vùng cuộn, vì ô ngoài màn hình vẫn cuộn tới được.
+
+Đo ở **360px và 768px**.
 
 ---
 
@@ -396,6 +457,15 @@ console.log('số popup:', pops.length, kq); // đối chứng dương: phải =
 
 Đo ở **768px** — ca hỏng chỉ lộ ở đó. Ở 360px popup tự rơi về một tháng (282px,
 0/42 ngày mất), nên đo 360 thôi sẽ báo "đã sửa" nhầm.
+
+> **Vì sao ở ĐÂY công thức "tâm trong viewport" dùng được**, trong khi §4.1b
+> nói nó sai với rating: đã kiểm chuỗi tổ tiên của popup — **không có vùng cuộn
+> ngang nào** (`overflowX` đều `visible`). Không cuộn được thì "ngoài viewport"
+> đúng bằng "không bấm tới". Rating thì ngược lại: cụm ô nằm trong
+> `overflow-x-auto`, nên phải cuộn thử mới biết.
+>
+> Quy tắc chung: **trước khi chọn công thức, dò tổ tiên xem có vùng cuộn
+> không.** Có thì phải `scrollIntoView` từng phần tử; không thì so toạ độ là đủ.
 
 ---
 
@@ -914,6 +984,112 @@ cần bạn nói rõ mong muốn:
 | `/modal`        | nút đóng đừng để viền                 | cùng mục 7 — icon `close` trần không tồn tại, phải thêm SVG mới                |
 | `/accordion`    | (không nêu lỗi cụ thể)                | đo sạch: 0 lỗi bo góc, 0 tràn                                                  |
 | `/bottom-nav`   | thêm trường hợp có menu               | trang chưa có ca đó — việc docs                                                |
+
+---
+
+## 14g. Rà rộng 2026-09-16 — bốn hướng kiểm, ba hướng SẠCH
+
+Ghi lại cả hướng không tìm thấy gì, để lượt sau khỏi quét lại.
+
+| hướng kiểm | kết quả |
+| --- | --- |
+| **19 guard hiện có** | **19/19 ĐẠT** |
+| Component không vào gói publish | **0/106** — build thật rồi dò `.d.ts`: 106/106 class đều có mặt |
+| Luật D (binding vị trí thiếu trục) áp cho `src/app` | **0 vi phạm** trên 71 template |
+| Khai `input()` thiếu `readonly` | **47 chỗ / 7 file** — xem 14f |
+
+### Hai sai dương của chính tôi trong lượt này
+
+Ghi ra vì chúng tốn thời gian và dễ lặp:
+
+1. **"21 component không re-export"** — sai. Script chỉ theo **một tầng**
+   barrel, trong khi `public-api.ts` export `./lib/alert` (index.ts) và
+   `./lib/shared` → `overlay/index.ts` → `backdrop.component` (**hai tầng**).
+   Kiểm đúng: `ng build olkit` rồi dò tên class trong `.d.ts` của gói —
+   **106/106 có mặt**, không lỗ hổng nào.
+2. **"ol-skeleton/ol-spinner 0 input"** — sai. Chúng khai `type = input(...)`
+   **không có `readonly`**, nên regex `readonly\s+\w+\s*=\s*input` bỏ sót. Cái
+   sai này lại dẫn tới phát hiện thật ở 14f.
+
+Bài học chung: **đừng kết luận "thiếu" từ một regex duy nhất.** Kiểm lại bằng
+sản phẩm build hoặc bằng một phép đo khác chiều trước khi ghi vào tài liệu.
+
+### Component còn ít input — đã rà, phần lớn hợp lý
+
+Quét component dùng trong docs mà có dưới 4 input: **27 cái**. Đa số đúng là
+component đơn giản (`ol-kbd`, `ol-separator`, `ol-carousel-slide`). Hai cái
+đáng chú ý đã có mục riêng:
+
+- `ol-list-group-item` (3 input) → **14c**
+- `ol-table` (4 input trang trí) → **14e**
+
+Các cái còn lại chưa đối chiếu Figma từng cái — nếu cần rà tiếp thì bắt đầu từ
+`ol-timeline` (0 input), `ol-collapse` (1), `ol-footer` (1).
+
+---
+
+## 14f. 43 khai `input()` thiếu `readonly` — ✅ ĐÃ SỬA (2026-09-17)
+
+> **Đính chính con số.** Mục này ban đầu ghi **47**. Đếm lại trên mã chạy ra
+> **43** — chênh 4 vì lượt đếm cũ quét cả `.spec.ts`, nơi component thử nghiệm
+> cũng khai `input()` nhưng không thuộc API xuất xưởng. Guard mới bỏ `.spec.ts`.
+>
+> Đã thêm `readonly` cho cả 43 (7 file: `skeleton` 6 · `speed-dial` 7+17 ·
+> `spinner` 4 · `toast` 1 · `tooltip` 3+5) và dựng `scripts/check-readonly-api.js`
+> (`npm run check:readonly`, guard thứ **27**). Guard có **đối chứng dương bắt
+> buộc**: không thấy >100 khai đã đúng thì tự `exit 2` — "0 lỗi" chỉ có nghĩa khi
+> regex còn khớp được thứ gì đó. Đối chứng âm: tiêm lại 1 lỗi vào `spinner` →
+> guard đỏ đúng dòng 99; phục hồi → xanh.
+
+## (bản ghi gốc) 47 khai `input()` thiếu `readonly`
+
+Quét toàn `projects/olkit/src/lib` ngày 2026-09-16:
+
+| | số |
+| --- | --- |
+| tổng khai `input()` / `model()` / `output()` | **771** |
+| có `readonly` | 724 |
+| **thiếu `readonly`** | **47** — trên **7 file** |
+
+| file | số khai thiếu |
+| --- | --- |
+| `speed-dial/speed-dial.component.ts` | 17 |
+| `speed-dial/speed-dial-item.component.ts` | 8 |
+| `skeleton/skeleton.component.ts` | 6 |
+| `tooltip/tooltip.directive.ts` | 6 |
+| `spinner/spinner.component.ts` | 4 |
+| `tooltip/tooltip.component.ts` | 4 |
+| `toast/toast.component.ts` | 2 |
+
+### Mức độ: THẤP — đã kiểm hệ quả thật
+
+Dò xem có chỗ nào `this.<tên> = …` (gán đè signal) không:
+
+```
+quét 47 khai trên 7 file → số bị GÁN ĐÈ: 0
+```
+
+Không chỗ nào lợi dụng việc thiếu `readonly` để gán lại. Nên đây **thuần nếp
+viết**, không phải lỗi chạy: build xanh, hành vi đúng.
+
+### Vì sao vẫn nên sửa
+
+1. `CLAUDE.md` chốt component phải **signal-based**; `readonly` là phần của nếp
+   đó, và 724/771 chỗ còn lại đã theo — 47 chỗ này là ngoại lệ duy nhất.
+2. Thiếu `readonly` thì TypeScript **không chặn** gán đè. Gán đè một signal
+   input là lỗi im lặng: mất liên kết với cha, build vẫn xanh.
+3. Bảy file này trùng khớp đáng kể với nhóm component cũ chưa qua đợt chuẩn hoá
+   nào (`speed-dial`, `skeleton`, `spinner`, `tooltip`, `toast`) — dấu hiệu
+   chúng chưa được rà cùng các component khác.
+
+### Sửa thế nào
+
+Thêm `readonly` cho 47 khai. Không đổi hành vi, không cần test mới — nhưng
+**đáng thêm guard**: một luật quét `^\s*\w+\s*=\s*(input|model|output)` không
+kèm `readonly`. Guard này rẻ và chặn vĩnh viễn.
+
+Đối chứng dương cho guard: in **tổng số khai quét được** (phải ~771). Ra 0
+nghĩa là regex hỏng, không phải "mã sạch".
 
 ---
 

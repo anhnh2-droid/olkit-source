@@ -86,7 +86,7 @@ export class OlSpinner {
    * - dots: 3 chấm tròn nhấp nhô
    * - pulse: Hình tròn nhấp nháy scale
    */
-  variant = input<OlSpinnerVariant>('circle');
+  readonly variant = input<OlSpinnerVariant>('circle');
 
   /**
    * Kích thước spinner
@@ -96,7 +96,7 @@ export class OlSpinner {
    * - lg: 36px (w-9 h-9)
    * - xl: 48px (w-12 h-12)
    */
-  size = input<OlSpinnerSize>('base');
+  readonly size = input<OlSpinnerSize>('base');
 
   /**
    * Màu sắc của spinner.
@@ -114,12 +114,12 @@ export class OlSpinner {
    * - danger: border-rose-600      (ngoài Figma)
    * - gray: border-gray-400        (ngoài Figma)
    */
-  color = input<OlSpinnerColor>('brand');
+  readonly color = input<OlSpinnerColor>('brand');
 
   /**
    * Aria label cho accessibility
    */
-  ariaLabel = input<string>('Đang tải');
+  readonly ariaLabel = input<string>('Đang tải');
 
   /**
    * Computed classes cho spinner container
