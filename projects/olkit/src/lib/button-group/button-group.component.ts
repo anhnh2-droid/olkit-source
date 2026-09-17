@@ -105,6 +105,31 @@ export class OlButtonGroup {
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
       'rounded-md',
+      // Nhóm DỌC: mọi nút phải rộng BẰNG NHAU, nếu không viền hai bên so le.
+      //
+      // Trục ngang của `flex-col` là trục phụ, mà `align-items` mặc định
+      // `normal` để mỗi con co theo nội dung. Host `inline-flex` thì co theo
+      // nút RỘNG NHẤT, nên nút chữ ngắn hơn hụt vào. Đo 2026-09-17 trên
+      // `/button-group`: nhóm ["Ngày", "Tuần"] ra **61.1 và 58.9px — lệch
+      // 2.2px**, trong khi hai thẻ bọc `ol-button` đều 61.1 (chính `<button>`
+      // bên trong mới không giãn hết).
+      //
+      // Nhóm cùng trang KHÔNG lệch chỉ vì docs tự truyền `w-48` — tức người
+      // dùng phải tự chống lỗi.
+      //
+      // `items-stretch` cho THẺ BỌC kéo hết bề rộng nhóm, nhưng `<button>` bên
+      // trong KHÔNG tự giãn theo — đo lại vẫn lệch 2.2px. Phải ép riêng nó.
+      //
+      // `w-full` KHÔNG kèm `!`: nút CHỈ ICON mang `w-9` (36px cố định) và cần
+      // giữ hình vuông. Bản thử đầu dùng `[&>ol-button>button]:w-full` có `!`
+      // nên đè luôn `w-9` — đo ra nhóm icon dọc thành **40×36, mất tính
+      // vuông**, trong khi trước đó đúng 36×36. Bỏ `!` thì `w-9` (đặc hiệu
+      // hơn, cùng tầng) vẫn thắng, còn nút có chữ (không khai `w-*` nào) nhận
+      // `w-full`.
+      //
+      // Hướng NGANG không áp: ở đó trục phụ là chiều cao, đã có `[&>*]:h-*`
+      // của SIZE_CLASSES lo; ép bề rộng bằng nhau là sai hẳn thiết kế.
+      ...(isVertical ? ['items-stretch', '[&>ol-button>button]:w-full'] : []),
       // Nhóm ngang KHÔNG được nở quá khung cha. Đo /button-group ở 360px:
       // nhóm 11 nút phân trang rộng 386px trong cha 306px — vượt 80px, tràn
       // ra ngoài thẻ demo.
