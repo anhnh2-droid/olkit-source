@@ -11,11 +11,12 @@
     </label>
   }
 
+  <!-- Cùng nền với ol-input (#F9FAFB) — xem lý do ở ol-otp-input. -->
   <div
     (click)="focusInput()"
     class="flex flex-wrap items-center gap-1.5 border border-default rounded-md shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand cursor-text"
     [class]="boxSizeClass()"
-    [class.bg-neutral-primary]="!disabled()"
+    [class.bg-neutral-secondary-medium]="!disabled()"
     [class.bg-neutral-tertiary]="disabled()"
     [class.dark:bg-dark]="disabled()"
     [class.cursor-not-allowed]="disabled()"
