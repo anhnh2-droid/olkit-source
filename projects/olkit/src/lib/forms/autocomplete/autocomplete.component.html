@@ -13,9 +13,20 @@
     </div>
   }
 
-  <!-- Main Input Box Container -->
+  <!--
+    Main Input Box Container.
+
+    `py-1` chứ KHÔNG phải `p-1.5` cho chế độ multiple: `p-1.5` đệm MỌI PHÍA 6px,
+    cộng vào nội dung 34px thành 46px — vượt `min-h-10` (40px). Đo 2026-09-17:
+    ô đa chọn cao **46px** trong khi ô đơn chọn ngay cạnh cao **40px**, hai ô
+    cùng một hàng lưới nên lệch thấy rõ. Đệm dọc 4px vừa đủ cho thẻ cao 24px
+    (4 + 24 + 4 = 32 < 40) mà vẫn còn chỗ khi thẻ xuống dòng thứ hai.
+
+    `content-center` đi kèm `items-center`: với `flex-wrap`, `items-center` chỉ
+    căn giữa TRONG TỪNG DÒNG, cả khối nhiều dòng vẫn dính mép trên.
+  -->
   <div
-    class="relative flex items-center flex-wrap gap-1.5 w-full border shadow-xs"
+    class="relative flex items-center content-center flex-wrap gap-1.5 w-full border shadow-xs"
     [class.border-default]="!isOpen() && state() === 'default'"
     [class.rounded-lg]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
     [class.rounded-md]="resolvedSize() === 'lg'"
@@ -35,7 +46,7 @@
     [class.cursor-not-allowed]="disabled()"
     [class.opacity-60]="disabled()"
     [ngClass]="{
-      'p-1.5': multiple(),
+      'px-1.5 py-1': multiple(),
       'px-3.5': !multiple() && (resolvedSize() === 'base' || resolvedSize() === 'lg'),
     }"
   >
@@ -47,16 +58,22 @@
     <!-- Multiple Selected Tags / Chips -->
     @if (multiple() && value() && value()?.length > 0) {
       @for (itemVal of value(); track itemVal) {
+        <!--
+          `h-6` cố định (24px): để thẻ tự co theo nội dung thì mỗi thẻ cao một
+          kiểu và ô nhập bị đẩy theo thẻ cao nhất. 24px + đệm dọc 4×2 = 32px,
+          vẫn nằm trong `min-h-10` (40px) nên ô đa chọn cao đúng bằng ô đơn chọn.
+        -->
         <span
-          class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
+          class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
         >
           <span>{{ getDisplayLabelForValue(itemVal) }}</span>
           @if (!disabled() && !readonly()) {
+            <!-- Vuông như nút xoá chung — xem lý do ở đó. -->
             <button
               type="button"
               (click)="removeTag(itemVal, $event)"
               [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
-              class="text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+              class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
             >
               <ol-icon name="close-circle" size="xs" />
             </button>
@@ -100,13 +117,20 @@
         !disabled() &&
         !readonly()
       ) {
+        <!--
+          `size-6` + `inline-flex items-center justify-center` chứ KHÔNG phải
+          `p-1` trần: `p-1` để nút co giãn theo nội dung nên đo 2026-09-17 ra
+          **22×32** — không vuông, vùng bấm lệch khỏi tâm ô `w-7`.
+
+          `size-6` (24px) nằm gọn trong ô 28px và cho vùng bấm vuông đều.
+        -->
         <button
           type="button"
           (click)="clearAll($event)"
           aria-label="Xoá toàn bộ lựa chọn"
-          class="rounded-full p-1 text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
+          class="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:bg-neutral-tertiary-medium hover:text-heading"
         >
-          <ol-icon name="close-circle" size="xs" />
+          <ol-icon name="close-circle" size="sm" />
         </button>
       } @else {
         <ol-icon
