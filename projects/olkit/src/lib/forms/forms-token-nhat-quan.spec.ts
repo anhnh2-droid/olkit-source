@@ -4,6 +4,9 @@ import { OlInput } from './input/input.component';
 import { OlOtpInput } from './otp-input/otp-input.component';
 import { OlTagInput } from './tag-input/tag-input.component';
 import { OlTextarea } from './textarea/textarea.component';
+import { OlInputCounter } from './input-counter/input-counter.component';
+import { OlSelect } from './select/select.component';
+import { OlIconService } from '../icon/icon.service';
 
 /**
  * Họ ô nhập phải DÙNG CHUNG token: cùng nền, cùng bo góc, cùng thang cỡ.
@@ -77,6 +80,71 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
     const cls = [...khung.classList];
     expect(cls).toContain('rounded-md');
     expect(cls).not.toContain('rounded-lg');
+  });
+
+  /**
+   * Anh báo 2026-09-17: "icon x và icon dropdown đang sát lề phải quá".
+   *
+   * Đo đúng: cụm icon của `ol-select` chỉ cách mép phải **3px**. Nguyên nhân
+   * là bản sửa "một ô đổi vai" của tôi lượt trước — thay `pe-3.5` bằng `w-7`
+   * mà quên rằng cụm này `absolute`, BUNG KHỎI LUỒNG nên không hưởng
+   * `px-3.5` của khung (khác `ol-autocomplete` dùng `ms-auto`, vẫn trong
+   * luồng).
+   *
+   * Figma `ol-select` Type=Default: icon cách mép phải 12px. Sau khi sửa đo
+   * được 13px tới mép SVG, lề trái 15px — cân đối.
+   */
+  it('cụm icon ol-select có đệm phải và căn sát mép, không dính lề', () => {
+    const el = dung(OlSelect);
+    const cum = el.querySelector('[class*="inset-e-0"]') as HTMLElement;
+    expect(cum).toBeTruthy(); // đối chứng dương
+    const cls = [...cum.classList];
+    // thiếu đệm -> icon dính mép; `w-7` trần chính là lỗi cũ
+    expect(cls.some((c) => /^pe-\d/.test(c))).toBe(true);
+    expect(cls).not.toContain('w-7');
+    // `justify-center` làm icon trôi theo bề rộng ô, đổi `w-*` là lệch lại
+    expect(cls).toContain('justify-end');
+  });
+
+  /**
+   * Anh báo: "ol-input-counter cũng dùng icon ko viền".
+   *
+   * Đo /forms: nút `minus` render 1 path trần, nút `plus` ngay cạnh render
+   * kèm `<circle>` — hai nút cùng cặp mà một có vòng một không.
+   *
+   * Registry KHÔNG có khoá `plus` trần (tra 13.241 khoá: chỉ `plus-minus`,
+   * `user-plus`, `user-plus-rounded`, và `lucide:plus` / `mynaui:plus`), nên
+   * tên `plus` rơi vào một icon có vòng tròn. Thêm bí danh `plus` ->
+   * `lucide:plus`, cùng cách đã làm cho `check`, `close`, `minus`.
+   */
+  it('ol-input-counter dùng cặp icon trần minus/plus', () => {
+    const el = dung(OlInputCounter);
+    const ten = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
+    expect(ten).toContain('minus');
+    expect(ten).toContain('plus');
+    // không dùng biến thể có vòng tròn
+    expect(ten.some((t) => /circle|square/.test(t ?? ''))).toBe(false);
+  });
+
+  /**
+   * Khoá chính BÍ DANH, không chỉ tên dùng ở template.
+   *
+   * Bản đầu của test trên chỉ kiểm `name="plus"` — và đối chứng âm cho thấy
+   * nó VẪN XANH khi gỡ hẳn bí danh khỏi `aliasMap`: tên trong template không
+   * đổi, chỉ SVG render ra mới đổi (từ nét trần thành có `<circle>`). Test đó
+   * không khoá được gì.
+   *
+   * Registry KHÔNG có `plus`/`close`/`check` trần, nên ba bí danh này là thứ
+   * DUY NHẤT giữ cho icon không mọc vòng tròn. Gỡ cái nào cũng phải đỏ.
+   */
+  it('aliasMap giữ đủ bí danh icon trần: check · close · minus · plus', () => {
+    TestBed.configureTestingModule({});
+    const svc = TestBed.inject(OlIconService);
+    const map = (svc as unknown as { aliasMap: Record<string, string> }).aliasMap;
+    expect(map['check']).toBe('lucide:check');
+    expect(map['close']).toBe('lucide:x');
+    expect(map['minus']).toBe('lucide:minus');
+    expect(map['plus']).toBe('lucide:plus');
   });
 
   /**

@@ -244,6 +244,20 @@ export class OlIconService {
     x: 'lucide:x',
 
     minus: 'lucide:minus',
+
+    /**
+     * `plus` phải là DẤU CỘNG THUẦN, cặp với `minus` ngay trên — cùng lớp lỗi
+     * với `check` và `close`.
+     *
+     * Registry KHÔNG có khoá `plus` trần (tra 13.241 khoá: chỉ `plus-minus`,
+     * `user-plus`, `user-plus-rounded`, và `lucide:plus` / `mynaui:plus`). Tên
+     * `plus` rơi vào một icon CÓ VÒNG TRÒN qua đường tra khác.
+     *
+     * Đo /forms 2026-09-17 trên `ol-input-counter`: nút `minus` render 1 path
+     * trần, nút `plus` ngay cạnh render kèm `<circle>` — hai nút cùng cặp mà
+     * một có vòng một không, lệch thấy rõ.
+     */
+    plus: 'lucide:plus',
     share: 'screen-share',
     'share-nodes': 'screen-share',
     print: 'printer',
