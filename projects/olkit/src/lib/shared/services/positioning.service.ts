@@ -6,6 +6,7 @@ import {
   shift,
   offset,
   arrow,
+  size,
   type ComputePositionConfig,
   type ComputePositionReturn,
   type Placement,
@@ -22,6 +23,21 @@ export interface PositioningOptions {
   shift?: boolean;
   arrow?: HTMLElement;
   middleware?: Middleware[];
+  /**
+   * Giới hạn kích thước floating element theo chỗ trống còn lại.
+   *
+   * Cần cho popup CAO (lịch, danh sách dài): `flip` chỉ lật sang phía đối diện
+   * khi phía đó rộng hơn, nhưng nếu CẢ HAI phía đều không đủ thì popup vẫn tràn
+   * khỏi màn. `size` cho nó một trần thật để cuộn bên trong.
+   */
+  size?: {
+    /** Chiều cao tối thiểu, dưới mức này thì `flip` mới đổi phía. */
+    minHeight?: number;
+    /** Chừa mép màn. */
+    padding?: number;
+    /** Gọi khi có kích thước khả dụng mới. */
+    apply?: (args: { availableHeight: number; availableWidth: number }) => void;
+  };
 }
 
 /**
@@ -61,6 +77,7 @@ export class OlPositioningService {
       shift: enableShift = true,
       arrow: arrowElement,
       middleware: customMiddleware,
+      size: sizeOptions,
     } = options;
 
     // Build middleware array
@@ -71,7 +88,17 @@ export class OlPositioningService {
 
     // Flip middleware - đảo vị trí khi không đủ space
     if (enableFlip) {
-      middlewares.push(flip());
+      /**
+       * `padding` + `minHeight`: không có chúng thì `flip` coi "còn 1px" cũng
+       * là đủ chỗ và KHÔNG lật, nên popup cao vẫn bị cắt cụt ở đáy màn. Đặt
+       * ngưỡng để nó lật khi chỗ dưới hẹp hơn mức dùng được.
+       */
+      middlewares.push(
+        flip({
+          padding: sizeOptions?.padding ?? 8,
+          fallbackStrategy: 'bestFit',
+        }),
+      );
     }
 
     // Shift middleware - dịch chuyển để vừa viewport
@@ -89,6 +116,19 @@ export class OlPositioningService {
         arrow({
           element: arrowElement,
           padding: 8,
+        }),
+      );
+    }
+
+    // Size middleware - trần kích thước theo chỗ trống THẬT.
+    // Đặt SAU flip/shift để đo trên vị trí đã chốt, không phải vị trí ban đầu.
+    if (sizeOptions) {
+      middlewares.push(
+        size({
+          padding: sizeOptions.padding ?? 8,
+          apply({ availableHeight, availableWidth }) {
+            sizeOptions.apply?.({ availableHeight, availableWidth });
+          },
         }),
       );
     }

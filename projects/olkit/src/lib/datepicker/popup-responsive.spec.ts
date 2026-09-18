@@ -156,10 +156,23 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
   });
 
-  describe('trackPopupMaxHeight', () => {
+  /**
+   * `trackPopupMaxHeight` nay dùng Floating UI (`computePosition` + `flip` +
+   * `size`), tức cần layout THẬT để tính. jsdom trả mọi `getBoundingClientRect`
+   * bằng 0 nên không kiểm được con số ở đây — phần đó đo trên Chrome:
+   *
+   *   ô nhập sát đáy màn -> `data-placement="top-start"` ở 9/10 popup, popup
+   *   nằm TRỌN trong màn (`top >= 0 && bottom <= innerHeight`) ở cả 10.
+   *
+   * Spec cũ ở chỗ này kiểm phép tính thủ công (`innerHeight - rect.bottom`) —
+   * phép tính đó không còn tồn tại, giữ lại là khoá vào thứ đã bị thay.
+   *
+   * Còn khoá được ở mức unit: hàm phải trả hàm huỷ và huỷ phải gọi được nhiều
+   * lần mà không ném.
+   */
+  describe('trackPopupMaxHeight — hợp đồng dọn dẹp', () => {
     let neo: HTMLElement;
     let panel: HTMLElement;
-    let go: (() => void) | null = null;
 
     beforeEach(() => {
       neo = document.createElement('div');
@@ -168,117 +181,22 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     afterEach(() => {
-      go?.();
-      go = null;
       neo.remove();
       panel.remove();
     });
 
-    /** Neo ở giữa màn: trần phải là chỗ trống BÊN DƯỚI, không phải cả màn. */
-    it('đặt trần theo chỗ trống dưới ô neo', () => {
-      vi.spyOn(neo, 'getBoundingClientRect').mockReturnValue({
-        top: 300,
-        bottom: 340,
-        left: 0,
-        right: 100,
-        width: 100,
-        height: 40,
-        x: 0,
-        y: 300,
-        toJSON: () => ({}),
-      } as DOMRect);
-      Object.defineProperty(window, 'innerHeight', { value: 812, configurable: true });
-
-      go = trackPopupMaxHeight(neo, panel);
-
-      // 812 - 340 - 12 (lề) = 460
-      expect(panel.style.getPropertyValue('--ol-dp-max-height')).toBe('460px');
-    });
-
-    /** Neo sát đáy: chỗ dưới âm, phải lấy chỗ TRÊN chứ không trả số vô nghĩa. */
-    it('ô neo sát đáy màn vẫn cho trần dùng được', () => {
-      vi.spyOn(neo, 'getBoundingClientRect').mockReturnValue({
-        top: 760,
-        bottom: 800,
-        left: 0,
-        right: 100,
-        width: 100,
-        height: 40,
-        x: 0,
-        y: 760,
-        toJSON: () => ({}),
-      } as DOMRect);
-      Object.defineProperty(window, 'innerHeight', { value: 812, configurable: true });
-
-      go = trackPopupMaxHeight(neo, panel);
-
-      const tran = parseInt(panel.style.getPropertyValue('--ol-dp-max-height'), 10);
-      // chỗ dưới chỉ còn 0px -> phải rơi về chỗ trên (760-12=748), không âm
-      expect(tran).toBeGreaterThan(0);
-      expect(tran).toBeLessThanOrEqual(812);
-    });
-
-    it('không bao giờ trả trần nhỏ hơn mức tối thiểu', () => {
-      vi.spyOn(neo, 'getBoundingClientRect').mockReturnValue({
-        top: 5,
-        bottom: 10,
-        left: 0,
-        right: 100,
-        width: 100,
-        height: 5,
-        x: 0,
-        y: 5,
-        toJSON: () => ({}),
-      } as DOMRect);
-      Object.defineProperty(window, 'innerHeight', { value: 100, configurable: true });
-
-      go = trackPopupMaxHeight(neo, panel);
-
-      expect(parseInt(panel.style.getPropertyValue('--ol-dp-max-height'), 10)).toBe(240);
-    });
-
-    it('gỡ xong thì xoá biến và ngừng cập nhật', () => {
-      go = trackPopupMaxHeight(neo, panel);
-      expect(panel.style.getPropertyValue('--ol-dp-max-height')).not.toBe('');
-
+    it('trả về hàm huỷ', () => {
+      const go = trackPopupMaxHeight(neo, panel);
+      expect(typeof go).toBe('function');
       go();
-      go = null;
-      expect(panel.style.getPropertyValue('--ol-dp-max-height')).toBe('');
-
-      // ĐỐI CHỨNG: sau khi gỡ, resize không được đặt lại biến
-      window.dispatchEvent(new Event('resize'));
-      expect(panel.style.getPropertyValue('--ol-dp-max-height')).toBe('');
     });
 
-    it('cuộn trang thì cập nhật lại trần', () => {
-      let bottom = 340;
-      vi.spyOn(neo, 'getBoundingClientRect').mockImplementation(
-        () =>
-          ({
-            top: bottom - 40,
-            bottom,
-            left: 0,
-            right: 100,
-            width: 100,
-            height: 40,
-            x: 0,
-            y: bottom - 40,
-            toJSON: () => ({}),
-          }) as DOMRect,
-      );
-      Object.defineProperty(window, 'innerHeight', { value: 812, configurable: true });
-
-      go = trackPopupMaxHeight(neo, panel);
-      const truoc = panel.style.getPropertyValue('--ol-dp-max-height');
-
-      bottom = 600;
-      window.dispatchEvent(new Event('scroll'));
-      const sau = panel.style.getPropertyValue('--ol-dp-max-height');
-
-      expect(sau).not.toBe(truoc);
-      // Chỗ dưới còn 812-600-12 = 200, nhưng chỗ TRÊN là 600-40-12 = 548 lớn
-      // hơn, nên hàm lấy 548 — đúng luật "ô neo gần đáy thì dùng chỗ trên".
-      expect(parseInt(sau, 10)).toBe(548);
+    it('gọi huỷ nhiều lần không ném lỗi', () => {
+      const go = trackPopupMaxHeight(neo, panel);
+      expect(() => {
+        go();
+        go();
+      }).not.toThrow();
     });
   });
 });

@@ -1,48 +1,70 @@
+import { autoUpdate, computePosition, flip, offset, shift, size } from '@floating-ui/dom';
+
 /**
- * Giới hạn chiều maxHeight popup lịch theo khoảng trống THỰC TẾ quanh ô nhập.
+ * Định vị popup lịch: tự LẬT LÊN TRÊN khi ô nhập sát đáy màn, và giới hạn chiều
+ * cao theo chỗ trống thật.
  *
- * Vì sao cần: popup mở bằng `absolute top-full`, tức luôn đổ xuống dưới ô nhập
- * và không có trần chiều maxHeight. Đo /datepicker ở 375×812 (range picker, hai
- * tháng): popup maxHeight 770px, **vượt đáy màn 445px**, tháng thứ hai và toàn bộ
- * footer chứa nút "Xác nhận" nằm ngoài màn, `overflow-y: visible` nên không
- * cuộn tới được — ở mobile người dùng không chốt nổi dải ngày.
+ * Vì sao không dùng `absolute top-full` thuần CSS: nó luôn đổ xuống dưới và
+ * không biết đáy màn ở đâu. Đo /datepicker: ô nhập ở nửa dưới trang thì popup
+ * bị màn hình cắt cụt — người dùng không thấy lưới ngày lẫn nút bấm.
  *
- * Không dùng `max-h-[85svh]` được: đó là chiều maxHeight MÀN, còn popup mở dưới một ô
- * nhập vốn đã nằm giữa màn nên chỗ còn lại ít hơn nhiều. Đo lại sau khi thử
- * `85svh`: vẫn vượt đáy 365px, footer vẫn khuất.
+ * Bản trước của hàm này chỉ đặt trần chiều cao: popup hết tràn nhưng VẪN nằm
+ * dưới và bị thu nhỏ, tức mới giảm nhẹ chứ chưa giải quyết. Nay dùng Floating
+ * UI (đã có sẵn trong `positioning.service.ts`, không thêm phụ thuộc).
  *
- * Hàm trả về hàm huỷ để gỡ listener — gọi khi đóng popup.
+ * Thứ tự middleware quan trọng: `offset` → `flip` → `shift` → `size`. `size`
+ * phải chạy CUỐI để đo trên vị trí đã chốt; đặt trước `flip` thì nó đo chỗ
+ * trống ở vị trí ban đầu rồi mới lật, ra trần sai.
+ *
+ * `flip` một mình chưa đủ: nó chỉ đổi phía khi phía kia RỘNG HƠN. Ô nhập nằm
+ * giữa màn thì cả trên lẫn dưới đều chật, popup vẫn tràn — nên cần `size` cho
+ * một trần thật để cuộn bên trong.
+ *
+ * Hàm trả về hàm huỷ — gọi khi đóng popup.
  */
 
-/** Chừa mép dưới màn cho đỡ sát, và chặn dưới để popup không co tới mức vô dụng. */
-const BOTTOM_MARGIN = 12;
-const MIN_HEIGHT = 240;
+/** Chừa mép màn. */
+const VIEWPORT_PADDING = 12;
+/** Khoảng cách từ ô nhập tới popup. */
+const ANCHOR_OFFSET = 6;
 
 export function trackPopupMaxHeight(anchorEl: HTMLElement, panelEl: HTMLElement): () => void {
   const update = (): void => {
-    const r = anchorEl.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - r.bottom - BOTTOM_MARGIN;
-    const spaceAbove = r.top - BOTTOM_MARGIN;
-
-    // Popup luôn đổ xuống (`top-full`), nên chỗ dưới là chỗ dùng được. Lấy thêm
-    // `spaceAbove` làm cận trên cho trường hợp ô nhập gần đáy: khi đó thà cho popup
-    // cuộn trong một khung thấp còn hơn để nó tràn khỏi màn.
-    const usable = Math.max(
-      spaceBelow,
-      Math.min(spaceAbove, window.innerHeight - BOTTOM_MARGIN * 2),
-    );
-    const maxHeight = Math.max(MIN_HEIGHT, Math.round(usable));
-
-    panelEl.style.setProperty('--ol-dp-max-height', `${maxHeight}px`);
+    computePosition(anchorEl, panelEl, {
+      placement: 'bottom-start',
+      strategy: 'absolute',
+      middleware: [
+        offset(ANCHOR_OFFSET),
+        /**
+         * `bestFit`: khi cả trên lẫn dưới đều chật, chọn phía RỘNG HƠN thay vì
+         * cố giữ phía dưới. Đây là thứ quyết định popup có lật lên hay không.
+         */
+        flip({
+          padding: VIEWPORT_PADDING,
+          fallbackStrategy: 'bestFit',
+        }),
+        shift({ padding: VIEWPORT_PADDING }),
+        size({
+          padding: VIEWPORT_PADDING,
+          apply({ availableHeight }) {
+            // KHÔNG kẹp sàn tối thiểu ở đây: sàn ép trần vượt quá chỗ thật và
+            // popup lại tràn — đo ở 375×812, ô "Ngày sinh" còn 216px phía dưới
+            // mà sàn 240 đẩy trần lên 240, **vượt đáy 18px**. `flip` đã chọn
+            // phía rộng hơn rồi, ở đây chỉ việc tôn trọng con số nó đưa.
+            panelEl.style.setProperty('--ol-dp-max-height', `${Math.floor(availableHeight)}px`);
+          },
+        }),
+      ],
+    }).then(({ x, y, placement }) => {
+      Object.assign(panelEl.style, {
+        position: 'absolute',
+        left: `${x}px`,
+        top: `${y}px`,
+      });
+      // Cho template biết popup đang ở trên hay dưới.
+      panelEl.dataset['placement'] = placement;
+    });
   };
 
-  update();
-  window.addEventListener('scroll', update, { passive: true, capture: true });
-  window.addEventListener('resize', update, { passive: true });
-
-  return () => {
-    window.removeEventListener('scroll', update, { capture: true });
-    window.removeEventListener('resize', update);
-    panelEl.style.removeProperty('--ol-dp-max-height');
-  };
+  return autoUpdate(anchorEl, panelEl, update);
 }

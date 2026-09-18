@@ -22,7 +22,6 @@ import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
 import { trackPopupMaxHeight } from './utils/popup-height';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
-import { OlPositioningService } from '../shared/services/positioning.service';
 
 let uniqueDatepickerId = 0;
 
@@ -116,10 +115,8 @@ export class OlDatepicker implements ControlValueAccessor {
   // Internal state
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly overlayContainer = inject(OlOverlayContainer);
-  private readonly positioning = inject(OlPositioningService);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private goPanel: (() => void) | null = null;
-  private ngatTheoDoi: (() => void) | null = null;
   /** Hàm gỡ theo dõi trần chiều cao popup. */
   private stopTrackingHeight: (() => void) | null = null;
 
@@ -149,43 +146,28 @@ export class OlDatepicker implements ControlValueAccessor {
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      /**
-       * Trần chiều cao áp cho MỌI popup, kể cả khi KHÔNG `appendTo="body"` —
-       * đó mới là ca mặc định và là ca đo được lỗi tràn đáy màn.
-       *
-       * Quản lý tách khỏi `donDepPanel()`: lần sửa trước đặt nó ngay trên
-       * nhánh thoát bên dưới, mà nhánh đó gọi `donDepPanel()` khi `raBody` là
-       * false — tức gỡ ngay cái vừa đặt trong cùng một lượt. Đo lại thấy biến
-       * `--ol-dp-max-height` rỗng ở cả 10 popup.
-       */
-      if (mo && el) {
-        if (!this.stopTrackingHeight) {
-          this.stopTrackingHeight = trackPopupMaxHeight(
-            this.hostEl.nativeElement as HTMLElement,
-            el,
-          );
-        }
-      } else if (this.stopTrackingHeight) {
-        this.stopTrackingHeight();
-        this.stopTrackingHeight = null;
-      }
-
-      if (!mo || !raBody || !el) {
-        this.cleanupBodyPanel();
+      if (!mo || !el) {
+        this.donDepPanel();
         return;
       }
-      if (this.goPanel) return;
 
-      this.goPanel = this.overlayContainer.gan(el);
-      // Ra khỏi cây DOM thì `absolute` không neo theo ô nữa — phải tự định vị.
-      const neoEl = this.hostEl.nativeElement as HTMLElement;
-      el.style.position = 'fixed';
-      this.ngatTheoDoi = this.positioning.autoUpdate(
-        neoEl,
-        el,
-        (toaDo) => this.positioning.applyPosition(el, toaDo),
-        { placement: 'bottom-start', offset: 6, flip: true, shift: true },
-      );
+      // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
+      if (raBody && !this.goPanel) {
+        this.goPanel = this.overlayContainer.gan(el);
+      }
+
+      /**
+       * MỘT bộ định vị duy nhất cho mọi trường hợp.
+       *
+       * Bản trước chạy hai đường song song: `appendTo="body"` thì Floating UI
+       * đặt `position: fixed`, còn mặc định thì CSS `absolute top-full` cộng
+       * một hàm riêng chỉ đặt trần chiều cao. Hai đường ghi đè nhau và chỉ
+       * đường `body` mới biết lật lên trên — nên ca mặc định (phổ biến nhất)
+       * vẫn đổ xuống dưới rồi bị đáy màn cắt cụt.
+       */
+      if (!this.stopTrackingHeight) {
+        this.stopTrackingHeight = trackPopupMaxHeight(this.hostEl.nativeElement as HTMLElement, el);
+      }
     });
 
     // Sync external constraints into state
@@ -331,15 +313,6 @@ export class OlDatepicker implements ControlValueAccessor {
     if (this.stopTrackingHeight) {
       this.stopTrackingHeight();
       this.stopTrackingHeight = null;
-    }
-    this.cleanupBodyPanel();
-  }
-
-  /** Chỉ gỡ phần `appendTo="body"`, KHÔNG đụng trần chiều cao. */
-  private cleanupBodyPanel(): void {
-    if (this.ngatTheoDoi) {
-      this.ngatTheoDoi();
-      this.ngatTheoDoi = null;
     }
     if (this.goPanel) {
       this.goPanel();
