@@ -15,6 +15,24 @@ import {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './chart.component.html',
+  styles: [
+    `
+      /* Vùng biểu đồ radar đậm lên khi rê chuột.
+         KHÔNG dùng Tailwind được: fill-opacity là THUỘC TÍNH SVG, Tailwind
+         không có tiện ích cho nó. Bản cũ viết hover:fill-opacity-40 — class
+         đó không sinh luật CSS nào, đo trên Chrome ngày 2026-09-18 thấy
+         fillOpacity đứng nguyên 0.25 khi hover, tức hiệu ứng CHƯA BAO GIỜ
+         chạy. Guard check:class-vo-hieu nay bắt được lớp lỗi này.
+         (Không dùng dấu backtick trong khối styles — nó đóng template literal
+         sớm và lỗi hiện ở chỗ chẳng liên quan.) */
+      .ol-radar-vung {
+        transition: fill-opacity 300ms;
+      }
+      .ol-radar-vung:hover {
+        fill-opacity: 0.4;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlChart {

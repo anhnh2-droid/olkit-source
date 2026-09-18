@@ -95,7 +95,7 @@ export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
   readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
-<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-neutral-inverse text-white rounded-lg">
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-dark text-white rounded-lg">
   Dark Theme
 </button>
 
