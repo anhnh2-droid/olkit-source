@@ -12,6 +12,31 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-range"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-range"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-range
+    [label]="$any(pgState()['label'])"
+    [value]="$any(pgState()['value'])"
+    [minValue]="$any(pgState()['minValue'])"
+    [maxValue]="$any(pgState()['maxValue'])"
+    [min]="$any(pgState()['min'])"
+    [max]="$any(pgState()['max'])"
+    [step]="$any(pgState()['step'])"
+    [dualRange]="$any(pgState()['dualRange'])"
+    [showValue]="$any(pgState()['showValue'])"
+    [showTooltip]="$any(pgState()['showTooltip'])"
+    [showMinMaxLabels]="$any(pgState()['showMinMaxLabels'])"
+    [unit]="$any(pgState()['unit'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [disabled]="$any(pgState()['disabled'])"
+  />
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Thanh trượt chọn giá trị trong một khoảng liên tục."
   [nenDung]="[

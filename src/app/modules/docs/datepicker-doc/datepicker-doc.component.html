@@ -14,6 +14,28 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-datepicker"
+  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
+  tag="ol-datepicker"
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-datepicker
+    [size]="$any(pgState()['size'])"
+    [label]="$any(pgState()['label'])"
+    [placeholder]="$any(pgState()['placeholder'])"
+    [format]="$any(pgState()['format'])"
+    [helperText]="$any(pgState()['helperText'])"
+    [required]="$any(pgState()['required'])"
+    [clearable]="$any(pgState()['clearable'])"
+    [showFooter]="$any(pgState()['showFooter'])"
+    [inline]="$any(pgState()['inline'])"
+    [disabled]="$any(pgState()['disabled'])"
+    [appendTo]="$any(pgState()['appendTo']) || null"
+  />
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Chọn ngày từ lịch, tránh gõ sai định dạng."
   [nenDung]="[
@@ -99,7 +121,7 @@
       </span>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
         <ol-datepicker [(value)]="singleDate" size="sm" placeholder="Kích thước Small (sm)" />
-        <ol-datepicker [(value)]="singleDate" size="md" placeholder="Kích thước Medium (md)" />
+        <ol-datepicker [(value)]="singleDate" size="base" placeholder="Kích thước vừa (base)" />
         <ol-datepicker [(value)]="singleDate" size="lg" placeholder="Kích thước Large (lg)" />
       </div>
     </div>
@@ -277,7 +299,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">4. Formatted String (DD/MM/YYYY):</span>
-          <code class="text-amber-700 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
+          <code class="text-yellow-700 font-mono font-bold">{{ outputFormatted() || 'null' }}</code>
         </div>
       </div>
     </div>
@@ -286,7 +308,7 @@
 
 <!-- API Documentation -->
 <div class="space-y-6 mt-12">
-  <h2 class="text-2xl font-bold text-heading dark:text-white">API Reference</h2>
+  <h2 class="text-2xl font-bold text-heading">API Reference</h2>
 
   <h3 class="text-lg font-semibold text-heading">OlDatepicker (ol-datepicker)</h3>
   <app-doc-api-table [properties]="datepickerProps" [events]="datepickerEvents" />

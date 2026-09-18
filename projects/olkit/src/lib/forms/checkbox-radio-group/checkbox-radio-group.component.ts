@@ -22,6 +22,8 @@ export type ChoiceGroupLayout = 'stack' | 'row' | 'grid';
  * Nên ở đây chỉ giữ đúng phần component hoá được: hướng xếp, số cột, khoảng
  * cách 16px, và vai trò nhóm mà bộ đọc màn hình cần.
  */
+export type OlCheckboxRadioGroupRole = 'group' | 'radiogroup';
+
 @Component({
   selector: 'ol-checkbox-radio-group',
   standalone: true,
@@ -46,7 +48,7 @@ export class OlCheckboxRadioGroup {
   readonly columns = input<number>(2);
 
   /** `radiogroup` khi các thẻ bên trong chỉ chọn được một. */
-  readonly role = input<'group' | 'radiogroup'>('group');
+  readonly role = input<OlCheckboxRadioGroupRole>('group');
 
   /**
    * Tên class phải viết NGUYÊN VĂN trong mã. Tailwind v4 quét mã nguồn dạng

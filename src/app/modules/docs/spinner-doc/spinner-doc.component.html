@@ -83,7 +83,7 @@
 
 <!-- 1. Kích thước -->
 <app-doc-example
-  title="1. Năm Cấp Kích Thước (Sizes: xs, sm, md, lg, xl)"
+  title="1. Năm Cấp Kích Thước (Sizes: xs, sm, base, lg, xl)"
   description="Kích cỡ đường kính vòng xoay từ 12px đến 48px."
   [htmlCode]="sizesCode"
   [tsCode]="sizesTs"
@@ -98,7 +98,7 @@
       <span class="text-xs text-body font-mono">sm (16px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="brand" />
+      <ol-spinner size="base" color="brand" />
       <span class="text-xs text-body font-mono">md (24px)</span>
     </div>
     <div class="flex flex-col items-center gap-2">
@@ -121,23 +121,23 @@
 >
   <div class="flex items-center gap-8 py-2">
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="brand" />
+      <ol-spinner size="base" color="brand" />
       <span class="text-xs text-body font-mono">brand</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="success" />
+      <ol-spinner size="base" color="success" />
       <span class="text-xs text-body font-mono">success</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="warning" />
+      <ol-spinner size="base" color="warning" />
       <span class="text-xs text-body font-mono">warning</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="danger" />
+      <ol-spinner size="base" color="danger" />
       <span class="text-xs text-body font-mono">danger</span>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <ol-spinner size="md" color="gray" />
+      <ol-spinner size="base" color="gray" />
       <span class="text-xs text-body font-mono">gray</span>
     </div>
   </div>
@@ -192,7 +192,7 @@
     [rowHints]="variantHints"
   >
     <ng-template #cell let-bienThe let-mau="col">
-      <ol-spinner [variant]="$any(bienThe)" [color]="$any(mau)" size="md" />
+      <ol-spinner [variant]="$any(bienThe)" [color]="$any(mau)" size="base" />
     </ng-template>
   </app-doc-variant-matrix>
 

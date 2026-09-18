@@ -2,6 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
+  DocApiTableComponent,
+  type DocApiProperty,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import {
   DocPlaygroundComponent,
   PlaygroundControl,
 } from '../../../common/doc-playground/doc-playground.component';
@@ -32,6 +36,7 @@ interface BrowserIcon {
     FormsModule,
     OlIcon,
     FigmaLinkComponent,
+    DocApiTableComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
   ],
@@ -41,7 +46,7 @@ interface BrowserIcon {
         <div
           class="flex items-center gap-2 text-xs font-semibold tracking-wider text-fg-brand uppercase"
         >
-          <span>Nền tảng</span><span class="text-neutral-400">•</span><span>Icon library</span>
+          <span>Nền tảng</span><span class="text-body-subtle">•</span><span>Icon library</span>
         </div>
         <app-figma-link nodeId="3210:20947" />
         <h1 class="text-3xl font-extrabold tracking-tight text-heading">Hệ thống biểu tượng</h1>
@@ -119,9 +124,7 @@ interface BrowserIcon {
             type="button"
             (click)="selectCollection(collection.id)"
             [attr.aria-pressed]="selectedCollection() === collection.id"
-            [class.border-brand]="selectedCollection() === collection.id"
-            [class.bg-brand-softer]="selectedCollection() === collection.id"
-            class="group rounded-base border border-default bg-neutral-primary p-4 text-left transition-colors hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            [class]="classTheBoIcon(selectedCollection() === collection.id)"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -203,9 +206,7 @@ interface BrowserIcon {
             <button
               type="button"
               (click)="viewMode.set('grid')"
-              [class.bg-brand]="viewMode() === 'grid'"
-              [class.text-white]="viewMode() === 'grid'"
-              class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
+              [class]="classNutXem(viewMode() === 'grid')"
               aria-label="Xem dạng lưới"
             >
               <ol-icon name="menu-dots-square" size="sm" />
@@ -213,9 +214,7 @@ interface BrowserIcon {
             <button
               type="button"
               (click)="viewMode.set('list')"
-              [class.bg-brand]="viewMode() === 'list'"
-              [class.text-white]="viewMode() === 'list'"
-              class="rounded-base border border-default p-2 text-body focus-visible:outline-2 focus-visible:outline-brand-700"
+              [class]="classNutXem(viewMode() === 'list')"
               aria-label="Xem dạng danh sách"
             >
               <ol-icon name="list" size="sm" />
@@ -231,18 +230,12 @@ interface BrowserIcon {
               type="button"
               (click)="setCategory(category.id)"
               [attr.aria-pressed]="selectedCategory() === category.id"
-              [class.bg-brand]="selectedCategory() === category.id"
-              [class.border-brand]="selectedCategory() === category.id"
-              [class.text-white]="selectedCategory() === category.id"
-              class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-neutral-secondary px-3 py-1.5 text-xs font-semibold text-body hover:border-brand-subtle focus-visible:outline-2 focus-visible:outline-brand-700"
+              [class]="classNutLoc(selectedCategory() === category.id)"
             >
               <span>{{ category.label }}</span>
-              <span
-                [class.bg-neutral-primary]="selectedCategory() === category.id"
-                [class.text-fg-brand]="selectedCategory() === category.id"
-                class="rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs text-body-subtle"
-                >{{ category.count }}</span
-              >
+              <span [class]="classDemNutLoc(selectedCategory() === category.id)">{{
+                category.count
+              }}</span>
             </button>
           }
         </div>
@@ -322,12 +315,12 @@ interface BrowserIcon {
           <p class="mt-1 text-xs text-body-subtle">Dữ liệu được lưu cục bộ trong dự án.</p>
         </div>
       } @else if (loadError()) {
-        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center/30">
-          <p class="text-sm font-bold text-red-700">Không tải được bộ icon.</p>
+        <div class="rounded-base border border-danger-subtle bg-danger-soft p-8 text-center">
+          <p class="text-sm font-bold text-rose-700">Không tải được bộ icon.</p>
           <button
             type="button"
             (click)="selectCollection(selectedCollection(), true)"
-            class="mt-3 rounded-base bg-red-600 px-4 py-2 text-xs font-bold text-white"
+            class="mt-3 rounded-base bg-rose-600 px-4 py-2 text-xs font-bold text-white"
           >
             Thử lại
           </button>
@@ -390,7 +383,7 @@ interface BrowserIcon {
               <div class="flex min-w-0 items-center gap-4">
                 <span
                   class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base border border-default bg-neutral-secondary"
-                  ><ol-icon [name]="icon.id" size="md" [color]="selectedColor()"
+                  ><ol-icon [name]="icon.id" size="base" [color]="selectedColor()"
                 /></span>
                 <span class="min-w-0"
                   ><span class="block truncate font-mono text-sm font-semibold text-heading">{{
@@ -430,9 +423,7 @@ interface BrowserIcon {
                 type="button"
                 (click)="goToPage(page)"
                 [attr.aria-current]="page === currentPage() ? 'page' : null"
-                [class.bg-brand]="page === currentPage()"
-                [class.text-white]="page === currentPage()"
-                class="h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold text-body"
+                [class]="classNutTrang(page === currentPage())"
               >
                 {{ page }}
               </button>
@@ -448,19 +439,67 @@ interface BrowserIcon {
           </div>
         </nav>
       }
+
+      <app-doc-api-table componentName="ol-icon" [properties]="iconApiProperties" />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsDocComponent {
+  /**
+   * Nút lọc: class nền và màu chữ phải nằm TRONG MỘT chuỗi.
+   *
+   * Trước đây khối này trộn class tĩnh `bg-neutral-secondary text-body` với
+   * `[class.bg-brand]` + `[class.text-white]`. Hai bên cùng thuộc tính nên
+   * thắng thua theo THỨ TỰ LUẬT CSS chứ không theo thứ tự viết: `text-white`
+   * thắng còn `bg-brand` thua, ra chữ trắng trên nền `rgb(249,250,251)` —
+   * tương phản 1,05, nút đang chọn gần như vô hình. Đo /icons mới thấy;
+   * build xanh và cả hai class đều nằm trong `classList`.
+   */
+  protected classNutLoc(dangChon: boolean): string {
+    const chung =
+      'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-brand-700';
+    return dangChon
+      ? `${chung} border-brand bg-brand text-white`
+      : `${chung} border-default bg-neutral-secondary text-body hover:border-brand-subtle`;
+  }
+
+  /** Nút chuyển kiểu xem (lưới/danh sách) — cùng lý do gộp như `classNutLoc`. */
+  protected classNutXem(dangChon: boolean): string {
+    const chung =
+      'rounded-base border border-default p-2 focus-visible:outline-2 focus-visible:outline-brand-700';
+    return dangChon ? `${chung} bg-brand text-white` : `${chung} text-body`;
+  }
+
+  /** Nút số trang — cùng lý do gộp như `classNutLoc`. */
+  protected classNutTrang(dangChon: boolean): string {
+    const chung = 'h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold';
+    return dangChon ? `${chung} bg-brand text-white` : `${chung} text-body`;
+  }
+
+  /** Thẻ chọn bộ icon — cùng lý do gộp một chuỗi như `classNutLoc`. */
+  protected classTheBoIcon(dangChon: boolean): string {
+    const chung =
+      'group rounded-base border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
+    return dangChon
+      ? `${chung} border-brand bg-brand-softer`
+      : `${chung} border-default bg-neutral-primary hover:border-brand-subtle`;
+  }
+
+  /** Số đếm trong nút lọc — cùng lý do gộp một chuỗi như `classNutLoc`. */
+  protected classDemNutLoc(dangChon: boolean): string {
+    const chung = 'rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs';
+    return dangChon ? `${chung} text-fg-brand` : `${chung} text-body-subtle`;
+  }
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'name', type: 'icon', value: 'star', default: '', hint: 'Bấm để chọn từ registry' },
     {
       name: 'size',
       type: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
-      value: 'md',
-      default: 'md',
+      options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'],
+      value: 'base',
+      default: 'base',
     },
     {
       name: 'color',
@@ -500,7 +539,7 @@ export class IconsDocComponent {
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 
-  readonly matrixSizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
+  readonly matrixSizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'];
   readonly matrixColors = [
     'current',
     'brand',
@@ -783,6 +822,47 @@ export class IconsDocComponent {
     });
   }
 
+  /**
+   * Bảng API của `ol-icon`. Trang này trước đây KHÔNG có bảng nào — `ol-icon`
+   * là component được dùng nhiều nhất trong thư viện mà người đọc không biết
+   * nó nhận gì.
+   */
+  readonly iconApiProperties: DocApiProperty[] = [
+    {
+      name: 'name',
+      type: 'input.required<string>',
+      default: '—',
+      description:
+        'Tên icon. Dạng ngắn (`star`, `check`) tra qua bí danh, hoặc có tiền tố bộ (`solar:star-bold`). Bắt buộc.',
+    },
+    {
+      name: 'size',
+      type: 'input<IconSize>',
+      default: "'base'",
+      description:
+        'Cỡ icon theo thang xs 14px · sm 16 · base 20 · lg 24 · xl 32 · 2xl 40 · 3xl 48. Truyền số để đặt px tự do.',
+    },
+    {
+      name: 'color',
+      type: 'input<IconColor>',
+      default: "'current'",
+      description:
+        "Màu icon theo token: 'current' thừa hưởng màu chữ cha · 'brand' · 'success' · 'danger' · 'warning' · 'white' · 'muted'.",
+    },
+    {
+      name: 'variant',
+      type: 'input<IconVariant>',
+      default: "'linear'",
+      description:
+        "Kiểu nét của bộ Solar: 'linear' nét mảnh · 'bold' nét đậm · 'line-duotone' hai tông. Bộ khác bỏ qua giá trị này.",
+    },
+    {
+      name: 'strokeWidth',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Ghi đè độ dày nét của SVG. Để `null` thì giữ nguyên độ dày mà bộ icon vẽ sẵn.',
+    },
+  ];
   private toLabel(value: string): string {
     return value.replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
   }

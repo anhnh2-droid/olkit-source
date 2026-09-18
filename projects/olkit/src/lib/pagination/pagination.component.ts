@@ -76,17 +76,73 @@ export class OlPagination {
     return 'default';
   });
 
+  /**
+   * Trang đang xem — gộp `pageIndex` và bí danh `currentPage`.
+   *
+   * Bản cũ viết `pageIndex() || currentPage() || 1`. Vì `pageIndex` mặc định
+   * là **1** (giá trị thật, không phải 0), vế trái LUÔN đúng, nên
+   * `currentPage` chỉ có tác dụng khi `pageIndex` bằng 0 — tức không bao giờ
+   * trong cách dùng bình thường. Đo /pagination: đặt `[currentPage]="5"` mà
+   * trang vẫn ở 1, bí danh công khai nhưng vô dụng.
+   *
+   * Nay so với MẶC ĐỊNH: cái nào khác 1 thì đó là ý người dùng. `goToPage`
+   * đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau, không có xung đột.
+   */
   readonly effectivePageIndex = computed(() => {
-    return this.pageIndex() || this.currentPage() || 1;
+    const sach = (v: unknown) => {
+      const n = Math.floor(Number(v));
+      return Number.isFinite(n) && n >= 1 ? n : null;
+    };
+    const idx = sach(this.pageIndex());
+    const cur = sach(this.currentPage());
+    if (idx !== null && idx !== 1) return idx;
+    if (cur !== null && cur !== 1) return cur;
+    return idx ?? cur ?? 1;
   });
 
+  /**
+   * Luôn trả số nguyên trong [1, 5000].
+   *
+   * Template dựng danh sách nút từ giá trị này, mà `Array(n)` NÉM
+   * "Invalid array length" với `NaN`. Đo được hai lối ra `NaN`:
+   * `total="abc"` và `total=undefined` (binding `undefined` đè mất giá trị
+   * mặc định — BUG-009) đều cho `Math.ceil(NaN/10) = NaN`.
+   *
+   * Trần 5000 chặn `totalPages=999999` và `total=999999 pageSize=1` — cả hai
+   * dựng gần một triệu nút và treo trang. Cùng lớp lỗi với `ol-rating` và
+   * `ol-carousel`.
+   */
   readonly calculatedTotalPages = computed(() => {
-    if (this.totalPagesInput() !== null && this.totalPagesInput()! > 0) {
-      return this.totalPagesInput()!;
-    }
-    const tot = this.total();
-    const sz = this.pageSize() || 10;
-    return Math.max(1, Math.ceil(tot / sz));
+    const chotVe = (n: number) => Math.min(Math.max(1, Math.floor(n)), 5000);
+
+    const chiDinh = Number(this.totalPagesInput());
+    if (Number.isFinite(chiDinh) && chiDinh > 0) return chotVe(chiDinh);
+
+    const tot = Number(this.total());
+    const sz = Number(this.pageSize()) || 10;
+    if (!Number.isFinite(tot) || !Number.isFinite(sz) || sz <= 0) return 1;
+    return chotVe(Math.ceil(tot / sz));
+  });
+
+  /**
+   * Mảng cho `@for` của ô chọn trang — dựng ở đây thay vì `[].constructor()`.
+   *
+   * CHẶN TRẦN 200 mục. `calculatedTotalPages` đã chặn ở 5000, đủ để không treo
+   * trang, nhưng 5000 `<option>` trong MỘT `<select>` thì không ai chọn nổi:
+   * đo 2026-09-17 với `total=100000` ra đúng 5000 thẻ `<option>`.
+   *
+   * Khi vượt trần, ô chọn chỉ liệt kê cửa sổ quanh trang hiện tại — người dùng
+   * vẫn nhảy xa được bằng Type `With input` (ô nhập số trang). Luôn kèm trang
+   * hiện tại, nếu không `[ngModel]` không khớp option nào và ô chọn hiện rỗng.
+   */
+  readonly pageList = computed(() => {
+    const tong = this.calculatedTotalPages();
+    const TRAN = 200;
+    if (tong <= TRAN) return Array.from({ length: tong }, (_, i) => i + 1);
+
+    const hienTai = Math.min(this.effectivePageIndex(), tong);
+    const dau = Math.min(Math.max(1, hienTai - TRAN / 2), tong - TRAN + 1);
+    return Array.from({ length: TRAN }, (_, i) => dau + i);
   });
 
   readonly startRecord = computed(() => {
@@ -131,6 +187,23 @@ export class OlPagination {
     return pages;
   });
 
+  /**
+   * Khoá `track` cho dãy nút số.
+   *
+   * `track $index` khiến Angular tái dùng CÙNG phần tử DOM cho một ý nghĩa
+   * khác. Nội dung vẫn vẽ đúng nên nhìn không ra, nhưng FOCUS thì ở lại:
+   * đo 2026-09-17 — người dùng tab tới nút "4", đổi sang trang 10, focus vẫn
+   * nằm trên đúng phần tử đó mà nút giờ mang số **"10"**. Bấm Enter là nhảy
+   * tới một trang khác hẳn trang mình đang nhìn.
+   *
+   * Không track thuần theo `page` được: `'ellipsis'` xuất hiện HAI lần trong
+   * cùng một danh sách (`[1, …, 9, 10, 11, …, 20]`) nên khoá sẽ trùng. Ghép
+   * thêm vị trí cho riêng nó là đủ phân biệt mà vẫn giữ khoá ổn định cho số.
+   */
+  trackPage(index: number, page: number | 'ellipsis'): string {
+    return page === 'ellipsis' ? 'e' + index : 'p' + page;
+  }
+
   goToPage(page: number): void {
     if (page >= 1 && page <= this.calculatedTotalPages() && page !== this.effectivePageIndex()) {
       this.pageIndex.set(page);
@@ -147,10 +220,25 @@ export class OlPagination {
     this.goToPage(this.effectivePageIndex() + 1);
   }
 
-  onPageSizeSelect(event: Event): void {
-    const newSize = Number((event.target as HTMLSelectElement).value);
+  /**
+   * Đổi số dòng mỗi trang. Nhận thẳng SỐ vì template dùng `(ngModelChange)`,
+   * không còn `(change)` với `event.target`.
+   *
+   * `goToPage(1)` KHÔNG phát được sự kiện khi đang ở trang 1 (nó bỏ qua nếu
+   * trang không đổi), nên đặt `pageIndex` trực tiếp: đổi cỡ trang luôn phải
+   * đưa về trang đầu, còn đang ở đâu thì đưa về không phải việc của người gọi.
+   */
+  onPageSizeChange(newSize: number): void {
+    if (!Number.isFinite(newSize) || newSize <= 0) return;
     this.pageSize.set(newSize);
-    this.goToPage(1);
+    this.pageIndex.set(1);
+    this.currentPage.set(1);
+    this.pageChange.emit(1);
+  }
+
+  /** @deprecated Dùng `onPageSizeChange(number)`. Giữ cho mã ngoài đang gọi. */
+  onPageSizeSelect(event: Event): void {
+    this.onPageSizeChange(Number((event.target as HTMLSelectElement).value));
   }
 
   handleJump(): void {

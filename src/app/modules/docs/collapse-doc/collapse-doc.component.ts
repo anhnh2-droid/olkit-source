@@ -5,6 +5,10 @@ import { RouterLink } from '@angular/router';
 import { OlCollapse, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import {
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -19,6 +23,7 @@ import {
     OlButton,
     OlIcon,
     DocExampleComponent,
+    DocPlaygroundComponent,
     DocApiTableComponent,
     DocKhiNaoDungComponent,
   ],
@@ -26,6 +31,25 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollapseDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'collapsed',
+      label: 'Đang gập',
+      type: 'boolean',
+      value: false,
+      default: true,
+      hint: 'Cờ hai chiều — nơi dùng thường bind [(collapsed)] với một signal.',
+    },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: khởi tạo rỗng thì lượt render
+   * đầu tiên mọi input nhận `undefined`.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
   readonly basicCollapsed = signal(true);
   readonly controlledCollapsed = signal(false);
 

@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -13,6 +14,7 @@ import {
 } from '@angular/core';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlDrawerHeader } from './drawer-header.component';
 import { OlIcon } from '../icon/icon.component';
 
 /** Cạnh màn hình mà drawer trượt vào. Khớp Figma: Default/Navigation menu/
@@ -21,7 +23,7 @@ import { OlIcon } from '../icon/icon.component';
 export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
 
 /** Bề rộng (với left/right) hoặc chiều cao (với top/bottom). */
-export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type DrawerSize = 'sm' | 'base' | 'lg' | 'xl' | 'full';
 
 @Component({
   selector: 'ol-drawer',
@@ -38,13 +40,25 @@ export class OlDrawer {
 
   readonly isOpen = model<boolean>(false);
   readonly placement = input<DrawerPlacement>('left');
-  readonly size = input<DrawerSize>('md');
+  readonly size = input<DrawerSize>('base');
   readonly backdrop = input<boolean>(true);
   readonly closeOnBackdrop = input<boolean>(true);
   readonly closeOnEscape = input<boolean>(true);
   readonly showClose = input<boolean>(true);
+
+  /**
+   * `ol-drawer-header` cũng tự vẽ nút đóng và cũng mặc định bật. Dùng chung
+   * hai component là HIỆN HAI CHỮ X chồng nhau — đo DOM /drawer ngày
+   * 2026-09-16 đếm được 2 nút trong cùng một ngăn kéo.
+   *
+   * Có header thì nhường nút đóng cho nó: header đặt nút trong hàng tiêu đề,
+   * đúng chỗ người dùng tìm, còn nút của `ol-drawer` neo tuyệt đối vào góc.
+   */
+  private readonly header = contentChild(OlDrawerHeader);
+
+  protected readonly hienNutDong = computed(() => this.showClose() && !this.header());
   /** Nhãn cho trình đọc màn hình khi drawer không có tiêu đề nhìn thấy được. */
-  readonly ariaLabel = input<string>('Drawer');
+  readonly ariaLabel = input<string>('Ngăn kéo');
 
   readonly closed = output<void>();
 
@@ -84,14 +98,14 @@ export class OlDrawer {
     const horizontal = place === 'left' || place === 'right';
     const SIZE_X: Record<DrawerSize, string> = {
       sm: 'w-64',
-      md: 'w-80',
+      base: 'w-80',
       lg: 'w-96',
       xl: 'w-[32rem]',
       full: 'w-screen',
     };
     const SIZE_Y: Record<DrawerSize, string> = {
       sm: 'h-48',
-      md: 'h-64',
+      base: 'h-64',
       lg: 'h-96',
       xl: 'h-[32rem]',
       full: 'h-screen',

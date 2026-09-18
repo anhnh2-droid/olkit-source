@@ -30,13 +30,26 @@ function docKhoaRegistry() {
   return khoa;
 }
 
-/** Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ. */
+/**
+ * Bí danh trong aliasMap cũng tra được, phải tính là hợp lệ.
+ *
+ * Bắt CẢ HAI cách viết khoá. Bản cũ chỉ khớp `'ten': …` có nháy, nên mọi khoá
+ * viết trần (`check: 'lucide:check'`, `close: 'lucide:x'` — hợp lệ trong JS vì
+ * không có dấu gạch nối) đều lọt. Đo 2026-09-17: regex cũ chạy trên file thật
+ * bắt được **0 bí danh**, tức nhánh này chưa từng bảo vệ gì — `check` đã nằm
+ * đó từ lâu mà guard vẫn xanh chỉ vì `check` cũng có trong registry.
+ */
 function docBiDanh() {
   const biDanh = new Set();
   const noiDung = fs.readFileSync(DICH_VU_ICON, 'utf8');
-  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\}/);
+  const khoi = noiDung.match(/aliasMap[^{]*\{([\s\S]*?)\n\s*\};/);
   if (!khoi) return biDanh;
-  for (const m of khoi[1].matchAll(/'([^']+)'\s*:/g)) biDanh.add(m[1]);
+  // `'ten-co-gach':` hoặc `tenTran:` — bỏ qua dòng trong chú thích.
+  for (const dong of khoi[1].split('\n')) {
+    const sach = dong.replace(/^\s*(\*|\/\/).*$/, '');
+    const m = sach.match(/^\s*(?:'([^']+)'|([A-Za-z_$][\w$]*))\s*:/);
+    if (m) biDanh.add(m[1] ?? m[2]);
+  }
   return biDanh;
 }
 
@@ -302,15 +315,21 @@ if (!luotGoi.length) {
  * `danger-circle`/`danger-triangle`, cả hai có thật trong registry. Đo DOM
  * trang `/alerts` xác nhận **21/54 `ol-icon` rỗng -> 0/54**.
  *
- * `ol-toast` GIỮ NGUYÊN hai tên đó, và đây KHÔNG phải nợ. Nó không gọi
- * `ol-icon`: template dựng svg nội tuyến bằng `@switch (iconName())` khớp theo
- * tên chuỗi, không tra registry lần nào. Đo thật trên `/toast`: 6 toast hiện
- * ra, **0 `ol-icon`, 6 svg nội tuyến, cả 6 đều vẽ được hình**. Đổi sang tên
- * registry sẽ làm rơi hết `@case` và bẻ gãy thứ đang chạy.
+ * MIỄN TRỪ ĐÃ GỠ (2026-09-16) — căn cứ của nó KHÔNG CÒN ĐÚNG.
+ *
+ * Chú thích cũ nói `ol-toast` dựng svg nội tuyến bằng `@switch (iconName())`
+ * nên không tra registry. Đọc template hôm nay thì không có `@switch` nào cho
+ * icon: nó khoá cứng `<ol-icon name="check-circle">`, còn `iconName()` và
+ * `iconClasses()` là MÃ CHẾT (html tham chiếu 0 lần). Hệ quả: mọi toast — kể
+ * cả lỗi và cảnh báo — đều hiện DẤU TÍCH.
+ *
+ * Đã sửa template dùng `[name]="iconName()"`, và `AUTO_ICONS` đổi sang
+ * `danger-circle`/`danger-triangle` (có thật trong registry, cùng cặp
+ * `ol-alert` dùng). Guard nay gác được cả bảng tra của toast.
  *
  * Danh sách này chỉ được RÚT NGẮN, và mỗi mục phải kèm lý do đo được.
  */
-const BO_QUA_TOAST_NHAN_SWITCH = new Set(['exclamation-circle', 'exclamation-triangle']);
+const BO_QUA_TOAST_NHAN_SWITCH = new Set();
 
 const ma = luotGoi.filter(
   (g) =>

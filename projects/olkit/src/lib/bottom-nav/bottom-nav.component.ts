@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+export type OlBottomNavPosition = 'fixed' | 'relative';
+
 @Component({
   selector: 'ol-bottom-nav',
   standalone: true,
@@ -12,7 +14,7 @@ export class OlBottomNav {
   readonly bordered = input<boolean>(true);
   readonly shadow = input<boolean>(true);
   readonly safeArea = input<boolean>(true);
-  readonly position = input<'fixed' | 'relative'>('fixed');
+  readonly position = input<OlBottomNavPosition>('fixed');
 
   readonly navClasses = computed(() => {
     const classes = [

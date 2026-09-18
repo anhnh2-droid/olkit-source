@@ -140,3 +140,105 @@ describe('OlPagination — ba cờ show* nối vào bố cục có sẵn', () =>
     expect(f.componentInstance.effectiveType()).toBe('arrows');
   });
 });
+
+describe('OlPagination — total/totalPages ngoài miền', () => {
+  /**
+   * Template dựng danh sách nút từ `calculatedTotalPages()`. `Array(n)` NÉM
+   * "Invalid array length" với `NaN`, và có HAI lối ra `NaN`: `total="abc"`
+   * và `total=undefined` (binding `undefined` đè mất giá trị mặc định —
+   * BUG-009) đều cho `Math.ceil(NaN / 10) = NaN`.
+   *
+   * Trần 5000 chặn `totalPages=999999` và `total=999999 pageSize=1` — cả hai
+   * dựng gần một triệu nút và treo trang. Cùng lớp lỗi với `ol-rating` và
+   * `ol-carousel`.
+   */
+  const soTrang = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlPagination);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { calculatedTotalPages: () => number }).calculatedTotalPages();
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ tính đúng', () => {
+    expect(soTrang({ total: 100, pageSize: 10 })).toBe(10);
+    expect(soTrang({ total: 95, pageSize: 10 })).toBe(10);
+    expect(soTrang({ totalPages: 7 })).toBe(7);
+  });
+
+  it('total không phải số không cho ra NaN', () => {
+    for (const v of ['abc', undefined, null, NaN]) {
+      const n = soTrang({ total: v, pageSize: 10 });
+      expect(Number.isFinite(n)).toBe(true);
+      expect(n).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('pageSize = 0 không chia cho 0', () => {
+    const n = soTrang({ total: 100, pageSize: 0 });
+    expect(Number.isFinite(n)).toBe(true);
+    expect(n).toBeGreaterThanOrEqual(1);
+  });
+
+  it('quá lớn bị chặn ở 5000 — không dựng triệu nút', () => {
+    expect(soTrang({ totalPages: 999999 })).toBe(5000);
+    expect(soTrang({ total: 999999, pageSize: 1 })).toBe(5000);
+  });
+
+  it('pageList dựng được mảng cho mọi giá trị, không ném', () => {
+    for (const v of ['abc', undefined, -1, 999999]) {
+      const f = TestBed.createComponent(OlPagination);
+      f.componentRef.setInput('total', v);
+      f.detectChanges();
+      const ins = f.componentInstance as { pageList: () => number[] };
+      expect(() => ins.pageList()).not.toThrow();
+      expect(ins.pageList().length).toBeLessThanOrEqual(5000);
+    }
+  });
+
+  it('template KHÔNG còn dựng mảng bằng [].constructor()', () => {
+    const f = TestBed.createComponent(OlPagination);
+    f.componentRef.setInput('total', 30);
+    f.detectChanges();
+    expect((f.nativeElement as HTMLElement).innerHTML).not.toContain('constructor(');
+  });
+});
+
+describe('OlPagination — bí danh currentPage phải có tác dụng', () => {
+  /**
+   * Bản cũ viết `pageIndex() || currentPage() || 1`. Vì `pageIndex` mặc định
+   * là **1** (giá trị thật, không phải 0), vế trái LUÔN đúng — nên
+   * `currentPage` chỉ có tác dụng khi `pageIndex` bằng 0, tức không bao giờ
+   * trong cách dùng bình thường.
+   *
+   * Đo /pagination ngày 2026-09-15: đặt `[currentPage]="5"` mà trang vẫn ở 1.
+   * Bí danh công khai nhưng vô dụng — người dùng theo tài liệu sẽ không hiểu
+   * vì sao không ăn, mà build vẫn xanh.
+   */
+  const trangCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlPagination);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { effectivePageIndex: () => number }).effectivePageIndex();
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: pageIndex vẫn là đường chính', () => {
+    expect(trangCua({ pageIndex: 3 })).toBe(3);
+    expect(trangCua({})).toBe(1);
+  });
+
+  it('currentPage một mình PHẢI có tác dụng', () => {
+    expect(trangCua({ currentPage: 5 })).toBe(5);
+    expect(trangCua({ currentPage: 2 })).toBe(2);
+  });
+
+  it('goToPage đặt cả hai nên không có xung đột', () => {
+    expect(trangCua({ pageIndex: 4, currentPage: 4 })).toBe(4);
+  });
+
+  it('giá trị rác không làm hỏng — rơi về bí danh hoặc 1', () => {
+    expect(trangCua({ pageIndex: 'abc', currentPage: 5 })).toBe(5);
+    expect(trangCua({ pageIndex: 0, currentPage: 5 })).toBe(5);
+    expect(trangCua({ pageIndex: undefined, currentPage: undefined })).toBe(1);
+    expect(trangCua({ pageIndex: -3 })).toBe(1);
+  });
+});

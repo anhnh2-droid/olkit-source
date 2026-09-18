@@ -13,7 +13,11 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-export type CheckboxSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type CheckboxSize = 'sm' | 'base' | 'lg' | 'md';
 
 let uniqueCheckboxId = 0;
 
@@ -41,7 +45,11 @@ export class OlCheckbox implements ControlValueAccessor {
    * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
    */
   readonly disabled = model<boolean>(false);
-  readonly size = input<CheckboxSize>('md');
+  readonly size = input<CheckboxSize>('base');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly indeterminate = input<boolean>(false);
   readonly card = input<boolean>(false);
   readonly id = input<string>('');

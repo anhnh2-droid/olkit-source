@@ -355,6 +355,12 @@ export class MyAvatarComponent {}`;
       default: "''",
       description: 'Tiêu đề tên chính và dòng phụ (email/chức danh) bên cạnh avatar.',
     },
+    {
+      name: 'showHelper',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện dòng chữ phụ bên cạnh ảnh đại diện khi có tên và mô tả.',
+    },
   ];
 
   readonly avatarGroupApiProperties: DocApiProperty[] = [
@@ -366,9 +372,15 @@ export class MyAvatarComponent {}`;
     },
     {
       name: 'counter',
-      type: 'input<string>',
-      default: "''",
+      type: 'input<string | number | null>',
+      default: 'null',
       description: 'Số lượng thành viên còn lại chưa hiển thị (ví dụ: "+10", "+99").',
+    },
+    {
+      name: 'counterAriaLabel',
+      type: 'string',
+      default: "'Thành viên khác'",
+      description: 'Nhãn trợ năng cho ô đếm +N ở cuối nhóm, để trình đọc màn hình gọi đúng tên.',
     },
   ];
 

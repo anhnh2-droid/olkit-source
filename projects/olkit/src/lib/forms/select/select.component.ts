@@ -1,58 +1,952 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ContentChild,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  TemplateRef,
+  computed,
+  effect,
+  forwardRef,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
-import { FormsModule } from '@angular/forms';
+import { OlSpinner } from '../../spinner/spinner.component';
+import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
+import { OlPositioningService } from '../../shared/services/positioning.service';
 
-export type SelectSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type SelectSize = 'sm' | 'base' | 'lg' | 'md';
 export type SelectState = 'default' | 'error' | 'success';
 
 export interface SelectOption {
   label: string;
   value: any;
   disabled?: boolean;
+  /**
+   * Chip của mục này KHÔNG có nút gỡ, và Backspace cũng không gỡ được.
+   *
+   * Khác `disabled`: `disabled` chặn CHỌN mục, `locked` cho chọn nhưng không
+   * cho bỏ. Dùng cho thành viên bắt buộc, nhãn hệ thống, phân loại chỉ đọc.
+   * Nơi gọi vẫn gỡ được bằng cách ghi thẳng vào `value` — đây là ràng buộc ở
+   * giao diện, không phải ở dữ liệu.
+   */
+  locked?: boolean;
+  /**
+   * Icon đứng đầu mục, hiện CẢ trong danh sách LẪN trên ô đóng khi mục này
+   * được chọn. Tên icon theo `OlIconService` (`'star'` hoặc `'lucide:star'`).
+   */
+  icon?: string;
+  /**
+   * Chữ đứng đầu mục — dùng thay `icon` khi phần đầu là văn bản: mã lớp
+   * (`'12A1'`), chữ cái đầu, emoji. Bỏ qua nếu đã có `icon`.
+   */
+  prefix?: string;
+  /**
+   * Class màu cho phần đầu, ví dụ `'text-fg-success'`. Bỏ trống thì phần đầu
+   * theo màu chữ của dòng.
+   *
+   * Nhận CLASS chứ không nhận mã màu: mã màu cứng không đổi theo theme và
+   * không đổi theo chế độ tối — đúng lớp lỗi đã sửa ở `dark:text-white`.
+   */
+  prefixClass?: string;
+  [key: string]: any;
+}
+
+/** Một dòng trong danh sách đã dựng phẳng — tiêu đề nhóm hoặc mục chọn được. */
+interface Dong {
+  loai: 'nhom' | 'muc';
+  ten: string;
+  item?: any;
+  /** Chỉ số trong danh sách MỤC (bỏ qua tiêu đề) — dùng cho bàn phím và aria. */
+  chiSo: number;
+  /** Chỉ ở dòng `nhom`: đây có phải nhóm ĐẦU TIÊN không (để không kẻ đường ngăn thừa). */
+  dauTien?: boolean;
 }
 
 let nextSelectId = 0;
 
+/**
+ * `ol-select` — ô chọn có TÌM KIẾM, ĐA CHỌN, GOM NHÓM và CUỘN ẢO.
+ *
+ * Bản trước là thẻ `<select>` HTML gốc bọc khung Figma: 11 input, 0 output,
+ * không tìm kiếm, không đa chọn. Bản này dựng danh sách riêng nên làm được
+ * những việc `<select>` gốc không cho phép.
+ *
+ * ĐỌC `ng-select` 24.1.2 ĐỂ HỌC CÁCH LÀM, KHÔNG CHÉP MÃ và KHÔNG CÀI NÓ:
+ *
+ *   · Cuộn ảo — nó tính `indexByScrollTop = scrollTop / itemHeight`, lấy
+ *     `end = ceil(index) + itemsPerViewport + 1`, rồi chèn đệm trên/dưới cho
+ *     thanh cuộn đúng độ dài. Ở đây làm y hệt nguyên lý ấy bằng `computed`,
+ *     không cần `@angular/cdk`.
+ *   · Vai trò ARIA — `role="listbox"` cho danh sách, `role="option"` cho mục,
+ *     `aria-activedescendant` trỏ mục đang đánh dấu.
+ *   · Gỡ nảy cho ô tìm — gộp nhiều phím thành một lượt gọi.
+ *
+ * KHÁC ng-select ở hai chỗ, cố ý:
+ *   · nó nhận `typeahead` là một `Subject` để nơi gọi tự nối toán tử RxJS;
+ *     ở đây là `output` + `debounceMs` sẵn, nơi gọi chỉ cần một hàm.
+ *   · nó là ô chọn trần, phần nhãn/lỗi người dùng tự dựng; ở đây `label`,
+ *     `helperText`, `state`, `required` nằm sẵn trong component theo Figma.
+ */
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner],
   templateUrl: './select.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
-    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG —
-    // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
-    // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
+    // tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG.
     class: 'block w-full',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlSelect),
+      multi: true,
+    },
+  ],
 })
-export class OlSelect {
-  /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
-   *  aria-describedby luôn nối được với ô nhập. */
-  private readonly uid = `ol-select-${nextSelectId++}`;
-
-  readonly inputId = computed(() => this.id() || this.uid);
-  readonly helperId = computed(() => `${this.inputId()}-helper`);
-  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
-  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
-
+export class OlSelect implements ControlValueAccessor {
+  // ── API cũ, GIỮ NGUYÊN tên và ý nghĩa ────────────────────────────
   readonly value = model<any>(null);
   readonly options = input<SelectOption[]>([]);
   readonly label = input<string>('');
-  readonly disabled = input<boolean>(false);
-  readonly size = input<SelectSize>('md');
+  readonly size = input<SelectSize>('base');
   readonly helperText = input<string>('');
   readonly state = input<SelectState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
   readonly leftIcon = input<boolean>(false);
+  readonly id = input<string>('');
+
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()`,
+   * cần `set()` được. Cách dùng từ ngoài không đổi.
+   */
+  readonly disabled = model<boolean>(false);
+
+  // ── API mới ──────────────────────────────────────────────────────
+  readonly placeholder = input<string>('Chọn...');
+  readonly multiple = input<boolean>(false);
+  readonly searchable = input<boolean>(true);
+  readonly clearable = input<boolean>(true);
+  readonly loading = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
+  readonly labelKey = input<string>('label');
+  readonly valueKey = input<string>('value');
+  readonly groupBy = input<string>('');
+  readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  readonly searchPlaceholder = input<string>('Tìm kiếm...');
+
+  /**
+   * Đẩy danh sách ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi ô chọn nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * đo /modal ngày 2026-09-17 thấy khung modal có `z-index: 80` +
+   * `backdrop-filter` nên TẠO STACKING CONTEXT — `z-dropdown: 50` không thoát
+   * ra được — và hộp thoại `overflow: hidden` CẮT luôn phần tràn. Hai lỗi
+   * chồng nhau, z-index một mình không chữa nổi cái thứ hai.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Bật khi gặp cảnh trên.
+   * Cùng tên và cùng ý nghĩa với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
+  /** Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn. */
+  readonly maxSelectedItems = input<number>(0);
+
+  /** Đóng danh sách ngay sau khi chọn. Mặc định: đơn chọn đóng, đa chọn không. */
+  readonly closeOnSelect = input<boolean | null>(null);
+
+  /** Ẩn mục đã chọn khỏi danh sách (chỉ có nghĩa ở chế độ đa chọn). */
+  readonly hideSelected = input<boolean>(false);
+
+  /**
+   * Cho tạo giá trị chưa có trong `options`: gõ rồi bấm nút thêm, hoặc Enter
+   * khi không có mục nào đang được chọn bằng bàn phím.
+   *
+   * Cùng tên và cùng ý nghĩa với `allowCreate` của `ol-autocomplete` — đừng
+   * đặt tên khác cho cùng một khái niệm.
+   */
+  readonly allowCreate = input<boolean>(false);
+
+  /** Mẫu chữ trên nút tạo mới; `{term}` thay bằng chữ người dùng đang gõ. */
+  readonly createText = input<string>('Thêm mới: {term}');
+
+  /** Kẻ một đường ngăn giữa các nhóm (chỉ có nghĩa khi `groupBy` bật). */
+  readonly groupSeparator = input<boolean>(false);
+
+  /**
+   * Ô tìm nằm ở đâu khi danh sách mở.
+   *
+   *   `'inline'` — thay chỗ nhãn ngay trên ô đóng. MẶC ĐỊNH, giữ nguyên hành
+   *     vi từ trước và cùng lối với `ol-autocomplete`.
+   *   `'panel'`  — nằm ở đầu panel, ô đóng vẫn hiện nhãn đang chọn. Cùng lối
+   *     với `ol-command` và với combobox của reui.
+   *
+   * Để mặc định `'inline'` vì 11 nơi trong repo đang dùng lối đó; đổi mặc
+   * định là đổi hành vi của cả 11 chỗ mà không ai yêu cầu.
+   */
+  readonly searchPosition = input<'inline' | 'panel'>('inline');
+
+  /**
+   * Icon đứng đầu ô tìm khi `searchPosition="panel"`.
+   *
+   * Mặc định `'magnifer'` — cùng icon `ol-command` và `ol-autocomplete` dùng,
+   * và Figma `ol-autocomplete-examples` (#1149:53126) cho thấy **6/6 Type đều
+   * có `search` trong ô nhập**, nên có icon là đúng thiết kế chứ không phải
+   * lựa chọn tuỳ ý.
+   *
+   * KHÔNG ăn theo `icon` của mục đang chọn: đây là icon của Ô TÌM (việc tìm),
+   * còn icon mục nói về chính mục đó — hai nghĩa khác nhau. Đặt `''` để bỏ
+   * hẳn icon.
+   */
+  readonly searchIcon = input<string>('magnifer');
+
+  /**
+   * Chữ đứng đầu ô tìm, dùng thay `searchIcon` khi muốn nhãn văn bản
+   * (`'Lọc:'`, `'Tìm'`). Bỏ qua nếu `searchIcon` còn giá trị.
+   */
+  readonly searchPrefix = input<string>('');
+
+  /**
+   * Icon CỐ ĐỊNH của ô đóng — luôn hiện, dù đã chọn hay chưa.
+   *
+   * KHÁC `icon` của mục: cái đó đổi theo mục đang chọn, cái này đứng yên.
+   * Dùng khi ô chọn có một nghĩa cố định — `🗓 Ngày thi`, `👤 Người phụ
+   * trách` — và chỉ phần GIÁ TRỊ bên phải đổi. Đây là lối reui dùng cho
+   * `Set start` · `Add label` · `No assignee`.
+   *
+   * Khai cả `triggerIcon` và `icon` của mục thì `triggerIcon` thắng: nhãn cố
+   * định không được nhảy theo mục, nếu không nó hết cố định.
+   */
+  readonly triggerIcon = input<string>('');
+
+  /**
+   * Nhãn CỐ ĐỊNH đứng trước giá trị trong ô đóng — luôn hiện như
+   * `triggerIcon`. Đặt tên qua input, người dùng cuối không sửa.
+   */
+  readonly triggerLabel = input<string>('');
+
+  // ── Lọc từ xa ────────────────────────────────────────────────────
+  /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
+  readonly remoteSearch = input<boolean>(false);
+  readonly minTermLength = input<number>(0);
+  readonly debounceMs = input<number>(300);
+  readonly typeToSearchText = input<string>('Gõ để tìm kiếm...');
+
+  // ── Cuộn ảo ──────────────────────────────────────────────────────
+  /**
+   * Chỉ vẽ những mục trong tầm nhìn. Danh sách vài nghìn trường/học sinh mà
+   * vẽ hết thì trình duyệt đơ.
+   *
+   * Nguyên lý học từ `ng-select`: biết `itemHeight` cố định thì suy ra được
+   * mục đầu từ `scrollTop`, rồi chèn đệm trên/dưới cho thanh cuộn đúng độ
+   * dài. Không cần `@angular/cdk`.
+   */
+  readonly virtualScroll = input<boolean>(false);
+
+  /** Chiều cao MỘT dòng (px). Phải khớp thật, sai là nhảy chỗ khi cuộn. */
+  readonly itemHeight = input<number>(40);
+
+  /** Vẽ dư bao nhiêu dòng trên/dưới tầm nhìn cho đỡ giật. */
+  readonly bufferAmount = input<number>(4);
+
+  // ── Sự kiện ──────────────────────────────────────────────────────
+  readonly search = output<string>();
+  readonly opened = output<void>();
+  readonly closed = output<void>();
+  readonly cleared = output<void>();
+  readonly added = output<any>();
+  readonly removed = output<any>();
+  readonly selectionChange = output<any>();
+
+  @ContentChild('optionTemplate') optionTemplate?: TemplateRef<any>;
+  @ContentChild('labelTemplate') labelTemplate?: TemplateRef<any>;
+
+  /**
+   * HỘP BỌC của lớp nổi — `appendTo="body"` đẩy chính phần tử này ra `<body>`,
+   * nên nó phải chứa CẢ ô tìm (khi `searchPosition="panel"`) lẫn danh sách.
+   * Trỏ vào riêng listbox thì hai phần tách nhau khi đẩy ra body.
+   */
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** Vùng CUỘN — là thẻ `role="listbox"`, không phải hộp bọc. */
+  private readonly danhSach = viewChild<ElementRef<HTMLElement>>('danhSach');
+  /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
+  private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
+
+  // ── Trạng thái ───────────────────────────────────────────────────
+  readonly isOpen = signal(false);
+  readonly searchQuery = signal('');
+  readonly activeIndex = signal(-1);
+  readonly scrollTop = signal(0);
+  readonly panelHeight = signal(240);
+
+  private readonly uid = `ol-select-${nextSelectId++}`;
+  readonly inputId = computed(() => this.id() || this.uid);
+  readonly helperId = computed(() => `${this.inputId()}-helper`);
+  readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
+  readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
 
   /**
    * Padding trái: 10 khi có icon, 3.5 khi không.
-   * Không dùng [class.ps-3.5] trên template vì Angular cắt phần sau dấu
-   * chấm — nó render ra "ps-3" (12px thay vì 14px).
+   * Không dùng `[class.ps-3.5]` vì Angular cắt phần sau dấu chấm — nó render
+   * ra `ps-3` (12px thay vì 14px).
    */
   readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
-  readonly id = input<string>('');
+
+  private onChange: (val: any) => void = () => {};
+  private onTouched: () => void = () => {};
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly elementRef = inject(ElementRef);
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
+  private daMo = false;
+  private hengio: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    /**
+     * Phát `opened`/`closed` từ MỘT chỗ. `isOpen` được `set()` ở nhiều nơi
+     * (bấm, gõ, chọn, Escape, bấm ra ngoài) — gọi `emit` tại từng nơi thì
+     * chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      if (mo === this.daMo) return;
+      this.daMo = mo;
+      if (mo) this.opened.emit();
+      else this.closed.emit();
+    });
+
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi trong `mo()`/`dong()`: panel chỉ tồn tại
+     * trong DOM khi `@if (isOpen())` đã dựng xong, mà `viewChild` cập nhật
+     * SAU khi `isOpen` đổi. Đọc `panel()` ngay trong `mo()` sẽ ra
+     * `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return; // đã gắn rồi
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Panel ra khỏi cây DOM thì `absolute` không còn neo theo ô nữa —
+      // phải tự định vị. `autoUpdate` bám theo khi trang cuộn hoặc đổi cỡ.
+      const neo = this.elementRef.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      el.style.width = neo.getBoundingClientRect().width + 'px';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neo,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 4, flip: true, shift: true },
+      );
+    });
+
+    this.destroyRef.onDestroy(() => {
+      if (this.hengio) clearTimeout(this.hengio);
+      this.donDepPanel();
+    });
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
+  }
+
+  // ── Số đã lọc sạch ───────────────────────────────────────────────
+  /**
+   * `[minTermLength]="undefined"` (bind vào khoá state chưa có) đè mất giá
+   * trị mặc định, và `x < undefined` ra `NaN` — luôn `false`. Cùng lớp lỗi
+   * BUG-009, nên mọi input số đều đi qua một hàm lọc.
+   */
+  private soDuong(v: unknown, mac: number): number {
+    const n = Math.floor(Number(v));
+    return Number.isFinite(n) && n > 0 ? n : mac;
+  }
+
+  private readonly safeMinTerm = computed(() => this.soDuong(this.minTermLength(), 0));
+  private readonly safeDebounce = computed(() => this.soDuong(this.debounceMs(), 0));
+  private readonly safeItemHeight = computed(() => this.soDuong(this.itemHeight(), 40));
+  private readonly safeBuffer = computed(() => this.soDuong(this.bufferAmount(), 4));
+  readonly safeMaxSelected = computed(() => this.soDuong(this.maxSelectedItems(), 0));
+
+  // ── Đọc nhãn / giá trị của một mục ───────────────────────────────
+  getItemLabel(item: any): string {
+    if (item === null || item === undefined) return '';
+    if (typeof item !== 'object') return `${item}`;
+    return `${item[this.labelKey()] ?? ''}`;
+  }
+
+  getItemValue(item: any): any {
+    if (item === null || item === undefined) return item;
+    if (typeof item !== 'object') return item;
+    const k = this.valueKey();
+    return k in item ? item[k] : item;
+  }
+
+  private bangNhau(a: any, b: any): boolean {
+    if (a === b) return true;
+    if (a === null || b === null || a === undefined || b === undefined) return false;
+    if (typeof a === 'object' && typeof b === 'object') {
+      const k = this.valueKey();
+      if (a[k] !== undefined && b[k] !== undefined) return a[k] === b[k];
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    return false;
+  }
+
+  /**
+   * Giá trị đang chọn, LUÔN trả mảng — template chỉ có một đường đọc.
+   *
+   * CHUỖI RỖNG là CHƯA CHỌN, không phải "đã chọn giá trị rỗng".
+   *
+   * Bản cũ chỉ loại `null`/`undefined`, nên `signal<string>('')` — cách khởi
+   * tạo phổ biến nhất — làm `hasValue()` trả `true`: ô đóng đi vào nhánh "đã
+   * có giá trị" rồi vẽ `<span class="truncate"></span>` RỖNG thay vì
+   * placeholder. Đo trên `/select` ngày 2026-09-18: **6/26 ô chọn** trống
+   * trơn, không chữ không placeholder.
+   *
+   * `0` và `false` thì KHÔNG loại — chúng là giá trị chọn được hợp lệ (mã
+   * lớp 0, cờ bật/tắt). Chỉ `''` mới mơ hồ, và quy ước của các ô nhập là
+   * chuỗi rỗng nghĩa là trống.
+   */
+  readonly selectedValues = computed<any[]>(() => {
+    const v = this.value();
+    if (this.multiple()) return Array.isArray(v) ? v : [];
+    return v === null || v === undefined || v === '' ? [] : [v];
+  });
+
+  isSelected(item: any): boolean {
+    const val = this.getItemValue(item);
+    return this.selectedValues().some((v) => this.bangNhau(v, val));
+  }
+
+  /** Nhãn hiển thị cho một giá trị — tra ngược trong `options`. */
+  getDisplayLabel(val: any): string {
+    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    return found ? this.getItemLabel(found) : `${val ?? ''}`;
+  }
+
+  /** Nhãn của ô khi đơn chọn: có giá trị thì hiện nhãn, không thì để trống. */
+  readonly singleLabel = computed(() => {
+    if (this.multiple()) return '';
+    const v = this.selectedValues()[0];
+    return v === undefined ? '' : this.getDisplayLabel(v);
+  });
+
+  readonly hasValue = computed(() => this.selectedValues().length > 0);
+
+  /**
+   * Mục dữ liệu đang chọn ở chế độ ĐƠN chọn — để ô đóng vẽ được phần đầu
+   * (`icon`/`prefix`) chứ không chỉ có chữ.
+   *
+   * Trả `null` khi đa chọn: ở đó mỗi giá trị đã thành một chip riêng, phần
+   * đầu vẽ trên từng chip chứ không vẽ một lần cho cả ô.
+   */
+  readonly selectedItem = computed(() => {
+    if (this.multiple()) return null;
+    const v = this.selectedValues()[0];
+    if (v === undefined) return null;
+    return this.options().find((o) => this.bangNhau(this.getItemValue(o), v)) ?? null;
+  });
+
+  /** Mục dữ liệu ứng với một giá trị — để chip đa chọn lấy `icon`/`prefix`. */
+  itemCua(val: any): SelectOption | null {
+    return this.options().find((o) => this.bangNhau(this.getItemValue(o), val)) ?? null;
+  }
+
+  /** Mục này có phần đầu (icon hoặc chữ) để vẽ không. */
+  coPhanDau(item: SelectOption | null | undefined): boolean {
+    return !!(item?.icon || item?.prefix);
+  }
+
+  /**
+   * Có mục nào xoá được không — nút "xoá tất cả" neo vào đây chứ không vào
+   * `hasValue()`. Khi mọi mục đã chọn đều `locked`, nút hiện mà bấm không làm
+   * gì: nút chết còn khó hiểu hơn là không có nút.
+   */
+  readonly coTheXoa = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
+
+  /**
+   * Có hiện lối tạo mục mới không.
+   *
+   * Đòi chữ đang gõ KHÔNG trùng nhãn nào đã có (so không phân biệt hoa
+   * thường): còn mục khớp thì người dùng nên chọn mục đó, hiện thêm nút "tạo
+   * mới" cùng tên chỉ làm họ tạo ra bản trùng.
+   */
+  readonly coTheTao = computed(() => {
+    if (!this.allowCreate()) return false;
+    const q = (this.searchQuery() ?? '').trim();
+    if (!q) return false;
+    const thuong = q.toLowerCase();
+    return !this.options().some(
+      (o) => (this.getItemLabel(o) ?? '').trim().toLowerCase() === thuong,
+    );
+  });
+
+  /** Chữ trên nút tạo mới, đã thay `{term}`. */
+  readonly createLabel = computed(() =>
+    this.createText().replace('{term}', (this.searchQuery() ?? '').trim()),
+  );
+
+  /**
+   * Tạo một mục từ chữ đang gõ rồi chọn luôn.
+   *
+   * KHÔNG tự thêm vào `options` — mảng đó thuộc về nơi gọi, component ghi vào
+   * là sửa dữ liệu của người khác. Chỉ đặt giá trị và phát `added`; nơi gọi
+   * nghe `added` rồi tự quyết có đưa vào danh sách hay không.
+   */
+  taoMuc(): void {
+    if (!this.coTheTao() || this.disabled() || this.readonly()) return;
+    const val = (this.searchQuery() ?? '').trim();
+
+    if (this.multiple()) {
+      const hienTai = [...this.selectedValues()];
+      if (hienTai.some((v) => this.bangNhau(v, val))) return;
+      const tran = this.safeMaxSelected();
+      if (tran > 0 && hienTai.length >= tran) return;
+      hienTai.push(val);
+      this.datGiaTri(hienTai);
+    } else {
+      this.datGiaTri(val);
+    }
+    this.added.emit(val);
+    this.searchQuery.set('');
+    if (this.nenDong()) this.dong();
+  }
+
+  // ── Lọc ──────────────────────────────────────────────────────────
+  readonly waitingForTerm = computed(
+    () => this.remoteSearch() && (this.searchQuery() ?? '').trim().length < this.safeMinTerm(),
+  );
+
+  readonly filteredOptions = computed(() => {
+    let list = this.options() || [];
+
+    // Ẩn mục đã chọn — chỉ có nghĩa khi đa chọn, đơn chọn mà ẩn thì ô rỗng
+    // ngay sau khi chọn, người dùng tưởng mất dữ liệu.
+    if (this.hideSelected() && this.multiple()) {
+      list = list.filter((o) => !this.isSelected(o));
+    }
+
+    // LỌC TỪ XA: nơi gọi đã lọc rồi. Lọc lại ở đây cắt mất kết quả hợp lệ —
+    // ví dụ tìm theo mã học sinh trong khi nhãn hiện tên.
+    if (this.remoteSearch()) {
+      return this.waitingForTerm() ? [] : list;
+    }
+
+    const q = (this.searchQuery() ?? '').trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((o) => {
+      const nhan = this.getItemLabel(o).toLowerCase();
+      const phu = `${o?.['subLabel'] ?? ''}`.toLowerCase();
+      return nhan.includes(q) || phu.includes(q);
+    });
+  });
+
+  /**
+   * Danh sách PHẲNG gồm tiêu đề nhóm xen giữa các mục.
+   *
+   * Phẳng chứ không lồng hai vòng lặp: `activeIndex` và id của mục đều đánh
+   * theo chỉ số phẳng; lồng vào thì `$index` reset mỗi nhóm và điều hướng bàn
+   * phím sai hết. Cùng lý do đã ghi ở `ol-autocomplete`.
+   */
+  readonly rows = computed<Dong[]>(() => {
+    const list = this.filteredOptions();
+    const khoa = this.groupBy();
+    const ra: Dong[] = [];
+    let chiSo = 0;
+    let nhomTruoc: string | null = null;
+
+    for (const item of list) {
+      if (khoa) {
+        const ten = `${item?.[khoa] ?? ''}`;
+        if (ten && ten !== nhomTruoc) {
+          // `dauTien` để template biết có kẻ đường ngăn phía trên hay không:
+          // nhóm ĐẦU không có gì ở trên để ngăn, kẻ vào là thừa một vạch sát
+          // mép panel. Tính ở đây chứ không dùng `$first` của `@for` — khi
+          // `virtualScroll` bật, `$first` là dòng đầu của KHUNG NHÌN chứ không
+          // phải của cả danh sách.
+          ra.push({ loai: 'nhom', ten, chiSo: -1, dauTien: nhomTruoc === null });
+          nhomTruoc = ten;
+        }
+      }
+      ra.push({ loai: 'muc', ten: this.getItemLabel(item), item, chiSo: chiSo++ });
+    }
+    return ra;
+  });
+
+  /** Chỉ các dòng CHỌN ĐƯỢC — bàn phím chạy trên danh sách này. */
+  readonly selectableItems = computed(() => this.filteredOptions());
+
+  /**
+   * Chỉ số của mục ĐANG CHỌN trong danh sách đã lọc — điểm nhảy tới khi mở
+   * panel. Chưa chọn gì, hoặc mục đang chọn đã bị lọc/ẩn mất, thì về mục đầu.
+   *
+   * Đa chọn: lấy mục chọn ĐẦU TIÊN còn nhìn thấy. `hideSelected` ẩn hết mục
+   * đã chọn nên ở đó luôn rơi về 0 — đúng, vì không còn mục nào để nhảy tới.
+   */
+  private chiSoMucDangChon(): number {
+    const ds = this.selectableItems();
+    if (!ds.length) return -1;
+    const daChon = this.selectedValues();
+    if (!daChon.length) return 0;
+    const i = ds.findIndex((item) => daChon.some((v) => this.bangNhau(v, this.getItemValue(item))));
+    return i >= 0 ? i : 0;
+  }
+
+  // ── Cuộn ảo ──────────────────────────────────────────────────────
+  /**
+   * Khoảng dòng thật sự được vẽ. Nguyên lý lấy từ `ng-select`:
+   * `scrollTop / itemHeight` cho mục đầu trong tầm nhìn, cộng thêm số dòng
+   * lọt màn hình và vùng đệm hai đầu.
+   *
+   * Tắt `virtualScroll` thì trả trọn danh sách — không có nhánh thứ hai nào
+   * trong template.
+   */
+  readonly viewport = computed(() => {
+    const tat = this.rows();
+    if (!this.virtualScroll()) return { rows: tat, dauPad: 0, cuoiPad: 0 };
+
+    const h = this.safeItemHeight();
+    const buf = this.safeBuffer();
+    const trongTam = Math.ceil(this.panelHeight() / h);
+    const dauTho = Math.floor(this.scrollTop() / h);
+
+    const dau = Math.max(0, dauTho - buf);
+    const cuoi = Math.min(tat.length, dauTho + trongTam + buf);
+
+    return {
+      rows: tat.slice(dau, cuoi),
+      // Đệm giả để thanh cuộn dài đúng như khi vẽ hết.
+      dauPad: dau * h,
+      cuoiPad: Math.max(0, (tat.length - cuoi) * h),
+    };
+  });
+
+  onPanelScroll(e: Event): void {
+    if (!this.virtualScroll()) return;
+    const el = e.target as HTMLElement;
+    this.scrollTop.set(el.scrollTop);
+    this.panelHeight.set(el.clientHeight);
+  }
+
+  // ── Mở / đóng ────────────────────────────────────────────────────
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(e: MouseEvent): void {
+    if (!this.elementRef.nativeElement.contains(e.target)) {
+      this.dong();
+    }
+  }
+
+  toggle(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isOpen() ? this.dong() : this.mo();
+  }
+
+  mo(): void {
+    if (this.disabled() || this.readonly()) return;
+    this.isOpen.set(true);
+
+    // Mở panel thì nhảy tới MỤC ĐANG CHỌN, không phải mục đầu.
+    //
+    // Bản cũ luôn đặt `0`, nên đang chọn "Hoá học" mà mở ra lại thấy "Toán
+    // học" tô sáng — người dùng tưởng mình đang ở mục đó, bấm Enter là chọn
+    // nhầm. Đo trên `/select` ngày 2026-09-18: chọn "Hoá học" rồi mở lại,
+    // nền xám nằm ở "Toán học" trong khi dấu ✓ ở "Hoá học".
+    //
+    // Đa chọn thì nhảy tới mục chọn ĐẦU TIÊN; chưa chọn gì thì về mục đầu.
+    this.activeIndex.set(this.chiSoMucDangChon());
+
+    // `searchPosition="panel"`: ô tìm nằm trong panel nên phải CHỦ ĐỘNG đưa
+    // focus vào, không thì người dùng gõ mà chữ không vào đâu cả. Lối
+    // `'inline'` không cần: ô nhập thay chỗ nhãn ngay trên phần tử đang focus.
+    //
+    // `setTimeout` vì `@if (isOpen())` chưa dựng xong DOM ở thời điểm này —
+    // `viewChild` còn trả `undefined`.
+    if (this.searchable() && this.searchPosition() === 'panel') {
+      setTimeout(() => this.oTimPanel()?.nativeElement?.focus());
+    }
+
+    // Kéo mục đang chọn vào TẦM NHÌN. Đánh dấu thôi chưa đủ: danh sách dài
+    // thì mục đó nằm ngoài khung, người dùng vẫn thấy đầu danh sách.
+    // `setTimeout` vì `@if (isOpen())` chưa dựng xong panel ở thời điểm này.
+    const i = this.activeIndex();
+    if (i >= 0) setTimeout(() => this.cuonToiMuc(i));
+  }
+
+  dong(): void {
+    if (!this.isOpen()) return;
+    this.isOpen.set(false);
+    this.activeIndex.set(-1);
+    this.searchQuery.set('');
+    this.onTouched();
+  }
+
+  // ── Tìm kiếm ─────────────────────────────────────────────────────
+  onSearchInput(val: string): void {
+    this.searchQuery.set(val);
+    this.activeIndex.set(0);
+    this.scrollTop.set(0);
+    this.phatSearch(val);
+  }
+
+  /**
+   * Phát `search` có GỠ NẢY. Gõ "nguyễn văn a" là 12 phím — không gỡ nảy thì
+   * 12 lượt gọi API, mà chỉ lượt cuối có ích.
+   */
+  private phatSearch(val: string): void {
+    if (this.hengio) {
+      clearTimeout(this.hengio);
+      this.hengio = null;
+    }
+    const term = (val ?? '').trim();
+    if (term.length < this.safeMinTerm()) return;
+
+    const cho = this.safeDebounce();
+    if (cho <= 0) {
+      this.search.emit(term);
+      return;
+    }
+    this.hengio = setTimeout(() => {
+      this.hengio = null;
+      this.search.emit(term);
+    }, cho);
+  }
+
+  // ── Chọn ─────────────────────────────────────────────────────────
+  /** Đơn chọn đóng sau khi chọn, đa chọn thì không — trừ khi nơi gọi chốt khác. */
+  private nenDong(): boolean {
+    const chot = this.closeOnSelect();
+    return chot === null ? !this.multiple() : chot;
+  }
+
+  selectItem(item: any): void {
+    if (item?.disabled || this.disabled() || this.readonly()) return;
+    const val = this.getItemValue(item);
+
+    if (this.multiple()) {
+      const hienTai = [...this.selectedValues()];
+      const idx = hienTai.findIndex((v) => this.bangNhau(v, val));
+
+      if (idx >= 0) {
+        // Bấm lại mục ĐÃ chọn là bỏ chọn — nhưng mục khoá thì không. Thiếu
+        // nhánh này thì `locked` chỉ chặn được chip, người dùng vẫn bấm vào
+        // dòng trong danh sách để gỡ.
+        if (item?.['locked']) return;
+        hienTai.splice(idx, 1);
+        this.datGiaTri(hienTai);
+        this.removed.emit(val);
+      } else {
+        // Chạm trần thì KHÔNG thêm và cũng không phát sự kiện — nơi gọi không
+        // phải tự kiểm lại.
+        const tran = this.safeMaxSelected();
+        if (tran > 0 && hienTai.length >= tran) return;
+        hienTai.push(val);
+        this.datGiaTri(hienTai);
+        this.added.emit(val);
+      }
+    } else {
+      this.datGiaTri(val);
+      this.added.emit(val);
+    }
+
+    if (this.nenDong()) this.dong();
+    else this.searchQuery.set('');
+  }
+
+  /**
+   * Mục này có bị khoá không gỡ không.
+   *
+   * Chặn ở ĐÂY chứ không chỉ ẩn nút × trong template: Backspace cũng gọi
+   * `removeValue`, ẩn nút mà không chặn hàm thì gõ Backspace vẫn gỡ được —
+   * khoá chỉ có tác dụng với chuột.
+   */
+  isLocked(val: any): boolean {
+    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    return !!found?.['locked'];
+  }
+
+  removeValue(val: any, e: Event): void {
+    e.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    if (this.isLocked(val)) return;
+    const con = this.selectedValues().filter((v) => !this.bangNhau(v, val));
+    this.datGiaTri(this.multiple() ? con : null);
+    this.removed.emit(val);
+  }
+
+  clear(e: Event): void {
+    e.stopPropagation();
+    if (this.disabled() || this.readonly()) return;
+    // GIỮ LẠI mục khoá — nút "xoá tất cả" mà gỡ được chúng thì `locked` vô
+    // nghĩa, người dùng chỉ cần bấm một nút là lách qua.
+    const giuLai = this.multiple() ? this.selectedValues().filter((v) => this.isLocked(v)) : [];
+    this.datGiaTri(this.multiple() ? giuLai : null);
+    this.searchQuery.set('');
+    this.cleared.emit();
+  }
+
+  private datGiaTri(v: any): void {
+    this.value.set(v);
+    this.onChange(v);
+    this.onTouched();
+    this.selectionChange.emit(v);
+  }
+
+  // ── Bàn phím ─────────────────────────────────────────────────────
+  onKeyDown(e: KeyboardEvent): void {
+    if (this.disabled() || this.readonly()) return;
+    const ds = this.selectableItems();
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (!this.isOpen()) return this.mo();
+        this.diChuyen(1, ds.length);
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (!this.isOpen()) return this.mo();
+        this.diChuyen(-1, ds.length);
+        break;
+      case 'Enter':
+        if (!this.isOpen()) {
+          e.preventDefault();
+          return this.mo();
+        }
+        e.preventDefault();
+        {
+          const item = ds[this.activeIndex()];
+          if (item) this.selectItem(item);
+          // Không mục nào khớp mà `allowCreate` bật thì Enter tạo mục mới.
+          // Đặt SAU nhánh chọn: còn mục khớp thì Enter phải chọn mục đó, tạo
+          // mới chỉ là đường lui khi lọc ra rỗng.
+          else if (this.coTheTao()) this.taoMuc();
+        }
+        break;
+      case 'Escape':
+        if (this.isOpen()) {
+          e.preventDefault();
+          this.dong();
+        }
+        break;
+      case 'Backspace':
+        // Ô tìm còn chữ thì Backspace là xoá chữ, không phải gỡ thẻ.
+        if (this.multiple() && !this.searchQuery() && this.selectedValues().length) {
+          const cuoi = this.selectedValues()[this.selectedValues().length - 1];
+          this.removeValue(cuoi, e);
+        }
+        break;
+      case ' ':
+        // Space MỞ danh sách chỉ khi KHÔNG tìm kiếm được — nếu không thì nó là
+        // một ký tự hợp lệ trong từ khoá.
+        if (!this.isOpen() && !this.searchable()) {
+          e.preventDefault();
+          this.mo();
+        }
+        break;
+    }
+  }
+
+  private diChuyen(huong: 1 | -1, tong: number): void {
+    if (!tong) return;
+    let i = this.activeIndex();
+    // Vòng qua mục bị vô hiệu, dừng khi quay đủ một vòng để không lặp vô tận.
+    for (let d = 0; d < tong; d++) {
+      i = (i + huong + tong) % tong;
+      if (!this.selectableItems()[i]?.disabled) break;
+    }
+    this.activeIndex.set(i);
+    this.cuonToiMuc(i);
+  }
+
+  /**
+   * Kéo mục đang đánh dấu vào tầm nhìn.
+   *
+   * Cuộn ảo thì KHÔNG dùng `scrollIntoView` được — mục có thể chưa được vẽ.
+   * Tính thẳng `chiSo * itemHeight` mới đúng.
+   */
+  private cuonToiMuc(i: number): void {
+    // Vùng cuộn là thẻ `role="listbox"`, KHÔNG phải hộp bọc `#panel` — hộp bọc
+    // có `overflow: hidden` nên `scrollTop` của nó luôn bằng 0.
+    const el = this.danhSach()?.nativeElement;
+    if (!el) return;
+
+    if (this.virtualScroll()) {
+      const h = this.safeItemHeight();
+      const dong = this.rows().findIndex((r) => r.loai === 'muc' && r.chiSo === i);
+      if (dong < 0) return;
+      const top = dong * h;
+      if (top < el.scrollTop) el.scrollTop = top;
+      else if (top + h > el.scrollTop + el.clientHeight) el.scrollTop = top + h - el.clientHeight;
+      return;
+    }
+
+    const muc = el.querySelector(`[data-chi-so="${i}"]`) as HTMLElement | null;
+    // jsdom KHÔNG cài `scrollIntoView` — kiểm kiểu hàm chứ không bọc `try`,
+    // vì `try` sẽ nuốt luôn lỗi thật trên trình duyệt.
+    if (typeof muc?.scrollIntoView === 'function') muc.scrollIntoView({ block: 'nearest' });
+  }
+
+  optionId(i: number): string {
+    return `${this.listboxId()}-option-${i}`;
+  }
+
+  readonly activeOptionId = computed(() => {
+    const i = this.activeIndex();
+    return i >= 0 ? this.optionId(i) : null;
+  });
+
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  writeValue(val: any): void {
+    this.value.set(val);
+  }
+
+  registerOnChange(fn: (val: any) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

@@ -12,29 +12,56 @@
       </label>
     </div>
   }
-  <div class="relative flex items-center w-full">
+
+  <div class="relative w-full">
     @if (leftIcon()) {
       <div
-        class="absolute inset-y-0 inset-s-0 flex items-center ps-3.5 pointer-events-none text-body-subtle"
+        class="absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3.5 pointer-events-none text-body-subtle"
       >
         <ng-content select="[leftIcon]" />
       </div>
     }
-    <select
+
+    <!--
+      Ô ĐIỀU KHIỂN — giữ NGUYÊN bảng class của bản `<select>` cũ để giao diện
+      Figma không đổi một pixel: cùng viền, nền, bo góc, thang cỡ (h-9/h-10/h-12)
+      và cùng bảng màu theo `state`.
+
+      `dark:focus:ring-brand-950` GIỮ bậc số: `brand` là bảng Figma CÓ nên bậc
+      số hợp lệ, còn `ring-brand-softer` (token duy nhất trỏ brand-950 ở chế độ
+      tối) chưa nơi nào dùng nên Tailwind không sinh CSS — thay vào là class
+      CHẾT mà build vẫn xanh (đo 2026-09-15).
+
+      Khác bản cũ ở chỗ đây là `<div role="combobox">` chứ không phải `<select>`
+      gốc: thẻ gốc không cho tìm kiếm, đa chọn hay tự vẽ từng dòng.
+    -->
+    <div
       [id]="inputId()"
+      role="combobox"
+      tabindex="0"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-activedescendant]="activeOptionId()"
       [attr.aria-invalid]="ariaInvalid()"
       [attr.aria-describedby]="describedBy()"
-      [disabled]="disabled()"
-      [(ngModel)]="value"
-      class="block w-full border shadow-xs outline-none appearance-none cursor-pointer pe-10 font-normal"
+      [attr.aria-required]="required() ? 'true' : null"
+      [attr.aria-disabled]="disabled() ? 'true' : null"
+      aria-haspopup="listbox"
+      (click)="toggle()"
+      (keydown)="onKeyDown($event)"
+      class="relative flex w-full items-center gap-1.5 border shadow-xs outline-none pe-10 font-normal"
       [class.border-default-medium]="state() === 'default' || disabled()"
       [class.rounded-base]="true"
       [class]="paddingStartClass()"
-      [class.h-9]="size() === 'sm'"
-      [class.text-sm]="size() === 'sm' || size() === 'md'"
-      [class.h-10]="size() === 'md'"
-      [class.h-12]="size() === 'lg'"
-      [class.text-base]="size() === 'lg'"
+      [class.flex-wrap]="multiple()"
+      [class.content-center]="multiple()"
+      [class.py-1]="multiple()"
+      [class.min-h-9]="resolvedSize() === 'sm'"
+      [class.min-h-10]="resolvedSize() === 'base'"
+      [class.min-h-12]="resolvedSize() === 'lg'"
+      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+      [class.text-base]="resolvedSize() === 'lg'"
+      [class.cursor-pointer]="!disabled() && !readonly()"
       [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
       [class.text-body]="state() === 'default' && !disabled()"
       [class.focus:border-brand]="state() === 'default' && !disabled()"
@@ -55,21 +82,361 @@
       [class.text-fg-disabled]="disabled()"
       [class.cursor-not-allowed]="disabled()"
     >
-      @if (options().length > 0) {
-        @for (opt of options(); track opt.value) {
-          <option [value]="opt.value" [disabled]="opt.disabled">{{ opt.label }}</option>
+      <!-- Thẻ của các giá trị đã chọn (đa chọn) -->
+      @if (multiple()) {
+        @for (val of selectedValues(); track val) {
+          <!-- `h-6` cố định: để thẻ co theo chữ thì mỗi thẻ cao một kiểu và ô
+               bị đẩy theo thẻ cao nhất. Cùng cách đã chốt ở `ol-autocomplete`. -->
+          <!-- Chip khoá dùng bảng màu TRUNG TÍNH: mất nút × là dấu hiệu quá
+               nhẹ, người dùng tưởng nút chưa hiện. Đổi màu cho thấy ngay đây
+               là loại chip khác. -->
+          <span
+            class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
+            [class.border-brand-subtle]="!isLocked(val)"
+            [class.bg-brand-softer]="!isLocked(val)"
+            [class.text-fg-brand-strong]="!isLocked(val)"
+            [class.border-default]="isLocked(val)"
+            [class.bg-neutral-tertiary]="isLocked(val)"
+            [class.text-body]="isLocked(val)"
+          >
+            @if (isLocked(val)) {
+              <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
+            } @else if (itemCua(val)?.icon) {
+              <ol-icon [name]="$any(itemCua(val)).icon" size="xs" class="shrink-0" />
+            } @else if (itemCua(val)?.prefix) {
+              <span class="shrink-0 text-2xs font-semibold tabular-nums">{{
+                itemCua(val)?.prefix
+              }}</span>
+            }
+            <span>{{ getDisplayLabel(val) }}</span>
+            @if (!disabled() && !readonly() && !isLocked(val)) {
+              <button
+                type="button"
+                (click)="removeValue(val, $event)"
+                [attr.aria-label]="'Gỡ ' + getDisplayLabel(val)"
+                class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+              >
+                <ol-icon name="close" size="xs" />
+              </button>
+            }
+          </span>
         }
-      } @else {
-        <ng-content />
       }
-    </select>
-    <!-- Chevron Down Icon -->
-    <div
-      class="absolute inset-y-0 inset-e-0 flex items-center pe-3.5 pointer-events-none text-body-subtle"
-    >
-      <ol-icon name="chevron-down" size="sm" />
+
+      <!--
+        PHẦN CỐ ĐỊNH của ô đóng — icon và nhãn LUÔN hiện, dù đã chọn hay chưa,
+        dù danh sách đang mở hay đóng. Chỉ phần GIÁ TRỊ bên phải mới đổi.
+
+        Đặt NGOÀI cả ba nhánh dưới (ô tìm / nhãn đã chọn / placeholder) chính
+        là điều làm nó cố định — nằm trong nhánh nào thì nó biến mất ở hai
+        nhánh kia.
+
+        Khác `icon` của MỤC: cái đó đổi theo mục đang chọn. Khai cả hai thì
+        `triggerIcon` thắng, vì nhãn cố định mà nhảy theo mục thì hết cố định.
+      -->
+      @if (triggerIcon()) {
+        <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 text-body-subtle" />
+      }
+      @if (triggerLabel()) {
+        <span class="shrink-0 text-sm font-medium text-body">{{ triggerLabel() }}</span>
+      }
+
+      <!--
+        Ô GÕ TÌM chỉ hiện khi danh sách ĐANG MỞ. Đóng lại thì hiện nhãn tĩnh —
+        nếu để ô nhập luôn đó, người dùng tưởng gõ thẳng vào được, mà giá trị
+        lại không đổi theo chữ họ gõ.
+      -->
+      @if (searchable() && isOpen() && searchPosition() === 'inline') {
+        <input
+          type="text"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchInput($event)"
+          (click)="$event.stopPropagation()"
+          [placeholder]="searchPlaceholder()"
+          [attr.aria-label]="searchPlaceholder()"
+          autocomplete="off"
+          class="min-w-0 flex-1 border-none bg-transparent p-0 text-inherit outline-none placeholder:text-body-subtle"
+        />
+      } @else if (!multiple() && hasValue()) {
+        @if (labelTemplate) {
+          <ng-container
+            *ngTemplateOutlet="labelTemplate; context: { $implicit: selectedValues()[0] }"
+          />
+        } @else {
+          <!-- Ô đóng hiện CẢ phần đầu của mục đang chọn, không chỉ chữ — đây
+               là điểm khác của combobox reui so với ô chọn thường. -->
+          @if (selectedItem()?.icon && !triggerIcon()) {
+            <ol-icon
+              [name]="$any(selectedItem()).icon"
+              size="sm"
+              class="shrink-0"
+              [class]="selectedItem()?.prefixClass || ''"
+            />
+          } @else if (selectedItem()?.prefix && !triggerIcon()) {
+            <span
+              class="shrink-0 text-2xs font-semibold tabular-nums"
+              [class]="selectedItem()?.prefixClass || 'text-body-subtle'"
+              >{{ selectedItem()?.prefix }}</span
+            >
+          }
+          <span class="truncate">{{ singleLabel() }}</span>
+        }
+      } @else if (!hasValue()) {
+        <span class="truncate text-body-subtle">{{ placeholder() }}</span>
+      }
+
+      <!--
+        MỘT ô điều khiển, ĐỔI VAI theo trạng thái — không xếp cạnh nhau.
+        Bản đầu của tôi để nút xoá và `chevron-down` CÙNG hiện: đo 2026-09-17
+        trên `/forms` đếm **2 icon bên phải ở MỌI trạng thái**, kể cả khi danh
+        sách đang mở. Cụm bên phải chật, hai icon 16px chen nhau trông rối.
+
+        `ol-autocomplete` đã chốt lối này từ trước (ô `w-7` đổi vai
+        spinner / xoá / chevron); `ol-select` phải theo cho nhất quán.
+
+        Ô rộng CỐ ĐỊNH để khung không nhảy mỗi lần icon đổi vai.
+
+        ĐỆM PHẢI là BẮT BUỘC, không phải trang trí: cụm này `absolute` nên BUNG
+        KHỎI LUỒNG, không hưởng `px-3.5` của khung như `ol-autocomplete` (cái
+        đó dùng `ms-auto`, vẫn nằm trong luồng). Bản đầu chỉ có `w-7` — đo
+        2026-09-17 ra icon cách mép phải **3px**, dính sát lề.
+
+        Figma `ol-select` Type=Default: icon `angle-down` cách mép phải **12px**.
+        Con số `pe-2` (8px) trông có vẻ hụt, nhưng nút xoá là `size-6` (24px)
+        bọc icon 16px nên dư 4px mỗi bên — 8 + 4 = 12px tới SVG thật. Đo bằng
+        mép SVG chứ không mép nút, vì mắt người nhìn thấy SVG.
+
+        `justify-end` chứ không `justify-center`: căn giữa thì icon trôi theo
+        bề rộng ô, đổi `w-*` là lệch lại.
+      -->
+      <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
+        @if (loading()) {
+          <ol-spinner size="xs" color="brand" />
+        } @else if (clearable() && coTheXoa() && !disabled() && !readonly()) {
+          <button
+            type="button"
+            (click)="clear($event)"
+            aria-label="Xoá lựa chọn"
+            class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
+          >
+            <ol-icon name="close" size="sm" />
+          </button>
+        } @else {
+          <ol-icon
+            name="chevron-down"
+            size="sm"
+            class="pointer-events-none shrink-0 text-body-subtle transition-transform"
+            [class.rotate-180]="isOpen()"
+          />
+        }
+      </div>
     </div>
+
+    <!--
+      DANH SÁCH. Token đọc thẳng từ Figma `ol-autocomplete-menu` (#1149:53147),
+      biến thể `Type=Default` — đó là dropdown chuẩn của design system:
+
+        bo góc  12px            -> rounded-md
+        đệm      8px            -> p-2         (trước là p-1.5 = 6px)
+        nền     bg-neutral-primary-medium      (trước là bg-neutral-primary)
+        viền    border-default-medium          (trước là border-default)
+
+      Hai token nền/viền TRÙNG NHAU ở chế độ sáng (#ffffff / #e5e7eb) nên đổi
+      hay không nhìn cũng thế — nhưng CHẾ ĐỘ TỐI thì khác hẳn:
+
+        bg-primary        gray-950  ← đang dùng, gần đen, panel CHÌM vào nền
+        bg-primary-medium gray-800  ← Figma, panel nổi lên
+        border-default        gray-800
+        border-default-medium gray-700
+
+      Đây đúng loại lỗi chỉ lộ ở chế độ tối mà chế độ sáng không bao giờ thấy.
+    -->
+    @if (isOpen()) {
+      <!--
+        Ô TÌM Ở ĐẦU PANEL (`searchPosition="panel"`).
+        Đặt NGOÀI thẻ `role="listbox"`: một `<input>` nằm trong listbox là sai
+        ARIA — mọi con của listbox phải là `option` hoặc `group`. Đây là lối
+        `ol-command` và combobox của reui dùng.
+      -->
+      <!--
+        HỘP BỌC mang `#panel` và `position: absolute`.
+
+        `#panel` phải ở ĐÂY chứ không ở thẻ `role="listbox"`: `appendTo="body"`
+        đẩy chính phần tử `#panel` ra `<body>`. Để nó ở listbox thì ô tìm ở lại
+        trong cây DOM cũ còn danh sách bay đi — hộp thoại vỡ làm đôi.
+      -->
+      <div
+        #panel
+        class="absolute z-dropdown mt-1 w-full overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg"
+      >
+        @if (searchable() && searchPosition() === 'panel') {
+          <div class="border-b border-default-subtle p-2">
+            <!-- Icon/chữ đứng đầu ô TÌM — của việc TÌM, không phải của mục
+                 đang chọn. Bọc trong khung có viền để icon nằm TRONG ô, không
+                 đứng rời bên ngoài như một nhãn. -->
+            <div
+              class="flex items-center gap-2 rounded border border-default bg-neutral-primary px-2.5 py-1.5 focus-within:border-brand"
+            >
+              @if (searchIcon()) {
+                <ol-icon [name]="searchIcon()" size="sm" class="shrink-0 text-body-subtle" />
+              } @else if (searchPrefix()) {
+                <span class="shrink-0 text-xs font-medium text-body-subtle">{{
+                  searchPrefix()
+                }}</span>
+              }
+              <input
+                #oTimPanel
+                type="text"
+                [ngModel]="searchQuery()"
+                (ngModelChange)="onSearchInput($event)"
+                (click)="$event.stopPropagation()"
+                (keydown)="onKeyDown($event)"
+                [placeholder]="searchPlaceholder()"
+                [attr.aria-label]="searchPlaceholder()"
+                [attr.aria-controls]="listboxId()"
+                autocomplete="off"
+                class="w-full min-w-0 border-none bg-transparent p-0 text-sm outline-none placeholder:text-body-subtle"
+              />
+            </div>
+          </div>
+        }
+        <div
+          #danhSach
+          role="listbox"
+          [id]="listboxId()"
+          [attr.aria-multiselectable]="multiple() ? 'true' : null"
+          (scroll)="onPanelScroll($event)"
+          class="max-h-60 overflow-y-auto p-2"
+        >
+          @if (waitingForTerm()) {
+            <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
+               chưa tìm gì cả. Cùng lối `typeToSearchText` của ng-select. -->
+            <div class="p-3 text-center text-sm text-body-subtle">{{ typeToSearchText() }}</div>
+          } @else if (rows().length === 0) {
+            <div class="p-3 text-center text-sm text-body-subtle">
+              <p>{{ emptyText() }}</p>
+              @if (coTheTao()) {
+                <button
+                  type="button"
+                  (click)="taoMuc()"
+                  class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
+                >
+                  <ol-icon name="plus" size="xs" />
+                  <span>{{ createLabel() }}</span>
+                </button>
+              }
+            </div>
+          } @else {
+            <!-- Đệm trên: giữ thanh cuộn dài đúng như khi vẽ hết danh sách. -->
+            @if (viewport().dauPad > 0) {
+              <div [style.height.px]="viewport().dauPad" aria-hidden="true"></div>
+            }
+
+            @for (row of viewport().rows; track row.loai + '-' + row.chiSo + '-' + row.ten) {
+              @if (row.loai === 'nhom') {
+                <!-- `dauTien` tính khi dựng danh sách, KHÔNG dùng `$first` của
+                   `@for`: khi `virtualScroll` bật, `$first` là dòng đầu của
+                   khung nhìn nên cuộn xuống là mất đường ngăn. -->
+                @if (groupSeparator() && !row.dauTien) {
+                  <div role="presentation" class="my-1 border-t border-default-subtle"></div>
+                }
+                <div
+                  role="presentation"
+                  class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
+                >
+                  {{ row.ten }}
+                </div>
+              } @else {
+                <!--
+                `rounded-sm` (6px) chứ không `rounded-md` (12px): Figma vẽ
+                `ol-autocomplete-item` bo **8px**, mà thang token của lib không
+                có bậc 8 (xs 4 · sm 6 · md/base 12 · lg 16). Lấy bậc GẦN NHẤT
+                thay vì viết `rounded-[8px]` — giá trị thô nằm ngoài hệ token
+                thì đổi theme không theo được.
+
+                `ol-dropdown-item` cũng đã chốt `rounded-sm` cho mục menu, nên
+                đây còn là giữ nhất quán trong lib.
+              -->
+                <div
+                  role="option"
+                  [id]="optionId(row.chiSo)"
+                  [attr.data-chi-so]="row.chiSo"
+                  [attr.aria-selected]="isSelected(row.item)"
+                  [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
+                  (click)="selectItem(row.item); $event.stopPropagation()"
+                  [style.height.px]="virtualScroll() ? itemHeight() : null"
+                  class="flex items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                  [class.cursor-pointer]="!row.item?.disabled"
+                  [class.cursor-not-allowed]="row.item?.disabled"
+                  [class.bg-neutral-tertiary-medium]="
+                    activeIndex() === row.chiSo && !row.item?.disabled
+                  "
+                  [class.hover:bg-neutral-tertiary-medium]="
+                    !row.item?.disabled && activeIndex() !== row.chiSo
+                  "
+                  [class.text-heading]="isSelected(row.item) || activeIndex() === row.chiSo"
+                  [class.hover:text-heading]="!row.item?.disabled"
+                  [class.font-medium]="isSelected(row.item)"
+                  [class.text-body]="!isSelected(row.item) && activeIndex() !== row.chiSo"
+                  [class.text-fg-disabled]="row.item?.disabled"
+                >
+                  @if (optionTemplate) {
+                    <ng-container
+                      *ngTemplateOutlet="optionTemplate; context: { $implicit: row.item }"
+                    />
+                  } @else {
+                    <!-- Phần đầu: `icon` ưu tiên, không có thì `prefix` (chữ).
+                       `prefixClass` nhận CLASS chứ không nhận mã màu — mã màu
+                       cứng không đổi theo theme và theo chế độ tối. -->
+                    @if (row.item?.icon) {
+                      <ol-icon
+                        [name]="row.item.icon"
+                        size="sm"
+                        class="shrink-0"
+                        [class]="row.item.prefixClass || ''"
+                      />
+                    } @else if (row.item?.prefix) {
+                      <span
+                        class="shrink-0 text-2xs font-semibold tabular-nums"
+                        [class]="row.item.prefixClass || 'text-body-subtle'"
+                        >{{ row.item.prefix }}</span
+                      >
+                    }
+                    <span class="min-w-0 flex-1 truncate">{{ row.ten }}</span>
+                  }
+                  @if (isSelected(row.item)) {
+                    <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
+                  }
+                </div>
+              }
+            }
+
+            <!-- Đệm dưới — xem lý do ở đệm trên. -->
+            @if (viewport().cuoiPad > 0) {
+              <div [style.height.px]="viewport().cuoiPad" aria-hidden="true"></div>
+            }
+
+            <!-- Danh sách CÒN mục nhưng chữ đang gõ chưa trùng nhãn nào: vẫn phải
+               cho tạo. Ví dụ đã có "Toán 10" mà người dùng gõ "Toán 11" —
+               nhánh rỗng ở trên không chạy vì bộ lọc vẫn ra một mục. -->
+            @if (coTheTao()) {
+              <div class="mt-1 border-t border-default-subtle p-2">
+                <button
+                  type="button"
+                  (click)="taoMuc()"
+                  class="inline-flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-softer"
+                >
+                  <ol-icon name="plus" size="xs" class="shrink-0" />
+                  <span class="truncate">{{ createLabel() }}</span>
+                </button>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
   </div>
+
   @if (helperText()) {
     <p
       class="mt-1.5 text-xs"

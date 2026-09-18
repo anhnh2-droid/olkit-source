@@ -302,7 +302,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       const tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-white')).toBe(true);
+      expect(tooltip?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(tooltip?.classList.contains('text-heading')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
     });
@@ -617,7 +617,7 @@ describe('OlTooltipDirective', () => {
       fixture.detectChanges();
 
       tooltip = document.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-white')).toBe(true);
+      expect(tooltip?.classList.contains('bg-neutral-primary')).toBe(true);
     });
   });
 });

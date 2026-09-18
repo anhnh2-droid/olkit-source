@@ -38,7 +38,7 @@ export class AutocompleteDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Gõ để tìm…', default: '' },
-    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
     {
       name: 'state',
       type: 'select',
@@ -70,6 +70,33 @@ export class AutocompleteDocComponent {
     { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
     { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
     { name: 'groupBy', type: 'text', value: '', default: '' },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Ngừng tự lọc, chỉ phát (search) để nơi gọi tự tìm qua API',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      value: 0,
+      default: 0,
+      hint: 'Số ký tự tối thiểu mới phát (search)',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      value: 300,
+      default: 300,
+      hint: 'Chờ ngừng gõ bao lâu mới phát (search)',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'text',
+      value: 'Gõ để tìm kiếm...',
+      default: 'Gõ để tìm kiếm...',
+    },
   ];
 
   /**
@@ -90,7 +117,7 @@ export class AutocompleteDocComponent {
     { label: 'Vật lí', value: 'li' },
   ];
 
-  readonly matrixSizes = ['sm', 'md', 'lg'];
+  readonly matrixSizes = ['sm', 'base', 'lg'];
   readonly matrixStates = ['default', 'error', 'success'];
 
   readonly acStateHints: Record<string, string> = {
@@ -199,9 +226,9 @@ export class MyAutocompleteComponent {
   [options]="subjectList"
   [(value)]="selectedSubject"
   placeholder="Nhập tên môn học..."
-/>`;
+/>
 
-  readonly multiHtml = `<!-- Autocomplete Đa chọn (Multi-select dạng Tag Chips) -->
+<!-- Autocomplete Đa chọn (Multi-select dạng Tag Chips) -->
 <ol-autocomplete
   label="Chọn danh sách môn học"
   [options]="subjectList"
@@ -209,6 +236,10 @@ export class MyAutocompleteComponent {
   [multiple]="true"
   placeholder="Chọn thêm môn..."
 />`;
+
+  // `multiHtml` đã GỘP vào `singleHtml`: demo 1 tên "Đơn Chọn & Đa Chọn"
+  // dựng CẢ HAI, nhưng `doc-example` nhận đúng MỘT `htmlCode` nên nửa đa
+  // chọn không bao giờ hiện cho người đọc copy.
 
   readonly customHtml = `<!-- Autocomplete Template Giàu Thông Tin (Avatar + Email + Role) -->
 <ol-autocomplete
@@ -277,8 +308,8 @@ export class MyAutocompleteComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích cỡ ô nhập: sm (32px), md (40px), lg (48px).',
     },
     {
@@ -305,6 +336,92 @@ export class MyAutocompleteComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác người dùng.',
     },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Chỉ đọc — vẫn chọn được bằng bàn phím nhưng không gõ sửa được, khác `disabled`.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Đánh dấu trường bắt buộc cho form và trình đọc màn hình.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện dấu sao đỏ cạnh nhãn. Tách khỏi `required` để dùng được riêng.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng gợi ý dưới ô nhập. Bị `errorText` che khi có lỗi.',
+    },
+    {
+      name: 'errorText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng báo lỗi dưới ô nhập, ưu tiên hơn `helperText`.',
+    },
+    {
+      name: 'id',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'emptyText',
+      type: 'input<string>',
+      default: "'Không tìm thấy kết quả phù hợp'",
+      description: 'Chữ hiện trong danh sách khi không còn gợi ý nào khớp.',
+    },
+    {
+      name: 'groupBy',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên khoá để gom gợi ý thành nhóm, chèn tiêu đề giữa danh sách. Bỏ trống thì không gom.',
+    },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Lọc TỪ XA. Bật lên thì component ngừng tự lọc options — nó chỉ phát (search) và hiển thị đúng những gì bạn truyền lại vào options. Dùng khi danh sách đến từ API.',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      default: '0',
+      description:
+        'Số ký tự tối thiểu mới phát (search). Chưa đủ thì danh sách để trống và hiện typeToSearchText.',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      default: '300',
+      description:
+        'Chờ ngừng gõ bao lâu (ms) mới phát (search) — gõ 12 phím chỉ gọi API một lần. Đặt 0 để phát ngay mỗi phím.',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'string',
+      default: "'Gõ để tìm kiếm...'",
+      description:
+        'Chữ hiện khi remoteSearch đang chờ đủ minTermLength. Khác emptyText: chưa tìm gì thì không thể nói "không tìm thấy".',
+    },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy danh sách gợi ý ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly autocompleteEvents: DocApiEvent[] = [
@@ -312,6 +429,44 @@ export class MyAutocompleteComponent {
       name: 'createOption',
       type: 'output<string>',
       description: 'Phát ra khi người dùng ấn nút tạo mục mới với từ khóa vừa gõ.',
+    },
+    {
+      name: 'search',
+      type: 'output<string>',
+      description:
+        'Từ khoá người dùng vừa gõ, đã gỡ nảy theo debounceMs. Bắt sự kiện này để gọi API rồi truyền kết quả lại vào options.',
+    },
+    {
+      name: 'opened',
+      type: 'output<void>',
+      description: 'Danh sách gợi ý vừa mở.',
+    },
+    {
+      name: 'closed',
+      type: 'output<void>',
+      description: 'Danh sách gợi ý vừa đóng.',
+    },
+    {
+      name: 'cleared',
+      type: 'output<void>',
+      description: 'Người dùng vừa bấm nút xoá trắng toàn bộ lựa chọn.',
+    },
+    {
+      name: 'added',
+      type: 'output<any>',
+      description: 'Một giá trị vừa được chọn thêm.',
+    },
+    {
+      name: 'removed',
+      type: 'output<any>',
+      description:
+        'Một giá trị vừa bị gỡ — do bấm nút xoá trên thẻ, hoặc bấm lại chính mục đã chọn.',
+    },
+    {
+      name: 'selectionChange',
+      type: 'output<any>',
+      description:
+        'Giá trị SAU MỖI thay đổi, dù thêm, gỡ hay xoá trắng. Dùng khi chỉ cần kết quả cuối, không quan tâm thao tác nào gây ra.',
     },
   ];
 }

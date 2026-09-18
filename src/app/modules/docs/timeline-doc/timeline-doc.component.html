@@ -16,6 +16,7 @@
   title="Thử nhanh ol-timeline-item"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-timeline-item"
+  slotContent="Giáo viên đã chấm bài tập tuần 3."
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -138,7 +139,7 @@
   title="3. Lịch Sử Nộp Bài & Thẻ Chi Tiết Điểm Số (Rich Submission Card)"
   description="Tích hợp thẻ tóm tắt kết quả (Điểm số, số câu đúng/sai/bỏ qua) và nút gọi hành động ngay trong mốc thời gian."
   [htmlCode]="submissionHistoryCode"
-  [tsCode]="verticalTimelineTs"
+  [tsCode]="submissionHistoryTs"
 >
   <div class="max-w-xl bg-neutral-primary p-6 rounded-lg border border-default shadow-sm">
     <ol-timeline>
@@ -176,17 +177,17 @@
       <div
         class="w-12 h-12 mb-3 mx-auto rounded-full bg-neutral-tertiary flex items-center justify-center"
       >
-        <ol-icon name="clock" size="md" class="text-fg-disabled"></ol-icon>
+        <ol-icon name="clock" size="base" class="text-fg-disabled"></ol-icon>
       </div>
-      <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có hoạt động nào</h3>
+      <h3 class="text-sm font-bold text-heading mb-1">Chưa có hoạt động nào</h3>
       <p class="text-xs text-body-subtle mb-3">Lịch sử học tập sẽ hiển thị ở đây.</p>
       <ol-button color="brand" size="xs">Bắt đầu luyện đề ngay</ol-button>
     </div>
 
-    <div class="space-y-4 p-6 bg-neutral-primary rounded-lg border border-default animate-pulse">
-      <div class="h-3 bg-neutral-quaternary rounded w-24"></div>
-      <div class="h-4 bg-neutral-quaternary rounded w-3/4"></div>
-      <div class="h-16 bg-neutral-quaternary rounded-md"></div>
+    <div class="space-y-4 p-6 bg-neutral-primary rounded-lg border border-default">
+      <ol-skeleton type="text" width="6rem" height="0.75rem" />
+      <ol-skeleton type="text" width="75%" height="1rem" />
+      <ol-skeleton type="card" width="100%" height="4rem" rounded="md" />
     </div>
   </div>
 </app-doc-example>

@@ -1,7 +1,7 @@
 <div class="min-h-screen bg-neutral-primary-soft text-body">
   <!-- Header Navbar -->
   <header
-    class="sticky top-0 z-40 flex-none w-full mx-auto bg-white/95 border-b border-default backdrop-blur-sm"
+    class="sticky top-0 z-40 flex-none w-full mx-auto bg-neutral-primary/95 border-b border-default backdrop-blur-sm"
   >
     <div class="max-w-8xl mx-auto px-3 sm:px-6 md:px-8">
       <div class="flex items-center justify-between h-14 md:h-16 gap-2">
@@ -13,7 +13,7 @@
             class="md:hidden text-body hover:text-heading p-1.5 hover:bg-neutral-secondary rounded-base cursor-pointer"
             aria-label="Toggle Navigation"
           >
-            <ol-icon name="menu" size="md" />
+            <ol-icon name="menu" size="base" />
           </button>
           <a routerLink="/dashboard" class="flex items-center gap-2 cursor-pointer">
             <div
@@ -56,14 +56,23 @@
             <label for="theme-select" class="text-xs text-body-subtle font-medium hidden lg:inline"
               >Theme:</label
             >
+            <!--
+              `[selected]` trên từng <option>, KHÔNG phải `[value]` trên
+              <select>: `[value]` đặt thuộc tính DOM ngay, lúc các <option> của
+              @for chưa tồn tại, nên trình duyệt hoàn nguyên về mục đầu — ô chọn
+              luôn hiện "Default" dù theme đang là cái khác. Cùng bẫy đã đo ở
+              `ol-pagination` và `ol-tabs` (2026-09-17). Dùng `[selected]` thay
+              `[ngModel]` vì docs app không nhập `FormsModule`.
+            -->
             <select
               id="theme-select"
-              [value]="selectedTheme()"
               (change)="onThemeChange($event)"
               class="text-xs font-semibold text-heading bg-transparent border-none focus:outline-hidden focus:ring-0 cursor-pointer p-0 truncate max-w-[90px] sm:max-w-none"
             >
               @for (theme of themes; track theme.id) {
-                <option [value]="theme.id">{{ theme.name }}</option>
+                <option [value]="theme.id" [selected]="theme.id === selectedTheme()">
+                  {{ theme.name }}
+                </option>
               }
             </select>
           </div>
@@ -76,9 +85,9 @@
             title="Toggle Dark Mode"
           >
             @if (isDarkMode()) {
-              <ol-icon name="sun" size="md" class="text-yellow-400" />
+              <ol-icon name="sun" size="base" class="text-yellow-400" />
             } @else {
-              <ol-icon name="moon" size="md" class="text-body" />
+              <ol-icon name="moon" size="base" class="text-body" />
             }
           </button>
         </div>
@@ -101,6 +110,8 @@
         class="fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] bg-neutral-primary border-r border-default shadow-2xl md:shadow-none transition-transform duration-200 ease-in-out md:sticky md:top-16 md:z-auto md:w-72 md:min-w-[18rem] md:max-w-[18rem] md:translate-x-0 md:bg-transparent md:h-[calc(100vh-4rem)] flex flex-col shrink-0"
         [class.-translate-x-full]="!sidebarOpen()"
         [class.translate-x-0]="sidebarOpen()"
+        [attr.inert]="sidebarInert() ? '' : null"
+        [attr.aria-hidden]="sidebarInert() ? 'true' : null"
       >
         <!-- Mobile Drawer Header -->
         <div
@@ -124,7 +135,7 @@
             aria-label="Đóng thanh bên"
             class="p-1.5 text-body hover:text-heading hover:bg-neutral-secondary rounded-base cursor-pointer"
           >
-            <ol-icon name="close-circle" size="md" />
+            <ol-icon name="close-circle" size="base" />
           </button>
         </div>
 

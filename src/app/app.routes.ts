@@ -235,6 +235,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'select',
+        loadComponent: () =>
+          import('./modules/docs/select-doc/select-doc.component').then(
+            (m) => m.SelectDocComponent,
+          ),
+      },
+      {
         path: 'icon-shape',
         loadComponent: () =>
           import('./modules/docs/icon-shape-doc/icon-shape-doc.component').then(

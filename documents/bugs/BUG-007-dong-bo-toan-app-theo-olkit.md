@@ -301,8 +301,30 @@ Quét class trong DOM thật (không phải grep file), đếm class màu thô: 
 
    `check:tokens` hạ ngưỡng `button` 27 → 24 (ngưỡng chỉ đi xuống).
 
-   **Còn 51 lượt `dark:*-gray-N` khác trong lib**, tập trung ở nhánh
-   `color="dark"` — cần đọc Figma riêng cho biến thể đó, chưa làm.
+   **✅ ĐÓNG (đo lại 2026-09-16) — không phải 51, và không phải việc phải làm.**
+
+   Con số 51 đếm cả CHÚ THÍCH. Bóc chú thích ra thì mã chạy chỉ còn **31 lượt
+   trên 4 tệp**, và 87% nằm ở `ol-chart`:
+
+   | chỗ                     | lượt | kết luận                                                                                                      |
+   | ----------------------- | ---- | ------------------------------------------------------------------------------------------------------------- |
+   | chart `fill-`/`stroke-` | 22   | **đúng** — `@theme` KHÔNG emit `fill-*`/`stroke-*`, thay là ra class chết (đã ghi ngay trong `theme.css:214`) |
+   | chart `bg-`/`text-`     | 5    | **giữ** — xem đo bên dưới                                                                                     |
+   | jumbotron               | 2    | chú thích tại chỗ: không token nào khớp hex                                                                   |
+   | button · tooltip        | 2    | chú thích tại chỗ: đã đo, giữ có lý do                                                                        |
+
+   Nhãn chú giải biểu đồ dùng `text-gray-700` / `dark:text-gray-300`. Token gần
+   nhất là `text-body`, nhưng đo tương phản thì đổi sang nó làm **XẤU ĐI** ở cả
+   hai chế độ:
+
+   |      | hiện tại  | nếu dùng `text-body` |
+   | ---- | --------- | -------------------- |
+   | sáng | **10,3**  | 7,56                 |
+   | tối  | **13,66** | 7,74                 |
+
+   Cả hai đều thừa ngưỡng 4,5 nên không phải lỗi, nhưng đổi là hạ chất lượng —
+   đây là ca bậc số ĐÚNG HƠN token, cùng kết luận với
+   [token-khong-co-thi-bac-so-la-dung]. Không đổi.
 
 2. **`/colors` 268 lượt `text-white`**: trang bảng màu, chữ trắng đè lên ô màu đậm là **cố ý**. Giữ, nhưng ghi chú tại chỗ.
 3. **`text-white` trên nền brand/success/danger** trong lib: đúng ngữ nghĩa nhưng nên có token `--text-on-brand` thay vì `text-white` trần (xem [BUG-005 mục 3.3](BUG-005-alert-solid-warning-icon-trang.md)).

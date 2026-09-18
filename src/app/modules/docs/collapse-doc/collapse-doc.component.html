@@ -13,6 +13,19 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-collapse"
+  description="Bật tắt cờ gập để xem nội dung ẩn hiện. Code bên dưới tự cập nhật."
+  tag="ol-collapse"
+  slotContent="Nội dung ẩn hiện theo cờ gập."
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-collapse [collapsed]="$any(pgState()['collapsed'])">
+    <p class="text-sm text-body">Nội dung ẩn hiện theo cờ gập.</p>
+  </ol-collapse>
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — chỉ lo phần đóng mở, không lo tiêu đề hay quản lý nhóm."
   [nenDung]="[

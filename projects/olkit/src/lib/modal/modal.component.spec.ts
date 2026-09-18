@@ -42,7 +42,7 @@ describe('OlModal', () => {
   describe('bề rộng theo size', () => {
     const EXPECTED: Record<ModalSize, string> = {
       sm: 'max-w-md',
-      md: 'max-w-2xl',
+      base: 'max-w-2xl',
       lg: 'max-w-4xl',
       xl: 'max-w-6xl',
       '2xl': 'max-w-7xl',

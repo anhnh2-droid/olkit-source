@@ -1,28 +1,29 @@
-<div class="w-full">
+<div [class]="wrapperClasses()">
   @if (label()) {
-    <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
+    <label [for]="inputId()" [class]="labelClasses()">
       {{ label() }}
     </label>
   }
 
-  <div
-    class="relative inline-flex items-center rounded-md shadow-xs border border-default bg-neutral-primary overflow-hidden"
-  >
-    <button
-      type="button"
-      [disabled]="disabled() || (value() ?? 0) <= min()"
-      (click)="decrement()"
-      aria-label="Giảm giá trị"
-      class="inline-flex items-center justify-center text-heading bg-neutral-tertiary hover:bg-neutral-tertiary-medium disabled:opacity-40 disabled:cursor-not-allowed border-e border-default"
-      [class.w-9]="size() === 'sm'"
-      [class.h-9]="size() === 'sm'"
-      [class.w-10]="size() === 'md'"
-      [class.h-10]="size() === 'md'"
-      [class.w-12]="size() === 'lg'"
-      [class.h-12]="size() === 'lg'"
-    >
-      <ol-icon name="minus" size="xs" />
-    </button>
+  <div [class]="groupClasses()">
+    @if (!oneButton()) {
+      <button
+        type="button"
+        [disabled]="disabled() || (value() ?? 0) <= min()"
+        (click)="decrement()"
+        aria-label="Giảm giá trị"
+        class="inline-flex items-center justify-center text-heading bg-neutral-tertiary hover:bg-neutral-tertiary-medium disabled:opacity-40 disabled:cursor-not-allowed border-e border-default"
+        [class]="ghostNut()"
+        [class.w-9]="resolvedSize() === 'sm'"
+        [class.h-9]="resolvedSize() === 'sm'"
+        [class.w-10]="resolvedSize() === 'base'"
+        [class.h-10]="resolvedSize() === 'base'"
+        [class.w-12]="resolvedSize() === 'lg'"
+        [class.h-12]="resolvedSize() === 'lg'"
+      >
+        <ol-icon name="minus" size="xs" />
+      </button>
+    }
 
     <input
       [id]="inputId()"
@@ -32,15 +33,15 @@
       [value]="value()"
       [disabled]="disabled()"
       class="bg-transparent border-0 text-center text-heading font-medium outline-none"
-      [class.w-14]="size() === 'sm'"
-      [class.h-9]="size() === 'sm'"
-      [class.text-xs]="size() === 'sm'"
-      [class.w-16]="size() === 'md'"
-      [class.h-10]="size() === 'md'"
-      [class.text-sm]="size() === 'md'"
-      [class.w-20]="size() === 'lg'"
-      [class.h-12]="size() === 'lg'"
-      [class.text-base]="size() === 'lg'"
+      [class.w-14]="resolvedSize() === 'sm'"
+      [class.h-9]="resolvedSize() === 'sm'"
+      [class.text-xs]="resolvedSize() === 'sm'"
+      [class.w-16]="resolvedSize() === 'base'"
+      [class.h-10]="resolvedSize() === 'base'"
+      [class.text-sm]="resolvedSize() === 'base'"
+      [class.w-20]="resolvedSize() === 'lg'"
+      [class.h-12]="resolvedSize() === 'lg'"
+      [class.text-base]="resolvedSize() === 'lg'"
       readonly
     />
 
@@ -50,12 +51,13 @@
       (click)="increment()"
       aria-label="Tăng giá trị"
       class="inline-flex items-center justify-center text-heading bg-neutral-tertiary hover:bg-neutral-tertiary-medium disabled:opacity-40 disabled:cursor-not-allowed border-s border-default"
-      [class.w-9]="size() === 'sm'"
-      [class.h-9]="size() === 'sm'"
-      [class.w-10]="size() === 'md'"
-      [class.h-10]="size() === 'md'"
-      [class.w-12]="size() === 'lg'"
-      [class.h-12]="size() === 'lg'"
+      [class]="ghostNut()"
+      [class.w-9]="resolvedSize() === 'sm'"
+      [class.h-9]="resolvedSize() === 'sm'"
+      [class.w-10]="resolvedSize() === 'base'"
+      [class.h-10]="resolvedSize() === 'base'"
+      [class.w-12]="resolvedSize() === 'lg'"
+      [class.h-12]="resolvedSize() === 'lg'"
     >
       <ol-icon name="plus" size="xs" />
     </button>

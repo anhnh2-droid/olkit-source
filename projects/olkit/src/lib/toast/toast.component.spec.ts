@@ -131,18 +131,35 @@ describe('OlToast', () => {
       expect(component.showIcon()).toBe(true);
     });
 
+    /**
+     * Hai test này từng khoá `exclamation-circle`/`exclamation-triangle` — hai
+     * tên KHÔNG có trong bất kỳ registry nào (tra 4 bộ, 13.179 khoá). Tức là
+     * spec đang khoá chính cái bug: icon không tra được thì `OlIconService` rơi
+     * về mặc định. Dùng đúng cặp `ol-alert` đã dùng.
+     */
     it('should render auto icon for danger type', () => {
       fixture.componentRef.setInput('config', createToast({ type: 'danger', icon: true }));
       fixture.detectChanges();
 
-      expect(component.iconName()).toBe('exclamation-circle');
+      expect(component.iconName()).toBe('danger-circle');
     });
 
     it('should render auto icon for warning type', () => {
       fixture.componentRef.setInput('config', createToast({ type: 'warning', icon: true }));
       fixture.detectChanges();
 
-      expect(component.iconName()).toBe('exclamation-triangle');
+      expect(component.iconName()).toBe('danger-triangle');
+    });
+
+    it('mỗi loại toast ra một tên icon KHÁC nhau', () => {
+      const ten = new Set<string>();
+      for (const type of ['success', 'danger', 'warning', 'info'] as const) {
+        fixture.componentRef.setInput('config', createToast({ type, icon: true }));
+        fixture.detectChanges();
+        ten.add(component.iconName());
+      }
+      // 4 loại -> ít nhất 4 tên; bằng 1 nghĩa là lại khoá cứng
+      expect(ten.size).toBe(4);
     });
 
     it('should render auto icon for info type', () => {

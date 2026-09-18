@@ -49,7 +49,17 @@ export class OlIconService {
 
     // Try loaded registries (sync only - no async loading in getIconSync)
     for (const registry of this.loadedRegistries.values()) {
-      const lazyGetter = registry[name] || registry[normName] || registry[resolvedName];
+      // Có alias thì CHỈ tra theo alias. Trước đây thứ tự là
+      // `registry[name] || registry[normName] || registry[resolvedName]` nên
+      // alias không bao giờ thắng khi một bộ đã có sẵn khoá cùng tên. Đảo thứ
+      // tự vẫn chưa đủ: `check -> lucide:check` không có trong solar, nên nó
+      // rơi xuống `registry['check']` và lại ra icon vòng tròn của solar.
+      //
+      // Vì vậy khi tên CÓ alias thì bỏ hẳn hai nhánh sau — alias là quyết định
+      // cuối cùng, và đó là cách duy nhất đổi được icon mà không bị
+      // `gen-registry-metadata.js` ghi đè (registry là file sinh tự động).
+      const coAlias = resolvedName !== normName;
+      const lazyGetter = coAlias ? registry[resolvedName] : registry[name] || registry[normName];
       if (lazyGetter) {
         try {
           const svg = lazyGetter();
@@ -198,6 +208,56 @@ export class OlIconService {
    * Hỗ trợ tree-shaking - chỉ bundle icons thực sử dụng.
    */
   private readonly aliasMap: Record<string, string> = {
+    /**
+     * `check` phải là DẤU TÍCH THUẦN, không vòng tròn bao quanh.
+     *
+     * `solar.registry.ts` (file SINH TỰ ĐỘNG) ánh xạ `check` sang
+     * `SOLAR_CHECK_CIRCLE_LINEAR` — icon có `<circle r="10">`. Đo
+     * /checkbox-radio ngày 2026-09-16: 10/10 ô đã chọn render vòng tròn quanh
+     * dấu tích, trong khi Figma `Checkbox input, Checked=True` (#1149:54710)
+     * vẽ MỘT path đặc, không circle.
+     *
+     * Sửa ở đây chứ không sửa registry: registry do
+     * `scripts/gen-registry-metadata.js` sinh lại, vá tay sẽ mất.
+     * 19 chỗ trong repo dùng `name="check"` đều là ngữ cảnh dấu tích.
+     */
+    check: 'lucide:check',
+
+    /**
+     * `close` phải là DẤU X THUẦN, không vòng tròn bao quanh — cùng lớp lỗi
+     * với `check` ngay trên.
+     *
+     * Registry KHÔNG có khoá `close` trần (tra cả 13.064 khoá: chỉ có
+     * `close-circle`, `close-square`, và `lucide:x` / `mynaui:x`). Nên 17 chỗ
+     * trong repo phải viết `name="close-circle"` — icon có `<circle r="10">`.
+     *
+     * Đọc Figma 2026-09-17: mọi node `close` trong `ol-select`, `ol-tag-input`,
+     * `ol-autocomplete-menu`, `ol-autocomplete-item`, `ol-alert`,
+     * `ol-modal-header`, `ol-modal-footer`, `ol-drawer-header` đều có
+     * **ellipse = 0** và đúng **1 VECTOR** — dấu X trần, KHÔNG vòng tròn.
+     * Code lệch Figma ở cả 7 component đo được.
+     *
+     * Sửa ở đây chứ không sửa registry: registry do
+     * `scripts/gen-registry-metadata.js` sinh lại, vá tay sẽ mất.
+     */
+    close: 'lucide:x',
+    x: 'lucide:x',
+
+    minus: 'lucide:minus',
+
+    /**
+     * `plus` phải là DẤU CỘNG THUẦN, cặp với `minus` ngay trên — cùng lớp lỗi
+     * với `check` và `close`.
+     *
+     * Registry KHÔNG có khoá `plus` trần (tra 13.241 khoá: chỉ `plus-minus`,
+     * `user-plus`, `user-plus-rounded`, và `lucide:plus` / `mynaui:plus`). Tên
+     * `plus` rơi vào một icon CÓ VÒNG TRÒN qua đường tra khác.
+     *
+     * Đo /forms 2026-09-17 trên `ol-input-counter`: nút `minus` render 1 path
+     * trần, nút `plus` ngay cạnh render kèm `<circle>` — hai nút cùng cặp mà
+     * một có vòng một không, lệch thấy rõ.
+     */
+    plus: 'lucide:plus',
     share: 'screen-share',
     'share-nodes': 'screen-share',
     print: 'printer',

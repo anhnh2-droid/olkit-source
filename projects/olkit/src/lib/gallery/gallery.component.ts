@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+export type OlGalleryGap = 'sm' | 'md' | 'lg';
+
 @Component({
   selector: 'ol-gallery',
   standalone: true,
@@ -10,5 +12,5 @@ import { CommonModule } from '@angular/common';
 })
 export class OlGallery {
   readonly cols = input<2 | 3 | 4 | 5>(3);
-  readonly gap = input<'sm' | 'md' | 'lg'>('md');
+  readonly gap = input<OlGalleryGap>('md');
 }

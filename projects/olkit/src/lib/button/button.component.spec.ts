@@ -7,7 +7,7 @@ const ICON_PX_WITH_TEXT: Record<ButtonSize, number> = {
   xs: 14,
   sm: 16,
   base: 16,
-  lg: 16,
+  l: 16,
   xl: 20,
 };
 
@@ -15,7 +15,7 @@ const ICON_PX_ICON_ONLY: Record<ButtonSize, number> = {
   xs: 14,
   sm: 16,
   base: 20,
-  lg: 20,
+  l: 20,
   xl: 20,
 };
 

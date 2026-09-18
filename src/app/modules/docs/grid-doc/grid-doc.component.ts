@@ -15,7 +15,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
         </div>
         <div class="flex items-center gap-2 mb-2">
           <span class="text-xs font-semibold tracking-wider text-fg-brand uppercase">Nền tảng</span>
-          <span class="text-neutral-400">•</span>
+          <span class="text-body-subtle">•</span>
           <span class="text-xs text-body-subtle">Figma Token: #3210:20947</span>
         </div>
         <div class="flex items-center gap-3">
@@ -90,7 +90,7 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="grid grid-cols-12 gap-2 bg-neutral-secondary p-4 rounded-base border border-default"
         >
           <div
-            class="col-span-4 h-12 bg-indigo-100/50 border border-indigo-300 rounded-xs flex items-center justify-center text-xs font-semibold text-indigo-700"
+            class="col-span-4 h-12 bg-brand-softer/50 border border-brand-subtle rounded-xs flex items-center justify-center text-xs font-semibold text-fg-brand"
           >
             col-span-4 (Sidebar)
           </div>
@@ -105,12 +105,12 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
           class="grid grid-cols-12 gap-2 bg-neutral-secondary p-4 rounded-base border border-default"
         >
           <div
-            class="col-span-6 h-12 bg-success-soft/50 border border-emerald-300 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700"
+            class="col-span-6 h-12 bg-success-soft/50 border border-success-subtle rounded-xs flex items-center justify-center text-xs font-semibold text-fg-success"
           >
             col-span-6 (1/2)
           </div>
           <div
-            class="col-span-6 h-12 bg-success-soft/50 border border-emerald-300 rounded-xs flex items-center justify-center text-xs font-semibold text-emerald-700"
+            class="col-span-6 h-12 bg-success-soft/50 border border-success-subtle rounded-xs flex items-center justify-center text-xs font-semibold text-fg-success"
           >
             col-span-6 (1/2)
           </div>

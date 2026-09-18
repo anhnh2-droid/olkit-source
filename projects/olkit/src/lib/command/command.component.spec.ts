@@ -256,4 +256,47 @@ describe('OlCommand — ol-command', () => {
       );
     expect([...new Set(rawColors)]).toEqual([]);
   });
+
+  /**
+   * `aria-activedescendant` di chuyển con trỏ ẢO — trình duyệt KHÔNG tự cuộn
+   * như khi `.focus()` thật. Đo bảng lệnh trước khi sửa (2026-09-16): sau 20
+   * lần ArrowDown `scrollTop` vẫn đứng yên 0 trong khi mục đang chọn trôi từ
+   * 360px xuống 1108px, khung chỉ cao 320px — mất dấu con trỏ ngay từ bước
+   * thứ NHẤT. Sau khi sửa: 0/35 bước ra ngoài tầm.
+   *
+   * jsdom không bố trí thật nên không đo được toạ độ; khoá bằng việc component
+   * CÓ GỌI `scrollIntoView` lên đúng mục đang chọn.
+   */
+  it('di chuyển con trỏ thì cuộn mục đang chọn vào tầm', async () => {
+    moRa();
+    const goi: string[] = [];
+    for (const o of nutLenh()) {
+      o.scrollIntoView = function () {
+        goi.push(this.id);
+      };
+    }
+
+    goPhim('ArrowDown');
+    // `effect()` chạy trong vòng phát hiện thay đổi, rồi mới tới queueMicrotask
+    // của nó — phải nhường hai lượt, một lượt là chưa đủ.
+    fixture.detectChanges();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(goi.length).toBeGreaterThan(0);
+    // phải cuộn đúng mục đang được đánh dấu, không phải mục bất kỳ
+    const dangChon = el.querySelector('[role=option][aria-selected="true"]') as HTMLElement;
+    expect(goi).toContain(dangChon.id);
+  });
+
+  it('id của aria-activedescendant phải trỏ tới phần tử CÓ THẬT', () => {
+    moRa();
+    const inp = el.querySelector('[role=combobox]') as HTMLElement;
+    for (const phim of ['ArrowDown', 'ArrowDown', 'ArrowUp']) {
+      goPhim(phim);
+      const id = inp.getAttribute('aria-activedescendant');
+      expect(id).toBeTruthy();
+      expect(el.querySelector(`[id="${id}"]`)).toBeTruthy();
+    }
+  });
 });

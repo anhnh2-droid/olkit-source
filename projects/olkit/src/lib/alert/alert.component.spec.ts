@@ -729,7 +729,7 @@ describe('icon mặc định tra được trong registry', () => {
  * độ tối 1.83.
  *
  * Sửa: tách quyết định "nền solid này sáng hay tối" ra MỘT chỗ
- * (`solidNenSang`), cả ba nơi đọc từ đó. Không viết `text-white` rời rạc ở ba
+ * (`solidHasLightBg`), cả ba nơi đọc từ đó. Không viết `text-white` rời rạc ở ba
  * chỗ nữa — đó chính là cách lỗi này sinh ra.
  */
 describe('OlAlert solid — nền sáng thì icon và nút đóng phải tối', () => {

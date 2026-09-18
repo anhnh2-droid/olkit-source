@@ -51,6 +51,12 @@
   title="Thử nhanh ol-table"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-table"
+  slotContent="<thead>
+  <tr><th>Học sinh</th><th>Điểm</th></tr>
+</thead>
+<tbody>
+  <tr><td>Nguyễn Hoàng Giang</td><td>9,5</td></tr>
+</tbody>"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -170,8 +176,8 @@
               <ol-checkbox
                 [standalone]="true"
                 size="sm"
-                [checked]="chonHetTrang()"
-                [indeterminate]="chonMotPhan()"
+                [checked]="allOnPageSelected()"
+                [indeterminate]="partiallySelected()"
                 (checkedChange)="toggleSelectAll()"
               />
             </th>
@@ -297,6 +303,7 @@
   title="2. Bảng Kẻ Sọc Xen Kẽ (Striped Table)"
   description="Bảng với các dòng chẵn lẻ xen kẽ màu nền (#F9FAFB), giúp phân biệt rõ ràng giữa các dòng dữ liệu. Áp dụng cho danh sách đề thi, mã bài kiểm tra."
   [htmlCode]="stripedTableHtml"
+  [tsCode]="stripedTableTs"
 >
   <div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
@@ -342,6 +349,7 @@
   title="3. Bảng Ô Dữ Liệu Phong Phú (Rich Cell Table)"
   description="Bảng điểm tổng hợp với Avatar học sinh, thanh tiến độ ôn tập (Progress Bar), đánh giá sao (Rating) và badge xếp loại. Chuẩn Figma Specs #5255:1002."
   [htmlCode]="richCellTableHtml"
+  [tsCode]="richCellTableTs"
 >
   <div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
@@ -408,62 +416,48 @@
   title="4. Trạng Thái Đang Tải (Loading Skeleton State)"
   description="Giữ nguyên cấu trúc cột và chiều cao dòng bằng các thanh placeholder animate-pulse để không bị giật layout (Figma #5255:1002)."
   [htmlCode]="loadingSkeletonHtml"
+  [tsCode]="loadingSkeletonTs"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden animate-pulse"
-  >
-    <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse text-xs">
-        <thead class="bg-brand-soft/50 border-b border-default">
-          <tr>
-            <th class="p-3.5 w-12 text-center">
-              <div class="w-4 h-4 bg-brand-soft rounded mx-auto"></div>
-            </th>
-            <th class="py-3 px-4">
-              <div class="w-32 h-3.5 bg-brand-soft rounded"></div>
-            </th>
-            <th class="py-3 px-4">
-              <div class="w-20 h-3.5 bg-brand-soft rounded"></div>
-            </th>
-            <th class="py-3 px-4 text-center">
-              <div class="w-12 h-3.5 bg-brand-soft rounded mx-auto"></div>
-            </th>
-            <th class="py-3 px-4">
-              <div class="w-20 h-3.5 bg-brand-soft rounded"></div>
-            </th>
-            <th class="py-3 px-4 text-right">
-              <div class="w-16 h-3.5 bg-brand-soft rounded ml-auto"></div>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-default">
-          @for (row of [1, 2, 3, 4, 5]; track $index) {
-            <tr>
-              <td class="p-3.5 text-center">
-                <div class="w-4 h-4 bg-neutral-tertiary rounded mx-auto"></div>
-              </td>
-              <td class="py-3 px-4 space-y-2">
-                <div class="w-48 h-3.5 bg-neutral-tertiary rounded"></div>
-                <div class="w-32 h-2.5 bg-neutral-tertiary rounded"></div>
-              </td>
-              <td class="py-3 px-4">
-                <div class="w-24 h-3.5 bg-neutral-tertiary rounded"></div>
-              </td>
-              <td class="py-3 px-4 text-center">
-                <div class="w-8 h-3.5 bg-neutral-tertiary rounded mx-auto"></div>
-              </td>
-              <td class="py-3 px-4">
-                <div class="w-16 h-5 bg-neutral-tertiary rounded-full"></div>
-              </td>
-              <td class="py-3 px-4 text-right">
-                <div class="w-14 h-3.5 bg-neutral-tertiary rounded ml-auto"></div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <ol-table-loading [columns]="5" [rows]="5" />
+</app-doc-example>
+
+<!-- 4b. TRẠNG THÁI HÀNG -->
+<app-doc-example
+  title="4b. Năm Trạng Thái Hàng (ol-table-row)"
+  description="Figma ol-table-row có năm trạng thái: Mặc định · Sọc · Di chuột · Đã chọn · Vô hiệu. Dùng ol-table-row thay cho tr — nhớ rằng nếu dán mã này vào một file .html TĨNH thì parser HTML sẽ đá thẻ ra khỏi bảng; Angular không dính vì dựng DOM bằng createElement."
+  [htmlCode]="rowStatesHtml"
+>
+  <ol-table [hoverable]="true">
+    <thead class="border-b border-default bg-neutral-secondary-medium">
+      <tr>
+        <th class="px-4 py-2.5 text-left text-xs font-semibold text-heading">Học sinh</th>
+        <th class="px-4 py-2.5 text-left text-xs font-semibold text-heading">Trạng thái</th>
+        <th class="px-4 py-2.5 text-right text-xs font-semibold text-heading">Điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ol-table-row>
+        <td class="px-4 py-2.5 text-sm text-body">Nguyễn Hoàng Giang</td>
+        <td class="px-4 py-2.5 text-sm text-body-subtle">Mặc định</td>
+        <td class="px-4 py-2.5 text-right text-sm text-body">9,5</td>
+      </ol-table-row>
+      <ol-table-row [striped]="true">
+        <td class="px-4 py-2.5 text-sm text-body">Trần Phương Trang</td>
+        <td class="px-4 py-2.5 text-sm text-body-subtle">Sọc</td>
+        <td class="px-4 py-2.5 text-right text-sm text-body">8,0</td>
+      </ol-table-row>
+      <ol-table-row [selected]="true">
+        <td class="px-4 py-2.5 text-sm text-body">Lê Văn Toàn</td>
+        <td class="px-4 py-2.5 text-sm text-body-subtle">Đã chọn</td>
+        <td class="px-4 py-2.5 text-right text-sm text-body">7,5</td>
+      </ol-table-row>
+      <ol-table-row [disabled]="true">
+        <td class="px-4 py-2.5 text-sm text-body">Phạm Minh Khôi</td>
+        <td class="px-4 py-2.5 text-sm text-body-subtle">Vô hiệu</td>
+        <td class="px-4 py-2.5 text-right text-sm text-body">—</td>
+      </ol-table-row>
+    </tbody>
+  </ol-table>
 </app-doc-example>
 
 <!-- 5. EMPTY STATE -->
@@ -471,27 +465,31 @@
   title="5. Trạng Thái Rỗng (Empty State)"
   description="Khi chưa có dữ liệu, hiển thị icon minh họa, tiêu đề thân thiện và nút hành động chính. Chuẩn Figma #5255:1002."
   [htmlCode]="emptyStateHtml"
+  [tsCode]="emptyStateTs"
 >
-  <div
-    class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center"
-  >
-    <div
-      class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3"
+  <div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden">
+    <ol-empty
+      icon="document-text"
+      title="Chưa có bài tập nào"
+      description="Bấm Giao bài mới để tạo bài tập đầu tiên cho lớp học của bạn."
     >
-      <ol-icon name="document-text" size="lg"></ol-icon>
-    </div>
-    <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>
-    <p class="text-xs text-body-subtle mt-1 max-w-sm">
-      Bấm "Giao bài mới" để tạo bài tập đầu tiên cho lớp học của bạn.
-    </p>
-    <div class="mt-4">
-      <ol-button color="brand" size="base">
-        <ol-icon name="plus" size="xs" class="mr-1.5"></ol-icon>
+      <ol-button actions color="brand" size="base">
+        <ol-icon name="plus" size="xs" class="mr-1.5" />
         <span>Giao bài mới</span>
       </ol-button>
-    </div>
+    </ol-empty>
   </div>
 </app-doc-example>
 
 <!-- API Reference Table -->
 <app-doc-api-table title="Đặc Tả API OlTable" [properties]="tableApiProperties"></app-doc-api-table>
+
+<app-doc-api-table
+  title="Đặc Tả API OlTableRow (ol-table-row)"
+  [properties]="tableRowApiProperties"
+></app-doc-api-table>
+
+<app-doc-api-table
+  title="Đặc Tả API OlTableLoading (ol-table-loading)"
+  [properties]="tableLoadingApiProperties"
+></app-doc-api-table>

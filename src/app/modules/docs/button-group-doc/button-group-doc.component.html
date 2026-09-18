@@ -17,6 +17,9 @@
   title="Thử nhanh ol-button-group"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-button-group"
+  slotContent='<ol-button color="tertiary">Ngày</ol-button>
+<ol-button color="tertiary">Tuần</ol-button>
+<ol-button color="tertiary">Tháng</ol-button>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -173,45 +176,55 @@
       <button
         type="button"
         (click)="setTimeFilter('day')"
-        [class.bg-neutral-secondary]="selectedTimeFilter() === 'day'"
-        [class.font-semibold]="selectedTimeFilter() === 'day'"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedTimeFilter() === 'day'
+            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Ngày
       </button>
       <button
         type="button"
         (click)="setTimeFilter('week')"
-        [class.bg-neutral-secondary]="selectedTimeFilter() === 'week'"
-        [class.font-semibold]="selectedTimeFilter() === 'week'"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedTimeFilter() === 'week'
+            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Tuần
       </button>
       <button
         type="button"
         (click)="setTimeFilter('month')"
-        [class.bg-neutral-secondary]="selectedTimeFilter() === 'month'"
-        [class.font-semibold]="selectedTimeFilter() === 'month'"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedTimeFilter() === 'month'
+            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Tháng
       </button>
       <button
         type="button"
         (click)="setTimeFilter('year')"
-        [class.bg-neutral-secondary]="selectedTimeFilter() === 'year'"
-        [class.font-semibold]="selectedTimeFilter() === 'year'"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedTimeFilter() === 'year'
+            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Năm
       </button>
       <button
         type="button"
         (click)="setTimeFilter('decade')"
-        [class.bg-neutral-secondary]="selectedTimeFilter() === 'decade'"
-        [class.font-semibold]="selectedTimeFilter() === 'decade'"
-        class="px-3 py-1.5 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedTimeFilter() === 'decade'
+            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Thập kỷ
       </button>
@@ -377,9 +390,11 @@
         <button
           type="button"
           (click)="setPage(p)"
-          [class.bg-neutral-secondary]="selectedPage() === p"
-          [class.font-semibold]="selectedPage() === p"
-          class="w-9 h-9 flex items-center justify-center text-sm border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary cursor-pointer transition-colors"
+          [class]="
+            selectedPage() === p
+              ? 'w-9 h-9 flex items-center justify-center text-sm border border-default text-heading hover:bg-neutral-secondary cursor-pointer transition-colors bg-brand-softer font-semibold text-fg-brand'
+              : 'w-9 h-9 flex items-center justify-center text-sm border border-default text-heading hover:bg-neutral-secondary cursor-pointer transition-colors bg-neutral-primary font-medium'
+          "
         >
           {{ p }}
         </button>
@@ -438,8 +453,11 @@
       <button
         type="button"
         (click)="setAlign('left')"
-        [class.bg-neutral-secondary]="selectedAlign() === 'left'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedAlign() === 'left'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trái"
       >
         <ol-icon name="align-left" size="xs" />
@@ -447,8 +465,11 @@
       <button
         type="button"
         (click)="setAlign('center')"
-        [class.bg-neutral-secondary]="selectedAlign() === 'center'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedAlign() === 'center'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trên"
       >
         <ol-icon name="align-top" size="xs" />
@@ -456,8 +477,11 @@
       <button
         type="button"
         (click)="setAlign('justify')"
-        [class.bg-neutral-secondary]="selectedAlign() === 'justify'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedAlign() === 'justify'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trên"
       >
         <ol-icon name="align-top" size="xs" />
@@ -465,8 +489,11 @@
       <button
         type="button"
         (click)="setAlign('right')"
-        [class.bg-neutral-secondary]="selectedAlign() === 'right'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedAlign() === 'right'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn phải"
       >
         <ol-icon name="align-right" size="xs" />
@@ -485,45 +512,55 @@
       <button
         type="button"
         (click)="setVerticalTime('day')"
-        [class.bg-neutral-secondary]="selectedVerticalTime() === 'day'"
-        [class.font-semibold]="selectedVerticalTime() === 'day'"
-        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedVerticalTime() === 'day'
+            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Ngày
       </button>
       <button
         type="button"
         (click)="setVerticalTime('week')"
-        [class.bg-neutral-secondary]="selectedVerticalTime() === 'week'"
-        [class.font-semibold]="selectedVerticalTime() === 'week'"
-        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedVerticalTime() === 'week'
+            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Tuần
       </button>
       <button
         type="button"
         (click)="setVerticalTime('month')"
-        [class.bg-neutral-secondary]="selectedVerticalTime() === 'month'"
-        [class.font-semibold]="selectedVerticalTime() === 'month'"
-        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedVerticalTime() === 'month'
+            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Tháng
       </button>
       <button
         type="button"
         (click)="setVerticalTime('year')"
-        [class.bg-neutral-secondary]="selectedVerticalTime() === 'year'"
-        [class.font-semibold]="selectedVerticalTime() === 'year'"
-        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedVerticalTime() === 'year'
+            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Năm
       </button>
       <button
         type="button"
         (click)="setVerticalTime('decade')"
-        [class.bg-neutral-secondary]="selectedVerticalTime() === 'decade'"
-        [class.font-semibold]="selectedVerticalTime() === 'decade'"
-        class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary transition-colors"
+        [class]="
+          selectedVerticalTime() === 'decade'
+            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
+            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
+        "
       >
         Thập kỷ
       </button>
@@ -541,8 +578,11 @@
       <button
         type="button"
         (click)="setVerticalAlign('left')"
-        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'left'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedVerticalAlign() === 'left'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trái"
       >
         <ol-icon name="align-left" size="xs" />
@@ -550,8 +590,11 @@
       <button
         type="button"
         (click)="setVerticalAlign('center')"
-        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'center'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedVerticalAlign() === 'center'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trên"
       >
         <ol-icon name="align-top" size="xs" />
@@ -559,8 +602,11 @@
       <button
         type="button"
         (click)="setVerticalAlign('justify')"
-        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'justify'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedVerticalAlign() === 'justify'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn trên"
       >
         <ol-icon name="align-top" size="xs" />
@@ -568,8 +614,11 @@
       <button
         type="button"
         (click)="setVerticalAlign('right')"
-        [class.bg-neutral-secondary]="selectedVerticalAlign() === 'right'"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
+        [class]="
+          selectedVerticalAlign() === 'right'
+            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
+            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
+        "
         aria-label="Căn phải"
       >
         <ol-icon name="align-right" size="xs" />

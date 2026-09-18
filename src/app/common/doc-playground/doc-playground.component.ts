@@ -139,8 +139,17 @@ export class DocPlaygroundComponent {
       .filter(({ value }) => value !== '' && value !== null && value !== undefined)
       .map(({ control, value }) => `  <ol-icon ${control.slot} name="${value}" />`);
 
-    const text = this.slotContent();
-    const children = [...slotEls, ...(text ? [`  ${text}`] : [])];
+    // `slotContent` có thể nhiều dòng (nhóm nút, slide carousel). Thụt đều MỌI
+    // dòng — trước đây chỉ thêm hai dấu cách vào đầu chuỗi nên từ dòng thứ hai
+    // mã mẫu mất thụt lề, copy về đọc lệch bậc.
+    const text = this.slotContent().trim();
+    const noiDung = text
+      ? text
+          .split('\n')
+          .map((d) => `  ${d.trim()}`)
+          .join('\n')
+      : '';
+    const children = [...slotEls, ...(noiDung ? [noiDung] : [])];
 
     if (!attrs.length && !children.length) return `<${tag} />`;
     if (!attrs.length) return `<${tag}>\n${children.join('\n')}\n</${tag}>`;
@@ -421,7 +430,7 @@ export class ViDuComponent {}`;
       .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="text-rose-400 font-semibold">$2</span>')
       .replace(
         /([@#[\]()\w-]+)=(&quot;.*?&quot;)/g,
-        '<span class="text-amber-300">$1</span>=<span class="text-emerald-300">$2</span>',
+        '<span class="text-yellow-300">$1</span>=<span class="text-emerald-300">$2</span>',
       );
   }
 
@@ -433,7 +442,7 @@ export class ViDuComponent {}`;
         /\b(import|from|export|class|standalone|selector|imports|templateUrl)\b/g,
         '<span class="text-purple-400 font-semibold">$1</span>',
       )
-      .replace(/(@Component)/g, '<span class="text-amber-400 font-semibold">$1</span>')
+      .replace(/(@Component)/g, '<span class="text-yellow-400 font-semibold">$1</span>')
       .replace(/('[^']*')/g, '<span class="text-emerald-300">$1</span>');
   }
 }

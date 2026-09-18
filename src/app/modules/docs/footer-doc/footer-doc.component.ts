@@ -1,8 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { CommonModule } from '@angular/common';
 import { OlFooter, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -16,6 +20,7 @@ import {
     OlFooter,
     OlIcon,
     DocExampleComponent,
+    DocPlaygroundComponent,
     DocApiTableComponent,
     DocKhiNaoDungComponent,
   ],
@@ -23,6 +28,25 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'container',
+      label: 'Khung giới hạn',
+      type: 'boolean',
+      value: true,
+      default: true,
+      hint: 'Tắt đi thì chân trang trải hết bề ngang — dùng khi trang đã có khung bao ngoài.',
+    },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: khởi tạo rỗng thì lượt render
+   * đầu tiên mọi input nhận `undefined`.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
   readonly namNay = new Date().getFullYear();
 
   readonly basicHtml = `<ol-footer>

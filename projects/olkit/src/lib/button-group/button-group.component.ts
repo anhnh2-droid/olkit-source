@@ -25,7 +25,7 @@ export type ButtonGroupColor = 'gray' | 'white' | 'brand';
 const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   xs: [
     '[&>*]:h-7',
-    '[&>*]:px-3',
+    '[&>button]:px-3',
     '[&>*]:text-xs',
     '[&>*_button]:h-7',
     '[&>*_button]:px-3',
@@ -35,7 +35,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   sm: [
     '[&>*]:h-9',
-    '[&>*]:px-3',
+    '[&>button]:px-3',
     '[&>*]:text-sm',
     '[&>*_button]:h-9',
     '[&>*_button]:px-3',
@@ -45,7 +45,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   base: [
     '[&>*]:h-10',
-    '[&>*]:px-4',
+    '[&>button]:px-4',
     '[&>*]:text-sm',
     '[&>*_button]:h-10',
     '[&>*_button]:px-4',
@@ -55,7 +55,7 @@ const SIZE_CLASSES: Record<ButtonGroupSize, string[]> = {
   ],
   l: [
     '[&>*]:h-12',
-    '[&>*]:px-5',
+    '[&>button]:px-5',
     '[&>*]:text-base',
     '[&>*_button]:h-12',
     '[&>*_button]:px-5',
@@ -105,6 +105,31 @@ export class OlButtonGroup {
       isFull ? 'flex w-full' : 'inline-flex',
       isVertical ? 'flex-col -space-y-px' : 'flex-row -space-x-px',
       'rounded-md',
+      // Nhóm DỌC: mọi nút phải rộng BẰNG NHAU, nếu không viền hai bên so le.
+      //
+      // Trục ngang của `flex-col` là trục phụ, mà `align-items` mặc định
+      // `normal` để mỗi con co theo nội dung. Host `inline-flex` thì co theo
+      // nút RỘNG NHẤT, nên nút chữ ngắn hơn hụt vào. Đo 2026-09-17 trên
+      // `/button-group`: nhóm ["Ngày", "Tuần"] ra **61.1 và 58.9px — lệch
+      // 2.2px**, trong khi hai thẻ bọc `ol-button` đều 61.1 (chính `<button>`
+      // bên trong mới không giãn hết).
+      //
+      // Nhóm cùng trang KHÔNG lệch chỉ vì docs tự truyền `w-48` — tức người
+      // dùng phải tự chống lỗi.
+      //
+      // `items-stretch` cho THẺ BỌC kéo hết bề rộng nhóm, nhưng `<button>` bên
+      // trong KHÔNG tự giãn theo — đo lại vẫn lệch 2.2px. Phải ép riêng nó.
+      //
+      // `w-full` KHÔNG kèm `!`: nút CHỈ ICON mang `w-9` (36px cố định) và cần
+      // giữ hình vuông. Bản thử đầu dùng `[&>ol-button>button]:w-full` có `!`
+      // nên đè luôn `w-9` — đo ra nhóm icon dọc thành **40×36, mất tính
+      // vuông**, trong khi trước đó đúng 36×36. Bỏ `!` thì `w-9` (đặc hiệu
+      // hơn, cùng tầng) vẫn thắng, còn nút có chữ (không khai `w-*` nào) nhận
+      // `w-full`.
+      //
+      // Hướng NGANG không áp: ở đó trục phụ là chiều cao, đã có `[&>*]:h-*`
+      // của SIZE_CLASSES lo; ép bề rộng bằng nhau là sai hẳn thiết kế.
+      ...(isVertical ? ['items-stretch', '[&>ol-button>button]:w-full'] : []),
       // Nhóm ngang KHÔNG được nở quá khung cha. Đo /button-group ở 360px:
       // nhóm 11 nút phân trang rộng 386px trong cha 306px — vượt 80px, tràn
       // ra ngoài thẻ demo.
@@ -147,29 +172,34 @@ export class OlButtonGroup {
       classes.push('shadow-xs');
     }
 
+    // Bo góc: luật cho `_button` phải mang `!`, cùng lý do với SIZE_CLASSES ở
+    // trên — `ol-button` tự dựng `rounded-md` trong `computed()` riêng, và
+    // class trực tiếp trên phần tử THẮNG selector hậu duệ cùng độ đặc hiệu.
+    //
+    // Đo /buttons trước khi thêm `!`: nhóm đặt đúng `12px 0 0 12px` trên thẻ
+    // `<ol-button>`, nhưng `<button>` bên trong vẫn `12px` bốn phía — cả ba
+    // nút tròn đều, không ra hình nhóm liền như Figma `Tab button`.
     if (isVertical) {
-      // Vertical corner radiuses
       classes.push(
         '[&>*:first-child]:rounded-t-md [&>*:first-child]:rounded-b-none',
-        '[&>*:first-child_button]:rounded-t-md [&>*:first-child_button]:rounded-b-none',
+        '[&>*:first-child_button]:rounded-t-md! [&>*:first-child_button]:rounded-b-none!',
         '[&>*:last-child]:rounded-b-md [&>*:last-child]:rounded-t-none',
-        '[&>*:last-child_button]:rounded-b-md [&>*:last-child_button]:rounded-t-none',
+        '[&>*:last-child_button]:rounded-b-md! [&>*:last-child_button]:rounded-t-none!',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
-        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
+        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none!',
         '[&>*:only-child]:rounded-md',
-        '[&>*:only-child_button]:rounded-md',
+        '[&>*:only-child_button]:rounded-md!',
       );
     } else {
-      // Horizontal corner radiuses
       classes.push(
         '[&>*:first-child]:rounded-s-md [&>*:first-child]:rounded-e-none',
-        '[&>*:first-child_button]:rounded-s-md [&>*:first-child_button]:rounded-e-none',
+        '[&>*:first-child_button]:rounded-s-md! [&>*:first-child_button]:rounded-e-none!',
         '[&>*:last-child]:rounded-e-md [&>*:last-child]:rounded-s-none',
-        '[&>*:last-child_button]:rounded-e-md [&>*:last-child_button]:rounded-s-none',
+        '[&>*:last-child_button]:rounded-e-md! [&>*:last-child_button]:rounded-s-none!',
         '[&>*:not(:first-child):not(:last-child)]:rounded-none',
-        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none',
+        '[&>*:not(:first-child):not(:last-child)_button]:rounded-none!',
         '[&>*:only-child]:rounded-md',
-        '[&>*:only-child_button]:rounded-md',
+        '[&>*:only-child_button]:rounded-md!',
       );
     }
 

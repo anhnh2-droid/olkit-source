@@ -135,7 +135,7 @@ export class NavbarDocComponent {
   </div>
 
   <div slot="mobile-links" class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Trang chủ</span>
     </button>
 
@@ -144,7 +144,7 @@ export class NavbarDocComponent {
       <button
         type="button"
         (click)="toggleMobileCourses()"
-        class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
+        class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
       >
         <span>Khóa học trực tuyến</span>
         <ol-icon
@@ -173,7 +173,7 @@ export class NavbarDocComponent {
       }
     </div>
 
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Ngân hàng đề thi</span>
     </button>
 
@@ -257,13 +257,13 @@ export class NavbarStandardComponent {
 
   <!-- 3. Nav Links Card with Collapsible Exercises -->
   <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Nhà trường</span>
     </button>
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Học liệu số</span>
     </button>
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Tính năng</span>
     </button>
 
@@ -271,7 +271,7 @@ export class NavbarStandardComponent {
       <button
         type="button"
         (click)="toggleMobileExercises()"
-        class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
+        class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
       >
         <span>Bài tập</span>
         <ol-icon
@@ -296,7 +296,7 @@ export class NavbarStandardComponent {
       }
     </div>
 
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
+    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
       <span>Giáo viên</span>
     </button>
     <button type="button" class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
@@ -481,7 +481,7 @@ export class MobileMenuBorderedComponent {
         Đăng nhập
       </button>
       <button type="button" class="lg:hidden p-1.5 rounded-lg text-body-subtle hover:bg-neutral-tertiary">
-        <ol-icon name="menu" size="md"></ol-icon>
+        <ol-icon name="menu" size="base"></ol-icon>
       </button>
     </div>
   </div>
@@ -532,7 +532,7 @@ export class NavbarTabletComponent {}`;
         Nâng cấp PRO
       </button>
       <button type="button" aria-label="Mở menu" class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary">
-        <ol-icon name="menu" size="md"></ol-icon>
+        <ol-icon name="menu" size="base"></ol-icon>
       </button>
     </div>
   </div>
@@ -708,6 +708,12 @@ export class NavbarFloatingComponent {}`;
       default: 'true',
       description: 'Trạng thái thu gọn/mở rộng menu trên di động.',
     },
+    {
+      name: 'searchPlaceholder',
+      type: 'string',
+      default: "'Tìm kiếm toàn cục (Ctrl + K)...'",
+      description: 'Chữ gợi ý trong ô tìm kiếm, chỉ hiện khi showSearch bật.',
+    },
   ];
 
   readonly navbarEvents: DocApiEvent[] = [
@@ -748,6 +754,51 @@ export class NavbarFloatingComponent {}`;
       default: 'false',
       description: 'Trạng thái kích hoạt của mục.',
     },
+    {
+      name: 'routerLinkActive',
+      type: 'input<string>',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: 'input<{ exact: boolean }>',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'label',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Nhãn chữ của mục. Bỏ trống thì mục lấy nội dung chiếu từ ng-content.',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Vô hiệu hoá tương tác và làm mờ mục.',
+    },
+  ];
+
+  readonly navDropdownApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn của mục thả xuống trên thanh điều hướng.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Tên icon hiển thị trước nhãn.',
+    },
+    {
+      name: 'alignRight',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Neo bảng thả xuống về mép phải — dùng cho mục nằm sát cạnh phải navbar.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [
@@ -766,7 +817,7 @@ export class NavbarFloatingComponent {}`;
       name: 'searchPlaceholder',
       type: 'text',
       value: 'Tìm bài tập…',
-      default: 'Tìm kiếm toàn cục',
+      default: 'Tìm kiếm toàn cục (Ctrl + K)...',
     },
     { name: 'brandLogo', type: 'icon', value: '', default: '' },
     { name: 'isCollapsed', type: 'boolean', value: true, default: true },

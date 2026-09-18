@@ -59,7 +59,7 @@
   }
 
   <!-- 5. Main content -->
-  <span class="truncate min-w-0 max-w-full block leading-none"><ng-content /></span>
+  <span class="truncate min-w-0 max-w-full block"><ng-content /></span>
 
   <!-- 6. Secondary text separator & content -->
   @if (secondaryText() || type() === 'secondary') {
@@ -78,7 +78,7 @@
       type="button"
       (click)="onDismiss($event)"
       class="inline-flex items-center justify-center -me-0.5 p-0.5 rounded-xs hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer transition-colors"
-      aria-label="Remove badge"
+      aria-label="Gỡ nhãn"
     >
       <svg
         class="w-3 h-3 text-current"

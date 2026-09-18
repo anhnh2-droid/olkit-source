@@ -2,9 +2,11 @@ import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
 import {
   OlInput,
+  OlInputCounter,
   OlSelect,
   OlTextarea,
   OlCheckbox,
@@ -16,6 +18,9 @@ import {
   OlToggleInput,
   OlToggleGroup,
   OlFileInput,
+  OlOtpInput,
+  OlTagInput,
+  OlRichTextEditor,
   type HelperRule,
 } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
@@ -25,6 +30,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
+  DocApiEvent,
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -36,11 +42,13 @@ import {
     CommonModule,
     FormField,
     OlInput,
+    OlInputCounter,
     OlSelect,
     OlTextarea,
     OlCheckbox,
     OlButton,
     OlIcon,
+    RouterLink,
     OlLabel,
     OlHelper,
     OlAvatar,
@@ -52,6 +60,9 @@ import {
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     OlFileInput,
+    OlOtpInput,
+    OlTagInput,
+    OlRichTextEditor,
     DocKhiNaoDungComponent,
   ],
   templateUrl: './forms-doc.component.html',
@@ -186,6 +197,38 @@ export class FormsDocComponent {
   readonly otp4Val = signal<string>('');
   readonly otp6Val = signal<string>('246810');
   readonly otpStatusMsg = signal<string>('');
+
+  /** Ba component dưới đây có thật, được export công khai và có spec, nhưng
+   *  TRƯỚC 2026-09-16 không trang docs nào render — người dùng `@edmicro/olkit`
+   *  không có cách nào biết chúng tồn tại. Mã mẫu thì đã viết sẵn từ lâu mà
+   *  không demo nào nối vào. */
+  /** `ol-textarea` KHÔNG có trang docs riêng và trước 2026-09-16 chỉ xuất
+   *  hiện lồng trong demo "Form thực tế" — không ai thấy được các cỡ, trạng
+   *  thái hay hộp bình luận của nó. Mã mẫu `textareaCode` đã viết sẵn từ lâu
+   *  mà không demo nào nối vào.
+   *
+   *  `ol-select` ĐÃ TÁCH sang trang riêng `/select` (2026-09-18) với 11 ví dụ
+   *  và bảng API đủ 43 mục. Ở đây chỉ còn một demo dẫn đường — giữ bảng API
+   *  thứ hai thì nơi nào cũng có thể lạc hậu, đã xảy ra ngay lần thêm ba
+   *  input `allowCreate` · `createText` · `groupSeparator`. */
+  /** Ba mã mẫu `inputIconsAddonsCode` · `addOnIconCode` · `phoneInputCode`
+   *  đã viết sẵn nhưng không demo nào nối vào, và đo DOM thì nội dung chúng
+   *  dạy CHƯA demo nào phủ: demo 3 có prefix mà không có icon trái, demo 4 có
+   *  nút tìm mà 0 `ol-input` và 0 `ol-select`. */
+  readonly hoSoVal = signal<string>('');
+  readonly timKiemVal = signal<string>('');
+  readonly phoneVal = signal<string>('');
+
+  readonly soVe = signal<number>(2);
+  readonly soPhut = signal<number>(30);
+  readonly soLuot = signal<number>(1);
+
+  readonly khoiThi = signal<string>('A01');
+  readonly phanHoi = signal<string>('');
+
+  readonly richContent = signal<string>(
+    'Kế hoạch ôn tập tuần này: luyện 2 đề Toán, đọc lại chuyên đề dao động.',
+  );
   readonly sampleTags = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
   readonly selectedSkills = signal<string[]>(['Toán học 12', 'Vật lý nâng cao', 'Luyện thi THPT']);
 
@@ -374,7 +417,7 @@ export class MyComponent {
 
   readonly inputIconsAddonsCode = `<!-- Left Icon -->
 <ol-input label="Địa chỉ hòm thư" placeholder="email@domain.com" [leftIcon]="true">
-  <ol-icon name="letter" size="md" />
+  <ol-icon name="letter" size="base" />
 </ol-input>
 
 <!-- Prefix Addon -->
@@ -386,7 +429,7 @@ export class MyComponent {
 <!-- Password Toggle -->
 <ol-input label="Mật khẩu" [type]="showPassword ? 'text' : 'password'" [rightIcon]="true" rightHelperText="Quên mật khẩu?">
   <button rightIcon type="button" (click)="showPassword = !showPassword">
-    <ol-icon name="eye" size="md" />
+    <ol-icon name="eye" size="base" />
   </button>
 </ol-input>`;
 
@@ -403,23 +446,6 @@ export class MyComponent {
   togglePassword(): void {
     this.showPassword.update(v => !v);
   }
-}`;
-
-  readonly addOnIconCode = `<!-- Add-on Icon Box -->
-<ol-input label="Tìm kiếm hồ sơ" [addOnIcon]="true" placeholder="Nhập từ khóa...">
-  <ol-icon name="magnifer" size="sm" />
-</ol-input>`;
-
-  readonly addOnIconTs = `import { Component, signal } from '@angular/core';
-import { OlInput } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlInput],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  searchKeyword = signal('');
 }`;
 
   readonly figmaAttachedCombinationsCode = `<!-- 1. Figma: Search with Category Dropdown + Attached Action Button -->
@@ -479,34 +505,6 @@ export class MyComponent {
   });
 }`;
 
-  readonly searchCombinationsCode = `<!-- Simple Search -->
-<ol-input placeholder="Tìm kiếm khóa học, đề thi..." [leftIcon]="true">
-  <ol-icon name="magnifer" size="sm" />
-</ol-input>
-
-<!-- Search with Submit Button -->
-<div class="flex items-center gap-3">
-  <ol-input placeholder="Tìm kiếm tài liệu..." class="w-full" [leftIcon]="true">
-    <ol-icon name="magnifer" size="sm" />
-  </ol-input>
-  <ol-button color="brand" size="base">Tìm kiếm</ol-button>
-</div>`;
-
-  readonly searchCombinationsTs = `import { Component, signal } from '@angular/core';
-import { OlInput, OlButton } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlInput, OlButton],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  searchQuery = signal('');
-  onSearch(): void {
-    console.log('Searching for:', this.searchQuery());
-  }
-}`;
-
   readonly phoneInputCode = `<!-- Phone with Country Select -->
 <div class="flex items-center gap-2">
   <ol-select
@@ -548,52 +546,6 @@ export class MyComponent {
     this.isCopied.set(true);
     setTimeout(() => this.isCopied.set(false), 2000);
   }
-}`;
-
-  readonly selectDropdownCode = `<!-- Small Select -->
-<ol-select
-  label="Khối thi (Small)"
-  size="sm"
-  [options]="[
-    { label: 'Khối A00 (Toán, Lý, Hóa)', value: 'A00' },
-    { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' }
-  ]"
-  value="A01"
-/>
-
-<!-- Medium Select (Default) -->
-<ol-select
-  label="Mục tiêu điểm số (Medium)"
-  size="md"
-  [options]="[
-    { label: 'Mục tiêu 8+ điểm', value: '8' },
-    { label: 'Mục tiêu 9+ điểm (VIP)', value: '9' }
-  ]"
-  value="9"
-/>
-
-<!-- Large Select -->
-<ol-select
-  label="Hình thức học (Large)"
-  size="lg"
-  [options]="[
-    { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
-    { label: 'Kèm 1-1 cùng gia sư', value: '1on1' }
-  ]"
-  value="online"
-/>`;
-
-  readonly selectDropdownTs = `import { Component, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlSelect],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  selectedBlock = signal('A01');
-  targetScore = signal('9');
 }`;
 
   readonly textareaCode = `<!-- Standard Textarea -->
@@ -655,6 +607,117 @@ export class MyComponent {
   uploadedFiles1 = signal<File[]>([]);
   uploadedFiles2 = signal<File[]>([]);
 }`;
+
+  readonly labelChoiceCode = `<!-- Type=With number: con số đi qua input \`number\` -->
+<ol-label label="Bài đã nộp" [number]="3" />
+
+<!-- Type=With avatar: ảnh đại diện đi qua slot [avatar] -->
+<ol-label label="Nguyễn Văn An">
+  <ol-avatar avatar size="2xs" initials="NA" />
+</ol-label>
+
+<!-- Chữ gợi ý cạnh ô lựa chọn: size="base" là 14px, mặc định nhỏ hơn -->
+<ol-helper text="Nhập gợi ý tại đây" size="base" />
+<ol-helper text="Nhập gợi ý tại đây" />`;
+
+  readonly labelChoiceTs = `import { Component } from '@angular/core';
+import { OlLabel, OlHelper, OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlLabel, OlHelper, OlAvatar],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {}`;
+
+  readonly counterTypeCode = `<!-- Inline: nhãn nằm CẠNH khối, không nằm trên -->
+<ol-input-counter label="Số vé" [inline]="true" [(value)]="soVe" [min]="1" [max]="10" />
+
+<!-- Ghost: bỏ nền, viền và đổ bóng — dùng khi đã có khung bao ngoài -->
+<ol-input-counter label="Số phút" [ghost]="true" [(value)]="soPhut" [step]="5" />
+
+<!-- One button: chỉ nút tăng, dùng cho "thêm vào giỏ" -->
+<ol-input-counter label="Số lượt thi thử" [oneButton]="true" [(value)]="soLuot" [max]="5" />`;
+
+  readonly counterTypeTs = `import { Component, signal } from '@angular/core';
+import { OlInputCounter } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlInputCounter],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {
+  readonly soVe = signal(2);
+  readonly soPhut = signal(30);
+  readonly soLuot = signal(1);
+}`;
+
+  readonly inputCounterApiProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'number',
+      default: '0',
+      description: 'Giá trị hiện tại, ràng buộc hai chiều.',
+    },
+    {
+      name: 'min',
+      type: 'number',
+      default: '0',
+      description: 'Chặn dưới — nút giảm tự khoá khi chạm.',
+    },
+    {
+      name: 'max',
+      type: 'number',
+      default: '100',
+      description: 'Chặn trên — nút tăng tự khoá khi chạm.',
+    },
+    { name: 'step', type: 'number', default: '1', description: 'Bước nhảy mỗi lần bấm.' },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
+      description:
+        'Cỡ khối. Figma không có trục Size cho component này — đây là mở rộng của thư viện.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Khoá cả hai nút và ô nhập.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn phía trên khối, hoặc bên cạnh khi bật inline.',
+    },
+    { name: 'helperText', type: 'string', default: "''", description: 'Chữ gợi ý dưới khối.' },
+    {
+      name: 'inline',
+      type: 'boolean',
+      default: 'false',
+      description: 'Nhãn nằm CẠNH khối thay vì phía trên (Figma Type=Inline).',
+    },
+    {
+      name: 'ghost',
+      type: 'boolean',
+      default: 'false',
+      description: 'Bỏ nền, viền và đổ bóng của khối (Figma Type=Ghost input).',
+    },
+    {
+      name: 'oneButton',
+      type: 'boolean',
+      default: 'false',
+      description: 'Chỉ hiện nút tăng, bỏ nút giảm (Figma Type=One button).',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập; bỏ trống thì tự sinh và nối với nhãn.',
+    },
+  ];
 
   readonly stepperCounterCode = `<!-- Stepper Quantity Counter -->
 <ol-input-counter
@@ -718,56 +781,6 @@ export class MyComponent {
   onOtpCompleted(code: string): void {
     console.log('OTP Verified:', code);
   }
-}`;
-
-  readonly selectionControlsCode = `<!-- Checkbox -->
-<ol-checkbox label="Nhận thông báo bài học mới" [(checked)]="cbValue" />
-
-<!-- Radio Group -->
-<ol-radio name="examType" value="easy" label="Mức độ Cơ bản" [(selectedValue)]="selectedRadio" />
-<ol-radio name="examType" value="hard" label="Mức độ Nâng cao (9+)" [(selectedValue)]="selectedRadio" />
-
-<!-- Toggle Switch -->
-<ol-toggle label="Chế độ nền tối (Dark mode)" [(checked)]="darkModeVal" />
-
-<!-- Range Slider -->
-<ol-range [(value)]="volumeVal" [min]="0" [max]="100" />`;
-
-  readonly selectionControlsTs = `import { Component, signal } from '@angular/core';
-import { OlCheckbox, OlRadio, OlToggle, OlRange } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlCheckbox, OlRadio, OlToggle, OlRange],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  cbValue = signal(true);
-  selectedRadio = signal('hard');
-  darkModeVal = signal(false);
-  volumeVal = signal(75);
-}`;
-
-  readonly floatingLabelsCode = `<!-- Floating Label (Outlined) -->
-<ol-floating-label variant="outlined" label="Tên tài khoản (Outlined)" value="nguyen_van_a" />
-
-<!-- Floating Label (Filled) -->
-<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" value="contact@onluyen.vn" />
-
-<!-- Floating Label (Standard) -->
-<ol-floating-label variant="standard" label="Mật khẩu (Standard)" type="password" value="secret123" />`;
-
-  readonly floatingLabelsTs = `import { Component, signal } from '@angular/core';
-import { OlFloatingLabel } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlFloatingLabel],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  username = signal('nguyen_van_a');
-  email = signal('contact@onluyen.vn');
 }`;
 
   readonly richTextCode = `<!-- Rich Text Editor -->
@@ -845,6 +858,18 @@ export class MyComponent {
   }
 }`;
 
+  // Đã xoá 8 chuỗi mã mẫu chết (2026-09-16) — không chuỗi nào được demo nào
+  // nối vào, và nội dung chúng dạy đều đã có chỗ khác phủ:
+  //
+  //   addOnIconCode · addOnIconTs
+  //     nội dung đã nằm trong demo "Ô nhập kèm biểu tượng"
+  //   searchCombinationsCode · searchCombinationsTs
+  //     ô tìm kiếm = ol-input + [leftIcon] + ol-icon, demo "Ô nhập kèm biểu tượng" đã dạy đúng cơ chế đó; phần xếp cạnh nút là bố cục Tailwind thường
+  //   selectionControlsCode · selectionControlsTs
+  //     ol-checkbox/ol-radio/ol-toggle/ol-range đều có trang riêng
+  //   floatingLabelsCode · floatingLabelsTs
+  //     ol-floating-label có trang riêng /floating-label
+
   readonly inputApiProperties: DocApiProperty[] = [
     {
       name: 'value',
@@ -912,33 +937,23 @@ export class MyComponent {
       default: 'false',
       description: 'Hiển thị dấu hoa thị bắt buộc điền.',
     },
-  ];
-
-  readonly selectApiProperties: DocApiProperty[] = [
     {
-      name: 'value',
-      type: 'model<any>',
-      default: 'null',
-      description: 'Giá trị tùy chọn đang được chọn.',
-    },
-    {
-      name: 'options',
-      type: 'input<any[]>',
-      default: '[]',
-      description: 'Danh sách các tùy chọn { label, value }.',
-    },
-    {
-      name: 'label',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tiêu đề nhãn phía trên dropdown.',
-    },
-    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Kích cỡ dropdown.' },
-    {
-      name: 'disabled',
-      type: 'input<boolean>',
+      name: 'addOnIcon',
+      type: 'boolean',
       default: 'false',
-      description: 'Vô hiệu hóa dropdown.',
+      description: 'Hiện icon trong khối phụ gắn liền mép ô nhập (Figma: add-on).',
+    },
+    {
+      name: 'rightHelperText',
+      type: 'string',
+      default: "''",
+      description: 'Chữ phụ căn phải dưới ô nhập, thường dùng đếm ký tự hoặc ghi chú ngắn.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
     },
   ];
 
@@ -957,6 +972,23 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Giao diện khung bình luận kèm thanh công cụ & nút gửi.',
+    },
+    {
+      name: 'maxLength',
+      type: 'number | undefined',
+      default: 'undefined',
+      description: 'Số ký tự tối đa. Đặt cùng showCharCount để hiện bộ đếm còn lại.',
+    },
+    {
+      name: 'showCharCount',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện bộ đếm ký tự ở góc dưới ô nhập.',
+    },
+    {
+      name: 'submitComment',
+      type: 'output<string>',
+      description: 'Phát nội dung khi người dùng bấm nút gửi của biến thể bình luận.',
     },
   ];
 
@@ -1073,7 +1105,7 @@ export class MyComponent {
     {
       name: 'labelTooltip',
       type: 'input<string>',
-      default: "'Trợ giúp'",
+      default: "''",
       description: 'Chữ hiện khi rê chuột lên icon.',
     },
     {
@@ -1090,7 +1122,7 @@ export class MyComponent {
         'Con số dạt phải — Figma ol-label-choice variant With number. Có số thì nhãn giãn hết bề ngang. Số 0 vẫn hiện.',
     },
     {
-      name: '[avatar]',
+      name: 'avatar',
       type: 'slot',
       default: '-',
       description:
@@ -1248,10 +1280,29 @@ export class MyComponent {
       description: 'Canh dọc trong thẻ. Figma variant Settings dùng center.',
     },
     {
-      name: '[logo]',
+      name: 'logo',
       type: 'slot',
       default: '-',
       description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',
+    },
+    {
+      name: 'color',
+      type: "'brand' | 'orange' | 'green' | 'red'",
+      default: "'brand'",
+      description: 'Màu của công tắc khi bật.',
+    },
+    {
+      name: 'justifyBetween',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Đẩy công tắc sang mép phải, nhãn ở mép trái — dùng cho hàng thiết lập full-width.',
+    },
+    {
+      name: 'description',
+      type: 'string',
+      default: "''",
+      description: 'Dòng mô tả nhỏ dưới nhãn công tắc.',
     },
   ];
 

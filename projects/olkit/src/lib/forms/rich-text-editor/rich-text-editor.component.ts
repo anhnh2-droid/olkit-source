@@ -6,8 +6,10 @@ import {
   computed,
   input,
   model,
+  forwardRef,
+  effect,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 
@@ -19,8 +21,15 @@ let nextRichTextEditorId = 0;
   imports: [CommonModule, FormsModule, OlIcon],
   templateUrl: './rich-text-editor.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlRichTextEditor),
+      multi: true,
+    },
+  ],
 })
-export class OlRichTextEditor {
+export class OlRichTextEditor implements ControlValueAccessor {
   /** Id tự sinh khi nơi gọi không truyền id — để <label for> và
    *  aria-describedby luôn nối được với ô nhập. */
   private readonly uid = `ol-rich-text-editor-${nextRichTextEditorId++}`;
@@ -34,7 +43,12 @@ export class OlRichTextEditor {
   readonly content = model<string>('');
   readonly label = input<string>('');
   readonly placeholder = input<string>('Soạn thảo nội dung văn bản...');
-  readonly disabled = input<boolean>(false);
+  /**
+   * `model()` chứ không `input()`: Reactive Forms gọi `setDisabledState()` khi
+   * form khoá/mở control, mà `input()` chỉ đọc nên không ghi được. Cách dùng
+   * từ ngoài KHÔNG đổi.
+   */
+  readonly disabled = model<boolean>(false);
   readonly helperText = input<string>('');
   readonly minHeight = input<string>('160px');
   readonly id = input<string>('');
@@ -84,5 +98,48 @@ export class OlRichTextEditor {
 
   insertCodeBlock(): void {
     this.formatText('```typescript\n', '\n```', '// Viết code ở đây');
+  }
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Thiếu bốn phương thức này thì `formControlName` / `[formControl]` KHÔNG
+   * gắn được — dùng trong Reactive Forms là lỗi runtime "No value accessor
+   * for form control".
+   */
+  private onChange: (val: string) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ thay vì gọi tại từng nơi `value` đổi — gọi
+     * rải rác thì chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp. Cùng cách
+     * đã chốt cho `isOpen` của `ol-select` và `tags` của `ol-tag-input`.
+     */
+    effect(() => {
+      const v = this.value();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: string): void {
+    this.value.set(val ?? '');
+  }
+
+  registerOnChange(fn: (val: string) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
   }
 }

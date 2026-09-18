@@ -11,7 +11,7 @@ import {
   EnvironmentInjector,
   effect,
 } from '@angular/core';
-import { OlTooltip } from './tooltip.component';
+import { OlTooltip, type OlTooltipPosition, type OlTooltipTheme } from './tooltip.component';
 import { OlPositioningService } from '../shared/services/positioning.service';
 
 /**
@@ -41,22 +41,22 @@ export class OlTooltipDirective implements OnDestroy {
   private readonly positioningService = inject(OlPositioningService);
 
   /** Tooltip content */
-  olTooltip = input.required<string>();
+  readonly olTooltip = input.required<string>();
 
   /** Tooltip position */
-  tooltipPosition = input<'top' | 'bottom' | 'left' | 'right'>('top');
+  readonly tooltipPosition = input<OlTooltipPosition>('top');
 
   /** Tooltip theme */
-  tooltipTheme = input<'dark' | 'light' | 'brand'>('dark');
+  readonly tooltipTheme = input<OlTooltipTheme>('dark');
 
   /** Delay before showing tooltip (ms) */
-  tooltipDelay = input<number>(150);
+  readonly tooltipDelay = input<number>(150);
 
   /** Disable tooltip */
-  tooltipDisabled = input<boolean>(false);
+  readonly tooltipDisabled = input<boolean>(false);
 
   /** Show arrow */
-  tooltipArrow = input<boolean>(true);
+  readonly tooltipArrow = input<boolean>(true);
 
   private showTimeout?: ReturnType<typeof setTimeout>;
   private hideTimeout?: ReturnType<typeof setTimeout>;

@@ -155,29 +155,29 @@ export class DefaultSidebarComponent {
   readonly doubleSidebarCode = `<!-- Double Sidebar Chuẩn Figma 3279:34616 -->
 <div class="flex h-130 rounded-md border border-default overflow-hidden bg-neutral-primary shadow-sm">
   <!-- Left Thin Icon Rail (Width 64px) -->
-  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-white/50 shrink-0">
+  <div class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 shrink-0">
     <div class="flex flex-col items-center gap-3 w-full">
       <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
       <div class="w-8 h-px bg-neutral-tertiary my-1"></div>
 
       <!-- Main Navigation Rail Icons -->
       <button type="button" class="p-2.5 rounded-md bg-brand-softer text-fg-brand cursor-pointer" title="Trang chủ">
-        <ol-icon name="home" size="md"></ol-icon>
+        <ol-icon name="home" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài liệu">
-        <ol-icon name="folder" size="md"></ol-icon>
+        <ol-icon name="folder" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Giao dịch">
-        <ol-icon name="calculator" size="md"></ol-icon>
+        <ol-icon name="calculator" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Bảng điểm">
-        <ol-icon name="widget" size="md"></ol-icon>
+        <ol-icon name="widget" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Tài khoản">
-        <ol-icon name="user-circle" size="md"></ol-icon>
+        <ol-icon name="user-circle" size="base"></ol-icon>
       </button>
       <button type="button" class="p-2.5 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer" title="Cửa hàng">
-        <ol-icon name="store" size="md"></ol-icon>
+        <ol-icon name="store" size="base"></ol-icon>
       </button>
     </div>
 
@@ -283,7 +283,7 @@ export class DoubleSidebarComponent {
 
 <!-- 2. Header Type: Heading (Figma #1149:82738) -->
 <div class="flex items-center gap-2 pb-4 border-b border-default">
-  <ol-icon name="info-circle" size="md" class="text-body-subtle"></ol-icon>
+  <ol-icon name="info-circle" size="base" class="text-body-subtle"></ol-icon>
   <span class="font-medium text-lg text-body">Tiêu đề ngăn kéo</span>
 </div>
 
@@ -390,6 +390,24 @@ export class SidebarItemStatesComponent {}`;
       description: 'Đường dẫn liên kết Angular router.',
     },
     {
+      name: 'routerLinkActive',
+      type: 'input<string>',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: 'input<{ exact: boolean }>',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Liên kết ngoài. Đặt href thì mục render thẻ <a> thường thay vì routerLink.',
+    },
+    {
       name: 'icon',
       type: 'input<string>',
       default: 'null',
@@ -425,6 +443,54 @@ export class SidebarItemStatesComponent {}`;
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hoá tương tác và làm mờ (Figma State=Disabled).',
+    },
+  ];
+
+  readonly sidebarGroupApiProperties: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tiêu đề nhóm hiển thị phía trên danh sách mục con.',
+    },
+  ];
+
+  readonly sidebarSubmenuApiProperties: DocApiProperty[] = [
+    {
+      name: 'label',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn của menu con — dòng chữ bấm vào để mở/đóng.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string | null>',
+      default: 'null',
+      description: 'Tên icon hiển thị bên trái nhãn.',
+    },
+    {
+      name: 'badge',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Nội dung huy hiệu đếm bên phải nhãn.',
+    },
+    {
+      name: 'badgeTheme',
+      type: 'input<BadgeTheme>',
+      default: "'brand'",
+      description: "Màu sắc huy hiệu: 'brand' | 'danger' | 'success' | 'warning' | 'neutral'.",
+    },
+    {
+      name: 'isOpen',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Trạng thái mở/đóng, hai chiều — dùng [(isOpen)] để điều khiển từ ngoài.',
+    },
+    {
+      name: 'active',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Đánh dấu menu con đang chứa route hiện tại.',
     },
   ];
 

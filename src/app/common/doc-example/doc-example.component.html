@@ -20,51 +20,33 @@
       `elementFromPoint` xác nhận người dùng không nhìn thấy nút.
     -->
     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-      <!-- Responsive Viewport Switcher -->
+      <!--
+        Nhóm chọn khung xem, dựng bằng CHÍNH thư viện — Figma
+        `ol-button-group-examples` biến thể `Type=Tab button`: nhóm chứa
+        `ol-button`, nút đang chọn nền `bg-brand-strong` chữ trắng, nút chưa
+        chọn `outline`. Đo mẫu Figma: cao 36, bo 12px hai đầu, itemSpacing −1
+        (chồng viền — đúng `-space-x-px` của `ol-button-group`).
+
+        Trước đây là ba khối `<button>` viết tay giống hệt nhau, kiểu "pill
+        trượt" (nền xám, nút chọn nổi trắng, viền 0px) — một kiểu KHÔNG có
+        trong Figma, và trang docs của thư viện lại không dùng thư viện.
+      -->
       @if (enableViewport()) {
-        <div
-          class="inline-flex items-center p-0.5 bg-neutral-tertiary rounded-lg border border-default"
-        >
-          <button
-            type="button"
-            (click)="setViewport('desktop')"
-            title="Desktop (100%)"
-            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
-            [class.bg-neutral-primary]="viewport() === 'desktop'"
-            [class.text-fg-brand]="viewport() === 'desktop'"
-            [class.shadow-xs]="viewport() === 'desktop'"
-            [class.text-body-subtle]="viewport() !== 'desktop'"
-            [class.hover:text-heading]="viewport() !== 'desktop'"
-          >
-            <ol-icon name="solar:laptop-minimalistic-linear" size="sm" />
-          </button>
-          <button
-            type="button"
-            (click)="setViewport('tablet')"
-            title="Tablet (768px)"
-            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
-            [class.bg-neutral-primary]="viewport() === 'tablet'"
-            [class.text-fg-brand]="viewport() === 'tablet'"
-            [class.shadow-xs]="viewport() === 'tablet'"
-            [class.text-body-subtle]="viewport() !== 'tablet'"
-            [class.hover:text-heading]="viewport() !== 'tablet'"
-          >
-            <ol-icon name="solar:tablet-linear" size="sm" />
-          </button>
-          <button
-            type="button"
-            (click)="setViewport('mobile')"
-            title="Mobile (375px)"
-            class="p-1 sm:p-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
-            [class.bg-neutral-primary]="viewport() === 'mobile'"
-            [class.text-fg-brand]="viewport() === 'mobile'"
-            [class.shadow-xs]="viewport() === 'mobile'"
-            [class.text-body-subtle]="viewport() !== 'mobile'"
-            [class.hover:text-heading]="viewport() !== 'mobile'"
-          >
-            <ol-icon name="solar:smartphone-linear" size="sm" />
-          </button>
-        </div>
+        <ol-button-group size="sm">
+          @for (kx of viewportModes; track kx.ma) {
+            <ol-button
+              size="sm"
+              color="brand"
+              [outline]="viewport() !== kx.ma"
+              [iconOnly]="true"
+              [ariaLabel]="kx.nhan"
+              [attr.title]="kx.nhan"
+              (btnClick)="setViewport(kx.ma)"
+            >
+              <ol-icon [name]="kx.icon" size="sm" />
+            </ol-button>
+          }
+        </ol-button-group>
       }
 
       <!--
@@ -77,9 +59,11 @@
         (click)="togglePreviewDark()"
         [attr.aria-pressed]="previewDark()"
         [attr.title]="previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'"
-        class="inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer"
-        [class.bg-neutral-tertiary]="previewDark()"
-        [class.text-heading]="previewDark()"
+        [class]="
+          previewDark()
+            ? 'inline-flex size-7 items-center justify-center rounded-base border border-default bg-neutral-tertiary text-heading transition-colors cursor-pointer'
+            : 'inline-flex size-7 items-center justify-center rounded-base border border-default text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading cursor-pointer'
+        "
       >
         <ol-icon [name]="previewDark() ? 'sun' : 'moon'" size="sm" />
       </button>
@@ -210,7 +194,7 @@
             @for (line of codeLines(); track line.number) {
               <tr class="hover:bg-gray-800/30 group">
                 <td
-                  class="w-8 pr-4 text-right text-gray-600 group-hover:text-gray-400 select-none align-top text-[11px] font-mono"
+                  class="w-8 pr-4 text-right text-gray-400 group-hover:text-gray-200 select-none align-top text-[11px] font-mono"
                 >
                   {{ line.number }}
                 </td>

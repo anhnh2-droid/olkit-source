@@ -4,19 +4,13 @@
 <ng-template #starList>
   <div class="flex items-center gap-1">
     @for (i of stars(); track i) {
-      <svg
-        class="w-4 h-4"
+      <span
+        aria-hidden="true"
         [class.text-fg-yellow]="i < rating()"
         [class.text-fg-disabled]="i >= rating()"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        viewBox="0 0 22 20"
       >
-        <path
-          d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.455 9.17l3.655 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
-        />
-      </svg>
+        <ol-icon name="star" variant="bold" [size]="16" />
+      </span>
     }
   </div>
 </ng-template>
@@ -36,14 +30,24 @@
   }
 
   @case ('radio-input') {
-    <div class="flex items-center gap-4" role="radiogroup" [attr.aria-label]="minLabel() || null">
+    <div
+      class="flex min-w-0 max-w-full items-center gap-4"
+      role="radiogroup"
+      [attr.aria-label]="minLabel() || null"
+    >
       @if (minLabel()) {
         <span class="text-sm text-heading shrink-0">{{ minLabel() }}</span>
       }
-      <div class="inline-flex items-center">
+      <!-- Cuộn ngang, KHÔNG xuống dòng: các ô chồng viền bằng `-ms-px` nên
+           `flex-wrap` sẽ phá bo góc đầu/cuối hàng. Figma `Radio input` cũng
+           đặt `NO_WRAP` (420px, cụm nút 211px).
+
+           Trước đây cụm không co được: đo /rating ở 500px đã có 1 ô nằm ngoài
+           `<main>` (overflow-x: hidden) — ở 360px là 5/11 ô không bấm tới. -->
+      <div class="flex min-w-0 items-center overflow-x-auto">
         @for (v of radioValues(); track v) {
           <label
-            class="relative inline-flex items-center justify-center w-9 h-9 border text-sm font-medium cursor-pointer transition-colors focus-within:z-10 focus-within:ring-2 focus-within:ring-brand-subtle"
+            class="relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border text-sm font-medium transition-colors focus-within:z-10 focus-within:ring-2 focus-within:ring-brand-subtle"
             [class]="radioClass(v)"
             [class.rounded-s-md]="$first"
             [class.rounded-e-md]="$last"

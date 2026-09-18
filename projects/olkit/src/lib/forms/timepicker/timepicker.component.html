@@ -92,7 +92,7 @@
             aria-label="Xoá giờ đã chọn"
             class="p-0.5 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors cursor-pointer flex items-center justify-center"
           >
-            <ol-icon name="close-circle" size="xs" />
+            <ol-icon name="close" size="xs" />
           </button>
         }
         <ol-icon name="chevron-down" size="sm" />
@@ -119,6 +119,7 @@
   <!-- Popover Panel -->
   @if (isOpen()) {
     <div
+      #panel
       class="absolute z-dropdown mt-1 bg-neutral-primary border border-default rounded-md shadow-lg p-3 min-w-70 select-none animate-in fade-in zoom-in-95 duration-150"
     >
       @if (showPresets()) {

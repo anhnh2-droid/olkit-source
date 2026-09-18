@@ -31,10 +31,23 @@
       <!-- Cards Variant (Vertical Stack) -->
       <div class="flex flex-col gap-3" role="tablist" aria-label="Tiến trình các bước">
         @for (step of steps(); track step.stepId(); let i = $index) {
-          <div
+          <!--
+            `<button role="tab">` chứ KHÔNG phải `<div (click)>`. Khung ngoài
+            khai `role="tablist"` nhưng đo 2026-09-17 bên trong có **0
+            `role="tab"` và 0 phần tử tab tới được** — `tablist` rỗng vai trò,
+            và bàn phím không chọn nổi bước nào. Ba biến thể stepper khác đã
+            dùng `<button>` sẵn; chỉ riêng `cards` lệch.
+
+            `w-full` vì button không tự giãn như div.
+          -->
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="step.effectiveState() === 'active'"
+            [disabled]="step.effectiveState() === 'disabled'"
             (click)="goToStep(i)"
             [class]="
-              'flex items-center justify-between p-4 rounded-md border transition-all duration-200 text-left ' +
+              'w-full flex items-center justify-between p-4 rounded-md border transition-all duration-200 text-left ' +
               (step.effectiveState() === 'disabled'
                 ? 'opacity-50 cursor-not-allowed bg-neutral-secondary-soft border-default text-fg-disabled'
                 : step.effectiveState() === 'active'
@@ -120,7 +133,7 @@
                 <ol-icon name="chevron-right" size="xs" class="text-fg-disabled"></ol-icon>
               }
             </div>
-          </div>
+          </button>
         }
       </div>
     } @else if (isVertical()) {

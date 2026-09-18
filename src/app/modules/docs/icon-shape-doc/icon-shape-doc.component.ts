@@ -123,16 +123,8 @@ import { OlIconShape } from '@edmicro/olkit';
 })
 export class StatCardsDemoComponent {}`;
 
-  readonly materialsTs = `import { Component } from '@angular/core';
-import { OlIconShape } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-learning-materials-demo',
-  standalone: true,
-  imports: [OlIconShape],
-  templateUrl: './learning-materials-demo.component.html',
-})
-export class LearningMaterialsDemoComponent {}`;
+  // `materialsTs` đã gỡ: nội dung TRÙNG HỆT `statCardsTs`, chỉ khác tên
+  // class trong ví dụ. Demo 6 dùng chung một khối mã cho cả hai mẫu.
 
   readonly matrixCode = `<!-- Ma trận đầy đủ 6 kích thước x 7 màu sắc cho Circle & Square -->
 <ol-icon-shape type="circle" size="lg" color="green" icon="star" />
@@ -172,7 +164,7 @@ export class LearningMaterialsDemoComponent {}`;
 <ol-icon-shape type="circle" size="lg" icon="star" color="brand" />
 <ol-icon-shape type="square" size="lg" icon="star" color="brand" />`;
 
-  readonly statCardsCode = `<!-- Thẻ thống kê giáo viên (Teacher Dashboard Stat Cards) -->
+  readonly statCardsCode = `<!-- Mẫu A: Thẻ thống kê bảng điều khiển giáo viên -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
   <!-- Thẻ 1: Tổng học sinh -->
   <div
@@ -217,9 +209,9 @@ export class LearningMaterialsDemoComponent {}`;
       <h4 class="text-xl font-bold text-heading">342 em</h4>
     </div>
   </div>
-</div>`;
+</div>
 
-  readonly materialsCode = `<!-- Loại học liệu học tập (Learning Materials) -->
+<!-- Mẫu B: Biểu tượng loại học liệu (Square Shape) -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
   <div class="flex items-center gap-3 p-3.5 bg-neutral-secondary/60 rounded-md border border-default">
     <ol-icon-shape size="base" type="square" color="red" icon="download" />
@@ -253,6 +245,10 @@ export class LearningMaterialsDemoComponent {}`;
     </div>
   </div>
 </div>`;
+
+  // `materialsCode` đã GỘP vào `statCardsCode`: demo 6 dựng cả Mẫu A và
+  // Mẫu B nhưng `doc-example` chỉ nhận MỘT `htmlCode`, nên tách hai chuỗi
+  // thì nửa sau không bao giờ hiện ra cho người đọc copy.
 
   readonly iconShapeApiProperties: DocApiProperty[] = [
     {

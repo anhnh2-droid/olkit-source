@@ -49,6 +49,7 @@
   title="Thử nhanh [olTooltip]"
   description="Directive gắn lên phần tử bất kỳ. Rê chuột vào nút để xem chú giải."
   tag="ol-button"
+  slotContent="Rê chuột vào đây"
   [importThem]="['OlTooltipDirective']"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
@@ -137,7 +138,7 @@
       type="button"
       olTooltip="Giao diện nền tối cổ điển"
       tooltipTheme="dark"
-      class="px-4 py-2 bg-neutral-inverse text-white rounded-lg cursor-pointer"
+      class="px-4 py-2 bg-dark text-white rounded-lg cursor-pointer"
     >
       Dark Theme
     </button>
@@ -221,4 +222,9 @@
   </div>
 
   <app-doc-api-table componentName="[olTooltip] (Directive)" [properties]="tooltipApiProperties" />
+
+  <app-doc-api-table
+    componentName="OlTooltip (bong bóng do directive tự dựng)"
+    [properties]="tooltipComponentApiProperties"
+  />
 </div>

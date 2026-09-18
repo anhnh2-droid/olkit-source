@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  forwardRef,
+  effect,
+} from '@angular/core';
 import { OlIconShape } from '../../icon-shape/icon-shape.component';
 import { OlHelper } from '../helper/helper.component';
 import { OlLabel } from '../label/label.component';
@@ -31,14 +39,25 @@ export type TogglePosition = 'start' | 'end';
  * `Settings`, và đoạn mô tả của `Integration` là 16px thay vì 14px. Ở đây dùng
  * 4px và 14px cho cả ba — thiết kế tự mâu thuẫn, không có bản đúng để theo.
  */
+export type OlToggleInputAlign = 'start' | 'center';
+
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
 @Component({
   selector: 'ol-toggle-input',
   standalone: true,
   imports: [OlToggle, OlLabel, OlHelper, OlIconShape],
   templateUrl: './toggle-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => OlToggleInput),
+      multi: true,
+    },
+  ],
 })
-export class OlToggleInput {
+export class OlToggleInput implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly disabled = model<boolean>(false);
 
@@ -54,7 +73,7 @@ export class OlToggleInput {
   readonly togglePosition = input<TogglePosition>('start');
 
   /** Figma `Settings` canh giữa theo chiều dọc, hai variant kia canh đầu. */
-  readonly align = input<'start' | 'center'>('start');
+  readonly align = input<OlToggleInputAlign>('start');
 
   readonly cardClasses = computed(
     () =>
@@ -62,4 +81,47 @@ export class OlToggleInput {
       (this.align() === 'center' ? 'items-center ' : 'items-start ') +
       (this.togglePosition() === 'start' ? 'gap-2.5' : 'gap-16'),
   );
+  // ── ControlValueAccessor ─────────────────────────────────────────
+  /**
+   * Thiếu bốn phương thức này thì `formControlName` / `[formControl]` KHÔNG
+   * gắn được — dùng trong Reactive Forms là lỗi runtime "No value accessor
+   * for form control".
+   */
+  private onChange: (val: boolean) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
+  private daKhoiTao = false;
+
+  constructor() {
+    /**
+     * Phát `onChange` từ MỘT chỗ thay vì gọi tại từng nơi `checked` đổi — gọi
+     * rải rác thì chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp. Cùng cách
+     * đã chốt cho `isOpen` của `ol-select` và `tags` của `ol-tag-input`.
+     */
+    effect(() => {
+      const v = this.checked();
+      if (!this.daKhoiTao) {
+        this.daKhoiTao = true;
+        return;
+      }
+      this.onChange(v);
+    });
+  }
+
+  writeValue(val: boolean): void {
+    this.checked.set(val ?? false);
+  }
+
+  registerOnChange(fn: (val: boolean) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled.set(isDisabled);
+  }
 }

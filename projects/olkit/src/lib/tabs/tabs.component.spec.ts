@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { OlTabs, type TabsVariant } from './tabs.component';
 import { OlTabItem } from './tab-item.component';
 
@@ -129,7 +130,6 @@ describe('OlTabs — bảng màu theo Figma', () => {
       'vertical',
       'vertical-pills',
       'vertical-list',
-      'card',
     ];
     const hong = variants.filter((v) => {
       const f = TestBed.createComponent(Host);
@@ -139,5 +139,45 @@ describe('OlTabs — bảng màu theo Figma', () => {
       return html.includes('rounded-xl') || html.includes('rounded-2xl');
     });
     expect(hong).toEqual([]);
+  });
+});
+
+describe('OlTabs — bí danh activeTab phải có tác dụng', () => {
+  /**
+   * Bản cũ kiểm `typeof sel === 'number'` rồi trả luôn. Nhưng `selectedIndex`
+   * khai `model<number>(0)` nên điều kiện đó LUÔN đúng — `activeTab` không bao
+   * giờ được đọc.
+   *
+   * Hệ quả: đặt `activeTab = 2` ra tab 0, và **đường chọn theo ID**
+   * (`activeTab = 'tab-c'`) — tính năng RIÊNG của bí danh này — chưa bao giờ
+   * chạy. Cùng lỗi với `currentPage` của `ol-pagination`.
+   */
+  const chiSoCua = (dat: Record<string, unknown>) => {
+    const f = TestBed.createComponent(Host);
+    const tabs = f.debugElement.query(By.directive(OlTabs));
+    f.detectChanges();
+    for (const [k, v] of Object.entries(dat)) {
+      (tabs.componentInstance as Record<string, { set: (x: unknown) => void }>)[k].set(v);
+    }
+    f.detectChanges();
+    return (tabs.componentInstance as { currentIndex: () => number }).currentIndex();
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: selectedIndex vẫn là đường chính', () => {
+    expect(chiSoCua({ selectedIndex: 1 })).toBe(1);
+    expect(chiSoCua({})).toBe(0);
+  });
+
+  it('activeTab dạng SỐ phải có tác dụng', () => {
+    expect(chiSoCua({ activeTab: 1 })).toBe(1);
+  });
+
+  it('cả hai cùng đặt (selectTab) thì không xung đột', () => {
+    expect(chiSoCua({ selectedIndex: 1, activeTab: 1 })).toBe(1);
+  });
+
+  it('activeTab dạng CHUỖI không khớp id nào thì về 0, không ném', () => {
+    expect(() => chiSoCua({ activeTab: 'khong-he-co' })).not.toThrow();
+    expect(chiSoCua({ activeTab: 'khong-he-co' })).toBe(0);
   });
 });

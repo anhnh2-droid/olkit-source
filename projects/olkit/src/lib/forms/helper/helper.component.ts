@@ -50,6 +50,8 @@ export interface HelperFeature {
  * Icon: Figma dùng `close` cho điều kiện chưa đạt, nhưng registry KHÔNG có tên
  * đó (cả ba bộ đều 0, aliasMap cũng không) — dùng `close-circle` thay.
  */
+export type OlHelperType = 'default' | 'action' | 'strength' | 'tags' | 'features';
+
 @Component({
   selector: 'ol-helper',
   standalone: true,
@@ -58,7 +60,7 @@ export interface HelperFeature {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlHelper {
-  readonly type = input<'default' | 'action' | 'strength' | 'tags' | 'features'>('default');
+  readonly type = input<OlHelperType>('default');
 
   /** Chữ gợi ý chính — dùng ở `default`, `action`. */
   readonly text = input<string>('');

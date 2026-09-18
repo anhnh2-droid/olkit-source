@@ -1,3 +1,9 @@
+<!--
+  Bậc số `brand-*` ở đây GIỮ có chủ đích — `brand` là bảng Figma CÓ:
+    dark:focus-within:ring-brand-950   token ring-brand-softer không sinh CSS
+    dark:bg-brand-950/50               token không mang được opacity /50
+    dark:border-brand-800/60           cùng lý do
+-->
 <div class="w-full">
   @if (label()) {
     <label [for]="inputId()" class="block mb-1.5 text-sm font-medium text-heading">
@@ -5,11 +11,12 @@
     </label>
   }
 
+  <!-- Cùng nền với ol-input (#F9FAFB) — xem lý do ở ol-otp-input. -->
   <div
     (click)="focusInput()"
     class="flex flex-wrap items-center gap-1.5 border border-default rounded-md shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand cursor-text"
     [class]="boxSizeClass()"
-    [class.bg-neutral-primary]="!disabled()"
+    [class.bg-neutral-secondary-medium]="!disabled()"
     [class.bg-neutral-tertiary]="disabled()"
     [class.dark:bg-dark]="disabled()"
     [class.cursor-not-allowed]="disabled()"
@@ -27,7 +34,7 @@
             [attr.aria-label]="'Gỡ ' + tag"
             class="text-fg-brand hover:text-fg-brand-medium dark:text-fg-brand dark:hover:text-fg-brand-subtle p-0.5 rounded-md hover:bg-brand-soft dark:hover:bg-brand-900/60"
           >
-            <ol-icon name="close-circle" size="xs" />
+            <ol-icon name="close" size="xs" />
           </button>
         }
       </span>

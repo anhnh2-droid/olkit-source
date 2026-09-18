@@ -131,6 +131,35 @@ export class OlCommand {
       this.activeIndex.set(0);
     });
 
+    /**
+     * Cuộn mục đang chọn vào tầm nhìn.
+     *
+     * `aria-activedescendant` di chuyển con trỏ ẢO — trình duyệt KHÔNG tự cuộn
+     * như khi `.focus()` thật. Đo bảng lệnh (2026-09-16): sau 20 lần ArrowDown
+     * `scrollTop` vẫn đứng yên 0 trong khi mục đang chọn trôi từ 360px xuống
+     * 1108px, còn khung chỉ cao 320px — người dùng bàn phím mất dấu con trỏ
+     * ngay từ bước thứ NHẤT.
+     *
+     * `block: 'nearest'` để mục đã nằm trong tầm thì không giật.
+     */
+    effect(() => {
+      const id = this.activeId();
+      if (!this.isOpen() || !id) return;
+      // `getElementById` chứ không phải `querySelector('#…')`: id lệnh do nơi
+      // dùng đặt nên có thể chứa ký tự cần thoát, mà `CSS.escape` KHÔNG tồn
+      // tại trong jsdom — test của người dùng sẽ nổ `Cannot read properties of
+      // undefined`. `getElementById` nhận id thô, không qua bộ phân tích selector.
+      queueMicrotask(() => {
+        const el = document.getElementById('ol-command-' + id);
+        // jsdom KHÔNG cài `scrollIntoView` (cùng họ thiếu hụt với `CSS.escape`).
+        // Không chắn thì mỗi lần di chuyển con trỏ ném `TypeError` ra ngoài
+        // effect — đo 2026-09-17: 23 unhandled error trong một lượt chạy test,
+        // đủ để Vitest cảnh báo "có thể gây sai dương". Kiểm KIỂU HÀM chứ không
+        // bọc `try` mù: `try` sẽ nuốt luôn lỗi thật trên trình duyệt.
+        if (typeof el?.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' });
+      });
+    });
+
     this.destroyRef.onDestroy(() => this.focusTrap.release());
   }
 

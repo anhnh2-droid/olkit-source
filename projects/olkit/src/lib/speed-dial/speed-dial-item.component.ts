@@ -4,6 +4,8 @@ import { OlIcon } from '../icon/icon.component';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import { SpeedDialType } from './speed-dial.interface';
 
+export type OlSpeedDialTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+
 @Component({
   selector: 'ol-speed-dial-item',
   standalone: true,
@@ -39,7 +41,7 @@ import { SpeedDialType } from './speed-dial.interface';
         @if (icon()) {
           <ol-icon
             [name]="icon()!"
-            size="md"
+            size="base"
             class="transition-transform group-hover:scale-110"
           ></ol-icon>
         } @else {
@@ -50,15 +52,15 @@ import { SpeedDialType } from './speed-dial.interface';
   `,
 })
 export class OlSpeedDialItem {
-  label = input.required<string>();
-  icon = input<string>();
-  tooltip = input<string>();
-  tooltipPosition = input<'top' | 'bottom' | 'left' | 'right'>('left');
-  disabled = input<boolean>(false);
-  type = input<SpeedDialType>('default');
-  customClass = input<string>('', { alias: 'class' });
+  readonly label = input.required<string>();
+  readonly icon = input<string>();
+  readonly tooltip = input<string>();
+  readonly tooltipPosition = input<OlSpeedDialTooltipPosition>('left');
+  readonly disabled = input<boolean>(false);
+  readonly type = input<SpeedDialType>('default');
+  readonly customClass = input<string>('', { alias: 'class' });
 
-  onClick = output<MouseEvent>();
+  readonly onClick = output<MouseEvent>();
 
   handleClick(event: MouseEvent): void {
     if (!this.disabled()) {

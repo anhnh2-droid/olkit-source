@@ -51,4 +51,33 @@ describe('OlIconService — bí danh', () => {
     }
     expect(hong).toEqual([]);
   }, 30000);
+
+  /**
+   * `check` và `minus` phải là dấu THUẦN, không vòng tròn bao quanh.
+   *
+   * `solar.registry.ts` (file SINH TỰ ĐỘNG) ánh xạ cả hai sang biến thể
+   * `*_CIRCLE_LINEAR`. Đo /checkbox-radio 2026-09-16: 10/10 ô đã chọn render
+   * `<circle r="10">`, trong khi Figma `Checkbox input, Checked=True`
+   * (#1149:54710) vẽ MỘT path đặc, không circle.
+   *
+   * Sửa bằng aliasMap chứ không sửa registry — registry sinh lại là mất.
+   */
+  it('check và minus KHÔNG có vòng tròn bao quanh', async () => {
+    for (const ten of ['check', 'minus']) {
+      const html = String(await tra(ten));
+      expect(html, `icon ${ten} phải tra được`).toBeTruthy();
+      expect(html.includes('<circle'), `icon ${ten} không được có <circle>`).toBe(false);
+    }
+  }, 30000);
+
+  /**
+   * Đối chứng ÂM cho test trên: `info` PHẢI còn vòng tròn — chữ "i" trong
+   * tròn là hình dáng tự nhiên của nó, không phải khung thừa. Thiếu đối chứng
+   * này thì một thay đổi làm mọi icon mất `<circle>` vẫn báo ĐẠT.
+   */
+  it('đối chứng: info vẫn giữ vòng tròn', async () => {
+    const html = String(await tra('info'));
+    expect(html).toBeTruthy();
+    expect(html.includes('<circle')).toBe(true);
+  }, 30000);
 });

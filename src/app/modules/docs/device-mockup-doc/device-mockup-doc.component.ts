@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlDeviceMockup, OlIcon, OlButton, OlBadge } from '@edmicro/olkit';
+import { OlDeviceMockup, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -27,6 +27,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './device-mockup-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,7 +56,7 @@ export class DeviceMockupDocComponent {
   <ol-device-mockup device="browser" url="https://app.onluyen.vn/exam/math-12">
     <div class="p-8 bg-neutral-secondary min-h-64 flex flex-col items-center justify-center text-center">
       <ol-icon name="square-academic-cap" size="xl" class="text-fg-brand mb-3"></ol-icon>
-      <h4 class="font-bold text-base text-heading dark:text-white">Giao Diện Phòng Thi Trực Tuyến</h4>
+      <h4 class="font-bold text-base text-heading">Giao Diện Phòng Thi Trực Tuyến</h4>
       <p class="text-xs text-body-subtle mt-1 max-w-sm">
         Tự động chống gian lận, đảo câu hỏi thông minh và đồng bộ bài làm thời gian thực.
       </p>
@@ -84,7 +85,7 @@ export class BrowserMockupDemoComponent {}`;
       <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center font-bold mx-auto">
         ÔL
       </div>
-      <h5 class="text-xs font-bold text-heading dark:text-white">Ôn Luyện Mobile App</h5>
+      <h5 class="text-xs font-bold text-heading">Ôn Luyện Mobile App</h5>
       <p class="text-2xs text-body-subtle">Luyện đề mọi lúc mọi nơi trên điện thoại</p>
       <div class="grid grid-cols-2 gap-2 mt-2">
         <div class="p-2 rounded-lg bg-brand-softer">
@@ -116,7 +117,7 @@ export class IPhoneMockupDemoComponent {}`;
     <div class="p-6 space-y-3">
       <div class="flex items-center justify-between pb-3 border-b border-default">
         <div>
-          <h4 class="text-sm font-bold text-heading dark:text-white">Bảng Điều Khiển Giáo Viên</h4>
+          <h4 class="text-sm font-bold text-heading">Bảng Điều Khiển Giáo Viên</h4>
           <p class="text-2xs text-body-subtle">Lớp 12A1 - Môn Toán</p>
         </div>
         <ol-badge theme="green" size="xs">45 học sinh</ol-badge>
@@ -150,18 +151,27 @@ import { OlDeviceMockup, OlBadge } from '@edmicro/olkit';
 })
 export class TabletMockupDemoComponent {}`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="monitor" size="md" class="text-fg-disabled" />
+    <ol-icon name="monitor" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có bản xem trước</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Chưa có bản xem trước</h3>
   <p class="text-xs text-body-subtle mb-4">
     Khung thiết bị mô phỏng sẽ hiển thị khi bạn chọn nền tảng.
   </p>
   <ol-button color="brand" size="sm">Chọn thiết bị</ol-button>
-</div>`;
+</div>
 
-  readonly skeletonStateHtml = `<div class="w-full max-w-2xl h-64 bg-neutral-quaternary rounded-lg animate-pulse"></div>`;
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
+
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   readonly playgroundControls: PlaygroundControl[] = [
     {

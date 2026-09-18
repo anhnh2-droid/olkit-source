@@ -9,7 +9,11 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-export type RadioSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type RadioSize = 'sm' | 'base' | 'lg' | 'md';
 
 let uniqueRadioId = 0;
 
@@ -40,7 +44,11 @@ export class OlRadio implements ControlValueAccessor {
    * ngoài không đổi — `[disabled]="true"` và `disabled()` trong template vẫn như cũ.
    */
   readonly disabled = model<boolean>(false);
-  readonly size = input<RadioSize>('md');
+  readonly size = input<RadioSize>('base');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly card = input<boolean>(false);
   readonly id = input<string>('');
   readonly checked = input<boolean | null>(null);

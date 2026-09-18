@@ -15,11 +15,12 @@ export type ButtonColor =
   | 'red'
   | 'warning'
   | 'yellow'
-  | 'purple'
   | 'dark'
   | 'light';
 
-export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+export type ButtonSize = 'xs' | 'sm' | 'base' | 'l' | 'xl';
+
+export type OlButtonType = 'button' | 'submit' | 'reset';
 
 @Component({
   selector: 'ol-button',
@@ -45,6 +46,34 @@ export type ButtonSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
       .ol-btn-ico-20 ::ng-deep ol-icon > span {
         width: 20px !important;
         height: 20px !important;
+      }
+      /* iconOnly ẩn slot mặc định bằng sr-only để nút chỉ-icon vẫn có tên đọc
+         được. Nhưng phần lớn nơi dùng đặt CHÍNH ICON ở slot đó (ol-button
+         [iconOnly] bọc một ol-icon trần — 16/17 chỗ trong repo), nên icon bị
+         ẩn theo và nút TRỐNG TRƠN. Đo 2026-09-17 trên nhóm chọn khung xem của
+         docs: 3 nút, 0 icon nhìn thấy.
+
+         sr-only đặt position:absolute + clip-path trên chính span, con không
+         tự thoát ra được — phải trả span về luồng bình thường khi nó CÓ icon,
+         rồi ẩn riêng node văn bản bằng font-size 0. Selector :has() làm được
+         việc này mà không cần đọc DOM từ TypeScript.
+
+         Không dùng contentChildren(OlIcon): nó bắt CẢ icon có leftIcon (đo
+         được 1 và 1) vì không biết icon rơi vào slot nào. */
+      [data-noi-dung].sr-only:has(ol-icon, svg, img) {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+        white-space: normal;
+        /* Node văn bản trần (nếu có) vẫn phải biến mất — nút chỉ-icon không
+           được hiện chữ. Icon con lấy lại cỡ thật từ .ol-btn-ico-* . */
+        font-size: 0;
+        line-height: 0;
       }
       /* Loading: spinner đứng thay icon, nên mọi icon từ ng-content bị ẩn.
          Vẫn giữ chữ để người dùng biết nút đang làm gì. */
@@ -84,7 +113,7 @@ export class OlButton {
   readonly iconOnly = input<boolean>(false);
   readonly loading = input<boolean>(false);
   readonly disabled = input<boolean>(false);
-  readonly type = input<'button' | 'submit' | 'reset'>('button');
+  readonly type = input<OlButtonType>('button');
 
   /**
    * Tên đọc được cho nút **chỉ có icon**. Không có nó thì trình đọc màn hình
@@ -146,7 +175,23 @@ export class OlButton {
       classes.push('rounded-md');
     }
 
-    // Sizes (Matching Figma Dimensions: xs=32px, sm=36px, md=40px, lg=48px, xl=52px)
+    /*
+     * Kích thước theo Figma `ol-button` (đọc 625 biến thể, 2026-09-15).
+     * HAI BẢNG KHÁC NHAU — chú thích cũ gộp làm một nên sai bốn chỗ:
+     *
+     *   Icon only=True   32 · 36 · 40 · 44 · 48  vuông, padding 0
+     *   Icon only=False  cao 28 · 36 · 40 · 48 · 52
+     *                    padX  12 · 12 · 16 · 20 · 24
+     *                    padY   6 ·  8 · 10 · 12 · 14
+     *
+     * padX KHÔNG cộng thêm để bù viền: Figma đo padX=16 cho MỌI màu và mọi
+     * kiểu viền ở cỡ base (Secondary/Tertiary có stroke INSIDE, ba màu outline
+     * có stroke OUTSIDE — padding vẫn 16). Code cũ cộng 2px nên mọi nút rộng
+     * dư 4px. `box-sizing: border-box` đã tính viền vào chiều cao rồi.
+     *
+     * Bo góc 12px đều mọi cỡ (`rounded-md`), riêng `pill` mới dùng full.
+     * Đổi số ở đây phải cập nhật luật tương ứng trong isolation.css.
+     */
     if (isIconOnly) {
       switch (s) {
         case 'xs':
@@ -155,11 +200,11 @@ export class OlButton {
         case 'sm':
           classes.push('w-9', 'h-9', 'p-2', 'text-sm');
           break;
-        case 'lg':
-          classes.push('w-12', 'h-12', 'p-3', 'text-base');
+        case 'l':
+          classes.push('w-11', 'h-11', 'p-3', 'text-base');
           break;
         case 'xl':
-          classes.push('w-13', 'h-13', 'p-3.5', 'text-base');
+          classes.push('w-12', 'h-12', 'p-3.5', 'text-base');
           break;
         case 'base':
         default:
@@ -169,20 +214,20 @@ export class OlButton {
     } else {
       switch (s) {
         case 'xs':
-          classes.push('px-3.5', 'py-1.5', 'text-xs', 'h-8');
+          classes.push('px-3', 'py-1.5', 'text-xs', 'h-7');
           break;
         case 'sm':
-          classes.push('px-4', 'py-2', 'text-sm', 'h-9');
+          classes.push('px-3', 'py-2', 'text-sm', 'h-9');
           break;
-        case 'lg':
-          classes.push('px-6', 'py-3', 'text-base', 'h-12');
+        case 'l':
+          classes.push('px-5', 'py-3', 'text-base', 'h-12');
           break;
         case 'xl':
-          classes.push('px-6.5', 'py-3.5', 'text-base', 'h-13');
+          classes.push('px-6', 'py-3.5', 'text-base', 'h-13');
           break;
         case 'base':
         default:
-          classes.push('px-4.5', 'py-2.5', 'text-sm', 'h-10');
+          classes.push('px-4', 'py-2.5', 'text-sm', 'h-10');
           break;
       }
     }
@@ -253,23 +298,6 @@ export class OlButton {
             'hover:text-black',
             'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-          );
-          break;
-        // `purple` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
-        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
-        // cho tới khi thiết kế định nghĩa.
-        case 'purple':
-          classes.push(
-            'text-purple-700',
-            'border',
-            'border-purple-600',
-            'hover:bg-purple-600',
-            'hover:text-white',
-            'focus:ring-purple-300',
-            'dark:border-purple-400',
-            'dark:text-purple-400',
-            'dark:hover:bg-purple-600',
-            'dark:hover:text-white',
           );
           break;
         case 'dark':
@@ -374,9 +402,11 @@ export class OlButton {
             'focus:ring-brand-subtle',
           );
           break;
-        // `light` KHÔNG có trong Figma (trục Color chỉ có Brand · Secondary ·
-        // Tertiary · Success · Danger · Warning · Dark · Ghost) nên giữ bậc số
-        // cho tới khi thiết kế định nghĩa.
+        // `light` NAY CÓ trong Figma: đã vẽ thêm 75 biến thể `Color=Light`
+        // vào component set `ol-button` ngày 2026-09-15 (nền gray-100 #f3f4f6,
+        // hover gray-200 #e5e7eb — lấy đúng từ mã này). Trục Color: Brand ·
+        // Secondary · Tertiary · Success · Danger · Warning · Dark · Ghost ·
+        // Light. Nhánh outline của `light` vẫn dùng chung với Secondary.
         case 'light':
           classes.push(
             'text-heading',
@@ -446,18 +476,6 @@ export class OlButton {
             'hover:bg-warning-strongest',
             'active:bg-warning-strongest',
             'focus:ring-warning-subtle',
-          );
-          break;
-        case 'purple':
-          classes.push(
-            'text-white',
-            'bg-purple-600',
-            'border-transparent',
-            'hover:bg-purple-700',
-            'active:bg-purple-800',
-            'focus:ring-purple-300',
-            'dark:bg-purple-600',
-            'dark:hover:bg-purple-700',
           );
           break;
         case 'brand':

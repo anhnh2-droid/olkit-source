@@ -49,6 +49,7 @@
   title="Thử nhanh ol-modal"
   description="Bật công tắc isOpen để mở modal thật — nó là lớp phủ toàn màn nên không xem trước thu nhỏ được. Bấm Esc hoặc nền để đóng."
   tag="ol-modal"
+  slotContent='<p class="text-sm text-body">Bạn có chắc muốn nộp bài? Sau khi nộp sẽ không sửa được nữa.</p>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -171,7 +172,7 @@
   <div>
     <div class="flex flex-wrap gap-2">
       <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
-      <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('base')">Vừa (base)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
     </div>
@@ -290,4 +291,14 @@
     componentName="OlAlertDialog (ol-alert-dialog)"
     [properties]="alertDialogProperties"
   />
+
+  <app-doc-api-table
+    componentName="OlModalHeader (ol-modal-header)"
+    [properties]="modalHeaderProperties"
+  ></app-doc-api-table>
+
+  <app-doc-api-table
+    componentName="OlModalFooter (ol-modal-footer)"
+    [properties]="modalFooterProperties"
+  ></app-doc-api-table>
 </div>

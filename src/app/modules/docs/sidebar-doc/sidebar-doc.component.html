@@ -35,6 +35,9 @@
   title="Thử nhanh ol-sidebar"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-sidebar"
+  slotContent='<ol-sidebar-item icon="chart-pie" [active]="true">Tổng quan</ol-sidebar-item>
+<ol-sidebar-item icon="users-group">Lớp học số</ol-sidebar-item>
+<ol-sidebar-item icon="wallet" badge="4">Học phí</ol-sidebar-item>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -268,7 +271,7 @@
       >
         <!-- Left Thin Icon Rail (Width 64px) -->
         <div
-          class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 dark:bg-white/50 shrink-0"
+          class="w-16 flex flex-col justify-between items-center py-4 border-r border-default bg-neutral-secondary/50 shrink-0"
         >
           <div class="flex flex-col items-center gap-2.5 w-full">
             <div
@@ -290,7 +293,7 @@
               "
               title="Trang chủ"
             >
-              <ol-icon name="home" size="md"></ol-icon>
+              <ol-icon name="home" size="base"></ol-icon>
             </button>
             <button
               type="button"
@@ -303,7 +306,7 @@
               "
               title="Tài liệu"
             >
-              <ol-icon name="folder" size="md"></ol-icon>
+              <ol-icon name="folder" size="base"></ol-icon>
             </button>
             <button
               type="button"
@@ -316,7 +319,7 @@
               "
               title="Giao dịch"
             >
-              <ol-icon name="calculator" size="md"></ol-icon>
+              <ol-icon name="calculator" size="base"></ol-icon>
             </button>
             <button
               type="button"
@@ -329,7 +332,7 @@
               "
               title="Bảng điểm"
             >
-              <ol-icon name="widget" size="md"></ol-icon>
+              <ol-icon name="widget" size="base"></ol-icon>
             </button>
             <button
               type="button"
@@ -342,7 +345,7 @@
               "
               title="Tài khoản"
             >
-              <ol-icon name="user-circle" size="md"></ol-icon>
+              <ol-icon name="user-circle" size="base"></ol-icon>
             </button>
             <button
               type="button"
@@ -355,7 +358,7 @@
               "
               title="Cửa hàng"
             >
-              <ol-icon name="store" size="md"></ol-icon>
+              <ol-icon name="store" size="base"></ol-icon>
             </button>
           </div>
 
@@ -480,7 +483,7 @@
             2. Type=Heading (#1149:82738)
           </div>
           <div class="flex items-center gap-2 pb-2">
-            <ol-icon name="info-circle" size="md" class="text-body-subtle"></ol-icon>
+            <ol-icon name="info-circle" size="base" class="text-body-subtle"></ol-icon>
             <span class="font-medium text-base text-body">Tiêu đề ngăn kéo</span>
           </div>
           <p class="text-2xs text-body-subtle">Dùng cho Drawer hoặc sidebar thông tin phụ</p>
@@ -589,6 +592,22 @@
     <app-doc-api-table
       componentName="OlSidebarItem (ol-sidebar-item)"
       [properties]="sidebarItemApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Sidebar Group API Reference</h2>
+    <app-doc-api-table
+      componentName="OlSidebarGroup (ol-sidebar-group)"
+      [properties]="sidebarGroupApiProperties"
+    />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">Sidebar Submenu API Reference</h2>
+    <app-doc-api-table
+      componentName="OlSidebarSubmenu (ol-sidebar-submenu)"
+      [properties]="sidebarSubmenuApiProperties"
     />
   </div>
 </div>

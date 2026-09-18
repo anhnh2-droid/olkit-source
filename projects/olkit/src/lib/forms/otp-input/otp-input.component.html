@@ -7,8 +7,31 @@
 
   <div class="flex items-center gap-2 sm:gap-3">
     @for (idx of lengthArray; track idx) {
+      <!--
+  `dark:focus:ring-brand-950` GIỮ bậc số. `brand` là bảng Figma CÓ nên bậc
+  số hợp lệ; cái thiếu là token. Token duy nhất trỏ brand-950 ở chế độ tối là
+  `bg-brand-softer`, nhưng `ring-brand-softer` chưa nơi nào dùng nên Tailwind
+  không sinh CSS — thay vào là class CHẾT mà build vẫn xanh (đo 2026-09-15).
+-->
+      <!--
+        `bg-neutral-secondary-medium` (#F9FAFB) chứ không `bg-neutral-primary`
+        (trắng): Figma `ol-otp-input` biến thể `Size=base, State=Initial` bind
+        nền vào `colors/background/bg-neutral-secondary-medium` — ĐÚNG như
+        `ol-input`. Đo trang /forms 2026-09-17: ô OTP render trắng trong khi
+        ol-input/ol-select/ol-textarea cùng hàng đều #F9FAFB, lệch tông thấy rõ.
+      -->
+      <!--
+        OTP là NHIỀU ô nên `<label for>` chỉ nối được ô ĐẦU — `id` chỉ gắn cho
+        `idx === 0`, đặt trùng id ở mọi ô là HTML hỏng.
+
+        Các ô còn lại cần `aria-label` riêng. Đo /forms 2026-09-17: ô OTP có
+        `id` rỗng, không nhãn, không aria — trình đọc màn hình đọc ra một ô nhập
+        trống trơn, không biết đang ở ký tự thứ mấy.
+      -->
       <input
         #otpInput
+        [attr.id]="idx === 0 ? inputId() : null"
+        [attr.aria-label]="'Ký tự thứ ' + (idx + 1) + ' trên ' + length()"
         [type]="masked() ? 'password' : 'text'"
         inputmode="numeric"
         maxlength="1"
@@ -17,7 +40,7 @@
         (input)="onInput($event, idx)"
         (keydown)="onKeyDown($event, idx)"
         (paste)="onPaste($event)"
-        class="text-center font-semibold text-heading bg-neutral-primary border border-default rounded-md outline-none focus:border-brand focus:ring-2 focus:ring-brand-subtle dark:focus:ring-brand-950 shadow-xs disabled:bg-neutral-tertiary disabled:opacity-50 disabled:cursor-not-allowed"
+        class="text-center font-semibold text-heading bg-neutral-secondary-medium border border-default rounded-md outline-none focus:border-brand focus:ring-2 focus:ring-brand-subtle dark:focus:ring-brand-950 shadow-xs disabled:bg-neutral-tertiary disabled:opacity-50 disabled:cursor-not-allowed"
         [class]="boxSizeClass()"
       />
     }

@@ -11,6 +11,7 @@ import { OlToastService, OlButton, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiProperty,
+  DocApiEvent,
   DocApiMethod,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -179,10 +180,10 @@ export class App {}`;
 
   // 2. Service Injection & Types
   readonly typesHtml = `<div class="flex flex-wrap gap-2">
-  <ol-button color="success" (onClick)="showSuccess()">Toast Thành công</ol-button>
-  <ol-button color="danger" (onClick)="showError()">Toast Báo lỗi</ol-button>
-  <ol-button color="warning" (onClick)="showWarning()">Toast Cảnh báo</ol-button>
-  <ol-button color="brand" (onClick)="showInfo()">Toast Thông tin</ol-button>
+  <ol-button color="success" (btnClick)="showSuccess()">Toast Thành công</ol-button>
+  <ol-button color="danger" (btnClick)="showError()">Toast Báo lỗi</ol-button>
+  <ol-button color="warning" (btnClick)="showWarning()">Toast Cảnh báo</ol-button>
+  <ol-button color="brand" (btnClick)="showInfo()">Toast Thông tin</ol-button>
 </div>`;
 
   readonly typesTs = `import { Component, inject } from '@angular/core';
@@ -215,7 +216,7 @@ export class ToastTypesDemoComponent {
 }`;
 
   // 3. Custom Config & Actions
-  readonly actionToastHtml = `<ol-button color="warning" (onClick)="showActionToast()">
+  readonly actionToastHtml = `<ol-button color="warning" (btnClick)="showActionToast()">
   <ol-icon name="danger-triangle" size="sm"></ol-icon>
   <span class="ms-1">Toast Có nút Hoàn tác</span>
 </ol-button>`;
@@ -244,7 +245,7 @@ export class ActionToastDemoComponent {
 }`;
 
   // 4. Social Notification (Avatar)
-  readonly avatarToastHtml = `<ol-button color="brand" (onClick)="showAvatarToast()">
+  readonly avatarToastHtml = `<ol-button color="brand" (btnClick)="showAvatarToast()">
   <ol-icon name="user" size="sm"></ol-icon>
   <span class="ms-1">Toast Tin nhắn Giáo viên</span>
 </ol-button>`;
@@ -277,10 +278,10 @@ export class AvatarToastDemoComponent {
 
   // 5. Positions
   readonly positionsHtml = `<div class="flex flex-wrap gap-2">
-  <ol-button [outline]="true" size="sm" (onClick)="showMultiplePositions()">
+  <ol-button [outline]="true" size="sm" (btnClick)="showMultiplePositions()">
     Hiển thị 4 góc màn hình
   </ol-button>
-  <ol-button [outline]="true" size="sm" (onClick)="showCenterPositions()">
+  <ol-button [outline]="true" size="sm" (btnClick)="showCenterPositions()">
     Hiển thị ở vị trí chính giữa
   </ol-button>
 </div>`;
@@ -351,6 +352,31 @@ export class PositionsDemoComponent {
       parameters: 'position?: ToastPosition',
       returnType: 'void',
       description: 'Xóa tất cả toasts hiện có (hoặc chỉ xóa toasts tại một vị trí cụ thể).',
+    },
+  ];
+
+  readonly toastApiProperties: DocApiProperty[] = [
+    {
+      name: 'config',
+      type: 'Toast',
+      description:
+        'BẮT BUỘC. Toàn bộ cấu hình của một thông báo nổi — xem bảng ToastConfig bên dưới.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '4',
+      description:
+        'Bậc thẻ tiêu đề HTML của tiêu đề toast, đặt theo thứ bậc h1–h6 của trang đang hiển thị.',
+    },
+  ];
+
+  readonly toastEvents: DocApiEvent[] = [
+    {
+      name: 'dismiss',
+      type: 'void',
+      description:
+        'Phát khi thông báo bị đóng — do người dùng bấm nút đóng hoặc hết thời gian tự ẩn.',
     },
   ];
 

@@ -104,6 +104,7 @@
   title="1. Download App Buttons (Figma Node 1146:24595)"
   description="Nút tải ứng dụng App Store và Google Play chuẩn thiết kế Figma, tự động chuyển đổi sang giao diện Dark Theme (#1E293B) khi bật chế độ tối."
   [htmlCode]="downloadAppCode"
+  [tsCode]="downloadAppTs"
 >
   <div class="flex flex-wrap items-center gap-4">
     <ol-download-app-button store="appstore" href="https://apple.com" />
@@ -116,6 +117,7 @@
   title="2. Ma trận nút White / Secondary (Figma Specs)"
   description="Nút bo tròn hoàn toàn qua 5 kích thước (xs 32px → xl 52px), bốn kiểu trình bày: hai icon, chỉ chữ, vô hiệu, chỉ icon."
   [htmlCode]="whiteMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -134,6 +136,7 @@
   title="3. Ma trận nút Brand Green / Success (#007A55)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="greenMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -152,6 +155,7 @@
   title="4. Ma trận nút Crimson Red / Danger (#C70036)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="redMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -170,6 +174,7 @@
   title="5. Ma trận nút Orange / Warning (#FF5A1F)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="orangeMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -188,6 +193,7 @@
   title="6. Ma trận nút Brand Primary Blue (#2B4182)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="brandMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -206,13 +212,14 @@
   title="Figma Left Panel: Frame 1, Frame 3 & Action Examples"
   description="Các bộ nút điều hướng và hành động thực tế từ cụm bên trái của Figma: Frame 1 (Điều hướng mũi tên), Frame 3 (Nút tài liệu, Làm mới) và các nút Bắt đầu, Thoát, Phóng to, Thu nhỏ."
   [htmlCode]="frame1And3Code"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-6">
     <!-- Group 1: Frame 1 & Frame 3 Component Sets -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- Frame 1: Directional Buttons -->
       <div
-        class="p-4 border border-dashed border-purple-300/60 rounded-md bg-purple-50/30/20 space-y-3"
+        class="p-4 border border-dashed border-purple-300/60 rounded-md bg-purple-50/30 space-y-3"
       >
         <div
           class="text-xs font-bold text-purple-700 uppercase tracking-wider flex items-center gap-1.5"
@@ -238,7 +245,7 @@
 
       <!-- Frame 3: Document & Refresh Buttons -->
       <div
-        class="p-4 border border-dashed border-purple-300/60 rounded-md bg-purple-50/30/20 space-y-3"
+        class="p-4 border border-dashed border-purple-300/60 rounded-md bg-purple-50/30 space-y-3"
       >
         <div
           class="text-xs font-bold text-purple-700 uppercase tracking-wider flex items-center gap-1.5"
@@ -264,18 +271,18 @@
     </div>
 
     <!-- Group 2: Contextual Real-world Actions (Bắt đầu, Thoát, Phóng to, Thu nhỏ) -->
-    <div class="p-4 border border-default rounded-md bg-neutral-secondary/50/40 space-y-3">
+    <div class="p-4 border border-default rounded-md bg-neutral-secondary/50 space-y-3">
       <div class="text-xs font-semibold text-body-subtle uppercase tracking-wider">
         Nút Hành Động Thực Tế (Bắt đầu, Thoát, Phóng to, Thu nhỏ)
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <ol-button [pill]="false" color="brand" size="lg">
+        <ol-button [pill]="false" color="brand" size="l">
           <ol-icon name="arrow-left" size="sm" />
           Bắt đầu
           <ol-icon name="arrow-right" size="sm" />
         </ol-button>
 
-        <ol-button [pill]="false" color="secondary" size="lg">
+        <ol-button [pill]="false" color="secondary" size="l">
           <ol-icon name="arrow-left" size="sm" />
           Thoát
           <ol-icon name="arrow-right" size="sm" />
@@ -300,6 +307,7 @@
   title="7. Ma trận nút Ghost trong suốt"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="ghostMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -318,6 +326,7 @@
   title="8. Ma trận nút Dark / Slate (#1E2939)"
   description="Năm kích thước × bốn kiểu trình bày, cùng bộ với ma trận trên nhưng đổi màu."
   [htmlCode]="darkMatrixCode"
+  [tsCode]="buttonTs"
 >
   <div class="py-2">
     <app-doc-variant-matrix rowLabel="Kiểu / Kích thước" [rows]="btnLayouts" [columns]="btnSizes">
@@ -336,6 +345,7 @@
   title="9. Full Outline Modes (Toàn bộ các ma trận viền màu)"
   description="Bộ nút viền trong suốt đổi màu nền khi hover theo đầy đủ các bảng màu Figma (Green, Red, Orange, Brand Blue, Secondary)."
   [htmlCode]="outlineMatricesCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4 overflow-x-auto py-2">
     <!-- Green Outline across 5 sizes -->
@@ -343,7 +353,7 @@
       <ol-button [outline]="true" color="success" size="xs">Success Outline</ol-button>
       <ol-button [outline]="true" color="success" size="sm">Success Outline</ol-button>
       <ol-button [outline]="true" color="success" size="base">Success Outline</ol-button>
-      <ol-button [outline]="true" color="success" size="lg">Success Outline</ol-button>
+      <ol-button [outline]="true" color="success" size="l">Success Outline</ol-button>
       <ol-button [outline]="true" color="success" size="xl">Success Outline</ol-button>
       <ol-button [outline]="true" [iconOnly]="true" color="success" size="base" ariaLabel="Thích">
         <ol-icon name="heart" size="sm" />
@@ -355,7 +365,7 @@
       <ol-button [outline]="true" color="danger" size="xs">Danger Outline</ol-button>
       <ol-button [outline]="true" color="danger" size="sm">Danger Outline</ol-button>
       <ol-button [outline]="true" color="danger" size="base">Danger Outline</ol-button>
-      <ol-button [outline]="true" color="danger" size="lg">Danger Outline</ol-button>
+      <ol-button [outline]="true" color="danger" size="l">Danger Outline</ol-button>
       <ol-button [outline]="true" color="danger" size="xl">Danger Outline</ol-button>
       <ol-button [outline]="true" [iconOnly]="true" color="danger" size="base" ariaLabel="Bỏ thích">
         <ol-icon name="heart" size="sm" />
@@ -367,7 +377,7 @@
       <ol-button [outline]="true" color="warning" size="xs">Warning Outline</ol-button>
       <ol-button [outline]="true" color="warning" size="sm">Warning Outline</ol-button>
       <ol-button [outline]="true" color="warning" size="base">Warning Outline</ol-button>
-      <ol-button [outline]="true" color="warning" size="lg">Warning Outline</ol-button>
+      <ol-button [outline]="true" color="warning" size="l">Warning Outline</ol-button>
       <ol-button [outline]="true" color="warning" size="xl">Warning Outline</ol-button>
       <ol-button
         [outline]="true"
@@ -385,7 +395,7 @@
       <ol-button [outline]="true" color="brand" size="xs">Primary Outline</ol-button>
       <ol-button [outline]="true" color="brand" size="sm">Primary Outline</ol-button>
       <ol-button [outline]="true" color="brand" size="base">Primary Outline</ol-button>
-      <ol-button [outline]="true" color="brand" size="lg">Primary Outline</ol-button>
+      <ol-button [outline]="true" color="brand" size="l">Primary Outline</ol-button>
       <ol-button [outline]="true" color="brand" size="xl">Primary Outline</ol-button>
       <ol-button [outline]="true" [iconOnly]="true" color="brand" size="base" ariaLabel="Yêu thích">
         <ol-icon name="heart" size="sm" />
@@ -399,6 +409,7 @@
   title="10. Logo Inside Buttons (Figma Logo Slots)"
   description="Bộ nút chứa logo thương hiệu / công nghệ (HTML5, Apple, Google, GitHub, v.v.) qua 5 cấp kích thước."
   [htmlCode]="logoInsideCode"
+  [tsCode]="buttonTs"
 >
   <div class="flex flex-wrap items-center gap-4">
     <ol-button [iconOnly]="true" size="xs" color="secondary" ariaLabel="Huy hiệu">
@@ -408,10 +419,10 @@
       <ol-icon name="shield-check" size="sm" />
     </ol-button>
     <ol-button [iconOnly]="true" size="base" color="secondary" ariaLabel="Huy hiệu">
-      <ol-icon name="shield-check" size="md" />
+      <ol-icon name="shield-check" size="base" />
     </ol-button>
-    <ol-button [iconOnly]="true" size="lg" color="secondary" ariaLabel="Huy hiệu">
-      <ol-icon name="shield-check" size="md" />
+    <ol-button [iconOnly]="true" size="l" color="secondary" ariaLabel="Huy hiệu">
+      <ol-icon name="shield-check" size="base" />
     </ol-button>
     <ol-button [iconOnly]="true" size="xl" color="secondary" ariaLabel="Huy hiệu">
       <ol-icon name="shield-check" size="lg" />
@@ -424,6 +435,7 @@
   title="11. Button Shapes (Standard 12px vs Pill full-rounded)"
   description="Lựa chọn linh hoạt giữa chuẩn bo góc 12px (rounded-md) hoặc Pill (rounded-full)."
   [htmlCode]="iconOnlyCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4">
     <div class="flex flex-wrap items-center gap-4">
@@ -460,6 +472,8 @@
 <app-doc-example
   title="12. Loading Spinner & Interactive Playground"
   description="Thử nghiệm trạng thái Loading spinner và bắt sự kiện click trực tiếp."
+  [htmlCode]="buttonInteractiveCode"
+  [tsCode]="buttonInteractiveTs"
 >
   <div class="space-y-4">
     <div class="flex flex-wrap items-center gap-3">
@@ -479,6 +493,7 @@
   title="13. Outline Toggle Stability (Live Test)"
   description="Bấm nút bên dưới để bật/tắt outline trực tiếp. Chiều rộng, chiều cao và padding của nút (kể cả icon-only) không được thay đổi giữa 2 chế độ — chỉ màu viền đổi. Khung viền chấm (dashed) xung quanh dùng làm mốc tham chiếu cố định để dễ nhận ra nếu có sự dịch chuyển."
   [htmlCode]="outlineToggleCode"
+  [tsCode]="buttonTs"
 >
   <div class="space-y-4">
     <ol-button color="secondary" size="sm" (click)="toggleOutlineTest()">

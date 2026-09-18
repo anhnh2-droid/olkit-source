@@ -1,7 +1,18 @@
 <div class="select-none py-0.5">
+  <!-- Focus vẽ VIỀN 2px bên trong, không phải ring: Figma `ol-tree`
+       State=Focus đo được `strokeWeight: 2`, `strokeAlign: INSIDE`, màu
+       `border/border-brand` #2b4182. Ring vẽ NGOÀI hộp nên khác hình, và ở
+       cây lồng nhau nó chồng lên node bên cạnh. -->
   <div
-    tabindex="0"
-    class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg text-sm transition-colors cursor-pointer group outline-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle dark:focus-visible:ring-brand-subtle"
+    #hang
+    role="treeitem"
+    [attr.tabindex]="tabIndex()"
+    [attr.aria-level]="ariaLevel()"
+    [attr.aria-expanded]="ariaExpanded()"
+    [attr.aria-selected]="!!node().selected"
+    [attr.aria-disabled]="node().disabled ? true : null"
+    (focus)="nodeFocus.emit(node().id)"
+    class="group flex cursor-pointer items-center gap-2 rounded-lg border-2 border-transparent px-2.5 py-1.5 text-sm outline-hidden transition-colors focus:outline-hidden focus-visible:border-brand"
     [class.bg-brand-softer]="node().selected"
     [class.text-fg-brand]="node().selected"
     [class.font-medium]="node().selected"
@@ -46,10 +57,10 @@
         <ol-checkbox
           [standalone]="true"
           [checked]="node().selected ?? false"
-          [indeterminate]="motPhan()"
+          [indeterminate]="indeterminate()"
           [disabled]="node().disabled ?? false"
           (checkedChange)="handleCheck($event)"
-          size="md"
+          size="base"
         ></ol-checkbox>
       </div>
     }
@@ -76,7 +87,7 @@
   </div>
   <!-- Children Nodes (Indented 20px guide line + pl-5 child offset) -->
   @if (node().expanded && node().children && node().children!.length > 0) {
-    <div class="ml-5 space-y-1 mt-1 border-l border-default pl-5">
+    <div role="group" class="ml-5 mt-1 space-y-1 border-l border-default pl-5">
       @for (child of node().children; track child.id) {
         <ol-tree-node
           [node]="child"
@@ -84,6 +95,9 @@
           [selectionMode]="selectionMode()"
           [toggleIcon]="toggleIcon()"
           [level]="level() + 1"
+          [tabbableId]="tabbableId()"
+          [focusedId]="focusedId()"
+          (nodeFocus)="nodeFocus.emit($event)"
           (nodeClick)="nodeClick.emit($event)"
           (nodeCheck)="nodeCheck.emit($event)"
           (toggleExpand)="toggleExpand.emit($event)"

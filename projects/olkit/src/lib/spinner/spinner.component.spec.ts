@@ -28,8 +28,8 @@ describe('OlSpinner', () => {
       expect(component.variant()).toBe('circle');
     });
 
-    it('should have default size as md', () => {
-      expect(component.size()).toBe('md');
+    it('should have default size as base', () => {
+      expect(component.size()).toBe('base');
     });
 
     it('should have default color as brand', () => {

@@ -171,7 +171,7 @@ export class ChatBubbleDocComponent {
   <div class="flex flex-col items-start max-w-lg">
     <p class="text-xs text-body mb-1 px-2">{{ botMessage.senderName }}</p>
     <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
-      <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
+      <p class="text-sm text-heading">{{ botMessage.content }}</p>
     </div>
     <p class="text-xs text-body-subtle mt-1 px-2">{{ botMessage.time }}</p>
   </div>
@@ -314,16 +314,12 @@ export class ChatHistoryDemoComponent {
   ];
 }`;
 
-  readonly example4Ts = `import { Component } from '@angular/core';
-import { OlChatBubble } from '@edmicro/olkit';
-
-@Component({
-  selector: 'app-chat-dialog-demo',
-  standalone: true,
-  imports: [OlChatBubble],
-  templateUrl: './chat-dialog-demo.component.html'
-})
-export class ChatDialogDemoComponent {}`;
+  // `example4Ts` đã gỡ: mã mẫu MỒ CÔI. Dãy chuỗi `Code` nhảy từ 3 sang 5
+  // (không có `example4Code`), nên số thứ tự Ts lệch một bậc so với số demo.
+  // Đối chiếu bằng selector trong từng chuỗi thì mọi demo ĐÃ có Ts đúng của
+  // mình: demo 3 -> example3Ts (chat-history), demo 4 -> example5Ts
+  // (chat-typing), demo 5 -> example6Ts (chat-status), demo 6 -> example7Ts
+  // (chat-group). Riêng example4Ts (chat-dialog) không ứng với demo nào.
 
   readonly example5Ts = `import { Component } from '@angular/core';
 import { OlIcon } from '@edmicro/olkit';
@@ -403,9 +399,9 @@ export class ChatGroupDemoComponent {
 
   readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-8 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="chat" size="md" class="text-fg-disabled" />
+    <ol-icon name="chat" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có tin nhắn nào</h3>
+  <h3 class="text-sm font-bold text-heading mb-1">Chưa có tin nhắn nào</h3>
   <p class="text-xs text-body-subtle mb-3">
     Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
   </p>
@@ -481,7 +477,7 @@ export class ChatContainerDemoComponent {
     {
       name: 'sender',
       type: "'user' | 'bot' | 'other'",
-      default: "'user'",
+      default: "'bot'",
       description: 'Đối tượng gửi tin nhắn (quy định màu nền và hướng căn lề).',
     },
     {
@@ -505,8 +501,14 @@ export class ChatContainerDemoComponent {
     {
       name: 'status',
       type: "'sending' | 'sent' | 'delivered' | 'read'",
-      default: "'sent'",
+      default: "'read'",
       description: 'Trạng thái chuyển phát tin nhắn (chỉ áp dụng cho user).',
+    },
+    {
+      name: 'avatar',
+      type: 'string',
+      default: "''",
+      description: 'Đường dẫn ảnh đại diện của người gửi, hiển thị cạnh bong bóng.',
     },
   ];
 

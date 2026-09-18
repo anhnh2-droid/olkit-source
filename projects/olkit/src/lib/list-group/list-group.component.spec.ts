@@ -51,7 +51,11 @@ describe('OlListGroup — trục Type theo Figma', () => {
     const { wrapper, firstItem } = render('divider');
 
     expect([...firstItem.classList]).toContain('border-b');
-    expect([...firstItem.classList]).toContain('last:border-b-0');
+    // `last:border-b-0` KHÔNG được nằm trên `<li>`: `<li>` là con duy nhất của
+    // thẻ `<ol-list-group-item>` nên nó khớp mọi mục và xoá sạch đường kẻ (đo
+    // ra `borderBottomWidth: 0px` trên toàn bộ mục). Luật đúng nằm ở `<ul>`.
+    expect([...firstItem.classList]).not.toContain('last:border-b-0');
+    expect([...wrapper.classList]).toContain('[&>ol-list-group-item:last-child>li]:border-b-0');
     expect([...wrapper.classList]).not.toContain('gap-4');
     expect([...wrapper.classList]).not.toContain('p-6');
   });

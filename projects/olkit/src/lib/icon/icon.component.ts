@@ -31,7 +31,7 @@ const MULTICOLOR_ICONS = new Set<string>([
   'zip',
 ]);
 
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | number;
+export type IconSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | number;
 export type IconColor =
   | 'current'
   | 'brand'
@@ -99,7 +99,7 @@ export class OlIcon {
   private readonly iconService = inject(OlIconService);
 
   readonly name = input.required<string>();
-  readonly size = input<IconSize>('md');
+  readonly size = input<IconSize>('base');
   readonly color = input<IconColor>('current');
   readonly variant = input<IconVariant>('linear');
   readonly strokeWidth = input<string | number | null>(null);
@@ -149,7 +149,7 @@ export class OlIcon {
         return 'w-3.5 h-3.5';
       case 'sm':
         return 'w-4 h-4';
-      case 'md':
+      case 'base':
         return 'w-5 h-5';
       case 'lg':
         return 'w-6 h-6';

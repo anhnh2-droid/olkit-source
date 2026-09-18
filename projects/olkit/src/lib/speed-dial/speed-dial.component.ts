@@ -53,27 +53,27 @@ export class OlSpeedDial {
   private readonly elementRef = inject(ElementRef);
 
   // Inputs
-  direction = input<SpeedDialDirection>('top');
-  type = input<SpeedDialType>('default');
-  trigger = input<SpeedDialTrigger>('click');
-  color = input<SpeedDialColor>('brand');
-  icon = input<string>('plus');
-  ariaLabel = input<string>('Mở menu hành động');
-  tooltip = input<string>();
-  disabled = input<boolean>(false);
-  backdrop = input<boolean>(false);
-  closeOnClickOutside = input<boolean>(true);
-  closeOnEscape = input<boolean>(true);
-  actions = input<SpeedDialAction[]>([]);
-  customClass = input<string>('', { alias: 'class' });
+  readonly direction = input<SpeedDialDirection>('top');
+  readonly type = input<SpeedDialType>('default');
+  readonly trigger = input<SpeedDialTrigger>('click');
+  readonly color = input<SpeedDialColor>('brand');
+  readonly icon = input<string>('plus');
+  readonly ariaLabel = input<string>('Mở menu hành động');
+  readonly tooltip = input<string>();
+  readonly disabled = input<boolean>(false);
+  readonly backdrop = input<boolean>(false);
+  readonly closeOnClickOutside = input<boolean>(true);
+  readonly closeOnEscape = input<boolean>(true);
+  readonly actions = input<SpeedDialAction[]>([]);
+  readonly customClass = input<string>('', { alias: 'class' });
 
   // Two-way binding for isOpen state
-  isOpen = model<boolean>(false);
+  readonly isOpen = model<boolean>(false);
 
   // Outputs
-  onOpen = output<void>();
-  onClose = output<void>();
-  actionClick = output<SpeedDialAction>();
+  readonly onOpen = output<void>();
+  readonly onClose = output<void>();
+  readonly actionClick = output<SpeedDialAction>();
 
   private hoverTimeout?: ReturnType<typeof setTimeout>;
 

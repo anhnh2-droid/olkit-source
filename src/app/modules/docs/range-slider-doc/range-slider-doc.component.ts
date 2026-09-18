@@ -6,6 +6,10 @@ import { FormsModule } from '@angular/forms';
 import { OlRange, OlIcon } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import {
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
@@ -19,6 +23,7 @@ import {
     OlRange,
     OlIcon,
     DocExampleComponent,
+    DocPlaygroundComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
@@ -27,6 +32,58 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RangeSliderDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', label: 'Nhãn', type: 'text', value: 'Mức độ khó', default: '' },
+    { name: 'value', label: 'Giá trị', type: 'number', value: 50, default: 50, min: 0, max: 100 },
+    { name: 'min', label: 'Nhỏ nhất', type: 'number', value: 0, default: 0 },
+    { name: 'max', label: 'Lớn nhất', type: 'number', value: 100, default: 100 },
+    { name: 'step', label: 'Bước nhảy', type: 'number', value: 1, default: 1, min: 1 },
+    {
+      name: 'dualRange',
+      label: 'Hai đầu kéo',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Bật thì đọc minValue/maxValue thay cho value.',
+    },
+    {
+      name: 'minValue',
+      label: 'Đầu dưới (hai đầu kéo)',
+      type: 'number',
+      value: 20,
+      default: 20,
+      hint: 'Chỉ có tác dụng khi bật Hai đầu kéo.',
+    },
+    {
+      name: 'maxValue',
+      label: 'Đầu trên (hai đầu kéo)',
+      type: 'number',
+      value: 80,
+      default: 80,
+      hint: 'Chỉ có tác dụng khi bật Hai đầu kéo.',
+    },
+    { name: 'showValue', label: 'Hiện giá trị', type: 'boolean', value: true, default: false },
+    { name: 'showTooltip', label: 'Hiện tooltip', type: 'boolean', value: false, default: false },
+    {
+      name: 'showMinMaxLabels',
+      label: 'Hiện mốc hai đầu',
+      type: 'boolean',
+      value: false,
+      default: false,
+    },
+    { name: 'unit', label: 'Đơn vị', type: 'text', value: '', default: '' },
+    { name: 'helperText', label: 'Chữ gợi ý', type: 'text', value: '', default: '' },
+    { name: 'disabled', label: 'Vô hiệu', type: 'boolean', value: false, default: false },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: khởi tạo rỗng thì lượt render
+   * đầu tiên mọi input nhận `undefined`.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
   // Single sliders
   readonly volumeVal = signal<number>(75);
   readonly progressVal = signal<number>(50);
@@ -162,6 +219,12 @@ export class MyRangeComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác thanh trượt.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
     },
   ];
 }

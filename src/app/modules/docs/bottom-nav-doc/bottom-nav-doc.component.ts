@@ -75,7 +75,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
     [class]="activeDefaultTab() === 'materials' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="wallet" size="md"></ol-icon>
+    <ol-icon name="wallet" size="base"></ol-icon>
     <span class="text-2xs mt-1">Học liệu</span>
   </button>
   <button
@@ -84,7 +84,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
     [class]="activeDefaultTab() === 'classes' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="file-text" size="md"></ol-icon>
+    <ol-icon name="file-text" size="base"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
   </button>
   <button
@@ -93,7 +93,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
     [class]="activeDefaultTab() === 'assignments' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="bookmark" size="md"></ol-icon>
+    <ol-icon name="bookmark" size="base"></ol-icon>
     <span class="text-2xs mt-1">Bài tập</span>
   </button>
   <button
@@ -102,7 +102,7 @@ export class BottomNavDocComponent {
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
     [class]="activeDefaultTab() === 'profile' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="user-circle" size="md"></ol-icon>
+    <ol-icon name="user-circle" size="base"></ol-icon>
     <span class="text-2xs mt-1">Cá nhân</span>
   </button>
 </div>
@@ -113,36 +113,36 @@ export class BottomNavDocComponent {
     type="button"
     (click)="activeBorderedTab.set('materials')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'materials' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'materials' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="wallet" size="md"></ol-icon>
+    <ol-icon name="wallet" size="base"></ol-icon>
     <span class="text-2xs mt-1">Học liệu</span>
   </button>
   <button
     type="button"
     (click)="activeBorderedTab.set('classes')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'classes' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'classes' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="file-text" size="md"></ol-icon>
+    <ol-icon name="file-text" size="base"></ol-icon>
     <span class="text-2xs mt-1">Lớp học</span>
   </button>
   <button
     type="button"
     (click)="activeBorderedTab.set('assignments')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 border-r border-default cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'assignments' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'assignments' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="bookmark" size="md"></ol-icon>
+    <ol-icon name="bookmark" size="base"></ol-icon>
     <span class="text-2xs mt-1">Bài tập</span>
   </button>
   <button
     type="button"
     (click)="activeBorderedTab.set('profile')"
     class="flex flex-col items-center justify-center flex-1 py-2 px-1 cursor-pointer transition-colors"
-    [class]="activeBorderedTab() === 'profile' ? 'text-fg-brand font-semibold bg-neutral-secondary/50/40' : 'text-body-subtle hover:text-heading'"
+    [class]="activeBorderedTab() === 'profile' ? 'text-fg-brand font-semibold bg-neutral-secondary/50' : 'text-body-subtle hover:text-heading'"
   >
-    <ol-icon name="user-circle" size="md"></ol-icon>
+    <ol-icon name="user-circle" size="base"></ol-icon>
     <span class="text-2xs mt-1">Cá nhân</span>
   </button>
 </div>
@@ -156,7 +156,7 @@ export class BottomNavDocComponent {
     [class]="activeActionTab() === 'home' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
     title="Trang chủ"
   >
-    <ol-icon name="home" size="md"></ol-icon>
+    <ol-icon name="home" size="base"></ol-icon>
   </button>
   <button
     type="button"
@@ -165,7 +165,7 @@ export class BottomNavDocComponent {
     [class]="activeActionTab() === 'wallet' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
     title="Học liệu"
   >
-    <ol-icon name="wallet" size="md"></ol-icon>
+    <ol-icon name="wallet" size="base"></ol-icon>
   </button>
 
   <!-- FAB Center Action Button -->
@@ -174,7 +174,7 @@ export class BottomNavDocComponent {
     class="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center shadow-md hover:bg-brand active:scale-95 transition-all cursor-pointer"
     title="Thêm mới"
   >
-    <ol-icon name="plus" size="md"></ol-icon>
+    <ol-icon name="plus" size="base"></ol-icon>
   </button>
 
   <button
@@ -184,7 +184,7 @@ export class BottomNavDocComponent {
     [class]="activeActionTab() === 'adjust' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
     title="Tuỳ chỉnh"
   >
-    <ol-icon name="cog" size="md"></ol-icon>
+    <ol-icon name="cog" size="base"></ol-icon>
   </button>
   <button
     type="button"
@@ -193,17 +193,17 @@ export class BottomNavDocComponent {
     [class]="activeActionTab() === 'messages' ? 'text-fg-brand font-semibold' : 'text-body-subtle hover:text-heading'"
     title="Tin nhắn"
   >
-    <ol-icon name="chat-round" size="md"></ol-icon>
+    <ol-icon name="chat-round" size="base"></ol-icon>
   </button>
 </div>
 
 <!-- 4. STYLE=PAGINATION (Figma #1146:27397 - PHÂN TRANG TÀI LIỆU & ĐỀ THI) -->
 <div class="max-w-md mx-auto bg-neutral-primary rounded-lg border border-default shadow-sm px-4 py-2 flex items-center justify-between">
   <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer" title="Tạo mới">
-    <ol-icon name="file" size="md"></ol-icon>
+    <ol-icon name="file" size="base"></ol-icon>
   </button>
   <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer" title="Đánh dấu">
-    <ol-icon name="bookmark" size="md"></ol-icon>
+    <ol-icon name="bookmark" size="base"></ol-icon>
   </button>
 
   <!-- Bộ Phân Trang Trung Tâm -->
@@ -228,10 +228,10 @@ export class BottomNavDocComponent {
   </div>
 
   <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer" title="Cài đặt">
-    <ol-icon name="cog" size="md"></ol-icon>
+    <ol-icon name="cog" size="base"></ol-icon>
   </button>
   <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer" title="Tài khoản">
-    <ol-icon name="user-circle" size="md"></ol-icon>
+    <ol-icon name="user-circle" size="base"></ol-icon>
   </button>
 </div>
 
@@ -268,19 +268,19 @@ export class BottomNavDocComponent {
   <!-- Dải Icon Navigation -->
   <div class="flex items-center justify-between pt-1 border-t border-default">
     <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer">
-      <ol-icon name="wallet" size="md"></ol-icon>
+      <ol-icon name="wallet" size="base"></ol-icon>
     </button>
     <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer">
-      <ol-icon name="file-text" size="md"></ol-icon>
+      <ol-icon name="file-text" size="base"></ol-icon>
     </button>
     <button type="button" class="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center shadow-xs hover:bg-brand cursor-pointer">
-      <ol-icon name="plus" size="md"></ol-icon>
+      <ol-icon name="plus" size="base"></ol-icon>
     </button>
     <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer">
-      <ol-icon name="cog" size="md"></ol-icon>
+      <ol-icon name="cog" size="base"></ol-icon>
     </button>
     <button type="button" class="p-2 text-body-subtle hover:text-heading cursor-pointer">
-      <ol-icon name="user-circle" size="md"></ol-icon>
+      <ol-icon name="user-circle" size="base"></ol-icon>
     </button>
   </div>
 </div>`;
@@ -572,6 +572,24 @@ export class BottomMediaPlayerBarComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Trạng thái kích hoạt của mục (chuyển sang màu thương hiệu text-fg-brand).',
+    },
+    {
+      name: 'routerLinkActive',
+      type: 'string',
+      default: "'active'",
+      description: 'Lớp CSS gắn khi route đang khớp — truyền thẳng cho RouterLinkActive.',
+    },
+    {
+      name: 'routerLinkActiveOptions',
+      type: '{ exact: boolean }',
+      default: '{ exact: false }',
+      description: 'Điều kiện khớp route; đặt exact: true để chỉ khớp đúng đường dẫn đầy đủ.',
+    },
+    {
+      name: 'href',
+      type: 'string | null',
+      default: 'null',
+      description: 'Liên kết ngoài. Đặt href thì mục render thẻ a thường thay vì routerLink.',
     },
   ];
 

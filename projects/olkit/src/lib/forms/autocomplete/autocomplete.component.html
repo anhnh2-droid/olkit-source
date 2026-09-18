@@ -13,16 +13,27 @@
     </div>
   }
 
-  <!-- Main Input Box Container -->
+  <!--
+    Main Input Box Container.
+
+    `py-1` chứ KHÔNG phải `p-1.5` cho chế độ multiple: `p-1.5` đệm MỌI PHÍA 6px,
+    cộng vào nội dung 34px thành 46px — vượt `min-h-10` (40px). Đo 2026-09-17:
+    ô đa chọn cao **46px** trong khi ô đơn chọn ngay cạnh cao **40px**, hai ô
+    cùng một hàng lưới nên lệch thấy rõ. Đệm dọc 4px vừa đủ cho thẻ cao 24px
+    (4 + 24 + 4 = 32 < 40) mà vẫn còn chỗ khi thẻ xuống dòng thứ hai.
+
+    `content-center` đi kèm `items-center`: với `flex-wrap`, `items-center` chỉ
+    căn giữa TRONG TỪNG DÒNG, cả khối nhiều dòng vẫn dính mép trên.
+  -->
   <div
-    class="relative flex items-center flex-wrap gap-1.5 w-full border shadow-xs"
+    class="relative flex items-center content-center flex-wrap gap-1.5 w-full border shadow-xs"
     [class.border-default]="!isOpen() && state() === 'default'"
-    [class.rounded-lg]="size() === 'sm' || size() === 'md'"
-    [class.rounded-md]="size() === 'lg'"
-    [class.min-h-9]="size() === 'sm'"
-    [class.min-h-10]="size() === 'md'"
-    [class.min-h-12]="size() === 'lg'"
-    [class.px-3]="!multiple() && size() === 'sm'"
+    [class.rounded-lg]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+    [class.rounded-md]="resolvedSize() === 'lg'"
+    [class.min-h-9]="resolvedSize() === 'sm'"
+    [class.min-h-10]="resolvedSize() === 'base'"
+    [class.min-h-12]="resolvedSize() === 'lg'"
+    [class.px-3]="!multiple() && resolvedSize() === 'sm'"
     [class.bg-neutral-secondary]="state() === 'default' && !disabled() && !readonly()"
     [class.border-brand]="isOpen() && state() === 'default'"
     [class.ring-2]="isOpen()"
@@ -35,30 +46,47 @@
     [class.cursor-not-allowed]="disabled()"
     [class.opacity-60]="disabled()"
     [ngClass]="{
-      'p-1.5': multiple(),
-      'px-3.5': !multiple() && (size() === 'md' || size() === 'lg'),
+      'px-1.5 py-1': multiple(),
+      'px-3.5': !multiple() && (resolvedSize() === 'base' || resolvedSize() === 'lg'),
     }"
   >
-    <!-- Search Icon -->
-    @if (!multiple() || !value() || value()?.length === 0) {
-      <ol-icon name="magnifer" size="sm" />
-    }
+    <!--
+      Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
+      (`@if (!multiple() || !value() || value()?.length === 0)`) — chọn một thẻ
+      là icon biến mất, xoá hết thẻ thì nó quay lại. Đo 2026-09-17 trên
+      `/autocomplete`: ô đơn chọn 1 icon `magnifer`, ô đa chọn **0 icon** khi
+      có 2 thẻ.
+
+      Figma không có cơ sở cho việc ẩn: đọc `ol-autocomplete-examples`
+      (#1149:53126) thì **6/6 Type đều có `search` trong `ol-input`**, không
+      Type nào bỏ. Figma cũng không vẽ biến thể đa chọn có thẻ, nên đây là lựa
+      chọn của code chứ không phải thiết kế.
+
+      `shrink-0` để icon không bị các thẻ ép bẹp khi ô chật.
+    -->
+    <ol-icon name="magnifer" size="sm" class="shrink-0" />
 
     <!-- Multiple Selected Tags / Chips -->
     @if (multiple() && value() && value()?.length > 0) {
       @for (itemVal of value(); track itemVal) {
+        <!--
+          `h-6` cố định (24px): để thẻ tự co theo nội dung thì mỗi thẻ cao một
+          kiểu và ô nhập bị đẩy theo thẻ cao nhất. 24px + đệm dọc 4×2 = 32px,
+          vẫn nằm trong `min-h-10` (40px) nên ô đa chọn cao đúng bằng ô đơn chọn.
+        -->
         <span
-          class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
+          class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
         >
           <span>{{ getDisplayLabelForValue(itemVal) }}</span>
           @if (!disabled() && !readonly()) {
+            <!-- Vuông như nút xoá chung — xem lý do ở đó. -->
             <button
               type="button"
               (click)="removeTag(itemVal, $event)"
               [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
-              class="text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+              class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
             >
-              <ol-icon name="close-circle" size="xs" />
+              <ol-icon name="close" size="xs" />
             </button>
           }
         </span>
@@ -84,56 +112,80 @@
       (focus)="onInputFocus()"
       (keydown)="onKeyDown($event)"
       class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
-      [class.text-sm]="size() === 'sm' || size() === 'md'"
-      [class.text-base]="size() === 'lg'"
+      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
+      [class.text-base]="resolvedSize() === 'lg'"
     />
 
-    <!-- Right Controls: Spinner, Clear, Arrow -->
-    <div class="flex items-center gap-1.5 ms-auto shrink-0">
-      @if (loading()) {
-        <svg class="w-4 h-4 text-fg-brand animate-spin" fill="none" viewBox="0 0 24 24">
-          <circle
-            class="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="4"
-          ></circle>
-          <path
-            class="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-          ></path>
-        </svg>
-      }
+    <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
+         Trước đây nút xoá và `chevron-down` CÙNG hiện: đo /autocomplete ngày
+         2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading`
+         là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai.
 
-      @if (
+         `justify-end` chứ KHÔNG `justify-center`: ô rộng 28px mà icon chỉ 16px
+         nên căn giữa để dư 6px mỗi bên, đẩy icon vào trong. Đo 2026-09-17 trên
+         13 ô của /autocomplete: lề trái 15px, lề phải **21px** — lệch đúng 6px
+         ở MỌI ô, cả đơn chọn lẫn đa chọn. Con số không đổi theo nội dung nên
+         đây là lỗi cấu trúc, không phải do chữ dài ngắn.
+
+         `ol-select` đã chốt `justify-end` từ lượt trước; đây là lần sửa cho
+         hai component khớp nhau. -->
+    <div class="ms-auto flex w-7 shrink-0 items-center justify-end">
+      @if (loading()) {
+        <ol-spinner size="xs" color="brand" />
+      } @else if (
         (searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) &&
         !disabled() &&
         !readonly()
       ) {
+        <!--
+          Nút bọc `size-4` ĐÚNG BẰNG icon, không `size-6`.
+
+          `size-6` (24px) bọc SVG 16px thì dư 4px mỗi bên, đẩy icon vào trong:
+          đo 2026-09-17 thấy ô đang hiện nút xoá có lề phải **19px** trong khi
+          ô hiện chevron trần chỉ 15px — cùng một component mà hai trạng thái
+          lệch nhau 4px, đúng chỗ anh chỉ trong ảnh.
+
+          Vùng bấm vẫn đủ lớn nhờ `p-1` ở NGOÀI khung đo: `size-4` + đệm
+          không cộng vào bề rộng chiếm chỗ vì nút nằm trong ô `w-7` cố định.
+        -->
         <button
           type="button"
           (click)="clearAll($event)"
           aria-label="Xoá toàn bộ lựa chọn"
-          class="p-1 text-body-subtle hover:text-heading rounded-full hover:bg-neutral-tertiary-medium transition-colors"
+          class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
         >
-          <ol-icon name="close-circle" size="xs" />
+          <ol-icon name="close" size="sm" />
         </button>
+      } @else {
+        <ol-icon
+          name="chevron-down"
+          size="sm"
+          class="transition-transform"
+          [class.rotate-180]="isOpen()"
+        />
       }
-
-      <ol-icon name="chevron-down" size="sm" />
     </div>
   </div>
 
-  <!-- Dropdown Suggestions Menu -->
+  <!--
+    Dropdown Suggestions Menu.
+
+    Token đọc từ Figma `ol-autocomplete-menu` (#1149:53147, Type=Default):
+    bo góc 12px · đệm 8px · nền `bg-neutral-primary-medium` · viền
+    `border-default-medium`.
+
+    Hai token nền/viền TRÙNG NHAU ở chế độ sáng nên đổi hay không nhìn cũng
+    thế — nhưng CHẾ ĐỘ TỐI khác hẳn: `bg-primary` là gray-950 (gần đen, panel
+    chìm vào nền) còn `bg-primary-medium` là gray-800 (panel nổi lên).
+    `ol-select` cùng lệch này, sửa chung một lượt.
+  -->
   @if (isOpen()) {
     <div
+      #panel
       [id]="listboxId()"
       role="listbox"
       [attr.aria-label]="label() || 'Gợi ý'"
-      class="absolute z-dropdown w-full mt-1 bg-neutral-primary border border-default rounded-md shadow-lg max-h-60 overflow-y-auto p-1.5 animate-in fade-in zoom-in-95 duration-150"
+      class="absolute z-dropdown w-full mt-1 bg-neutral-primary-medium border border-default-medium rounded-md shadow-lg max-h-60 overflow-y-auto p-2 animate-in fade-in zoom-in-95 duration-150"
     >
       @if (filteredOptions().length > 0) {
         @for (item of filteredOptions(); track getItemValue(item); let idx = $index) {
@@ -172,7 +224,7 @@
                 @if (item?.avatar) {
                   <img
                     [src]="item.avatar"
-                    alt="Avatar"
+                    alt="Ảnh đại diện"
                     class="w-7 h-7 rounded-full object-cover shrink-0"
                   />
                 }
@@ -201,6 +253,15 @@
             }
           </div>
         }
+      } @else if (waitingForTerm()) {
+        <!--
+          Chế độ LỌC TỪ XA, chưa gõ đủ `minTermLength`. Phải là thông báo RIÊNG
+          chứ không dùng `emptyText`: "Không tìm thấy kết quả" là sai sự thật —
+          chưa tìm gì cả. Cùng lối với `typeToSearchText` của ng-select.
+        -->
+        <div class="p-3 text-center text-sm text-body-subtle">
+          <p>{{ typeToSearchText() }}</p>
+        </div>
       } @else {
         <!-- Empty State & Allow Create Option -->
         <div class="p-3 text-center text-sm text-body-subtle">

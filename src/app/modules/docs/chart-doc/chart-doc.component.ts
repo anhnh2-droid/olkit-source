@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -12,12 +12,17 @@ import {
   BoxplotDataPoint,
   OlIcon,
   OlButton,
+  OlSkeleton,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
 
 @Component({
   selector: 'app-chart-doc',
@@ -28,14 +33,148 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     OlIcon,
     OlButton,
     DocExampleComponent,
+    DocPlaygroundComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './chart-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    {
+      name: 'type',
+      label: 'Kiểu biểu đồ',
+      type: 'select',
+      options: [
+        'line',
+        'smooth-line',
+        'area',
+        'smooth-area',
+        'step-line',
+        'bar',
+        'stacked-bar',
+        'horizontal-bar',
+        'stacked-horizontal-bar',
+        'diverging-bar',
+        'pie',
+        'donut',
+        'rose',
+        'radar',
+        'gauge',
+        'radial',
+        'scatter',
+        'heatmap',
+        'boxplot',
+      ],
+      value: 'bar',
+      default: 'bar',
+      hint: 'Mỗi kiểu ăn một nguồn dữ liệu khác nhau — xem bảng API bên dưới.',
+    },
+    {
+      name: 'title',
+      label: 'Tiêu đề',
+      type: 'text',
+      value: 'Điểm trung bình theo tháng',
+      default: '',
+    },
+    { name: 'subtitle', label: 'Tiêu đề phụ', type: 'text', value: '', default: '' },
+    {
+      name: 'height',
+      label: 'Chiều cao (px)',
+      type: 'number',
+      value: 260,
+      default: 260,
+      min: 120,
+      max: 600,
+    },
+    { name: 'showLegend', label: 'Hiện chú giải', type: 'boolean', value: true, default: true },
+    { name: 'showGrid', label: 'Hiện lưới', type: 'boolean', value: true, default: true },
+    { name: 'xAxisTitle', label: 'Tên trục X', type: 'text', value: '', default: '' },
+    { name: 'yAxisTitle', label: 'Tên trục Y', type: 'text', value: '', default: '' },
+    { name: 'unit', label: 'Đơn vị', type: 'text', value: '', default: '' },
+    {
+      name: 'headingLevel',
+      label: 'Bậc tiêu đề',
+      type: 'select',
+      options: [1, 2, 3, 4, 5, 6],
+      value: 4,
+      default: 4,
+      hint: 'Đổi thẻ h1–h6 của tiêu đề, không đổi hình — để tiêu đề biểu đồ khớp mạch tiêu đề của trang.',
+    },
+    {
+      name: 'max',
+      label: 'Trần (gauge/radial)',
+      type: 'number',
+      value: 100,
+      default: 100,
+      min: 1,
+      hint: 'Mốc 100% của gauge và radial.',
+    },
+    {
+      name: 'value',
+      label: 'Giá trị (gauge/radial)',
+      type: 'number',
+      value: 75,
+      default: 75,
+      min: 0,
+      max: 100,
+      hint: 'Chỉ có tác dụng với kiểu gauge và radial.',
+    },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: khởi tạo rỗng thì lượt render
+   * đầu tiên mọi input nhận `undefined`.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+
+  /**
+   * Mỗi kiểu biểu đồ ăn một NGUỒN DỮ LIỆU khác nhau (`series` · `dataPoints` ·
+   * `indicators` · `scatterSeries` · `heatmapData` · `boxplotData`). Truyền
+   * đại một nguồn thì đổi sang kiểu khác là biểu đồ trống trơn — không lỗi,
+   * chỉ trắng. Nên playground tự chọn nguồn theo kiểu đang xem.
+   */
+  private readonly pgType = computed(() => String(this.pgState()['type'] ?? 'bar'));
+
+  readonly pgCategories = computed(() =>
+    ['radar', 'gauge', 'radial', 'scatter', 'heatmap', 'boxplot'].includes(this.pgType())
+      ? []
+      : this.lineCategories,
+  );
+
+  readonly pgSeries = computed<ChartSeries[]>(() =>
+    ['pie', 'donut', 'rose', 'radar', 'gauge', 'radial', 'scatter', 'heatmap', 'boxplot'].includes(
+      this.pgType(),
+    )
+      ? []
+      : this.lineSeries,
+  );
+
+  readonly pgDataPoints = computed<ChartDataPoint[]>(() =>
+    ['pie', 'donut', 'rose'].includes(this.pgType()) ? this.pieData : [],
+  );
+
+  readonly pgIndicators = computed<RadarIndicator[]>(() =>
+    this.pgType() === 'radar' ? this.radarIndicators : [],
+  );
+
+  readonly pgScatter = computed<ScatterSeries[]>(() =>
+    this.pgType() === 'scatter' ? this.scatterSeries : [],
+  );
+
+  readonly pgHeatmap = computed<HeatmapData | null>(() =>
+    this.pgType() === 'heatmap' ? this.heatmapData : null,
+  );
+
+  readonly pgBoxplot = computed<BoxplotDataPoint[]>(() =>
+    this.pgType() === 'boxplot' ? this.boxplotData : [],
+  );
+
   // 1. LINE / SMOOTH AREA
   readonly lineCategories = ['Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12', 'Tháng 1', 'Tháng 2'];
   readonly lineSeries: ChartSeries[] = [
@@ -691,16 +830,23 @@ export class BoxplotChartDemoComponent {
 }`;
 
   // 16. Empty & Loading
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="chart-bar" size="md" class="text-fg-disabled" />
+    <ol-icon name="chart-bar" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Chưa có dữ liệu thống kê</h3>
   <p class="text-xs text-body-subtle mb-4">
     Dữ liệu biểu đồ sẽ xuất hiện sau khi học sinh hoàn thành bài thi.
   </p>
   <ol-button color="brand" size="sm">Bắt đầu làm bài</ol-button>
-</div>`;
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<ol-skeleton type="card" width="100%" height="14rem" rounded="md" />`;
 
   readonly emptyStateTs = `import { Component } from '@angular/core';
 import { OlIcon, OlButton } from '@edmicro/olkit';
@@ -713,7 +859,9 @@ import { OlIcon, OlButton } from '@edmicro/olkit';
 })
 export class ChartEmptyDemoComponent {}`;
 
-  readonly skeletonStateHtml = `<div class="w-full h-64 bg-neutral-quaternary rounded-md animate-pulse"></div>`;
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   // API DOCUMENTATION TABLE
   readonly chartApiProperties: DocApiProperty[] = [
@@ -795,6 +943,43 @@ export class ChartEmptyDemoComponent {}`;
       type: 'input<number>',
       default: '100',
       description: 'Giá trị tối đa của thang đo Gauge / Radial.',
+    },
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '4',
+      description:
+        'Bậc thẻ tiêu đề của `title`. Đặt đúng bậc theo cấu trúc trang để trình đọc màn hình đi đúng thứ tự.',
+    },
+    {
+      name: 'height',
+      type: 'input<number>',
+      default: '260',
+      description: 'Chiều cao vùng vẽ, tính bằng px.',
+    },
+    {
+      name: 'showLegend',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện chú giải các chuỗi dữ liệu.',
+    },
+    {
+      name: 'showGrid',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Hiện lưới nền giúp đọc giá trị dễ hơn.',
+    },
+    {
+      name: 'xAxisTitle',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn trục ngang. Bỏ trống thì không hiện.',
+    },
+    {
+      name: 'yAxisTitle',
+      type: 'input<string>',
+      default: "''",
+      description: 'Nhãn trục dọc. Bỏ trống thì không hiện.',
     },
   ];
 }

@@ -19,6 +19,8 @@
   title="Thử nhanh ol-tabs"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-tabs"
+  slotContent='<ol-tab-item label="Bài học" icon="book">Danh sách bài học</ol-tab-item>
+<ol-tab-item label="Bài tập" icon="document-text">Danh sách bài tập</ol-tab-item>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -241,19 +243,19 @@
           <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
             <ol-tab-item label="Trang chủ" icon="home">
               <div class="p-6 bg-neutral-secondary/60 rounded-md border border-default">
-                <h3 class="font-bold text-heading dark:text-white mb-2">Trang chủ</h3>
+                <h3 class="font-bold text-heading mb-2">Trang chủ</h3>
                 <p class="text-sm text-body">Tổng quan hoạt động ôn luyện.</p>
               </div>
             </ol-tab-item>
             <ol-tab-item label="Cài đặt" icon="cog">
               <div class="p-6 bg-neutral-secondary/60 rounded-md border border-default">
-                <h3 class="font-bold text-heading dark:text-white mb-2">Cài đặt</h3>
+                <h3 class="font-bold text-heading mb-2">Cài đặt</h3>
                 <p class="text-sm text-body">Cấu hình thông báo và tùy chọn tài khoản.</p>
               </div>
             </ol-tab-item>
             <ol-tab-item label="Tài khoản" icon="user-circle">
               <div class="p-6 bg-neutral-secondary/60 rounded-md border border-default">
-                <h3 class="font-bold text-heading dark:text-white mb-2">Tài khoản</h3>
+                <h3 class="font-bold text-heading mb-2">Tài khoản</h3>
                 <p class="text-sm text-body">Hồ sơ cá nhân và thông tin lớp học.</p>
               </div>
             </ol-tab-item>
@@ -271,7 +273,7 @@
           <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
             <ol-tab-item label="Mục 1" icon="check-circle">
               <div class="p-6 bg-neutral-secondary/60 rounded-md border border-default">
-                <h3 class="font-bold text-heading dark:text-white mb-2">Chi tiết Mục 1</h3>
+                <h3 class="font-bold text-heading mb-2">Chi tiết Mục 1</h3>
                 <p class="text-sm text-body">Nội dung chi tiết của phần học mục 1.</p>
               </div>
             </ol-tab-item>
@@ -387,10 +389,10 @@
 </div>
 
 <!-- Bốn variant còn thiếu ví dụ: đo DOM /tabs thấy 10 thẻ ol-tabs mà không thẻ
-     nào dùng underline / boxed / vertical / card, dù TabsVariant có khai. -->
+     nào dùng underline / boxed / vertical, dù TabsVariant có khai. -->
 <app-doc-example
-  title="Bốn biến thể còn lại"
-  description="underline · boxed · vertical · card — có trong TabsVariant nhưng trước đây không trang nào bày."
+  title="Ba biến thể còn lại"
+  description="underline · boxed · vertical — có trong TabsVariant nhưng trước đây không trang nào bày. (`card` đã gỡ: khai trong union mà không nhánh nào xử lý.)"
   [htmlCode]="bonVariantConLaiCode"
 >
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -421,18 +423,6 @@
     <div>
       <p class="mb-2 text-xs font-semibold text-body-subtle">vertical</p>
       <ol-tabs variant="vertical" [(selectedIndex)]="activeVerticalTab">
-        <ol-tab-item label="Bài học" icon="book">
-          <div class="py-3 text-sm text-body">Danh sách bài học</div>
-        </ol-tab-item>
-        <ol-tab-item label="Bài tập" icon="document-text">
-          <div class="py-3 text-sm text-body">Danh sách bài tập</div>
-        </ol-tab-item>
-      </ol-tabs>
-    </div>
-
-    <div>
-      <p class="mb-2 text-xs font-semibold text-body-subtle">card</p>
-      <ol-tabs variant="card" [(selectedIndex)]="activeCardTab">
         <ol-tab-item label="Bài học" icon="book">
           <div class="py-3 text-sm text-body">Danh sách bài học</div>
         </ol-tab-item>

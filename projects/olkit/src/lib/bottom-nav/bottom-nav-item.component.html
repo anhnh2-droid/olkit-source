@@ -1,3 +1,8 @@
+<!--
+  Ba nhánh routerLink / href / button chỉ khác nhau ở THẺ BỌC; ruột y hệt nhau.
+  Trước đây ruột được chép ba lần (105 dòng) — sửa gradient hay badge phải sửa
+  đủ ba chỗ, quên một là lệch âm thầm. Gom vào `ng-template`.
+-->
 @if (routerLink()) {
   <a
     [routerLink]="routerLink()"
@@ -5,101 +10,50 @@
     [routerLinkActiveOptions]="routerLinkActiveOptions()"
     [class]="itemClasses()"
   >
-    @if (isCenterAction()) {
-      <div
-        class="w-12 h-12 rounded-full bg-linear-to-tr from-brand-700 to-brand-500 text-white shadow-lg shadow-md/30 flex items-center justify-center transform group-hover:scale-105 group-active:scale-95 transition-all"
-      >
-        @if (icon()) {
-          <ol-icon [name]="icon()" size="lg" color="white"></ol-icon>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs font-semibold text-fg-brand mt-1 truncate">{{ label() }}</span>
-      }
-    } @else {
-      <div class="relative flex items-center justify-center">
-        @if (icon()) {
-          <ol-icon
-            [name]="icon()"
-            size="md"
-            class="transition-transform group-hover:scale-110"
-          ></ol-icon>
-        }
-        @if (badge() !== null && badge() !== undefined && badge() !== '') {
-          <span class="absolute -top-1.5 -right-2">
-            <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
-          </span>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs mt-1 truncate font-medium">{{ label() }}</span>
-      }
-    }
+    <ng-container [ngTemplateOutlet]="ruot" />
   </a>
 } @else if (href()) {
   <a [href]="href()" [class]="itemClasses()">
-    @if (isCenterAction()) {
-      <div
-        class="w-12 h-12 rounded-full bg-linear-to-tr from-brand-700 to-brand-500 text-white shadow-lg shadow-md/30 flex items-center justify-center transform group-hover:scale-105 group-active:scale-95 transition-all"
-      >
-        @if (icon()) {
-          <ol-icon [name]="icon()" size="lg" color="white"></ol-icon>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs font-semibold text-fg-brand mt-1 truncate">{{ label() }}</span>
-      }
-    } @else {
-      <div class="relative flex items-center justify-center">
-        @if (icon()) {
-          <ol-icon
-            [name]="icon()"
-            size="md"
-            class="transition-transform group-hover:scale-110"
-          ></ol-icon>
-        }
-        @if (badge() !== null && badge() !== undefined && badge() !== '') {
-          <span class="absolute -top-1.5 -right-2">
-            <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
-          </span>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs mt-1 truncate font-medium">{{ label() }}</span>
-      }
-    }
+    <ng-container [ngTemplateOutlet]="ruot" />
   </a>
 } @else {
   <button type="button" [class]="itemClasses()">
-    @if (isCenterAction()) {
-      <div
-        class="w-12 h-12 rounded-full bg-linear-to-tr from-brand-700 to-brand-500 text-white shadow-lg shadow-md/30 flex items-center justify-center transform group-hover:scale-105 group-active:scale-95 transition-all"
-      >
-        @if (icon()) {
-          <ol-icon [name]="icon()" size="lg" color="white"></ol-icon>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs font-semibold text-fg-brand mt-1 truncate">{{ label() }}</span>
-      }
-    } @else {
-      <div class="relative flex items-center justify-center">
-        @if (icon()) {
-          <ol-icon
-            [name]="icon()"
-            size="md"
-            class="transition-transform group-hover:scale-110"
-          ></ol-icon>
-        }
-        @if (badge() !== null && badge() !== undefined && badge() !== '') {
-          <span class="absolute -top-1.5 -right-2">
-            <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
-          </span>
-        }
-      </div>
-      @if (label()) {
-        <span class="text-2xs mt-1 truncate font-medium">{{ label() }}</span>
-      }
-    }
+    <ng-container [ngTemplateOutlet]="ruot" />
   </button>
 }
+
+<ng-template #ruot>
+  @if (isCenterAction()) {
+    <!-- Gradient nút hành động giữa: `from-brand-700 to-brand-500` GIỮ bậc số.
+       `brand` là bảng Figma CÓ, và họ `from-`/`to-` không có token ngữ nghĩa
+       nào được @theme emit (đo 2026-09-15). -->
+    <div
+      class="w-12 h-12 rounded-full bg-linear-to-tr from-brand-700 to-brand-500 text-white shadow-lg shadow-md/30 flex items-center justify-center transform group-hover:scale-105 group-active:scale-95 transition-all"
+    >
+      @if (icon()) {
+        <ol-icon [name]="icon()" size="lg" color="white"></ol-icon>
+      }
+    </div>
+    @if (label()) {
+      <span class="text-2xs font-semibold text-fg-brand mt-1 truncate">{{ label() }}</span>
+    }
+  } @else {
+    <div class="relative flex items-center justify-center">
+      @if (icon()) {
+        <ol-icon
+          [name]="icon()"
+          size="base"
+          class="transition-transform group-hover:scale-110"
+        ></ol-icon>
+      }
+      @if (badge() !== null && badge() !== undefined && badge() !== '') {
+        <span class="absolute -top-1.5 -right-2">
+          <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+        </span>
+      }
+    </div>
+    @if (label()) {
+      <span class="text-2xs mt-1 truncate font-medium">{{ label() }}</span>
+    }
+  }
+</ng-template>

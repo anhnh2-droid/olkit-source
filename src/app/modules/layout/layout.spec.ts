@@ -30,7 +30,10 @@ describe('LayoutComponent — sidebar', () => {
     const nhom = fixture.componentInstance.sidebarGroups;
     expect(nhom.length).toBe(2);
     expect(nhom.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
-    expect(nhom.map((n) => n.items.length)).toEqual([10, 50]);
+    // 51 sau khi thêm mục `select` (2026-09-18). Con số này là MỐC ĐO, không
+    // phải ràng buộc thiết kế: thêm trang docs thì cập nhật, và nó tồn tại để
+    // bắt trường hợp mục biến mất khỏi sidebar mà không ai để ý.
+    expect(nhom.map((n) => n.items.length)).toEqual([10, 51]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */
@@ -143,5 +146,50 @@ describe('LayoutComponent — sidebar', () => {
 
     const tong = c.sidebarGroups.reduce((a, n) => a + n.items.length, 0) + c.topLevel.length;
     expect(el.querySelectorAll('aside a[href]').length).toBe(tong);
+  });
+
+  /**
+   * Sidebar ẩn bằng `-translate-x-full` — nó chỉ DỊCH HÌNH ẢNH, không gỡ khỏi
+   * luồng tiêu điểm. Đo khung hẹp trước khi sửa (2026-09-16): 62 liên kết nằm
+   * ngoài mép trái (tâm x = -150) vẫn `visibility: visible` và vẫn nhận
+   * `.focus()` thật — người dùng bàn phím phải Tab qua 62 mục vô hình mới tới
+   * được nội dung. Không build hay test nào chặn được.
+   *
+   * KHÔNG khoá theo `!sidebarOpen()` đơn thuần: ở bậc `md:` sidebar LUÔN hiện
+   * nhờ `md:translate-x-0` dù cờ đó là `false`, nên làm vậy sẽ chặn nhầm
+   * sidebar trên desktop — đo thật: desktop phải ra `inert: false`.
+   */
+  describe('sidebar ẩn phải được gỡ khỏi luồng tiêu điểm', () => {
+    const aside = () => el.querySelector('aside') as HTMLElement;
+    const dat = (desktop: boolean, mo: boolean) => {
+      fixture.componentInstance.desktop.set(desktop);
+      fixture.componentInstance.sidebarOpen.set(mo);
+      fixture.detectChanges();
+    };
+
+    it('khung hẹp + đóng: có inert và aria-hidden', () => {
+      dat(false, false);
+      expect(fixture.componentInstance.sidebarInert()).toBe(true);
+      expect(aside().hasAttribute('inert')).toBe(true);
+      expect(aside().getAttribute('aria-hidden')).toBe('true');
+    });
+
+    it('khung hẹp + MỞ: gỡ inert, nếu không người dùng không bấm được gì', () => {
+      dat(false, true);
+      expect(fixture.componentInstance.sidebarInert()).toBe(false);
+      expect(aside().hasAttribute('inert')).toBe(false);
+      expect(aside().getAttribute('aria-hidden')).toBeNull();
+    });
+
+    it('DESKTOP + cờ đóng: KHÔNG inert — sidebar vẫn hiện nhờ md:translate-x-0', () => {
+      dat(true, false);
+      expect(fixture.componentInstance.sidebarInert()).toBe(false);
+      expect(aside().hasAttribute('inert')).toBe(false);
+    });
+
+    it('desktop + mở: không inert', () => {
+      dat(true, true);
+      expect(fixture.componentInstance.sidebarInert()).toBe(false);
+    });
   });
 });

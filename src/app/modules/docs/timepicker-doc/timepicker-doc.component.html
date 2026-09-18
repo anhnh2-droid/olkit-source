@@ -208,7 +208,7 @@
         <ol-timepicker label="Giờ phát đề" [(value)]="rangeStart" addonType="left" />
       </div>
       <div class="flex items-center justify-center pt-5 text-body-subtle">
-        <ol-icon name="arrow-right" size="md" />
+        <ol-icon name="arrow-right" size="base" />
         <span class="text-xs font-semibold @sm:hidden">đến</span>
       </div>
       <div class="flex-1 w-full">
@@ -417,7 +417,7 @@
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2 rounded-lg bg-neutral-primary border border-default"
         >
           <span class="font-medium text-body-subtle">4. Time Object:</span>
-          <code class="text-amber-700 font-mono text-[11px] truncate max-w-xs">{{
+          <code class="text-yellow-700 font-mono text-[11px] truncate max-w-xs">{{
             (outputTimeObj() | json) || '{"hour":8,"minute":30,"formatted":"08:30"}'
           }}</code>
         </div>

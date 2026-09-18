@@ -210,8 +210,8 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích cỡ ô vuông: sm (16x16px), md (20x20px).',
     },
     {
@@ -232,19 +232,31 @@ export class MyFormComponent {
       default: 'false',
       description: 'Vô hiệu hóa tương tác người dùng.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
+    {
+      name: 'standalone',
+      type: 'boolean',
+      default: 'false',
+      description: 'Dùng ô đánh dấu một mình, không kèm nhãn và mô tả bên cạnh.',
+    },
   ];
 
   readonly radioApiProperties: DocApiProperty[] = [
     {
       name: 'selectedValue',
       type: 'model<any>',
-      default: 'undefined',
+      default: 'null',
       description: 'Giá trị đang được chọn trong nhóm radio (two-way binding).',
     },
     {
       name: 'value',
       type: 'input<any>',
-      default: 'undefined',
+      default: 'null',
       description: 'Giá trị định danh của riêng nút radio này.',
     },
     {
@@ -267,8 +279,8 @@ export class MyFormComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích thước nút tròn: sm (16px), md (20px).',
     },
     {
@@ -282,6 +294,13 @@ export class MyFormComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác.',
+    },
+    {
+      name: 'modelValue',
+      type: 'model<any>',
+      default: 'null',
+      description:
+        'Giá trị đang chọn của cả nhóm, hai chiều. Nút nào có value trùng thì nút đó sáng.',
     },
   ];
 

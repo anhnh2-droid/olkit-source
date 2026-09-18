@@ -74,9 +74,14 @@ const NGUONG = {
   'modules/layout': [1, 'ngoài thang: text-yellow-400 ngôi sao GitHub'],
 
   // CÓ CHỦ ĐÍCH — không dọn
-  'modules/colors': [347, 'CHỦ ĐÍCH: trang trưng bày chính bảng màu thô, gồm cả thang brand'],
+  // `modules/colors` đã xoá (2026-09-15): 1662 dòng mã chết, không route,
+  // không ai import — route /colors trỏ `colors-doc`.
   'common/doc-example': [25, 'CHỦ ĐÍCH: tô màu cú pháp trong khối code nền tối'],
-  'common/doc-playground': [18, 'CHỦ ĐÍCH: tô màu cú pháp như doc-example'],
+  // 20 chứ không phải 18 kể từ 2026-09-16: thêm `text-gray-200` cho <pre> và
+  // `text-gray-400` cho số dòng. Khối mã có nền `bg-gray-900 dark:bg-gray-950`
+  // — TỐI Ở CẢ HAI CHẾ ĐỘ — nên token theo chế độ đảo ngược sai: đo /table ra
+  // tương phản 2,35 (chữ mã) và 2,66 (số dòng), dưới ngưỡng WCAG 4,5.
+  'common/doc-playground': [20, 'CHỦ ĐÍCH: tô màu cú pháp + chữ trên nền mã tối cố định'],
 };
 
 /**
@@ -129,9 +134,12 @@ for (const f of duyet(GOC)) {
 
 // ĐỐI CHỨNG DƯƠNG — nằm trong chính script.
 // Một lệnh quét hỏng và một cây mã sạch thật cho ra kết quả giống hệt nhau.
+// Neo vào nhóm CÒN SỐNG và có lý do tồn tại lâu dài. Neo vào một trang rồi
+// xoá trang đó là script tự báo hỏng dù cây mã vẫn đúng — đã mắc khi xoá
+// `modules/colors`.
 const DOI_CHUNG = [
-  ['modules/colors', 'trang Colors trưng bày bảng màu thô, không thể 0'],
   ['common/doc-example', 'khối code tô màu cú pháp bằng bậc số'],
+  ['common/doc-playground', 'tô màu cú pháp như doc-example'],
 ];
 const doiChungHong = DOI_CHUNG.filter(([nhom]) => !dem[nhom]);
 if (tepDaQuet.length < 100 || doiChungHong.length) {

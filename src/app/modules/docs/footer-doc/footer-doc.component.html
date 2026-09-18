@@ -12,6 +12,24 @@
   </p>
 </header>
 
+<app-doc-playground
+  title="Thử nhanh ol-footer"
+  description="Bật tắt khung giới hạn bề rộng để thấy khác biệt bố cục."
+  tag="ol-footer"
+  slotContent="© 2026 Ôn Luyện. Bảo lưu mọi quyền."
+  [controls]="playgroundControls"
+  (stateChange)="pgState.set($event)"
+>
+  <ol-footer [container]="$any(pgState()['container'])">
+    <span class="text-sm text-body">© {{ namNay }} Ôn Luyện. Bảo lưu mọi quyền.</span>
+    <ul class="flex flex-wrap items-center gap-4 text-sm text-body">
+      <li><a href="#" class="hover:underline">Giới thiệu</a></li>
+      <li><a href="#" class="hover:underline">Chính sách</a></li>
+      <li><a href="#" class="hover:underline">Liên hệ</a></li>
+    </ul>
+  </ol-footer>
+</app-doc-playground>
+
 <app-doc-khi-nao-dung
   tomTat="Chân trang chứa bản quyền và nhóm liên kết phụ."
   [nenDung]="[

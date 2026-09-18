@@ -83,7 +83,6 @@ export class PaginationDocComponent {
   readonly pgState = signal<Record<string, string | number | boolean>>(
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
-  readonly pgPage = signal<number>(1);
 
   readonly matrixTypes = [
     'default',
@@ -366,6 +365,51 @@ export class SimpleInputExampleComponent {
       type: 'input<boolean>',
       default: 'true',
       description: 'Bật/tắt dòng văn bản mô tả (Hiển thị từ 1 đến 10 trong 100 dữ liệu).',
+    },
+    {
+      name: 'variant',
+      type: 'input<PaginationVariant>',
+      default: "'default'",
+      description:
+        'Bí danh của `type`, thêm hai giá trị `grouped` và `separated`. Dùng `type` cho trường hợp thường.',
+    },
+    {
+      name: 'currentPage',
+      type: 'model<number>',
+      default: '1',
+      description:
+        'Bí danh hai chiều của `pageIndex`. Đặt một trong hai là đủ — component đồng bộ cả hai khi người dùng chuyển trang.',
+    },
+    {
+      name: 'totalPages',
+      type: 'input<number | null>',
+      default: 'null',
+      description:
+        'Ép số trang thay vì tính từ `total / pageSize`. Trần 5000 để không dựng quá nhiều nút.',
+    },
+    {
+      name: 'text',
+      type: 'input<string>',
+      default: "''",
+      description: 'Thay dòng văn bản mặc định "Hiển thị từ … đến …" bằng chữ tự đặt.',
+    },
+    {
+      name: 'showInfo',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện ô thông tin "của N trang" bên cạnh nhóm nút.',
+    },
+    {
+      name: 'showSizeChanger',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện dropdown chọn số bản ghi mỗi trang, lấy danh sách từ `pageSizeOptions`.',
+    },
+    {
+      name: 'showQuickJumper',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện ô nhập để nhảy thẳng tới một trang bất kỳ.',
     },
   ];
 

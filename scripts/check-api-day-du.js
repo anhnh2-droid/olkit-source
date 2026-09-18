@@ -39,6 +39,16 @@ const BO_QUA = {
   'ol-button.color': ['primary', 'default', 'red', 'green', 'yellow', 'alternative'],
   // `ol-download-app-button.store` nhận cả tên ngắn lẫn tên đầy đủ.
   'ol-download-app-button.store': ['apple', 'google', 'google-play'],
+  // Sáu component form nhận `'md'` làm BÍ DANH của `'base'` — thang cỡ đồng
+  // bộ với Figma (`sm | base | lg | xl`), bí danh giữ cho mã cũ chạy tiếp và
+  // sẽ bỏ ở bản sau. Bảng API chỉ công bố cỡ CHUẨN; liệt kê cả `md` là quảng
+  // cáo một tên sắp bỏ. Xem BUG-011.
+  'ol-select.size': ['md'],
+  'ol-file-input.size': ['md'],
+  'ol-autocomplete.size': ['md'],
+  'ol-input-counter.size': ['md'],
+  'ol-checkbox.size': ['md'],
+  'ol-radio.size': ['md'],
 };
 
 /**
@@ -129,6 +139,10 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
     .map(([, sel]) => sel);
   if (!dung.length) continue;
 
+  // Đuôi `Properties`/`Props` là TUỲ CHỌN: /drawer đặt tên bảng là
+  // `drawerApi`, không khớp thì `selCuaBang` trả null và guard rơi về danh
+  // sách "selector trang này dựng" — vớ phải `ol-button` của khối ví dụ rồi
+  // đòi /drawer liệt kê đủ ButtonSize.
   // Mỗi bảng API mang tên biến gợi ra component của nó —
   // `helperApiProperties` là của `ol-helper`, không phải `ol-input` dù trang
   // dựng `ol-input` nhiều hơn. Khớp theo TÊN BẢNG trước, tần suất chỉ là dự phòng.
@@ -136,7 +150,7 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   // `(\w+)` tham lam nuốt luôn chữ `Api` -> `inputApi` -> `ol-input-api`, không
   // khớp selector nào nên rơi về dò tần suất và gán nhầm. Phải chặn hậu tố.
   const reBang =
-    /readonly ([a-z]\w*?)(?:Api)?(?:Properties|Props)\s*:\s*DocApiProperty\[\]\s*=\s*\[/g;
+    /readonly ([a-z]\w*?)(?:Api)?(?:Properties|Props)?\s*:\s*DocApiProperty\[\]\s*=\s*\[/g;
   for (const b of ts.matchAll(reBang)) bang.push({ ten: b[1], tu: b.index });
   const selCuaBang = (viTri) => {
     let chon = null;

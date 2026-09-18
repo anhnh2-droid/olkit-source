@@ -14,7 +14,13 @@ describe('OlRating', () => {
   let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
-  const stars = () => [...el.querySelectorAll('svg')] as SVGElement[];
+  // Sao nay dùng `ol-icon` (đổi từ SVG thô 2026-09-16) — đếm theo thẻ
+  // component, không theo `svg`: mọi icon đều render một `svg` bên trong.
+  // Sao nay là `<span class="text-fg-*"><ol-icon name="star" /></span>` (đổi từ
+  // SVG thô 2026-09-16). Class MÀU nằm ở `span` bọc chứ không phải `ol-icon`,
+  // nên trả về span — vừa đếm được số sao, vừa đọc được màu.
+  const stars = () =>
+    [...el.querySelectorAll('ol-icon[name="star"]')].map((i) => i.parentElement as HTMLElement);
 
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
@@ -84,6 +90,13 @@ describe('OlRating — trục Type khớp Figma', () => {
   let fixture: ComponentFixture<OlRating>;
   let el: HTMLElement;
 
+  // Sao nay dùng `ol-icon` (đổi từ SVG thô 2026-09-16).
+  // Sao nay là `<span class="text-fg-*"><ol-icon name="star" /></span>` (đổi từ
+  // SVG thô 2026-09-16). Class MÀU nằm ở `span` bọc chứ không phải `ol-icon`,
+  // nên trả về span — vừa đếm được số sao, vừa đọc được màu.
+  const stars = () =>
+    [...el.querySelectorAll('ol-icon[name="star"]')].map((i) => i.parentElement as HTMLElement);
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlRating] }).compileComponents();
     fixture = TestBed.createComponent(OlRating);
@@ -97,24 +110,26 @@ describe('OlRating — trục Type khớp Figma', () => {
 
   it('default — dãy stars, kèm chữ điểm khi có score', () => {
     setInputs({ type: 'default', score: '5.0' });
-    expect(el.querySelectorAll('svg').length).toBe(5);
-    expect(el.querySelector('span')?.textContent?.trim()).toBe('5.0');
+    expect(stars().length).toBe(5);
+    expect(el.querySelector('span.text-sm, span.text-xs')?.textContent?.trim()).toBe('5.0');
     expect(el.querySelectorAll('input[type=radio]').length).toBe(0);
   });
 
   it('default — không có score thì không render chữ thừa', () => {
     setInputs({ type: 'default' });
-    expect(el.querySelectorAll('span').length).toBe(0);
+    // `ol-icon` tự bọc một `span`, nên chỉ đếm span MANG CHỮ.
+    const coChu = [...el.querySelectorAll('span')].filter((x) => x.textContent?.trim());
+    expect(coChu.length).toBe(0);
   });
 
   it('with-badge — badge hiệu dùng bg-brand-softer và text-fg-brand-strong', () => {
     setInputs({ type: 'with-badge', badgeText: '4,8 trên 5' });
-    const badge = el.querySelector('span') as HTMLElement;
+    const badge = el.querySelector('span.rounded-md') as HTMLElement;
     expect(badge.textContent?.trim()).toBe('4,8 trên 5');
     expect(badge.classList.contains('bg-brand-softer')).toBe(true);
     expect(badge.classList.contains('text-fg-brand-strong')).toBe(true);
     // stars vẫn còn
-    expect(el.querySelectorAll('svg').length).toBe(5);
+    expect(stars().length).toBe(5);
   });
 
   describe('radio-input', () => {
@@ -135,11 +150,37 @@ describe('OlRating — trục Type khớp Figma', () => {
     });
 
     it('không render stars ở kiểu này', () => {
-      expect(el.querySelectorAll('svg').length).toBe(0);
+      expect(stars().length).toBe(0);
+    });
+
+    /**
+     * Thang dài (0..10 = 11 ô × 36px = 396px) phải CUỘN được khi hẹp, không
+     * tràn ra ngoài khung xén. Đo /rating ở 500px trước khi sửa: 1 ô nằm ngoài
+     * `<main>` (overflow-x: hidden); ở 360px là 5/11 ô không bấm tới.
+     *
+     * Phải là CUỘN chứ không phải xuống dòng: các ô chồng viền bằng `-ms-px`
+     * nên `flex-wrap` phá bo góc đầu/cuối hàng. Figma `Radio input` cũng đặt
+     * `NO_WRAP`.
+     */
+    it('cụm nút cuộn ngang được, ô không co lại', () => {
+      const cum = el.querySelector('[role=radiogroup] > div');
+      expect(cum).toBeTruthy();
+      const cls = [...(cum as HTMLElement).classList];
+      expect(cls).toContain('overflow-x-auto');
+      expect(cls).toContain('min-w-0');
+      // KHÔNG được cho xuống dòng
+      expect(cls).not.toContain('flex-wrap');
+
+      // mỗi ô giữ nguyên bề rộng khi cụm chật
+      for (const o of el.querySelectorAll('[role=radiogroup] label')) {
+        expect([...o.classList]).toContain('shrink-0');
+      }
     });
 
     it('nhãn hai đầu hiển thị đúng', () => {
-      const labels = [...el.querySelectorAll('span')].map((x) => x.textContent?.trim());
+      const labels = [...el.querySelectorAll('span')]
+        .map((x) => x.textContent?.trim())
+        .filter(Boolean);
       expect(labels).toEqual(['Không hài lòng', 'Rất hài lòng']);
     });
 
@@ -205,5 +246,54 @@ describe('OlRating — trục Type khớp Figma', () => {
         );
       expect({ t, rawColors: [...new Set(rawColors)] }).toEqual({ t, rawColors: [] });
     }
+  });
+});
+
+describe('OlRating — max ngoài miền không làm nổ Array()', () => {
+  /**
+   * `Array(n)` NÉM "Invalid array length" với n âm hoặc n lẻ (1.5), và
+   * `undefined` từ binding cũng lọt xuống đây (Angular chỉ dùng giá trị mặc
+   * định khi input KHÔNG được bind — xem BUG-009).
+   *
+   * Đo /rating ngày 2026-09-15: đặt `max = -1` MỘT lần là component hỏng
+   * VĨNH VIỄN — Angular ngừng cập nhật computed sau lỗi, nên đặt lại `max = 3`
+   * hợp lệ vẫn ném và bề rộng kẹt ở 29px thay vì 85px.
+   *
+   * Cũng chặn trần: `max = 999999` dựng gần một triệu phần tử và treo trang.
+   */
+  const soSaoVoi = (max: unknown) => {
+    const f = TestBed.createComponent(OlRating);
+    f.componentRef.setInput('max', max);
+    f.detectChanges();
+    return (f.componentInstance as { stars: () => number[] }).stars().length;
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: max hợp lệ cho đúng số sao', () => {
+    expect(soSaoVoi(5)).toBe(5);
+    expect(soSaoVoi(3)).toBe(3);
+  });
+
+  it('max âm / 0 / undefined không ném, trả mảng rỗng', () => {
+    for (const v of [-1, 0, -999999, undefined, null, 'abc']) {
+      expect(() => soSaoVoi(v)).not.toThrow();
+      expect(soSaoVoi(v)).toBe(0);
+    }
+  });
+
+  it('max lẻ làm tròn xuống', () => {
+    expect(soSaoVoi(1.5)).toBe(1);
+    expect(soSaoVoi(4.9)).toBe(4);
+  });
+
+  it('max quá lớn bị chặn ở 50, không dựng triệu phần tử', () => {
+    expect(soSaoVoi(999999)).toBe(50);
+  });
+
+  it('radioValues cũng an toàn — max+1 không vượt miền', () => {
+    const f = TestBed.createComponent(OlRating);
+    f.componentRef.setInput('max', -1);
+    f.detectChanges();
+    const rv = (f.componentInstance as { radioValues: () => number[] }).radioValues();
+    expect(rv).toEqual([0]); // 0..0
   });
 });

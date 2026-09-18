@@ -52,11 +52,11 @@ export class DrawerDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['sm', 'md', 'lg', 'xl', 'full'],
-      value: 'md',
-      default: 'md',
+      options: ['sm', 'base', 'lg', 'xl', 'full'],
+      value: 'base',
+      default: 'base',
     },
-    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Drawer' },
+    { name: 'ariaLabel', type: 'text', value: 'Bộ lọc đề thi', default: 'Ngăn kéo' },
     { name: 'backdrop', type: 'boolean', value: true, default: true },
     { name: 'closeOnBackdrop', type: 'boolean', value: true, default: true },
     { name: 'showClose', type: 'boolean', value: true, default: true },
@@ -112,7 +112,7 @@ export class DemoComponent {
   readonly mo = signal(false);
 }`;
 
-  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="md">
+  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="base">
   <ol-drawer-header heading="Ngăn kéo" />
   <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
 </ol-drawer>`;
@@ -151,8 +151,8 @@ export class DemoComponent {
     },
     {
       name: 'size',
-      type: "input<'xs' | 'sm' | 'base' | 'lg' | 'xl'>",
-      default: "'md'",
+      type: "input<'sm' | 'base' | 'lg' | 'xl' | 'full'>",
+      default: "'base'",
       description: 'Bề rộng (trái/phải) hoặc chiều cao (trên/dưới) của ngăn kéo.',
     },
     {
@@ -182,7 +182,7 @@ export class DemoComponent {
     {
       name: 'ariaLabel',
       type: 'input<string>',
-      default: "''",
+      default: "'Ngăn kéo'",
       description: 'Nhãn trợ năng cho hộp thoại. Nên đặt để trình đọc màn hình gọi đúng tên.',
     },
     {

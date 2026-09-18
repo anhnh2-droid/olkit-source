@@ -16,7 +16,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export type ProgressColor =
   'brand' | 'gray' | 'dark' | 'success' | 'danger' | 'warning' | 'purple' | 'indigo';
 
-export type ProgressSize = 'sm' | 'md' | 'lg' | 'xl';
+export type ProgressSize = 'sm' | 'base' | 'lg' | 'xl';
 
 /** Trục `Type` của Figma: nhãn nằm trên, cùng hàng, hay dưới thanh. */
 export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
@@ -25,12 +25,22 @@ export type ProgressLabelPosition = 'top' | 'side' | 'bottom';
   selector: 'ol-progress',
   standalone: true,
   templateUrl: './progress.component.html',
+  host: {
+    // Thẻ tuỳ biến mặc định `display: inline` và bề rộng chạy theo NỘI DUNG.
+    // Đo 2026-09-17 trên playground `/progress`: host rộng **140px** trong khi
+    // khung cha 831px, nên hàng nhãn `justify-between` cũng chỉ 140px và
+    // "Tiến độ ôn tập" dính liền "65%" — trông như nhãn và phần trăm lệch nhau.
+    // Thanh thì vẫn vẽ đúng 65% (đo 91/140), lỗi nằm ở BỀ RỘNG HOST.
+    //
+    // Cùng quy ước với họ form (`ol-range`, `ol-autocomplete`): host `block w-full`.
+    class: 'block w-full',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlProgress {
   readonly progress = input<number>(0);
   readonly color = input<ProgressColor>('brand');
-  readonly size = input<ProgressSize>('md');
+  readonly size = input<ProgressSize>('base');
   readonly labelPosition = input<ProgressLabelPosition>('top');
 
   /**

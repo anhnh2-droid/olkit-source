@@ -51,7 +51,7 @@ export class ModalDocComponent {
     {
       name: 'size',
       type: 'select',
-      options: ['sm', 'md', 'lg', 'xl', '2xl'],
+      options: ['sm', 'base', 'lg', 'xl', '2xl'],
       value: 'md',
       default: 'md',
     },
@@ -121,6 +121,48 @@ export class ModalDocComponent {
     this.alertDialogOpen.set(true);
   }
 
+  readonly modalHeaderProperties: DocApiProperty[] = [
+    {
+      name: 'heading',
+      type: 'string',
+      default: "''",
+      description: 'Tiêu đề hộp thoại.',
+    },
+    {
+      name: 'supportingText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng mô tả phụ ngay dưới tiêu đề.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '3',
+      description:
+        'Bậc thẻ tiêu đề HTML, đặt theo vị trí hộp thoại trong cây tài liệu để không phá thứ bậc h1–h6.',
+    },
+    {
+      name: 'showClose',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện nút đóng ở góc phải tiêu đề.',
+    },
+    {
+      name: 'closeClick',
+      type: 'output<void>',
+      description: 'Phát khi người dùng bấm nút đóng.',
+    },
+  ];
+
+  readonly modalFooterProperties: DocApiProperty[] = [
+    {
+      name: 'layout',
+      type: "'buttons' | 'three-buttons' | 'buttons-links' | 'pagination'",
+      default: "'buttons'",
+      description: 'Bố cục hàng chân hộp thoại theo trục Type của Figma.',
+    },
+  ];
+
   readonly alertDialogProperties: DocApiProperty[] = [
     {
       name: 'headingLevel',
@@ -176,7 +218,7 @@ export class ModalDocComponent {
   readonly defaultModalOpen = signal<boolean>(false);
   readonly staticModalOpen = signal<boolean>(false);
   readonly sizeModalOpen = signal<boolean>(false);
-  readonly currentSize = signal<ModalSize>('md');
+  readonly currentSize = signal<ModalSize>('base');
 
   readonly placementModalOpen = signal<boolean>(false);
   readonly currentPlacement = signal<ModalPlacement>('center');
@@ -300,7 +342,7 @@ export class ModalActionsDemoComponent {
 
   readonly sizesCode = `<div class="flex flex-wrap gap-2">
   <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
-  <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+  <ol-button size="sm" color="brand" (click)="openWithSize('base')">Vừa (base)</ol-button>
   <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
   <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
 </div>
@@ -322,7 +364,7 @@ import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
   template: \`
     <div class="flex flex-wrap gap-2">
       <ol-button size="sm" color="brand" (click)="openWithSize('sm')">Small (sm)</ol-button>
-      <ol-button size="sm" color="brand" (click)="openWithSize('md')">Medium (md)</ol-button>
+      <ol-button size="sm" color="brand" (click)="openWithSize('base')">Vừa (base)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('lg')">Large (lg)</ol-button>
       <ol-button size="sm" color="brand" (click)="openWithSize('xl')">Extra Large (xl)</ol-button>
     </div>
@@ -337,7 +379,7 @@ import { OlModal, ModalSize, OlButton } from '@edmicro/olkit';
 })
 export class ModalSizesDemoComponent {
   readonly isOpen = signal(false);
-  readonly currentSize = signal<ModalSize>('md');
+  readonly currentSize = signal<ModalSize>('base');
 
   openWithSize(size: ModalSize): void {
     this.currentSize.set(size);
@@ -399,7 +441,7 @@ export class ModalPlacementDemoComponent {
   // API Reference Metadata
   readonly modalProperties: DocApiProperty[] = [
     {
-      name: '[(isOpen)]',
+      name: 'isOpen',
       type: 'boolean (model signal)',
       default: 'false',
       description: 'Trạng thái mở/đóng của modal (hỗ trợ two-way binding).',
@@ -412,8 +454,8 @@ export class ModalPlacementDemoComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg' | 'xl' | '2xl'",
+      default: "'base'",
       description: 'Kích thước chiều rộng tối đa của modal.',
     },
     {
@@ -434,6 +476,12 @@ export class ModalPlacementDemoComponent {
       type: 'boolean',
       default: 'true',
       description: 'Cho phép đóng modal bằng nút X ở header và phím Escape.',
+    },
+    {
+      name: 'role',
+      type: "'dialog' | 'alertdialog'",
+      default: "'dialog'",
+      description: "Vai trò ARIA. Dùng 'alertdialog' cho hộp thoại buộc người dùng trả lời ngay.",
     },
   ];
 

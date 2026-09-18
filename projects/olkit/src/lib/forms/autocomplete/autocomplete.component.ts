@@ -2,21 +2,32 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChild,
+  DestroyRef,
   ElementRef,
   HostListener,
   TemplateRef,
   computed,
+  effect,
   forwardRef,
+  inject,
   input,
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
+import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
+import { OlPositioningService } from '../../shared/services/positioning.service';
 
-export type AutocompleteSize = 'sm' | 'md' | 'lg';
+/**
+ * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
+ * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ */
+export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'md';
 export type AutocompleteState = 'default' | 'error' | 'success';
 
 export interface AutocompleteOption {
@@ -35,7 +46,7 @@ let uniqueAutocompleteId = 0;
 @Component({
   selector: 'ol-autocomplete',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner],
   templateUrl: './autocomplete.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -69,7 +80,11 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly disabled = model<boolean>(false);
   readonly readonly = input<boolean>(false);
   readonly loading = input<boolean>(false);
-  readonly size = input<AutocompleteSize>('md');
+  readonly size = input<AutocompleteSize>('base');
+
+  /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
+
+  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
   readonly state = input<AutocompleteState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);
@@ -78,9 +93,57 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly allowCreate = input<boolean>(false);
   readonly emptyText = input<string>('Không tìm thấy kết quả phù hợp');
+  /**
+   * Đẩy danh sách gợi ý ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly groupBy = input<string>('');
 
+  /**
+   * LỌC TỪ XA. Bật lên thì component NGỪNG tự lọc `options` — nó chỉ phát
+   * `search` và hiển thị đúng những gì nơi gọi truyền lại vào `options`.
+   *
+   * Học cấu trúc `typeahead` của `ng-select` nhưng không mượn mã: ng-select
+   * nhận một `Subject` để nơi gọi tự nối toán tử RxJS. Ở đây dùng `output` +
+   * `minTermLength` + `debounceMs` để nơi gọi chỉ cần một hàm bắt sự kiện,
+   * không phải biết RxJS — hợp với lối signal của olkit.
+   */
+  readonly remoteSearch = input<boolean>(false);
+
+  /** Số ký tự tối thiểu mới phát `search`. Dưới mức này danh sách để trống. */
+  readonly minTermLength = input<number>(0);
+
+  /** Chờ ngừng gõ bao lâu (ms) mới phát `search`. 0 = phát ngay mỗi phím. */
+  readonly debounceMs = input<number>(300);
+
+  /** Chữ hiện khi `remoteSearch` đang chờ đủ `minTermLength`. */
+  readonly typeToSearchText = input<string>('Gõ để tìm kiếm...');
+
   readonly createOption = output<string>();
+
+  /**
+   * Bảy sự kiện dưới đây trước nay KHÔNG có — nơi dùng chỉ bắt được
+   * `createOption`, nên không biết lúc nào người dùng mở danh sách, gỡ một thẻ
+   * hay xoá trắng. Đối chiếu `ng-select` 24.1.2 (đọc `.d.ts` từ npm): nó có 16
+   * output, ở đây lấy 7 cái thật sự dùng tới.
+   */
+  readonly search = output<string>();
+  readonly opened = output<void>();
+  readonly closed = output<void>();
+  readonly cleared = output<void>();
+  readonly added = output<any>();
+  readonly removed = output<any>();
+  readonly selectionChange = output<any>();
 
   @ContentChild('optionTemplate') optionTemplate?: TemplateRef<any>;
 
@@ -109,7 +172,87 @@ export class OlAutocomplete implements ControlValueAccessor {
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};
 
-  constructor(private readonly elementRef: ElementRef) {}
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Trạng thái mở ở lượt chạy trước — để `effect` chỉ phát khi ĐỔI. */
+  private daMo = false;
+
+  /** Hẹn giờ gỡ nảy cho `search`. */
+  private hengio: ReturnType<typeof setTimeout> | null = null;
+
+  constructor(private readonly elementRef: ElementRef) {
+    /**
+     * Phát `opened`/`closed` từ MỘT chỗ. `isOpen` được `set()` ở sáu nơi rải
+     * rác (focus, gõ, chọn, Escape, tạo mới, bấm ra ngoài) — gọi `emit` tại
+     * từng nơi thì chắc chắn sót, và lượt sau ai thêm nhánh thứ bảy cũng sót
+     * tiếp. `effect` đọc tín hiệu nên bắt được mọi đường.
+     *
+     * Chốt `daMo` để không phát lại khi `set()` cùng giá trị.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      if (mo === this.daMo) return;
+      this.daMo = mo;
+      if (mo) this.opened.emit();
+      else this.closed.emit();
+    });
+
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi trong `onInputFocus()`: panel chỉ tồn tại
+     * khi `@if (isOpen())` đã dựng xong, mà `viewChild` cập nhật SAU khi
+     * `isOpen` đổi — đọc `panel()` ngay lúc mở sẽ ra `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return;
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Panel ra khỏi cây DOM thì `absolute` không còn neo theo ô nữa — phải
+      // tự định vị. `autoUpdate` bám theo khi trang cuộn hoặc đổi cỡ.
+      const neoEl = this.elementRef.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      el.style.width = neoEl.getBoundingClientRect().width + 'px';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neoEl,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 4, flip: true, shift: true },
+      );
+    });
+
+    this.destroyRef.onDestroy(() => {
+      if (this.hengio) clearTimeout(this.hengio);
+      this.donDepPanel();
+    });
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
+  }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
@@ -118,9 +261,43 @@ export class OlAutocomplete implements ControlValueAccessor {
     }
   }
 
+  /**
+   * Chưa gõ đủ `minTermLength` ở chế độ từ xa — template hiện
+   * `typeToSearchText` thay vì `emptyText`. Hai thông báo khác nghĩa hẳn nhau:
+   * "gõ thêm đi" không phải "không tìm thấy".
+   */
+  readonly waitingForTerm = computed(() => {
+    if (!this.remoteSearch()) return false;
+    const doDai = (this.searchQuery() ?? '').trim().length;
+    return doDai < this.safeMinTerm();
+  });
+
+  /**
+   * `minTermLength` đã lọc sạch. `[minTermLength]="undefined"` (bind vào một
+   * khoá state chưa có) đè mất giá trị mặc định, và `x < undefined` là `NaN`
+   * — luôn `false`, nên chế độ chờ không bao giờ bật. Cùng lớp lỗi BUG-009.
+   */
+  private readonly safeMinTerm = computed(() => {
+    const n = Math.floor(Number(this.minTermLength()));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  });
+
+  /** `debounceMs` đã lọc sạch — xem lý do ở `safeMinTerm`. */
+  private readonly safeDebounce = computed(() => {
+    const n = Math.floor(Number(this.debounceMs()));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  });
+
   // Filtered options based on search query
   readonly filteredOptions = computed(() => {
     const list = this.options() || [];
+
+    // LỌC TỪ XA: nơi gọi đã lọc rồi, lọc lại ở đây là cắt mất kết quả hợp lệ.
+    // Ví dụ tìm theo mã học sinh mà nhãn hiện tên — lọc phía client sẽ bỏ hết.
+    if (this.remoteSearch()) {
+      return this.waitingForTerm() ? [] : list;
+    }
+
     const query = this.searchQuery().trim().toLowerCase();
     if (!query) return list;
 
@@ -215,6 +392,36 @@ export class OlAutocomplete implements ControlValueAccessor {
     this.searchQuery.set(val);
     this.isOpen.set(true);
     this.activeIndex.set(0);
+    this.phatSearch(val);
+  }
+
+  /**
+   * Phát `search` có GỠ NẢY. Gõ "nguyễn văn a" là 12 phím — không gỡ nảy thì
+   * 12 lượt gọi API, mà chỉ lượt cuối có ích.
+   *
+   * Huỷ hẹn giờ cũ trước khi đặt mới, và huỷ nốt khi component bị huỷ
+   * (`destroyRef` ở constructor) — nếu không, gõ xong rồi rời trang thì
+   * `emit` chạy trên một component đã chết.
+   *
+   * Dưới `minTermLength` thì KHÔNG phát: nơi gọi không phải tự kiểm lại.
+   */
+  private phatSearch(val: string): void {
+    if (this.hengio) {
+      clearTimeout(this.hengio);
+      this.hengio = null;
+    }
+    const term = (val ?? '').trim();
+    if (term.length < this.safeMinTerm()) return;
+
+    const cho = this.safeDebounce();
+    if (cho <= 0) {
+      this.search.emit(term);
+      return;
+    }
+    this.hengio = setTimeout(() => {
+      this.hengio = null;
+      this.search.emit(term);
+    }, cho);
   }
 
   selectOption(item: any): void {
@@ -231,11 +438,18 @@ export class OlAutocomplete implements ControlValueAccessor {
       }
       this.value.set(current);
       this.onChange(current);
+      // Bấm lại một mục ĐÃ chọn là GỠ nó — hai sự kiện khác nhau, nơi gọi cần
+      // phân biệt (ví dụ ghi nhật ký thao tác).
+      if (idx >= 0) this.removed.emit(itemVal);
+      else this.added.emit(itemVal);
+      this.selectionChange.emit(current);
     } else {
       this.value.set(itemVal);
       this.searchQuery.set(this.getItemLabel(item));
       this.onChange(itemVal);
       this.isOpen.set(false);
+      this.added.emit(itemVal);
+      this.selectionChange.emit(itemVal);
     }
     this.onTouched();
   }
@@ -248,16 +462,21 @@ export class OlAutocomplete implements ControlValueAccessor {
       this.value.set(updated);
       this.onChange(updated);
       this.onTouched();
+      this.removed.emit(valToRemove);
+      this.selectionChange.emit(updated);
     }
   }
 
   clearAll(event: MouseEvent): void {
     event.stopPropagation();
     if (this.disabled() || this.readonly()) return;
-    this.value.set(this.multiple() ? [] : null);
+    const rong = this.multiple() ? [] : null;
+    this.value.set(rong);
     this.searchQuery.set('');
-    this.onChange(this.multiple() ? [] : null);
+    this.onChange(rong);
     this.onTouched();
+    this.cleared.emit();
+    this.selectionChange.emit(rong);
   }
 
   onCreateNew(): void {

@@ -1,5 +1,5 @@
 <div
-  class="flex flex-col md:flex-row bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full"
+  class="flex flex-wrap bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full"
 >
   <!-- Optional Quick Presets Sidebar / Topbar on Mobile & Tablet -->
   @if (presets().length > 0) {
@@ -27,9 +27,17 @@
   @if (dualMonth() && state.viewMode() === 'day') {
     <!-- Dual-Month (Stacked vertically on mobile/tablet or narrow containers, side-by-side on wide containers) -->
     <div class="flex flex-col w-full">
-      <div
-        class="flex flex-col sm:flex-row items-center sm:items-start justify-center gap-4 sm:gap-6"
-      >
+      <!--
+        `flex-wrap` chứ KHÔNG phải `sm:flex-row`: hai lịch mỗi cái `w-63` (252px)
+        cứng, nên xếp ngang cần tối thiểu ~560px kể cả đệm. `sm:` bật từ 640px —
+        đủ cho khung TRỐNG, nhưng nơi dùng thường có thanh bên. Đo /datepicker ở
+        768px: popup rộng 716px trong khi cha `max-w-md` chỉ 334px, mép phải
+        1093px — **54 nút ngày nằm ngoài màn, không bấm được**.
+
+        Breakpoint đo BỀ RỘNG MÀN, không đo chỗ còn lại cho component. `flex-wrap`
+        đo chỗ thật: đủ thì nằm ngang, không đủ thì tự xuống dòng.
+      -->
+      <div class="flex flex-wrap items-start justify-center gap-4 sm:gap-6">
         <!-- Month 1 (Left / Top) -->
         <div class="flex flex-col w-63 max-w-full">
           <div
@@ -39,7 +47,7 @@
               type="button"
               (click)="state.navigatePrevious()"
               class="inline-flex items-center justify-center w-8 h-8 text-body-subtle rounded-lg hover:bg-neutral-tertiary-medium hover:text-heading transition-colors cursor-pointer"
-              aria-label="Previous Month"
+              aria-label="Tháng trước"
             >
               <ol-icon name="chevron-left" size="sm" />
             </button>
@@ -50,7 +58,7 @@
               type="button"
               (click)="state.navigateNext()"
               class="inline-flex items-center justify-center w-8 h-8 text-body-subtle rounded-lg hover:bg-neutral-tertiary-medium hover:text-heading transition-colors cursor-pointer"
-              aria-label="Next Month"
+              aria-label="Tháng sau"
             >
               <ol-icon name="chevron-right" size="sm" />
             </button>
@@ -67,7 +75,7 @@
               type="button"
               (click)="state.navigatePrevious()"
               class="inline-flex items-center justify-center w-8 h-8 text-body-subtle rounded-lg hover:bg-neutral-tertiary-medium hover:text-heading transition-colors cursor-pointer"
-              aria-label="Previous Month"
+              aria-label="Tháng trước"
             >
               <ol-icon name="chevron-left" size="sm" />
             </button>
@@ -78,7 +86,7 @@
               type="button"
               (click)="state.navigateNext()"
               class="inline-flex items-center justify-center w-8 h-8 text-body-subtle rounded-lg hover:bg-neutral-tertiary-medium hover:text-heading transition-colors cursor-pointer"
-              aria-label="Next Month"
+              aria-label="Tháng sau"
             >
               <ol-icon name="chevron-right" size="sm" />
             </button>

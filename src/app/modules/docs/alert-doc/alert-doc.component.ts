@@ -368,6 +368,24 @@ export class CustomIconAlertDemoComponent {}`;
       default: "'lg'",
       description: 'Mức độ bo cong góc viền của khung cảnh báo.',
     },
+    {
+      name: 'layout',
+      type: "'default' | 'complex' | 'small' | 'border-top'",
+      default: "'default'",
+      description: 'Bố cục khối cảnh báo theo trục Type của Figma.',
+    },
+    {
+      name: 'headingLevel',
+      type: '1 | 2 | 3 | 4 | 5 | 6',
+      default: '4',
+      description: 'Bậc thẻ tiêu đề HTML của tiêu đề cảnh báo, đặt theo thứ bậc h1–h6 của trang.',
+    },
+    {
+      name: 'badge',
+      type: 'string',
+      default: "''",
+      description: 'Chữ trên huy hiệu nhỏ hiển thị cạnh tiêu đề.',
+    },
   ];
 
   // API Events

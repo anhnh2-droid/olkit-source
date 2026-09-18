@@ -45,7 +45,7 @@ describe('OlStepper — token màu theo Figma', () => {
 
   /**
    * Gom class của riêng các phần tử stepper, BỎ phần tử nằm trong `<ol-icon>`.
-   * `ol-icon` tự đặt bảng màu của nó (`color="danger"` -> `text-red-600`), là
+   * `ol-icon` tự đặt bảng màu của nó (`color="danger"` -> `text-rose-600`), là
    * chuyện của component icon, không phải của stepper.
    */
   const stepperClasses = () => {

@@ -224,7 +224,7 @@
           >
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
             >
               <span>Trang chủ</span>
             </button>
@@ -234,7 +234,7 @@
               <button
                 type="button"
                 (click)="toggleMobileCourses()"
-                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
+                class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
               >
                 <span>Khóa học trực tuyến</span>
                 <ol-icon
@@ -274,7 +274,7 @@
 
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
             >
               <span>Ngân hàng đề thi</span>
             </button>
@@ -400,7 +400,7 @@
                 class="lg:hidden p-1.5 rounded-lg text-body hover:text-heading hover:bg-neutral-tertiary cursor-pointer"
                 aria-label="Mở menu"
               >
-                <ol-icon name="menu" size="md"></ol-icon>
+                <ol-icon name="menu" size="base"></ol-icon>
               </button>
             </div>
           </div>
@@ -486,7 +486,7 @@
                 class="xl:hidden p-2 rounded-md text-body-subtle hover:text-heading hover:bg-neutral-tertiary cursor-pointer"
                 aria-label="Mở menu"
               >
-                <ol-icon name="menu" size="md"></ol-icon>
+                <ol-icon name="menu" size="base"></ol-icon>
               </button>
             </div>
           </div>
@@ -533,19 +533,19 @@
           <div class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Nhà trường</span>
             </button>
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Học liệu số</span>
             </button>
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Tính năng</span>
             </button>
@@ -554,7 +554,7 @@
               <button
                 type="button"
                 (click)="toggleMobileExercises()"
-                class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
+                class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
               >
                 <span>Bài tập</span>
                 <ol-icon
@@ -587,7 +587,7 @@
 
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80/50 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
+              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
             >
               <span>Giáo viên</span>
             </button>
@@ -920,6 +920,12 @@
     <app-doc-api-table
       title="ol-navbar-item Inputs"
       [properties]="navbarItemApiProperties"
+    ></app-doc-api-table>
+
+    <!-- ol-nav-dropdown Properties -->
+    <app-doc-api-table
+      title="ol-nav-dropdown Inputs"
+      [properties]="navDropdownApiProperties"
     ></app-doc-api-table>
   </div>
 </div>

@@ -4,3 +4,4 @@
  */
 export * from './focus-trap.service';
 export * from './positioning.service';
+export * from './overlay-container.service';

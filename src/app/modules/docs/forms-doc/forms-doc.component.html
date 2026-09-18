@@ -103,6 +103,7 @@
   title="1. Ma Trận Kích Thước & Trạng Thái Nhập Liệu (Figma Specs)"
   description="Bảng ma trận linh kiện Input chuẩn Figma gồm các kích thước (sm 32px, md 40px, lg 48px) x các trạng thái (Placeholder, Đang gõ chữ Focus, Đã nhập đầy đủ, Vô hiệu hóa) kèm Icon trái / phải."
   [htmlCode]="inputSizesCode"
+  [tsCode]="inputSizesTs"
 >
   <div class="overflow-x-auto pb-4">
     <div class="min-w-212.5 space-y-3">
@@ -118,7 +119,7 @@
       </div>
 
       <!-- Row 1: Small (sm - 32px) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Small (32px)</div>
         <ol-input size="sm" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="sm" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -133,7 +134,7 @@
       </div>
 
       <!-- Row 2: Medium (md - 40px Chuẩn) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Medium (40px)</div>
         <ol-input size="base" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="base" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -148,7 +149,7 @@
       </div>
 
       <!-- Row 3: Large (lg - 48px) -->
-      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50/30">
+      <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Large (48px)</div>
         <ol-input size="lg" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
         <ol-input size="lg" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
@@ -170,6 +171,7 @@
   title="2. Trạng Thái Xác Thực Dữ Liệu (Validation & Feedback States)"
   description="Các trạng thái phản hồi trực quan: Mặc định, Focus, Đã điền, Chỉ đọc (Read-only), Vô hiệu hóa (Disabled), Thành công (Success #007A55) và Báo lỗi (Error #C70036)."
   [htmlCode]="inputStatesCode"
+  [tsCode]="inputStatesTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2">
     <ol-input
@@ -256,6 +258,8 @@
 <app-doc-example
   title="4. Khối Nhập Ghép Nút Bấm Liền Mạch (Attached Buttons & Dropdowns)"
   description="Các khối nhập liệu ghép với nút Dropdown bên trái (ví dụ: 'Việt Nam', 'Tất cả môn') và nút hành động bên phải ('Tìm kiếm', 'Xoá', 'Bán')."
+  [htmlCode]="figmaAttachedCombinationsCode"
+  [tsCode]="figmaAttachedCombinationsTs"
 >
   <div class="space-y-6 max-w-3xl py-2">
     <!-- Search Bar with Category Dropdown + Search Button -->
@@ -332,36 +336,23 @@
 <app-doc-example
   title="5. Bộ Tăng Giảm Số Lượng (Stepper) & Khối 2 Dòng Xếp Chồng (Figma Specs)"
   description="Linh kiện đếm số lượng kèm nút [-] và [+] và khối hiển thị 2 tầng (Ví dụ: '3 Phòng ngủ')."
+  [htmlCode]="stepperCounterCode"
+  [tsCode]="stepperCounterTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
-    <div>
-      <label class="block text-sm font-medium text-heading mb-1.5">Số lượng thành viên</label>
-      <div class="flex items-center shadow-xs">
-        <button
-          type="button"
-          (click)="counterVal1.set(counterVal1() > 1 ? counterVal1() - 1 : 1)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
-        >
-          -
-        </button>
-        <div class="flex-1 -ms-px">
-          <input
-            type="text"
-            [value]="counterVal1()"
-            readonly
-            class="w-full h-10 text-center text-sm font-bold bg-neutral-secondary border border-default text-heading"
-          />
-        </div>
-        <button
-          type="button"
-          (click)="counterVal1.set(counterVal1() < 999 ? counterVal1() + 1 : 999)"
-          class="w-10 h-10 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
-        >
-          +
-        </button>
-      </div>
-      <p class="mt-1.5 text-xs text-body-subtle">Tối đa 999 thành viên</p>
-    </div>
+    <!--
+      Dùng ĐÚNG component thay vì dựng tay bằng <button> + <input>: mã mẫu bên
+      dưới (`stepperCounterCode`) vốn đã dạy `<ol-input-counter>`, nhưng bản
+      render lại dựng thủ công — người đọc copy mã mẫu sẽ ra giao diện khác
+      thứ họ thấy.
+    -->
+    <ol-input-counter
+      label="Số lượng thành viên"
+      [(value)]="counterVal1"
+      [min]="1"
+      [max]="999"
+      helperText="Tối đa 999 thành viên"
+    />
 
     <div>
       <label class="block text-sm font-medium text-heading mb-1.5"
@@ -371,9 +362,10 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() > 1 ? bedroomsCount() - 1 : 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-l-md hover:bg-neutral-tertiary transition-colors shrink-0"
+          aria-label="Giảm số phòng"
         >
-          -
+          <ol-icon name="minus" size="xs" />
         </button>
         <div class="flex-1 -ms-px py-1 px-3 text-center bg-neutral-secondary border border-default">
           <div class="text-sm font-bold text-heading">{{ bedroomsCount() }}</div>
@@ -382,9 +374,10 @@
         <button
           type="button"
           (click)="bedroomsCount.set(bedroomsCount() + 1)"
-          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 text-lg font-bold -ms-px"
+          class="w-10 h-12 flex items-center justify-center text-body bg-neutral-secondary border border-default rounded-r-md hover:bg-neutral-tertiary transition-colors shrink-0 -ms-px"
+          aria-label="Tăng số phòng"
         >
-          +
+          <ol-icon name="plus" size="xs" />
         </button>
       </div>
       <p class="mt-1.5 text-xs text-body-subtle">Phù hợp đặt phòng thi hoặc phòng học nhóm</p>
@@ -556,6 +549,8 @@
 <app-doc-example
   title="Nhãn có số và có ảnh đại diện"
   description="Figma tách riêng component set ol-label-choice (#1149:55119) cho checkbox/radio/toggle, nhưng đo ra nó trùng ol-label ở mọi token và khoảng cách — khác đúng hai variant. Gộp vào đây: con số đi qua input number, ảnh đại diện đi qua slot [avatar]."
+  [htmlCode]="labelChoiceCode"
+  [tsCode]="labelChoiceTs"
 >
   <div class="flex flex-col gap-4 max-w-sm">
     <div class="flex flex-col gap-1.5">
@@ -642,6 +637,184 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="Mã xác thực (ol-otp-input) & Ô nhập thẻ (ol-tag-input)"
+  description="Ô nhập mã OTP chia ô rời và ô nhập thẻ từ khoá. Cả hai đều nhận Enter/dấu phẩy để chốt giá trị; ol-otp-input phát (completed) khi điền đủ số ô."
+  [htmlCode]="otpTagsCode"
+  [tsCode]="otpTagsTs"
+>
+  <div class="flex max-w-xl flex-col gap-6 py-2">
+    <ol-otp-input
+      label="Mã xác thực"
+      [length]="6"
+      [(value)]="otpVal"
+      helperText="Mã xác thực đã gửi tới số điện thoại."
+    />
+    <ol-tag-input
+      label="Môn học quan tâm"
+      placeholder="Nhập tên môn và nhấn Enter..."
+      [(tags)]="sampleTags"
+      helperText="Nhấn Enter hoặc dấu phẩy để thêm thẻ mới."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập kèm biểu tượng (leftIcon · addOnIcon)"
+  description="Biểu tượng đi qua ng-content, còn vị trí do cờ quyết định: leftIcon đặt icon TRONG ô, addOnIcon dựng thêm một hộp liền kề bên trái. Hai cờ khác nhau về khung nền, không chỉ về khoảng cách."
+  [htmlCode]="inputIconsAddonsCode"
+  [tsCode]="inputIconsAddonsTs"
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-input
+      label="Địa chỉ hòm thư"
+      placeholder="email@domain.com"
+      [leftIcon]="true"
+      [(value)]="emailVal"
+    >
+      <ol-icon name="letter" size="base" />
+    </ol-input>
+
+    <ol-input
+      label="Đường dẫn hồ sơ"
+      prefixText="https://onluyen.vn/u/"
+      placeholder="username"
+      [(value)]="hoSoVal"
+      helperText="prefixText dựng hộp chữ dính liền mép trái."
+    />
+
+    <ol-input
+      label="Tìm kiếm hồ sơ"
+      [addOnIcon]="true"
+      placeholder="Nhập từ khoá..."
+      [(value)]="timKiemVal"
+      helperText="addOnIcon dựng hộp biểu tượng riêng, có nền và viền."
+    >
+      <ol-icon name="magnifer" size="sm" />
+    </ol-input>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập số điện thoại (ghép ol-select + ol-input)"
+  description="Mã vùng và số thuê bao là hai component rời ghép lại, không phải một component riêng — nên nơi dùng tự chọn danh sách mã vùng."
+  [htmlCode]="phoneInputCode"
+  [tsCode]="phoneInputTs"
+>
+  <div class="flex max-w-md items-end gap-2 py-2">
+    <div class="w-32 shrink-0">
+      <ol-select
+        label="Mã vùng"
+        [(value)]="phoneCountryCode"
+        [options]="[
+          { label: '🇻🇳 +84', value: '+84' },
+          { label: '🇺🇸 +1', value: '+1' },
+          { label: '🇯🇵 +81', value: '+81' },
+        ]"
+      />
+    </div>
+    <div class="flex-1">
+      <ol-input label="Số điện thoại" placeholder="912 345 678" [(value)]="phoneVal" />
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Bộ đếm — ba biến thể Figma (inline · ghost · oneButton)"
+  description="Figma ol-input-counter có 13 Type, phần lớn chỉ khác BỀ RỘNG nên dùng chung một component. Ba cái dưới đây khác cấu trúc thật nên có cờ riêng."
+  [htmlCode]="counterTypeCode"
+  [tsCode]="counterTypeTs"
+>
+  <div class="flex max-w-xl flex-col gap-5 py-2">
+    <ol-input-counter label="Số vé" [inline]="true" [(value)]="soVe" [min]="1" [max]="10" />
+
+    <div class="rounded-md border border-default bg-neutral-secondary p-3">
+      <ol-input-counter
+        label="Số phút"
+        [ghost]="true"
+        [(value)]="soPhut"
+        [step]="5"
+        helperText="Ghost bỏ nền và viền — dùng khi đã có khung bao ngoài."
+      />
+    </div>
+
+    <ol-input-counter
+      label="Số lượt thi thử"
+      [oneButton]="true"
+      [(value)]="soLuot"
+      [max]="5"
+      helperText="Chỉ nút tăng — dùng cho thao tác kiểu thêm vào giỏ."
+    />
+  </div>
+</app-doc-example>
+
+<!-- `ol-select` có TRANG RIÊNG `/select` với 11 ví dụ và bảng API đủ 43 mục.
+     Giữ bảng API thứ hai ở đây thì nơi nào cũng có thể lạc hậu — đã xảy ra
+     ngay lần thêm ba input `allowCreate` · `createText` · `groupSeparator`. -->
+<app-doc-example
+  title="Ô chọn (ol-select)"
+  description="Ô chọn dạng combobox: tìm trong danh sách, chọn nhiều, gom nhóm, cuộn ảo danh sách nghìn mục, tìm từ máy chủ. Xem trang riêng /select để có đủ ví dụ và bảng API."
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-select
+      label="Khối thi"
+      [(value)]="khoiThi"
+      [options]="[
+        { label: 'Khối A00 (Toán, Lý, Hoá)', value: 'A00' },
+        { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' },
+      ]"
+      helperText="Ba cỡ, chọn nhiều, gom nhóm… xem đầy đủ ở /select"
+    />
+    <a
+      routerLink="/select"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand hover:underline"
+    >
+      <span>Xem tài liệu đầy đủ của ol-select</span>
+      <ol-icon name="lucide:arrow-right" size="xs" />
+    </a>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Ô nhập nhiều dòng (ol-textarea)"
+  description="Ô nhập văn bản dài. Bật commentBox để có thanh công cụ và nút gửi — khi đó component phát (submitComment) thay vì chỉ giữ giá trị."
+  [htmlCode]="textareaCode"
+  [tsCode]="textareaTs"
+>
+  <div class="flex max-w-xl flex-col gap-4 py-2">
+    <ol-textarea
+      label="Ý kiến phản hồi"
+      placeholder="Nhập nhận xét hoặc câu hỏi của bạn..."
+      [rows]="4"
+      [(value)]="phanHoi"
+      [maxLength]="300"
+      [showCharCount]="true"
+      helperText="Phản hồi của bạn giúp chúng tôi hoàn thiện hơn."
+    />
+    <ol-textarea
+      [commentBox]="true"
+      placeholder="Viết bình luận hoặc trao đổi với giáo viên..."
+      [rows]="3"
+      (submitComment)="onPostComment($event)"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="Trình soạn thảo (ol-rich-text-editor)"
+  description="Ô soạn thảo có thanh công cụ in đậm, in nghiêng, trích dẫn, danh sách và liên kết. Nội dung đi qua ràng buộc hai chiều [(content)]."
+  [htmlCode]="richTextCode"
+  [tsCode]="richTextTs"
+>
+  <div class="max-w-2xl py-2">
+    <ol-rich-text-editor
+      label="Nội dung bài viết / Thảo luận"
+      [(content)]="richContent"
+      helperText="Hỗ trợ in đậm, in nghiêng, trích dẫn, danh sách và liên kết."
+    />
+  </div>
+</app-doc-example>
+
 <!-- 17. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
@@ -659,12 +832,12 @@
       </ng-template>
     </app-doc-variant-matrix>
 
-    <app-doc-api-table componentName="OlInput (ol-input)" [properties]="inputApiProperties" />
-  </div>
+    <app-doc-api-table
+      componentName="OlInputCounter (ol-input-counter)"
+      [properties]="inputCounterApiProperties"
+    />
 
-  <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Select API Reference</h2>
-    <app-doc-api-table componentName="OlSelect (ol-select)" [properties]="selectApiProperties" />
+    <app-doc-api-table componentName="OlInput (ol-input)" [properties]="inputApiProperties" />
   </div>
 
   <div>

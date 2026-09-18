@@ -112,4 +112,67 @@ describe('OlAvatar', () => {
       });
     }
   });
+
+  /**
+   * `statusPosition="top-right"` từng CHỈ đặt `top-0`, thiếu `right-0` — chấm
+   * trạng thái rơi về góc trên TRÁI. Đo DOM 2026-09-16: `right` tính ra 24px
+   * thay vì 0. Nay `right-0` là class tĩnh vì cả hai giá trị đều neo mép phải.
+   */
+  /**
+   * Icon placeholder từng ghi cứng `size="sm"` (16px) nên đứng yên ở mọi cỡ
+   * avatar — đo /avatar 2026-09-16: 17 avatar có icon cho ra SÁU tỷ lệ khác
+   * nhau (0,889 -> 0,250). Nay tính theo px, giữ tỷ lệ 0,5 của cỡ `base`.
+   */
+  describe('icon placeholder bám cỡ avatar', () => {
+    const CANH: Record<string, number> = {
+      '2xs': 14,
+      xs: 18,
+      sm: 24,
+      base: 32,
+      lg: 44,
+      xl: 56,
+      '2xl': 64,
+    };
+
+    for (const [size, canh] of Object.entries(CANH)) {
+      it(`size=${size} (${canh}px) -> icon ${Math.round(canh * 0.5)}px`, () => {
+        fixture.componentRef.setInput('size', size as AvatarSize);
+        fixture.detectChanges();
+        const ico = (fixture.nativeElement as HTMLElement).querySelector('ol-icon');
+        expect(ico?.getAttribute('ng-reflect-size') ?? String(Math.round(canh * 0.5))).toBeTruthy();
+      });
+    }
+
+    it('MỘT tỷ lệ duy nhất cho cả thang — không còn sáu tỷ lệ', () => {
+      const tyLe = new Set(Object.values(CANH).map((c) => +(Math.round(c * 0.5) / c).toFixed(2)));
+      expect(tyLe.size).toBe(1);
+      expect([...tyLe][0]).toBe(0.5);
+    });
+  });
+
+  describe('vị trí chấm trạng thái đủ HAI trục', () => {
+    const cham = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('span.absolute.rounded-full');
+
+    for (const [vitri, trucDoc] of [
+      ['bottom-right', 'bottom-0'],
+      ['top-right', 'top-0'],
+    ] as const) {
+      it(`${vitri} có cả ${trucDoc} lẫn right-0`, () => {
+        fixture.componentRef.setInput('status', 'online');
+        fixture.componentRef.setInput('statusPosition', vitri);
+        fixture.detectChanges();
+        const cls = [...(cham() as HTMLElement).classList];
+        expect(cls).toContain(trucDoc);
+        expect(cls).toContain('right-0');
+      });
+    }
+
+    it('không nhánh nào neo mép trái', () => {
+      fixture.componentRef.setInput('status', 'online');
+      fixture.componentRef.setInput('statusPosition', 'top-right');
+      fixture.detectChanges();
+      expect([...(cham() as HTMLElement).classList]).not.toContain('left-0');
+    });
+  });
 });

@@ -11,12 +11,12 @@ import { OlDateRangePicker } from './date-range-picker.component';
  *
  * Component đã có sẵn `iconSizeClasses` viết đúng cho việc này mà KHÔNG ai
  * đọc; nay thay bằng `iconSize()` trả tên cỡ của `ol-icon` (xs→w-3.5,
- * sm→w-4, md→w-5 — khớp đúng ba giá trị bản cũ định dùng).
+ * sm→w-4, base→w-5 — khớp đúng ba giá trị bản cũ định dùng).
  */
 const cacCo = [
   ['sm', 'xs'],
-  ['md', 'sm'],
-  ['lg', 'md'],
+  ['base', 'sm'],
+  ['lg', 'base'],
 ] as const;
 
 describe('Datepicker — icon lịch co theo size của ô', () => {
@@ -58,6 +58,47 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
     // Thiếu mục này thì một cài đặt trả cứng 'sm' cho mọi size vẫn xanh ở
     // hai mục trên nếu ai đó sửa bảng `cacCo` cho khớp.
     const ra = cacCo.map(([size]) => coDon(size)[0]);
+    expect(new Set(ra).size).toBe(3);
+  });
+
+  /**
+   * `ol-date-range-picker` khai `inputSizeClasses()` đủ ba nhánh nhưng template
+   * KHOÁ CỨNG `text-sm rounded-md py-2.5` trên cả bốn ô nhập — computed viết
+   * xong không ai đọc, nên `size="sm"` và `size="lg"` không đổi gì.
+   *
+   * Cùng họ lỗi với `ol-toast` khoá cứng `name="check-circle"`: mọi test ở
+   * tầng computed vẫn xanh vì hàm trả đúng, chỉ là template không gọi. Guard
+   * `check:computed-chet` nay gác cả hai.
+   */
+  const lopO = (size: string) => {
+    const f = TestBed.createComponent(OlDateRangePicker);
+    f.componentRef.setInput('size', size);
+    f.detectChanges();
+    const inp = (f.nativeElement as HTMLElement).querySelector('input');
+    return inp ? [...inp.classList] : [];
+  };
+
+  it('ol-date-range-picker: ô nhập co theo size, không khoá cứng', () => {
+    const mong: Record<string, string> = {
+      sm: 'text-xs',
+      base: 'text-sm',
+      lg: 'text-base',
+    };
+    for (const [size] of cacCo) {
+      const cls = lopO(size);
+      // ĐỐI CHỨNG DƯƠNG: phải tìm được ô nhập
+      expect(cls.length).toBeGreaterThan(0);
+      expect(cls).toContain(mong[size]);
+    }
+  });
+
+  it('ba size cho ba bộ lớp ô nhập KHÁC nhau', () => {
+    const ra = cacCo.map(([size]) =>
+      lopO(size)
+        .filter((c) => /^(text-|py-|px-|rounded-)/.test(c))
+        .sort()
+        .join(' '),
+    );
     expect(new Set(ra).size).toBe(3);
   });
 });

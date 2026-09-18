@@ -35,7 +35,7 @@ import {
 })
 export class FloatingLabelDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Floating label' },
+    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Nhãn nổi' },
     {
       name: 'variant',
       type: 'select',
@@ -135,10 +135,9 @@ export class MyFormComponent {
   readonly val = signal('');
 }`;
 
-  readonly basicHtml = `<!-- 3 Kiểu giao diện Floating Label -->
+  readonly basicHtml = `<!-- 2 Kiểu giao diện Floating Label -->
 <ol-floating-label variant="outlined" label="Họ và tên (Outlined)" [(value)]="name" />
-<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />
-<ol-floating-label variant="standard" label="Số điện thoại (Standard)" [(value)]="phone" />`;
+<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />`;
 
   readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
 <ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />
@@ -186,7 +185,7 @@ export class MyFormComponent {
     {
       name: 'label',
       type: 'input<string>',
-      default: "'Floating label'",
+      default: "'Nhãn nổi'",
       description: 'Tiêu đề nhãn hiển thị, tự động nổi lên trên khi focus hoặc có giá trị.',
     },
     {
@@ -245,6 +244,44 @@ export class MyFormComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác và làm mờ giao diện ô nhập.',
+    },
+    {
+      name: 'type',
+      type: 'input<string>',
+      default: "'text'",
+      description: "Kiểu ô nhập HTML: 'text', 'email', 'password', 'number'…",
+    },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Chỉ đọc — vẫn nhận focus và chọn chữ được, khác `disabled`.',
+    },
+    {
+      name: 'id',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'autocomplete',
+      type: 'input<string>',
+      default: "'off'",
+      description:
+        'Giá trị thuộc tính `autocomplete` của trình duyệt, ví dụ `email` hay `current-password`.',
+    },
+    {
+      name: 'prefixVariant',
+      type: 'input<string>',
+      default: "'linear'",
+      description: 'Kiểu nét của icon bên trái, truyền thẳng xuống `ol-icon`.',
+    },
+    {
+      name: 'suffixVariant',
+      type: 'input<string>',
+      default: "'linear'",
+      description: 'Kiểu nét của icon bên phải, truyền thẳng xuống `ol-icon`.',
     },
   ];
 }

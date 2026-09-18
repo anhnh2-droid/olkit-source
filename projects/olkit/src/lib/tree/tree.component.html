@@ -1,5 +1,10 @@
+<!-- `role="tree"` + một `keydown` ở VỎ: sự kiện của node con nổi bọt lên đây,
+     nên không phải gắn listener cho từng node. Xem chú thích `focusedId` trong
+     tree.component.ts về roving tabindex. -->
 <div
+  role="tree"
   class="w-full space-y-1"
+  (keydown)="handleKeydown($event)"
   [class.p-4]="bordered()"
   [class.rounded-sm]="bordered()"
   [class.border]="bordered()"
@@ -14,6 +19,9 @@
       [selectionMode]="selectionMode()"
       [toggleIcon]="toggleIcon()"
       [level]="0"
+      [tabbableId]="tabbableId()"
+      [focusedId]="focusedId()"
+      (nodeFocus)="focusedId.set($event)"
       (nodeClick)="handleNodeClick($event)"
       (nodeCheck)="handleNodeCheck($event)"
       (toggleExpand)="handleToggleExpand($event)"

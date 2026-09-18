@@ -4,11 +4,16 @@ import { OlTagInput, type TagInputSize } from './tag-input.component';
 /**
  * Spec khoá NỀN của tag-input theo trục `disabled`.
  *
- *   thường     bg-neutral-primary  #FFFFFF
+ *   thường     bg-neutral-secondary-medium  #F9FAFB
  *   disabled   bg-neutral-tertiary         (ngoài Figma — Figma không có biến thể tắt
  *                                   cho ô nhập thẻ, giữ bậc số có chủ đích)
  *
- * Hai class phải LOẠI TRỪ nhau. Trước đây `bg-neutral-primary` nằm trong chuỗi
+ * 2026-09-17: đổi từ `bg-neutral-primary` (#FFFFFF) sang
+ * `bg-neutral-secondary-medium` (#F9FAFB) — Figma `ol-input` và
+ * `ol-otp-input` đều bind nền vào token đó, và đo /forms thấy ô nhập thẻ
+ * render TRẮNG trong khi ol-input cùng hàng #F9FAFB, lệch tông thấy rõ.
+ *
+ * Hai class phải LOẠI TRỪ nhau. Trước đây `bg-neutral-secondary-medium` nằm trong chuỗi
  * `class` tĩnh nên khi `disabled` cả hai cùng nằm trên thẻ và trình duyệt chọn
  * theo THỨ TỰ LUẬT trong file CSS — ô tắt mất nền xám, trông y như ô thường.
  */
@@ -16,7 +21,7 @@ describe('OlTagInput — nền loại trừ theo disabled', () => {
   let fixture: ComponentFixture<OlTagInput>;
   let el: HTMLElement;
 
-  const BACKGROUNDS = ['bg-neutral-primary', 'bg-neutral-tertiary'] as const;
+  const BACKGROUNDS = ['bg-neutral-secondary-medium', 'bg-neutral-tertiary'] as const;
 
   /** Khung ô nhập thẻ (div bọc ngoài, thẻ mang nền). */
   const box = () => el.querySelector('div.flex.flex-wrap') as HTMLElement;
@@ -33,8 +38,8 @@ describe('OlTagInput — nền loại trừ theo disabled', () => {
     fixture.detectChanges();
   });
 
-  it('không disabled thì nền trắng', () => {
-    expect(currentBackgrounds()).toEqual(['bg-neutral-primary']);
+  it('không disabled thì dùng nền chuẩn của họ ô nhập', () => {
+    expect(currentBackgrounds()).toEqual(['bg-neutral-secondary-medium']);
   });
 
   it('disabled thì nền xám, không còn nền trắng', () => {

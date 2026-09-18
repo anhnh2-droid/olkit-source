@@ -6,7 +6,7 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlGallery, OlGalleryItem, OlIcon, OlButton } from '@edmicro/olkit';
+import { OlGallery, OlGalleryItem, OlIcon, OlButton, OlSkeleton } from '@edmicro/olkit';
 import {
   DocApiProperty,
   DocApiTableComponent,
@@ -27,6 +27,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
+    OlSkeleton,
   ],
   templateUrl: './gallery-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -186,22 +187,31 @@ export class GalleryInteractiveDemoComponent {
   }
 }`;
 
-  readonly emptyStateHtml = `<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
+  readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
+<div class="max-w-md mx-auto flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default shadow-sm">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
-    <ol-icon name="photo" size="md" class="text-fg-disabled" />
+    <ol-icon name="photo" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Thư viện ảnh trống</h3>
   <p class="text-xs text-body-subtle mb-4">
     Tài liệu và hình ảnh hoạt động sẽ hiển thị ở đây khi được tải lên.
   </p>
   <ol-button color="brand" size="sm">Tải ảnh lên ngay</ol-button>
+</div>
+
+<!-- Trạng thái ĐANG TẢI -->
+<!-- Khung chờ: dùng thẻ ol-skeleton, KHÔNG dựng div + animate-pulse.
+     Component có sẵn role="status" + aria-busy nên trình đọc màn hình biết
+     nội dung đang tải; khối div thô thì im lặng. -->
+<div class="grid grid-cols-3 gap-3 p-4 bg-neutral-primary rounded-md border border-default">
+  @for (i of [1, 2, 3]; track i) {
+    <ol-skeleton type="card" width="100%" height="6rem" rounded="md" />
+  }
 </div>`;
 
-  readonly skeletonStateHtml = `<div class="grid grid-cols-3 gap-4 max-w-2xl animate-pulse">
-  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
-  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
-  <div class="aspect-square bg-neutral-quaternary rounded-md"></div>
-</div>`;
+  // `skeletonStateHtml` đã GỘP vào `emptyStateHtml`: demo dựng CẢ HAI trạng thái
+  // (rỗng + đang tải) nhưng `doc-example` nhận đúng MỘT `htmlCode`, nên
+  // tách hai chuỗi thì nửa "đang tải" không bao giờ hiện cho người đọc.
 
   readonly galleryApiProperties: DocApiProperty[] = [
     {
@@ -248,6 +258,12 @@ export class GalleryInteractiveDemoComponent {
       type: 'output<void>',
       default: '-',
       description: 'Sự kiện phát ra khi người dùng nhấp vào ô ảnh.',
+    },
+    {
+      name: 'alt',
+      type: 'string',
+      default: "''",
+      description: 'Chữ thay thế của ảnh — cần cho trình đọc màn hình và khi ảnh lỗi.',
     },
   ];
 

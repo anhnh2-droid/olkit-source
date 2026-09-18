@@ -113,7 +113,7 @@
       >
         <ng-content>
           <!-- Default Figma User Placeholder Icon -->
-          <ol-icon name="user" size="sm" />
+          <ol-icon name="user" [size]="iconPx()" />
         </ng-content>
       </div>
     }
@@ -125,10 +125,16 @@
          bậc số cho tới khi thiết kế định nghĩa, cùng cách đã áp cho
          ol-speed-dial và ol-spinner. -->
     @if (status()) {
+      <!-- offline và busy dùng CHUNG bg-danger-surface. Tách thành hai
+           [class.bg-danger-surface] là hỏng: Angular gộp binding trùng tên,
+           cái cuối thắng và cái trước mất im lặng. -->
+      <!-- `right-0` là class TĨNH: cả hai giá trị statusPosition đều neo mép
+           phải, chỉ khác trục dọc. Trước đây `right-0` bị buộc vào riêng nhánh
+           `bottom-right` nên `top-right` thiếu trục ngang và chấm rơi về góc
+           trên TRÁI (đo DOM 2026-09-16). -->
       <span
-        class="absolute rounded-full ring-2 ring-buffer shrink-0"
+        class="absolute right-0 rounded-full ring-2 ring-buffer shrink-0"
         [class.bottom-0]="statusPosition() === 'bottom-right'"
-        [class.right-0]="statusPosition() === 'bottom-right'"
         [class.top-0]="statusPosition() === 'top-right'"
         [class.w-2]="size() === 'base'"
         [class.h-2]="size() === 'base'"
@@ -137,10 +143,9 @@
         [class.w-4]="size() === 'xl' || size() === '2xl'"
         [class.h-4]="size() === 'xl' || size() === '2xl'"
         [class.bg-success-surface]="status() === 'online'"
-        [class.bg-danger-surface]="status() === 'offline'"
+        [class.bg-danger-surface]="status() === 'offline' || status() === 'busy'"
         [class.bg-gray-surface]="status() === 'alternative'"
-        [class.bg-red-500]="status() === 'busy'"
-        [class.bg-amber-400]="status() === 'away'"
+        [class.bg-warning-surface]="status() === 'away'"
         [ngClass]="{
           'w-1.5': size() === 'xs',
           'h-1.5': size() === 'xs',
@@ -162,10 +167,10 @@
         [class.h-4]="size() === 'base'"
         [class.w-5]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
         [class.h-5]="size() === 'lg' || size() === 'xl' || size() === '2xl'"
-        aria-label="Remove avatar"
+        aria-label="Gỡ ảnh đại diện"
         [ngClass]="{ 'w-3.5': size() === 'sm', 'h-3.5': size() === 'sm' }"
       >
-        <ol-icon name="close-circle" size="sm" />
+        <ol-icon name="close" size="sm" />
       </button>
     }
   </div>

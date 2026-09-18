@@ -9,6 +9,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
   computed,
   effect,
 } from '@angular/core';
@@ -19,6 +20,10 @@ import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerPreset, DatepickerSize, DateRange } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
+import { OlPositioningService } from '../shared/services/positioning.service';
+
+export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
 
 @Component({
   selector: 'ol-date-range-picker',
@@ -35,7 +40,17 @@ import { formatDate, parseDate, startOfDay } from './utils/date-utils';
   templateUrl: './date-range-picker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'relative inline-block w-full max-w-md',
+    /**
+     * KHÔNG đặt `w-full` / `max-w-*` ở đây. Template đã khai chúng CÓ ĐIỀU KIỆN
+     * (`[class.w-full]="!inline()"`, `[class.max-w-xl]="!inline()"`) vì chế độ
+     * inline dựng lịch thật, rộng hơn ô nhập nhiều. Đặt thêm ở host là áp VÔ
+     * ĐIỀU KIỆN và đè mất ý định đó.
+     *
+     * Hệ quả đo được trên /datepicker (2026-09-16): host `max-w-md` ghim 448px
+     * trong khi popup dải ngày cần 716px — popup phá khung cha, mép phải 1093px
+     * ở khung 768px, **54 nút ngày nằm ngoài màn không bấm được**.
+     */
+    class: 'relative inline-block',
     '[class.z-dropdown]': 'isOpen()',
   },
 })
@@ -45,13 +60,13 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
   // Inputs & Models
   readonly value = model<DateRange | null>(null);
-  readonly startPlaceholder = input<string>('Start date');
-  readonly endPlaceholder = input<string>('End date');
+  readonly startPlaceholder = input<string>('Ngày bắt đầu');
+  readonly endPlaceholder = input<string>('Ngày kết thúc');
   readonly label = input<string>('');
-  readonly fromLabel = input<string>('From');
-  readonly toLabel = input<string>('To');
+  readonly fromLabel = input<string>('Từ');
+  readonly toLabel = input<string>('Đến');
   readonly showInfoIcon = input<boolean>(false);
-  readonly variant = input<'dual-inputs' | 'joined'>('dual-inputs');
+  readonly variant = input<OlDateRangePickerVariant>('dual-inputs');
   readonly dualMonth = input<boolean>(true);
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);
@@ -67,16 +82,37 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly daysDisabled = input<number[]>([]);
   readonly datesDisabled = input<Date[]>([]);
   readonly datesEnabled = input<Date[]>([]);
+  /**
+   * Đẩy khung lịch ra `<body>` thay vì để trong cây DOM của component.
+   *
+   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
+   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
+   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
+   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
+   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   *
+   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
+   * với `appendTo` của ng-select và PrimeNG.
+   */
+  readonly appendTo = input<'body' | null>(null);
+
   readonly showFooter = input<boolean>(true);
   readonly presets = input<DatepickerPreset[]>([]);
   readonly inline = input<boolean>(false);
-  readonly size = input<DatepickerSize>('md');
+  readonly size = input<DatepickerSize>('base');
   readonly clearable = input<boolean>(true);
 
   // Outputs
   readonly rangeChange = output<DateRange | null>();
 
   // Internal state
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly overlayContainer = inject(OlOverlayContainer);
+  private readonly positioning = inject(OlPositioningService);
+  /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
+  private goPanel: (() => void) | null = null;
+  private ngatTheoDoi: (() => void) | null = null;
+
   readonly isOpen = signal<boolean>(false);
   readonly startInputValue = signal<string>('');
   readonly endInputValue = signal<string>('');
@@ -85,6 +121,36 @@ export class OlDateRangePicker implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   constructor() {
+    /**
+     * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
+     *
+     * Dùng `effect` chứ không gọi lúc mở: panel chỉ tồn tại khi `@if` đã dựng
+     * xong, mà `viewChild` cập nhật SAU khi `isOpen` đổi — đọc `panel()` ngay
+     * lúc mở sẽ ra `undefined`.
+     */
+    effect(() => {
+      const mo = this.isOpen();
+      const el = this.panel()?.nativeElement;
+      const raBody = this.appendTo() === 'body';
+
+      if (!mo || !raBody || !el) {
+        this.donDepPanel();
+        return;
+      }
+      if (this.goPanel) return;
+
+      this.goPanel = this.overlayContainer.gan(el);
+      // Ra khỏi cây DOM thì `absolute` không neo theo ô nữa — phải tự định vị.
+      const neoEl = this.hostEl.nativeElement as HTMLElement;
+      el.style.position = 'fixed';
+      this.ngatTheoDoi = this.positioning.autoUpdate(
+        neoEl,
+        el,
+        (toaDo) => this.positioning.applyPosition(el, toaDo),
+        { placement: 'bottom-start', offset: 6, flip: true, shift: true },
+      );
+    });
+
     // Sync external constraints into state
     effect(() => {
       this.state.minDate.set(this.minDate());
@@ -110,12 +176,12 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * đầy đủ ở đó. Bốn icon lịch trong template này từng khoá cứng `size="sm"`
    * trong khi ô nhập co giãn theo `inputSizeClasses()`.
    */
-  readonly iconSize = computed<'xs' | 'sm' | 'md'>(() => {
+  readonly iconSize = computed<'xs' | 'sm' | 'base'>(() => {
     switch (this.size()) {
       case 'sm':
         return 'xs';
       case 'lg':
-        return 'md';
+        return 'base';
       default:
         return 'sm';
     }
@@ -127,7 +193,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
         return 'py-2 px-3 text-xs rounded-lg';
       case 'lg':
         return 'py-3.5 px-4 text-base rounded-md';
-      case 'md':
+      case 'base':
       default:
         return 'py-2.5 px-3.5 text-sm rounded-md';
     }
@@ -266,6 +332,18 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.onChange(null);
     this.rangeChange.emit(null);
     this.state.clear();
+  }
+
+  /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
+  private donDepPanel(): void {
+    if (this.ngatTheoDoi) {
+      this.ngatTheoDoi();
+      this.ngatTheoDoi = null;
+    }
+    if (this.goPanel) {
+      this.goPanel();
+      this.goPanel = null;
+    }
   }
 
   @HostListener('document:click', ['$event'])

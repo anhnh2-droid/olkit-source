@@ -36,13 +36,31 @@ export class OlCarousel implements AfterContentInit {
    */
   readonly slideCountInput = input<number>(0, { alias: 'slideCount' });
 
-  private readonly soConDaDem = signal<number>(0);
+  private readonly countedSlides = signal<number>(0);
 
-  readonly slideCount = computed(() => this.slideCountInput() || this.soConDaDem());
+  /**
+   * Làm sạch TRƯỚC khi ai đó dựng mảng từ nó.
+   *
+   * Template cũ viết `[].constructor(slideCount())`, mà `Array(n)` NÉM
+   * "Invalid array length" với n âm hoặc n lẻ. Đo /carousel: đặt
+   * `slideCount = -1` là ném ngay, và Angular ngừng cập nhật computed sau lỗi
+   * nên component hỏng luôn. `undefined` từ binding cũng lọt xuống đây.
+   *
+   * Trần 200 chặn `slideCount = 999999` dựng gần một triệu nút chỉ báo.
+   */
+  readonly slideCount = computed(() => {
+    const raw = this.slideCountInput() || this.countedSlides();
+    const n = Math.floor(Number(raw));
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.min(n, 200);
+  });
+
+  /** Mảng cho `@for` chỉ báo — dựng ở đây thay vì `[].constructor()` trong template. */
+  readonly indicatorList = computed(() => [...Array(this.slideCount()).keys()]);
 
   ngAfterContentInit(): void {
     const track = (this.el.nativeElement as HTMLElement).querySelector('[data-track]');
-    this.soConDaDem.set(track ? track.children.length : 0);
+    this.countedSlides.set(track ? track.children.length : 0);
   }
   readonly indicators = input<boolean>(true);
   readonly controls = input<boolean>(true);

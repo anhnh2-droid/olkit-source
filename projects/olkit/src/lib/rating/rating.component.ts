@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { OlIcon } from '../icon/icon.component';
 
 /**
  * Trục `Type` của Figma `ol-rating` (#1149:82444). Code trước đây chỉ làm
@@ -17,7 +18,7 @@ export type RatingType = 'default' | 'with-badge' | 'radio-input';
 @Component({
   selector: 'ol-rating',
   standalone: true,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, OlIcon],
   templateUrl: './rating.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,9 +43,26 @@ export class OlRating {
   private readonly uid = `ol-rating-${++uniqueRatingId}`;
   readonly groupName = computed(() => this.name() || this.uid);
 
-  readonly stars = computed(() => [...Array(this.max()).keys()]);
+  /**
+   * `max` đã làm sạch TRƯỚC khi dựng mảng.
+   *
+   * `Array(n)` NÉM "Invalid array length" với n âm hoặc n lẻ (1.5), và
+   * `undefined` từ binding cũng lọt xuống đây. Đo /rating: đặt `max = -1` một
+   * lần là component HỎNG VĨNH VIỄN — Angular ngừng cập nhật computed sau lỗi,
+   * nên đặt lại `max = 3` hợp lệ vẫn ném và bề rộng kẹt ở 29px.
+   *
+   * Cũng chặn số quá lớn: `max = 999999` dựng gần một triệu phần tử và treo
+   * trang. Trần 50 sao là quá đủ cho mọi thang đánh giá.
+   */
+  private readonly safeMax = computed(() => {
+    const n = Math.floor(Number(this.max()));
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.min(n, 50);
+  });
+
+  readonly stars = computed(() => [...Array(this.safeMax()).keys()]);
   /** Figma vẽ 0..max, tức max + 1 nút. */
-  readonly radioValues = computed(() => [...Array(this.max() + 1).keys()]);
+  readonly radioValues = computed(() => [...Array(this.safeMax() + 1).keys()]);
 
   /**
    * Gom lớp của một nút số vào MỘT chuỗi: nền và viền của trạng thái chọn /

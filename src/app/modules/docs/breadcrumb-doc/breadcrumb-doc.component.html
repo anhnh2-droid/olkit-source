@@ -19,6 +19,9 @@
   title="Thử nhanh ol-breadcrumb"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-breadcrumb"
+  slotContent='<ol-breadcrumb-item label="Trang chủ" icon="home" />
+<ol-breadcrumb-item label="Lớp 10A1" />
+<ol-breadcrumb-item label="Bài tập tuần 3" [active]="true" />'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >

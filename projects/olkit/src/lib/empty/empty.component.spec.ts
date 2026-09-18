@@ -29,9 +29,18 @@ describe('OlEmpty — ol-empty', () => {
     expect(el.querySelector('ol-icon-shape')).toBeNull();
   });
 
-  it('cỡ base canh giữa, đệm 32px', () => {
+  // Figma `ol-table-empty`: đệm dọc 64px ngang 24px, khoảng cách 8px.
+  it('cỡ base canh giữa, đệm 64/24px theo Figma', () => {
     expect([...wrapper().classList]).toEqual(
-      expect.arrayContaining(['flex', 'flex-col', 'items-center', 'text-center', 'gap-3', 'p-8']),
+      expect.arrayContaining([
+        'flex',
+        'flex-col',
+        'items-center',
+        'text-center',
+        'gap-2',
+        'py-16',
+        'px-6',
+      ]),
     );
   });
 
@@ -39,14 +48,14 @@ describe('OlEmpty — ol-empty', () => {
     setInputs({ size: 'sm', title: 'Không có kết quả' });
 
     expect([...wrapper().classList]).toEqual(expect.arrayContaining(['gap-1.5', 'p-3']));
-    expect([...wrapper().classList]).not.toContain('p-8');
+    expect([...wrapper().classList]).not.toContain('py-16');
     expect([...(el.querySelector('p') as HTMLElement).classList]).toContain('text-sm');
   });
 
   it('tiêu đề cỡ base đậm hơn và to hơn cỡ sm', () => {
     setInputs({ title: 'Chưa có dữ liệu' });
     expect([...(el.querySelector('p') as HTMLElement).classList]).toEqual(
-      expect.arrayContaining(['text-base', 'font-semibold', 'text-heading']),
+      expect.arrayContaining(['text-lg', 'font-semibold', 'text-heading']),
     );
   });
 

@@ -273,6 +273,34 @@ export class SpeedDialBasicDemoComponent {
       default: 'true',
       description: 'Tự động đóng menu khi nhấn phím Escape trên bàn phím.',
     },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "'Mở menu hành động'",
+      description: 'Nhãn trợ năng cho nút chính — nút chỉ có icon nên bắt buộc phải có.',
+    },
+    {
+      name: 'tooltip',
+      type: 'string | undefined',
+      default: 'undefined',
+      description: 'Gợi ý hiện khi rê chuột lên nút chính.',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description: 'BẮT BUỘC. Nhãn của một hành động con (ol-speed-dial-item).',
+    },
+    {
+      name: 'tooltipPosition',
+      type: "'top' | 'bottom' | 'left' | 'right'",
+      default: "'left'",
+      description: 'Phía hiện gợi ý của hành động con so với nút.',
+    },
+    {
+      name: 'class',
+      type: 'string',
+      description: 'Lớp CSS thêm cho hành động con.',
+    },
   ];
 
   readonly events: DocApiEvent[] = [
@@ -290,6 +318,11 @@ export class SpeedDialBasicDemoComponent {
       name: 'actionClick',
       type: 'SpeedDialAction',
       description: 'Phát ra khi một mục hành động trong danh sách được nhấn.',
+    },
+    {
+      name: 'onClick',
+      type: 'MouseEvent',
+      description: 'Phát khi người dùng bấm một hành động con (ol-speed-dial-item).',
     },
   ];
 

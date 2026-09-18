@@ -17,7 +17,7 @@ import { OlIcon } from '../icon/icon.component';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type ModalSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement =
   | 'center'
   | 'top-left'
@@ -26,6 +26,9 @@ export type ModalPlacement =
   | 'bottom-left'
   | 'bottom-center'
   | 'bottom-right';
+
+export type OlModalBackdrop = 'static' | 'dynamic';
+export type OlModalRole = 'dialog' | 'alertdialog';
 
 @Component({
   selector: 'ol-modal',
@@ -50,9 +53,9 @@ export class OlModal {
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
-  readonly size = input<ModalSize>('md');
+  readonly size = input<ModalSize>('base');
   readonly dismissible = input<boolean>(true);
-  readonly backdrop = input<'static' | 'dynamic'>('dynamic');
+  readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');
 
   /**
@@ -60,7 +63,7 @@ export class OlModal {
    * màn hình đọc luôn phần mô tả và không cho lướt qua như `dialog` thường.
    * `ol-alert-dialog` đặt giá trị này; nơi khác cứ để mặc định.
    */
-  readonly role = input<'dialog' | 'alertdialog'>('dialog');
+  readonly role = input<OlModalRole>('dialog');
 
   readonly opened = output<void>();
   readonly closed = output<void>();
@@ -111,7 +114,7 @@ export class OlModal {
         return 'max-w-6xl';
       case '2xl':
         return 'max-w-7xl';
-      case 'md':
+      case 'base':
       default:
         return 'max-w-2xl';
     }

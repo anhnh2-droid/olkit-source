@@ -203,7 +203,7 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
   <li class="inline-flex items-center gap-1.5">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-heading dark:text-white hover:bg-neutral-tertiary"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-heading hover:bg-neutral-tertiary"
     >
       <ol-icon name="code-file" size="xs" />
       <span>onluyen.vn</span>
@@ -215,7 +215,7 @@ export class BreadcrumbGroupButtonsExampleComponent {}`;
   <li class="inline-flex items-center">
     <button
       type="button"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-heading dark:text-white shadow-2xs hover:bg-neutral-tertiary"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-secondary rounded-md border border-default text-xs font-medium text-heading shadow-2xs hover:bg-neutral-tertiary"
     >
       <ol-icon name="database" size="xs" />
       <span>Danh mục</span>
@@ -344,6 +344,12 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       type: 'input<boolean>',
       default: 'true',
       description: 'Bật/tắt biểu tượng phân cách theo sau mục tab.',
+    },
+    {
+      name: 'active',
+      type: 'boolean',
+      default: 'false',
+      description: 'Đánh dấu mục cuối — trang hiện tại; mục này không còn là liên kết bấm được.',
     },
   ];
 }

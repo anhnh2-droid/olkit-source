@@ -179,7 +179,7 @@
              theo chế độ sáng/tối của trang, và đo ra không token nào trùng hex.
              KHÔNG viết tên lớp vào chú thích — guard quét cả chú thích. -->
         <label
-          class="ms-auto flex cursor-pointer items-center gap-1.5 text-2xs text-body-subtle hover:text-gray-200"
+          class="ms-auto flex cursor-pointer items-center gap-1.5 text-2xs text-gray-400 hover:text-gray-200"
         >
           <input
             type="checkbox"
@@ -192,8 +192,8 @@
       }
     </div>
     <pre
-      class="px-4 py-3 overflow-x-auto text-xs leading-relaxed"
-    ><code>@for (line of codeLines(); track line.number) {<span class="select-none text-gray-600 me-3 inline-block w-4 text-end">{{ line.number }}</span><span [innerHTML]="line.html"></span>
+      class="px-4 py-3 overflow-x-auto text-xs leading-relaxed text-gray-200"
+    ><code>@for (line of codeLines(); track line.number) {<span class="select-none text-gray-400 me-3 inline-block w-4 text-end">{{ line.number }}</span><span [innerHTML]="line.html"></span>
 }</code></pre>
   </div>
 </div>

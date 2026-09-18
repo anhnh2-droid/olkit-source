@@ -15,6 +15,10 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
  * // Pulse spinner
  * <ol-spinner variant="pulse" size="xl" color="success" />
  */
+export type OlSpinnerVariant = 'circle' | 'dots' | 'pulse';
+export type OlSpinnerSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+export type OlSpinnerColor = 'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray';
+
 @Component({
   selector: 'ol-spinner',
   standalone: true,
@@ -82,7 +86,7 @@ export class OlSpinner {
    * - dots: 3 chấm tròn nhấp nhô
    * - pulse: Hình tròn nhấp nháy scale
    */
-  variant = input<'circle' | 'dots' | 'pulse'>('circle');
+  readonly variant = input<OlSpinnerVariant>('circle');
 
   /**
    * Kích thước spinner
@@ -92,7 +96,7 @@ export class OlSpinner {
    * - lg: 36px (w-9 h-9)
    * - xl: 48px (w-12 h-12)
    */
-  size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
+  readonly size = input<OlSpinnerSize>('base');
 
   /**
    * Màu sắc của spinner.
@@ -110,12 +114,12 @@ export class OlSpinner {
    * - danger: border-rose-600      (ngoài Figma)
    * - gray: border-gray-400        (ngoài Figma)
    */
-  color = input<'brand' | 'white' | 'success' | 'warning' | 'danger' | 'gray'>('brand');
+  readonly color = input<OlSpinnerColor>('brand');
 
   /**
    * Aria label cho accessibility
    */
-  ariaLabel = input<string>('Đang tải');
+  readonly ariaLabel = input<string>('Đang tải');
 
   /**
    * Computed classes cho spinner container
@@ -159,7 +163,7 @@ export class OlSpinner {
         return 'w-3 h-3';
       case 'sm':
         return 'w-4 h-4';
-      case 'md':
+      case 'base':
         return 'w-6 h-6';
       case 'lg':
         return 'w-9 h-9';
@@ -184,7 +188,7 @@ export class OlSpinner {
       case 'sm':
         classes.push('w-1.5 h-1.5');
         break;
-      case 'md':
+      case 'base':
         classes.push('w-2 h-2');
         break;
       case 'lg':
@@ -212,7 +216,7 @@ export class OlSpinner {
       case 'sm':
         classes.push('w-4 h-4');
         break;
-      case 'md':
+      case 'base':
         classes.push('w-6 h-6');
         break;
       case 'lg':

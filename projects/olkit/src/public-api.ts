@@ -135,6 +135,8 @@ export * from './lib/spinner';
 
 // 30. Table
 export * from './lib/table/table.component';
+export * from './lib/table/table-row.component';
+export * from './lib/table/table-loading.component';
 
 // 31. Tabs
 export * from './lib/tabs/tabs.component';

@@ -47,6 +47,7 @@
   title="Thử nhanh ol-accordion-item"
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-accordion-item"
+  slotContent="Vào mục Bài tập, chọn bài rồi bấm Nộp. Sau khi nộp không sửa được nữa."
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -167,9 +168,26 @@
   </ol-accordion>
 </app-doc-example>
 
+<!-- 4. Mở nhiều mục cùng lúc -->
+<app-doc-example
+  title="4. Mở Nhiều Mục Cùng Lúc (multiple)"
+  description='Mặc định accordion chỉ giữ một mục mở — bấm mục khác thì mục đang mở tự đóng. Bật [multiple]="true" để các mục mở độc lập, không đóng lẫn nhau.'
+  [htmlCode]="alwaysOpenCode"
+  [tsCode]="alwaysOpenTs"
+>
+  <ol-accordion [multiple]="true">
+    <ol-accordion-item title="Mục số 1: Giữ trạng thái mở khi bấm mục khác" [(isOpen)]="multi1">
+      <p class="text-body">Khi mở mục khác, mục này sẽ không tự động đóng lại nếu multiple=true.</p>
+    </ol-accordion-item>
+    <ol-accordion-item title="Mục số 2: Mở độc lập song song" [(isOpen)]="multi2">
+      <p class="text-body">Cả hai mục đều có thể hiển thị cùng lúc trên màn hình.</p>
+    </ol-accordion-item>
+  </ol-accordion>
+</app-doc-example>
+
 <!-- 4. Programmatic Actions -->
 <app-doc-example
-  title="4. Programmatic Actions (Điều khiển bằng Code)"
+  title="5. Programmatic Actions (Điều khiển bằng Code)"
   description="Mở/đóng accordion bằng các phương thức open(), close(), toggle(), openAll(), closeAll()."
   [htmlCode]="actionsCode"
   [tsCode]="actionsTs"

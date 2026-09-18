@@ -60,6 +60,14 @@ const NGUONG = {
   'modal-doc': 1,
   'popover-doc': 1,
   'timeline-doc': 1,
+  // `value`/`options` là DỮ LIỆU, không phải kiểu tô. Bảy cái còn lại cần ngữ
+  // cảnh riêng mới thấy được tác dụng, nên đã có doc-example riêng cho từng
+  // cái thay vì nhét vào playground:
+  //   appendTo    -> ví dụ 6, phải đặt trong modal mới thấy khác biệt
+  //   virtualScroll · itemHeight · bufferAmount -> ví dụ 4, cần 1.000 mục
+  //   allowCreate · createText -> ví dụ 9, cần gõ tên CHƯA CÓ mới hiện nút
+  //   groupSeparator -> ví dụ 10, chỉ có nghĩa khi `groupBy` đang bật
+  'select-doc': 9,
   // Ba mảng dữ liệu: không dựng được bằng ô điều khiển, playground dùng dữ
   // liệu tĩnh CÓ SẴN trong trang (pgOptions · standardActions · mathCurriculum).
   'tree-doc': 1, // nodes
@@ -76,6 +84,15 @@ const NGUONG = {
   //                 chỉ một dạng); `avatar` là URL ảnh
   'rating-doc': 2, // `name` chỉ là thuộc tính form của radio, mà radio chỉ có ở
   //                 type="radio-input"; `value` là dữ liệu hai chiều
+  // Bảy nguồn dữ liệu của biểu đồ: mỗi KIỂU ăn một nguồn khác nhau (bar đọc
+  // `series`, pie đọc `dataPoints`, radar đọc `indicators`…). Không dựng được
+  // bằng ô điều khiển. Playground dùng dữ liệu tĩnh có sẵn trong trang và TỰ
+  // ĐỔI nguồn theo kiểu đang chọn — xem `pgSeries`/`pgDataPoints`… ở chart-doc.
+  'chart-doc': 7,
+  // Sáu thứ đều là ngày tháng / mảng ngày: `value` là `Date | null` hai chiều,
+  // còn minDate · maxDate · daysDisabled · datesDisabled · datesEnabled là dữ
+  // liệu miền hợp lệ. Trang đã có ví dụ riêng cho từng cái.
+  'datepicker-doc': 6,
 };
 
 const doc = (p) => fs.readFileSync(p, 'utf8');

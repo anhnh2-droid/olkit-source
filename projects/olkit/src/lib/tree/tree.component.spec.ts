@@ -88,4 +88,103 @@ describe('OlTree', () => {
       expect({ bordered, mauTho: rawColors ?? [] }).toEqual({ bordered, mauTho: [] });
     }
   });
+
+  /**
+   * Điều hướng bàn phím theo chuẩn WAI-ARIA Tree View.
+   *
+   * Trước 2026-09-16 cây KHÔNG có một `keydown` nào, KHÔNG có ARIA, và MỌI
+   * node mang `tabindex="0"` — cây 200 node thì người dùng bàn phím phải Tab
+   * 200 lần mới qua được. Figma ghi thẳng: "Focus dùng viền 2px border-focus,
+   * BẮT BUỘC cho điều hướng bằng bàn phím."
+   */
+  describe('điều hướng bàn phím và ARIA', () => {
+    const items = () => [...el.querySelectorAll('[role=treeitem]')] as HTMLElement[];
+    const nhan = (n: HTMLElement) => (n.querySelector('span.truncate') ?? n).textContent?.trim();
+    const ban = (key: string) => {
+      const vo = el.querySelector('[role=tree]') as HTMLElement;
+      vo.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+
+    it('vỏ có role=tree, mỗi node role=treeitem, nhánh con role=group', () => {
+      expect(el.querySelectorAll('[role=tree]').length).toBe(1);
+      expect(items().length).toBe(5);
+      // Toán đang mở -> đúng một nhóm con dựng ra
+      expect(el.querySelectorAll('[role=group]').length).toBe(1);
+    });
+
+    it('ROVING TABINDEX: đúng MỘT node mang tabindex=0', () => {
+      const t0 = items().filter((n) => n.getAttribute('tabindex') === '0');
+      expect(t0.length).toBe(1);
+      expect(nhan(t0[0])).toBe('Toán');
+      // mọi node còn lại phải là -1
+      expect(items().filter((n) => n.getAttribute('tabindex') === '-1').length).toBe(4);
+    });
+
+    it('aria-expanded CHỈ đặt cho node có con', () => {
+      const coCon = items().filter((n) => n.hasAttribute('aria-expanded'));
+      expect(coCon.length).toBe(2); // Toán (mở) + Vật lí (đóng)
+      expect(coCon.map((n) => n.getAttribute('aria-expanded'))).toEqual(['true', 'false']);
+    });
+
+    it('aria-level đếm từ 1, con sâu hơn cha một bậc', () => {
+      const ds = items().map((n) => n.getAttribute('aria-level'));
+      // Toán(1) · Đại số(2) · Hình học(2) · Vật lí(1) · Hoá(1)
+      expect(ds).toEqual(['1', '2', '2', '1', '1']);
+    });
+
+    it('ArrowDown / ArrowUp chạy theo thứ tự NHÌN THẤY', () => {
+      ban('ArrowDown');
+      expect(fixture.componentInstance.focusedId()).toBe('dai-so');
+      ban('ArrowDown');
+      expect(fixture.componentInstance.focusedId()).toBe('hinh-hoc');
+      ban('ArrowUp');
+      expect(fixture.componentInstance.focusedId()).toBe('dai-so');
+    });
+
+    it('Home / End nhảy đầu cuối', () => {
+      ban('End');
+      expect(fixture.componentInstance.focusedId()).toBe('hoa');
+      ban('Home');
+      expect(fixture.componentInstance.focusedId()).toBe('toan');
+    });
+
+    it('ArrowLeft đóng node đang mở, ArrowRight mở lại', () => {
+      expect(items().length).toBe(5);
+      ban('ArrowLeft');
+      expect(items().length).toBe(3); // hai con của Toán biến mất
+      ban('ArrowRight');
+      expect(items().length).toBe(5);
+    });
+
+    it('ArrowLeft ở node con thì lên CHA', () => {
+      ban('ArrowDown'); // Đại số
+      ban('ArrowLeft');
+      expect(fixture.componentInstance.focusedId()).toBe('toan');
+    });
+
+    it('gõ chữ cái nhảy tới node kế bắt đầu bằng chữ đó', () => {
+      ban('v'); // Vật lí
+      expect(fixture.componentInstance.focusedId()).toBe('ly');
+      ban('h'); // Hoá học — vòng qua Đại số/Hình học trước
+      expect(['hinh-hoc', 'hoa']).toContain(fixture.componentInstance.focusedId());
+    });
+
+    it('Enter chọn node đang focus', () => {
+      ban('ArrowDown'); // Đại số
+      ban('Enter');
+      const chon = items().filter((n) => n.getAttribute('aria-selected') === 'true');
+      expect(chon.length).toBe(1);
+      expect(nhan(chon[0])).toBe('Đại số');
+    });
+
+    it('node đang focus bị đóng lại thì điểm dừng về node đầu', () => {
+      ban('ArrowDown'); // Đại số (con của Toán)
+      expect(fixture.componentInstance.focusedId()).toBe('dai-so');
+      // đóng Toán -> Đại số không còn nhìn thấy
+      fixture.componentInstance.handleToggleExpand({ id: 'toan', label: 'Toán' } as OlTreeNode);
+      fixture.detectChanges();
+      expect(fixture.componentInstance.tabbableId()).toBe('toan');
+    });
+  });
 });

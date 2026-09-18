@@ -286,6 +286,57 @@ export class MyTimeComponent {
       default: "''",
       description: 'Thông báo lỗi màu đỏ khi state="error".',
     },
+    {
+      name: 'placeholder',
+      type: 'input<string>',
+      default: "'00:00'",
+      description: 'Chữ mờ trong ô khi chưa chọn giờ.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Vô hiệu hoá ô. Khai `model` chứ không phải `input` để Reactive Forms khoá được component qua `setDisabledState()`.',
+    },
+    {
+      name: 'readonly',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Chỉ đọc — không mở được bảng chọn giờ, khác `disabled` ở chỗ vẫn nhận focus.',
+    },
+    {
+      name: 'required',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Đánh dấu trường bắt buộc cho form và trình đọc màn hình.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Hiện dấu sao đỏ cạnh nhãn. Tách khỏi `required` để dùng được riêng.',
+    },
+    {
+      name: 'id',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'addonIcon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên icon cho khối phụ ghép cạnh ô, dùng cùng `addonType`.',
+    },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy bảng chọn giờ ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly dataTypesSnippet = `<!-- Timepicker hỗ trợ lấy đầy đủ các loại dữ liệu đầu ra -->

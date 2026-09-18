@@ -208,7 +208,11 @@ target test cho docs app, vì target hiện tại chỉ nhắm `projects/olkit`.
 
 Nhiệm vụ giới hạn ở `src/`. Ghi lại đây để xử lý riêng:
 
-### 🔴 `ol-card` — hai lỗi, đo bằng ma trận variant trên `/card`
+### ✅ `ol-card` — ĐÃ SỬA (kiểm lại 2026-09-16)
+
+`card.component.html:31` nay gộp ba giá trị bằng `||`:
+`[class.rounded-md]="rounded() === 'md' || rounded() === 'xl' || rounded() === '2xl'"`,
+và `check:binding` gác không cho tái phát. Mô tả dưới đây giữ làm lịch sử.
 
 **1. Ba `[class.rounded-md]` trùng tên.**
 [card.component.html](../projects/olkit/src/lib/card/card.component.html) dòng
@@ -247,7 +251,12 @@ Sáu giá trị khai báo, **ba hình thật**. Bảng API của `card-doc` nay 
 vì binding rời; quyết định `flat`/`outline`/`interactive` là bỏ khỏi type hay
 implement. Spec khoá cả 6 giá trị mỗi trục, chạy đỏ trước khi sửa.
 
-### 🔴 `ol-alert` mất icon ở mọi cảnh báo warning và danger
+### ✅ `ol-alert` — ĐÃ SỬA (kiểm lại 2026-09-16)
+
+`DEFAULT_ICONS` nay dùng `danger-circle`/`danger-triangle`, cả hai có thật
+trong `olkit.registry.ts`. `ol-toast` từng giữ hai tên sai và hiện DẤU TÍCH cho
+mọi loại — sửa ở commit `d132f62`, guard `check:icons` đã gỡ miễn trừ sai.
+Mô tả dưới đây giữ làm lịch sử.
 
 `DEFAULT_ICONS` trong [ol-alert.component.ts](../projects/olkit/src/lib/alert/ol-alert.component.ts#L29)
 dùng **hai tên icon không tồn tại**:
@@ -276,7 +285,10 @@ thái, **giá trị** mới là tên icon — ngược chiều hoàn toàn. Đã
 guard vẫn gác phần còn lại. Thử phá xác nhận icon ma MỚI trong thư viện vẫn
 exit 1.
 
-### 🔴 `ol-button-group` — `size` và `color` là input chết
+### ✅ `ol-button-group` — ĐÃ SỬA (kiểm lại 2026-09-16)
+
+`containerClasses()` nay đọc cả hai qua `SIZE_CLASSES[this.size()]` và
+`COLOR_CLASSES[this.color()]` (dòng 132–133). Mô tả dưới đây giữ làm lịch sử.
 
 [button-group.component.ts](../projects/olkit/src/lib/button-group/button-group.component.ts)
 khai `size` và `color` đầy đủ kiểu, và `button-group-doc` mô tả chúng trong bảng

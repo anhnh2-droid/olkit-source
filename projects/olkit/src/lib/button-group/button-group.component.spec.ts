@@ -291,3 +291,80 @@ describe('OlButtonGroup — không nở quá khung cha', () => {
     }
   });
 });
+
+describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', () => {
+  /**
+   * `ol-button` tự dựng `rounded-md` trong `computed()` riêng của nó. Luật bo
+   * góc của nhóm nhắm vào hậu duệ (`[&>*:first-child_button]:…`) nên CÙNG độ
+   * đặc hiệu — class trực tiếp trên phần tử thắng.
+   *
+   * Đo /buttons trước khi thêm `!`: nhóm đặt đúng `12px 0 0 12px` trên thẻ
+   * `<ol-button>`, nhưng `<button>` bên trong vẫn `12px` bốn phía — cả ba nút
+   * tròn đều, không ra hình nhóm liền như Figma `ol-button-group-examples`
+   * biến thể `Type=Tab button` (itemSpacing −1, bo 12px hai đầu).
+   *
+   * SIZE_CLASSES đã dùng `!` từ trước vì đúng lý do này; luật bo góc thì chưa.
+   */
+  const lop = (dat: Record<string, unknown> = {}) => {
+    const f = TestBed.createComponent(OlButtonGroup);
+    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.nativeElement as HTMLElement).className.split(/\s+/);
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: luật bo góc cho thẻ bọc vẫn còn', () => {
+    const c = lop();
+    expect(c).toContain('[&>*:first-child]:rounded-s-md');
+    expect(c).toContain('[&>*:last-child]:rounded-e-md');
+  });
+
+  it('mọi luật bo góc nhắm _button đều mang dấu !', () => {
+    for (const huong of ['horizontal', 'vertical']) {
+      const thieu = lop({ orientation: huong })
+        .filter((c) => c.includes('_button]:rounded'))
+        .filter((c) => !c.endsWith('!'));
+      expect(thieu).toEqual([]);
+    }
+  });
+
+  /**
+   * `[&>*]:px-N` áp đệm lên MỌI con — kể cả thẻ bọc `<ol-button>`, trong khi
+   * `[&>ol-button>button]:px-N!` đã lo nút thật bên trong. Thẻ bọc bị đệm 12px
+   * mỗi bên nên hai nút liền kề HỞ 23px (24 đệm − 1 chồng mép), mất hẳn hình
+   * khối liền.
+   *
+   * Đo /button-group (2026-09-16) trước khi sửa: nút "Ngày" mép phải 488, nút
+   * "Tuần" mép trái 511. Phép đo ĐẦU TIÊN của tôi đo `g.children` (thẻ bọc) ra
+   * −1px nên kết luận "liền khít" — sai. Phải đo `<button>` BÊN TRONG mới thấy.
+   *
+   * `h-N` và `text-*` thì giữ `[&>*]`: thẻ bọc là `inline-flex` nên con giãn
+   * theo, không đẩy ngang.
+   */
+  it('đệm ngang chỉ nhắm nút TRẦN, không nhắm thẻ bọc ol-button', () => {
+    for (const size of ['xs', 'sm', 'base', 'l'] as const) {
+      const c = lop({ size });
+      // không luật px nào dùng `[&>*]` — nó sẽ đệm cả thẻ bọc
+      expect(c.filter((x) => /^\[&>\*\]:px-/.test(x))).toEqual([]);
+      // phải có luật cho nút trần và cho nút trong ol-button
+      expect(c.some((x) => /^\[&>button\]:px-\d/.test(x))).toBe(true);
+      expect(c.some((x) => /^\[&>ol-button>button\]:px-\d!$/.test(x))).toBe(true);
+    }
+  });
+
+  it('chiều cao vẫn áp cho MỌI con — thẻ bọc phải cao bằng nút', () => {
+    for (const size of ['xs', 'sm', 'base', 'l'] as const) {
+      const c = lop({ size });
+      expect(c.some((x) => /^\[&>\*\]:h-\d/.test(x))).toBe(true);
+    }
+  });
+
+  it('cả hai hướng đều có đủ luật cho đầu, giữa, cuối và con duy nhất', () => {
+    for (const huong of ['horizontal', 'vertical']) {
+      const c = lop({ orientation: huong }).filter((x) => x.includes('_button]:rounded'));
+      expect(c.some((x) => x.includes(':first-child_button'))).toBe(true);
+      expect(c.some((x) => x.includes(':last-child_button'))).toBe(true);
+      expect(c.some((x) => x.includes('not(:first-child)'))).toBe(true);
+      expect(c.some((x) => x.includes(':only-child_button'))).toBe(true);
+    }
+  });
+});

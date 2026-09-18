@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import {
   OlDropdown,
   OlDropdownItem,
+  OlDropdownHeader,
   OlButton,
   OlIcon,
   OlAvatar,
@@ -37,6 +38,7 @@ import {
     CommonModule,
     OlDropdown,
     OlDropdownItem,
+    OlDropdownHeader,
     OlButton,
     OlIcon,
     OlAvatar,
@@ -94,6 +96,14 @@ export class DropdownDocComponent {
     { name: 'autoClose', type: 'boolean', value: true, default: true },
     { name: 'triggerClass', type: 'text', value: '', default: '' },
     { name: 'menuClass', type: 'text', value: '', default: '' },
+    {
+      name: 'appendTo',
+      type: 'select',
+      options: ['', 'body'],
+      value: '',
+      default: '',
+      hint: "Đặt 'body' khi component nằm trong modal/drawer có overflow:hidden",
+    },
   ];
 
   /**
@@ -513,7 +523,7 @@ export class CheckboxDropdownDemoComponent {
 
   <!-- Sticky Footer Action -->
   <div class="p-2 border-t border-default">
-    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40/60 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+    <button class="w-full py-1.5 text-xs font-semibold text-fg-danger bg-danger-soft hover:bg-danger-soft/40 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
       <ol-icon name="trash" size="xs" />
       <span>Xoá người dùng đã chọn</span>
     </button>
@@ -598,7 +608,7 @@ export class ScrollDropdownDemoComponent {}`;
   </div>
 
   <div class="p-2 border-t border-default mt-1">
-    ="true" class="w-full justify-center">
+    <ol-button size="sm" [outline]="true" class="w-full justify-center">
       <ol-icon name="plus" size="xs" class="mr-1" />
       <span>Tạo bộ sưu tập mới</span>
     </ol-button>
@@ -746,7 +756,7 @@ export class CounterDropdownDemoComponent {
     </div>
 
     <div class="flex justify-end gap-2 pt-2 border-t border-default">
-      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
       <ol-button size="sm" color="brand">Áp dụng</ol-button>
     </div>
   </div>
@@ -875,7 +885,7 @@ export class LanguageDropdownDemoComponent {
   // 16. Menu with Promo Banner (Rich CTA Dropdown)
   readonly menuPromoHtml = `<ol-dropdown label="Khóa học & Môn học" menuClass="w-80 p-2.5">
   <!-- Promo CTA Top Card -->
-  <div class="p-3 rounded-md border border-default bg-neutral-secondary/70/40 flex items-center justify-between gap-2.5 mb-2">
+  <div class="p-3 rounded-md border border-default bg-neutral-secondary/70 flex items-center justify-between gap-2.5 mb-2">
     <div class="min-w-0">
       <div class="text-sm font-bold text-heading leading-snug">
         Mở khoá toàn bộ tính năng
@@ -935,7 +945,7 @@ export class LanguageDropdownDemoComponent {
     </div>
   </div>
 
-  <button class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+  <button class="w-full mt-2 py-2 px-3 bg-neutral-secondary/80 hover:bg-neutral-tertiary border border-default rounded-md text-xs font-semibold text-body flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
     <ol-icon name="eye" size="xs" />
     <span>Xem tất cả</span>
   </button>
@@ -970,7 +980,7 @@ export class MenuPromoDropdownDemoComponent {}`;
     />
 
     <div class="pt-2 border-t border-default flex justify-end gap-2">
-      ="true">Đặt lại</ol-button>
+      <ol-button size="sm" [outline]="true">Đặt lại</ol-button>
       <ol-button size="sm" color="brand">Lọc kết quả</ol-button>
     </div>
   </div>
@@ -1219,6 +1229,13 @@ export class SystemStatesDemoComponent {}`;
       default: "''",
       description: 'Lớp CSS tuỳ biến cho khung popup menu (e.g. w-64, w-80, p-0, p-4).',
     },
+    {
+      name: 'appendTo',
+      type: "input<'body' | null>",
+      default: 'null',
+      description:
+        "Đặt 'body' để đẩy menu ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
   ];
 
   readonly dropdownEvents: DocApiEvent[] = [
@@ -1255,11 +1272,60 @@ export class SystemStatesDemoComponent {}`;
     },
   ];
 
+  readonly headerDemoHtml = `<ol-dropdown label="Tài khoản" menuClass="w-64 p-0">
+  <ol-dropdown-header heading="Nguyễn Minh Anh" helperText="giaovien@onluyen.vn" />
+
+  <div class="p-1.5">
+    <ol-dropdown-item icon="user" label="Hồ sơ của tôi" />
+    <ol-dropdown-item icon="settings" label="Cài đặt" />
+  </div>
+</ol-dropdown>
+
+<!-- Nội dung giàu hơn (avatar, form, ô chọn) lắp qua ng-content -->
+<ol-dropdown label="Lớp đang dạy" menuClass="w-64 p-0">
+  <ol-dropdown-header heading="Chọn lớp">
+    <div class="mt-1.5 flex items-center gap-2">
+      <ol-avatar text="12A" size="xs" />
+      <span class="text-xs text-body-subtle">Đang dạy 3 lớp</span>
+    </div>
+  </ol-dropdown-header>
+
+  <div class="p-1.5">
+    <ol-dropdown-item icon="users-group-rounded" label="Lớp 12A1" />
+    <ol-dropdown-item icon="users-group-rounded" label="Lớp 12A2" />
+  </div>
+</ol-dropdown>`;
+
+  readonly headerDemoTs = `import { Component } from '@angular/core';
+import { OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlDropdown, OlDropdownItem, OlDropdownHeader, OlAvatar],
+  templateUrl: './my-component.html',
+})
+export class MyComponent {}`;
+
+  readonly headerProperties: DocApiProperty[] = [
+    {
+      name: 'heading',
+      type: 'string',
+      default: "''",
+      description: 'Dòng tiêu đề của khối đầu menu (thường là tên người dùng).',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng phụ nhỏ dưới tiêu đề, ví dụ địa chỉ email.',
+    },
+  ];
+
   readonly itemProperties: DocApiProperty[] = [
     {
       name: 'label',
-      type: 'string',
-      default: "''",
+      type: 'string | null',
+      default: 'null',
       description: 'Văn bản tiêu đề hiển thị chính của mục menu.',
     },
     {
@@ -1309,6 +1375,18 @@ export class SystemStatesDemoComponent {}`;
       type: 'string | null',
       default: 'null',
       description: 'Đường dẫn liên kết (chuyển sang thẻ <a> thay vì <button>).',
+    },
+    {
+      name: 'routerLink',
+      type: 'string | any[] | null',
+      default: 'null',
+      description: 'Đường dẫn Angular router; đặt thì mục render thành liên kết điều hướng.',
+    },
+    {
+      name: 'active',
+      type: 'boolean',
+      default: 'false',
+      description: 'Đánh dấu mục đang được chọn trong danh sách.',
     },
   ];
 

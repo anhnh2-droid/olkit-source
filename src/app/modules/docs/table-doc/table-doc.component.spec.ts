@@ -48,14 +48,14 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
   });
 
   it('chưa chọn gì: không hết, không một phần', () => {
-    expect(ins.chonHetTrang()).toBe(false);
-    expect(ins.chonMotPhan()).toBe(false);
+    expect(ins.allOnPageSelected()).toBe(false);
+    expect(ins.partiallySelected()).toBe(false);
   });
 
   it('chọn một hàng: một phần, chưa hết', () => {
     chonHang(0);
-    expect(ins.chonMotPhan()).toBe(true);
-    expect(ins.chonHetTrang()).toBe(false);
+    expect(ins.partiallySelected()).toBe(true);
+    expect(ins.allOnPageSelected()).toBe(false);
   });
 
   it('chọn đủ số hàng ĐANG HIỆN thì thành hết, dù danh sách còn hàng khác', () => {
@@ -63,8 +63,8 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
     const trang = ins.pagedAssignments().length;
     expect(ins.assignments().length).toBeGreaterThan(trang);
     for (let i = 0; i < trang; i++) chonHang(i);
-    expect(ins.chonHetTrang()).toBe(true);
-    expect(ins.chonMotPhan()).toBe(false);
+    expect(ins.allOnPageSelected()).toBe(true);
+    expect(ins.partiallySelected()).toBe(false);
   });
 
   it('toggleSelectAll chỉ đụng hàng của trang hiện tại', () => {
@@ -74,7 +74,7 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
     expect(ngoaiTrang.length).toBeGreaterThan(0); // đối chứng dương
     ins.toggleSelectAll();
     fixture.detectChanges();
-    expect(ins.chonHetTrang()).toBe(true);
+    expect(ins.allOnPageSelected()).toBe(true);
     const conNguyen = ins
       .assignments()
       .filter((x) => ngoaiTrang.some((n) => n.id === x.id))
@@ -87,15 +87,15 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
     fixture.detectChanges();
     ins.toggleSelectAll();
     fixture.detectChanges();
-    expect(ins.chonHetTrang()).toBe(false);
-    expect(ins.chonMotPhan()).toBe(false);
+    expect(ins.allOnPageSelected()).toBe(false);
+    expect(ins.partiallySelected()).toBe(false);
   });
 
   it('mã mẫu hiển thị khớp mã chạy — không còn input thô lẫn selectAll', () => {
     // Người đọc chép mã mẫu ra; để nguyên bản cũ là truyền lại đúng hai lỗi.
     expect(ins.interactiveTableHtml).toContain('<ol-checkbox');
     expect(ins.interactiveTableHtml).not.toContain('type="checkbox"');
-    expect(ins.interactiveTableTs).toContain('chonHetTrang');
+    expect(ins.interactiveTableTs).toContain('allOnPageSelected');
     expect(ins.interactiveTableTs).not.toContain('selectAll');
     expect(ins.interactiveTableTs).toContain('OlCheckbox');
   });

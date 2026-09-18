@@ -15,6 +15,7 @@ import {
   OlBadge,
   OlButton,
   OlIcon,
+  OlIconShape,
   OlRating,
 } from '@edmicro/olkit';
 import {
@@ -63,6 +64,7 @@ interface MenuItem {
     OlBadge,
     OlButton,
     OlIcon,
+    OlIconShape,
     OlRating,
     DocApiTableComponent,
     DocExampleComponent,
@@ -214,7 +216,7 @@ export class ListExampleComponent {
         <div class="flex items-center gap-3 min-w-0">
           <ol-avatar text="NL" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-heading dark:text-white truncate">Thầy Nguyễn Hoàng Long</div>
+            <div class="font-bold text-heading truncate">Thầy Nguyễn Hoàng Long</div>
             <div class="text-xs text-body-subtle truncate">Tổ trưởng chuyên môn Toán • THPT Chuyên KHTN</div>
           </div>
         </div>
@@ -230,7 +232,7 @@ export class ListExampleComponent {
         <div class="flex items-center gap-3 min-w-0">
           <ol-avatar text="MA" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-heading dark:text-white truncate">Cô Trần Minh Anh</div>
+            <div class="font-bold text-heading truncate">Cô Trần Minh Anh</div>
             <div class="text-xs text-body-subtle truncate">Giáo viên Luyện thi THPT môn Tiếng Anh</div>
           </div>
         </div>
@@ -246,7 +248,7 @@ export class ListExampleComponent {
         <div class="flex items-center gap-3 min-w-0">
           <ol-avatar text="HT" size="base" shape="circle"></ol-avatar>
           <div class="min-w-0">
-            <div class="font-bold text-heading dark:text-white truncate">Thầy Lê Hải Triều</div>
+            <div class="font-bold text-heading truncate">Thầy Lê Hải Triều</div>
             <div class="text-xs text-body-subtle truncate">Chuyên gia Vật Lý THPT • Tác giả sách tham khảo</div>
           </div>
         </div>
@@ -295,7 +297,7 @@ export class TeacherListComponent {}`;
               <ol-icon [name]="activity.icon" size="sm"></ol-icon>
             </div>
             <div>
-              <div class="font-semibold text-heading dark:text-white">{{ activity.title }}</div>
+              <div class="font-semibold text-heading">{{ activity.title }}</div>
               <div class="text-xs text-body-subtle">{{ activity.time }}</div>
             </div>
           </div>
@@ -370,7 +372,7 @@ export class ActivityLogComponent {
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
           <ol-icon name="document-text" size="sm" class="text-fg-brand"></ol-icon>
-          <span class="font-medium text-heading dark:text-white">Bài tập môn Toán chưa nộp</span>
+          <span class="font-medium text-heading">Bài tập môn Toán chưa nộp</span>
         </div>
         <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
       </div>
@@ -380,7 +382,7 @@ export class ActivityLogComponent {
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
           <ol-icon name="bell" size="sm" class="text-fg-warning"></ol-icon>
-          <span class="font-medium text-heading dark:text-white">Thông báo từ phòng Đào tạo</span>
+          <span class="font-medium text-heading">Thông báo từ phòng Đào tạo</span>
         </div>
         <ol-badge theme="brand" size="xs" shape="pill">12 mới</ol-badge>
       </div>
@@ -390,7 +392,7 @@ export class ActivityLogComponent {
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
           <ol-icon name="chat" size="sm" class="text-fg-success"></ol-icon>
-          <span class="font-medium text-heading dark:text-white">Tin nhắn từ giáo viên</span>
+          <span class="font-medium text-heading">Tin nhắn từ giáo viên</span>
         </div>
         <ol-badge theme="green" size="xs" shape="pill">5 tin nhắn</ol-badge>
       </div>
@@ -400,7 +402,7 @@ export class ActivityLogComponent {
       <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-3">
           <ol-icon name="star" size="sm" class="text-fg-warning"></ol-icon>
-          <span class="font-medium text-heading dark:text-white">Thành tích mới đạt được</span>
+          <span class="font-medium text-heading">Thành tích mới đạt được</span>
         </div>
         <ol-badge theme="yellow" size="xs" shape="pill">2 huy hiệu</ol-badge>
       </div>
@@ -427,7 +429,7 @@ export class NotificationListComponent {}`;
         <div class="flex items-center gap-3 w-full">
           <ol-checkbox [standalone]="true" size="sm" [(checked)]="setting.enabled" />
           <div class="flex-1">
-            <div class="font-semibold text-heading dark:text-white">{{ setting.title }}</div>
+            <div class="font-semibold text-heading">{{ setting.title }}</div>
             <div class="text-xs text-body-subtle">{{ setting.description }}</div>
           </div>
           @if (setting.enabled) {
@@ -481,7 +483,7 @@ export class SettingsListComponent {
         <div class="flex items-center justify-between w-full">
           <div class="flex items-center gap-3">
             <ol-icon [name]="menu.icon" size="sm" class="text-body-subtle"></ol-icon>
-            <span class="font-medium text-heading dark:text-white">{{ menu.label }}</span>
+            <span class="font-medium text-heading">{{ menu.label }}</span>
           </div>
           <ol-icon name="alt-arrow-right" size="xs" class="text-fg-disabled"></ol-icon>
         </div>
@@ -525,7 +527,7 @@ export class NavigationMenuComponent {
     <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
       <ol-icon name="inbox" size="lg" class="text-fg-disabled"></ol-icon>
     </div>
-    <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có thông báo nào</h3>
+    <h3 class="text-base font-bold text-heading mb-1">Chưa có thông báo nào</h3>
     <p class="text-xs text-body-subtle">
       Thông báo mới sẽ xuất hiện ở đây khi có cập nhật từ hệ thống.
     </p>
@@ -587,6 +589,85 @@ export class EmptyStateComponent {}`;
       description: 'Sự kiện phát ra khi người dùng bấm vào mục danh sách.',
     },
   ];
+
+  /** Dữ liệu cho hai Type Figma trước đây chưa có ví dụ: Card · Image & number. */
+  readonly khoaHocNoiBat = [
+    {
+      id: 1,
+      icon: 'book',
+      title: 'Toán 12 — Luyện đề THPT',
+      description: '32 đề · cập nhật hàng tuần',
+    },
+    {
+      id: 2,
+      icon: 'book-open',
+      title: 'Vật lý 12 — Chuyên đề dao động',
+      description: '18 bài giảng · có lời giải chi tiết',
+    },
+  ];
+
+  readonly goiHoc = [
+    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
+    { id: 2, ten: 'Gói 6 tháng', mo: 'Tiết kiệm 25% so với gói tháng', gia: '899.000đ' },
+    { id: 3, ten: 'Gói 1 năm', mo: 'Kèm 4 buổi tư vấn lộ trình', gia: '1.590.000đ' },
+  ];
+
+  readonly cardListHtml = `<ol-list-group type="card">
+  @for (item of khoaHocNoiBat; track item.id) {
+    <ol-list-group-item>
+      <div class="flex w-full items-center gap-4">
+        <ol-icon-shape [icon]="item.icon" color="brand" size="base" />
+        <div class="flex-1">
+          <div class="font-semibold text-heading">{{ item.title }}</div>
+          <div class="text-xs text-body-subtle">{{ item.description }}</div>
+        </div>
+        <ol-icon name="arrow-right" size="base" />
+      </div>
+    </ol-list-group-item>
+  }
+</ol-list-group>`;
+
+  readonly cardListTs = `import { Component } from '@angular/core';
+import { OlListGroup, OlListGroupItem, OlIcon, OlIconShape } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlListGroup, OlListGroupItem, OlIcon, OlIconShape],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {
+  readonly khoaHocNoiBat = [
+    { id: 1, icon: 'book', title: 'Toán 12 — Luyện đề THPT', description: '32 đề · cập nhật hàng tuần' },
+  ];
+}`;
+
+  readonly priceListHtml = `<ol-list-group>
+  @for (goi of goiHoc; track goi.id) {
+    <ol-list-group-item>
+      <div class="flex w-full items-center justify-between gap-4">
+        <div>
+          <div class="font-medium text-heading">{{ goi.ten }}</div>
+          <div class="text-xs text-body-subtle">{{ goi.mo }}</div>
+        </div>
+        <span class="shrink-0 font-semibold text-heading">{{ goi.gia }}</span>
+      </div>
+    </ol-list-group-item>
+  }
+</ol-list-group>`;
+
+  readonly priceListTs = `import { Component } from '@angular/core';
+import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlListGroup, OlListGroupItem],
+  templateUrl: './demo.component.html',
+})
+export class DemoComponent {
+  readonly goiHoc = [
+    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
+  ];
+}`;
 
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'active', type: 'boolean', value: false, default: false },

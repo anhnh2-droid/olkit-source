@@ -553,8 +553,10 @@
       <!-- Legend Breakdown Table (Click to filter / toggle) -->
       <div class="space-y-1.5 w-full max-w-xs">
         @for (item of pieBreakdownItems(); track item) {
-          <div
+          <button
+            type="button"
             (click)="toggleLegendItem(item.label)"
+            [attr.aria-pressed]="!item.hidden"
             class="flex items-center justify-between text-xs cursor-pointer select-none py-1.5 px-2 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/pieleg"
             [class.opacity-35]="item.hidden"
             [class.line-through]="item.hidden"
@@ -571,7 +573,7 @@
               <span class="font-bold text-heading">{{ item.value }}{{ unit() }}</span>
               <span class="text-2xs text-fg-disabled w-9 text-right">{{ item.percentage }}%</span>
             </div>
-          </div>
+          </button>
         }
       </div>
     </div>
@@ -626,7 +628,7 @@
                 fill-opacity="0.25"
                 [attr.stroke]="s.color"
                 stroke-width="2"
-                class="transition-all duration-300 hover:fill-opacity-40"
+                class="ol-radar-vung"
               />
               <!-- Vertex Points -->
               @for (p of s.points; track p) {
@@ -1094,8 +1096,10 @@
       class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle"
     >
       @for (s of seriesLegendList(); track s) {
-        <div
+        <button
+          type="button"
           (click)="toggleLegendItem(s.name)"
+          [attr.aria-pressed]="!s.hidden"
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/leg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
@@ -1110,7 +1114,7 @@
             [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
-        </div>
+        </button>
       }
     </div>
   }
@@ -1120,8 +1124,10 @@
       class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle"
     >
       @for (s of radarLegendList(); track s) {
-        <div
+        <button
+          type="button"
           (click)="toggleLegendItem(s.name)"
+          [attr.aria-pressed]="!s.hidden"
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/rleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
@@ -1136,7 +1142,7 @@
             [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
-        </div>
+        </button>
       }
     </div>
   }
@@ -1146,8 +1152,10 @@
       class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-default-subtle"
     >
       @for (s of scatterLegendList(); track s) {
-        <div
+        <button
+          type="button"
           (click)="toggleLegendItem(s.name)"
+          [attr.aria-pressed]="!s.hidden"
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/sleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
@@ -1162,7 +1170,7 @@
             [style.background-color]="s.hidden ? 'var(--color-gray-400)' : s.color"
           ></span>
           <span class="font-medium">{{ s.name }}</span>
-        </div>
+        </button>
       }
     </div>
   }

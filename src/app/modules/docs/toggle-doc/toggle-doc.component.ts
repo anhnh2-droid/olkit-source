@@ -153,8 +153,8 @@ export class MyComponent {
     {
       name: 'size',
       type: "'base' | 'lg'",
-      default: "'md'",
-      description: 'Kích cỡ công tắc: sm (36x20px), md (44x24px), lg (56x28px).',
+      default: "'base'",
+      description: 'Kích cỡ công tắc: base (44x24px), lg (56x28px).',
     },
     {
       name: 'color',
@@ -173,6 +173,12 @@ export class MyComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa tương tác công tắc.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
     },
   ];
 }

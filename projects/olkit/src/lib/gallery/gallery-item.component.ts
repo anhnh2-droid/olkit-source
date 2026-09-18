@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+export type OlGalleryRatio = 'square' | 'video' | 'portrait' | 'auto';
+
 @Component({
   selector: 'ol-gallery-item',
   standalone: true,
@@ -13,7 +15,7 @@ export class OlGalleryItem {
   readonly alt = input<string>('');
   readonly title = input<string>('');
   readonly subtitle = input<string>('');
-  readonly ratio = input<'square' | 'video' | 'portrait' | 'auto'>('square');
+  readonly ratio = input<OlGalleryRatio>('square');
 
   readonly itemClick = output<void>();
 

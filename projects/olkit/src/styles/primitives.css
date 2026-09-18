@@ -79,19 +79,6 @@
   --color-stone-900: #1c1917;
   --color-stone-950: #0c0a09;
 
-  /* Red */
-  --color-red-50: #fef0f2;
-  --color-red-100: #ffe4e6;
-  --color-red-200: #ffccd3;
-  --color-red-300: #ffa1ad;
-  --color-red-400: #ff637e;
-  --color-red-500: #ff2056;
-  --color-red-600: #ec003f;
-  --color-red-700: #c70036;
-  --color-red-800: #a50036;
-  --color-red-900: #8b0836;
-  --color-red-950: #4d0218;
-
   /* Orange */
   --color-orange-50: #fff8f1;
   --color-orange-100: #feecdc;
@@ -104,22 +91,6 @@
   --color-orange-800: #8a2c0d;
   --color-orange-900: #771d1d;
   --color-orange-950: #441306;
-
-  /* Amber — lấy đúng thang colors/yellow của Figma.
-     Figma không có thang "amber" riêng; trước đây code giữ nguyên màu vàng
-     mặc định của Tailwind nên lệch 10/11 bậc so với thiết kế. Giữ tên class
-     để 89 lượt dùng trong thư viện không phải sửa. */
-  --color-amber-50: #fffbeb;
-  --color-amber-100: #fff3c4;
-  --color-amber-200: #ffe79a;
-  --color-amber-300: #ffd666;
-  --color-amber-400: #ffc022;
-  --color-amber-500: #ffb000;
-  --color-amber-600: #ffa000;
-  --color-amber-700: #b87a00;
-  --color-amber-800: #8f5f00;
-  --color-amber-900: #6b4700;
-  --color-amber-950: #3d2900;
 
   /* Yellow — Figma colors/yellow. Trước đây lệch cả 11/11 bậc.
      Vàng là MÀU PHỤ (Figma dùng cho text-fg-yellow), không phải màu cảnh báo
@@ -149,19 +120,6 @@
   --color-lime-800: #3c6300;
   --color-lime-900: #35530e;
   --color-lime-950: #192e03;
-
-  /* Green */
-  --color-green-50: #ecfdf5;
-  --color-green-100: #d0fae5;
-  --color-green-200: #a4f4cf;
-  --color-green-300: #5ee9b5;
-  --color-green-400: #00d492;
-  --color-green-500: #00bc7d;
-  --color-green-600: #009966;
-  --color-green-700: #007a55;
-  --color-green-800: #006045;
-  --color-green-900: #004f3b;
-  --color-green-950: #002c22;
 
   /* Emerald */
   --color-emerald-50: #ecfdf5;
@@ -281,7 +239,7 @@
   --color-pink-950: #3d0e26;
 
   /* Rose */
-  --color-rose-50: #fff1f2;
+  --color-rose-50: #fef0f2;
   --color-rose-100: #ffe4e6;
   --color-rose-200: #ffccd3;
   --color-rose-300: #ffa1ad;

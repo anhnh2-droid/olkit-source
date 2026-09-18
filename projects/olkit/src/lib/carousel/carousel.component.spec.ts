@@ -181,3 +181,48 @@ describe('OlCarousel — slideCount tự đếm', () => {
     expect(c.slideCount()).toBe(7);
   });
 });
+
+describe('OlCarousel — slideCount ngoài miền không làm nổ Array()', () => {
+  /**
+   * Template cũ viết `[].constructor(slideCount())` để dựng danh sách chỉ báo.
+   * `Array(n)` NÉM "Invalid array length" với n âm hoặc n lẻ; `undefined` từ
+   * binding cũng lọt xuống (BUG-009). Đo /carousel: `slideCount = -1` ném ngay
+   * và Angular ngừng cập nhật computed sau lỗi, component hỏng luôn.
+   *
+   * Nay làm sạch tại `slideCount` rồi dựng mảng ở `indicatorList`, không dựng
+   * trong template nữa.
+   */
+  const dung = (v: unknown) => {
+    const f = TestBed.createComponent(OlCarousel);
+    f.componentRef.setInput('slideCount', v);
+    f.detectChanges();
+    return f.componentInstance as { slideCount: () => number; indicatorList: () => number[] };
+  };
+
+  it('ĐỐI CHỨNG DƯƠNG: slideCount hợp lệ cho đúng số chỉ báo', () => {
+    expect(dung(3).indicatorList().length).toBe(3);
+  });
+
+  it('âm / 0 / undefined không ném, ra 0 chỉ báo', () => {
+    for (const v of [-1, -999999, undefined, null, 'abc']) {
+      expect(() => dung(v).indicatorList()).not.toThrow();
+      expect(dung(v).indicatorList().length).toBe(0);
+    }
+  });
+
+  it('số lẻ làm tròn xuống', () => {
+    expect(dung(1.5).indicatorList().length).toBe(1);
+  });
+
+  it('quá lớn bị chặn ở 200', () => {
+    expect(dung(999999).indicatorList().length).toBe(200);
+  });
+
+  it('template KHÔNG còn dựng mảng bằng [].constructor()', () => {
+    // Dựng mảng trong template là chỗ ném mà không ai thấy stack trace rõ.
+    const f = TestBed.createComponent(OlCarousel);
+    f.componentRef.setInput('slideCount', 3);
+    f.detectChanges();
+    expect((f.nativeElement as HTMLElement).innerHTML).not.toContain('constructor(');
+  });
+});

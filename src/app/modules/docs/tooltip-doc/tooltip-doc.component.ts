@@ -95,7 +95,7 @@ export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
   readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
-<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-neutral-inverse text-white rounded-lg">
+<button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-dark text-white rounded-lg">
   Dark Theme
 </button>
 
@@ -182,6 +182,32 @@ import { OlTooltipDirective, OlIcon } from '@edmicro/olkit';
 export class TooltipRealworldDemoComponent {}`;
 
   // API Table Properties
+  readonly tooltipComponentApiProperties: DocApiProperty[] = [
+    {
+      name: 'content',
+      type: 'string',
+      description: 'BẮT BUỘC. Nội dung chữ trong bong bóng gợi ý.',
+    },
+    {
+      name: 'theme',
+      type: "'dark' | 'light' | 'brand'",
+      default: "'dark'",
+      description: 'Bảng màu của bong bóng.',
+    },
+    {
+      name: 'tooltipId',
+      type: 'string',
+      default: "''",
+      description: 'Id của bong bóng, dùng để phần tử kích hoạt trỏ aria-describedby tới.',
+    },
+    {
+      name: 'arrow',
+      type: 'boolean',
+      default: 'true',
+      description: 'Vẽ mũi nhọn chỉ về phần tử kích hoạt.',
+    },
+  ];
+
   readonly tooltipApiProperties: DocApiProperty[] = [
     {
       name: 'olTooltip',

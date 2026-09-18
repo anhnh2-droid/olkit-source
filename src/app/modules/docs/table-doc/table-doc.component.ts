@@ -12,11 +12,14 @@ import {
   OlBadge,
   OlButton,
   OlCheckbox,
+  OlEmpty,
   OlIcon,
   OlPagination,
   OlRating,
   OlProgress,
   OlTable,
+  OlTableLoading,
+  OlTableRow,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -60,7 +63,10 @@ export interface StudentScoreRecord {
     OlBadge,
     OlButton,
     OlCheckbox,
+    OlEmpty,
     OlIcon,
+    OlTableLoading,
+    OlTableRow,
     OlPagination,
     OlRating,
     OlProgress,
@@ -260,23 +266,23 @@ export class TableDocComponent {
    * không bao giờ đủ. Ô "một phần" cũng không có: `<input type=checkbox>` thô
    * chỉ có hai trạng thái, chọn 2/5 hàng thì đầu bảng hiện y như chưa chọn gì.
    */
-  private readonly soDaChonTrongTrang = computed(
+  private readonly selectedOnPageCount = computed(
     () => this.pagedAssignments().filter((x) => x.selected).length,
   );
 
-  readonly chonHetTrang = computed(() => {
+  readonly allOnPageSelected = computed(() => {
     const n = this.pagedAssignments().length;
-    return n > 0 && this.soDaChonTrongTrang() === n;
+    return n > 0 && this.selectedOnPageCount() === n;
   });
 
-  readonly chonMotPhan = computed(() => {
-    const daChon = this.soDaChonTrongTrang();
+  readonly partiallySelected = computed(() => {
+    const daChon = this.selectedOnPageCount();
     return daChon > 0 && daChon < this.pagedAssignments().length;
   });
 
   toggleSelectAll(): void {
     // Chỉ đụng các hàng đang hiện; hàng ở trang khác giữ nguyên lựa chọn.
-    const next = !this.chonHetTrang();
+    const next = !this.allOnPageSelected();
     const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
     this.assignments.update((list) =>
       list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item)),
@@ -288,6 +294,62 @@ export class TableDocComponent {
       list.map((item) => (item.id === id ? { ...item, selected: !item.selected } : item)),
     );
   }
+
+  readonly tableRowApiProperties: DocApiProperty[] = [
+    {
+      name: 'selected',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Hàng đang được chọn — Figma Trạng thái=Đã chọn, nền bg-brand-softer. Thắng striped.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hàng vô hiệu — mờ đi và chặn tương tác (Figma Trạng thái=Vô hiệu).',
+    },
+    {
+      name: 'striped',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hàng ở vị trí sọc — nền bg-neutral-secondary-medium (Figma Trạng thái=Sọc).',
+    },
+    {
+      name: 'hoverable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Đổi nền khi rê chuột. Tự tắt khi hàng đã chọn hoặc vô hiệu để không đè nền.',
+    },
+  ];
+
+  readonly tableLoadingApiProperties: DocApiProperty[] = [
+    {
+      name: 'columns',
+      type: 'number',
+      default: '4',
+      description:
+        'Số cột — phải khớp bảng thật, nếu không bố cục giật khi dữ liệu về. Giá trị ngoài miền bị kẹp về 1–24.',
+    },
+    {
+      name: 'rows',
+      type: 'number',
+      default: '5',
+      description: 'Số dòng giả. Figma vẽ 5. Kẹp về 1–50.',
+    },
+    {
+      name: 'showHeader',
+      type: 'boolean',
+      default: 'true',
+      description: 'Vẽ cả hàng tiêu đề giả (cao 38px, nền bg-brand-softer theo Figma).',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      default: "'Đang tải dữ liệu bảng'",
+      description: 'Nhãn trợ năng cho vùng role=status.',
+    },
+  ];
 
   readonly tableApiProperties: DocApiProperty[] = [
     {
@@ -363,7 +425,7 @@ export class TableDocComponent {
       <thead class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default">
         <tr>
           <th class="p-3.5 w-12 text-center">
-            <ol-checkbox [standalone]="true" size="sm" [checked]="chonHetTrang()" [indeterminate]="chonMotPhan()" (checkedChange)="toggleSelectAll()" />
+            <ol-checkbox [standalone]="true" size="sm" [checked]="allOnPageSelected()" [indeterminate]="partiallySelected()" (checkedChange)="toggleSelectAll()" />
           </th>
           <th class="py-3 px-4">
             <div class="flex items-center gap-1.5">
@@ -597,22 +659,22 @@ export class InteractiveTableComponent {
     return list.slice(start, start + this.pageSize());
   });
 
-  private readonly soDaChonTrongTrang = computed(
+  private readonly selectedOnPageCount = computed(
     () => this.pagedAssignments().filter((x) => x.selected).length
   );
 
-  readonly chonHetTrang = computed(() => {
+  readonly allOnPageSelected = computed(() => {
     const n = this.pagedAssignments().length;
-    return n > 0 && this.soDaChonTrongTrang() === n;
+    return n > 0 && this.selectedOnPageCount() === n;
   });
 
-  readonly chonMotPhan = computed(() => {
-    const daChon = this.soDaChonTrongTrang();
+  readonly partiallySelected = computed(() => {
+    const daChon = this.selectedOnPageCount();
     return daChon > 0 && daChon < this.pagedAssignments().length;
   });
 
   toggleSelectAll(): void {
-    const next = !this.chonHetTrang();
+    const next = !this.allOnPageSelected();
     const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
     this.assignments.update((list) =>
       list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item))
@@ -772,59 +834,17 @@ export class RichCellTableComponent {
   ];
 }`;
 
-  readonly loadingSkeletonHtml = `<div class="w-full bg-neutral-primary rounded-md border border-default shadow-sm overflow-hidden animate-pulse">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse text-xs">
-      <thead class="bg-brand-soft/50 border-b border-default">
-        <tr>
-          <th class="p-3.5 w-12 text-center">
-            <div class="w-4 h-4 bg-brand-soft rounded mx-auto"></div>
-          </th>
-          <th class="py-3 px-4">
-            <div class="w-32 h-3.5 bg-brand-soft rounded"></div>
-          </th>
-          <th class="py-3 px-4">
-            <div class="w-20 h-3.5 bg-brand-soft rounded"></div>
-          </th>
-          <th class="py-3 px-4 text-center">
-            <div class="w-12 h-3.5 bg-brand-soft rounded mx-auto"></div>
-          </th>
-          <th class="py-3 px-4">
-            <div class="w-20 h-3.5 bg-brand-soft rounded"></div>
-          </th>
-          <th class="py-3 px-4 text-right">
-            <div class="w-16 h-3.5 bg-brand-soft rounded ml-auto"></div>
-          </th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-default">
-        @for (row of [1, 2, 3, 4, 5]; track $index) {
-          <tr>
-            <td class="p-3.5 text-center">
-              <div class="w-4 h-4 bg-neutral-tertiary rounded mx-auto"></div>
-            </td>
-            <td class="py-3 px-4 space-y-2">
-              <div class="w-48 h-3.5 bg-neutral-tertiary rounded"></div>
-              <div class="w-32 h-2.5 bg-neutral-tertiary rounded"></div>
-            </td>
-            <td class="py-3 px-4">
-              <div class="w-24 h-3.5 bg-neutral-tertiary rounded"></div>
-            </td>
-            <td class="py-3 px-4 text-center">
-              <div class="w-8 h-3.5 bg-neutral-tertiary rounded mx-auto"></div>
-            </td>
-            <td class="py-3 px-4">
-              <div class="w-16 h-5 bg-neutral-tertiary rounded-full"></div>
-            </td>
-            <td class="py-3 px-4 text-right">
-              <div class="w-14 h-3.5 bg-neutral-tertiary rounded ml-auto"></div>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-</div>`;
+  readonly rowStatesHtml = `<ol-table [hoverable]="true">
+  <tbody>
+    <ol-table-row>…</ol-table-row>
+    <ol-table-row [striped]="true">…</ol-table-row>
+    <ol-table-row [selected]="true">…</ol-table-row>
+    <ol-table-row [disabled]="true">…</ol-table-row>
+  </tbody>
+</ol-table>`;
+
+  readonly loadingSkeletonHtml = `<!-- Giữ ĐÚNG số cột của bảng thật, nếu không bố cục sẽ giật khi dữ liệu về -->
+<ol-table-loading [columns]="5" [rows]="5" />`;
 
   readonly loadingSkeletonTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -840,29 +860,26 @@ export class LoadingSkeletonTableComponent {
   // Không cần data, chỉ render skeleton UI với animate-pulse
 }`;
 
-  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden p-12 text-center flex flex-col items-center justify-center">
-  <div class="w-14 h-14 rounded-full bg-neutral-tertiary flex items-center justify-center text-body-subtle mb-3">
-    <ol-icon name="document-text" size="lg"></ol-icon>
-  </div>
-  <h3 class="text-base font-bold text-heading">Chưa có bài tập nào</h3>
-  <p class="text-xs text-body-subtle mt-1 max-w-sm">
-    Bấm "Giao bài mới" để tạo bài tập đầu tiên cho lớp học của bạn.
-  </p>
-  <div class="mt-4">
-    <ol-button color="brand" size="base">
-      <ol-icon name="plus" size="xs" class="mr-1.5"></ol-icon>
+  readonly emptyStateHtml = `<div class="w-full bg-neutral-primary rounded-lg border border-default shadow-sm overflow-hidden">
+  <ol-empty
+    icon="document-text"
+    title="Chưa có bài tập nào"
+    description="Bấm Giao bài mới để tạo bài tập đầu tiên cho lớp học của bạn."
+  >
+    <ol-button actions color="brand" size="base">
+      <ol-icon name="plus" size="xs" class="mr-1.5" />
       <span>Giao bài mới</span>
     </ol-button>
-  </div>
+  </ol-empty>
 </div>`;
 
   readonly emptyStateTs = `import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { OlButton, OlIcon } from '@edmicro/olkit';
+import { OlButton, OlEmpty, OlIcon } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-empty-state-table',
   standalone: true,
-  imports: [OlButton, OlIcon],
+  imports: [OlButton, OlEmpty, OlIcon],
   templateUrl: './empty-state-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

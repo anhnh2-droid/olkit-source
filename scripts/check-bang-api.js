@@ -16,6 +16,19 @@
  *
  * Trang -> component chính suy từ TÊN THƯ MỤC docs, không phải "thẻ ol-* nhiều
  * nhất trong template": /drawer có nhiều `<ol-button>` hơn `<ol-drawer>`.
+ *
+ * Gác HAI CHIỀU (2026-09-15):
+ *   A. bảng hứa thứ không có  -> người đọc viết theo, build xanh, vô hiệu lực
+ *   B. mã có mà bảng không nói -> thuộc tính tồn tại nhưng không ai biết dùng
+ *
+ * Chiều B từng để sót 45 dòng trên 16 trang, trong đó `ol-sidebar-group`,
+ * `ol-sidebar-submenu`, `ol-nav-dropdown`, `ol-dropdown-header`,
+ * `ol-modal-header`, `ol-modal-footer` và `ol-tree-node` KHÔNG HỀ có bảng
+ * nào — cả component biến mất khỏi tài liệu.
+ *
+ * Input có `alias` thì tên công bố là ALIAS, không phải tên biến nội bộ:
+ * `slideCountInput` alias `slideCount`, `totalPagesInput` alias `totalPages`.
+ * Quét theo tên biến báo oan đúng hai ca này.
  */
 const fs = require('fs');
 const path = require('path');
@@ -30,19 +43,74 @@ function duyet(thuMuc, re, ra = []) {
 }
 
 /** selector -> {thuMuc, tên input/model/output} */
+/**
+ * Output SINH NGẦM từ `model()` (`selectedIndex` -> `selectedIndexChange`).
+ * Chiều A chấp nhận chúng — docs công bố là đúng, Angular tạo thật.
+ * Chiều B KHÔNG đòi — bắt liệt kê đủ 28 cái `…Change` chỉ làm bảng dài ra mà
+ * người đọc đã biết qua cú pháp `[(x)]`.
+ */
+const ngam = new Set();
+
 function traLib() {
   const bang = new Map();
   for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
-    const src = fs.readFileSync(f, 'utf8');
-    const m = src.match(/selector:\s*'(ol-[a-z-]+)'/);
+    const ts = fs.readFileSync(f, 'utf8');
+    // Nhận cả DIRECTIVE attribute selector `[olTooltip]` — `ol-tooltip` không
+    // phải component nào, nên chỉ khớp `selector: 'ol-…'` là bỏ trọn trang
+    // /tooltip ra ngoài vùng quét. Chuẩn hoá `[olTooltip]` -> `ol-tooltip`.
+    const m =
+      ts.match(/selector:\s*'(ol-[a-z-]+)'/) ??
+      (() => {
+        const d = ts.match(/selector:\s*'\[ol([A-Z][a-zA-Z0-9]*)\]'/);
+        return d ? [d[0], 'ol-' + d[1].replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()] : null;
+      })();
     if (!m) continue;
+    // Quét CẢ template ngoài: slot `<ng-content select="[x]">` thường nằm ở
+    // `.html`, không phải template nội tuyến trong `.ts`. Chỉ đọc `.ts` thì
+    // `logo` của ol-toggle-input và `avatar` của ol-label bị báo oan.
+    const tpl = ts.match(/templateUrl:\s*'([^']+)'/);
+    const duongDanTpl = tpl ? path.join(path.dirname(f), tpl[1]) : null;
+    const src =
+      duongDanTpl && fs.existsSync(duongDanTpl)
+        ? ts + '\n' + fs.readFileSync(duongDanTpl, 'utf8')
+        : ts;
     const ten = new Set();
     for (const x of src.matchAll(
       /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*(?:input|model|output)(?:\.required)?\s*[<(]/g,
     )) {
       ten.add(x[1]);
     }
-    for (const x of src.matchAll(/alias:\s*'([a-zA-Z0-9_]+)'/g)) ten.add(x[1]);
+    // SLOT `<ng-content select="[x]">` là API template thật — docs công bố
+    // `logo`, `actions`, `avatar` là đúng, chỉ khác là chúng không đi qua
+    // `input()`. Không nhận thì chiều A báo oan (đã xảy ra 4 dòng).
+    for (const x of src.matchAll(/<ng-content\s+select="\[([a-zA-Z0-9_-]+)\]"/g)) {
+      ten.add(x[1]);
+      ngam.add(x[1]);
+    }
+    // GETTER công khai (`get viewportElement()`) cũng là API người dùng gọi
+    // qua template ref. Loại trừ `private`/`protected`.
+    for (const x of src.matchAll(/^\s*(?!private|protected)get\s+([a-zA-Z0-9_]+)\s*\(\s*\)/gm)) {
+      ten.add(x[1]);
+      ngam.add(x[1]);
+    }
+
+    // `model()` sinh NGẦM một output `<tên>Change` — docs công bố nó là đúng,
+    // Angular tạo thật. Không cộng vào thì chiều A báo oan `selectedIndexChange`.
+    for (const x of src.matchAll(
+      /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*model(?:\.required)?\s*[<(]/g,
+    )) {
+      ten.add(x[1] + 'Change');
+      ngam.add(x[1] + 'Change');
+    }
+
+    // Alias THAY THẾ tên biến: `slideCountInput` alias `slideCount` thì tên
+    // công bố ra ngoài chỉ có `slideCount`. Giữ cả hai làm chiều B bỏ sót.
+    for (const x of src.matchAll(
+      /(?:readonly\s+)?([a-zA-Z0-9_]+)\s*=\s*(?:input|model|output)(?:\.required)?\s*[<(][^;]*?alias:\s*'([a-zA-Z0-9_]+)'/gs,
+    )) {
+      ten.delete(x[1]);
+      ten.add(x[2]);
+    }
     for (const x of src.matchAll(/@Input\([^)]*\)\s*(?:set\s+)?([a-zA-Z0-9_]+)/g)) ten.add(x[1]);
     bang.set(m[1], { thuMuc: path.dirname(f), ten });
   }
@@ -52,7 +120,14 @@ function traLib() {
 /** Các mảng `…ApiProperties: DocApiProperty[]` và tên thuộc tính trong đó. */
 function bangApiCua(src) {
   const ra = new Map();
-  for (const m of src.matchAll(/readonly\s+(\w*[Aa]pi\w*)\s*:\s*DocApiProperty\[\]\s*=\s*\[/g)) {
+  // Tên mảng KHÔNG bắt buộc chứa "Api": /tabs dùng `tabsProperties` và
+  // `itemProperties`, /buttons dùng `buttonProperties`. Lọc theo "Api" bỏ qua
+  // trọn cả hai bảng — chiều A hết soi được chúng, chiều B báo oan mọi thuộc
+  // tính chúng công bố (159 dòng sai dương trên 18 trang).
+  // Đọc CẢ HAI kiểu bảng: `output()` được công bố ở bảng `DocApiEvent[]`
+  // riêng, không nằm chung `DocApiProperty[]`. Chỉ đọc Property thì chiều B
+  // báo oan mọi output (36/51 dòng sai dương).
+  for (const m of src.matchAll(/readonly\s+(\w+)\s*:\s*DocApi(?:Property|Event)\[\]\s*=\s*\[/g)) {
     let i = src.indexOf('[', m.index + m[0].length - 1);
     let d = 0;
     let j = i;
@@ -81,11 +156,60 @@ if (!bang.get('ol-chat-container')?.ten.has('title')) hong.push('không tra đư
 if (bang.get('ol-chat-container')?.thuMuc !== bang.get('ol-chat-bubble')?.thuMuc) {
   hong.push('ol-chat-container và ol-chat-bubble phải chung thư mục');
 }
+// Alias THAY THẾ tên biến, không cộng dồn: quét theo `slideCountInput` thì
+// chiều B báo oan `slideCount` là thiếu, còn chiều A báo oan dòng đã có.
+if (bang.get('ol-carousel')?.ten.has('slideCountInput')) {
+  hong.push('alias không thay thế được tên biến slideCountInput');
+}
+if (!bang.get('ol-carousel')?.ten.has('slideCount')) {
+  hong.push('không tra được alias slideCount của ol-carousel');
+}
+
 const mauBang = bangApiCua(
   `readonly xApiProperties: DocApiProperty[] = [{ name: 'a' }, { name: 'b' }];`,
 );
 if (mauBang.get('xApiProperties')?.join(',') !== 'a,b')
   hong.push('không cắt được mảng DocApiProperty');
+// Tên mảng KHÔNG chứa "Api" — đây là dạng /tabs và /buttons đang dùng thật.
+const mauTran = bangApiCua(`readonly itemProperties: DocApiProperty[] = [{ name: 'c' }];`);
+if (mauTran.get('itemProperties')?.join(',') !== 'c')
+  hong.push('bỏ sót mảng DocApiProperty có tên không chứa "Api"');
+// Bảng sự kiện dùng kiểu KHÁC — `output()` chỉ xuất hiện ở đây.
+// Slot và getter công khai: chiều A phải nhận, chiều B không đòi.
+// Directive attribute selector: `[olTooltip]` phải tra được dưới `ol-tooltip`.
+if (!bang.has('ol-tooltip')) {
+  hong.push('không nhận directive attribute selector [olTooltip]');
+}
+
+// Slot khai trong templateUrl NGOÀI file .ts — chỉ quét .ts là báo oan.
+if (!bang.get('ol-label')?.ten.has('avatar')) {
+  hong.push('không đọc được slot [avatar] trong template ngoài của ol-label');
+}
+
+if (!bang.get('ol-empty')?.ten.has('actions')) {
+  hong.push('không nhận slot <ng-content select="[actions]"> của ol-empty');
+}
+if (!bang.get('ol-scroll-area')?.ten.has('viewportElement')) {
+  hong.push('không nhận getter công khai viewportElement của ol-scroll-area');
+}
+if (!ngam.has('actions') || !ngam.has('viewportElement')) {
+  hong.push('slot/getter phải được đánh dấu ngầm để chiều B không đòi');
+}
+
+// `model()` sinh ngầm `<tên>Change`: chiều A phải nhận, chiều B phải bỏ qua.
+if (!bang.get('ol-tabs')?.ten.has('selectedIndexChange')) {
+  hong.push('không sinh được output ngầm selectedIndexChange từ model()');
+}
+if (!ngam.has('selectedIndexChange')) {
+  hong.push('không đánh dấu được selectedIndexChange là output ngầm');
+}
+if (ngam.has('tabChange')) {
+  hong.push('đánh dấu nhầm output khai tường minh là ngầm');
+}
+
+const mauSuKien = bangApiCua(`readonly xEvents: DocApiEvent[] = [{ name: 'e' }];`);
+if (mauSuKien.get('xEvents')?.join(',') !== 'e')
+  hong.push('bỏ sót mảng DocApiEvent — output sẽ bị báo oan là thiếu');
 
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
@@ -111,20 +235,57 @@ if (hong.length) {
   process.exit(2);
 }
 
+/**
+ * Miễn trừ chiều B: thuộc tính CÓ THẬT nhưng cố ý không công bố.
+ * Thêm vào đây phải kèm lý do — danh sách này là chỗ dễ nhất để giấu nợ.
+ */
+const BO_QUA_B = new Set([
+  // API NỘI BỘ giữa `ol-tree` và `ol-tree-node` — cây tự truyền xuống để
+  // dựng roving tabindex (WAI-ARIA Tree View). Người dùng KHÔNG truyền tay,
+  // công bố ra bảng API là dạy sai cách dùng.
+  'tabbableId',
+  'focusedId',
+  'nodeFocus',
+]);
+
+// Ba bảng dưới dùng CHUNG với check-mac-dinh.js — xem ban-do-trang-docs.js.
+const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');
+
 // ── Quét thật ─────────────────────────────────────────────────────────────
 const loi = [];
+const thieu = [];
 let soTrang = 0;
 for (const f of duyet('src/app/modules/docs', /-doc\.component\.ts$/)) {
   const src = fs.readFileSync(f, 'utf8');
   const trang = f.replace('src/app/modules/docs/', '').split('/')[0];
   const ten = trang.replace(/-doc$/, '');
-  const chinh = ['ol-' + ten, 'ol-' + ten.replace(/s$/, '')].find((x) => bang.has(x));
+  const gop = TRANG_GOP[trang];
+  const chinh = gop
+    ? gop[0]
+    : ['ol-' + ten, 'ol-' + ten.replace(/s$/, '')].find((x) => bang.has(x));
   if (!chinh) continue;
+  for (const sel of gop ?? []) {
+    if (!bang.has(sel)) {
+      console.error(`SCRIPT HỎNG: TRANG_GOP nhắc selector không tồn tại: ${sel}`);
+      process.exit(2);
+    }
+  }
   soTrang++;
-  // họ = mọi selector CÙNG THƯ MỤC với component chính
+  // Họ = mọi selector CÙNG THƯ MỤC với component chính, CỘNG các họ mà trang
+  // cố ý tài liệu hoá thêm: /modal có hẳn bảng cho `ol-alert-dialog`, nằm ở
+  // thư mục `alert-dialog/`. Gom cứng theo một thư mục thì 5 dòng đó bị báo
+  // oan là "không ứng với input nào".
   const tatCa = hoCua(chinh);
+  for (const sel of [...(gop ?? []), ...(KEO_THEM[trang] ?? [])]) {
+    if (!bang.has(sel)) {
+      console.error(`SCRIPT HỎNG: KEO_THEM nhắc selector không tồn tại: ${sel}`);
+      process.exit(2);
+    }
+    for (const x of hoCua(sel)) tatCa.add(x);
+  }
 
   for (const [tenBang, ds] of bangApiCua(src)) {
+    if (BANG_INTERFACE.has(tenBang)) continue;
     for (const n of ds) {
       if (/[()[\]"]/.test(n) || /^ng-/.test(n)) continue; // phương thức, [(hai chiều)], ng-content
       const phan = n
@@ -134,9 +295,31 @@ for (const f of duyet('src/app/modules/docs', /-doc\.component\.ts$/)) {
       if (phan.every((x) => !tatCa.has(x))) loi.push(`${trang}  ${tenBang}  "${n}"  (họ ${chinh})`);
     }
   }
+
+  // Chiều B: mọi tên trong họ phải xuất hiện ở ÍT NHẤT MỘT bảng của trang.
+  // Gom tên trên cả trang chứ không theo từng bảng — một component con có
+  // bảng riêng thì tên của nó nằm ở bảng đó, không phải bảng component chính.
+  const daNoi = new Set();
+  for (const [tenBang, ds] of bangApiCua(src)) {
+    if (BANG_INTERFACE.has(tenBang)) continue;
+    for (const n of ds) for (const x of n.split('/')) daNoi.add(x.trim());
+  }
+  for (const n of tatCa) {
+    if (BO_QUA_B.has(n) || ngam.has(n)) continue;
+    if (!daNoi.has(n)) thieu.push(`${trang}  ${chinh}  "${n}"`);
+  }
 }
 
 console.log(`Quét ${soTrang} trang docs có component tương ứng · ${bang.size} selector lib`);
+
+// ── Chiều B: mã có input mà bảng không nói ────────────────────────────────
+if (thieu.length) {
+  console.error(`\nKHÔNG ĐẠT: ${thieu.length} thuộc tính có thật nhưng không bảng nào công bố\n`);
+  for (const l of thieu) console.error('  ' + l);
+  console.error('\n  Bổ sung dòng vào bảng API của trang tương ứng.');
+  console.error('  Component con chưa có bảng nào thì thêm hẳn một bảng mới cho nó.');
+  process.exit(1);
+}
 if (loi.length) {
   console.error(`\nKHÔNG ĐẠT: ${loi.length} dòng bảng API không ứng với input/output nào\n`);
   for (const l of loi) console.error('  ' + l);

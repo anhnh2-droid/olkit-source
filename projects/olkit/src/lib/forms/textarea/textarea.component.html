@@ -23,7 +23,9 @@
         [disabled]="disabled()"
         [placeholder]="placeholder()"
         [maxLength]="maxLength() ?? 5000"
-        [(ngModel)]="value"
+        [ngModel]="value()"
+        (ngModelChange)="phatThayDoi($event)"
+        (blur)="danhDauCham()"
         class="block w-full p-3.5 text-sm rounded-base outline-none border font-normal shadow-xs"
         [class.border-default-medium]="state() === 'default' || disabled()"
         [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
@@ -48,9 +50,17 @@
       ></textarea>
     </div>
   } @else {
-    <!-- Figma Ready-to-use Comment / Reply Textarea Card -->
+    <!--
+      Figma Ready-to-use Comment / Reply Textarea Card (`Type=Chatroom`).
+
+      `rounded-md` (12px) chứ không `rounded-lg` (16px): đọc Figma
+      `ol-textarea` biến thể `Type=Chatroom, State=Initial` ra **radius 12** —
+      cùng bậc với `ol-input` và mọi ô nhập khác trong họ. Đo trang /forms
+      2026-09-17: `ol-textarea` là component DUY NHẤT trong họ có hai giá trị
+      bo góc (12px và 16px), lệch với 9 component còn lại.
+    -->
     <div
-      class="border border-default-medium rounded-lg bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand"
+      class="border border-default-medium rounded-md bg-neutral-primary overflow-hidden shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle dark:focus-within:ring-brand-950 focus-within:border-brand"
     >
       <textarea
         [id]="inputId()"
@@ -59,7 +69,9 @@
         [rows]="rows()"
         [disabled]="disabled()"
         [placeholder]="placeholder() || 'Viết bình luận hoặc phản hồi...'"
-        [(ngModel)]="value"
+        [ngModel]="value()"
+        (ngModelChange)="phatThayDoi($event)"
+        (blur)="danhDauCham()"
         class="block w-full p-3.5 text-sm text-body bg-transparent border-0 outline-none resize-none placeholder:text-body-subtle"
       ></textarea>
       <!-- Bottom Action Bar -->

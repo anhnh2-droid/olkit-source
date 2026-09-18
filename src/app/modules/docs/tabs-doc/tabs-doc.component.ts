@@ -52,12 +52,11 @@ export class TabsDocComponent {
         'vertical',
         'vertical-pills',
         'vertical-list',
-        'card',
       ],
       value: 'default',
       default: 'default',
     },
-    { name: 'size', type: 'select', options: ['sm', 'md', 'lg'], value: 'md', default: 'md' },
+    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
     { name: 'fullWidth', type: 'boolean', value: false, default: false },
     { name: 'mobile', type: 'boolean', value: false, default: false, hint: 'Bố cục thu gọn' },
     { name: 'activeTab', type: 'number', value: 0, default: 0, min: 0, max: 3 },
@@ -88,18 +87,17 @@ export class TabsDocComponent {
   readonly activeMobileButtonGroupTab = signal<number>(0);
 
   // Bốn variant `TabsVariant` khai mà chưa có ví dụ nào — đo DOM trang /tabs:
-  // 10 thẻ ol-tabs, không thẻ nào dùng underline/boxed/vertical/card.
+  // 10 thẻ ol-tabs, không thẻ nào dùng boxed/vertical.
   readonly activeUnderlineTab = signal<number>(0);
   readonly activeBoxedTab = signal<number>(1);
   readonly activeVerticalTab = signal<number>(0);
-  readonly activeCardTab = signal<number>(1);
 
   readonly bonVariantConLaiCode = `<ol-tabs variant="underline" [(selectedIndex)]="tab">
   <ol-tab-item label="Bài học" icon="book">…</ol-tab-item>
   <ol-tab-item label="Bài tập" icon="document-text">…</ol-tab-item>
 </ol-tabs>
 
-<!-- đổi variant sang boxed | vertical | card, cấu trúc con giữ nguyên -->`;
+<!-- đổi variant sang boxed | vertical | underline, cấu trúc con giữ nguyên -->`;
 
   // 1. Default & Border Bottom Code & TS
   readonly defaultAndBorderBottomCode = `<!-- 1.1 Type = Default, Mobile = False (Figma #1149:80531) -->
@@ -227,19 +225,19 @@ export class ButtonTabsExampleComponent {
 <ol-tabs variant="vertical-pills" [(selectedIndex)]="activeVerticalPillsTab">
   <ol-tab-item label="Trang chủ" icon="home">
     <div class="p-6 bg-neutral-primary rounded-lg border border-default">
-      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Trang chủ</h3>
+      <h3 class="text-base font-semibold text-heading mb-2">Trang chủ</h3>
       <p class="text-sm text-body">Tổng quan hoạt động ôn luyện.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Cài đặt" icon="cog">
     <div class="p-6 bg-neutral-primary rounded-lg border border-default">
-      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Cài đặt</h3>
+      <h3 class="text-base font-semibold text-heading mb-2">Cài đặt</h3>
       <p class="text-sm text-body">Cấu hình thông báo và tùy chọn tài khoản.</p>
     </div>
   </ol-tab-item>
   <ol-tab-item label="Tài khoản" icon="user-circle">
     <div class="p-6 bg-neutral-primary rounded-lg border border-default">
-      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Tài khoản</h3>
+      <h3 class="text-base font-semibold text-heading mb-2">Tài khoản</h3>
       <p class="text-sm text-body">Hồ sơ cá nhân và thông tin lớp học.</p>
     </div>
   </ol-tab-item>
@@ -251,7 +249,7 @@ export class ButtonTabsExampleComponent {
 <ol-tabs variant="vertical-list" [(selectedIndex)]="activeVerticalListTab">
   <ol-tab-item label="Mục 1" icon="check-circle">
     <div class="p-6 bg-neutral-primary rounded-lg border border-default">
-      <h3 class="text-base font-semibold text-heading dark:text-white mb-2">Chi tiết Mục 1</h3>
+      <h3 class="text-base font-semibold text-heading mb-2">Chi tiết Mục 1</h3>
       <p class="text-sm text-body">Nội dung chi tiết của phần học mục 1.</p>
     </div>
   </ol-tab-item>
@@ -384,7 +382,7 @@ export class NavItemStatesExampleComponent {
   readonly tabsProperties: DocApiProperty[] = [
     {
       name: 'variant',
-      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list' | 'card'",
+      type: "'default' | 'underline' | 'border-bottom' | 'pills' | 'button' | 'boxed' | 'button-group' | 'vertical' | 'vertical-pills' | 'vertical-list'",
       default: "'default'",
       description:
         'Biến thể kiểu thanh tab theo Figma (Default, Border bottom, Pills, Button, Button group, Vertical pills, Vertical with list item).',
@@ -398,8 +396,8 @@ export class NavItemStatesExampleComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      default: "'md'",
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
       description: 'Kích thước padding, font-size của nút tab.',
     },
     {
@@ -419,6 +417,13 @@ export class NavItemStatesExampleComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Tương thích ngược: Kích hoạt Dropdown select trên thiết bị di động.',
+    },
+    {
+      name: 'activeTab',
+      type: 'number | string',
+      default: '0',
+      description:
+        'Bí danh hai chiều của selectedIndex, nhận thêm tabId dạng chuỗi. Giữ để tương thích ngược.',
     },
   ];
 
@@ -477,8 +482,8 @@ export class NavItemStatesExampleComponent {
     },
     {
       name: 'helper',
-      type: 'input<string | null>',
-      default: 'null',
+      type: 'input<string>',
+      default: "''",
       description: 'Dòng thông tin phụ (dùng cho Type = User select trong Figma).',
     },
     {
@@ -492,6 +497,31 @@ export class NavItemStatesExampleComponent {
       type: 'input<boolean>',
       default: 'false',
       description: 'Vô hiệu hóa click và làm mờ tab (State = Disabled trong Figma).',
+    },
+    {
+      name: 'tabId',
+      type: 'string',
+      default: 'tự sinh',
+      description:
+        'Id duy nhất của tab, dùng để trỏ activeTab. Bỏ trống thì component tự sinh dạng ol-tab-1, ol-tab-2…',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Nhãn chữ trên đầu tab.',
+    },
+    {
+      name: 'subtitle',
+      type: 'string',
+      default: "''",
+      description: 'Dòng phụ nhỏ dưới nhãn, dùng cho tab hai dòng.',
+    },
+    {
+      name: 'badgeTheme',
+      type: "'brand' | 'danger' | 'success' | 'warning' | 'neutral'",
+      default: "'brand'",
+      description: 'Màu huy hiệu đếm hiển thị bên phải nhãn tab.',
     },
   ];
 
