@@ -289,6 +289,13 @@ export class LayoutComponent {
       path: '/range-slider',
       icon: 'lucide:sliders-horizontal',
     },
+    {
+      id: 'select',
+      name: 'Select (Ô chọn)',
+      path: '/select',
+      badge: 'New',
+      icon: 'lucide:square-chevron-down',
+    },
     { id: 'sidebar', name: 'Sidebar (Thanh bên)', path: '/sidebar', icon: 'lucide:panel-left' },
     { id: 'skeleton', name: 'Skeleton (Khung chờ)', path: '/skeleton', icon: 'document' },
     {

@@ -1,0 +1,582 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { OlButton, OlIcon, OlModal, OlSelect } from '@edmicro/olkit';
+import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
+import {
+  DocApiEvent,
+  DocApiProperty,
+  DocApiTableComponent,
+} from '../../../common/doc-api-table/doc-api-table.component';
+import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
+import {
+  DocPlaygroundComponent,
+  PlaygroundControl,
+} from '../../../common/doc-playground/doc-playground.component';
+import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
+
+@Component({
+  selector: 'app-select-doc',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    OlSelect,
+    OlIcon,
+    OlButton,
+    OlModal,
+    DocExampleComponent,
+    DocApiTableComponent,
+    DocKhiNaoDungComponent,
+    DocVariantMatrixComponent,
+    DocPlaygroundComponent,
+    FigmaLinkComponent,
+  ],
+  templateUrl: './select-doc.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SelectDocComponent {
+  readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
+    { name: 'placeholder', type: 'text', value: 'Chọn...', default: 'Chọn...' },
+    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
+    {
+      name: 'state',
+      type: 'select',
+      options: ['default', 'error', 'success'],
+      value: 'default',
+      default: 'default',
+    },
+    { name: 'multiple', type: 'boolean', value: false, default: false, hint: 'Chọn nhiều giá trị' },
+    {
+      name: 'searchable',
+      type: 'boolean',
+      value: true,
+      default: true,
+      hint: 'Hiện ô tìm trong danh sách',
+    },
+    { name: 'clearable', type: 'boolean', value: true, default: true, hint: 'Hiện nút xoá tất cả' },
+    { name: 'loading', type: 'boolean', value: false, default: false },
+    { name: 'disabled', type: 'boolean', value: false, default: false },
+    { name: 'readonly', type: 'boolean', value: false, default: false },
+    { name: 'required', type: 'boolean', value: false, default: false },
+    { name: 'showAsterisk', type: 'boolean', value: false, default: false },
+    { name: 'leftIcon', type: 'boolean', value: false, default: false },
+    { name: 'helperText', type: 'text', value: '', default: '' },
+    { name: 'labelKey', type: 'text', value: 'label', default: 'label' },
+    { name: 'valueKey', type: 'text', value: 'value', default: 'value' },
+    { name: 'groupBy', type: 'text', value: '', default: '', hint: 'Tên khoá để gom nhóm' },
+    {
+      name: 'emptyText',
+      type: 'text',
+      value: 'Không tìm thấy kết quả phù hợp',
+      default: 'Không tìm thấy kết quả phù hợp',
+    },
+    { name: 'searchPlaceholder', type: 'text', value: 'Tìm kiếm...', default: 'Tìm kiếm...' },
+    {
+      name: 'maxSelectedItems',
+      type: 'number',
+      value: 0,
+      default: 0,
+      hint: 'Trần số mục chọn được; 0 = không giới hạn',
+    },
+    {
+      name: 'hideSelected',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Ẩn mục đã chọn khỏi danh sách',
+    },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Ngừng tự lọc, chỉ phát (search) để nơi gọi tự tìm qua API',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      value: 0,
+      default: 0,
+      hint: 'Số ký tự tối thiểu mới phát (search)',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      value: 300,
+      default: 300,
+      hint: 'Chờ ngừng gõ bao lâu mới phát (search)',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'text',
+      value: 'Gõ để tìm kiếm...',
+      default: 'Gõ để tìm kiếm...',
+    },
+    {
+      name: 'closeOnSelect',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Đóng danh sách ngay sau khi chọn (bật multiple để thấy rõ)',
+    },
+  ];
+
+  /**
+   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
+   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
+   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
+   * khi input KHÔNG được bind. Xem BUG-009.
+   */
+  readonly pgState = signal<Record<string, string | number | boolean>>(
+    Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
+  );
+  readonly pgValue = signal<unknown>(null);
+
+  readonly pgOptions = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'li' },
+    { label: 'Hoá học', value: 'hoa' },
+  ];
+
+  readonly matrixSizes = ['sm', 'base', 'lg'];
+  readonly matrixStates = ['default', 'error', 'success'];
+  readonly stateHints: Record<string, string> = {
+    default: 'Chưa xác thực',
+    error: 'Chưa chọn hoặc chọn sai',
+    success: 'Đã chọn hợp lệ',
+  };
+
+  // ── 1. Cơ bản ────────────────────────────────────────────────────
+  readonly monHoc = signal<string>('toan');
+
+  // ── 2. Chọn nhiều ────────────────────────────────────────────────
+  readonly nhieuMon = signal<string[]>(['toan', 'li']);
+
+  // ── 3. Gom nhóm ──────────────────────────────────────────────────
+  readonly monTheoNhom = signal<string>('');
+  readonly dsTheoNhom = [
+    { label: 'Toán 12', value: 'toan', nhom: 'Tự nhiên' },
+    { label: 'Vật lí 12', value: 'li', nhom: 'Tự nhiên' },
+    { label: 'Hoá học 12', value: 'hoa', nhom: 'Tự nhiên' },
+    { label: 'Sinh học 12', value: 'sinh', nhom: 'Tự nhiên' },
+    { label: 'Ngữ văn 12', value: 'van', nhom: 'Xã hội' },
+    { label: 'Lịch sử 12', value: 'su', nhom: 'Xã hội' },
+    { label: 'Địa lí 12', value: 'dia', nhom: 'Xã hội' },
+    { label: 'Tiếng Anh THPT', value: 'anh', nhom: 'Ngoại ngữ' },
+  ];
+
+  // ── 4. Danh sách lớn + virtual scroll ────────────────────────────
+  readonly lopDaChon = signal<string>('');
+  /**
+   * 1.000 mục — đủ để thấy khác biệt khi tắt `virtualScroll`. Dựng một lần
+   * trong trường, không gọi trong template: hàm trong template chạy lại mỗi
+   * lần Angular dò thay đổi.
+   */
+  readonly dsLon = Array.from({ length: 1000 }, (_, i) => ({
+    label: `Lớp ${Math.floor(i / 20) + 1}A${(i % 20) + 1} — mã ${1000 + i}`,
+    value: `lop-${i}`,
+  }));
+
+  // ── 5. Tìm từ máy chủ ────────────────────────────────────────────
+  readonly gvDaChon = signal<string>('');
+  readonly dsGiaoVien = signal<{ label: string; value: string }[]>([]);
+  readonly dangTaiGv = signal(false);
+  private timerTim?: ReturnType<typeof setTimeout>;
+
+  /**
+   * Giả lập gọi API. `remoteSearch` đã tự chống dội theo `debounceMs`, nên ở
+   * đây chỉ cần giả lập độ trễ mạng — không chống dội lần hai.
+   */
+  timGiaoVien(tuKhoa: string): void {
+    clearTimeout(this.timerTim);
+    const q = tuKhoa.trim().toLowerCase();
+    if (!q) {
+      this.dsGiaoVien.set([]);
+      this.dangTaiGv.set(false);
+      return;
+    }
+    this.dangTaiGv.set(true);
+    this.timerTim = setTimeout(() => {
+      const kho = [
+        'Ngô Hoàng Giang',
+        'Trần Minh Nhật',
+        'Lê Hoàng Lan',
+        'Phạm Thu Hà',
+        'Bùi Quang Huy',
+        'Đỗ Thị Mai',
+      ];
+      this.dsGiaoVien.set(
+        kho
+          .filter((t) => t.toLowerCase().includes(q))
+          .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-') })),
+      );
+      this.dangTaiGv.set(false);
+    }, 600);
+  }
+
+  // ── 6. Trong modal (appendTo) ────────────────────────────────────
+  readonly moModal = signal(false);
+  readonly monTrongModal = signal<string>('');
+
+  // ── 7. Render tuỳ biến ───────────────────────────────────────────
+  readonly gvPhuTrach = signal<string[]>(['giang']);
+  readonly dsGiaoVienDayDu = [
+    {
+      label: 'Ngô Hoàng Giang',
+      value: 'giang',
+      email: 'giang@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png',
+      mon: 'Toán',
+    },
+    {
+      label: 'Trần Minh Nhật',
+      value: 'nhat',
+      email: 'nhat@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/neil-sims.png',
+      mon: 'Vật lí',
+    },
+    {
+      label: 'Lê Hoàng Lan',
+      value: 'lan',
+      email: 'lan@onluyen.vn',
+      avatar: 'https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/roberta-casas.png',
+      mon: 'Ngữ văn',
+    },
+  ];
+
+  // ── 8. Theo dõi sự kiện ──────────────────────────────────────────
+  readonly monTheoDoi = signal<string>('');
+  readonly nhatKy = signal<string[]>([]);
+
+  ghiNhatKy(ten: string, data?: unknown): void {
+    const gio = new Date().toLocaleTimeString('vi-VN');
+    const mo = data === undefined ? '' : ` → ${JSON.stringify(data)}`;
+    this.nhatKy.update((ds) => [`${gio}  (${ten})${mo}`, ...ds].slice(0, 6));
+  }
+
+  // ── Mã mẫu ───────────────────────────────────────────────────────
+  readonly coBanHtml = `<ol-select
+  label="Môn học"
+  [options]="dsMon"
+  [(value)]="monHoc"
+  placeholder="Chọn môn..."
+/>`;
+
+  readonly coBanTs = `readonly monHoc = signal<string>('toan');
+readonly dsMon = [
+  { label: 'Toán', value: 'toan' },
+  { label: 'Ngữ văn', value: 'van' },
+];`;
+
+  readonly nhieuHtml = `<!-- Chọn nhiều: giá trị là MẢNG, mỗi mục hiện thành một chip -->
+<ol-select
+  label="Các môn đăng ký"
+  [options]="dsMon"
+  [(value)]="nhieuMon"
+  [multiple]="true"
+  [maxSelectedItems]="4"
+  [hideSelected]="true"
+/>`;
+
+  readonly nhomHtml = `<!-- groupBy nhận TÊN KHOÁ trong mỗi mục, không phải hàm -->
+<ol-select
+  label="Môn theo khối"
+  [options]="dsTheoNhom"
+  [(value)]="mon"
+  groupBy="nhom"
+/>`;
+
+  readonly nhomTs = `readonly dsTheoNhom = [
+  { label: 'Toán 12', value: 'toan', nhom: 'Tự nhiên' },
+  { label: 'Ngữ văn 12', value: 'van', nhom: 'Xã hội' },
+];`;
+
+  readonly aoHtml = `<!-- virtualScroll: chỉ dựng những dòng đang nhìn thấy -->
+<ol-select
+  label="Lớp học"
+  [options]="dsLon"
+  [(value)]="lop"
+  [virtualScroll]="true"
+  [itemHeight]="40"
+  [bufferAmount]="4"
+/>`;
+
+  readonly xaHtml = `<!-- remoteSearch: component NGỪNG tự lọc, chỉ phát (search) -->
+<ol-select
+  label="Giáo viên phụ trách"
+  [options]="dsGiaoVien()"
+  [(value)]="gv"
+  [remoteSearch]="true"
+  [minTermLength]="2"
+  [debounceMs]="300"
+  [loading]="dangTai()"
+  (search)="timGiaoVien($event)"
+/>`;
+
+  readonly xaTs = `timGiaoVien(tuKhoa: string): void {
+  // remoteSearch đã chống dội theo debounceMs, không cần chống dội lần hai
+  this.dangTai.set(true);
+  this.api.timGiaoVien(tuKhoa).subscribe((ds) => {
+    this.dsGiaoVien.set(ds);
+    this.dangTai.set(false);
+  });
+}`;
+
+  readonly modalHtml = `<!-- appendTo="body": đẩy danh sách ra ngoài modal -->
+<ol-modal [(isOpen)]="moModal">
+  <ol-select
+    label="Môn học"
+    [options]="dsMon"
+    [(value)]="mon"
+    appendTo="body"
+  />
+</ol-modal>`;
+
+  readonly mauHtml = `<!-- #optionTemplate: tự vẽ từng dòng, nhận mục qua let-item -->
+<ol-select
+  label="Giáo viên phụ trách"
+  [options]="dsGiaoVien"
+  [(value)]="gv"
+  [multiple]="true"
+>
+  <ng-template #optionTemplate let-item>
+    <div class="flex items-center gap-3">
+      <img [src]="item.avatar" class="w-8 h-8 rounded-full" alt="" />
+      <div class="min-w-0">
+        <p class="text-sm font-medium text-heading truncate">{{ item.label }}</p>
+        <p class="text-xs text-body-subtle truncate">{{ item.email }}</p>
+      </div>
+    </div>
+  </ng-template>
+</ol-select>`;
+
+  readonly sukienHtml = `<ol-select
+  [options]="dsMon"
+  [(value)]="mon"
+  (opened)="ghiNhatKy('opened')"
+  (closed)="ghiNhatKy('closed')"
+  (search)="ghiNhatKy('search', $event)"
+  (added)="ghiNhatKy('added', $event)"
+  (removed)="ghiNhatKy('removed', $event)"
+  (cleared)="ghiNhatKy('cleared')"
+  (selectionChange)="ghiNhatKy('selectionChange', $event)"
+/>`;
+
+  // ── Bảng API ─────────────────────────────────────────────────────
+  readonly apiProps: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'any',
+      default: 'null',
+      description: 'Giá trị đang chọn. `multiple` bật thì đây là MẢNG. Hai chiều: `[(value)]`.',
+    },
+    {
+      name: 'options',
+      type: 'SelectOption[]',
+      default: '[]',
+      description: 'Danh sách mục. Mỗi mục cần `label` và `value`; `disabled: true` để khoá mục.',
+    },
+    { name: 'label', type: 'string', default: "''", description: 'Nhãn hiện phía trên ô.' },
+    {
+      name: 'size',
+      type: "'sm' | 'base' | 'lg'",
+      default: "'base'",
+      description: 'Cỡ ô. Theo ba bậc chiều cao của Figma.',
+    },
+    {
+      name: 'state',
+      type: "'default' | 'error' | 'success'",
+      default: "'default'",
+      description: 'Trạng thái xác thực, đổi màu viền và chữ trợ giúp.',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      default: "''",
+      description: 'Dòng chữ nhỏ dưới ô.',
+    },
+    {
+      name: 'required',
+      type: 'boolean',
+      default: 'false',
+      description: 'Đánh dấu bắt buộc cho trình đọc màn hình.',
+    },
+    {
+      name: 'showAsterisk',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện dấu * cạnh nhãn.',
+    },
+    {
+      name: 'leftIcon',
+      type: 'boolean',
+      default: 'false',
+      description: 'Chừa chỗ cho icon bên trái ô.',
+    },
+    {
+      name: 'id',
+      type: 'string',
+      default: "''",
+      description: 'Id của ô. Bỏ trống thì component tự sinh.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Khoá ô. Là `model()` để `setDisabledState()` của Reactive Forms ghi được.',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: "'Chọn...'",
+      description: 'Chữ mờ khi chưa chọn gì.',
+    },
+    {
+      name: 'multiple',
+      type: 'boolean',
+      default: 'false',
+      description: 'Cho chọn nhiều. `value` chuyển thành mảng, mỗi mục hiện thành một chip.',
+    },
+    {
+      name: 'searchable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện ô tìm trong danh sách khi mở.',
+    },
+    {
+      name: 'clearable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Hiện nút xoá tất cả khi đã có giá trị.',
+    },
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Hiện vòng quay trong danh sách. Dùng khi đang chờ API.',
+    },
+    {
+      name: 'readonly',
+      type: 'boolean',
+      default: 'false',
+      description: 'Xem được, không mở được danh sách. Khác `disabled` ở chỗ vẫn nhận focus.',
+    },
+    {
+      name: 'labelKey',
+      type: 'string',
+      default: "'label'",
+      description: 'Tên khoá lấy chữ hiển thị, khi dữ liệu không dùng `label`.',
+    },
+    {
+      name: 'valueKey',
+      type: 'string',
+      default: "'value'",
+      description: 'Tên khoá lấy giá trị, khi dữ liệu không dùng `value`.',
+    },
+    {
+      name: 'groupBy',
+      type: 'string',
+      default: "''",
+      description: 'Tên KHOÁ để gom nhóm (không phải hàm). Bỏ trống thì không gom.',
+    },
+    {
+      name: 'emptyText',
+      type: 'string',
+      default: "'Không tìm thấy kết quả phù hợp'",
+      description: 'Chữ hiện khi lọc xong không còn mục nào.',
+    },
+    {
+      name: 'searchPlaceholder',
+      type: 'string',
+      default: "'Tìm kiếm...'",
+      description: 'Chữ mờ trong ô tìm.',
+    },
+    {
+      name: 'appendTo',
+      type: "'body' | null",
+      default: 'null',
+      description:
+        'Đặt `"body"` để đẩy danh sách ra ngoài cây DOM. Cần khi ô nằm trong modal/drawer/bảng có `overflow: hidden`.',
+    },
+    {
+      name: 'maxSelectedItems',
+      type: 'number',
+      default: '0',
+      description: 'Trần số mục chọn được khi `multiple`. `0` là không giới hạn.',
+    },
+    {
+      name: 'closeOnSelect',
+      type: 'boolean | null',
+      default: 'null',
+      description:
+        'Chọn xong có đóng danh sách không. `null` = tự quyết: đóng khi chọn một, giữ mở khi `multiple`.',
+    },
+    {
+      name: 'hideSelected',
+      type: 'boolean',
+      default: 'false',
+      description: 'Ẩn mục đã chọn khỏi danh sách thay vì đánh dấu.',
+    },
+    {
+      name: 'remoteSearch',
+      type: 'boolean',
+      default: 'false',
+      description: 'Component NGỪNG tự lọc, chỉ phát `(search)` để nơi gọi tự tìm qua API.',
+    },
+    {
+      name: 'minTermLength',
+      type: 'number',
+      default: '0',
+      description: 'Số ký tự tối thiểu mới phát `(search)`.',
+    },
+    {
+      name: 'debounceMs',
+      type: 'number',
+      default: '300',
+      description: 'Chờ ngừng gõ bao lâu (ms) mới phát `(search)`.',
+    },
+    {
+      name: 'typeToSearchText',
+      type: 'string',
+      default: "'Gõ để tìm kiếm...'",
+      description: 'Chữ hiện khi `remoteSearch` bật mà chưa gõ đủ `minTermLength`.',
+    },
+    {
+      name: 'virtualScroll',
+      type: 'boolean',
+      default: 'false',
+      description: 'Chỉ dựng những dòng đang nhìn thấy. Bật khi danh sách từ vài trăm mục.',
+    },
+    {
+      name: 'itemHeight',
+      type: 'number',
+      default: '40',
+      description: 'Chiều cao mỗi dòng (px) khi `virtualScroll`. Sai số này là danh sách nhảy.',
+    },
+    {
+      name: 'bufferAmount',
+      type: 'number',
+      default: '4',
+      description: 'Số dòng dựng thừa trên/dưới vùng nhìn, để cuộn không thấy khoảng trắng.',
+    },
+  ];
+
+  readonly apiEvents: DocApiEvent[] = [
+    { name: 'search', type: 'string', description: 'Người dùng gõ vào ô tìm (đã chống dội).' },
+    { name: 'opened', type: 'void', description: 'Danh sách vừa mở.' },
+    { name: 'closed', type: 'void', description: 'Danh sách vừa đóng.' },
+    { name: 'cleared', type: 'void', description: 'Vừa bấm nút xoá tất cả.' },
+    { name: 'added', type: 'any', description: 'Vừa thêm một mục (chỉ khi `multiple`).' },
+    { name: 'removed', type: 'any', description: 'Vừa bỏ một mục (chỉ khi `multiple`).' },
+    {
+      name: 'selectionChange',
+      type: 'any',
+      description: 'Giá trị vừa đổi. Dùng khi không muốn bind hai chiều.',
+    },
+  ];
+}

@@ -30,7 +30,10 @@ describe('LayoutComponent — sidebar', () => {
     const nhom = fixture.componentInstance.sidebarGroups;
     expect(nhom.length).toBe(2);
     expect(nhom.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
-    expect(nhom.map((n) => n.items.length)).toEqual([10, 50]);
+    // 51 sau khi thêm mục `select` (2026-09-18). Con số này là MỐC ĐO, không
+    // phải ràng buộc thiết kế: thêm trang docs thì cập nhật, và nó tồn tại để
+    // bắt trường hợp mục biến mất khỏi sidebar mà không ai để ý.
+    expect(nhom.map((n) => n.items.length)).toEqual([10, 51]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */
