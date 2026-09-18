@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { OlButton, OlModal, OlSelect } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -22,6 +23,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
   imports: [
     CommonModule,
     FormsModule,
+    FormField,
     OlSelect,
     OlButton,
     OlModal,
@@ -377,6 +379,45 @@ export class SelectDocComponent {
     this.nhatKy.update((ds) => [`${gio}  (${ten})${mo}`, ...ds].slice(0, 6));
   }
 
+  // ── 15. Giá trị set trước khi options tải xong (race condition) ──
+  private readonly destroyRef = inject(DestroyRef);
+  private timerDeThi?: ReturnType<typeof setTimeout>;
+
+  /**
+   * Model có sẵn `deThi: '2'` NGAY từ đầu — mô phỏng giáo viên mở lại bài
+   * làm của học sinh trước khi danh sách đề thi tải xong từ máy chủ.
+   */
+  readonly deThiModel = signal({ deThi: '2' });
+  readonly deThiForm = form(this.deThiModel);
+  readonly dsDeThiAsync = signal<{ label: string; value: string }[]>([]);
+  readonly dangTaiDeThi = signal(false);
+
+  constructor() {
+    this.taiDeThi();
+    this.destroyRef.onDestroy(() => clearTimeout(this.timerDeThi));
+  }
+
+  /**
+   * Giả lập gọi API trả `options` SAU khi giá trị form đã có sẵn. Trong lúc
+   * `dsDeThiAsync` còn rỗng, `getDisplayLabel('2')` không tìm thấy mục khớp
+   * nên ô đóng hiện giá trị THÔ `2`. Khi options về, `singleLabel` — một
+   * `computed()` đọc lại `options()` — tự tính lại, không cần đụng gì vào
+   * `formField`.
+   */
+  taiDeThi(): void {
+    clearTimeout(this.timerDeThi);
+    this.dsDeThiAsync.set([]);
+    this.dangTaiDeThi.set(true);
+    this.timerDeThi = setTimeout(() => {
+      this.dsDeThiAsync.set([
+        { label: 'Đề thi thử THPT lần 1', value: '1' },
+        { label: 'Đề thi thử THPT lần 2', value: '2' },
+        { label: 'Đề thi thử ĐGNL lần 1', value: '3' },
+      ]);
+      this.dangTaiDeThi.set(false);
+    }, 1500);
+  }
+
   // ── Mã mẫu ───────────────────────────────────────────────────────
   readonly coBanHtml = `<ol-select
   label="Môn học"
@@ -603,6 +644,39 @@ readonly dsKhoi = [
   searchPosition="panel"
   searchPlaceholder="Tìm giáo viên..."
 />`;
+
+  readonly raceHtml = `<!-- deThiForm.deThi = '2' có sẵn NGAY, [options] rỗng cho tới khi
+     giả lập API trả về sau ~1,5s. Dùng Signal Forms (formField) thay vì
+     [(value)] — xem trang /forms mục "Form thật với Signal Forms". -->
+<ol-select
+  label="Đề thi đã làm gần nhất"
+  [options]="dsDeThiAsync()"
+  [formField]="deThiForm.deThi"
+  [loading]="dangTaiDeThi()"
+  placeholder="Chọn đề thi..."
+/>
+<ol-button (btnClick)="taiDeThi()">Tải lại (giả lập 1,5s)</ol-button>`;
+
+  readonly raceTs = `import { form, FormField } from '@angular/forms/signals';
+
+readonly deThiModel = signal({ deThi: '2' }); // giá trị có SẴN từ đầu
+readonly deThiForm = form(this.deThiModel);
+readonly dsDeThiAsync = signal<{ label: string; value: string }[]>([]);
+readonly dangTaiDeThi = signal(false);
+
+taiDeThi(): void {
+  this.dsDeThiAsync.set([]);
+  this.dangTaiDeThi.set(true);
+  setTimeout(() => {
+    // Đến giờ mới có mục value: '2' để khớp — trước đó ô hiện giá trị thô.
+    this.dsDeThiAsync.set([
+      { label: 'Đề thi thử THPT lần 1', value: '1' },
+      { label: 'Đề thi thử THPT lần 2', value: '2' },
+      { label: 'Đề thi thử ĐGNL lần 1', value: '3' },
+    ]);
+    this.dangTaiDeThi.set(false);
+  }, 1500);
+}`;
 
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [

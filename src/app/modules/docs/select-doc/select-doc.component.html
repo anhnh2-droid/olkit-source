@@ -463,6 +463,31 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="16. Giá trị set trước khi options tải xong"
+  description="Giá trị form (deThiForm.deThi = '2') có sẵn NGAY lúc khởi tạo bằng Signal Forms, còn [options] rỗng cho tới khi giả lập gọi API xong (~1,5s) — y hệt cảnh giáo viên mở lại bài làm của học sinh trước khi danh sách đề thi tải xong. Trong lúc chờ, ô đóng hiện giá trị THÔ '2' (không rỗng, không kẹt ở placeholder) vì getDisplayLabel không tìm thấy mục khớp trong options rỗng nên trả lại chuỗi gốc. Khi options về, singleLabel — một computed() đọc lại options() — tự tính lại và hiện đúng nhãn 'Đề thi thử THPT lần 2', không cần đụng gì vào formField hay gọi lại writeValue. Bấm 'Tải lại' để xem lại race condition từ đầu."
+  [htmlCode]="raceHtml"
+  [tsCode]="raceTs"
+>
+  <div class="max-w-sm space-y-3">
+    <ol-select
+      label="Đề thi đã làm gần nhất"
+      [options]="dsDeThiAsync()"
+      [formField]="deThiForm.deThi"
+      [loading]="dangTaiDeThi()"
+      placeholder="Chọn đề thi..."
+      helperText="{{
+        dangTaiDeThi()
+          ? 'Đang tải danh sách đề thi từ máy chủ... (giá trị hiện là mã thô)'
+          : 'Options đã về — nhãn tự khớp lại, không cần đụng vào formField'
+      }}"
+    />
+    <ol-button color="secondary" size="sm" (btnClick)="taiDeThi()">
+      Tải lại (giả lập 1,5s)
+    </ol-button>
+  </div>
+</app-doc-example>
+
 <section class="mt-12">
   <div class="mb-6">
     <h2 class="text-xl font-bold text-heading mb-4">Select API Reference</h2>
