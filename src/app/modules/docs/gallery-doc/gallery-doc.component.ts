@@ -192,7 +192,7 @@ export class GalleryInteractiveDemoComponent {
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="photo" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Thư viện ảnh trống</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Thư viện ảnh trống</h3>
   <p class="text-xs text-body-subtle mb-4">
     Tài liệu và hình ảnh hoạt động sẽ hiển thị ở đây khi được tải lên.
   </p>

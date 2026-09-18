@@ -32,7 +32,11 @@ const NGUONG = {
   jumbotron: [5, 'gradient và biến thể light/dark ngoài Figma'],
   spinner: [3, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
   carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
-  tooltip: [1, 'theme light và brand ngoài Figma'],
+  // Hạ 1 -> 0 ngày 2026-09-18: theme `light` từng dùng `bg-white` kèm nhánh
+  // `dark:text-gray-800` — đo trên Chrome thấy chế độ tối cho nền và chữ CÙNG
+  // `#1e2939`, tooltip vô hình. Đổi sang `bg-neutral-primary`/`text-heading`
+  // nên hết màu thô. `brand` dùng `text-white` trên nền ĐẶC nên không tính.
+  tooltip: [0, 'đã chuyển hết sang token ngữ nghĩa'],
   'device-mockup': [3, 'ba chấm giả lập cửa sổ macOS — hình minh hoạ thiết bị'],
   progress: [2, 'purple/indigo ngoài Figma'],
   // busy/away vẫn ngoài Figma nhưng nay dùng token ngữ nghĩa

@@ -29,6 +29,7 @@
     "check:bang-api": "node scripts/check-bang-api.js",
     "check:ma-mau": "node scripts/check-ma-mau.js",
     "check:class-vo-hieu": "node scripts/check-class-vo-hieu.js",
+    "check:dark-ghim-mau": "node scripts/check-dark-ghim-mau.js",
     "check:mac-dinh": "node scripts/check-mac-dinh.js",
     "check:figma-token": "node scripts/check-figma-token.js",
     "check:kich-thuoc-nut": "node scripts/check-kich-thuoc-nut.js",

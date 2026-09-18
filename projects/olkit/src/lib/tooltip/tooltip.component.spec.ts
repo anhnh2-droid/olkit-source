@@ -75,7 +75,7 @@ describe('OlTooltip', () => {
       fixture.detectChanges();
 
       const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-white')).toBe(true);
+      expect(tooltip?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(tooltip?.classList.contains('text-heading')).toBe(true);
       expect(tooltip?.classList.contains('border')).toBe(true);
       expect(tooltip?.classList.contains('shadow-md')).toBe(true);
@@ -136,7 +136,7 @@ describe('OlTooltip', () => {
       fixture.detectChanges();
 
       const arrow = fixture.nativeElement.querySelector('[class*="rotate-45"]');
-      expect(arrow?.classList.contains('bg-white')).toBe(true);
+      expect(arrow?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(arrow?.classList.contains('border')).toBe(true);
     });
 
@@ -188,7 +188,7 @@ describe('OlTooltip', () => {
       fixture.detectChanges();
 
       tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
-      expect(tooltip?.classList.contains('bg-white')).toBe(true);
+      expect(tooltip?.classList.contains('bg-neutral-primary')).toBe(true);
       expect(tooltip?.classList.contains('bg-dark')).toBe(false);
     });
 

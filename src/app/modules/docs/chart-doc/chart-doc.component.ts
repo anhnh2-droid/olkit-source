@@ -835,7 +835,7 @@ export class BoxplotChartDemoComponent {
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chart-bar" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có dữ liệu thống kê</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Chưa có dữ liệu thống kê</h3>
   <p class="text-xs text-body-subtle mb-4">
     Dữ liệu biểu đồ sẽ xuất hiện sau khi học sinh hoàn thành bài thi.
   </p>

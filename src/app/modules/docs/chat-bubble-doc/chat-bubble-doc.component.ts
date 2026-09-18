@@ -171,7 +171,7 @@ export class ChatBubbleDocComponent {
   <div class="flex flex-col items-start max-w-lg">
     <p class="text-xs text-body mb-1 px-2">{{ botMessage.senderName }}</p>
     <div class="rounded-md rounded-bl-sm px-4 py-3 bg-neutral-primary border border-default">
-      <p class="text-sm text-heading dark:text-white">{{ botMessage.content }}</p>
+      <p class="text-sm text-heading">{{ botMessage.content }}</p>
     </div>
     <p class="text-xs text-body-subtle mt-1 px-2">{{ botMessage.time }}</p>
   </div>
@@ -401,7 +401,7 @@ export class ChatGroupDemoComponent {
   <div class="w-12 h-12 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="chat" size="base" class="text-fg-disabled" />
   </div>
-  <h3 class="text-sm font-bold text-heading dark:text-white mb-1">Chưa có tin nhắn nào</h3>
+  <h3 class="text-sm font-bold text-heading mb-1">Chưa có tin nhắn nào</h3>
   <p class="text-xs text-body-subtle mb-3">
     Hãy đặt câu hỏi để bắt đầu trò chuyện cùng trợ lý AI.
   </p>

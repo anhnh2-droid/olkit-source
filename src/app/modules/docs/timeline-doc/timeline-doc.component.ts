@@ -203,7 +203,7 @@ export class SubmissionTimelineDemoComponent {}`;
   <div class="w-14 h-14 mb-3 mx-auto rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="clock" size="base" class="text-fg-disabled"></ol-icon>
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có hoạt động nào</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Chưa có hoạt động nào</h3>
   <p class="text-xs text-body-subtle mb-4">
     Lịch sử học tập và nộp bài thi của bạn sẽ hiển thị ở đây.
   </p>

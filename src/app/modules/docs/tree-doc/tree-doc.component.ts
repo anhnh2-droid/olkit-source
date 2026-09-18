@@ -352,7 +352,7 @@ export class TreeBorderedDemoComponent {
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
     <ol-icon name="inbox" size="lg" class="text-fg-disabled" />
   </div>
-  <h3 class="text-base font-bold text-heading dark:text-white mb-1">Chưa có cây mục lục</h3>
+  <h3 class="text-base font-bold text-heading mb-1">Chưa có cây mục lục</h3>
   <p class="text-xs text-body-subtle">
     Học liệu hoặc cây chương trình môn học sẽ xuất hiện ở đây khi được tạo mới.
   </p>
