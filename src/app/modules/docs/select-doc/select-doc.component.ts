@@ -116,6 +116,14 @@ export class SelectDocComponent {
       default: 'Gõ để tìm kiếm...',
     },
     {
+      name: 'searchPosition',
+      type: 'select',
+      options: ['inline', 'panel'],
+      value: 'inline',
+      default: 'inline',
+      hint: 'inline: ô tìm thay chỗ nhãn · panel: ô tìm ở đầu danh sách',
+    },
+    {
       name: 'closeOnSelect',
       type: 'boolean',
       value: false,
@@ -269,7 +277,32 @@ export class SelectDocComponent {
   // ── 10. Đường ngăn nhóm ──────────────────────────────────────────
   readonly monCoNgan = signal<string>('');
 
-  // ── 11. Theo dõi sự kiện ─────────────────────────────────────────
+  // ── 11. Phần đầu mỗi mục: icon hoặc chữ ──────────────────────────
+  readonly monHocDemo = signal<string>('toan');
+  readonly dsCoIcon = [
+    { label: 'Toán học', value: 'toan', icon: 'lucide:calculator', prefixClass: 'text-fg-brand' },
+    { label: 'Vật lí', value: 'li', icon: 'lucide:atom', prefixClass: 'text-fg-purple' },
+    {
+      label: 'Hoá học',
+      value: 'hoa',
+      icon: 'lucide:flask-conical',
+      prefixClass: 'text-fg-success',
+    },
+    { label: 'Ngữ văn', value: 'van', icon: 'lucide:book-open', prefixClass: 'text-fg-warning' },
+  ];
+
+  readonly lopCoMa = signal<string[]>(['12a1']);
+  readonly dsLopCoMa = [
+    { label: 'Chuyên Toán', value: '12a1', prefix: '12A1' },
+    { label: 'Chuyên Lí', value: '12a2', prefix: '12A2' },
+    { label: 'Chuyên Văn', value: '12d1', prefix: '12D1' },
+    { label: 'Cơ bản', value: '12c1', prefix: '12C1' },
+  ];
+
+  // ── 12. Ô tìm trong panel ────────────────────────────────────────
+  readonly monTimPanel = signal<string>('toan');
+
+  // ── 13. Theo dõi sự kiện ─────────────────────────────────────────
   readonly monTheoDoi = signal<string>('');
   readonly nhatKy = signal<string[]>([]);
 
@@ -428,6 +461,30 @@ readonly dsMon = [
   [(value)]="mon"
   groupBy="nhom"
   [groupSeparator]="true"
+/>`;
+
+  readonly phanDauHtml = `<!-- icon: tên theo OlIconService; prefix: chữ bất kỳ -->
+<ol-select label="Môn học" [options]="dsCoIcon" [(value)]="mon" />
+<ol-select label="Lớp" [options]="dsLopCoMa" [(value)]="lop" [multiple]="true" />`;
+
+  readonly phanDauTs = `readonly dsCoIcon = [
+  // icon + màu riêng; prefixClass nhận CLASS, không nhận mã màu —
+  // mã màu cứng không đổi theo theme và theo chế độ tối
+  { label: 'Toán học', value: 'toan', icon: 'lucide:calculator', prefixClass: 'text-fg-brand' },
+];
+
+readonly dsLopCoMa = [
+  // prefix là CHỮ: mã lớp, chữ cái đầu, emoji — dùng khi không có icon hợp
+  { label: 'Chuyên Toán', value: '12a1', prefix: '12A1' },
+];`;
+
+  readonly timPanelHtml = `<!-- searchPosition="panel": ô tìm ở đầu danh sách,
+     ô đóng vẫn hiện nhãn đang chọn. Mặc định là "inline". -->
+<ol-select
+  label="Môn học"
+  [options]="dsCoIcon"
+  [(value)]="mon"
+  searchPosition="panel"
 />`;
 
   // ── Bảng API ─────────────────────────────────────────────────────
@@ -628,6 +685,13 @@ readonly dsMon = [
       default: 'false',
       description:
         'Kẻ đường ngăn giữa các nhóm. Chỉ có nghĩa khi `groupBy` bật; không kẻ trước nhóm đầu.',
+    },
+    {
+      name: 'searchPosition',
+      type: "'inline' | 'panel'",
+      default: "'inline'",
+      description:
+        '`inline` đặt ô tìm thay chỗ nhãn trên ô đóng (mặc định). `panel` đặt ô tìm ở đầu danh sách, ô đóng vẫn hiện nhãn đang chọn.',
     },
     {
       name: 'virtualScroll',

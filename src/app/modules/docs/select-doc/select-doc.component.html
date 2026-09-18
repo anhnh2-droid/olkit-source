@@ -48,6 +48,7 @@
     [minTermLength]="$any(pgState()['minTermLength'])"
     [debounceMs]="$any(pgState()['debounceMs'])"
     [typeToSearchText]="$any(pgState()['typeToSearchText'])"
+    [searchPosition]="$any(pgState()['searchPosition'])"
     [closeOnSelect]="$any(pgState()['closeOnSelect'])"
     [(value)]="pgValue"
   />
@@ -290,7 +291,54 @@
 </app-doc-example>
 
 <app-doc-example
-  title="11. Bảy sự kiện"
+  title="11. Phần đầu mỗi mục — icon hoặc chữ"
+  description="Thêm icon (tên theo OlIconService) hoặc prefix (chữ bất kỳ: mã lớp, chữ cái đầu, emoji) vào mục dữ liệu. Ô ĐÓNG cũng hiện phần đầu đó, không chỉ chữ. prefixClass nhận CLASS màu chứ không nhận mã màu."
+  [htmlCode]="phanDauHtml"
+  [tsCode]="phanDauTs"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+    <ol-select
+      label="Môn học (icon)"
+      [options]="dsCoIcon"
+      [(value)]="monHocDemo"
+      placeholder="Chọn môn..."
+      helperText="Mỗi môn một icon và một màu"
+    />
+    <ol-select
+      label="Lớp (chữ)"
+      [options]="dsLopCoMa"
+      [(value)]="lopCoMa"
+      [multiple]="true"
+      placeholder="Chọn lớp..."
+      helperText="Phần đầu là mã lớp, không phải icon"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="12. Ô tìm đặt trong danh sách"
+  description='searchPosition="panel" đưa ô tìm xuống đầu danh sách, ô đóng vẫn hiện nhãn đang chọn. Mặc định là "inline" — ô tìm thay chỗ nhãn khi mở. Mở cả hai để so.'
+  [htmlCode]="timPanelHtml"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
+    <ol-select
+      label="inline (mặc định)"
+      [options]="dsCoIcon"
+      [(value)]="monHocDemo"
+      helperText="Mở ra: chữ bị ô nhập thay chỗ"
+    />
+    <ol-select
+      label="panel"
+      [options]="dsCoIcon"
+      [(value)]="monTimPanel"
+      searchPosition="panel"
+      helperText="Mở ra: chữ vẫn còn, ô tìm nằm dưới"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="13. Bảy sự kiện"
   description="Thao tác vào ô chọn bên trái để xem sự kiện chạy về bên phải. (added) và (removed) chỉ phát khi multiple bật."
   [htmlCode]="sukienHtml"
 >

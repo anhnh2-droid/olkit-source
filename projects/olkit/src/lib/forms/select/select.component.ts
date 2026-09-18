@@ -43,6 +43,24 @@ export interface SelectOption {
    * giao diện, không phải ở dữ liệu.
    */
   locked?: boolean;
+  /**
+   * Icon đứng đầu mục, hiện CẢ trong danh sách LẪN trên ô đóng khi mục này
+   * được chọn. Tên icon theo `OlIconService` (`'star'` hoặc `'lucide:star'`).
+   */
+  icon?: string;
+  /**
+   * Chữ đứng đầu mục — dùng thay `icon` khi phần đầu là văn bản: mã lớp
+   * (`'12A1'`), chữ cái đầu, emoji. Bỏ qua nếu đã có `icon`.
+   */
+  prefix?: string;
+  /**
+   * Class màu cho phần đầu, ví dụ `'text-fg-success'`. Bỏ trống thì phần đầu
+   * theo màu chữ của dòng.
+   *
+   * Nhận CLASS chứ không nhận mã màu: mã màu cứng không đổi theo theme và
+   * không đổi theo chế độ tối — đúng lớp lỗi đã sửa ở `dark:text-white`.
+   */
+  prefixClass?: string;
   [key: string]: any;
 }
 
@@ -171,6 +189,19 @@ export class OlSelect implements ControlValueAccessor {
   /** Kẻ một đường ngăn giữa các nhóm (chỉ có nghĩa khi `groupBy` bật). */
   readonly groupSeparator = input<boolean>(false);
 
+  /**
+   * Ô tìm nằm ở đâu khi danh sách mở.
+   *
+   *   `'inline'` — thay chỗ nhãn ngay trên ô đóng. MẶC ĐỊNH, giữ nguyên hành
+   *     vi từ trước và cùng lối với `ol-autocomplete`.
+   *   `'panel'`  — nằm ở đầu panel, ô đóng vẫn hiện nhãn đang chọn. Cùng lối
+   *     với `ol-command` và với combobox của reui.
+   *
+   * Để mặc định `'inline'` vì 11 nơi trong repo đang dùng lối đó; đổi mặc
+   * định là đổi hành vi của cả 11 chỗ mà không ai yêu cầu.
+   */
+  readonly searchPosition = input<'inline' | 'panel'>('inline');
+
   // ── Lọc từ xa ────────────────────────────────────────────────────
   /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
   readonly remoteSearch = input<boolean>(false);
@@ -207,7 +238,16 @@ export class OlSelect implements ControlValueAccessor {
   @ContentChild('optionTemplate') optionTemplate?: TemplateRef<any>;
   @ContentChild('labelTemplate') labelTemplate?: TemplateRef<any>;
 
+  /**
+   * HỘP BỌC của lớp nổi — `appendTo="body"` đẩy chính phần tử này ra `<body>`,
+   * nên nó phải chứa CẢ ô tìm (khi `searchPosition="panel"`) lẫn danh sách.
+   * Trỏ vào riêng listbox thì hai phần tách nhau khi đẩy ra body.
+   */
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** Vùng CUỘN — là thẻ `role="listbox"`, không phải hộp bọc. */
+  private readonly danhSach = viewChild<ElementRef<HTMLElement>>('danhSach');
+  /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
+  private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
 
   // ── Trạng thái ───────────────────────────────────────────────────
   readonly isOpen = signal(false);
@@ -377,6 +417,30 @@ export class OlSelect implements ControlValueAccessor {
   });
 
   readonly hasValue = computed(() => this.selectedValues().length > 0);
+
+  /**
+   * Mục dữ liệu đang chọn ở chế độ ĐƠN chọn — để ô đóng vẽ được phần đầu
+   * (`icon`/`prefix`) chứ không chỉ có chữ.
+   *
+   * Trả `null` khi đa chọn: ở đó mỗi giá trị đã thành một chip riêng, phần
+   * đầu vẽ trên từng chip chứ không vẽ một lần cho cả ô.
+   */
+  readonly selectedItem = computed(() => {
+    if (this.multiple()) return null;
+    const v = this.selectedValues()[0];
+    if (v === undefined) return null;
+    return this.options().find((o) => this.bangNhau(this.getItemValue(o), v)) ?? null;
+  });
+
+  /** Mục dữ liệu ứng với một giá trị — để chip đa chọn lấy `icon`/`prefix`. */
+  itemCua(val: any): SelectOption | null {
+    return this.options().find((o) => this.bangNhau(this.getItemValue(o), val)) ?? null;
+  }
+
+  /** Mục này có phần đầu (icon hoặc chữ) để vẽ không. */
+  coPhanDau(item: SelectOption | null | undefined): boolean {
+    return !!(item?.icon || item?.prefix);
+  }
 
   /**
    * Có mục nào xoá được không — nút "xoá tất cả" neo vào đây chứ không vào
@@ -550,6 +614,16 @@ export class OlSelect implements ControlValueAccessor {
     if (this.disabled() || this.readonly()) return;
     this.isOpen.set(true);
     this.activeIndex.set(this.selectableItems().length ? 0 : -1);
+
+    // `searchPosition="panel"`: ô tìm nằm trong panel nên phải CHỦ ĐỘNG đưa
+    // focus vào, không thì người dùng gõ mà chữ không vào đâu cả. Lối
+    // `'inline'` không cần: ô nhập thay chỗ nhãn ngay trên phần tử đang focus.
+    //
+    // `setTimeout` vì `@if (isOpen())` chưa dựng xong DOM ở thời điểm này —
+    // `viewChild` còn trả `undefined`.
+    if (this.searchable() && this.searchPosition() === 'panel') {
+      setTimeout(() => this.oTimPanel()?.nativeElement?.focus());
+    }
   }
 
   dong(): void {
@@ -745,7 +819,9 @@ export class OlSelect implements ControlValueAccessor {
    * Tính thẳng `chiSo * itemHeight` mới đúng.
    */
   private cuonToiMuc(i: number): void {
-    const el = this.panel()?.nativeElement;
+    // Vùng cuộn là thẻ `role="listbox"`, KHÔNG phải hộp bọc `#panel` — hộp bọc
+    // có `overflow: hidden` nên `scrollTop` của nó luôn bằng 0.
+    const el = this.danhSach()?.nativeElement;
     if (!el) return;
 
     if (this.virtualScroll()) {

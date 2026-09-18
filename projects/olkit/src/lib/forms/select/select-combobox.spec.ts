@@ -420,11 +420,21 @@ describe('OlSelect — combobox', () => {
      *
      * `ol-autocomplete` cùng lệch y hệt, đã sửa chung một lượt.
      */
+    /**
+     * Neo vào HỘP BỌC, không vào `[role=listbox]`.
+     *
+     * Từ 2026-09-18, lớp nổi có hai tầng: hộp bọc mang nền/viền/bo góc và
+     * `#panel` (thứ `appendTo="body"` đẩy ra), bên trong là thẻ
+     * `role="listbox"` chỉ lo cuộn. Tách ra vì `searchPosition="panel"` đặt ô
+     * tìm NGOÀI listbox — một `<input>` trong listbox là sai ARIA.
+     */
+    const hopBoc = () =>
+      (el.querySelector('[role=listbox]') as HTMLElement).parentElement as HTMLElement;
+
     it('panel dùng token -medium, KHÔNG dùng bậc thường', () => {
       cmp.mo();
       on();
-      const p = el.querySelector('[role=listbox]') as HTMLElement;
-      const cls = [...p.classList];
+      const cls = [...hopBoc().classList];
       expect(cls).toContain('bg-neutral-primary-medium');
       expect(cls).toContain('border-default-medium');
       // hai cái này trùng màu ở chế độ sáng nhưng SAI ở chế độ tối
@@ -435,10 +445,11 @@ describe('OlSelect — combobox', () => {
     it('panel bo 12px và đệm 8px theo Figma', () => {
       cmp.mo();
       on();
-      const cls = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
-      expect(cls).toContain('rounded-md'); // --radius-md = 12px
-      expect(cls).toContain('p-2'); // 8px
-      expect(cls).not.toContain('p-1.5'); // 6px — lệch Figma
+      // Bo góc ở HỘP BỌC (nó mang nền và viền), đệm ở vùng cuộn bên trong.
+      expect([...hopBoc().classList]).toContain('rounded-md'); // --radius-md = 12px
+      const trong = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
+      expect(trong).toContain('p-2'); // 8px
+      expect(trong).not.toContain('p-1.5'); // 6px — lệch Figma
     });
 
     /**
