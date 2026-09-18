@@ -79,7 +79,11 @@
               <ol-icon name="chevron-right" size="sm" />
             </button>
           </div>
-          <ol-day-view [customMatrix]="state.dayMatrix()" (daySelect)="onDaySelected($event)" />
+          <ol-day-view
+            [customMatrix]="state.dayMatrix()"
+            [fixedRows]="true"
+            (daySelect)="onDaySelected($event)"
+          />
         </div>
 
         <!-- Month 2 (Right / Bottom) -->
@@ -109,6 +113,7 @@
           </div>
           <ol-day-view
             [customMatrix]="state.dayMatrixNextMonth()"
+            [fixedRows]="true"
             (daySelect)="onDaySelected($event)"
           />
         </div>

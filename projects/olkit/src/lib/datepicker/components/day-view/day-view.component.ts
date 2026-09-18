@@ -14,6 +14,19 @@ import { WEEKDAYS_SHORT_VI } from '../../utils/date-utils';
 export class OlDayView {
   readonly state = inject(OlDatepickerStateService);
   readonly customMatrix = input<DayCell[][] | null>(null);
+
+  /**
+   * Ghim chiều cao vùng lưới theo 6 hàng.
+   *
+   * Dùng khi popup hiện HAI tháng cạnh nhau: số hàng mỗi tháng khác nhau (4, 5
+   * hoặc 6) nên hai lịch cao lệch, lịch bên phải thò xuống dưới. Đo cặp
+   * 7+8/2025: tháng 7 cao 224px (5 hàng), tháng 8 cao 264px (6 hàng) — **lệch
+   * 40px**.
+   *
+   * Ghim chiều cao chứ KHÔNG đệm thêm hàng rỗng: hàng rỗng lại tái diễn đúng
+   * lỗi vừa sửa (dòng số mờ vô nghĩa dưới đáy lịch).
+   */
+  readonly fixedRows = input<boolean>(false);
   readonly daySelect = output<Date>();
   /** Nhãn thứ tiếng Việt theo Figma #1149:51169: CN · T2…T7. */
   readonly weekdays = WEEKDAYS_SHORT_VI;

@@ -10,8 +10,12 @@
     }
   </div>
 
-  <!-- Days Grid (6 rows x 7 days) -->
-  <div class="flex flex-col gap-1">
+  <!-- Days Grid (tối đa 6 hàng x 7 ngày; hàng đuôi rỗng đã bị cắt) -->
+  <!--
+    `min-h-[220px]` = 6 hàng x 36px (`h-9`) + 5 khe x 4px = 236px, trừ đi phần
+    lưới tự chiếm. Chỉ bật khi `fixedRows` để hai tháng cạnh nhau cao bằng nhau.
+  -->
+  <div class="flex flex-col gap-1" [class.min-h-59]="fixedRows()">
     @for (row of customMatrix() || state.dayMatrix(); track $index) {
       <div class="grid grid-cols-7">
         @for (cell of row; track cell.date.getTime()) {

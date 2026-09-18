@@ -111,6 +111,51 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
   });
 
+  /**
+   * Số hàng mỗi tháng khác nhau (4, 5 hoặc 6) nên hai lịch cạnh nhau cao lệch,
+   * lịch bên phải thò xuống dưới. Đo cặp 7+8/2025 trên trình duyệt: tháng 7 cao
+   * 224px (5 hàng), tháng 8 cao 264px (6 hàng) — lệch 40px, khung trông vỡ.
+   *
+   * Ghim chiều cao vùng lưới, KHÔNG đệm hàng rỗng — đệm hàng rỗng là tái diễn
+   * đúng lỗi "dòng số mờ dưới đáy lịch" vừa sửa.
+   */
+  describe('hai lịch cạnh nhau phải cao bằng nhau', () => {
+    it('chế độ hai tháng: cả hai ol-day-view đều ghim chiều cao', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('dualMonth', true);
+      fixture.detectChanges();
+
+      const el = fixture.nativeElement as HTMLElement;
+      const luoi = el.querySelectorAll('ol-day-view .flex.flex-col.min-h-59');
+      expect(el.querySelectorAll('ol-day-view').length).toBe(2);
+      expect(luoi.length).toBe(2);
+    });
+
+    /** Một lịch thì không ghim — ghim sẽ chừa khoảng trống thừa dưới đáy. */
+    it('chế độ một tháng: KHÔNG ghim chiều cao', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('dualMonth', false);
+      fixture.detectChanges();
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('ol-day-view').length).toBe(1);
+      expect(el.querySelectorAll('ol-day-view .flex.flex-col.min-h-59').length).toBe(0);
+    });
+
+    it('màn hẹp thu về một lịch thì cũng không ghim', () => {
+      datRongMan(375);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('dualMonth', true);
+      fixture.detectChanges();
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('ol-day-view').length).toBe(1);
+      expect(el.querySelectorAll('ol-day-view .flex.flex-col.min-h-59').length).toBe(0);
+    });
+  });
+
   describe('trackPopupMaxHeight', () => {
     let neo: HTMLElement;
     let panel: HTMLElement;
