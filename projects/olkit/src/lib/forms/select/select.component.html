@@ -124,6 +124,24 @@
       }
 
       <!--
+        PHẦN CỐ ĐỊNH của ô đóng — icon và nhãn LUÔN hiện, dù đã chọn hay chưa,
+        dù danh sách đang mở hay đóng. Chỉ phần GIÁ TRỊ bên phải mới đổi.
+
+        Đặt NGOÀI cả ba nhánh dưới (ô tìm / nhãn đã chọn / placeholder) chính
+        là điều làm nó cố định — nằm trong nhánh nào thì nó biến mất ở hai
+        nhánh kia.
+
+        Khác `icon` của MỤC: cái đó đổi theo mục đang chọn. Khai cả hai thì
+        `triggerIcon` thắng, vì nhãn cố định mà nhảy theo mục thì hết cố định.
+      -->
+      @if (triggerIcon()) {
+        <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 text-body-subtle" />
+      }
+      @if (triggerLabel()) {
+        <span class="shrink-0 text-sm font-medium text-body">{{ triggerLabel() }}</span>
+      }
+
+      <!--
         Ô GÕ TÌM chỉ hiện khi danh sách ĐANG MỞ. Đóng lại thì hiện nhãn tĩnh —
         nếu để ô nhập luôn đó, người dùng tưởng gõ thẳng vào được, mà giá trị
         lại không đổi theo chữ họ gõ.
@@ -147,14 +165,14 @@
         } @else {
           <!-- Ô đóng hiện CẢ phần đầu của mục đang chọn, không chỉ chữ — đây
                là điểm khác của combobox reui so với ô chọn thường. -->
-          @if (selectedItem()?.icon) {
+          @if (selectedItem()?.icon && !triggerIcon()) {
             <ol-icon
               [name]="$any(selectedItem()).icon"
               size="sm"
               class="shrink-0"
               [class]="selectedItem()?.prefixClass || ''"
             />
-          } @else if (selectedItem()?.prefix) {
+          } @else if (selectedItem()?.prefix && !triggerIcon()) {
             <span
               class="shrink-0 text-2xs font-semibold tabular-nums"
               [class]="selectedItem()?.prefixClass || 'text-body-subtle'"

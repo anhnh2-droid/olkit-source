@@ -49,6 +49,8 @@
     [debounceMs]="$any(pgState()['debounceMs'])"
     [typeToSearchText]="$any(pgState()['typeToSearchText'])"
     [searchPosition]="$any(pgState()['searchPosition'])"
+    [triggerIcon]="$any(pgState()['triggerIcon'])"
+    [triggerLabel]="$any(pgState()['triggerLabel'])"
     [searchIcon]="$any(pgState()['searchIcon'])"
     [searchPrefix]="$any(pgState()['searchPrefix'])"
     [closeOnSelect]="$any(pgState()['closeOnSelect'])"
@@ -359,7 +361,72 @@
 </app-doc-example>
 
 <app-doc-example
-  title="13. Bảy sự kiện"
+  title="13. Nhãn cố định trên ô đóng"
+  description="triggerLabel và triggerIcon LUÔN hiện, dù đã chọn hay chưa — chỉ phần giá trị bên phải mới đổi. Khác icon của mục: cái đó đổi theo mục đang chọn. Dùng khi ô chọn có một nghĩa cố định: Khối, Ngày thi, Người phụ trách."
+  [htmlCode]="nhanCoDinhHtml"
+  [tsCode]="nhanCoDinhTs"
+>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-44">
+      <ol-select
+        triggerLabel="Khối:"
+        [options]="dsKhoi"
+        [(value)]="khoiDaChon"
+        [clearable]="false"
+      />
+    </div>
+    <div class="w-60">
+      <ol-select
+        triggerIcon="lucide:calendar"
+        triggerLabel="Ngày thi"
+        [options]="dsNgay"
+        [(value)]="ngayThi"
+        placeholder="Chọn ngày..."
+      />
+    </div>
+    <div class="w-64">
+      <ol-select
+        triggerIcon="lucide:user"
+        [options]="dsNguoi"
+        [(value)]="nguoiPhuTrach"
+        placeholder="Chưa giao ai"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="14. Nhãn cố định + ô tìm trong panel"
+  description='Ghép triggerLabel với searchPosition="panel": ô đóng giữ nhãn cố định, ô tìm nằm ở đầu danh sách với icon riêng. Ba icon trong một ô hoàn toàn độc lập — triggerIcon (ô đóng), searchIcon (ô tìm), icon của từng mục.'
+  [htmlCode]="nhanCoTimHtml"
+>
+  <div class="flex flex-wrap items-start gap-4">
+    <div class="w-52">
+      <ol-select
+        triggerLabel="Khối:"
+        [options]="dsKhoiDai"
+        [(value)]="khoiCoTim"
+        searchPosition="panel"
+        [clearable]="false"
+        helperText="8 mục — gõ để lọc"
+      />
+    </div>
+    <div class="w-72">
+      <ol-select
+        triggerIcon="lucide:user"
+        triggerLabel="Phụ trách"
+        [options]="dsNguoi"
+        [(value)]="gvCoTim"
+        searchPosition="panel"
+        searchPlaceholder="Tìm giáo viên..."
+        helperText="triggerIcon và searchIcon là hai icon khác nhau"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="15. Bảy sự kiện"
   description="Thao tác vào ô chọn bên trái để xem sự kiện chạy về bên phải. (added) và (removed) chỉ phát khi multiple bật."
   [htmlCode]="sukienHtml"
 >

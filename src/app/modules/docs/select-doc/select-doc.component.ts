@@ -124,6 +124,20 @@ export class SelectDocComponent {
       hint: 'inline: ô tìm thay chỗ nhãn · panel: ô tìm ở đầu danh sách',
     },
     {
+      name: 'triggerIcon',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: 'Icon CỐ ĐỊNH của ô đóng — luôn hiện, không đổi theo mục',
+    },
+    {
+      name: 'triggerLabel',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: 'Nhãn CỐ ĐỊNH trước giá trị, ví dụ "Khối:"',
+    },
+    {
       name: 'searchIcon',
       type: 'text',
       value: 'magnifer',
@@ -319,7 +333,42 @@ export class SelectDocComponent {
   readonly monLocIcon = signal<string>('');
   readonly monLocChu = signal<string>('');
 
-  // ── 13. Theo dõi sự kiện ─────────────────────────────────────────
+  // ── 13. Nhãn cố định trên ô đóng ─────────────────────────────────
+  readonly khoiDaChon = signal<string>('10');
+  readonly dsKhoi = [
+    { label: 'Khối 10', value: '10' },
+    { label: 'Khối 11', value: '11' },
+    { label: 'Khối 12', value: '12' },
+  ];
+
+  readonly ngayThi = signal<string>('');
+  readonly dsNgay = [
+    { label: '12/09/2026', value: '2026-09-12' },
+    { label: '13/09/2026', value: '2026-09-13' },
+    { label: '14/09/2026', value: '2026-09-14' },
+  ];
+
+  readonly nguoiPhuTrach = signal<string>('');
+  readonly dsNguoi = [
+    { label: 'Ngô Hoàng Giang', value: 'giang' },
+    { label: 'Trần Minh Nhật', value: 'nhat' },
+    { label: 'Lê Hoàng Lan', value: 'lan' },
+  ];
+
+  readonly khoiCoTim = signal<string>('10');
+  readonly dsKhoiDai = [
+    { label: 'Khối 10', value: '10' },
+    { label: 'Khối 11', value: '11' },
+    { label: 'Khối 12', value: '12' },
+    { label: 'Ôn thi THPT', value: 'thpt' },
+    { label: 'Ôn thi ĐGNL', value: 'dgnl' },
+    { label: 'Ôn thi ĐGTD', value: 'dgtd' },
+    { label: 'IELTS', value: 'ielts' },
+    { label: 'TOEIC', value: 'toeic' },
+  ];
+  readonly gvCoTim = signal<string>('giang');
+
+  // ── 14. Theo dõi sự kiện ─────────────────────────────────────────
   readonly monTheoDoi = signal<string>('');
   readonly nhatKy = signal<string[]>([]);
 
@@ -508,6 +557,53 @@ readonly dsLopCoMa = [
      Nó KHÔNG ăn theo icon của mục đang chọn: đây là icon của việc TÌM. -->
 <ol-select searchPosition="panel" searchIcon="lucide:list-filter" … />
 <ol-select searchPosition="panel" searchIcon="" searchPrefix="Lọc:" … />`;
+
+  readonly nhanCoDinhHtml = `<!-- triggerLabel: nhãn CỐ ĐỊNH, luôn hiện dù đã chọn hay chưa.
+     Chỉ phần giá trị bên phải mới đổi. -->
+<ol-select triggerLabel="Khối:" [options]="dsKhoi" [(value)]="khoi" />
+
+<!-- triggerIcon: icon cố định, cùng nguyên tắc -->
+<ol-select
+  triggerIcon="lucide:calendar"
+  triggerLabel="Ngày thi"
+  [options]="dsNgay"
+  [(value)]="ngay"
+  placeholder="Chọn ngày..."
+/>`;
+
+  readonly nhanCoDinhTs = `readonly khoi = signal<string>('10');
+readonly dsKhoi = [
+  { label: 'Khối 10', value: '10' },
+  { label: 'Khối 11', value: '11' },
+];
+
+// triggerIcon/triggerLabel KHÁC icon của mục:
+//   icon của mục   -> đổi theo mục đang chọn
+//   triggerIcon    -> đứng yên, không đổi
+// Khai cả hai thì triggerIcon thắng.`;
+
+  readonly nhanCoTimHtml = `<!-- Nhãn cố định GHÉP với ô tìm trong panel:
+     ô đóng giữ "Khối: Khối 10", ô tìm nằm dưới với icon kính lúp riêng. -->
+<ol-select
+  triggerLabel="Khối:"
+  [options]="dsKhoiDai"
+  [(value)]="khoi"
+  searchPosition="panel"
+  [clearable]="false"
+/>
+
+<!-- Ba icon ĐỘC LẬP nhau trong cùng một ô:
+       triggerIcon  icon cố định của ô đóng   (lucide:user)
+       searchIcon   icon của ô tìm            (magnifer)
+       icon của mục icon từng dòng             -->
+<ol-select
+  triggerIcon="lucide:user"
+  triggerLabel="Phụ trách"
+  [options]="dsNguoi"
+  [(value)]="gv"
+  searchPosition="panel"
+  searchPlaceholder="Tìm giáo viên..."
+/>`;
 
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [
@@ -714,6 +810,20 @@ readonly dsLopCoMa = [
       default: "'inline'",
       description:
         '`inline` đặt ô tìm thay chỗ nhãn trên ô đóng (mặc định). `panel` đặt ô tìm ở đầu danh sách, ô đóng vẫn hiện nhãn đang chọn.',
+    },
+    {
+      name: 'triggerIcon',
+      type: 'string',
+      default: "''",
+      description:
+        'Icon CỐ ĐỊNH của ô đóng — luôn hiện dù đã chọn hay chưa. Khác `icon` của mục (cái đó đổi theo mục đang chọn). Khai cả hai thì `triggerIcon` thắng.',
+    },
+    {
+      name: 'triggerLabel',
+      type: 'string',
+      default: "''",
+      description:
+        'Nhãn CỐ ĐỊNH đứng trước giá trị trong ô đóng, ví dụ `Khối:`. Luôn hiện như `triggerIcon`; chỉ phần giá trị bên phải mới đổi.',
     },
     {
       name: 'searchIcon',

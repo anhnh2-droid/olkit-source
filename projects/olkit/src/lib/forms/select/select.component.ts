@@ -222,6 +222,25 @@ export class OlSelect implements ControlValueAccessor {
    */
   readonly searchPrefix = input<string>('');
 
+  /**
+   * Icon CỐ ĐỊNH của ô đóng — luôn hiện, dù đã chọn hay chưa.
+   *
+   * KHÁC `icon` của mục: cái đó đổi theo mục đang chọn, cái này đứng yên.
+   * Dùng khi ô chọn có một nghĩa cố định — `🗓 Ngày thi`, `👤 Người phụ
+   * trách` — và chỉ phần GIÁ TRỊ bên phải đổi. Đây là lối reui dùng cho
+   * `Set start` · `Add label` · `No assignee`.
+   *
+   * Khai cả `triggerIcon` và `icon` của mục thì `triggerIcon` thắng: nhãn cố
+   * định không được nhảy theo mục, nếu không nó hết cố định.
+   */
+  readonly triggerIcon = input<string>('');
+
+  /**
+   * Nhãn CỐ ĐỊNH đứng trước giá trị trong ô đóng — luôn hiện như
+   * `triggerIcon`. Đặt tên qua input, người dùng cuối không sửa.
+   */
+  readonly triggerLabel = input<string>('');
+
   // ── Lọc từ xa ────────────────────────────────────────────────────
   /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
   readonly remoteSearch = input<boolean>(false);
@@ -595,6 +614,22 @@ export class OlSelect implements ControlValueAccessor {
   /** Chỉ các dòng CHỌN ĐƯỢC — bàn phím chạy trên danh sách này. */
   readonly selectableItems = computed(() => this.filteredOptions());
 
+  /**
+   * Chỉ số của mục ĐANG CHỌN trong danh sách đã lọc — điểm nhảy tới khi mở
+   * panel. Chưa chọn gì, hoặc mục đang chọn đã bị lọc/ẩn mất, thì về mục đầu.
+   *
+   * Đa chọn: lấy mục chọn ĐẦU TIÊN còn nhìn thấy. `hideSelected` ẩn hết mục
+   * đã chọn nên ở đó luôn rơi về 0 — đúng, vì không còn mục nào để nhảy tới.
+   */
+  private chiSoMucDangChon(): number {
+    const ds = this.selectableItems();
+    if (!ds.length) return -1;
+    const daChon = this.selectedValues();
+    if (!daChon.length) return 0;
+    const i = ds.findIndex((item) => daChon.some((v) => this.bangNhau(v, this.getItemValue(item))));
+    return i >= 0 ? i : 0;
+  }
+
   // ── Cuộn ảo ──────────────────────────────────────────────────────
   /**
    * Khoảng dòng thật sự được vẽ. Nguyên lý lấy từ `ng-select`:
@@ -647,7 +682,16 @@ export class OlSelect implements ControlValueAccessor {
   mo(): void {
     if (this.disabled() || this.readonly()) return;
     this.isOpen.set(true);
-    this.activeIndex.set(this.selectableItems().length ? 0 : -1);
+
+    // Mở panel thì nhảy tới MỤC ĐANG CHỌN, không phải mục đầu.
+    //
+    // Bản cũ luôn đặt `0`, nên đang chọn "Hoá học" mà mở ra lại thấy "Toán
+    // học" tô sáng — người dùng tưởng mình đang ở mục đó, bấm Enter là chọn
+    // nhầm. Đo trên `/select` ngày 2026-09-18: chọn "Hoá học" rồi mở lại,
+    // nền xám nằm ở "Toán học" trong khi dấu ✓ ở "Hoá học".
+    //
+    // Đa chọn thì nhảy tới mục chọn ĐẦU TIÊN; chưa chọn gì thì về mục đầu.
+    this.activeIndex.set(this.chiSoMucDangChon());
 
     // `searchPosition="panel"`: ô tìm nằm trong panel nên phải CHỦ ĐỘNG đưa
     // focus vào, không thì người dùng gõ mà chữ không vào đâu cả. Lối
@@ -658,6 +702,12 @@ export class OlSelect implements ControlValueAccessor {
     if (this.searchable() && this.searchPosition() === 'panel') {
       setTimeout(() => this.oTimPanel()?.nativeElement?.focus());
     }
+
+    // Kéo mục đang chọn vào TẦM NHÌN. Đánh dấu thôi chưa đủ: danh sách dài
+    // thì mục đó nằm ngoài khung, người dùng vẫn thấy đầu danh sách.
+    // `setTimeout` vì `@if (isOpen())` chưa dựng xong panel ở thời điểm này.
+    const i = this.activeIndex();
+    if (i >= 0) setTimeout(() => this.cuonToiMuc(i));
   }
 
   dong(): void {

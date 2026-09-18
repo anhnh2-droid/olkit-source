@@ -32,6 +32,7 @@ import { OlSelect, SelectOption } from './select.component';
       [searchable]="choTim()"
       [searchIcon]="iconTim()"
       [searchPrefix]="chuTim()"
+      [hideSelected]="anDaChon()"
     />
   `,
 })
@@ -48,6 +49,7 @@ class Host {
   choTim = signal(true);
   iconTim = signal('magnifer');
   chuTim = signal('');
+  anDaChon = signal(false);
 }
 
 describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
@@ -350,6 +352,89 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     f.componentInstance.val.set('');
     f.detectChanges();
     expect(cmp.hasValue(), 'chuỗi rỗng').toBe(false);
+  });
+
+  // ── 6. mở panel thì nhảy tới MỤC ĐANG CHỌN ─────────────────────────
+  /**
+   * Bản cũ luôn đặt `activeIndex = 0` khi mở, nên đang chọn "Hoá" mà mở ra
+   * lại thấy mục ĐẦU tô sáng — người dùng tưởng con trỏ đang ở đó, bấm Enter
+   * là chọn nhầm.
+   *
+   * Đo trên `/select` ngày 2026-09-18: chọn "Hoá học" rồi mở lại, nền xám
+   * `rgb(243,244,246)` nằm ở "Toán học" trong khi dấu ✓ ở "Hoá học".
+   */
+  it('mở panel thì đánh dấu MỤC ĐANG CHỌN, không phải mục đầu', () => {
+    // chọn mục thứ 3 (index 2) — KHÔNG phải mục đầu, nếu không test vô nghĩa
+    cmp.selectItem(f.componentInstance.opts()[2]);
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+
+    expect(cmp.activeIndex(), 'nhảy tới mục đang chọn').toBe(2);
+    const dd = oDong().getAttribute('aria-activedescendant');
+    const muc = dongMuc().find((o) => o.id === dd);
+    expect(muc?.textContent?.trim()).toContain('Hoá');
+    // và mục đó đúng là mục MANG dấu chọn
+    expect(muc?.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('chưa chọn gì thì về mục ĐẦU — đối chứng cho ca trên', () => {
+    f.componentInstance.val.set(null);
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(cmp.activeIndex()).toBe(0);
+  });
+
+  /**
+   * Đa chọn: nhảy tới mục chọn ĐẦU TIÊN còn nhìn thấy.
+   */
+  it('đa chọn thì nhảy tới mục chọn đầu tiên', () => {
+    f.componentInstance.multi.set(true);
+    f.componentInstance.val.set(['hoa', 'tron']); // mục index 2 và 3
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(cmp.activeIndex()).toBe(2);
+  });
+
+  /**
+   * Lọc xong thì chỉ số cũ không còn đúng — phải tính lại trên danh sách ĐÃ
+   * LỌC, không dùng chỉ số trong `options` gốc.
+   */
+  /**
+   * Chỉ số phải tính trên danh sách ĐÃ LỌC, không phải `options` gốc.
+   *
+   * Dùng `hideSelected` để hai danh sách LỆCH NHAU — không lệch thì phép so
+   * vô nghĩa (đã tự mắc: tiêm lỗi `options()` thay `selectableItems()` mà
+   * test vẫn xanh vì hai mảng trùng nhau).
+   */
+  it('chỉ số tính trên danh sách ĐÃ LỌC, không phải options gốc', () => {
+    // Dựng ca mà hai cách cho KẾT QUẢ KHÁC NHAU, nếu không thì tiêm lỗi vẫn
+    // xanh (đã tự mắc hai lần: `hideSelected` ẩn hết mục chọn -> cả hai cách
+    // đều ra 0, không phân biệt được).
+    //
+    // Lọc còn 2 mục cuối: 'Hoá' ở index 2 trong `options` gốc nhưng index 0
+    // trong danh sách đã lọc.
+    cmp.selectItem(f.componentInstance.opts()[2]); // chọn 'Hoá'
+    f.detectChanges();
+    cmp.mo();
+    cmp.onSearchInput('o'); // 'Hoá' và 'Trơn' khớp, 'Toán' cũng khớp
+    f.detectChanges();
+
+    const ds = cmp.selectableItems();
+    const iTrongLoc = ds.findIndex((o) => o['value'] === 'hoa');
+    const iTrongGoc = f.componentInstance.opts().findIndex((o) => o.value === 'hoa');
+    // đối chứng dương: hai chỉ số PHẢI khác nhau, không thì phép so vô nghĩa
+    expect(iTrongLoc, 'chỉ số trong danh sách lọc').not.toBe(iTrongGoc);
+
+    // mở lại trong lúc đang lọc: phải lấy chỉ số của danh sách LỌC
+    cmp.isOpen.set(false);
+    cmp.isOpen.set(true);
+    cmp.activeIndex.set(-1);
+    (cmp as unknown as { mo: () => void }).mo();
+    f.detectChanges();
+    expect(cmp.activeIndex()).toBe(iTrongLoc);
   });
 
   it('tắt searchable thì KHÔNG có ô tìm ở cả hai lối', () => {
