@@ -235,7 +235,62 @@
 </app-doc-example>
 
 <app-doc-example
-  title="8. Bảy sự kiện"
+  title="8. Chip khoá — chọn được, không bỏ được"
+  description="Đặt locked: true trên mục dữ liệu. Chip mất nút gỡ, đổi sang màu trung tính kèm icon ổ khoá, và Backspace cũng không gỡ được. Nút xoá tất cả giữ lại mục khoá; khi chỉ còn mục khoá thì nút đó biến mất."
+  [htmlCode]="khoaHtml"
+  [tsCode]="khoaTs"
+>
+  <div class="max-w-sm">
+    <ol-select
+      label="Thành viên lớp"
+      [options]="dsThanhVien"
+      [(value)]="thanhVien"
+      [multiple]="true"
+      placeholder="Chọn thành viên..."
+      helperText="Chủ nhiệm là thành viên bắt buộc, không gỡ được"
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="9. Tạo giá trị mới"
+  description="allowCreate cho gõ tên chưa có rồi Enter. Còn mục khớp thì Enter vẫn CHỌN mục đó — tạo mới chỉ là đường lui. Component không tự ghi vào [options]; nghe (added) để tự lưu."
+  [htmlCode]="taoHtml"
+  [tsCode]="taoTs"
+>
+  <div class="max-w-sm">
+    <ol-select
+      label="Thẻ từ khoá"
+      [options]="dsTheGoiY"
+      [(value)]="theTuKhoa"
+      [multiple]="true"
+      [allowCreate]="true"
+      createText='Tạo thẻ "{term}"'
+      placeholder="Gõ tên thẻ mới rồi Enter..."
+      helperText="Đang có {{ theTuKhoa().length }} thẻ. Thử gõ một tên chưa có."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="10. Đường ngăn giữa nhóm"
+  description="groupSeparator kẻ một đường mảnh giữa các nhóm. Không kẻ trước nhóm đầu — ở đó không có gì để ngăn."
+  [htmlCode]="nganHtml"
+>
+  <div class="max-w-sm">
+    <ol-select
+      label="Môn theo khối"
+      [options]="dsTheoNhom"
+      [(value)]="monCoNgan"
+      groupBy="nhom"
+      [groupSeparator]="true"
+      placeholder="Chọn môn..."
+    />
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="11. Bảy sự kiện"
   description="Thao tác vào ô chọn bên trái để xem sự kiện chạy về bên phải. (added) và (removed) chỉ phát khi multiple bật."
   [htmlCode]="sukienHtml"
 >

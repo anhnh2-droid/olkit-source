@@ -87,11 +87,23 @@
         @for (val of selectedValues(); track val) {
           <!-- `h-6` cố định: để thẻ co theo chữ thì mỗi thẻ cao một kiểu và ô
                bị đẩy theo thẻ cao nhất. Cùng cách đã chốt ở `ol-autocomplete`. -->
+          <!-- Chip khoá dùng bảng màu TRUNG TÍNH: mất nút × là dấu hiệu quá
+               nhẹ, người dùng tưởng nút chưa hiện. Đổi màu cho thấy ngay đây
+               là loại chip khác. -->
           <span
-            class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-brand-subtle bg-brand-softer px-2 text-xs font-medium text-fg-brand-strong"
+            class="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium"
+            [class.border-brand-subtle]="!isLocked(val)"
+            [class.bg-brand-softer]="!isLocked(val)"
+            [class.text-fg-brand-strong]="!isLocked(val)"
+            [class.border-default]="isLocked(val)"
+            [class.bg-neutral-tertiary]="isLocked(val)"
+            [class.text-body]="isLocked(val)"
           >
+            @if (isLocked(val)) {
+              <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
+            }
             <span>{{ getDisplayLabel(val) }}</span>
-            @if (!disabled() && !readonly()) {
+            @if (!disabled() && !readonly() && !isLocked(val)) {
               <button
                 type="button"
                 (click)="removeValue(val, $event)"
@@ -160,7 +172,7 @@
       <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
-        } @else if (clearable() && hasValue() && !disabled() && !readonly()) {
+        } @else if (clearable() && coTheXoa() && !disabled() && !readonly()) {
           <button
             type="button"
             (click)="clear($event)"
@@ -213,7 +225,19 @@
                chưa tìm gì cả. Cùng lối `typeToSearchText` của ng-select. -->
           <div class="p-3 text-center text-sm text-body-subtle">{{ typeToSearchText() }}</div>
         } @else if (rows().length === 0) {
-          <div class="p-3 text-center text-sm text-body-subtle">{{ emptyText() }}</div>
+          <div class="p-3 text-center text-sm text-body-subtle">
+            <p>{{ emptyText() }}</p>
+            @if (coTheTao()) {
+              <button
+                type="button"
+                (click)="taoMuc()"
+                class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
+              >
+                <ol-icon name="plus" size="xs" />
+                <span>{{ createLabel() }}</span>
+              </button>
+            }
+          </div>
         } @else {
           <!-- Đệm trên: giữ thanh cuộn dài đúng như khi vẽ hết danh sách. -->
           @if (viewport().dauPad > 0) {
@@ -222,6 +246,12 @@
 
           @for (row of viewport().rows; track row.loai + '-' + row.chiSo + '-' + row.ten) {
             @if (row.loai === 'nhom') {
+              <!-- `dauTien` tính khi dựng danh sách, KHÔNG dùng `$first` của
+                   `@for`: khi `virtualScroll` bật, `$first` là dòng đầu của
+                   khung nhìn nên cuộn xuống là mất đường ngăn. -->
+              @if (groupSeparator() && !row.dauTien) {
+                <div role="presentation" class="my-1 border-t border-default-subtle"></div>
+              }
               <div
                 role="presentation"
                 class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
@@ -279,6 +309,22 @@
           <!-- Đệm dưới — xem lý do ở đệm trên. -->
           @if (viewport().cuoiPad > 0) {
             <div [style.height.px]="viewport().cuoiPad" aria-hidden="true"></div>
+          }
+
+          <!-- Danh sách CÒN mục nhưng chữ đang gõ chưa trùng nhãn nào: vẫn phải
+               cho tạo. Ví dụ đã có "Toán 10" mà người dùng gõ "Toán 11" —
+               nhánh rỗng ở trên không chạy vì bộ lọc vẫn ra một mục. -->
+          @if (coTheTao()) {
+            <div class="mt-1 border-t border-default-subtle p-2">
+              <button
+                type="button"
+                (click)="taoMuc()"
+                class="inline-flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-softer"
+              >
+                <ol-icon name="plus" size="xs" class="shrink-0" />
+                <span class="truncate">{{ createLabel() }}</span>
+              </button>
+            </div>
           }
         }
       </div>

@@ -748,40 +748,30 @@
   </div>
 </app-doc-example>
 
+<!-- `ol-select` có TRANG RIÊNG `/select` với 11 ví dụ và bảng API đủ 43 mục.
+     Giữ bảng API thứ hai ở đây thì nơi nào cũng có thể lạc hậu — đã xảy ra
+     ngay lần thêm ba input `allowCreate` · `createText` · `groupSeparator`. -->
 <app-doc-example
-  title="Ô chọn (ol-select) — ba cỡ"
-  description="Ô chọn một giá trị từ danh sách. Ba cỡ sm · base · lg khác nhau ở chiều cao và cỡ chữ; danh sách đi qua input options dạng { label, value }."
-  [htmlCode]="selectDropdownCode"
-  [tsCode]="selectDropdownTs"
+  title="Ô chọn (ol-select)"
+  description="Ô chọn dạng combobox: tìm trong danh sách, chọn nhiều, gom nhóm, cuộn ảo danh sách nghìn mục, tìm từ máy chủ. Xem trang riêng /select để có đủ ví dụ và bảng API."
 >
   <div class="flex max-w-xl flex-col gap-4 py-2">
     <ol-select
-      label="Khối thi (sm)"
-      size="sm"
+      label="Khối thi"
       [(value)]="khoiThi"
       [options]="[
         { label: 'Khối A00 (Toán, Lý, Hoá)', value: 'A00' },
         { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' },
       ]"
+      helperText="Ba cỡ, chọn nhiều, gom nhóm… xem đầy đủ ở /select"
     />
-    <ol-select
-      label="Mục tiêu điểm số (base)"
-      [(value)]="mucTieu"
-      [options]="[
-        { label: 'Mục tiêu 8+ điểm', value: '8' },
-        { label: 'Mục tiêu 9+ điểm', value: '9' },
-      ]"
-      helperText="Cỡ base là mặc định."
-    />
-    <ol-select
-      label="Hình thức học (lg)"
-      size="lg"
-      [(value)]="hinhThuc"
-      [options]="[
-        { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
-        { label: 'Kèm 1-1 cùng gia sư', value: '1on1' },
-      ]"
-    />
+    <a
+      routerLink="/select"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-fg-brand hover:underline"
+    >
+      <span>Xem tài liệu đầy đủ của ol-select</span>
+      <ol-icon name="lucide:arrow-right" size="xs" />
+    </a>
   </div>
 </app-doc-example>
 
@@ -848,15 +838,6 @@
     />
 
     <app-doc-api-table componentName="OlInput (ol-input)" [properties]="inputApiProperties" />
-  </div>
-
-  <div>
-    <h2 class="text-xl font-bold text-heading mb-4">Select API Reference</h2>
-    <app-doc-api-table
-      componentName="OlSelect (ol-select)"
-      [properties]="selectApiProperties"
-      [events]="selectApiEvents"
-    />
   </div>
 
   <div>

@@ -34,6 +34,15 @@ export interface SelectOption {
   label: string;
   value: any;
   disabled?: boolean;
+  /**
+   * Chip của mục này KHÔNG có nút gỡ, và Backspace cũng không gỡ được.
+   *
+   * Khác `disabled`: `disabled` chặn CHỌN mục, `locked` cho chọn nhưng không
+   * cho bỏ. Dùng cho thành viên bắt buộc, nhãn hệ thống, phân loại chỉ đọc.
+   * Nơi gọi vẫn gỡ được bằng cách ghi thẳng vào `value` — đây là ràng buộc ở
+   * giao diện, không phải ở dữ liệu.
+   */
+  locked?: boolean;
   [key: string]: any;
 }
 
@@ -44,6 +53,8 @@ interface Dong {
   item?: any;
   /** Chỉ số trong danh sách MỤC (bỏ qua tiêu đề) — dùng cho bàn phím và aria. */
   chiSo: number;
+  /** Chỉ ở dòng `nhom`: đây có phải nhóm ĐẦU TIÊN không (để không kẻ đường ngăn thừa). */
+  dauTien?: boolean;
 }
 
 let nextSelectId = 0;
@@ -144,6 +155,21 @@ export class OlSelect implements ControlValueAccessor {
 
   /** Ẩn mục đã chọn khỏi danh sách (chỉ có nghĩa ở chế độ đa chọn). */
   readonly hideSelected = input<boolean>(false);
+
+  /**
+   * Cho tạo giá trị chưa có trong `options`: gõ rồi bấm nút thêm, hoặc Enter
+   * khi không có mục nào đang được chọn bằng bàn phím.
+   *
+   * Cùng tên và cùng ý nghĩa với `allowCreate` của `ol-autocomplete` — đừng
+   * đặt tên khác cho cùng một khái niệm.
+   */
+  readonly allowCreate = input<boolean>(false);
+
+  /** Mẫu chữ trên nút tạo mới; `{term}` thay bằng chữ người dùng đang gõ. */
+  readonly createText = input<string>('Thêm mới: {term}');
+
+  /** Kẻ một đường ngăn giữa các nhóm (chỉ có nghĩa khi `groupBy` bật). */
+  readonly groupSeparator = input<boolean>(false);
 
   // ── Lọc từ xa ────────────────────────────────────────────────────
   /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
@@ -352,6 +378,61 @@ export class OlSelect implements ControlValueAccessor {
 
   readonly hasValue = computed(() => this.selectedValues().length > 0);
 
+  /**
+   * Có mục nào xoá được không — nút "xoá tất cả" neo vào đây chứ không vào
+   * `hasValue()`. Khi mọi mục đã chọn đều `locked`, nút hiện mà bấm không làm
+   * gì: nút chết còn khó hiểu hơn là không có nút.
+   */
+  readonly coTheXoa = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
+
+  /**
+   * Có hiện lối tạo mục mới không.
+   *
+   * Đòi chữ đang gõ KHÔNG trùng nhãn nào đã có (so không phân biệt hoa
+   * thường): còn mục khớp thì người dùng nên chọn mục đó, hiện thêm nút "tạo
+   * mới" cùng tên chỉ làm họ tạo ra bản trùng.
+   */
+  readonly coTheTao = computed(() => {
+    if (!this.allowCreate()) return false;
+    const q = (this.searchQuery() ?? '').trim();
+    if (!q) return false;
+    const thuong = q.toLowerCase();
+    return !this.options().some(
+      (o) => (this.getItemLabel(o) ?? '').trim().toLowerCase() === thuong,
+    );
+  });
+
+  /** Chữ trên nút tạo mới, đã thay `{term}`. */
+  readonly createLabel = computed(() =>
+    this.createText().replace('{term}', (this.searchQuery() ?? '').trim()),
+  );
+
+  /**
+   * Tạo một mục từ chữ đang gõ rồi chọn luôn.
+   *
+   * KHÔNG tự thêm vào `options` — mảng đó thuộc về nơi gọi, component ghi vào
+   * là sửa dữ liệu của người khác. Chỉ đặt giá trị và phát `added`; nơi gọi
+   * nghe `added` rồi tự quyết có đưa vào danh sách hay không.
+   */
+  taoMuc(): void {
+    if (!this.coTheTao() || this.disabled() || this.readonly()) return;
+    const val = (this.searchQuery() ?? '').trim();
+
+    if (this.multiple()) {
+      const hienTai = [...this.selectedValues()];
+      if (hienTai.some((v) => this.bangNhau(v, val))) return;
+      const tran = this.safeMaxSelected();
+      if (tran > 0 && hienTai.length >= tran) return;
+      hienTai.push(val);
+      this.datGiaTri(hienTai);
+    } else {
+      this.datGiaTri(val);
+    }
+    this.added.emit(val);
+    this.searchQuery.set('');
+    if (this.nenDong()) this.dong();
+  }
+
   // ── Lọc ──────────────────────────────────────────────────────────
   readonly waitingForTerm = computed(
     () => this.remoteSearch() && (this.searchQuery() ?? '').trim().length < this.safeMinTerm(),
@@ -399,7 +480,12 @@ export class OlSelect implements ControlValueAccessor {
       if (khoa) {
         const ten = `${item?.[khoa] ?? ''}`;
         if (ten && ten !== nhomTruoc) {
-          ra.push({ loai: 'nhom', ten, chiSo: -1 });
+          // `dauTien` để template biết có kẻ đường ngăn phía trên hay không:
+          // nhóm ĐẦU không có gì ở trên để ngăn, kẻ vào là thừa một vạch sát
+          // mép panel. Tính ở đây chứ không dùng `$first` của `@for` — khi
+          // `virtualScroll` bật, `$first` là dòng đầu của KHUNG NHÌN chứ không
+          // phải của cả danh sách.
+          ra.push({ loai: 'nhom', ten, chiSo: -1, dauTien: nhomTruoc === null });
           nhomTruoc = ten;
         }
       }
@@ -521,6 +607,10 @@ export class OlSelect implements ControlValueAccessor {
       const idx = hienTai.findIndex((v) => this.bangNhau(v, val));
 
       if (idx >= 0) {
+        // Bấm lại mục ĐÃ chọn là bỏ chọn — nhưng mục khoá thì không. Thiếu
+        // nhánh này thì `locked` chỉ chặn được chip, người dùng vẫn bấm vào
+        // dòng trong danh sách để gỡ.
+        if (item?.['locked']) return;
         hienTai.splice(idx, 1);
         this.datGiaTri(hienTai);
         this.removed.emit(val);
@@ -542,9 +632,22 @@ export class OlSelect implements ControlValueAccessor {
     else this.searchQuery.set('');
   }
 
+  /**
+   * Mục này có bị khoá không gỡ không.
+   *
+   * Chặn ở ĐÂY chứ không chỉ ẩn nút × trong template: Backspace cũng gọi
+   * `removeValue`, ẩn nút mà không chặn hàm thì gõ Backspace vẫn gỡ được —
+   * khoá chỉ có tác dụng với chuột.
+   */
+  isLocked(val: any): boolean {
+    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    return !!found?.['locked'];
+  }
+
   removeValue(val: any, e: Event): void {
     e.stopPropagation();
     if (this.disabled() || this.readonly()) return;
+    if (this.isLocked(val)) return;
     const con = this.selectedValues().filter((v) => !this.bangNhau(v, val));
     this.datGiaTri(this.multiple() ? con : null);
     this.removed.emit(val);
@@ -553,7 +656,10 @@ export class OlSelect implements ControlValueAccessor {
   clear(e: Event): void {
     e.stopPropagation();
     if (this.disabled() || this.readonly()) return;
-    this.datGiaTri(this.multiple() ? [] : null);
+    // GIỮ LẠI mục khoá — nút "xoá tất cả" mà gỡ được chúng thì `locked` vô
+    // nghĩa, người dùng chỉ cần bấm một nút là lách qua.
+    const giuLai = this.multiple() ? this.selectedValues().filter((v) => this.isLocked(v)) : [];
+    this.datGiaTri(this.multiple() ? giuLai : null);
     this.searchQuery.set('');
     this.cleared.emit();
   }
@@ -590,6 +696,10 @@ export class OlSelect implements ControlValueAccessor {
         {
           const item = ds[this.activeIndex()];
           if (item) this.selectItem(item);
+          // Không mục nào khớp mà `allowCreate` bật thì Enter tạo mục mới.
+          // Đặt SAU nhánh chọn: còn mục khớp thì Enter phải chọn mục đó, tạo
+          // mới chỉ là đường lui khi lọc ra rỗng.
+          else if (this.coTheTao()) this.taoMuc();
         }
         break;
       case 'Escape':

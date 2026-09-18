@@ -27,11 +27,13 @@ const TRANG_GOP = {
     'ol-checkbox-radio-form',
     'ol-checkbox-radio-group',
   ],
+  // `ol-select` ĐÃ RỜI khỏi đây (2026-09-18): nó có trang riêng `/select` với
+  // bảng API đủ 43 mục. Để lại trong nhóm này thì mọi input mới của nó bị báo
+  // là "forms-doc thiếu công bố", trong khi trang /select đã công bố đủ.
   'forms-doc': [
     'ol-input',
     'ol-input-counter',
     'ol-toggle-input',
-    'ol-select',
     'ol-textarea',
     'ol-label',
     'ol-helper',

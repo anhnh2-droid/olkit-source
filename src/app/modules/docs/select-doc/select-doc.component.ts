@@ -249,7 +249,27 @@ export class SelectDocComponent {
     },
   ];
 
-  // ── 8. Theo dõi sự kiện ──────────────────────────────────────────
+  // ── 8. Chip khoá ─────────────────────────────────────────────────
+  readonly thanhVien = signal<string[]>(['giang', 'nhat']);
+  readonly dsThanhVien = [
+    { label: 'Ngô Hoàng Giang (chủ nhiệm)', value: 'giang', locked: true },
+    { label: 'Trần Minh Nhật', value: 'nhat' },
+    { label: 'Lê Hoàng Lan', value: 'lan' },
+    { label: 'Phạm Thu Hà', value: 'ha' },
+  ];
+
+  // ── 9. Tạo giá trị mới ───────────────────────────────────────────
+  readonly theTuKhoa = signal<string[]>(['hinh-hoc']);
+  readonly dsTheGoiY = [
+    { label: 'Hình học', value: 'hinh-hoc' },
+    { label: 'Đại số', value: 'dai-so' },
+    { label: 'Giải tích', value: 'giai-tich' },
+  ];
+
+  // ── 10. Đường ngăn nhóm ──────────────────────────────────────────
+  readonly monCoNgan = signal<string>('');
+
+  // ── 11. Theo dõi sự kiện ─────────────────────────────────────────
   readonly monTheoDoi = signal<string>('');
   readonly nhatKy = signal<string[]>([]);
 
@@ -365,6 +385,49 @@ readonly dsMon = [
   (removed)="ghiNhatKy('removed', $event)"
   (cleared)="ghiNhatKy('cleared')"
   (selectionChange)="ghiNhatKy('selectionChange', $event)"
+/>`;
+
+  readonly khoaHtml = `<!-- locked: chip không có nút gỡ, Backspace cũng không gỡ được -->
+<ol-select
+  label="Thành viên lớp"
+  [options]="dsThanhVien"
+  [(value)]="thanhVien"
+  [multiple]="true"
+/>`;
+
+  readonly khoaTs = `readonly dsThanhVien = [
+  // \`locked\` KHÁC \`disabled\`: disabled chặn CHỌN, locked cho chọn
+  // nhưng không cho bỏ. Nút "xoá tất cả" cũng giữ lại mục khoá.
+  { label: 'Ngô Hoàng Giang (chủ nhiệm)', value: 'giang', locked: true },
+  { label: 'Trần Minh Nhật', value: 'nhat' },
+];`;
+
+  readonly taoHtml = `<!-- allowCreate: gõ tên chưa có rồi Enter, hoặc bấm nút thêm -->
+<ol-select
+  label="Thẻ từ khoá"
+  [options]="dsTheGoiY"
+  [(value)]="the"
+  [multiple]="true"
+  [allowCreate]="true"
+  createText='Tạo thẻ "{term}"'
+  (added)="themVaoKho($event)"
+/>`;
+
+  readonly taoTs = `themVaoKho(gt: string): void {
+  // Component KHÔNG tự ghi vào [options] — mảng đó thuộc về nơi gọi.
+  // Nghe (added) rồi tự quyết có lưu vào kho thẻ hay không.
+  if (!this.dsTheGoiY.some((t) => t.value === gt)) {
+    this.luuTheMoi(gt);
+  }
+}`;
+
+  readonly nganHtml = `<!-- groupSeparator: kẻ đường ngăn GIỮA các nhóm, không kẻ trước nhóm đầu -->
+<ol-select
+  label="Môn theo khối"
+  [options]="dsTheoNhom"
+  [(value)]="mon"
+  groupBy="nhom"
+  [groupSeparator]="true"
 />`;
 
   // ── Bảng API ─────────────────────────────────────────────────────
@@ -545,6 +608,26 @@ readonly dsMon = [
       type: 'string',
       default: "'Gõ để tìm kiếm...'",
       description: 'Chữ hiện khi `remoteSearch` bật mà chưa gõ đủ `minTermLength`.',
+    },
+    {
+      name: 'allowCreate',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Cho tạo giá trị chưa có trong `options`: gõ rồi Enter, hoặc bấm nút thêm. Component KHÔNG tự sửa `options` — nghe `(added)` để tự lưu.',
+    },
+    {
+      name: 'createText',
+      type: 'string',
+      default: "'Thêm mới: {term}'",
+      description: 'Mẫu chữ trên nút tạo mới. `{term}` thay bằng chữ đang gõ.',
+    },
+    {
+      name: 'groupSeparator',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Kẻ đường ngăn giữa các nhóm. Chỉ có nghĩa khi `groupBy` bật; không kẻ trước nhóm đầu.',
     },
     {
       name: 'virtualScroll',

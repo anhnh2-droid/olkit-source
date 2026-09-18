@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { form, FormField } from '@angular/forms/signals';
 import {
   OlInput,
@@ -47,6 +48,7 @@ import {
     OlCheckbox,
     OlButton,
     OlIcon,
+    RouterLink,
     OlLabel,
     OlHelper,
     OlAvatar,
@@ -200,11 +202,15 @@ export class FormsDocComponent {
    *  TRƯỚC 2026-09-16 không trang docs nào render — người dùng `@edmicro/olkit`
    *  không có cách nào biết chúng tồn tại. Mã mẫu thì đã viết sẵn từ lâu mà
    *  không demo nào nối vào. */
-  /** `ol-select` và `ol-textarea` KHÔNG có trang docs riêng và trước
-   *  2026-09-16 chỉ xuất hiện lồng trong demo "Form thực tế" — không ai thấy
-   *  được các cỡ, trạng thái hay hộp bình luận của chúng. Mã mẫu
-   *  `selectDropdownCode` (32 dòng) và `textareaCode` đã viết sẵn từ lâu mà
-   *  không demo nào nối vào. */
+  /** `ol-textarea` KHÔNG có trang docs riêng và trước 2026-09-16 chỉ xuất
+   *  hiện lồng trong demo "Form thực tế" — không ai thấy được các cỡ, trạng
+   *  thái hay hộp bình luận của nó. Mã mẫu `textareaCode` đã viết sẵn từ lâu
+   *  mà không demo nào nối vào.
+   *
+   *  `ol-select` ĐÃ TÁCH sang trang riêng `/select` (2026-09-18) với 11 ví dụ
+   *  và bảng API đủ 43 mục. Ở đây chỉ còn một demo dẫn đường — giữ bảng API
+   *  thứ hai thì nơi nào cũng có thể lạc hậu, đã xảy ra ngay lần thêm ba
+   *  input `allowCreate` · `createText` · `groupSeparator`. */
   /** Ba mã mẫu `inputIconsAddonsCode` · `addOnIconCode` · `phoneInputCode`
    *  đã viết sẵn nhưng không demo nào nối vào, và đo DOM thì nội dung chúng
    *  dạy CHƯA demo nào phủ: demo 3 có prefix mà không có icon trái, demo 4 có
@@ -218,8 +224,6 @@ export class FormsDocComponent {
   readonly soLuot = signal<number>(1);
 
   readonly khoiThi = signal<string>('A01');
-  readonly mucTieu = signal<string>('9');
-  readonly hinhThuc = signal<string>('online');
   readonly phanHoi = signal<string>('');
 
   readonly richContent = signal<string>(
@@ -542,52 +546,6 @@ export class MyComponent {
     this.isCopied.set(true);
     setTimeout(() => this.isCopied.set(false), 2000);
   }
-}`;
-
-  readonly selectDropdownCode = `<!-- Small Select -->
-<ol-select
-  label="Khối thi (Small)"
-  size="sm"
-  [options]="[
-    { label: 'Khối A00 (Toán, Lý, Hóa)', value: 'A00' },
-    { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' }
-  ]"
-  value="A01"
-/>
-
-<!-- Medium Select (Default) -->
-<ol-select
-  label="Mục tiêu điểm số (Medium)"
-  size="base"
-  [options]="[
-    { label: 'Mục tiêu 8+ điểm', value: '8' },
-    { label: 'Mục tiêu 9+ điểm (VIP)', value: '9' }
-  ]"
-  value="9"
-/>
-
-<!-- Large Select -->
-<ol-select
-  label="Hình thức học (Large)"
-  size="lg"
-  [options]="[
-    { label: 'Học trực tuyến Video + Đề thi', value: 'online' },
-    { label: 'Kèm 1-1 cùng gia sư', value: '1on1' }
-  ]"
-  value="online"
-/>`;
-
-  readonly selectDropdownTs = `import { Component, signal } from '@angular/core';
-import { OlSelect } from '@edmicro/olkit';
-
-@Component({
-  standalone: true,
-  imports: [OlSelect],
-  templateUrl: './my-component.html'
-})
-export class MyComponent {
-  selectedBlock = signal('A01');
-  targetScore = signal('9');
 }`;
 
   readonly textareaCode = `<!-- Standard Textarea -->
@@ -996,200 +954,6 @@ export class MyComponent {
       type: 'string',
       default: "''",
       description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
-    },
-  ];
-
-  readonly selectApiProperties: DocApiProperty[] = [
-    {
-      name: 'value',
-      type: 'model<any>',
-      default: 'null',
-      description: 'Giá trị tùy chọn đang được chọn.',
-    },
-    {
-      name: 'options',
-      type: 'input<any[]>',
-      default: '[]',
-      description: 'Danh sách các tùy chọn { label, value }.',
-    },
-    {
-      name: 'label',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tiêu đề nhãn phía trên dropdown.',
-    },
-    {
-      name: 'size',
-      type: "'sm' | 'base' | 'lg'",
-      default: "'base'",
-      description: 'Kích cỡ dropdown.',
-    },
-    {
-      name: 'disabled',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Vô hiệu hóa dropdown.',
-    },
-    {
-      name: 'placeholder',
-      type: 'input<string>',
-      default: "'Chọn...'",
-      description: 'Chữ mờ khi chưa chọn gì.',
-    },
-    {
-      name: 'multiple',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Cho chọn nhiều giá trị, hiện dạng thẻ bên trong ô.',
-    },
-    {
-      name: 'searchable',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiện ô gõ tìm khi danh sách mở. Tắt thì chỉ chọn bằng chuột/bàn phím.',
-    },
-    {
-      name: 'clearable',
-      type: 'input<boolean>',
-      default: 'true',
-      description: 'Hiện nút xoá trắng khi đã có giá trị.',
-    },
-    {
-      name: 'loading',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Hiện vòng quay thay nút xoá — dùng khi đang chờ API.',
-    },
-    {
-      name: 'readonly',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Chỉ đọc: vẫn hiện giá trị nhưng không mở được danh sách.',
-    },
-    {
-      name: 'labelKey',
-      type: 'input<string>',
-      default: "'label'",
-      description: 'Tên trường dùng làm nhãn hiển thị của mỗi mục.',
-    },
-    {
-      name: 'valueKey',
-      type: 'input<string>',
-      default: "'value'",
-      description: 'Tên trường dùng làm giá trị của mỗi mục.',
-    },
-    {
-      name: 'groupBy',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tên trường để gom mục thành nhóm, chèn tiêu đề giữa danh sách.',
-    },
-    {
-      name: 'emptyText',
-      type: 'input<string>',
-      default: "'Không tìm thấy kết quả phù hợp'",
-      description: 'Chữ hiện khi lọc xong không còn mục nào.',
-    },
-    {
-      name: 'searchPlaceholder',
-      type: 'input<string>',
-      default: "'Tìm kiếm...'",
-      description: 'Chữ mờ trong ô gõ tìm.',
-    },
-    {
-      name: 'maxSelectedItems',
-      type: 'input<number>',
-      default: '0',
-      description: 'Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn.',
-    },
-    {
-      name: 'closeOnSelect',
-      type: 'input<boolean | null>',
-      default: 'null',
-      description:
-        'Đóng danh sách ngay sau khi chọn. Để null thì đơn chọn đóng, đa chọn không đóng.',
-    },
-    {
-      name: 'hideSelected',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Ẩn mục đã chọn khỏi danh sách. Chỉ có nghĩa ở chế độ đa chọn.',
-    },
-    {
-      name: 'remoteSearch',
-      type: 'input<boolean>',
-      default: 'false',
-      description:
-        'Lọc TỪ XA. Bật thì component ngừng tự lọc options — nó chỉ phát (search) và hiển thị đúng những gì bạn truyền lại. Dùng khi danh sách đến từ API.',
-    },
-    {
-      name: 'minTermLength',
-      type: 'input<number>',
-      default: '0',
-      description: 'Số ký tự tối thiểu mới phát (search). Chưa đủ thì hiện typeToSearchText.',
-    },
-    {
-      name: 'debounceMs',
-      type: 'input<number>',
-      default: '300',
-      description: 'Chờ ngừng gõ bao lâu (ms) mới phát (search) — gõ 12 phím chỉ gọi API một lần.',
-    },
-    {
-      name: 'typeToSearchText',
-      type: 'input<string>',
-      default: "'Gõ để tìm kiếm...'",
-      description: 'Chữ hiện khi remoteSearch đang chờ đủ minTermLength.',
-    },
-    {
-      name: 'virtualScroll',
-      type: 'input<boolean>',
-      default: 'false',
-      description:
-        'Chỉ vẽ những mục trong tầm nhìn. Bật khi danh sách vài nghìn mục — vẽ hết thì trình duyệt đơ.',
-    },
-    {
-      name: 'itemHeight',
-      type: 'input<number>',
-      default: '40',
-      description:
-        'Chiều cao một dòng (px) khi bật virtualScroll. Phải khớp thật, sai là mục nhảy chỗ khi cuộn.',
-    },
-    {
-      name: 'appendTo',
-      type: "input<'body' | null>",
-      default: 'null',
-      description:
-        "Đặt 'body' để đẩy danh sách ra ngoài cây DOM của component. Cần khi ô chọn nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
-    },
-    {
-      name: 'bufferAmount',
-      type: 'input<number>',
-      default: '4',
-      description: 'Vẽ dư bao nhiêu dòng trên/dưới tầm nhìn cho đỡ giật khi cuộn.',
-    },
-  ];
-
-  readonly selectApiEvents: DocApiEvent[] = [
-    {
-      name: 'search',
-      type: 'output<string>',
-      description:
-        'Từ khoá vừa gõ, đã gỡ nảy theo debounceMs. Bắt sự kiện này để gọi API rồi truyền kết quả lại vào options.',
-    },
-    { name: 'opened', type: 'output<void>', description: 'Danh sách vừa mở.' },
-    { name: 'closed', type: 'output<void>', description: 'Danh sách vừa đóng.' },
-    { name: 'cleared', type: 'output<void>', description: 'Vừa bấm nút xoá trắng.' },
-    { name: 'added', type: 'output<any>', description: 'Một giá trị vừa được chọn thêm.' },
-    {
-      name: 'removed',
-      type: 'output<any>',
-      description: 'Một giá trị vừa bị gỡ — bấm nút xoá trên thẻ, hoặc bấm lại chính mục đã chọn.',
-    },
-    {
-      name: 'selectionChange',
-      type: 'output<any>',
-      description:
-        'Giá trị SAU MỖI thay đổi, dù thêm, gỡ hay xoá trắng. Dùng khi chỉ cần kết quả cuối.',
     },
   ];
 
