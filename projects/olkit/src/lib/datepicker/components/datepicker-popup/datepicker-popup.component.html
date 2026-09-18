@@ -1,5 +1,21 @@
+<!--
+  Chặn chiều DỌC, đối xứng với `flex-wrap` lo chiều ngang bên dưới.
+
+  Đo /datepicker ở 375×812 (range picker, dualMonth): khi hai lịch xuống dòng,
+  popup cao **770px**, đáy ở 1257 — **vượt đáy màn 445px**. Tháng thứ hai và
+  TOÀN BỘ footer (nút "Xác nhận") nằm ngoài màn, `overflow-y: visible` nên
+  không cuộn tới được: ở mobile người dùng **không chốt nổi dải ngày**.
+
+  Giới hạn theo `--ol-dp-max-height` — khoảng trống THỰC TẾ dưới ô nhập, do
+  component đặt khi mở và khi cuộn/đổi cỡ. Không dùng `85svh`: đó là chiều cao
+  MÀN, trong khi popup mở dưới ô nhập vốn đã nằm giữa màn — đo lại sau khi thử
+  `85svh` vẫn còn vượt đáy 365px và footer vẫn khuất.
+
+  `svh` trong giá trị dự phòng chứ không `vh`: trên di động `vh` tính theo khung
+  khi thanh địa chỉ ĐÃ thu, nên footer vẫn chui xuống dưới thanh đó lúc mới mở.
+-->
 <div
-  class="flex flex-wrap bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full"
+  class="flex flex-wrap bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain"
 >
   <!-- Optional Quick Presets Sidebar / Topbar on Mobile & Tablet -->
   @if (presets().length > 0) {
@@ -24,7 +40,7 @@
   }
 
   <!-- Calendar Content -->
-  @if (dualMonth() && state.viewMode() === 'day') {
+  @if (showTwoMonths() && state.viewMode() === 'day') {
     <!-- Dual-Month (Stacked vertically on mobile/tablet or narrow containers, side-by-side on wide containers) -->
     <div class="flex flex-col w-full">
       <!--

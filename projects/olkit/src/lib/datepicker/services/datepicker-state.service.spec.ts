@@ -275,10 +275,13 @@ describe('OlDatepickerStateService', () => {
   describe('dữ liệu dẫn xuất', () => {
     beforeEach(() => s.viewDate.set(d(2026, 3, 15)));
 
-    it('dayMatrix là lưới 6×7 của tháng đang xem', () => {
+    it('dayMatrix là lưới 7 cột của tháng đang xem', () => {
       const grid = s.dayMatrix();
 
-      expect(grid.length).toBe(6);
+      // Tháng 3/2026 còn 5 hàng: hàng thứ 6 toàn ngày tháng 4 nên bị bỏ.
+      // Xem spec date-utils để biết luật cắt và hai ca đối chứng.
+      expect(grid.length).toBe(5);
+      expect(grid.filter((tuan) => tuan.every((o) => !o.isCurrentMonth))).toEqual([]);
       expect(grid.every((tuan) => tuan.length === 7)).toBe(true);
       expect(grid.flat().filter((control) => control.isCurrentMonth).length).toBe(31);
     });

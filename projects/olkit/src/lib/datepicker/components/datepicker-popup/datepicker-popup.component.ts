@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { OlIcon } from '../../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { OlDatepickerStateService } from '../../services/datepicker-state.service';
@@ -29,6 +38,51 @@ export class OlDatepickerPopup {
   readonly showFooter = input<boolean>(true);
   readonly dualMonth = input<boolean>(false);
   readonly presets = input<DatepickerPreset[]>([]);
+
+  /**
+   * Bề rộng màn tối thiểu để hiện hai lịch: hai lịch `w-63` (252px) + khe 24px
+   * + đệm 40px ≈ 570, làm tròn lên 600 cho chắc.
+   */
+  private static readonly MIN_WIDTH_TWO_MONTHS = 600;
+
+  /**
+   * Bề rộng MÀN HÌNH.
+   *
+   * Đã thử đo popup và đo `#panel` bằng ResizeObserver — cả hai đều SAI vì
+   * chúng `absolute`/co theo nội dung, tạo vòng lặp phản hồi: hai lịch xuống
+   * dòng làm khung hẹp lại, khung hẹp lại không kéo được về một lịch. Đo thật:
+   * ở 1440px, đo popup ra 482 (vẫn 2 tháng xếp dọc), đo panel ra 440 (tụt về 1
+   * tháng dù màn rất rộng).
+   *
+   * Màn hình là thước ỔN ĐỊNH duy nhất ở đây — nó không phụ thuộc nội dung.
+   * Phần "chỗ thật còn lại bao nhiêu" vẫn do `flex-wrap` trong template lo, như
+   * chú thích ở đó đã nêu; hai cơ chế bổ sung nhau chứ không chống nhau:
+   * ngưỡng này cắt ca mobile (nơi hai lịch xếp dọc là không dùng được), còn
+   * `flex-wrap` lo ca khung cha hẹp trên desktop.
+   */
+  private readonly screenWidth = signal<number>(
+    typeof window === 'undefined' ? 1024 : window.innerWidth,
+  );
+
+  /**
+   * `dualMonth` là ý định của người dùng, `showTwoMonths` là thứ VẼ ĐƯỢC.
+   *
+   * Đo ở 375×812: hai lịch + footer cao 690px trong khi chỗ trống dưới ô nhập
+   * chỉ ~320px — **49/70 ô ngày và toàn bộ nút "Xác nhận" nằm ngoài màn**,
+   * người dùng không chốt nổi dải ngày. Hẹp thì hiện một tháng, điều hướng
+   * bằng mũi tên vẫn đủ.
+   */
+  readonly showTwoMonths = computed(
+    () => this.dualMonth() && this.screenWidth() >= OlDatepickerPopup.MIN_WIDTH_TWO_MONTHS,
+  );
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const onResize = () => this.screenWidth.set(window.innerWidth);
+      window.addEventListener('resize', onResize, { passive: true });
+      inject(DestroyRef).onDestroy(() => window.removeEventListener('resize', onResize));
+    }
+  }
 
   readonly valueChange = output<Date | [Date | null, Date | null]>();
   readonly clearClick = output<void>();

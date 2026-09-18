@@ -215,7 +215,16 @@ export function parseDate(dateStr: string, format = 'DD/MM/YYYY'): Date | null {
 }
 
 /**
- * Generates 42 days grid (6 weeks x 7 days) for the calendar view
+ * Dựng lưới ngày cho khung lịch: 6 tuần, rồi BỎ tuần cuối nếu nó không chứa
+ * ngày nào của tháng đang xem.
+ *
+ * Vì sao: bản cũ luôn trả cứng 6 hàng. Đo 84 tháng (2024–2030) thì **66 tháng
+ * (78,6%)** có hàng thứ 6 gồm TOÀN ngày tháng sau — một dòng số mờ vô nghĩa
+ * nằm dưới cùng, người dùng tưởng bấm được. Không phải ca hiếm mà là đa số.
+ *
+ * Không cắt cứng xuống 5 hàng: 18 tháng còn lại (ví dụ 8/2026, hàng cuối
+ * `30 31 1 2 3 4 5`) thực sự cần hàng thứ 6 — cắt cứng là mất ngày 30, 31.
+ * Điều kiện phải là "toàn bộ hàng nằm ngoài tháng", không phải "đủ 6 hàng".
  */
 export function generateMonthMatrix(
   viewDate: Date,
@@ -308,6 +317,15 @@ export function generateMonthMatrix(
     matrix.push(row);
   }
 
+  // Bỏ MỌI hàng đuôi không chứa ngày nào của tháng đang xem.
+  //
+  // Phải lặp, không được `pop()` một lần: tháng 2/2026 có 28 ngày và bắt đầu
+  // đúng Chủ nhật, nên vừa khít 4 tuần và HAI hàng cuối đều rỗng. Bỏ một hàng
+  // vẫn sót lại một dòng số mờ — đo 84 tháng thì đúng ca này lọt lưới.
+  while (matrix.length > 1 && matrix[matrix.length - 1].every((cell) => !cell.isCurrentMonth)) {
+    matrix.pop();
+  }
+
   return matrix;
 }
 
@@ -339,7 +357,8 @@ export function generateMonthsMatrix(
 
     cells.push({
       monthIndex: i,
-      monthName: MONTHS_FULL_EN[i],
+      // Lưới chọn tháng có 3 cột hẹp — dùng bản NGẮN ('Thg 9') để không tràn.
+      monthName: MONTHS_SHORT_VI[i],
       isCurrentMonth: isCurrMonth,
       isSelected,
       isDisabled,

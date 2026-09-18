@@ -20,6 +20,7 @@ import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
 import { DatepickerSize } from './datepicker.types';
 import { formatDate, parseDate, startOfDay } from './utils/date-utils';
+import { trackPopupMaxHeight } from './utils/popup-height';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlPositioningService } from '../shared/services/positioning.service';
 
@@ -119,6 +120,8 @@ export class OlDatepicker implements ControlValueAccessor {
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private goPanel: (() => void) | null = null;
   private ngatTheoDoi: (() => void) | null = null;
+  /** Hàm gỡ theo dõi trần chiều cao popup. */
+  private stopTrackingHeight: (() => void) | null = null;
 
   readonly isOpen = signal<boolean>(false);
   readonly inputValue = signal<string>('');
@@ -146,8 +149,29 @@ export class OlDatepicker implements ControlValueAccessor {
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
+      /**
+       * Trần chiều cao áp cho MỌI popup, kể cả khi KHÔNG `appendTo="body"` —
+       * đó mới là ca mặc định và là ca đo được lỗi tràn đáy màn.
+       *
+       * Quản lý tách khỏi `donDepPanel()`: lần sửa trước đặt nó ngay trên
+       * nhánh thoát bên dưới, mà nhánh đó gọi `donDepPanel()` khi `raBody` là
+       * false — tức gỡ ngay cái vừa đặt trong cùng một lượt. Đo lại thấy biến
+       * `--ol-dp-max-height` rỗng ở cả 10 popup.
+       */
+      if (mo && el) {
+        if (!this.stopTrackingHeight) {
+          this.stopTrackingHeight = trackPopupMaxHeight(
+            this.hostEl.nativeElement as HTMLElement,
+            el,
+          );
+        }
+      } else if (this.stopTrackingHeight) {
+        this.stopTrackingHeight();
+        this.stopTrackingHeight = null;
+      }
+
       if (!mo || !raBody || !el) {
-        this.donDepPanel();
+        this.cleanupBodyPanel();
         return;
       }
       if (this.goPanel) return;
@@ -304,6 +328,15 @@ export class OlDatepicker implements ControlValueAccessor {
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
   private donDepPanel(): void {
+    if (this.stopTrackingHeight) {
+      this.stopTrackingHeight();
+      this.stopTrackingHeight = null;
+    }
+    this.cleanupBodyPanel();
+  }
+
+  /** Chỉ gỡ phần `appendTo="body"`, KHÔNG đụng trần chiều cao. */
+  private cleanupBodyPanel(): void {
     if (this.ngatTheoDoi) {
       this.ngatTheoDoi();
       this.ngatTheoDoi = null;
