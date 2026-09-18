@@ -300,6 +300,58 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     expect(khung.textContent, 'không vẽ chữ nữa').not.toContain('Lọc:');
   });
 
+  // ── 5. chuỗi rỗng là CHƯA CHỌN ─────────────────────────────────────
+  /**
+   * `signal<string>('')` là cách khởi tạo phổ biến nhất. Bản cũ chỉ loại
+   * `null`/`undefined` nên `''` làm `hasValue()` trả `true`: ô đóng đi vào
+   * nhánh "đã có giá trị" rồi vẽ `<span class="truncate"></span>` RỖNG thay
+   * vì placeholder.
+   *
+   * Đo trên `/select` ngày 2026-09-18: **6/26 ô chọn** trống trơn — không
+   * chữ, không placeholder, không icon.
+   */
+  it("value='' thì hiện PLACEHOLDER, không phải nhãn rỗng", () => {
+    f.componentInstance.val.set('');
+    f.detectChanges();
+
+    expect(cmp.hasValue(), 'chuỗi rỗng là CHƯA chọn').toBe(false);
+    expect(cmp.selectedValues()).toEqual([]);
+
+    const ph = oDong().querySelector('span.text-body-subtle');
+    expect(ph, 'có thẻ placeholder').toBeTruthy();
+    expect(ph!.textContent!.trim()).toBe('Chọn...');
+    // và KHÔNG còn thẻ nhãn rỗng
+    const nhan = oDong().querySelector('span.truncate:not(.text-body-subtle)');
+    expect(nhan?.textContent?.trim() || '').toBe('');
+  });
+
+  /**
+   * `0` và `false` KHÔNG được loại — chúng là giá trị chọn được hợp lệ. Chỉ
+   * `''` mới mơ hồ. Thiếu test này thì bản sửa dễ bị nới rộng thành
+   * `if (!v)` và nuốt luôn hai giá trị đó.
+   */
+  it('0 và false vẫn là ĐÃ CHỌN, không bị coi là rỗng', () => {
+    // `options` là input của ol-select, bind từ signal của Host — đổi qua
+    // signal đó, không gọi `setInput` trên Host (Host không có input nào).
+    f.componentInstance.opts.set([
+      { label: 'Số không', value: 0 },
+      { label: 'Tắt', value: false },
+    ]);
+
+    f.componentInstance.val.set(0);
+    f.detectChanges();
+    expect(cmp.hasValue(), 'số 0').toBe(true);
+
+    f.componentInstance.val.set(false);
+    f.detectChanges();
+    expect(cmp.hasValue(), 'false').toBe(true);
+
+    // đối chứng: chuỗi rỗng vẫn phải là CHƯA chọn
+    f.componentInstance.val.set('');
+    f.detectChanges();
+    expect(cmp.hasValue(), 'chuỗi rỗng').toBe(false);
+  });
+
   it('tắt searchable thì KHÔNG có ô tìm ở cả hai lối', () => {
     f.componentInstance.choTim.set(false);
     for (const v of ['inline', 'panel'] as const) {

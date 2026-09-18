@@ -411,11 +411,25 @@ export class OlSelect implements ControlValueAccessor {
     return false;
   }
 
-  /** Giá trị đang chọn, LUÔN trả mảng — template chỉ có một đường đọc. */
+  /**
+   * Giá trị đang chọn, LUÔN trả mảng — template chỉ có một đường đọc.
+   *
+   * CHUỖI RỖNG là CHƯA CHỌN, không phải "đã chọn giá trị rỗng".
+   *
+   * Bản cũ chỉ loại `null`/`undefined`, nên `signal<string>('')` — cách khởi
+   * tạo phổ biến nhất — làm `hasValue()` trả `true`: ô đóng đi vào nhánh "đã
+   * có giá trị" rồi vẽ `<span class="truncate"></span>` RỖNG thay vì
+   * placeholder. Đo trên `/select` ngày 2026-09-18: **6/26 ô chọn** trống
+   * trơn, không chữ không placeholder.
+   *
+   * `0` và `false` thì KHÔNG loại — chúng là giá trị chọn được hợp lệ (mã
+   * lớp 0, cờ bật/tắt). Chỉ `''` mới mơ hồ, và quy ước của các ô nhập là
+   * chuỗi rỗng nghĩa là trống.
+   */
   readonly selectedValues = computed<any[]>(() => {
     const v = this.value();
     if (this.multiple()) return Array.isArray(v) ? v : [];
-    return v === null || v === undefined ? [] : [v];
+    return v === null || v === undefined || v === '' ? [] : [v];
   });
 
   isSelected(item: any): boolean {
