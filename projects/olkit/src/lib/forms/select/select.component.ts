@@ -459,7 +459,16 @@ export class OlSelect implements ControlValueAccessor {
   /** Nhãn hiển thị cho một giá trị — tra ngược trong `options`. */
   getDisplayLabel(val: any): string {
     const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
-    return found ? this.getItemLabel(found) : `${val ?? ''}`;
+    if (found) return this.getItemLabel(found);
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'object') {
+      try {
+        return JSON.stringify(val);
+      } catch {
+        return '';
+      }
+    }
+    return `${val}`;
   }
 
   /** Nhãn của ô khi đơn chọn: có giá trị thì hiện nhãn, không thì để trống. */
