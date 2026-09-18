@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlButton, OlIcon, OlModal, OlSelect } from '@edmicro/olkit';
+import { OlButton, OlModal, OlSelect } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
   DocApiEvent,
@@ -23,7 +23,6 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
     CommonModule,
     FormsModule,
     OlSelect,
-    OlIcon,
     OlButton,
     OlModal,
     DocExampleComponent,
