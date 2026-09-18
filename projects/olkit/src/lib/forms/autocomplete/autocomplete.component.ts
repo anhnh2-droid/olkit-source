@@ -21,7 +21,7 @@ import { OlIcon } from '../../icon/icon.component';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
-import { OlPositioningService } from '../../shared/services/positioning.service';
+import { trackOverlayPosition } from '../../shared/services/overlay-position';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -174,7 +174,6 @@ export class OlAutocomplete implements ControlValueAccessor {
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly overlayContainer = inject(OlOverlayContainer);
-  private readonly positioning = inject(OlPositioningService);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private goPanel: (() => void) | null = null;
   private ngatTheoDoi: (() => void) | null = null;
@@ -216,24 +215,29 @@ export class OlAutocomplete implements ControlValueAccessor {
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      if (!mo || !raBody || !el) {
+      if (!mo || !el) {
         this.donDepPanel();
         return;
       }
-      if (this.goPanel) return;
 
-      this.goPanel = this.overlayContainer.gan(el);
-      // Panel ra khỏi cây DOM thì `absolute` không còn neo theo ô nữa — phải
-      // tự định vị. `autoUpdate` bám theo khi trang cuộn hoặc đổi cỡ.
-      const neoEl = this.elementRef.nativeElement as HTMLElement;
-      el.style.position = 'fixed';
-      el.style.width = neoEl.getBoundingClientRect().width + 'px';
-      this.ngatTheoDoi = this.positioning.autoUpdate(
-        neoEl,
-        el,
-        (toaDo) => this.positioning.applyPosition(el, toaDo),
-        { placement: 'bottom-start', offset: 4, flip: true, shift: true },
-      );
+      // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
+      if (raBody && !this.goPanel) {
+        this.goPanel = this.overlayContainer.gan(el);
+      }
+      /**
+       * MỘT bộ định vị cho mọi trường hợp, không riêng `appendTo="body"`.
+       *
+       * Bản trước thoát sớm ở nhánh `!raBody` nên ca MẶC ĐỊNH (phổ biến nhất)
+       * rơi về CSS `absolute top-full` thuần: luôn đổ xuống dưới, không biết
+       * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
+       * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
+       */
+      if (!this.ngatTheoDoi) {
+        this.ngatTheoDoi = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+          offset: 4,
+          matchWidth: true,
+        });
+      }
     });
 
     this.destroyRef.onDestroy(() => {

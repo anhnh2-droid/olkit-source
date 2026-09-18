@@ -267,7 +267,7 @@
       -->
       <div
         #panel
-        class="absolute z-dropdown mt-1 w-full overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg"
+        class="absolute z-dropdown w-full overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg flex flex-col max-h-[var(--ol-overlay-max-height,24rem)]"
       >
         @if (searchable() && searchPosition() === 'panel') {
           <div class="border-b border-default-subtle p-2">
@@ -306,7 +306,7 @@
           [id]="listboxId()"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
           (scroll)="onPanelScroll($event)"
-          class="max-h-60 overflow-y-auto p-2"
+          class="flex-1 min-h-0 overflow-y-auto p-2"
         >
           @if (waitingForTerm()) {
             <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
