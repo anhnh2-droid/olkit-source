@@ -124,6 +124,20 @@ export class SelectDocComponent {
       hint: 'inline: ô tìm thay chỗ nhãn · panel: ô tìm ở đầu danh sách',
     },
     {
+      name: 'searchIcon',
+      type: 'text',
+      value: 'magnifer',
+      default: 'magnifer',
+      hint: 'Icon đầu ô tìm (chỉ khi searchPosition=panel). Để rỗng thì bỏ icon',
+    },
+    {
+      name: 'searchPrefix',
+      type: 'text',
+      value: '',
+      default: '',
+      hint: 'Chữ đầu ô tìm, dùng khi searchIcon rỗng',
+    },
+    {
       name: 'closeOnSelect',
       type: 'boolean',
       value: false,
@@ -301,6 +315,9 @@ export class SelectDocComponent {
 
   // ── 12. Ô tìm trong panel ────────────────────────────────────────
   readonly monTimPanel = signal<string>('toan');
+
+  readonly monLocIcon = signal<string>('');
+  readonly monLocChu = signal<string>('');
 
   // ── 13. Theo dõi sự kiện ─────────────────────────────────────────
   readonly monTheoDoi = signal<string>('');
@@ -485,7 +502,12 @@ readonly dsLopCoMa = [
   [options]="dsCoIcon"
   [(value)]="mon"
   searchPosition="panel"
-/>`;
+/>
+
+<!-- Ô tìm có icon MẶC ĐỊNH 'magnifer', không cần khai.
+     Nó KHÔNG ăn theo icon của mục đang chọn: đây là icon của việc TÌM. -->
+<ol-select searchPosition="panel" searchIcon="lucide:list-filter" … />
+<ol-select searchPosition="panel" searchIcon="" searchPrefix="Lọc:" … />`;
 
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [
@@ -692,6 +714,20 @@ readonly dsLopCoMa = [
       default: "'inline'",
       description:
         '`inline` đặt ô tìm thay chỗ nhãn trên ô đóng (mặc định). `panel` đặt ô tìm ở đầu danh sách, ô đóng vẫn hiện nhãn đang chọn.',
+    },
+    {
+      name: 'searchIcon',
+      type: 'string',
+      default: "'magnifer'",
+      description:
+        'Icon đứng đầu ô tìm khi `searchPosition="panel"`. KHÔNG ăn theo `icon` của mục đang chọn — đây là icon của việc TÌM. Đặt `""` để bỏ hẳn.',
+    },
+    {
+      name: 'searchPrefix',
+      type: 'string',
+      default: "''",
+      description:
+        'Chữ đứng đầu ô tìm, dùng thay `searchIcon` khi muốn nhãn văn bản (`Lọc:`). Bỏ qua nếu `searchIcon` còn giá trị.',
     },
     {
       name: 'virtualScroll',

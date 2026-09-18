@@ -30,6 +30,8 @@ import { OlSelect, SelectOption } from './select.component';
       [multiple]="multi()"
       [searchPosition]="viTri()"
       [searchable]="choTim()"
+      [searchIcon]="iconTim()"
+      [searchPrefix]="chuTim()"
     />
   `,
 })
@@ -44,6 +46,8 @@ class Host {
   multi = signal(false);
   viTri = signal<'inline' | 'panel'>('inline');
   choTim = signal(true);
+  iconTim = signal('magnifer');
+  chuTim = signal('');
 }
 
 describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
@@ -201,6 +205,99 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     // Hộp bọc mang nền/viền, listbox chỉ lo cuộn.
     expect([...hop.classList]).toContain('bg-neutral-primary-medium');
     expect([...lb.classList]).toContain('overflow-y-auto');
+  });
+
+  // ── 4. icon/chữ đứng đầu Ô TÌM ─────────────────────────────────────
+  /**
+   * Ô tìm có icon MẶC ĐỊNH `magnifer` — cùng icon `ol-command` và
+   * `ol-autocomplete` dùng, và Figma `ol-autocomplete-examples` (#1149:53126)
+   * cho thấy 6/6 Type đều có `search` trong ô nhập.
+   */
+  it('ô tìm trong panel có icon MẶC ĐỊNH, không cần khai gì', () => {
+    expect(cmp.searchIcon()).toBe('magnifer');
+    f.componentInstance.viTri.set('panel');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+
+    const khung = oTim()!.parentElement as HTMLElement;
+    const ic = khung.querySelector('ol-icon');
+    expect(ic, 'icon trong khung ô tìm').toBeTruthy();
+    expect(ic!.getAttribute('ng-reflect-name') ?? cmp.searchIcon()).toContain('magnifer');
+  });
+
+  /**
+   * ĐIỂM MẤU CHỐT: icon ô tìm KHÔNG ăn theo mục đang chọn. Đây là icon của
+   * VIỆC TÌM, còn `icon` của mục nói về chính mục đó — hai nghĩa khác nhau.
+   * Chọn mục có icon riêng rồi mở lại: icon ô tìm phải GIỮ NGUYÊN.
+   */
+  /**
+   * Đọc `name` từ INSTANCE của `ol-icon`, không đọc DOM: `ol-icon` không phơi
+   * `name` ra thuộc tính, và trong môi trường test icon chưa nạp nên SVG của
+   * MỌI icon đều rỗng như nhau — so SVG không phân biệt được gì (đã tự mắc,
+   * đối chứng dương bắt được).
+   */
+  const tenIconCua = (el: Element | null | undefined): string | null => {
+    if (!el) return null;
+    const de = f.debugElement.query((d) => d.nativeElement === el);
+    return de ? ((de.componentInstance as { name: () => string }).name() ?? null) : null;
+  };
+
+  it('icon ô tìm KHÔNG đổi theo mục đang chọn', () => {
+    f.componentInstance.viTri.set('panel');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+
+    const mocTim = tenIconCua(oTim()!.parentElement!.querySelector('ol-icon'));
+    expect(mocTim, 'đối chứng dương: đọc được tên icon').toBe('magnifer');
+    // icon của MỤC phải khác — nếu trùng thì phép so dưới vô nghĩa
+    expect(tenIconCua(dongMuc()[0].querySelector('ol-icon'))).toBe('lucide:calculator');
+    cmp.dong();
+    f.detectChanges();
+
+    // Chọn mục mang icon khác rồi mở lại: icon ô tìm phải GIỮ NGUYÊN.
+    cmp.selectItem(f.componentInstance.opts()[0]);
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(tenIconCua(oTim()!.parentElement!.querySelector('ol-icon'))).toBe('magnifer');
+  });
+
+  it('đổi searchIcon được, và đặt rỗng thì KHÔNG vẽ icon nào', () => {
+    f.componentInstance.viTri.set('panel');
+    f.componentInstance.iconTim.set('lucide:filter');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(oTim()!.parentElement!.querySelector('ol-icon'), 'đổi được').toBeTruthy();
+
+    cmp.dong();
+    f.componentInstance.iconTim.set('');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(oTim()!.parentElement!.querySelector('ol-icon'), 'rỗng thì không vẽ').toBeNull();
+  });
+
+  it('searchPrefix vẽ CHỮ khi searchIcon rỗng, icon ưu tiên hơn chữ', () => {
+    f.componentInstance.viTri.set('panel');
+    f.componentInstance.iconTim.set('');
+    f.componentInstance.chuTim.set('Lọc:');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    expect(oTim()!.parentElement!.textContent).toContain('Lọc:');
+
+    // còn icon thì icon thắng — không vẽ cả hai
+    cmp.dong();
+    f.componentInstance.iconTim.set('magnifer');
+    f.detectChanges();
+    cmp.mo();
+    f.detectChanges();
+    const khung = oTim()!.parentElement as HTMLElement;
+    expect(khung.querySelector('ol-icon'), 'có icon').toBeTruthy();
+    expect(khung.textContent, 'không vẽ chữ nữa').not.toContain('Lọc:');
   });
 
   it('tắt searchable thì KHÔNG có ô tìm ở cả hai lối', () => {

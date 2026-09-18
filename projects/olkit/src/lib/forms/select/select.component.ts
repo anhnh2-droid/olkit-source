@@ -202,6 +202,26 @@ export class OlSelect implements ControlValueAccessor {
    */
   readonly searchPosition = input<'inline' | 'panel'>('inline');
 
+  /**
+   * Icon đứng đầu ô tìm khi `searchPosition="panel"`.
+   *
+   * Mặc định `'magnifer'` — cùng icon `ol-command` và `ol-autocomplete` dùng,
+   * và Figma `ol-autocomplete-examples` (#1149:53126) cho thấy **6/6 Type đều
+   * có `search` trong ô nhập**, nên có icon là đúng thiết kế chứ không phải
+   * lựa chọn tuỳ ý.
+   *
+   * KHÔNG ăn theo `icon` của mục đang chọn: đây là icon của Ô TÌM (việc tìm),
+   * còn icon mục nói về chính mục đó — hai nghĩa khác nhau. Đặt `''` để bỏ
+   * hẳn icon.
+   */
+  readonly searchIcon = input<string>('magnifer');
+
+  /**
+   * Chữ đứng đầu ô tìm, dùng thay `searchIcon` khi muốn nhãn văn bản
+   * (`'Lọc:'`, `'Tìm'`). Bỏ qua nếu `searchIcon` còn giá trị.
+   */
+  readonly searchPrefix = input<string>('');
+
   // ── Lọc từ xa ────────────────────────────────────────────────────
   /** Bật thì component NGỪNG tự lọc, chỉ phát `search`. */
   readonly remoteSearch = input<boolean>(false);

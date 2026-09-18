@@ -253,19 +253,33 @@
       >
         @if (searchable() && searchPosition() === 'panel') {
           <div class="border-b border-default-subtle p-2">
-            <input
-              #oTimPanel
-              type="text"
-              [ngModel]="searchQuery()"
-              (ngModelChange)="onSearchInput($event)"
-              (click)="$event.stopPropagation()"
-              (keydown)="onKeyDown($event)"
-              [placeholder]="searchPlaceholder()"
-              [attr.aria-label]="searchPlaceholder()"
-              [attr.aria-controls]="listboxId()"
-              autocomplete="off"
-              class="w-full rounded border border-default bg-neutral-primary px-2.5 py-1.5 text-sm outline-none placeholder:text-body-subtle focus:border-brand"
-            />
+            <!-- Icon/chữ đứng đầu ô TÌM — của việc TÌM, không phải của mục
+                 đang chọn. Bọc trong khung có viền để icon nằm TRONG ô, không
+                 đứng rời bên ngoài như một nhãn. -->
+            <div
+              class="flex items-center gap-2 rounded border border-default bg-neutral-primary px-2.5 py-1.5 focus-within:border-brand"
+            >
+              @if (searchIcon()) {
+                <ol-icon [name]="searchIcon()" size="sm" class="shrink-0 text-body-subtle" />
+              } @else if (searchPrefix()) {
+                <span class="shrink-0 text-xs font-medium text-body-subtle">{{
+                  searchPrefix()
+                }}</span>
+              }
+              <input
+                #oTimPanel
+                type="text"
+                [ngModel]="searchQuery()"
+                (ngModelChange)="onSearchInput($event)"
+                (click)="$event.stopPropagation()"
+                (keydown)="onKeyDown($event)"
+                [placeholder]="searchPlaceholder()"
+                [attr.aria-label]="searchPlaceholder()"
+                [attr.aria-controls]="listboxId()"
+                autocomplete="off"
+                class="w-full min-w-0 border-none bg-transparent p-0 text-sm outline-none placeholder:text-body-subtle"
+              />
+            </div>
           </div>
         }
         <div

@@ -49,6 +49,8 @@
     [debounceMs]="$any(pgState()['debounceMs'])"
     [typeToSearchText]="$any(pgState()['typeToSearchText'])"
     [searchPosition]="$any(pgState()['searchPosition'])"
+    [searchIcon]="$any(pgState()['searchIcon'])"
+    [searchPrefix]="$any(pgState()['searchPrefix'])"
     [closeOnSelect]="$any(pgState()['closeOnSelect'])"
     [(value)]="pgValue"
   />
@@ -332,7 +334,26 @@
       [options]="dsCoIcon"
       [(value)]="monTimPanel"
       searchPosition="panel"
-      helperText="Mở ra: chữ vẫn còn, ô tìm nằm dưới"
+      helperText="Mở ra: chữ vẫn còn, ô tìm có icon kính lúp mặc định"
+    />
+    <ol-select
+      label="đổi icon ô tìm"
+      [options]="dsCoIcon"
+      [(value)]="monLocIcon"
+      searchPosition="panel"
+      searchIcon="lucide:list-filter"
+      placeholder="Chọn môn..."
+      helperText='searchIcon="lucide:list-filter" — không ăn theo icon của mục'
+    />
+    <ol-select
+      label="dùng chữ thay icon"
+      [options]="dsCoIcon"
+      [(value)]="monLocChu"
+      searchPosition="panel"
+      searchIcon=""
+      searchPrefix="Lọc:"
+      placeholder="Chọn môn..."
+      helperText='searchIcon="" + searchPrefix="Lọc:"'
     />
   </div>
 </app-doc-example>
