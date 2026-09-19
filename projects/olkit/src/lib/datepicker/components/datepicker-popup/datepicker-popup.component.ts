@@ -40,6 +40,17 @@ export class OlDatepickerPopup {
   readonly presets = input<DatepickerPreset[]>([]);
 
   /**
+   * Lịch NHÚNG nằm trong luồng trang, không phải lớp nổi.
+   *
+   * Trần chiều cao và `overflow-y: auto` chỉ dành cho popup nổi — áp cho lịch
+   * nhúng là sai: nó ăn giá trị dự phòng `85svh` dù không ai đặt biến. Đo ở
+   * 414×500: lịch nhúng **bị cắt 56px**, footer chứa nút "Xác nhận" nằm NGOÀI
+   * khung, và nó mọc thanh cuộn riêng trong khi người dùng đáng lẽ chỉ cần cuộn
+   * trang như mọi nội dung khác.
+   */
+  readonly inline = input<boolean>(false);
+
+  /**
    * Bề rộng màn tối thiểu để hiện hai lịch: hai lịch `w-63` (252px) + khe 24px
    * + đệm 40px ≈ 570, làm tròn lên 600 cho chắc.
    */
@@ -72,6 +83,17 @@ export class OlDatepickerPopup {
    * người dùng không chốt nổi dải ngày. Hẹp thì hiện một tháng, điều hướng
    * bằng mũi tên vẫn đủ.
    */
+  /**
+   * Trần chiều cao + cuộn CHỈ cho popup nổi.
+   *
+   * Dùng `[class]` trả chuỗi chứ KHÔNG `[class.max-h-[var(...)]]`: tên class
+   * chứa dấu chấm và ngoặc vuông nên Angular cắt hỏng tên khi dùng class
+   * binding từng cái (`[class.h-1.5]` ra `h-1`).
+   */
+  readonly wrapperClasses = computed(() =>
+    this.inline() ? '' : 'max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain',
+  );
+
   readonly showTwoMonths = computed(
     () => this.dualMonth() && this.screenWidth() >= OlDatepickerPopup.MIN_WIDTH_TWO_MONTHS,
   );

@@ -15,7 +15,8 @@
   khi thanh địa chỉ ĐÃ thu, nên footer vẫn chui xuống dưới thanh đó lúc mới mở.
 -->
 <div
-  class="flex flex-wrap bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain"
+  class="flex flex-wrap bg-neutral-primary-medium border border-default-medium rounded-base shadow-xl p-3.5 sm:p-5 select-none transition-all max-w-full"
+  [class]="wrapperClasses()"
 >
   <!-- Optional Quick Presets Sidebar / Topbar on Mobile & Tablet -->
   @if (presets().length > 0) {

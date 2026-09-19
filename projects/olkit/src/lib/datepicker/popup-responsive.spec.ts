@@ -157,6 +157,64 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
   });
 
   /**
+   * Lịch NHÚNG nằm trong luồng trang, không phải lớp nổi — trần chiều cao và
+   * `overflow-y: auto` chỉ dành cho popup nổi.
+   *
+   * Đo ở 414×500 trước khi sửa: lịch nhúng ăn giá trị dự phòng `85svh` dù
+   * KHÔNG ai đặt biến `--ol-dp-max-height`, nên **bị cắt 56px**, footer chứa
+   * nút "Xác nhận" nằm ngoài khung, và nó mọc thanh cuộn riêng trong khi người
+   * dùng đáng lẽ chỉ cần cuộn trang.
+   */
+  describe('inline — không áp trần chiều cao của popup nổi', () => {
+    it('inline: wrapperClasses rỗng, không trần không cuộn', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('inline', true);
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.wrapperClasses()).toBe('');
+    });
+
+    it('NỔI: vẫn có trần và cuộn', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('inline', false);
+      fixture.detectChanges();
+
+      const cls = fixture.componentInstance.wrapperClasses();
+      expect(cls).toContain('--ol-dp-max-height');
+      expect(cls).toContain('overflow-y-auto');
+    });
+
+    it('mặc định là NỔI — inline phải khai rõ mới bật', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.inline()).toBe(false);
+      expect(fixture.componentInstance.wrapperClasses()).toContain('overflow-y-auto');
+    });
+
+    /**
+     * Class TĨNH (nền, viền, đệm) phải sống sót cạnh `[class]`. Angular gộp
+     * `class="..."` tĩnh với `[class]` động, nhưng nếu ai đổi sang gán đè thì
+     * khung lịch mất nền và viền mà build vẫn xanh.
+     */
+    it('DOM: class tĩnh còn nguyên cạnh [class] động', () => {
+      datRongMan(1440);
+      fixture = TestBed.createComponent(OlDatepickerPopup);
+      fixture.componentRef.setInput('inline', true);
+      fixture.detectChanges();
+
+      const wrap = (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
+      for (const c of ['bg-neutral-primary-medium', 'border', 'rounded-base', 'flex']) {
+        expect(wrap.classList.contains(c), c).toBe(true);
+      }
+      expect(wrap.classList.contains('overflow-y-auto')).toBe(false);
+    });
+  });
+
+  /**
    * `trackPopupMaxHeight` nay dùng Floating UI (`computePosition` + `flip` +
    * `size`), tức cần layout THẬT để tính. jsdom trả mọi `getBoundingClientRect`
    * bằng 0 nên không kiểm được con số ở đây — phần đó đo trên Chrome:
