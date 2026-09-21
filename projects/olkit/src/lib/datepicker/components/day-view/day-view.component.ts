@@ -87,7 +87,21 @@ export class OlDayView {
     }
 
     if (cell.isInRange || cell.isRangeHover) {
-      classes.push('bg-neutral-tertiary-medium', 'text-heading', 'rounded-none');
+      /**
+       * `bg-brand-soft` (#E3EAFF) theo Figma: "Khoảng ngày được chọn (Range
+       * Selection): Dải nền màu xanh nhạt #E3EAFF nối giữa ngày bắt đầu và
+       * ngày kết thúc" (`bieu-mau.md:346`).
+       *
+       * Bản cũ dùng `bg-neutral-tertiary-medium` (#F3F4F6) — XÁM trung tính,
+       * sai họ màu. Hệ quả: dải ngày trông như vùng hover/vô hiệu chứ không
+       * phải vùng đang chọn, và không liên hệ gì với màu brand của hai đầu mút.
+       *
+       * KHÔNG đổi `hover:bg-neutral-tertiary-medium` ở nhánh mặc định bên
+       * dưới: đó là hover của ô CHƯA chọn, xám là đúng.
+       *
+       * Tương phản `text-heading` trên nền mới: 14.77 (sáng) / 15.67 (tối).
+       */
+      classes.push('bg-brand-soft', 'text-heading', 'rounded-none');
       return classes;
     }
 

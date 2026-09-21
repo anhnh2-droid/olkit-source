@@ -114,6 +114,53 @@ describe('component con của ol-datepicker', () => {
       expect(thuong).not.toContain('pointer-events-none');
     });
 
+    /**
+     * Figma: "Khoảng ngày được chọn (Range Selection): Dải nền màu xanh nhạt
+     * `#E3EAFF` nối giữa ngày bắt đầu và ngày kết thúc" (`bieu-mau.md:346`).
+     *
+     * Bản cũ dùng `bg-neutral-tertiary-medium` (#F3F4F6) — XÁM trung tính, sai
+     * họ màu: dải ngày trông như vùng hover chứ không phải vùng đang chọn.
+     */
+    it('dải ngày giữa dùng bg-brand-soft (#E3EAFF) theo Figma', () => {
+      const f = dung();
+      const giua = f.componentInstance.getCellClasses(oNgay({ isInRange: true }));
+
+      expect(giua).toContain('bg-brand-soft');
+      // màu xám cũ không được quay lại
+      expect(giua).not.toContain('bg-neutral-tertiary-medium');
+      expect(giua).toContain('rounded-none');
+    });
+
+    it('ô xem trước khi rê chuột cũng dùng màu dải', () => {
+      const f = dung();
+      const hover = f.componentInstance.getCellClasses(oNgay({ isRangeHover: true }));
+      expect(hover).toContain('bg-brand-soft');
+    });
+
+    /**
+     * ĐỐI CHỨNG: hover của ô CHƯA chọn vẫn là xám — đó là trạng thái khác, đổi
+     * theo sẽ làm ô chưa chọn trông như đã nằm trong dải.
+     */
+    it('hover ô thường VẪN là xám, không đổi theo dải', () => {
+      const f = dung();
+      const thuong = f.componentInstance.getCellClasses(oNgay());
+      expect(thuong).toContain('hover:bg-neutral-tertiary-medium');
+      expect(thuong).not.toContain('bg-brand-soft');
+    });
+
+    /** Hai đầu mút giữ nền đặc brand — dải nhạt chỉ dành cho ô GIỮA. */
+    it('hai đầu mút vẫn nền đặc bg-brand', () => {
+      const f = dung();
+      const dau = f.componentInstance.getCellClasses(
+        oNgay({ isRangeStart: true, isRangeEnd: false }),
+      );
+      const cuoi = f.componentInstance.getCellClasses(oNgay({ isRangeEnd: true }));
+      expect(dau).toContain('bg-brand');
+      expect(dau).not.toContain('bg-brand-soft');
+      expect(cuoi).toContain('bg-brand');
+      expect(cuoi).not.toContain('bg-brand-soft');
+    });
+
     it('nhãn thứ trong tuần là TIẾNG VIỆT theo Figma #1149:51169', () => {
       // Figma vẽ CN · T2…T7. Mã từng dùng WEEKDAYS_SHORT_EN trong khi hằng
       // WEEKDAYS_SHORT_VI đã khai sẵn mà không ai đọc.
