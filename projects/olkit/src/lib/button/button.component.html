@@ -1,4 +1,11 @@
+<!--
+  `olTooltip` là `input.required<string>()` nhưng directive tự bỏ qua chuỗi
+  RỖNG (xem `tooltipDisabled` và nhánh `if (!content)` trong directive), nên
+  truyền `''` cho nút có chữ là an toàn — không cần `@if` bọc ngoài, vốn sẽ
+  nhân đôi cả khối template.
+-->
 <button
+  [olTooltip]="tooltipText()"
   [attr.aria-label]="ariaLabel() || null"
   [type]="type()"
   [disabled]="disabled() || loading()"

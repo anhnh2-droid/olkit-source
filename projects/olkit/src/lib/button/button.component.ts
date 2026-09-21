@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 
 export type ButtonColor =
   | 'default'
@@ -25,7 +26,7 @@ export type OlButtonType = 'button' | 'submit' | 'reset';
 @Component({
   selector: 'ol-button',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, OlTooltipDirective],
   templateUrl: './button.component.html',
   // Icon đến qua ng-content nên mang encapsulation của component cha; ::ng-deep
   // là cách duy nhất để button ép size icon con. Selector luôn bắt đầu bằng
@@ -122,6 +123,24 @@ export class OlButton {
    * Rỗng thì không phát ra thuộc tính, nút có chữ giữ nguyên tên từ nội dung.
    */
   readonly ariaLabel = input<string>('');
+
+  /**
+   * Nội dung tooltip cho nút CHỈ-ICON, lấy từ `ariaLabel`.
+   *
+   * Đo 10 trang docs (BUG-018): **460 nút chỉ-icon, 0 nút câm** với trình đọc
+   * màn hình, nhưng **343 nút** có tên đọc được mà rê chuột không hiện gì.
+   * Chuẩn WAI-ARIA: nút chỉ-icon phải có nhãn NHÌN THẤY khi hover.
+   *
+   * Dùng `ariaLabel` sẵn có chứ không thêm input mới — cùng một thông tin.
+   *
+   * Chỉ bật cho `iconOnly`: nút có chữ đã tự hiện nghĩa, thêm tooltip lặp lại
+   * đúng dòng chữ đang nhìn là nhiễu.
+   *
+   * Rủi ro BUG-018 nêu ("chồng lên tooltip người dùng tự gắn") đã ĐO: hai
+   * directive lồng nhau, hover phần tử trong chỉ hiện MỘT tooltip vì
+   * `mouseenter` không nổi bọt. Xem `tooltip-long-nhau.spec.ts`.
+   */
+  readonly tooltipText = computed(() => (this.iconOnly() ? this.ariaLabel() : ''));
 
   readonly btnClick = output<MouseEvent>();
 

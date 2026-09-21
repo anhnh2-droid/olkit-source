@@ -8,7 +8,7 @@ Nguồn: năm việc người dùng nêu kèm ảnh chụp kết quả tìm ki�
 | --- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------- |
 | 1   | `appendTo="body"` datepicker chạy từ góc màn hình | ⚪ **KHÔNG tái hiện** — đo đúng popup: treo body, lệch 0, trong màn hình. Tôi đo nhầm lịch nhúng | ⚪      |
 | 2   | chọn tháng thì mất popup                          | ⚪ **không tái hiện** — popup vẫn mở, đổi đúng sang chế độ chọn ngày                             | ⚪      |
-| 3   | tooltip đã có ở mọi nơi chưa                      | 🟡 **343 nút chỉ-icon** có `aria-label` nhưng **chưa có tooltip**                                | 🟡 vừa  |
+| 3   | tooltip đã có ở mọi nơi chưa                      | ✅ **ĐÃ SỬA 2026-09-21** — `ol-button` tự gắn tooltip từ `ariaLabel` khi `iconOnly`              | ✅      |
 | 4   | màu active sidebar/navbar → nền đậm chữ sáng      | 🟡 hiện là **nền xám nhạt + chữ xanh**; đã đo 3 phương án thay                                   | 🟡 vừa  |
 | 5   | còn lẫn `'l'` và `'lg'`                           | ⚪ **KHÔNG phải lỗi** — Figma tự nó dùng cả hai; nhưng lộ **6 bí danh `md` chết**                | 🟢 thấp |
 
@@ -95,7 +95,42 @@ Popup đổi chế độ đúng, không biến mất.
 
 ---
 
-## 2. 🟡 343 nút chỉ-icon chưa có tooltip
+## 2. ✅ 343 nút chỉ-icon chưa có tooltip — ĐÃ SỬA (phương án A)
+
+> **ĐÃ SỬA 2026-09-21 — chọn phương án A như mục này khuyên.**
+>
+> `ol-button` tự gắn `olTooltip` từ `ariaLabel` khi `iconOnly` bật. Không thêm
+> API mới — `ariaLabel` sẵn có là cùng một thông tin.
+>
+> **Nút CÓ CHỮ không gắn**: nó đã tự hiện nghĩa, thêm tooltip lặp lại đúng
+> dòng chữ đang nhìn là nhiễu.
+>
+> **Rủi ro mục này nêu — "chồng lên tooltip người dùng tự gắn" — ĐÃ ĐO LÀ
+> KHÔNG XẢY RA.** Dựng hai directive lồng nhau, hover phần tử trong: chỉ **1**
+> tooltip hiện, vì `mouseenter` KHÔNG nổi bọt nên chỉ directive trên chính
+> phần tử được hover kích hoạt. Khoá bằng `tooltip-long-nhau.spec.ts`.
+>
+> **Rủi ro thứ hai — bundle**: docs app sau khi sửa là **551,60 kB** initial.
+>
+> Không cần `@if` bọc ngoài: `olTooltip` là `input.required` nhưng directive tự
+> bỏ qua chuỗi rỗng (`if (!content || content.trim() === '') return;`, đã đọc
+> mã xác nhận), nên truyền `''` cho nút có chữ là an toàn. `@if` sẽ nhân đôi cả
+> khối template.
+>
+> Đo trên Chrome `/buttons`: **89 nút chỉ-icon**, 5/5 mẫu thử hiện tooltip đúng
+> nội dung `ariaLabel`, đối chứng dương ĐẠT.
+>
+> ### 🚨 Bẫy đo phải ghi lại
+>
+> Tôi tốn **bốn lượt đo hỏng** vì tìm sai selector: đoán `ol-tooltip-internal`
+> (đúng là tên selector của component) trong khi tooltip render ra thẻ mang
+> `[role="tooltip"]`. Cả bốn lượt đều trả 0 và trông như "tooltip không chạy".
+>
+> Đối chứng dương trong mỗi phép đo là thứ đã chặn tôi kết luận sai — nó báo
+> "HỎNG" thay vì để tôi tin vào số 0. **Cách đúng**: đọc spec sẵn có
+> (`tooltip.directive.spec.ts`) xem nó khẳng định bằng selector gì.
+
+### Nội dung nghiên cứu gốc
 
 ### Đo 10 trang
 
