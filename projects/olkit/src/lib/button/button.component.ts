@@ -125,6 +125,24 @@ export class OlButton {
   readonly ariaLabel = input<string>('');
 
   /**
+   * Trạng thái mở/đóng của vùng mà nút này điều khiển.
+   *
+   * Cần vì đặt `[attr.aria-expanded]` thẳng lên `<ol-button>` **KHÔNG có tác
+   * dụng**: thuộc tính dừng ở thẻ bọc, không tới `<button>` bên trong — mà
+   * trình đọc màn hình đọc `<button>`. Đo `/collapse`: hai nút có
+   * `aria-expanded` trên host, `<button>` bên trong không có gì.
+   *
+   * Nhìn mã thì tưởng đã làm đúng trợ năng, nên đây là loại lỗi im lặng.
+   */
+  readonly ariaExpanded = input<boolean | null>(null);
+
+  /** `id` của vùng nội dung nút này điều khiển. Cùng lý do với `ariaExpanded`. */
+  readonly ariaControls = input<string>('');
+
+  /** Trạng thái bật/tắt cho nút kiểu công tắc. Cùng lý do với `ariaExpanded`. */
+  readonly ariaPressed = input<boolean | null>(null);
+
+  /**
    * Nội dung tooltip cho nút CHỈ-ICON, lấy từ `ariaLabel`.
    *
    * Đo 10 trang docs (BUG-018): **460 nút chỉ-icon, 0 nút câm** với trình đọc

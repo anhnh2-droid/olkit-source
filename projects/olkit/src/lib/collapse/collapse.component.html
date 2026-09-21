@@ -1,3 +1,18 @@
-<div [class.hidden]="collapsed()">
+<!--
+  `inert` + `aria-hidden` khi gập: `hidden` chỉ giấu về THỊ GIÁC ở một số ca,
+  nhưng nội dung vẫn nằm trong cây trợ năng và vẫn nhận Tab. Đo `/collapse`
+  trước khi sửa: vùng đang gập không có `aria-hidden` lẫn `inert` — trình đọc
+  màn hình đọc nội dung người dùng KHÔNG nhìn thấy, và bàn phím Tab lọt vào
+  trong đó.
+
+  `id` để nút điều khiển bên ngoài trỏ tới bằng `aria-controls` — xem chú thích
+  `contentId` trong component.
+-->
+<div
+  [id]="contentId()"
+  [class.hidden]="collapsed()"
+  [attr.aria-hidden]="collapsed() ? 'true' : null"
+  [attr.inert]="collapsed() ? '' : null"
+>
   <ng-content />
 </div>

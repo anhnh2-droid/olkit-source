@@ -24,8 +24,18 @@ import { OlOverlayContainer } from '../../shared/services/overlay-container.serv
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
 
 /**
- * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
- * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
+ * Thang cỡ theo Figma: `sm | base | lg`.
+ *
+ * `'md'` là **BÍ DANH `@deprecated` của `'base'`** — quét toàn repo: **0 chỗ
+ * dùng** (cả docs app lẫn lib). Giữ cho mã ngoài đang gọi vì `@edmicro/olkit`
+ * đã publish công khai; bỏ input công khai là breaking change cho consumer mà
+ * repo không đo được. Dùng `'base'` cho mã mới.
+ *
+ * Cùng cách xử lý với `variant`/`currentPage` của `ol-pagination`.
+ *
+ * LƯU Ý cho lượt sau: họ form nay là `sm | base | lg | xl` (`ol-input`,
+ * `ol-timepicker`, `ol-datepicker`). `ol-select` **thiếu `xl`** — thêm được
+ * nhưng là mở rộng API, cần chốt trước.
  */
 export type SelectSize = 'sm' | 'base' | 'lg' | 'md';
 export type SelectState = 'default' | 'error' | 'success';

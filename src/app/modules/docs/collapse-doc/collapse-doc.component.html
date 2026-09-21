@@ -87,15 +87,21 @@
   [tsCode]="basicTs"
 >
   <div class="space-y-3">
+    <!--
+      `[ariaExpanded]` là INPUT của `ol-button`, không phải `[attr.aria-*]`:
+      đặt `[attr.aria-expanded]` thẳng lên `<ol-button>` thì thuộc tính dừng ở
+      thẻ bọc, KHÔNG tới `<button>` bên trong — trình đọc màn hình không thấy.
+    -->
     <ol-button
       color="tertiary"
-      [attr.aria-expanded]="!basicCollapsed()"
+      [ariaExpanded]="!basicCollapsed()"
+      [ariaControls]="noiDungCoBan.contentId()"
       (btnClick)="basicCollapsed.set(!basicCollapsed())"
     >
       {{ basicCollapsed() ? 'Mở ra' : 'Thu gọn' }}
     </ol-button>
 
-    <ol-collapse [(collapsed)]="basicCollapsed">
+    <ol-collapse #noiDungCoBan [(collapsed)]="basicCollapsed">
       <div class="rounded-md border border-default bg-neutral-secondary-medium p-4">
         <p class="text-sm text-body">
           Nội dung ẩn hiện theo trạng thái gập. Khối này vẫn nằm trong DOM khi bị ẩn.
@@ -113,7 +119,7 @@
   <div class="space-y-3">
     <ol-button
       color="tertiary"
-      [attr.aria-expanded]="!controlledCollapsed()"
+      [ariaExpanded]="!controlledCollapsed()"
       (btnClick)="controlledCollapsed.set(!controlledCollapsed())"
     >
       {{ controlledCollapsed() ? 'Mở ra' : 'Thu gọn' }}

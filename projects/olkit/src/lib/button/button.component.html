@@ -7,6 +7,9 @@
 <button
   [olTooltip]="tooltipText()"
   [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-expanded]="ariaExpanded() === null ? null : ariaExpanded()"
+  [attr.aria-controls]="ariaControls() || null"
+  [attr.aria-pressed]="ariaPressed() === null ? null : ariaPressed()"
   [type]="type()"
   [disabled]="disabled() || loading()"
   (click)="handleClick($event)"
