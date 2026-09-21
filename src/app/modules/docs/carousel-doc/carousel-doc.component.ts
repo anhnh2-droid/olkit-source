@@ -156,10 +156,10 @@ export class CarouselHeroDemoComponent {
       </div>
     }
     @if (customIndex() === 1) {
-      <div class="w-full h-full flex items-center justify-center bg-emerald-600 text-white p-8 rounded-lg">
+      <div class="w-full h-full flex items-center justify-center bg-success text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 2</div>
-          <p class="text-xs text-emerald-100">Tự động thích ứng trên mọi kích thước màn hình.</p>
+          <p class="text-xs text-white/90">Tự động thích ứng trên mọi kích thước màn hình.</p>
         </div>
       </div>
     }

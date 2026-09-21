@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type JumbotronVariant = 'brand' | 'dark' | 'gradient' | 'light';
@@ -23,4 +23,37 @@ export class OlJumbotron {
   readonly subtitle = input<string>('');
   readonly badgeText = input<string>('');
   readonly variant = input<JumbotronVariant>('gradient');
+
+  /**
+   * Class cho badge — đổi theo `variant` vì NỀN đổi theo `variant`.
+   *
+   * Bản cũ khoá cứng `bg-white/10 … text-fg-yellow` cho mọi biến thể. Hợp lý
+   * trên nền tối, nhưng `variant="light"` có nền gần trắng nên chữ vàng chỉ
+   * đạt **1.58:1** — dưới xa ngưỡng WCAG 4.5 (BUG-013 mục 3b). Đo cả 5 badge
+   * trên `/jumbotron`:
+   *
+   * | nền                    | tỷ lệ    |
+   * |------------------------|----------|
+   * | `light` rgb(249,250,251) | **1.58** |
+   * | `brand` rgb(43,65,130)   | **4.45** (thiếu 0.05) |
+   * | `dark` rgb(16,24,40)     | 8.18 ✅  |
+   *
+   * `brand` cũng trượt (4.45, thiếu 0.05) — sát ngưỡng vẫn là trượt. Sửa bằng
+   * cách làm nền badge TỐI hơn (`bg-white/5` thay `bg-white/10`) để giữ sắc
+   * vàng, thay vì đổi màu chữ: đo `bg-white/5` ra **5.15**.
+   *
+   * Đã thử `text-fg-yellow-strong`, `text-yellow-200`, `text-yellow-100` —
+   * cả ba là **class chết**, `getComputedStyle` trả về đen. `text-white` đạt
+   * 7.3 nhưng mất sắc vàng của badge.
+   *
+   * Nền badge cũng phải đổi ở `light`: `bg-white/10` trên nền sáng gần như
+   * vô hình.
+   */
+  readonly badgeClasses = computed(() => {
+    const chung =
+      'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md';
+    return this.variant() === 'light'
+      ? `${chung} bg-warning-soft border-warning-subtle text-fg-warning`
+      : `${chung} bg-white/5 border-white/20 text-fg-yellow`;
+  });
 }

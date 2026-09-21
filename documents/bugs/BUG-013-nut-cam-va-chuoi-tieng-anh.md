@@ -1,6 +1,6 @@
 # BUG-013 — 43 điều khiển câm · 1 class chết · 5 chuỗi tiếng Anh
 
-Trạng thái: **MỤC 1, 2, 3 ĐÃ SỬA** (mục 1+2 ngày 2026-09-21) — chỉ còn mục 3b (tương phản, cần kiểm tay).
+Trạng thái: **ĐÃ SỬA HẾT** (2026-09-21) — cả 4 mục, gồm 3b sau khi kiểm tay.
 
 > **Cập nhật 2026-09-18** — mục 3 `bg-neutral-inverse` đã sửa: đo lại thấy
 > token đó KHÔNG tồn tại trong `theme.css` nên Tailwind không sinh CSS, chữ
@@ -307,7 +307,48 @@ console.log('class đang dùng:', thu('bg-neutral-inverse')); // PHẢI khác rg
 
 ---
 
-## 3b. Tương phản màu — quét 48 trang, 9 chỗ nghi ngờ
+## 3b. ✅ Tương phản màu — ĐÃ KIỂM TAY VÀ SỬA
+
+> **ĐÃ SỬA 2026-09-21.** Kiểm tay 4 ca dưới 3.3 như mục này yêu cầu. Cả 4 đều
+> là **lỗi thật**, và một ca lớn hơn tài liệu ghi rất nhiều.
+>
+> | trang        | tài liệu ghi | đo lại                        | sau khi sửa     |
+> | ------------ | ------------ | ----------------------------- | --------------- |
+> | `/jumbotron` | 1 chỗ · 1.57 | 1.58 (+1 ca ẩn: `brand` 4.45) | **5.32 / 5.14** |
+> | `/banner`    | 1 chỗ · 2.04 | 2.04                          | **0 chỗ trượt** |
+> | `/carousel`  | 1 chỗ · 3.22 | 3.22                          | **0 chỗ trượt** |
+> | `/chart`     | 1 chỗ · 2.6  | **44 chỗ** · 2.6              | **0 chỗ trượt** |
+>
+> `/chart` là 44 chỗ chứ không phải 1 — cùng một nguyên nhân (`text-fg-disabled`
+> dùng cho chú thích phụ trong LIB), nhân ra nhiều vị trí.
+>
+> ### Sửa gì
+>
+> - **`ol-jumbotron`** (lib): badge khoá cứng một bộ class cho cả 4 biến thể.
+>   Thêm `badgeClasses` đổi theo `variant`. `light` → `bg-warning-soft` +
+>   `text-fg-warning`; các biến thể tối → `bg-white/5` (thay `/10`) để nâng
+>   `brand` từ 4.45 lên 5.14 mà vẫn giữ sắc vàng.
+> - **`ol-chart`** (lib): `text-fg-disabled` → `text-body-subtle` ở **10 chỗ**.
+>   Đây là văn bản phụ, KHÔNG phải điều khiển bị vô hiệu nên WCAG không miễn
+>   trừ. 2.6 → 4.83.
+> - **`/banner`** (docs): `bg-yellow-600 text-white` (2.04) →
+>   `text-fg-warning-strong` (6.78), sửa cả 2 chuỗi mã mẫu để người copy cũng đúng.
+> - **`/carousel`** (docs): `bg-emerald-600` + `text-emerald-100` (3.22) →
+>   `bg-success` + `text-white/90` (5.36).
+>
+> ### 🚨 Bẫy 6 — class chết trả về ĐEN làm tỷ lệ đẹp giả
+>
+> Khi tìm màu thay, `getComputedStyle` của class KHÔNG tồn tại trả
+> `rgb(0,0,0)` — tức tỷ lệ tính ra rất cao và trông như "đạt".
+>
+> Suýt dùng nhầm 5 class: `text-fg-yellow-strong`, `text-yellow-200`,
+> `text-yellow-100`, `text-emerald-50`, `text-fg-success-inverse`,
+> `text-fg-muted`, `bg-emerald-800` — tất cả đều chết.
+>
+> **Phải kiểm class có sinh CSS trước khi tin số đo.** Cách rẻ: màu trả về có
+> phải đen tuyền không, và grep class trong bản build.
+
+### Nội dung nghiên cứu gốc
 
 Đo tỷ lệ tương phản WCAG trên **48 trang**, ngưỡng 4.5:1 (chữ thường) và 3:1
 (chữ ≥24px hoặc ≥18.66px đậm).

@@ -32,7 +32,7 @@
         <ng-template #ruotTieuDe>
           <span>{{ title() }}</span>
           @if (unit()) {
-            <span class="text-xs font-normal text-fg-disabled">({{ unit() }})</span>
+            <span class="text-xs font-normal text-body-subtle">({{ unit() }})</span>
           }
         </ng-template>
         @switch (headingLevel()) {
@@ -68,7 +68,7 @@
           }
         }
         @if (subtitle()) {
-          <p class="text-xs text-fg-disabled mt-0.5">{{ subtitle() }}</p>
+          <p class="text-xs text-body-subtle mt-0.5">{{ subtitle() }}</p>
         }
       </div>
     </div>
@@ -528,7 +528,7 @@
           </svg>
           <div class="absolute flex flex-col items-center justify-center text-center">
             <span class="text-2xl font-bold text-heading">{{ totalDonutValue() }}</span>
-            <span class="text-2xs text-fg-disabled">Tổng cộng</span>
+            <span class="text-2xs text-body-subtle">Tổng cộng</span>
           </div>
         </div>
       }
@@ -571,7 +571,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-heading">{{ item.value }}{{ unit() }}</span>
-              <span class="text-2xs text-fg-disabled w-9 text-right">{{ item.percentage }}%</span>
+              <span class="text-2xs text-body-subtle w-9 text-right">{{ item.percentage }}%</span>
             </div>
           </button>
         }
@@ -679,7 +679,7 @@
           </svg>
           <div class="relative z-10 text-center mb-1">
             <span class="text-3xl font-black text-heading">{{ gaugePercentage() }}%</span>
-            <span class="text-2xs text-fg-disabled block"
+            <span class="text-2xs text-body-subtle block"
               >{{ value() }} / {{ max() }} {{ unit() || 'điểm' }}</span
             >
           </div>
@@ -714,7 +714,7 @@
           </svg>
           <div class="absolute text-center flex flex-col items-center">
             <span class="text-2xl font-bold text-heading">{{ gaugePercentage() }}%</span>
-            <span class="text-3xs text-fg-disabled">{{ value() }}/{{ max() }} {{ unit() }}</span>
+            <span class="text-3xs text-body-subtle">{{ value() }}/{{ max() }} {{ unit() }}</span>
           </div>
         </div>
       }
@@ -905,7 +905,7 @@
       </div>
 
       <!-- Heatmap legend bar -->
-      <div class="flex items-center justify-end gap-2 pt-2 text-2xs text-fg-disabled">
+      <div class="flex items-center justify-end gap-2 pt-2 text-2xs text-body-subtle">
         <span>Ít</span>
         <div
           class="w-24 h-2 rounded bg-linear-to-r from-brand-100 via-brand-400 to-brand-700"
@@ -1103,7 +1103,7 @@
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/leg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-fg-disabled]="s.hidden"
+          [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
@@ -1131,7 +1131,7 @@
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/rleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-fg-disabled]="s.hidden"
+          [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
@@ -1159,7 +1159,7 @@
           class="flex items-center gap-2 text-xs cursor-pointer select-none py-1 px-2.5 rounded-lg transition-all hover:bg-neutral-tertiary dark:hover:bg-dark active:scale-95 group/sleg"
           [class.opacity-35]="s.hidden"
           [class.line-through]="s.hidden"
-          [class.text-fg-disabled]="s.hidden"
+          [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
           [class.text-gray-700]="!s.hidden"
           [class.dark:text-gray-300]="!s.hidden"
