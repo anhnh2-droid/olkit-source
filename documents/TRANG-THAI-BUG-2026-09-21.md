@@ -77,16 +77,18 @@ _Mọi bug trong `documents/bugs/` đã xử lý xong._
 ~~1. BUG-027 khoá cuộn~~ · ~~4-5. `ariaLabel` + `aria-labelledby` họ form~~ ·
 ~~7. BUG-024 bảng API~~ — **đã xong**, xem mục 1.
 
-**Hết bug trong `documents/bugs/`.** Còn bốn việc CHƯA có tài liệu, đo được
-trong lúc làm:
+**Hết bug trong `documents/bugs/`, và tương phản đã sạch.**
 
-1. Tương phản chế độ **SÁNG** — 87 lỗi / 6 trang (`/buttons` 43 · `/table` 23
-   · `/banner` 9 · `/select` 6 · `/forms` 4 · `/dashboard` 2)
-2. `/buttons` chế độ **TỐI** 37 lỗi — nút màu, không liên quan `--text-body`
-3. **BUG-022 §1**: 210 `<button>` thô trong phần render của docs. Con số là
+Ước lượng "87 lỗi chế độ sáng" của bản rà trước **phần lớn là sai dương của
+chính phép đo** — xem commit `854ebf7`: `oklab()` có alpha, phần tử
+`disabled`, nền gradient. `/buttons` 43 → 0 mà không đổi một dòng CSS.
+
+Còn hai việc, CHƯA có tài liệu bug:
+
+1. **BUG-022 §1**: 210 `<button>` thô trong phần render của docs. Con số là
    vùng cần soát, không phải 210 lỗi — một số nằm trong `ng-content` của
    `ol-dropdown`/`ol-navbar` nên thẻ thô là đúng
-4. Đổ giá trị cho theme **Tiểu học** — khung đã dựng, chờ bản thiết kế
+2. Đổ giá trị cho theme **Tiểu học** — khung đã dựng, chờ bản thiết kế
 
 Đo lại `/carousel` và `/tree` trước khi làm: bản sửa họ form có thể đã gỡ
 một phần, tài liệu ghi số CŨ.
@@ -97,7 +99,7 @@ một phần, tài liệu ghi số CŨ.
 
 | phép đo                                  | kết quả                                                     |
 | ---------------------------------------- | ----------------------------------------------------------- |
-| `npx ng test olkit`                      | ✅ 145 file · 1820 test xanh (2026-09-21)                   |
+| `npx ng test olkit`                      | ✅ 146 file · 1826 test xanh (2026-09-21)                   |
 | selector trùng nhau                      | 0                                                           |
 | component công khai vắng mặt khỏi docs   | 0                                                           |
 | route ↔ sidebar                          | 62/63, 0 link chết (`/dashboard` vào bằng logo — đúng)      |
@@ -110,7 +112,7 @@ một phần, tài liệu ghi số CŨ.
 | định danh tiếng Việt                     | 517 → **0** · guard `check:ten-tieng-anh` (2026-09-21)      |
 | guard                                    | 36/36 đạt (thêm `check:ten-tieng-anh`)                      |
 | control không tên, 10 trang              | **0**                                                       |
-| tương phản chế độ TỐI, 5 trang           | **0** (trừ `/buttons` 37, chưa rà)                          |
+| tương phản, 14 trang / 5.547 phần tử     | **0** ở CẢ HAI chế độ (2026-09-21)                          |
 
 ---
 
