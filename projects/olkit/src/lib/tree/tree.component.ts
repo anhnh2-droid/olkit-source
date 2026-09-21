@@ -2,7 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ContentChild,
   input,
+  TemplateRef,
   output,
   model,
   signal,
@@ -30,6 +32,23 @@ export type OlTreeToggleIcon = 'chevron' | 'plus-minus';
 })
 export class OlTree {
   readonly nodes = model<OlTreeNode[]>([]);
+  /**
+   * Template tuỳ biến cho nội dung mỗi hàng, khai bằng `#nodeTemplate`:
+   *
+   * ```html
+   * <ol-tree [nodes]="nodes">
+   *   <ng-template #nodeTemplate let-node>
+   *     <ol-icon [name]="node.icon" />
+   *     <span class="truncate flex-1">{{ node.label }}</span>
+   *   </ng-template>
+   * </ol-tree>
+   * ```
+   *
+   * Theo đúng nếp `@ContentChild('optionTemplate')` của `ol-select`. Template
+   * được truyền xuống MỌI cấp của cây đệ quy.
+   */
+  @ContentChild('nodeTemplate') nodeTemplate?: TemplateRef<unknown>;
+
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<OlTreeSelectionMode>('single');
   readonly bordered = input<boolean>(false);

@@ -20,9 +20,20 @@ export type PaginationType =
   | 'buttons-helper'
   | 'with-dropdown'
   | 'with-input'
-  | 'simple-input';
+  | 'simple-input'
+  /**
+   * `grouped` và `separated` trước chỉ có ở `PaginationVariant`. Thêm vào đây
+   * để người dùng chuyển từ `variant` (đã `@deprecated`) sang `type` mà không
+   * mất giá trị nào — nếu không, bỏ `variant` là bỏ luôn hai bố cục này.
+   *
+   * Chúng là BÍ DANH bố cục, không phải bố cục mới: `grouped` ≡ `default`,
+   * `separated` ≡ `text-buttons`. Xem `effectiveType`.
+   */
+  | 'grouped'
+  | 'separated';
 
-export type PaginationVariant = PaginationType | 'grouped' | 'separated';
+/** @deprecated Dùng `PaginationType`. Nay hai kiểu đã trùng nhau hoàn toàn. */
+export type PaginationVariant = PaginationType;
 
 @Component({
   selector: 'ol-pagination',
@@ -36,11 +47,33 @@ export type PaginationVariant = PaginationType | 'grouped' | 'separated';
 })
 export class OlPagination {
   readonly type = input<PaginationType>('default');
-  readonly variant = input<PaginationVariant>('default'); // compatibility alias
+
+  /**
+   * @deprecated Dùng `type`. Giữ cho mã ngoài đang gọi — sẽ bỏ ở bản major sau.
+   *
+   * Hai input cho cùng MỘT trục là nguồn lỗi im lặng: người dùng truyền cả hai
+   * rồi không biết cái nào thắng. `effectiveType` bên dưới xử lý tường minh
+   * (`type` tường minh luôn thắng), nhưng bề mặt API vẫn nên còn một cái.
+   *
+   * `grouped`/`separated` chỉ có ở `variant` nên chúng đã được thêm vào
+   * `PaginationType`: `grouped` ≡ `default`, `separated` ≡ `text-buttons`.
+   *
+   * KHÔNG xoá ngay: `@edmicro/olkit` đã publish lên npm công khai (1.1.1), bỏ
+   * input công khai là breaking change cho consumer mà repo này không đo được.
+   * Theo đúng nếp `@deprecated` đã có sẵn ở `onPageSizeChangeEvent` bên dưới.
+   */
+  readonly variant = input<PaginationVariant>('default');
   readonly total = input<number>(100);
   readonly pageSize = model<number>(10);
   readonly pageIndex = model<number>(1);
-  readonly currentPage = model<number>(1); // compatibility alias
+
+  /**
+   * @deprecated Dùng `pageIndex`. Giữ cho mã ngoài đang gọi — bỏ ở major sau.
+   *
+   * Cùng lý do với `variant`: hai input một trục. Xem chú thích `trangHienTai`
+   * bên dưới về cách gộp hai giá trị mà không xung đột.
+   */
+  readonly currentPage = model<number>(1);
   readonly totalPagesInput = input<number | null>(null, { alias: 'totalPages' });
   readonly pageSizeOptions = input<number[]>([10, 20, 50, 100]);
   readonly showText = input<boolean>(true);
@@ -63,6 +96,10 @@ export class OlPagination {
    */
   readonly effectiveType = computed<PaginationType>(() => {
     const t = this.type();
+    // `grouped`/`separated` nay dùng được ở CẢ `type` — phải quy đổi ở đây,
+    // nếu không chúng lọt xuống dưới và trả về chính chuỗi bí danh.
+    if (t === 'grouped') return 'default';
+    if (t === 'separated') return 'text-buttons';
     if (t && t !== 'default') return t;
     const v = this.variant();
     if (v === 'grouped') return 'default';

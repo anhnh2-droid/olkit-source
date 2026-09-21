@@ -15,6 +15,7 @@
   @for (node of nodes(); track node.id) {
     <ol-tree-node
       [node]="node"
+      [nodeTemplate]="nodeTemplate ?? null"
       [checkable]="checkable()"
       [selectionMode]="selectionMode()"
       [toggleIcon]="toggleIcon()"

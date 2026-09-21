@@ -6,6 +6,7 @@ import {
   effect,
   input,
   output,
+  TemplateRef,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -26,6 +27,20 @@ export type OlTreeNodeToggleIcon = 'chevron' | 'plus-minus';
 })
 export class OlTreeNodeItem {
   readonly node = input.required<OlTreeNode>();
+
+  /**
+   * Template tuỳ biến cho PHẦN NỘI DUNG của hàng (icon · nhãn · count · badge).
+   *
+   * Truyền qua `input` chứ không `inject` ngược cây: node vốn đã nhận 7 input
+   * truyền xuống đệ quy, thêm một cái là đúng nếp sẵn có — còn `inject` ngược
+   * là dựng thêm một cơ chế mới cho cùng một việc.
+   *
+   * Chỉ thay NỘI DUNG, KHÔNG thay cả hàng. Thẻ `role="treeitem"` cùng
+   * `aria-level` / `aria-expanded` / roving tabindex và nút mở rộng, checkbox
+   * đều do lib giữ. Cho người dùng vẽ cả hàng là mất ARIA vừa làm đúng chuẩn ở
+   * BUG-017 — họ không có cách nào biết phải khai lại những thứ đó.
+   */
+  readonly nodeTemplate = input<TemplateRef<unknown> | null>(null);
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<OlTreeNodeSelectionMode>('single');
   readonly toggleIcon = input<OlTreeNodeToggleIcon>('chevron');

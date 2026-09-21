@@ -64,25 +64,36 @@
         ></ol-checkbox>
       </div>
     }
-    <!-- Node Icon (if provided) -->
-    @if (node().icon) {
-      <ol-icon
-        [name]="node().icon!"
-        size="xs"
-        [class.text-fg-brand]="node().selected"
-        [class.text-body-subtle]="!node().selected"
-      ></ol-icon>
-    }
-    <!-- Node Label -->
-    <span class="truncate flex-1">{{ node().label }}</span>
-    <!-- Count or Badge -->
-    @if (node().count !== undefined) {
-      <span class="text-2xs text-body-subtle font-mono"> ({{ node().count }}) </span>
-    }
-    @if (node().badge) {
-      <ol-badge [theme]="node().badgeTheme || 'brand'" size="xs" shape="pill">
-        {{ node().badge }}
-      </ol-badge>
+    <!--
+      Template tuỳ biến CHỈ thay phần nội dung (icon · nhãn · count · badge).
+      Nút mở rộng, checkbox và thẻ `role="treeitem"` bọc ngoài vẫn do lib giữ —
+      cho người dùng vẽ cả hàng là mất ARIA đã làm đúng chuẩn ở BUG-017.
+    -->
+    @if (nodeTemplate()) {
+      <ng-container
+        *ngTemplateOutlet="nodeTemplate()!; context: { $implicit: node(), node: node() }"
+      />
+    } @else {
+      <!-- Node Icon (if provided) -->
+      @if (node().icon) {
+        <ol-icon
+          [name]="node().icon!"
+          size="xs"
+          [class.text-fg-brand]="node().selected"
+          [class.text-body-subtle]="!node().selected"
+        ></ol-icon>
+      }
+      <!-- Node Label -->
+      <span class="truncate flex-1">{{ node().label }}</span>
+      <!-- Count or Badge -->
+      @if (node().count !== undefined) {
+        <span class="text-2xs text-body-subtle font-mono"> ({{ node().count }}) </span>
+      }
+      @if (node().badge) {
+        <ol-badge [theme]="node().badgeTheme || 'brand'" size="xs" shape="pill">
+          {{ node().badge }}
+        </ol-badge>
+      }
     }
   </div>
   <!-- Children Nodes (Indented 20px guide line + pl-5 child offset) -->
@@ -91,6 +102,7 @@
       @for (child of node().children; track child.id) {
         <ol-tree-node
           [node]="child"
+          [nodeTemplate]="nodeTemplate()"
           [checkable]="checkable()"
           [selectionMode]="selectionMode()"
           [toggleIcon]="toggleIcon()"
