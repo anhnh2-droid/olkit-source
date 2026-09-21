@@ -59,7 +59,9 @@ export class ViDuComponent {}`;
 document.documentElement.classList.toggle('dark');
 
 // Theme thay thế: đặt data-theme trên <html>
-document.documentElement.dataset['theme'] = 'minimal';`;
+// Hiện có 'tieu-hoc'; bỏ thuộc tính là về Ôn Luyện (mặc định)
+document.documentElement.dataset['theme'] = 'tieu-hoc';
+document.documentElement.removeAttribute('data-theme');`;
 
   /**
    * Ví dụ phản diện phải in ra tên lớp SAI thì mới dạy được — nhưng
