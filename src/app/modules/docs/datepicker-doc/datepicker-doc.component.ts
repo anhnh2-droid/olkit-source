@@ -47,7 +47,7 @@ export class DatepickerDocComponent {
       name: 'size',
       label: 'Cỡ',
       type: 'select',
-      options: ['sm', 'base', 'lg'],
+      options: ['sm', 'base', 'lg', 'xl'],
       value: 'base',
       default: 'base',
     },
@@ -464,10 +464,10 @@ export class ExampleComponent {
     },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
       description:
-        'Kích thước ô nhập. Bảng cũ ghi nhầm kiểu của IconSize (có cả number) — ol-datepicker dùng DatepickerSize.',
+        'Kích thước ô nhập: 36 / 40 / 48 / 52px, bo góc 12px ở mọi cỡ — khớp thang của ol-input để đặt cạnh nhau không so le.',
     },
     {
       name: 'clearable',

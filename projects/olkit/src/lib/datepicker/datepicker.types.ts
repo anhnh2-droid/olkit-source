@@ -2,7 +2,12 @@ export type DatepickerViewMode = 'day' | 'month' | 'year';
 
 export type DatepickerSelectionMode = 'single' | 'range';
 
-export type DatepickerSize = 'sm' | 'base' | 'lg';
+/**
+ * Thang cỡ khớp `ol-input` (`sm | base | lg | xl`) để đặt cạnh nhau không so
+ * le. Đo được trước khi thêm `xl`: `ol-input size="xl"` cao 52px mà datepicker
+ * không có cỡ tương ứng.
+ */
+export type DatepickerSize = 'sm' | 'base' | 'lg' | 'xl';
 
 export type DateRange = [Date | null, Date | null];
 

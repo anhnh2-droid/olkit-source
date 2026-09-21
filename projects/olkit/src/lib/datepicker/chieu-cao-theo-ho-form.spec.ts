@@ -27,7 +27,18 @@ import { OlInput } from '../forms/input/input.component';
  */
 describe('chiều cao ô nhập — cùng thang với họ form', () => {
   /** Thang chung: `ol-input`, `ol-timepicker` dùng h-*, `ol-select` dùng min-h-*. */
-  const THANG: Record<string, string> = { sm: 'h-9', base: 'h-10', lg: 'h-12' };
+  const THANG: Record<string, string> = { sm: 'h-9', base: 'h-10', lg: 'h-12', xl: 'h-13' };
+
+  /**
+   * Bo góc: Figma quy định **12px** cho ô nhập họ form (`bieu-mau.md:40`), và
+   * `ol-input` dùng `rounded-md` cho CẢ BỐN cỡ.
+   *
+   * Datepicker từng dùng `rounded-lg` (16px) ở cỡ `sm` — đo trên DOM thật:
+   * datepicker `sm` ra 16px trong khi `ol-input`/`ol-select` cùng cỡ ra 12px.
+   * Nguồn là HAI chỗ: bảng size VÀ một class tĩnh `rounded-lg` trong template;
+   * sửa một chỗ là vẫn lệch.
+   */
+  const BO_GOC = 'rounded-md';
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -46,6 +57,19 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
         expect(cls.split(' ')).toContain(mong);
         // py-* là chính cái gây lệch — không được quay lại
         expect(cls).not.toMatch(/\bpy-/);
+      });
+    }
+
+    for (const [size] of Object.entries(THANG)) {
+      it(`size="${size}" bo góc ${BO_GOC} — khớp Figma 12px`, () => {
+        const f = TestBed.createComponent(OlDatepicker);
+        f.componentRef.setInput('size', size);
+        f.detectChanges();
+
+        const cls = f.componentInstance.inputSizeClasses();
+        expect(cls.split(' ')).toContain(BO_GOC);
+        // `rounded-lg` là 16px — lệch Figma, không được quay lại
+        expect(cls).not.toContain('rounded-lg');
       });
     }
 
@@ -71,6 +95,16 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
         expect(cls.split(' ')).toContain(mong);
         expect(cls).not.toMatch(/\bpy-/);
       });
+    }
+  });
+
+  it('ol-date-range-picker cũng dùng rounded-md ở mọi cỡ', () => {
+    for (const size of Object.keys(THANG)) {
+      const f = TestBed.createComponent(OlDateRangePicker);
+      f.componentRef.setInput('size', size);
+      f.detectChanges();
+      expect(f.componentInstance.inputSizeClasses(), size).toContain(BO_GOC);
+      expect(f.componentInstance.inputSizeClasses(), size).not.toContain('rounded-lg');
     }
   });
 

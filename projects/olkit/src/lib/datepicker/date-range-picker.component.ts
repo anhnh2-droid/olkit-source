@@ -187,6 +187,10 @@ export class OlDateRangePicker implements ControlValueAccessor {
       case 'sm':
         return 'xs';
       case 'lg':
+      // `xl` dùng cùng cỡ icon với `lg`: thang icon của lib hết ở `base`,
+      // không có bậc lớn hơn. Thiếu nhánh này thì `xl` rơi vào `default` và
+      // ra icon `sm` — nhỏ hẳn so với ô cao 52px.
+      case 'xl':
         return 'base';
       default:
         return 'sm';
@@ -202,9 +206,12 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        return 'h-9 px-3 text-xs rounded-lg';
+        // `rounded-md` — xem chú thích ở `ol-datepicker`.
+        return 'h-9 px-3 text-xs rounded-md';
       case 'lg':
         return 'h-12 px-4 text-base rounded-md';
+      case 'xl':
+        return 'h-13 px-4 text-base rounded-md';
       case 'base':
       default:
         return 'h-10 px-3.5 text-sm rounded-md';
