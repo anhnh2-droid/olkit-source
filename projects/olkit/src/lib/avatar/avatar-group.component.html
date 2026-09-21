@@ -7,8 +7,20 @@
   <ng-content />
 
   @if (counter()) {
+    <!--
+      `text-heading` chứ KHÔNG `text-body`: tổ hợp `bg-neutral-quaternary` +
+      `text-body` đạt 6.10 ở chế độ sáng nhưng chỉ **3.96** ở chế độ tối — dưới
+      ngưỡng WCAG 4.5 (BUG-016 mục 5). `text-heading` đạt cả hai: 14.33 / 10.30.
+
+      `ol-alert` đã dùng đúng cách này (`alert.component.ts:211`) — đây chỉ là
+      theo tiền lệ sẵn có trong cùng thư viện.
+
+      Bẫy khi chọn token thay: `text-body-strong` nghe mạnh hơn `text-body`
+      nhưng đo ra **2.04** ở chế độ tối, tệ hơn hẳn. Tên token KHÔNG cho biết
+      độ tương phản — phải đo từng tổ hợp ở CẢ HAI chế độ.
+    -->
     <div
-      class="inline-flex items-center justify-center font-medium bg-neutral-quaternary text-body ring-2 ring-buffer rounded-full shrink-0 z-0 select-none"
+      class="inline-flex items-center justify-center font-medium bg-neutral-quaternary text-heading ring-2 ring-buffer rounded-full shrink-0 z-0 select-none"
       [class.text-2xs]="size() === 'xs' || size() === 'sm'"
       [class.w-6]="size() === 'sm'"
       [class.h-6]="size() === 'sm'"

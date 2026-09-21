@@ -1,6 +1,6 @@
 # BUG-016 — Chế độ tối: chip "Sự kiện" mờ · tổ hợp `quaternary` + chữ nhạt hỏng
 
-Trạng thái: **ĐÃ SỬA** (2026-09-18) — 2 lỗi thật, 1 sai dương, 2 mục còn mở.
+Trạng thái: **ĐÃ SỬA HẾT** (mục 5 xong 2026-09-21) — 2 mục "còn lại" đã đóng ở BUG-013 §3b.
 
 > **Cập nhật 2026-09-18** — đo lại bằng canvas + lần tổ tiên tìm nền ĐẶC
 > (`getComputedStyle` trả `rgba(0,0,0,0)` khi nền nằm ở phần tử cha):
@@ -176,7 +176,33 @@ console.log('chip mã:', chip.length, '| dưới ngưỡng:', hong.length);
 
 ---
 
-## 5. 🔴 Phát hiện thứ hai: tổ hợp `bg-neutral-quaternary` + chữ nhạt hỏng
+## 5. ✅ Tổ hợp `bg-neutral-quaternary` + chữ nhạt — ĐÃ SỬA
+
+> **ĐÃ SỬA 2026-09-21.**
+>
+> | chỗ                            | trước                    | sau                                                                          |
+> | ------------------------------ | ------------------------ | ---------------------------------------------------------------------------- |
+> | `ol-avatar-group` bộ đếm `+10` | 6.10 sáng / **3.96 tối** | **14.33 / 10.30** ✅                                                         |
+> | `ol-navbar` gợi ý `Ctrl K`     | 3.96                     | **đã sửa từ trước** — nay dùng `text-heading` + `bg-neutral-tertiary-medium` |
+>
+> Chỉ còn một chỗ phải sửa. Theo đúng tiền lệ `ol-alert`
+> (`alert.component.ts:211`) như mục này chỉ ra.
+>
+> Hai chỗ ở bảng "Hai chỗ còn lại" cũng đã đóng: `/banner` (2.04) và `/chart`
+> (2.66) sửa trong [BUG-013 §3b](BUG-013-nut-cam-va-chuoi-tieng-anh.md) ngày
+> 2026-09-21.
+>
+> ### 🚨 Sai dương của phép đo — ghi lại
+>
+> Phép quét đầu báo thêm **2 bộ đếm trượt (2.60)**. Đo lại kỹ: đó là `div` bọc
+> (`flex items-center -space-x-4`), nền trong suốt — **không phải bộ đếm**.
+> Bộ lọc `/^\+\d+$/` chạy trên `textContent` nên gộp cả chữ của phần tử con.
+>
+> **Cách đúng**: chỉ xét chữ TRỰC TIẾP (`childNodes` kiểu text), và hợp thành
+> alpha lên tổ tiên khi nền trong suốt (bẫy 4). Sau khi sửa: **3 bộ đếm thật,
+> cả 3 đạt 10.30, 0 trượt**.
+
+### Nội dung nghiên cứu gốc
 
 Rà tiếp **bên trong component lib** (không phải chip docs) ở chế độ tối:
 12/16 trang sạch, 4 chỗ lỗi — và hai trong số đó cùng một nguyên nhân.
