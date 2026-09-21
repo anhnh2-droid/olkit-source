@@ -93,6 +93,21 @@ Nguy hiểm hơn 3.1 vì trang **trông hoàn chỉnh**:
 
 ---
 
+### 3.3 Bảng API lệch mã thật — [BUG-024]
+
+`headingLevel` **gắn nhầm component**: bảng ghi cho `ol-drawer`, `ol-timeline`,
+`ol-alert-dialog` — cả ba **đều không có**. Component thật sự có là
+`ol-drawer-header`, `ol-timeline-item`, `ol-modal`, `ol-popover-content` — và
+bảng của chúng **lại không ghi**. Vừa thừa ở cha vừa thiếu ở con.
+
+Viết `<ol-drawer headingLevel="3">` thì Angular coi là attribute HTML thường:
+**build xanh, không tác dụng**.
+
+Ngoài ra 11 component có thuộc tính không được tả, nặng nhất `ol-textarea`
+(thiếu 5, gồm `disabled` và `required`).
+
+---
+
 ## 4. Ưu tiên 4 — nợ test
 
 | nhóm         |  loc |  it | test/100 dòng |
