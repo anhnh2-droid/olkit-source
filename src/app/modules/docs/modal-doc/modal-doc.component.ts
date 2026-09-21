@@ -121,7 +121,7 @@ export class ModalDocComponent {
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogKetQua = signal<string>('');
 
-  readonly datepickerModalCode = `<ol-modal [(isOpen)]="open" heading="Đăng ký lịch thi" size="base">
+  readonly datepickerModalHtml = `<ol-modal [(isOpen)]="open" heading="Đăng ký lịch thi" size="base">
   <div class="space-y-4">
     <!-- Mặc định: popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
     <ol-datepicker label="Ngày thi" [(value)]="ngay" />
@@ -131,6 +131,21 @@ export class ModalDocComponent {
     <ol-datepicker label="Ngày thi (appendTo)" [(value)]="ngay2" appendTo="body" />
   </div>
 </ol-modal>`;
+
+  readonly datepickerModalTs = `import { Component, signal } from '@angular/core';
+import { OlModal, OlDatepicker } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlModal, OlDatepicker],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly open = signal(false);
+  readonly ngay = signal<Date | null>(null);
+  readonly ngay2 = signal<Date | null>(null);
+}`;
 
   readonly alertDialogCode = `<ol-alert-dialog
   [(isOpen)]="open"

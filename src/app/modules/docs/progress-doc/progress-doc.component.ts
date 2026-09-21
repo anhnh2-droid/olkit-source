@@ -94,6 +94,30 @@ intercept(req: HttpRequest<unknown>, next: HttpHandler) {
   readonly overlayToanManHtml = `<!-- Phủ TOÀN MÀN: chặn mọi thao tác -->
 <ol-loading-overlay [loading]="dangLuu()" [fullscreen]="true" text="Đang lưu bài làm..." />`;
 
+  readonly overlayTs = `import { Component, signal } from '@angular/core';
+import { OlLoadingOverlay } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlLoadingOverlay],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly dangTai = signal(false);
+  readonly dangLuu = signal(false);
+
+  async taiDanhSach() {
+    this.dangTai.set(true);
+    try {
+      await this.api.layDanhSach();
+    } finally {
+      // \`finally\` để lỗi cũng tắt lớp phủ — thiếu nó là màn hình kẹt mãi
+      this.dangTai.set(false);
+    }
+  }
+}`;
+
   /** Tám màu · bốn bậc · ba vị trí nhãn — đọc thẳng từ `progress.component.ts`. */
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'progress', type: 'number', value: 65, default: 0, min: 0, max: 100 },

@@ -307,7 +307,8 @@
 <app-doc-example
   title="Datepicker trong modal (ca appendTo)"
   description="Modal dựng position:fixed + backdrop-filter, tức một stacking context mới. Popup lịch nằm trong đó bị khung modal cắt khi nó cao hơn phần còn lại. Hai ô dưới đây giống hệt nhau trừ appendTo: ô thứ hai treo popup thẳng vào body nên thoát khỏi khung modal. Mở modal rồi bấm cả hai để thấy khác biệt."
-  [code]="datepickerModalCode"
+  [htmlCode]="datepickerModalHtml"
+  [tsCode]="datepickerModalTs"
 >
   <ol-button color="brand" size="sm" (click)="datepickerModalOpen.set(true)">
     Mở modal có datepicker
