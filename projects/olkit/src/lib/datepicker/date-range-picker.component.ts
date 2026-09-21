@@ -193,15 +193,21 @@ export class OlDateRangePicker implements ControlValueAccessor {
     }
   });
 
+  /**
+   * Chiều cao `h-*` cố định — cùng luật với `ol-datepicker`, xem chú thích đầy
+   * đủ ở đó. Tài liệu BUG-019 chỉ nêu `ol-datepicker`, nhưng component này
+   * dùng y hệt `py-2 / py-2.5 / py-3.5` nên lệch cùng một kiểu; sửa một nửa là
+   * để lại đúng lỗi đó ở chỗ khác.
+   */
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        return 'py-2 px-3 text-xs rounded-lg';
+        return 'h-9 px-3 text-xs rounded-lg';
       case 'lg':
-        return 'py-3.5 px-4 text-base rounded-md';
+        return 'h-12 px-4 text-base rounded-md';
       case 'base':
       default:
-        return 'py-2.5 px-3.5 text-sm rounded-md';
+        return 'h-10 px-3.5 text-sm rounded-md';
     }
   });
 

@@ -187,15 +187,37 @@ export class OlDatepicker implements ControlValueAccessor {
     });
   }
 
+  /**
+   * Chiều cao khai bằng `h-*` CỐ ĐỊNH, không suy từ `py-*` + cỡ chữ.
+   *
+   * Bản cũ dùng `py-2 / py-2.5 / py-3.5` nên chiều cao phụ thuộc `line-height`
+   * của cỡ chữ và không bao giờ khớp thang `h-*` của họ form. Đo trên DOM thật
+   * (`/datepicker` và `/forms`, 8 ô nhập hiển thị):
+   *
+   * | cỡ   | datepicker cũ | ol-input | lệch |
+   * |------|---------------|----------|------|
+   * | sm   | 34px          | 36px     | −2   |
+   * | base | 42px          | 40px     | +2   |
+   * | lg   | 54px          | 48px     | +6   |
+   *
+   * Đặt cạnh nhau trong một hàng là thấy so le ngay, nặng nhất ở `lg`.
+   *
+   * Thang `9/10/12` là chuẩn CHUNG của họ form, không phải chép riêng của
+   * `ol-input`: `ol-timepicker` dùng `h-9/h-10/h-12`, `ol-select` dùng
+   * `min-h-9/min-h-10/min-h-12`. Datepicker là component DUY NHẤT lạc thang.
+   *
+   * Bỏ `py-*`: chiều cao đã cố định thì đệm dọc chỉ ép chữ, giữ `px-*` cho đệm
+   * ngang và `ps-*` cho chỗ icon lịch.
+   */
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        return 'py-2 px-3 ps-9 text-xs rounded-lg';
+        return 'h-9 px-3 ps-9 text-xs rounded-lg';
       case 'lg':
-        return 'py-3.5 px-4 ps-11 text-base rounded-md';
+        return 'h-12 px-4 ps-11 text-base rounded-md';
       case 'base':
       default:
-        return 'py-2.5 px-3.5 ps-10 text-sm rounded-md';
+        return 'h-10 px-3.5 ps-10 text-sm rounded-md';
     }
   });
 

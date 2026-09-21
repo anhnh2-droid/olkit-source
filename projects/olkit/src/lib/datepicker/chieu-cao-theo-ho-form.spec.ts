@@ -1,0 +1,95 @@
+import { TestBed } from '@angular/core/testing';
+import { OlDatepicker } from './datepicker.component';
+import { OlDateRangePicker } from './date-range-picker.component';
+import { OlInput } from '../forms/input/input.component';
+
+/**
+ * Chiều cao ô nhập phải nằm trên CÙNG MỘT THANG với họ form.
+ *
+ * Lỗi bị khoá (BUG-019 mục 3): `ol-datepicker` là component form DUY NHẤT khai
+ * chiều cao bằng `py-*`, nên nó suy ra từ đệm cộng `line-height` của cỡ chữ và
+ * không bao giờ khớp `h-*` cố định. Đo trên DOM thật:
+ *
+ * | cỡ   | datepicker cũ | ol-input | lệch |
+ * |------|---------------|----------|------|
+ * | sm   | 34px          | 36px     | −2   |
+ * | base | 42px          | 40px     | +2   |
+ * | lg   | 54px          | 48px     | +6   |
+ *
+ * Đặt cạnh nhau trong một hàng là thấy so le, nặng nhất ở `lg`.
+ *
+ * `ol-date-range-picker` KHÔNG được nêu trong tài liệu bug nhưng dùng y hệt
+ * `py-*` nên lệch cùng kiểu — khoá luôn ở đây, sửa một nửa là để lại lỗi.
+ *
+ * Spec đọc CHUỖI CLASS chứ không đo pixel: jsdom không có layout thật
+ * (`getBoundingClientRect` trả 0), nên đo pixel ở đây sẽ xanh giả. Phần pixel
+ * đã đo trên Chrome: 36 / 40 / 48, khớp `ol-input` từng số.
+ */
+describe('chiều cao ô nhập — cùng thang với họ form', () => {
+  /** Thang chung: `ol-input`, `ol-timepicker` dùng h-*, `ol-select` dùng min-h-*. */
+  const THANG: Record<string, string> = { sm: 'h-9', base: 'h-10', lg: 'h-12' };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [OlDatepicker, OlDateRangePicker, OlInput],
+    }).compileComponents();
+  });
+
+  describe('ol-datepicker', () => {
+    for (const [size, mong] of Object.entries(THANG)) {
+      it(`size="${size}" dùng ${mong}, không dùng py-*`, () => {
+        const f = TestBed.createComponent(OlDatepicker);
+        f.componentRef.setInput('size', size);
+        f.detectChanges();
+
+        const cls = f.componentInstance.inputSizeClasses();
+        expect(cls.split(' ')).toContain(mong);
+        // py-* là chính cái gây lệch — không được quay lại
+        expect(cls).not.toMatch(/\bpy-/);
+      });
+    }
+
+    it('giữ đệm ngang và chỗ cho icon lịch', () => {
+      const f = TestBed.createComponent(OlDatepicker);
+      f.componentRef.setInput('size', 'base');
+      f.detectChanges();
+
+      const cls = f.componentInstance.inputSizeClasses();
+      expect(cls).toMatch(/\bpx-/);
+      expect(cls).toMatch(/\bps-/);
+    });
+  });
+
+  describe('ol-date-range-picker', () => {
+    for (const [size, mong] of Object.entries(THANG)) {
+      it(`size="${size}" dùng ${mong}, không dùng py-*`, () => {
+        const f = TestBed.createComponent(OlDateRangePicker);
+        f.componentRef.setInput('size', size);
+        f.detectChanges();
+
+        const cls = f.componentInstance.inputSizeClasses();
+        expect(cls.split(' ')).toContain(mong);
+        expect(cls).not.toMatch(/\bpy-/);
+      });
+    }
+  });
+
+  /**
+   * ĐỐI CHỨNG: khoá vào `ol-input` THẬT chứ không vào hằng số tự chép. Nếu ai
+   * đổi thang của họ form thì test này đỏ và buộc phải đổi cả hai nơi — thay vì
+   * datepicker âm thầm lạc thang lần nữa.
+   */
+  describe('đối chứng — thang phải khớp ol-input thật', () => {
+    for (const [size, mong] of Object.entries(THANG)) {
+      it(`ol-input size="${size}" cũng là ${mong}`, () => {
+        const f = TestBed.createComponent(OlInput);
+        f.componentRef.setInput('size', size);
+        f.detectChanges();
+
+        const el = f.nativeElement as HTMLElement;
+        const coKhung = el.querySelector(`.${mong}`);
+        expect(coKhung, `ol-input[size=${size}] phải có phần tử .${mong}`).toBeTruthy();
+      });
+    }
+  });
+});
