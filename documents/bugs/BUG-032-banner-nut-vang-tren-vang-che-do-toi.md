@@ -109,7 +109,7 @@ cụ còn **1**. Ghi lại vì đều là bẫy thật:
 | 1   | `/table` + `/skeleton` **30 lỗi** "Đang tải…" 3,96   | **0**                           | chữ nằm trong `<span class="sr-only">` 1×1px — người dùng không thấy |
 | 2   | `/alerts` **1 lỗi** nút "Đóng" 4,16                  | **0**                           | cũng là `sr-only`; nút chỉ hiện icon                                 |
 | 3   | `/banner` "Gia hạn ngay" **1,67** so với nền **cha** | đúng 1,67 nhưng **so nhầm nền** | nút có `bg-yellow-600` riêng; so với nền cha ra 11,32                |
-| 4   | `/banner` 4 lỗi `(docs)` 3,96                        | chưa kết luận                   | chữ trong khối mã mẫu — cần soát riêng                               |
+| 4   | `/banner` 4 lỗi `(docs)` 3,96                        | **3 lỗi THẬT** (xem §5)         | đoán nhầm là khối mã mẫu; thật ra là `<span>` chip 110×24px          |
 
 ### Bản vá công cụ
 

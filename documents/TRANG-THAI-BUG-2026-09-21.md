@@ -29,6 +29,28 @@ Nhánh viết tài liệu: `docs/bug-plan` · nhánh sửa mã: `future/vinhnm`.
 | **BUG-025** | `range.component.html:87` — `[id]` vẫn **chỉ ở nhánh `@else`**; nhánh `dualRange` không id, không `aria-label` → 4/8 tay trượt không có tên | 🔴 cao |
 | **BUG-026** | `tab-item.component.html:3-4` vẫn khai `role="tabpanel"` + `aria-labelledby` **vô điều kiện** → panel mồ côi khi `mobile=true`              | 🟠 vừa |
 
+### Trợ năng — quét cây trợ năng toàn bộ 47 trang
+
+| bug               | hiện trạng                                                                                                      | mức    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- | ------ |
+| **BUG-030**       | `ol-select` 32/32 combobox không tên (`<div role=combobox>` thiếu `aria-labelledby`); `ol-carousel` 9/16 nút    | 🔴 cao |
+| **BUG-031**       | `ol-timepicker` 39 (cùng lỗi); `ol-checkbox-radio-form` 29 (`inputId` mặc định rỗng); `ol-tree-node` 18 nút gập | 🔴 cao |
+| **BUG-031 §5bis** | **0/8 component họ form có `ariaLabel`** — gốc của 4 trang cùng lúc                                             | 🔴 cao |
+
+Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
+[RA-SOAT-TRO-NANG-TOAN-DOCS](../RA-SOAT-TRO-NANG-TOAN-DOCS.md).
+**34/47 trang sạch**, `/buttons` 609 node 0 lỗi.
+
+### Tương phản chế độ tối
+
+| bug            | hiện trạng                                                                                     | mức    |
+| -------------- | ---------------------------------------------------------------------------------------------- | ------ |
+| **BUG-032 §1** | nút `ol-banner` "Gia hạn ngay": tối **1,67** / sáng 6,78 — ghim `bg-yellow-600` cạnh token lật | 🔴 cao |
+| **BUG-032 §5** | chip `bg-neutral-quaternary`: tối **3,96** / sáng 6,10 — 17 lượt trong lib                     | 🟠 vừa |
+
+**4 lỗi / 3.877 phần tử** trên 9 trang, cả 4 đều ở `/banner`, cả 4 **chỉ hỏng
+ở chế độ tối**.
+
 ### Lỗi TÀI LIỆU (người đọc chép nhầm)
 
 | bug            | hiện trạng đo được                                                                                         | mức           |
@@ -54,11 +76,13 @@ Nhánh viết tài liệu: `docs/bug-plan` · nhánh sửa mã: `future/vinhnm`.
 1. **BUG-027** khoá cuộn — sửa **một chỗ** (`FocusTrapService`) được cả 4 overlay
 2. **BUG-025** `ol-range` dual — thêm `id` + `aria-label` cho hai tay trượt
 3. **BUG-026** `ol-tabs` mobile — bỏ `role=tabpanel` khi mobile, hoặc dựng tablist thật
-4. **`ol-chart`** mở `TYPES` ra đủ 19 kiểu — rẻ nhất, bịt lỗ hổng test lớn nhất
-5. **BUG-024** sửa bảng API (`headingLevel` gắn nhầm 3 component)
-6. **BUG-028** bỏ icon sắp xếp giả HOẶC làm thật
-7. **VIỆC-029** gỡ theme phụ
-8. BUG-022 / BUG-023 — nhiều công, để sau
+4. **`ariaLabel` cho 8 component họ form** — một lượt gỡ 4 trang (BUG-031 §5bis)
+5. **`aria-labelledby` cho `ol-select` + `ol-timepicker`** — cùng lượt chạm file với (4)
+6. **`ol-chart`** mở `TYPES` ra đủ 19 kiểu — rẻ nhất, bịt lỗ hổng test lớn nhất
+7. **BUG-024** sửa bảng API (`headingLevel` gắn nhầm 3 component)
+8. **BUG-028** bỏ icon sắp xếp giả HOẶC làm thật
+9. **VIỆC-029** gỡ theme phụ
+10. BUG-022 / BUG-023 — nhiều công, để sau
 
 ---
 
