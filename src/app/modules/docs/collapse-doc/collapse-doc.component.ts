@@ -81,5 +81,12 @@ export class DemoComponent {
       description:
         'Trạng thái gập. Dùng hai chiều `[(collapsed)]` hoặc gọi `toggle()` trên chính component.',
     },
+    {
+      name: 'contentId',
+      type: 'input<string>',
+      default: "'ol-collapse-<n>' (tự sinh)",
+      description:
+        'id của vùng nội dung, để nút điều khiển trỏ vào bằng aria-controls. Tự sinh nên thường không cần truyền.',
+    },
   ];
 }

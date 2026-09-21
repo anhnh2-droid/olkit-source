@@ -426,4 +426,41 @@ export class ProgressEmptyDemoComponent {}`;
       description: 'Hiển thị số phần trăm % hoàn thành ở góc trên bên phải.',
     },
   ];
+
+  readonly barTopApiProperties: DocApiProperty[] = [
+    {
+      name: 'color',
+      type: "input<'brand' | 'success' | 'warning' | 'danger'>",
+      default: "'brand'",
+      description: 'Màu thanh. Theo Figma ol-progress (#3283:24173).',
+    },
+  ];
+
+  readonly loadingOverlayApiProperties: DocApiProperty[] = [
+    {
+      name: 'loading',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Bật lớp phủ. Tắt thì component không render gì.',
+    },
+    {
+      name: 'text',
+      type: 'input<string>',
+      default: "''",
+      description: 'Chữ dưới spinner. Rỗng thì chỉ hiện spinner.',
+    },
+    {
+      name: 'fullscreen',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Phủ toàn màn thay vì phủ vùng cha. Phủ vùng dùng cho bảng đang tải hay form đang lưu; phủ toàn màn dùng khi không được cho bấm bất cứ gì khác.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "'Đang tải'",
+      description: 'Nhãn trợ năng của vùng phủ, theo nếp ol-table-loading.',
+    },
+  ];
 }

@@ -66,6 +66,18 @@ export class DemoComponent {}`;
       default: '2000',
       description: 'Sau bao nhiêu mili giây thì nút quay lại biểu tượng sao chép ban đầu.',
     },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "'Sao chép'",
+      description: 'Nhãn trợ năng của nút sao chép.',
+    },
+    {
+      name: 'copiedText',
+      type: 'input<string>',
+      default: "'Đã sao chép'",
+      description: 'Chữ hiện sau khi sao chép xong.',
+    },
   ];
 
   readonly playgroundControls: PlaygroundControl[] = [
@@ -79,6 +91,7 @@ export class DemoComponent {}`;
       max: 10000,
       hint: 'Thời gian giữ trạng thái đã chép (ms)',
     },
+    { name: 'copiedText', type: 'text', value: 'Đã sao chép', default: 'Đã sao chép' },
   ];
 
   /**

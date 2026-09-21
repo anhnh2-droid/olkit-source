@@ -112,6 +112,14 @@ function traLib() {
       ten.add(x[2]);
     }
     for (const x of src.matchAll(/@Input\([^)]*\)\s*(?:set\s+)?([a-zA-Z0-9_]+)/g)) ten.add(x[1]);
+    // `@ContentChild('x')` là API TEMPLATE thật: `<ng-template #nodeTemplate>`
+    // do nơi gọi khai, component nhận qua đây. Không thu thì chiều C báo oan
+    // đúng một ca — `nodeTemplate` có ở CẢ `ol-tree` (@ContentChild) và
+    // `ol-tree-node` (input), guard tưởng bảng `ol-tree` đặt sai chỗ.
+    for (const x of src.matchAll(/@ContentChild\(\s*'([a-zA-Z0-9_-]+)'/g)) {
+      ten.add(x[1]);
+      ngam.add(x[1]);
+    }
     bang.set(m[1], { thuMuc: path.dirname(f), ten });
   }
   return bang;
@@ -142,6 +150,38 @@ function bangApiCua(src) {
       m[1],
       [...src.slice(i, j).matchAll(/name:\s*'([^']+)'/g)].map((x) => x[1]),
     );
+  }
+  return ra;
+}
+
+/**
+ * Nhãn của từng bảng API, đọc từ thẻ `<app-doc-api-table>` trong template.
+ *
+ * Chiều C dựa vào đây: bảng nào nhãn chỉ đúng MỘT selector thì mọi dòng của
+ * nó phải thuộc selector ĐÓ, không chỉ thuộc họ. Chiều A nhóm theo THƯ MỤC
+ * nên nó mù với ca này, và để lọt đúng ba lỗi (2026-09-21):
+ *
+ *   drawer-doc   `headingLevel` ở bảng `ol-drawer`      — thuộc `ol-drawer-header`
+ *   modal-doc    `headingLevel` ở bảng `ol-alert-dialog` — component KHÔNG có
+ *   timeline-doc `headingLevel` ở bảng `ol-timeline`     — thuộc `ol-timeline-item`
+ *
+ * Nhãn viết hai kiểu: `componentName="OlX (ol-x)"` và `title="Đặc Tả API OlX
+ * (ol-x)"`. Đọc một kiểu là bỏ trọn 3 trang ra ngoài vùng quét.
+ *
+ * Phải cắt TRỌN thẻ (nhiều dòng) — `<app-doc-api-table` và `[properties]` hay
+ * nằm khác dòng nhau, regex một dòng trượt hết.
+ */
+function nhanBangCua(nguon) {
+  const ra = new Map();
+  for (const m of nguon.matchAll(/<app-doc-api-table\b[\s\S]*?>/g)) {
+    const the = m[0];
+    const bien = the.match(/\[properties\]="(\w+)"/)?.[1];
+    if (!bien) continue;
+    const nhan = the.match(/componentName="([^"]*)"/)?.[1] ?? the.match(/title="([^"]*)"/)?.[1];
+    if (!nhan) continue;
+    // selector trong ngoặc, hoặc nhãn chính là selector trần
+    const sel = nhan.match(/\((ol-[\w-]+)\)/)?.[1] ?? nhan.match(/^(ol-[\w-]+)$/)?.[1];
+    if (sel) ra.set(bien, sel);
   }
   return ra;
 }
@@ -197,6 +237,20 @@ if (!ngam.has('actions') || !ngam.has('viewportElement')) {
 }
 
 // `model()` sinh ngầm `<tên>Change`: chiều A phải nhận, chiều B phải bỏ qua.
+// Nhánh `@ContentChild`: đối chứng theo CƠ CHẾ, không neo một component cụ
+// thể. Đếm trên lib phải khớp số tên thu được — lệch là regex trượt.
+{
+  const tenCC = new Set();
+  for (const f of duyet('projects/olkit/src/lib', /\.ts$/)) {
+    for (const x of fs.readFileSync(f, 'utf8').matchAll(/@ContentChild\(\s*'([a-zA-Z0-9_-]+)'/g))
+      tenCC.add(x[1]);
+  }
+  if (!tenCC.size) hong.push('@ContentChild: không thu được tên nào trên toàn lib');
+  for (const n of tenCC) {
+    if (!ngam.has(n)) hong.push(`@ContentChild '${n}' thu được nhưng không đánh dấu là ngầm`);
+  }
+}
+
 if (!bang.get('ol-tabs')?.ten.has('selectedIndexChange')) {
   hong.push('không sinh được output ngầm selectedIndexChange từ model()');
 }
@@ -210,6 +264,25 @@ if (ngam.has('tabChange')) {
 const mauSuKien = bangApiCua(`readonly xEvents: DocApiEvent[] = [{ name: 'e' }];`);
 if (mauSuKien.get('xEvents')?.join(',') !== 'e')
   hong.push('bỏ sót mảng DocApiEvent — output sẽ bị báo oan là thiếu');
+
+// Chiều C: ba kiểu viết nhãn đều phải đọc được, kể cả thẻ NHIỀU DÒNG.
+// Mẫu bịa hoàn toàn, không neo vào bảng thật nào — tiêm lỗi vào docs không
+// làm mục này đỏ, nên nó không che được lỗi thật.
+{
+  const mau = nhanBangCua(`
+    <app-doc-api-table componentName="OlAa (ol-aa)" [properties]="aApi" />
+    <app-doc-api-table
+      title="Đặc Tả API OlBb (ol-bb)"
+      [properties]="bApi"
+    ></app-doc-api-table>
+    <app-doc-api-table componentName="ol-cc" [properties]="cApi" />
+    <app-doc-api-table componentName="Bảng không nêu selector" [properties]="dApi" />
+  `);
+  if (mau.get('aApi') !== 'ol-aa') hong.push('chiều C: không đọc được componentName có ngoặc');
+  if (mau.get('bApi') !== 'ol-bb') hong.push('chiều C: không đọc được title= trên thẻ nhiều dòng');
+  if (mau.get('cApi') !== 'ol-cc') hong.push('chiều C: không đọc được nhãn là selector trần');
+  if (mau.has('dApi')) hong.push('chiều C: suy selector từ nhãn không nêu selector');
+}
 
 /** Gom tên của cả họ (mọi selector cùng thư mục) — chính vòng lặp dùng ở dưới. */
 function hoCua(selChinh) {
@@ -254,6 +327,8 @@ const { KEO_THEM, TRANG_GOP, BANG_INTERFACE } = require('./ban-do-trang-docs');
 // ── Quét thật ─────────────────────────────────────────────────────────────
 const loi = [];
 const thieu = [];
+const lechBang = [];
+let soNhan = 0;
 let soTrang = 0;
 for (const f of duyet('src/app/modules/docs', /-doc\.component\.ts$/)) {
   const src = fs.readFileSync(f, 'utf8');
@@ -308,9 +383,63 @@ for (const f of duyet('src/app/modules/docs', /-doc\.component\.ts$/)) {
     if (BO_QUA_B.has(n) || ngam.has(n)) continue;
     if (!daNoi.has(n)) thieu.push(`${trang}  ${chinh}  "${n}"`);
   }
+
+  // ── Chiều C: bảng gắn nhãn MỘT selector thì dòng phải thuộc selector đó ──
+  // Chiều A chỉ đòi "thuộc họ" (cùng thư mục), nên `headingLevel` của
+  // `ol-drawer-header` đặt trong bảng `ol-drawer` vẫn đạt. Người đọc bảng
+  // `ol-drawer` viết `<ol-drawer [headingLevel]="2">` — vô hiệu lực, build xanh.
+  const html = (() => {
+    try {
+      return fs.readFileSync(f.replace(/\.ts$/, '.html'), 'utf8');
+    } catch {
+      return '';
+    }
+  })();
+  const nhanBang = nhanBangCua(src + '\n' + html);
+  soNhan += nhanBang.size;
+  for (const [tenBang, sel] of nhanBang) {
+    if (BANG_INTERFACE.has(tenBang)) continue;
+    const cua = bang.get(sel)?.ten;
+    if (!cua) continue; // nhãn trỏ selector không tra được — chiều A đã lo
+    for (const n of bangApiCua(src).get(tenBang) ?? []) {
+      if (/[()[\]"]/.test(n) || /^ng-/.test(n)) continue;
+      const phan = n
+        .split('/')
+        .map((x) => x.trim())
+        .filter(Boolean);
+      if (phan.some((x) => cua.has(x) || ngam.has(x))) continue;
+      // Chỉ báo khi thuộc tính CÓ ở một selector khác của họ, hoặc không ở đâu
+      // cả. Trường hợp sau chiều A đã bắt — bỏ để không báo trùng.
+      const chuNha = [...bang]
+        .filter(([, v]) => v.ten.has(phan[0]))
+        .map(([s]) => s)
+        .sort();
+      if (chuNha.length)
+        lechBang.push(`${trang}  bảng "${sel}"  "${n}"  → thật ra của ${chuNha.join(', ')}`);
+    }
+  }
 }
 
-console.log(`Quét ${soTrang} trang docs có component tương ứng · ${bang.size} selector lib`);
+console.log(
+  `Quét ${soTrang} trang docs có component tương ứng · ${bang.size} selector lib · ${soNhan} bảng gắn nhãn selector`,
+);
+
+// Đối chứng dương cho chiều C: phải đọc được nhãn của kha khá bảng. Số 0 ở
+// đây và "docs sạch" cho ra CÙNG một kết quả đạt — không có mục này thì đổi
+// tên thẻ `app-doc-api-table` là guard im lặng ngừng gác.
+if (soNhan < 40) {
+  console.error(`SCRIPT HỎNG: chỉ đọc được nhãn của ${soNhan} bảng (chờ ≥40)`);
+  process.exit(2);
+}
+
+// ── Chiều C ───────────────────────────────────────────────────────────────
+if (lechBang.length) {
+  console.error(`\nKHÔNG ĐẠT: ${lechBang.length} dòng nằm ở bảng của component KHÁC\n`);
+  for (const l of lechBang) console.error('  ' + l);
+  console.error('\n  Chuyển dòng sang bảng của component thật sự có thuộc tính đó.');
+  console.error('  Component đó chưa có bảng thì thêm bảng mới, đừng nhét vào bảng gần nhất.');
+  process.exit(1);
+}
 
 // ── Chiều B: mã có input mà bảng không nói ────────────────────────────────
 if (thieu.length) {

@@ -121,7 +121,7 @@ export class ModalDocComponent {
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogKetQua = signal<string>('');
 
-  readonly datepickerModalHtml = `<ol-modal [(isOpen)]="open" heading="Đăng ký lịch thi" size="base">
+  readonly datepickerModalHtml = `<ol-modal [(isOpen)]="open" title="Đăng ký lịch thi" size="base">
   <div class="space-y-4">
     <!-- Mặc định: popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
     <ol-datepicker label="Ngày thi" [(value)]="ngay" />
@@ -206,12 +206,6 @@ export class ViDuComponent {
   ];
 
   readonly alertDialogProperties: DocApiProperty[] = [
-    {
-      name: 'headingLevel',
-      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
-      default: '3',
-      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
-    },
     {
       name: 'isOpen',
       type: 'model<boolean>',

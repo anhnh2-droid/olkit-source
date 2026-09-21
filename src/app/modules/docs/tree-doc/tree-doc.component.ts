@@ -467,5 +467,12 @@ export class TreeBorderedDemoComponent {
       default: '-',
       description: 'Sự kiện phát ra khi người dùng đánh dấu chọn ô checkbox của node.',
     },
+    {
+      name: 'nodeTemplate',
+      type: '@ContentChild TemplateRef',
+      default: '—',
+      description:
+        'Template tuỳ biến cho nội dung mỗi hàng, khai bằng <ng-template #nodeTemplate let-node>.',
+    },
   ];
 }

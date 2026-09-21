@@ -30,7 +30,7 @@ const NGUONG = {
   banner: [2, 'warning/dark/gradient ngoài Figma'],
   forms: [1, 'vòng focus + nền disabled của tag-input, ngoài Figma'],
   jumbotron: [5, 'gradient và biến thể light/dark ngoài Figma'],
-  spinner: [3, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
+  spinner: [2, 'bốn màu trạng thái; Figma chỉ có trục Size và Track'],
   carousel: [2, 'nút trắng mờ nằm trên ảnh; Figma vẽ nền xám đặc'],
   // Hạ 1 -> 0 ngày 2026-09-18: theme `light` từng dùng `bg-white` kèm nhánh
   // `dark:text-gray-800` — đo trên Chrome thấy chế độ tối cho nền và chữ CÙNG

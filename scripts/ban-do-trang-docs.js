@@ -30,6 +30,11 @@ const TRANG_GOP = {
   // `ol-select` ĐÃ RỜI khỏi đây (2026-09-18): nó có trang riêng `/select` với
   // bảng API đủ 43 mục. Để lại trong nhóm này thì mọi input mới của nó bị báo
   // là "forms-doc thiếu công bố", trong khi trang /select đã công bố đủ.
+  //
+  // `ol-toggle` ĐÃ RỜI khỏi đây (2026-09-21), cùng lý do: trang `/toggle` có
+  // bảng đủ 8 mục. Trước đó `forms-doc` "công bố" nó bằng cách nhét `color`,
+  // `justifyBetween`, `description` vào bảng **`ol-toggle-input`** — chiều B
+  // đạt nhưng người đọc bị dạy sai thẻ để đặt thuộc tính. Chiều C bắt ra.
   'forms-doc': [
     'ol-input',
     'ol-input-counter',
@@ -37,7 +42,6 @@ const TRANG_GOP = {
     'ol-textarea',
     'ol-label',
     'ol-helper',
-    'ol-toggle',
     'ol-toggle-group',
   ],
   'range-slider-doc': ['ol-range'],

@@ -28,6 +28,10 @@ const BO_QUA_INPUT = new Set([
   'ariaLabel',
   'inputId',
   'itemId',
+  // Cùng loại với `id`/`inputId`: `ol-collapse.contentId` TỰ SINH
+  // (`ol-collapse-<n>`) để nút điều khiển trỏ vào bằng `aria-controls`. Ô
+  // điều khiển cho nó không cho thấy gì và gợi ý sai rằng phải truyền tay.
+  'contentId',
   'class',
   'customClass',
   'routerLink',
@@ -164,9 +168,22 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   }
 
   // control có nối vào markup không
+  //
+  // Nhận CẢ dạng đi qua hàm trung gian: `[ariaExpanded]="pgBool('ariaExpanded')"`.
+  // Ba trục ARIA của `ol-button` phân biệt `null` (không đặt thuộc tính) với
+  // `false`, nên không bind thẳng `pgState()` được — control `select` giữ `''`
+  // rồi hàm quy về `null`. Bind thẳng sẽ sinh `aria-expanded="false"` trên nút
+  // không điều khiển gì, tức ARIA hỏng. Chỉ chấp nhận `pgState()['x']` là buộc
+  // docs viết sai để guard hết báo lỗi.
+  //
+  // Vẫn chặn đúng ca gốc: control KHÔNG xuất hiện ở đâu trong markup ngoài
+  // chính khối khai báo control.
+  const ngoaiKhoiControl = noiDung.split(khoiControl).join('\n');
   for (const c of ten) {
     if (!libIn.includes(c)) continue; // control không tương ứng input thì bỏ qua
-    if (!noiDung.includes(`pgState()['${c}']`)) {
+    const noiThang = noiDung.includes(`pgState()['${c}']`);
+    const noiQuaHam = new RegExp(`\\[\\w+\\]="[^"]*\\('${c}'\\)`).test(ngoaiKhoiControl);
+    if (!noiThang && !noiQuaHam) {
       chuaNoi.push(`  ${d.name}: control '${c}' chưa nối vào thẻ`);
     }
   }
@@ -175,8 +192,24 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
 // ĐỐI CHỨNG trong chính script.
 const MAU = `readonly a = input<string>(''); readonly b = model<number>(0);`;
 const thu = inputCua(MAU);
-if (!thu.includes('a') || !thu.includes('b') || soPlayground < 30) {
+
+// Nhánh "nối qua hàm trung gian": phải nhận binding có hàm, và phải TỪ CHỐI
+// tên control chỉ nằm trong văn xuôi hay chú thích. Mẫu bịa hoàn toàn nên
+// tiêm lỗi vào docs không làm mục này đỏ.
+const hongDoiChung = [];
+{
+  const re = (c, s) => new RegExp(`\\[\\w+\\]="[^"]*\\('${c}'\\)`).test(s);
+  if (!re('xx', `<ol-a [ariaExpanded]="pgBool('xx')" />`))
+    hongDoiChung.push('không nhận binding nối qua hàm trung gian');
+  if (re('xx', `<!-- control 'xx' để sau -->`))
+    hongDoiChung.push('nhận cả tên control chỉ nằm trong chú thích');
+  if (re('xx', `ariaExpanded="pgBool('xx')"`))
+    hongDoiChung.push('nhận cả thuộc tính tĩnh (không có ngoặc vuông)');
+}
+
+if (hongDoiChung.length || !thu.includes('a') || !thu.includes('b') || soPlayground < 30) {
   console.error('SCRIPT HỎNG — đối chứng thất bại:');
+  for (const h of hongDoiChung) console.error('  ' + h);
   console.error(`  đọc input mẫu: ${JSON.stringify(thu)} (phải có a, b)`);
   console.error(`  tìm thấy ${soPlayground} playground (phải > 30)`);
   process.exit(2);

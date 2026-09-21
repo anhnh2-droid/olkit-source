@@ -1285,25 +1285,11 @@ export class MyComponent {
       default: '-',
       description: 'Logo đặt trên phần chữ, cách 8px — Figma variant Integration.',
     },
-    {
-      name: 'color',
-      type: "'brand' | 'orange' | 'green' | 'red'",
-      default: "'brand'",
-      description: 'Màu của công tắc khi bật.',
-    },
-    {
-      name: 'justifyBetween',
-      type: 'boolean',
-      default: 'false',
-      description:
-        'Đẩy công tắc sang mép phải, nhãn ở mép trái — dùng cho hàng thiết lập full-width.',
-    },
-    {
-      name: 'description',
-      type: 'string',
-      default: "''",
-      description: 'Dòng mô tả nhỏ dưới nhãn công tắc.',
-    },
+    // `color`, `justifyBetween`, `description` ĐÃ BỊ XOÁ khỏi bảng này: chúng
+    // là input của `ol-toggle` (công tắc bên trong), không phải của
+    // `ol-toggle-input`. Ai đọc bảng này rồi viết `<ol-toggle-input [color]>`
+    // thì Angular coi là attribute HTML — build xanh, không hiệu lực gì.
+    // Bảng đúng của chúng ở trang `/toggle`.
   ];
 
   readonly toggleGroupApiProperties: DocApiProperty[] = [

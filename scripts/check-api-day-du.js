@@ -49,6 +49,11 @@ const BO_QUA = {
   'ol-input-counter.size': ['md'],
   'ol-checkbox.size': ['md'],
   'ol-radio.size': ['md'],
+  // `grouped` ≡ `default` và `separated` ≡ `text-buttons` — BÍ DANH bố cục
+  // giữ cho người dùng chuyển từ `variant` (@deprecated) sang `type` không
+  // mất giá trị nào. Xem `effectiveType` trong pagination.component.ts. Bảng
+  // API công bố 9 bố cục THẬT; liệt kê 11 là dạy rằng có 11 bố cục khác nhau.
+  'ol-pagination.type': ['grouped', 'separated'],
 };
 
 /**
@@ -120,6 +125,7 @@ if (Object.keys(thuVien).length < 40 || !thuVien['ol-tabs'] || !thuVien['ol-tabs
 
 const chiTiet = process.argv.includes('--chi-tiet');
 const thieu = [];
+let soNhan = 0;
 
 for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   if (!d.isDirectory()) continue;
@@ -152,10 +158,36 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   const reBang =
     /readonly ([a-z]\w*?)(?:Api)?(?:Properties|Props)?\s*:\s*DocApiProperty\[\]\s*=\s*\[/g;
   for (const b of ts.matchAll(reBang)) bang.push({ ten: b[1], tu: b.index });
+  // NHÃN THẺ là nguồn chuẩn, đứng TRƯỚC phép suy từ tên biến.
+  //
+  // Suy từ tên biến thất bại lặng lẽ khi tên không trùng selector:
+  // `barTopApiProperties` -> `bar-top`, không khớp `ol-progress-bar-top`, nên
+  // guard rơi về dò tần suất, vớ `ol-progress` và đòi bảng của
+  // `ol-progress-bar-top` (union 4 màu) liệt đủ 8 màu của `ol-progress`.
+  // Nhãn thẻ ghi thẳng selector nên không có chỗ cho suy đoán.
+  //
+  // Nhãn viết hai kiểu — `componentName="OlX (ol-x)"` và
+  // `title="Đặc Tả API OlX (ol-x)"`; đọc một kiểu là bỏ sót phân nửa.
+  const nhanBang = new Map();
+  for (const m of noiDung.matchAll(/<app-doc-api-table\b[\s\S]*?>/g)) {
+    const the = m[0];
+    const bien = the.match(/\[properties\]="(\w+)"/)?.[1];
+    if (!bien) continue;
+    const nhan = the.match(/componentName="([^"]*)"/)?.[1] ?? the.match(/title="([^"]*)"/)?.[1];
+    const sel = nhan?.match(/\((ol-[\w-]+)\)/)?.[1] ?? nhan?.match(/^(ol-[\w-]+)$/)?.[1];
+    if (sel) nhanBang.set(bien, sel);
+  }
+  soNhan += nhanBang.size;
+
   const selCuaBang = (viTri) => {
     let chon = null;
     for (const b of bang) if (b.tu < viTri) chon = b;
     if (!chon) return null;
+    // Nhãn thẻ trước: `bang` đã cắt hậu tố `Api…` nên dò cả bốn dạng tên gốc.
+    for (const hau of ['ApiProperties', 'Properties', 'ApiProps', 'Api', 'Props', '']) {
+      const sel = nhanBang.get(chon.ten + hau);
+      if (sel) return sel;
+    }
     // `helper` -> ol-helper · `avatarGroup` -> ol-avatar-group
     const kebab = chon.ten.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
     return dung.find((sel) => sel === `ol-${kebab}`) || null;
@@ -188,7 +220,16 @@ const demTrang = {};
 for (const t of thieu) demTrang[t.trang] = (demTrang[t.trang] || 0) + 1;
 
 console.log(`Bảng API bỏ sót giá trị: ${thieu.length} chỗ / ${Object.keys(demTrang).length} trang`);
-console.log(`Đối chứng dương 2/2 · đọc ${Object.keys(thuVien).length} selector`);
+console.log(
+  `Đối chứng dương 2/2 · đọc ${Object.keys(thuVien).length} selector · ${soNhan} bảng gắn nhãn`,
+);
+
+// Nhánh nhãn thẻ: 0 nhãn và "docs sạch" cho ra CÙNG kết quả đạt. Không có mục
+// này thì đổi tên thẻ `app-doc-api-table` là guard lặng lẽ quay về dò tần suất.
+if (soNhan < 40) {
+  console.error(`SCRIPT HỎNG: chỉ đọc được nhãn của ${soNhan} bảng (chờ ≥40)`);
+  process.exit(2);
+}
 
 if (chiTiet) {
   for (const t of thieu) {

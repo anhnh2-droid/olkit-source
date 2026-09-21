@@ -110,7 +110,26 @@ export class ButtonsDocComponent {
       default: 'button',
     },
     { name: 'ariaLabel', type: 'text', value: '', default: '' },
+    // Ba trục ARIA dưới dùng `select` với lựa chọn rỗng, KHÔNG dùng `boolean`.
+    // Control `boolean` chỉ có hai trạng thái nên luôn đẩy `false`, sinh
+    // `aria-expanded="false"` trên một nút chẳng điều khiển gì — ARIA hỏng,
+    // tệ hơn không có. Component phân biệt `null` (không đặt) với `false`.
+    {
+      name: 'ariaExpanded',
+      type: 'select',
+      options: ['', 'true', 'false'],
+      value: '',
+      default: '',
+    },
+    { name: 'ariaControls', type: 'text', value: '', default: '' },
+    { name: 'ariaPressed', type: 'select', options: ['', 'true', 'false'], value: '', default: '' },
   ];
+
+  /** `''` -> `null` (không đặt thuộc tính), `'true'`/`'false'` -> boolean. */
+  pgBool(khoa: string): boolean | null {
+    const v = this.pgState()[khoa];
+    return v === '' || v === undefined ? null : v === 'true' || v === true;
+  }
 
   /** Đọc giá trị hiện tại từ playground để bind vào ol-button xem trước. */
   /**
@@ -440,6 +459,25 @@ export class InteractiveButtonDemoComponent {
       default: "''",
       description:
         'Nhãn trợ năng. BẮT BUỘC khi nút chỉ có icon, nếu không trình đọc màn hình không gọi được tên nút.',
+    },
+    {
+      name: 'ariaExpanded',
+      type: 'input<boolean | null>',
+      default: 'null',
+      description:
+        'Trạng thái gập/mở của vùng nút này điều khiển. Đặt [attr.aria-expanded] thẳng lên <ol-button> thì thuộc tính dừng ở thẻ bọc, không tới <button> bên trong — trình đọc màn hình đọc <button>.',
+    },
+    {
+      name: 'ariaControls',
+      type: 'input<string>',
+      default: "''",
+      description: 'id của vùng nội dung nút này điều khiển. Cùng lý do với ariaExpanded.',
+    },
+    {
+      name: 'ariaPressed',
+      type: 'input<boolean | null>',
+      default: 'null',
+      description: 'Trạng thái bật/tắt cho nút kiểu công tắc. Cùng lý do với ariaExpanded.',
     },
   ];
 

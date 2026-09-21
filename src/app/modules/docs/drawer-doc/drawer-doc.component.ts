@@ -132,12 +132,6 @@ export class DemoComponent {
 
   readonly drawerApi: DocApiProperty[] = [
     {
-      name: 'headingLevel',
-      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
-      default: '2',
-      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
-    },
-    {
       name: 'isOpen',
       type: 'model<boolean>',
       default: 'false',
@@ -195,6 +189,12 @@ export class DemoComponent {
 
   readonly headerApi: DocApiProperty[] = [
     { name: 'heading', type: 'input<string>', default: "''", description: 'Tiêu đề ngăn kéo.' },
+    {
+      name: 'headingLevel',
+      type: 'input<1 | 2 | 3 | 4 | 5 | 6>',
+      default: '2',
+      description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
+    },
     {
       name: 'helperText',
       type: 'input<string>',
