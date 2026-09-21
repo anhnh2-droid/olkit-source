@@ -241,9 +241,9 @@
   [code]="alertDialogCode"
 >
   <div class="flex flex-wrap items-center gap-3">
-    <ol-button color="danger" size="sm" (click)="moAlertDialog('danger')">Xoá bài tập</ol-button>
-    <ol-button color="warning" size="sm" (click)="moAlertDialog('warning')">Rời trang</ol-button>
-    <ol-button color="brand" size="sm" (click)="moAlertDialog('brand')">Nộp bài</ol-button>
+    <ol-button color="danger" size="sm" (click)="openAlertDialog('danger')">Xoá bài tập</ol-button>
+    <ol-button color="warning" size="sm" (click)="openAlertDialog('warning')">Rời trang</ol-button>
+    <ol-button color="brand" size="sm" (click)="openAlertDialog('brand')">Nộp bài</ol-button>
 
     @if (alertDialogResult()) {
       <span class="text-sm text-body">Đã chọn: {{ alertDialogResult() }}</span>

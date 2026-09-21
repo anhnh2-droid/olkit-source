@@ -157,7 +157,7 @@ export class ViDuComponent {
   (confirm)="xoaThat()"
 />`;
 
-  moAlertDialog(tone: 'danger' | 'warning' | 'brand'): void {
+  openAlertDialog(tone: 'danger' | 'warning' | 'brand'): void {
     this.alertDialogTone.set(tone);
     this.alertDialogResult.set('');
     this.alertDialogOpen.set(true);

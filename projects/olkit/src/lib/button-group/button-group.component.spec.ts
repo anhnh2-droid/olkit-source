@@ -323,8 +323,8 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
   });
 
   it('mọi luật bo góc nhắm _button đều mang dấu !', () => {
-    for (const huong of ['horizontal', 'vertical']) {
-      const missing = classesFor({ orientation: huong })
+    for (const direction of ['horizontal', 'vertical']) {
+      const missing = classesFor({ orientation: direction })
         .filter((c) => c.includes('_button]:rounded'))
         .filter((c) => !c.endsWith('!'));
       expect(missing).toEqual([]);
@@ -363,8 +363,8 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
   });
 
   it('cả hai hướng đều có đủ luật cho đầu, giữa, cuối và con duy nhất', () => {
-    for (const huong of ['horizontal', 'vertical']) {
-      const c = classesFor({ orientation: huong }).filter((x) => x.includes('_button]:rounded'));
+    for (const direction of ['horizontal', 'vertical']) {
+      const c = classesFor({ orientation: direction }).filter((x) => x.includes('_button]:rounded'));
       expect(c.some((x) => x.includes(':first-child_button'))).toBe(true);
       expect(c.some((x) => x.includes(':last-child_button'))).toBe(true);
       expect(c.some((x) => x.includes('not(:first-child)'))).toBe(true);

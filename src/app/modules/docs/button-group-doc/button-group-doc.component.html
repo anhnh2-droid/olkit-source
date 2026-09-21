@@ -641,7 +641,7 @@
   rowLabel="Orientation / Shadow"
   [rows]="matrixOrientations"
   [columns]="matrixShadows"
-  [rowHints]="huongHints"
+  [rowHints]="directionHints"
 >
   <ng-template #cell let-huong let-bong="col">
     <ol-button-group [orientation]="$any(huong)" [shadow]="bong === 'true'">

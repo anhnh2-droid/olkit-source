@@ -123,7 +123,7 @@ export class OlTimepicker implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
-  private ngatTheoDoi: (() => void) | null = null;
+  private stopTracking: (() => void) | null = null;
 
   readonly isOpen = signal<boolean>(false);
   readonly selectedHour = signal<number>(0);
@@ -239,8 +239,8 @@ export class OlTimepicker implements ControlValueAccessor {
        * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
        * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
        */
-      if (!this.ngatTheoDoi) {
-        this.ngatTheoDoi = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+      if (!this.stopTracking) {
+        this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
           offset: 6,
         });
       }
@@ -249,9 +249,9 @@ export class OlTimepicker implements ControlValueAccessor {
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
   private donDepPanel(): void {
-    if (this.ngatTheoDoi) {
-      this.ngatTheoDoi();
-      this.ngatTheoDoi = null;
+    if (this.stopTracking) {
+      this.stopTracking();
+      this.stopTracking = null;
     }
     if (this.detachPanel) {
       this.detachPanel();

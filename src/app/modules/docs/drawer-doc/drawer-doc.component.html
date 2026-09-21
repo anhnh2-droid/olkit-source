@@ -113,8 +113,10 @@
   [htmlCode]="placementHtml"
 >
   <div class="flex flex-wrap gap-2">
-    @for (huong of PLACEMENTS; track huong) {
-      <ol-button color="tertiary" (btnClick)="moTheoHuong(huong)">{{ huong }}</ol-button>
+    @for (placement of PLACEMENTS; track placement) {
+      <ol-button color="tertiary" (btnClick)="openWithPlacement(placement)">{{
+        placement
+      }}</ol-button>
     }
   </div>
 

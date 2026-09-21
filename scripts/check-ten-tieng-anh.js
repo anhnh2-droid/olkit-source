@@ -209,6 +209,10 @@ const TU_VIET = [
   'toi',
   'nang',
   'nhe',
+  'theo',
+  'huong',
+  'muon',
+  'nhieu',
 ];
 
 /**
@@ -316,6 +320,9 @@ const BO_QUA = new Set([
   'capZIndex',
   'mo',
   'dong',
+  // LƯU Ý: `BO_QUA` so khớp TRỌN định danh (`BO_QUA.has(id)`), không phải
+  // từng từ — nên `mo` ở đây chỉ tha đúng `OlSelect.mo`, KHÔNG tha
+  // `moTheoHuong` hay `moAlertDialog`. Đã kiểm bằng mẫu thử bên dưới.
   // Hai tên dưới đây TOÀN tiếng Anh, `Doc` = document (như
   // `DocExampleComponent`, `DocApiTableComponent`). Chúng lọt lưới vì:
   //   `DocAlternative`        -> 2 từ, rơi vào nhánh `tu.length <= 2`
@@ -353,6 +360,18 @@ function locNguon(src) {
 const RE_KHAI =
   /\b(?:const|let|var|readonly|function|class|interface|type|enum|private|protected|public)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g;
 const RE_THUOC_TINH = /^\s*([a-z][A-Za-z0-9_$]*)\s*[?!]?\s*:/gm;
+
+/**
+ * METHOD của class — không có từ khoá đứng trước nên `RE_KHAI` mù hoàn toàn.
+ *
+ * Bỏ sót `moTheoHuong(huong)` ở `drawer-doc` và `moAlertDialog(tone)` ở
+ * `modal-doc`: guard in ĐẠT trong khi hai tên tiếng Việt vẫn còn, và chúng
+ * chỉ lộ ra khi đọc template gọi chúng.
+ *
+ * Loại trừ từ khoá điều khiển (`if (`, `for (`, `switch (`…) và `constructor`.
+ */
+const RE_METHOD =
+  /^\s{2}(?!(?:if|for|while|switch|catch|return|constructor|get|set|function|async)\b)([a-z][A-Za-z0-9_$]*)\s*\(/gm;
 
 /** `soLanBam` -> ['so','lan','bam'] · `TU_VIET` -> ['tu','viet'] */
 function tachTu(id) {
@@ -410,6 +429,18 @@ const hong = [];
 for (const viet of ['soLuong', 'danhSach', 'khoaCuon', 'tenFile', 'dongMuc', 'chiSoMuc']) {
   if (!laTiengViet(viet)) hong.push(`bỏ sót tên Việt: ${viet}`);
 }
+// `RE_METHOD` phải bắt method của class (không có từ khoá đứng trước) nhưng
+// KHÔNG bắt từ khoá điều khiển. Thiếu nhánh này thì `moTheoHuong` /
+// `moAlertDialog` lọt hoàn toàn — guard in ĐẠT mà tên Việt vẫn còn.
+{
+  const mau = `class X {\n  moTheoHuong(h) {}\n  if (a) {}\n  for (const x of y) {}\n  constructor() {}\n}`;
+  const hit = [...mau.matchAll(new RegExp(RE_METHOD.source, 'gm'))].map((m) => m[1]);
+  if (!hit.includes('moTheoHuong')) hong.push('RE_METHOD: không bắt method của class');
+  for (const tu of ['if', 'for', 'constructor']) {
+    if (hit.includes(tu)) hong.push(`RE_METHOD: bắt nhầm từ khoá \`${tu}\``);
+  }
+}
+
 for (const anh of [
   'handleClick',
   'maxWidth',
@@ -426,6 +457,9 @@ for (const anh of [
   // Ca datepicker: `day`/`gap` là tiếng Anh. Để chúng ở `TU_VIET` thì guard
   // báo oan 9 định danh (`dayCell`, `dayNumber`, `daySelect`, `DayCell`,
   // `dayMatrix`, `isSameDay`, `firstDay`, `gap`, `rowGap`) — đã đo.
+  // `it` là hàm test của Vitest, KHÔNG phải "ít" — để nó trong `TU_VIET` thì
+  // mọi file spec đều bị báo, đã đo: 150 sai dương trên 141 file.
+  'it',
   'dayCell',
   'dayNumber',
   'daySelect',
@@ -473,7 +507,7 @@ for (const f of files) {
 
   const src = locNguon(fs.readFileSync(f, 'utf8'));
   const thay = new Set();
-  for (const re of [RE_KHAI, RE_THUOC_TINH]) {
+  for (const re of [RE_KHAI, RE_THUOC_TINH, RE_METHOD]) {
     re.lastIndex = 0;
     for (const m of src.matchAll(re)) {
       soDinhDanh++;

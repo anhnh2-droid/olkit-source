@@ -96,7 +96,7 @@ export class ButtonGroupDocComponent {
   /** Hai trục chết, bày ra để thấy chúng KHÔNG đổi gì. */
   readonly matrixSizes = ['xs', 'sm', 'base', 'l'];
 
-  readonly huongHints: Record<string, string> = {
+  readonly directionHints: Record<string, string> = {
     horizontal: 'Xếp ngang — bo góc trái/phải ở hai đầu',
     vertical: 'Xếp dọc — bo góc trên/dưới, dùng cho menu lọc cạnh trái',
   };

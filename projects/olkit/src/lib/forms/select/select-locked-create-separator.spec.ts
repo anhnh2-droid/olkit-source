@@ -156,7 +156,7 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
     expect(cmp.canCreate(), 'chỉ khoảng trắng').toBe(false);
   });
 
-  it('taoMuc thêm giá trị và phát (added), KHÔNG tự sửa options', () => {
+  it('createOption thêm giá trị và phát (added), KHÔNG tự sửa options', () => {
     f.componentInstance.allowCreate.set(true);
     f.detectChanges();
     const optsCountBefore = f.componentInstance.opts().length;
@@ -164,7 +164,7 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
     cmp.mo();
     cmp.onSearchInput('Hoá học');
     f.detectChanges();
-    cmp.taoMuc();
+    cmp.createOption();
     f.detectChanges();
 
     expect(f.componentInstance.val()).toEqual(['toan', 'li', 'Hoá học']);

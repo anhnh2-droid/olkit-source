@@ -351,7 +351,7 @@ export class OlSelect implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
-  private ngatTheoDoi: (() => void) | null = null;
+  private stopTracking: (() => void) | null = null;
   private wasOpen = false;
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
@@ -399,8 +399,8 @@ export class OlSelect implements ControlValueAccessor {
        * đáy màn ở đâu. Đo /select ở 500×780 với ô neo sát đáy — **5/6 panel
        * tràn khỏi màn**, vượt 73–253px, không cái nào lật lên.
        */
-      if (!this.ngatTheoDoi) {
-        this.ngatTheoDoi = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
+      if (!this.stopTracking) {
+        this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
           offset: 4,
           matchWidth: true,
         });
@@ -415,9 +415,9 @@ export class OlSelect implements ControlValueAccessor {
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
   private donDepPanel(): void {
-    if (this.ngatTheoDoi) {
-      this.ngatTheoDoi();
-      this.ngatTheoDoi = null;
+    if (this.stopTracking) {
+      this.stopTracking();
+      this.stopTracking = null;
     }
     if (this.detachPanel) {
       this.detachPanel();
@@ -532,12 +532,12 @@ export class OlSelect implements ControlValueAccessor {
   });
 
   /** Mục dữ liệu ứng với một giá trị — để chip đa chọn lấy `icon`/`prefix`. */
-  itemCua(val: any): SelectOption | null {
+  optionOf(val: any): SelectOption | null {
     return this.options().find((o) => this.sameValue(this.getItemValue(o), val)) ?? null;
   }
 
   /** Mục này có phần đầu (icon hoặc chữ) để vẽ không. */
-  coPhanDau(item: SelectOption | null | undefined): boolean {
+  hasPrefix(item: SelectOption | null | undefined): boolean {
     return !!(item?.icon || item?.prefix);
   }
 
@@ -577,7 +577,7 @@ export class OlSelect implements ControlValueAccessor {
    * là sửa dữ liệu của người khác. Chỉ đặt giá trị và phát `added`; nơi gọi
    * nghe `added` rồi tự quyết có đưa vào danh sách hay không.
    */
-  taoMuc(): void {
+  createOption(): void {
     if (!this.canCreate() || this.disabled() || this.readonly()) return;
     const val = (this.searchQuery() ?? '').trim();
 
@@ -929,7 +929,7 @@ export class OlSelect implements ControlValueAccessor {
           // Không mục nào khớp mà `allowCreate` bật thì Enter tạo mục mới.
           // Đặt SAU nhánh chọn: còn mục khớp thì Enter phải chọn mục đó, tạo
           // mới chỉ là đường lui khi lọc ra rỗng.
-          else if (this.canCreate()) this.taoMuc();
+          else if (this.canCreate()) this.createOption();
         }
         break;
       case 'Escape':

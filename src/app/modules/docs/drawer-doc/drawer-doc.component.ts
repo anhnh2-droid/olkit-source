@@ -88,8 +88,8 @@ export class DrawerDocComponent {
 
   readonly PLACEMENTS: DrawerPlacement[] = ['left', 'right', 'top', 'bottom'];
 
-  moTheoHuong(huong: DrawerPlacement): void {
-    this.currentPlacement.set(huong);
+  openWithPlacement(placement: DrawerPlacement): void {
+    this.currentPlacement.set(placement);
     this.placementOpen.set(true);
   }
 
@@ -112,9 +112,9 @@ export class DemoComponent {
   readonly mo = signal(false);
 }`;
 
-  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="huong()" size="base">
+  readonly placementHtml = `<ol-drawer [(isOpen)]="mo" [placement]="placement()" size="base">
   <ol-drawer-header heading="Ngăn kéo" />
-  <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
+  <p class="text-sm text-body">Mở từ {{ placement() }}.</p>
 </ol-drawer>`;
 
   readonly fullExampleHtml = `<ol-drawer [(isOpen)]="mo" placement="right" size="lg">

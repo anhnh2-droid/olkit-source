@@ -104,11 +104,11 @@
           >
             @if (isLocked(val)) {
               <ol-icon name="lucide:lock" size="xs" class="shrink-0 opacity-70" />
-            } @else if (itemCua(val)?.icon) {
-              <ol-icon [name]="$any(itemCua(val)).icon" size="xs" class="shrink-0" />
-            } @else if (itemCua(val)?.prefix) {
+            } @else if (optionOf(val)?.icon) {
+              <ol-icon [name]="$any(optionOf(val)).icon" size="xs" class="shrink-0" />
+            } @else if (optionOf(val)?.prefix) {
               <span class="shrink-0 text-2xs font-semibold tabular-nums">{{
-                itemCua(val)?.prefix
+                optionOf(val)?.prefix
               }}</span>
             }
             <span>{{ getDisplayLabel(val) }}</span>
@@ -334,7 +334,7 @@
               @if (canCreate()) {
                 <button
                   type="button"
-                  (click)="taoMuc()"
+                  (click)="createOption()"
                   class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-softer px-3 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-subtle"
                 >
                   <ol-icon name="plus" size="xs" />
@@ -448,7 +448,7 @@
               <div class="mt-1 border-t border-default-subtle p-2">
                 <button
                   type="button"
-                  (click)="taoMuc()"
+                  (click)="createOption()"
                   class="inline-flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-fg-brand transition-colors hover:bg-brand-softer"
                 >
                   <ol-icon name="plus" size="xs" class="shrink-0" />
