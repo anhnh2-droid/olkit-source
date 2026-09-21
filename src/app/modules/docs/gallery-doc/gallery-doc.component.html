@@ -30,21 +30,21 @@
   </div>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Lưới ảnh, xem hết cùng lúc và mở to từng ảnh."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Lưới ảnh, xem hết cùng lúc và mở to từng ảnh."
+  [useWhen]="[
     'Bộ sưu tập ảnh lớp, ảnh sự kiện',
     'Người dùng cần lướt nhanh để tìm một ảnh',
     'Số ảnh vừa phải, tải hết được',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có một hai ảnh',
     'Ảnh là nội dung phụ trong một bài viết',
     'Cần hiển thị kèm nhiều thông tin mỗi ảnh',
   ]"
-  [dungThay]="[
-    { ten: 'Carousel', duong: '/carousel', vi: 'ít chỗ, xem lần lượt' },
-    { ten: 'Card', duong: '/card', vi: 'mỗi ảnh kèm tiêu đề và mô tả' },
+  [alternatives]="[
+    { label: 'Carousel', route: '/carousel', reason: 'ít chỗ, xem lần lượt' },
+    { label: 'Card', route: '/card', reason: 'mỗi ảnh kèm tiêu đề và mô tả' },
   ]"
 />
 

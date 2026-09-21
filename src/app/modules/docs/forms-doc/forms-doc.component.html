@@ -43,22 +43,22 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ô nhập liệu — nền tảng của mọi biểu mẫu."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ô nhập liệu — nền tảng của mọi biểu mẫu."
+  [useWhen]="[
     'Người dùng nhập chữ, số, email, mật khẩu',
     'Cần nhãn, chú thích và thông báo lỗi đi kèm',
     'Dữ liệu gửi lên máy chủ sau khi bấm Lưu',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ chọn trong danh sách có sẵn',
     'Giá trị là ngày, giờ hoặc khoảng số',
     'Nội dung dài nhiều dòng',
   ]"
-  [dungThay]="[
-    { ten: 'Select', duong: '/forms', vi: 'chọn trong danh sách' },
-    { ten: 'Datepicker', duong: '/datepicker', vi: 'chọn ngày' },
-    { ten: 'Textarea', duong: '/forms', vi: 'nội dung nhiều dòng' },
+  [alternatives]="[
+    { label: 'Select', route: '/forms', reason: 'chọn trong danh sách' },
+    { label: 'Datepicker', route: '/datepicker', reason: 'chọn ngày' },
+    { label: 'Textarea', route: '/forms', reason: 'nội dung nhiều dòng' },
   ]"
 />
 
@@ -121,11 +121,30 @@
       <!-- Row 1: Small (sm - 32px) -->
       <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Small (32px)</div>
-        <ol-input size="sm" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="sm" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="sm" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
         <ol-input
           size="sm"
+          ariaLabel="Small 32px — Placeholder"
+          placeholder="Văn bản mẫu"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="sm"
+          ariaLabel="Small 32px — Đang nhập"
+          [value]="'Nhập nội dung|'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="sm"
+          ariaLabel="Small 32px — Đã điền"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="sm"
+          ariaLabel="Small 32px — Vô hiệu hoá"
           [disabled]="true"
           [value]="'hocsinh@onluyen.vn'"
           [leftIcon]="true"
@@ -136,11 +155,30 @@
       <!-- Row 2: Medium (md - 40px Chuẩn) -->
       <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Medium (40px)</div>
-        <ol-input size="base" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="base" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="base" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
         <ol-input
           size="base"
+          ariaLabel="Medium 40px — Placeholder"
+          placeholder="Văn bản mẫu"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="base"
+          ariaLabel="Medium 40px — Đang nhập"
+          [value]="'Nhập nội dung|'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="base"
+          ariaLabel="Medium 40px — Đã điền"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="base"
+          ariaLabel="Medium 40px — Vô hiệu hoá"
           [disabled]="true"
           [value]="'hocsinh@onluyen.vn'"
           [leftIcon]="true"
@@ -151,11 +189,30 @@
       <!-- Row 3: Large (lg - 48px) -->
       <div class="grid grid-cols-5 gap-4 items-center p-2 rounded-md bg-neutral-secondary/50">
         <div class="text-xs font-bold text-fg-brand">Large (48px)</div>
-        <ol-input size="lg" placeholder="Văn bản mẫu" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="lg" [value]="'Nhập nội dung|'" [leftIcon]="true" [rightIcon]="true" />
-        <ol-input size="lg" [value]="'hocsinh@onluyen.vn'" [leftIcon]="true" [rightIcon]="true" />
         <ol-input
           size="lg"
+          ariaLabel="Large 48px — Placeholder"
+          placeholder="Văn bản mẫu"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="lg"
+          ariaLabel="Large 48px — Đang nhập"
+          [value]="'Nhập nội dung|'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="lg"
+          ariaLabel="Large 48px — Đã điền"
+          [value]="'hocsinh@onluyen.vn'"
+          [leftIcon]="true"
+          [rightIcon]="true"
+        />
+        <ol-input
+          size="lg"
+          ariaLabel="Large 48px — Vô hiệu hoá"
           [disabled]="true"
           [value]="'hocsinh@onluyen.vn'"
           [leftIcon]="true"
@@ -280,6 +337,7 @@
         <div class="relative flex-1 -ms-px">
           <input
             type="text"
+            aria-label="Tìm đề, học liệu"
             placeholder="Tìm đề, học liệu..."
             class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand focus:ring-2 focus:ring-brand-subtle font-normal text-heading placeholder:text-body-subtle"
           />
@@ -315,6 +373,7 @@
         <div class="relative flex-1 -ms-px">
           <input
             type="text"
+            aria-label="Tỉnh / Thành phố cư trú"
             value="Hà Nội"
             class="w-full h-10 px-3.5 text-sm bg-neutral-secondary border border-default focus:outline-hidden focus:border-brand font-normal text-heading"
           />
@@ -679,7 +738,7 @@
       label="Đường dẫn hồ sơ"
       prefixText="https://onluyen.vn/u/"
       placeholder="username"
-      [(value)]="hoSoVal"
+      [(value)]="profileUrlVal"
       helperText="prefixText dựng hộp chữ dính liền mép trái."
     />
 
@@ -687,7 +746,7 @@
       label="Tìm kiếm hồ sơ"
       [addOnIcon]="true"
       placeholder="Nhập từ khoá..."
-      [(value)]="timKiemVal"
+      [(value)]="profileSearchVal"
       helperText="addOnIcon dựng hộp biểu tượng riêng, có nền và viền."
     >
       <ol-icon name="magnifer" size="sm" />
@@ -726,13 +785,13 @@
   [tsCode]="counterTypeTs"
 >
   <div class="flex max-w-xl flex-col gap-5 py-2">
-    <ol-input-counter label="Số vé" [inline]="true" [(value)]="soVe" [min]="1" [max]="10" />
+    <ol-input-counter label="Số vé" [inline]="true" [(value)]="ticketCount" [min]="1" [max]="10" />
 
     <div class="rounded-md border border-default bg-neutral-secondary p-3">
       <ol-input-counter
         label="Số phút"
         [ghost]="true"
-        [(value)]="soPhut"
+        [(value)]="minutesCount"
         [step]="5"
         helperText="Ghost bỏ nền và viền — dùng khi đã có khung bao ngoài."
       />
@@ -741,7 +800,7 @@
     <ol-input-counter
       label="Số lượt thi thử"
       [oneButton]="true"
-      [(value)]="soLuot"
+      [(value)]="attemptCount"
       [max]="5"
       helperText="Chỉ nút tăng — dùng cho thao tác kiểu thêm vào giỏ."
     />
@@ -758,7 +817,7 @@
   <div class="flex max-w-xl flex-col gap-4 py-2">
     <ol-select
       label="Khối thi"
-      [(value)]="khoiThi"
+      [(value)]="examBlock"
       [options]="[
         { label: 'Khối A00 (Toán, Lý, Hoá)', value: 'A00' },
         { label: 'Khối A01 (Toán, Lý, Anh)', value: 'A01' },
@@ -786,13 +845,14 @@
       label="Ý kiến phản hồi"
       placeholder="Nhập nhận xét hoặc câu hỏi của bạn..."
       [rows]="4"
-      [(value)]="phanHoi"
+      [(value)]="feedbackText"
       [maxLength]="300"
       [showCharCount]="true"
       helperText="Phản hồi của bạn giúp chúng tôi hoàn thiện hơn."
     />
     <ol-textarea
       [commentBox]="true"
+      ariaLabel="Viết bình luận"
       placeholder="Viết bình luận hoặc trao đổi với giáo viên..."
       [rows]="3"
       (submitComment)="onPostComment($event)"

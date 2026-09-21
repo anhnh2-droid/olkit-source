@@ -33,15 +33,15 @@
       -->
       @if (enableViewport()) {
         <ol-button-group size="sm">
-          @for (kx of viewportModes; track kx.ma) {
+          @for (kx of viewportModes; track kx.mode) {
             <ol-button
               size="sm"
               color="brand"
-              [outline]="viewport() !== kx.ma"
+              [outline]="viewport() !== kx.mode"
               [iconOnly]="true"
-              [ariaLabel]="kx.nhan"
-              [attr.title]="kx.nhan"
-              (btnClick)="setViewport(kx.ma)"
+              [ariaLabel]="kx.label"
+              [attr.title]="kx.label"
+              (btnClick)="setViewport(kx.mode)"
             >
               <ol-icon [name]="kx.icon" size="sm" />
             </ol-button>
@@ -103,7 +103,7 @@
          `absolute + invisible` chứ không `display:none` — `display:none` thì
          component con không render và `innerHTML` sẽ rỗng. -->
     <div
-      #khungNoiDung
+      #contentFrame
       [class]="previewContainerClass()"
       [style]="previewStyle()"
       class="transition-opacity duration-200"
@@ -127,7 +127,7 @@
            bên ăn vào bề rộng, viewport bên trong chỉ còn **766px** — thiếu 2px
            so với ngưỡng `md` (768px) nên breakpoint tablet không kích hoạt. -->
       <iframe
-        #khungIframe
+        #previewIframe
         [style.width.px]="viewport() === 'mobile' ? 375 : 768"
         class="mx-auto block h-[32rem] max-w-full rounded-lg border border-default bg-neutral-secondary shadow-md transition-all duration-300 animate-in fade-in zoom-in-95 box-content"
         title="Xem trước ở khổ {{ viewport() === 'mobile' ? '375px' : '768px' }}"

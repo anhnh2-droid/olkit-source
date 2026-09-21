@@ -89,11 +89,11 @@ describe('OlDropdownItem — class trạng thái', () => {
       for (const selected of [false, true]) {
         for (const disabled of [false, true]) {
           setInputs({ danger, selected, disabled });
-          expect({ danger, selected, disabled, soMau: currentTextColors().length }).toEqual({
+          expect({ danger, selected, disabled, colorCount: currentTextColors().length }).toEqual({
             danger,
             selected,
             disabled,
-            soMau: 1,
+            colorCount: 1,
           });
         }
       }
@@ -109,7 +109,11 @@ describe('OlDropdownItem — class trạng thái', () => {
             c,
           ),
         );
-        expect({ danger, selected, mauTho: rawColors }).toEqual({ danger, selected, mauTho: [] });
+        expect({ danger, selected, rawColorNames: rawColors }).toEqual({
+          danger,
+          selected,
+          rawColorNames: [],
+        });
       }
     }
   });

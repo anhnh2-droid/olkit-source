@@ -40,7 +40,7 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
    * định `body`. Đo `/modal`: `scrollingElement` là `<html>` với
    * `scrollTop 1817` còn `body.scrollTop` = 0 — khoá `body` thì nền vẫn cuộn.
    */
-  const cuon = () => (document.scrollingElement as HTMLElement | null) ?? document.body;
+  const scrollingEl = () => (document.scrollingElement as HTMLElement | null) ?? document.body;
 
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [OlFocusTrapService] });
@@ -49,24 +49,24 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
     el.innerHTML = '<button>x</button>';
     document.body.appendChild(el);
     // dọn trạng thái body giữa các test
-    cuon().style.overflow = '';
-    cuon().style.paddingRight = '';
+    scrollingEl().style.overflow = '';
+    scrollingEl().style.paddingRight = '';
   });
 
   afterEach(() => {
     el.remove();
-    cuon().style.overflow = '';
-    cuon().style.paddingRight = '';
+    scrollingEl().style.overflow = '';
+    scrollingEl().style.paddingRight = '';
   });
 
   it('trap khoá cuộn, release nhả lại', () => {
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
 
     s.trap(el, false);
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
 
     s.release();
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
   });
 
   /**
@@ -77,13 +77,13 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
   it('hai overlay lồng nhau: release cái trong KHÔNG nhả khoá', () => {
     s.trap(el, false);
     s.trap(el, false); // overlay thứ hai
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
 
     s.release(); // đóng cái trong
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
 
     s.release(); // đóng cái ngoài
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
   });
 
   it('ba overlay lồng nhau vẫn đúng', () => {
@@ -92,25 +92,25 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
     s.trap(el, false);
     s.release();
     s.release();
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
     s.release();
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
   });
 
   /**
    * Cả ba component gọi `release()` kể cả khi CHƯA trap — nhánh `else` của
-   * effect và `onDestroy`. `nhaCuon()` phải đặt TRƯỚC `if (!trapElement)
+   * effect và `onDestroy`. `unlockScroll()` phải đặt TRƯỚC `if (!trapElement)
    * return`, nếu không bộ đếm không giảm và khoá không bao giờ nhả.
    */
   it('release khi chưa trap: không ném, không làm đếm âm', () => {
     expect(() => s.release()).not.toThrow();
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
 
     // sau lời gọi thừa, trap vẫn phải khoá được
     s.trap(el, false);
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
     s.release();
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
   });
 
   it('release gọi thừa nhiều lần vẫn khoá lại được', () => {
@@ -119,9 +119,9 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
     s.release();
 
     s.trap(el, false);
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
     s.release();
-    expect(cuon().style.overflow).toBe('');
+    expect(scrollingEl().style.overflow).toBe('');
   });
 
   /**
@@ -129,21 +129,21 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
    * `overflow` cho mục đích khác.
    */
   it('trả lại giá trị overflow có từ trước', () => {
-    cuon().style.overflow = 'scroll';
+    scrollingEl().style.overflow = 'scroll';
 
     s.trap(el, false);
-    expect(cuon().style.overflow).toBe('hidden');
+    expect(scrollingEl().style.overflow).toBe('hidden');
 
     s.release();
-    expect(cuon().style.overflow).toBe('scroll');
+    expect(scrollingEl().style.overflow).toBe('scroll');
   });
 
   it('trả lại paddingRight có từ trước', () => {
-    cuon().style.paddingRight = '8px';
+    scrollingEl().style.paddingRight = '8px';
 
     s.trap(el, false);
     s.release();
-    expect(cuon().style.paddingRight).toBe('8px');
+    expect(scrollingEl().style.paddingRight).toBe('8px');
   });
 
   /**
@@ -159,12 +159,12 @@ describe('OlFocusTrapService — khoá cuộn nền', () => {
    * Sau khi thêm khoá cuộn, đo lại cả ba vẫn đúng.
    */
   it('isTrapped trả false cho phần tử ngoài trap', () => {
-    const ngoai = document.createElement('button');
-    document.body.appendChild(ngoai);
+    const outsideBtn = document.createElement('button');
+    document.body.appendChild(outsideBtn);
     s.trap(el, false);
-    expect(s.isTrapped(ngoai)).toBe(false);
+    expect(s.isTrapped(outsideBtn)).toBe(false);
     expect(s.isTrapped(el.querySelector('button')!)).toBe(true);
     s.release();
-    ngoai.remove();
+    outsideBtn.remove();
   });
 });

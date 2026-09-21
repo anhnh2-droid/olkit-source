@@ -30,12 +30,12 @@ describe('ListGroupDocComponent — danh sách cài đặt dùng ol-checkbox', (
   });
 
   it('dùng ol-checkbox, không còn input thô trong danh sách', () => {
-    const trongDs = el.querySelectorAll('ol-list-group ol-checkbox');
-    expect(trongDs.length).toBeGreaterThan(0); // đối chứng dương
-    const tho = [...el.querySelectorAll('ol-list-group input[type=checkbox]')].filter(
+    const inListGroup = el.querySelectorAll('ol-list-group ol-checkbox');
+    expect(inListGroup.length).toBeGreaterThan(0); // đối chứng dương
+    const rawInputs = [...el.querySelectorAll('ol-list-group input[type=checkbox]')].filter(
       (x) => !x.closest('ol-checkbox'),
     );
-    expect(tho.length).toBe(0);
+    expect(rawInputs.length).toBe(0);
   });
 
   it('ô đánh dấu KHÔNG bọc trong <label> — tránh tích hai lần', () => {

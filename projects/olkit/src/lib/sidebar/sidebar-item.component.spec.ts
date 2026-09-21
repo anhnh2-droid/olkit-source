@@ -87,7 +87,11 @@ describe('OlSidebarItem — class trạng thái', () => {
             c,
           ),
         );
-        expect({ active, disabled, mauTho: rawColors }).toEqual({ active, disabled, mauTho: [] });
+        expect({ active, disabled, rawColorNames: rawColors }).toEqual({
+          active,
+          disabled,
+          rawColorNames: [],
+        });
       }
     }
   });
@@ -100,8 +104,8 @@ describe('OlSidebarItem — class trạng thái', () => {
    */
   it('bo 12px — rounded-md, KHÔNG phải rounded-xl (24px)', () => {
     const el = fixture.nativeElement as HTMLElement;
-    const muc = el.querySelector('a, button, div') as HTMLElement;
-    expect([...muc.classList]).toContain('rounded-md');
-    expect([...muc.classList]).not.toContain('rounded-xl');
+    const itemEl = el.querySelector('a, button, div') as HTMLElement;
+    expect([...itemEl.classList]).toContain('rounded-md');
+    expect([...itemEl.classList]).not.toContain('rounded-xl');
   });
 });

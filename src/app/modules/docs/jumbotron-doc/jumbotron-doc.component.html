@@ -31,21 +31,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khối mở đầu cỡ lớn, giới thiệu nội dung chính của trang."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khối mở đầu cỡ lớn, giới thiệu nội dung chính của trang."
+  [useWhen]="[
     'Đầu trang giới thiệu, trang đích',
     'Cần một thông điệp nổi bật kèm nút hành động',
     'Người dùng vào lần đầu, chưa biết gì',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Giữa dòng nội dung — làm gãy mạch đọc',
     'Trang công cụ người dùng đã quen',
     'Thông điệp ngắn, không cần chiếm cả màn',
   ]"
-  [dungThay]="[
-    { ten: 'Banner', duong: '/banner', vi: 'dải thông báo mảnh' },
-    { ten: 'Card', duong: '/card', vi: 'khối nội dung thường' },
+  [alternatives]="[
+    { label: 'Banner', route: '/banner', reason: 'dải thông báo mảnh' },
+    { label: 'Card', route: '/card', reason: 'khối nội dung thường' },
   ]"
 />
 

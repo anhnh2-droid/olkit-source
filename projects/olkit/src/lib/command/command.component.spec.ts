@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlCommand, boDau, type CommandGroup } from './command.component';
+import { OlCommand, boDau, stripDiacritics, type CommandGroup } from './command.component';
 
 /**
  * `ol-command` chưa có node Figma.
@@ -12,7 +12,7 @@ describe('OlCommand — ol-command', () => {
   let fixture: ComponentFixture<OlCommand>;
   let el: HTMLElement;
 
-  const NHOM: CommandGroup[] = [
+  const GROUPS: CommandGroup[] = [
     {
       label: 'Điều hướng',
       items: [
@@ -33,11 +33,11 @@ describe('OlCommand — ol-command', () => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
-  const moRa = () => {
-    setInputs({ groups: NHOM, isOpen: true });
+  const open = () => {
+    setInputs({ groups: GROUPS, isOpen: true });
   };
-  const nutLenh = () => [...el.querySelectorAll('[role=option]')] as HTMLButtonElement[];
-  const goPhim = (key: string) => {
+  const commandOptions = () => [...el.querySelectorAll('[role=option]')] as HTMLButtonElement[];
+  const pressKey = (key: string) => {
     const panel = el.querySelector('[role=dialog]') as HTMLElement;
     panel.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     fixture.detectChanges();
@@ -50,20 +50,20 @@ describe('OlCommand — ol-command', () => {
     fixture.detectChanges();
   });
 
-  describe('boDau', () => {
+  describe('stripDiacritics', () => {
     it('bỏ dấu thanh và dấu mũ', () => {
-      expect(boDau('Trang chủ')).toBe('trang chu');
-      expect(boDau('Biểu mẫu')).toBe('bieu mau');
+      expect(stripDiacritics('Trang chủ')).toBe('trang chu');
+      expect(stripDiacritics('Biểu mẫu')).toBe('bieu mau');
     });
 
     /** `đ` không phải `d` cộng dấu phụ nên NFD không tách được — phải thay tay. */
     it('đổi đ thành d, cả thường lẫn hoa', () => {
-      expect(boDau('Đăng nhập')).toBe('dang nhap');
-      expect(boDau('ĐỔI GIAO DIỆN')).toBe('doi giao dien');
+      expect(stripDiacritics('Đăng nhập')).toBe('dang nhap');
+      expect(stripDiacritics('ĐỔI GIAO DIỆN')).toBe('doi giao dien');
     });
 
     it('chữ không dấu giữ nguyên', () => {
-      expect(boDau('Settings')).toBe('settings');
+      expect(stripDiacritics('Settings')).toBe('settings');
     });
   });
 
@@ -72,46 +72,46 @@ describe('OlCommand — ol-command', () => {
   });
 
   it('mở ra dựng hộp thoại và ô nhập', () => {
-    moRa();
+    open();
     expect(el.querySelector('[role=dialog]')).not.toBeNull();
     expect(el.querySelector('input[role=combobox]')).not.toBeNull();
   });
 
   it('chưa gõ gì thì hiện đủ mọi lệnh, có tiêu đề nhóm', () => {
-    moRa();
-    expect(nutLenh().length).toBe(4);
+    open();
+    expect(commandOptions().length).toBe(4);
     expect(el.textContent).toContain('Điều hướng');
     expect(el.textContent).toContain('Thiết lập');
   });
 
   it('gõ KHÔNG DẤU vẫn tìm ra chữ CÓ DẤU — đây là điểm cốt lõi', () => {
-    moRa();
+    open();
     fixture.componentInstance.query.set('dang nhap');
     fixture.detectChanges();
 
-    const ten = nutLenh().map((b) => b.textContent?.trim());
-    expect(ten.length).toBe(1);
-    expect(ten[0]).toContain('Đăng nhập');
+    const labels = commandOptions().map((b) => b.textContent?.trim());
+    expect(labels.length).toBe(1);
+    expect(labels[0]).toContain('Đăng nhập');
   });
 
   it('tìm được bằng keywords chứ không chỉ bằng chữ hiển thị', () => {
-    moRa();
+    open();
     fixture.componentInstance.query.set('main');
     fixture.detectChanges();
 
-    expect(nutLenh().length).toBe(1);
-    expect(nutLenh()[0].textContent).toContain('Trang chủ');
+    expect(commandOptions().length).toBe(1);
+    expect(commandOptions()[0].textContent).toContain('Trang chủ');
   });
 
   it('tìm được bằng hint', () => {
-    moRa();
+    open();
     fixture.componentInstance.query.set('/login');
     fixture.detectChanges();
-    expect(nutLenh().length).toBe(1);
+    expect(commandOptions().length).toBe(1);
   });
 
   it('nhóm rỗng bị bỏ hẳn, không còn tiêu đề trơ trọi', () => {
-    moRa();
+    open();
     fixture.componentInstance.query.set('dang nhap');
     fixture.detectChanges();
 
@@ -120,80 +120,80 @@ describe('OlCommand — ol-command', () => {
   });
 
   it('không khớp gì thì dựng ol-empty cỡ sm', () => {
-    moRa();
+    open();
     fixture.componentInstance.query.set('khongcogi');
     fixture.detectChanges();
 
-    expect(nutLenh().length).toBe(0);
+    expect(commandOptions().length).toBe(0);
     expect(el.querySelector('ol-empty')).not.toBeNull();
   });
 
   it('mục đã khoá không nằm trong danh sách đi bằng phím', () => {
-    moRa();
-    expect(nutLenh().length).toBe(4);
+    open();
+    expect(commandOptions().length).toBe(4);
     expect(fixture.componentInstance.flatItems().length).toBe(3);
   });
 
   it('mũi tên xuống đi xuyên nhóm rồi vòng lại đầu', () => {
-    moRa();
+    open();
     expect(fixture.componentInstance.activeId()).toBe('login');
 
-    goPhim('ArrowDown');
+    pressKey('ArrowDown');
     expect(fixture.componentInstance.activeId()).toBe('home');
 
-    goPhim('ArrowDown');
+    pressKey('ArrowDown');
     expect(fixture.componentInstance.activeId()).toBe('theme');
 
-    goPhim('ArrowDown');
+    pressKey('ArrowDown');
     expect(fixture.componentInstance.activeId()).toBe('login');
   });
 
   it('mũi tên lên từ mục đầu vòng xuống mục cuối', () => {
-    moRa();
-    goPhim('ArrowUp');
+    open();
+    pressKey('ArrowUp');
     expect(fixture.componentInstance.activeId()).toBe('theme');
   });
 
   it('Enter chọn mục đang trỏ, phát select rồi đóng', () => {
-    moRa();
-    const daChon: string[] = [];
-    fixture.componentInstance.select.subscribe((it) => daChon.push(it.id));
+    open();
+    const selectedIds: string[] = [];
+    fixture.componentInstance.select.subscribe((it) => selectedIds.push(it.id));
 
-    goPhim('ArrowDown');
-    goPhim('Enter');
+    pressKey('ArrowDown');
+    pressKey('Enter');
 
-    expect(daChon).toEqual(['home']);
+    expect(selectedIds).toEqual(['home']);
     expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
   it('Escape đóng và phát closed', () => {
-    moRa();
-    let soLan = 0;
-    fixture.componentInstance.closed.subscribe(() => soLan++);
+    open();
+    let closedCount = 0;
+    fixture.componentInstance.closed.subscribe(() => closedCount++);
 
-    goPhim('Escape');
+    pressKey('Escape');
 
     expect(fixture.componentInstance.isOpen()).toBe(false);
-    expect(soLan).toBe(1);
+    expect(closedCount).toBe(1);
   });
 
   it('bấm chuột chọn mục, mục khoá thì không', () => {
-    moRa();
-    const daChon: string[] = [];
-    fixture.componentInstance.select.subscribe((it) => daChon.push(it.id));
+    open();
+    const selectedIds: string[] = [];
+    fixture.componentInstance.select.subscribe((it) => selectedIds.push(it.id));
 
     fixture.componentInstance.onSelect({ id: 'locked', label: 'x', disabled: true });
-    expect(daChon).toEqual([]);
+    expect(selectedIds).toEqual([]);
 
     fixture.componentInstance.onSelect({ id: 'theme', label: 'Đổi giao diện' });
-    expect(daChon).toEqual(['theme']);
+    expect(selectedIds).toEqual(['theme']);
   });
 
   /** Lọc lại mà con trỏ đứng yên thì nó trỏ ra ngoài mảng. */
   it('đổi từ khoá thì con trỏ quay về đầu', () => {
-    moRa();
-    goPhim('ArrowDown');
-    goPhim('ArrowDown');
+    open();
+    pressKey('ArrowDown');
+    pressKey('ArrowDown');
     expect(fixture.componentInstance.activeIndex()).toBe(2);
 
     fixture.componentInstance.query.set('dang nhap');
@@ -204,7 +204,7 @@ describe('OlCommand — ol-command', () => {
   });
 
   it('⌘K và Ctrl+K mở bảng, tắt hotkey thì không', () => {
-    setInputs({ groups: NHOM });
+    setInputs({ groups: GROUPS });
     expect(fixture.componentInstance.isOpen()).toBe(false);
 
     document.dispatchEvent(
@@ -234,18 +234,18 @@ describe('OlCommand — ol-command', () => {
   });
 
   it('ô nhập khai đủ vai trò trợ năng và trỏ đúng mục đang chọn', () => {
-    moRa();
+    open();
     const input = el.querySelector('input[role=combobox]') as HTMLInputElement;
 
     expect(input.getAttribute('aria-controls')).toBe('ol-command-list');
     expect(input.getAttribute('aria-activedescendant')).toBe('ol-command-login');
 
-    goPhim('ArrowDown');
+    pressKey('ArrowDown');
     expect(input.getAttribute('aria-activedescendant')).toBe('ol-command-home');
   });
 
   it('không còn tên màu thô', () => {
-    moRa();
+    open();
 
     const rawColors = [...el.querySelectorAll('*')]
       .flatMap((n) => [...n.classList])
@@ -268,32 +268,32 @@ describe('OlCommand — ol-command', () => {
    * CÓ GỌI `scrollIntoView` lên đúng mục đang chọn.
    */
   it('di chuyển con trỏ thì cuộn mục đang chọn vào tầm', async () => {
-    moRa();
-    const goi: string[] = [];
-    for (const o of nutLenh()) {
+    open();
+    const scrolledIds: string[] = [];
+    for (const o of commandOptions()) {
       o.scrollIntoView = function () {
-        goi.push(this.id);
+        scrolledIds.push(this.id);
       };
     }
 
-    goPhim('ArrowDown');
+    pressKey('ArrowDown');
     // `effect()` chạy trong vòng phát hiện thay đổi, rồi mới tới queueMicrotask
     // của nó — phải nhường hai lượt, một lượt là chưa đủ.
     fixture.detectChanges();
     await Promise.resolve();
     await Promise.resolve();
 
-    expect(goi.length).toBeGreaterThan(0);
+    expect(scrolledIds.length).toBeGreaterThan(0);
     // phải cuộn đúng mục đang được đánh dấu, không phải mục bất kỳ
-    const dangChon = el.querySelector('[role=option][aria-selected="true"]') as HTMLElement;
-    expect(goi).toContain(dangChon.id);
+    const activeOption = el.querySelector('[role=option][aria-selected="true"]') as HTMLElement;
+    expect(scrolledIds).toContain(activeOption.id);
   });
 
   it('id của aria-activedescendant phải trỏ tới phần tử CÓ THẬT', () => {
-    moRa();
+    open();
     const inp = el.querySelector('[role=combobox]') as HTMLElement;
-    for (const phim of ['ArrowDown', 'ArrowDown', 'ArrowUp']) {
-      goPhim(phim);
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowUp']) {
+      pressKey(key);
       const id = inp.getAttribute('aria-activedescendant');
       expect(id).toBeTruthy();
       expect(el.querySelector(`[id="${id}"]`)).toBeTruthy();

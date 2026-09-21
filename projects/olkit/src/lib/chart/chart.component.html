@@ -83,7 +83,7 @@
     type() === 'step-line'
   ) {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-vung-ve [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
@@ -245,7 +245,7 @@
   <!-- 2. VERTICAL COLUMN (BAR) & STACKED BAR -->
   @if (type() === 'bar' || type() === 'stacked-bar') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-vung-ve [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
@@ -724,7 +724,7 @@
   <!-- 7. SCATTER PLOT -->
   @if (type() === 'scatter') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-vung-ve [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"
@@ -918,7 +918,7 @@
   <!-- 9. BOXPLOT -->
   @if (type() === 'boxplot') {
     <div class="w-full">
-      <div class="relative w-full overflow-hidden" data-vung-ve [style.height.px]="height()">
+      <div class="relative w-full overflow-hidden" data-plot-area [style.height.px]="height()">
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
           class="w-full h-full overflow-visible"

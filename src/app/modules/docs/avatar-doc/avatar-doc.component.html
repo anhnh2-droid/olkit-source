@@ -71,21 +71,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ảnh hoặc chữ viết tắt đại diện cho một người."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ảnh hoặc chữ viết tắt đại diện cho một người."
+  [useWhen]="[
     'Danh sách lớp, bảng chấm bài, menu tài khoản',
     'Cần nhận ra người dùng bằng hình ảnh',
     'Nhóm nhiều người trong một chỗ hẹp',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Đại diện cho một vật, không phải người',
     'Cần hiển thị trạng thái thay vì danh tính',
     'Chỉ là một icon trang trí',
   ]"
-  [dungThay]="[
-    { ten: 'Icon shape', duong: '/icon-shape', vi: 'khung cho icon, không phải người' },
-    { ten: 'Badge', duong: '/badge', vi: 'nhãn trạng thái' },
+  [alternatives]="[
+    { label: 'Icon shape', route: '/icon-shape', reason: 'khung cho icon, không phải người' },
+    { label: 'Badge', route: '/badge', reason: 'nhãn trạng thái' },
   ]"
 />
 

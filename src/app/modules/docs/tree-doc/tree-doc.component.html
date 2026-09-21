@@ -29,22 +29,22 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Cây thư mục nhiều cấp, mở rộng hoặc thu gọn từng nhánh."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Cây thư mục nhiều cấp, mở rộng hoặc thu gọn từng nhánh."
+  [useWhen]="[
     'Dữ liệu lồng nhau từ ba cấp trở lên',
     'Chương trình học: môn → chương → bài',
     'Cần chọn nhiều nút cùng lúc theo nhánh',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Dữ liệu chỉ có một cấp',
     'Người dùng cần so sánh các mục ngang hàng',
     'Số mục quá lớn — nên tìm kiếm thay vì duyệt cây',
   ]"
-  [dungThay]="[
-    { ten: 'List group', duong: '/list-group', vi: 'danh sách một cấp' },
-    { ten: 'Accordion', duong: '/accordion', vi: 'hai cấp, mỗi mục một khối' },
-    { ten: 'Autocomplete', duong: '/autocomplete', vi: 'nhiều mục, tìm nhanh hơn duyệt' },
+  [alternatives]="[
+    { label: 'List group', route: '/list-group', reason: 'danh sách một cấp' },
+    { label: 'Accordion', route: '/accordion', reason: 'hai cấp, mỗi mục một khối' },
+    { label: 'Autocomplete', route: '/autocomplete', reason: 'nhiều mục, tìm nhanh hơn duyệt' },
   ]"
 />
 

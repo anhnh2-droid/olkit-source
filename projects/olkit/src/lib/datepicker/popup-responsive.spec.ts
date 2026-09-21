@@ -19,12 +19,12 @@ import { trackPopupMaxHeight } from './utils/popup-height';
 describe('popup lịch — hiển thị theo kích thước màn', () => {
   let fixture: ComponentFixture<OlDatepickerPopup>;
 
-  const datRongMan = (w: number): void => {
+  const setViewportWidth = (w: number): void => {
     Object.defineProperty(window, 'innerWidth', { value: w, configurable: true });
     window.dispatchEvent(new Event('resize'));
   };
 
-  const rongManGoc = window.innerWidth;
+  const originalWidth = window.innerWidth;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -34,7 +34,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
   });
 
   afterEach(() => {
-    Object.defineProperty(window, 'innerWidth', { value: rongManGoc, configurable: true });
+    Object.defineProperty(window, 'innerWidth', { value: originalWidth, configurable: true });
   });
 
   describe('showTwoMonths', () => {
@@ -43,7 +43,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
      * Không được sửa input của họ — chỉ quyết định cách vẽ.
      */
     it('màn rộng: tôn trọng dualMonth', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
@@ -54,7 +54,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('màn hẹp: thu về MỘT lịch dù dualMonth vẫn true', () => {
-      datRongMan(375);
+      setViewportWidth(375);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
@@ -64,7 +64,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('dualMonth false thì màn rộng mấy cũng một lịch', () => {
-      datRongMan(1920);
+      setViewportWidth(1920);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', false);
       fixture.detectChanges();
@@ -74,24 +74,24 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
 
     /** Đổi cỡ cửa sổ phải cập nhật ngay, không đợi mở lại popup. */
     it('thu nhỏ cửa sổ đang mở thì tự về một lịch', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
       expect(fixture.componentInstance.showTwoMonths()).toBe(true);
 
-      datRongMan(375);
+      setViewportWidth(375);
       fixture.detectChanges();
       expect(fixture.componentInstance.showTwoMonths()).toBe(false);
 
       // và nới ra thì quay lại hai lịch
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture.detectChanges();
       expect(fixture.componentInstance.showTwoMonths()).toBe(true);
     });
 
     it('DOM: màn hẹp chỉ render một ol-day-view', () => {
-      datRongMan(375);
+      setViewportWidth(375);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
@@ -101,7 +101,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('DOM: màn rộng render hai ol-day-view', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
@@ -121,20 +121,20 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
    */
   describe('hai lịch cạnh nhau phải cao bằng nhau', () => {
     it('chế độ hai tháng: cả hai ol-day-view đều ghim chiều cao', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
 
       const el = fixture.nativeElement as HTMLElement;
-      const luoi = el.querySelectorAll('ol-day-view .flex.flex-col.min-h-59');
+      const grids = el.querySelectorAll('ol-day-view .flex.flex-col.min-h-59');
       expect(el.querySelectorAll('ol-day-view').length).toBe(2);
-      expect(luoi.length).toBe(2);
+      expect(grids.length).toBe(2);
     });
 
     /** Một lịch thì không ghim — ghim sẽ chừa khoảng trống thừa dưới đáy. */
     it('chế độ một tháng: KHÔNG ghim chiều cao', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', false);
       fixture.detectChanges();
@@ -145,7 +145,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('màn hẹp thu về một lịch thì cũng không ghim', () => {
-      datRongMan(375);
+      setViewportWidth(375);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('dualMonth', true);
       fixture.detectChanges();
@@ -167,7 +167,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
    */
   describe('inline — không áp trần chiều cao của popup nổi', () => {
     it('inline: wrapperClasses rỗng, không trần không cuộn', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('inline', true);
       fixture.detectChanges();
@@ -176,7 +176,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('NỔI: vẫn có trần và cuộn', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('inline', false);
       fixture.detectChanges();
@@ -187,7 +187,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
     });
 
     it('mặc định là NỔI — inline phải khai rõ mới bật', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.detectChanges();
 
@@ -201,7 +201,7 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
      * khung lịch mất nền và viền mà build vẫn xanh.
      */
     it('DOM: class tĩnh còn nguyên cạnh [class] động', () => {
-      datRongMan(1440);
+      setViewportWidth(1440);
       fixture = TestBed.createComponent(OlDatepickerPopup);
       fixture.componentRef.setInput('inline', true);
       fixture.detectChanges();
@@ -229,31 +229,31 @@ describe('popup lịch — hiển thị theo kích thước màn', () => {
    * lần mà không ném.
    */
   describe('trackPopupMaxHeight — hợp đồng dọn dẹp', () => {
-    let neo: HTMLElement;
+    let anchor: HTMLElement;
     let panel: HTMLElement;
 
     beforeEach(() => {
-      neo = document.createElement('div');
+      anchor = document.createElement('div');
       panel = document.createElement('div');
-      document.body.append(neo, panel);
+      document.body.append(anchor, panel);
     });
 
     afterEach(() => {
-      neo.remove();
+      anchor.remove();
       panel.remove();
     });
 
     it('trả về hàm huỷ', () => {
-      const go = trackPopupMaxHeight(neo, panel);
-      expect(typeof go).toBe('function');
-      go();
+      const dispose = trackPopupMaxHeight(anchor, panel);
+      expect(typeof dispose).toBe('function');
+      dispose();
     });
 
     it('gọi huỷ nhiều lần không ném lỗi', () => {
-      const go = trackPopupMaxHeight(neo, panel);
+      const dispose = trackPopupMaxHeight(anchor, panel);
       expect(() => {
-        go();
-        go();
+        dispose();
+        dispose();
       }).not.toThrow();
     });
   });

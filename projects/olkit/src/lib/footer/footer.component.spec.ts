@@ -13,7 +13,7 @@ describe('OlFooter', () => {
   let fixture: ComponentFixture<OlFooter>;
   let el: HTMLElement;
 
-  const khung = () => el.querySelector('footer > div') as HTMLElement;
+  const innerBox = () => el.querySelector('footer > div') as HTMLElement;
 
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
@@ -49,13 +49,13 @@ describe('OlFooter', () => {
    */
   it('container=true giới hạn bề ngang và căn giữa', () => {
     setInputs({ container: true });
-    const c = [...khung().classList];
+    const c = [...innerBox().classList];
     expect(c).toEqual(expect.arrayContaining(['max-w-screen-xl', 'mx-auto']));
   });
 
   it('container=false trải hết bề ngang, bỏ giới hạn và căn giữa', () => {
     setInputs({ container: false });
-    const c = [...khung().classList];
+    const c = [...innerBox().classList];
     expect(c).not.toContain('max-w-screen-xl');
     expect(c).not.toContain('mx-auto');
     expect(c).toContain('w-full');

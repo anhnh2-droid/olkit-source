@@ -62,22 +62,22 @@
   </ol-accordion>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Danh sách nhiều mục gập, mỗi mục có tiêu đề bấm được. Quản lý luôn việc mở một mục thì đóng mục khác."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Danh sách nhiều mục gập, mỗi mục có tiêu đề bấm được. Quản lý luôn việc mở một mục thì đóng mục khác."
+  [useWhen]="[
     'Câu hỏi thường gặp, điều khoản, mục lục dài',
     'Cần mở một mục tự đóng các mục còn lại',
     'Muốn mở hoặc đóng tất cả bằng một nút',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có đúng một khối cần ẩn hiện',
     'Nội dung là các bước theo thứ tự có trạng thái',
     'Người dùng cần thấy mọi nội dung cùng lúc để so sánh',
   ]"
-  [dungThay]="[
-    { ten: 'Collapse', duong: '/collapse', vi: 'một khối, không cần tiêu đề' },
-    { ten: 'Stepper', duong: '/stepper', vi: 'các bước có thứ tự và trạng thái' },
-    { ten: 'Tabs', duong: '/tabs', vi: 'chuyển qua lại giữa vài nhóm ngang hàng' },
+  [alternatives]="[
+    { label: 'Collapse', route: '/collapse', reason: 'một khối, không cần tiêu đề' },
+    { label: 'Stepper', route: '/stepper', reason: 'các bước có thứ tự và trạng thái' },
+    { label: 'Tabs', route: '/tabs', reason: 'chuyển qua lại giữa vài nhóm ngang hàng' },
   ]"
 />
 

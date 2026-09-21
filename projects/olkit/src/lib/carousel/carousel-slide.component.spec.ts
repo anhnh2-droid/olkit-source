@@ -53,8 +53,8 @@ describe('OlCarouselSlide', () => {
   });
 
   it('nội dung chiếu qua được, không slide nào trống', () => {
-    const chu = slides().map((s) => (s.textContent || '').trim());
-    expect(chu).toEqual(['Một', 'Hai', 'Ba']);
+    const texts = slides().map((s) => (s.textContent || '').trim());
+    expect(texts).toEqual(['Một', 'Hai', 'Ba']);
   });
 
   /**
@@ -83,8 +83,8 @@ describe('OlCarouselSlide', () => {
       expect(cls).not.toContain('opacity-0');
       expect(cls).not.toContain('opacity-100');
       // ruột cũng không được absolute
-      const con = s.firstElementChild as HTMLElement | null;
-      if (con) expect([...con.classList]).not.toContain('absolute');
+      const innerEl = s.firstElementChild as HTMLElement | null;
+      if (innerEl) expect([...innerEl.classList]).not.toContain('absolute');
     }
   });
 

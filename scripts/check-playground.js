@@ -120,6 +120,21 @@ function inputCua(ts) {
   for (const m of ts.matchAll(/(?:readonly )?(\w+)\s*=\s*(?:input|model)(?:\.required)?</g)) {
     if (!BO_QUA_INPUT.has(m[1])) ra.push(m[1]);
   }
+  /**
+   * Alias THAY THẾ tên biến: `inputIdInput` khai `alias: 'inputId'` thì tên
+   * công bố ra ngoài chỉ có `inputId`. Quét theo tên biến là đòi docs dựng
+   * control cho một tên KHÔNG tồn tại với người dùng — `ol-checkbox-radio-form`
+   * dính đúng ca này.
+   *
+   * Cùng cách xử lý với `check-bang-api.js`.
+   */
+  for (const m of ts.matchAll(
+    /(?:readonly )?(\w+)\s*=\s*(?:input|model)(?:\.required)?\s*<[^;]*?alias:\s*'(\w+)'/gs,
+  )) {
+    const i = ra.indexOf(m[1]);
+    if (i >= 0) ra.splice(i, 1);
+    if (!BO_QUA_INPUT.has(m[2])) ra.push(m[2]);
+  }
   return [...new Set(ra)];
 }
 
@@ -193,11 +208,16 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
 const MAU = `readonly a = input<string>(''); readonly b = model<number>(0);`;
 const thu = inputCua(MAU);
 
+// Nhánh alias: tên CÔNG BỐ là alias, tên biến nội bộ phải biến mất.
+const thuAlias = inputCua(`readonly xInput = input<string>('', { alias: 'x' });`);
+
 // Nhánh "nối qua hàm trung gian": phải nhận binding có hàm, và phải TỪ CHỐI
 // tên control chỉ nằm trong văn xuôi hay chú thích. Mẫu bịa hoàn toàn nên
 // tiêm lỗi vào docs không làm mục này đỏ.
 const hongDoiChung = [];
 {
+  if (!thuAlias.includes('x')) hongDoiChung.push('alias: không lấy tên công bố');
+  if (thuAlias.includes('xInput')) hongDoiChung.push('alias: vẫn giữ tên biến nội bộ');
   const re = (c, s) => new RegExp(`\\[\\w+\\]="[^"]*\\('${c}'\\)`).test(s);
   if (!re('xx', `<ol-a [ariaExpanded]="pgBool('xx')" />`))
     hongDoiChung.push('không nhận binding nối qua hàm trung gian');

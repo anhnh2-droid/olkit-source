@@ -33,14 +33,14 @@ describe('component nhỏ chưa được phủ', () => {
       standalone: true,
       imports: [OlCarouselSlide, OlDrawerFooter, OlModalFooter, OlDropdownHeader, OlSidebarGroup],
       template: `
-        <ol-carousel-slide><i class="ruot cs">X</i></ol-carousel-slide>
-        <ol-drawer-footer><i class="ruot df">X</i></ol-drawer-footer>
-        <ol-modal-footer><i class="ruot mf">X</i></ol-modal-footer>
-        <ol-dropdown-header><i class="ruot dh">X</i></ol-dropdown-header>
-        <ol-sidebar-group><i class="ruot sg">X</i></ol-sidebar-group>
+        <ol-carousel-slide><i class="slot-body cs">X</i></ol-carousel-slide>
+        <ol-drawer-footer><i class="slot-body df">X</i></ol-drawer-footer>
+        <ol-modal-footer><i class="slot-body mf">X</i></ol-modal-footer>
+        <ol-dropdown-header><i class="slot-body dh">X</i></ol-dropdown-header>
+        <ol-sidebar-group><i class="slot-body sg">X</i></ol-sidebar-group>
       `,
     })
-    class ChuVo {}
+    class ShellHost {}
 
     it.each([
       ['ol-carousel-slide', '.cs'],
@@ -48,14 +48,14 @@ describe('component nhỏ chưa được phủ', () => {
       ['ol-modal-footer', '.mf'],
       ['ol-dropdown-header', '.dh'],
       ['ol-sidebar-group', '.sg'],
-    ])('%s giữ được nội dung lồng', (_ten, sel) => {
+    ])('%s giữ được nội dung lồng', (_name, sel) => {
       TestBed.resetTestingModule();
-      const f = TestBed.createComponent(ChuVo);
+      const f = TestBed.createComponent(ShellHost);
       f.detectChanges();
       const el = f.nativeElement as HTMLElement;
       expect(el.querySelector(sel)?.textContent).toBe('X');
       // ĐỐI CHỨNG DƯƠNG: cả năm vỏ đều dựng ra ruột, không phải chỉ cái này
-      expect(el.querySelectorAll('.ruot').length).toBe(5);
+      expect(el.querySelectorAll('.slot-body').length).toBe(5);
     });
 
     /**
@@ -75,8 +75,8 @@ describe('component nhỏ chưa được phủ', () => {
           </ol-chat-container>
         `,
       })
-      class Chu {}
-      const f = TestBed.createComponent(Chu);
+      class SlotHost {}
+      const f = TestBed.createComponent(SlotHost);
       f.detectChanges();
       const el = f.nativeElement as HTMLElement;
       expect(el.querySelector('.a')?.textContent).toBe('A');
@@ -86,68 +86,68 @@ describe('component nhỏ chưa được phủ', () => {
   });
 
   describe('ol-backdrop', () => {
-    const dung = (dat: Record<string, unknown>) => {
+    const build = (inputs: Record<string, unknown>) => {
       TestBed.resetTestingModule();
       const f = TestBed.createComponent(OlBackdrop);
-      for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+      for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
       f.detectChanges();
       return f;
     };
 
     it('visible=false thì KHÔNG dựng lớp phủ', () => {
       expect(
-        (dung({ visible: false }).nativeElement as HTMLElement).querySelector('div'),
+        (build({ visible: false }).nativeElement as HTMLElement).querySelector('div'),
       ).toBeNull();
       // ĐỐI CHỨNG DƯƠNG: bật thì có
       expect(
-        (dung({ visible: true }).nativeElement as HTMLElement).querySelector('div'),
+        (build({ visible: true }).nativeElement as HTMLElement).querySelector('div'),
       ).not.toBeNull();
     });
 
     it('opacity đi vào style thật', () => {
-      const el = (dung({ visible: true, opacity: 0.3 }).nativeElement as HTMLElement).querySelector(
-        'div',
-      ) as HTMLElement;
+      const el = (
+        build({ visible: true, opacity: 0.3 }).nativeElement as HTMLElement
+      ).querySelector('div') as HTMLElement;
       expect(el.style.opacity).toBe('0.3');
     });
 
     it('bấm vào lớp phủ phát backdropClick', () => {
-      const f = dung({ visible: true });
-      let dem = 0;
-      f.componentInstance.backdropClick.subscribe(() => dem++);
+      const f = build({ visible: true });
+      let count = 0;
+      f.componentInstance.backdropClick.subscribe(() => count++);
       (f.nativeElement as HTMLElement).querySelector('div')!.click();
-      expect(dem).toBe(1);
+      expect(count).toBe(1);
     });
   });
 
   describe('ol-speed-dial-item', () => {
     // `label` là `input.required` — không truyền thì Angular ném NG0950 ngay
     // lúc dựng. Lượt viết test đầu quên, đỏ với "Input label is required".
-    const dung = (dat: Record<string, unknown> = {}) => {
+    const build = (inputs: Record<string, unknown> = {}) => {
       TestBed.resetTestingModule();
       const f = TestBed.createComponent(OlSpeedDialItem);
       f.componentRef.setInput('label', 'Chia sẻ');
-      for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+      for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
       f.detectChanges();
       return f;
     };
 
     it('bấm phát onClick; bị khoá thì NUỐT', () => {
-      const f = dung();
-      let dem = 0;
-      f.componentInstance.onClick.subscribe(() => dem++);
+      const f = build();
+      let count = 0;
+      f.componentInstance.onClick.subscribe(() => count++);
       f.componentInstance.handleClick(new MouseEvent('click'));
-      expect(dem).toBe(1);
+      expect(count).toBe(1);
 
-      const g = dung({ disabled: true });
-      let dem2 = 0;
-      g.componentInstance.onClick.subscribe(() => dem2++);
+      const g = build({ disabled: true });
+      let lockedCount = 0;
+      g.componentInstance.onClick.subscribe(() => lockedCount++);
       g.componentInstance.handleClick(new MouseEvent('click'));
-      expect(dem2).toBe(0);
+      expect(lockedCount).toBe(0);
     });
 
     it('customClass dùng bí danh `class` nên nơi gọi viết class= như thường', () => {
-      expect(dung({ class: 'rieng' }).componentInstance.customClass()).toBe('rieng');
+      expect(build({ class: 'rieng' }).componentInstance.customClass()).toBe('rieng');
     });
   });
 
@@ -156,7 +156,7 @@ describe('component nhỏ chưa được phủ', () => {
       TestBed.resetTestingModule();
       const f = TestBed.createComponent(OlToastContainer);
       f.detectChanges();
-      const vt = [
+      const positions = [
         'top-left',
         'top-center',
         'top-right',
@@ -164,7 +164,7 @@ describe('component nhỏ chưa được phủ', () => {
         'bottom-center',
         'bottom-right',
       ] as const;
-      const cls = vt.map((v) => f.componentInstance.getContainerClasses(v));
+      const cls = positions.map((v) => f.componentInstance.getContainerClasses(v));
       expect(new Set(cls).size).toBe(6);
       for (const c of cls) expect(c).toContain('fixed');
       // hai vị trí giữa phải tự căn giữa, hai bên thì không

@@ -75,14 +75,14 @@ export interface SelectOption {
 }
 
 /** Một dòng trong danh sách đã dựng phẳng — tiêu đề nhóm hoặc mục chọn được. */
-interface Dong {
-  loai: 'nhom' | 'muc';
-  ten: string;
+interface FlatRow {
+  kind: 'group' | 'option';
+  label: string;
   item?: any;
   /** Chỉ số trong danh sách MỤC (bỏ qua tiêu đề) — dùng cho bàn phím và aria. */
-  chiSo: number;
-  /** Chỉ ở dòng `nhom`: đây có phải nhóm ĐẦU TIÊN không (để không kẻ đường ngăn thừa). */
-  dauTien?: boolean;
+  index: number;
+  /** Chỉ ở dòng `group`: đây có phải nhóm ĐẦU TIÊN không (để không kẻ đường ngăn thừa). */
+  isFirstGroup?: boolean;
 }
 
 let nextSelectId = 0;
@@ -134,6 +134,11 @@ export class OlSelect implements ControlValueAccessor {
   readonly value = model<any>(null);
   readonly options = input<SelectOption[]>([]);
   readonly label = input<string>('');
+  /**
+   * Tên trợ năng khi KHÔNG có `label()` nhìn thấy được. Có `label()` thì
+   * `aria-labelledby` đã lo — không cần truyền cái này.
+   */
+  readonly ariaLabel = input<string>('');
   readonly size = input<SelectSize>('base');
   readonly helperText = input<string>('');
   readonly state = input<SelectState>('default');
@@ -294,7 +299,7 @@ export class OlSelect implements ControlValueAccessor {
    */
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   /** Vùng CUỘN — là thẻ `role="listbox"`, không phải hộp bọc. */
-  private readonly danhSach = viewChild<ElementRef<HTMLElement>>('danhSach');
+  private readonly listboxRef = viewChild<ElementRef<HTMLElement>>('listboxRef');
   /** Ô tìm ở đầu panel, để chuyển focus vào khi mở. */
   private readonly oTimPanel = viewChild<ElementRef<HTMLInputElement>>('oTimPanel');
 
@@ -308,6 +313,24 @@ export class OlSelect implements ControlValueAccessor {
   private readonly uid = `ol-select-${nextSelectId++}`;
   readonly inputId = computed(() => this.id() || this.uid);
   readonly helperId = computed(() => `${this.inputId()}-helper`);
+  /**
+   * Id của `<label>`, để combobox trỏ vào bằng `aria-labelledby`.
+   *
+   * `<label for>` chỉ đặt tên cho form control GỐC (`input`, `select`,
+   * `textarea`, `button`) — KHÔNG cho `<div role="combobox">` dù id khớp
+   * hoàn toàn. Đo `/select`: 32/32 combobox không có tên trong cây trợ năng
+   * trong khi `labelFor` và `idCombobox` khớp y nhau (BUG-030).
+   */
+  readonly labelId = computed(() => `${this.inputId()}-label`);
+  /**
+   * Id của nhãn cố định NẰM TRONG ô đóng (`triggerLabel`).
+   *
+   * Chữ đó đã có trong `textContent` của combobox, nhưng `role="combobox"`
+   * khiến trình đọc màn hình coi nội dung là GIÁ TRỊ chứ không phải TÊN —
+   * nghe ra "combobox, Khối: Khối 10" mà vẫn không biết đang chọn cái gì.
+   * Trỏ vào chính `<span>` đó nên tên nghe được trùng khít chữ nhìn thấy.
+   */
+  readonly triggerLabelId = computed(() => `${this.inputId()}-trigger-label`);
   readonly listboxId = computed(() => `${this.inputId()}-listbox`);
   readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
@@ -327,9 +350,9 @@ export class OlSelect implements ControlValueAccessor {
   private readonly elementRef = inject(ElementRef);
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
-  private goPanel: (() => void) | null = null;
+  private detachPanel: (() => void) | null = null;
   private ngatTheoDoi: (() => void) | null = null;
-  private daMo = false;
+  private wasOpen = false;
   private hengio: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -339,34 +362,34 @@ export class OlSelect implements ControlValueAccessor {
      * chắc chắn sót, và ai thêm nhánh mới cũng sót tiếp.
      */
     effect(() => {
-      const mo = this.isOpen();
-      if (mo === this.daMo) return;
-      this.daMo = mo;
-      if (mo) this.opened.emit();
+      const open = this.isOpen();
+      if (open === this.wasOpen) return;
+      this.wasOpen = open;
+      if (open) this.opened.emit();
       else this.closed.emit();
     });
 
     /**
      * Chuyển panel ra `<body>` khi mở, trả về chỗ cũ khi đóng.
      *
-     * Dùng `effect` chứ không gọi trong `mo()`/`dong()`: panel chỉ tồn tại
+     * Dùng `effect` chứ không gọi trong `open()`/`close()`: panel chỉ tồn tại
      * trong DOM khi `@if (isOpen())` đã dựng xong, mà `viewChild` cập nhật
-     * SAU khi `isOpen` đổi. Đọc `panel()` ngay trong `mo()` sẽ ra
+     * SAU khi `isOpen` đổi. Đọc `panel()` ngay trong `open()` sẽ ra
      * `undefined`.
      */
     effect(() => {
-      const mo = this.isOpen();
+      const open = this.isOpen();
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      if (!mo || !el) {
+      if (!open || !el) {
         this.donDepPanel();
         return;
       }
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
-      if (raBody && !this.goPanel) {
-        this.goPanel = this.overlayContainer.gan(el);
+      if (raBody && !this.detachPanel) {
+        this.detachPanel = this.overlayContainer.attach(el);
       }
       /**
        * MỘT bộ định vị cho mọi trường hợp, không riêng `appendTo="body"`.
@@ -396,9 +419,9 @@ export class OlSelect implements ControlValueAccessor {
       this.ngatTheoDoi();
       this.ngatTheoDoi = null;
     }
-    if (this.goPanel) {
-      this.goPanel();
-      this.goPanel = null;
+    if (this.detachPanel) {
+      this.detachPanel();
+      this.detachPanel = null;
     }
   }
 
@@ -408,16 +431,16 @@ export class OlSelect implements ControlValueAccessor {
    * trị mặc định, và `x < undefined` ra `NaN` — luôn `false`. Cùng lớp lỗi
    * BUG-009, nên mọi input số đều đi qua một hàm lọc.
    */
-  private soDuong(v: unknown, mac: number): number {
+  private positiveOr(v: unknown, mac: number): number {
     const n = Math.floor(Number(v));
     return Number.isFinite(n) && n > 0 ? n : mac;
   }
 
-  private readonly safeMinTerm = computed(() => this.soDuong(this.minTermLength(), 0));
-  private readonly safeDebounce = computed(() => this.soDuong(this.debounceMs(), 0));
-  private readonly safeItemHeight = computed(() => this.soDuong(this.itemHeight(), 40));
-  private readonly safeBuffer = computed(() => this.soDuong(this.bufferAmount(), 4));
-  readonly safeMaxSelected = computed(() => this.soDuong(this.maxSelectedItems(), 0));
+  private readonly safeMinTerm = computed(() => this.positiveOr(this.minTermLength(), 0));
+  private readonly safeDebounce = computed(() => this.positiveOr(this.debounceMs(), 0));
+  private readonly safeItemHeight = computed(() => this.positiveOr(this.itemHeight(), 40));
+  private readonly safeBuffer = computed(() => this.positiveOr(this.bufferAmount(), 4));
+  readonly safeMaxSelected = computed(() => this.positiveOr(this.maxSelectedItems(), 0));
 
   // ── Đọc nhãn / giá trị của một mục ───────────────────────────────
   getItemLabel(item: any): string {
@@ -433,7 +456,7 @@ export class OlSelect implements ControlValueAccessor {
     return k in item ? item[k] : item;
   }
 
-  private bangNhau(a: any, b: any): boolean {
+  private sameValue(a: any, b: any): boolean {
     if (a === b) return true;
     if (a === null || b === null || a === undefined || b === undefined) return false;
     if (typeof a === 'object' && typeof b === 'object') {
@@ -467,12 +490,12 @@ export class OlSelect implements ControlValueAccessor {
 
   isSelected(item: any): boolean {
     const val = this.getItemValue(item);
-    return this.selectedValues().some((v) => this.bangNhau(v, val));
+    return this.selectedValues().some((v) => this.sameValue(v, val));
   }
 
   /** Nhãn hiển thị cho một giá trị — tra ngược trong `options`. */
   getDisplayLabel(val: any): string {
-    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    const found = this.options().find((o) => this.sameValue(this.getItemValue(o), val));
     if (found) return this.getItemLabel(found);
     if (val === null || val === undefined) return '';
     if (typeof val === 'object') {
@@ -505,12 +528,12 @@ export class OlSelect implements ControlValueAccessor {
     if (this.multiple()) return null;
     const v = this.selectedValues()[0];
     if (v === undefined) return null;
-    return this.options().find((o) => this.bangNhau(this.getItemValue(o), v)) ?? null;
+    return this.options().find((o) => this.sameValue(this.getItemValue(o), v)) ?? null;
   });
 
   /** Mục dữ liệu ứng với một giá trị — để chip đa chọn lấy `icon`/`prefix`. */
   itemCua(val: any): SelectOption | null {
-    return this.options().find((o) => this.bangNhau(this.getItemValue(o), val)) ?? null;
+    return this.options().find((o) => this.sameValue(this.getItemValue(o), val)) ?? null;
   }
 
   /** Mục này có phần đầu (icon hoặc chữ) để vẽ không. */
@@ -523,7 +546,7 @@ export class OlSelect implements ControlValueAccessor {
    * `hasValue()`. Khi mọi mục đã chọn đều `locked`, nút hiện mà bấm không làm
    * gì: nút chết còn khó hiểu hơn là không có nút.
    */
-  readonly coTheXoa = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
+  readonly hasClearable = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
 
   /**
    * Có hiện lối tạo mục mới không.
@@ -532,7 +555,7 @@ export class OlSelect implements ControlValueAccessor {
    * thường): còn mục khớp thì người dùng nên chọn mục đó, hiện thêm nút "tạo
    * mới" cùng tên chỉ làm họ tạo ra bản trùng.
    */
-  readonly coTheTao = computed(() => {
+  readonly canCreate = computed(() => {
     if (!this.allowCreate()) return false;
     const q = (this.searchQuery() ?? '').trim();
     if (!q) return false;
@@ -555,22 +578,22 @@ export class OlSelect implements ControlValueAccessor {
    * nghe `added` rồi tự quyết có đưa vào danh sách hay không.
    */
   taoMuc(): void {
-    if (!this.coTheTao() || this.disabled() || this.readonly()) return;
+    if (!this.canCreate() || this.disabled() || this.readonly()) return;
     const val = (this.searchQuery() ?? '').trim();
 
     if (this.multiple()) {
-      const hienTai = [...this.selectedValues()];
-      if (hienTai.some((v) => this.bangNhau(v, val))) return;
-      const tran = this.safeMaxSelected();
-      if (tran > 0 && hienTai.length >= tran) return;
-      hienTai.push(val);
-      this.datGiaTri(hienTai);
+      const current = [...this.selectedValues()];
+      if (current.some((v) => this.sameValue(v, val))) return;
+      const limit = this.safeMaxSelected();
+      if (limit > 0 && current.length >= limit) return;
+      current.push(val);
+      this.setValue(current);
     } else {
-      this.datGiaTri(val);
+      this.setValue(val);
     }
     this.added.emit(val);
     this.searchQuery.set('');
-    if (this.nenDong()) this.dong();
+    if (this.shouldClose()) this.close();
   }
 
   // ── Lọc ──────────────────────────────────────────────────────────
@@ -596,9 +619,9 @@ export class OlSelect implements ControlValueAccessor {
     const q = (this.searchQuery() ?? '').trim().toLowerCase();
     if (!q) return list;
     return list.filter((o) => {
-      const nhan = this.getItemLabel(o).toLowerCase();
-      const phu = `${o?.['subLabel'] ?? ''}`.toLowerCase();
-      return nhan.includes(q) || phu.includes(q);
+      const label = this.getItemLabel(o).toLowerCase();
+      const subLabel = `${o?.['subLabel'] ?? ''}`.toLowerCase();
+      return label.includes(q) || subLabel.includes(q);
     });
   });
 
@@ -609,29 +632,29 @@ export class OlSelect implements ControlValueAccessor {
    * theo chỉ số phẳng; lồng vào thì `$index` reset mỗi nhóm và điều hướng bàn
    * phím sai hết. Cùng lý do đã ghi ở `ol-autocomplete`.
    */
-  readonly rows = computed<Dong[]>(() => {
+  readonly rows = computed<FlatRow[]>(() => {
     const list = this.filteredOptions();
-    const khoa = this.groupBy();
-    const ra: Dong[] = [];
-    let chiSo = 0;
-    let nhomTruoc: string | null = null;
+    const groupKey = this.groupBy();
+    const out: FlatRow[] = [];
+    let index = 0;
+    let prevGroup: string | null = null;
 
     for (const item of list) {
-      if (khoa) {
-        const ten = `${item?.[khoa] ?? ''}`;
-        if (ten && ten !== nhomTruoc) {
-          // `dauTien` để template biết có kẻ đường ngăn phía trên hay không:
+      if (groupKey) {
+        const label = `${item?.[groupKey] ?? ''}`;
+        if (label && label !== prevGroup) {
+          // `isFirstGroup` để template biết có kẻ đường ngăn phía trên hay không:
           // nhóm ĐẦU không có gì ở trên để ngăn, kẻ vào là thừa một vạch sát
           // mép panel. Tính ở đây chứ không dùng `$first` của `@for` — khi
           // `virtualScroll` bật, `$first` là dòng đầu của KHUNG NHÌN chứ không
           // phải của cả danh sách.
-          ra.push({ loai: 'nhom', ten, chiSo: -1, dauTien: nhomTruoc === null });
-          nhomTruoc = ten;
+          out.push({ kind: 'group', label, index: -1, isFirstGroup: prevGroup === null });
+          prevGroup = label;
         }
       }
-      ra.push({ loai: 'muc', ten: this.getItemLabel(item), item, chiSo: chiSo++ });
+      out.push({ kind: 'option', label: this.getItemLabel(item), item, index: index++ });
     }
-    return ra;
+    return out;
   });
 
   /** Chỉ các dòng CHỌN ĐƯỢC — bàn phím chạy trên danh sách này. */
@@ -647,18 +670,20 @@ export class OlSelect implements ControlValueAccessor {
    * ngay lúc đó là **chọn nhầm option đầu**. Đo /select: 5/5 ô chưa chọn đều
    * dính (BUG-021).
    *
-   * Đây đúng là hậu quả mà chú thích của `mo()` từng cảnh báo cho ca ĐÃ có giá
+   * Đây đúng là hậu quả mà chú thích của `open()` từng cảnh báo cho ca ĐÃ có giá
    * trị — bản sửa đó chữa nửa trên mà giữ nguyên nửa dưới.
    *
    * Đa chọn: lấy mục chọn ĐẦU TIÊN còn nhìn thấy. `hideSelected` ẩn hết mục
    * đã chọn nên ở đó luôn rơi về 0 — đúng, vì không còn mục nào để nhảy tới.
    */
-  private chiSoMucDangChon(): number {
+  private selectedOptionIndex(): number {
     const ds = this.selectableItems();
     if (!ds.length) return -1;
-    const daChon = this.selectedValues();
-    if (!daChon.length) return -1;
-    const i = ds.findIndex((item) => daChon.some((v) => this.bangNhau(v, this.getItemValue(item))));
+    const selected = this.selectedValues();
+    if (!selected.length) return -1;
+    const i = ds.findIndex((item) =>
+      selected.some((v) => this.sameValue(v, this.getItemValue(item))),
+    );
     return i >= 0 ? i : 0;
   }
 
@@ -672,22 +697,22 @@ export class OlSelect implements ControlValueAccessor {
    * trong template.
    */
   readonly viewport = computed(() => {
-    const tat = this.rows();
-    if (!this.virtualScroll()) return { rows: tat, dauPad: 0, cuoiPad: 0 };
+    const all = this.rows();
+    if (!this.virtualScroll()) return { rows: all, padTop: 0, padBottom: 0 };
 
     const h = this.safeItemHeight();
     const buf = this.safeBuffer();
-    const trongTam = Math.ceil(this.panelHeight() / h);
-    const dauTho = Math.floor(this.scrollTop() / h);
+    const visibleCount = Math.ceil(this.panelHeight() / h);
+    const rawStart = Math.floor(this.scrollTop() / h);
 
-    const dau = Math.max(0, dauTho - buf);
-    const cuoi = Math.min(tat.length, dauTho + trongTam + buf);
+    const start = Math.max(0, rawStart - buf);
+    const end = Math.min(all.length, rawStart + visibleCount + buf);
 
     return {
-      rows: tat.slice(dau, cuoi),
+      rows: all.slice(start, end),
       // Đệm giả để thanh cuộn dài đúng như khi vẽ hết.
-      dauPad: dau * h,
-      cuoiPad: Math.max(0, (tat.length - cuoi) * h),
+      padTop: start * h,
+      padBottom: Math.max(0, (all.length - end) * h),
     };
   });
 
@@ -702,16 +727,16 @@ export class OlSelect implements ControlValueAccessor {
   @HostListener('document:click', ['$event'])
   onDocumentClick(e: MouseEvent): void {
     if (!this.elementRef.nativeElement.contains(e.target)) {
-      this.dong();
+      this.close();
     }
   }
 
   toggle(): void {
     if (this.disabled() || this.readonly()) return;
-    this.isOpen() ? this.dong() : this.mo();
+    this.isOpen() ? this.close() : this.open();
   }
 
-  mo(): void {
+  open(): void {
     if (this.disabled() || this.readonly()) return;
     this.isOpen.set(true);
 
@@ -723,7 +748,7 @@ export class OlSelect implements ControlValueAccessor {
     // nền xám nằm ở "Toán học" trong khi dấu ✓ ở "Hoá học".
     //
     // Đa chọn thì nhảy tới mục chọn ĐẦU TIÊN; chưa chọn gì thì về mục đầu.
-    this.activeIndex.set(this.chiSoMucDangChon());
+    this.activeIndex.set(this.selectedOptionIndex());
 
     // `searchPosition="panel"`: ô tìm nằm trong panel nên phải CHỦ ĐỘNG đưa
     // focus vào, không thì người dùng gõ mà chữ không vào đâu cả. Lối
@@ -739,15 +764,30 @@ export class OlSelect implements ControlValueAccessor {
     // thì mục đó nằm ngoài khung, người dùng vẫn thấy đầu danh sách.
     // `setTimeout` vì `@if (isOpen())` chưa dựng xong panel ở thời điểm này.
     const i = this.activeIndex();
-    if (i >= 0) setTimeout(() => this.cuonToiMuc(i));
+    if (i >= 0) setTimeout(() => this.scrollToOption(i));
   }
 
-  dong(): void {
+  close(): void {
     if (!this.isOpen()) return;
     this.isOpen.set(false);
     this.activeIndex.set(-1);
     this.searchQuery.set('');
     this.onTouched();
+  }
+
+  /**
+   * @deprecated Dùng `open()`. Giữ lại vì `@edmicro/olkit` đã publish lên npm
+   * công khai — bỏ phương thức công khai là breaking change cho consumer mà
+   * repo này không đo được. Theo đúng nếp `@deprecated` ở `variant` của
+   * `ol-pagination` và `onPageSizeChangeEvent`.
+   */
+  mo(): void {
+    this.open();
+  }
+
+  /** @deprecated Dùng `close()`. Cùng lý do với `mo()`. */
+  dong(): void {
+    this.close();
   }
 
   // ── Tìm kiếm ─────────────────────────────────────────────────────
@@ -770,20 +810,20 @@ export class OlSelect implements ControlValueAccessor {
     const term = (val ?? '').trim();
     if (term.length < this.safeMinTerm()) return;
 
-    const cho = this.safeDebounce();
-    if (cho <= 0) {
+    const waitMs = this.safeDebounce();
+    if (waitMs <= 0) {
       this.search.emit(term);
       return;
     }
     this.hengio = setTimeout(() => {
       this.hengio = null;
       this.search.emit(term);
-    }, cho);
+    }, waitMs);
   }
 
   // ── Chọn ─────────────────────────────────────────────────────────
   /** Đơn chọn đóng sau khi chọn, đa chọn thì không — trừ khi nơi gọi chốt khác. */
-  private nenDong(): boolean {
+  private shouldClose(): boolean {
     const chot = this.closeOnSelect();
     return chot === null ? !this.multiple() : chot;
   }
@@ -793,32 +833,32 @@ export class OlSelect implements ControlValueAccessor {
     const val = this.getItemValue(item);
 
     if (this.multiple()) {
-      const hienTai = [...this.selectedValues()];
-      const idx = hienTai.findIndex((v) => this.bangNhau(v, val));
+      const current = [...this.selectedValues()];
+      const idx = current.findIndex((v) => this.sameValue(v, val));
 
       if (idx >= 0) {
         // Bấm lại mục ĐÃ chọn là bỏ chọn — nhưng mục khoá thì không. Thiếu
         // nhánh này thì `locked` chỉ chặn được chip, người dùng vẫn bấm vào
         // dòng trong danh sách để gỡ.
         if (item?.['locked']) return;
-        hienTai.splice(idx, 1);
-        this.datGiaTri(hienTai);
+        current.splice(idx, 1);
+        this.setValue(current);
         this.removed.emit(val);
       } else {
         // Chạm trần thì KHÔNG thêm và cũng không phát sự kiện — nơi gọi không
         // phải tự kiểm lại.
-        const tran = this.safeMaxSelected();
-        if (tran > 0 && hienTai.length >= tran) return;
-        hienTai.push(val);
-        this.datGiaTri(hienTai);
+        const limit = this.safeMaxSelected();
+        if (limit > 0 && current.length >= limit) return;
+        current.push(val);
+        this.setValue(current);
         this.added.emit(val);
       }
     } else {
-      this.datGiaTri(val);
+      this.setValue(val);
       this.added.emit(val);
     }
 
-    if (this.nenDong()) this.dong();
+    if (this.shouldClose()) this.close();
     else this.searchQuery.set('');
   }
 
@@ -830,7 +870,7 @@ export class OlSelect implements ControlValueAccessor {
    * khoá chỉ có tác dụng với chuột.
    */
   isLocked(val: any): boolean {
-    const found = this.options().find((o) => this.bangNhau(this.getItemValue(o), val));
+    const found = this.options().find((o) => this.sameValue(this.getItemValue(o), val));
     return !!found?.['locked'];
   }
 
@@ -838,8 +878,8 @@ export class OlSelect implements ControlValueAccessor {
     e.stopPropagation();
     if (this.disabled() || this.readonly()) return;
     if (this.isLocked(val)) return;
-    const con = this.selectedValues().filter((v) => !this.bangNhau(v, val));
-    this.datGiaTri(this.multiple() ? con : null);
+    const con = this.selectedValues().filter((v) => !this.sameValue(v, val));
+    this.setValue(this.multiple() ? con : null);
     this.removed.emit(val);
   }
 
@@ -848,13 +888,13 @@ export class OlSelect implements ControlValueAccessor {
     if (this.disabled() || this.readonly()) return;
     // GIỮ LẠI mục khoá — nút "xoá tất cả" mà gỡ được chúng thì `locked` vô
     // nghĩa, người dùng chỉ cần bấm một nút là lách qua.
-    const giuLai = this.multiple() ? this.selectedValues().filter((v) => this.isLocked(v)) : [];
-    this.datGiaTri(this.multiple() ? giuLai : null);
+    const keep = this.multiple() ? this.selectedValues().filter((v) => this.isLocked(v)) : [];
+    this.setValue(this.multiple() ? keep : null);
     this.searchQuery.set('');
     this.cleared.emit();
   }
 
-  private datGiaTri(v: any): void {
+  private setValue(v: any): void {
     this.value.set(v);
     this.onChange(v);
     this.onTouched();
@@ -869,18 +909,18 @@ export class OlSelect implements ControlValueAccessor {
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        if (!this.isOpen()) return this.mo();
-        this.diChuyen(1, ds.length);
+        if (!this.isOpen()) return this.open();
+        this.moveActive(1, ds.length);
         break;
       case 'ArrowUp':
         e.preventDefault();
-        if (!this.isOpen()) return this.mo();
-        this.diChuyen(-1, ds.length);
+        if (!this.isOpen()) return this.open();
+        this.moveActive(-1, ds.length);
         break;
       case 'Enter':
         if (!this.isOpen()) {
           e.preventDefault();
-          return this.mo();
+          return this.open();
         }
         e.preventDefault();
         {
@@ -889,20 +929,20 @@ export class OlSelect implements ControlValueAccessor {
           // Không mục nào khớp mà `allowCreate` bật thì Enter tạo mục mới.
           // Đặt SAU nhánh chọn: còn mục khớp thì Enter phải chọn mục đó, tạo
           // mới chỉ là đường lui khi lọc ra rỗng.
-          else if (this.coTheTao()) this.taoMuc();
+          else if (this.canCreate()) this.taoMuc();
         }
         break;
       case 'Escape':
         if (this.isOpen()) {
           e.preventDefault();
-          this.dong();
+          this.close();
         }
         break;
       case 'Backspace':
         // Ô tìm còn chữ thì Backspace là xoá chữ, không phải gỡ thẻ.
         if (this.multiple() && !this.searchQuery() && this.selectedValues().length) {
-          const cuoi = this.selectedValues()[this.selectedValues().length - 1];
-          this.removeValue(cuoi, e);
+          const last = this.selectedValues()[this.selectedValues().length - 1];
+          this.removeValue(last, e);
         }
         break;
       case ' ':
@@ -910,55 +950,56 @@ export class OlSelect implements ControlValueAccessor {
         // một ký tự hợp lệ trong từ khoá.
         if (!this.isOpen() && !this.searchable()) {
           e.preventDefault();
-          this.mo();
+          this.open();
         }
         break;
     }
   }
 
-  private diChuyen(huong: 1 | -1, tong: number): void {
-    if (!tong) return;
+  private moveActive(step: 1 | -1, total: number): void {
+    if (!total) return;
     let i = this.activeIndex();
     // Chưa có mục nào đánh dấu (`-1`): ArrowDown về mục ĐẦU, ArrowUp về mục
-    // CUỐI. Không chuẩn hoá thì công thức `(i + huong + tong) % tong` cho
-    // ArrowUp ra `tong - 2` — tính thật với tong=5 ra 3 (đúng phải là 4), với
-    // tong=8 ra 6 (đúng phải là 7). Tức là bỏ qua mục cuối.
-    if (i < 0) i = huong === 1 ? -1 : 0;
+    // CUỐI. Không chuẩn hoá thì công thức `(i + step + total) % total` cho
+    // ArrowUp ra `total - 2` — tính thật với total=5 ra 3 (đúng phải là 4), với
+    // total=8 ra 6 (đúng phải là 7). Tức là bỏ qua mục cuối.
+    if (i < 0) i = step === 1 ? -1 : 0;
     // Vòng qua mục bị vô hiệu, dừng khi quay đủ một vòng để không lặp vô tận.
-    for (let d = 0; d < tong; d++) {
-      i = (i + huong + tong) % tong;
+    for (let d = 0; d < total; d++) {
+      i = (i + step + total) % total;
       if (!this.selectableItems()[i]?.disabled) break;
     }
     this.activeIndex.set(i);
-    this.cuonToiMuc(i);
+    this.scrollToOption(i);
   }
 
   /**
    * Kéo mục đang đánh dấu vào tầm nhìn.
    *
    * Cuộn ảo thì KHÔNG dùng `scrollIntoView` được — mục có thể chưa được vẽ.
-   * Tính thẳng `chiSo * itemHeight` mới đúng.
+   * Tính thẳng `index * itemHeight` mới đúng.
    */
-  private cuonToiMuc(i: number): void {
+  private scrollToOption(i: number): void {
     // Vùng cuộn là thẻ `role="listbox"`, KHÔNG phải hộp bọc `#panel` — hộp bọc
     // có `overflow: hidden` nên `scrollTop` của nó luôn bằng 0.
-    const el = this.danhSach()?.nativeElement;
+    const el = this.listboxRef()?.nativeElement;
     if (!el) return;
 
     if (this.virtualScroll()) {
       const h = this.safeItemHeight();
-      const dong = this.rows().findIndex((r) => r.loai === 'muc' && r.chiSo === i);
-      if (dong < 0) return;
-      const top = dong * h;
+      const rowIndex = this.rows().findIndex((r) => r.kind === 'option' && r.index === i);
+      if (rowIndex < 0) return;
+      const top = rowIndex * h;
       if (top < el.scrollTop) el.scrollTop = top;
       else if (top + h > el.scrollTop + el.clientHeight) el.scrollTop = top + h - el.clientHeight;
       return;
     }
 
-    const muc = el.querySelector(`[data-chi-so="${i}"]`) as HTMLElement | null;
+    const optionEl = el.querySelector(`[data-option-index="${i}"]`) as HTMLElement | null;
     // jsdom KHÔNG cài `scrollIntoView` — kiểm kiểu hàm chứ không bọc `try`,
     // vì `try` sẽ nuốt luôn lỗi thật trên trình duyệt.
-    if (typeof muc?.scrollIntoView === 'function') muc.scrollIntoView({ block: 'nearest' });
+    if (typeof optionEl?.scrollIntoView === 'function')
+      optionEl.scrollIntoView({ block: 'nearest' });
   }
 
   optionId(i: number): string {

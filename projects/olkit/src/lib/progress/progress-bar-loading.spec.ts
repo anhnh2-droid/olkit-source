@@ -29,16 +29,16 @@ describe('OlProgressBarService', () => {
   });
 
   it('chưa gọi gì thì ẩn', () => {
-    expect(s.hienThi()).toBe(false);
-    expect(s.phanTram()).toBe(0);
+    expect(s.visible()).toBe(false);
+    expect(s.percent()).toBe(0);
   });
 
   it('start hiện thanh, done ẩn lại', () => {
     s.start();
-    expect(s.hienThi()).toBe(true);
+    expect(s.visible()).toBe(true);
 
     s.done();
-    expect(s.hienThi()).toBe(false);
+    expect(s.visible()).toBe(false);
   });
 
   /**
@@ -47,13 +47,13 @@ describe('OlProgressBarService', () => {
   it('hai việc song song: done cái đầu KHÔNG tắt thanh', () => {
     s.start();
     s.start();
-    expect(s.hienThi()).toBe(true);
+    expect(s.visible()).toBe(true);
 
     s.done(); // việc 1 xong, việc 2 còn chạy
-    expect(s.hienThi()).toBe(true);
+    expect(s.visible()).toBe(true);
 
     s.done(); // việc 2 xong
-    expect(s.hienThi()).toBe(false);
+    expect(s.visible()).toBe(false);
   });
 
   it('ba việc lồng nhau vẫn đúng', () => {
@@ -62,9 +62,9 @@ describe('OlProgressBarService', () => {
     s.start();
     s.done();
     s.done();
-    expect(s.hienThi()).toBe(true);
+    expect(s.visible()).toBe(true);
     s.done();
-    expect(s.hienThi()).toBe(false);
+    expect(s.visible()).toBe(false);
   });
 
   /**
@@ -74,28 +74,28 @@ describe('OlProgressBarService', () => {
   it('done gọi thừa không làm bộ đếm âm', () => {
     s.done();
     s.done();
-    expect(s.hienThi()).toBe(false);
+    expect(s.visible()).toBe(false);
 
     s.start();
-    expect(s.hienThi()).toBe(true); // vẫn hiện được
+    expect(s.visible()).toBe(true); // vẫn hiện được
   });
 
   it('phần trăm bò dần nhưng KHÔNG tới 100 khi chưa xong', () => {
     s.start();
-    const dau = s.phanTram();
+    const before = s.percent();
 
     vi.advanceTimersByTime(1000);
-    const sau = s.phanTram();
+    const after = s.percent();
 
-    expect(sau).toBeGreaterThan(dau);
+    expect(after).toBeGreaterThan(before);
     // không biết bao lâu nên không được tới 100 trước khi việc xong
-    expect(sau).toBeLessThan(100);
+    expect(after).toBeLessThan(100);
   });
 
   it('bò tới tối đa 90 rồi dừng', () => {
     s.start();
     vi.advanceTimersByTime(30_000); // rất lâu
-    expect(s.phanTram()).toBeLessThanOrEqual(90);
+    expect(s.percent()).toBeLessThanOrEqual(90);
   });
 
   it('done đẩy tới 100 rồi mới về 0', () => {
@@ -104,10 +104,10 @@ describe('OlProgressBarService', () => {
     s.done();
 
     // đủ thời gian cho hiệu ứng chạy hết
-    expect(s.phanTram()).toBe(100);
+    expect(s.percent()).toBe(100);
 
     vi.advanceTimersByTime(400);
-    expect(s.phanTram()).toBe(0);
+    expect(s.percent()).toBe(0);
   });
 
   it('reset tắt ngay mọi việc đang chạy', () => {
@@ -115,8 +115,8 @@ describe('OlProgressBarService', () => {
     s.start();
     s.reset();
 
-    expect(s.hienThi()).toBe(false);
-    expect(s.phanTram()).toBe(0);
+    expect(s.visible()).toBe(false);
+    expect(s.percent()).toBe(0);
   });
 });
 
@@ -146,10 +146,10 @@ describe('ol-progress-bar-top', () => {
     f.detectChanges();
 
     const el = f.nativeElement as HTMLElement;
-    const thanh = el.querySelector('div');
-    expect(thanh).toBeTruthy();
-    expect(thanh!.className).toContain('fixed');
-    expect(thanh!.className).toContain('z-toast');
+    const barEl = el.querySelector('div');
+    expect(barEl).toBeTruthy();
+    expect(barEl!.className).toContain('fixed');
+    expect(barEl!.className).toContain('z-toast');
   });
 
   /**
@@ -178,7 +178,7 @@ describe('ol-progress-bar-top', () => {
 });
 
 describe('ol-loading-overlay', () => {
-  const dung = async (props: Record<string, unknown> = {}) => {
+  const build = async (props: Record<string, unknown> = {}) => {
     await TestBed.configureTestingModule({ imports: [OlLoadingOverlay] }).compileComponents();
     const f = TestBed.createComponent(OlLoadingOverlay);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
@@ -189,12 +189,12 @@ describe('ol-loading-overlay', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it('loading=false thì không vẽ gì', async () => {
-    const f = await dung({ loading: false });
+    const f = await build({ loading: false });
     expect((f.nativeElement as HTMLElement).querySelector('[role="status"]')).toBeNull();
   });
 
   it('phủ VÙNG (mặc định): absolute, không fixed', async () => {
-    const f = await dung({ loading: true });
+    const f = await build({ loading: true });
     const cls = f.componentInstance.wrapperClasses();
 
     expect(cls).toContain('absolute');
@@ -204,7 +204,7 @@ describe('ol-loading-overlay', () => {
   });
 
   it('phủ TOÀN MÀN: fixed inset-0 z-modal', async () => {
-    const f = await dung({ loading: true, fullscreen: true });
+    const f = await build({ loading: true, fullscreen: true });
     const cls = f.componentInstance.wrapperClasses();
 
     expect(cls).toContain('fixed');
@@ -214,7 +214,7 @@ describe('ol-loading-overlay', () => {
   });
 
   it('spinner to hơn ở chế độ toàn màn', async () => {
-    const f = await dung({ loading: true });
+    const f = await build({ loading: true });
     expect(f.componentInstance.spinnerSize()).toBe('base');
 
     f.componentRef.setInput('fullscreen', true);
@@ -227,7 +227,7 @@ describe('ol-loading-overlay', () => {
    * khác thanh top bar (trang trí, `aria-hidden`).
    */
   it('có role=status và aria-live để trình đọc màn hình thông báo', async () => {
-    const f = await dung({ loading: true });
+    const f = await build({ loading: true });
     const el = (f.nativeElement as HTMLElement).querySelector('[role="status"]');
 
     expect(el).toBeTruthy();
@@ -236,7 +236,7 @@ describe('ol-loading-overlay', () => {
   });
 
   it('text rỗng thì chỉ hiện spinner', async () => {
-    const f = await dung({ loading: true });
+    const f = await build({ loading: true });
     const el = f.nativeElement as HTMLElement;
 
     expect(el.querySelector('ol-spinner')).toBeTruthy();
@@ -244,7 +244,7 @@ describe('ol-loading-overlay', () => {
   });
 
   it('có text thì hiện cả chữ', async () => {
-    const f = await dung({ loading: true, text: 'Đang lưu bài làm...' });
+    const f = await build({ loading: true, text: 'Đang lưu bài làm...' });
     const el = f.nativeElement as HTMLElement;
 
     expect(el.querySelector('p')?.textContent?.trim()).toBe('Đang lưu bài làm...');

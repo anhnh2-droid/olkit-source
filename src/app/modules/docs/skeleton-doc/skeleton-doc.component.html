@@ -28,21 +28,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khung xám mô phỏng hình dạng nội dung sắp hiện ra."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khung xám mô phỏng hình dạng nội dung sắp hiện ra."
+  [useWhen]="[
     'Tải danh sách, thẻ, bảng — biết trước bố cục',
     'Muốn tránh nội dung nhảy khi tải xong',
     'Chờ lâu hơn một giây',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ chờ một nút phản hồi',
     'Không biết nội dung sắp hiện có hình dạng thế nào',
     'Việc chạy ngầm, người dùng không đợi',
   ]"
-  [dungThay]="[
-    { ten: 'Spinner', duong: '/spinner', vi: 'chờ một thao tác nhỏ' },
-    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
+  [alternatives]="[
+    { label: 'Spinner', route: '/spinner', reason: 'chờ một thao tác nhỏ' },
+    { label: 'Progress', route: '/progress', reason: 'biết trước phần trăm' },
   ]"
 />
 

@@ -2,6 +2,7 @@
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
       <label
+        [id]="labelId()"
         [for]="inputId()"
         class="inline-flex items-center gap-1 text-sm font-medium text-heading"
       >
@@ -39,6 +40,8 @@
       [id]="inputId()"
       role="combobox"
       tabindex="0"
+      [attr.aria-labelledby]="label() ? labelId() : triggerLabel() ? triggerLabelId() : null"
+      [attr.aria-label]="label() || triggerLabel() ? null : ariaLabel() || null"
       [attr.aria-expanded]="isOpen()"
       [attr.aria-controls]="listboxId()"
       [attr.aria-activedescendant]="activeOptionId()"
@@ -138,7 +141,9 @@
         <ol-icon [name]="triggerIcon()" size="sm" class="shrink-0 text-body-subtle" />
       }
       @if (triggerLabel()) {
-        <span class="shrink-0 text-sm font-medium text-body">{{ triggerLabel() }}</span>
+        <span [id]="triggerLabelId()" class="shrink-0 text-sm font-medium text-body">{{
+          triggerLabel()
+        }}</span>
       }
 
       <!--
@@ -212,7 +217,7 @@
       <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
-        } @else if (clearable() && coTheXoa() && !disabled() && !readonly()) {
+        } @else if (clearable() && hasClearable() && !disabled() && !readonly()) {
           <button
             type="button"
             (click)="clear($event)"
@@ -312,7 +317,7 @@
           vào, chặn là cắt mất phần rộng của họ.
         -->
         <div
-          #danhSach
+          #listboxRef
           role="listbox"
           [id]="listboxId()"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
@@ -326,7 +331,7 @@
           } @else if (rows().length === 0) {
             <div class="p-3 text-center text-sm text-body-subtle">
               <p>{{ emptyText() }}</p>
-              @if (coTheTao()) {
+              @if (canCreate()) {
                 <button
                   type="button"
                   (click)="taoMuc()"
@@ -339,23 +344,23 @@
             </div>
           } @else {
             <!-- Đệm trên: giữ thanh cuộn dài đúng như khi vẽ hết danh sách. -->
-            @if (viewport().dauPad > 0) {
-              <div [style.height.px]="viewport().dauPad" aria-hidden="true"></div>
+            @if (viewport().padTop > 0) {
+              <div [style.height.px]="viewport().padTop" aria-hidden="true"></div>
             }
 
-            @for (row of viewport().rows; track row.loai + '-' + row.chiSo + '-' + row.ten) {
-              @if (row.loai === 'nhom') {
+            @for (row of viewport().rows; track row.kind + '-' + row.index + '-' + row.label) {
+              @if (row.kind === 'group') {
                 <!-- `dauTien` tính khi dựng danh sách, KHÔNG dùng `$first` của
                    `@for`: khi `virtualScroll` bật, `$first` là dòng đầu của
                    khung nhìn nên cuộn xuống là mất đường ngăn. -->
-                @if (groupSeparator() && !row.dauTien) {
+                @if (groupSeparator() && !row.isFirstGroup) {
                   <div role="presentation" class="my-1 border-t border-default-subtle"></div>
                 }
                 <div
                   role="presentation"
                   class="px-2.5 pt-2 pb-0 text-2xs font-semibold uppercase tracking-wide text-body-subtle"
                 >
-                  {{ row.ten }}
+                  {{ row.label }}
                 </div>
               } @else {
                 <!--
@@ -379,8 +384,8 @@
                 -->
                 <div
                   role="option"
-                  [id]="optionId(row.chiSo)"
-                  [attr.data-chi-so]="row.chiSo"
+                  [id]="optionId(row.index)"
+                  [attr.data-option-index]="row.index"
                   [attr.aria-selected]="isSelected(row.item)"
                   [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
                   (click)="selectItem(row.item); $event.stopPropagation()"
@@ -389,15 +394,15 @@
                   [class.cursor-pointer]="!row.item?.disabled"
                   [class.cursor-not-allowed]="row.item?.disabled"
                   [class.bg-neutral-tertiary-medium]="
-                    activeIndex() === row.chiSo && !row.item?.disabled
+                    activeIndex() === row.index && !row.item?.disabled
                   "
                   [class.hover:bg-neutral-tertiary-medium]="
-                    !row.item?.disabled && activeIndex() !== row.chiSo
+                    !row.item?.disabled && activeIndex() !== row.index
                   "
-                  [class.text-heading]="isSelected(row.item) || activeIndex() === row.chiSo"
+                  [class.text-heading]="isSelected(row.item) || activeIndex() === row.index"
                   [class.hover:text-heading]="!row.item?.disabled"
                   [class.font-medium]="isSelected(row.item)"
-                  [class.text-body]="!isSelected(row.item) && activeIndex() !== row.chiSo"
+                  [class.text-body]="!isSelected(row.item) && activeIndex() !== row.index"
                   [class.text-fg-disabled]="row.item?.disabled"
                 >
                   @if (optionTemplate) {
@@ -422,7 +427,7 @@
                         >{{ row.item.prefix }}</span
                       >
                     }
-                    <span class="min-w-0 flex-1 truncate">{{ row.ten }}</span>
+                    <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
                   }
                   @if (isSelected(row.item)) {
                     <ol-icon name="check" size="sm" class="shrink-0 text-fg-brand" />
@@ -432,14 +437,14 @@
             }
 
             <!-- Đệm dưới — xem lý do ở đệm trên. -->
-            @if (viewport().cuoiPad > 0) {
-              <div [style.height.px]="viewport().cuoiPad" aria-hidden="true"></div>
+            @if (viewport().padBottom > 0) {
+              <div [style.height.px]="viewport().padBottom" aria-hidden="true"></div>
             }
 
             <!-- Danh sách CÒN mục nhưng chữ đang gõ chưa trùng nhãn nào: vẫn phải
                cho tạo. Ví dụ đã có "Toán 10" mà người dùng gõ "Toán 11" —
                nhánh rỗng ở trên không chạy vì bộ lọc vẫn ra một mục. -->
-            @if (coTheTao()) {
+            @if (canCreate()) {
               <div class="mt-1 border-t border-default-subtle p-2">
                 <button
                   type="button"

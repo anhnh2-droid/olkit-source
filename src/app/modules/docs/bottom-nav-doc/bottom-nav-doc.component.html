@@ -53,21 +53,21 @@
   </ol-bottom-nav>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Thanh điều hướng dính đáy màn hình, dành cho điện thoại."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Thanh điều hướng dính đáy màn hình, dành cho điện thoại."
+  [useWhen]="[
     'Ứng dụng dùng chủ yếu trên điện thoại',
     'Ba tới năm khu vực chính ngang hàng',
     'Người dùng chuyển qua lại liên tục',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Nhiều hơn năm mục — chữ bị cắt, ngón tay bấm nhầm',
     'Trên màn hình rộng đã có sidebar',
     'Các mục có cấp con',
   ]"
-  [dungThay]="[
-    { ten: 'Navbar', duong: '/navbar', vi: 'màn hình rộng' },
-    { ten: 'Sidebar', duong: '/sidebar', vi: 'nhiều mục, có cấp con' },
+  [alternatives]="[
+    { label: 'Navbar', route: '/navbar', reason: 'màn hình rộng' },
+    { label: 'Sidebar', route: '/sidebar', reason: 'nhiều mục, có cấp con' },
   ]"
 />
 

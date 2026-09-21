@@ -64,6 +64,16 @@ export class OlInput implements ControlValueAccessor {
   readonly showAsterisk = input<boolean>(false);
   readonly labelIcon = input<boolean>(false);
   readonly labelTooltip = input<string>('');
+  /**
+   * Tên trợ năng khi ô nhập KHÔNG có nhãn nhìn thấy được.
+   *
+   * `<label for>` chỉ render khi `label()` có chữ (`@if (label())` ở đầu
+   * template), nên bố cục đặt chữ BÊN NGOÀI component — bảng lọc, thanh công
+   * cụ, trang cài đặt — để lại một `<input>` hoàn toàn không tên. Có `label()`
+   * thì không cần truyền cái này; hai thứ cùng lúc thì `aria-label` thắng và
+   * người dùng bàn phím nghe một đằng, nhìn một nẻo.
+   */
+  readonly ariaLabel = input<string>('');
   readonly prefixText = input<string>('');
   readonly suffixText = input<string>('');
   readonly addOnIcon = input<boolean>(false);
@@ -148,7 +158,7 @@ export class OlInput implements ControlValueAccessor {
   }
 
   /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */
-  protected danhDauCham(): void {
+  protected markTouched(): void {
     this.onTouched();
   }
 }

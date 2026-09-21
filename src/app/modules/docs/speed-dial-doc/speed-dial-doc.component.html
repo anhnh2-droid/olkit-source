@@ -77,21 +77,21 @@
   </div>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Nút nổi góc màn hình, bung ra vài hành động nhanh."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nút nổi góc màn hình, bung ra vài hành động nhanh."
+  [useWhen]="[
     'Hai tới năm hành động hay dùng',
     'Màn hình chật, không còn chỗ cho thanh công cụ',
     'Hành động áp cho cả trang, không riêng phần nào',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có đúng một hành động',
     'Nhiều hơn năm hành động',
     'Hành động gắn với một phần tử cụ thể',
   ]"
-  [dungThay]="[
-    { ten: 'Button', duong: '/buttons', vi: 'một hành động' },
-    { ten: 'Dropdown', duong: '/dropdown', vi: 'nhiều lệnh, gắn với một nút' },
+  [alternatives]="[
+    { label: 'Button', route: '/buttons', reason: 'một hành động' },
+    { label: 'Dropdown', route: '/dropdown', reason: 'nhiều lệnh, gắn với một nút' },
   ]"
 />
 

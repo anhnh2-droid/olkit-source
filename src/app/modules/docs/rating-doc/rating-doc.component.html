@@ -30,21 +30,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chấm điểm bằng dãy sao hoặc hiển thị điểm trung bình."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chấm điểm bằng dãy sao hoặc hiển thị điểm trung bình."
+  [useWhen]="[
     'Đánh giá bài giảng, giáo viên, khoá học',
     'Hiển thị điểm trung bình kèm số lượt',
     'Thang điểm ngắn, thường là 5',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Thang điểm rộng như 0 đến 100',
     'Cần giải thích vì sao chấm điểm đó',
     'Chỉ có hai lựa chọn thích / không thích',
   ]"
-  [dungThay]="[
-    { ten: 'Range slider', duong: '/range-slider', vi: 'thang rộng, liên tục' },
-    { ten: 'Toggle', duong: '/toggle', vi: 'hai lựa chọn' },
+  [alternatives]="[
+    { label: 'Range slider', route: '/range-slider', reason: 'thang rộng, liên tục' },
+    { label: 'Toggle', route: '/toggle', reason: 'hai lựa chọn' },
   ]"
 />
 

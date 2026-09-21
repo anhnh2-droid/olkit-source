@@ -54,7 +54,7 @@ describe('OlTimepicker — viền loại trừ theo state và trạng thái mở
   for (const [state, expected] of Object.entries(EXPECTED) as [TimepickerState, string][]) {
     it(`state=${state} (đóng) mang đúng MỘT class viền: ${expected}`, () => {
       setInputs({ state: state });
-      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
+      expect({ state, borders: currentBorders() }).toEqual({ state, borders: [expected] });
     });
   }
 
@@ -74,10 +74,10 @@ describe('OlTimepicker — viền loại trừ theo state và trạng thái mở
         fixture.componentInstance.isOpen.set(open);
         fixture.detectChanges();
 
-        expect({ state, open, soVien: currentBorders().length }).toEqual({
+        expect({ state, open, borderCount: currentBorders().length }).toEqual({
           state,
           open,
-          soVien: 1,
+          borderCount: 1,
         });
       }
     }
@@ -115,10 +115,10 @@ describe('OlTimepicker — trục Size khớp Figma', () => {
     fixture.detectChanges();
   };
 
-  for (const [size, cao] of Object.entries(HEIGHTS) as [TimepickerSize, string][]) {
-    it(`size=${size} -> ${cao}`, () => {
+  for (const [size, height] of Object.entries(HEIGHTS) as [TimepickerSize, string][]) {
+    it(`size=${size} -> ${height}`, () => {
       setInputs(size);
-      expect(trigger().classList.contains(cao)).toBe(true);
+      expect(trigger().classList.contains(height)).toBe(true);
     });
   }
 
@@ -127,7 +127,7 @@ describe('OlTimepicker — trục Size khớp Figma', () => {
     for (const size of Object.keys(HEIGHTS) as TimepickerSize[]) {
       setInputs(size);
       const found = all.filter((c) => trigger().classList.contains(c));
-      expect({ size, soCao: found.length }).toEqual({ size, soCao: 1 });
+      expect({ size, heightCount: found.length }).toEqual({ size, heightCount: 1 });
     }
   });
 
@@ -138,8 +138,8 @@ describe('OlTimepicker — trục Size khớp Figma', () => {
       expect({ size, md: c.contains('rounded-md') }).toEqual({ size, md: true });
       expect({
         size,
-        thua: ['rounded-lg', 'rounded-xl', 'rounded-2xl'].filter((x) => c.contains(x)),
-      }).toEqual({ size, thua: [] });
+        extraRadii: ['rounded-lg', 'rounded-xl', 'rounded-2xl'].filter((x) => c.contains(x)),
+      }).toEqual({ size, extraRadii: [] });
     }
   });
 
@@ -168,32 +168,32 @@ describe('OlTimepicker — addonIcon đổi được icon', () => {
    * phải đọc qua instance của component con. Lượt đo đầu dùng attribute và
    * trả `[null, 'chevron-down']`, trông y như "component không render icon".
    */
-  const tenIcon = (f: ComponentFixture<OlTimepicker>) =>
+  const iconNamesOf = (f: ComponentFixture<OlTimepicker>) =>
     f.debugElement
       .queryAll(By.css('ol-icon'))
       .map((d) => (d.componentInstance as { name: () => string }).name());
 
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlTimepicker);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('không đặt thì giữ icon mặc định clock-circle', () => {
-    expect(tenIcon(dung({}))).toContain('clock-circle');
+    expect(iconNamesOf(build({}))).toContain('clock-circle');
   });
 
   it('đặt addonIcon thì đổi thật, và KHÔNG còn icon mặc định', () => {
-    const ten = tenIcon(dung({ addonIcon: 'calendar' }));
+    const iconNames = iconNamesOf(build({ addonIcon: 'calendar' }));
     // ĐỐI CHỨNG DƯƠNG: phải render ra ít nhất một icon
-    expect(ten.length).toBeGreaterThan(0);
-    expect(ten).toContain('calendar');
-    expect(ten).not.toContain('clock-circle');
+    expect(iconNames.length).toBeGreaterThan(0);
+    expect(iconNames).toContain('calendar');
+    expect(iconNames).not.toContain('clock-circle');
   });
 
   it('addonText vẫn thắng addonIcon ở ô addon — chữ thay cho icon', () => {
-    const f = dung({ addonType: 'left', addonText: 'GMT', addonIcon: 'calendar' });
+    const f = build({ addonType: 'left', addonText: 'GMT', addonIcon: 'calendar' });
     expect((f.nativeElement as HTMLElement).textContent).toContain('GMT');
   });
 });

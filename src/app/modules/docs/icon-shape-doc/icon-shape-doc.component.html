@@ -91,21 +91,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khung tròn hoặc vuông bọc quanh một icon, có màu nền theo ngữ nghĩa."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khung tròn hoặc vuông bọc quanh một icon, có màu nền theo ngữ nghĩa."
+  [useWhen]="[
     'Nhấn mạnh icon trong danh sách tính năng',
     'Icon cần nền màu để phân loại theo trạng thái',
     'Ô đầu của một mục danh sách',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Icon chỉ là trang trí trong dòng chữ',
     'Đại diện cho một người',
     'Icon nằm bên trong nút',
   ]"
-  [dungThay]="[
-    { ten: 'Icon', duong: '/icons', vi: 'icon trần, không khung' },
-    { ten: 'Avatar', duong: '/avatar', vi: 'đại diện cho người' },
+  [alternatives]="[
+    { label: 'Icon', route: '/icons', reason: 'icon trần, không khung' },
+    { label: 'Avatar', route: '/avatar', reason: 'đại diện cho người' },
   ]"
 />
 

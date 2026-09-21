@@ -59,21 +59,23 @@ export class OlScrollArea {
   }
 
   readonly classes = computed(() => {
-    const truc =
+    const axis =
       this.axis() === 'horizontal'
         ? 'overflow-x-auto overflow-y-hidden'
         : this.axis() === 'both'
           ? 'overflow-auto'
           : 'overflow-y-auto overflow-x-hidden';
 
-    const thanh =
+    const scrollbarClass =
       this.scrollbar() === 'hidden'
         ? ' [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
         : this.scrollbar() === 'thin'
           ? ' [scrollbar-width:thin]'
           : '';
 
-    const them = this.innerClass() ? ' ' + this.innerClass() : '';
-    return 'h-full w-full ' + truc + thanh + (this.smooth() ? ' scroll-smooth' : '') + them;
+    const extra = this.innerClass() ? ' ' + this.innerClass() : '';
+    return (
+      'h-full w-full ' + axis + scrollbarClass + (this.smooth() ? ' scroll-smooth' : '') + extra
+    );
   });
 }

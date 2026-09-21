@@ -61,8 +61,8 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
       f.componentRef.setInput('pageIndex', 7);
       await on();
 
-      const phat: number[] = [];
-      f.componentInstance.pageChange.subscribe((p) => phat.push(p));
+      const emitted: number[] = [];
+      f.componentInstance.pageChange.subscribe((p) => emitted.push(p));
       f.componentInstance.onPageSizeChange(100);
       await on();
 
@@ -70,22 +70,22 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
       expect(f.componentInstance.effectivePageIndex()).toBe(1);
       // BẪY: `goToPage(1)` bỏ qua khi đang ở trang 1, nên nếu đổi cỡ trang lúc
       // đang ở trang đầu thì người dùng không nhận được sự kiện nào.
-      expect(phat).toEqual([1]);
+      expect(emitted).toEqual([1]);
     });
 
     it('đổi cỡ trang khi ĐANG ở trang 1 vẫn phát pageChange', async () => {
       f.componentRef.setInput('type', 'with-dropdown');
       await on();
-      const phat: number[] = [];
-      f.componentInstance.pageChange.subscribe((p) => phat.push(p));
+      const emitted: number[] = [];
+      f.componentInstance.pageChange.subscribe((p) => emitted.push(p));
       f.componentInstance.onPageSizeChange(20);
-      expect(phat).toEqual([1]);
+      expect(emitted).toEqual([1]);
     });
 
     it('bỏ qua cỡ trang vô nghĩa (0, âm, NaN)', () => {
-      const truoc = f.componentInstance.pageSize();
+      const previous = f.componentInstance.pageSize();
       for (const v of [0, -5, Number.NaN]) f.componentInstance.onPageSizeChange(v);
-      expect(f.componentInstance.pageSize()).toBe(truoc);
+      expect(f.componentInstance.pageSize()).toBe(previous);
     });
   });
 
@@ -110,12 +110,12 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
       f.componentRef.setInput('type', 'dropdown-buttons');
       f.componentRef.setInput('total', 5000);
       f.componentRef.setInput('pageSize', 10);
-      const cuoi = f.componentInstance.calculatedTotalPages();
-      f.componentRef.setInput('pageIndex', cuoi);
+      const lastPage = f.componentInstance.calculatedTotalPages();
+      f.componentRef.setInput('pageIndex', lastPage);
       await on();
-      const ds = f.componentInstance.pageList();
-      expect(ds).toContain(cuoi);
-      expect(Math.max(...ds)).toBeLessThanOrEqual(cuoi);
+      const pages = f.componentInstance.pageList();
+      expect(pages).toContain(lastPage);
+      expect(Math.max(...pages)).toBeLessThanOrEqual(lastPage);
     });
 
     it('total nhỏ thì liệt kê đủ, không cắt', async () => {
@@ -133,11 +133,11 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
         g.componentRef.setInput('type', t);
         g.componentRef.setInput('total', 200);
         g.detectChanges();
-        const nutSo = [...(g.nativeElement as HTMLElement).querySelectorAll('button')].filter((b) =>
-          /^\d+$/.test((b.textContent || '').trim()),
-        );
-        expect(nutSo.length).toBeGreaterThan(0); // đối chứng dương
-        for (const b of nutSo) {
+        const numberButtons = [
+          ...(g.nativeElement as HTMLElement).querySelectorAll('button'),
+        ].filter((b) => /^\d+$/.test((b.textContent || '').trim()));
+        expect(numberButtons.length).toBeGreaterThan(0); // đối chứng dương
+        for (const b of numberButtons) {
           expect(b.getAttribute('aria-label')).toBe('Trang ' + (b.textContent || '').trim());
         }
       }
@@ -168,11 +168,11 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
       g.componentRef.setInput('pageIndex', 1);
       g.detectChanges();
 
-      const nut4 = [...(g.nativeElement as HTMLElement).querySelectorAll('button')].find(
+      const button4 = [...(g.nativeElement as HTMLElement).querySelectorAll('button')].find(
         (b) => (b.textContent || '').trim() === '4',
       )!;
-      expect(nut4).toBeTruthy(); // đối chứng dương
-      nut4.focus();
+      expect(button4).toBeTruthy(); // đối chứng dương
+      button4.focus();
       expect((document.activeElement as HTMLElement).textContent?.trim()).toBe('4');
 
       g.componentRef.setInput('pageIndex', 10);
@@ -180,7 +180,7 @@ describe('OlPagination — ô chọn và khả truy cập', () => {
 
       // Nút "4" không còn trong danh sách của trang 10, nên nó phải bị GỠ —
       // không được ở lại và đổi nhãn thành "10".
-      expect((g.nativeElement as HTMLElement).contains(nut4)).toBe(false);
+      expect((g.nativeElement as HTMLElement).contains(button4)).toBe(false);
       g.nativeElement.remove();
     });
 

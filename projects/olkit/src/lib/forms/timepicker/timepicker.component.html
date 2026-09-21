@@ -5,6 +5,7 @@
   @if (label()) {
     <div class="flex items-center justify-between mb-1.5">
       <label
+        [id]="labelId()"
         [for]="inputId()"
         class="inline-flex items-center gap-1 text-sm font-medium text-heading"
       >
@@ -37,6 +38,8 @@
     <div
       [id]="inputId()"
       role="combobox"
+      [attr.aria-labelledby]="label() ? labelId() : null"
+      [attr.aria-label]="label() ? null : ariaLabel() || null"
       [attr.aria-expanded]="isOpen()"
       aria-haspopup="listbox"
       [attr.aria-invalid]="ariaInvalid()"

@@ -4,8 +4,8 @@ import { OlIcon } from '@edmicro/olkit';
 /** Một khối demo trên trang Blocks. `id` phải trùng thuộc tính neo của khối. */
 export interface DocBlockEntry {
   id: string;
-  nhom: string;
-  ten: string;
+  group: string;
+  label: string;
   icon?: string;
 }
 
@@ -32,21 +32,21 @@ export class DocBlockIndexComponent {
   readonly entries = input<DocBlockEntry[]>([]);
 
   /** Nhóm đang lọc. Rỗng nghĩa là hiện tất cả. */
-  readonly nhomDangChon = signal<string>('');
+  readonly selectedGroup = signal<string>('');
 
   /** Danh sách nhóm theo đúng thứ tự xuất hiện, kèm số đếm. */
-  readonly nhomList = computed(() => {
-    const dem = new Map<string, number>();
-    for (const e of this.entries()) dem.set(e.nhom, (dem.get(e.nhom) ?? 0) + 1);
-    return [...dem.entries()].map(([ten, so]) => ({ ten, so }));
+  readonly groups = computed(() => {
+    const counts = new Map<string, number>();
+    for (const e of this.entries()) counts.set(e.group, (counts.get(e.group) ?? 0) + 1);
+    return [...counts.entries()].map(([label, count]) => ({ label, count }));
   });
 
-  readonly dangHien = computed(() => {
-    const nhom = this.nhomDangChon();
-    return nhom ? this.entries().filter((e) => e.nhom === nhom) : this.entries();
+  readonly visibleEntries = computed(() => {
+    const group = this.selectedGroup();
+    return group ? this.entries().filter((e) => e.group === group) : this.entries();
   });
 
-  chonNhom(ten: string): void {
-    this.nhomDangChon.set(ten);
+  selectGroup(group: string): void {
+    this.selectedGroup.set(group);
   }
 }

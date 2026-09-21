@@ -118,8 +118,8 @@ describe('OlRating — trục Type khớp Figma', () => {
   it('default — không có score thì không render chữ thừa', () => {
     setInputs({ type: 'default' });
     // `ol-icon` tự bọc một `span`, nên chỉ đếm span MANG CHỮ.
-    const coChu = [...el.querySelectorAll('span')].filter((x) => x.textContent?.trim());
-    expect(coChu.length).toBe(0);
+    const spansWithText = [...el.querySelectorAll('span')].filter((x) => x.textContent?.trim());
+    expect(spansWithText.length).toBe(0);
   });
 
   it('with-badge — badge hiệu dùng bg-brand-softer và text-fg-brand-strong', () => {
@@ -163,9 +163,9 @@ describe('OlRating — trục Type khớp Figma', () => {
      * `NO_WRAP`.
      */
     it('cụm nút cuộn ngang được, ô không co lại', () => {
-      const cum = el.querySelector('[role=radiogroup] > div');
-      expect(cum).toBeTruthy();
-      const cls = [...(cum as HTMLElement).classList];
+      const scaleRow = el.querySelector('[role=radiogroup] > div');
+      expect(scaleRow).toBeTruthy();
+      const cls = [...(scaleRow as HTMLElement).classList];
       expect(cls).toContain('overflow-x-auto');
       expect(cls).toContain('min-w-0');
       // KHÔNG được cho xuống dòng
@@ -187,11 +187,11 @@ describe('OlRating — trục Type khớp Figma', () => {
     it('nút dính liền: chỉ nút đầu bo trái, chỉ nút cuối bo phải', () => {
       const n = buttons();
       expect({
-        dauTrai: n.map((x) => x.classList.contains('rounded-s-md')),
-        cuoiPhai: n.map((x) => x.classList.contains('rounded-e-md')),
+        roundedStart: n.map((x) => x.classList.contains('rounded-s-md')),
+        roundedEnd: n.map((x) => x.classList.contains('rounded-e-md')),
       }).toEqual({
-        dauTrai: [true, false, false, false, false, false],
-        cuoiPhai: [false, false, false, false, false, true],
+        roundedStart: [true, false, false, false, false, false],
+        roundedEnd: [false, false, false, false, false, true],
       });
     });
 
@@ -200,9 +200,9 @@ describe('OlRating — trục Type khớp Figma', () => {
         fixture.componentRef.setInput('value', v);
         fixture.detectChanges();
         const selected = buttons().filter((x) => x.classList.contains('bg-brand-softer'));
-        expect({ v, so: selected.length, labels: selected[0]?.textContent?.trim() }).toEqual({
+        expect({ v, count: selected.length, labels: selected[0]?.textContent?.trim() }).toEqual({
           v,
-          so: 1,
+          count: 1,
           labels: String(v),
         });
       }
@@ -261,7 +261,7 @@ describe('OlRating — max ngoài miền không làm nổ Array()', () => {
    *
    * Cũng chặn trần: `max = 999999` dựng gần một triệu phần tử và treo trang.
    */
-  const soSaoVoi = (max: unknown) => {
+  const starCountFor = (max: unknown) => {
     const f = TestBed.createComponent(OlRating);
     f.componentRef.setInput('max', max);
     f.detectChanges();
@@ -269,24 +269,24 @@ describe('OlRating — max ngoài miền không làm nổ Array()', () => {
   };
 
   it('ĐỐI CHỨNG DƯƠNG: max hợp lệ cho đúng số sao', () => {
-    expect(soSaoVoi(5)).toBe(5);
-    expect(soSaoVoi(3)).toBe(3);
+    expect(starCountFor(5)).toBe(5);
+    expect(starCountFor(3)).toBe(3);
   });
 
   it('max âm / 0 / undefined không ném, trả mảng rỗng', () => {
     for (const v of [-1, 0, -999999, undefined, null, 'abc']) {
-      expect(() => soSaoVoi(v)).not.toThrow();
-      expect(soSaoVoi(v)).toBe(0);
+      expect(() => starCountFor(v)).not.toThrow();
+      expect(starCountFor(v)).toBe(0);
     }
   });
 
   it('max lẻ làm tròn xuống', () => {
-    expect(soSaoVoi(1.5)).toBe(1);
-    expect(soSaoVoi(4.9)).toBe(4);
+    expect(starCountFor(1.5)).toBe(1);
+    expect(starCountFor(4.9)).toBe(4);
   });
 
   it('max quá lớn bị chặn ở 50, không dựng triệu phần tử', () => {
-    expect(soSaoVoi(999999)).toBe(50);
+    expect(starCountFor(999999)).toBe(50);
   });
 
   it('radioValues cũng an toàn — max+1 không vượt miền', () => {

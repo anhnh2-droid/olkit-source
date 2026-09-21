@@ -13,28 +13,28 @@ import { OlGalleryItem } from './gallery-item.component';
  * tính `src=` tĩnh viết ngay bên cạnh.
  */
 describe('OlGalleryItem', () => {
-  const ANH = 'https://picsum.photos/seed/olkit/600/600';
+  const IMAGE_URL = 'https://picsum.photos/seed/olkit/600/600';
 
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlGalleryItem);
-    f.componentRef.setInput('src', ANH);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    f.componentRef.setInput('src', IMAGE_URL);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('src đi thẳng vào thẻ img', () => {
-    expect(dung({}).querySelector('img')?.getAttribute('src')).toBe(ANH);
+    expect(build({}).querySelector('img')?.getAttribute('src')).toBe(IMAGE_URL);
   });
 
   it('alt phát ra thuộc tính alt', () => {
-    expect(dung({ alt: 'Lễ khai giảng' }).querySelector('img')?.getAttribute('alt')).toBe(
+    expect(build({ alt: 'Lễ khai giảng' }).querySelector('img')?.getAttribute('alt')).toBe(
       'Lễ khai giảng',
     );
   });
 
   it('ảnh tải lười để không chặn hiển thị trang', () => {
-    expect(dung({}).querySelector('img')?.getAttribute('loading')).toBe('lazy');
+    expect(build({}).querySelector('img')?.getAttribute('loading')).toBe('lazy');
   });
 
   /**
@@ -45,27 +45,27 @@ describe('OlGalleryItem', () => {
    * phủ" — chẳng đổi gì.
    */
   it('không có title lẫn subtitle thì KHÔNG sinh lớp phủ rỗng', () => {
-    const khong = dung({});
-    expect(khong.querySelectorAll('div').length).toBe(0);
+    const noCaption = build({});
+    expect(noCaption.querySelectorAll('div').length).toBe(0);
     // ĐỐI CHỨNG DƯƠNG: có title thì lớp phủ xuất hiện và mang đúng chữ
-    const co = dung({ title: 'Khai giảng' });
-    expect(co.querySelectorAll('div').length).toBeGreaterThan(0);
-    expect(co.textContent).toContain('Khai giảng');
+    const withTitle = build({ title: 'Khai giảng' });
+    expect(withTitle.querySelectorAll('div').length).toBeGreaterThan(0);
+    expect(withTitle.textContent).toContain('Khai giảng');
   });
 
   it('chỉ có subtitle cũng đủ dựng lớp phủ', () => {
-    expect(dung({ subtitle: '12/09/2026' }).textContent).toContain('12/09/2026');
+    expect(build({ subtitle: '12/09/2026' }).textContent).toContain('12/09/2026');
   });
 
   it('bấm vào ảnh phát itemClick đúng một lần', () => {
     const f = TestBed.createComponent(OlGalleryItem);
-    f.componentRef.setInput('src', ANH);
+    f.componentRef.setInput('src', IMAGE_URL);
     f.detectChanges();
-    let dem = 0;
-    f.componentInstance.itemClick.subscribe(() => dem++);
+    let clickCount = 0;
+    f.componentInstance.itemClick.subscribe(() => clickCount++);
     // Gốc là `<button>` — xem chú thích ở test lớp phủ phía trên.
     (f.nativeElement as HTMLElement).querySelector('button')!.click();
-    expect(dem).toBe(1);
+    expect(clickCount).toBe(1);
   });
 
   /**
@@ -74,7 +74,7 @@ describe('OlGalleryItem', () => {
    * nhưng đáng khoá lại vì trông giống hệt cái bẫy đã mắc.
    */
   it('mỗi tỉ lệ ra đúng một class, và các tỉ lệ loại trừ nhau', () => {
-    const cls = (r: string) => [...(dung({ ratio: r }).firstElementChild?.classList ?? [])];
+    const cls = (r: string) => [...(build({ ratio: r }).firstElementChild?.classList ?? [])];
     expect(cls('square')).toContain('aspect-square');
     expect(cls('video')).toContain('aspect-video');
     expect(cls('portrait')).toContain('aspect-3/4');

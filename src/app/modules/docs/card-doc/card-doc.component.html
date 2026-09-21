@@ -95,22 +95,22 @@
   >
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khối gom một cụm thông tin liên quan thành một đơn vị bấm được."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khối gom một cụm thông tin liên quan thành một đơn vị bấm được."
+  [useWhen]="[
     'Mỗi mục có ảnh, tiêu đề, mô tả và hành động',
     'Lưới nội dung có thể xem lướt',
     'Mục là một thực thể độc lập — bài học, lớp, gói cước',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có một dòng chữ cho mỗi mục',
     'Cần so sánh nhiều thuộc tính giữa các mục',
     'Nội dung là cảnh báo hoặc thông báo',
   ]"
-  [dungThay]="[
-    { ten: 'List group', duong: '/list-group', vi: 'danh sách gọn, một dòng một mục' },
-    { ten: 'Table', duong: '/table', vi: 'so sánh nhiều thuộc tính' },
-    { ten: 'Alert', duong: '/alerts', vi: 'nội dung là cảnh báo' },
+  [alternatives]="[
+    { label: 'List group', route: '/list-group', reason: 'danh sách gọn, một dòng một mục' },
+    { label: 'Table', route: '/table', reason: 'so sánh nhiều thuộc tính' },
+    { label: 'Alert', route: '/alerts', reason: 'nội dung là cảnh báo' },
   ]"
 />
 

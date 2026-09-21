@@ -109,34 +109,36 @@ describe('OlPagination — token màu theo Figma', () => {
  * `type` đặt tường minh vẫn THẮNG — cờ chỉ là lối tắt.
  */
 describe('OlPagination — ba cờ show* nối vào bố cục có sẵn', () => {
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlPagination);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('không bật cờ nào thì vẫn là bố cục default', () => {
-    expect(dung({}).componentInstance.effectiveType()).toBe('default');
+    expect(build({}).componentInstance.effectiveType()).toBe('default');
   });
 
   it('showInfo -> buttons-helper, và dòng chữ hiện ra thật', () => {
-    const f = dung({ showInfo: true, total: 100, pageSize: 10 });
+    const f = build({ showInfo: true, total: 100, pageSize: 10 });
     expect(f.componentInstance.effectiveType()).toBe('buttons-helper');
     // ĐỐI CHỨNG DƯƠNG: không chỉ đổi nhãn, chữ phải có mặt trong DOM
     expect((f.nativeElement as HTMLElement).textContent).toContain('100');
   });
 
   it('showSizeChanger -> with-dropdown', () => {
-    expect(dung({ showSizeChanger: true }).componentInstance.effectiveType()).toBe('with-dropdown');
+    expect(build({ showSizeChanger: true }).componentInstance.effectiveType()).toBe(
+      'with-dropdown',
+    );
   });
 
   it('showQuickJumper -> with-input', () => {
-    expect(dung({ showQuickJumper: true }).componentInstance.effectiveType()).toBe('with-input');
+    expect(build({ showQuickJumper: true }).componentInstance.effectiveType()).toBe('with-input');
   });
 
   it('type đặt tường minh THẮNG cờ', () => {
-    const f = dung({ type: 'arrows', showQuickJumper: true });
+    const f = build({ type: 'arrows', showQuickJumper: true });
     expect(f.componentInstance.effectiveType()).toBe('arrows');
   });
 });
@@ -152,36 +154,36 @@ describe('OlPagination — total/totalPages ngoài miền', () => {
    * dựng gần một triệu nút và treo trang. Cùng lớp lỗi với `ol-rating` và
    * `ol-carousel`.
    */
-  const soTrang = (dat: Record<string, unknown>) => {
+  const totalPagesOf = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlPagination);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.componentInstance as { calculatedTotalPages: () => number }).calculatedTotalPages();
   };
 
   it('ĐỐI CHỨNG DƯƠNG: giá trị hợp lệ tính đúng', () => {
-    expect(soTrang({ total: 100, pageSize: 10 })).toBe(10);
-    expect(soTrang({ total: 95, pageSize: 10 })).toBe(10);
-    expect(soTrang({ totalPages: 7 })).toBe(7);
+    expect(totalPagesOf({ total: 100, pageSize: 10 })).toBe(10);
+    expect(totalPagesOf({ total: 95, pageSize: 10 })).toBe(10);
+    expect(totalPagesOf({ totalPages: 7 })).toBe(7);
   });
 
   it('total không phải số không cho ra NaN', () => {
     for (const v of ['abc', undefined, null, NaN]) {
-      const n = soTrang({ total: v, pageSize: 10 });
+      const n = totalPagesOf({ total: v, pageSize: 10 });
       expect(Number.isFinite(n)).toBe(true);
       expect(n).toBeGreaterThanOrEqual(1);
     }
   });
 
   it('pageSize = 0 không chia cho 0', () => {
-    const n = soTrang({ total: 100, pageSize: 0 });
+    const n = totalPagesOf({ total: 100, pageSize: 0 });
     expect(Number.isFinite(n)).toBe(true);
     expect(n).toBeGreaterThanOrEqual(1);
   });
 
   it('quá lớn bị chặn ở 5000 — không dựng triệu nút', () => {
-    expect(soTrang({ totalPages: 999999 })).toBe(5000);
-    expect(soTrang({ total: 999999, pageSize: 1 })).toBe(5000);
+    expect(totalPagesOf({ totalPages: 999999 })).toBe(5000);
+    expect(totalPagesOf({ total: 999999, pageSize: 1 })).toBe(5000);
   });
 
   it('pageList dựng được mảng cho mọi giá trị, không ném', () => {
@@ -214,31 +216,31 @@ describe('OlPagination — bí danh currentPage phải có tác dụng', () => {
    * Bí danh công khai nhưng vô dụng — người dùng theo tài liệu sẽ không hiểu
    * vì sao không ăn, mà build vẫn xanh.
    */
-  const trangCua = (dat: Record<string, unknown>) => {
+  const pageIndexOf = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlPagination);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.componentInstance as { effectivePageIndex: () => number }).effectivePageIndex();
   };
 
   it('ĐỐI CHỨNG DƯƠNG: pageIndex vẫn là đường chính', () => {
-    expect(trangCua({ pageIndex: 3 })).toBe(3);
-    expect(trangCua({})).toBe(1);
+    expect(pageIndexOf({ pageIndex: 3 })).toBe(3);
+    expect(pageIndexOf({})).toBe(1);
   });
 
   it('currentPage một mình PHẢI có tác dụng', () => {
-    expect(trangCua({ currentPage: 5 })).toBe(5);
-    expect(trangCua({ currentPage: 2 })).toBe(2);
+    expect(pageIndexOf({ currentPage: 5 })).toBe(5);
+    expect(pageIndexOf({ currentPage: 2 })).toBe(2);
   });
 
   it('goToPage đặt cả hai nên không có xung đột', () => {
-    expect(trangCua({ pageIndex: 4, currentPage: 4 })).toBe(4);
+    expect(pageIndexOf({ pageIndex: 4, currentPage: 4 })).toBe(4);
   });
 
   it('giá trị rác không làm hỏng — rơi về bí danh hoặc 1', () => {
-    expect(trangCua({ pageIndex: 'abc', currentPage: 5 })).toBe(5);
-    expect(trangCua({ pageIndex: 0, currentPage: 5 })).toBe(5);
-    expect(trangCua({ pageIndex: undefined, currentPage: undefined })).toBe(1);
-    expect(trangCua({ pageIndex: -3 })).toBe(1);
+    expect(pageIndexOf({ pageIndex: 'abc', currentPage: 5 })).toBe(5);
+    expect(pageIndexOf({ pageIndex: 0, currentPage: 5 })).toBe(5);
+    expect(pageIndexOf({ pageIndex: undefined, currentPage: undefined })).toBe(1);
+    expect(pageIndexOf({ pageIndex: -3 })).toBe(1);
   });
 });

@@ -11,19 +11,19 @@
   </p>
 </header>
 
-<app-doc-khi-nao-dung
-  tomTat="Nhãn hiển thị phím tắt bàn phím."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nhãn hiển thị phím tắt bàn phím."
+  [useWhen]="[
     'Ghi phím tắt trong menu hoặc tài liệu',
     'Hướng dẫn thao tác nhanh',
     'Gợi ý trong hộp tìm kiếm',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ là chữ thường trong câu',
     'Nội dung là mã nguồn',
     'Phím tắt không tồn tại trên thiết bị cảm ứng',
   ]"
-  [dungThay]="[{ ten: 'Badge', duong: '/badge', vi: 'nhãn trạng thái, không phải phím' }]"
+  [alternatives]="[{ label: 'Badge', route: '/badge', reason: 'nhãn trạng thái, không phải phím' }]"
 />
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->

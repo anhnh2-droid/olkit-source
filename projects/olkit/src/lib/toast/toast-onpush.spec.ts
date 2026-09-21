@@ -85,7 +85,7 @@ describe('ol-toast-container — OnPush', () => {
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelectorAll('ol-toast').length).toBe(2);
     // hai toast nằm trong HAI khung khác nhau
-    const khung = [...el.querySelectorAll('div')].filter((d) => d.querySelector('ol-toast'));
-    expect(khung.length).toBe(2);
+    const wrappers = [...el.querySelectorAll('div')].filter((d) => d.querySelector('ol-toast'));
+    expect(wrappers.length).toBe(2);
   });
 });

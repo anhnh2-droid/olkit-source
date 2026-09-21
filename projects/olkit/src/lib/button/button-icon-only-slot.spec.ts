@@ -47,27 +47,27 @@ describe('OlButton — iconOnly không được nuốt icon ở slot mặc đị
     f.detectChanges();
   });
 
-  const nut = () => [...el.querySelectorAll('ol-button')];
-  const oNoiDung = (i: number) => nut()[i].querySelector('[data-noi-dung]') as HTMLElement;
+  const buttons = () => [...el.querySelectorAll('ol-button')];
+  const contentSlot = (i: number) => buttons()[i].querySelector('[data-noi-dung]') as HTMLElement;
 
   it('đối chứng dương: dựng đủ 3 nút', () => {
-    expect(nut().length).toBe(3);
+    expect(buttons().length).toBe(3);
   });
 
   it('icon ở slot mặc định vẫn nằm trong DOM, trong ô nội dung', () => {
-    const ico = oNoiDung(0).querySelector('ol-icon');
-    expect(ico).toBeTruthy();
+    const icon = contentSlot(0).querySelector('ol-icon');
+    expect(icon).toBeTruthy();
   });
 
   it('icon qua [leftIcon] KHÔNG rơi vào ô nội dung', () => {
-    expect(oNoiDung(1).querySelector('ol-icon')).toBeNull();
-    expect(nut()[1].querySelector('ol-icon')).toBeTruthy();
+    expect(contentSlot(1).querySelector('ol-icon')).toBeNull();
+    expect(buttons()[1].querySelector('ol-icon')).toBeTruthy();
   });
 
   it('nút chỉ có chữ thì ô nội dung mang sr-only và KHÔNG có icon', () => {
-    expect([...oNoiDung(2).classList]).toContain('sr-only');
-    expect(oNoiDung(2).querySelector('ol-icon')).toBeNull();
-    expect(oNoiDung(2).textContent?.trim()).toBe('Ẩn chữ này');
+    expect([...contentSlot(2).classList]).toContain('sr-only');
+    expect(contentSlot(2).querySelector('ol-icon')).toBeNull();
+    expect(contentSlot(2).textContent?.trim()).toBe('Ẩn chữ này');
   });
 
   /**
@@ -83,7 +83,7 @@ describe('OlButton — iconOnly không được nuốt icon ở slot mặc đị
   });
 
   it('ariaLabel vẫn ra thuộc tính — nút chỉ-icon phải có tên đọc được', () => {
-    expect(nut()[0].querySelector('button')?.getAttribute('aria-label')).toBe(
+    expect(buttons()[0].querySelector('button')?.getAttribute('aria-label')).toBe(
       'Chỉ icon ở slot mặc định',
     );
   });

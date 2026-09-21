@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OlCollapse, OlButton, OlIcon } from '@edmicro/olkit';
@@ -25,7 +25,7 @@ import {
     DocExampleComponent,
     DocPlaygroundComponent,
     DocApiTableComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './collapse-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -25,30 +25,30 @@ describe('OlTableLoading', () => {
     fixture.detectChanges();
   };
 
-  const khung = () => el.firstElementChild as HTMLElement;
-  const hang = () => [...khung().children] as HTMLElement[];
+  const wrapper = () => el.firstElementChild as HTMLElement;
+  const rowEls = () => [...wrapper().children] as HTMLElement[];
 
   it('mặc định: 1 hàng tiêu đề + 5 dòng như Figma', () => {
-    expect(hang().length).toBe(6);
+    expect(rowEls().length).toBe(6);
   });
 
   it('số cột theo input — giữ đúng bố cục bảng thật', () => {
     setInputs({ columns: 7, rows: 2 });
-    expect(hang().length).toBe(3);
+    expect(rowEls().length).toBe(3);
     // mỗi hàng đúng 7 ô skeleton
-    for (const h of hang()) {
-      expect(h.querySelectorAll('ol-skeleton').length).toBe(7);
+    for (const row of rowEls()) {
+      expect(row.querySelectorAll('ol-skeleton').length).toBe(7);
     }
   });
 
   it('tắt được hàng tiêu đề', () => {
     setInputs({ showHeader: false, rows: 3 });
-    expect(hang().length).toBe(3);
+    expect(rowEls().length).toBe(3);
   });
 
   it('có role=status và nhãn trợ năng tiếng Việt', () => {
-    expect(khung().getAttribute('role')).toBe('status');
-    expect(khung().getAttribute('aria-label')).toBe('Đang tải dữ liệu bảng');
+    expect(wrapper().getAttribute('role')).toBe('status');
+    expect(wrapper().getAttribute('aria-label')).toBe('Đang tải dữ liệu bảng');
   });
 
   /**
@@ -59,8 +59,8 @@ describe('OlTableLoading', () => {
     for (const v of [0, -5, 2.7, NaN, 1e9]) {
       expect(() => setInputs({ columns: v, rows: v })).not.toThrow();
       // luôn dựng được ít nhất một hàng, và không quá ngưỡng
-      expect(hang().length).toBeGreaterThanOrEqual(1);
-      expect(hang().length).toBeLessThanOrEqual(51);
+      expect(rowEls().length).toBeGreaterThanOrEqual(1);
+      expect(rowEls().length).toBeLessThanOrEqual(51);
     }
   });
 });

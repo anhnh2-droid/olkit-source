@@ -47,21 +47,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ô nhập kèm gợi ý lọc theo chữ đang gõ."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ô nhập kèm gợi ý lọc theo chữ đang gõ."
+  [useWhen]="[
     'Danh sách dài, người dùng nhớ một phần tên',
     'Chọn tỉnh thành, trường học, môn học',
     'Cho phép nhập giá trị chưa có trong danh sách',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ vài lựa chọn cố định',
     'Người dùng không biết trước có những gì để gõ',
     'Cần chọn nhiều giá trị cùng lúc theo nhóm',
   ]"
-  [dungThay]="[
-    { ten: 'Select', duong: '/forms', vi: 'ít lựa chọn, cố định' },
-    { ten: 'Tag input', duong: '/forms', vi: 'nhập nhiều giá trị dạng thẻ' },
+  [alternatives]="[
+    { label: 'Select', route: '/forms', reason: 'ít lựa chọn, cố định' },
+    { label: 'Tag input', route: '/forms', reason: 'nhập nhiều giá trị dạng thẻ' },
   ]"
 />
 

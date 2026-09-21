@@ -105,14 +105,14 @@ export class DocPlaygroundComponent {
    * liệu nên cho thấy toàn bộ API và giá trị mặc định của component, người đọc
    * tự tắt nếu muốn code gọn.
    */
-  readonly hienMacDinh = signal<boolean>(true);
+  readonly showDefaults = signal<boolean>(true);
 
   private readonly activeAttrs = computed(() =>
     this.controls()
       .map((c) => ({ control: c, value: this.state()[c.name] }))
       .filter(({ control, value }) => {
         if (value === null || value === undefined) return false;
-        if (this.hienMacDinh()) return value !== '' || control.default !== undefined;
+        if (this.showDefaults()) return value !== '' || control.default !== undefined;
         const fallback = control.default ?? (control.type === 'boolean' ? false : '');
         return value !== fallback && value !== '' && value !== undefined;
       }),
@@ -143,13 +143,13 @@ export class DocPlaygroundComponent {
     // dòng — trước đây chỉ thêm hai dấu cách vào đầu chuỗi nên từ dòng thứ hai
     // mã mẫu mất thụt lề, copy về đọc lệch bậc.
     const text = this.slotContent().trim();
-    const noiDung = text
+    const indentedContent = text
       ? text
           .split('\n')
           .map((d) => `  ${d.trim()}`)
           .join('\n')
       : '';
-    const children = [...slotEls, ...(noiDung ? [noiDung] : [])];
+    const children = [...slotEls, ...(indentedContent ? [indentedContent] : [])];
 
     if (!attrs.length && !children.length) return `<${tag} />`;
     if (!attrs.length) return `<${tag}>\n${children.join('\n')}\n</${tag}>`;
@@ -187,15 +187,15 @@ export class DocPlaygroundComponent {
    * thì mã mẫu chỉ `import { OlButton }` và người copy về sẽ thiếu directive —
    * tooltip không chạy mà build vẫn xanh.
    */
-  readonly importThem = input<string[]>([]);
+  readonly extraImports = input<string[]>([]);
 
-  private static readonly TEN_CLASS_RIENG: Record<string, string> = {
+  private static readonly CLASS_NAME_OVERRIDES: Record<string, string> = {
     'ol-tree-node': 'OlTreeNodeItem',
   };
 
   private readonly componentClass = computed(() => {
-    const rieng = DocPlaygroundComponent.TEN_CLASS_RIENG[this.tag()];
-    if (rieng) return rieng;
+    const override = DocPlaygroundComponent.CLASS_NAME_OVERRIDES[this.tag()];
+    if (override) return override;
     const tag = this.tag()
       .replace(/^ol-/, '')
       .replace(/-internal$/, '');
@@ -214,15 +214,15 @@ export class DocPlaygroundComponent {
     // Chỉ import `OlIcon` khi code HTML THẬT SỰ sinh thẻ `<ol-icon>` —
     // control icon đang rỗng thì không sinh thẻ, import vào là thừa và người
     // copy sẽ nhận cảnh báo "imported but not used".
-    const coIcon = this.activeAttrs().some(
+    const usesIcon = this.activeAttrs().some(
       ({ control, value }) =>
         (control.slot || control.type === 'icon') &&
         value !== '' &&
         value !== null &&
         value !== undefined,
     );
-    if (coIcon) names.push('OlIcon');
-    for (const x of this.importThem()) if (!names.includes(x)) names.push(x);
+    if (usesIcon) names.push('OlIcon');
+    for (const x of this.extraImports()) if (!names.includes(x)) names.push(x);
     const list = names.join(', ');
     return `import { Component } from '@angular/core';
 import { ${list} } from '@edmicro/olkit';
@@ -255,13 +255,13 @@ export class ViDuComponent {}`;
    * `lucide` có **1829/1829 khoá đều mang tiền tố** nên tên trần không tra ra
    * gì; `olkit` có cả hai dạng (443 trần + 443 tiền tố) nên để trần cho gọn.
    */
-  static readonly BO_ICON: { id: string; nhan: string; canPrefix: boolean }[] = [
-    { id: 'olkit', nhan: 'Olkit', canPrefix: false },
-    { id: 'solar', nhan: 'Solar', canPrefix: true },
-    { id: 'mynaui', nhan: 'MynaUI', canPrefix: true },
-    { id: 'lucide', nhan: 'Lucide', canPrefix: true },
+  static readonly ICON_COLLECTIONS: { id: string; label: string; canPrefix: boolean }[] = [
+    { id: 'olkit', label: 'Olkit', canPrefix: false },
+    { id: 'solar', label: 'Solar', canPrefix: true },
+    { id: 'mynaui', label: 'MynaUI', canPrefix: true },
+    { id: 'lucide', label: 'Lucide', canPrefix: true },
   ];
-  readonly boIcon = DocPlaygroundComponent.BO_ICON;
+  readonly iconCollections = DocPlaygroundComponent.ICON_COLLECTIONS;
 
   /** Bộ đang xem trong popup. Đổi bộ thì nạp catalog tương ứng. */
   readonly iconCollection = signal<string>('olkit');
@@ -321,35 +321,35 @@ export class ViDuComponent {}`;
 
   async openIconPicker(name: string): Promise<void> {
     this.iconPickerFor.set(name);
-    await this.napCatalog(this.iconCollection());
+    await this.loadCatalog(this.iconCollection());
   }
 
   /** Đổi bộ icon trong popup; giữ nguyên ô tìm kiếm, đặt lại bộ lọc. */
-  async doiBoIcon(id: string): Promise<void> {
+  async switchCollection(id: string): Promise<void> {
     if (id === this.iconCollection()) return;
     this.iconCollection.set(id);
     this.iconCategory.set('all');
     this.iconStyle.set('all');
-    await this.napCatalog(id);
+    await this.loadCatalog(id);
   }
 
-  private async napCatalog(id: string): Promise<void> {
-    const sanCo = this.cacheCatalog.get(id);
-    if (sanCo) {
-      this.iconList.set(sanCo);
+  private async loadCatalog(id: string): Promise<void> {
+    const cached = this.cacheCatalog.get(id);
+    if (cached) {
+      this.iconList.set(cached);
       return;
     }
     this.iconLoading.set(true);
     try {
       // Lazy load metadata từ registry tree-shakeable
       const metadata = await this.loadMetadata(id);
-      const ds = metadata.icons.map((icon) => ({
+      const icons = metadata.icons.map((icon) => ({
         name: icon.name,
         category: icon.category,
         style: icon.style,
       }));
-      this.cacheCatalog.set(id, ds);
-      this.iconList.set(ds);
+      this.cacheCatalog.set(id, icons);
+      this.iconList.set(icons);
     } catch {
       // Không nạp được thì popup để trống, người dùng vẫn gõ tay được.
     } finally {
@@ -391,9 +391,11 @@ export class ViDuComponent {}`;
    * Tên đầy đủ để `ol-icon` tra được. `lucide` KHÔNG có khoá trần nào nên
    * thiếu tiền tố là icon rỗng — không báo lỗi, chỉ là ô trống.
    */
-  tenDayDu(icon: string): string {
-    const bo = DocPlaygroundComponent.BO_ICON.find((b) => b.id === this.iconCollection());
-    return bo?.canPrefix ? `${bo.id}:${icon}` : icon;
+  fullIconName(icon: string): string {
+    const collection = DocPlaygroundComponent.ICON_COLLECTIONS.find(
+      (b) => b.id === this.iconCollection(),
+    );
+    return collection?.canPrefix ? `${collection.id}:${icon}` : icon;
   }
 
   closeIconPicker(): void {
@@ -406,7 +408,7 @@ export class ViDuComponent {}`;
   pickIcon(control: string, icon: string): void {
     // Lưu TÊN ĐẦY ĐỦ, không phải tên hiển thị trong lưới: người dùng copy code
     // ra dự án của họ và `ol-icon` phải tra được.
-    this.setValue(control, this.tenDayDu(icon));
+    this.setValue(control, this.fullIconName(icon));
     this.closeIconPicker();
   }
 

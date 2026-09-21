@@ -3,35 +3,35 @@
   <div class="mb-4 flex flex-wrap gap-2">
     <button
       type="button"
-      (click)="chonNhom('')"
-      [attr.aria-pressed]="nhomDangChon() === ''"
+      (click)="selectGroup('')"
+      [attr.aria-pressed]="selectedGroup() === ''"
       class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer"
-      [class.bg-brand]="nhomDangChon() === ''"
-      [class.text-white]="nhomDangChon() === ''"
-      [class.border-brand]="nhomDangChon() === ''"
-      [class.border-default]="nhomDangChon() !== ''"
-      [class.text-body]="nhomDangChon() !== ''"
-      [class.hover:bg-neutral-secondary-medium]="nhomDangChon() !== ''"
+      [class.bg-brand]="selectedGroup() === ''"
+      [class.text-white]="selectedGroup() === ''"
+      [class.border-brand]="selectedGroup() === ''"
+      [class.border-default]="selectedGroup() !== ''"
+      [class.text-body]="selectedGroup() !== ''"
+      [class.hover:bg-neutral-secondary-medium]="selectedGroup() !== ''"
     >
       Tất cả
       <span class="text-xs opacity-70">{{ entries().length }}</span>
     </button>
 
-    @for (n of nhomList(); track n.ten) {
+    @for (n of groups(); track n.label) {
       <button
         type="button"
-        (click)="chonNhom(n.ten)"
-        [attr.aria-pressed]="nhomDangChon() === n.ten"
+        (click)="selectGroup(n.label)"
+        [attr.aria-pressed]="selectedGroup() === n.label"
         class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer"
-        [class.bg-brand]="nhomDangChon() === n.ten"
-        [class.text-white]="nhomDangChon() === n.ten"
-        [class.border-brand]="nhomDangChon() === n.ten"
-        [class.border-default]="nhomDangChon() !== n.ten"
-        [class.text-body]="nhomDangChon() !== n.ten"
-        [class.hover:bg-neutral-secondary-medium]="nhomDangChon() !== n.ten"
+        [class.bg-brand]="selectedGroup() === n.label"
+        [class.text-white]="selectedGroup() === n.label"
+        [class.border-brand]="selectedGroup() === n.label"
+        [class.border-default]="selectedGroup() !== n.label"
+        [class.text-body]="selectedGroup() !== n.label"
+        [class.hover:bg-neutral-secondary-medium]="selectedGroup() !== n.label"
       >
-        {{ n.ten }}
-        <span class="text-xs opacity-70">{{ n.so }}</span>
+        {{ n.label }}
+        <span class="text-xs opacity-70">{{ n.count }}</span>
       </button>
     }
   </div>
@@ -42,7 +42,7 @@
     giao diện mà không ai biết.
   -->
   <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-    @for (e of dangHien(); track e.id) {
+    @for (e of visibleEntries(); track e.id) {
       <a
         [href]="'#' + e.id"
         class="flex items-center gap-2.5 rounded-md border border-default bg-neutral-primary-soft p-3 text-sm text-body transition-colors hover:border-default-medium hover:bg-neutral-secondary-medium hover:text-heading"
@@ -50,7 +50,7 @@
         @if (e.icon) {
           <ol-icon [name]="e.icon" size="sm" class="shrink-0 text-fg-brand" />
         }
-        <span class="min-w-0 truncate">{{ e.ten }}</span>
+        <span class="min-w-0 truncate">{{ e.label }}</span>
       </a>
     }
   </div>

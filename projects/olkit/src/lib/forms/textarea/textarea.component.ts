@@ -47,6 +47,12 @@ export class OlTextarea implements ControlValueAccessor {
 
   readonly value = model<string>('');
   readonly label = input<string>('');
+  /**
+   * Tên trợ năng khi control KHÔNG có nhãn nhìn thấy được. Cùng lý do với
+   * `ol-input.ariaLabel`: `<label>` chỉ render khi `label()` có chữ, nên bố
+   * cục đặt chữ BÊN NGOÀI component để lại một control hoàn toàn không tên.
+   */
+  readonly ariaLabel = input<string>('');
   readonly placeholder = input<string>('');
   readonly rows = input<number>(4);
   /**
@@ -106,7 +112,7 @@ export class OlTextarea implements ControlValueAccessor {
   }
 
   /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */
-  protected danhDauCham(): void {
+  protected markTouched(): void {
     this.onTouched();
   }
 }

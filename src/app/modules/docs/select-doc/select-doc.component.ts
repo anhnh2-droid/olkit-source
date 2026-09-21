@@ -9,7 +9,7 @@ import {
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -29,7 +29,7 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
     OlModal,
     DocExampleComponent,
     DocApiTableComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
     DocVariantMatrixComponent,
     DocPlaygroundComponent,
     FigmaLinkComponent,
@@ -189,57 +189,57 @@ export class SelectDocComponent {
   };
 
   // ── 1. Cơ bản ────────────────────────────────────────────────────
-  readonly monHoc = signal<string>('toan');
+  readonly subject = signal<string>('toan');
 
   // ── 2. Chọn nhiều ────────────────────────────────────────────────
-  readonly nhieuMon = signal<string[]>(['toan', 'li']);
+  readonly multiSubjects = signal<string[]>(['toan', 'li']);
 
   // ── 3. Gom nhóm ──────────────────────────────────────────────────
-  readonly monTheoNhom = signal<string>('');
-  readonly dsTheoNhom = [
-    { label: 'Toán 12', value: 'toan', nhom: 'Tự nhiên' },
-    { label: 'Vật lí 12', value: 'li', nhom: 'Tự nhiên' },
-    { label: 'Hoá học 12', value: 'hoa', nhom: 'Tự nhiên' },
-    { label: 'Sinh học 12', value: 'sinh', nhom: 'Tự nhiên' },
-    { label: 'Ngữ văn 12', value: 'van', nhom: 'Xã hội' },
-    { label: 'Lịch sử 12', value: 'su', nhom: 'Xã hội' },
-    { label: 'Địa lí 12', value: 'dia', nhom: 'Xã hội' },
-    { label: 'Tiếng Anh THPT', value: 'anh', nhom: 'Ngoại ngữ' },
+  readonly groupedSubject = signal<string>('');
+  readonly groupedSubjectOptions = [
+    { label: 'Toán 12', value: 'toan', group: 'Tự nhiên' },
+    { label: 'Vật lí 12', value: 'li', group: 'Tự nhiên' },
+    { label: 'Hoá học 12', value: 'hoa', group: 'Tự nhiên' },
+    { label: 'Sinh học 12', value: 'sinh', group: 'Tự nhiên' },
+    { label: 'Ngữ văn 12', value: 'van', group: 'Xã hội' },
+    { label: 'Lịch sử 12', value: 'su', group: 'Xã hội' },
+    { label: 'Địa lí 12', value: 'dia', group: 'Xã hội' },
+    { label: 'Tiếng Anh THPT', value: 'anh', group: 'Ngoại ngữ' },
   ];
 
   // ── 4. Danh sách lớn + virtual scroll ────────────────────────────
-  readonly lopDaChon = signal<string>('');
+  readonly selectedClass = signal<string>('');
   /**
    * 1.000 mục — đủ để thấy khác biệt khi tắt `virtualScroll`. Dựng một lần
    * trong trường, không gọi trong template: hàm trong template chạy lại mỗi
    * lần Angular dò thay đổi.
    */
-  readonly dsLon = Array.from({ length: 1000 }, (_, i) => ({
+  readonly largeOptions = Array.from({ length: 1000 }, (_, i) => ({
     label: `Lớp ${Math.floor(i / 20) + 1}A${(i % 20) + 1} — mã ${1000 + i}`,
     value: `lop-${i}`,
   }));
 
   // ── 5. Tìm từ máy chủ ────────────────────────────────────────────
-  readonly gvDaChon = signal<string>('');
-  readonly dsGiaoVien = signal<{ label: string; value: string }[]>([]);
-  readonly dangTaiGv = signal(false);
-  private timerTim?: ReturnType<typeof setTimeout>;
+  readonly selectedTeacher = signal<string>('');
+  readonly teacherOptions = signal<{ label: string; value: string }[]>([]);
+  readonly teacherLoading = signal(false);
+  private searchTimer?: ReturnType<typeof setTimeout>;
 
   /**
    * Giả lập gọi API. `remoteSearch` đã tự chống dội theo `debounceMs`, nên ở
    * đây chỉ cần giả lập độ trễ mạng — không chống dội lần hai.
    */
-  timGiaoVien(tuKhoa: string): void {
-    clearTimeout(this.timerTim);
+  searchTeachers(tuKhoa: string): void {
+    clearTimeout(this.searchTimer);
     const q = tuKhoa.trim().toLowerCase();
     if (!q) {
-      this.dsGiaoVien.set([]);
-      this.dangTaiGv.set(false);
+      this.teacherOptions.set([]);
+      this.teacherLoading.set(false);
       return;
     }
-    this.dangTaiGv.set(true);
-    this.timerTim = setTimeout(() => {
-      const kho = [
+    this.teacherLoading.set(true);
+    this.searchTimer = setTimeout(() => {
+      const teacherPool = [
         'Ngô Hoàng Giang',
         'Trần Minh Nhật',
         'Lê Hoàng Lan',
@@ -247,22 +247,22 @@ export class SelectDocComponent {
         'Bùi Quang Huy',
         'Đỗ Thị Mai',
       ];
-      this.dsGiaoVien.set(
-        kho
+      this.teacherOptions.set(
+        teacherPool
           .filter((t) => t.toLowerCase().includes(q))
           .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-') })),
       );
-      this.dangTaiGv.set(false);
+      this.teacherLoading.set(false);
     }, 600);
   }
 
   // ── 6. Trong modal (appendTo) ────────────────────────────────────
-  readonly moModal = signal(false);
-  readonly monTrongModal = signal<string>('');
+  readonly modalOpen = signal(false);
+  readonly modalSubject = signal<string>('');
 
   // ── 7. Render tuỳ biến ───────────────────────────────────────────
-  readonly gvPhuTrach = signal<string[]>(['giang']);
-  readonly dsGiaoVienDayDu = [
+  readonly assignedTeachers = signal<string[]>(['giang']);
+  readonly teacherDetailOptions = [
     {
       label: 'Ngô Hoàng Giang',
       value: 'giang',
@@ -287,8 +287,8 @@ export class SelectDocComponent {
   ];
 
   // ── 8. Chip khoá ─────────────────────────────────────────────────
-  readonly thanhVien = signal<string[]>(['giang', 'nhat']);
-  readonly dsThanhVien = [
+  readonly members = signal<string[]>(['giang', 'nhat']);
+  readonly memberOptions = [
     { label: 'Ngô Hoàng Giang (chủ nhiệm)', value: 'giang', locked: true },
     { label: 'Trần Minh Nhật', value: 'nhat' },
     { label: 'Lê Hoàng Lan', value: 'lan' },
@@ -296,19 +296,19 @@ export class SelectDocComponent {
   ];
 
   // ── 9. Tạo giá trị mới ───────────────────────────────────────────
-  readonly theTuKhoa = signal<string[]>(['hinh-hoc']);
-  readonly dsTheGoiY = [
+  readonly keywordTags = signal<string[]>(['hinh-hoc']);
+  readonly tagSuggestions = [
     { label: 'Hình học', value: 'hinh-hoc' },
     { label: 'Đại số', value: 'dai-so' },
     { label: 'Giải tích', value: 'giai-tich' },
   ];
 
   // ── 10. Đường ngăn nhóm ──────────────────────────────────────────
-  readonly monCoNgan = signal<string>('');
+  readonly separatedSubject = signal<string>('');
 
   // ── 11. Phần đầu mỗi mục: icon hoặc chữ ──────────────────────────
-  readonly monHocDemo = signal<string>('toan');
-  readonly dsCoIcon = [
+  readonly iconSubject = signal<string>('toan');
+  readonly iconOptions = [
     { label: 'Toán học', value: 'toan', icon: 'lucide:calculator', prefixClass: 'text-fg-brand' },
     { label: 'Vật lí', value: 'li', icon: 'lucide:atom', prefixClass: 'text-fg-purple' },
     {
@@ -320,8 +320,8 @@ export class SelectDocComponent {
     { label: 'Ngữ văn', value: 'van', icon: 'lucide:book-open', prefixClass: 'text-fg-warning' },
   ];
 
-  readonly lopCoMa = signal<string[]>(['12a1']);
-  readonly dsLopCoMa = [
+  readonly prefixedClasses = signal<string[]>(['12a1']);
+  readonly prefixedClassOptions = [
     { label: 'Chuyên Toán', value: '12a1', prefix: '12A1' },
     { label: 'Chuyên Lí', value: '12a2', prefix: '12A2' },
     { label: 'Chuyên Văn', value: '12d1', prefix: '12D1' },
@@ -329,35 +329,35 @@ export class SelectDocComponent {
   ];
 
   // ── 12. Ô tìm trong panel ────────────────────────────────────────
-  readonly monTimPanel = signal<string>('toan');
+  readonly panelSearchSubject = signal<string>('toan');
 
-  readonly monLocIcon = signal<string>('');
-  readonly monLocChu = signal<string>('');
+  readonly filterIconSubject = signal<string>('');
+  readonly filterPrefixSubject = signal<string>('');
 
   // ── 13. Nhãn cố định trên ô đóng ─────────────────────────────────
-  readonly khoiDaChon = signal<string>('10');
-  readonly dsKhoi = [
+  readonly selectedGrade = signal<string>('10');
+  readonly gradeOptions = [
     { label: 'Khối 10', value: '10' },
     { label: 'Khối 11', value: '11' },
     { label: 'Khối 12', value: '12' },
   ];
 
-  readonly ngayThi = signal<string>('');
-  readonly dsNgay = [
+  readonly examDate = signal<string>('');
+  readonly dateOptions = [
     { label: '12/09/2026', value: '2026-09-12' },
     { label: '13/09/2026', value: '2026-09-13' },
     { label: '14/09/2026', value: '2026-09-14' },
   ];
 
-  readonly nguoiPhuTrach = signal<string>('');
-  readonly dsNguoi = [
+  readonly assignee = signal<string>('');
+  readonly peopleOptions = [
     { label: 'Ngô Hoàng Giang', value: 'giang' },
     { label: 'Trần Minh Nhật', value: 'nhat' },
     { label: 'Lê Hoàng Lan', value: 'lan' },
   ];
 
-  readonly khoiCoTim = signal<string>('10');
-  readonly dsKhoiDai = [
+  readonly searchableGrade = signal<string>('10');
+  readonly longGradeOptions = [
     { label: 'Khối 10', value: '10' },
     { label: 'Khối 11', value: '11' },
     { label: 'Khối 12', value: '12' },
@@ -367,54 +367,54 @@ export class SelectDocComponent {
     { label: 'IELTS', value: 'ielts' },
     { label: 'TOEIC', value: 'toeic' },
   ];
-  readonly gvCoTim = signal<string>('giang');
+  readonly searchableTeacher = signal<string>('giang');
 
   // ── 14. Theo dõi sự kiện ─────────────────────────────────────────
-  readonly monTheoDoi = signal<string>('');
-  readonly nhatKy = signal<string[]>([]);
+  readonly trackedSubject = signal<string>('');
+  readonly eventLog = signal<string[]>([]);
 
-  ghiNhatKy(ten: string, data?: unknown): void {
+  logEvent(ten: string, data?: unknown): void {
     const gio = new Date().toLocaleTimeString('vi-VN');
     const mo = data === undefined ? '' : ` → ${JSON.stringify(data)}`;
-    this.nhatKy.update((ds) => [`${gio}  (${ten})${mo}`, ...ds].slice(0, 6));
+    this.eventLog.update((ds) => [`${gio}  (${ten})${mo}`, ...ds].slice(0, 6));
   }
 
   // ── 15. Giá trị set trước khi options tải xong (race condition) ──
   private readonly destroyRef = inject(DestroyRef);
-  private timerDeThi?: ReturnType<typeof setTimeout>;
+  private examTimer?: ReturnType<typeof setTimeout>;
 
   /**
    * Model có sẵn `deThi: '2'` NGAY từ đầu — mô phỏng giáo viên mở lại bài
    * làm của học sinh trước khi danh sách đề thi tải xong từ máy chủ.
    */
-  readonly deThiModel = signal({ deThi: '2' });
-  readonly deThiForm = form(this.deThiModel);
-  readonly dsDeThiAsync = signal<{ label: string; value: string }[]>([]);
-  readonly dangTaiDeThi = signal(false);
+  readonly examModel = signal({ deThi: '2' });
+  readonly examForm = form(this.examModel);
+  readonly asyncExamOptions = signal<{ label: string; value: string }[]>([]);
+  readonly examLoading = signal(false);
 
   constructor() {
-    this.taiDeThi();
-    this.destroyRef.onDestroy(() => clearTimeout(this.timerDeThi));
+    this.loadExams();
+    this.destroyRef.onDestroy(() => clearTimeout(this.examTimer));
   }
 
   /**
    * Giả lập gọi API trả `options` SAU khi giá trị form đã có sẵn. Trong lúc
-   * `dsDeThiAsync` còn rỗng, `getDisplayLabel('2')` không tìm thấy mục khớp
+   * `asyncExamOptions` còn rỗng, `getDisplayLabel('2')` không tìm thấy mục khớp
    * nên ô đóng hiện giá trị THÔ `2`. Khi options về, `singleLabel` — một
    * `computed()` đọc lại `options()` — tự tính lại, không cần đụng gì vào
    * `formField`.
    */
-  taiDeThi(): void {
-    clearTimeout(this.timerDeThi);
-    this.dsDeThiAsync.set([]);
-    this.dangTaiDeThi.set(true);
-    this.timerDeThi = setTimeout(() => {
-      this.dsDeThiAsync.set([
+  loadExams(): void {
+    clearTimeout(this.examTimer);
+    this.asyncExamOptions.set([]);
+    this.examLoading.set(true);
+    this.examTimer = setTimeout(() => {
+      this.asyncExamOptions.set([
         { label: 'Đề thi thử THPT lần 1', value: '1' },
         { label: 'Đề thi thử THPT lần 2', value: '2' },
         { label: 'Đề thi thử ĐGNL lần 1', value: '3' },
       ]);
-      this.dangTaiDeThi.set(false);
+      this.examLoading.set(false);
     }, 1500);
   }
 
@@ -929,6 +929,13 @@ taiDeThi(): void {
       type: 'number',
       default: '4',
       description: 'Số dòng dựng thừa trên/dưới vùng nhìn, để cuộn không thấy khoảng trắng.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên trợ năng khi KHÔNG có `label`. Có `label` thì combobox đã trỏ vào nhãn bằng `aria-labelledby`.',
     },
   ];
 

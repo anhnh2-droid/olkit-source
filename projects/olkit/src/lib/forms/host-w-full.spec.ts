@@ -24,7 +24,7 @@ import { OlTimepicker } from './timepicker/timepicker.component';
  * 818px).
  */
 describe('họ form — host luôn block w-full', () => {
-  const HO = [
+  const FORM_FAMILY = [
     ['ol-input', OlInput],
     ['ol-select', OlSelect],
     ['ol-textarea', OlTextarea],
@@ -33,7 +33,7 @@ describe('họ form — host luôn block w-full', () => {
     ['ol-timepicker', OlTimepicker],
   ] as const;
 
-  it.each(HO)('%s: host mang class block và w-full', (_ten, Comp) => {
+  it.each(FORM_FAMILY)('%s: host mang class block và w-full', (_name, Comp) => {
     const f = TestBed.createComponent(Comp as never);
     f.detectChanges();
     const cls = [...(f.nativeElement as HTMLElement).classList];
@@ -56,7 +56,7 @@ describe('Họ form — thang cỡ đồng bộ Figma, `md` là bí danh của `
    *
    * Xem BUG-011.
    */
-  const CAC_LOAI = [
+  const ALIAS_COMPONENTS = [
     ['ol-select', OlSelect],
     ['ol-file-input', OlFileInput],
     ['ol-autocomplete', OlAutocomplete],
@@ -68,8 +68,8 @@ describe('Họ form — thang cỡ đồng bộ Figma, `md` là bí danh của `
    * lần `createComponent`, nên so nguyên `innerHTML` là luôn khác dù class
    * giống hệt — đúng bẫy đã mắc ở lượt đầu viết spec này.
    */
-  const lopVoi = (loai: never, size: string) => {
-    const f = TestBed.createComponent(loai);
+  const domAtSize = (comp: never, size: string) => {
+    const f = TestBed.createComponent(comp);
     f.componentRef.setInput('size', size);
     f.detectChanges();
     return (f.nativeElement as HTMLElement).innerHTML.replace(
@@ -81,14 +81,14 @@ describe('Họ form — thang cỡ đồng bộ Figma, `md` là bí danh của `
   it('ĐỐI CHỨNG DƯƠNG: đổi cỡ THẬT SỰ làm đổi DOM', () => {
     // Thiếu mục này thì một cài đặt bỏ qua `size` hoàn toàn cũng làm mục dưới
     // xanh — vì `sm` và `base` khi đó cũng "giống nhau".
-    for (const [ten, loai] of CAC_LOAI) {
-      expect(lopVoi(loai as never, 'sm'), ten).not.toBe(lopVoi(loai as never, 'lg'));
+    for (const [name, comp] of ALIAS_COMPONENTS) {
+      expect(domAtSize(comp as never, 'sm'), name).not.toBe(domAtSize(comp as never, 'lg'));
     }
   });
 
   it('`md` cho ra DOM y hệt `base` ở cả ba component', () => {
-    for (const [ten, loai] of CAC_LOAI) {
-      expect(lopVoi(loai as never, 'md'), ten).toBe(lopVoi(loai as never, 'base'));
+    for (const [name, comp] of ALIAS_COMPONENTS) {
+      expect(domAtSize(comp as never, 'md'), name).toBe(domAtSize(comp as never, 'base'));
     }
   });
 });

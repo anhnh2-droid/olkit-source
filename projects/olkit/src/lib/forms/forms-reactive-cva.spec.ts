@@ -40,15 +40,15 @@ import { OlIcon } from '../icon/icon.component';
   standalone: true,
   imports: [ReactiveFormsModule, OlInput, OlTextarea, OlTagInput],
   template: `
-    <ol-input [formControl]="oInput" />
-    <ol-textarea [formControl]="oTextarea" />
-    <ol-tag-input [formControl]="oTags" />
+    <ol-input [formControl]="inputCtrl" />
+    <ol-textarea [formControl]="textareaCtrl" />
+    <ol-tag-input [formControl]="tagsCtrl" />
   `,
 })
 class Host {
-  oInput = new FormControl('');
-  oTextarea = new FormControl('');
-  oTags = new FormControl<string[]>([]);
+  inputCtrl = new FormControl('');
+  textareaCtrl = new FormControl('');
+  tagsCtrl = new FormControl<string[]>([]);
 }
 
 describe('forms — gắn được với Reactive Forms', () => {
@@ -73,9 +73,9 @@ describe('forms — gắn được với Reactive Forms', () => {
   });
 
   it('form ghi giá trị XUỐNG component (writeValue)', () => {
-    h.oInput.setValue('xin chào');
-    h.oTextarea.setValue('nội dung dài');
-    h.oTags.setValue(['toan', 'ly']);
+    h.inputCtrl.setValue('xin chào');
+    h.textareaCtrl.setValue('nội dung dài');
+    h.tagsCtrl.setValue(['toan', 'ly']);
     f.detectChanges();
 
     const inp = f.debugElement.children[0].componentInstance as OlInput;
@@ -90,7 +90,7 @@ describe('forms — gắn được với Reactive Forms', () => {
     const tg = f.debugElement.children[2].componentInstance as OlTagInput;
     tg.tags.set(['van']);
     f.detectChanges();
-    expect(h.oTags.value).toEqual(['van']);
+    expect(h.tagsCtrl.value).toEqual(['van']);
   });
 
   /**
@@ -98,9 +98,9 @@ describe('forms — gắn được với Reactive Forms', () => {
    * control mà component không hay biết — ô vẫn gõ được.
    */
   it('form khoá control thì component disabled theo', () => {
-    h.oInput.disable();
-    h.oTextarea.disable();
-    h.oTags.disable();
+    h.inputCtrl.disable();
+    h.textareaCtrl.disable();
+    h.tagsCtrl.disable();
     f.detectChanges();
 
     const inp = f.debugElement.children[0].componentInstance as OlInput;
@@ -110,14 +110,14 @@ describe('forms — gắn được với Reactive Forms', () => {
     expect(ta.disabled()).toBe(true);
     expect(tg.disabled()).toBe(true);
 
-    h.oInput.enable();
+    h.inputCtrl.enable();
     f.detectChanges();
     expect(inp.disabled()).toBe(false);
   });
 
   it('writeValue(null) không làm vỡ — về giá trị rỗng', () => {
-    h.oInput.setValue(null);
-    h.oTags.setValue(null);
+    h.inputCtrl.setValue(null);
+    h.tagsCtrl.setValue(null);
     f.detectChanges();
     const inp = f.debugElement.children[0].componentInstance as OlInput;
     const tg = f.debugElement.children[2].componentInstance as OlTagInput;
@@ -127,7 +127,7 @@ describe('forms — gắn được với Reactive Forms', () => {
 });
 
 describe('forms — tên đọc được và con trỏ khi disabled', () => {
-  const dung = <T>(t: new () => T, props: Record<string, unknown> = {}) => {
+  const build = <T>(t: new () => T, props: Record<string, unknown> = {}) => {
     TestBed.configureTestingModule({ imports: [t as never] });
     const f = TestBed.createComponent(t);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
@@ -136,34 +136,34 @@ describe('forms — tên đọc được và con trỏ khi disabled', () => {
   };
 
   it('MỖI ô OTP có aria-label riêng, chỉ ô ĐẦU mang id', () => {
-    const el = dung(OlOtpInput, { length: 4 });
-    const os = [...el.querySelectorAll('input')];
-    expect(os.length).toBe(4); // đối chứng dương
+    const el = build(OlOtpInput, { length: 4 });
+    const otpBoxes = [...el.querySelectorAll('input')];
+    expect(otpBoxes.length).toBe(4); // đối chứng dương
 
-    for (let i = 0; i < os.length; i++) {
-      expect(os[i].getAttribute('aria-label')).toBe(`Ký tự thứ ${i + 1} trên 4`);
+    for (let i = 0; i < otpBoxes.length; i++) {
+      expect(otpBoxes[i].getAttribute('aria-label')).toBe(`Ký tự thứ ${i + 1} trên 4`);
     }
     // id trùng nhau ở nhiều ô là HTML hỏng
-    expect(os[0].getAttribute('id')).toBeTruthy();
-    for (let i = 1; i < os.length; i++) {
-      expect(os[i].getAttribute('id')).toBeNull();
+    expect(otpBoxes[0].getAttribute('id')).toBeTruthy();
+    for (let i = 1; i < otpBoxes.length; i++) {
+      expect(otpBoxes[i].getAttribute('id')).toBeNull();
     }
   });
 
   it('ol-range: thanh trượt có con trỏ cấm khi disabled', () => {
-    const el = dung(OlRange);
+    const el = build(OlRange);
     for (const i of el.querySelectorAll('input[type=range]')) {
       expect([...i.classList]).toContain('disabled:cursor-not-allowed');
     }
   });
 
   it('ol-rich-text-editor: nút thanh công cụ có con trỏ cấm khi disabled', () => {
-    const el = dung(OlRichTextEditor);
-    const nut = [...el.querySelectorAll('button')].filter((b) =>
+    const el = build(OlRichTextEditor);
+    const buttons = [...el.querySelectorAll('button')].filter((b) =>
       [...b.classList].some((c) => c.startsWith('disabled:')),
     );
-    expect(nut.length).toBeGreaterThan(0); // đối chứng dương
-    for (const b of nut) {
+    expect(buttons.length).toBeGreaterThan(0); // đối chứng dương
+    for (const b of buttons) {
       expect([...b.classList]).toContain('disabled:cursor-not-allowed');
     }
   });
@@ -190,19 +190,19 @@ describe('forms — tên đọc được và con trỏ khi disabled', () => {
     OlToggleInput,
   ],
   template: `
-    <ol-checkbox-radio-form [formControl]="oCard" label="Thẻ" />
-    <ol-input-counter [formControl]="oDem" />
-    <ol-otp-input [formControl]="oOtp" />
-    <ol-rich-text-editor [formControl]="oRte" />
-    <ol-toggle-input [formControl]="oToggle" label="Bật" />
+    <ol-checkbox-radio-form [formControl]="cardCtrl" label="Thẻ" />
+    <ol-input-counter [formControl]="counterCtrl" />
+    <ol-otp-input [formControl]="otpCtrl" />
+    <ol-rich-text-editor [formControl]="rteCtrl" />
+    <ol-toggle-input [formControl]="toggleCtrl" label="Bật" />
   `,
 })
 class Host2 {
-  oCard = new FormControl(false);
-  oDem = new FormControl(0);
-  oOtp = new FormControl('');
-  oRte = new FormControl('');
-  oToggle = new FormControl(false);
+  cardCtrl = new FormControl(false);
+  counterCtrl = new FormControl(0);
+  otpCtrl = new FormControl('');
+  rteCtrl = new FormControl('');
+  toggleCtrl = new FormControl(false);
 }
 
 describe('forms — 5 component còn lại cũng gắn được Reactive Forms', () => {
@@ -244,7 +244,7 @@ describe('forms — 5 component còn lại cũng gắn được Reactive Forms',
   it('cả 5 component TỰ đăng ký NG_VALUE_ACCESSOR', () => {
     // Angular biên dịch `providers` thành HÀM `providersResolver`, không giữ
     // mảng gốc — đọc `ɵcmp.providers` ra `undefined` (đã đo bằng probe riêng).
-    const coProvider = (t: unknown) =>
+    const hasProvider = (t: unknown) =>
       typeof (t as { ɵcmp?: { providersResolver?: unknown } }).ɵcmp?.providersResolver ===
       'function';
     for (const t of [
@@ -254,42 +254,42 @@ describe('forms — 5 component còn lại cũng gắn được Reactive Forms',
       OlRichTextEditor,
       OlToggleInput,
     ]) {
-      expect(coProvider(t)).toBe(true);
+      expect(hasProvider(t)).toBe(true);
     }
     // ĐỐI CHỨNG ÂM ngay trong test: component không khai `providers` -> false
-    expect(coProvider(OlIcon)).toBe(false);
+    expect(hasProvider(OlIcon)).toBe(false);
   });
 
   it('form ghi giá trị XUỐNG cả 5', () => {
-    h.oCard.setValue(true);
-    h.oDem.setValue(7);
-    h.oOtp.setValue('123456');
-    h.oRte.setValue('nội dung');
-    h.oToggle.setValue(true);
+    h.cardCtrl.setValue(true);
+    h.counterCtrl.setValue(7);
+    h.otpCtrl.setValue('123456');
+    h.rteCtrl.setValue('nội dung');
+    h.toggleCtrl.setValue(true);
     f.detectChanges();
 
-    const [card, dem, otp, rte, tg] = f.debugElement.children.map((c) => c.componentInstance);
+    const [card, counter, otp, rte, tg] = f.debugElement.children.map((c) => c.componentInstance);
     expect((card as OlCheckboxRadioForm).checked()).toBe(true);
-    expect((dem as OlInputCounter).value()).toBe(7);
+    expect((counter as OlInputCounter).value()).toBe(7);
     expect((otp as OlOtpInput).value()).toBe('123456');
     expect((rte as OlRichTextEditor).value()).toBe('nội dung');
     expect((tg as OlToggleInput).checked()).toBe(true);
   });
 
   it('component đẩy giá trị LÊN form', () => {
-    const dem = f.debugElement.children[1].componentInstance as OlInputCounter;
-    dem.value.set(42);
+    const counter = f.debugElement.children[1].componentInstance as OlInputCounter;
+    counter.value.set(42);
     f.detectChanges();
-    expect(h.oDem.value).toBe(42);
+    expect(h.counterCtrl.value).toBe(42);
 
     const tg = f.debugElement.children[4].componentInstance as OlToggleInput;
     tg.checked.set(true);
     f.detectChanges();
-    expect(h.oToggle.value).toBe(true);
+    expect(h.toggleCtrl.value).toBe(true);
   });
 
   it('form khoá control thì cả 5 disabled theo', () => {
-    for (const c of [h.oCard, h.oDem, h.oOtp, h.oRte, h.oToggle]) c.disable();
+    for (const c of [h.cardCtrl, h.counterCtrl, h.otpCtrl, h.rteCtrl, h.toggleCtrl]) c.disable();
     f.detectChanges();
     for (const c of f.debugElement.children) {
       expect((c.componentInstance as { disabled: () => boolean }).disabled()).toBe(true);

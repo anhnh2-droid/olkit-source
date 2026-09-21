@@ -13,15 +13,15 @@ import { OlSidebar } from './sidebar.component';
  * chảy ngược ra ngoài.
  */
 describe('OlSidebar', () => {
-  const dung = (dat: Record<string, unknown> = {}) => {
+  const build = (inputs: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlSidebar);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('toggle() lật trạng thái thu gọn', () => {
-    const f = dung();
+    const f = build();
     expect(f.componentInstance.collapsed()).toBe(false);
     f.componentInstance.toggle();
     expect(f.componentInstance.collapsed()).toBe(true);
@@ -30,7 +30,7 @@ describe('OlSidebar', () => {
   });
 
   it('collapsible=false thì toggle() NUỐT, không đổi trạng thái', () => {
-    const f = dung({ collapsible: false });
+    const f = build({ collapsible: false });
     f.componentInstance.toggle();
     expect(f.componentInstance.collapsed()).toBe(false);
     // ĐỐI CHỨNG DƯƠNG: bật lại thì toggle chạy bình thường
@@ -40,7 +40,7 @@ describe('OlSidebar', () => {
   });
 
   it('width và collapsedWidth đổi bề rộng thật theo trạng thái', () => {
-    const f = dung({ width: '300px', collapsedWidth: '60px' });
+    const f = build({ width: '300px', collapsedWidth: '60px' });
     const el = (f.nativeElement as HTMLElement).firstElementChild as HTMLElement;
     expect(el.style.width).toBe('300px');
     f.componentInstance.collapsed.set(true);
@@ -49,7 +49,7 @@ describe('OlSidebar', () => {
   });
 
   it('bordered=false thì bỏ đường viền phải', () => {
-    expect(dung({ bordered: true }).componentInstance.sidebarClasses()).toContain('border-r');
-    expect(dung({ bordered: false }).componentInstance.sidebarClasses()).not.toContain('border-r');
+    expect(build({ bordered: true }).componentInstance.sidebarClasses()).toContain('border-r');
+    expect(build({ bordered: false }).componentInstance.sidebarClasses()).not.toContain('border-r');
   });
 });

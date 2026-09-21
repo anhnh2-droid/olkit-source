@@ -80,6 +80,7 @@
     <input
       [id]="inputId()"
       [attr.aria-invalid]="ariaInvalid()"
+      [attr.aria-label]="ariaLabel() || null"
       [attr.aria-describedby]="describedBy()"
       [attr.aria-required]="required() ? 'true' : null"
       [type]="type()"
@@ -88,7 +89,7 @@
       [placeholder]="placeholder()"
       [ngModel]="value()"
       (ngModelChange)="phatThayDoi($event)"
-      (blur)="danhDauCham()"
+      (blur)="markTouched()"
       class="block w-full h-full bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal"
       [class]="paddingClasses()"
       [class.text-sm]="size() === 'sm' || size() === 'base'"

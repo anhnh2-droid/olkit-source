@@ -56,13 +56,13 @@ describe('OlButtonGroup dọc — mọi nút rộng bằng nhau', () => {
     f.detectChanges();
   });
 
-  const nhom = () => [...el.querySelectorAll('ol-button-group')] as HTMLElement[];
-  const doc = () => nhom()[0];
-  const ngang = () => nhom()[1];
+  const groups = () => [...el.querySelectorAll('ol-button-group')] as HTMLElement[];
+  const verticalGroup = () => groups()[0];
+  const horizontalGroup = () => groups()[1];
 
   it('đối chứng dương: dựng đủ 2 nhóm, mỗi nhóm 2 nút', () => {
-    expect(nhom().length).toBe(2);
-    for (const g of nhom()) expect(g.querySelectorAll('button').length).toBe(2);
+    expect(groups().length).toBe(2);
+    for (const g of groups()) expect(g.querySelectorAll('button').length).toBe(2);
   });
 
   /**
@@ -71,11 +71,11 @@ describe('OlButtonGroup dọc — mọi nút rộng bằng nhau', () => {
    * đầu file.
    */
   it('nhóm dọc có items-stretch — thẻ bọc kéo hết bề rộng', () => {
-    expect([...doc().classList]).toContain('items-stretch');
+    expect([...verticalGroup().classList]).toContain('items-stretch');
   });
 
   it('nhóm dọc ép `<button>` bên trong w-full — thiếu là vẫn lệch', () => {
-    expect([...doc().classList]).toContain('[&>ol-button>button]:w-full');
+    expect([...verticalGroup().classList]).toContain('[&>ol-button>button]:w-full');
   });
 
   /**
@@ -83,7 +83,7 @@ describe('OlButtonGroup dọc — mọi nút rộng bằng nhau', () => {
    * đếm phần tử vẫn xanh — chỉ đo px trên trình duyệt mới thấy.
    */
   it('BẪY: luật w-full KHÔNG mang `!` — nút chỉ icon phải giữ w-9', () => {
-    const cls = [...doc().classList];
+    const cls = [...verticalGroup().classList];
     expect(cls).not.toContain('[&>ol-button>button]:w-full!');
     expect(cls.some((c) => c.startsWith('[&>ol-button>button]:w-full') && c.endsWith('!'))).toBe(
       false,
@@ -91,13 +91,13 @@ describe('OlButtonGroup dọc — mọi nút rộng bằng nhau', () => {
   });
 
   it('nhóm NGANG không nhận hai luật đó — nút ngang phải co theo chữ', () => {
-    const cls = [...ngang().classList];
+    const cls = [...horizontalGroup().classList];
     expect(cls).not.toContain('items-stretch');
     expect(cls).not.toContain('[&>ol-button>button]:w-full');
   });
 
   it('nhóm dọc vẫn giữ flex-col và khoảng chồng viền', () => {
-    const cls = [...doc().classList];
+    const cls = [...verticalGroup().classList];
     expect(cls).toContain('flex-col');
     expect(cls).toContain('-space-y-px');
   });

@@ -8,7 +8,7 @@
  * Hai đợt đã bắt:
  *
  *   7 mặc định `input()`   'Start date' · 'From' · 'Drawer' · 'Floating label'…
- *                          (khoá bằng spec `chuoi-mac-dinh-tieng-viet.spec.ts`)
+ *                          (khoá bằng spec `default-strings-vietnamese.spec.ts`)
  *  15 attribute template   aria-label="Remove avatar" · "Previous Month" ·
  *                          "Pagination" · alt="Avatar"… Trình đọc màn hình đọc
  *                          tiếng Anh giữa giao diện Việt, và KHÔNG phép đo DOM

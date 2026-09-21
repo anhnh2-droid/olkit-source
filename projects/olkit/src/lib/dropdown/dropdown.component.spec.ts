@@ -15,12 +15,12 @@ describe('OlDropdown — kiểu context', () => {
   let fixture: ComponentFixture<OlDropdown>;
   let el: HTMLElement;
 
-  const moc = () => el.querySelector('[aria-hidden=true]') as HTMLElement | null;
+  const cursorAnchor = () => el.querySelector('[aria-hidden=true]') as HTMLElement | null;
   const setInputs = (props: Record<string, unknown>) => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
-  const chuotPhai = (x: number, y: number) => {
+  const rightClickAt = (x: number, y: number) => {
     const ev = new MouseEvent('contextmenu', { clientX: x, clientY: y, cancelable: true });
     fixture.componentInstance.onContextMenu(ev);
     fixture.detectChanges();
@@ -36,13 +36,13 @@ describe('OlDropdown — kiểu context', () => {
 
   it('kiểu mặc định vẫn là click, KHÔNG dựng mốc con trỏ', () => {
     expect(fixture.componentInstance.trigger()).toBe('click');
-    expect(moc()).toBeNull();
+    expect(cursorAnchor()).toBeNull();
   });
 
   it('kiểu context dựng mốc ẩn 0×0, không ăn chuột', () => {
     setInputs({ trigger: 'context' });
 
-    const m = moc();
+    const m = cursorAnchor();
     expect(m).not.toBeNull();
     expect([...m!.classList]).toEqual(
       expect.arrayContaining(['fixed', 'h-0', 'w-0', 'pointer-events-none']),
@@ -52,18 +52,18 @@ describe('OlDropdown — kiểu context', () => {
   it('chuột phải mở menu và dời mốc tới đúng toạ độ', () => {
     setInputs({ trigger: 'context' });
 
-    chuotPhai(120, 340);
+    rightClickAt(120, 340);
 
     expect(fixture.componentInstance.isOpen()).toBe(true);
     expect(fixture.componentInstance.cursorX()).toBe(120);
     expect(fixture.componentInstance.cursorY()).toBe(340);
-    expect(moc()!.style.left).toBe('120px');
-    expect(moc()!.style.top).toBe('340px');
+    expect(cursorAnchor()!.style.left).toBe('120px');
+    expect(cursorAnchor()!.style.top).toBe('340px');
   });
 
   it('chặn menu mặc định của trình duyệt, nếu không hai menu chồng nhau', () => {
     setInputs({ trigger: 'context' });
-    const ev = chuotPhai(10, 10);
+    const ev = rightClickAt(10, 10);
     expect(ev.defaultPrevented).toBe(true);
   });
 
@@ -71,10 +71,10 @@ describe('OlDropdown — kiểu context', () => {
   it('bấm chuột phải chỗ khác khi đang mở thì menu dời theo, vẫn mở', () => {
     setInputs({ trigger: 'context' });
 
-    chuotPhai(50, 50);
+    rightClickAt(50, 50);
     expect(fixture.componentInstance.isOpen()).toBe(true);
 
-    chuotPhai(300, 200);
+    rightClickAt(300, 200);
     expect(fixture.componentInstance.isOpen()).toBe(true);
     expect(fixture.componentInstance.cursorX()).toBe(300);
     expect(fixture.componentInstance.cursorY()).toBe(200);
@@ -97,12 +97,12 @@ describe('OlDropdown — kiểu context', () => {
 
   it('disabled thì chuột phải không mở', () => {
     setInputs({ trigger: 'context', disabled: true });
-    chuotPhai(10, 10);
+    rightClickAt(10, 10);
     expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
   it('kiểu click bỏ qua chuột phải hoàn toàn', () => {
-    const ev = chuotPhai(10, 10);
+    const ev = rightClickAt(10, 10);
     expect(fixture.componentInstance.isOpen()).toBe(false);
     expect(ev.defaultPrevented).toBe(false);
   });

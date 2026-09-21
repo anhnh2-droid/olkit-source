@@ -35,21 +35,21 @@
   </ol-drawer>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ngăn kéo trượt từ một cạnh màn hình, phủ lên nội dung nhưng giữ ngữ cảnh phía sau."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ngăn kéo trượt từ một cạnh màn hình, phủ lên nội dung nhưng giữ ngữ cảnh phía sau."
+  [useWhen]="[
     'Bộ lọc, cài đặt, giỏ hàng — nội dung dài cần cuộn',
     'Menu điều hướng trên màn hình hẹp',
     'Xem chi tiết một mục mà không rời danh sách',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ cần một câu hỏi có/không',
     'Nội dung rất ngắn, một hai dòng',
     'Người dùng cần so sánh với nội dung phía sau',
   ]"
-  [dungThay]="[
-    { ten: 'Modal', duong: '/modal', vi: 'xác nhận ngắn, buộc trả lời' },
-    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn neo vào phần tử' },
+  [alternatives]="[
+    { label: 'Modal', route: '/modal', reason: 'xác nhận ngắn, buộc trả lời' },
+    { label: 'Popover', route: '/popover', reason: 'nội dung ngắn neo vào phần tử' },
   ]"
 />
 
@@ -133,7 +133,7 @@
 <app-doc-example
   title="3. Đủ ba phần: đầu, thân, chân"
   description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma."
-  [htmlCode]="dayDuHtml"
+  [htmlCode]="fullExampleHtml"
 >
   <ol-button color="brand" (btnClick)="fullOpen.set(true)">Giao bài tập</ol-button>
 

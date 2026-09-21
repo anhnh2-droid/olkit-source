@@ -343,9 +343,9 @@ export class LayoutComponent {
     if (typeof window !== 'undefined' && window.matchMedia) {
       const mq = window.matchMedia('(min-width: 48rem)');
       this.desktop.set(mq.matches);
-      const doi = (e: MediaQueryListEvent) => this.desktop.set(e.matches);
-      mq.addEventListener('change', doi);
-      this.destroyRef.onDestroy(() => mq.removeEventListener('change', doi));
+      const onChange = (e: MediaQueryListEvent) => this.desktop.set(e.matches);
+      mq.addEventListener('change', onChange);
+      this.destroyRef.onDestroy(() => mq.removeEventListener('change', onChange));
     }
 
     this.router.events

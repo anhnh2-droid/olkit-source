@@ -57,11 +57,11 @@ for (const truong of ['style', 'main', 'module', 'types']) {
 }
 
 // 5. Tài liệu dạy đường dẫn nào thì đường dẫn đó phải tồn tại
-const BAT_DAU = path.join(__dirname, '..', 'src/app/modules/docs/bat-dau-doc');
-if (fs.existsSync(BAT_DAU)) {
+const GETTING_STARTED = path.join(__dirname, '..', 'src/app/modules/docs/getting-started-doc');
+if (fs.existsSync(GETTING_STARTED)) {
   const noi = fs
-    .readdirSync(BAT_DAU)
-    .map((f) => fs.readFileSync(path.join(BAT_DAU, f), 'utf8'))
+    .readdirSync(GETTING_STARTED)
+    .map((f) => fs.readFileSync(path.join(GETTING_STARTED, f), 'utf8'))
     .join('\n');
   for (const m of noi.matchAll(/@edmicro\/olkit\/([\w./-]+)/g)) {
     if (!co(m[1])) loi.push(`  tài liệu dạy "@edmicro/olkit/${m[1]}" nhưng gói KHÔNG có`);

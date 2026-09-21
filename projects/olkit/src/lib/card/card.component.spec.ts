@@ -52,18 +52,23 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
   for (const [variants, expected] of Object.entries(EXPECTED)) {
     it(`variant=${variants} mang đúng MỘT class nền: ${expected}`, () => {
       setInputs({ variant: variants as CardVariant });
-      expect({ variants, nen: currentBackgrounds() }).toEqual({ variants, nen: [expected] });
+      expect({ variants, backgrounds: currentBackgrounds() }).toEqual({
+        variants,
+        backgrounds: [expected],
+      });
     });
   }
 
   it('input selected=true cho nền brand giống variant="selected"', () => {
     setInputs({ selected: true });
-    expect({ nen: currentBackgrounds() }).toEqual({ nen: ['bg-brand-softer'] });
+    expect({ backgrounds: currentBackgrounds() }).toEqual({ backgrounds: ['bg-brand-softer'] });
   });
 
   it('input disabled=true cho nền xám giống variant="disabled"', () => {
     setInputs({ disabled: true });
-    expect({ nen: currentBackgrounds() }).toEqual({ nen: ['bg-neutral-secondary'] });
+    expect({ backgrounds: currentBackgrounds() }).toEqual({
+      backgrounds: ['bg-neutral-secondary'],
+    });
   });
 
   it('không bao giờ có hai class nền cùng lúc ở mọi tổ hợp', () => {
@@ -80,7 +85,12 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
         for (const off of [false, true]) {
           setInputs({ variant: v, selected: selected, disabled: off });
           const found = currentBackgrounds();
-          expect({ v, selected, off, soNen: found.length }).toEqual({ v, selected, off, soNen: 1 });
+          expect({ v, selected, off, backgroundCount: found.length }).toEqual({
+            v,
+            selected,
+            off,
+            backgroundCount: 1,
+          });
         }
       }
     }
@@ -92,7 +102,7 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
       const rawColors = classes().match(
         /(?<![a-z0-9-])(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}(?![a-z0-9-])/g,
       );
-      expect({ v, mauTho: rawColors ?? [] }).toEqual({ v, mauTho: [] });
+      expect({ v, rawColorNames: rawColors ?? [] }).toEqual({ v, rawColorNames: [] });
     }
   });
 
@@ -116,7 +126,7 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
    */
   describe('rounded: sáu giá trị, không binding nào bị đè', () => {
     it('mỗi giá trị sinh đúng một class bo góc và không mất giá trị nào', () => {
-      const co: Record<string, string> = {
+      const expectedRadii: Record<string, string> = {
         none: 'rounded-none',
         sm: 'rounded-sm',
         md: 'rounded-md',
@@ -131,13 +141,13 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
       setInputs({ rounded: 'sm' });
       expect(classes()).not.toBe(a);
 
-      const thieu: string[] = [];
-      for (const [gt, cls] of Object.entries(co)) {
-        setInputs({ rounded: gt });
+      const missing: string[] = [];
+      for (const [value, cls] of Object.entries(expectedRadii)) {
+        setInputs({ rounded: value });
         const c = classes().split(/\s+/);
-        if (!c.includes(cls)) thieu.push(`${gt} -> thiếu ${cls}`);
+        if (!c.includes(cls)) missing.push(`${value} -> thiếu ${cls}`);
       }
-      expect(thieu).toEqual([]);
+      expect(missing).toEqual([]);
     });
 
     it('mặc định (xl) vẫn có bo góc', () => {
@@ -181,11 +191,13 @@ describe('OlCard — nền loại trừ theo biến thể', () => {
     });
 
     it('sáu variant cho ra sáu tập class khác nhau', () => {
-      const tap = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'].map((v) => {
-        setInputs({ variant: v, shadow: 'md' });
-        return classes();
-      });
-      expect(new Set(tap).size).toBe(6);
+      const classSets = ['default', 'flat', 'outline', 'interactive', 'selected', 'disabled'].map(
+        (v) => {
+          setInputs({ variant: v, shadow: 'md' });
+          return classes();
+        },
+      );
+      expect(new Set(classSets).size).toBe(6);
     });
   });
 });

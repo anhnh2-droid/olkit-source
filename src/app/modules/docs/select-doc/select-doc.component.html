@@ -58,30 +58,30 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chọn giá trị từ một danh sách đã biết trước."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chọn giá trị từ một danh sách đã biết trước."
+  [useWhen]="[
     'Danh sách từ 5 mục trở lên, người dùng cần xem hết mới chọn',
     'Cần chọn nhiều giá trị và thấy rõ đã chọn những gì',
     'Danh sách hàng trăm đến hàng nghìn mục',
     'Dữ liệu lấy từ API theo từ khoá người dùng gõ',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ 2-3 lựa chọn — dùng ol-radio hoặc ol-toggle-group cho thấy hết một lần',
     'Người dùng cần nhập giá trị TỰ DO chưa có trong danh sách',
     'Chọn ngày, giờ — đã có ol-datepicker và ol-timepicker',
   ]"
-  [dungThay]="[
+  [alternatives]="[
     {
-      ten: 'ol-autocomplete',
-      duong: '/autocomplete',
-      vi: 'Người dùng gõ trước rồi mới xem gợi ý, và có thể nhập giá trị mới',
+      label: 'ol-autocomplete',
+      route: '/autocomplete',
+      reason: 'Người dùng gõ trước rồi mới xem gợi ý, và có thể nhập giá trị mới',
     },
-    { ten: 'ol-radio', duong: '/forms', vi: 'Ít lựa chọn, cần thấy hết cùng lúc' },
+    { label: 'ol-radio', route: '/forms', reason: 'Ít lựa chọn, cần thấy hết cùng lúc' },
     {
-      ten: 'ol-command',
-      duong: '/command',
-      vi: 'Bảng lệnh mở bằng phím tắt, tìm xuyên nhiều loại nội dung',
+      label: 'ol-command',
+      route: '/command',
+      reason: 'Bảng lệnh mở bằng phím tắt, tìm xuyên nhiều loại nội dung',
     },
   ]"
 />
@@ -96,9 +96,9 @@
     <ol-select
       label="Môn học"
       [options]="pgOptions"
-      [(value)]="monHoc"
+      [(value)]="subject"
       placeholder="Chọn môn..."
-      helperText="Đang chọn: {{ monHoc() || '(chưa chọn)' }}"
+      helperText="Đang chọn: {{ subject() || '(chưa chọn)' }}"
     />
   </div>
 </app-doc-example>
@@ -112,12 +112,12 @@
     <ol-select
       label="Các môn đăng ký"
       [options]="pgOptions"
-      [(value)]="nhieuMon"
+      [(value)]="multiSubjects"
       [multiple]="true"
       [maxSelectedItems]="4"
       [hideSelected]="true"
       placeholder="Chọn tối đa 4 môn..."
-      helperText="Đã chọn {{ nhieuMon().length }}/4 môn"
+      helperText="Đã chọn {{ multiSubjects().length }}/4 môn"
     />
   </div>
 </app-doc-example>
@@ -131,9 +131,9 @@
   <div class="max-w-sm">
     <ol-select
       label="Môn theo khối"
-      [options]="dsTheoNhom"
-      [(value)]="monTheoNhom"
-      groupBy="nhom"
+      [options]="groupedSubjectOptions"
+      [(value)]="groupedSubject"
+      groupBy="group"
       placeholder="Chọn môn..."
     />
   </div>
@@ -147,8 +147,8 @@
   <div class="max-w-sm">
     <ol-select
       label="Lớp học"
-      [options]="dsLon"
-      [(value)]="lopDaChon"
+      [options]="largeOptions"
+      [(value)]="selectedClass"
       [virtualScroll]="true"
       [itemHeight]="40"
       [bufferAmount]="4"
@@ -167,13 +167,13 @@
   <div class="max-w-sm">
     <ol-select
       label="Giáo viên phụ trách"
-      [options]="dsGiaoVien()"
-      [(value)]="gvDaChon"
+      [options]="teacherOptions()"
+      [(value)]="selectedTeacher"
       [remoteSearch]="true"
       [minTermLength]="2"
       [debounceMs]="300"
-      [loading]="dangTaiGv()"
-      (search)="timGiaoVien($event)"
+      [loading]="teacherLoading()"
+      (search)="searchTeachers($event)"
       placeholder="Gõ ít nhất 2 ký tự..."
       typeToSearchText="Gõ ít nhất 2 ký tự để tìm..."
       helperText="Thử gõ: giang, nhật, lan, hà, huy, mai"
@@ -187,11 +187,11 @@
   [htmlCode]="modalHtml"
 >
   <div class="flex items-center gap-3">
-    <ol-button color="brand" (btnClick)="moModal.set(true)">Mở modal có ô chọn</ol-button>
-    <span class="text-sm text-body-subtle"> Đã chọn: {{ monTrongModal() || '(chưa chọn)' }} </span>
+    <ol-button color="brand" (btnClick)="modalOpen.set(true)">Mở modal có ô chọn</ol-button>
+    <span class="text-sm text-body-subtle"> Đã chọn: {{ modalSubject() || '(chưa chọn)' }} </span>
   </div>
 
-  <ol-modal [(isOpen)]="moModal" title="Đăng ký môn học" size="sm">
+  <ol-modal [(isOpen)]="modalOpen" title="Đăng ký môn học" size="sm">
     <div class="space-y-4">
       <p class="text-sm text-body">
         Ô chọn dưới đây dùng <code class="text-xs">appendTo="body"</code> nên danh sách thoát ra
@@ -200,7 +200,7 @@
       <ol-select
         label="Môn học"
         [options]="pgOptions"
-        [(value)]="monTrongModal"
+        [(value)]="modalSubject"
         appendTo="body"
         placeholder="Chọn môn..."
       />
@@ -216,8 +216,8 @@
   <div class="max-w-sm">
     <ol-select
       label="Giáo viên phụ trách"
-      [options]="dsGiaoVienDayDu"
-      [(value)]="gvPhuTrach"
+      [options]="teacherDetailOptions"
+      [(value)]="assignedTeachers"
       [multiple]="true"
       placeholder="Chọn giáo viên..."
     >
@@ -248,8 +248,8 @@
   <div class="max-w-sm">
     <ol-select
       label="Thành viên lớp"
-      [options]="dsThanhVien"
-      [(value)]="thanhVien"
+      [options]="memberOptions"
+      [(value)]="members"
       [multiple]="true"
       placeholder="Chọn thành viên..."
       helperText="Chủ nhiệm là thành viên bắt buộc, không gỡ được"
@@ -266,13 +266,13 @@
   <div class="max-w-sm">
     <ol-select
       label="Thẻ từ khoá"
-      [options]="dsTheGoiY"
-      [(value)]="theTuKhoa"
+      [options]="tagSuggestions"
+      [(value)]="keywordTags"
       [multiple]="true"
       [allowCreate]="true"
       createText='Tạo thẻ "{term}"'
       placeholder="Gõ tên thẻ mới rồi Enter..."
-      helperText="Đang có {{ theTuKhoa().length }} thẻ. Thử gõ một tên chưa có."
+      helperText="Đang có {{ keywordTags().length }} thẻ. Thử gõ một tên chưa có."
     />
   </div>
 </app-doc-example>
@@ -285,9 +285,9 @@
   <div class="max-w-sm">
     <ol-select
       label="Môn theo khối"
-      [options]="dsTheoNhom"
-      [(value)]="monCoNgan"
-      groupBy="nhom"
+      [options]="groupedSubjectOptions"
+      [(value)]="separatedSubject"
+      groupBy="group"
       [groupSeparator]="true"
       placeholder="Chọn môn..."
     />
@@ -303,15 +303,15 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
     <ol-select
       label="Môn học (icon)"
-      [options]="dsCoIcon"
-      [(value)]="monHocDemo"
+      [options]="iconOptions"
+      [(value)]="iconSubject"
       placeholder="Chọn môn..."
       helperText="Mỗi môn một icon và một màu"
     />
     <ol-select
       label="Lớp (chữ)"
-      [options]="dsLopCoMa"
-      [(value)]="lopCoMa"
+      [options]="prefixedClassOptions"
+      [(value)]="prefixedClasses"
       [multiple]="true"
       placeholder="Chọn lớp..."
       helperText="Phần đầu là mã lớp, không phải icon"
@@ -327,21 +327,21 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
     <ol-select
       label="inline (mặc định)"
-      [options]="dsCoIcon"
-      [(value)]="monHocDemo"
+      [options]="iconOptions"
+      [(value)]="iconSubject"
       helperText="Mở ra: chữ bị ô nhập thay chỗ"
     />
     <ol-select
       label="panel"
-      [options]="dsCoIcon"
-      [(value)]="monTimPanel"
+      [options]="iconOptions"
+      [(value)]="panelSearchSubject"
       searchPosition="panel"
       helperText="Mở ra: chữ vẫn còn, ô tìm có icon kính lúp mặc định"
     />
     <ol-select
       label="đổi icon ô tìm"
-      [options]="dsCoIcon"
-      [(value)]="monLocIcon"
+      [options]="iconOptions"
+      [(value)]="filterIconSubject"
       searchPosition="panel"
       searchIcon="lucide:list-filter"
       placeholder="Chọn môn..."
@@ -349,8 +349,8 @@
     />
     <ol-select
       label="dùng chữ thay icon"
-      [options]="dsCoIcon"
-      [(value)]="monLocChu"
+      [options]="iconOptions"
+      [(value)]="filterPrefixSubject"
       searchPosition="panel"
       searchIcon=""
       searchPrefix="Lọc:"
@@ -370,8 +370,8 @@
     <div class="w-44">
       <ol-select
         triggerLabel="Khối:"
-        [options]="dsKhoi"
-        [(value)]="khoiDaChon"
+        [options]="gradeOptions"
+        [(value)]="selectedGrade"
         [clearable]="false"
       />
     </div>
@@ -379,16 +379,16 @@
       <ol-select
         triggerIcon="lucide:calendar"
         triggerLabel="Ngày thi"
-        [options]="dsNgay"
-        [(value)]="ngayThi"
+        [options]="dateOptions"
+        [(value)]="examDate"
         placeholder="Chọn ngày..."
       />
     </div>
     <div class="w-64">
       <ol-select
         triggerIcon="lucide:user"
-        [options]="dsNguoi"
-        [(value)]="nguoiPhuTrach"
+        [options]="peopleOptions"
+        [(value)]="assignee"
         placeholder="Chưa giao ai"
       />
     </div>
@@ -404,8 +404,8 @@
     <div class="w-52">
       <ol-select
         triggerLabel="Khối:"
-        [options]="dsKhoiDai"
-        [(value)]="khoiCoTim"
+        [options]="longGradeOptions"
+        [(value)]="searchableGrade"
         searchPosition="panel"
         [clearable]="false"
         helperText="8 mục — gõ để lọc"
@@ -415,8 +415,8 @@
       <ol-select
         triggerIcon="lucide:user"
         triggerLabel="Phụ trách"
-        [options]="dsNguoi"
-        [(value)]="gvCoTim"
+        [options]="peopleOptions"
+        [(value)]="searchableTeacher"
         searchPosition="panel"
         searchPlaceholder="Tìm giáo viên..."
         helperText="triggerIcon và searchIcon là hai icon khác nhau"
@@ -434,25 +434,25 @@
     <ol-select
       label="Môn học"
       [options]="pgOptions"
-      [(value)]="monTheoDoi"
+      [(value)]="trackedSubject"
       [multiple]="true"
       placeholder="Chọn, bỏ chọn, gõ tìm, xoá..."
-      (opened)="ghiNhatKy('opened')"
-      (closed)="ghiNhatKy('closed')"
-      (search)="ghiNhatKy('search', $event)"
-      (added)="ghiNhatKy('added', $event)"
-      (removed)="ghiNhatKy('removed', $event)"
-      (cleared)="ghiNhatKy('cleared')"
-      (selectionChange)="ghiNhatKy('selectionChange', $event)"
+      (opened)="logEvent('opened')"
+      (closed)="logEvent('closed')"
+      (search)="logEvent('search', $event)"
+      (added)="logEvent('added', $event)"
+      (removed)="logEvent('removed', $event)"
+      (cleared)="logEvent('cleared')"
+      (selectionChange)="logEvent('selectionChange', $event)"
     />
 
     <div class="rounded-lg border border-default bg-neutral-secondary/40 p-3 min-h-40">
       <p class="text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2">
         Nhật ký sự kiện
       </p>
-      @if (nhatKy().length) {
+      @if (eventLog().length) {
         <ul class="space-y-1">
-          @for (dong of nhatKy(); track $index) {
+          @for (dong of eventLog(); track $index) {
             <li class="text-xs font-mono text-body truncate">{{ dong }}</li>
           }
         </ul>
@@ -465,24 +465,24 @@
 
 <app-doc-example
   title="16. Giá trị set trước khi options tải xong"
-  description="Giá trị form (deThiForm.deThi = '2') có sẵn NGAY lúc khởi tạo bằng Signal Forms, còn [options] rỗng cho tới khi giả lập gọi API xong (~1,5s) — y hệt cảnh giáo viên mở lại bài làm của học sinh trước khi danh sách đề thi tải xong. Trong lúc chờ, ô đóng hiện giá trị THÔ '2' (không rỗng, không kẹt ở placeholder) vì getDisplayLabel không tìm thấy mục khớp trong options rỗng nên trả lại chuỗi gốc. Khi options về, singleLabel — một computed() đọc lại options() — tự tính lại và hiện đúng nhãn 'Đề thi thử THPT lần 2', không cần đụng gì vào formField hay gọi lại writeValue. Bấm 'Tải lại' để xem lại race condition từ đầu."
+  description="Giá trị form (examForm.deThi = '2') có sẵn NGAY lúc khởi tạo bằng Signal Forms, còn [options] rỗng cho tới khi giả lập gọi API xong (~1,5s) — y hệt cảnh giáo viên mở lại bài làm của học sinh trước khi danh sách đề thi tải xong. Trong lúc chờ, ô đóng hiện giá trị THÔ '2' (không rỗng, không kẹt ở placeholder) vì getDisplayLabel không tìm thấy mục khớp trong options rỗng nên trả lại chuỗi gốc. Khi options về, singleLabel — một computed() đọc lại options() — tự tính lại và hiện đúng nhãn 'Đề thi thử THPT lần 2', không cần đụng gì vào formField hay gọi lại writeValue. Bấm 'Tải lại' để xem lại race condition từ đầu."
   [htmlCode]="raceHtml"
   [tsCode]="raceTs"
 >
   <div class="max-w-sm space-y-3">
     <ol-select
       label="Đề thi đã làm gần nhất"
-      [options]="dsDeThiAsync()"
-      [formField]="deThiForm.deThi"
-      [loading]="dangTaiDeThi()"
+      [options]="asyncExamOptions()"
+      [formField]="examForm.deThi"
+      [loading]="examLoading()"
       placeholder="Chọn đề thi..."
       helperText="{{
-        dangTaiDeThi()
+        examLoading()
           ? 'Đang tải danh sách đề thi từ máy chủ... (giá trị hiện là mã thô)'
           : 'Options đã về — nhãn tự khớp lại, không cần đụng vào formField'
       }}"
     />
-    <ol-button color="secondary" size="sm" (btnClick)="taiDeThi()">
+    <ol-button color="secondary" size="sm" (btnClick)="loadExams()">
       Tải lại (giả lập 1,5s)
     </ol-button>
   </div>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlBadge, OlButtonGroup, OlIcon, OlButton } from '@edmicro/olkit';
@@ -28,7 +28,7 @@ import {
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
     OlButton,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './button-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

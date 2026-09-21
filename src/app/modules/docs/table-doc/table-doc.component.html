@@ -89,21 +89,21 @@
   </ol-table>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Bảng dữ liệu nhiều dòng nhiều cột, so sánh theo hàng và theo cột."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Bảng dữ liệu nhiều dòng nhiều cột, so sánh theo hàng và theo cột."
+  [useWhen]="[
     'Dữ liệu có nhiều thuộc tính cần so sánh',
     'Người dùng cần sắp xếp hoặc quét nhanh theo cột',
     'Danh sách điểm, danh sách học sinh, báo cáo',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Mỗi mục chỉ có một hai thông tin',
     'Nội dung chủ yếu là hình ảnh',
     'Trên màn hình hẹp mà bảng có nhiều hơn ba cột',
   ]"
-  [dungThay]="[
-    { ten: 'List group', duong: '/list-group', vi: 'danh sách đơn giản, một dòng một mục' },
-    { ten: 'Card', duong: '/card', vi: 'mỗi mục là một khối có ảnh và mô tả' },
+  [alternatives]="[
+    { label: 'List group', route: '/list-group', reason: 'danh sách đơn giản, một dòng một mục' },
+    { label: 'Card', route: '/card', reason: 'mỗi mục là một khối có ảnh và mô tả' },
   ]"
 />
 

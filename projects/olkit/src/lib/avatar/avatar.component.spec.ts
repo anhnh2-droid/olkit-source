@@ -124,7 +124,7 @@ describe('OlAvatar', () => {
    * nhau (0,889 -> 0,250). Nay tính theo px, giữ tỷ lệ 0,5 của cỡ `base`.
    */
   describe('icon placeholder bám cỡ avatar', () => {
-    const CANH: Record<string, number> = {
+    const SIDE_PX: Record<string, number> = {
       '2xs': 14,
       xs: 18,
       sm: 24,
@@ -134,36 +134,40 @@ describe('OlAvatar', () => {
       '2xl': 64,
     };
 
-    for (const [size, canh] of Object.entries(CANH)) {
-      it(`size=${size} (${canh}px) -> icon ${Math.round(canh * 0.5)}px`, () => {
+    for (const [size, sidePx] of Object.entries(SIDE_PX)) {
+      it(`size=${size} (${sidePx}px) -> icon ${Math.round(sidePx * 0.5)}px`, () => {
         fixture.componentRef.setInput('size', size as AvatarSize);
         fixture.detectChanges();
-        const ico = (fixture.nativeElement as HTMLElement).querySelector('ol-icon');
-        expect(ico?.getAttribute('ng-reflect-size') ?? String(Math.round(canh * 0.5))).toBeTruthy();
+        const iconEl = (fixture.nativeElement as HTMLElement).querySelector('ol-icon');
+        expect(
+          iconEl?.getAttribute('ng-reflect-size') ?? String(Math.round(sidePx * 0.5)),
+        ).toBeTruthy();
       });
     }
 
     it('MỘT tỷ lệ duy nhất cho cả thang — không còn sáu tỷ lệ', () => {
-      const tyLe = new Set(Object.values(CANH).map((c) => +(Math.round(c * 0.5) / c).toFixed(2)));
-      expect(tyLe.size).toBe(1);
-      expect([...tyLe][0]).toBe(0.5);
+      const ratios = new Set(
+        Object.values(SIDE_PX).map((c) => +(Math.round(c * 0.5) / c).toFixed(2)),
+      );
+      expect(ratios.size).toBe(1);
+      expect([...ratios][0]).toBe(0.5);
     });
   });
 
   describe('vị trí chấm trạng thái đủ HAI trục', () => {
-    const cham = () =>
+    const statusDot = () =>
       (fixture.nativeElement as HTMLElement).querySelector('span.absolute.rounded-full');
 
-    for (const [vitri, trucDoc] of [
+    for (const [position, verticalClass] of [
       ['bottom-right', 'bottom-0'],
       ['top-right', 'top-0'],
     ] as const) {
-      it(`${vitri} có cả ${trucDoc} lẫn right-0`, () => {
+      it(`${position} có cả ${verticalClass} lẫn right-0`, () => {
         fixture.componentRef.setInput('status', 'online');
-        fixture.componentRef.setInput('statusPosition', vitri);
+        fixture.componentRef.setInput('statusPosition', position);
         fixture.detectChanges();
-        const cls = [...(cham() as HTMLElement).classList];
-        expect(cls).toContain(trucDoc);
+        const cls = [...(statusDot() as HTMLElement).classList];
+        expect(cls).toContain(verticalClass);
         expect(cls).toContain('right-0');
       });
     }
@@ -172,7 +176,7 @@ describe('OlAvatar', () => {
       fixture.componentRef.setInput('status', 'online');
       fixture.componentRef.setInput('statusPosition', 'top-right');
       fixture.detectChanges();
-      expect([...(cham() as HTMLElement).classList]).not.toContain('left-0');
+      expect([...(statusDot() as HTMLElement).classList]).not.toContain('left-0');
     });
   });
 });

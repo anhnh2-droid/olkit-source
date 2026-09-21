@@ -47,9 +47,9 @@ describe('OlChatBubble', () => {
       const c = [...bubble().classList];
       expect({
         sender,
-        nen: c.includes('bg-neutral-tertiary'),
-        chu: c.includes('text-body'),
-      }).toEqual({ sender, nen: true, chu: true });
+        hasBg: c.includes('bg-neutral-tertiary'),
+        text: c.includes('text-body'),
+      }).toEqual({ sender, hasBg: true, text: true });
       expect({ sender, leTrai: c.includes('rounded-tl-xs') }).toEqual({ sender, leTrai: true });
     }
   });
@@ -79,7 +79,7 @@ describe('OlChatBubble', () => {
    * đời có thật của một tin nhắn nên giữ union và đặt nhãn trong mã.
    */
   describe('status: nhãn tiếng Việt + icon cho cả bốn', () => {
-    const MONG = {
+    const EXPECTED_LABELS = {
       sending: 'Đang gửi',
       sent: 'Đã gửi',
       delivered: 'Đã nhận',
@@ -87,29 +87,30 @@ describe('OlChatBubble', () => {
     } as const;
 
     it('mỗi trạng thái hiện đúng nhãn tiếng Việt', () => {
-      const sai: string[] = [];
+      const wrong: string[] = [];
       // Khối trạng thái chỉ render ở nhánh người gửi (`sender='user'`).
       fixture.componentRef.setInput('sender', 'user');
-      for (const [tt, nhan] of Object.entries(MONG)) {
-        fixture.componentRef.setInput('status', tt);
+      for (const [status, label] of Object.entries(EXPECTED_LABELS)) {
+        fixture.componentRef.setInput('status', status);
         fixture.detectChanges();
-        const chu = (el.textContent ?? '').replace(/\s+/g, ' ');
-        if (!chu.includes(nhan)) sai.push(`${tt} -> thiếu "${nhan}"`);
+        const text = (el.textContent ?? '').replace(/\s+/g, ' ');
+        if (!text.includes(label)) wrong.push(`${status} -> thiếu "${label}"`);
         // và KHÔNG được lộ mã tiếng Anh ra giao diện
-        if (new RegExp(`\\b${tt}\\b`, 'i').test(chu)) sai.push(`${tt} -> còn lộ mã tiếng Anh`);
+        if (new RegExp(`\\b${status}\\b`, 'i').test(text))
+          wrong.push(`${status} -> còn lộ mã tiếng Anh`);
       }
-      expect(sai).toEqual([]);
+      expect(wrong).toEqual([]);
     });
 
     it('cả bốn trạng thái đều có icon, không chỉ read', () => {
-      const thieu: string[] = [];
+      const missingIcon: string[] = [];
       fixture.componentRef.setInput('sender', 'user');
-      for (const tt of Object.keys(MONG)) {
-        fixture.componentRef.setInput('status', tt);
+      for (const status of Object.keys(EXPECTED_LABELS)) {
+        fixture.componentRef.setInput('status', status);
         fixture.detectChanges();
-        if (!el.querySelector('ol-icon')) thieu.push(tt);
+        if (!el.querySelector('ol-icon')) missingIcon.push(status);
       }
-      expect(thieu).toEqual([]);
+      expect(missingIcon).toEqual([]);
     });
   });
 });

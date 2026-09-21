@@ -54,14 +54,17 @@ describe('OlIconShape — token màu theo Figma', () => {
       const rawColors = classes().match(
         /(?<![a-z0-9-])(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|brand)-\d{2,3}(?![a-z0-9-])/g,
       );
-      expect({ color, mauTho: rawColors ?? [] }).toEqual({ color, mauTho: [] });
+      expect({ color, rawColorNames: rawColors ?? [] }).toEqual({ color, rawColorNames: [] });
     }
   });
 
   it('không còn cặp dark: viết tay (token tự đổi theo chế độ)', () => {
     for (const color of Object.keys(EXPECTED).concat('dark')) {
       setInputs(color as IconShapeColor);
-      expect({ color, coDark: /(?:^|\s)dark:/.test(classes()) }).toEqual({ color, coDark: false });
+      expect({ color, hasDarkVariant: /(?:^|\s)dark:/.test(classes()) }).toEqual({
+        color,
+        hasDarkVariant: false,
+      });
     }
   });
 
@@ -99,7 +102,7 @@ describe('OlIconShape — token màu theo Figma', () => {
   describe('bo góc theo Figma: Square luôn 12px, Circle luôn tròn', () => {
     const SIZES = ['xs', 'sm', 'base', 'lg', 'xl', '2xl'] as const;
 
-    const datSize = (type: string, size: string) => {
+    const setTypeAndSize = (type: string, size: string) => {
       fixture.componentRef.setInput('type', type);
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
@@ -108,24 +111,27 @@ describe('OlIconShape — token màu theo Figma', () => {
 
     it('mọi size Square đều mang rounded-md, không size nào trống', () => {
       // ĐỐI CHỨNG DƯƠNG: type đổi thì class đổi — phép đo thấy được khác biệt.
-      expect(datSize('circle', 'base').join(' ')).not.toBe(datSize('square', 'base').join(' '));
+      expect(setTypeAndSize('circle', 'base').join(' ')).not.toBe(
+        setTypeAndSize('square', 'base').join(' '),
+      );
 
-      const hong: string[] = [];
+      const broken: string[] = [];
       for (const s of SIZES) {
-        const c = datSize('square', s);
-        const bo = c.filter((x) => x.startsWith('rounded'));
-        if (bo.length !== 1 || bo[0] !== 'rounded-md') hong.push(`${s} -> ${JSON.stringify(bo)}`);
+        const c = setTypeAndSize('square', s);
+        const radii = c.filter((x) => x.startsWith('rounded'));
+        if (radii.length !== 1 || radii[0] !== 'rounded-md')
+          broken.push(`${s} -> ${JSON.stringify(radii)}`);
       }
-      expect(hong).toEqual([]);
+      expect(broken).toEqual([]);
     });
 
     it('mọi size Circle đều rounded-full', () => {
-      const hong: string[] = [];
+      const broken: string[] = [];
       for (const s of SIZES) {
-        const c = datSize('circle', s);
-        if (!c.includes('rounded-full')) hong.push(s);
+        const c = setTypeAndSize('circle', s);
+        if (!c.includes('rounded-full')) broken.push(s);
       }
-      expect(hong).toEqual([]);
+      expect(broken).toEqual([]);
     });
   });
 });

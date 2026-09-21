@@ -34,20 +34,20 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chia danh sách dài thành nhiều trang, cho nhảy tới trang bất kỳ."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chia danh sách dài thành nhiều trang, cho nhảy tới trang bất kỳ."
+  [useWhen]="[
     'Danh sách rất dài, biết trước tổng số trang',
     'Người dùng cần quay lại đúng trang đã xem',
     'Cần nhảy thẳng tới trang cuối hoặc trang số n',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Danh sách ngắn, hiện hết được',
     'Nội dung xem lướt liên tục như bảng tin',
     'Không biết trước tổng số mục',
   ]"
-  [dungThay]="[
-    { ten: 'Scroll area', duong: '/utilities', vi: 'danh sách vừa phải, cuộn trong khung' },
+  [alternatives]="[
+    { label: 'Scroll area', route: '/utilities', reason: 'danh sách vừa phải, cuộn trong khung' },
   ]"
 />
 

@@ -135,13 +135,13 @@ describe('OlInputCounter', () => {
   describe('ba Type của Figma', () => {
     // Khối nút+ô là CHA của <input>, không phải `div > div` — vỏ ngoài cũng
     // khớp selector đó nên bản đầu lấy nhầm và test đỏ trên mã đúng.
-    const khoi = () => (el.querySelector('input') as HTMLElement).parentElement!;
+    const innerBox = () => (el.querySelector('input') as HTMLElement).parentElement!;
 
     it('inline: vỏ xếp NGANG, nhãn bỏ margin dưới', () => {
       setInputs({ label: 'Số lượng', inline: true });
-      const vo = el.firstElementChild as HTMLElement;
-      expect([...vo.classList]).toContain('flex');
-      expect([...vo.classList]).toContain('items-center');
+      const wrapperEl = el.firstElementChild as HTMLElement;
+      expect([...wrapperEl.classList]).toContain('flex');
+      expect([...wrapperEl.classList]).toContain('items-center');
       const label = el.querySelector('label') as HTMLElement;
       expect([...label.classList]).toContain('shrink-0');
       expect([...label.classList]).not.toContain('mb-1.5');
@@ -149,15 +149,15 @@ describe('OlInputCounter', () => {
 
     it('mặc định: vỏ xếp DỌC, nhãn có margin dưới', () => {
       setInputs({ label: 'Số lượng' });
-      const vo = el.firstElementChild as HTMLElement;
-      expect([...vo.classList]).toContain('w-full');
-      expect([...vo.classList]).not.toContain('flex');
+      const wrapperEl = el.firstElementChild as HTMLElement;
+      expect([...wrapperEl.classList]).toContain('w-full');
+      expect([...wrapperEl.classList]).not.toContain('flex');
       expect([...(el.querySelector('label') as HTMLElement).classList]).toContain('mb-1.5');
     });
 
     it('ghost: khối bỏ nền, viền và đổ bóng', () => {
       setInputs({ ghost: true });
-      const cls = [...khoi().classList];
+      const cls = [...innerBox().classList];
       expect(cls).not.toContain('border');
       expect(cls).not.toContain('bg-neutral-primary');
       expect(cls).not.toContain('shadow-xs');
@@ -165,7 +165,7 @@ describe('OlInputCounter', () => {
 
     it('mặc định: khối CÓ nền, viền và đổ bóng', () => {
       setInputs({});
-      const cls = [...khoi().classList];
+      const cls = [...innerBox().classList];
       expect(cls).toContain('border');
       expect(cls).toContain('bg-neutral-primary');
       expect(cls).toContain('shadow-xs');
@@ -173,9 +173,9 @@ describe('OlInputCounter', () => {
 
     it('oneButton: chỉ còn nút tăng', () => {
       setInputs({ oneButton: true });
-      const nut = el.querySelectorAll('button');
-      expect(nut.length).toBe(1);
-      expect(nut[0].getAttribute('aria-label')).toBe('Tăng giá trị');
+      const buttons = el.querySelectorAll('button');
+      expect(buttons.length).toBe(1);
+      expect(buttons[0].getAttribute('aria-label')).toBe('Tăng giá trị');
     });
 
     it('mặc định: đủ hai nút', () => {
@@ -190,9 +190,9 @@ describe('OlInputCounter', () => {
      */
     it('thứ tự nút: giảm trước, tăng sau', () => {
       setInputs({});
-      const nut = el.querySelectorAll('button');
-      expect(nut[0].getAttribute('aria-label')).toBe('Giảm giá trị');
-      expect(nut[1].getAttribute('aria-label')).toBe('Tăng giá trị');
+      const buttons = el.querySelectorAll('button');
+      expect(buttons[0].getAttribute('aria-label')).toBe('Giảm giá trị');
+      expect(buttons[1].getAttribute('aria-label')).toBe('Tăng giá trị');
     });
   });
 });

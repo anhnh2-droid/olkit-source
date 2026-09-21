@@ -52,16 +52,16 @@ describe('OlSelect — viền loại trừ theo state', () => {
   for (const [state, expected] of Object.entries(EXPECTED) as [SelectState, string][]) {
     it(`state=${state} mang đúng MỘT class viền: ${expected}`, () => {
       setInputs({ state: state });
-      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
+      expect({ state, borders: currentBorders() }).toEqual({ state, borders: [expected] });
     });
   }
 
   it('disabled luôn về viền mặc định, không mang viền trạng thái', () => {
     for (const state of Object.keys(EXPECTED) as SelectState[]) {
       setInputs({ state: state, disabled: true });
-      expect({ state, vien: currentBorders() }).toEqual({
+      expect({ state, borders: currentBorders() }).toEqual({
         state,
-        vien: ['border-default-medium'],
+        borders: ['border-default-medium'],
       });
     }
   });
@@ -70,10 +70,10 @@ describe('OlSelect — viền loại trừ theo state', () => {
     for (const state of Object.keys(EXPECTED) as SelectState[]) {
       for (const off of [false, true]) {
         setInputs({ state: state, disabled: off });
-        expect({ state, off, soVien: currentBorders().length }).toEqual({
+        expect({ state, off, borderCount: currentBorders().length }).toEqual({
           state,
           off,
-          soVien: 1,
+          borderCount: 1,
         });
       }
     }

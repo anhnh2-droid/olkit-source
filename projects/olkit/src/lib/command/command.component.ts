@@ -39,13 +39,20 @@ export interface CommandGroup {
  * Phải xử lý `đ`/`Đ` riêng: chúng KHÔNG phải `d` cộng dấu phụ nên `NFD` không
  * tách ra được, `đăng nhập` sẽ không khớp `dang nhap` nếu bỏ bước này.
  */
-export function boDau(chu: string): string {
-  return chu
+export function stripDiacritics(text: string): string {
+  return text
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd');
 }
+
+/**
+ * @deprecated Dùng `stripDiacritics`. Giữ lại vì hàm này ĐÃ publish trong
+ * `@edmicro/olkit@1.1.1` (kiểm bằng `npm pack` rồi đọc `types/*.d.ts` — có
+ * trong danh sách export), bỏ đi là breaking change cho consumer.
+ */
+export const boDau = stripDiacritics;
 
 /**
  * Bảng lệnh ⌘K — gõ để tìm rồi nhảy thẳng tới nơi cần.
@@ -92,14 +99,17 @@ export class OlCommand {
 
   /** Nhóm sau khi lọc; nhóm rỗng bị bỏ hẳn để không còn tiêu đề trơ trọi. */
   readonly filteredGroups = computed<CommandGroup[]>(() => {
-    const tim = boDau(this.query().trim());
-    if (!tim) return this.groups();
+    // KHÔNG đặt tên `query`: sẽ che mất signal `this.query()` cùng tên.
+    const needle = stripDiacritics(this.query().trim());
+    if (!needle) return this.groups();
 
     return this.groups()
       .map((g) => ({
         label: g.label,
         items: g.items.filter((it) =>
-          [it.label, it.hint ?? '', ...(it.keywords ?? [])].some((t) => boDau(t).includes(tim)),
+          [it.label, it.hint ?? '', ...(it.keywords ?? [])].some((t) =>
+            stripDiacritics(t).includes(needle),
+          ),
         ),
       }))
       .filter((g) => g.items.length > 0);

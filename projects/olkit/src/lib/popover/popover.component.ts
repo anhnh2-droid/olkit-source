@@ -76,7 +76,7 @@ export class OlPopover {
   private readonly overlayContainer = inject(OlOverlayContainer);
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả panel về chỗ cũ khi đóng. */
-  private goPanel: (() => void) | null = null;
+  private detachPanel: (() => void) | null = null;
 
   constructor() {
     // Định vị thật bằng floating-ui: có flip + shift nên không bị cắt ở mép
@@ -102,8 +102,8 @@ export class OlPopover {
        * Gắn TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong DOM, đổi
        * cha sau khi tính toạ độ là lệch chỗ.
        */
-      if (this.appendTo() === 'body' && !this.goPanel) {
-        this.goPanel = this.overlayContainer.gan(floating);
+      if (this.appendTo() === 'body' && !this.detachPanel) {
+        this.detachPanel = this.overlayContainer.attach(floating);
       }
 
       const options = {
@@ -214,7 +214,7 @@ export class OlPopover {
   private stopAutoUpdate(): void {
     this.cleanupAutoUpdate?.();
     this.cleanupAutoUpdate = null;
-    this.goPanel?.();
-    this.goPanel = null;
+    this.detachPanel?.();
+    this.detachPanel = null;
   }
 }

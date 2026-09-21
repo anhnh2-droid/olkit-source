@@ -126,12 +126,12 @@ export class OlPagination {
    * đặt cả hai nên sau lần bấm đầu chúng luôn bằng nhau, không có xung đột.
    */
   readonly effectivePageIndex = computed(() => {
-    const sach = (v: unknown) => {
+    const toPage = (v: unknown) => {
       const n = Math.floor(Number(v));
       return Number.isFinite(n) && n >= 1 ? n : null;
     };
-    const idx = sach(this.pageIndex());
-    const cur = sach(this.currentPage());
+    const idx = toPage(this.pageIndex());
+    const cur = toPage(this.currentPage());
     if (idx !== null && idx !== 1) return idx;
     if (cur !== null && cur !== 1) return cur;
     return idx ?? cur ?? 1;
@@ -150,15 +150,15 @@ export class OlPagination {
    * `ol-carousel`.
    */
   readonly calculatedTotalPages = computed(() => {
-    const chotVe = (n: number) => Math.min(Math.max(1, Math.floor(n)), 5000);
+    const clamp = (n: number) => Math.min(Math.max(1, Math.floor(n)), 5000);
 
-    const chiDinh = Number(this.totalPagesInput());
-    if (Number.isFinite(chiDinh) && chiDinh > 0) return chotVe(chiDinh);
+    const explicit = Number(this.totalPagesInput());
+    if (Number.isFinite(explicit) && explicit > 0) return clamp(explicit);
 
     const tot = Number(this.total());
     const sz = Number(this.pageSize()) || 10;
     if (!Number.isFinite(tot) || !Number.isFinite(sz) || sz <= 0) return 1;
-    return chotVe(Math.ceil(tot / sz));
+    return clamp(Math.ceil(tot / sz));
   });
 
   /**
@@ -173,13 +173,13 @@ export class OlPagination {
    * hiện tại, nếu không `[ngModel]` không khớp option nào và ô chọn hiện rỗng.
    */
   readonly pageList = computed(() => {
-    const tong = this.calculatedTotalPages();
-    const TRAN = 200;
-    if (tong <= TRAN) return Array.from({ length: tong }, (_, i) => i + 1);
+    const total = this.calculatedTotalPages();
+    const MAX_OPTIONS = 200;
+    if (total <= MAX_OPTIONS) return Array.from({ length: total }, (_, i) => i + 1);
 
-    const hienTai = Math.min(this.effectivePageIndex(), tong);
-    const dau = Math.min(Math.max(1, hienTai - TRAN / 2), tong - TRAN + 1);
-    return Array.from({ length: TRAN }, (_, i) => dau + i);
+    const current = Math.min(this.effectivePageIndex(), total);
+    const start = Math.min(Math.max(1, current - MAX_OPTIONS / 2), total - MAX_OPTIONS + 1);
+    return Array.from({ length: MAX_OPTIONS }, (_, i) => start + i);
   });
 
   readonly startRecord = computed(() => {

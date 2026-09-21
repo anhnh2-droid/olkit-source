@@ -36,21 +36,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chọn ngày từ lịch, tránh gõ sai định dạng."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chọn ngày từ lịch, tránh gõ sai định dạng."
+  [useWhen]="[
     'Ngày sinh, hạn nộp, ngày bắt đầu khoá học',
     'Cần chặn ngày quá khứ hoặc ngoài khoảng',
     'Người dùng cần thấy ngày đó là thứ mấy',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ cần giờ trong ngày',
     'Người dùng nhớ rõ ngày và gõ nhanh hơn chọn',
     'Cần một khoảng ngày liên tục',
   ]"
-  [dungThay]="[
-    { ten: 'Timepicker', duong: '/timepicker', vi: 'chỉ cần giờ' },
-    { ten: 'Input', duong: '/forms', vi: 'gõ tay nhanh hơn' },
+  [alternatives]="[
+    { label: 'Timepicker', route: '/timepicker', reason: 'chỉ cần giờ' },
+    { label: 'Input', route: '/forms', reason: 'gõ tay nhanh hơn' },
   ]"
 />
 

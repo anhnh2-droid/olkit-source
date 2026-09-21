@@ -45,7 +45,7 @@ describe('OlChart', () => {
         categories: ['T1', 'T2', 'T3'],
         series: [{ name: 'Lớp A', data: [5, 7, 9] }],
       });
-      expect({ type, co: el.children.length > 0 }).toEqual({ type, co: true });
+      expect({ type, hasChildren: el.children.length > 0 }).toEqual({ type, hasChildren: true });
     }
   });
 
@@ -68,26 +68,26 @@ describe('OlChart', () => {
  * mã là nguồn, Figma chép lại sau.
  */
 describe('OlChart — height đặt chiều cao khung', () => {
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlChart);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('height đổi chiều cao khung vẽ', () => {
-    const khung = dung({ height: 400 }).querySelector('[data-vung-ve]') as HTMLElement;
-    expect(khung).not.toBeNull();
-    expect(khung.style.height).toBe('400px');
+    const plotArea = build({ height: 400 }).querySelector('[data-plot-area]') as HTMLElement;
+    expect(plotArea).not.toBeNull();
+    expect(plotArea.style.height).toBe('400px');
   });
 
   it('mặc định 260px', () => {
-    const khung = dung({}).querySelector('[data-vung-ve]') as HTMLElement;
-    expect(khung.style.height).toBe('260px');
+    const plotArea = build({}).querySelector('[data-plot-area]') as HTMLElement;
+    expect(plotArea.style.height).toBe('260px');
   });
 
   it('KHÔNG đụng viewBox — toạ độ SVG giữ nguyên hệ 560x230', () => {
-    const svg = dung({ height: 400 }).querySelector('svg');
+    const svg = build({ height: 400 }).querySelector('svg');
     // ĐỐI CHỨNG DƯƠNG: có svg thật để đọc
     expect(svg).not.toBeNull();
     expect(svg!.getAttribute('viewBox')).toBe('0 0 560 230');
@@ -144,8 +144,8 @@ describe('OlChart — màu SVG dùng token thay bậc số', () => {
     const f = TestBed.createComponent(OlChart);
     f.componentRef.setInput('type', 'bar');
     f.detectChanges();
-    const tp = (f.nativeElement as HTMLElement).innerHTML;
+    const markup = (f.nativeElement as HTMLElement).innerHTML;
     // `fill-gray-400`/`dark:fill-gray-500` là cặp đảo chiều, chưa có token
-    expect(tp.includes('fill-gray-400') || tp.includes('stroke-gray-300')).toBe(true);
+    expect(markup.includes('fill-gray-400') || markup.includes('stroke-gray-300')).toBe(true);
   });
 });

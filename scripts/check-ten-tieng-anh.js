@@ -1,0 +1,531 @@
+#!/usr/bin/env node
+/**
+ * Gác quy tắc: **TÊN ĐỊNH DANH luôn tiếng Anh**.
+ *
+ * Biến, hàm, thuộc tính, kiểu, khoá object, và TÊN FILE đều tiếng Anh. Chỉ
+ * **chú thích** và **chuỗi hiển thị cho người dùng** mới tiếng Việt — đó là
+ * quy ước riêng của repo này, không phải lỗi.
+ *
+ * Lý do có guard: quét ngày 2026-09-21 ra **517 định danh tiếng Việt / 150
+ * file** (392 trong lib, 125 trong docs app), tích từ nhiều phiên. Thư viện
+ * publish công khai lên npm nên định danh là thứ người ngoài đọc.
+ *
+ * ## Ba bẫy đã mắc khi dựng guard này
+ *
+ * 1. **Chú thích cũng khớp.** `RE_THUOC_TINH` bắt dòng
+ *    `* Abstract base class cho các overlay components` và báo `cho` là một
+ *    thuộc tính. Phải XOÁ chú thích trước khi quét — thay bằng khoảng trắng
+ *    cùng số ký tự để số dòng không lệch.
+ *
+ * 2. **Tên icon tiếng Anh trùng âm tiếng Việt.** `LUCIDE_BAN` (icon "ban"),
+ *    `LUCIDE_HAM` (đùi lợn), `LUCIDE_NUT` (hạt), `LUCIDE_HOP`, `MYNAUI_FILE`
+ *    — tất cả là tiếng Anh. Cây `icon/collections` và `icon/registries` sinh
+ *    từ Iconify nên miễn trừ trọn.
+ *
+ * 3. **Từ vừa là tiếng Việt vừa là tiếng Anh.** `file`, `ban`, `can`, `man`,
+ *    `nam`, `so`, `ha`, `vi`, `tan`, `hong`, `mang`, `dan`, `bang`, `cat`,
+ *    `tin`, `pin`, `sat`, `set` — để trong danh sách chặn là sinh sai dương
+ *    hàng loạt. Chúng nằm ở `TRUNG_AM` và chỉ tính khi đi CÙNG một từ Việt
+ *    khác trong cùng định danh.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const GOC = path.join(__dirname, '..');
+
+/**
+ * Từ tiếng Việt không dấu hay gặp trong định danh. Có dấu thì TypeScript
+ * không cho đặt tên nên không cần quét.
+ */
+const TU_VIET = [
+  'cua',
+  'khong',
+  'duoc',
+  'nguoi',
+  'dung',
+  'nhan',
+  'chon',
+  'dong',
+  'xoa',
+  'them',
+  'sua',
+  'tim',
+  'kiem',
+  'doi',
+  'dem',
+  'ten',
+  'mau',
+  'kich',
+  'thuoc',
+  'chieu',
+  'rong',
+  'cao',
+  'hang',
+  'cot',
+  'nut',
+  'the',
+  'trang',
+  'muc',
+  'danh',
+  'sach',
+  'gia',
+  'tri',
+  'mac',
+  'dinh',
+  'hien',
+  'bat',
+  'tat',
+  'moi',
+  'truoc',
+  'sau',
+  'tren',
+  'duoi',
+  'trai',
+  'phai',
+  'giua',
+  'dau',
+  'cuoi',
+  'tong',
+  'phan',
+  'loai',
+  'kieu',
+  'thai',
+  'loi',
+  'canh',
+  'bao',
+  'thanh',
+  'cong',
+  'that',
+  'bai',
+  'cho',
+  'khi',
+  'neu',
+  'thi',
+  'hoac',
+  'voi',
+  'den',
+  'trong',
+  'ngoai',
+  'luc',
+  'chay',
+  'ket',
+  'qua',
+  'doc',
+  'ghi',
+  'luu',
+  'tai',
+  'tao',
+  'huy',
+  'quay',
+  'lai',
+  'tiep',
+  'tuc',
+  'lay',
+  'dat',
+  'tra',
+  'goi',
+  'ham',
+  'bien',
+  'khoi',
+  'cap',
+  'nhat',
+  'cai',
+  'tuy',
+  'vung',
+  'mien',
+  'buoc',
+  'lan',
+  'luot',
+  'lap',
+  'vong',
+  'dieu',
+  'kien',
+  'truong',
+  'hop',
+  'quy',
+  'tac',
+  'luat',
+  'chu',
+  'thich',
+  'xuat',
+  'phien',
+  'tien',
+  'khoa',
+  'cuon',
+  'nha',
+  'vien',
+  'goc',
+  'thu',
+  'ngon',
+  'ngu',
+  'kho',
+  'vet',
+  'sot',
+  'trung',
+  'lech',
+  'phu',
+  'nen',
+  'tam',
+  'lop',
+  'net',
+  'cuc',
+  'diem',
+  'duong',
+  'dan',
+  'tep',
+  'nhom',
+  'nghia',
+  'rieng',
+  'chung',
+  'phep',
+  'dai',
+  'ngan',
+  'nho',
+  'lon',
+  'luong',
+  'bac',
+  'tieu',
+  'de',
+  'noi',
+  'ngoai',
+  'khung',
+  'hop',
+  'anh',
+  'chuoi',
+  'mang',
+  'chua',
+  'du',
+  'thua',
+  'thieu',
+  'dinh',
+  'danh',
+  'giam',
+  'tang',
+  'cham',
+  'nhanh',
+  'ro',
+  'mo',
+  'sang',
+  'toi',
+  'nang',
+  'nhe',
+];
+
+/**
+ * Từ VỪA là tiếng Việt VỪA là tiếng Anh. Một mình chúng không đủ kết luận —
+ * chỉ tính khi định danh còn chứa một từ ở `TU_VIET`.
+ *
+ * Bỏ bước này là báo oan `fileName`, `bannerColor`, `canScroll`, `setValue`,
+ * `pinIcon`, `tabIndex`… Đã đo: `LUCIDE_BAN`, `MYNAUI_FILE` đều lọt.
+ */
+const TRUNG_AM = [
+  'file',
+  'ban',
+  'can',
+  'man',
+  'nam',
+  'so',
+  'ha',
+  'vi',
+  'tan',
+  'hong',
+  'mang',
+  'dan',
+  'bang',
+  'cat',
+  'tin',
+  'pin',
+  'sat',
+  'set',
+  'ma',
+  'an',
+  'am',
+  'at',
+  'bo',
+  'to',
+  'do',
+  'go',
+  'no',
+  'in',
+  'on',
+  'it',
+  'is',
+  'as',
+  'at',
+  'by',
+  'con',
+  'cu',
+  'la',
+  'may',
+  'me',
+  'my',
+  'ta',
+  'te',
+  'to',
+  'tu',
+  'us',
+  'va',
+  'don',
+  'pan',
+  'ram',
+  'ten',
+  'tap',
+  'hat',
+  'mat',
+  'net',
+  'not',
+  'sam',
+  // Tiếng Anh thường gặp, trùng âm Việt: `dayCell`/`firstDay` (day), `gap`,
+  // `sameDay`, `rowGap`. Để ở TU_VIET là báo oan 9 định danh của datepicker.
+  'day',
+  'gap',
+];
+
+/** Định danh bỏ qua, kèm lý do. */
+const BO_QUA = new Set([
+  // `li` là tên thẻ HTML.
+  'li',
+  // Tiếng Anh một âm tiết, trùng âm Việt. Định danh MỘT từ đi vào nhánh
+  // `tu.length <= 2` nên `TRUNG_AM` không cứu được — phải liệt ở đây.
+  'gap',
+  'day',
+  'set',
+  'not',
+  'net',
+  'ban',
+  'can',
+  'man',
+  'nam',
+  'tan',
+  'cat',
+  'tin',
+  'pin',
+  'sat',
+  'hat',
+  'mat',
+  'tap',
+  'ram',
+  'pan',
+  'don',
+  // BÍ DANH `@deprecated` của API ĐÃ PUBLISH. Kiểm bằng
+  // `npm pack @edmicro/olkit@1.1.1` rồi đọc `types/*.d.ts`: cả năm có trong
+  // danh sách export. Bỏ là breaking change cho consumer mà repo không đo
+  // được. `deprecated-public-api.spec.ts` gác chúng khỏi bị dọn nhầm.
+  'boDau',
+  'gan',
+  'capZIndex',
+  'mo',
+  'dong',
+  // Hai tên dưới đây TOÀN tiếng Anh, `Doc` = document (như
+  // `DocExampleComponent`, `DocApiTableComponent`). Chúng lọt lưới vì:
+  //   `DocAlternative`        -> 2 từ, rơi vào nhánh `tu.length <= 2`
+  //   `DocWhenToUseComponent` -> `to` nằm trong TRUNG_AM, nâng 1 hit thành lỗi
+  // Cả hai là dương tính giả, không phải tên Việt cần đổi.
+  'DocAlternative',
+  'DocWhenToUseComponent',
+]);
+
+/**
+ * Đường dẫn miễn trừ.
+ *
+ * `icon/collections` và `icon/registries` do `scripts/gen-registry-metadata.js`
+ * sinh từ Iconify — tên hằng là TÊN ICON tiếng Anh (`LUCIDE_BAN`,
+ * `MYNAUI_FILE`), không phải định danh do người viết đặt.
+ */
+const MIEN_TRU = /node_modules|[/\\]dist[/\\]|[/\\]icon[/\\](collections|registries)[/\\]/;
+
+/**
+ * XOÁ chú thích và chuỗi, giữ nguyên số dòng.
+ *
+ * Chú thích: `RE_THUOC_TINH` khớp cả dòng văn xuôi có dấu hai chấm.
+ * Chuỗi: tên test tiếng Việt (`it('nút đóng hiện đúng')`) và mã mẫu trong
+ * template literal đều là chuỗi hiển thị — đúng quy ước, không phải lỗi.
+ */
+function locNguon(src) {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/\/\/[^\n]*/g, (m) => ' '.repeat(m.length))
+    .replace(/`(?:\\.|\$\{[^}]*\}|[^`\\])*`/g, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/'(?:\\.|[^'\\])*'/g, (m) => ' '.repeat(m.length))
+    .replace(/"(?:\\.|[^"\\])*"/g, (m) => ' '.repeat(m.length));
+}
+
+const RE_KHAI =
+  /\b(?:const|let|var|readonly|function|class|interface|type|enum|private|protected|public)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g;
+const RE_THUOC_TINH = /^\s*([a-z][A-Za-z0-9_$]*)\s*[?!]?\s*:/gm;
+
+/** `soLanBam` -> ['so','lan','bam'] · `TU_VIET` -> ['tu','viet'] */
+function tachTu(id) {
+  return id
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[_$]/g, ' ')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/** Trả về mảng từ Việt nếu định danh là tiếng Việt, `null` nếu không. */
+function laTiengViet(id) {
+  if (BO_QUA.has(id)) return null;
+  const tu = tachTu(id);
+  if (!tu.length) return null;
+
+  const chacChan = tu.filter((t) => TU_VIET.includes(t));
+  if (!chacChan.length) return null;
+
+  // Một từ Việt duy nhất trong định danh NHIỀU từ có thể là trùng âm tiếng
+  // Anh (`canScroll`, `setValue`). Chỉ kết luận khi có ≥2 từ Việt, hoặc khi
+  // định danh ngắn (1-2 từ) nên không còn chỗ cho nghĩa tiếng Anh.
+  const themTrungAm = tu.filter((t) => TRUNG_AM.includes(t));
+  if (chacChan.length >= 2) return chacChan;
+  if (tu.length <= 2) return chacChan;
+  if (chacChan.length === 1 && themTrungAm.length >= 1) return chacChan;
+  return null;
+}
+
+/** Tên FILE cũng phải tiếng Anh — `bac-tieu-de.spec.ts` là lỗi. */
+function tenFileViet(ten) {
+  const tu = ten
+    .replace(/\.(spec|component|service|directive|class|registry|icons)?\.?[jt]s$/, '')
+    .split('-')
+    .filter(Boolean);
+  const hit = tu.filter((t) => TU_VIET.includes(t));
+  return hit.length >= 2 ? hit : null;
+}
+
+function duyet(thuMuc, ra = []) {
+  for (const e of fs.readdirSync(thuMuc, { withFileTypes: true })) {
+    const p = path.join(thuMuc, e.name);
+    if (MIEN_TRU.test(p)) continue;
+    if (e.isDirectory()) duyet(p, ra);
+    else if (/\.ts$/.test(p)) ra.push(p);
+  }
+  return ra;
+}
+
+// ── Mẫu thử nhúng ─────────────────────────────────────────────────────────
+// Kiểm CƠ CHẾ bằng tên bịa, không neo vào định danh thật nào: tiêm lỗi vào mã
+// không làm mục này đỏ, nên nó không che được lỗi thật.
+const hong = [];
+for (const viet of ['soLuong', 'danhSach', 'khoaCuon', 'tenFile', 'dongMuc', 'chiSoMuc']) {
+  if (!laTiengViet(viet)) hong.push(`bỏ sót tên Việt: ${viet}`);
+}
+for (const anh of [
+  'handleClick',
+  'maxWidth',
+  'isOpen',
+  'selectedIndex',
+  'ariaLabel',
+  'fileName',
+  'canScroll',
+  'setValue',
+  'bannerColor',
+  'tabIndex',
+  'LUCIDE_BAN',
+  'MYNAUI_FILE',
+  // Ca datepicker: `day`/`gap` là tiếng Anh. Để chúng ở `TU_VIET` thì guard
+  // báo oan 9 định danh (`dayCell`, `dayNumber`, `daySelect`, `DayCell`,
+  // `dayMatrix`, `isSameDay`, `firstDay`, `gap`, `rowGap`) — đã đo.
+  'dayCell',
+  'dayNumber',
+  'daySelect',
+  'DayCell',
+  'dayMatrix',
+  'isSameDay',
+  'firstDay',
+  'gap',
+  'rowGap',
+]) {
+  if (laTiengViet(anh)) hong.push(`sai dương với tên Anh: ${anh} (${laTiengViet(anh)})`);
+}
+{
+  const mau = locNguon(`
+    /** Abstract base class cho các overlay components */
+    const a = 1;
+    // ghi chú: dùng cho mọi trường hợp
+    it('nút đóng hiện đúng', () => {});
+    const html = \`<ol-x cho="1" />\`;
+  `);
+  if (/cho|dong|nut/.test(mau)) hong.push('locNguon để lọt chữ Việt trong chú thích/chuỗi');
+  if (!/const a = 1;/.test(mau)) hong.push('locNguon xoá nhầm mã thật');
+  if (mau.split('\n').length !== 7) hong.push('locNguon làm lệch số dòng');
+}
+if (!tenFileViet('bac-tieu-de.spec.ts')) hong.push('bỏ sót tên file Việt');
+if (tenFileViet('form-family-a11y-name.spec.ts')) hong.push('sai dương với tên file Anh');
+
+if (hong.length) {
+  console.error('SCRIPT HỎNG — mẫu thử nhúng không đạt:');
+  for (const h of hong) console.error('  ' + h);
+  process.exit(2);
+}
+
+// ── Quét thật ─────────────────────────────────────────────────────────────
+const files = [...duyet(path.join(GOC, 'projects')), ...duyet(path.join(GOC, 'src'))];
+
+const loi = [];
+const loiTenFile = [];
+let soDinhDanh = 0;
+
+for (const f of files) {
+  const rel = path.relative(GOC, f);
+  const hitTen = tenFileViet(path.basename(f));
+  if (hitTen) loiTenFile.push(`${rel}  (${hitTen.join(', ')})`);
+
+  const src = locNguon(fs.readFileSync(f, 'utf8'));
+  const thay = new Set();
+  for (const re of [RE_KHAI, RE_THUOC_TINH]) {
+    re.lastIndex = 0;
+    for (const m of src.matchAll(re)) {
+      soDinhDanh++;
+      if (thay.has(m[1])) continue;
+      const hit = laTiengViet(m[1]);
+      if (!hit) continue;
+      thay.add(m[1]);
+      const ln = src.slice(0, m.index).split('\n').length;
+      loi.push(`${rel}:${ln}  ${m[1]}`);
+    }
+  }
+}
+
+// ĐỐI CHỨNG DƯƠNG: quét hỏng và repo sạch cho ra CÙNG kết quả "0 lỗi".
+if (files.length < 300 || soDinhDanh < 10000) {
+  console.error(`SCRIPT HỎNG: quét được ${files.length} file, ${soDinhDanh} định danh`);
+  console.error('  (chờ ≥300 file, ≥10000 định danh — số thấp nghĩa là bộ quét hỏng)');
+  process.exit(2);
+}
+
+console.log(`Quét ${files.length} file · ${soDinhDanh} định danh · mẫu thử 30/30`);
+
+/**
+ * Ngưỡng nợ còn lại. **Chỉ được HẠ, không được nâng.**
+ *
+ * Xuất phát 517 lượt / 150 file (2026-09-21). Mỗi lượt chạm vào một file có
+ * tên trong danh sách thì đổi luôn rồi hạ số này.
+ */
+const NGUONG = 0;
+const NGUONG_TEN_FILE = 0;
+
+let dat = true;
+if (loiTenFile.length > NGUONG_TEN_FILE) {
+  dat = false;
+  console.error(
+    `\nKHÔNG ĐẠT: ${loiTenFile.length} TÊN FILE tiếng Việt (ngưỡng ${NGUONG_TEN_FILE})\n`,
+  );
+  for (const l of loiTenFile) console.error('  ' + l);
+}
+if (loi.length > NGUONG) {
+  dat = false;
+  console.error(`\nKHÔNG ĐẠT: ${loi.length} định danh tiếng Việt (ngưỡng ${NGUONG})\n`);
+  for (const l of loi.slice(0, 60)) console.error('  ' + l);
+  if (loi.length > 60) console.error(`  … còn ${loi.length - 60} chỗ nữa`);
+}
+
+if (!dat) {
+  console.error('\n  Đổi sang tiếng Anh, tên phải MÔ TẢ ĐÚNG việc nó làm.');
+  console.error('  Chú thích và chuỗi hiển thị vẫn tiếng Việt — guard đã bỏ qua chúng.');
+  console.error('  ĐỪNG regex `\\b<từ>\\b` toàn file với tên ngắn (`cho`, `mo`, `ten`):');
+  console.error('  nó ăn vào chữ trong chú thích. Thay theo nguyên văn từng dòng.');
+  process.exit(1);
+}
+
+console.log('ĐẠT: mọi định danh và tên file đều tiếng Anh.');

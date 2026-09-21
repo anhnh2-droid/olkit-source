@@ -28,22 +28,22 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Thanh thể hiện phần trăm hoàn thành của một việc đang chạy."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Thanh thể hiện phần trăm hoàn thành của một việc đang chạy."
+  [useWhen]="[
     'Biết trước tổng khối lượng: tải lên, chấm bài, đồng bộ',
     'Việc chạy lâu, người dùng cần biết còn bao nhiêu',
     'Thể hiện mức độ hoàn thành một mục tiêu',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Không biết việc kéo dài bao lâu',
     'Việc xong trong dưới một giây',
     'Đang thể hiện các bước rời rạc, không phải phần trăm',
   ]"
-  [dungThay]="[
-    { ten: 'Spinner', duong: '/spinner', vi: 'không biết trước thời gian' },
-    { ten: 'Skeleton', duong: '/skeleton', vi: 'chờ tải nội dung trang' },
-    { ten: 'Stepper', duong: '/stepper', vi: 'các bước rời rạc' },
+  [alternatives]="[
+    { label: 'Spinner', route: '/spinner', reason: 'không biết trước thời gian' },
+    { label: 'Skeleton', route: '/skeleton', reason: 'chờ tải nội dung trang' },
+    { label: 'Stepper', route: '/stepper', reason: 'các bước rời rạc' },
   ]"
 />
 
@@ -301,12 +301,12 @@
   <ol-progress-bar-top />
 
   <div class="flex flex-wrap items-center gap-3">
-    <ol-button color="brand" size="sm" (click)="thuTopBar()">Chạy một việc (2,5s)</ol-button>
-    <ol-button color="secondary" size="sm" (click)="thuSongSong()">
+    <ol-button color="brand" size="sm" (click)="runTopBarDemo()">Chạy một việc (2,5s)</ol-button>
+    <ol-button color="secondary" size="sm" (click)="runParallelDemo()">
       Chạy hai việc song song
     </ol-button>
     <span class="text-xs text-body-subtle">
-      Thanh hiện ở mép trên cùng của trang — {{ progressBar.hienThi() ? 'đang chạy' : 'đang ẩn' }}
+      Thanh hiện ở mép trên cùng của trang — {{ progressBar.visible() ? 'đang chạy' : 'đang ẩn' }}
     </span>
   </div>
 </app-doc-example>
@@ -314,19 +314,23 @@
 <app-doc-example
   title="Lớp phủ chặn thao tác (ol-loading-overlay)"
   description="Khác ol-spinner (không phủ), ol-skeleton (thay chỗ nội dung) và ol-table-loading (chỉ cho bảng): overlay phủ LÊN và CHẶN tương tác. Một component, hai chế độ qua input fullscreen. Chế độ phủ vùng cần cha có class relative."
-  [htmlCode]="overlayVungHtml"
+  [htmlCode]="regionOverlayHtml"
   [tsCode]="overlayTs"
 >
   <div class="space-y-4">
     <div class="flex flex-wrap items-center gap-3">
-      <ol-button color="brand" size="sm" (click)="thuPhuVung()">Phủ vùng bên dưới</ol-button>
-      <ol-button color="warning" size="sm" (click)="thuPhuToanMan()">Phủ toàn màn</ol-button>
+      <ol-button color="brand" size="sm" (click)="runRegionOverlayDemo()"
+        >Phủ vùng bên dưới</ol-button
+      >
+      <ol-button color="warning" size="sm" (click)="runFullscreenOverlayDemo()"
+        >Phủ toàn màn</ol-button
+      >
     </div>
 
     <!-- `relative` là RÀNG BUỘC của chế độ phủ vùng: thiếu nó thì
          `absolute inset-0` neo theo tổ tiên được định vị gần nhất -->
     <div class="relative rounded-base border border-default bg-neutral-primary p-6">
-      <ol-loading-overlay [loading]="dangTaiVung()" text="Đang tải danh sách..." />
+      <ol-loading-overlay [loading]="regionLoading()" text="Đang tải danh sách..." />
 
       <p class="text-sm font-medium text-heading">Danh sách học sinh</p>
       <p class="mt-1 text-xs text-body-subtle">
@@ -335,7 +339,7 @@
     </div>
 
     <ol-loading-overlay
-      [loading]="dangLuuToanMan()"
+      [loading]="fullscreenLoading()"
       [fullscreen]="true"
       text="Đang lưu bài làm..."
     />

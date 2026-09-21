@@ -50,16 +50,16 @@ describe('DocApiTableComponent', () => {
 
   it('bảng Properties đúng 4 cột theo thứ tự đã chốt', () => {
     setInputs({ properties: props });
-    const cot = [...el.querySelectorAll('table thead th')].map((th) => th.textContent?.trim());
-    expect(cot).toEqual(['Property', 'Type', 'Default', 'Description']);
+    const headers = [...el.querySelectorAll('table thead th')].map((th) => th.textContent?.trim());
+    expect(headers).toEqual(['Property', 'Type', 'Default', 'Description']);
   });
 
   it('thiếu default thì hiện dấu gạch, không để trống', () => {
     setInputs({ properties: props });
-    const dong = [...el.querySelectorAll('table tbody tr')];
-    expect(dong.length).toBe(2);
+    const rows = [...el.querySelectorAll('table tbody tr')];
+    expect(rows.length).toBe(2);
     // hàng thứ hai (label) không khai default
-    expect(dong[1].textContent).toContain('-');
+    expect(rows[1].textContent).toContain('-');
   });
 
   it('componentName hiện trong thẻ code, không truyền thì không dựng khối đầu', () => {
@@ -76,14 +76,14 @@ describe('DocApiTableComponent', () => {
    */
   it('title đổi được tiêu đề khối', () => {
     setInputs({ componentName: 'ol-button', title: 'Tham chiếu thuộc tính' });
-    const tieuDe = [...el.querySelectorAll('span')].map((s) => s.textContent?.trim());
-    expect(tieuDe).toContain('Tham chiếu thuộc tính');
+    const titles = [...el.querySelectorAll('span')].map((s) => s.textContent?.trim());
+    expect(titles).toContain('Tham chiếu thuộc tính');
   });
 
   it('không truyền title thì giữ mặc định API Reference', () => {
     setInputs({ componentName: 'ol-button' });
-    const tieuDe = [...el.querySelectorAll('span')].map((s) => s.textContent?.trim());
-    expect(tieuDe).toContain('API Reference');
+    const titles = [...el.querySelectorAll('span')].map((s) => s.textContent?.trim());
+    expect(titles).toContain('API Reference');
   });
 
   /**
@@ -97,7 +97,7 @@ describe('DocApiTableComponent', () => {
       events: [{ name: 'click', type: 'MouseEvent', description: 'Bấm' }],
       methods: [{ name: 'focus()', params: '—', returns: 'void', description: 'Tiêu điểm' }],
     });
-    const bac = [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
-    expect(bac).toEqual(['H3', 'H3', 'H3']);
+    const levels = [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
+    expect(levels).toEqual(['H3', 'H3', 'H3']);
   });
 });

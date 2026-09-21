@@ -58,7 +58,7 @@ describe('OlDrawer', () => {
     for (const placement of ['left', 'right', 'top', 'bottom'] as DrawerPlacement[]) {
       setInputs({ isOpen: true, placement });
       const panel = el.querySelector('[role=dialog]') as HTMLElement;
-      expect({ placement, co: !!panel }).toEqual({ placement, co: true });
+      expect({ placement, found: !!panel }).toEqual({ placement, found: true });
     }
   });
 
@@ -72,7 +72,10 @@ describe('OlDrawer', () => {
             c,
           ),
         );
-      expect({ placement, mauTho: [...new Set(rawColors)] }).toEqual({ placement, mauTho: [] });
+      expect({ placement, rawColorNames: [...new Set(rawColors)] }).toEqual({
+        placement,
+        rawColorNames: [],
+      });
     }
   });
 
@@ -82,7 +85,7 @@ describe('OlDrawer', () => {
    * nút trong cùng một ngăn kéo. Nay có header thì drawer nhường nút cho nó.
    */
   describe('không hiện hai nút đóng', () => {
-    const demNutDong = (el: HTMLElement) =>
+    const countCloseButtons = (el: HTMLElement) =>
       [...el.querySelectorAll('button')].filter(
         (b) => /đóng/i.test(b.getAttribute('aria-label') ?? '') || b.querySelector('ol-icon'),
       ).length;
@@ -93,13 +96,13 @@ describe('OlDrawer', () => {
         imports: [OlDrawer],
         template: `<ol-drawer [isOpen]="true"><p>Nội dung</p></ol-drawer>`,
       })
-      class HostKhongHeader {}
+      class HostWithoutHeader {}
 
       TestBed.resetTestingModule();
-      await TestBed.configureTestingModule({ imports: [HostKhongHeader] }).compileComponents();
-      const f = TestBed.createComponent(HostKhongHeader);
+      await TestBed.configureTestingModule({ imports: [HostWithoutHeader] }).compileComponents();
+      const f = TestBed.createComponent(HostWithoutHeader);
       f.detectChanges();
-      expect(demNutDong(f.nativeElement as HTMLElement)).toBe(1);
+      expect(countCloseButtons(f.nativeElement as HTMLElement)).toBe(1);
     });
 
     it('CÓ header: drawer nhường nút, tổng vẫn là một', async () => {
@@ -108,13 +111,13 @@ describe('OlDrawer', () => {
         imports: [OlDrawer, OlDrawerHeader],
         template: `<ol-drawer [isOpen]="true"><ol-drawer-header heading="Tiêu đề" /></ol-drawer>`,
       })
-      class HostCoHeader {}
+      class HostWithHeader {}
 
       TestBed.resetTestingModule();
-      await TestBed.configureTestingModule({ imports: [HostCoHeader] }).compileComponents();
-      const f = TestBed.createComponent(HostCoHeader);
+      await TestBed.configureTestingModule({ imports: [HostWithHeader] }).compileComponents();
+      const f = TestBed.createComponent(HostWithHeader);
       f.detectChanges();
-      expect(demNutDong(f.nativeElement as HTMLElement)).toBe(1);
+      expect(countCloseButtons(f.nativeElement as HTMLElement)).toBe(1);
     });
   });
 });

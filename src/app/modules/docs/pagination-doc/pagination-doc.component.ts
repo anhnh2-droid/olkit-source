@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlPagination, OlIcon } from '@edmicro/olkit';
@@ -27,7 +27,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './pagination-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -29,19 +29,19 @@ import { OlSelect } from './select.component';
       [options]="opts()"
       [(value)]="val"
       [multiple]="multi()"
-      [groupBy]="nhom()"
+      [groupBy]="groupKey()"
       [remoteSearch]="remote()"
       [minTermLength]="minLen()"
-      [maxSelectedItems]="tran()"
-      [virtualScroll]="ao()"
+      [maxSelectedItems]="maxItems()"
+      [virtualScroll]="useVirtual()"
       [itemHeight]="40"
       [bufferAmount]="2"
-      (search)="tuKhoa.push($event)"
-      (opened)="mo = mo + 1"
-      (closed)="dong = dong + 1"
-      (cleared)="xoa = xoa + 1"
-      (added)="them.push($event)"
-      (removed)="go.push($event)"
+      (search)="searchTerms.push($event)"
+      (opened)="openCount = openCount + 1"
+      (closed)="closeCount = closeCount + 1"
+      (cleared)="clearCount = clearCount + 1"
+      (added)="addedValues.push($event)"
+      (removed)="removedValues.push($event)"
     />
   `,
 })
@@ -54,18 +54,18 @@ class Host {
   ]);
   val = signal<any>(null);
   multi = signal(false);
-  nhom = signal('');
+  groupKey = signal('');
   remote = signal(false);
   minLen = signal(0);
-  tran = signal(0);
-  ao = signal(false);
+  maxItems = signal(0);
+  useVirtual = signal(false);
 
-  tuKhoa: string[] = [];
-  them: unknown[] = [];
-  go: unknown[] = [];
-  mo = 0;
-  dong = 0;
-  xoa = 0;
+  searchTerms: string[] = [];
+  addedValues: unknown[] = [];
+  removedValues: unknown[] = [];
+  openCount = 0;
+  closeCount = 0;
+  clearCount = 0;
 }
 
 describe('OlSelect — combobox', () => {
@@ -102,7 +102,7 @@ describe('OlSelect — combobox', () => {
       on();
       expect(el.querySelector('[role=listbox]')).toBeTruthy();
       expect(opts().length).toBe(4);
-      expect(h().mo).toBe(1);
+      expect(h().openCount).toBe(1);
     });
 
     it('aria-expanded theo đúng trạng thái', () => {
@@ -139,10 +139,10 @@ describe('OlSelect — combobox', () => {
       on();
       cmp.isOpen.set(true); // cùng giá trị
       on();
-      expect(h().mo).toBe(1);
+      expect(h().openCount).toBe(1);
       cmp.dong();
       on();
-      expect(h().dong).toBe(1);
+      expect(h().closeCount).toBe(1);
     });
   });
 
@@ -170,7 +170,7 @@ describe('OlSelect — combobox', () => {
       cmp.selectItem(h().opts()[0]);
       on();
       expect(h().val()).toBe('toan');
-      expect(h().them).toEqual(['toan']);
+      expect(h().addedValues).toEqual(['toan']);
       expect(cmp.isOpen()).toBe(false);
     });
 
@@ -180,7 +180,7 @@ describe('OlSelect — combobox', () => {
       cmp.selectItem(h().opts()[3]);
       on();
       expect(h().val()).toBeNull();
-      expect(h().them).toEqual([]);
+      expect(h().addedValues).toEqual([]);
     });
 
     it('nút xoá đưa về null và phát cleared', () => {
@@ -189,7 +189,7 @@ describe('OlSelect — combobox', () => {
       cmp.clear(new MouseEvent('click'));
       on();
       expect(h().val()).toBeNull();
-      expect(h().xoa).toBe(1);
+      expect(h().clearCount).toBe(1);
     });
   });
 
@@ -212,49 +212,49 @@ describe('OlSelect — combobox', () => {
     it('bấm lại mục đã chọn thì gỡ, phát removed', () => {
       cmp.selectItem(h().opts()[0]);
       on();
-      h().them = [];
+      h().addedValues = [];
       cmp.selectItem(h().opts()[0]);
       on();
       expect(h().val()).toEqual([]);
-      expect(h().go).toEqual(['toan']);
-      expect(h().them).toEqual([]);
+      expect(h().removedValues).toEqual(['toan']);
+      expect(h().addedValues).toEqual([]);
     });
 
     it('chạm maxSelectedItems thì không thêm nữa và KHÔNG phát added', () => {
-      h().tran.set(2);
+      h().maxItems.set(2);
       on();
       cmp.selectItem(h().opts()[0]);
       cmp.selectItem(h().opts()[1]);
       on();
-      h().them = [];
+      h().addedValues = [];
       cmp.selectItem(h().opts()[2]);
       on();
       expect(h().val()).toEqual(['toan', 'ly']);
-      expect(h().them).toEqual([]);
+      expect(h().addedValues).toEqual([]);
     });
 
     it('mỗi giá trị hiện một thẻ có nút gỡ', () => {
       cmp.selectItem(h().opts()[0]);
       cmp.selectItem(h().opts()[1]);
       on();
-      const the = [...el.querySelectorAll('[class*="bg-brand-softer"]')];
-      expect(the.length).toBe(2);
-      expect(the[0].querySelector('button')).toBeTruthy();
+      const chipEls = [...el.querySelectorAll('[class*="bg-brand-softer"]')];
+      expect(chipEls.length).toBe(2);
+      expect(chipEls[0].querySelector('button')).toBeTruthy();
     });
   });
 
   describe('gom nhóm', () => {
     it('chèn tiêu đề nhóm, giữ chỉ số MỤC liên tục', () => {
-      h().nhom.set('mon');
+      h().groupKey.set('mon');
       cmp.mo();
       on();
       const rows = cmp.rows();
-      expect(rows.filter((r) => r.loai === 'nhom').map((r) => r.ten)).toEqual([
+      expect(rows.filter((r) => r.kind === 'group').map((r) => r.label)).toEqual([
         'Tự nhiên',
         'Xã hội',
       ]);
       // Tiêu đề KHÔNG được chiếm chỉ số: bàn phím chạy trên danh sách mục.
-      expect(rows.filter((r) => r.loai === 'muc').map((r) => r.chiSo)).toEqual([0, 1, 2, 3]);
+      expect(rows.filter((r) => r.kind === 'option').map((r) => r.index)).toEqual([0, 1, 2, 3]);
     });
   });
 
@@ -346,9 +346,9 @@ describe('OlSelect — combobox', () => {
 
     it('gộp nhiều phím thành MỘT lượt phát search', () => {
       for (const t of ['n', 'ng', 'ngu']) cmp.onSearchInput(t);
-      expect(h().tuKhoa).toEqual([]);
+      expect(h().searchTerms).toEqual([]);
       vi.advanceTimersByTime(300);
-      expect(h().tuKhoa).toEqual(['ngu']);
+      expect(h().searchTerms).toEqual(['ngu']);
     });
 
     it('dưới minTermLength thì không phát, danh sách trống, hiện typeToSearchText', () => {
@@ -358,22 +358,22 @@ describe('OlSelect — combobox', () => {
       cmp.onSearchInput('ab');
       vi.advanceTimersByTime(300);
       on();
-      expect(h().tuKhoa).toEqual([]);
+      expect(h().searchTerms).toEqual([]);
       expect(cmp.waitingForTerm()).toBe(true);
       expect(el.textContent).toContain('Gõ để tìm kiếm');
     });
 
     it('huỷ component thì GỠ hẹn giờ đang chờ', () => {
       cmp.onSearchInput('abc');
-      const truoc = vi.getTimerCount();
+      const timersBefore = vi.getTimerCount();
       f.destroy();
-      expect(vi.getTimerCount()).toBe(truoc - 1);
+      expect(vi.getTimerCount()).toBe(timersBefore - 1);
     });
   });
 
   describe('cuộn ảo', () => {
     beforeEach(() => {
-      h().ao.set(true);
+      h().useVirtual.set(true);
       h().opts.set(
         Array.from({ length: 1000 }, (_, i) => ({ label: `Mục ${i}`, value: `v${i}`, mon: '' })),
       );
@@ -388,22 +388,22 @@ describe('OlSelect — combobox', () => {
       cmp.mo();
       on();
       expect(cmp.rows().length).toBe(1000);
-      const ve = cmp.viewport().rows.length;
-      expect(ve).toBeGreaterThan(0);
-      expect(ve).toBeLessThan(30);
+      const drawnRows = cmp.viewport().rows.length;
+      expect(drawnRows).toBeGreaterThan(0);
+      expect(drawnRows).toBeLessThan(30);
     });
 
     it('cuộn xuống thì đổi khoảng vẽ và chèn đệm TRÊN', () => {
       cmp.mo();
       on();
-      expect(cmp.viewport().dauPad).toBe(0);
+      expect(cmp.viewport().padTop).toBe(0);
 
       cmp.scrollTop.set(4000); // 100 dòng × 40px
       on();
       const vp = cmp.viewport();
       // buffer 2 -> bắt đầu từ dòng 98
-      expect(vp.dauPad).toBe(98 * 40);
-      expect(vp.rows[0].ten).toBe('Mục 98');
+      expect(vp.padTop).toBe(98 * 40);
+      expect(vp.rows[0].label).toBe('Mục 98');
     });
 
     /** Thiếu đệm dưới thì thanh cuộn ngắn lại, kéo tới đáy là hết mục sớm. */
@@ -412,18 +412,18 @@ describe('OlSelect — combobox', () => {
       cmp.scrollTop.set(4000);
       on();
       const vp = cmp.viewport();
-      const tong = vp.dauPad + vp.rows.length * 40 + vp.cuoiPad;
-      expect(tong).toBe(1000 * 40);
+      const totalHeight = vp.padTop + vp.rows.length * 40 + vp.padBottom;
+      expect(totalHeight).toBe(1000 * 40);
     });
 
     it('TẮT virtualScroll thì vẽ trọn danh sách, không đệm', () => {
-      h().ao.set(false);
+      h().useVirtual.set(false);
       cmp.mo();
       on();
       const vp = cmp.viewport();
       expect(vp.rows.length).toBe(1000);
-      expect(vp.dauPad).toBe(0);
-      expect(vp.cuoiPad).toBe(0);
+      expect(vp.padTop).toBe(0);
+      expect(vp.padBottom).toBe(0);
     });
   });
 
@@ -459,13 +459,13 @@ describe('OlSelect — combobox', () => {
      * `role="listbox"` chỉ lo cuộn. Tách ra vì `searchPosition="panel"` đặt ô
      * tìm NGOÀI listbox — một `<input>` trong listbox là sai ARIA.
      */
-    const hopBoc = () =>
+    const panelBox = () =>
       (el.querySelector('[role=listbox]') as HTMLElement).parentElement as HTMLElement;
 
     it('panel dùng token -medium, KHÔNG dùng bậc thường', () => {
       cmp.mo();
       on();
-      const cls = [...hopBoc().classList];
+      const cls = [...panelBox().classList];
       expect(cls).toContain('bg-neutral-primary-medium');
       expect(cls).toContain('border-default-medium');
       // hai cái này trùng màu ở chế độ sáng nhưng SAI ở chế độ tối
@@ -477,10 +477,10 @@ describe('OlSelect — combobox', () => {
       cmp.mo();
       on();
       // Bo góc ở HỘP BỌC (nó mang nền và viền), đệm ở vùng cuộn bên trong.
-      expect([...hopBoc().classList]).toContain('rounded-md'); // --radius-md = 12px
-      const trong = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
-      expect(trong).toContain('p-2'); // 8px
-      expect(trong).not.toContain('p-1.5'); // 6px — lệch Figma
+      expect([...panelBox().classList]).toContain('rounded-md'); // --radius-md = 12px
+      const innerCls = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
+      expect(innerCls).toContain('p-2'); // 8px
+      expect(innerCls).not.toContain('p-1.5'); // 6px — lệch Figma
     });
 
     /**
@@ -499,12 +499,12 @@ describe('OlSelect — combobox', () => {
     });
 
     it('tiêu đề nhóm đệm theo Figma [8, 10, 0, 10]', () => {
-      h().nhom.set('mon');
+      h().groupKey.set('mon');
       cmp.mo();
       on();
-      const tieuDe = el.querySelector('[role=presentation]') as HTMLElement;
-      expect(tieuDe).toBeTruthy(); // đối chứng dương
-      const cls = [...tieuDe.classList];
+      const groupHeader = el.querySelector('[role=presentation]') as HTMLElement;
+      expect(groupHeader).toBeTruthy(); // đối chứng dương
+      const cls = [...groupHeader.classList];
       expect(cls).toContain('px-2.5'); // 10px
       expect(cls).toContain('pt-2'); // 8px
       expect(cls).toContain('pb-0'); // 0
@@ -565,20 +565,20 @@ describe('OlSelect — combobox', () => {
     it('đánh dấu chạy theo bàn phím, mỗi lúc chỉ MỘT mục có nền', () => {
       cmp.mo();
       on();
-      const nenSang = () =>
+      const highlightedCount = () =>
         opts().filter((m) => [...m.classList].includes('bg-neutral-tertiary-medium')).length;
 
       // BUG-021: vừa mở, chưa điều hướng -> KHÔNG mục nào có nền
-      expect(nenSang()).toBe(0);
+      expect(highlightedCount()).toBe(0);
 
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
-      expect(nenSang()).toBe(1);
+      expect(highlightedCount()).toBe(1);
       expect([...opts()[0].classList]).toContain('bg-neutral-tertiary-medium');
 
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
-      expect(nenSang()).toBe(1);
+      expect(highlightedCount()).toBe(1);
       expect([...opts()[1].classList]).toContain('bg-neutral-tertiary-medium');
       expect([...opts()[0].classList]).not.toContain('bg-neutral-tertiary-medium');
     });
@@ -603,31 +603,31 @@ describe('OlSelect — combobox', () => {
      * theo cho nhất quán.
      */
     it('LUÔN đúng MỘT icon bên phải, ở mọi trạng thái', () => {
-      const cum = () => el.querySelector('[class*="inset-e-0"]') as HTMLElement;
-      const dem = () => cum().querySelectorAll('ol-icon').length;
+      const iconCluster = () => el.querySelector('[class*="inset-e-0"]') as HTMLElement;
+      const iconCount = () => iconCluster().querySelectorAll('ol-icon').length;
 
-      expect(dem()).toBe(1); // chưa chọn
+      expect(iconCount()).toBe(1); // chưa chọn
       cmp.mo();
       on();
-      expect(dem()).toBe(1); // đang mở
+      expect(iconCount()).toBe(1); // đang mở
       cmp.selectItem(h().opts()[0]);
       on();
-      expect(dem()).toBe(1); // đã chọn
+      expect(iconCount()).toBe(1); // đã chọn
       cmp.mo();
       on();
-      expect(dem()).toBe(1); // đã chọn + đang mở
+      expect(iconCount()).toBe(1); // đã chọn + đang mở
     });
 
     it('chưa chọn thì là chevron, có giá trị thì đổi thành nút xoá', () => {
-      const ten = () =>
+      const iconNames = () =>
         [...el.querySelectorAll('[class*="inset-e-0"] ol-icon')].map((i) => i.getAttribute('name'));
-      expect(ten()).toEqual(['chevron-down']);
+      expect(iconNames()).toEqual(['chevron-down']);
       cmp.selectItem(h().opts()[0]);
       on();
-      expect(ten()).toEqual(['close']);
+      expect(iconNames()).toEqual(['close']);
       cmp.clear(new MouseEvent('click'));
       on();
-      expect(ten()).toEqual(['chevron-down']);
+      expect(iconNames()).toEqual(['chevron-down']);
     });
 
     /**
@@ -642,9 +642,9 @@ describe('OlSelect — combobox', () => {
       on();
       cmp.selectItem(h().opts()[0]);
       on();
-      const ten = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
-      expect(ten).toContain('close');
-      expect(ten).not.toContain('close-circle');
+      const iconNames = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
+      expect(iconNames).toContain('close');
+      expect(iconNames).not.toContain('close-circle');
     });
   });
 
@@ -660,7 +660,7 @@ describe('OlSelect — combobox', () => {
       // chưa có), và `setInput` trên Host ném NG0303 vì Host không khai input.
       h().remote.set(true);
       h().minLen.set(undefined as unknown as number);
-      h().tran.set(undefined as unknown as number);
+      h().maxItems.set(undefined as unknown as number);
       on();
       expect(cmp.waitingForTerm()).toBe(false);
       expect(cmp.safeMaxSelected()).toBe(0);

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +29,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './timepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -336,6 +336,13 @@ export class MyTimeComponent {
       default: 'null',
       description:
         "Đặt 'body' để đẩy bảng chọn giờ ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên trợ năng khi KHÔNG có `label`. Có `label` thì combobox đã trỏ vào nhãn bằng `aria-labelledby`.',
     },
   ];
 

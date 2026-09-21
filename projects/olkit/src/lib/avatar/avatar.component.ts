@@ -50,7 +50,7 @@ export class OlAvatar {
    * quá thưa ở đầu nhỏ, ép `xs` (avatar 18px) phải lấy icon 14px — tỷ lệ 0,778.
    */
   protected readonly iconPx = computed(() => {
-    const CANH: Record<AvatarSize, number> = {
+    const SIZE_PX: Record<AvatarSize, number> = {
       '2xs': 14,
       xs: 18,
       sm: 24,
@@ -59,7 +59,7 @@ export class OlAvatar {
       xl: 56,
       '2xl': 64,
     };
-    return Math.round(CANH[this.size()] * 0.5);
+    return Math.round(SIZE_PX[this.size()] * 0.5);
   });
 
   onRemoveClick(event: MouseEvent): void {

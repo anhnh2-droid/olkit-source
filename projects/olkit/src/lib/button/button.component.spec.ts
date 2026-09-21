@@ -163,34 +163,34 @@ describe('OlButton — iconOnly ẩn chữ khỏi mắt, giữ cho trình đọc
   @Component({
     standalone: true,
     imports: [OlButton],
-    template: `<ol-button [iconOnly]="chiIcon">Gửi bài</ol-button>`,
+    template: `<ol-button [iconOnly]="iconOnlyFlag">Gửi bài</ol-button>`,
   })
-  class Chu {
-    chiIcon = false;
+  class Host {
+    iconOnlyFlag = false;
   }
 
-  const dung = (chiIcon: boolean) => {
-    const f = TestBed.createComponent(Chu);
-    f.componentInstance.chiIcon = chiIcon;
+  const render = (iconOnlyFlag: boolean) => {
+    const f = TestBed.createComponent(Host);
+    f.componentInstance.iconOnlyFlag = iconOnlyFlag;
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('iconOnly=false: chữ hiện bình thường, không có sr-only', () => {
-    const el = dung(false);
-    const boc = el.querySelector('[data-noi-dung]') as HTMLElement;
-    expect(boc).not.toBeNull();
-    expect([...boc.classList]).not.toContain('sr-only');
-    expect(boc.textContent?.trim()).toBe('Gửi bài');
+    const el = render(false);
+    const contentEl = el.querySelector('[data-noi-dung]') as HTMLElement;
+    expect(contentEl).not.toBeNull();
+    expect([...contentEl.classList]).not.toContain('sr-only');
+    expect(contentEl.textContent?.trim()).toBe('Gửi bài');
   });
 
   it('iconOnly=true: chữ ẩn khỏi mắt bằng sr-only', () => {
-    const boc = dung(true).querySelector('[data-noi-dung]') as HTMLElement;
-    expect([...boc.classList]).toContain('sr-only');
+    const contentEl = render(true).querySelector('[data-noi-dung]') as HTMLElement;
+    expect([...contentEl.classList]).toContain('sr-only');
   });
 
   it('chữ VẪN CÒN trong DOM — nút chỉ-icon phải có tên đọc được', () => {
-    const el = dung(true);
+    const el = render(true);
     // ĐỐI CHỨNG DƯƠNG: không được ẩn bằng cách xoá nội dung
     expect(el.textContent?.trim()).toContain('Gửi bài');
     expect(el.querySelector('button')?.textContent?.trim()).toContain('Gửi bài');
@@ -206,9 +206,9 @@ describe('OlButton — iconOnly ẩn chữ khỏi mắt, giữ cho trình đọc
  * biến thể `dark:`.
  */
 describe('OlButton — color=success lật chữ ở chế độ tối', () => {
-  const cls = (dat: Record<string, unknown>) => {
+  const cls = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlButton);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.componentInstance.buttonClasses();
   };

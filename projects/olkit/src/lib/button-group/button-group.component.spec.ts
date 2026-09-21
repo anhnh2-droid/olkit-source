@@ -51,8 +51,8 @@ describe('OlButtonGroup', () => {
       const c = classes();
       expect({
         orientation,
-        giua: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
-      }).toEqual({ orientation, giua: true });
+        middle: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
+      }).toEqual({ orientation, middle: true });
       expect({ orientation, donLe: c.includes('[&>*:only-child]:rounded-md') }).toEqual({
         orientation,
         donLe: true,
@@ -81,10 +81,10 @@ describe('OlButtonGroup', () => {
             c,
           ),
         );
-        expect({ orientation, fullWidth, mauTho: rawColors }).toEqual({
+        expect({ orientation, fullWidth, rawColors: rawColors }).toEqual({
           orientation,
           fullWidth,
-          mauTho: [],
+          rawColors: [],
         });
       }
     }
@@ -114,38 +114,41 @@ describe('OlButtonGroup', () => {
    * nên nhóm tự áp kiểu xuống con qua biến thể `[&>*]`, cùng lối phần bo góc.
    */
   describe('size và color phải nối dây thật', () => {
-    const lop = (props: Record<string, unknown>): string[] => {
+    const classesFor = (props: Record<string, unknown>): string[] => {
       setInputs(props);
       return classes();
     };
 
     it('bốn cỡ cho ra bốn tập class KHÁC NHAU', () => {
-      const theoCo = ['xs', 'sm', 'base', 'l'].map((size) => lop({ size }).join(' '));
+      const bySize = ['xs', 'sm', 'base', 'l'].map((size) => classesFor({ size }).join(' '));
 
       // ĐỐI CHỨNG DƯƠNG: phép đo phải thấy được khác biệt đã biết chắc là có.
-      expect(lop({ orientation: 'vertical' }).join(' ')).not.toBe(
-        lop({ orientation: 'horizontal' }).join(' '),
+      expect(classesFor({ orientation: 'vertical' }).join(' ')).not.toBe(
+        classesFor({ orientation: 'horizontal' }).join(' '),
       );
 
-      expect(new Set(theoCo).size).toBe(4);
+      expect(new Set(bySize).size).toBe(4);
     });
 
     it('mỗi cỡ mang đúng chiều cao Figma', () => {
-      const cao: Record<string, string> = {
+      const heights: Record<string, string> = {
         xs: 'h-7', // 28px
         sm: 'h-9', // 36px
         base: 'h-10', // 40px
         l: 'h-12', // 48px
       };
-      for (const [size, h] of Object.entries(cao)) {
-        const c = lop({ size });
-        expect({ size, co: c.some((x) => x.includes(`]:${h}`)) }).toEqual({ size, co: true });
+      for (const [size, h] of Object.entries(heights)) {
+        const c = classesFor({ size });
+        expect({ size, hasHeight: c.some((x) => x.includes(`]:${h}`)) }).toEqual({
+          size,
+          hasHeight: true,
+        });
       }
     });
 
     it('hai màu cho ra hai tập class khác nhau, dùng token không dùng màu thô', () => {
-      const gray = lop({ color: 'gray' }).join(' ');
-      const white = lop({ color: 'white' }).join(' ');
+      const gray = classesFor({ color: 'gray' }).join(' ');
+      const white = classesFor({ color: 'white' }).join(' ');
       expect(gray).not.toBe(white);
       expect(gray).toContain('bg-neutral-secondary-medium');
       expect(white).toContain('bg-neutral-primary-soft');
@@ -168,14 +171,15 @@ describe('OlButtonGroup', () => {
       setInputs({ size: 'l' });
       expect(classes().some((c) => c.includes(']:h-12'))).toBe(true);
 
-      const thieu: string[] = [];
+      const missing: string[] = [];
       for (const [size, h] of Object.entries({ xs: 'h-7', sm: 'h-9', base: 'h-10', l: 'h-12' })) {
         setInputs({ size });
         const c = classes();
         // phải có biến thể nhắm `ol-button > button`, không chỉ `> button`
-        if (!c.some((x) => x.includes('ol-button') && x.includes(h))) thieu.push(`${size} -> ${h}`);
+        if (!c.some((x) => x.includes('ol-button') && x.includes(h)))
+          missing.push(`${size} -> ${h}`);
       }
-      expect(thieu).toEqual([]);
+      expect(missing).toEqual([]);
     });
 
     /**
@@ -187,9 +191,9 @@ describe('OlButtonGroup', () => {
      * đi qua `$any()` trong template.
      */
     it('giá trị ngoài union rơi về mặc định, không ném lỗi', () => {
-      for (const xau of [undefined, null, '', 'khong-co-that']) {
+      for (const badValue of [undefined, null, '', 'khong-co-that']) {
         expect(() => {
-          setInputs({ size: xau, color: xau });
+          setInputs({ size: badValue, color: badValue });
           classes();
         }).not.toThrow();
       }
@@ -221,9 +225,9 @@ describe('OlButtonGroup', () => {
  * `primaryAxisSizingMode: AUTO`) — đây là API riêng của code, mã là nguồn.
  */
 describe('OlButtonGroup — fullWidth giãn cả con', () => {
-  const cls = (dat: Record<string, unknown> = {}) => {
+  const cls = (inputs: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlButtonGroup);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.componentInstance.containerClasses();
   };
@@ -266,26 +270,26 @@ describe('OlButtonGroup — không nở quá khung cha', () => {
    * Figma `ol-button-group` là NO_WRAP và không có trục Breakpoint — thiết kế
    * không quy định hành vi khi hẹp, nên đây là lựa chọn của mã.
    */
-  const classCua = (dat: Record<string, unknown> = {}) => {
+  const hostClassesFor = (inputs: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlButtonGroup);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.nativeElement as HTMLElement).className.split(/\s+/);
   };
 
   it('cả hai hướng đều có max-w-full', () => {
-    expect(classCua()).toContain('max-w-full');
-    expect(classCua({ orientation: 'vertical' })).toContain('max-w-full');
+    expect(hostClassesFor()).toContain('max-w-full');
+    expect(hostClassesFor({ orientation: 'vertical' })).toContain('max-w-full');
   });
 
   it('hướng ngang cuộn được; hướng dọc KHÔNG cần cuộn', () => {
-    expect(classCua({ orientation: 'horizontal' })).toContain('overflow-x-auto');
-    expect(classCua({ orientation: 'vertical' })).not.toContain('overflow-x-auto');
+    expect(hostClassesFor({ orientation: 'horizontal' })).toContain('overflow-x-auto');
+    expect(hostClassesFor({ orientation: 'vertical' })).not.toContain('overflow-x-auto');
   });
 
   it('KHÔNG cho xuống dòng — wrap phá bo góc của -space-x-px', () => {
     for (const h of ['horizontal', 'vertical']) {
-      const cls = classCua({ orientation: h });
+      const cls = hostClassesFor({ orientation: h });
       expect(cls).not.toContain('flex-wrap');
       expect(cls).not.toContain('wrap');
     }
@@ -305,25 +309,25 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
    *
    * SIZE_CLASSES đã dùng `!` từ trước vì đúng lý do này; luật bo góc thì chưa.
    */
-  const lop = (dat: Record<string, unknown> = {}) => {
+  const classesFor = (inputs: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlButtonGroup);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.nativeElement as HTMLElement).className.split(/\s+/);
   };
 
   it('ĐỐI CHỨNG DƯƠNG: luật bo góc cho thẻ bọc vẫn còn', () => {
-    const c = lop();
+    const c = classesFor();
     expect(c).toContain('[&>*:first-child]:rounded-s-md');
     expect(c).toContain('[&>*:last-child]:rounded-e-md');
   });
 
   it('mọi luật bo góc nhắm _button đều mang dấu !', () => {
     for (const huong of ['horizontal', 'vertical']) {
-      const thieu = lop({ orientation: huong })
+      const missing = classesFor({ orientation: huong })
         .filter((c) => c.includes('_button]:rounded'))
         .filter((c) => !c.endsWith('!'));
-      expect(thieu).toEqual([]);
+      expect(missing).toEqual([]);
     }
   });
 
@@ -342,7 +346,7 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
    */
   it('đệm ngang chỉ nhắm nút TRẦN, không nhắm thẻ bọc ol-button', () => {
     for (const size of ['xs', 'sm', 'base', 'l'] as const) {
-      const c = lop({ size });
+      const c = classesFor({ size });
       // không luật px nào dùng `[&>*]` — nó sẽ đệm cả thẻ bọc
       expect(c.filter((x) => /^\[&>\*\]:px-/.test(x))).toEqual([]);
       // phải có luật cho nút trần và cho nút trong ol-button
@@ -353,14 +357,14 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
 
   it('chiều cao vẫn áp cho MỌI con — thẻ bọc phải cao bằng nút', () => {
     for (const size of ['xs', 'sm', 'base', 'l'] as const) {
-      const c = lop({ size });
+      const c = classesFor({ size });
       expect(c.some((x) => /^\[&>\*\]:h-\d/.test(x))).toBe(true);
     }
   });
 
   it('cả hai hướng đều có đủ luật cho đầu, giữa, cuối và con duy nhất', () => {
     for (const huong of ['horizontal', 'vertical']) {
-      const c = lop({ orientation: huong }).filter((x) => x.includes('_button]:rounded'));
+      const c = classesFor({ orientation: huong }).filter((x) => x.includes('_button]:rounded'));
       expect(c.some((x) => x.includes(':first-child_button'))).toBe(true);
       expect(c.some((x) => x.includes(':last-child_button'))).toBe(true);
       expect(c.some((x) => x.includes('not(:first-child)'))).toBe(true);

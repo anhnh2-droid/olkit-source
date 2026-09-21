@@ -27,7 +27,7 @@ import { OlInput } from '../forms/input/input.component';
  */
 describe('chiều cao ô nhập — cùng thang với họ form', () => {
   /** Thang chung: `ol-input`, `ol-timepicker` dùng h-*, `ol-select` dùng min-h-*. */
-  const THANG: Record<string, string> = { sm: 'h-9', base: 'h-10', lg: 'h-12', xl: 'h-13' };
+  const HEIGHT_SCALE: Record<string, string> = { sm: 'h-9', base: 'h-10', lg: 'h-12', xl: 'h-13' };
 
   /**
    * Bo góc: Figma quy định **12px** cho ô nhập họ form (`bieu-mau.md:40`), và
@@ -38,7 +38,7 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
    * Nguồn là HAI chỗ: bảng size VÀ một class tĩnh `rounded-lg` trong template;
    * sửa một chỗ là vẫn lệch.
    */
-  const BO_GOC = 'rounded-md';
+  const RADIUS_CLASS = 'rounded-md';
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -47,27 +47,27 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
   });
 
   describe('ol-datepicker', () => {
-    for (const [size, mong] of Object.entries(THANG)) {
-      it(`size="${size}" dùng ${mong}, không dùng py-*`, () => {
+    for (const [size, expected] of Object.entries(HEIGHT_SCALE)) {
+      it(`size="${size}" dùng ${expected}, không dùng py-*`, () => {
         const f = TestBed.createComponent(OlDatepicker);
         f.componentRef.setInput('size', size);
         f.detectChanges();
 
         const cls = f.componentInstance.inputSizeClasses();
-        expect(cls.split(' ')).toContain(mong);
+        expect(cls.split(' ')).toContain(expected);
         // py-* là chính cái gây lệch — không được quay lại
         expect(cls).not.toMatch(/\bpy-/);
       });
     }
 
-    for (const [size] of Object.entries(THANG)) {
-      it(`size="${size}" bo góc ${BO_GOC} — khớp Figma 12px`, () => {
+    for (const [size] of Object.entries(HEIGHT_SCALE)) {
+      it(`size="${size}" bo góc ${RADIUS_CLASS} — khớp Figma 12px`, () => {
         const f = TestBed.createComponent(OlDatepicker);
         f.componentRef.setInput('size', size);
         f.detectChanges();
 
         const cls = f.componentInstance.inputSizeClasses();
-        expect(cls.split(' ')).toContain(BO_GOC);
+        expect(cls.split(' ')).toContain(RADIUS_CLASS);
         // `rounded-lg` là 16px — lệch Figma, không được quay lại
         expect(cls).not.toContain('rounded-lg');
       });
@@ -85,25 +85,25 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
   });
 
   describe('ol-date-range-picker', () => {
-    for (const [size, mong] of Object.entries(THANG)) {
-      it(`size="${size}" dùng ${mong}, không dùng py-*`, () => {
+    for (const [size, expected] of Object.entries(HEIGHT_SCALE)) {
+      it(`size="${size}" dùng ${expected}, không dùng py-*`, () => {
         const f = TestBed.createComponent(OlDateRangePicker);
         f.componentRef.setInput('size', size);
         f.detectChanges();
 
         const cls = f.componentInstance.inputSizeClasses();
-        expect(cls.split(' ')).toContain(mong);
+        expect(cls.split(' ')).toContain(expected);
         expect(cls).not.toMatch(/\bpy-/);
       });
     }
   });
 
   it('ol-date-range-picker cũng dùng rounded-md ở mọi cỡ', () => {
-    for (const size of Object.keys(THANG)) {
+    for (const size of Object.keys(HEIGHT_SCALE)) {
       const f = TestBed.createComponent(OlDateRangePicker);
       f.componentRef.setInput('size', size);
       f.detectChanges();
-      expect(f.componentInstance.inputSizeClasses(), size).toContain(BO_GOC);
+      expect(f.componentInstance.inputSizeClasses(), size).toContain(RADIUS_CLASS);
       expect(f.componentInstance.inputSizeClasses(), size).not.toContain('rounded-lg');
     }
   });
@@ -114,15 +114,15 @@ describe('chiều cao ô nhập — cùng thang với họ form', () => {
    * datepicker âm thầm lạc thang lần nữa.
    */
   describe('đối chứng — thang phải khớp ol-input thật', () => {
-    for (const [size, mong] of Object.entries(THANG)) {
-      it(`ol-input size="${size}" cũng là ${mong}`, () => {
+    for (const [size, expected] of Object.entries(HEIGHT_SCALE)) {
+      it(`ol-input size="${size}" cũng là ${expected}`, () => {
         const f = TestBed.createComponent(OlInput);
         f.componentRef.setInput('size', size);
         f.detectChanges();
 
         const el = f.nativeElement as HTMLElement;
-        const coKhung = el.querySelector(`.${mong}`);
-        expect(coKhung, `ol-input[size=${size}] phải có phần tử .${mong}`).toBeTruthy();
+        const sizedEl = el.querySelector(`.${expected}`);
+        expect(sizedEl, `ol-input[size=${size}] phải có phần tử .${expected}`).toBeTruthy();
       });
     }
   });

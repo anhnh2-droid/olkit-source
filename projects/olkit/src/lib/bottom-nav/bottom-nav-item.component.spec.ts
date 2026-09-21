@@ -69,10 +69,10 @@ describe('OlBottomNavItem — class trạng thái', () => {
             c,
           ),
         );
-        expect({ active, isCenterAction, mauTho: rawColors }).toEqual({
+        expect({ active, isCenterAction, rawColorNames: rawColors }).toEqual({
           active,
           isCenterAction,
-          mauTho: [],
+          rawColorNames: [],
         });
       }
     }
@@ -87,33 +87,33 @@ describe('OlBottomNavItem — class trạng thái', () => {
    * xanh, khung vẫn vẽ, chỉ đo DOM mới thấy.
    */
   describe('ruột dùng chung cho cả ba nhánh thẻ bọc', () => {
-    const CA = [
-      { ten: 'routerLink -> <a>', props: { routerLink: '/x' }, the: 'a' },
-      { ten: 'href -> <a>', props: { href: 'https://x' }, the: 'a' },
-      { ten: 'không gì -> <button>', props: {}, the: 'button' },
+    const WRAPPER_CASES = [
+      { name: 'routerLink -> <a>', props: { routerLink: '/x' }, tag: 'a' },
+      { name: 'href -> <a>', props: { href: 'https://x' }, tag: 'a' },
+      { name: 'không gì -> <button>', props: {}, tag: 'button' },
     ];
 
-    for (const { ten, props, the } of CA) {
-      it(`${ten}: dựng đúng thẻ và ruột KHÔNG trống`, () => {
+    for (const { name, props, tag } of WRAPPER_CASES) {
+      it(`${name}: dựng đúng thẻ và ruột KHÔNG trống`, () => {
         setInputs({ icon: 'home', label: 'Trang chủ', ...props });
-        const boc = el.querySelector(the) as HTMLElement;
-        expect(boc).toBeTruthy();
-        expect(boc.querySelector('ol-icon')).toBeTruthy();
-        expect(boc.textContent).toContain('Trang chủ');
+        const wrapper = el.querySelector(tag) as HTMLElement;
+        expect(wrapper).toBeTruthy();
+        expect(wrapper.querySelector('ol-icon')).toBeTruthy();
+        expect(wrapper.textContent).toContain('Trang chủ');
       });
 
-      it(`${ten}: nhánh nút hành động giữa cũng có ruột`, () => {
+      it(`${name}: nhánh nút hành động giữa cũng có ruột`, () => {
         setInputs({ icon: 'plus', label: 'Tạo', isCenterAction: true, ...props });
-        const boc = el.querySelector(the) as HTMLElement;
-        expect(boc.querySelector('ol-icon')).toBeTruthy();
-        expect(boc.textContent).toContain('Tạo');
+        const wrapper = el.querySelector(tag) as HTMLElement;
+        expect(wrapper.querySelector('ol-icon')).toBeTruthy();
+        expect(wrapper.textContent).toContain('Tạo');
       });
 
-      it(`${ten}: badge hiện được`, () => {
+      it(`${name}: badge hiện được`, () => {
         setInputs({ icon: 'bell', label: 'Thông báo', badge: 5, ...props });
-        const boc = el.querySelector(the) as HTMLElement;
-        expect(boc.querySelector('ol-badge')).toBeTruthy();
-        expect(boc.textContent).toContain('5');
+        const wrapper = el.querySelector(tag) as HTMLElement;
+        expect(wrapper.querySelector('ol-badge')).toBeTruthy();
+        expect(wrapper.textContent).toContain('5');
       });
     }
   });

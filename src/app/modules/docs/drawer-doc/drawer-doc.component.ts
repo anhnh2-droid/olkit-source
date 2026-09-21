@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { CommonModule } from '@angular/common';
 import {
   OlDrawer,
@@ -34,7 +34,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './drawer-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -117,7 +117,7 @@ export class DemoComponent {
   <p class="text-sm text-body">Mở từ {{ huong() }}.</p>
 </ol-drawer>`;
 
-  readonly dayDuHtml = `<ol-drawer [(isOpen)]="mo" placement="right" size="lg">
+  readonly fullExampleHtml = `<ol-drawer [(isOpen)]="mo" placement="right" size="lg">
   <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
 
   <div class="flex-1 space-y-3 py-2 text-sm text-body">

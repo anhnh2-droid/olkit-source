@@ -31,11 +31,11 @@ describe('TooltipDocComponent — nút kích hoạt dùng ol-button', () => {
   });
 
   /** `olTooltip` là thuộc tính thường, trình duyệt hạ về chữ thường khi đọc DOM. */
-  const mangTooltip = (nut: Element) =>
-    nut.getAttributeNames().some((a) => a.toLowerCase() === 'oltooltip');
+  const hasTooltipAttr = (btn: Element) =>
+    btn.getAttributeNames().some((a) => a.toLowerCase() === 'oltooltip');
 
   it('7 nút demo vị trí và độ trễ đều là ol-button mang olTooltip', () => {
-    const olb = [...el.querySelectorAll('ol-button')].filter(mangTooltip);
+    const olb = [...el.querySelectorAll('ol-button')].filter(hasTooltipAttr);
     expect(olb.length).toBe(7);
   });
 

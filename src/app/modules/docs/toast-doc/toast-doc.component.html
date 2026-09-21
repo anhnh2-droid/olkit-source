@@ -57,22 +57,22 @@
   </div>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Thông báo nổi, tự tắt sau vài giây, không chặn thao tác."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Thông báo nổi, tự tắt sau vài giây, không chặn thao tác."
+  [useWhen]="[
     'Báo một thao tác vừa xong: đã lưu, đã gửi, đã xoá',
     'Báo lỗi không cản trở việc đang làm',
     'Cần nút hoàn tác ngay sau thao tác',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Người dùng bắt buộc phải đọc và trả lời',
     'Nội dung dài hoặc có nhiều lựa chọn',
     'Cảnh báo luôn hiện, gắn liền với một vùng nội dung',
   ]"
-  [dungThay]="[
-    { ten: 'Modal', duong: '/modal', vi: 'buộc trả lời trước khi đi tiếp' },
-    { ten: 'Alert', duong: '/alerts', vi: 'cảnh báo nằm trong trang, không tự tắt' },
-    { ten: 'Banner', duong: '/banner', vi: 'thông báo toàn trang, ở đầu hoặc cuối' },
+  [alternatives]="[
+    { label: 'Modal', route: '/modal', reason: 'buộc trả lời trước khi đi tiếp' },
+    { label: 'Alert', route: '/alerts', reason: 'cảnh báo nằm trong trang, không tự tắt' },
+    { label: 'Banner', route: '/banner', reason: 'thông báo toàn trang, ở đầu hoặc cuối' },
   ]"
 />
 

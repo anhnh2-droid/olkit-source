@@ -18,8 +18,8 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
-  const moRa = () => setInputs({ isOpen: true });
-  const nut = () => [...el.querySelectorAll('ol-button button')] as HTMLButtonElement[];
+  const open = () => setInputs({ isOpen: true });
+  const buttons = () => [...el.querySelectorAll('ol-button button')] as HTMLButtonElement[];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlAlertDialog] }).compileComponents();
@@ -33,7 +33,7 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
   });
 
   it('mở ra mang role=alertdialog, KHÔNG phải dialog', () => {
-    moRa();
+    open();
     const panel = el.querySelector('div[role]') as HTMLElement;
     expect(panel.getAttribute('role')).toBe('alertdialog');
     expect(panel.getAttribute('aria-modal')).toBe('true');
@@ -46,61 +46,61 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
    * binding. Khoá lại để không ai đổi ngược.
    */
   it('chỉ MỘT phần tử khai alertdialog, thẻ ol-modal không mang thuộc tính thừa', () => {
-    moRa();
+    open();
 
-    const coRole = [...el.querySelectorAll('[role]')];
-    expect(coRole.length).toBe(1);
-    expect(coRole[0].tagName.toLowerCase()).toBe('div');
+    const withRole = [...el.querySelectorAll('[role]')];
+    expect(withRole.length).toBe(1);
+    expect(withRole[0].tagName.toLowerCase()).toBe('div');
     expect(el.querySelector('ol-modal')!.hasAttribute('role')).toBe(false);
   });
 
   /** Bấm ra ngoài phải KHÔNG đóng — người dùng buộc chọn một trong hai. */
   it('không có nút đóng X', () => {
-    moRa();
+    open();
     expect(el.querySelector('[aria-label="Đóng hộp thoại"]')).toBeNull();
   });
 
   it('hai nút, huỷ đứng trước xác nhận', () => {
-    moRa();
+    open();
     setInputs({ confirmText: 'Xoá', cancelText: 'Giữ lại' });
 
-    const ns = nut();
-    expect(ns.length).toBe(2);
-    expect(ns[0].textContent?.trim()).toBe('Giữ lại');
-    expect(ns[1].textContent?.trim()).toBe('Xoá');
+    const btns = buttons();
+    expect(btns.length).toBe(2);
+    expect(btns[0].textContent?.trim()).toBe('Giữ lại');
+    expect(btns[1].textContent?.trim()).toBe('Xoá');
   });
 
   it('chữ mặc định của hai nút là tiếng Việt', () => {
-    moRa();
-    const ns = nut();
-    expect(ns[0].textContent?.trim()).toBe('Huỷ');
-    expect(ns[1].textContent?.trim()).toBe('Xác nhận');
+    open();
+    const btns = buttons();
+    expect(btns[0].textContent?.trim()).toBe('Huỷ');
+    expect(btns[1].textContent?.trim()).toBe('Xác nhận');
   });
 
   it('bấm xác nhận phát confirm rồi tự đóng', () => {
-    moRa();
-    let soLan = 0;
-    fixture.componentInstance.confirm.subscribe(() => soLan++);
+    open();
+    let confirmCount = 0;
+    fixture.componentInstance.confirm.subscribe(() => confirmCount++);
 
-    nut()[1].click();
+    buttons()[1].click();
     fixture.detectChanges();
 
-    expect(soLan).toBe(1);
+    expect(confirmCount).toBe(1);
     expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
   it('bấm huỷ phát cancel rồi tự đóng, KHÔNG phát confirm', () => {
-    moRa();
-    let huy = 0;
-    let xacNhan = 0;
-    fixture.componentInstance.cancel.subscribe(() => huy++);
-    fixture.componentInstance.confirm.subscribe(() => xacNhan++);
+    open();
+    let cancelCount = 0;
+    let confirmCount = 0;
+    fixture.componentInstance.cancel.subscribe(() => cancelCount++);
+    fixture.componentInstance.confirm.subscribe(() => confirmCount++);
 
-    nut()[0].click();
+    buttons()[0].click();
     fixture.detectChanges();
 
-    expect(huy).toBe(1);
-    expect(xacNhan).toBe(0);
+    expect(cancelCount).toBe(1);
+    expect(confirmCount).toBe(0);
     expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
@@ -124,8 +124,8 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
   it('màu icon phải là giá trị có thật của IconShapeColor, không có chữ hoa', () => {
     for (const tone of ['danger', 'warning', 'brand']) {
       setInputs({ tone });
-      const mau = fixture.componentInstance.iconColor();
-      expect(['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow']).toContain(mau);
+      const color = fixture.componentInstance.iconColor();
+      expect(['brand', 'white', 'dark', 'red', 'gray', 'green', 'yellow']).toContain(color);
     }
   });
 
@@ -135,32 +135,32 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
    * bàn phím. WAI-ARIA đòi `alertdialog` đóng được bằng Esc.
    */
   it('Esc đóng hộp thoại và rơi vào nhánh AN TOÀN (cancel), không phải confirm', () => {
-    moRa();
-    let huy = 0;
-    let xacNhan = 0;
-    fixture.componentInstance.cancel.subscribe(() => huy++);
-    fixture.componentInstance.confirm.subscribe(() => xacNhan++);
+    open();
+    let cancelCount = 0;
+    let confirmCount = 0;
+    fixture.componentInstance.cancel.subscribe(() => cancelCount++);
+    fixture.componentInstance.confirm.subscribe(() => confirmCount++);
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
 
     expect(fixture.componentInstance.isOpen()).toBe(false);
-    expect(huy).toBe(1);
-    expect(xacNhan).toBe(0);
+    expect(cancelCount).toBe(1);
+    expect(confirmCount).toBe(0);
   });
 
   it('đang đóng thì Esc không phát cancel', () => {
-    let huy = 0;
-    fixture.componentInstance.cancel.subscribe(() => huy++);
+    let cancelCount = 0;
+    fixture.componentInstance.cancel.subscribe(() => cancelCount++);
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
 
-    expect(huy).toBe(0);
+    expect(cancelCount).toBe(0);
   });
 
   it('heading và description hiện ra khi mở', () => {
-    moRa();
+    open();
     setInputs({ heading: 'Xoá bài tập?', description: 'Thao tác này không hoàn tác được.' });
 
     expect(el.textContent).toContain('Xoá bài tập?');
@@ -168,7 +168,7 @@ describe('OlAlertDialog — ol-alert-dialog', () => {
   });
 
   it('icon mặc định dựng ol-icon-shape', () => {
-    moRa();
+    open();
     expect(el.querySelector('ol-icon-shape')).not.toBeNull();
 
     setInputs({ icon: '' });

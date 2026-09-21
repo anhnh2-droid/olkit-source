@@ -26,21 +26,21 @@
   </ol-collapse>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — chỉ lo phần đóng mở, không lo tiêu đề hay quản lý nhóm."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khối ẩn hiện nội dung theo một cờ đóng mở. Đây là mảnh ghép thấp nhất — chỉ lo phần đóng mở, không lo tiêu đề hay quản lý nhóm."
+  [useWhen]="[
     'Cần ẩn hiện đúng một khối nội dung',
     'Tự dựng tiêu đề và nút bấm riêng',
     'Nhiều khối mở cùng lúc, không loại trừ nhau',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Có nhiều mục gập kèm tiêu đề sẵn',
     'Cần mở một mục thì tự đóng mục khác',
     'Chỉ muốn giấu nội dung phụ sau một dòng chữ ngắn',
   ]"
-  [dungThay]="[
-    { ten: 'Accordion', duong: '/accordion', vi: 'nhiều mục kèm tiêu đề, quản lý nhóm' },
-    { ten: 'Popover', duong: '/popover', vi: 'nội dung ngắn hiện nổi khi bấm' },
+  [alternatives]="[
+    { label: 'Accordion', route: '/accordion', reason: 'nhiều mục kèm tiêu đề, quản lý nhóm' },
+    { label: 'Popover', route: '/popover', reason: 'nội dung ngắn hiện nổi khi bấm' },
   ]"
 />
 

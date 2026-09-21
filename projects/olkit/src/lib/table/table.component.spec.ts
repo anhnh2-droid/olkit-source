@@ -62,40 +62,40 @@ describe('OlTable', () => {
  * trên chính thẻ `<table>`.
  */
 describe('OlTable — striped và hoverable', () => {
-  const dungBang = (dat: Partial<{ striped: boolean; hoverable: boolean }>) => {
+  const buildTable = (props: Partial<{ striped: boolean; hoverable: boolean }>) => {
     const f = TestBed.createComponent(OlTable);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.nativeElement as HTMLElement).querySelector('table') as HTMLElement;
   };
 
   it('striped=false thì không có luật kẻ sọc nào', () => {
-    const cls = [...dungBang({ striped: false }).classList];
+    const cls = [...buildTable({ striped: false }).classList];
     expect(cls.filter((c) => c.includes('nth-child(even)'))).toEqual([]);
     // ĐỐI CHỨNG DƯƠNG: bảng vẫn render và vẫn mang class nền tảng
     expect(cls).toContain('w-full');
   });
 
   it('striped=true tô hàng chẵn bằng token của Figma', () => {
-    const cls = [...dungBang({ striped: true }).classList];
+    const cls = [...buildTable({ striped: true }).classList];
     expect(cls).toContain('[&_tbody_tr:nth-child(even)]:bg-neutral-secondary-medium');
   });
 
   it('hoverable=false thì không có luật hover nào', () => {
-    const cls = [...dungBang({ hoverable: false }).classList];
+    const cls = [...buildTable({ hoverable: false }).classList];
     expect(cls.filter((c) => c.includes('hover:'))).toEqual([]);
     expect(cls).toContain('w-full');
   });
 
   it('hoverable=true tô hàng đang rê chuột bằng token riêng, KHÁC màu sọc', () => {
-    const cls = [...dungBang({ hoverable: true }).classList];
+    const cls = [...buildTable({ hoverable: true }).classList];
     expect(cls).toContain('[&_tbody_tr]:hover:bg-neutral-tertiary');
     // hai trạng thái không được dùng chung một token
     expect(cls).not.toContain('[&_tbody_tr]:hover:bg-neutral-secondary-medium');
   });
 
   it('bật cả hai thì có đủ hai luật', () => {
-    const cls = [...dungBang({ striped: true, hoverable: true }).classList];
+    const cls = [...buildTable({ striped: true, hoverable: true }).classList];
     expect(cls).toContain('[&_tbody_tr:nth-child(even)]:bg-neutral-secondary-medium');
     expect(cls).toContain('[&_tbody_tr]:hover:bg-neutral-tertiary');
   });
@@ -112,15 +112,15 @@ describe('OlTable — striped và hoverable', () => {
  * chưa bao giờ tồn tại trong mã; đã bỏ khỏi bảng API thay vì tự bịa số đo.
  */
 describe('OlTable — trục Type của Figma', () => {
-  const dungBang = (dat: Record<string, unknown>) => {
+  const buildTable = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlTable);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('stripedColumns tô cột chẵn, KHÁC luật tô hàng', () => {
-    const table = dungBang({ stripedColumns: true }).querySelector('table')!;
+    const table = buildTable({ stripedColumns: true }).querySelector('table')!;
     const cls = [...table.classList];
     expect(cls).toContain('[&_tbody_td:nth-child(even)]:bg-neutral-secondary-medium');
     // không được kéo theo luật sọc hàng
@@ -128,16 +128,16 @@ describe('OlTable — trục Type của Figma', () => {
   });
 
   it('caption sinh thẻ <caption> thật, rỗng thì không sinh', () => {
-    const co = dungBang({ caption: 'Bảng điểm học kỳ I' });
-    const cap = co.querySelector('caption');
-    expect(cap).not.toBeNull();
-    expect(cap!.textContent).toContain('Bảng điểm học kỳ I');
+    const withCaption = buildTable({ caption: 'Bảng điểm học kỳ I' });
+    const captionEl = withCaption.querySelector('caption');
+    expect(captionEl).not.toBeNull();
+    expect(captionEl!.textContent).toContain('Bảng điểm học kỳ I');
     // ĐỐI CHỨNG ÂM: không truyền thì không có thẻ rỗng lơ lửng
-    expect(dungBang({}).querySelector('caption')).toBeNull();
+    expect(buildTable({}).querySelector('caption')).toBeNull();
   });
 
   it('caption đứng ĐẦU trong <table> — HTML đòi vậy', () => {
-    const table = dungBang({ caption: 'X' }).querySelector('table')!;
+    const table = buildTable({ caption: 'X' }).querySelector('table')!;
     expect(table.firstElementChild?.tagName).toBe('CAPTION');
   });
 });

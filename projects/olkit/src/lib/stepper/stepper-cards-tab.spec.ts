@@ -50,8 +50,8 @@ describe('OlStepper variant=cards — vai trò tab và bàn phím', () => {
 
   it('mỗi tab là <button> thật, tab tới được', () => {
     for (const t of tabs()) expect(t.tagName).toBe('BUTTON');
-    const tabDuoc = [...el.querySelectorAll('button')].filter((b) => !b.disabled);
-    expect(tabDuoc.length).toBeGreaterThan(0);
+    const focusableTabs = [...el.querySelectorAll('button')].filter((b) => !b.disabled);
+    expect(focusableTabs.length).toBeGreaterThan(0);
   });
 
   it('bước disabled thì nút cũng disabled — không tab tới được', () => {

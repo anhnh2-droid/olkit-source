@@ -39,8 +39,8 @@ describe('DocVariantMatrixComponent', () => {
       columns: ['Brand', 'Gray'],
     });
     // cột đầu là nhãn trục hàng
-    const cot = [...el.querySelectorAll('thead th')].map((t) => t.textContent?.trim());
-    expect(cot).toEqual(['Size', 'Brand', 'Gray']);
+    const headers = [...el.querySelectorAll('thead th')].map((t) => t.textContent?.trim());
+    expect(headers).toEqual(['Size', 'Brand', 'Gray']);
     expect(el.querySelectorAll('tbody tr').length).toBe(3);
     // mỗi hàng: 1 ô nhãn (th, đúng ngữ nghĩa cho bộ đọc màn hình) + 2 ô nội dung
     expect(el.querySelectorAll('tbody tr:first-child th').length).toBe(1);
@@ -49,8 +49,8 @@ describe('DocVariantMatrixComponent', () => {
 
   it('ô nhãn hàng hiện đúng giá trị trục', () => {
     setInputs({ rows: ['xs', 'sm'], columns: ['A'] });
-    const nhan = [...el.querySelectorAll('tbody th')].map((t) => t.textContent?.trim());
-    expect(nhan).toEqual(['xs', 'sm']);
+    const rowLabels = [...el.querySelectorAll('tbody th')].map((t) => t.textContent?.trim());
+    expect(rowLabels).toEqual(['xs', 'sm']);
   });
 
   /** Chú thích phụ dưới nhãn hàng — icon-shape cần ghi "16px (icon 10)". */
@@ -78,8 +78,8 @@ describe('DocVariantMatrixComponent', () => {
    */
   it('bọc bảng trong khung cuộn ngang', () => {
     setInputs({ rows: ['a'], columns: ['b'] });
-    const boc = el.querySelector('table')?.parentElement;
-    expect([...(boc?.classList ?? [])]).toContain('overflow-x-auto');
+    const wrapper = el.querySelector('table')?.parentElement;
+    expect([...(wrapper?.classList ?? [])]).toContain('overflow-x-auto');
   });
 
   /** Quy ước repo: dùng token semantic, không dùng bậc số màu. */
@@ -112,7 +112,7 @@ describe('DocVariantMatrixComponent', () => {
     const host = TestBed.createComponent(Host);
     host.detectChanges();
     const hostEl = host.nativeElement as HTMLElement;
-    const o = [...hostEl.querySelectorAll('.o')].map((s) => s.textContent?.trim());
-    expect(o).toEqual(['xs/Brand', 'xs/Gray', 'sm/Brand', 'sm/Gray']);
+    const cells = [...hostEl.querySelectorAll('.o')].map((s) => s.textContent?.trim());
+    expect(cells).toEqual(['xs/Brand', 'xs/Gray', 'sm/Brand', 'sm/Gray']);
   });
 });

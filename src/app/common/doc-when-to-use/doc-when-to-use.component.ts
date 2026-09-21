@@ -4,13 +4,13 @@ import { RouterLink } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit';
 
 /** Một gợi ý "dùng thay" — trỏ sang component khác trong thư viện. */
-export interface DungThay {
+export interface DocAlternative {
   /** Chữ hiển thị, ví dụ "Accordion". */
-  ten: string;
+  label: string;
   /** Đường dẫn trang docs, ví dụ "/accordion". */
-  duong: string;
+  route: string;
   /** Vì sao nên dùng cái đó thay vì cái này. */
-  vi: string;
+  reason: string;
 }
 
 /**
@@ -24,22 +24,22 @@ export interface DungThay {
  * đọc lướt qua sẽ nhớ nhầm vế.
  */
 @Component({
-  selector: 'app-doc-khi-nao-dung',
+  selector: 'app-doc-when-to-use',
   standalone: true,
   imports: [CommonModule, RouterLink, OlIcon],
-  templateUrl: './doc-khi-nao-dung.component.html',
+  templateUrl: './doc-when-to-use.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DocKhiNaoDungComponent {
+export class DocWhenToUseComponent {
   /** Câu tóm tắt một dòng: component này giải quyết việc gì. */
-  readonly tomTat = input<string>('');
+  readonly summary = input<string>('');
 
   /** Các tình huống NÊN dùng. */
-  readonly nenDung = input<string[]>([]);
+  readonly useWhen = input<string[]>([]);
 
   /** Các tình huống KHÔNG nên dùng. */
-  readonly khongNen = input<string[]>([]);
+  readonly avoidWhen = input<string[]>([]);
 
   /** Gợi ý component thay thế cho những tình huống ở trên. */
-  readonly dungThay = input<DungThay[]>([]);
+  readonly alternatives = input<DocAlternative[]>([]);
 }

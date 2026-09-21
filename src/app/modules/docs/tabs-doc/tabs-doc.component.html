@@ -42,21 +42,21 @@
   </ol-tabs>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chuyển qua lại giữa vài nhóm nội dung ngang hàng, mỗi lúc chỉ xem một nhóm."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chuyển qua lại giữa vài nhóm nội dung ngang hàng, mỗi lúc chỉ xem một nhóm."
+  [useWhen]="[
     'Hai đến bảy nhóm nội dung ngang hàng nhau',
     'Người dùng chỉ cần xem một nhóm mỗi lúc',
     'Chuyển nhóm không làm mất dữ liệu đang nhập',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Các phần có thứ tự bắt buộc, phải làm xong bước trước',
     'Quá nhiều nhóm khiến thanh tab phải cuộn ngang',
     'Người dùng cần so sánh nội dung giữa các nhóm',
   ]"
-  [dungThay]="[
-    { ten: 'Stepper', duong: '/stepper', vi: 'các bước có thứ tự và trạng thái' },
-    { ten: 'Accordion', duong: '/accordion', vi: 'nhiều mục, có thể mở cùng lúc' },
+  [alternatives]="[
+    { label: 'Stepper', route: '/stepper', reason: 'các bước có thứ tự và trạng thái' },
+    { label: 'Accordion', route: '/accordion', reason: 'nhiều mục, có thể mở cùng lúc' },
   ]"
 />
 
@@ -393,7 +393,7 @@
 <app-doc-example
   title="Ba biến thể còn lại"
   description="underline · boxed · vertical — có trong TabsVariant nhưng trước đây không trang nào bày. (`card` đã gỡ: khai trong union mà không nhánh nào xử lý.)"
-  [htmlCode]="bonVariantConLaiCode"
+  [htmlCode]="remainingVariantsCode"
 >
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div>

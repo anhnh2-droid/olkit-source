@@ -39,7 +39,7 @@ import { OlIconService } from '../icon/icon.service';
  * `getBoundingClientRect` trả 0. Phép đo px thật làm trên Chrome, ghi ở trên.
  */
 describe('forms — token nhất quán giữa các ô nhập', () => {
-  const dung = <T>(t: new () => T, props: Record<string, unknown> = {}) => {
+  const build = <T>(t: new () => T, props: Record<string, unknown> = {}) => {
     TestBed.configureTestingModule({ imports: [t as never] });
     const f = TestBed.createComponent(t);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
@@ -47,27 +47,27 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
     return f.nativeElement as HTMLElement;
   };
 
-  const NEN_CHUAN = 'bg-neutral-secondary-medium';
+  const SHARED_BG = 'bg-neutral-secondary-medium';
 
   it('đối chứng dương: ol-input dùng đúng nền chuẩn của họ', () => {
-    const el = dung(OlInput);
-    expect(el.innerHTML).toContain(NEN_CHUAN);
+    const el = build(OlInput);
+    expect(el.innerHTML).toContain(SHARED_BG);
   });
 
   it('ol-otp-input cùng nền với ol-input, KHÔNG dùng bg-neutral-primary', () => {
-    const el = dung(OlOtpInput);
+    const el = build(OlOtpInput);
     const o = el.querySelector('input') as HTMLElement;
     const cls = [...o.classList];
-    expect(cls).toContain(NEN_CHUAN);
+    expect(cls).toContain(SHARED_BG);
     expect(cls).not.toContain('bg-neutral-primary');
   });
 
   it('ol-tag-input cùng nền với ol-input', () => {
-    const el = dung(OlTagInput);
-    expect(el.innerHTML).toContain(NEN_CHUAN);
+    const el = build(OlTagInput);
+    expect(el.innerHTML).toContain(SHARED_BG);
     // `bg-neutral-primary` trần là nền TRẮNG — lệch tông với ô nhập cùng hàng
-    const khung = el.querySelector('[class*="border"]') as HTMLElement;
-    expect([...khung.classList]).not.toContain('bg-neutral-primary');
+    const frame = el.querySelector('[class*="border"]') as HTMLElement;
+    expect([...frame.classList]).not.toContain('bg-neutral-primary');
   });
 
   /**
@@ -75,10 +75,10 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
    * có hai giá trị bo góc. Figma `Type=Chatroom` đo ra 12px.
    */
   it('ol-textarea commentBox bo 12px như cả họ, không phải 16px', () => {
-    const el = dung(OlTextarea, { commentBox: true });
-    const khung = el.querySelector('[class*="border-default-medium"]') as HTMLElement;
-    expect(khung).toBeTruthy(); // đối chứng dương
-    const cls = [...khung.classList];
+    const el = build(OlTextarea, { commentBox: true });
+    const frame = el.querySelector('[class*="border-default-medium"]') as HTMLElement;
+    expect(frame).toBeTruthy(); // đối chứng dương
+    const cls = [...frame.classList];
     expect(cls).toContain('rounded-md');
     expect(cls).not.toContain('rounded-lg');
   });
@@ -96,10 +96,10 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
    * được 13px tới mép SVG, lề trái 15px — cân đối.
    */
   it('cụm icon ol-select có đệm phải và căn sát mép, không dính lề', () => {
-    const el = dung(OlSelect);
-    const cum = el.querySelector('[class*="inset-e-0"]') as HTMLElement;
-    expect(cum).toBeTruthy(); // đối chứng dương
-    const cls = [...cum.classList];
+    const el = build(OlSelect);
+    const iconCluster = el.querySelector('[class*="inset-e-0"]') as HTMLElement;
+    expect(iconCluster).toBeTruthy(); // đối chứng dương
+    const cls = [...iconCluster.classList];
     // thiếu đệm -> icon dính mép; `w-7` trần chính là lỗi cũ
     expect(cls.some((c) => /^pe-\d/.test(c))).toBe(true);
     expect(cls).not.toContain('w-7');
@@ -119,12 +119,12 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
    * `lucide:plus`, cùng cách đã làm cho `check`, `close`, `minus`.
    */
   it('ol-input-counter dùng cặp icon trần minus/plus', () => {
-    const el = dung(OlInputCounter);
-    const ten = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
-    expect(ten).toContain('minus');
-    expect(ten).toContain('plus');
+    const el = build(OlInputCounter);
+    const iconNames = [...el.querySelectorAll('ol-icon')].map((i) => i.getAttribute('name'));
+    expect(iconNames).toContain('minus');
+    expect(iconNames).toContain('plus');
     // không dùng biến thể có vòng tròn
-    expect(ten.some((t) => /circle|square/.test(t ?? ''))).toBe(false);
+    expect(iconNames.some((t) => /circle|square/.test(t ?? ''))).toBe(false);
   });
 
   /**
@@ -177,9 +177,9 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
       const f = TestBed.createComponent(t as never);
       f.detectChanges();
       const el = f.nativeElement as HTMLElement;
-      const cum = el.querySelector('.ms-auto, [class*="inset-e-0"]') as HTMLElement;
-      expect(cum).toBeTruthy(); // đối chứng dương
-      const cls = [...cum.classList];
+      const iconCluster = el.querySelector('.ms-auto, [class*="inset-e-0"]') as HTMLElement;
+      expect(iconCluster).toBeTruthy(); // đối chứng dương
+      const cls = [...iconCluster.classList];
       expect(cls).toContain('justify-end');
       // căn giữa là nguyên nhân icon lệch 6px
       expect(cls).not.toContain('justify-center');
@@ -193,20 +193,20 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
    */
   it('nút xoá size-4 đúng bằng icon, không size-6', () => {
     TestBed.configureTestingModule({ imports: [OlAutocomplete, OlSelect] });
-    let daKiem = 0;
+    let checkedCount = 0;
     for (const t of [OlAutocomplete, OlSelect]) {
       const f = TestBed.createComponent(t as never);
       f.componentRef.setInput('value', 'x');
       f.detectChanges();
       const el = f.nativeElement as HTMLElement;
-      const nut = el.querySelector('.ms-auto button, [class*="inset-e-0"] button');
-      if (!nut) continue;
-      daKiem++;
-      const cls = [...nut.classList];
+      const clearBtn = el.querySelector('.ms-auto button, [class*="inset-e-0"] button');
+      if (!clearBtn) continue;
+      checkedCount++;
+      const cls = [...clearBtn.classList];
       expect(cls).toContain('size-4');
       expect(cls).not.toContain('size-6');
     }
-    expect(daKiem).toBeGreaterThan(0); // đối chứng dương: có kiểm được nút nào
+    expect(checkedCount).toBeGreaterThan(0); // đối chứng dương: có kiểm được nút nào
   });
 
   it('mọi ô nhập dùng bậc bo góc rounded-md, không ai lệch bậc', () => {
@@ -224,14 +224,14 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
     els.push(ta.nativeElement as HTMLElement);
 
     for (const el of els) {
-      const khung = [...el.querySelectorAll('*')].find((e) =>
+      const frame = [...el.querySelectorAll('*')].find((e) =>
         [...e.classList].some((c) => c.startsWith('border')),
       ) as HTMLElement;
-      expect(khung).toBeTruthy();
-      const bo = [...khung.classList].filter((c) => c.startsWith('rounded-'));
+      expect(frame).toBeTruthy();
+      const radii = [...frame.classList].filter((c) => c.startsWith('rounded-'));
       // chỉ được dùng md (12px); không lg (16px), không bậc thô
-      expect(bo.filter((b) => b === 'rounded-lg')).toEqual([]);
-      expect(bo.some((b) => /rounded-\[/.test(b))).toBe(false);
+      expect(radii.filter((b) => b === 'rounded-lg')).toEqual([]);
+      expect(radii.some((b) => /rounded-\[/.test(b))).toBe(false);
     }
   });
 });

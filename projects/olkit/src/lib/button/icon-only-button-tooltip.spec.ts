@@ -11,7 +11,7 @@ import { OlButton } from './button.component';
  * Dùng `ariaLabel` sẵn có chứ không thêm API mới — cùng một thông tin.
  */
 describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
-  const dung = (props: Record<string, unknown>) => {
+  const render = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlButton);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
@@ -23,7 +23,7 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
   });
 
   it('iconOnly + ariaLabel -> có nội dung tooltip', () => {
-    const f = dung({ iconOnly: true, ariaLabel: 'Xoá câu hỏi' });
+    const f = render({ iconOnly: true, ariaLabel: 'Xoá câu hỏi' });
     expect(f.componentInstance.tooltipText()).toBe('Xoá câu hỏi');
   });
 
@@ -32,12 +32,12 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
    * đúng dòng chữ đang nhìn là nhiễu.
    */
   it('nút có chữ -> KHÔNG gắn tooltip dù có ariaLabel', () => {
-    const f = dung({ iconOnly: false, ariaLabel: 'Xoá câu hỏi' });
+    const f = render({ iconOnly: false, ariaLabel: 'Xoá câu hỏi' });
     expect(f.componentInstance.tooltipText()).toBe('');
   });
 
   it('iconOnly nhưng thiếu ariaLabel -> rỗng, không ném lỗi', () => {
-    const f = dung({ iconOnly: true });
+    const f = render({ iconOnly: true });
     expect(f.componentInstance.tooltipText()).toBe('');
   });
 
@@ -49,7 +49,7 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
    * tooltip rỗng.
    */
   it('DOM: thẻ button luôn mang directive, kể cả khi nội dung rỗng', () => {
-    const f = dung({ iconOnly: false, ariaLabel: 'Có chữ' });
+    const f = render({ iconOnly: false, ariaLabel: 'Có chữ' });
     const btn = (f.nativeElement as HTMLElement).querySelector('button');
     expect(btn).toBeTruthy();
     // aria-label vẫn giữ — trợ năng không đổi
@@ -57,7 +57,7 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
   });
 
   it('DOM: nút chỉ-icon giữ nguyên aria-label', () => {
-    const f = dung({ iconOnly: true, ariaLabel: 'Tải xuống' });
+    const f = render({ iconOnly: true, ariaLabel: 'Tải xuống' });
     const btn = (f.nativeElement as HTMLElement).querySelector('button');
     expect(btn!.getAttribute('aria-label')).toBe('Tải xuống');
   });
@@ -67,7 +67,7 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
    * một bản sửa khoá cứng chuỗi vẫn xanh ở các test trên.
    */
   it('đổi ariaLabel thì tooltip đổi theo', () => {
-    const f = dung({ iconOnly: true, ariaLabel: 'Ban đầu' });
+    const f = render({ iconOnly: true, ariaLabel: 'Ban đầu' });
     expect(f.componentInstance.tooltipText()).toBe('Ban đầu');
 
     f.componentRef.setInput('ariaLabel', 'Đã đổi');
@@ -76,7 +76,7 @@ describe('ol-button — tooltip tự động cho nút chỉ-icon', () => {
   });
 
   it('bật/tắt iconOnly thì tooltip theo cùng', () => {
-    const f = dung({ iconOnly: true, ariaLabel: 'Nhãn' });
+    const f = render({ iconOnly: true, ariaLabel: 'Nhãn' });
     expect(f.componentInstance.tooltipText()).toBe('Nhãn');
 
     f.componentRef.setInput('iconOnly', false);

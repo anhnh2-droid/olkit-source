@@ -20,22 +20,22 @@ import { OlTabItem } from './tab-item.component';
   imports: [OlTabs, OlTabItem],
   template: `
     <ol-tabs variant="pills" [selectedIndex]="0">
-      <ol-tab-item label="Một" avatar="a.png" [subtitle]="phuDe()" [helper]="troGiup()">
+      <ol-tab-item label="Một" avatar="a.png" [subtitle]="subtitleValue()" [helper]="helperValue()">
         A
       </ol-tab-item>
     </ol-tabs>
   `,
 })
 class Host {
-  readonly phuDe = signal('');
-  readonly troGiup = signal('');
+  readonly subtitleValue = signal('');
+  readonly helperValue = signal('');
 }
 
 describe('OlTabItem — subtitle và helper là bí danh của nhau', () => {
-  const dung = (phuDe: string, troGiup: string) => {
+  const renderLabels = (subtitleValue: string, helperValue: string) => {
     const f = TestBed.createComponent(Host);
-    f.componentInstance.phuDe.set(phuDe);
-    f.componentInstance.troGiup.set(troGiup);
+    f.componentInstance.subtitleValue.set(subtitleValue);
+    f.componentInstance.helperValue.set(helperValue);
     f.detectChanges();
     const el = f.nativeElement as HTMLElement;
     return [...el.querySelectorAll('span')]
@@ -45,16 +45,16 @@ describe('OlTabItem — subtitle và helper là bí danh của nhau', () => {
 
   it('ĐỐI CHỨNG DƯƠNG: helper hiện được', () => {
     // Thiếu mục này thì mục dưới "xanh vì không render gì" cũng không ai biết.
-    expect(dung('', 'Đang dạy lớp 12A')).toContain('Đang dạy lớp 12A');
+    expect(renderLabels('', 'Đang dạy lớp 12A')).toContain('Đang dạy lớp 12A');
   });
 
   it('subtitle cũng phải hiện — nó là bí danh, không phải input chết', () => {
-    expect(dung('Chủ nhiệm 11B', '')).toContain('Chủ nhiệm 11B');
+    expect(renderLabels('Chủ nhiệm 11B', '')).toContain('Chủ nhiệm 11B');
   });
 
   it('đặt cả hai thì subtitle thắng, theo thứ tự của displaySubtitle()', () => {
-    const ra = dung('Chủ nhiệm 11B', 'Đang dạy lớp 12A');
-    expect(ra).toContain('Chủ nhiệm 11B');
-    expect(ra).not.toContain('Đang dạy lớp 12A');
+    const labels = renderLabels('Chủ nhiệm 11B', 'Đang dạy lớp 12A');
+    expect(labels).toContain('Chủ nhiệm 11B');
+    expect(labels).not.toContain('Đang dạy lớp 12A');
   });
 });

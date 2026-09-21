@@ -115,13 +115,13 @@ export class OlTagInput implements ControlValueAccessor {
     // `?? []`: `tags` là `model<string[]>([])`, nhưng bind `[tags]="undefined"`
     // ĐÈ MẤT giá trị mặc định — Angular chỉ dùng default khi input KHÔNG được
     // bind. Cùng lớp lỗi với `ol-badge`/`ol-textarea` — BUG-009.
-    const hienTai = this.tags() ?? [];
+    const existing = this.tags() ?? [];
 
-    if (this.maxTags() !== undefined && hienTai.length >= (this.maxTags() ?? 0)) {
+    if (this.maxTags() !== undefined && existing.length >= (this.maxTags() ?? 0)) {
       return;
     }
 
-    if (!hienTai.includes(clean)) {
+    if (!existing.includes(clean)) {
       this.tags.update((current) => [...(current ?? []), clean]);
     }
     this.inputValue.set('');
@@ -147,7 +147,7 @@ export class OlTagInput implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   /** Lần chạy đầu của `effect` không phải người dùng đổi — bỏ qua. */
-  private daKhoiTao = false;
+  private initialized = false;
 
   constructor() {
     /**
@@ -161,8 +161,8 @@ export class OlTagInput implements ControlValueAccessor {
      */
     effect(() => {
       const v = this.tags();
-      if (!this.daKhoiTao) {
-        this.daKhoiTao = true;
+      if (!this.initialized) {
+        this.initialized = true;
         return;
       }
       this.onChange(v);
@@ -185,8 +185,14 @@ export class OlTagInput implements ControlValueAccessor {
     this.disabled.set(isDisabled);
   }
 
-  /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */
-  protected danhDauCham(): void {
+  /**
+   * Gọi khi rời ô nhập — form dùng để đánh dấu `touched`.
+   *
+   * Trước đây hàm này KHÔNG được gọi ở đâu cả (template không có `(blur)`),
+   * nên `onTouched()` chưa bao giờ chạy: Reactive Forms không đánh dấu control
+   * là `touched`, và mọi kiểm tra dựa vào `ng-touched` im lặng không hoạt động.
+   */
+  protected markTouched(): void {
     this.onTouched();
   }
 }

@@ -27,19 +27,19 @@
   </ol-device-mockup>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Khung trình duyệt hoặc điện thoại bọc quanh ảnh chụp màn hình."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Khung trình duyệt hoặc điện thoại bọc quanh ảnh chụp màn hình."
+  [useWhen]="[
     'Giới thiệu tính năng kèm ảnh giao diện',
     'Cho thấy sản phẩm chạy trên thiết bị nào',
     'Trang đích, tài liệu quảng bá',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Ảnh chỉ là minh hoạ, không phải giao diện',
     'Khung chiếm chỗ mà không thêm thông tin',
     'Nội dung bên trong cần tương tác thật',
   ]"
-  [dungThay]="[{ ten: 'Card', duong: '/card', vi: 'khối nội dung có ảnh' }]"
+  [alternatives]="[{ label: 'Card', route: '/card', reason: 'khối nội dung có ảnh' }]"
 />
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->

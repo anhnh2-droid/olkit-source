@@ -51,6 +51,7 @@
       [ngModel]="inputValue()"
       (ngModelChange)="inputValue.set($event)"
       (keydown)="onKeyDown($event)"
+      (blur)="markTouched()"
       class="flex-1 min-w-30 bg-transparent border-0 text-heading outline-hidden py-1 px-1 placeholder:text-body-subtle"
       [class]="fieldTextClass()"
     />

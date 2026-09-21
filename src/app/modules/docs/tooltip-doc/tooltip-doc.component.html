@@ -50,7 +50,7 @@
   description="Directive gắn lên phần tử bất kỳ. Rê chuột vào nút để xem chú giải."
   tag="ol-button"
   slotContent="Rê chuột vào đây"
-  [importThem]="['OlTooltipDirective']"
+  [extraImports]="['OlTooltipDirective']"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -69,21 +69,21 @@
   </div>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chú thích một dòng, hiện khi rê chuột hoặc focus bàn phím."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chú thích một dòng, hiện khi rê chuột hoặc focus bàn phím."
+  [useWhen]="[
     'Giải thích nút chỉ có icon',
     'Nói rõ nghĩa một nhãn viết tắt',
     'Bổ sung thông tin không bắt buộc đọc',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Nội dung có nút bấm hoặc liên kết',
     'Thông tin bắt buộc phải đọc mới thao tác đúng',
     'Trên thiết bị cảm ứng — không có thao tác rê chuột',
   ]"
-  [dungThay]="[
-    { ten: 'Popover', duong: '/popover', vi: 'nội dung dài, có thể tương tác' },
-    { ten: 'Helper', duong: '/forms', vi: 'chú thích luôn hiện dưới ô nhập' },
+  [alternatives]="[
+    { label: 'Popover', route: '/popover', reason: 'nội dung dài, có thể tương tác' },
+    { label: 'Helper', route: '/forms', reason: 'chú thích luôn hiện dưới ô nhập' },
   ]"
 />
 

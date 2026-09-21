@@ -46,16 +46,16 @@ describe('OlTextarea — viền loại trừ theo state', () => {
   for (const [state, expected] of Object.entries(EXPECTED) as [TextareaState, string][]) {
     it(`state=${state} mang đúng MỘT class viền: ${expected}`, () => {
       setInputs({ state: state });
-      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
+      expect({ state, borders: currentBorders() }).toEqual({ state, borders: [expected] });
     });
   }
 
   it('disabled luôn về viền mặc định, không mang viền trạng thái', () => {
     for (const state of Object.keys(EXPECTED) as TextareaState[]) {
       setInputs({ state: state, disabled: true });
-      expect({ state, vien: currentBorders() }).toEqual({
+      expect({ state, borders: currentBorders() }).toEqual({
         state,
-        vien: ['border-default-medium'],
+        borders: ['border-default-medium'],
       });
     }
   });
@@ -64,10 +64,10 @@ describe('OlTextarea — viền loại trừ theo state', () => {
     for (const state of Object.keys(EXPECTED) as TextareaState[]) {
       for (const off of [false, true]) {
         setInputs({ state: state, disabled: off });
-        expect({ state, off, soVien: currentBorders().length }).toEqual({
+        expect({ state, off, borderCount: currentBorders().length }).toEqual({
           state,
           off,
-          soVien: 1,
+          borderCount: 1,
         });
       }
     }
@@ -94,10 +94,10 @@ describe('OlTextarea — value undefined không làm nổ onSubmit (BUG-009)', (
     const f = TestBed.createComponent(OlTextarea);
     f.componentRef.setInput('value', undefined);
     f.detectChanges();
-    let phat = 0;
-    f.componentInstance.submitComment.subscribe(() => phat++);
+    let emitCount = 0;
+    f.componentInstance.submitComment.subscribe(() => emitCount++);
     f.componentInstance.onSubmit();
-    expect(phat).toBe(0);
+    expect(emitCount).toBe(0);
   });
 
   it('ĐỐI CHỨNG DƯƠNG: có chữ thì vẫn phát bình thường', () => {
@@ -105,9 +105,9 @@ describe('OlTextarea — value undefined không làm nổ onSubmit (BUG-009)', (
     const f = TestBed.createComponent(OlTextarea);
     f.componentRef.setInput('value', 'Bài làm của em');
     f.detectChanges();
-    const ra: string[] = [];
-    f.componentInstance.submitComment.subscribe((v) => ra.push(v));
+    const emitted: string[] = [];
+    f.componentInstance.submitComment.subscribe((v) => emitted.push(v));
     f.componentInstance.onSubmit();
-    expect(ra).toEqual(['Bài làm của em']);
+    expect(emitted).toEqual(['Bài làm của em']);
   });
 });

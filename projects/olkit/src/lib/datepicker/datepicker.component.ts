@@ -116,7 +116,7 @@ export class OlDatepicker implements ControlValueAccessor {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
-  private goPanel: (() => void) | null = null;
+  private detachPanel: (() => void) | null = null;
   /** Hàm gỡ theo dõi trần chiều cao popup. */
   private stopTrackingHeight: (() => void) | null = null;
 
@@ -142,18 +142,18 @@ export class OlDatepicker implements ControlValueAccessor {
      * lúc mở sẽ ra `undefined`.
      */
     effect(() => {
-      const mo = this.isOpen();
+      const open = this.isOpen();
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      if (!mo || !el) {
+      if (!open || !el) {
         this.donDepPanel();
         return;
       }
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
-      if (raBody && !this.goPanel) {
-        this.goPanel = this.overlayContainer.gan(el);
+      if (raBody && !this.detachPanel) {
+        this.detachPanel = this.overlayContainer.attach(el);
       }
 
       /**
@@ -348,9 +348,9 @@ export class OlDatepicker implements ControlValueAccessor {
       this.stopTrackingHeight();
       this.stopTrackingHeight = null;
     }
-    if (this.goPanel) {
-      this.goPanel();
-      this.goPanel = null;
+    if (this.detachPanel) {
+      this.detachPanel();
+      this.detachPanel = null;
     }
   }
 

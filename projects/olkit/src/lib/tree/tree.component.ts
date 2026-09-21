@@ -85,11 +85,11 @@ export class OlTree {
 
   /** Node nào thật sự giữ `tabindex="0"` lúc này. */
   readonly tabbableId = computed<string | null>(() => {
-    const hienTai = this.focusedId();
-    const thay = this.visibleNodes();
-    if (hienTai && thay.some((n) => n.id === hienTai)) return hienTai;
+    const currentId = this.focusedId();
+    const visible = this.visibleNodes();
+    if (currentId && visible.some((n) => n.id === currentId)) return currentId;
     // node đang focus bị đóng lại hoặc chưa ai focus -> node đầu tiên
-    return thay[0]?.id ?? null;
+    return visible[0]?.id ?? null;
   });
 
   /**
@@ -99,31 +99,31 @@ export class OlTree {
    * được, và chữ cái không khớp thì để nguyên cho trình duyệt.
    */
   handleKeydown(event: KeyboardEvent): void {
-    const thay = this.visibleNodes();
-    if (!thay.length) return;
-    const hienTai = this.tabbableId();
-    const i = thay.findIndex((n) => n.id === hienTai);
+    const visible = this.visibleNodes();
+    if (!visible.length) return;
+    const currentId = this.tabbableId();
+    const i = visible.findIndex((n) => n.id === currentId);
     if (i < 0) return;
-    const node = thay[i];
+    const node = visible[i];
 
-    const den = (j: number) => {
-      const muc = thay[Math.max(0, Math.min(j, thay.length - 1))];
-      if (muc) this.focusedId.set(muc.id);
+    const focusAt = (j: number) => {
+      const target = visible[Math.max(0, Math.min(j, visible.length - 1))];
+      if (target) this.focusedId.set(target.id);
       event.preventDefault();
     };
 
     switch (event.key) {
       case 'ArrowDown':
-        den(i + 1);
+        focusAt(i + 1);
         return;
       case 'ArrowUp':
-        den(i - 1);
+        focusAt(i - 1);
         return;
       case 'Home':
-        den(0);
+        focusAt(0);
         return;
       case 'End':
-        den(thay.length - 1);
+        focusAt(visible.length - 1);
         return;
       case 'ArrowRight':
         // đóng -> mở; đang mở -> xuống con đầu
@@ -131,18 +131,18 @@ export class OlTree {
           this.handleToggleExpand(node);
           event.preventDefault();
         } else if (node.children?.length && node.expanded) {
-          den(i + 1);
+          focusAt(i + 1);
         }
         return;
       case 'ArrowLeft':
-        // đang mở -> đóng; đã đóng -> lên cha
+        // đang mở -> đóng; đã đóng -> lên parent
         if (node.children?.length && node.expanded) {
           this.handleToggleExpand(node);
           event.preventDefault();
         } else {
-          const cha = this.timCha(this.nodes(), node.id);
-          if (cha) {
-            this.focusedId.set(cha.id);
+          const parent = this.findParent(this.nodes(), node.id);
+          if (parent) {
+            this.focusedId.set(parent.id);
             event.preventDefault();
           }
         }
@@ -158,11 +158,11 @@ export class OlTree {
 
     // Gõ một chữ cái: nhảy tới node KẾ TIẾP bắt đầu bằng chữ đó, vòng lại đầu.
     if (event.key.length === 1 && /\S/.test(event.key) && !event.ctrlKey && !event.metaKey) {
-      const chu = event.key.toLowerCase();
-      for (let b = 1; b <= thay.length; b++) {
-        const muc = thay[(i + b) % thay.length];
-        if ((muc.label ?? '').toLowerCase().startsWith(chu)) {
-          this.focusedId.set(muc.id);
+      const ch = event.key.toLowerCase();
+      for (let step = 1; step <= visible.length; step++) {
+        const target = visible[(i + step) % visible.length];
+        if ((target.label ?? '').toLowerCase().startsWith(ch)) {
+          this.focusedId.set(target.id);
           event.preventDefault();
           return;
         }
@@ -171,11 +171,15 @@ export class OlTree {
   }
 
   /** Cha trực tiếp của một node, `null` nếu node ở mức gốc. */
-  private timCha(ds: OlTreeNode[], id: string, cha: OlTreeNode | null = null): OlTreeNode | null {
-    for (const n of ds) {
-      if (n.id === id) return cha;
+  private findParent(
+    list: OlTreeNode[],
+    id: string,
+    parent: OlTreeNode | null = null,
+  ): OlTreeNode | null {
+    for (const n of list) {
+      if (n.id === id) return parent;
       if (n.children?.length) {
-        const found = this.timCha(n.children, id, n);
+        const found = this.findParent(n.children, id, n);
         if (found) return found;
       }
     }

@@ -13,14 +13,14 @@ import { OlDateRangePicker } from './date-range-picker.component';
  * đọc; nay thay bằng `iconSize()` trả tên cỡ của `ol-icon` (xs→w-3.5,
  * sm→w-4, base→w-5 — khớp đúng ba giá trị bản cũ định dùng).
  */
-const cacCo = [
+const SIZE_PAIRS = [
   ['sm', 'xs'],
   ['base', 'sm'],
   ['lg', 'base'],
 ] as const;
 
 describe('Datepicker — icon lịch co theo size của ô', () => {
-  const doTuFixture = (
+  const iconSizesFrom = (
     f: {
       componentRef: { setInput: (k: string, v: unknown) => void };
       detectChanges: () => void;
@@ -35,30 +35,31 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
       .map((d) => (d.componentInstance as { size: () => string }).size());
   };
 
-  const coDon = (size: string) => doTuFixture(TestBed.createComponent(OlDatepicker) as never, size);
-  const coKhoang = (size: string) =>
-    doTuFixture(TestBed.createComponent(OlDateRangePicker) as never, size);
+  const singleIconSizes = (size: string) =>
+    iconSizesFrom(TestBed.createComponent(OlDatepicker) as never, size);
+  const rangeIconSizes = (size: string) =>
+    iconSizesFrom(TestBed.createComponent(OlDateRangePicker) as never, size);
 
   it('ol-datepicker: mỗi size cho đúng một cỡ icon riêng', () => {
-    for (const [size, mong] of cacCo) {
-      expect(coDon(size)).toEqual([mong]);
+    for (const [size, expected] of SIZE_PAIRS) {
+      expect(singleIconSizes(size)).toEqual([expected]);
     }
   });
 
   it('ol-date-range-picker: cả bốn icon lịch cùng co theo', () => {
-    for (const [size, mong] of cacCo) {
-      const ra = coKhoang(size);
+    for (const [size, expected] of SIZE_PAIRS) {
+      const actual = rangeIconSizes(size);
       // ĐỐI CHỨNG DƯƠNG: phải tìm được icon, không thì phép kiểm vô nghĩa.
-      expect(ra.length).toBeGreaterThan(0);
-      expect(new Set(ra)).toEqual(new Set([mong]));
+      expect(actual.length).toBeGreaterThan(0);
+      expect(new Set(actual)).toEqual(new Set([expected]));
     }
   });
 
   it('ba size cho ba cỡ KHÁC nhau — không phải cùng một giá trị', () => {
     // Thiếu mục này thì một cài đặt trả cứng 'sm' cho mọi size vẫn xanh ở
-    // hai mục trên nếu ai đó sửa bảng `cacCo` cho khớp.
-    const ra = cacCo.map(([size]) => coDon(size)[0]);
-    expect(new Set(ra).size).toBe(3);
+    // hai mục trên nếu ai đó sửa bảng `SIZE_PAIRS` cho khớp.
+    const actual = SIZE_PAIRS.map(([size]) => singleIconSizes(size)[0]);
+    expect(new Set(actual).size).toBe(3);
   });
 
   /**
@@ -70,7 +71,7 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
    * tầng computed vẫn xanh vì hàm trả đúng, chỉ là template không gọi. Guard
    * `check:computed-chet` nay gác cả hai.
    */
-  const lopO = (size: string) => {
+  const inputClasses = (size: string) => {
     const f = TestBed.createComponent(OlDateRangePicker);
     f.componentRef.setInput('size', size);
     f.detectChanges();
@@ -79,26 +80,26 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
   };
 
   it('ol-date-range-picker: ô nhập co theo size, không khoá cứng', () => {
-    const mong: Record<string, string> = {
+    const expected: Record<string, string> = {
       sm: 'text-xs',
       base: 'text-sm',
       lg: 'text-base',
     };
-    for (const [size] of cacCo) {
-      const cls = lopO(size);
+    for (const [size] of SIZE_PAIRS) {
+      const cls = inputClasses(size);
       // ĐỐI CHỨNG DƯƠNG: phải tìm được ô nhập
       expect(cls.length).toBeGreaterThan(0);
-      expect(cls).toContain(mong[size]);
+      expect(cls).toContain(expected[size]);
     }
   });
 
   it('ba size cho ba bộ lớp ô nhập KHÁC nhau', () => {
-    const ra = cacCo.map(([size]) =>
-      lopO(size)
+    const actual = SIZE_PAIRS.map(([size]) =>
+      inputClasses(size)
         .filter((c) => /^(text-|py-|px-|rounded-)/.test(c))
         .sort()
         .join(' '),
     );
-    expect(new Set(ra).size).toBe(3);
+    expect(new Set(actual).size).toBe(3);
   });
 });

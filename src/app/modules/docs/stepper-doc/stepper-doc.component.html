@@ -66,21 +66,21 @@
   </ol-stepper>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Quy trình nhiều bước theo thứ tự, mỗi bước có trạng thái chưa làm / đang làm / xong."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Quy trình nhiều bước theo thứ tự, mỗi bước có trạng thái chưa làm / đang làm / xong."
+  [useWhen]="[
     'Đăng ký, thanh toán, nộp hồ sơ nhiều bước',
     'Người dùng cần biết còn bao nhiêu bước nữa',
     'Bước sau phụ thuộc dữ liệu bước trước',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Các phần ngang hàng, xem theo thứ tự nào cũng được',
     'Chỉ có hai bước — dùng một biểu mẫu là đủ',
     'Không có khái niệm hoàn thành từng phần',
   ]"
-  [dungThay]="[
-    { ten: 'Tabs', duong: '/tabs', vi: 'nhóm ngang hàng, không có thứ tự' },
-    { ten: 'Progress', duong: '/progress', vi: 'chỉ hiển thị phần trăm tiến độ' },
+  [alternatives]="[
+    { label: 'Tabs', route: '/tabs', reason: 'nhóm ngang hàng, không có thứ tự' },
+    { label: 'Progress', route: '/progress', reason: 'chỉ hiển thị phần trăm tiến độ' },
   ]"
 />
 

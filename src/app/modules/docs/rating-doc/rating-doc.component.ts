@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -24,7 +24,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './rating-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -325,6 +325,12 @@ export class CourseReviewCardDemoComponent {
       default: 'null',
       description:
         'Giá trị đang chọn ở kiểu radio-input, hai chiều. null là chưa chọn. Dãy nút chạy 0..max nên có max + 1 nút.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên trợ năng cho nhóm chấm điểm. Không truyền thì lùi về `minLabel`.',
     },
   ];
 

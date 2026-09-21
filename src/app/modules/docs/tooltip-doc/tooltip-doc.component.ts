@@ -1,5 +1,5 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -27,7 +27,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './tooltip-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

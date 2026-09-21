@@ -90,11 +90,11 @@ describe('OlTimelineItem — ngày dùng màu đọc được ở cả hai chế
     f.detectChanges();
     const el = f.nativeElement as HTMLElement;
     const ngay = el.querySelector('time')!.className;
-    const tieuDe = el.querySelector('h1, h2, h3, h4, h5, h6')!.className;
+    const headingClass = el.querySelector('h1, h2, h3, h4, h5, h6')!.className;
     expect(ngay).toContain('text-xs');
-    expect(tieuDe).toContain('text-lg');
+    expect(headingClass).toContain('text-lg');
     // cùng màu — đây là điểm mấu chốt của phân cấp theo Figma
     expect(ngay).toContain('text-heading');
-    expect(tieuDe).toContain('text-heading');
+    expect(headingClass).toContain('text-heading');
   });
 });

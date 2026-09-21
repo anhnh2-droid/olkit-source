@@ -19,7 +19,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
       standalone: true,
       imports: [OlChatBubble],
       template: `<ol-chat-bubble [sender]="sender"
-        ><p class="noi-dung">Xin chào</p></ol-chat-bubble
+        ><p class="slotted">Xin chào</p></ol-chat-bubble
       >`,
     })
     class Host {
@@ -29,8 +29,8 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
       const h = TestBed.createComponent(Host);
       h.componentInstance.sender = sender;
       h.detectChanges();
-      const so = (h.nativeElement as HTMLElement).querySelectorAll('.noi-dung').length;
-      expect({ sender, so }).toEqual({ sender, so: 1 });
+      const slottedCount = (h.nativeElement as HTMLElement).querySelectorAll('.slotted').length;
+      expect({ sender, slottedCount }).toEqual({ sender, slottedCount: 1 });
     }
   });
 
@@ -39,7 +39,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
       standalone: true,
       imports: [OlSidebarItem],
       template: `<ol-sidebar-item [routerLink]="rl" [href]="hr"
-        ><span class="noi-dung">Lớp học</span></ol-sidebar-item
+        ><span class="slotted">Lớp học</span></ol-sidebar-item
       >`,
     })
     class Host {
@@ -48,18 +48,18 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
     }
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
 
-    const truongHop = [
-      { ten: 'routerLink', rl: '/lop', hr: null },
-      { ten: 'href', rl: null, hr: '#' },
-      { ten: 'khong-lien-ket', rl: null, hr: null },
+    const cases = [
+      { name: 'routerLink', rl: '/lop', hr: null },
+      { name: 'href', rl: null, hr: '#' },
+      { name: 'khong-lien-ket', rl: null, hr: null },
     ];
-    for (const t of truongHop) {
+    for (const t of cases) {
       const h = TestBed.createComponent(Host);
       h.componentInstance.rl = t.rl;
       h.componentInstance.hr = t.hr;
       h.detectChanges();
-      const so = (h.nativeElement as HTMLElement).querySelectorAll('.noi-dung').length;
-      expect({ kieu: t.ten, so }).toEqual({ kieu: t.ten, so: 1 });
+      const slottedCount = (h.nativeElement as HTMLElement).querySelectorAll('.slotted').length;
+      expect({ linkKind: t.name, slottedCount }).toEqual({ linkKind: t.name, slottedCount: 1 });
     }
   });
 
@@ -67,7 +67,7 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
     @Component({
       standalone: true,
       imports: [OlTabs],
-      template: `<ol-tabs [mobileDropdown]="md"><p class="noi-dung">Nội dung thẻ</p></ol-tabs>`,
+      template: `<ol-tabs [mobileDropdown]="md"><p class="slotted">Nội dung thẻ</p></ol-tabs>`,
     })
     class Host {
       md = false;
@@ -76,8 +76,8 @@ describe('Nội dung lồng phải lọt qua mọi nhánh', () => {
       const h = TestBed.createComponent(Host);
       h.componentInstance.md = md;
       h.detectChanges();
-      const so = (h.nativeElement as HTMLElement).querySelectorAll('.noi-dung').length;
-      expect({ mobileDropdown: md, so }).toEqual({ mobileDropdown: md, so: 1 });
+      const slottedCount = (h.nativeElement as HTMLElement).querySelectorAll('.slotted').length;
+      expect({ mobileDropdown: md, slottedCount }).toEqual({ mobileDropdown: md, slottedCount: 1 });
     }
   });
 });

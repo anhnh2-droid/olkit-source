@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlTabs, OlTabItem, OlIcon, OlAvatar } from '@edmicro/olkit';
@@ -31,7 +31,7 @@ import {
 
     OlAvatar,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './tabs-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -92,7 +92,7 @@ export class TabsDocComponent {
   readonly activeBoxedTab = signal<number>(1);
   readonly activeVerticalTab = signal<number>(0);
 
-  readonly bonVariantConLaiCode = `<ol-tabs variant="underline" [(selectedIndex)]="tab">
+  readonly remainingVariantsCode = `<ol-tabs variant="underline" [(selectedIndex)]="tab">
   <ol-tab-item label="Bài học" icon="book">…</ol-tab-item>
   <ol-tab-item label="Bài tập" icon="document-text">…</ol-tab-item>
 </ol-tabs>

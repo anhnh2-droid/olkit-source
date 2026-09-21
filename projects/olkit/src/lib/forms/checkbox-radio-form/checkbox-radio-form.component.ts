@@ -74,6 +74,8 @@ export type OlCheckboxRadioFormAlign = 'start' | 'center';
 
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+let nextChoiceId = 0;
+
 @Component({
   selector: 'ol-checkbox-radio-form',
   standalone: true,
@@ -116,7 +118,29 @@ export class OlCheckboxRadioForm implements ControlValueAccessor {
   readonly name = input<string>('');
   readonly value = input<string>('');
 
-  readonly inputId = input<string>('');
+  /**
+   * Id của ô nhập, để `<label for>` nối được.
+   *
+   * TỰ SINH khi nơi gọi không truyền. Mặc định RỖNG trước đây làm
+   * `[attr.id]="inputId() || null"` ra `null`, nên `<ol-label [for]="">` trỏ
+   * vào hư không: đo `/checkbox-radio` ra **29 control không tên** trong cây
+   * trợ năng dù nhãn hiển thị đẹp trên màn hình (BUG-031).
+   *
+   * Cùng nếp với `ol-input`, `ol-checkbox`, `ol-select` — chúng đều
+   * `computed(() => this.id() || this.uid)`.
+   */
+  private readonly uid = `ol-choice-${nextChoiceId++}`;
+  readonly inputIdInput = input<string>('', { alias: 'inputId' });
+  readonly inputId = computed(() => this.inputIdInput() || this.uid);
+
+  /**
+   * Tên trợ năng khi thẻ KHÔNG có nhãn chữ.
+   *
+   * Ca `control="none"` kèm `icon`: thẻ chỉ là một ô vuông có icon, `label()`
+   * rỗng nên `<ol-label>` không render. Đo `/checkbox-radio`: ô nhập không
+   * tên trong cây trợ năng dù bấm được (BUG-031).
+   */
+  readonly ariaLabel = input<string>('');
 
   readonly changed = output<boolean>();
 
@@ -186,7 +210,7 @@ export class OlCheckboxRadioForm implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
-  private daKhoiTao = false;
+  private initialized = false;
 
   constructor() {
     /**
@@ -196,8 +220,8 @@ export class OlCheckboxRadioForm implements ControlValueAccessor {
      */
     effect(() => {
       const v = this.checked();
-      if (!this.daKhoiTao) {
-        this.daKhoiTao = true;
+      if (!this.initialized) {
+        this.initialized = true;
         return;
       }
       this.onChange(v);

@@ -36,21 +36,21 @@
   </ol-breadcrumb>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Đường dẫn phân cấp cho biết đang ở đâu và quay lên bằng cách nào."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Đường dẫn phân cấp cho biết đang ở đâu và quay lên bằng cách nào."
+  [useWhen]="[
     'Cấu trúc lồng nhau từ ba cấp trở lên',
     'Người dùng vào thẳng từ liên kết ngoài, cần biết vị trí',
     'Cần quay lên cấp trên mà không dùng nút Back',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Trang web chỉ có một hai cấp',
     'Điều hướng chính giữa các mục ngang hàng',
     'Các bước trong một quy trình',
   ]"
-  [dungThay]="[
-    { ten: 'Navbar', duong: '/navbar', vi: 'điều hướng chính ngang hàng' },
-    { ten: 'Stepper', duong: '/stepper', vi: 'các bước trong quy trình' },
+  [alternatives]="[
+    { label: 'Navbar', route: '/navbar', reason: 'điều hướng chính ngang hàng' },
+    { label: 'Stepper', route: '/stepper', reason: 'các bước trong quy trình' },
   ]"
 />
 

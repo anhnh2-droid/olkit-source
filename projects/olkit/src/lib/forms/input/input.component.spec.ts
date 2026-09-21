@@ -6,15 +6,15 @@ import { OlInput, InputSize } from './input.component';
  * Type 5 × Size 4 × State 7). Lệch bảng này nghĩa là code đã trôi
  * khỏi thiết kế.
  */
-const SIZE_SPEC: Record<InputSize, { cao: string; padding: string; chu: string }> = {
+const SIZE_SPEC: Record<InputSize, { height: string; padding: string; fontSize: string }> = {
   // Figma: sm cao 36px, padding ngang 10px, chữ 14px
-  sm: { cao: 'h-9', padding: 'px-2.5', chu: 'text-sm' },
+  sm: { height: 'h-9', padding: 'px-2.5', fontSize: 'text-sm' },
   // Figma gọi là "base": cao 40px, padding 12px, chữ 14px
-  base: { cao: 'h-10', padding: 'px-3', chu: 'text-sm' },
+  base: { height: 'h-10', padding: 'px-3', fontSize: 'text-sm' },
   // Figma: lg cao 48px, padding 14px, chữ 16px
-  lg: { cao: 'h-12', padding: 'px-3.5', chu: 'text-base' },
+  lg: { height: 'h-12', padding: 'px-3.5', fontSize: 'text-base' },
   // Figma: xl cao 52px, padding 16px, chữ 16px
-  xl: { cao: 'h-13', padding: 'px-4', chu: 'text-base' },
+  xl: { height: 'h-13', padding: 'px-4', fontSize: 'text-base' },
 };
 
 describe('OlInput', () => {
@@ -32,13 +32,13 @@ describe('OlInput', () => {
 
   describe('kích thước khớp Figma', () => {
     for (const [size, spec] of Object.entries(SIZE_SPEC) as [InputSize, typeof SIZE_SPEC.sm][]) {
-      it(`size=${size} — ${spec.cao}, ${spec.padding}, ${spec.chu}`, () => {
+      it(`size=${size} — ${spec.height}, ${spec.padding}, ${spec.fontSize}`, () => {
         fixture.componentRef.setInput('size', size);
         fixture.detectChanges();
 
-        expect(box().classList.contains(spec.cao)).toBe(true);
+        expect(box().classList.contains(spec.height)).toBe(true);
         expect(input().classList.contains(spec.padding)).toBe(true);
-        expect(input().classList.contains(spec.chu)).toBe(true);
+        expect(input().classList.contains(spec.fontSize)).toBe(true);
       });
     }
   });
@@ -127,7 +127,7 @@ describe('OlInput', () => {
         fixture.componentRef.setInput('state', state);
         fixture.detectChanges();
 
-        expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
+        expect({ state, borders: currentBorders() }).toEqual({ state, borders: [expected] });
       });
     }
 
@@ -138,10 +138,10 @@ describe('OlInput', () => {
           fixture.componentRef.setInput('disabled', off);
           fixture.detectChanges();
 
-          expect({ state, off, soVien: currentBorders().length }).toEqual({
+          expect({ state, off, borderCount: currentBorders().length }).toEqual({
             state,
             off,
-            soVien: 1,
+            borderCount: 1,
           });
         }
       }

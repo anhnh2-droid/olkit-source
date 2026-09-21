@@ -27,21 +27,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Vòng xoay báo đang xử lý, không biết trước bao lâu."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Vòng xoay báo đang xử lý, không biết trước bao lâu."
+  [useWhen]="[
     'Gửi biểu mẫu, chờ máy chủ trả lời',
     'Việc ngắn, dưới vài giây',
     'Chỉ một vùng nhỏ đang chờ, phần còn lại vẫn dùng được',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Biết trước phần trăm hoàn thành',
     'Chờ tải cả một trang nội dung',
     'Chờ lâu mà không có phản hồi gì thêm',
   ]"
-  [dungThay]="[
-    { ten: 'Progress', duong: '/progress', vi: 'biết trước phần trăm' },
-    { ten: 'Skeleton', duong: '/skeleton', vi: 'chờ tải cả khối nội dung' },
+  [alternatives]="[
+    { label: 'Progress', route: '/progress', reason: 'biết trước phần trăm' },
+    { label: 'Skeleton', route: '/skeleton', reason: 'chờ tải cả khối nội dung' },
   ]"
 />
 

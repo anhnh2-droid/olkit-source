@@ -44,21 +44,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Biểu đồ trực quan hoá số liệu."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Biểu đồ trực quan hoá số liệu."
+  [useWhen]="[
     'So sánh nhiều số, thấy xu hướng theo thời gian',
     'Người đọc cần nắm bức tranh chung, không phải từng số',
     'Dữ liệu có nhiều điểm, đọc bảng sẽ mệt',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có hai ba con số',
     'Người đọc cần giá trị chính xác từng ô',
     'Dữ liệu không có quan hệ so sánh',
   ]"
-  [dungThay]="[
-    { ten: 'Table', duong: '/table', vi: 'cần giá trị chính xác' },
-    { ten: 'Progress', duong: '/progress', vi: 'chỉ một tỉ lệ hoàn thành' },
+  [alternatives]="[
+    { label: 'Table', route: '/table', reason: 'cần giá trị chính xác' },
+    { label: 'Progress', route: '/progress', reason: 'chỉ một tỉ lệ hoàn thành' },
   ]"
 />
 

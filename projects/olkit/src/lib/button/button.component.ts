@@ -156,7 +156,7 @@ export class OlButton {
    *
    * Rủi ro BUG-018 nêu ("chồng lên tooltip người dùng tự gắn") đã ĐO: hai
    * directive lồng nhau, hover phần tử trong chỉ hiện MỘT tooltip vì
-   * `mouseenter` không nổi bọt. Xem `tooltip-long-nhau.spec.ts`.
+   * `mouseenter` không nổi bọt. Xem `tooltip-nested.spec.ts`.
    */
   readonly tooltipText = computed(() => (this.iconOnly() ? this.ariaLabel() : ''));
 

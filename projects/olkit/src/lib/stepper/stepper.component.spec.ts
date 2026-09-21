@@ -79,7 +79,7 @@ describe('OlStepper — token màu theo Figma', () => {
         /(?<![a-z0-9-])(?:(?:dark|hover|focus|disabled|dark:hover):)*(?:bg|text|border|ring)-(?:gray|red|green|blue|yellow|brand|slate|zinc)-\d{2,3}(?:\/\d+)?(?![a-z0-9-])/g,
       );
       // gắn tên biến thể vào chính giá trị so sánh: Vitest không có withContext
-      expect({ variant: v, mauTho: rawColors ?? [] }).toEqual({ variant: v, mauTho: [] });
+      expect({ variant: v, rawColors: rawColors ?? [] }).toEqual({ variant: v, rawColors: [] });
     }
   });
 
@@ -118,9 +118,9 @@ describe('OlStepper — token màu theo Figma', () => {
       fixture.detectChanges();
 
       const h = stepperClasses();
-      expect({ variant: v, coDisabled: h.includes('text-fg-disabled') }).toEqual({
+      expect({ variant: v, hasDisabled: h.includes('text-fg-disabled') }).toEqual({
         variant: v,
-        coDisabled: true,
+        hasDisabled: true,
       });
       expect(h).not.toMatch(/text-gray-\d/);
     }
@@ -182,26 +182,26 @@ describe('OlStepper — badge trên từng bước', () => {
       </ol-stepper>
     `,
   })
-  class Chu {
+  class StepperHost {
     b1: string | null = 'Mới';
   }
 
-  const dung = (b1: string | null) => {
-    const f = TestBed.createComponent(Chu);
+  const build = (b1: string | null) => {
+    const f = TestBed.createComponent(StepperHost);
     f.componentInstance.b1 = b1;
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('bước có badge thì render ol-badge thật, đúng chữ', () => {
-    const el = dung('Mới');
-    const bd = el.querySelectorAll('ol-badge');
-    expect(bd.length).toBe(1);
-    expect(bd[0].textContent).toContain('Mới');
+    const el = build('Mới');
+    const badges = el.querySelectorAll('ol-badge');
+    expect(badges.length).toBe(1);
+    expect(badges[0].textContent).toContain('Mới');
   });
 
   it('bước không có badge thì không sinh thẻ rỗng', () => {
-    const el = dung(null);
+    const el = build(null);
     expect(el.querySelectorAll('ol-badge').length).toBe(0);
     // ĐỐI CHỨNG DƯƠNG: các bước vẫn render, chữ vẫn còn
     expect(el.textContent).toContain('Xác nhận');
@@ -229,17 +229,17 @@ describe('OlStepper — icon trên nền NHẠT không được ép trắng', ()
       </ol-stepper>
     `,
   })
-  class Chu {}
+  class StepperHost {}
 
   it('biến thể mặc định: icon KHÔNG ép trắng (nền bg-brand-softer nhạt)', () => {
-    const f = TestBed.createComponent(Chu);
+    const f = TestBed.createComponent(StepperHost);
     f.detectChanges();
-    const ic = f.debugElement
+    const iconColors = f.debugElement
       .queryAll(By.css('ol-icon'))
       .map((d) => (d.componentInstance as { color: () => string }).color());
     // ĐỐI CHỨNG DƯƠNG: phải có icon để đo
-    expect(ic.length).toBeGreaterThan(0);
-    expect(ic.filter((c) => c === 'white')).toEqual([]);
+    expect(iconColors.length).toBeGreaterThan(0);
+    expect(iconColors.filter((c) => c === 'white')).toEqual([]);
   });
 
   /**
@@ -258,13 +258,13 @@ describe('OlStepper — icon trên nền NHẠT không được ép trắng', ()
         </ol-stepper>
       `,
     })
-    class ChuDots {}
-    const f = TestBed.createComponent(ChuDots);
+    class StepperDotsHost {}
+    const f = TestBed.createComponent(StepperDotsHost);
     f.detectChanges();
-    const ic = f.debugElement
+    const iconColors = f.debugElement
       .queryAll(By.css('ol-icon'))
       .map((d) => (d.componentInstance as { color: () => string }).color());
-    expect(ic.length).toBeGreaterThan(0);
-    expect(ic).toContain('white');
+    expect(iconColors.length).toBeGreaterThan(0);
+    expect(iconColors).toContain('white');
   });
 });

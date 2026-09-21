@@ -43,12 +43,12 @@ const NODES: OlTreeNode[] = [
   template: `
     <ol-tree [nodes]="nodes">
       <ng-template #nodeTemplate let-node>
-        <span class="tuy-bien">TUỲ BIẾN:{{ node.label }}</span>
+        <span class="custom-row">TUỲ BIẾN:{{ node.label }}</span>
       </ng-template>
     </ol-tree>
   `,
 })
-class CoTemplate {
+class WithTemplate {
   nodes = NODES;
 }
 
@@ -57,12 +57,12 @@ class CoTemplate {
   imports: [OlTree],
   template: `<ol-tree [nodes]="nodes" />`,
 })
-class KhongTemplate {
+class WithoutTemplate {
   nodes = NODES;
 }
 
 describe('ol-tree — #nodeTemplate', () => {
-  const dung = async <T>(t: new () => T): Promise<ComponentFixture<T>> => {
+  const build = async <T>(t: new () => T): Promise<ComponentFixture<T>> => {
     await TestBed.configureTestingModule({ imports: [t as never] }).compileComponents();
     const f = TestBed.createComponent(t);
     f.detectChanges();
@@ -72,25 +72,25 @@ describe('ol-tree — #nodeTemplate', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it('không khai template thì giữ nguyên giao diện mặc định', async () => {
-    const f = await dung(KhongTemplate);
+    const f = await build(WithoutTemplate);
     const el = f.nativeElement as HTMLElement;
 
-    expect(el.querySelectorAll('.tuy-bien').length).toBe(0);
+    expect(el.querySelectorAll('.custom-row').length).toBe(0);
     // nhãn mặc định vẫn hiện
     expect(el.textContent).toContain('Khối 10');
     expect(el.textContent).toContain('Đại số');
   });
 
   it('khai template thì MỌI cấp đều dùng nó — kể cả cấp 3', async () => {
-    const f = await dung(CoTemplate);
+    const f = await build(WithTemplate);
     const el = f.nativeElement as HTMLElement;
 
-    const tuyBien = [...el.querySelectorAll('.tuy-bien')].map((e) => e.textContent?.trim());
+    const customLabels = [...el.querySelectorAll('.custom-row')].map((e) => e.textContent?.trim());
     // 4 node: Khối 10 (cấp 1) · Toán, Văn (cấp 2) · Đại số (cấp 3)
-    expect(tuyBien.length).toBe(4);
-    expect(tuyBien).toContain('TUỲ BIẾN:Khối 10');
-    expect(tuyBien).toContain('TUỲ BIẾN:Toán');
-    expect(tuyBien).toContain('TUỲ BIẾN:Đại số');
+    expect(customLabels.length).toBe(4);
+    expect(customLabels).toContain('TUỲ BIẾN:Khối 10');
+    expect(customLabels).toContain('TUỲ BIẾN:Toán');
+    expect(customLabels).toContain('TUỲ BIẾN:Đại số');
   });
 
   /**
@@ -99,12 +99,12 @@ describe('ol-tree — #nodeTemplate', () => {
    * âm thầm rơi về mặc định.
    */
   it('cấp SÂU NHẤT không còn sót giao diện mặc định', async () => {
-    const f = await dung(CoTemplate);
+    const f = await build(WithTemplate);
     const el = f.nativeElement as HTMLElement;
 
     // 'Đại số' là cấp 3; nếu template không xuống tới nơi thì nhãn trần còn đó
-    const nhanTran = [...el.querySelectorAll('span.truncate')].map((e) => e.textContent?.trim());
-    expect(nhanTran).not.toContain('Đại số');
+    const plainLabels = [...el.querySelectorAll('span.truncate')].map((e) => e.textContent?.trim());
+    expect(plainLabels).not.toContain('Đại số');
     expect(el.textContent).toContain('TUỲ BIẾN:Đại số');
   });
 
@@ -115,19 +115,19 @@ describe('ol-tree — #nodeTemplate', () => {
       template: `
         <ol-tree [nodes]="nodes">
           <ng-template #nodeTemplate let-n let-alias="node">
-            <span class="hai-cach">{{ n.label }}|{{ alias.label }}</span>
+            <span class="both-bindings">{{ n.label }}|{{ alias.label }}</span>
           </ng-template>
         </ol-tree>
       `,
     })
-    class HaiCach {
+    class BothBindings {
       nodes = NODES;
     }
 
-    const f = await dung(HaiCach);
+    const f = await build(BothBindings);
     const el = f.nativeElement as HTMLElement;
-    const dau = el.querySelector('.hai-cach')?.textContent?.trim();
-    expect(dau).toBe('Khối 10|Khối 10');
+    const firstText = el.querySelector('.both-bindings')?.textContent?.trim();
+    expect(firstText).toBe('Khối 10|Khối 10');
   });
 
   /**
@@ -135,7 +135,7 @@ describe('ol-tree — #nodeTemplate', () => {
    */
   describe('ARIA và điều khiển vẫn do lib giữ', () => {
     it('role/aria-level/tabindex còn nguyên khi dùng template', async () => {
-      const f = await dung(CoTemplate);
+      const f = await build(WithTemplate);
       const el = f.nativeElement as HTMLElement;
 
       const items = [...el.querySelectorAll('[role="treeitem"]')];
@@ -147,7 +147,7 @@ describe('ol-tree — #nodeTemplate', () => {
     });
 
     it('nút mở rộng vẫn do lib vẽ, không bị template nuốt', async () => {
-      const f = await dung(CoTemplate);
+      const f = await build(WithTemplate);
       const el = f.nativeElement as HTMLElement;
 
       // 'Khối 10' và 'Toán' có con -> mỗi cái một nút mở rộng
@@ -157,22 +157,22 @@ describe('ol-tree — #nodeTemplate', () => {
 
     /** ĐỐI CHỨNG: bản KHÔNG template phải cho cùng ARIA — template không đổi khung. */
     it('ARIA giống hệt bản không dùng template', async () => {
-      const coTpl = await dung(CoTemplate);
-      const docCoTpl = [
-        ...(coTpl.nativeElement as HTMLElement).querySelectorAll('[role="treeitem"]'),
+      const withTplFix = await build(WithTemplate);
+      const levelsWithTpl = [
+        ...(withTplFix.nativeElement as HTMLElement).querySelectorAll('[role="treeitem"]'),
       ]
         .map((e) => e.getAttribute('aria-level'))
         .sort();
       TestBed.resetTestingModule();
 
-      const khongTpl = await dung(KhongTemplate);
-      const docKhong = [
-        ...(khongTpl.nativeElement as HTMLElement).querySelectorAll('[role="treeitem"]'),
+      const withoutTplFix = await build(WithoutTemplate);
+      const levelsWithoutTpl = [
+        ...(withoutTplFix.nativeElement as HTMLElement).querySelectorAll('[role="treeitem"]'),
       ]
         .map((e) => e.getAttribute('aria-level'))
         .sort();
 
-      expect(docCoTpl).toEqual(docKhong);
+      expect(levelsWithTpl).toEqual(levelsWithoutTpl);
     });
   });
 });

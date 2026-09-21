@@ -29,7 +29,7 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
     fixture.detectChanges();
   });
 
-  const chonHang = (i: number) => {
+  const selectRow = (i: number) => {
     ins.toggleItem(ins.pagedAssignments()[i].id);
     fixture.detectChanges();
   };
@@ -38,13 +38,13 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
     // Khoanh trong BẢNG, không quét cả trang: playground dùng chung
     // (doc-playground.component.html) có ô boolean riêng của nó, không thuộc
     // phạm vi trang này.
-    const bang = [...el.querySelectorAll('table')].find((b) => b.querySelector('ol-checkbox'));
-    expect(bang).toBeDefined();
-    expect(bang!.querySelectorAll('ol-checkbox').length).toBe(6);
-    const tho = [...bang!.querySelectorAll('input[type=checkbox]')].filter(
+    const tableEl = [...el.querySelectorAll('table')].find((b) => b.querySelector('ol-checkbox'));
+    expect(tableEl).toBeDefined();
+    expect(tableEl!.querySelectorAll('ol-checkbox').length).toBe(6);
+    const rawCheckboxes = [...tableEl!.querySelectorAll('input[type=checkbox]')].filter(
       (x) => !x.closest('ol-checkbox'),
     );
-    expect(tho.length).toBe(0);
+    expect(rawCheckboxes.length).toBe(0);
   });
 
   it('chưa chọn gì: không hết, không một phần', () => {
@@ -53,33 +53,33 @@ describe('TableDocComponent — ô chọn tất cả theo trang hiện tại', (
   });
 
   it('chọn một hàng: một phần, chưa hết', () => {
-    chonHang(0);
+    selectRow(0);
     expect(ins.partiallySelected()).toBe(true);
     expect(ins.allOnPageSelected()).toBe(false);
   });
 
   it('chọn đủ số hàng ĐANG HIỆN thì thành hết, dù danh sách còn hàng khác', () => {
     // Đây là mục bắt đúng lỗi cũ: 5 hàng hiện / 10 bản ghi.
-    const trang = ins.pagedAssignments().length;
-    expect(ins.assignments().length).toBeGreaterThan(trang);
-    for (let i = 0; i < trang; i++) chonHang(i);
+    const pageSize = ins.pagedAssignments().length;
+    expect(ins.assignments().length).toBeGreaterThan(pageSize);
+    for (let i = 0; i < pageSize; i++) selectRow(i);
     expect(ins.allOnPageSelected()).toBe(true);
     expect(ins.partiallySelected()).toBe(false);
   });
 
   it('toggleSelectAll chỉ đụng hàng của trang hiện tại', () => {
-    const ngoaiTrang = ins
+    const offPageRows = ins
       .assignments()
       .filter((x) => !ins.pagedAssignments().some((p) => p.id === x.id));
-    expect(ngoaiTrang.length).toBeGreaterThan(0); // đối chứng dương
+    expect(offPageRows.length).toBeGreaterThan(0); // đối chứng dương
     ins.toggleSelectAll();
     fixture.detectChanges();
     expect(ins.allOnPageSelected()).toBe(true);
-    const conNguyen = ins
+    const untouched = ins
       .assignments()
-      .filter((x) => ngoaiTrang.some((n) => n.id === x.id))
+      .filter((x) => offPageRows.some((n) => n.id === x.id))
       .every((x) => !x.selected);
-    expect(conNguyen).toBe(true);
+    expect(untouched).toBe(true);
   });
 
   it('bấm lần nữa thì bỏ chọn cả trang', () => {

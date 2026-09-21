@@ -26,19 +26,19 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Nút sao chép một chuỗi vào bộ nhớ tạm."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nút sao chép một chuỗi vào bộ nhớ tạm."
+  [useWhen]="[
     'Mã lớp, mã mời, đường dẫn chia sẻ',
     'Chuỗi dài dễ gõ sai',
     'Người dùng cần dán sang chỗ khác',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Nội dung dài nhiều dòng như cả đoạn mã',
     'Người dùng cần sửa trước khi dùng',
     'Giá trị thay đổi liên tục',
   ]"
-  [dungThay]="[{ ten: 'Input', duong: '/forms', vi: 'người dùng cần sửa giá trị' }]"
+  [alternatives]="[{ label: 'Input', route: '/forms', reason: 'người dùng cần sửa giá trị' }]"
 />
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -82,7 +82,7 @@
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
-  <ol-clipboard [targetValue]="maCaiDat" />
+  <ol-clipboard [targetValue]="installCommand" />
 </app-doc-example>
 
 <app-doc-example
@@ -93,8 +93,8 @@
   <div
     class="flex items-center gap-2 rounded-md border border-default bg-neutral-secondary-medium px-3 py-2"
   >
-    <code class="flex-1 font-mono text-xs text-body">{{ maCaiDat }}</code>
-    <ol-clipboard [targetValue]="maCaiDat" />
+    <code class="flex-1 font-mono text-xs text-body">{{ installCommand }}</code>
+    <ol-clipboard [targetValue]="installCommand" />
   </div>
 </app-doc-example>
 

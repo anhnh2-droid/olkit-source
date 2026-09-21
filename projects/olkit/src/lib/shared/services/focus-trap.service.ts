@@ -18,11 +18,11 @@ export class OlFocusTrapService {
    * khi cái trước còn mở. Cờ boolean sẽ nhả sớm và nền cuộn lại giữa lúc modal
    * vẫn hiện — cùng lớp lỗi với `OlProgressBarService`.
    */
-  private soOverlayDangMo = 0;
+  private openOverlayCount = 0;
 
   /** Giá trị `overflow`/`paddingRight` của `body` trước khi khoá, để trả lại. */
-  private overflowGoc = '';
-  private paddingRightGoc = '';
+  private prevOverflow = '';
+  private prevPaddingRight = '';
 
   /**
    * Selector cho các elements có thể focus được
@@ -59,7 +59,7 @@ export class OlFocusTrapService {
     // Add event listener cho tab key
     document.addEventListener('keydown', this.handleKeyDown);
 
-    this.khoaCuon();
+    this.lockScroll();
   }
 
   /**
@@ -67,10 +67,10 @@ export class OlFocusTrapService {
    */
   public release(): void {
     // Nhả khoá TRƯỚC lệnh thoát sớm: cả ba component gọi `release()` kể cả khi
-    // chưa trap (nhánh `else` của effect, và `onDestroy`). Đặt `nhaCuon()` sau
+    // chưa trap (nhánh `else` của effect, và `onDestroy`). Đặt `unlockScroll()` sau
     // `if (!this.trapElement) return` thì bộ đếm không giảm và khoá cuộn không
     // bao giờ nhả — nền kẹt không cuộn được sau khi đóng overlay.
-    this.nhaCuon();
+    this.unlockScroll();
 
     if (!this.trapElement) return;
 
@@ -107,20 +107,20 @@ export class OlFocusTrapService {
    * KHÔNG dùng `position: fixed`: cách đó phải tự lưu và trả lại `scrollY`,
    * quên là trang nhảy về đầu khi đóng. `overflow: hidden` giữ nguyên vị trí.
    */
-  private khoaCuon(): void {
+  private lockScroll(): void {
     if (typeof document === 'undefined') return;
-    this.soOverlayDangMo++;
-    if (this.soOverlayDangMo > 1) return; // đã khoá rồi
+    this.openOverlayCount++;
+    if (this.openOverlayCount > 1) return; // đã khoá rồi
 
-    const el = this.phanTuCuon();
-    this.overflowGoc = el.style.overflow;
-    this.paddingRightGoc = el.style.paddingRight;
+    const el = this.scrollingEl();
+    this.prevOverflow = el.style.overflow;
+    this.prevPaddingRight = el.style.paddingRight;
 
-    const beRongThanhCuon = window.innerWidth - document.documentElement.clientWidth;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     el.style.overflow = 'hidden';
-    if (beRongThanhCuon > 0) {
-      const demHienTai = parseFloat(getComputedStyle(el).paddingRight) || 0;
-      el.style.paddingRight = `${demHienTai + beRongThanhCuon}px`;
+    if (scrollbarWidth > 0) {
+      const currentPad = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      el.style.paddingRight = `${currentPad + scrollbarWidth}px`;
     }
   }
 
@@ -128,20 +128,20 @@ export class OlFocusTrapService {
    * Phần tử cuộn thật của trang. `document.scrollingElement` là `<html>` ở chế
    * độ chuẩn và `<body>` ở chế độ quirks — không đoán, hỏi trình duyệt.
    */
-  private phanTuCuon(): HTMLElement {
+  private scrollingEl(): HTMLElement {
     return (document.scrollingElement as HTMLElement | null) ?? document.body;
   }
 
   /** Nhả khoá khi overlay CUỐI cùng đóng. */
-  private nhaCuon(): void {
+  private unlockScroll(): void {
     if (typeof document === 'undefined') return;
-    if (this.soOverlayDangMo === 0) return; // gọi thừa — không cho âm
-    this.soOverlayDangMo--;
-    if (this.soOverlayDangMo > 0) return;
+    if (this.openOverlayCount === 0) return; // gọi thừa — không cho âm
+    this.openOverlayCount--;
+    if (this.openOverlayCount > 0) return;
 
-    const el = this.phanTuCuon();
-    el.style.overflow = this.overflowGoc;
-    el.style.paddingRight = this.paddingRightGoc;
+    const el = this.scrollingEl();
+    el.style.overflow = this.prevOverflow;
+    el.style.paddingRight = this.prevPaddingRight;
   }
 
   /**

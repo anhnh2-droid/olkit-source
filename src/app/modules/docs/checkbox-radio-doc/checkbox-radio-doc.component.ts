@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,7 +41,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './checkbox-radio-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -244,6 +244,12 @@ export class MyFormComponent {
       default: 'false',
       description: 'Dùng ô đánh dấu một mình, không kèm nhãn và mô tả bên cạnh.',
     },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên trợ năng khi ô không có nhãn nhìn thấy được. Có `label` thì không cần.',
+    },
   ];
 
   readonly radioApiProperties: DocApiProperty[] = [
@@ -442,6 +448,13 @@ export class MyFormComponent {
       type: 'output<boolean>',
       default: '—',
       description: 'Bắn trạng thái mới mỗi lần đổi.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên trợ năng khi thẻ KHÔNG có nhãn chữ — ca `control="none"` kèm `icon` chỉ là ô vuông có icon.',
     },
   ];
 

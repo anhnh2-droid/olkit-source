@@ -243,7 +243,7 @@ describe('date-utils', () => {
     it('mỗi tuần đủ 7 ngày, số tuần là 5 hoặc 6', () => {
       for (const month of [d(2026, 2, 1), d(2026, 3, 1), d(2024, 2, 1)]) {
         const grid = generateMonthMatrix(month);
-        expect(grid.every((tuan) => tuan.length === 7)).toBe(true);
+        expect(grid.every((week) => week.length === 7)).toBe(true);
         expect([4, 5, 6]).toContain(grid.length);
       }
     });
@@ -261,41 +261,41 @@ describe('date-utils', () => {
       expect(grid.length).toBe(5);
       expect(grid.flat().filter((o) => o.isCurrentMonth).length).toBe(30);
       // không hàng nào còn toàn ngày ngoài tháng
-      expect(grid.filter((tuan) => tuan.every((o) => !o.isCurrentMonth))).toEqual([]);
+      expect(grid.filter((week) => week.every((o) => !o.isCurrentMonth))).toEqual([]);
     });
 
     it('GIỮ 6 hàng khi hàng cuối còn ngày trong tháng (8/2026)', () => {
       const grid = generateMonthMatrix(d(2026, 8, 15));
       expect(grid.length).toBe(6);
       // 30 và 31 nằm ở hàng cuối — cắt cứng xuống 5 là mất chúng
-      const cuoi = grid[5].filter((o) => o.isCurrentMonth).map((o) => o.dayNumber);
-      expect(cuoi).toEqual([30, 31]);
+      const lastRowDays = grid[5].filter((o) => o.isCurrentMonth).map((o) => o.dayNumber);
+      expect(lastRowDays).toEqual([30, 31]);
       expect(grid.flat().filter((o) => o.isCurrentMonth).length).toBe(31);
     });
 
     it('mọi tháng 2024–2030: đủ ngày, không hàng rỗng', () => {
-      const phanBo: Record<number, number> = {};
+      const rowCountTally: Record<number, number> = {};
       for (let y = 2024; y <= 2030; y++) {
         for (let m = 1; m <= 12; m++) {
           const grid = generateMonthMatrix(d(y, m, 1));
-          const soNgay = new Date(y, m, 0).getDate();
+          const daysInMonth = new Date(y, m, 0).getDate();
           // 1. không mất ngày nào của tháng
-          expect(grid.flat().filter((o) => o.isCurrentMonth).length).toBe(soNgay);
+          expect(grid.flat().filter((o) => o.isCurrentMonth).length).toBe(daysInMonth);
           // 2. không còn hàng nào toàn ngày ngoài tháng
-          expect(grid.filter((tuan) => tuan.every((o) => !o.isCurrentMonth))).toEqual([]);
-          phanBo[grid.length] = (phanBo[grid.length] ?? 0) + 1;
+          expect(grid.filter((week) => week.every((o) => !o.isCurrentMonth))).toEqual([]);
+          rowCountTally[grid.length] = (rowCountTally[grid.length] ?? 0) + 1;
         }
       }
       // ĐỐI CHỨNG: cả ba nhánh phải chạy thật. Neo vào phân bố cụ thể để một
       // bản sửa cắt cứng (luôn 5 hàng) không thể xanh — nó sẽ ra {5: 84}.
-      expect(phanBo).toEqual({ 4: 1, 5: 65, 6: 18 });
+      expect(rowCountTally).toEqual({ 4: 1, 5: 65, 6: 18 });
       // 2/2026 vừa khít 4 tuần -> HAI hàng cuối rỗng, phải bỏ cả hai
       expect(generateMonthMatrix(d(2026, 2, 1)).length).toBe(4);
     });
 
     it('cột đầu luôn là Chủ nhật', () => {
       const grid = generateMonthMatrix(march);
-      expect(grid.every((tuan) => tuan[0].date.getDay() === 0)).toBe(true);
+      expect(grid.every((week) => week[0].date.getDay() === 0)).toBe(true);
     });
 
     it('ngày tràn từ tháng trước/sau có isCurrentMonth false', () => {

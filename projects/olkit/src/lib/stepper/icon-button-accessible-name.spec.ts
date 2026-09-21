@@ -32,7 +32,7 @@ class HostStepper {}
 
 describe('nút chỉ-icon có tên đọc được', () => {
   /** Tên đọc được = `aria-label`, hoặc chữ nhìn thấy/sr-only bên trong. */
-  const tenDocDuoc = (b: Element): string | null => {
+  const accessibleName = (b: Element): string | null => {
     const al = b.getAttribute('aria-label');
     if (al?.trim()) return al.trim();
     const t = (b.textContent || '').trim();
@@ -45,12 +45,12 @@ describe('nút chỉ-icon có tên đọc được', () => {
       const f = TestBed.createComponent(HostStepper);
       f.detectChanges();
 
-      const nut = [...(f.nativeElement as HTMLElement).querySelectorAll('button')];
+      const buttons = [...(f.nativeElement as HTMLElement).querySelectorAll('button')];
       // ĐỐI CHỨNG: phải có nút để đo, nếu không phép kiểm vô nghĩa
-      expect(nut.length).toBeGreaterThan(0);
+      expect(buttons.length).toBeGreaterThan(0);
 
-      const cam = nut.filter((b) => !tenDocDuoc(b));
-      expect(cam.map((b) => b.innerHTML.slice(0, 40))).toEqual([]);
+      const unnamed = buttons.filter((b) => !accessibleName(b));
+      expect(unnamed.map((b) => b.innerHTML.slice(0, 40))).toEqual([]);
     });
 
     it('tên nói được SỐ BƯỚC và TIÊU ĐỀ', async () => {
@@ -58,12 +58,12 @@ describe('nút chỉ-icon có tên đọc được', () => {
       const f = TestBed.createComponent(HostStepper);
       f.detectChanges();
 
-      const ten = [...(f.nativeElement as HTMLElement).querySelectorAll('button')]
-        .map((b) => tenDocDuoc(b))
+      const names = [...(f.nativeElement as HTMLElement).querySelectorAll('button')]
+        .map((b) => accessibleName(b))
         .filter(Boolean) as string[];
 
-      expect(ten.some((t) => t.includes('Bước 1') && t.includes('Thông tin'))).toBe(true);
-      expect(ten.some((t) => t.includes('Bước 2') && t.includes('Xác nhận'))).toBe(true);
+      expect(names.some((t) => t.includes('Bước 1') && t.includes('Thông tin'))).toBe(true);
+      expect(names.some((t) => t.includes('Bước 2') && t.includes('Xác nhận'))).toBe(true);
     });
 
     /**
@@ -75,13 +75,13 @@ describe('nút chỉ-icon có tên đọc được', () => {
       const f = TestBed.createComponent(HostStepper);
       f.detectChanges();
 
-      const ten = [...(f.nativeElement as HTMLElement).querySelectorAll('button')]
-        .map((b) => tenDocDuoc(b))
+      const names = [...(f.nativeElement as HTMLElement).querySelectorAll('button')]
+        .map((b) => accessibleName(b))
         .filter(Boolean) as string[];
 
       // currentStep=1 -> bước 1 đã hoàn thành, bước 2 đang thực hiện
-      expect(ten.some((t) => t.includes('đã hoàn thành'))).toBe(true);
-      expect(ten.some((t) => t.includes('đang thực hiện'))).toBe(true);
+      expect(names.some((t) => t.includes('đã hoàn thành'))).toBe(true);
+      expect(names.some((t) => t.includes('đang thực hiện'))).toBe(true);
     });
 
     it('giữ nguyên aria-current cho bước đang làm', async () => {
@@ -95,7 +95,7 @@ describe('nút chỉ-icon có tên đọc được', () => {
   });
 
   describe('ol-clipboard', () => {
-    const dung = async () => {
+    const build = async () => {
       await TestBed.configureTestingModule({ imports: [OlClipboard] }).compileComponents();
       const f = TestBed.createComponent(OlClipboard);
       f.detectChanges();
@@ -103,20 +103,20 @@ describe('nút chỉ-icon có tên đọc được', () => {
     };
 
     it('nhánh CHƯA sao chép có tên — trạng thái thấy đầu tiên', async () => {
-      const f = await dung();
+      const f = await build();
       const btn = (f.nativeElement as HTMLElement).querySelector('button')!;
-      expect(tenDocDuoc(btn)).toBeTruthy();
+      expect(accessibleName(btn)).toBeTruthy();
       expect(btn.getAttribute('aria-label')).toBe('Sao chép');
     });
 
     it('có sr-only dự phòng khi aria-label bị ghi đè', async () => {
-      const f = await dung();
+      const f = await build();
       const el = f.nativeElement as HTMLElement;
       expect(el.querySelector('.sr-only')?.textContent?.trim()).toBe('Sao chép');
     });
 
     it('chuỗi báo đã sao chép là TIẾNG VIỆT, đổi được', async () => {
-      const f = await dung();
+      const f = await build();
       expect(f.componentInstance.copiedText()).toBe('Đã sao chép');
 
       f.componentRef.setInput('copiedText', 'Xong rồi');
@@ -130,7 +130,7 @@ describe('nút chỉ-icon có tên đọc được', () => {
     });
 
     it('đổi ariaLabel thì tên đổi theo', async () => {
-      const f = await dung();
+      const f = await build();
       f.componentRef.setInput('ariaLabel', 'Chép mã');
       f.detectChanges();
 

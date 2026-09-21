@@ -24,12 +24,12 @@ import { OlTooltipDirective } from './tooltip.directive';
   standalone: true,
   imports: [OlTooltipDirective],
   template: `
-    <div olTooltip="TOOLTIP NGOÀI" [tooltipDelay]="0" data-testid="ngoai">
-      <button olTooltip="TOOLTIP TRONG" [tooltipDelay]="0" data-testid="trong">Nút</button>
+    <div olTooltip="TOOLTIP NGOÀI" [tooltipDelay]="0" data-testid="outer">
+      <button olTooltip="TOOLTIP TRONG" [tooltipDelay]="0" data-testid="inner">Nút</button>
     </div>
   `,
 })
-class LongNhau {}
+class NestedTooltipHost {}
 
 describe('tooltip lồng nhau — rủi ro của phương án tự gắn', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -38,54 +38,56 @@ describe('tooltip lồng nhau — rủi ro của phương án tự gắn', () =>
     vi.useRealTimers();
   });
 
-  const demTooltip = () => document.querySelectorAll('[role="tooltip"]').length;
+  const tooltipCount = () => document.querySelectorAll('[role="tooltip"]').length;
 
   it('hover phần tử TRONG: đếm số tooltip hiện cùng lúc', async () => {
-    await TestBed.configureTestingModule({ imports: [LongNhau] }).compileComponents();
-    const f = TestBed.createComponent(LongNhau);
+    await TestBed.configureTestingModule({ imports: [NestedTooltipHost] }).compileComponents();
+    const f = TestBed.createComponent(NestedTooltipHost);
     f.detectChanges();
 
-    const trong = f.debugElement.query(By.css('[data-testid=trong]')).nativeElement as HTMLElement;
+    const innerEl = f.debugElement.query(By.css('[data-testid=inner]'))
+      .nativeElement as HTMLElement;
 
     // ĐỐI CHỨNG DƯƠNG: chưa hover thì phải là 0 — nếu không, phép đếm vô nghĩa
-    expect(demTooltip()).toBe(0);
+    expect(tooltipCount()).toBe(0);
 
     // `mouseenter` KHÔNG nổi bọt, nhưng directive ngoài vẫn nhận được vì
     // Angular gắn listener qua host binding trên chính phần tử của nó.
-    trong.dispatchEvent(new Event('mouseenter'));
+    innerEl.dispatchEvent(new Event('mouseenter'));
     vi.advanceTimersByTime(50);
     f.detectChanges();
 
-    const soHien = demTooltip();
+    const visibleCount = tooltipCount();
 
     // ĐỐI CHỨNG: phép đo phải thấy ÍT NHẤT một tooltip, nếu không nó đang đo
     // một cơ chế không chạy và mọi kết luận đều vô nghĩa.
-    expect(soHien).toBeGreaterThan(0);
+    expect(visibleCount).toBeGreaterThan(0);
 
     // Kết quả thật: `mouseenter` không nổi bọt nên CHỈ directive trên chính
     // phần tử được hover kích hoạt -> 1 tooltip, không chồng.
-    expect(soHien).toBe(1);
+    expect(visibleCount).toBe(1);
 
-    trong.dispatchEvent(new Event('mouseleave'));
+    innerEl.dispatchEvent(new Event('mouseleave'));
     vi.advanceTimersByTime(300);
     f.detectChanges();
   });
 
   it('hover phần tử NGOÀI cũng chỉ hiện một', async () => {
-    await TestBed.configureTestingModule({ imports: [LongNhau] }).compileComponents();
-    const f = TestBed.createComponent(LongNhau);
+    await TestBed.configureTestingModule({ imports: [NestedTooltipHost] }).compileComponents();
+    const f = TestBed.createComponent(NestedTooltipHost);
     f.detectChanges();
 
-    const ngoai = f.debugElement.query(By.css('[data-testid=ngoai]')).nativeElement as HTMLElement;
-    expect(demTooltip()).toBe(0);
+    const outerEl = f.debugElement.query(By.css('[data-testid=outer]'))
+      .nativeElement as HTMLElement;
+    expect(tooltipCount()).toBe(0);
 
-    ngoai.dispatchEvent(new Event('mouseenter'));
+    outerEl.dispatchEvent(new Event('mouseenter'));
     vi.advanceTimersByTime(50);
     f.detectChanges();
 
-    expect(demTooltip()).toBe(1);
+    expect(tooltipCount()).toBe(1);
 
-    ngoai.dispatchEvent(new Event('mouseleave'));
+    outerEl.dispatchEvent(new Event('mouseleave'));
     vi.advanceTimersByTime(300);
     f.detectChanges();
   });

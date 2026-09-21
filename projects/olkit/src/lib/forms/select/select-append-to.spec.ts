@@ -125,9 +125,9 @@ describe('OlSelect — appendTo thoát stacking context và overflow', () => {
    */
   it('mỗi lớp mở sau nhận z-index LỚN HƠN lớp trước', () => {
     const svc = TestBed.inject(OlOverlayContainer);
-    const a = svc.capZIndex();
-    const b = svc.capZIndex();
-    const c = svc.capZIndex();
+    const a = svc.nextZIndex();
+    const b = svc.nextZIndex();
+    const c = svc.nextZIndex();
     expect(b).toBeGreaterThan(a);
     expect(c).toBeGreaterThan(b);
   });

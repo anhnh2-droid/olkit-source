@@ -66,22 +66,22 @@
   >
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Hộp cảnh báo nằm trong dòng nội dung, không tự tắt."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Hộp cảnh báo nằm trong dòng nội dung, không tự tắt."
+  [useWhen]="[
     'Giải thích lỗi của một biểu mẫu ngay tại chỗ',
     'Lưu ý luôn hiện khi xem một vùng nội dung',
     'Hướng dẫn ngắn kèm liên kết đi tiếp',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ báo kết quả một thao tác vừa xong',
     'Thông báo áp cho cả trang, không riêng vùng nào',
     'Cần chặn người dùng lại',
   ]"
-  [dungThay]="[
-    { ten: 'Toast', duong: '/toast', vi: 'báo kết quả, tự tắt' },
-    { ten: 'Banner', duong: '/banner', vi: 'thông báo cấp trang' },
-    { ten: 'Modal', duong: '/modal', vi: 'buộc trả lời' },
+  [alternatives]="[
+    { label: 'Toast', route: '/toast', reason: 'báo kết quả, tự tắt' },
+    { label: 'Banner', route: '/banner', reason: 'thông báo cấp trang' },
+    { label: 'Modal', route: '/modal', reason: 'buộc trả lời' },
   ]"
 />
 

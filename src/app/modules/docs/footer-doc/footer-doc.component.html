@@ -30,21 +30,21 @@
   </ol-footer>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Chân trang chứa bản quyền và nhóm liên kết phụ."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Chân trang chứa bản quyền và nhóm liên kết phụ."
+  [useWhen]="[
     'Liên kết phụ: điều khoản, liên hệ, hỗ trợ',
     'Thông tin bản quyền, giấy phép',
     'Trang công khai người dùng cuộn tới cuối',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Liên kết chính người dùng cần thấy ngay',
     'Ứng dụng một màn hình không cuộn',
     'Nội dung quan trọng bắt buộc đọc',
   ]"
-  [dungThay]="[
-    { ten: 'Navbar', duong: '/navbar', vi: 'liên kết chính' },
-    { ten: 'Banner', duong: '/banner', vi: 'nội dung bắt buộc đọc' },
+  [alternatives]="[
+    { label: 'Navbar', route: '/navbar', reason: 'liên kết chính' },
+    { label: 'Banner', route: '/banner', reason: 'nội dung bắt buộc đọc' },
   ]"
 />
 

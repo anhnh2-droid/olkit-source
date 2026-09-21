@@ -41,7 +41,7 @@ describe('OlTabs — bảng màu theo Figma', () => {
     const buttons = [
       ...(f.nativeElement as HTMLElement).querySelectorAll('button'),
     ] as HTMLElement[];
-    return { selected: buttons[0], chuaChon: buttons[1], all: buttons };
+    return { selected: buttons[0], unselected: buttons[1], all: buttons };
   };
 
   beforeEach(() => {
@@ -49,9 +49,9 @@ describe('OlTabs — bảng màu theo Figma', () => {
   });
 
   it('default — mục đang chọn dùng text-fg-brand, mục thường dùng text-body', () => {
-    const { selected, chuaChon } = render('default');
+    const { selected, unselected } = render('default');
     expect([...selected.classList]).toContain('text-fg-brand');
-    expect([...chuaChon.classList]).toContain('text-body');
+    expect([...unselected.classList]).toContain('text-body');
   });
 
   it('button / boxed — nền #F9FAFB theo Figma, KHÔNG dùng bg-gray-100', () => {
@@ -59,10 +59,10 @@ describe('OlTabs — bảng màu theo Figma', () => {
       const { selected } = render(variant);
       expect({
         variant,
-        co: [...selected.classList].includes('bg-neutral-secondary-medium'),
+        hasToken: [...selected.classList].includes('bg-neutral-secondary-medium'),
       }).toEqual({
         variant,
-        co: true,
+        hasToken: true,
       });
       expect({ variant, rawColors: [...selected.classList].includes('bg-gray-100') }).toEqual({
         variant,
@@ -75,10 +75,14 @@ describe('OlTabs — bảng màu theo Figma', () => {
     for (const variant of ['pills', 'vertical-pills'] as TabsVariant[]) {
       const { selected } = render(variant);
       const c = [...selected.classList];
-      expect({ variant, nen: c.includes('bg-brand'), chu: c.includes('text-white') }).toEqual({
+      expect({
         variant,
-        nen: true,
-        chu: true,
+        hasBrandBg: c.includes('bg-brand'),
+        hasWhiteText: c.includes('text-white'),
+      }).toEqual({
+        variant,
+        hasBrandBg: true,
+        hasWhiteText: true,
       });
     }
   });
@@ -131,14 +135,14 @@ describe('OlTabs — bảng màu theo Figma', () => {
       'vertical-pills',
       'vertical-list',
     ];
-    const hong = variants.filter((v) => {
+    const broken = variants.filter((v) => {
       const f = TestBed.createComponent(Host);
       f.componentInstance.variant.set(v);
       f.detectChanges();
       const html = (f.nativeElement as HTMLElement).innerHTML;
       return html.includes('rounded-xl') || html.includes('rounded-2xl');
     });
-    expect(hong).toEqual([]);
+    expect(broken).toEqual([]);
   });
 });
 
@@ -152,11 +156,11 @@ describe('OlTabs — bí danh activeTab phải có tác dụng', () => {
    * (`activeTab = 'tab-c'`) — tính năng RIÊNG của bí danh này — chưa bao giờ
    * chạy. Cùng lỗi với `currentPage` của `ol-pagination`.
    */
-  const chiSoCua = (dat: Record<string, unknown>) => {
+  const currentIndexOf = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(Host);
     const tabs = f.debugElement.query(By.directive(OlTabs));
     f.detectChanges();
-    for (const [k, v] of Object.entries(dat)) {
+    for (const [k, v] of Object.entries(props)) {
       (tabs.componentInstance as Record<string, { set: (x: unknown) => void }>)[k].set(v);
     }
     f.detectChanges();
@@ -164,20 +168,20 @@ describe('OlTabs — bí danh activeTab phải có tác dụng', () => {
   };
 
   it('ĐỐI CHỨNG DƯƠNG: selectedIndex vẫn là đường chính', () => {
-    expect(chiSoCua({ selectedIndex: 1 })).toBe(1);
-    expect(chiSoCua({})).toBe(0);
+    expect(currentIndexOf({ selectedIndex: 1 })).toBe(1);
+    expect(currentIndexOf({})).toBe(0);
   });
 
   it('activeTab dạng SỐ phải có tác dụng', () => {
-    expect(chiSoCua({ activeTab: 1 })).toBe(1);
+    expect(currentIndexOf({ activeTab: 1 })).toBe(1);
   });
 
   it('cả hai cùng đặt (selectTab) thì không xung đột', () => {
-    expect(chiSoCua({ selectedIndex: 1, activeTab: 1 })).toBe(1);
+    expect(currentIndexOf({ selectedIndex: 1, activeTab: 1 })).toBe(1);
   });
 
   it('activeTab dạng CHUỖI không khớp id nào thì về 0, không ném', () => {
-    expect(() => chiSoCua({ activeTab: 'khong-he-co' })).not.toThrow();
-    expect(chiSoCua({ activeTab: 'khong-he-co' })).toBe(0);
+    expect(() => currentIndexOf({ activeTab: 'khong-he-co' })).not.toThrow();
+    expect(currentIndexOf({ activeTab: 'khong-he-co' })).toBe(0);
   });
 });

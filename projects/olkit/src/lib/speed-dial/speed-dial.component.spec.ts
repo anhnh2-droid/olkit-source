@@ -55,9 +55,9 @@ describe('OlSpeedDial — token màu theo Figma', () => {
     for (const c of ['brand', 'neutral'] as const) {
       fixture.componentRef.setInput('color', c);
       fixture.detectChanges();
-      expect({ mau: c, coDark: /(?:^|\s)dark:/.test(mainButtonClasses()) }).toEqual({
-        mau: c,
-        coDark: false,
+      expect({ color: c, hasDarkVariant: /(?:^|\s)dark:/.test(mainButtonClasses()) }).toEqual({
+        color: c,
+        hasDarkVariant: false,
       });
     }
   });
@@ -68,11 +68,11 @@ describe('OlSpeedDial — token màu theo Figma', () => {
       fixture.detectChanges();
       // Nếu Figma bổ sung ba màu này, đổi sang token rồi sửa test cho khớp.
       expect({
-        mau: c,
-        coBacSo: /bg-(?:emerald|rose|yellow)-\d/.test(mainButtonClasses()),
+        color: c,
+        hasNumericShade: /bg-(?:emerald|rose|yellow)-\d/.test(mainButtonClasses()),
       }).toEqual({
-        mau: c,
-        coBacSo: true,
+        color: c,
+        hasNumericShade: true,
       });
     }
   });

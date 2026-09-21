@@ -13,7 +13,7 @@ describe('DocPlaygroundComponent', () => {
    * ngoài rồi `detectChanges()` KHÔNG lan xuống `input()` — đã đo bằng spec
    * chẩn đoán riêng: lần đọc thứ hai vẫn trả giá trị khởi tạo.
    */
-  const dat = (props: Record<string, unknown>): void => {
+  const setInputs = (props: Record<string, unknown>): void => {
     for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
@@ -37,7 +37,7 @@ describe('DocPlaygroundComponent', () => {
      * Sai ở đây không làm hỏng build docs — nó chỉ in ra dòng `import` sai cho
      * người đọc copy về, đúng thứ từng xảy ra khi bảng ngoại lệ cũ lạc hậu.
      */
-    const RIENG: [string, string][] = [
+    const SPECIAL_CLASS_NAMES: [string, string][] = [
       ['ol-tree-node', 'OlTreeNodeItem'],
       ['ol-accordion', 'OlAccordion'],
       ['ol-accordion-item', 'OlAccordionItem'],
@@ -51,11 +51,11 @@ describe('DocPlaygroundComponent', () => {
       ['ol-checkbox-radio-form', 'OlCheckboxRadioForm'],
     ];
 
-    it.each(RIENG)('%s dùng tên class thật %s', (tag, ten) => {
-      dat({ tag: tag });
+    it.each(SPECIAL_CLASS_NAMES)('%s dùng tên class thật %s', (tag, className) => {
+      setInputs({ tag: tag });
       const ts = pg().generatedTs();
-      expect(ts).toContain(`import { ${ten} } from '@edmicro/olkit'`);
-      expect(ts).toContain(`imports: [${ten}]`);
+      expect(ts).toContain(`import { ${className} } from '@edmicro/olkit'`);
+      expect(ts).toContain(`imports: [${className}]`);
     });
 
     /**
@@ -64,7 +64,7 @@ describe('DocPlaygroundComponent', () => {
      * "kiểm chuỗi thô" đã ghi ở [[kiem-class-sinh-css-bang-chuoi-tho]].
      */
     it('không sinh tên suy sai cho ol-alert', () => {
-      dat({ tag: 'ol-alert' });
+      setInputs({ tag: 'ol-alert' });
       const ts = pg().generatedTs();
       expect(ts).not.toMatch(/\bimport \{ AlertComponent \}/);
       expect(ts).not.toMatch(/\bimports: \[AlertComponent\]/);
@@ -77,9 +77,9 @@ describe('DocPlaygroundComponent', () => {
       ['ol-button', 'OlButton'],
       ['ol-icon-shape', 'OlIconShape'],
       ['ol-otp-input', 'OlOtpInput'],
-    ])('%s vẫn suy được thành %s', (tag, ten) => {
-      dat({ tag: tag });
-      expect(pg().generatedTs()).toContain(`import { ${ten} } from '@edmicro/olkit'`);
+    ])('%s vẫn suy được thành %s', (tag, className) => {
+      setInputs({ tag: tag });
+      expect(pg().generatedTs()).toContain(`import { ${className} } from '@edmicro/olkit'`);
     });
   });
 
@@ -89,15 +89,15 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('bỏ thuộc tính trùng giá trị mặc định', () => {
-      dat({
+      setInputs({
         controls: [
           { name: 'size', type: 'select', value: 'base', default: 'base' },
           { name: 'color', type: 'select', value: 'danger', default: 'brand' },
         ],
       });
-      // `hienMacDinh` nay mặc định BẬT, nên test này phải tự tắt — nó kiểm
+      // `showDefaults` nay mặc định BẬT, nên test này phải tự tắt — nó kiểm
       // đúng nhánh "ẩn thuộc tính trùng mặc định".
-      pg().hienMacDinh.set(false);
+      pg().showDefaults.set(false);
       fixture.detectChanges();
       const html = pg().generatedCode();
       expect(html).toContain('color="danger"');
@@ -105,7 +105,7 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('boolean và number dùng cú pháp binding []', () => {
-      dat({
+      setInputs({
         controls: [
           { name: 'disabled', type: 'boolean', value: true, default: false },
           { name: 'max', type: 'number', value: 5, default: 0 },
@@ -117,7 +117,7 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('control có slot sinh phần tử con, không sinh thuộc tính', () => {
-      dat({ controls: [{ name: 'icon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
+      setInputs({ controls: [{ name: 'icon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
       const html = pg().generatedCode();
       expect(html).toContain('<ol-icon leftIcon name="star" />');
       expect(html).not.toContain('icon="star"');
@@ -125,14 +125,14 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('slotContent nằm giữa thẻ mở và thẻ đóng', () => {
-      dat({ slotContent: 'Gửi bài' });
+      setInputs({ slotContent: 'Gửi bài' });
       expect(pg().generatedCode()).toBe('<ol-button>\n  Gửi bài\n</ol-button>');
     });
   });
 
   describe('trạng thái', () => {
     it('setValue đè lên giá trị khởi tạo, reset trả về ban đầu', () => {
-      dat({ controls: [{ name: 'color', type: 'select', value: 'brand' }] });
+      setInputs({ controls: [{ name: 'color', type: 'select', value: 'brand' }] });
       expect(pg().valueOf('color')).toBe('brand');
 
       pg().setValue('color', 'danger');
@@ -145,7 +145,7 @@ describe('DocPlaygroundComponent', () => {
     it('OlIcon chỉ thêm vào imports khi có control icon hoặc slot', () => {
       expect(pg().generatedTs()).not.toContain('OlIcon');
 
-      dat({ controls: [{ name: 'icon', type: 'icon', value: 'star' }] });
+      setInputs({ controls: [{ name: 'icon', type: 'icon', value: 'star' }] });
       expect(pg().generatedTs()).toContain('OlIcon');
     });
   });
@@ -167,17 +167,17 @@ describe('DocPlaygroundComponent', () => {
       const c = pg();
 
       c.iconCollection.set('olkit');
-      expect(c.tenDayDu('star')).toBe('star');
+      expect(c.fullIconName('star')).toBe('star');
 
-      for (const bo of ['solar', 'mynaui', 'lucide']) {
-        c.iconCollection.set(bo);
-        expect(c.tenDayDu('star')).toBe(`${bo}:star`);
+      for (const collection of ['solar', 'mynaui', 'lucide']) {
+        c.iconCollection.set(collection);
+        expect(c.fullIconName('star')).toBe(`${collection}:star`);
       }
     });
 
     it('pickIcon lưu TÊN ĐẦY ĐỦ, không phải tên hiển thị trong lưới', () => {
       const c = pg();
-      dat({ controls: [{ name: 'icon', type: 'icon', value: '' }] });
+      setInputs({ controls: [{ name: 'icon', type: 'icon', value: '' }] });
 
       c.iconCollection.set('lucide');
       c.pickIcon('icon', 'a-arrow-down');
@@ -190,7 +190,7 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('khai đủ bốn bộ đã nạp trong kho', () => {
-      expect(pg().boIcon.map((b) => b.id)).toEqual(['olkit', 'solar', 'mynaui', 'lucide']);
+      expect(pg().iconCollections.map((b) => b.id)).toEqual(['olkit', 'solar', 'mynaui', 'lucide']);
     });
   });
   describe('hiện cả giá trị mặc định', () => {
@@ -201,7 +201,7 @@ describe('DocPlaygroundComponent', () => {
      * code sinh ra là `<ol-button>Button text</ol-button>` — không dạy được gì.
      */
     it('tắt: bỏ thuộc tính trùng mặc định · bật: liệt kê đủ', () => {
-      dat({
+      setInputs({
         controls: [
           { name: 'size', type: 'select', value: 'base', default: 'base' },
           { name: 'color', type: 'select', value: 'brand', default: 'brand' },
@@ -209,21 +209,21 @@ describe('DocPlaygroundComponent', () => {
         ],
       });
 
-      // `hienMacDinh` nay mặc định BẬT — test kiểm CẢ HAI nhánh nên phải tự
+      // `showDefaults` nay mặc định BẬT — test kiểm CẢ HAI nhánh nên phải tự
       // tắt trước rồi mới bật lại.
-      pg().hienMacDinh.set(false);
-      const tat = pg().generatedCode();
-      expect(tat).toBe('<ol-button />');
+      pg().showDefaults.set(false);
+      const withoutDefaults = pg().generatedCode();
+      expect(withoutDefaults).toBe('<ol-button />');
 
-      pg().hienMacDinh.set(true);
-      const bat = pg().generatedCode();
+      pg().showDefaults.set(true);
+      const withDefaults = pg().generatedCode();
       for (const t of ['size="base"', 'color="brand"', '[disabled]="false"']) {
-        expect(bat).toContain(t);
+        expect(withDefaults).toContain(t);
       }
     });
 
     it('dấu > xuống dòng riêng, không dính thuộc tính cuối', () => {
-      dat({
+      setInputs({
         controls: [{ name: 'color', type: 'select', value: 'danger', default: 'brand' }],
         slotContent: 'Gửi bài',
       });
@@ -233,11 +233,13 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('control icon rỗng KHÔNG sinh thẻ ol-icon', () => {
-      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: '', slot: 'leftIcon' }] });
+      setInputs({ controls: [{ name: 'leftIcon', type: 'icon', value: '', slot: 'leftIcon' }] });
       expect(pg().generatedCode()).not.toContain('<ol-icon');
 
       // ĐỐI CHỨNG DƯƠNG: có giá trị thì phải sinh thẻ.
-      dat({ controls: [{ name: 'leftIcon', type: 'icon', value: 'star', slot: 'leftIcon' }] });
+      setInputs({
+        controls: [{ name: 'leftIcon', type: 'icon', value: 'star', slot: 'leftIcon' }],
+      });
       expect(pg().generatedCode()).toContain('<ol-icon leftIcon name="star" />');
     });
   });
@@ -248,25 +250,25 @@ describe('DocPlaygroundComponent', () => {
    * sinh ra chỉ `import { OlButton }` — người copy về sẽ KHÔNG có directive nên
    * tooltip không chạy, mà build vẫn xanh.
    *
-   * Thêm input `importThem` để trang khai lớp phụ cần import.
+   * Thêm input `extraImports` để trang khai lớp phụ cần import.
    */
-  describe('DocPlaygroundComponent — importThem', () => {
+  describe('DocPlaygroundComponent — extraImports', () => {
     it('không khai thì mã mẫu chỉ import lớp của tag', () => {
-      dat({ tag: 'ol-button' });
+      setInputs({ tag: 'ol-button' });
       const ts = pg().generatedTs();
       expect(ts).toContain("import { OlButton } from '@edmicro/olkit'");
       expect(ts).toContain('imports: [OlButton]');
     });
 
-    it('khai importThem thì lớp đó vào cả import lẫn imports[]', () => {
-      dat({ tag: 'ol-button', importThem: ['OlTooltipDirective'] });
+    it('khai extraImports thì lớp đó vào cả import lẫn imports[]', () => {
+      setInputs({ tag: 'ol-button', extraImports: ['OlTooltipDirective'] });
       const ts = pg().generatedTs();
       expect(ts).toContain("import { OlButton, OlTooltipDirective } from '@edmicro/olkit'");
       expect(ts).toContain('imports: [OlButton, OlTooltipDirective]');
     });
 
     it('không trùng lặp nếu khai lại chính lớp của tag', () => {
-      dat({ tag: 'ol-button', importThem: ['OlButton'] });
+      setInputs({ tag: 'ol-button', extraImports: ['OlButton'] });
       const ts = pg().generatedTs();
       // ĐỐI CHỨNG DƯƠNG: vẫn phải sinh ra dòng import
       expect(ts).toContain('@edmicro/olkit');
@@ -282,17 +284,17 @@ describe('DocPlaygroundComponent', () => {
    * Đổi mặc định sang BẬT: trang tài liệu nên cho thấy toàn bộ API và giá trị
    * mặc định, người đọc tự tắt nếu muốn code gọn.
    */
-  describe('hienMacDinh mặc định BẬT', () => {
+  describe('showDefaults mặc định BẬT', () => {
     // Phải khai `controls`: không có control thì không sinh thuộc tính nào,
     // code ra `<ol-button />` dù bật hay tắt — lượt viết test đầu quên.
-    const BA_CONTROL = [
+    const TWO_CONTROLS = [
       { name: 'size', type: 'select' as const, value: 'base', default: 'base' },
       { name: 'color', type: 'select' as const, value: 'brand', default: 'brand' },
     ];
 
     it('mặc định bật, code sinh ra kèm giá trị mặc định', () => {
-      dat({ tag: 'ol-button', controls: BA_CONTROL });
-      expect(pg().hienMacDinh()).toBe(true);
+      setInputs({ tag: 'ol-button', controls: TWO_CONTROLS });
+      expect(pg().showDefaults()).toBe(true);
       const html = pg().generatedCode();
       // ĐỐI CHỨNG DƯƠNG: phải sinh ra code, không rỗng
       expect(html.length).toBeGreaterThan(10);
@@ -300,11 +302,11 @@ describe('DocPlaygroundComponent', () => {
     });
 
     it('tắt đi thì code gọn lại — công tắc vẫn chạy hai chiều', () => {
-      dat({ tag: 'ol-button', controls: BA_CONTROL });
-      const dai = pg().generatedCode().length;
-      pg().hienMacDinh.set(false);
+      setInputs({ tag: 'ol-button', controls: TWO_CONTROLS });
+      const lengthWithDefaults = pg().generatedCode().length;
+      pg().showDefaults.set(false);
       fixture.detectChanges();
-      expect(pg().generatedCode().length).toBeLessThan(dai);
+      expect(pg().generatedCode().length).toBeLessThan(lengthWithDefaults);
     });
   });
 });

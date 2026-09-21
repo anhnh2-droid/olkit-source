@@ -29,13 +29,13 @@ import { OlAutocomplete } from './autocomplete.component';
       [remoteSearch]="remote()"
       [minTermLength]="minLen()"
       [debounceMs]="debounce()"
-      (search)="tuKhoa.push($event)"
-      (opened)="mo = mo + 1"
-      (closed)="dong = dong + 1"
-      (cleared)="xoaHet = xoaHet + 1"
-      (added)="them.push($event)"
-      (removed)="go.push($event)"
-      (selectionChange)="doiChon.push($event)"
+      (search)="searchTerms.push($event)"
+      (opened)="openCount = openCount + 1"
+      (closed)="closeCount = closeCount + 1"
+      (cleared)="clearCount = clearCount + 1"
+      (added)="addedValues.push($event)"
+      (removed)="removedValues.push($event)"
+      (selectionChange)="selectionChanges.push($event)"
     />
   `,
 })
@@ -48,13 +48,13 @@ class Host {
   minLen = signal(0);
   debounce = signal(300);
 
-  tuKhoa: string[] = [];
-  them: unknown[] = [];
-  go: unknown[] = [];
-  doiChon: unknown[] = [];
-  mo = 0;
-  dong = 0;
-  xoaHet = 0;
+  searchTerms: string[] = [];
+  addedValues: unknown[] = [];
+  removedValues: unknown[] = [];
+  selectionChanges: unknown[] = [];
+  openCount = 0;
+  closeCount = 0;
+  clearCount = 0;
 }
 
 describe('OlAutocomplete — lọc từ xa và các output mới', () => {
@@ -99,9 +99,9 @@ describe('OlAutocomplete — lọc từ xa và các output mới', () => {
       h().remote.set(true);
       f.detectChanges();
       for (const t of ['n', 'ng', 'ngu', 'nguy']) cmp.onSearchChange(t);
-      expect(h().tuKhoa).toEqual([]); // chưa hết thời gian chờ
+      expect(h().searchTerms).toEqual([]); // chưa hết thời gian chờ
       vi.advanceTimersByTime(300);
-      expect(h().tuKhoa).toEqual(['nguy']); // 4 phím -> 1 lượt gọi
+      expect(h().searchTerms).toEqual(['nguy']); // 4 phím -> 1 lượt gọi
     });
 
     it('debounceMs = 0 thì phát ngay từng phím', () => {
@@ -110,7 +110,7 @@ describe('OlAutocomplete — lọc từ xa và các output mới', () => {
       f.detectChanges();
       cmp.onSearchChange('a');
       cmp.onSearchChange('ab');
-      expect(h().tuKhoa).toEqual(['a', 'ab']);
+      expect(h().searchTerms).toEqual(['a', 'ab']);
       vi.advanceTimersByTime(0);
     });
 
@@ -120,13 +120,13 @@ describe('OlAutocomplete — lọc từ xa và các output mới', () => {
       f.detectChanges();
       cmp.onSearchChange('ab');
       vi.advanceTimersByTime(300);
-      expect(h().tuKhoa).toEqual([]);
+      expect(h().searchTerms).toEqual([]);
       expect(cmp.waitingForTerm()).toBe(true);
       expect(cmp.filteredOptions().length).toBe(0);
 
       cmp.onSearchChange('abc');
       vi.advanceTimersByTime(300);
-      expect(h().tuKhoa).toEqual(['abc']);
+      expect(h().searchTerms).toEqual(['abc']);
       expect(cmp.waitingForTerm()).toBe(false);
     });
 
@@ -147,13 +147,13 @@ describe('OlAutocomplete — lọc từ xa và các output mới', () => {
       f.detectChanges();
       cmp.onSearchChange('abc');
 
-      const truoc = vi.getTimerCount();
+      const timersBefore = vi.getTimerCount();
       f.destroy();
-      const sau = vi.getTimerCount();
+      const timersAfter = vi.getTimerCount();
 
-      expect(sau).toBe(truoc - 1);
+      expect(timersAfter).toBe(timersBefore - 1);
       vi.advanceTimersByTime(300);
-      expect(h().tuKhoa).toEqual([]);
+      expect(h().searchTerms).toEqual([]);
     });
   });
 
@@ -161,59 +161,59 @@ describe('OlAutocomplete — lọc từ xa và các output mới', () => {
     it('opened/closed phát đúng một lần mỗi lần ĐỔI trạng thái', () => {
       cmp.onInputFocus();
       f.detectChanges();
-      expect(h().mo).toBe(1);
+      expect(h().openCount).toBe(1);
 
       // set lại CÙNG giá trị không được phát thêm
       cmp.isOpen.set(true);
       f.detectChanges();
-      expect(h().mo).toBe(1);
+      expect(h().openCount).toBe(1);
 
       cmp.isOpen.set(false);
       f.detectChanges();
-      expect(h().dong).toBe(1);
+      expect(h().closeCount).toBe(1);
     });
 
     it('chọn một mục phát added + selectionChange', () => {
       cmp.selectOption(h().opts()[0]);
       f.detectChanges();
-      expect(h().them).toEqual(['toan']);
-      expect(h().doiChon).toEqual([['toan']]);
-      expect(h().go).toEqual([]);
+      expect(h().addedValues).toEqual(['toan']);
+      expect(h().selectionChanges).toEqual([['toan']]);
+      expect(h().removedValues).toEqual([]);
     });
 
     /** Bấm lại mục ĐÃ chọn là GỠ — không phải thêm lần nữa. */
     it('bấm lại mục đã chọn phát removed, không phát added', () => {
       cmp.selectOption(h().opts()[0]);
       f.detectChanges();
-      h().them = [];
+      h().addedValues = [];
       cmp.selectOption(h().opts()[0]);
       f.detectChanges();
-      expect(h().go).toEqual(['toan']);
-      expect(h().them).toEqual([]);
+      expect(h().removedValues).toEqual(['toan']);
+      expect(h().addedValues).toEqual([]);
     });
 
     it('gỡ thẻ phát removed + selectionChange', () => {
       cmp.selectOption(h().opts()[0]);
       cmp.selectOption(h().opts()[1]);
       f.detectChanges();
-      h().go = [];
-      h().doiChon = [];
+      h().removedValues = [];
+      h().selectionChanges = [];
 
       cmp.removeTag('toan', new MouseEvent('click'));
       f.detectChanges();
-      expect(h().go).toEqual(['toan']);
-      expect(h().doiChon).toEqual([['ly']]);
+      expect(h().removedValues).toEqual(['toan']);
+      expect(h().selectionChanges).toEqual([['ly']]);
     });
 
     it('xoá trắng phát cleared + selectionChange', () => {
       cmp.selectOption(h().opts()[0]);
       f.detectChanges();
-      h().doiChon = [];
+      h().selectionChanges = [];
 
       cmp.clearAll(new MouseEvent('click'));
       f.detectChanges();
-      expect(h().xoaHet).toBe(1);
-      expect(h().doiChon).toEqual([[]]);
+      expect(h().clearCount).toBe(1);
+      expect(h().selectionChanges).toEqual([[]]);
     });
   });
 });

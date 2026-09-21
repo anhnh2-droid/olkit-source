@@ -23,30 +23,30 @@ describe('OlBreadcrumbItem', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
   });
 
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlBreadcrumbItem);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('có routerLink thì sinh thẻ a, không có thì không', () => {
     expect(
-      dung({ label: 'Trang chủ', routerLink: '/' }).nativeElement.querySelector('a'),
+      build({ label: 'Trang chủ', routerLink: '/' }).nativeElement.querySelector('a'),
     ).not.toBeNull();
     // ĐỐI CHỨNG: không liên kết thì vẫn render nhãn, chỉ không phải <a>
-    const khong = dung({ label: 'Trang chủ' }).nativeElement as HTMLElement;
-    expect(khong.querySelector('a')).toBeNull();
-    expect(khong.textContent).toContain('Trang chủ');
+    const withoutLink = build({ label: 'Trang chủ' }).nativeElement as HTMLElement;
+    expect(withoutLink.querySelector('a')).toBeNull();
+    expect(withoutLink.textContent).toContain('Trang chủ');
   });
 
   it('href sinh thẻ a mang đúng đường dẫn', () => {
-    const a = dung({ label: 'Ngoài', href: '/ngoai' }).nativeElement.querySelector('a');
+    const a = build({ label: 'Ngoài', href: '/ngoai' }).nativeElement.querySelector('a');
     expect(a?.getAttribute('href')).toBe('/ngoai');
   });
 
   it('routerLink THẮNG href khi có cả hai', () => {
-    const a = dung({
+    const a = build({
       label: 'X',
       routerLink: '/trong',
       href: '/ngoai',
@@ -56,8 +56,9 @@ describe('OlBreadcrumbItem', () => {
   });
 
   it('mục hiện tại KHÔNG bấm được, qua cả ba đường', () => {
-    for (const dat of [{ current: true }, { active: true }, { status: 'active' as const }]) {
-      const el = dung({ label: 'Đang xem', routerLink: '/x', ...dat }).nativeElement as HTMLElement;
+    for (const inputs of [{ current: true }, { active: true }, { status: 'active' as const }]) {
+      const el = build({ label: 'Đang xem', routerLink: '/x', ...inputs })
+        .nativeElement as HTMLElement;
       expect(el.querySelector('a')).toBeNull();
       // ĐỐI CHỨNG DƯƠNG: nhãn vẫn hiện, không phải bị ẩn cả mục
       expect(el.textContent).toContain('Đang xem');
@@ -70,27 +71,27 @@ describe('OlBreadcrumbItem', () => {
     //
     // Và phải đọc qua INSTANCE: icon của mục đặt bằng `[name]` binding nên
     // `getAttribute('name')` trả `null`, trông y như không render.
-    const tenIcon = (dat: Record<string, unknown>) =>
-      dung(dat)
+    const iconNamesOf = (inputs: Record<string, unknown>) =>
+      build(inputs)
         .debugElement.queryAll(By.css('ol-icon'))
         .map((d) => (d.componentInstance as { name: () => string }).name());
-    expect(tenIcon({ label: 'X', icon: 'home' })).toContain('home');
-    expect(tenIcon({ label: 'X' })).not.toContain('home');
+    expect(iconNamesOf({ label: 'X', icon: 'home' })).toContain('home');
+    expect(iconNamesOf({ label: 'X' })).not.toContain('home');
   });
 
   it('showSeparator=false thì không vẽ dấu ngăn', () => {
-    const co = (dung({ label: 'X' }).nativeElement as HTMLElement).innerHTML.length;
-    const khong = (dung({ label: 'X', showSeparator: false }).nativeElement as HTMLElement)
+    const withSep = (build({ label: 'X' }).nativeElement as HTMLElement).innerHTML.length;
+    const withoutSep = (build({ label: 'X', showSeparator: false }).nativeElement as HTMLElement)
       .innerHTML.length;
-    expect(khong).toBeLessThan(co);
+    expect(withoutSep).toBeLessThan(withSep);
   });
 
   it('separator riêng của mục thắng separator của cha', () => {
-    expect(dung({ label: 'X', separator: 'slash' }).componentInstance.effectiveSeparator()).toBe(
+    expect(build({ label: 'X', separator: 'slash' }).componentInstance.effectiveSeparator()).toBe(
       'slash',
     );
     // không đặt thì về mặc định 'chevron' (không có cha bọc ngoài)
-    expect(dung({ label: 'X' }).componentInstance.effectiveSeparator()).toBe('chevron');
+    expect(build({ label: 'X' }).componentInstance.effectiveSeparator()).toBe('chevron');
   });
 
   /**
@@ -101,11 +102,13 @@ describe('OlBreadcrumbItem', () => {
     @Component({
       standalone: true,
       imports: [OlBreadcrumbItem],
-      template: `<ol-breadcrumb-item><b class="ruot">Tự đặt</b></ol-breadcrumb-item>`,
+      template: `<ol-breadcrumb-item><b class="slot-body">Tự đặt</b></ol-breadcrumb-item>`,
     })
-    class Chu {}
-    const f = TestBed.createComponent(Chu);
+    class HostWithSlot {}
+    const f = TestBed.createComponent(HostWithSlot);
     f.detectChanges();
-    expect((f.nativeElement as HTMLElement).querySelector('.ruot')?.textContent).toBe('Tự đặt');
+    expect((f.nativeElement as HTMLElement).querySelector('.slot-body')?.textContent).toBe(
+      'Tự đặt',
+    );
   });
 });

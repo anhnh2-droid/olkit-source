@@ -69,8 +69,8 @@ describe('OlProgress — host phải trải hết bề rộng cha', () => {
   });
 
   it('hàng nhãn dùng justify-between — cần host đủ rộng mới tách được hai đầu', () => {
-    const hang = p().firstElementChild!.firstElementChild as HTMLElement;
-    const cls = [...hang.classList];
+    const labelRow = p().firstElementChild!.firstElementChild as HTMLElement;
+    const cls = [...labelRow.classList];
     expect(cls).toContain('flex');
     expect(cls).toContain('justify-between');
   });
@@ -91,9 +91,9 @@ describe('OlProgress — host phải trải hết bề rộng cha', () => {
     const bar = [...p().querySelectorAll('div')].find(
       (d) => (d as HTMLElement).style.width,
     ) as HTMLElement;
-    const khung = [...bar.parentElement!.classList];
+    const trackClasses = [...bar.parentElement!.classList];
     for (const c of ['bg-neutral-quaternary', 'rounded-full', 'overflow-hidden', 'h-2.5']) {
-      expect(khung).toContain(c);
+      expect(trackClasses).toContain(c);
     }
   });
 });

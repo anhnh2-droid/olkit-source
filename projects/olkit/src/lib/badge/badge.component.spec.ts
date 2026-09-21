@@ -105,22 +105,22 @@ describe('OlBadge', () => {
  * Nên phải dùng `ng-template` + `ngTemplateOutlet`.
  */
 describe('OlBadge — href biến nhãn thành liên kết', () => {
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlBadge);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.nativeElement as HTMLElement;
   };
 
   it('không có href thì gốc thẻ là span, không sinh thẻ a', () => {
-    const el = dung({});
+    const el = build({});
     expect(el.querySelector('a')).toBeNull();
     // ĐỐI CHỨNG DƯƠNG: vẫn phải render ra một thẻ gốc
     expect(el.querySelector('span')).not.toBeNull();
   });
 
   it('có href thì gốc thẻ là a và mang đúng đường dẫn', () => {
-    const el = dung({ href: '/bai-thi/12' });
+    const el = build({ href: '/bai-thi/12' });
     const a = el.querySelector('a');
     expect(a).not.toBeNull();
     expect(a!.getAttribute('href')).toBe('/bai-thi/12');
@@ -128,9 +128,9 @@ describe('OlBadge — href biến nhãn thành liên kết', () => {
 
   it('nội dung lồng KHÔNG mất ở cả hai nhánh', () => {
     // Nhân đôi <ng-content> làm rỗng ruột ở MỌI nhánh mà build vẫn xanh.
-    for (const dat of [{}, { href: '/x' }]) {
+    for (const props of [{}, { href: '/x' }]) {
       const f = TestBed.createComponent(OlBadge);
-      for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+      for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
       f.detectChanges();
       const el = f.nativeElement as HTMLElement;
       expect(el.querySelectorAll('ng-content').length).toBe(0);
@@ -173,31 +173,31 @@ describe('OlBadge — input undefined không làm nổ computed (BUG-009)', () =
    * nhất trong 61 route có lỗi console. `$any()` tắt kiểm tra kiểu nên build
    * vẫn xanh.
    */
-  const themeCua = (dat: Record<string, unknown>) => {
+  const themeOf = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlBadge);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return (f.componentInstance as { normalizedTheme: () => string }).normalizedTheme();
   };
 
   it('theme undefined không ném, rơi về gray', () => {
-    expect(() => themeCua({ theme: undefined })).not.toThrow();
-    expect(themeCua({ theme: undefined })).toBe('gray');
+    expect(() => themeOf({ theme: undefined })).not.toThrow();
+    expect(themeOf({ theme: undefined })).toBe('gray');
   });
 
   it('cả theme lẫn color undefined cũng không ném', () => {
-    expect(() => themeCua({ theme: undefined, color: undefined })).not.toThrow();
-    expect(themeCua({ theme: undefined, color: undefined })).toBe('gray');
+    expect(() => themeOf({ theme: undefined, color: undefined })).not.toThrow();
+    expect(themeOf({ theme: undefined, color: undefined })).toBe('gray');
   });
 
   it('theme undefined thì color được dùng', () => {
-    expect(themeCua({ theme: undefined, color: 'danger' })).toBe('danger');
+    expect(themeOf({ theme: undefined, color: 'danger' })).toBe('danger');
   });
 
   it('ĐỐI CHỨNG DƯƠNG: logic cũ vẫn đúng — theme thắng trừ khi là gray', () => {
     // Thiếu mục này thì một cài đặt "luôn trả gray" cũng làm ba mục trên xanh.
-    expect(themeCua({ theme: 'success' })).toBe('success');
-    expect(themeCua({ theme: 'gray', color: 'danger' })).toBe('danger');
-    expect(themeCua({ theme: 'red' })).toBe('danger');
+    expect(themeOf({ theme: 'success' })).toBe('success');
+    expect(themeOf({ theme: 'gray', color: 'danger' })).toBe('danger');
+    expect(themeOf({ theme: 'red' })).toBe('danger');
   });
 });

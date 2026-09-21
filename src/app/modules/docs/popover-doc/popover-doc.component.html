@@ -37,22 +37,22 @@
   </ol-popover>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Bảng nổi neo vào một phần tử, mở khi bấm hoặc rê chuột."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Bảng nổi neo vào một phần tử, mở khi bấm hoặc rê chuột."
+  [useWhen]="[
     'Chú thích dài hơn một dòng, có thể chứa nút',
     'Menu nhỏ gắn với một nút cụ thể',
     'Xem nhanh chi tiết mà không rời trang',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ cần một câu chú thích ngắn',
     'Danh sách lựa chọn để chọn một mục',
     'Nội dung dài phải cuộn',
   ]"
-  [dungThay]="[
-    { ten: 'Tooltip', duong: '/tooltip', vi: 'một câu ngắn, chỉ hiện khi rê chuột' },
-    { ten: 'Dropdown', duong: '/dropdown', vi: 'danh sách lựa chọn' },
-    { ten: 'Drawer', duong: '/drawer', vi: 'nội dung dài' },
+  [alternatives]="[
+    { label: 'Tooltip', route: '/tooltip', reason: 'một câu ngắn, chỉ hiện khi rê chuột' },
+    { label: 'Dropdown', route: '/dropdown', reason: 'danh sách lựa chọn' },
+    { label: 'Drawer', route: '/drawer', reason: 'nội dung dài' },
   ]"
 />
 

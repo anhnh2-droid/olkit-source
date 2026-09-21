@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +29,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocVariantMatrixComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
     OlIcon,
   ],
   templateUrl: './alert-doc.component.html',

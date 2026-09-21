@@ -38,7 +38,7 @@ class HostModal {}
 class HostFooter {}
 
 describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
-  const dung = <T>(t: new () => T): ComponentFixture<T> => {
+  const render = <T>(t: new () => T): ComponentFixture<T> => {
     TestBed.configureTestingModule({ imports: [t as never] });
     const f = TestBed.createComponent(t);
     f.detectChanges();
@@ -48,21 +48,21 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it('ol-modal TỰ dựng khung chân quanh slot [footer]', () => {
-    const el = dung(HostModal).nativeElement as HTMLElement;
-    const khung = [...el.querySelectorAll('div')].filter(
+    const el = render(HostModal).nativeElement as HTMLElement;
+    const frames = [...el.querySelectorAll('div')].filter(
       (d) => d.classList.contains('border-t') && d.classList.contains('p-5'),
     );
-    expect(khung.length).toBe(1);
-    expect(khung[0].classList.contains('bg-neutral-secondary')).toBe(true);
+    expect(frames.length).toBe(1);
+    expect(frames[0].classList.contains('bg-neutral-secondary')).toBe(true);
     // nút của người dùng nằm BÊN TRONG khung đó
-    expect(khung[0].querySelector('button')?.textContent).toContain('Lưu');
+    expect(frames[0].querySelector('button')?.textContent).toContain('Lưu');
   });
 
   it('ol-modal-footer dựng khung y hệt — nên lắp vào slot là lồng hai lớp', () => {
-    const el = dung(HostFooter).nativeElement as HTMLElement;
-    const trong = el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement;
+    const el = render(HostFooter).nativeElement as HTMLElement;
+    const inner = el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement;
     for (const c of ['p-5', 'border-t', 'bg-neutral-secondary']) {
-      expect([...trong.classList]).toContain(c);
+      expect([...inner.classList]).toContain(c);
     }
   });
 
@@ -72,7 +72,7 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
    * nền lẫn đệm mà build vẫn xanh.
    */
   it('class tĩnh KHÔNG bị [class] bố cục ghi đè', () => {
-    const el = dung(HostFooter).nativeElement as HTMLElement;
+    const el = render(HostFooter).nativeElement as HTMLElement;
     const cls = [
       ...(el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement).classList,
     ];

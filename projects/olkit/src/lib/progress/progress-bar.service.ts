@@ -33,16 +33,16 @@ import { Service, signal, computed } from '@angular/core';
 @Service()
 export class OlProgressBarService {
   /** Đếm số việc đang chạy, KHÔNG phải cờ bật/tắt. */
-  private readonly dangChay = signal<number>(0);
+  private readonly activeCount = signal<number>(0);
 
-  private readonly tienDo = signal<number>(0);
-  private hen: ReturnType<typeof setTimeout> | null = null;
+  private readonly progressValue = signal<number>(0);
+  private timer: ReturnType<typeof setTimeout> | null = null;
 
   /** Thanh có đang hiện. */
-  readonly hienThi = computed(() => this.dangChay() > 0);
+  readonly visible = computed(() => this.activeCount() > 0);
 
   /** Phần trăm hiện tại (0–100). */
-  readonly phanTram = this.tienDo.asReadonly();
+  readonly percent = this.progressValue.asReadonly();
 
   /**
    * Bắt đầu một việc.
@@ -52,17 +52,17 @@ export class OlProgressBarService {
    * sớm và thanh nhấp nháy.
    */
   start(): void {
-    this.dangChay.update((n) => n + 1);
-    if (this.dangChay() > 1) return; // đã chạy rồi, không khởi động lại
+    this.activeCount.update((n) => n + 1);
+    if (this.activeCount() > 1) return; // đã chạy rồi, không khởi động lại
 
-    this.tienDo.set(0);
-    this.boHen();
+    this.progressValue.set(0);
+    this.clearTimer();
     // Bò dần tới 90% rồi dừng: không biết bao lâu nên không thể tới 100 trước
     // khi việc xong. Bước nhỏ dần cho cảm giác "đang chạy nhưng sắp xong".
-    this.hen = setInterval(() => {
+    this.timer = setInterval(() => {
       // Kẹp bằng `Math.min`, KHÔNG chỉ `if (t >= 90) return`: kiểm trước khi
       // cộng thì bước cuối vẫn nhảy qua trần — đo được 90.44.
-      this.tienDo.update((v) => Math.min(90, v + Math.max(0.5, (90 - v) / 12)));
+      this.progressValue.update((v) => Math.min(90, v + Math.max(0.5, (90 - v) / 12)));
     }, 200);
   }
 
@@ -70,31 +70,31 @@ export class OlProgressBarService {
    * Kết thúc một việc. Chỉ khi việc CUỐI xong thì thanh mới chạy tới 100 và ẩn.
    */
   done(): void {
-    if (this.dangChay() === 0) return; // gọi thừa — bỏ qua, không cho âm
-    this.dangChay.update((n) => n - 1);
-    if (this.dangChay() > 0) return;
+    if (this.activeCount() === 0) return; // gọi thừa — bỏ qua, không cho âm
+    this.activeCount.update((n) => n - 1);
+    if (this.activeCount() > 0) return;
 
-    this.boHen();
-    this.tienDo.set(100);
+    this.clearTimer();
+    this.progressValue.set(100);
     // Chờ hiệu ứng chạy hết rồi mới ẩn, nếu không người dùng chỉ thấy thanh
     // nhảy tới 100 rồi biến mất tức thì.
-    this.hen = setTimeout(() => {
-      this.tienDo.set(0);
+    this.timer = setTimeout(() => {
+      this.progressValue.set(0);
     }, 300);
   }
 
   /** Dừng mọi việc và ẩn ngay — dùng khi huỷ điều hướng. */
   reset(): void {
-    this.boHen();
-    this.dangChay.set(0);
-    this.tienDo.set(0);
+    this.clearTimer();
+    this.activeCount.set(0);
+    this.progressValue.set(0);
   }
 
-  private boHen(): void {
-    if (this.hen !== null) {
-      clearTimeout(this.hen as ReturnType<typeof setTimeout>);
-      clearInterval(this.hen as unknown as ReturnType<typeof setInterval>);
-      this.hen = null;
+  private clearTimer(): void {
+    if (this.timer !== null) {
+      clearTimeout(this.timer as ReturnType<typeof setTimeout>);
+      clearInterval(this.timer as unknown as ReturnType<typeof setInterval>);
+      this.timer = null;
     }
   }
 }

@@ -13,19 +13,19 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
  * Sửa các file đó thì phải sửa trang này theo.
  */
 @Component({
-  selector: 'app-bat-dau-doc',
+  selector: 'app-getting-started-doc',
   standalone: true,
   imports: [CommonModule, RouterLink, OlButton, OlIcon, DocExampleComponent],
-  templateUrl: './bat-dau-doc.component.html',
+  templateUrl: './getting-started-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BatDauDocComponent {
-  readonly caiDatCode = `# Gói công khai trên NPM
+export class GettingStartedDocComponent {
+  readonly installCode = `# Gói công khai trên NPM
 npm install @edmicro/olkit
 
 # Peer dependencies: Angular >= 18 (đã có sẵn trong dự án Angular)`;
 
-  readonly dungCode = `import { Component } from '@angular/core';
+  readonly usageCode = `import { Component } from '@angular/core';
 import { OlButton, OlIcon } from '@edmicro/olkit';
 
 @Component({
@@ -50,12 +50,12 @@ export class ViDuComponent {}`;
 @import "@edmicro/olkit/styles/theme.css";       /* cầu nối sang Tailwind */
 @import "@edmicro/olkit/styles/isolation.css";   /* chống reset của bạn */`;
 
-  readonly toiCode = `<!-- Chế độ tối là CLASS trên <html>, không phải prefers-color-scheme -->
+  readonly darkModeHtmlCode = `<!-- Chế độ tối là CLASS trên <html>, không phải prefers-color-scheme -->
 <html class="dark">
   ...
 </html>`;
 
-  readonly toiTsCode = `// Bật / tắt bằng JavaScript
+  readonly darkModeTsCode = `// Bật / tắt bằng JavaScript
 document.documentElement.classList.toggle('dark');
 
 // Theme thay thế: đặt data-theme trên <html>
@@ -66,13 +66,15 @@ document.documentElement.dataset['theme'] = 'minimal';`;
    * `check:tokens:docs` quét cả chuỗi trong mã, nên viết thẳng sẽ bị tính là
    * màu thô. Ghép lúc chạy: người đọc vẫn thấy đủ, guard không đếm nhầm.
    */
-  private readonly viDuSai = ['bg-' + 'white', 'text-' + 'gray-900', 'border-' + 'gray-200'].join(
-    ' ',
-  );
+  private readonly badExampleClasses = [
+    'bg-' + 'white',
+    'text-' + 'gray-900',
+    'border-' + 'gray-200',
+  ].join(' ');
 
   readonly tokenCode = `<!-- ĐÚNG: token ngữ nghĩa, tự lật theo chế độ tối -->
 <div class="bg-neutral-primary text-heading border border-default">…</div>
 
 <!-- SAI: màu thô, không lật, và không theo design system -->
-<div class="${this.viDuSai}">…</div>`;
+<div class="${this.badExampleClasses}">…</div>`;
 }

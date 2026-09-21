@@ -36,9 +36,9 @@ describe('BadgeDocComponent — pgState đủ khoá theo playgroundControls', ()
   });
 
   it('mọi control đều có khoá trong pgState', () => {
-    const khoa = Object.keys(ins.pgState());
-    const thieu = ins.playgroundControls.map((c) => c.name).filter((n) => !khoa.includes(n));
-    expect(thieu).toEqual([]);
+    const keys = Object.keys(ins.pgState());
+    const missing = ins.playgroundControls.map((c) => c.name).filter((n) => !keys.includes(n));
+    expect(missing).toEqual([]);
   });
 
   it('không khoá nào mang giá trị undefined', () => {

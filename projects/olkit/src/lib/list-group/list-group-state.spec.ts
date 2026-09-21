@@ -77,10 +77,10 @@ describe('OlListGroupItem — trục State của Figma', () => {
    * cùng cặp class trên một `<div>` mới ra `1px`. Quy tắc phải nằm ở cấp `<ul>`.
    */
   it('BẪY 1: mục KHÔNG mang `last:border-b-0` — nó khớp mọi mục, xoá sạch kẻ', () => {
-    for (const it of items()) {
-      const l = it.querySelector('li') as HTMLElement;
-      expect([...l.classList]).not.toContain('last:border-b-0');
-      expect([...l.classList]).toContain('border-b');
+    for (const itemEl of items()) {
+      const liEl = itemEl.querySelector('li') as HTMLElement;
+      expect([...liEl.classList]).not.toContain('last:border-b-0');
+      expect([...liEl.classList]).toContain('border-b');
     }
   });
 
@@ -94,18 +94,18 @@ describe('OlListGroupItem — trục State của Figma', () => {
    * DUNG chứ không theo `<ul>`. Cùng quy ước với `ol-list-group` và họ form.
    */
   it('BẪY 2: host mang `block w-full` — thiếu là mục co theo chữ', () => {
-    for (const it of items()) {
-      const cls = [...it.classList];
+    for (const itemEl of items()) {
+      const cls = [...itemEl.classList];
       expect(cls).toContain('block');
       expect(cls).toContain('w-full');
     }
   });
 
   it('mục vô hiệu không phát itemClick', () => {
-    let soLan = 0;
-    const it = items()[2];
-    it.addEventListener('itemClick', () => soLan++);
-    (it.querySelector('li') as HTMLElement).click();
-    expect(soLan).toBe(0);
+    let emitCount = 0;
+    const itemEl = items()[2];
+    itemEl.addEventListener('itemClick', () => emitCount++);
+    (itemEl.querySelector('li') as HTMLElement).click();
+    expect(emitCount).toBe(0);
   });
 });

@@ -18,7 +18,7 @@ import { OlPagination } from './pagination.component';
  * hai bố cục.
  */
 describe('ol-pagination — gộp bí danh', () => {
-  const dung = () => {
+  const build = () => {
     const f = TestBed.createComponent(OlPagination);
     f.detectChanges();
     return f;
@@ -30,14 +30,14 @@ describe('ol-pagination — gộp bí danh', () => {
 
   describe('type nhận được mọi giá trị của variant', () => {
     it('type="grouped" quy đổi thành default', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('type', 'grouped');
       f.detectChanges();
       expect(f.componentInstance.effectiveType()).toBe('default');
     });
 
     it('type="separated" quy đổi thành text-buttons', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('type', 'separated');
       f.detectChanges();
       expect(f.componentInstance.effectiveType()).toBe('text-buttons');
@@ -51,7 +51,7 @@ describe('ol-pagination — gộp bí danh', () => {
      */
     it('KHÔNG trả về chuỗi bí danh thô', () => {
       for (const alias of ['grouped', 'separated'] as const) {
-        const f = dung();
+        const f = build();
         f.componentRef.setInput('type', alias);
         f.detectChanges();
         expect(f.componentInstance.effectiveType()).not.toBe(alias);
@@ -61,28 +61,28 @@ describe('ol-pagination — gộp bí danh', () => {
 
   describe('bí danh cũ vẫn chạy — không phá mã consumer', () => {
     it('variant="grouped" vẫn ra default', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('variant', 'grouped');
       f.detectChanges();
       expect(f.componentInstance.effectiveType()).toBe('default');
     });
 
     it('variant="separated" vẫn ra text-buttons', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('variant', 'separated');
       f.detectChanges();
       expect(f.componentInstance.effectiveType()).toBe('text-buttons');
     });
 
     it('currentPage vẫn đổi được trang', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('currentPage', 5);
       f.detectChanges();
       expect(f.componentInstance.effectivePageIndex()).toBe(5);
     });
 
     it('pageIndex vẫn đổi được trang', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('pageIndex', 7);
       f.detectChanges();
       expect(f.componentInstance.effectivePageIndex()).toBe(7);
@@ -96,7 +96,7 @@ describe('ol-pagination — gộp bí danh', () => {
    */
   describe('truyền cả hai — type tường minh thắng', () => {
     it('type="arrows" + variant="separated" -> arrows', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('type', 'arrows');
       f.componentRef.setInput('variant', 'separated');
       f.detectChanges();
@@ -104,7 +104,7 @@ describe('ol-pagination — gộp bí danh', () => {
     });
 
     it('type="default" + variant="grouped" -> default (ca trong tài liệu)', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('type', 'default');
       f.componentRef.setInput('variant', 'grouped');
       f.detectChanges();
@@ -113,7 +113,7 @@ describe('ol-pagination — gộp bí danh', () => {
 
     /** Cờ `show*` chỉ điền chỗ trống, không đè lựa chọn tường minh. */
     it('type tường minh thắng cả cờ show*', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('type', 'arrows');
       f.componentRef.setInput('showQuickJumper', true);
       f.detectChanges();
@@ -121,7 +121,7 @@ describe('ol-pagination — gộp bí danh', () => {
     });
 
     it('không có type thì cờ show* mới có tác dụng', () => {
-      const f = dung();
+      const f = build();
       f.componentRef.setInput('showQuickJumper', true);
       f.detectChanges();
       expect(f.componentInstance.effectiveType()).toBe('with-input');

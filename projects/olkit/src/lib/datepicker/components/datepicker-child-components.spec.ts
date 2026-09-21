@@ -27,7 +27,7 @@ describe('component con của ol-datepicker', () => {
     state = TestBed.inject(OlDatepickerStateService);
   });
 
-  const oNgay = (p: Partial<DayCell> = {}): DayCell => ({
+  const dayCell = (p: Partial<DayCell> = {}): DayCell => ({
     date: new Date(2026, 5, 15),
     dayNumber: 15,
     isCurrentMonth: true,
@@ -42,28 +42,28 @@ describe('component con của ol-datepicker', () => {
   });
 
   describe('ol-day-view', () => {
-    const dung = () => {
+    const build = () => {
       const f = TestBed.createComponent(OlDayView);
       f.detectChanges();
       return f;
     };
 
     it('bấm ô bình thường thì chọn ngày VÀ phát daySelect', () => {
-      const f = dung();
-      let phat: Date | null = null;
-      f.componentInstance.daySelect.subscribe((d) => (phat = d));
-      const o = oNgay();
+      const f = build();
+      let emitted: Date | null = null;
+      f.componentInstance.daySelect.subscribe((d) => (emitted = d));
+      const o = dayCell();
       f.componentInstance.onCellClick(o);
-      expect(phat).toBe(o.date);
+      expect(emitted).toBe(o.date);
       expect(state.selectedDate()?.getDate()).toBe(15);
     });
 
     it('ô bị khoá thì NUỐT cả hai: không chọn, không phát', () => {
-      const f = dung();
-      let soLanPhat = 0;
-      f.componentInstance.daySelect.subscribe(() => soLanPhat++);
-      f.componentInstance.onCellClick(oNgay({ isDisabled: true }));
-      expect(soLanPhat).toBe(0);
+      const f = build();
+      let emitCount = 0;
+      f.componentInstance.daySelect.subscribe(() => emitCount++);
+      f.componentInstance.onCellClick(dayCell({ isDisabled: true }));
+      expect(emitCount).toBe(0);
       expect(state.selectedDate()).toBeNull();
     });
 
@@ -73,45 +73,45 @@ describe('component con của ol-datepicker', () => {
      * Lượt viết test đầu quên điều kiện này nên đỏ ở ĐỐI CHỨNG DƯƠNG: test sai
      * giả định, không phải mã sai.
      */
-    const dangChonKhoang = () => {
+    const beginRangeSelection = () => {
       state.selectionMode.set('range');
       state.rangeStart.set(new Date(2026, 5, 10));
       state.rangeEnd.set(null);
     };
 
     it('rê chuột ô khoá thì không đặt hover', () => {
-      const f = dung();
-      dangChonKhoang();
-      f.componentInstance.onCellMouseEnter(oNgay({ isDisabled: true }));
+      const f = build();
+      beginRangeSelection();
+      f.componentInstance.onCellMouseEnter(dayCell({ isDisabled: true }));
       expect(state.hoverDate()).toBeNull();
       // ĐỐI CHỨNG DƯƠNG: ô thường thì hover đặt được
-      f.componentInstance.onCellMouseEnter(oNgay());
+      f.componentInstance.onCellMouseEnter(dayCell());
       expect(state.hoverDate()).not.toBeNull();
     });
 
     it('ngoài lúc chọn khoảng thì hover không đặt được', () => {
-      const f = dung();
-      f.componentInstance.onCellMouseEnter(oNgay());
+      const f = build();
+      f.componentInstance.onCellMouseEnter(dayCell());
       expect(state.hoverDate()).toBeNull();
     });
 
     it('rời bảng thì xoá hover', () => {
-      const f = dung();
-      dangChonKhoang();
-      f.componentInstance.onCellMouseEnter(oNgay());
+      const f = build();
+      beginRangeSelection();
+      f.componentInstance.onCellMouseEnter(dayCell());
       expect(state.hoverDate()).not.toBeNull();
       f.componentInstance.onMouseLeave();
       expect(state.hoverDate()).toBeNull();
     });
 
     it('ô khoá mang class không bấm được, ô thường thì không', () => {
-      const f = dung();
-      const khoa = f.componentInstance.getCellClasses(oNgay({ isDisabled: true }));
-      expect(khoa).toContain('cursor-not-allowed');
-      expect(khoa).toContain('pointer-events-none');
-      const thuong = f.componentInstance.getCellClasses(oNgay());
-      expect(thuong).toContain('cursor-pointer');
-      expect(thuong).not.toContain('pointer-events-none');
+      const f = build();
+      const lockedCls = f.componentInstance.getCellClasses(dayCell({ isDisabled: true }));
+      expect(lockedCls).toContain('cursor-not-allowed');
+      expect(lockedCls).toContain('pointer-events-none');
+      const normalCls = f.componentInstance.getCellClasses(dayCell());
+      expect(normalCls).toContain('cursor-pointer');
+      expect(normalCls).not.toContain('pointer-events-none');
     });
 
     /**
@@ -122,18 +122,18 @@ describe('component con của ol-datepicker', () => {
      * họ màu: dải ngày trông như vùng hover chứ không phải vùng đang chọn.
      */
     it('dải ngày giữa dùng bg-brand-soft (#E3EAFF) theo Figma', () => {
-      const f = dung();
-      const giua = f.componentInstance.getCellClasses(oNgay({ isInRange: true }));
+      const f = build();
+      const midRangeCls = f.componentInstance.getCellClasses(dayCell({ isInRange: true }));
 
-      expect(giua).toContain('bg-brand-soft');
+      expect(midRangeCls).toContain('bg-brand-soft');
       // màu xám cũ không được quay lại
-      expect(giua).not.toContain('bg-neutral-tertiary-medium');
-      expect(giua).toContain('rounded-none');
+      expect(midRangeCls).not.toContain('bg-neutral-tertiary-medium');
+      expect(midRangeCls).toContain('rounded-none');
     });
 
     it('ô xem trước khi rê chuột cũng dùng màu dải', () => {
-      const f = dung();
-      const hover = f.componentInstance.getCellClasses(oNgay({ isRangeHover: true }));
+      const f = build();
+      const hover = f.componentInstance.getCellClasses(dayCell({ isRangeHover: true }));
       expect(hover).toContain('bg-brand-soft');
     });
 
@@ -142,34 +142,42 @@ describe('component con của ol-datepicker', () => {
      * theo sẽ làm ô chưa chọn trông như đã nằm trong dải.
      */
     it('hover ô thường VẪN là xám, không đổi theo dải', () => {
-      const f = dung();
-      const thuong = f.componentInstance.getCellClasses(oNgay());
-      expect(thuong).toContain('hover:bg-neutral-tertiary-medium');
-      expect(thuong).not.toContain('bg-brand-soft');
+      const f = build();
+      const normalCls = f.componentInstance.getCellClasses(dayCell());
+      expect(normalCls).toContain('hover:bg-neutral-tertiary-medium');
+      expect(normalCls).not.toContain('bg-brand-soft');
     });
 
     /** Hai đầu mút giữ nền đặc brand — dải nhạt chỉ dành cho ô GIỮA. */
     it('hai đầu mút vẫn nền đặc bg-brand', () => {
-      const f = dung();
-      const dau = f.componentInstance.getCellClasses(
-        oNgay({ isRangeStart: true, isRangeEnd: false }),
+      const f = build();
+      const startCls = f.componentInstance.getCellClasses(
+        dayCell({ isRangeStart: true, isRangeEnd: false }),
       );
-      const cuoi = f.componentInstance.getCellClasses(oNgay({ isRangeEnd: true }));
-      expect(dau).toContain('bg-brand');
-      expect(dau).not.toContain('bg-brand-soft');
-      expect(cuoi).toContain('bg-brand');
-      expect(cuoi).not.toContain('bg-brand-soft');
+      const endCls = f.componentInstance.getCellClasses(dayCell({ isRangeEnd: true }));
+      expect(startCls).toContain('bg-brand');
+      expect(startCls).not.toContain('bg-brand-soft');
+      expect(endCls).toContain('bg-brand');
+      expect(endCls).not.toContain('bg-brand-soft');
     });
 
     it('nhãn thứ trong tuần là TIẾNG VIỆT theo Figma #1149:51169', () => {
       // Figma vẽ CN · T2…T7. Mã từng dùng WEEKDAYS_SHORT_EN trong khi hằng
       // WEEKDAYS_SHORT_VI đã khai sẵn mà không ai đọc.
-      expect(dung().componentInstance.weekdays).toEqual(['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']);
+      expect(build().componentInstance.weekdays).toEqual([
+        'CN',
+        'T2',
+        'T3',
+        'T4',
+        'T5',
+        'T6',
+        'T7',
+      ]);
     });
   });
 
   describe('ol-month-view và ol-year-view', () => {
-    const oThang = (p: Partial<MonthCell> = {}): MonthCell => ({
+    const monthCell = (p: Partial<MonthCell> = {}): MonthCell => ({
       monthIndex: 5,
       monthName: 'Tháng 6',
       isSelected: false,
@@ -177,7 +185,7 @@ describe('component con của ol-datepicker', () => {
       isDisabled: false,
       ...p,
     });
-    const oNam = (p: Partial<YearCell> = {}): YearCell => ({
+    const yearCell = (p: Partial<YearCell> = {}): YearCell => ({
       year: 2026,
       isSelected: false,
       isCurrentYear: false,
@@ -188,30 +196,30 @@ describe('component con của ol-datepicker', () => {
     it('month-view: ô khoá thì nuốt, ô thường thì đổi tháng', () => {
       const f = TestBed.createComponent(OlMonthView);
       f.detectChanges();
-      const truoc = state.viewDate().getMonth();
-      f.componentInstance.onMonthClick(oThang({ isDisabled: true, monthIndex: 0 }));
-      expect(state.viewDate().getMonth()).toBe(truoc);
-      f.componentInstance.onMonthClick(oThang({ monthIndex: 5 }));
+      const before = state.viewDate().getMonth();
+      f.componentInstance.onMonthClick(monthCell({ isDisabled: true, monthIndex: 0 }));
+      expect(state.viewDate().getMonth()).toBe(before);
+      f.componentInstance.onMonthClick(monthCell({ monthIndex: 5 }));
       expect(state.viewDate().getMonth()).toBe(5);
     });
 
     it('year-view: ô khoá thì nuốt, ô thường thì đổi năm', () => {
       const f = TestBed.createComponent(OlYearView);
       f.detectChanges();
-      const truoc = state.viewDate().getFullYear();
-      f.componentInstance.onYearClick(oNam({ isDisabled: true, year: 1990 }));
-      expect(state.viewDate().getFullYear()).toBe(truoc);
-      f.componentInstance.onYearClick(oNam({ year: 2030 }));
+      const before = state.viewDate().getFullYear();
+      f.componentInstance.onYearClick(yearCell({ isDisabled: true, year: 1990 }));
+      expect(state.viewDate().getFullYear()).toBe(before);
+      f.componentInstance.onYearClick(yearCell({ year: 2030 }));
       expect(state.viewDate().getFullYear()).toBe(2030);
     });
 
     it('ô đã chọn tô nền đặc, ô khoá thì không', () => {
       const fm = TestBed.createComponent(OlMonthView);
       fm.detectChanges();
-      expect(fm.componentInstance.getCellClasses(oThang({ isSelected: true }))).toContain(
+      expect(fm.componentInstance.getCellClasses(monthCell({ isSelected: true }))).toContain(
         'bg-brand',
       );
-      expect(fm.componentInstance.getCellClasses(oThang({ isDisabled: true }))).not.toContain(
+      expect(fm.componentInstance.getCellClasses(monthCell({ isDisabled: true }))).not.toContain(
         'bg-brand',
       );
     });
@@ -240,14 +248,14 @@ describe('component con của ol-datepicker', () => {
       const f = TestBed.createComponent(OlDatepickerFooter);
       f.detectChanges();
       const c = f.componentInstance;
-      const dem = { clear: 0, today: 0, apply: 0, cancel: 0 };
-      c.clearClick.subscribe(() => dem.clear++);
-      c.todayClick.subscribe(() => dem.today++);
-      c.applyClick.subscribe(() => dem.apply++);
-      c.cancelClick.subscribe(() => dem.cancel++);
+      const counts = { clear: 0, today: 0, apply: 0, cancel: 0 };
+      c.clearClick.subscribe(() => counts.clear++);
+      c.todayClick.subscribe(() => counts.today++);
+      c.applyClick.subscribe(() => counts.apply++);
+      c.cancelClick.subscribe(() => counts.cancel++);
       c.clearClick.emit();
       c.todayClick.emit();
-      expect(dem).toEqual({ clear: 1, today: 1, apply: 0, cancel: 0 });
+      expect(counts).toEqual({ clear: 1, today: 1, apply: 0, cancel: 0 });
     });
   });
 

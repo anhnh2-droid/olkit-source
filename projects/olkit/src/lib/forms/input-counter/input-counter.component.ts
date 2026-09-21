@@ -138,7 +138,7 @@ export class OlInputCounter implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   /** Lần chạy đầu của `effect` là lúc dựng, chưa phải người dùng đổi. */
-  private daKhoiTao = false;
+  private initialized = false;
 
   constructor() {
     /**
@@ -148,8 +148,8 @@ export class OlInputCounter implements ControlValueAccessor {
      */
     effect(() => {
       const v = this.value();
-      if (!this.daKhoiTao) {
-        this.daKhoiTao = true;
+      if (!this.initialized) {
+        this.initialized = true;
         return;
       }
       this.onChange(v);

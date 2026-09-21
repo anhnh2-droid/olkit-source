@@ -34,21 +34,21 @@
   </ol-chat-bubble>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Bong bóng tin nhắn trong cuộc trò chuyện."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Bong bóng tin nhắn trong cuộc trò chuyện."
+  [useWhen]="[
     'Hỏi đáp giữa học sinh và giáo viên',
     'Trợ lý AI trả lời từng lượt',
     'Cần phân biệt ai gửi và trạng thái đã xem',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Thông báo hệ thống một chiều',
     'Bình luận dạng cây có trả lời lồng nhau',
     'Nội dung không theo lượt trao đổi',
   ]"
-  [dungThay]="[
-    { ten: 'Alert', duong: '/alerts', vi: 'thông báo một chiều' },
-    { ten: 'Timeline', duong: '/timeline', vi: 'chuỗi sự kiện theo thời gian' },
+  [alternatives]="[
+    { label: 'Alert', route: '/alerts', reason: 'thông báo một chiều' },
+    { label: 'Timeline', route: '/timeline', reason: 'chuỗi sự kiện theo thời gian' },
   ]"
 />
 

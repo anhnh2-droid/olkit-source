@@ -20,7 +20,7 @@ describe('BlocksDocComponent — mục lục khớp neo', () => {
    * `scroll-mt-24`. Không lọc theo lớp thì sẽ bắt nhầm id NỘI BỘ của component
    * con — `ol-accordion` và `ol-dropdown` tự sinh id cho phần thân của chúng.
    */
-  const neoTrongTrang = () =>
+  const anchorIds = () =>
     [...el.querySelectorAll('div[id].scroll-mt-24')].map((d) => d.getAttribute('id') ?? '');
 
   beforeEach(async () => {
@@ -38,17 +38,17 @@ describe('BlocksDocComponent — mục lục khớp neo', () => {
   });
 
   it('mọi id trong mục lục đều có neo tương ứng trên trang', () => {
-    const neo = neoTrongTrang();
-    const thieu = fixture.componentInstance.blockIndex
+    const anchors = anchorIds();
+    const missing = fixture.componentInstance.blockIndex
       .map((m) => m.id)
-      .filter((id) => !neo.includes(id));
-    expect(thieu).toEqual([]);
+      .filter((id) => !anchors.includes(id));
+    expect(missing).toEqual([]);
   });
 
   it('mọi neo trên trang đều có mục trong mục lục', () => {
     const ids = fixture.componentInstance.blockIndex.map((m) => m.id);
-    const thua = neoTrongTrang().filter((id) => !ids.includes(id));
-    expect(thua).toEqual([]);
+    const extra = anchorIds().filter((id) => !ids.includes(id));
+    expect(extra).toEqual([]);
   });
 
   it('id không trùng nhau', () => {
@@ -57,18 +57,18 @@ describe('BlocksDocComponent — mục lục khớp neo', () => {
   });
 
   it('mọi mục đều khai nhóm và tên', () => {
-    const hong = fixture.componentInstance.blockIndex.filter((m) => !m.nhom || !m.ten);
-    expect(hong).toEqual([]);
+    const broken = fixture.componentInstance.blockIndex.filter((m) => !m.group || !m.label);
+    expect(broken).toEqual([]);
   });
 
   it('mục lục dựng đủ thẻ, mỗi thẻ trỏ tới một neo có thật', () => {
-    const the = [...el.querySelectorAll('app-doc-block-index a[href^="#"]')];
-    expect(the.length).toBe(15);
+    const links = [...el.querySelectorAll('app-doc-block-index a[href^="#"]')];
+    expect(links.length).toBe(15);
 
-    const neo = neoTrongTrang();
-    const chet = the
+    const anchors = anchorIds();
+    const deadLinks = links
       .map((a) => (a.getAttribute('href') ?? '').slice(1))
-      .filter((id) => !neo.includes(id));
-    expect(chet).toEqual([]);
+      .filter((id) => !anchors.includes(id));
+    expect(deadLinks).toEqual([]);
   });
 });

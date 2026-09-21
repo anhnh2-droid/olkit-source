@@ -56,7 +56,7 @@ export class OlDropdown {
   private readonly overlayContainer = inject(OlOverlayContainer);
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả menu về chỗ cũ khi đóng. */
-  private goMenu: (() => void) | null = null;
+  private detachMenu: (() => void) | null = null;
 
   readonly label = input<string | null>(null);
   readonly isOpen = model<boolean>(false);
@@ -98,8 +98,8 @@ export class OlDropdown {
 
       // Gắn ra body TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong
       // DOM, đổi cha sau khi tính toạ độ là lệch chỗ.
-      if (this.appendTo() === 'body' && !this.goMenu) {
-        this.goMenu = this.overlayContainer.gan(floating);
+      if (this.appendTo() === 'body' && !this.detachMenu) {
+        this.detachMenu = this.overlayContainer.attach(floating);
       }
 
       const options = {
@@ -145,8 +145,8 @@ export class OlDropdown {
   private stopAutoUpdate(): void {
     this.cleanupAutoUpdate?.();
     this.cleanupAutoUpdate = null;
-    this.goMenu?.();
-    this.goMenu = null;
+    this.detachMenu?.();
+    this.detachMenu = null;
   }
 
   @HostListener('document:click', ['$event'])

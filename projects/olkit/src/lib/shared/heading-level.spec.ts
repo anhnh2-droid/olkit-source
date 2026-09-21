@@ -29,7 +29,7 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
    * component chủ bọc ngoài rồi `detectChanges()` **không** lan xuống
    * `input()` — đã mắc ở `doc-playground` và mắc lại đúng ở đây.
    */
-  const bacCua = (el: HTMLElement): string[] =>
+  const headingTagsIn = (el: HTMLElement): string[] =>
     [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
 
   it('ol-alert đổi được bậc, mặc định vẫn là H4', () => {
@@ -37,22 +37,22 @@ describe('bậc tiêu đề đặt được từ nơi gọi', () => {
     f.componentRef.setInput('title', 'Cảnh báo');
     f.detectChanges();
     // ĐỐI CHỨNG DƯƠNG: mặc định phải render ra tiêu đề, không phải rỗng
-    expect(bacCua(f.nativeElement)).toEqual(['H4']);
+    expect(headingTagsIn(f.nativeElement)).toEqual(['H4']);
 
     f.componentRef.setInput('headingLevel', 2);
     f.detectChanges();
-    expect(bacCua(f.nativeElement)).toEqual(['H2']);
+    expect(headingTagsIn(f.nativeElement)).toEqual(['H2']);
   });
 
   it('ol-chart đổi được bậc, mặc định vẫn là H4', () => {
     const f = TestBed.createComponent(OlChart);
     f.componentRef.setInput('title', 'Biểu đồ');
     f.detectChanges();
-    expect(bacCua(f.nativeElement)).toEqual(['H4']);
+    expect(headingTagsIn(f.nativeElement)).toEqual(['H4']);
 
     f.componentRef.setInput('headingLevel', 3);
     f.detectChanges();
-    expect(bacCua(f.nativeElement)).toEqual(['H3']);
+    expect(headingTagsIn(f.nativeElement)).toEqual(['H3']);
   });
 });
 
@@ -68,14 +68,14 @@ describe('ol-button đặt được tên đọc được', () => {
     const { OlButton } = await import('../button/button.component');
     const f = TestBed.createComponent(OlButton);
     f.detectChanges();
-    const nut = (): HTMLElement => f.nativeElement.querySelector('button');
+    const buttonEl = (): HTMLElement => f.nativeElement.querySelector('button');
 
     // ĐỐI CHỨNG: mặc định KHÔNG có thuộc tính, không phải chuỗi rỗng
-    expect(nut().hasAttribute('aria-label')).toBe(false);
+    expect(buttonEl().hasAttribute('aria-label')).toBe(false);
 
     f.componentRef.setInput('ariaLabel', 'Thêm tuỳ chọn');
     f.detectChanges();
-    expect(nut().getAttribute('aria-label')).toBe('Thêm tuỳ chọn');
+    expect(buttonEl().getAttribute('aria-label')).toBe('Thêm tuỳ chọn');
   });
 });
 
@@ -100,59 +100,59 @@ describe('ol-button đặt được tên đọc được', () => {
  * Mặc định giữ NGUYÊN bậc đang chạy để không đổi giao diện hiện có.
  */
 describe('bậc tiêu đề — bảy component còn khoá cứng', () => {
-  const bac = (el: HTMLElement): string[] =>
+  const headingTags = (el: HTMLElement): string[] =>
     [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
 
-  const kiem = async (
+  const expectHeadingLevel = async (
     Comp: unknown,
-    dat: Record<string, unknown>,
-    macDinh: string,
-    doiSang: number,
-    mong: string,
+    inputs: Record<string, unknown>,
+    defaultTag: string,
+    newLevel: number,
+    expectedTag: string,
   ) => {
     const f = TestBed.createComponent(Comp as never);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     await f.whenStable();
     f.detectChanges();
     // ĐỐI CHỨNG DƯƠNG: mặc định phải render ra tiêu đề, không phải rỗng
-    expect(bac(f.nativeElement)).toContain(macDinh);
+    expect(headingTags(f.nativeElement)).toContain(defaultTag);
 
-    f.componentRef.setInput('headingLevel', doiSang);
+    f.componentRef.setInput('headingLevel', newLevel);
     f.detectChanges();
     await f.whenStable();
     f.detectChanges();
-    const sau = bac(f.nativeElement);
-    expect(sau).toContain(mong);
-    expect(sau).not.toContain(macDinh);
+    const after = headingTags(f.nativeElement);
+    expect(after).toContain(expectedTag);
+    expect(after).not.toContain(defaultTag);
   };
 
   it('ol-jumbotron: mặc định H1, đổi được', async () => {
-    await kiem(OlJumbotron, { title: 'Ôn Luyện' }, 'H1', 2, 'H2');
+    await expectHeadingLevel(OlJumbotron, { title: 'Ôn Luyện' }, 'H1', 2, 'H2');
   });
 
   it('ol-timeline-item: mặc định H3, đổi được', async () => {
-    await kiem(OlTimelineItem, { title: 'Mốc 1' }, 'H3', 2, 'H2');
+    await expectHeadingLevel(OlTimelineItem, { title: 'Mốc 1' }, 'H3', 2, 'H2');
   });
 
   it('ol-modal: mặc định H3, đổi được', async () => {
-    await kiem(OlModal, { title: 'Xác nhận', isOpen: true }, 'H3', 2, 'H2');
+    await expectHeadingLevel(OlModal, { title: 'Xác nhận', isOpen: true }, 'H3', 2, 'H2');
   });
 
   it('ol-modal-header: mặc định H3, đổi được', async () => {
-    await kiem(OlModalHeader, { heading: 'Xác nhận' }, 'H3', 2, 'H2');
+    await expectHeadingLevel(OlModalHeader, { heading: 'Xác nhận' }, 'H3', 2, 'H2');
   });
 
   it('ol-drawer-header: mặc định H2, đổi được', async () => {
-    await kiem(OlDrawerHeader, { heading: 'Bộ lọc' }, 'H2', 4, 'H4');
+    await expectHeadingLevel(OlDrawerHeader, { heading: 'Bộ lọc' }, 'H2', 4, 'H4');
   });
 
   it('ol-popover: mặc định H3, đổi được', async () => {
-    await kiem(OlPopover, { title: 'Gợi ý', isOpen: true }, 'H3', 5, 'H5');
+    await expectHeadingLevel(OlPopover, { title: 'Gợi ý', isOpen: true }, 'H3', 5, 'H5');
   });
 
   it('ol-popover-content: mặc định H3, đổi được', async () => {
-    await kiem(OlPopoverContent, { heading: 'Gợi ý' }, 'H3', 5, 'H5');
+    await expectHeadingLevel(OlPopoverContent, { heading: 'Gợi ý' }, 'H3', 5, 'H5');
   });
 
   /**
@@ -165,6 +165,6 @@ describe('bậc tiêu đề — bảy component còn khoá cứng', () => {
    * không phải mã sai.
    */
   it('ol-alert layout=complex cũng theo headingLevel', async () => {
-    await kiem(OlAlert, { title: 'Cảnh báo', layout: 'complex' }, 'H4', 2, 'H2');
+    await expectHeadingLevel(OlAlert, { title: 'Cảnh báo', layout: 'complex' }, 'H4', 2, 'H2');
   });
 });

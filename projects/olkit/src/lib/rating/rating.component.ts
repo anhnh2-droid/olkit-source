@@ -35,6 +35,16 @@ export class OlRating {
   /** Nhãn hai đầu ở `radio-input` — Figma: "Không hài lòng" / "Rất hài lòng". */
   readonly minLabel = input<string>('');
   readonly maxLabel = input<string>('');
+  /**
+   * Tên trợ năng cho nhóm chấm điểm (`role="radiogroup"` ở nhánh
+   * `radio-input`).
+   *
+   * Trước đây nhóm lấy tên từ `minLabel()` — sai ngữ nghĩa: đó là nhãn ĐẦU
+   * THANG ("Rất tệ"), không phải tên của thang, và nó ĐÃ hiện thành chữ ngay
+   * bên cạnh nên trình đọc màn hình đọc lặp. `minLabel()` giữ làm dự phòng để
+   * mã đang chạy không mất tên khi chưa kịp đổi.
+   */
+  readonly ariaLabel = input<string>('');
   /** Tên nhóm radio; tự sinh khi nơi gọi không truyền. */
   readonly name = input<string>('');
   /** Giá trị đang chọn ở `radio-input`; `null` là chưa chọn. */

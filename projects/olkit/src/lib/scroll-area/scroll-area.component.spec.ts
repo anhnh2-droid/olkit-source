@@ -69,13 +69,13 @@ describe('OlScrollArea — ol-scroll-area', () => {
     setInputs({ scrollbar: 'hidden', smooth: true });
 
     const c = box().className;
-    for (const phan of [
+    for (const fragment of [
       'overflow-y-auto',
       '[scrollbar-width:none]',
       '[&::-webkit-scrollbar]:hidden',
       'scroll-smooth',
     ]) {
-      expect({ phan, co: c.includes(phan) }).toEqual({ phan, co: true });
+      expect({ fragment, present: c.includes(fragment) }).toEqual({ fragment, present: true });
     }
   });
 });

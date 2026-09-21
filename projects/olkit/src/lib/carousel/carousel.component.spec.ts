@@ -43,9 +43,9 @@ describe('OlCarousel', () => {
 
   it('chỉ báo đang xem đậm hơn chỉ báo còn lại', () => {
     setInputs({ slideCount: 3, activeIndex: 0 });
-    const [dau, ...rest] = indicators();
+    const [first, ...rest] = indicators();
 
-    expect([...dau.classList]).toContain('bg-white');
+    expect([...first.classList]).toContain('bg-white');
     for (const n of rest) expect([...n.classList]).toContain('bg-white/50');
   });
 
@@ -88,15 +88,15 @@ describe('OlCarousel', () => {
  * phải biết nội dung nó chứa, không bắt nơi gọi đếm tay.
  */
 describe('OlCarousel — track trượt thật', () => {
-  const dung = (dat: Record<string, unknown> = {}) => {
+  const build = (inputs: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlCarousel);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('có track dịch theo activeIndex', () => {
-    const f = dung({ slideCount: 3 });
+    const f = build({ slideCount: 3 });
     const el = f.nativeElement as HTMLElement;
     const track = el.querySelector('[data-track]') as HTMLElement;
     expect(track).not.toBeNull();
@@ -112,7 +112,7 @@ describe('OlCarousel — track trượt thật', () => {
   });
 
   it('track ép mỗi slide chiếm trọn bề ngang và không co', () => {
-    const track = (dung({ slideCount: 2 }).nativeElement as HTMLElement).querySelector(
+    const track = (build({ slideCount: 2 }).nativeElement as HTMLElement).querySelector(
       '[data-track]',
     ) as HTMLElement;
     const cls = [...track.classList];
@@ -122,7 +122,7 @@ describe('OlCarousel — track trượt thật', () => {
   });
 
   it('quay vòng: next ở slide cuối về 0, prev ở slide đầu về cuối', () => {
-    const f = dung({ slideCount: 3 });
+    const f = build({ slideCount: 3 });
     f.componentInstance.goTo(2);
     f.componentInstance.next();
     expect(f.componentInstance.activeIndex()).toBe(0);
@@ -131,7 +131,7 @@ describe('OlCarousel — track trượt thật', () => {
   });
 
   it('host chiếm trọn bề ngang cha, không co theo nội dung', () => {
-    const el = dung().nativeElement as HTMLElement;
+    const el = build().nativeElement as HTMLElement;
     // ĐỐI CHỨNG DƯƠNG: host phải có class, không phải rỗng
     expect(el.classList.length).toBeGreaterThan(0);
     expect([...el.classList]).toContain('block');
@@ -156,10 +156,10 @@ describe('OlCarousel — slideCount tự đếm', () => {
       </ol-carousel>
     `,
   })
-  class Chu {}
+  class HostAutoCount {}
 
   it('không truyền slideCount thì đếm từ số slide chiếu vào', () => {
-    const f = TestBed.createComponent(Chu);
+    const f = TestBed.createComponent(HostAutoCount);
     f.detectChanges();
     const c = f.debugElement.query(By.directive(OlCarousel)).componentInstance as OlCarousel;
     expect(c.slideCount()).toBe(3);
@@ -174,8 +174,8 @@ describe('OlCarousel — slideCount tự đếm', () => {
         <div>2</div></ol-carousel
       >`,
     })
-    class ChuGhiDe {}
-    const f = TestBed.createComponent(ChuGhiDe);
+    class HostExplicitCount {}
+    const f = TestBed.createComponent(HostExplicitCount);
     f.detectChanges();
     const c = f.debugElement.query(By.directive(OlCarousel)).componentInstance as OlCarousel;
     expect(c.slideCount()).toBe(7);
@@ -192,7 +192,7 @@ describe('OlCarousel — slideCount ngoài miền không làm nổ Array()', () 
    * Nay làm sạch tại `slideCount` rồi dựng mảng ở `indicatorList`, không dựng
    * trong template nữa.
    */
-  const dung = (v: unknown) => {
+  const build = (v: unknown) => {
     const f = TestBed.createComponent(OlCarousel);
     f.componentRef.setInput('slideCount', v);
     f.detectChanges();
@@ -200,22 +200,22 @@ describe('OlCarousel — slideCount ngoài miền không làm nổ Array()', () 
   };
 
   it('ĐỐI CHỨNG DƯƠNG: slideCount hợp lệ cho đúng số chỉ báo', () => {
-    expect(dung(3).indicatorList().length).toBe(3);
+    expect(build(3).indicatorList().length).toBe(3);
   });
 
   it('âm / 0 / undefined không ném, ra 0 chỉ báo', () => {
     for (const v of [-1, -999999, undefined, null, 'abc']) {
-      expect(() => dung(v).indicatorList()).not.toThrow();
-      expect(dung(v).indicatorList().length).toBe(0);
+      expect(() => build(v).indicatorList()).not.toThrow();
+      expect(build(v).indicatorList().length).toBe(0);
     }
   });
 
   it('số lẻ làm tròn xuống', () => {
-    expect(dung(1.5).indicatorList().length).toBe(1);
+    expect(build(1.5).indicatorList().length).toBe(1);
   });
 
   it('quá lớn bị chặn ở 200', () => {
-    expect(dung(999999).indicatorList().length).toBe(200);
+    expect(build(999999).indicatorList().length).toBe(200);
   });
 
   it('template KHÔNG còn dựng mảng bằng [].constructor()', () => {

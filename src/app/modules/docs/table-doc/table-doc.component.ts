@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -75,7 +75,7 @@ export interface StudentScoreRecord {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     OlTable,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './table-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -276,16 +276,16 @@ export class TableDocComponent {
   });
 
   readonly partiallySelected = computed(() => {
-    const daChon = this.selectedOnPageCount();
-    return daChon > 0 && daChon < this.pagedAssignments().length;
+    const selected = this.selectedOnPageCount();
+    return selected > 0 && selected < this.pagedAssignments().length;
   });
 
   toggleSelectAll(): void {
     // Chỉ đụng các hàng đang hiện; hàng ở trang khác giữ nguyên lựa chọn.
     const next = !this.allOnPageSelected();
-    const idTrongTrang = new Set(this.pagedAssignments().map((x) => x.id));
+    const idsOnPage = new Set(this.pagedAssignments().map((x) => x.id));
     this.assignments.update((list) =>
-      list.map((item) => (idTrongTrang.has(item.id) ? { ...item, selected: next } : item)),
+      list.map((item) => (idsOnPage.has(item.id) ? { ...item, selected: next } : item)),
     );
   }
 

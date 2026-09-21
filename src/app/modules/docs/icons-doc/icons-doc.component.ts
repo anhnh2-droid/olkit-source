@@ -124,7 +124,7 @@ interface BrowserIcon {
             type="button"
             (click)="selectCollection(collection.id)"
             [attr.aria-pressed]="selectedCollection() === collection.id"
-            [class]="classTheBoIcon(selectedCollection() === collection.id)"
+            [class]="collectionCardClass(selectedCollection() === collection.id)"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -206,7 +206,7 @@ interface BrowserIcon {
             <button
               type="button"
               (click)="viewMode.set('grid')"
-              [class]="classNutXem(viewMode() === 'grid')"
+              [class]="viewToggleClass(viewMode() === 'grid')"
               aria-label="Xem dạng lưới"
             >
               <ol-icon name="menu-dots-square" size="sm" />
@@ -214,7 +214,7 @@ interface BrowserIcon {
             <button
               type="button"
               (click)="viewMode.set('list')"
-              [class]="classNutXem(viewMode() === 'list')"
+              [class]="viewToggleClass(viewMode() === 'list')"
               aria-label="Xem dạng danh sách"
             >
               <ol-icon name="list" size="sm" />
@@ -230,10 +230,10 @@ interface BrowserIcon {
               type="button"
               (click)="setCategory(category.id)"
               [attr.aria-pressed]="selectedCategory() === category.id"
-              [class]="classNutLoc(selectedCategory() === category.id)"
+              [class]="filterChipClass(selectedCategory() === category.id)"
             >
               <span>{{ category.label }}</span>
-              <span [class]="classDemNutLoc(selectedCategory() === category.id)">{{
+              <span [class]="filterCountClass(selectedCategory() === category.id)">{{
                 category.count
               }}</span>
             </button>
@@ -423,7 +423,7 @@ interface BrowserIcon {
                 type="button"
                 (click)="goToPage(page)"
                 [attr.aria-current]="page === currentPage() ? 'page' : null"
-                [class]="classNutTrang(page === currentPage())"
+                [class]="pageButtonClass(page === currentPage())"
               >
                 {{ page }}
               </button>
@@ -456,40 +456,40 @@ export class IconsDocComponent {
    * tương phản 1,05, nút đang chọn gần như vô hình. Đo /icons mới thấy;
    * build xanh và cả hai class đều nằm trong `classList`.
    */
-  protected classNutLoc(dangChon: boolean): string {
-    const chung =
+  protected filterChipClass(selected: boolean): string {
+    const shared =
       'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-brand-700';
-    return dangChon
-      ? `${chung} border-brand bg-brand text-white`
-      : `${chung} border-default bg-neutral-secondary text-body hover:border-brand-subtle`;
+    return selected
+      ? `${shared} border-brand bg-brand text-white`
+      : `${shared} border-default bg-neutral-secondary text-body hover:border-brand-subtle`;
   }
 
-  /** Nút chuyển kiểu xem (lưới/danh sách) — cùng lý do gộp như `classNutLoc`. */
-  protected classNutXem(dangChon: boolean): string {
-    const chung =
+  /** Nút chuyển kiểu xem (lưới/danh sách) — cùng lý do gộp như `filterChipClass`. */
+  protected viewToggleClass(selected: boolean): string {
+    const shared =
       'rounded-base border border-default p-2 focus-visible:outline-2 focus-visible:outline-brand-700';
-    return dangChon ? `${chung} bg-brand text-white` : `${chung} text-body`;
+    return selected ? `${shared} bg-brand text-white` : `${shared} text-body`;
   }
 
-  /** Nút số trang — cùng lý do gộp như `classNutLoc`. */
-  protected classNutTrang(dangChon: boolean): string {
-    const chung = 'h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold';
-    return dangChon ? `${chung} bg-brand text-white` : `${chung} text-body`;
+  /** Nút số trang — cùng lý do gộp như `filterChipClass`. */
+  protected pageButtonClass(selected: boolean): string {
+    const shared = 'h-8 min-w-8 rounded-base border border-default px-2 text-xs font-semibold';
+    return selected ? `${shared} bg-brand text-white` : `${shared} text-body`;
   }
 
-  /** Thẻ chọn bộ icon — cùng lý do gộp một chuỗi như `classNutLoc`. */
-  protected classTheBoIcon(dangChon: boolean): string {
-    const chung =
+  /** Thẻ chọn bộ icon — cùng lý do gộp một chuỗi như `filterChipClass`. */
+  protected collectionCardClass(selected: boolean): string {
+    const shared =
       'group rounded-base border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700';
-    return dangChon
-      ? `${chung} border-brand bg-brand-softer`
-      : `${chung} border-default bg-neutral-primary hover:border-brand-subtle`;
+    return selected
+      ? `${shared} border-brand bg-brand-softer`
+      : `${shared} border-default bg-neutral-primary hover:border-brand-subtle`;
   }
 
-  /** Số đếm trong nút lọc — cùng lý do gộp một chuỗi như `classNutLoc`. */
-  protected classDemNutLoc(dangChon: boolean): string {
-    const chung = 'rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs';
-    return dangChon ? `${chung} text-fg-brand` : `${chung} text-body-subtle`;
+  /** Số đếm trong nút lọc — cùng lý do gộp một chuỗi như `filterChipClass`. */
+  protected filterCountClass(selected: boolean): string {
+    const shared = 'rounded-full bg-neutral-primary px-1.5 py-0.5 font-mono text-2xs';
+    return selected ? `${shared} text-fg-brand` : `${shared} text-body-subtle`;
   }
 
   readonly playgroundControls: PlaygroundControl[] = [

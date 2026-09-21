@@ -41,21 +41,21 @@
   >
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Nhãn nhỏ gắn kèm nội dung khác để chỉ trạng thái hoặc phân loại."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nhãn nhỏ gắn kèm nội dung khác để chỉ trạng thái hoặc phân loại."
+  [useWhen]="[
     'Trạng thái ngắn: Mới, Đã nộp, Hết hạn',
     'Đếm số chưa đọc trên icon',
     'Phân loại một mục trong danh sách',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chữ dài hơn hai ba từ',
     'Cần bấm để mở một hành động',
     'Là thông báo độc lập, không gắn với nội dung nào',
   ]"
-  [dungThay]="[
-    { ten: 'Button', duong: '/buttons', vi: 'cần bấm để làm gì đó' },
-    { ten: 'Alert', duong: '/alerts', vi: 'thông báo độc lập' },
+  [alternatives]="[
+    { label: 'Button', route: '/buttons', reason: 'cần bấm để làm gì đó' },
+    { label: 'Alert', route: '/alerts', reason: 'thông báo độc lập' },
   ]"
 />
 

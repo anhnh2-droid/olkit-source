@@ -3,6 +3,7 @@
   <input
     #nativeInput
     [id]="inputId()"
+    [attr.aria-label]="ariaLabel() || null"
     type="checkbox"
     [ngModel]="checked()"
     (ngModelChange)="onModelChange($event)"
@@ -56,6 +57,7 @@
     <input
       #nativeInput
       [id]="inputId()"
+      [attr.aria-label]="ariaLabel() || null"
       type="checkbox"
       [ngModel]="checked()"
       (ngModelChange)="onModelChange($event)"
@@ -122,6 +124,7 @@
     <input
       #nativeInput
       [id]="inputId()"
+      [attr.aria-label]="ariaLabel() || null"
       type="checkbox"
       [ngModel]="checked()"
       (ngModelChange)="onModelChange($event)"

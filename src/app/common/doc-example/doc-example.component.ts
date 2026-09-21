@@ -42,9 +42,9 @@ export class DocExampleComponent {
    * ba khối `<button>` giống hệt nhau chỉ khác tên và icon.
    */
   readonly viewportModes = [
-    { ma: 'desktop' as const, nhan: 'Desktop (100%)', icon: 'solar:laptop-minimalistic-linear' },
-    { ma: 'tablet' as const, nhan: 'Tablet (768px)', icon: 'solar:tablet-linear' },
-    { ma: 'mobile' as const, nhan: 'Mobile (375px)', icon: 'solar:smartphone-linear' },
+    { mode: 'desktop' as const, label: 'Desktop (100%)', icon: 'solar:laptop-minimalistic-linear' },
+    { mode: 'tablet' as const, label: 'Tablet (768px)', icon: 'solar:tablet-linear' },
+    { mode: 'mobile' as const, label: 'Mobile (375px)', icon: 'solar:smartphone-linear' },
   ];
 
   /**
@@ -59,7 +59,7 @@ export class DocExampleComponent {
    * `<iframe>` rộng đúng 375/768px kèm chính stylesheet của trang. Iframe có
    * viewport riêng nên media query chạy đúng.
    */
-  readonly khungNoiDung = viewChild<ElementRef<HTMLElement>>('khungNoiDung');
+  readonly contentFrame = viewChild<ElementRef<HTMLElement>>('contentFrame');
 
   /** HTML đổ vào iframe; rỗng nghĩa là đang ở chế độ Desktop (không dùng iframe). */
   readonly srcdoc = signal<string>('');
@@ -71,7 +71,7 @@ export class DocExampleComponent {
    * nhúng thẳng `<style>` — lượt đo đầu chỉ lấy `<link>` nên iframe có **0
    * stylesheet**, media query không kích hoạt và card vẫn `flex-direction: row`.
    */
-  private cssCuaTrang(): string {
+  private pageStylesheets(): string {
     const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map(
       (l) => `<link rel="stylesheet" href="${l.href}">`,
     );
@@ -82,33 +82,33 @@ export class DocExampleComponent {
   }
 
   /** Dựng lại srcdoc từ nội dung đang render. */
-  private dungSrcdoc(): void {
-    const el = this.khungNoiDung()?.nativeElement;
+  private buildSrcdoc(): void {
+    const el = this.contentFrame()?.nativeElement;
     if (!el || this.viewport() === 'desktop') {
       this.srcdoc.set('');
       return;
     }
-    const toi = this.previewDark() ? ' class="dark"' : '';
-    const doc =
-      `<!doctype html><html${toi}><head><meta charset="utf-8">${this.cssCuaTrang()}` +
+    const darkAttr = this.previewDark() ? ' class="dark"' : '';
+    const srcdocHtml =
+      `<!doctype html><html${darkAttr}><head><meta charset="utf-8">${this.pageStylesheets()}` +
       `<style>body{margin:0;padding:16px;background:transparent}</style></head>` +
       `<body>${el.innerHTML}</body></html>`;
 
     // Cờ để template vẽ thẻ <iframe>; nội dung KHÔNG đi qua binding.
-    this.srcdoc.set(doc);
+    this.srcdoc.set(srcdocHtml);
 
     // Angular sanitize `[srcdoc]` và **lọc sạch cả `<link>` lẫn `<style>`** —
     // đo được srcdoc dài 1459 ký tự mà 0 thẻ link, 0 thẻ style, nên iframe có 0
     // stylesheet và media query không kích hoạt. Ghi thẳng vào thuộc tính DOM
     // sau khi template đã vẽ xong thẻ.
     setTimeout(() => {
-      const fr = this.khungIframe()?.nativeElement;
-      if (fr) fr.srcdoc = doc;
+      const fr = this.previewIframe()?.nativeElement;
+      if (fr) fr.srcdoc = srcdocHtml;
     }, 0);
   }
 
   /** Thẻ iframe, để ghi `srcdoc` thẳng vào DOM (bỏ qua sanitizer). */
-  readonly khungIframe = viewChild<ElementRef<HTMLIFrameElement>>('khungIframe');
+  readonly previewIframe = viewChild<ElementRef<HTMLIFrameElement>>('previewIframe');
   readonly showCode = signal<boolean>(false);
   readonly activeTab = signal<'html' | 'ts'>('html');
   readonly copied = signal<boolean>(false);
@@ -135,15 +135,15 @@ export class DocExampleComponent {
     // `bg-neutral-primary` bên trong một `.dark` cục bộ vẫn ra màu sáng.
     // Đo DOM xác nhận: cùng phần tử, `--bg-primary` ra #030712 mà
     // `--color-neutral-primary` vẫn #ffffff.
-    const toi = this.previewDark() ? ' dark rounded-base p-4' : '';
+    const darkClass = this.previewDark() ? ' dark rounded-base p-4' : '';
 
     if (mode === 'mobile') {
-      return `@container max-w-[375px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
+      return `@container max-w-[375px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${darkClass}`;
     }
     if (mode === 'tablet') {
-      return `@container max-w-[768px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${toi}`;
+      return `@container max-w-[768px] mx-auto p-4 rounded-lg border border-default shadow-md bg-neutral-secondary transition-all duration-300${darkClass}`;
     }
-    return `@container w-full transition-all duration-300${toi}`;
+    return `@container w-full transition-all duration-300${darkClass}`;
   });
 
   /**
@@ -154,8 +154,8 @@ export class DocExampleComponent {
    * là tên class ghép động, Tailwind không sinh luật nào cho nó.
    */
   readonly previewStyle = computed<Record<string, string>>(() => {
-    const rong: Record<string, string> = {};
-    if (!this.previewDark()) return rong;
+    const empty: Record<string, string> = {};
+    if (!this.previewDark()) return empty;
     return { 'background-color': 'var(--bg-primary)', color: 'var(--text-heading)' };
   });
 
@@ -166,7 +166,7 @@ export class DocExampleComponent {
   setViewport(mode: 'desktop' | 'tablet' | 'mobile'): void {
     this.viewport.set(mode);
     // Chờ Angular vẽ xong khung mới chụp nội dung.
-    setTimeout(() => this.dungSrcdoc(), 0);
+    setTimeout(() => this.buildSrcdoc(), 0);
   }
 
   readonly effectiveTsCode = computed<string>(() => {

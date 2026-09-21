@@ -66,21 +66,21 @@
   </ol-list-group>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Danh sách các mục ngang hàng, mỗi mục một dòng."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Danh sách các mục ngang hàng, mỗi mục một dòng."
+  [useWhen]="[
     'Danh sách gọn: chương, mục lục, cài đặt',
     'Mỗi mục chỉ cần một hai dòng chữ',
     'Mục có thể bấm để đi tới hoặc chọn',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Mỗi mục có ảnh và nhiều thông tin',
     'Cần so sánh nhiều thuộc tính giữa các mục',
     'Danh sách rất dài cần phân trang',
   ]"
-  [dungThay]="[
-    { ten: 'Card', duong: '/card', vi: 'mục có ảnh và mô tả' },
-    { ten: 'Table', duong: '/table', vi: 'so sánh nhiều cột' },
+  [alternatives]="[
+    { label: 'Card', route: '/card', reason: 'mục có ảnh và mô tả' },
+    { label: 'Table', route: '/table', reason: 'so sánh nhiều cột' },
   ]"
 />
 
@@ -374,7 +374,7 @@
 >
   <div class="w-full max-w-xl">
     <ol-list-group type="card">
-      @for (item of khoaHocNoiBat; track item.id) {
+      @for (item of featuredCourses; track item.id) {
         <ol-list-group-item>
           <div class="flex w-full items-center gap-4">
             <ol-icon-shape [icon]="item.icon" color="brand" size="base" />
@@ -398,14 +398,14 @@
 >
   <div class="w-full max-w-lg">
     <ol-list-group>
-      @for (goi of goiHoc; track goi.id) {
+      @for (plan of pricingPlans; track plan.id) {
         <ol-list-group-item>
           <div class="flex w-full items-center justify-between gap-4">
             <div>
-              <div class="font-medium text-heading">{{ goi.ten }}</div>
-              <div class="text-xs text-body-subtle">{{ goi.mo }}</div>
+              <div class="font-medium text-heading">{{ plan.name }}</div>
+              <div class="text-xs text-body-subtle">{{ plan.description }}</div>
             </div>
-            <span class="shrink-0 font-semibold text-heading">{{ goi.gia }}</span>
+            <span class="shrink-0 font-semibold text-heading">{{ plan.price }}</span>
           </div>
         </ol-list-group-item>
       }

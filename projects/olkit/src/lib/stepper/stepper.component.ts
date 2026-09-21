@@ -47,27 +47,27 @@ export class OlStepper {
    * Nhãn gồm số thứ tự + tiêu đề (nếu có) + trạng thái, để người dùng trình
    * đọc màn hình biết đang ở đâu mà không phải đoán từ icon.
    */
-  nhanBuoc(i: number): string {
+  stepAriaLabel(i: number): string {
     const step = this.steps()[i];
-    const tieuDe = step?.title?.() ?? '';
-    const phan = [`Bước ${i + 1}`];
-    if (tieuDe) phan.push(tieuDe);
+    const title = step?.title?.() ?? '';
+    const parts = [`Bước ${i + 1}`];
+    if (title) parts.push(title);
 
     switch (step?.effectiveState?.()) {
       case 'completed':
-        phan.push('đã hoàn thành');
+        parts.push('đã hoàn thành');
         break;
       case 'active':
-        phan.push('đang thực hiện');
+        parts.push('đang thực hiện');
         break;
       case 'error':
-        phan.push('có lỗi');
+        parts.push('có lỗi');
         break;
       case 'disabled':
-        phan.push('chưa mở');
+        parts.push('chưa mở');
         break;
     }
-    return phan.join(' — ');
+    return parts.join(' — ');
   }
 
   readonly variant = input<StepperVariant>('default');

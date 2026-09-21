@@ -21,74 +21,74 @@ import type { OlTreeNode } from './tree.types';
  *     đồng thời tính là bấm chọn cả mục.
  */
 describe('OlTreeNodeItem', () => {
-  const nut = (p: Partial<OlTreeNode> = {}): OlTreeNode => ({
+  const makeNode = (p: Partial<OlTreeNode> = {}): OlTreeNode => ({
     id: 'n1',
     label: 'Chương 1',
     ...p,
   });
 
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlTreeNodeItem);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('bấm nút thường thì phát nodeClick kèm đúng dữ liệu', () => {
-    const n = nut();
-    const f = dung({ node: n });
-    let ra: OlTreeNode | null = null;
-    f.componentInstance.nodeClick.subscribe((x) => (ra = x));
+    const n = makeNode();
+    const f = build({ node: n });
+    let emitted: OlTreeNode | null = null;
+    f.componentInstance.nodeClick.subscribe((x) => (emitted = x));
     f.componentInstance.handleClick();
-    expect(ra).toBe(n);
+    expect(emitted).toBe(n);
   });
 
   it('nút bị khoá thì NUỐT nodeClick', () => {
-    const f = dung({ node: nut({ disabled: true }) });
-    let dem = 0;
-    f.componentInstance.nodeClick.subscribe(() => dem++);
+    const f = build({ node: makeNode({ disabled: true }) });
+    let count = 0;
+    f.componentInstance.nodeClick.subscribe(() => count++);
     f.componentInstance.handleClick();
-    expect(dem).toBe(0);
+    expect(count).toBe(0);
   });
 
   it('nút khoá VẪN gập/mở được — xem nhánh con không phải chọn', () => {
-    const f = dung({ node: nut({ disabled: true }) });
-    let dem = 0;
-    f.componentInstance.toggleExpand.subscribe(() => dem++);
+    const f = build({ node: makeNode({ disabled: true }) });
+    let count = 0;
+    f.componentInstance.toggleExpand.subscribe(() => count++);
     f.componentInstance.handleToggle(new MouseEvent('click'));
-    expect(dem).toBe(1);
+    expect(count).toBe(1);
   });
 
   it('bấm mũi tên gập/mở KHÔNG lan ra thành bấm chọn cả mục', () => {
-    const f = dung({ node: nut() });
+    const f = build({ node: makeNode() });
     const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
-    let daChan = false;
-    ev.stopPropagation = () => (daChan = true);
+    let stopped = false;
+    ev.stopPropagation = () => (stopped = true);
     f.componentInstance.handleToggle(ev);
-    expect(daChan).toBe(true);
+    expect(stopped).toBe(true);
   });
 
   it('nodeCheck mang cả nút lẫn trạng thái đánh dấu', () => {
-    const n = nut();
-    const f = dung({ node: n, checkable: true });
-    let ra: { node: OlTreeNode; checked: boolean } | null = null;
-    f.componentInstance.nodeCheck.subscribe((x) => (ra = x));
+    const n = makeNode();
+    const f = build({ node: n, checkable: true });
+    let emitted: { node: OlTreeNode; checked: boolean } | null = null;
+    f.componentInstance.nodeCheck.subscribe((x) => (emitted = x));
     f.componentInstance.handleCheck(true);
-    expect(ra).toEqual({ node: n, checked: true });
+    expect(emitted).toEqual({ node: n, checked: true });
   });
 
   it('nút khoá tô mờ và không bấm được; nút thường thì không', () => {
     // Class trạng thái nằm ở div HÀNG NÚT, không phải thẻ gốc: gốc chỉ là vỏ
     // `select-none py-0.5`. Lấy `firstElementChild` là trượt một tầng.
     const cls = (n: OlTreeNode) => {
-      const el = dung({ node: n }).nativeElement as HTMLElement;
+      const el = build({ node: n }).nativeElement as HTMLElement;
       return [...(el.querySelector('[tabindex]')?.classList ?? [])];
     };
-    expect(cls(nut({ disabled: true }))).toContain('cursor-not-allowed');
+    expect(cls(makeNode({ disabled: true }))).toContain('cursor-not-allowed');
     // ĐỐI CHỨNG DƯƠNG: nút thường vẫn render và KHÔNG mang class đó
-    const thuong = cls(nut());
-    expect(thuong.length).toBeGreaterThan(0);
-    expect(thuong).not.toContain('cursor-not-allowed');
+    const normalCls = cls(makeNode());
+    expect(normalCls.length).toBeGreaterThan(0);
+    expect(normalCls).not.toContain('cursor-not-allowed');
   });
 
   /**
@@ -97,21 +97,21 @@ describe('OlTreeNodeItem', () => {
    * `padding-left` — sai giả định, không phải mã thiếu.
    */
   it('level truyền xuống con tăng đúng một cấp', () => {
-    const con = nut({ id: 'c1', label: 'Bài 1' });
-    const f = dung({ node: nut({ children: [con], expanded: true }), level: 2 });
-    const cac = f.debugElement.nativeElement.querySelectorAll('ol-tree-node');
-    expect(cac.length).toBeGreaterThan(0);
+    const childNode = makeNode({ id: 'c1', label: 'Bài 1' });
+    const f = build({ node: makeNode({ children: [childNode], expanded: true }), level: 2 });
+    const childEls = f.debugElement.nativeElement.querySelectorAll('ol-tree-node');
+    expect(childEls.length).toBeGreaterThan(0);
   });
 
   it('checkable=false thì không render ô đánh dấu', () => {
-    const co = (
-      dung({ node: nut(), checkable: true }).nativeElement as HTMLElement
+    const withBox = (
+      build({ node: makeNode(), checkable: true }).nativeElement as HTMLElement
     ).querySelectorAll('input[type=checkbox]').length;
-    const khong = (
-      dung({ node: nut(), checkable: false }).nativeElement as HTMLElement
+    const withoutBox = (
+      build({ node: makeNode(), checkable: false }).nativeElement as HTMLElement
     ).querySelectorAll('input[type=checkbox]').length;
-    expect(co).toBeGreaterThan(0);
-    expect(khong).toBe(0);
+    expect(withBox).toBeGreaterThan(0);
+    expect(withoutBox).toBe(0);
   });
   /**
    * Nút cha có con chọn một phần phải hiện dấu gạch. `tree.component.ts` đặt
@@ -119,62 +119,70 @@ describe('OlTreeNodeItem', () => {
    * về false — hiện y như chưa chọn gì. Đo /tree ngày 2026-09-15: nút "Toán học
    * 12 — Học kỳ I" trống trong khi con "Chuyên đề 1" đã chọn.
    */
-  const oCua = (f: ReturnType<typeof dung>) =>
+  const boxOf = (f: ReturnType<typeof build>) =>
     (f.nativeElement as HTMLElement).querySelector('input[type=checkbox]') as HTMLInputElement;
 
   /** Tên các icon đang vẽ trong ô — thứ người dùng thật sự nhìn thấy. */
-  const veIcon = (f: ReturnType<typeof dung>) => {
-    const ve = [...(f.nativeElement as HTMLElement).querySelectorAll('div')].find((d) =>
+  const drawnIconNames = (f: ReturnType<typeof build>) => {
+    const iconBox = [...(f.nativeElement as HTMLElement).querySelectorAll('div')].find((d) =>
       /w-4|w-5/.test(d.className),
     );
-    return [...(ve?.querySelectorAll('ol-icon') ?? [])].map((x) => x.getAttribute('name'));
+    return [...(iconBox?.querySelectorAll('ol-icon') ?? [])].map((x) => x.getAttribute('name'));
   };
 
-  const conVoi = (chon: boolean[]) =>
-    chon.map((s, i) => nut({ id: `c${i}`, label: `Bài ${i}`, selected: s }));
+  const childrenSelected = (selectedFlags: boolean[]) =>
+    selectedFlags.map((s, i) => makeNode({ id: `c${i}`, label: `Bài ${i}`, selected: s }));
 
   it('con chọn một phần thì cha là indeterminate', () => {
-    const f = dung({ node: nut({ children: conVoi([true, false, false]) }), checkable: true });
-    expect(oCua(f).indeterminate).toBe(true);
-    expect(oCua(f).checked).toBe(false);
+    const f = build({
+      node: makeNode({ children: childrenSelected([true, false, false]) }),
+      checkable: true,
+    });
+    expect(boxOf(f).indeterminate).toBe(true);
+    expect(boxOf(f).checked).toBe(false);
   });
 
   it('ĐỐI CHỨNG ÂM: không con nào chọn, hoặc chọn hết, thì KHÔNG indeterminate', () => {
     // Thiếu mục này thì một cài đặt "hễ có con là gạch" cũng làm mục trên xanh.
-    const khong = dung({ node: nut({ children: conVoi([false, false]) }), checkable: true });
-    expect(oCua(khong).indeterminate).toBe(false);
-
-    const het = dung({
-      node: nut({ selected: true, children: conVoi([true, true]) }),
+    const noneChosen = build({
+      node: makeNode({ children: childrenSelected([false, false]) }),
       checkable: true,
     });
-    expect(oCua(het).indeterminate).toBe(false);
+    expect(boxOf(noneChosen).indeterminate).toBe(false);
+
+    const allChosen = build({
+      node: makeNode({ selected: true, children: childrenSelected([true, true]) }),
+      checkable: true,
+    });
+    expect(boxOf(allChosen).indeterminate).toBe(false);
     // Kiểm HÌNH VẼ chứ không phải `input.checked`: `ol-checkbox` đẩy giá trị
     // xuống input `sr-only` qua `[ngModel]`, và trong TestBed nó chưa kịp
     // đồng bộ sau detectChanges (đo được false dù icon đã là "check"). Ở trình
     // duyệt thật thì khớp — đo /checkbox-radio: 14/14 ô không lệch.
-    expect(veIcon(het)).toEqual(['check']);
+    expect(drawnIconNames(allChosen)).toEqual(['check']);
   });
 
   it('nút lá (không con) không bao giờ indeterminate', () => {
     for (const s of [true, false]) {
-      expect(oCua(dung({ node: nut({ selected: s }), checkable: true })).indeterminate).toBe(false);
+      expect(boxOf(build({ node: makeNode({ selected: s }), checkable: true })).indeterminate).toBe(
+        false,
+      );
     }
   });
 
   it('đếm đệ quy: cháu chọn mà con chưa thì cha vẫn là gạch', () => {
     // Đếm nông (chỉ con trực tiếp) sẽ trả false ở đây — cả hai con đều
     // selected=false — và mục này là cái duy nhất phân biệt hai cách đếm.
-    const con = nut({
+    const childNode = makeNode({
       id: 'c0',
       label: 'Chương',
       selected: false,
-      children: conVoi([true, false]),
+      children: childrenSelected([true, false]),
     });
-    const f = dung({
-      node: nut({ children: [con, nut({ id: 'c9', selected: false })] }),
+    const f = build({
+      node: makeNode({ children: [childNode, makeNode({ id: 'c9', selected: false })] }),
       checkable: true,
     });
-    expect(oCua(f).indeterminate).toBe(true);
+    expect(boxOf(f).indeterminate).toBe(true);
   });
 });

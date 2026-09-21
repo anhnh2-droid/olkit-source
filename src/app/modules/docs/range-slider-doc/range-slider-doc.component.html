@@ -37,21 +37,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Thanh trượt chọn giá trị trong một khoảng liên tục."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Thanh trượt chọn giá trị trong một khoảng liên tục."
+  [useWhen]="[
     'Âm lượng, độ khó, mức giá — giá trị tương đối',
     'Người dùng cần thấy ngay kết quả khi kéo',
     'Giá trị chính xác không quan trọng bằng cảm giác',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Cần nhập chính xác một con số',
     'Khoảng giá trị quá rộng, kéo không tới',
     'Chỉ có vài mức rời rạc',
   ]"
-  [dungThay]="[
-    { ten: 'Input', duong: '/forms', vi: 'cần con số chính xác' },
-    { ten: 'Rating', duong: '/rating', vi: 'vài mức rời rạc' },
+  [alternatives]="[
+    { label: 'Input', route: '/forms', reason: 'cần con số chính xác' },
+    { label: 'Rating', route: '/rating', reason: 'vài mức rời rạc' },
   ]"
 />
 

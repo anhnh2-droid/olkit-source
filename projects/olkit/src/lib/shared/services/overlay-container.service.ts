@@ -39,7 +39,7 @@ export class OlOverlayContainer {
    * `--z-toast: 100`), nên lớp nổi trong container luôn phủ mọi thứ vẽ theo
    * thang đó. Cùng mốc CDK và PrimeNG dùng.
    */
-  private zHienTai = 1000;
+  private currentZ = 1000;
 
   /** Container chung, tạo một lần rồi dùng lại. */
   getContainer(): HTMLElement {
@@ -60,34 +60,51 @@ export class OlOverlayContainer {
    * Cấp z-index cho một lớp vừa mở. Mỗi lần gọi trả số LỚN HƠN lần trước —
    * lớp mở sau luôn nằm trên, kể cả khi mở modal trong modal.
    */
+  nextZIndex(): number {
+    return ++this.currentZ;
+  }
+
+  /**
+   * @deprecated Dùng `nextZIndex()`. Giữ lại vì đã publish trong
+   * `@edmicro/olkit@1.1.1` — bỏ phương thức công khai là breaking change.
+   */
   capZIndex(): number {
-    return ++this.zHienTai;
+    return this.nextZIndex();
   }
 
   /**
    * Chuyển một phần tử vào container và cấp z-index.
    * Trả về hàm hoàn tác — gọi khi lớp đóng để trả phần tử về chỗ cũ.
    */
-  gan(el: HTMLElement): () => void {
-    const chaCu = el.parentElement;
-    const anhEmSau = el.nextSibling;
+  attach(el: HTMLElement): () => void {
+    const prevParent = el.parentElement;
+    const nextSibling = el.nextSibling;
 
     const container = this.getContainer();
     el.style.pointerEvents = 'auto';
-    el.style.zIndex = String(this.capZIndex());
+    el.style.zIndex = String(this.nextZIndex());
     container.appendChild(el);
 
     return () => {
       // Trả về ĐÚNG vị trí cũ, không chỉ `appendChild` vào cha — thứ tự anh em
       // ảnh hưởng tới `:first-child`/`:last-child` và thứ tự tab.
-      if (!chaCu) {
+      if (!prevParent) {
         el.remove();
         return;
       }
-      if (anhEmSau && anhEmSau.parentNode === chaCu) chaCu.insertBefore(el, anhEmSau);
-      else chaCu.appendChild(el);
+      if (nextSibling && nextSibling.parentNode === prevParent)
+        prevParent.insertBefore(el, nextSibling);
+      else prevParent.appendChild(el);
       el.style.pointerEvents = '';
       el.style.zIndex = '';
     };
+  }
+
+  /**
+   * @deprecated Dùng `attach()`. Giữ lại vì đã publish trong
+   * `@edmicro/olkit@1.1.1` — bỏ phương thức công khai là breaking change.
+   */
+  gan(el: HTMLElement): () => void {
+    return this.attach(el);
   }
 }

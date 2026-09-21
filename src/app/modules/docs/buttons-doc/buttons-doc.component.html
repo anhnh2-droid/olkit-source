@@ -83,22 +83,22 @@
   </ol-button>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Nút bấm để thực hiện một hành động — không phải để đi tới trang khác."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nút bấm để thực hiện một hành động — không phải để đi tới trang khác."
+  [useWhen]="[
     'Gửi biểu mẫu, lưu, xoá, mở hộp thoại',
     'Hành động xảy ra ngay trên trang hiện tại',
     'Cần nhấn mạnh hành động chính bằng màu brand',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Thực chất là điều hướng sang trang khác',
     'Có quá ba nút chính cạnh nhau trên một vùng',
     'Chỉ để chuyển trạng thái bật/tắt',
   ]"
-  [dungThay]="[
-    { ten: 'Breadcrumb', duong: '/breadcrumb', vi: 'điều hướng theo cấp' },
-    { ten: 'Toggle', duong: '/toggle', vi: 'bật/tắt một trạng thái' },
-    { ten: 'Button group', duong: '/button-group', vi: 'nhóm nút liên quan dính liền' },
+  [alternatives]="[
+    { label: 'Breadcrumb', route: '/breadcrumb', reason: 'điều hướng theo cấp' },
+    { label: 'Toggle', route: '/toggle', reason: 'bật/tắt một trạng thái' },
+    { label: 'Button group', route: '/button-group', reason: 'nhóm nút liên quan dính liền' },
   ]"
 />
 

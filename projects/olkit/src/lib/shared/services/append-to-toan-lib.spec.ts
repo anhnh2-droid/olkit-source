@@ -65,8 +65,8 @@ describe('appendTo — toàn bộ component có lớp nổi', () => {
   });
 
   it('CẢ BẢY component đều nhận input appendTo', () => {
-    const thieu = CAN_APPEND_TO.filter(([, t]) => !coInput(t, 'appendTo')).map(([n]) => n);
-    expect(thieu).toEqual([]);
+    const missing = CAN_APPEND_TO.filter(([, t]) => !coInput(t, 'appendTo')).map(([n]) => n);
+    expect(missing).toEqual([]);
   });
 
   /**

@@ -32,7 +32,7 @@ describe('OlDeviceMockup', () => {
     for (const device of ['browser', 'iphone', 'tablet'] as DeviceType[]) {
       setInputs({ device });
       // khung ngoài cùng luôn là đúng một phần tử con của host
-      expect({ device, soKhung: el.children.length }).toEqual({ device, soKhung: 1 });
+      expect({ device, frameCount: el.children.length }).toEqual({ device, frameCount: 1 });
     }
   });
 
@@ -45,7 +45,7 @@ describe('OlDeviceMockup', () => {
           c,
         ),
       );
-      expect({ device, mauTho: rawColors }).toEqual({ device, mauTho: [] });
+      expect({ device, rawColorNames: rawColors }).toEqual({ device, rawColorNames: [] });
     }
   });
 
@@ -87,8 +87,8 @@ describe('OlDeviceMockup', () => {
       const host = TestBed.createComponent(HostComponent);
       host.componentInstance.device = device;
       host.detectChanges();
-      const noiDung = (host.nativeElement as HTMLElement).querySelectorAll('.noi-dung');
-      expect({ device, so: noiDung.length }).toEqual({ device, so: 1 });
+      const slottedEls = (host.nativeElement as HTMLElement).querySelectorAll('.noi-dung');
+      expect({ device, count: slottedEls.length }).toEqual({ device, count: 1 });
     }
   });
 });

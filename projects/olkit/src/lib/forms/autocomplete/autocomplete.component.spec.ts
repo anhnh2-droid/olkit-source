@@ -48,7 +48,7 @@ describe('OlAutocomplete — viền loại trừ theo state và trạng thái m�
   for (const [state, expected] of Object.entries(EXPECTED) as [AutocompleteState, string][]) {
     it(`state=${state} (đóng) mang đúng MỘT class viền: ${expected}`, () => {
       setInputs({ state: state });
-      expect({ state, vien: currentBorders() }).toEqual({ state, vien: [expected] });
+      expect({ state, borders: currentBorders() }).toEqual({ state, borders: [expected] });
     });
   }
 
@@ -68,10 +68,10 @@ describe('OlAutocomplete — viền loại trừ theo state và trạng thái m�
         fixture.componentInstance.isOpen.set(open);
         fixture.detectChanges();
 
-        expect({ state, open, soVien: currentBorders().length }).toEqual({
+        expect({ state, open, borderCount: currentBorders().length }).toEqual({
           state,
           open,
-          soVien: 1,
+          borderCount: 1,
         });
       }
     }
@@ -95,41 +95,41 @@ describe('OlAutocomplete — groupBy gom nhóm gợi ý', () => {
     { label: 'Văn 11', mon: 'Ngữ văn' },
   ];
 
-  const dung = (dat: Record<string, unknown>) => {
+  const build = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlAutocomplete);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f;
   };
 
   it('không đặt groupBy thì một nhóm rỗng tên, giữ nguyên danh sách phẳng', () => {
-    const nhom = dung({ options: DATA }).componentInstance.groupedOptions();
-    expect(nhom.length).toBe(1);
-    expect(nhom[0].ten).toBe('');
-    expect(nhom[0].items.length).toBe(4);
+    const groups = build({ options: DATA }).componentInstance.groupedOptions();
+    expect(groups.length).toBe(1);
+    expect(groups[0].name).toBe('');
+    expect(groups[0].items.length).toBe(4);
   });
 
   it('đặt groupBy thì gom theo giá trị khoá đó', () => {
-    const nhom = dung({ options: DATA, groupBy: 'mon' }).componentInstance.groupedOptions();
-    expect(nhom.map((g) => g.ten)).toEqual(['Toán', 'Ngữ văn']);
-    expect(nhom.map((g) => g.items.length)).toEqual([2, 2]);
+    const groups = build({ options: DATA, groupBy: 'mon' }).componentInstance.groupedOptions();
+    expect(groups.map((g) => g.name)).toEqual(['Toán', 'Ngữ văn']);
+    expect(groups.map((g) => g.items.length)).toEqual([2, 2]);
   });
 
   it('nhóm theo THỨ TỰ xuất hiện đầu tiên, không sắp xếp lại', () => {
-    const dao = [DATA[1], DATA[0], DATA[3]];
-    const nhom = dung({ options: dao, groupBy: 'mon' }).componentInstance.groupedOptions();
+    const reordered = [DATA[1], DATA[0], DATA[3]];
+    const groups = build({ options: reordered, groupBy: 'mon' }).componentInstance.groupedOptions();
     // "Ngữ văn" đứng trước vì xuất hiện trước, dù xếp chữ cái thì "Toán" sau
-    expect(nhom.map((g) => g.ten)).toEqual(['Ngữ văn', 'Toán']);
+    expect(groups.map((g) => g.name)).toEqual(['Ngữ văn', 'Toán']);
   });
 
   it('lọc theo chữ vẫn chạy, nhóm rỗng thì biến mất', () => {
-    const f = dung({ options: DATA, groupBy: 'mon' });
+    const f = build({ options: DATA, groupBy: 'mon' });
     f.componentInstance.searchQuery.set('Toán 1');
     f.detectChanges();
-    const nhom = f.componentInstance.groupedOptions();
+    const groups = f.componentInstance.groupedOptions();
     // ĐỐI CHỨNG DƯƠNG: vẫn còn nhóm Toán với 2 mục
-    expect(nhom.map((g) => g.ten)).toEqual(['Toán']);
-    expect(nhom[0].items.length).toBe(2);
+    expect(groups.map((g) => g.name)).toEqual(['Toán']);
+    expect(groups[0].items.length).toBe(2);
   });
 });
 
@@ -153,10 +153,10 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
     fixture.detectChanges();
   });
 
-  const cum = () => el.querySelector('div.w-7');
+  const controlSlot = () => el.querySelector('div.w-7');
 
   it('rỗng: chỉ có chevron-down', () => {
-    const c = cum();
+    const c = controlSlot();
     expect(c).toBeTruthy();
     expect(c!.children.length).toBe(1);
     expect(c!.querySelector('ol-icon')?.getAttribute('name')).toBe('chevron-down');
@@ -166,7 +166,7 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
   it('đang tải: chỉ có spinner, KHÔNG có chevron', () => {
     fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
-    const c = cum()!;
+    const c = controlSlot()!;
     expect(c.children.length).toBe(1);
     expect(c.querySelector('ol-spinner')).toBeTruthy();
     expect(c.querySelector('ol-icon[name="chevron-down"]')).toBeNull();
@@ -175,7 +175,7 @@ describe('OlAutocomplete — cụm điều khiển một ô', () => {
   it('có giá trị: chỉ có nút xoá, KHÔNG có chevron', () => {
     fixture.componentRef.setInput('value', { id: 1, label: 'Toán' });
     fixture.detectChanges();
-    const c = cum()!;
+    const c = controlSlot()!;
     expect(c.children.length).toBe(1);
     expect(c.querySelector('button[aria-label="Xoá toàn bộ lựa chọn"]')).toBeTruthy();
     expect(c.querySelector('ol-icon[name="chevron-down"]')).toBeNull();

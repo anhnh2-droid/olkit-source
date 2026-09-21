@@ -10,8 +10,8 @@ export const routes: Routes = [
       {
         path: 'bat-dau',
         loadComponent: () =>
-          import('./modules/docs/bat-dau-doc/bat-dau-doc.component').then(
-            (m) => m.BatDauDocComponent,
+          import('./modules/docs/getting-started-doc/getting-started-doc.component').then(
+            (m) => m.GettingStartedDocComponent,
           ),
       },
       {

@@ -27,6 +27,7 @@
 
   <input
     [id]="inputId()"
+    [attr.aria-label]="ariaLabel() || null"
     type="checkbox"
     [ngModel]="checked()"
     (ngModelChange)="onModelChange($event)"

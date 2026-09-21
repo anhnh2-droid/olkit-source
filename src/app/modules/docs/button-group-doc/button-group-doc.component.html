@@ -36,22 +36,22 @@
   </ol-button-group>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Nhóm nút dính liền nhau, cùng thuộc một nhóm hành động."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Nhóm nút dính liền nhau, cùng thuộc một nhóm hành động."
+  [useWhen]="[
     'Các lựa chọn loại trừ nhau: căn trái/giữa/phải',
     'Nút trước/sau, tăng/giảm',
     'Muốn tiết kiệm chỗ so với các nút rời',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Các nút không liên quan tới nhau',
     'Có một hành động chính cần nhấn mạnh',
     'Nhiều hơn năm nút — khó quét mắt',
   ]"
-  [dungThay]="[
-    { ten: 'Button', duong: '/buttons', vi: 'các nút rời, không cùng nhóm' },
-    { ten: 'Tabs', duong: '/tabs', vi: 'chuyển nhóm nội dung' },
-    { ten: 'Toggle', duong: '/toggle', vi: 'bật/tắt một trạng thái' },
+  [alternatives]="[
+    { label: 'Button', route: '/buttons', reason: 'các nút rời, không cùng nhóm' },
+    { label: 'Tabs', route: '/tabs', reason: 'chuyển nhóm nội dung' },
+    { label: 'Toggle', route: '/toggle', reason: 'bật/tắt một trạng thái' },
   ]"
 />
 

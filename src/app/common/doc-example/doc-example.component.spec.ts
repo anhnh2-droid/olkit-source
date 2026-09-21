@@ -19,7 +19,7 @@ describe('DocExampleComponent', () => {
   };
 
   /** Khung preview là thẻ bọc `<ng-content>`, neo theo lớp `@container`. */
-  const khungPreview = () => el.querySelector('.\\@container') as HTMLElement;
+  const previewFrame = () => el.querySelector('.\\@container') as HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [DocExampleComponent] }).compileComponents();
@@ -50,15 +50,15 @@ describe('DocExampleComponent', () => {
 
   it('viewport đổi bề ngang khung preview', () => {
     setInputs({ title: 'x' });
-    expect([...khungPreview().classList]).toContain('w-full');
+    expect([...previewFrame().classList]).toContain('w-full');
 
     fixture.componentInstance.setViewport('mobile');
     fixture.detectChanges();
-    expect([...khungPreview().classList]).toContain('max-w-[375px]');
+    expect([...previewFrame().classList]).toContain('max-w-[375px]');
 
     fixture.componentInstance.setViewport('tablet');
     fixture.detectChanges();
-    expect([...khungPreview().classList]).toContain('max-w-[768px]');
+    expect([...previewFrame().classList]).toContain('max-w-[768px]');
   });
 
   /**
@@ -68,18 +68,18 @@ describe('DocExampleComponent', () => {
    */
   it('đổi được sáng/tối riêng từng khối, không đụng theme toàn trang', () => {
     setInputs({ title: 'x' });
-    const goc = document.documentElement.className;
+    const originalClass = document.documentElement.className;
 
     expect(fixture.componentInstance.previewDark()).toBe(false);
-    expect([...khungPreview().classList]).not.toContain('dark');
+    expect([...previewFrame().classList]).not.toContain('dark');
 
     fixture.componentInstance.togglePreviewDark();
     fixture.detectChanges();
     expect(fixture.componentInstance.previewDark()).toBe(true);
-    expect([...khungPreview().classList]).toContain('dark');
+    expect([...previewFrame().classList]).toContain('dark');
 
     // theme toàn trang KHÔNG được đổi theo
-    expect(document.documentElement.className).toBe(goc);
+    expect(document.documentElement.className).toBe(originalClass);
   });
 
   /**
@@ -97,7 +97,7 @@ describe('DocExampleComponent', () => {
       'background-color': 'var(--bg-primary)',
       color: 'var(--text-heading)',
     });
-    expect([...khungPreview().classList]).not.toContain('bg-neutral-primary');
+    expect([...previewFrame().classList]).not.toContain('bg-neutral-primary');
   });
 
   /**
@@ -124,10 +124,10 @@ describe('DocExampleComponent', () => {
     fixture.componentInstance.toggleCode();
     fixture.detectChanges();
 
-    const tab = [...el.querySelectorAll('button')]
+    const tabLabels = [...el.querySelectorAll('button')]
       .map((b) => b.textContent?.trim())
       .filter((t) => t === 'HTML' || t === 'TypeScript');
-    expect(tab).toEqual(['HTML']);
+    expect(tabLabels).toEqual(['HTML']);
   });
 
   it('có cả hai thì dựng đủ hai tab', () => {
@@ -135,10 +135,10 @@ describe('DocExampleComponent', () => {
     fixture.componentInstance.toggleCode();
     fixture.detectChanges();
 
-    const tab = [...el.querySelectorAll('button')]
+    const tabLabels = [...el.querySelectorAll('button')]
       .map((b) => b.textContent?.trim())
       .filter((t) => t === 'HTML' || t === 'TypeScript');
-    expect(tab).toEqual(['HTML', 'TypeScript']);
+    expect(tabLabels).toEqual(['HTML', 'TypeScript']);
   });
 
   it('nội dung lồng lọt vào khung preview', async () => {
@@ -152,7 +152,7 @@ describe('DocExampleComponent', () => {
     const host = TestBed.createComponent(Host);
     host.detectChanges();
     const hostEl = host.nativeElement as HTMLElement;
-    const trong = hostEl.querySelector('.\\@container .noi-dung');
-    expect(trong).not.toBeNull();
+    const projected = hostEl.querySelector('.\\@container .noi-dung');
+    expect(projected).not.toBeNull();
   });
 });

@@ -29,23 +29,23 @@ import { OlSelect, SelectOption } from './select.component';
       [options]="opts()"
       [(value)]="val"
       [multiple]="true"
-      [allowCreate]="choTao()"
-      [groupBy]="nhom()"
-      [groupSeparator]="keNgan()"
+      [allowCreate]="allowCreate()"
+      [groupBy]="groupKey()"
+      [groupSeparator]="showSeparator()"
     />
   `,
 })
 class Host {
   opts = signal<SelectOption[]>([
-    { label: 'Toán', value: 'toan', locked: true, nhom: 'Tự nhiên' },
-    { label: 'Vật lí', value: 'li', nhom: 'Tự nhiên' },
-    { label: 'Ngữ văn', value: 'van', nhom: 'Xã hội' },
-    { label: 'Lịch sử', value: 'su', nhom: 'Xã hội' },
+    { label: 'Toán', value: 'toan', locked: true, subjectGroup: 'Tự nhiên' },
+    { label: 'Vật lí', value: 'li', subjectGroup: 'Tự nhiên' },
+    { label: 'Ngữ văn', value: 'van', subjectGroup: 'Xã hội' },
+    { label: 'Lịch sử', value: 'su', subjectGroup: 'Xã hội' },
   ]);
   val = signal<unknown>(['toan', 'li']);
-  choTao = signal(false);
-  nhom = signal('');
-  keNgan = signal(false);
+  allowCreate = signal(false);
+  groupKey = signal('');
+  showSeparator = signal(false);
 }
 
 describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () => {
@@ -75,10 +75,10 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
 
   // ── 3. chip khoá ───────────────────────────────────────────────────
   it('chip khoá KHÔNG có nút gỡ, chip thường thì có', () => {
-    const [khoa, thuong] = chips();
-    expect(khoa.textContent).toContain('Toán');
-    expect(khoa.querySelector('button')).toBeNull();
-    expect(thuong.querySelector('button')).not.toBeNull();
+    const [lockedChip, normalChip] = chips();
+    expect(lockedChip.textContent).toContain('Toán');
+    expect(lockedChip.querySelector('button')).toBeNull();
+    expect(normalChip.querySelector('button')).not.toBeNull();
   });
 
   it('removeValue KHÔNG gỡ được mục khoá', () => {
@@ -126,10 +126,10 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
    * bấm không làm gì còn khó hiểu hơn là không có nút.
    */
   it('chỉ còn mục khoá thì ẩn nút xoá tất cả', () => {
-    expect(cmp.coTheXoa()).toBe(true); // đối chứng dương
+    expect(cmp.hasClearable()).toBe(true); // đối chứng dương
     f.componentInstance.val.set(['toan']);
     f.detectChanges();
-    expect(cmp.coTheXoa()).toBe(false);
+    expect(cmp.hasClearable()).toBe(false);
   });
 
   // ── 4. tạo giá trị mới ─────────────────────────────────────────────
@@ -137,29 +137,29 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
     cmp.mo();
     cmp.onSearchInput('Hoá học');
     f.detectChanges();
-    expect(cmp.coTheTao()).toBe(false);
+    expect(cmp.canCreate()).toBe(false);
   });
 
   it('allowCreate BẬT: gõ tên mới thì cho tạo, gõ tên đã có thì không', () => {
-    f.componentInstance.choTao.set(true);
+    f.componentInstance.allowCreate.set(true);
     f.detectChanges();
     cmp.mo();
 
     cmp.onSearchInput('Hoá học');
-    expect(cmp.coTheTao(), 'tên mới').toBe(true);
+    expect(cmp.canCreate(), 'tên mới').toBe(true);
 
     // Trùng nhãn đã có (không phân biệt hoa thường) -> nên chọn mục đó, không tạo bản trùng
     cmp.onSearchInput('toán');
-    expect(cmp.coTheTao(), 'trùng nhãn, khác hoa thường').toBe(false);
+    expect(cmp.canCreate(), 'trùng nhãn, khác hoa thường').toBe(false);
 
     cmp.onSearchInput('   ');
-    expect(cmp.coTheTao(), 'chỉ khoảng trắng').toBe(false);
+    expect(cmp.canCreate(), 'chỉ khoảng trắng').toBe(false);
   });
 
   it('taoMuc thêm giá trị và phát (added), KHÔNG tự sửa options', () => {
-    f.componentInstance.choTao.set(true);
+    f.componentInstance.allowCreate.set(true);
     f.detectChanges();
-    const truocOpts = f.componentInstance.opts().length;
+    const optsCountBefore = f.componentInstance.opts().length;
 
     cmp.mo();
     cmp.onSearchInput('Hoá học');
@@ -169,11 +169,11 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
 
     expect(f.componentInstance.val()).toEqual(['toan', 'li', 'Hoá học']);
     // `options` thuộc về nơi gọi — component ghi vào là sửa dữ liệu người khác
-    expect(f.componentInstance.opts().length).toBe(truocOpts);
+    expect(f.componentInstance.opts().length).toBe(optsCountBefore);
   });
 
   it('Enter tạo mục khi lọc ra rỗng, nhưng CHỌN mục khi còn mục khớp', () => {
-    f.componentInstance.choTao.set(true);
+    f.componentInstance.allowCreate.set(true);
     f.componentInstance.val.set([]);
     f.detectChanges();
 
@@ -194,16 +194,16 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
   });
 
   // ── 6b. đường ngăn giữa nhóm ───────────────────────────────────────
-  const soDuongNgan = () =>
+  const separatorCount = () =>
     f.nativeElement.querySelectorAll('[role=listbox] .border-t.border-default-subtle').length;
 
   it('groupSeparator TẮT thì không kẻ đường nào', () => {
-    f.componentInstance.nhom.set('nhom');
+    f.componentInstance.groupKey.set('subjectGroup');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
     expect(f.nativeElement.querySelectorAll('[role=listbox]').length, 'đối chứng dương').toBe(1);
-    expect(soDuongNgan()).toBe(0);
+    expect(separatorCount()).toBe(0);
   });
 
   /**
@@ -211,22 +211,22 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
    * kẻ vào là thừa một vạch sát mép panel.
    */
   it('groupSeparator BẬT: hai nhóm kẻ đúng một đường, không kẻ trước nhóm đầu', () => {
-    f.componentInstance.nhom.set('nhom');
-    f.componentInstance.keNgan.set(true);
+    f.componentInstance.groupKey.set('subjectGroup');
+    f.componentInstance.showSeparator.set(true);
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
 
-    const dong = cmp.rows();
-    expect(dong.filter((d) => d.loai === 'nhom').length, 'đối chứng dương: có 2 nhóm').toBe(2);
-    expect(soDuongNgan()).toBe(1);
+    const rows = cmp.rows();
+    expect(rows.filter((r) => r.kind === 'group').length, 'đối chứng dương: có 2 nhóm').toBe(2);
+    expect(separatorCount()).toBe(1);
   });
 
   it('không gom nhóm thì groupSeparator không kẻ gì', () => {
-    f.componentInstance.keNgan.set(true);
+    f.componentInstance.showSeparator.set(true);
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(soDuongNgan()).toBe(0);
+    expect(separatorCount()).toBe(0);
   });
 });

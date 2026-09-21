@@ -81,13 +81,13 @@ export class OlLoadingOverlay {
   readonly spinnerSize = computed<'base' | 'lg'>(() => (this.fullscreen() ? 'lg' : 'base'));
 
   readonly wrapperClasses = computed(() => {
-    const chung =
+    const shared =
       'flex flex-col items-center justify-center gap-3 bg-overlay-backdrop backdrop-blur-xs';
     // `z-modal` ở chế độ toàn màn: phải trên mọi nội dung trang. Phủ vùng thì
     // chỉ cần trên nội dung trong cùng khung nên `z-raised` là đủ — dùng
     // `z-modal` ở đó sẽ đè cả dropdown của component khác.
     return this.fullscreen()
-      ? `${chung} fixed inset-0 z-modal`
-      : `${chung} absolute inset-0 z-raised`;
+      ? `${shared} fixed inset-0 z-modal`
+      : `${shared} absolute inset-0 z-raised`;
   });
 }

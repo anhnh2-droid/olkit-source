@@ -41,7 +41,7 @@ import { OlBadge } from './badge.component';
 class Host {}
 
 describe('OlBadge — line-height đủ chỗ cho đuôi chữ', () => {
-  const dung = () => {
+  const render = () => {
     TestBed.configureTestingModule({ imports: [Host] });
     const f = TestBed.createComponent(Host);
     f.detectChanges();
@@ -49,7 +49,7 @@ describe('OlBadge — line-height đủ chỗ cho đuôi chữ', () => {
   };
 
   it('đối chứng dương: dựng đủ 3 badge', () => {
-    expect(dung().querySelectorAll('ol-badge').length).toBe(3);
+    expect(render().querySelectorAll('ol-badge').length).toBe(3);
   });
 
   /**
@@ -57,19 +57,19 @@ describe('OlBadge — line-height đủ chỗ cho đuôi chữ', () => {
    * cho phần dưới đường cơ sở. Gặp `truncate` là cắt thật.
    */
   it('KHÔNG dùng leading-none ở khung badge', () => {
-    const el = dung();
+    const el = render();
     for (const b of el.querySelectorAll('ol-badge')) {
-      const khung = b.firstElementChild as HTMLElement;
-      expect([...khung.classList]).not.toContain('leading-none');
+      const frame = b.firstElementChild as HTMLElement;
+      expect([...frame.classList]).not.toContain('leading-none');
     }
   });
 
   it('KHÔNG dùng leading-none ở thẻ chữ mang truncate', () => {
-    const el = dung();
+    const el = render();
     for (const b of el.querySelectorAll('ol-badge')) {
-      const chu = b.querySelector('span.truncate') as HTMLElement;
-      expect(chu).toBeTruthy(); // đối chứng dương
-      const cls = [...chu.classList];
+      const textEl = b.querySelector('span.truncate') as HTMLElement;
+      expect(textEl).toBeTruthy(); // đối chứng dương
+      const cls = [...textEl.classList];
       expect(cls).toContain('truncate'); // vẫn giữ cắt chữ dài
       expect(cls).not.toContain('leading-none');
     }
@@ -80,7 +80,7 @@ describe('OlBadge — line-height đủ chỗ cho đuôi chữ', () => {
    * đúng Figma. Gỡ nó đi thì line-height rơi về mặc định của trình duyệt.
    */
   it('giữ token cỡ chữ — nguồn cấp line-height đúng Figma', () => {
-    const el = dung();
+    const el = render();
     const bs = [...el.querySelectorAll('ol-badge')];
     expect([...(bs[0].firstElementChild as HTMLElement).classList]).toContain('text-xs');
     expect([...(bs[1].firstElementChild as HTMLElement).classList]).toContain('text-sm');

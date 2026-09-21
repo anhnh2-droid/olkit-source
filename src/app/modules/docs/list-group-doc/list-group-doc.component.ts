@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -70,7 +70,7 @@ interface MenuItem {
     DocExampleComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -154,10 +154,10 @@ export class ListGroupDocComponent {
   ];
 
   /** Demo: trang docs không điều hướng thật, chỉ ghi lại mục vừa bấm. */
-  readonly mucVuaBam = signal<string>('');
+  readonly lastClickedPath = signal<string>('');
 
   navigateTo(path: string): void {
-    this.mucVuaBam.set(path);
+    this.lastClickedPath.set(path);
   }
 
   // Code examples
@@ -591,7 +591,7 @@ export class EmptyStateComponent {}`;
   ];
 
   /** Dữ liệu cho hai Type Figma trước đây chưa có ví dụ: Card · Image & number. */
-  readonly khoaHocNoiBat = [
+  readonly featuredCourses = [
     {
       id: 1,
       icon: 'book',
@@ -606,10 +606,15 @@ export class EmptyStateComponent {}`;
     },
   ];
 
-  readonly goiHoc = [
-    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
-    { id: 2, ten: 'Gói 6 tháng', mo: 'Tiết kiệm 25% so với gói tháng', gia: '899.000đ' },
-    { id: 3, ten: 'Gói 1 năm', mo: 'Kèm 4 buổi tư vấn lộ trình', gia: '1.590.000đ' },
+  readonly pricingPlans = [
+    { id: 1, name: 'Gói 1 tháng', description: 'Truy cập toàn bộ đề thi', price: '199.000đ' },
+    {
+      id: 2,
+      name: 'Gói 6 tháng',
+      description: 'Tiết kiệm 25% so với gói tháng',
+      price: '899.000đ',
+    },
+    { id: 3, name: 'Gói 1 năm', description: 'Kèm 4 buổi tư vấn lộ trình', price: '1.590.000đ' },
   ];
 
   readonly cardListHtml = `<ol-list-group type="card">
@@ -636,20 +641,20 @@ import { OlListGroup, OlListGroupItem, OlIcon, OlIconShape } from '@edmicro/olki
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {
-  readonly khoaHocNoiBat = [
+  readonly featuredCourses = [
     { id: 1, icon: 'book', title: 'Toán 12 — Luyện đề THPT', description: '32 đề · cập nhật hàng tuần' },
   ];
 }`;
 
   readonly priceListHtml = `<ol-list-group>
-  @for (goi of goiHoc; track goi.id) {
+  @for (plan of pricingPlans; track plan.id) {
     <ol-list-group-item>
       <div class="flex w-full items-center justify-between gap-4">
         <div>
-          <div class="font-medium text-heading">{{ goi.ten }}</div>
-          <div class="text-xs text-body-subtle">{{ goi.mo }}</div>
+          <div class="font-medium text-heading">{{ plan.name }}</div>
+          <div class="text-xs text-body-subtle">{{ plan.description }}</div>
         </div>
-        <span class="shrink-0 font-semibold text-heading">{{ goi.gia }}</span>
+        <span class="shrink-0 font-semibold text-heading">{{ plan.price }}</span>
       </div>
     </ol-list-group-item>
   }
@@ -664,8 +669,8 @@ import { OlListGroup, OlListGroupItem } from '@edmicro/olkit';
   templateUrl: './demo.component.html',
 })
 export class DemoComponent {
-  readonly goiHoc = [
-    { id: 1, ten: 'Gói 1 tháng', mo: 'Truy cập toàn bộ đề thi', gia: '199.000đ' },
+  readonly pricingPlans = [
+    { id: 1, name: 'Gói 1 tháng', description: 'Truy cập toàn bộ đề thi', price: '199.000đ' },
   ];
 }`;
 

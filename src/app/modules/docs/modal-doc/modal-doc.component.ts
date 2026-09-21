@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import {
@@ -35,7 +35,7 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
     OlIcon,
     OlDatepicker,
   ],
@@ -119,7 +119,7 @@ export class ModalDocComponent {
   readonly ngayTrongModal = signal<Date | null>(null);
   readonly ngayTrongModalBody = signal<Date | null>(null);
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
-  readonly alertDialogKetQua = signal<string>('');
+  readonly alertDialogResult = signal<string>('');
 
   readonly datepickerModalHtml = `<ol-modal [(isOpen)]="open" title="Đăng ký lịch thi" size="base">
   <div class="space-y-4">
@@ -159,7 +159,7 @@ export class ViDuComponent {
 
   moAlertDialog(tone: 'danger' | 'warning' | 'brand'): void {
     this.alertDialogTone.set(tone);
-    this.alertDialogKetQua.set('');
+    this.alertDialogResult.set('');
     this.alertDialogOpen.set(true);
   }
 

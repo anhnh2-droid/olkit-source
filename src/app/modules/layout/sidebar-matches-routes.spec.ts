@@ -34,24 +34,24 @@ describe('Sidebar khớp bảng route', () => {
   });
 
   /** Mọi `path` con của layout, kể cả nhánh `loadChildren`. */
-  const duongDanRoute = (): Set<string> => {
-    const ra = new Set<string>();
-    const di = (rs: Routes) => {
+  const routePaths = (): Set<string> => {
+    const out = new Set<string>();
+    const walk = (rs: Routes) => {
       for (const r of rs) {
-        if (r.path) ra.add(r.path);
-        if (r.children) di(r.children);
+        if (r.path) out.add(r.path);
+        if (r.children) walk(r.children);
       }
     };
-    di(routes);
-    return ra;
+    walk(routes);
+    return out;
   };
 
   /** Mọi mục sidebar, gồm cả mục cấp cao ngoài nhóm. */
-  const mucSidebar = () => [...cmp.sidebarGroups.flatMap((n) => n.items), ...cmp.topLevel];
+  const sidebarItems = () => [...cmp.sidebarGroups.flatMap((n) => n.items), ...cmp.topLevel];
 
   it('đối chứng dương: đọc được cả hai nguồn', () => {
-    const rt = duongDanRoute();
-    const sb = mucSidebar();
+    const rt = routePaths();
+    const sb = sidebarItems();
     // Ngưỡng đặt DƯỚI số đo thật (2026-09-18: 60 route, 62 mục) để thêm trang
     // không phải sửa test.
     expect(rt.size, 'số route').toBeGreaterThan(40);
@@ -66,12 +66,12 @@ describe('Sidebar khớp bảng route', () => {
    * vào ra trang trắng. Không có ngoại lệ nào hợp lệ.
    */
   it('mọi mục sidebar đều có route tương ứng', () => {
-    const rt = duongDanRoute();
-    const hong = mucSidebar()
+    const rt = routePaths();
+    const broken = sidebarItems()
       .filter((m) => m.path?.startsWith('/'))
       .filter((m) => !rt.has(m.path.slice(1)))
       .map((m) => `${m.id} -> ${m.path}`);
-    expect(hong).toEqual([]);
+    expect(broken).toEqual([]);
   });
 
   /**
@@ -80,13 +80,16 @@ describe('Sidebar khớp bảng route', () => {
    * — ngưỡng CHỈ ĐƯỢC HẠ.
    */
   it('số route không lên sidebar không vượt ngưỡng', () => {
-    const duong = new Set(
-      mucSidebar()
+    const sidebarPaths = new Set(
+      sidebarItems()
         .filter((m) => m.path?.startsWith('/'))
         .map((m) => m.path.slice(1)),
     );
-    const ngoai = [...duongDanRoute()].filter((p) => p && p !== '**' && !duong.has(p));
+    const offSidebar = [...routePaths()].filter((p) => p && p !== '**' && !sidebarPaths.has(p));
     // Đo 2026-09-18: 11. Thêm trang docs mà quên sidebar là con số này tăng.
-    expect(ngoai.length, `route không lên sidebar: ${ngoai.join(', ')}`).toBeLessThanOrEqual(11);
+    expect(
+      offSidebar.length,
+      `route không lên sidebar: ${offSidebar.join(', ')}`,
+    ).toBeLessThanOrEqual(11);
   });
 });

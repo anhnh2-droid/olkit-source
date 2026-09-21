@@ -57,22 +57,22 @@
   </div>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Thanh điều hướng dọc bên cạnh, chứa nhiều mục có thể lồng nhau."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Thanh điều hướng dọc bên cạnh, chứa nhiều mục có thể lồng nhau."
+  [useWhen]="[
     'Ứng dụng có nhiều khu vực và mục con',
     'Người dùng đi lại thường xuyên giữa các mục',
     'Cần thu gọn để lấy chỗ cho nội dung',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Chỉ có ba bốn mục điều hướng',
     'Trên điện thoại — chiếm quá nửa màn hình',
     'Các mục là bước của một quy trình',
   ]"
-  [dungThay]="[
-    { ten: 'Navbar', duong: '/navbar', vi: 'ít mục, điều hướng ngang' },
-    { ten: 'Bottom nav', duong: '/bottom-nav', vi: 'trên điện thoại' },
-    { ten: 'Stepper', duong: '/stepper', vi: 'các bước theo thứ tự' },
+  [alternatives]="[
+    { label: 'Navbar', route: '/navbar', reason: 'ít mục, điều hướng ngang' },
+    { label: 'Bottom nav', route: '/bottom-nav', reason: 'trên điện thoại' },
+    { label: 'Stepper', route: '/stepper', reason: 'các bước theo thứ tự' },
   ]"
 />
 

@@ -69,22 +69,22 @@
   </ol-dropdown>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Danh sách lệnh hoặc liên kết, mở ra khi bấm vào một nút."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Danh sách lệnh hoặc liên kết, mở ra khi bấm vào một nút."
+  [useWhen]="[
     'Nhóm vài hành động ít dùng sau một nút',
     'Menu tài khoản, menu ngữ cảnh chuột phải',
     'Tiết kiệm chỗ khi màn hình chật',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Người dùng chọn một giá trị để gửi kèm biểu mẫu',
     'Chỉ có một hai lựa chọn — hiện thẳng ra là xong',
     'Cần tìm kiếm trong danh sách dài',
   ]"
-  [dungThay]="[
-    { ten: 'Select', duong: '/forms', vi: 'chọn giá trị trong biểu mẫu' },
-    { ten: 'Autocomplete', duong: '/autocomplete', vi: 'danh sách dài, cần gõ để lọc' },
-    { ten: 'Command', duong: '/dashboard', vi: 'bảng lệnh mở bằng phím tắt' },
+  [alternatives]="[
+    { label: 'Select', route: '/forms', reason: 'chọn giá trị trong biểu mẫu' },
+    { label: 'Autocomplete', route: '/autocomplete', reason: 'danh sách dài, cần gõ để lọc' },
+    { label: 'Command', route: '/dashboard', reason: 'bảng lệnh mở bằng phím tắt' },
   ]"
 />
 

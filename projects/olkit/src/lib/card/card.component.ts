@@ -30,5 +30,5 @@ export class OlCard {
    * `flat` và `outline` đều được bảng API mô tả là "không bóng" — gộp một chỗ
    * để năm binding bóng không phải lặp lại điều kiện.
    */
-  readonly khongBong = computed(() => this.variant() === 'flat' || this.variant() === 'outline');
+  readonly noShadow = computed(() => this.variant() === 'flat' || this.variant() === 'outline');
 }

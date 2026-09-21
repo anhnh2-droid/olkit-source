@@ -86,7 +86,7 @@ describe('OlRadio', () => {
         fixture.componentRef.setInput('label', 'Chọn phương án A');
         fixture.detectChanges();
 
-        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-heading'] });
+        expect({ card, colors: currentColors() }).toEqual({ card, colors: ['text-heading'] });
       });
 
       it(`card=${card} · disabled — nhãn dùng text-fg-disabled`, () => {
@@ -95,19 +95,23 @@ describe('OlRadio', () => {
         fixture.componentRef.setInput('disabled', true);
         fixture.detectChanges();
 
-        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-fg-disabled'] });
+        expect({ card, colors: currentColors() }).toEqual({ card, colors: ['text-fg-disabled'] });
       });
     }
 
     it('không bao giờ có hai class màu chữ cùng lúc ở mọi tổ hợp', () => {
       for (const card of [false, true]) {
-        for (const off of [false, true]) {
+        for (const isDisabled of [false, true]) {
           fixture.componentRef.setInput('card', card);
           fixture.componentRef.setInput('label', 'Chọn phương án A');
-          fixture.componentRef.setInput('disabled', off);
+          fixture.componentRef.setInput('disabled', isDisabled);
           fixture.detectChanges();
 
-          expect({ card, off, soMau: currentColors().length }).toEqual({ card, off, soMau: 1 });
+          expect({ card, isDisabled, colorCount: currentColors().length }).toEqual({
+            card,
+            isDisabled,
+            colorCount: 1,
+          });
         }
       }
     });
@@ -122,8 +126,8 @@ describe('OlRadio', () => {
   it('thẻ chọn bo 12px — rounded-md, KHÔNG phải rounded-xl (24px)', () => {
     fixture.componentRef.setInput('card', true);
     fixture.detectChanges();
-    const the = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
-    expect([...the.classList]).toContain('rounded-md');
-    expect([...the.classList]).not.toContain('rounded-xl');
+    const cardEl = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
+    expect([...cardEl.classList]).toContain('rounded-md');
+    expect([...cardEl.classList]).not.toContain('rounded-xl');
   });
 });

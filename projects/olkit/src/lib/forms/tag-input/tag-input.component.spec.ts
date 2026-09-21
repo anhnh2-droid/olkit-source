@@ -54,7 +54,7 @@ describe('OlTagInput — nền loại trừ theo disabled', () => {
       fixture.componentRef.setInput('disabled', off);
       fixture.detectChanges();
 
-      expect({ off, soNen: currentBackgrounds().length }).toEqual({ off, soNen: 1 });
+      expect({ off, bgClassCount: currentBackgrounds().length }).toEqual({ off, bgClassCount: 1 });
     }
   });
 });
@@ -112,8 +112,8 @@ describe('OlTagInput — trục Size khớp Figma', () => {
       expect({
         size,
         md: c.contains('rounded-md'),
-        thua: ['rounded-xl', 'min-h-10.5'].filter((x) => c.contains(x)),
-      }).toEqual({ size, md: true, thua: [] });
+        leftovers: ['rounded-xl', 'min-h-10.5'].filter((x) => c.contains(x)),
+      }).toEqual({ size, md: true, leftovers: [] });
     }
   });
 
@@ -126,10 +126,37 @@ describe('OlTagInput — trục Size khớp Figma', () => {
       const inputClasses = input().classList;
       expect({
         size,
-        soCao: allMinHeights.filter((x) => c.contains(x)).length,
-        soPad: allPaddings.filter((x) => c.contains(x)).length,
-        soChu: ['text-sm', 'text-base'].filter((x) => inputClasses.contains(x)).length,
-      }).toEqual({ size, soCao: 1, soPad: 1, soChu: 1 });
+        minHeightClassCount: allMinHeights.filter((x) => c.contains(x)).length,
+        paddingClassCount: allPaddings.filter((x) => c.contains(x)).length,
+        textSizeClassCount: ['text-sm', 'text-base'].filter((x) => inputClasses.contains(x)).length,
+      }).toEqual({ size, minHeightClassCount: 1, paddingClassCount: 1, textSizeClassCount: 1 });
     }
+  });
+});
+
+/**
+ * `onTouched` phải chạy khi người dùng rời ô nhập.
+ *
+ * Component có sẵn một phương thức gọi `onTouched()` nhưng template KHÔNG
+ * nối `(blur)` vào nó — tức nó chưa bao giờ chạy. Hậu quả: Reactive Forms
+ * không đánh dấu control là `touched`, nên mọi luật hiển thị lỗi dựa vào
+ * `ng-touched` im lặng không hoạt động, mà build vẫn xanh và giao diện vẫn
+ * đúng. Chỉ lộ ra khi người dùng bấm gửi form và không thấy báo lỗi.
+ */
+describe('OlTagInput — onTouched khi rời ô nhập', () => {
+  it('blur gọi hàm đã đăng ký qua registerOnTouched', () => {
+    const f = TestBed.createComponent(OlTagInput);
+    f.detectChanges();
+
+    let touched = 0;
+    f.componentInstance.registerOnTouched(() => touched++);
+
+    const input = (f.nativeElement as HTMLElement).querySelector('input')!;
+    // ĐỐI CHỨNG: chưa blur thì chưa được gọi — nếu không, con số 1 phía dưới
+    // có thể đến từ bất cứ đâu chứ không phải từ blur.
+    expect(touched).toBe(0);
+
+    input.dispatchEvent(new Event('blur'));
+    expect(touched).toBe(1);
   });
 });

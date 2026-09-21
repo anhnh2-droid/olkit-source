@@ -41,21 +41,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ô chọn trong biểu mẫu: checkbox chọn nhiều, radio chọn một."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ô chọn trong biểu mẫu: checkbox chọn nhiều, radio chọn một."
+  [useWhen]="[
     'Người dùng chọn xong rồi mới bấm Lưu hoặc Gửi',
     'Cần chọn nhiều mục cùng lúc (checkbox)',
     'Chọn đúng một trong vài lựa chọn thấy hết (radio)',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Thay đổi có hiệu lực ngay khi bấm',
     'Danh sách lựa chọn quá dài để hiện hết',
     'Chỉ bật/tắt một tính năng',
   ]"
-  [dungThay]="[
-    { ten: 'Toggle', duong: '/toggle', vi: 'có hiệu lực ngay' },
-    { ten: 'Select', duong: '/forms', vi: 'danh sách dài, chọn một' },
+  [alternatives]="[
+    { label: 'Toggle', route: '/toggle', reason: 'có hiệu lực ngay' },
+    { label: 'Select', route: '/forms', reason: 'danh sách dài, chọn một' },
   ]"
 />
 
@@ -536,6 +536,7 @@
           control="none"
           shape="pill"
           icon="star"
+          ariaLabel="Đánh dấu yêu thích"
           [checked]="choiceSubject() === 'star'"
           (changed)="choiceSubject.set('star')"
         />

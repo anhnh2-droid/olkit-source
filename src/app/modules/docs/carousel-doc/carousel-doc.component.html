@@ -34,21 +34,21 @@
   </ol-carousel>
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Băng chuyền lướt qua nhiều slide trong cùng một chỗ."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Băng chuyền lướt qua nhiều slide trong cùng một chỗ."
+  [useWhen]="[
     'Ảnh minh hoạ, banner quảng bá',
     'Nội dung phụ, xem hay không cũng được',
     'Không đủ chỗ hiện hết cùng lúc',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Nội dung quan trọng, người dùng phải thấy hết',
     'Các mục cần so sánh với nhau',
     'Chỉ có hai slide — hiện cạnh nhau là xong',
   ]"
-  [dungThay]="[
-    { ten: 'Gallery', duong: '/gallery', vi: 'xem hết ảnh cùng lúc' },
-    { ten: 'Tabs', duong: '/tabs', vi: 'nội dung quan trọng, ngang hàng' },
+  [alternatives]="[
+    { label: 'Gallery', route: '/gallery', reason: 'xem hết ảnh cùng lúc' },
+    { label: 'Tabs', route: '/tabs', reason: 'nội dung quan trọng, ngang hàng' },
   ]"
 />
 

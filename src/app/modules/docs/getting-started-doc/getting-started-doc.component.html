@@ -11,7 +11,7 @@
 <app-doc-example
   title="1. Cài đặt"
   description="Gói công khai trên NPM. Chỉ cần Angular 18 trở lên — không thêm phụ thuộc nào khác."
-  [htmlCode]="caiDatCode"
+  [htmlCode]="installCode"
   language="html"
   [enableViewport]="false"
 >
@@ -46,7 +46,7 @@
 <app-doc-example
   title="3. Component đầu tiên"
   description="Import thẳng class cần dùng, khai vào mảng imports của component standalone."
-  [tsCode]="dungCode"
+  [tsCode]="usageCode"
   language="typescript"
 >
   <div class="flex items-center gap-3">
@@ -83,8 +83,8 @@
 <app-doc-example
   title="5. Chế độ tối và theme thay thế"
   description="Chế độ tối là một class trên thẻ html, không đọc prefers-color-scheme — nên bạn toàn quyền quyết định khi nào bật."
-  [htmlCode]="toiCode"
-  [tsCode]="toiTsCode"
+  [htmlCode]="darkModeHtmlCode"
+  [tsCode]="darkModeTsCode"
 >
   <div class="rounded-md border border-default bg-neutral-secondary p-4 text-sm text-body">
     Bấm nút mặt trăng ở góc trên bên phải để thử ngay trên trang này. Mỗi khối ví dụ cũng có nút

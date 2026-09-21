@@ -152,14 +152,14 @@ describe('OlToast', () => {
     });
 
     it('mỗi loại toast ra một tên icon KHÁC nhau', () => {
-      const ten = new Set<string>();
+      const iconNames = new Set<string>();
       for (const type of ['success', 'danger', 'warning', 'info'] as const) {
         fixture.componentRef.setInput('config', createToast({ type, icon: true }));
         fixture.detectChanges();
-        ten.add(component.iconName());
+        iconNames.add(component.iconName());
       }
       // 4 loại -> ít nhất 4 tên; bằng 1 nghĩa là lại khoá cứng
-      expect(ten.size).toBe(4);
+      expect(iconNames.size).toBe(4);
     });
 
     it('should render auto icon for info type', () => {

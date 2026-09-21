@@ -22,7 +22,7 @@ import { OlTree } from './tree/tree.component';
  * Cùng quy ước với họ form (xem `forms/host-w-full.spec.ts`), 18 component
  * đang dùng `block w-full`.
  */
-const CAC_KHOI = [
+const LAYOUT_BLOCKS = [
   ['ol-separator', OlSeparator],
   ['ol-stepper', OlStepper],
   ['ol-tree', OlTree],
@@ -30,9 +30,9 @@ const CAC_KHOI = [
 ] as const;
 
 describe('Khối bố cục — host block w-full', () => {
-  for (const [ten, loai] of CAC_KHOI) {
-    it(`${ten} khai host block w-full`, () => {
-      const f = TestBed.createComponent(loai as never);
+  for (const [tagName, componentType] of LAYOUT_BLOCKS) {
+    it(`${tagName} khai host block w-full`, () => {
+      const f = TestBed.createComponent(componentType as never);
       f.detectChanges();
       const cls = (f.nativeElement as HTMLElement).className.split(/\s+/);
       expect(cls).toContain('block');

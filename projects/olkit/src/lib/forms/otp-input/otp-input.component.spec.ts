@@ -122,9 +122,9 @@ describe('OlOtpInput — trục Size khớp Figma', () => {
       const c = firstBox().classList;
       expect({
         size,
-        soW: allWidths.filter((x) => c.contains(x)).length,
-        soChu: allTextSizes.filter((x) => c.contains(x)).length,
-      }).toEqual({ size, soW: 1, soChu: 1 });
+        widthClassCount: allWidths.filter((x) => c.contains(x)).length,
+        textSizeClassCount: allTextSizes.filter((x) => c.contains(x)).length,
+      }).toEqual({ size, widthClassCount: 1, textSizeClassCount: 1 });
     }
   });
 });
@@ -136,7 +136,7 @@ describe('OlOtpInput — length ngoài miền', () => {
    * nó chưa bao giờ nổ. Nhưng `length = 999999` vẫn dựng gần một triệu ô nhập
    * và treo trang, nên vẫn phải chặn trần.
    */
-  const soO = (v: unknown) => {
+  const boxCount = (v: unknown) => {
     const f = TestBed.createComponent(OlOtpInput);
     f.componentRef.setInput('length', v);
     f.detectChanges();
@@ -144,18 +144,18 @@ describe('OlOtpInput — length ngoài miền', () => {
   };
 
   it('ĐỐI CHỨNG DƯƠNG: length hợp lệ cho đúng số ô', () => {
-    expect(soO(6)).toBe(6);
-    expect(soO(4)).toBe(4);
+    expect(boxCount(6)).toBe(6);
+    expect(boxCount(4)).toBe(4);
   });
 
   it('âm / undefined / chuỗi không ném, ra 0 ô', () => {
     for (const v of [-1, -999999, undefined, null, 'abc']) {
-      expect(() => soO(v)).not.toThrow();
-      expect(soO(v)).toBe(0);
+      expect(() => boxCount(v)).not.toThrow();
+      expect(boxCount(v)).toBe(0);
     }
   });
 
   it('quá lớn bị chặn ở 24', () => {
-    expect(soO(999999)).toBe(24);
+    expect(boxCount(999999)).toBe(24);
   });
 });

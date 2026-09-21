@@ -35,6 +35,12 @@ let uniqueToggleId = 0;
 export class OlToggle implements ControlValueAccessor {
   readonly checked = model<boolean>(false);
   readonly label = input<string>('');
+  /**
+   * Tên trợ năng khi control KHÔNG có nhãn nhìn thấy được. Cùng lý do với
+   * `ol-input.ariaLabel`: `<label>` chỉ render khi `label()` có chữ, nên bố
+   * cục đặt chữ BÊN NGOÀI component để lại một control hoàn toàn không tên.
+   */
+  readonly ariaLabel = input<string>('');
   readonly description = input<string>('');
   /**
    * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:

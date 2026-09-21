@@ -98,7 +98,7 @@ describe('OlCheckbox', () => {
         fixture.componentRef.setInput('label', 'Đồng ý điều khoản');
         fixture.detectChanges();
 
-        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-heading'] });
+        expect({ card, color: currentColors() }).toEqual({ card, color: ['text-heading'] });
       });
 
       it(`card=${card} · disabled — nhãn dùng text-fg-disabled`, () => {
@@ -107,7 +107,7 @@ describe('OlCheckbox', () => {
         fixture.componentRef.setInput('disabled', true);
         fixture.detectChanges();
 
-        expect({ card, mau: currentColors() }).toEqual({ card, mau: ['text-fg-disabled'] });
+        expect({ card, color: currentColors() }).toEqual({ card, color: ['text-fg-disabled'] });
       });
     }
 
@@ -119,7 +119,11 @@ describe('OlCheckbox', () => {
           fixture.componentRef.setInput('disabled', off);
           fixture.detectChanges();
 
-          expect({ card, off, soMau: currentColors().length }).toEqual({ card, off, soMau: 1 });
+          expect({ card, off, colorCount: currentColors().length }).toEqual({
+            card,
+            off,
+            colorCount: 1,
+          });
         }
       }
     });
@@ -134,9 +138,9 @@ describe('OlCheckbox', () => {
   it('thẻ chọn bo 12px — rounded-md, KHÔNG phải rounded-xl (24px)', () => {
     fixture.componentRef.setInput('card', true);
     fixture.detectChanges();
-    const the = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
-    expect([...the.classList]).toContain('rounded-md');
-    expect([...the.classList]).not.toContain('rounded-xl');
+    const cardEl = (fixture.nativeElement as HTMLElement).querySelector('label') as HTMLElement;
+    expect([...cardEl.classList]).toContain('rounded-md');
+    expect([...cardEl.classList]).not.toContain('rounded-xl');
   });
 });
 
@@ -153,35 +157,35 @@ describe('OlCheckbox', () => {
  * nguồn quyết định màu icon, như stepper.
  */
 describe('OlCheckbox — icon trên nền brand phải trắng', () => {
-  const iconCua = (dat: Record<string, unknown>) => {
+  const iconsFor = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlCheckbox);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.debugElement.queryAll(By.css('ol-icon')).map((d) => ({
-      ten: (d.componentInstance as { name: () => string }).name(),
-      mau: (d.componentInstance as { color: () => string }).color(),
+      name: (d.componentInstance as { name: () => string }).name(),
+      color: (d.componentInstance as { color: () => string }).color(),
     }));
   };
 
   it('check trên nền brand khai color="white"', () => {
-    const ic = iconCua({ checked: true });
-    const check = ic.find((x) => x.ten === 'check');
+    const icons = iconsFor({ checked: true });
+    const check = icons.find((x) => x.name === 'check');
     expect(check).toBeDefined();
-    expect(check!.mau).toBe('white');
+    expect(check!.color).toBe('white');
   });
 
   it('minus (indeterminate) cũng trắng — cùng nền brand', () => {
-    const ic = iconCua({ indeterminate: true });
-    const minus = ic.find((x) => x.ten === 'minus');
+    const icons = iconsFor({ indeterminate: true });
+    const minus = icons.find((x) => x.name === 'minus');
     expect(minus).toBeDefined();
-    expect(minus!.mau).toBe('white');
+    expect(minus!.color).toBe('white');
   });
 
   it('không chỗ nào còn để color mặc định "current"', () => {
     // ĐỐI CHỨNG DƯƠNG: phải đọc được ít nhất một icon, nếu không phép kiểm vô nghĩa
-    const ic = iconCua({ checked: true });
-    expect(ic.length).toBeGreaterThan(0);
-    expect(ic.filter((x) => x.mau === 'current')).toEqual([]);
+    const icons = iconsFor({ checked: true });
+    expect(icons.length).toBeGreaterThan(0);
+    expect(icons.filter((x) => x.color === 'current')).toEqual([]);
   });
   /**
    * Ba trạng thái loại trừ nhau, nên trong ô luôn CHỈ có tối đa một icon.
@@ -194,28 +198,28 @@ describe('OlCheckbox — icon trên nền brand phải trắng', () => {
    * kiểm SỐ LƯỢNG.
    */
   it('chưa chọn thì không có icon nào trong ô', () => {
-    expect(iconCua({ checked: false })).toEqual([]);
+    expect(iconsFor({ checked: false })).toEqual([]);
   });
 
   it('đã chọn thì đúng một icon check, không kèm minus', () => {
-    const ic = iconCua({ checked: true });
-    expect(ic.map((x) => x.ten)).toEqual(['check']);
+    const icons = iconsFor({ checked: true });
+    expect(icons.map((x) => x.name)).toEqual(['check']);
   });
 
   it('indeterminate thì đúng một icon minus, tick phải nhường chỗ', () => {
     // Kể cả khi checked cũng bật — một phần thắng đã chọn.
-    for (const dat of [{ indeterminate: true }, { indeterminate: true, checked: true }]) {
-      expect(iconCua(dat).map((x) => x.ten)).toEqual(['minus']);
+    for (const inputs of [{ indeterminate: true }, { indeterminate: true, checked: true }]) {
+      expect(iconsFor(inputs).map((x) => x.name)).toEqual(['minus']);
     }
   });
 
   it('cả ba bố cục standalone/card/standard đều theo luật trên', () => {
     // Template lặp khối icon ba lần; sửa sót một nhánh thì ba mục trên vẫn
     // xanh vì chúng chỉ chạy nhánh mặc định (standard).
-    for (const bo of [{ standalone: true }, { card: true }, {}]) {
-      expect(iconCua({ ...bo, checked: false })).toEqual([]);
-      expect(iconCua({ ...bo, checked: true }).map((x) => x.ten)).toEqual(['check']);
-      expect(iconCua({ ...bo, indeterminate: true }).map((x) => x.ten)).toEqual(['minus']);
+    for (const layout of [{ standalone: true }, { card: true }, {}]) {
+      expect(iconsFor({ ...layout, checked: false })).toEqual([]);
+      expect(iconsFor({ ...layout, checked: true }).map((x) => x.name)).toEqual(['check']);
+      expect(iconsFor({ ...layout, indeterminate: true }).map((x) => x.name)).toEqual(['minus']);
     }
   });
 });
@@ -231,26 +235,26 @@ describe('OlCheckbox — cờ indeterminate xuống input gốc', () => {
    * đổi về sau nên effect không chạy lại. Đo /checkbox-radio xác nhận: ô "Chọn
    * tất cả lớp học (Indeterminate)" vẽ gạch, input.indeterminate = false.
    */
-  const dungVoi = (dat: Record<string, unknown>) => {
+  const nativeInputFor = (inputs: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlCheckbox);
-    for (const [k, v] of Object.entries(dat)) f.componentRef.setInput(k, v);
+    for (const [k, v] of Object.entries(inputs)) f.componentRef.setInput(k, v);
     f.detectChanges();
     return f.nativeElement.querySelector('input[type=checkbox]') as HTMLInputElement;
   };
 
   it('indeterminate=true đặt cờ lên input gốc ngay lần dựng đầu', () => {
-    expect(dungVoi({ indeterminate: true }).indeterminate).toBe(true);
+    expect(nativeInputFor({ indeterminate: true }).indeterminate).toBe(true);
   });
 
   it('ĐỐI CHỨNG ÂM: không indeterminate thì cờ phải tắt', () => {
     // Thiếu mục này thì một cài đặt "luôn bật cờ" cũng làm mục trên xanh.
-    expect(dungVoi({ indeterminate: false }).indeterminate).toBe(false);
-    expect(dungVoi({ checked: true }).indeterminate).toBe(false);
+    expect(nativeInputFor({ indeterminate: false }).indeterminate).toBe(false);
+    expect(nativeInputFor({ checked: true }).indeterminate).toBe(false);
   });
 
   it('cả ba bố cục đều đặt được cờ', () => {
-    for (const bo of [{ standalone: true }, { card: true }, {}]) {
-      expect(dungVoi({ ...bo, indeterminate: true }).indeterminate).toBe(true);
+    for (const layout of [{ standalone: true }, { card: true }, {}]) {
+      expect(nativeInputFor({ ...layout, indeterminate: true }).indeterminate).toBe(true);
     }
   });
 });

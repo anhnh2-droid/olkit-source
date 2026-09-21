@@ -46,6 +46,7 @@
     "check:click-ban-phim": "node scripts/check-click-ban-phim.js",
     "check:overlay-lat": "node scripts/check-overlay-lat.js",
     "check:cuon-ngang": "node scripts/check-cuon-ngang-panel.js",
+    "check:ten-tieng-anh": "node scripts/check-ten-tieng-anh.js",
     "check:chu-thich-the": "node scripts/check-chu-thich-trong-the.js"
   },
   "private": true,

@@ -58,7 +58,7 @@
                       ? 'cursor-pointer hover:shadow-xs border-danger-subtle bg-danger-soft'
                       : 'cursor-pointer hover:shadow-xs border-default-medium bg-neutral-secondary-medium')
             "
-            [attr.aria-label]="nhanBuoc(i)"
+            [attr.aria-label]="stepAriaLabel(i)"
             [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
           >
             <div class="flex items-center gap-3 min-w-0">
@@ -170,7 +170,7 @@
                         ? 'cursor-pointer bg-danger-soft border-2 border-danger text-fg-danger-strong'
                         : 'cursor-pointer bg-neutral-primary text-body border border-default-strong')
               "
-              [attr.aria-label]="nhanBuoc(i)"
+              [attr.aria-label]="stepAriaLabel(i)"
               [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
             >
               @if (step.effectiveState() === 'completed') {
@@ -242,7 +242,7 @@
                             ? 'w-4 h-4 rounded-full bg-danger-surface ring-4 ring-danger-subtle'
                             : 'w-3.5 h-3.5 rounded-full bg-neutral-primary border-2 border-default-medium')
                   "
-                  [attr.aria-label]="nhanBuoc(i)"
+                  [attr.aria-label]="stepAriaLabel(i)"
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
@@ -269,7 +269,7 @@
                             ? 'bg-danger-soft border-2 border-danger text-fg-danger-strong'
                             : 'bg-neutral-tertiary text-body border border-default')
                   "
-                  [attr.aria-label]="nhanBuoc(i)"
+                  [attr.aria-label]="stepAriaLabel(i)"
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {
@@ -302,7 +302,7 @@
                             ? 'bg-danger-soft border-2 border-danger text-fg-danger-strong'
                             : 'bg-neutral-primary text-body border border-default-strong')
                   "
-                  [attr.aria-label]="nhanBuoc(i)"
+                  [attr.aria-label]="stepAriaLabel(i)"
                   [attr.aria-current]="step.effectiveState() === 'active' ? 'step' : null"
                 >
                   @if (step.effectiveState() === 'completed') {

@@ -28,11 +28,11 @@ import { OlSelect, SelectOption } from './select.component';
       [options]="opts()"
       [(value)]="val"
       [multiple]="multi()"
-      [searchPosition]="viTri()"
-      [searchable]="choTim()"
-      [searchIcon]="iconTim()"
-      [searchPrefix]="chuTim()"
-      [hideSelected]="anDaChon()"
+      [searchPosition]="searchPos()"
+      [searchable]="canSearch()"
+      [searchIcon]="searchIconName()"
+      [searchPrefix]="searchPrefixText()"
+      [hideSelected]="hideChosen()"
     />
   `,
 })
@@ -45,11 +45,11 @@ class Host {
   ]);
   val = signal<unknown>(null);
   multi = signal(false);
-  viTri = signal<'inline' | 'panel'>('inline');
-  choTim = signal(true);
-  iconTim = signal('magnifer');
-  chuTim = signal('');
-  anDaChon = signal(false);
+  searchPos = signal<'inline' | 'panel'>('inline');
+  canSearch = signal(true);
+  searchIconName = signal('magnifer');
+  searchPrefixText = signal('');
+  hideChosen = signal(false);
 }
 
 describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
@@ -71,23 +71,23 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     document.querySelector('.ol-overlay-container')?.remove();
   });
 
-  const dongMuc = () => [...el.querySelectorAll('[role=option]')] as HTMLElement[];
-  const oDong = () => el.querySelector('[role=combobox]') as HTMLElement;
+  const optionRows = () => [...el.querySelectorAll('[role=option]')] as HTMLElement[];
+  const triggerEl = () => el.querySelector('[role=combobox]') as HTMLElement;
 
   it('đối chứng dương: dựng được, mở ra đủ 4 mục', () => {
     cmp.mo();
     f.detectChanges();
-    expect(dongMuc().length).toBe(4);
+    expect(optionRows().length).toBe(4);
   });
 
   // ── 1. phần đầu trong DANH SÁCH ────────────────────────────────────
   it('mục có icon vẽ ol-icon, mục có prefix vẽ chữ, mục trơn không vẽ gì', () => {
     cmp.mo();
     f.detectChanges();
-    const [toan, lop, hoa, tron] = dongMuc();
+    const [toan, classCell, hoa, tron] = optionRows();
 
     expect(toan.querySelector('ol-icon'), 'mục icon').toBeTruthy();
-    expect(lop.textContent, 'mục prefix').toContain('12A1');
+    expect(classCell.textContent, 'mục prefix').toContain('12A1');
     expect(hoa.querySelector('ol-icon'), 'mục icon + màu').toBeTruthy();
 
     // Mục trơn: chỉ có chữ, không có phần đầu. `ol-icon` duy nhất có thể xuất
@@ -98,11 +98,11 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
   it('prefixClass áp vào phần đầu, mục không khai thì dùng màu mặc định', () => {
     cmp.mo();
     f.detectChanges();
-    const hoa = dongMuc()[2].querySelector('ol-icon') as HTMLElement;
+    const hoa = optionRows()[2].querySelector('ol-icon') as HTMLElement;
     expect([...hoa.classList]).toContain('text-fg-success');
     // mục prefix không khai màu -> rơi về `text-body-subtle`
-    const lop = dongMuc()[1].querySelector('span.tabular-nums') as HTMLElement;
-    expect([...lop.classList]).toContain('text-body-subtle');
+    const classCell = optionRows()[1].querySelector('span.tabular-nums') as HTMLElement;
+    expect([...classCell.classList]).toContain('text-body-subtle');
   });
 
   // ── 2. phần đầu trên Ô ĐÓNG ────────────────────────────────────────
@@ -116,30 +116,30 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     // Đã tự mắc: tiêm lỗi bỏ hẳn phần đầu mà test vẫn xanh.
     cmp.selectItem(f.componentInstance.opts()[3]); // mục TRƠN — làm mốc
     f.detectChanges();
-    const mocTron = oDong().querySelectorAll('ol-icon').length;
+    const plainBaseline = triggerEl().querySelectorAll('ol-icon').length;
 
     cmp.selectItem(f.componentInstance.opts()[0]); // mục CÓ icon
     f.detectChanges();
-    expect(oDong().querySelectorAll('ol-icon').length, 'nhiều hơn mục trơn 1 icon').toBe(
-      mocTron + 1,
+    expect(triggerEl().querySelectorAll('ol-icon').length, 'nhiều hơn mục trơn 1 icon').toBe(
+      plainBaseline + 1,
     );
-    expect(oDong().textContent).toContain('Toán');
+    expect(triggerEl().textContent).toContain('Toán');
 
     // mục prefix thì ô đóng hiện CHỮ đó, trong thẻ riêng
     cmp.selectItem(f.componentInstance.opts()[1]);
     f.detectChanges();
-    const spanDau = oDong().querySelector('span.tabular-nums');
-    expect(spanDau, 'thẻ phần đầu').toBeTruthy();
-    expect(spanDau!.textContent!.trim()).toBe('12A1');
+    const firstNumSpan = triggerEl().querySelector('span.tabular-nums');
+    expect(firstNumSpan, 'thẻ phần đầu').toBeTruthy();
+    expect(firstNumSpan!.textContent!.trim()).toBe('12A1');
   });
 
   it('mục trơn thì ô đóng KHÔNG mọc thêm phần đầu', () => {
     cmp.selectItem(f.componentInstance.opts()[3]);
     f.detectChanges();
     // `ol-icon` còn lại là mũi tên xuống của chính ô chọn, không phải phần đầu
-    const spanDau = oDong().querySelector('span.tabular-nums');
-    expect(spanDau).toBeNull();
-    expect(oDong().textContent).toContain('Trơn');
+    const firstNumSpan = triggerEl().querySelector('span.tabular-nums');
+    expect(firstNumSpan).toBeNull();
+    expect(triggerEl().textContent).toContain('Trơn');
   });
 
   it('chip đa chọn cũng mang phần đầu', () => {
@@ -154,26 +154,26 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
 
   // ── 3. vị trí ô tìm ────────────────────────────────────────────────
   /** Ô tìm `inline` nằm TRONG ô đóng; `panel` nằm ngoài, ở lớp nổi. */
-  const oTim = () => el.querySelector('input[type=text]') as HTMLInputElement | null;
+  const searchInput = () => el.querySelector('input[type=text]') as HTMLInputElement | null;
 
   it("mặc định là 'inline' — ô tìm nằm trong ô đóng, giữ nguyên hành vi cũ", () => {
     expect(cmp.searchPosition()).toBe('inline');
     cmp.mo();
     f.detectChanges();
-    const i = oTim();
+    const i = searchInput();
     expect(i, 'có ô tìm').toBeTruthy();
-    expect(oDong().contains(i), 'nằm trong ô đóng').toBe(true);
+    expect(triggerEl().contains(i), 'nằm trong ô đóng').toBe(true);
   });
 
   it("'panel' đưa ô tìm RA KHỎI ô đóng, và ra ngoài listbox", () => {
-    f.componentInstance.viTri.set('panel');
+    f.componentInstance.searchPos.set('panel');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
 
-    const i = oTim();
+    const i = searchInput();
     expect(i).toBeTruthy();
-    expect(oDong().contains(i), 'không còn trong ô đóng').toBe(false);
+    expect(triggerEl().contains(i), 'không còn trong ô đóng').toBe(false);
     // Một `<input>` nằm trong listbox là SAI ARIA — mọi con của listbox phải
     // là `option` hoặc `group`.
     const lb = el.querySelector('[role=listbox]') as HTMLElement;
@@ -181,13 +181,13 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
   });
 
   it("'panel' thì ô ĐÓNG vẫn hiện nhãn đang chọn, không bị ô nhập thay chỗ", () => {
-    f.componentInstance.viTri.set('panel');
+    f.componentInstance.searchPos.set('panel');
     cmp.selectItem(f.componentInstance.opts()[0]);
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
     // Lối `inline` sẽ nuốt mất chữ này khi mở; lối `panel` phải giữ.
-    expect(oDong().textContent).toContain('Toán');
+    expect(triggerEl().textContent).toContain('Toán');
   });
 
   /**
@@ -195,17 +195,17 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
    * danh sách, nếu không hai phần tách nhau khi đẩy ra body.
    */
   it('hộp bọc chứa cả ô tìm và listbox — cùng một khối để appendTo đẩy trọn', () => {
-    f.componentInstance.viTri.set('panel');
+    f.componentInstance.searchPos.set('panel');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
 
     const lb = el.querySelector('[role=listbox]') as HTMLElement;
-    const hop = lb.parentElement as HTMLElement;
-    expect(hop.contains(oTim()), 'hộp bọc chứa ô tìm').toBe(true);
-    expect(hop.contains(lb), 'hộp bọc chứa listbox').toBe(true);
+    const panelBox = lb.parentElement as HTMLElement;
+    expect(panelBox.contains(searchInput()), 'hộp bọc chứa ô tìm').toBe(true);
+    expect(panelBox.contains(lb), 'hộp bọc chứa listbox').toBe(true);
     // Hộp bọc mang nền/viền, listbox chỉ lo cuộn.
-    expect([...hop.classList]).toContain('bg-neutral-primary-medium');
+    expect([...panelBox.classList]).toContain('bg-neutral-primary-medium');
     expect([...lb.classList]).toContain('overflow-y-auto');
   });
 
@@ -217,14 +217,14 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
    */
   it('ô tìm trong panel có icon MẶC ĐỊNH, không cần khai gì', () => {
     expect(cmp.searchIcon()).toBe('magnifer');
-    f.componentInstance.viTri.set('panel');
+    f.componentInstance.searchPos.set('panel');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
 
-    const khung = oTim()!.parentElement as HTMLElement;
-    const ic = khung.querySelector('ol-icon');
-    expect(ic, 'icon trong khung ô tìm').toBeTruthy();
+    const searchBox = searchInput()!.parentElement as HTMLElement;
+    const ic = searchBox.querySelector('ol-icon');
+    expect(ic, 'icon trong searchBox ô tìm').toBeTruthy();
     expect(ic!.getAttribute('ng-reflect-name') ?? cmp.searchIcon()).toContain('magnifer');
   });
 
@@ -239,22 +239,22 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
    * MỌI icon đều rỗng như nhau — so SVG không phân biệt được gì (đã tự mắc,
    * đối chứng dương bắt được).
    */
-  const tenIconCua = (el: Element | null | undefined): string | null => {
+  const iconNameOf = (el: Element | null | undefined): string | null => {
     if (!el) return null;
-    const de = f.debugElement.query((d) => d.nativeElement === el);
-    return de ? ((de.componentInstance as { name: () => string }).name() ?? null) : null;
+    const debugEl = f.debugElement.query((d) => d.nativeElement === el);
+    return debugEl ? ((debugEl.componentInstance as { name: () => string }).name() ?? null) : null;
   };
 
   it('icon ô tìm KHÔNG đổi theo mục đang chọn', () => {
-    f.componentInstance.viTri.set('panel');
+    f.componentInstance.searchPos.set('panel');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
 
-    const mocTim = tenIconCua(oTim()!.parentElement!.querySelector('ol-icon'));
-    expect(mocTim, 'đối chứng dương: đọc được tên icon').toBe('magnifer');
+    const searchAnchorIcon = iconNameOf(searchInput()!.parentElement!.querySelector('ol-icon'));
+    expect(searchAnchorIcon, 'đối chứng dương: đọc được tên icon').toBe('magnifer');
     // icon của MỤC phải khác — nếu trùng thì phép so dưới vô nghĩa
-    expect(tenIconCua(dongMuc()[0].querySelector('ol-icon'))).toBe('lucide:calculator');
+    expect(iconNameOf(optionRows()[0].querySelector('ol-icon'))).toBe('lucide:calculator');
     cmp.dong();
     f.detectChanges();
 
@@ -263,43 +263,43 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(tenIconCua(oTim()!.parentElement!.querySelector('ol-icon'))).toBe('magnifer');
+    expect(iconNameOf(searchInput()!.parentElement!.querySelector('ol-icon'))).toBe('magnifer');
   });
 
   it('đổi searchIcon được, và đặt rỗng thì KHÔNG vẽ icon nào', () => {
-    f.componentInstance.viTri.set('panel');
-    f.componentInstance.iconTim.set('lucide:filter');
+    f.componentInstance.searchPos.set('panel');
+    f.componentInstance.searchIconName.set('lucide:filter');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(oTim()!.parentElement!.querySelector('ol-icon'), 'đổi được').toBeTruthy();
+    expect(searchInput()!.parentElement!.querySelector('ol-icon'), 'đổi được').toBeTruthy();
 
     cmp.dong();
-    f.componentInstance.iconTim.set('');
+    f.componentInstance.searchIconName.set('');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(oTim()!.parentElement!.querySelector('ol-icon'), 'rỗng thì không vẽ').toBeNull();
+    expect(searchInput()!.parentElement!.querySelector('ol-icon'), 'rỗng thì không vẽ').toBeNull();
   });
 
   it('searchPrefix vẽ CHỮ khi searchIcon rỗng, icon ưu tiên hơn chữ', () => {
-    f.componentInstance.viTri.set('panel');
-    f.componentInstance.iconTim.set('');
-    f.componentInstance.chuTim.set('Lọc:');
+    f.componentInstance.searchPos.set('panel');
+    f.componentInstance.searchIconName.set('');
+    f.componentInstance.searchPrefixText.set('Lọc:');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(oTim()!.parentElement!.textContent).toContain('Lọc:');
+    expect(searchInput()!.parentElement!.textContent).toContain('Lọc:');
 
     // còn icon thì icon thắng — không vẽ cả hai
     cmp.dong();
-    f.componentInstance.iconTim.set('magnifer');
+    f.componentInstance.searchIconName.set('magnifer');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    const khung = oTim()!.parentElement as HTMLElement;
-    expect(khung.querySelector('ol-icon'), 'có icon').toBeTruthy();
-    expect(khung.textContent, 'không vẽ chữ nữa').not.toContain('Lọc:');
+    const searchBox = searchInput()!.parentElement as HTMLElement;
+    expect(searchBox.querySelector('ol-icon'), 'có icon').toBeTruthy();
+    expect(searchBox.textContent, 'không vẽ chữ nữa').not.toContain('Lọc:');
   });
 
   // ── 5. chuỗi rỗng là CHƯA CHỌN ─────────────────────────────────────
@@ -319,12 +319,12 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     expect(cmp.hasValue(), 'chuỗi rỗng là CHƯA chọn').toBe(false);
     expect(cmp.selectedValues()).toEqual([]);
 
-    const ph = oDong().querySelector('span.text-body-subtle');
+    const ph = triggerEl().querySelector('span.text-body-subtle');
     expect(ph, 'có thẻ placeholder').toBeTruthy();
     expect(ph!.textContent!.trim()).toBe('Chọn...');
     // và KHÔNG còn thẻ nhãn rỗng
-    const nhan = oDong().querySelector('span.truncate:not(.text-body-subtle)');
-    expect(nhan?.textContent?.trim() || '').toBe('');
+    const labelSpan = triggerEl().querySelector('span.truncate:not(.text-body-subtle)');
+    expect(labelSpan?.textContent?.trim() || '').toBe('');
   });
 
   /**
@@ -371,11 +371,11 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     f.detectChanges();
 
     expect(cmp.activeIndex(), 'nhảy tới mục đang chọn').toBe(2);
-    const dd = oDong().getAttribute('aria-activedescendant');
-    const muc = dongMuc().find((o) => o.id === dd);
-    expect(muc?.textContent?.trim()).toContain('Hoá');
+    const dd = triggerEl().getAttribute('aria-activedescendant');
+    const optionRow = optionRows().find((o) => o.id === dd);
+    expect(optionRow?.textContent?.trim()).toContain('Hoá');
     // và mục đó đúng là mục MANG dấu chọn
-    expect(muc?.getAttribute('aria-selected')).toBe('true');
+    expect(optionRow?.getAttribute('aria-selected')).toBe('true');
   });
 
   /**
@@ -427,11 +427,11 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     cmp.onSearchInput('o'); // 'Hoá' và 'Trơn' khớp, 'Toán' cũng khớp
     f.detectChanges();
 
-    const ds = cmp.selectableItems();
-    const iTrongLoc = ds.findIndex((o) => o['value'] === 'hoa');
-    const iTrongGoc = f.componentInstance.opts().findIndex((o) => o.value === 'hoa');
+    const filtered = cmp.selectableItems();
+    const indexInFiltered = filtered.findIndex((o) => o['value'] === 'hoa');
+    const indexInSource = f.componentInstance.opts().findIndex((o) => o.value === 'hoa');
     // đối chứng dương: hai chỉ số PHẢI khác nhau, không thì phép so vô nghĩa
-    expect(iTrongLoc, 'chỉ số trong danh sách lọc').not.toBe(iTrongGoc);
+    expect(indexInFiltered, 'chỉ số trong danh sách lọc').not.toBe(indexInSource);
 
     // mở lại trong lúc đang lọc: phải lấy chỉ số của danh sách LỌC
     cmp.isOpen.set(false);
@@ -439,25 +439,25 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     cmp.activeIndex.set(-1);
     (cmp as unknown as { mo: () => void }).mo();
     f.detectChanges();
-    expect(cmp.activeIndex()).toBe(iTrongLoc);
+    expect(cmp.activeIndex()).toBe(indexInFiltered);
   });
 
   it('tắt searchable thì KHÔNG có ô tìm ở cả hai lối', () => {
-    f.componentInstance.choTim.set(false);
+    f.componentInstance.canSearch.set(false);
     for (const v of ['inline', 'panel'] as const) {
-      f.componentInstance.viTri.set(v);
+      f.componentInstance.searchPos.set(v);
       f.detectChanges();
       cmp.mo();
       f.detectChanges();
-      expect(oTim(), `searchPosition=${v}`).toBeNull();
+      expect(searchInput(), `searchPosition=${v}`).toBeNull();
       cmp.dong();
       f.detectChanges();
     }
     // đối chứng dương: bật lại thì ô tìm quay lại
-    f.componentInstance.choTim.set(true);
+    f.componentInstance.canSearch.set(true);
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(oTim()).toBeTruthy();
+    expect(searchInput()).toBeTruthy();
   });
 });

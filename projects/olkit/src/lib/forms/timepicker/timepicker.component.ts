@@ -65,6 +65,11 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
 export class OlTimepicker implements ControlValueAccessor {
   readonly value = model<string>('');
   readonly label = input<string>('');
+  /**
+   * Tên trợ năng khi KHÔNG có `label()` nhìn thấy được. Có `label()` thì
+   * `aria-labelledby` đã lo — không cần truyền cái này.
+   */
+  readonly ariaLabel = input<string>('');
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
   readonly size = input<TimepickerSize>('base');
@@ -105,13 +110,19 @@ export class OlTimepicker implements ControlValueAccessor {
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
   readonly helperId = computed(() => `${this.inputId()}-helper`);
+  /**
+   * Id của `<label>`, để combobox trỏ vào bằng `aria-labelledby`. Cùng lỗi
+   * với `ol-select`: `<label for>` không đặt tên cho `<div role="combobox">`
+   * dù id khớp — đo `/timepicker` ra 39 node không tên (BUG-031).
+   */
+  readonly labelId = computed(() => `${this.inputId()}-label`);
   readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
-  private goPanel: (() => void) | null = null;
+  private detachPanel: (() => void) | null = null;
   private ngatTheoDoi: (() => void) | null = null;
 
   readonly isOpen = signal<boolean>(false);
@@ -207,18 +218,18 @@ export class OlTimepicker implements ControlValueAccessor {
      * lúc mở sẽ ra `undefined`.
      */
     effect(() => {
-      const mo = this.isOpen();
+      const open = this.isOpen();
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      if (!mo || !el) {
+      if (!open || !el) {
         this.donDepPanel();
         return;
       }
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
-      if (raBody && !this.goPanel) {
-        this.goPanel = this.overlayContainer.gan(el);
+      if (raBody && !this.detachPanel) {
+        this.detachPanel = this.overlayContainer.attach(el);
       }
       /**
        * MỘT bộ định vị cho mọi trường hợp, không riêng `appendTo="body"`.
@@ -242,9 +253,9 @@ export class OlTimepicker implements ControlValueAccessor {
       this.ngatTheoDoi();
       this.ngatTheoDoi = null;
     }
-    if (this.goPanel) {
-      this.goPanel();
-      this.goPanel = null;
+    if (this.detachPanel) {
+      this.detachPanel();
+      this.detachPanel = null;
     }
   }
 

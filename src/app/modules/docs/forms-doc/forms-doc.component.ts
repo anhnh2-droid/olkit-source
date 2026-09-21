@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, DestroyRef, inject } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -63,7 +63,7 @@ import {
     OlOtpInput,
     OlTagInput,
     OlRichTextEditor,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './forms-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -215,16 +215,16 @@ export class FormsDocComponent {
    *  đã viết sẵn nhưng không demo nào nối vào, và đo DOM thì nội dung chúng
    *  dạy CHƯA demo nào phủ: demo 3 có prefix mà không có icon trái, demo 4 có
    *  nút tìm mà 0 `ol-input` và 0 `ol-select`. */
-  readonly hoSoVal = signal<string>('');
-  readonly timKiemVal = signal<string>('');
+  readonly profileUrlVal = signal<string>('');
+  readonly profileSearchVal = signal<string>('');
   readonly phoneVal = signal<string>('');
 
-  readonly soVe = signal<number>(2);
-  readonly soPhut = signal<number>(30);
-  readonly soLuot = signal<number>(1);
+  readonly ticketCount = signal<number>(2);
+  readonly minutesCount = signal<number>(30);
+  readonly attemptCount = signal<number>(1);
 
-  readonly khoiThi = signal<string>('A01');
-  readonly phanHoi = signal<string>('');
+  readonly examBlock = signal<string>('A01');
+  readonly feedbackText = signal<string>('');
 
   readonly richContent = signal<string>(
     'Kế hoạch ôn tập tuần này: luyện 2 đề Toán, đọc lại chuyên đề dao động.',
@@ -954,6 +954,13 @@ export class MyComponent {
       type: 'string',
       default: "''",
       description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên trợ năng khi ô nhập không có nhãn nhìn thấy được — bố cục đặt chữ bên ngoài component (bảng lọc, thanh công cụ). Có `label` thì không cần.',
     },
   ];
 

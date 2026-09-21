@@ -29,8 +29,18 @@ import { OlAutocomplete } from './autocomplete.component';
   standalone: true,
   imports: [OlAutocomplete],
   template: `
-    <ol-autocomplete [options]="opts" [multiple]="false" [value]="mot()" placeholder="Đơn chọn" />
-    <ol-autocomplete [options]="opts" [multiple]="true" [value]="nhieu()" placeholder="Đa chọn" />
+    <ol-autocomplete
+      [options]="opts"
+      [multiple]="false"
+      [value]="singleValue()"
+      placeholder="Đơn chọn"
+    />
+    <ol-autocomplete
+      [options]="opts"
+      [multiple]="true"
+      [value]="multiValue()"
+      placeholder="Đa chọn"
+    />
   `,
 })
 class Host {
@@ -39,8 +49,8 @@ class Host {
     { label: 'Vật lý 12', value: 'ly' },
     { label: 'Hoá học 12', value: 'hoa' },
   ];
-  mot = signal<string | null>(null);
-  nhieu = signal<string[]>(['toan', 'ly']);
+  singleValue = signal<string | null>(null);
+  multiValue = signal<string[]>(['toan', 'ly']);
 }
 
 describe('OlAutocomplete multiple — không được cao hơn đơn chọn', () => {
@@ -87,12 +97,12 @@ describe('OlAutocomplete multiple — không được cao hơn đơn chọn', ()
   });
 
   it('nút xoá trong thẻ vuông (size-4)', () => {
-    const nut = ac()[1].querySelector(
+    const clearBtn = ac()[1].querySelector(
       '[class*="bg-brand-softer"] button',
     ) as HTMLButtonElement | null;
-    expect(nut).toBeTruthy();
-    expect([...nut!.classList]).toContain('size-4');
-    expect([...nut!.classList]).toContain('inline-flex');
+    expect(clearBtn).toBeTruthy();
+    expect([...clearBtn!.classList]).toContain('size-4');
+    expect([...clearBtn!.classList]).toContain('inline-flex');
   });
 
   /**
@@ -108,19 +118,21 @@ describe('OlAutocomplete multiple — không được cao hơn đơn chọn', ()
    */
   it('icon kính lúp hiện ở CẢ hai chế độ, kể cả khi đã chọn thẻ', () => {
     for (const i of [0, 1]) {
-      const con = [...box(i).children];
-      const iIn = con.findIndex((c) => c.tagName === 'INPUT');
-      const dau = con.slice(0, iIn < 0 ? con.length : iIn).filter((c) => c.tagName === 'OL-ICON');
-      expect(dau.length).toBe(1);
-      expect(dau[0].getAttribute('name')).toBe('magnifer');
+      const children = [...box(i).children];
+      const iIn = children.findIndex((c) => c.tagName === 'INPUT');
+      const leadingIcons = children
+        .slice(0, iIn < 0 ? children.length : iIn)
+        .filter((c) => c.tagName === 'OL-ICON');
+      expect(leadingIcons.length).toBe(1);
+      expect(leadingIcons[0].getAttribute('name')).toBe('magnifer');
     }
     // đối chứng dương: ô thứ hai THẬT SỰ đang có thẻ
     expect(ac()[1].querySelectorAll('[class*="bg-brand-softer"]').length).toBe(2);
   });
 
   it('icon kính lúp có shrink-0 — nhiều thẻ không ép bẹp nó', () => {
-    const ico = box(1).querySelector(':scope > ol-icon') as HTMLElement;
-    expect([...ico.classList]).toContain('shrink-0');
+    const icon = box(1).querySelector(':scope > ol-icon') as HTMLElement;
+    expect([...icon.classList]).toContain('shrink-0');
   });
 
   it('flex-wrap đi kèm content-center — nhiều dòng thẻ vẫn căn giữa', () => {

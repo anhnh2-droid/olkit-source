@@ -13,7 +13,7 @@ import { OlSelect } from './select.component';
  *
  * Đo /select: **5/5 ô chưa chọn** đều dính, nền `rgb(243,244,246)`.
  *
- * Đây đúng là hậu quả mà chú thích của `mo()` từng cảnh báo cho ca ĐÃ có giá
+ * Đây đúng là hậu quả mà chú thích của `open()` từng cảnh báo cho ca ĐÃ có giá
  * trị — bản sửa đó chữa nửa trên mà giữ nguyên nửa dưới.
  */
 const OPTIONS = [
@@ -25,7 +25,7 @@ const OPTIONS = [
 ];
 
 describe('ol-select — chưa chọn thì không tô mục đầu', () => {
-  const dung = (props: Record<string, unknown> = {}) => {
+  const build = (props: Record<string, unknown> = {}) => {
     const f = TestBed.createComponent(OlSelect);
     f.componentRef.setInput('options', OPTIONS);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
@@ -38,29 +38,29 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
   });
 
   it('mở khi CHƯA chọn gì -> activeIndex = -1', () => {
-    const f = dung();
-    f.componentInstance.mo();
+    const f = build();
+    f.componentInstance.open();
     f.detectChanges();
     expect(f.componentInstance.activeIndex()).toBe(-1);
   });
 
   it('DOM: không option nào bị tô nền', () => {
-    const f = dung();
-    f.componentInstance.mo();
+    const f = build();
+    f.componentInstance.open();
     f.detectChanges();
 
     const el = f.nativeElement as HTMLElement;
-    const toSan = [...el.querySelectorAll('[role="option"].bg-neutral-tertiary-medium')];
-    expect(toSan.length).toBe(0);
+    const highlighted = [...el.querySelectorAll('[role="option"].bg-neutral-tertiary-medium')];
+    expect(highlighted.length).toBe(0);
   });
 
   /**
    * Hậu quả nặng nhất: Enter ngay sau khi mở KHÔNG được chọn gì.
    */
   it('Enter ngay sau khi mở KHÔNG chọn nhầm', () => {
-    const f = dung();
+    const f = build();
     const c = f.componentInstance;
-    c.mo();
+    c.open();
     f.detectChanges();
 
     c.onKeyDown(new KeyboardEvent('keydown', { key: 'Enter' }));
@@ -74,8 +74,8 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
    * chữa đúng ca này, không được làm hỏng.
    */
   it('ĐÃ chọn thì vẫn nhảy tới mục đang chọn', () => {
-    const f = dung({ value: 'l' }); // Vật lí = chỉ số 3
-    f.componentInstance.mo();
+    const f = build({ value: 'l' }); // Vật lí = chỉ số 3
+    f.componentInstance.open();
     f.detectChanges();
     expect(f.componentInstance.activeIndex()).toBe(3);
   });
@@ -88,9 +88,9 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
    */
   describe('điều hướng từ trạng thái chưa đánh dấu', () => {
     it('ArrowDown -> mục ĐẦU', () => {
-      const f = dung();
+      const f = build();
       const c = f.componentInstance;
-      c.mo();
+      c.open();
       f.detectChanges();
       expect(c.activeIndex()).toBe(-1);
 
@@ -100,9 +100,9 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
     });
 
     it('ArrowUp -> mục CUỐI, không phải áp chót', () => {
-      const f = dung();
+      const f = build();
       const c = f.componentInstance;
-      c.mo();
+      c.open();
       f.detectChanges();
 
       c.onKeyDown(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
@@ -112,9 +112,9 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
     });
 
     it('sau khi điều hướng thì Enter chọn đúng mục đang đánh dấu', () => {
-      const f = dung();
+      const f = build();
       const c = f.componentInstance;
-      c.mo();
+      c.open();
       f.detectChanges();
 
       c.onKeyDown(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
@@ -128,8 +128,8 @@ describe('ol-select — chưa chọn thì không tô mục đầu', () => {
   });
 
   it('đa chọn: chưa chọn gì cũng không tô mục đầu', () => {
-    const f = dung({ multiple: true });
-    f.componentInstance.mo();
+    const f = build({ multiple: true });
+    f.componentInstance.open();
     f.detectChanges();
     expect(f.componentInstance.activeIndex()).toBe(-1);
   });

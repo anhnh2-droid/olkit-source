@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -24,13 +24,13 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
   ],
   templateUrl: './clipboard-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClipboardDocComponent {
-  readonly maCaiDat = 'npm i @edmicro/olkit';
+  readonly installCommand = 'npm i @edmicro/olkit';
   readonly maIcon = '<ol-icon name="check-circle" size="sm" />';
 
   readonly basicHtml = `<ol-clipboard targetValue="npm i @edmicro/olkit" />`;

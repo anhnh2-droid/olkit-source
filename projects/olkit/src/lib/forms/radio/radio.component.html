@@ -15,6 +15,7 @@
     <!-- Hidden native input for form binding & accessibility -->
     <input
       [id]="inputId()"
+      [attr.aria-label]="ariaLabel() || null"
       [name]="name()"
       type="radio"
       [value]="value()"
@@ -80,6 +81,7 @@
     <!-- Hidden native input -->
     <input
       [id]="inputId()"
+      [attr.aria-label]="ariaLabel() || null"
       [name]="name()"
       type="radio"
       [value]="value()"

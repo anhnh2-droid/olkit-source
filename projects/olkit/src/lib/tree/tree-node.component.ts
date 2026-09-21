@@ -95,18 +95,21 @@ export class OlTreeNodeItem {
    * phải là gạch chứ không phải trống.
    */
   readonly indeterminate = computed(() => {
-    const con = this.node().children;
-    if (!con?.length || this.node().selected) return false;
-    const dem = (ds: OlTreeNode[]): { chon: number; tong: number } =>
-      ds.reduce(
-        (a, c) => {
-          const sau = c.children?.length ? dem(c.children) : { chon: 0, tong: 0 };
-          return { chon: a.chon + (c.selected ? 1 : 0) + sau.chon, tong: a.tong + 1 + sau.tong };
+    const children = this.node().children;
+    if (!children?.length || this.node().selected) return false;
+    const count = (list: OlTreeNode[]): { selected: number; total: number } =>
+      list.reduce(
+        (acc, c) => {
+          const deeper = c.children?.length ? count(c.children) : { selected: 0, total: 0 };
+          return {
+            selected: acc.selected + (c.selected ? 1 : 0) + deeper.selected,
+            total: acc.total + 1 + deeper.total,
+          };
         },
-        { chon: 0, tong: 0 },
+        { selected: 0, total: 0 },
       );
-    const { chon, tong } = dem(con);
-    return chon > 0 && chon < tong;
+    const { selected, total } = count(children);
+    return selected > 0 && selected < total;
   });
 
   handleToggle(event: MouseEvent): void {

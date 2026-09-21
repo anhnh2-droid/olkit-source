@@ -27,19 +27,19 @@ describe('LayoutComponent — sidebar', () => {
   });
 
   it('dựng hai nhóm phẳng, số đếm khớp danh sách', () => {
-    const nhom = fixture.componentInstance.sidebarGroups;
-    expect(nhom.length).toBe(2);
-    expect(nhom.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
+    const groups = fixture.componentInstance.sidebarGroups;
+    expect(groups.length).toBe(2);
+    expect(groups.map((n) => n.label)).toEqual(['NỀN TẢNG', 'COMPONENT']);
     // 51 sau khi thêm mục `select` (2026-09-18). Con số này là MỐC ĐO, không
     // phải ràng buộc thiết kế: thêm trang docs thì cập nhật, và nó tồn tại để
     // bắt trường hợp mục biến mất khỏi sidebar mà không ai để ý.
-    expect(nhom.map((n) => n.items.length)).toEqual([10, 51]);
+    expect(groups.map((n) => n.items.length)).toEqual([10, 51]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */
   it('Blocks là mục cấp cao riêng, không nằm trong nhóm nào', () => {
-    const moiMuc = fixture.componentInstance.sidebarGroups.flatMap((n) => n.items);
-    expect(moiMuc.some((m) => m.id === 'blocks')).toBe(false);
+    const allItems = fixture.componentInstance.sidebarGroups.flatMap((n) => n.items);
+    expect(allItems.some((m) => m.id === 'blocks')).toBe(false);
     expect(fixture.componentInstance.topLevel.map((m) => m.id)).toContain('blocks');
   });
 
@@ -48,11 +48,11 @@ describe('LayoutComponent — sidebar', () => {
    * liệu nội bộ của người thiết kế, không phải thứ để hiện trên giao diện.
    */
   it('không mục nào mang badge là con số', () => {
-    const soHieu = [
+    const numericBadges = [
       ...fixture.componentInstance.sidebarGroups.flatMap((n) => n.items),
       ...fixture.componentInstance.topLevel,
     ].filter((m) => m.badge && /^\d+$/.test(m.badge));
-    expect(soHieu.map((m) => `${m.id}=${m.badge}`)).toEqual([]);
+    expect(numericBadges.map((m) => `${m.id}=${m.badge}`)).toEqual([]);
   });
 
   it('badge còn lại đều là nhãn chữ', () => {
@@ -70,11 +70,11 @@ describe('LayoutComponent — sidebar', () => {
    * sau khi mở hết 50 link.
    */
   it('mọi mục đều khai icon', () => {
-    const thieu = [
+    const missingIcon = [
       ...fixture.componentInstance.sidebarGroups.flatMap((n) => n.items),
       ...fixture.componentInstance.topLevel,
     ].filter((m) => !m.icon);
-    expect(thieu.map((m) => m.id)).toEqual([]);
+    expect(missingIcon.map((m) => m.id)).toEqual([]);
   });
 
   it('mở hết nhóm thì mỗi link đều có icon', () => {
@@ -82,8 +82,8 @@ describe('LayoutComponent — sidebar', () => {
     // routerLink nào để neo vào.
     const link = [...el.querySelectorAll('aside a[href]')];
     expect(link.length).toBeGreaterThan(50);
-    const khongIcon = link.filter((a) => !a.querySelector('ol-icon'));
-    expect(khongIcon.length).toBe(0);
+    const withoutIcon = link.filter((a) => !a.querySelector('ol-icon'));
+    expect(withoutIcon.length).toBe(0);
   });
 
   /**
@@ -93,18 +93,20 @@ describe('LayoutComponent — sidebar', () => {
    */
   it('nhóm COMPONENT xếp A→Z theo tên tiếng Việt', () => {
     const comp = fixture.componentInstance.componentList.map((m) => m.name);
-    const khoa = (t: string) =>
+    const sortKey = (t: string) =>
       t
         .toLowerCase()
         .replace(/đ/g, 'd')
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
-    const lech = comp.filter((x, i) => i > 0 && khoa(comp[i - 1]) > khoa(x));
-    expect(lech).toEqual([]);
+    const outOfOrder = comp.filter((x, i) => i > 0 && sortKey(comp[i - 1]) > sortKey(x));
+    expect(outOfOrder).toEqual([]);
 
     // ĐỐI CHỨNG DƯƠNG: phép kiểm thấy được thứ tự sai.
-    const xau = ['Zebra', 'Alpha'];
-    expect(xau.filter((x, i) => i > 0 && khoa(xau[i - 1]) > khoa(x))).toEqual(['Alpha']);
+    const badOrder = ['Zebra', 'Alpha'];
+    expect(badOrder.filter((x, i) => i > 0 && sortKey(badOrder[i - 1]) > sortKey(x))).toEqual([
+      'Alpha',
+    ]);
   });
 
   it('đường dẫn không trùng nhau trên toàn sidebar', () => {
@@ -130,9 +132,9 @@ describe('LayoutComponent — sidebar', () => {
    */
   it('không mục nào mang ký tự mũi tên trang trí', () => {
     const c = fixture.componentInstance;
-    const moiMuc = c.sidebarGroups.flatMap((n) => n.items).concat(c.topLevel);
-    expect(moiMuc.length).toBeGreaterThan(50);
-    expect(moiMuc.filter((m) => /[↳→⤷]/.test(m.name))).toEqual([]);
+    const allItems = c.sidebarGroups.flatMap((n) => n.items).concat(c.topLevel);
+    expect(allItems.length).toBeGreaterThan(50);
+    expect(allItems.filter((m) => /[↳→⤷]/.test(m.name))).toEqual([]);
   });
 
   /**
@@ -144,8 +146,8 @@ describe('LayoutComponent — sidebar', () => {
     expect(c.sidebarGroups.length).toBe(2);
     expect(el.querySelectorAll('aside button[aria-expanded]').length).toBe(0);
 
-    const tong = c.sidebarGroups.reduce((a, n) => a + n.items.length, 0) + c.topLevel.length;
-    expect(el.querySelectorAll('aside a[href]').length).toBe(tong);
+    const totalItems = c.sidebarGroups.reduce((a, n) => a + n.items.length, 0) + c.topLevel.length;
+    expect(el.querySelectorAll('aside a[href]').length).toBe(totalItems);
   });
 
   /**
@@ -161,34 +163,34 @@ describe('LayoutComponent — sidebar', () => {
    */
   describe('sidebar ẩn phải được gỡ khỏi luồng tiêu điểm', () => {
     const aside = () => el.querySelector('aside') as HTMLElement;
-    const dat = (desktop: boolean, mo: boolean) => {
+    const setState = (desktop: boolean, open: boolean) => {
       fixture.componentInstance.desktop.set(desktop);
-      fixture.componentInstance.sidebarOpen.set(mo);
+      fixture.componentInstance.sidebarOpen.set(open);
       fixture.detectChanges();
     };
 
     it('khung hẹp + đóng: có inert và aria-hidden', () => {
-      dat(false, false);
+      setState(false, false);
       expect(fixture.componentInstance.sidebarInert()).toBe(true);
       expect(aside().hasAttribute('inert')).toBe(true);
       expect(aside().getAttribute('aria-hidden')).toBe('true');
     });
 
     it('khung hẹp + MỞ: gỡ inert, nếu không người dùng không bấm được gì', () => {
-      dat(false, true);
+      setState(false, true);
       expect(fixture.componentInstance.sidebarInert()).toBe(false);
       expect(aside().hasAttribute('inert')).toBe(false);
       expect(aside().getAttribute('aria-hidden')).toBeNull();
     });
 
     it('DESKTOP + cờ đóng: KHÔNG inert — sidebar vẫn hiện nhờ md:translate-x-0', () => {
-      dat(true, false);
+      setState(true, false);
       expect(fixture.componentInstance.sidebarInert()).toBe(false);
       expect(aside().hasAttribute('inert')).toBe(false);
     });
 
     it('desktop + mở: không inert', () => {
-      dat(true, true);
+      setState(true, true);
       expect(fixture.componentInstance.sidebarInert()).toBe(false);
     });
   });

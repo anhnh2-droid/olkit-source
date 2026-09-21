@@ -21,15 +21,15 @@ describe('OlIconService — bí danh', () => {
     svc = TestBed.inject(OlIconService);
   });
 
-  const tra = (ten: string) => firstValueFrom(svc.getIcon(ten));
+  const lookup = (name: string) => firstValueFrom(svc.getIcon(name));
 
   it('đối chứng: tên có thật tra được, tên bịa thì không', async () => {
     // Timeout 30s: spec này `await import()` registry icon THẬT — solar nặng
     // 10,7 MB. Mốc 5s mặc định đủ khi máy rảnh nhưng trượt lúc máy bận, nên
     // test đỏ chập chờn và che mất lỗi thật. Không phải mã chậm.
 
-    expect(await tra('star')).toBeTruthy();
-    expect(await tra('khong-he-ton-tai-xyz')).toBeFalsy();
+    expect(await lookup('star')).toBeTruthy();
+    expect(await lookup('khong-he-ton-tai-xyz')).toBeFalsy();
   }, 30000);
 
   /**
@@ -41,15 +41,15 @@ describe('OlIconService — bí danh', () => {
     // 10,7 MB. Mốc 5s mặc định đủ khi máy rảnh nhưng trượt lúc máy bận, nên
     // test đỏ chập chờn và che mất lỗi thật. Không phải mã chậm.
 
-    const bang = (svc as unknown as { aliasMap: Record<string, string> }).aliasMap;
-    const ten = Object.keys(bang);
-    expect(ten.length).toBeGreaterThan(60);
+    const aliasTable = (svc as unknown as { aliasMap: Record<string, string> }).aliasMap;
+    const aliasNames = Object.keys(aliasTable);
+    expect(aliasNames.length).toBeGreaterThan(60);
 
-    const hong: string[] = [];
-    for (const t of ten) {
-      if (!(await tra(t))) hong.push(`${t} -> ${bang[t]}`);
+    const broken: string[] = [];
+    for (const t of aliasNames) {
+      if (!(await lookup(t))) broken.push(`${t} -> ${aliasTable[t]}`);
     }
-    expect(hong).toEqual([]);
+    expect(broken).toEqual([]);
   }, 30000);
 
   /**
@@ -63,10 +63,10 @@ describe('OlIconService — bí danh', () => {
    * Sửa bằng aliasMap chứ không sửa registry — registry sinh lại là mất.
    */
   it('check và minus KHÔNG có vòng tròn bao quanh', async () => {
-    for (const ten of ['check', 'minus']) {
-      const html = String(await tra(ten));
-      expect(html, `icon ${ten} phải tra được`).toBeTruthy();
-      expect(html.includes('<circle'), `icon ${ten} không được có <circle>`).toBe(false);
+    for (const name of ['check', 'minus']) {
+      const html = String(await lookup(name));
+      expect(html, `icon ${name} phải tra được`).toBeTruthy();
+      expect(html.includes('<circle'), `icon ${name} không được có <circle>`).toBe(false);
     }
   }, 30000);
 
@@ -76,7 +76,7 @@ describe('OlIconService — bí danh', () => {
    * này thì một thay đổi làm mọi icon mất `<circle>` vẫn báo ĐẠT.
    */
   it('đối chứng: info vẫn giữ vòng tròn', async () => {
-    const html = String(await tra('info'));
+    const html = String(await lookup('info'));
     expect(html).toBeTruthy();
     expect(html.includes('<circle')).toBe(true);
   }, 30000);

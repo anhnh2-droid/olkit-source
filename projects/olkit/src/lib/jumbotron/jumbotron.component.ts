@@ -50,10 +50,10 @@ export class OlJumbotron {
    * vô hình.
    */
   readonly badgeClasses = computed(() => {
-    const chung =
+    const shared =
       'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md';
     return this.variant() === 'light'
-      ? `${chung} bg-warning-soft border-warning-subtle text-fg-warning`
-      : `${chung} bg-white/5 border-white/20 text-fg-yellow`;
+      ? `${shared} bg-warning-soft border-warning-subtle text-fg-warning`
+      : `${shared} bg-white/5 border-white/20 text-fg-yellow`;
   });
 }

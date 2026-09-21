@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
+import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlProgress, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
@@ -33,7 +33,7 @@ import {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocVariantMatrixComponent,
-    DocKhiNaoDungComponent,
+    DocWhenToUseComponent,
     OlSkeleton,
   ],
   templateUrl: './progress-doc.component.html',
@@ -42,31 +42,31 @@ import {
 export class ProgressDocComponent {
   /** Thanh tiến trình mép trên + lớp phủ chặn thao tác (BUG-019 mục 4). */
   readonly progressBar = inject(OlProgressBarService);
-  readonly dangTaiVung = signal<boolean>(false);
-  readonly dangLuuToanMan = signal<boolean>(false);
+  readonly regionLoading = signal<boolean>(false);
+  readonly fullscreenLoading = signal<boolean>(false);
 
   /** Chạy thử top bar: bật rồi tự tắt sau 2,5 giây. */
-  thuTopBar(): void {
+  runTopBarDemo(): void {
     this.progressBar.start();
     setTimeout(() => this.progressBar.done(), 2500);
   }
 
   /** Chạy thử HAI việc song song — chứng minh thanh không tắt sớm. */
-  thuSongSong(): void {
+  runParallelDemo(): void {
     this.progressBar.start();
     this.progressBar.start();
     setTimeout(() => this.progressBar.done(), 1200);
     setTimeout(() => this.progressBar.done(), 3000);
   }
 
-  thuPhuVung(): void {
-    this.dangTaiVung.set(true);
-    setTimeout(() => this.dangTaiVung.set(false), 2000);
+  runRegionOverlayDemo(): void {
+    this.regionLoading.set(true);
+    setTimeout(() => this.regionLoading.set(false), 2000);
   }
 
-  thuPhuToanMan(): void {
-    this.dangLuuToanMan.set(true);
-    setTimeout(() => this.dangLuuToanMan.set(false), 1800);
+  runFullscreenOverlayDemo(): void {
+    this.fullscreenLoading.set(true);
+    setTimeout(() => this.fullscreenLoading.set(false), 1800);
   }
 
   readonly topBarCode = `// Service — gọi từ router guard hay HTTP interceptor
@@ -85,13 +85,13 @@ intercept(req: HttpRequest<unknown>, next: HttpHandler) {
 <ol-progress-bar-top />
 <router-outlet />`;
 
-  readonly overlayVungHtml = `<!-- Phủ MỘT VÙNG: cha PHẢI có class relative -->
+  readonly regionOverlayHtml = `<!-- Phủ MỘT VÙNG: cha PHẢI có class relative -->
 <div class="relative">
   <ol-loading-overlay [loading]="dangTai()" text="Đang tải danh sách..." />
   <ol-table ... />
 </div>`;
 
-  readonly overlayToanManHtml = `<!-- Phủ TOÀN MÀN: chặn mọi thao tác -->
+  readonly fullscreenOverlayHtml = `<!-- Phủ TOÀN MÀN: chặn mọi thao tác -->
 <ol-loading-overlay [loading]="dangLuu()" [fullscreen]="true" text="Đang lưu bài làm..." />`;
 
   readonly overlayTs = `import { Component, signal } from '@angular/core';

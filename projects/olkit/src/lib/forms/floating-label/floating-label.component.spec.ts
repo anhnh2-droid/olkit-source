@@ -57,10 +57,10 @@ describe('OlFloatingLabel — viền loại trừ theo state ở cả 3 biến t
     for (const [state, expected] of Object.entries(EXPECTED) as [FloatingLabelState, string][]) {
       it(`variant=${variant} state=${state} mang đúng MỘT class viền: ${expected}`, () => {
         setInputs({ variant: variant, state: state });
-        expect({ variant, state, vien: currentBorders() }).toEqual({
+        expect({ variant, state, borders: currentBorders() }).toEqual({
           variant,
           state,
-          vien: [expected],
+          borders: [expected],
         });
       });
     }
@@ -101,11 +101,11 @@ describe('OlFloatingLabel — trục Size khớp Figma', () => {
   const control = () =>
     (fixture.nativeElement as HTMLElement).querySelector('input') as HTMLInputElement;
 
-  for (const [size, cao] of Object.entries(HEIGHTS) as [FloatingLabelSize, string][]) {
-    it(`size=${size} -> ${cao}`, () => {
+  for (const [size, height] of Object.entries(HEIGHTS) as [FloatingLabelSize, string][]) {
+    it(`size=${size} -> ${height}`, () => {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
-      expect(control().classList.contains(cao)).toBe(true);
+      expect(control().classList.contains(height)).toBe(true);
     });
   }
 
@@ -115,7 +115,7 @@ describe('OlFloatingLabel — trục Size khớp Figma', () => {
       fixture.componentRef.setInput('size', size);
       fixture.detectChanges();
       const found = all.filter((c) => control().classList.contains(c));
-      expect({ size, soCao: found.length }).toEqual({ size, soCao: 1 });
+      expect({ size, heightClassCount: found.length }).toEqual({ size, heightClassCount: 1 });
     }
   });
 

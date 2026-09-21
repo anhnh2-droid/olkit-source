@@ -42,19 +42,19 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Ô nhập có nhãn nằm trong ô, trượt lên khi bắt đầu gõ."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Ô nhập có nhãn nằm trong ô, trượt lên khi bắt đầu gõ."
+  [useWhen]="[
     'Biểu mẫu dài, muốn tiết kiệm chiều cao',
     'Giao diện gọn, ít chữ thừa',
     'Mỗi ô chỉ cần nhãn, không cần chú thích dài',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Nhãn dài hơn bề rộng ô',
     'Cần chú thích luôn hiện cạnh nhãn',
     'Biểu mẫu ngắn — nhãn thường dễ đọc hơn',
   ]"
-  [dungThay]="[{ ten: 'Input', duong: '/forms', vi: 'nhãn nằm ngoài, rõ ràng hơn' }]"
+  [alternatives]="[{ label: 'Input', route: '/forms', reason: 'nhãn nằm ngoài, rõ ràng hơn' }]"
 />
 
 <!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->

@@ -31,21 +31,21 @@
   />
 </app-doc-playground>
 
-<app-doc-khi-nao-dung
-  tomTat="Công tắc bật/tắt, thay đổi có hiệu lực ngay lập tức."
-  [nenDung]="[
+<app-doc-when-to-use
+  summary="Công tắc bật/tắt, thay đổi có hiệu lực ngay lập tức."
+  [useWhen]="[
     'Bật/tắt thông báo, chế độ tối, quyền riêng tư',
     'Thay đổi áp dụng ngay, không cần bấm Lưu',
     'Chỉ có đúng hai trạng thái',
   ]"
-  [khongNen]="[
+  [avoidWhen]="[
     'Thay đổi chỉ có hiệu lực sau khi bấm Lưu',
     'Chọn nhiều mục trong một danh sách',
     'Có ba trạng thái trở lên',
   ]"
-  [dungThay]="[
-    { ten: 'Checkbox', duong: '/checkbox-radio', vi: 'chọn trong biểu mẫu, cần bấm Lưu' },
-    { ten: 'Radio', duong: '/checkbox-radio', vi: 'chọn một trong nhiều' },
+  [alternatives]="[
+    { label: 'Checkbox', route: '/checkbox-radio', reason: 'chọn trong biểu mẫu, cần bấm Lưu' },
+    { label: 'Radio', route: '/checkbox-radio', reason: 'chọn một trong nhiều' },
   ]"
 />
 

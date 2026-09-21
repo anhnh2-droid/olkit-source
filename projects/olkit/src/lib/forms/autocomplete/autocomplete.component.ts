@@ -175,13 +175,13 @@ export class OlAutocomplete implements ControlValueAccessor {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
-  private goPanel: (() => void) | null = null;
+  private detachPanel: (() => void) | null = null;
   private ngatTheoDoi: (() => void) | null = null;
 
   private readonly destroyRef = inject(DestroyRef);
 
   /** Trạng thái mở ở lượt chạy trước — để `effect` chỉ phát khi ĐỔI. */
-  private daMo = false;
+  private wasOpen = false;
 
   /** Hẹn giờ gỡ nảy cho `search`. */
   private hengio: ReturnType<typeof setTimeout> | null = null;
@@ -193,13 +193,13 @@ export class OlAutocomplete implements ControlValueAccessor {
      * từng nơi thì chắc chắn sót, và lượt sau ai thêm nhánh thứ bảy cũng sót
      * tiếp. `effect` đọc tín hiệu nên bắt được mọi đường.
      *
-     * Chốt `daMo` để không phát lại khi `set()` cùng giá trị.
+     * Chốt `wasOpen` để không phát lại khi `set()` cùng giá trị.
      */
     effect(() => {
-      const mo = this.isOpen();
-      if (mo === this.daMo) return;
-      this.daMo = mo;
-      if (mo) this.opened.emit();
+      const open = this.isOpen();
+      if (open === this.wasOpen) return;
+      this.wasOpen = open;
+      if (open) this.opened.emit();
       else this.closed.emit();
     });
 
@@ -211,18 +211,18 @@ export class OlAutocomplete implements ControlValueAccessor {
      * `isOpen` đổi — đọc `panel()` ngay lúc mở sẽ ra `undefined`.
      */
     effect(() => {
-      const mo = this.isOpen();
+      const open = this.isOpen();
       const el = this.panel()?.nativeElement;
       const raBody = this.appendTo() === 'body';
 
-      if (!mo || !el) {
+      if (!open || !el) {
         this.donDepPanel();
         return;
       }
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
-      if (raBody && !this.goPanel) {
-        this.goPanel = this.overlayContainer.gan(el);
+      if (raBody && !this.detachPanel) {
+        this.detachPanel = this.overlayContainer.attach(el);
       }
       /**
        * MỘT bộ định vị cho mọi trường hợp, không riêng `appendTo="body"`.
@@ -252,9 +252,9 @@ export class OlAutocomplete implements ControlValueAccessor {
       this.ngatTheoDoi();
       this.ngatTheoDoi = null;
     }
-    if (this.goPanel) {
-      this.goPanel();
-      this.goPanel = null;
+    if (this.detachPanel) {
+      this.detachPanel();
+      this.detachPanel = null;
     }
   }
 
@@ -272,8 +272,8 @@ export class OlAutocomplete implements ControlValueAccessor {
    */
   readonly waitingForTerm = computed(() => {
     if (!this.remoteSearch()) return false;
-    const doDai = (this.searchQuery() ?? '').trim().length;
-    return doDai < this.safeMinTerm();
+    const queryLength = (this.searchQuery() ?? '').trim().length;
+    return queryLength < this.safeMinTerm();
   });
 
   /**
@@ -322,19 +322,19 @@ export class OlAutocomplete implements ControlValueAccessor {
    * Không đặt `groupBy` thì trả về đúng một nhóm tên rỗng, để template chỉ có
    * một đường render thay vì hai nhánh song song.
    */
-  readonly groupedOptions = computed<{ ten: string; items: any[] }[]>(() => {
+  readonly groupedOptions = computed<{ name: string; items: any[] }[]>(() => {
     const list = this.filteredOptions();
-    const khoa = this.groupBy();
-    if (!khoa) return [{ ten: '', items: list }];
+    const groupKey = this.groupBy();
+    if (!groupKey) return [{ name: '', items: list }];
 
-    const nhom = new Map<string, any[]>();
+    const groups = new Map<string, any[]>();
     for (const item of list) {
-      const ten = `${item?.[khoa] ?? ''}`;
-      const cu = nhom.get(ten);
-      if (cu) cu.push(item);
-      else nhom.set(ten, [item]);
+      const name = `${item?.[groupKey] ?? ''}`;
+      const existing = groups.get(name);
+      if (existing) existing.push(item);
+      else groups.set(name, [item]);
     }
-    return [...nhom].map(([ten, items]) => ({ ten, items }));
+    return [...groups].map(([name, items]) => ({ name, items }));
   });
 
   /**
@@ -344,14 +344,14 @@ export class OlAutocomplete implements ControlValueAccessor {
    * nhóm: `activeIndex()` và `optionId(idx)` đều đánh theo chỉ số phẳng, lồng
    * vào thì `$index` reset mỗi nhóm và điều hướng bàn phím sai hết.
    */
-  tenNhomTaiVitri(idx: number): string | null {
-    const khoa = this.groupBy();
-    if (!khoa) return null;
+  groupNameAt(idx: number): string | null {
+    const groupKey = this.groupBy();
+    if (!groupKey) return null;
     const list = this.filteredOptions();
-    const ten = `${list[idx]?.[khoa] ?? ''}`;
-    if (!ten) return null;
-    const truoc = idx > 0 ? `${list[idx - 1]?.[khoa] ?? ''}` : null;
-    return ten === truoc ? null : ten;
+    const name = `${list[idx]?.[groupKey] ?? ''}`;
+    if (!name) return null;
+    const prev = idx > 0 ? `${list[idx - 1]?.[groupKey] ?? ''}` : null;
+    return name === prev ? null : name;
   }
 
   getItemLabel(item: any): string {
@@ -417,15 +417,15 @@ export class OlAutocomplete implements ControlValueAccessor {
     const term = (val ?? '').trim();
     if (term.length < this.safeMinTerm()) return;
 
-    const cho = this.safeDebounce();
-    if (cho <= 0) {
+    const waitMs = this.safeDebounce();
+    if (waitMs <= 0) {
       this.search.emit(term);
       return;
     }
     this.hengio = setTimeout(() => {
       this.hengio = null;
       this.search.emit(term);
-    }, cho);
+    }, waitMs);
   }
 
   selectOption(item: any): void {
@@ -474,13 +474,13 @@ export class OlAutocomplete implements ControlValueAccessor {
   clearAll(event: MouseEvent): void {
     event.stopPropagation();
     if (this.disabled() || this.readonly()) return;
-    const rong = this.multiple() ? [] : null;
-    this.value.set(rong);
+    const empty = this.multiple() ? [] : null;
+    this.value.set(empty);
     this.searchQuery.set('');
-    this.onChange(rong);
+    this.onChange(empty);
     this.onTouched();
     this.cleared.emit();
-    this.selectionChange.emit(rong);
+    this.selectionChange.emit(empty);
   }
 
   onCreateNew(): void {
