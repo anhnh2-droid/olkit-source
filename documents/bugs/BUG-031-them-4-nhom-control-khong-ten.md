@@ -164,15 +164,99 @@ không tên** rồi mới tới nội dung.
 
 ---
 
-## 5. Hai trang cần soát tay, **chưa kết luận**
+## 5. Hai trang còn treo — ĐÃ soát xong
 
-| trang         |  số | ghi chú                                                                                           |
-| ------------- | --: | ------------------------------------------------------------------------------------------------- |
-| `/toggle`     |  11 | checkbox trong `ol-toggle` — cần xem demo có truyền `label` không, giống ca `/forms` ở BUG-030 §4 |
-| `/datepicker` |   1 | chỉ 1 node, nhiều khả năng là nút trong playground                                                |
+### 5.1 🔴 `/toggle` 11 node — `ol-toggle` không có cách đặt tên khi nhãn ở ngoài
 
-Tôi **không đoán** — người sửa nên chạy lại phép đo ở mục 6 trên hai trang này
-rồi quyết định.
+Đây là ca **phép đo thuộc tính nói NGƯỢC với cây trợ năng**, và cây trợ năng
+đúng:
+
+```
+quét thuộc tính : 0 không tên   ← SAI
+cây trợ năng    : 11 không tên  ← ĐÚNG
+```
+
+Lý do: cả 24 checkbox **đều nằm trong `<label>`**, nên script thấy
+`x.closest('label')` rồi kết luận "có tên". Nhưng **11 cái có `<label>` bọc
+RỖNG** — chữ mô tả nằm **bên ngoài**, là anh em chứ không phải nội dung nhãn:
+
+| `<label>` bọc | chữ thật nằm ở đâu                        |
+| ------------- | ----------------------------------------- |
+| `""` (rỗng)   | anh em: "Xác thực 2 yếu tố (2FA)…"        |
+| `""` (rỗng)   | anh em: "Nhận báo cáo tiến độ tuần qua…"  |
+| `""` (rỗng)   | anh em: "Hiệu ứng âm thanh khi chọn đáp…" |
+
+Nguồn — [`toggle-doc.component.html:186`](../../src/app/modules/docs/toggle-doc/toggle-doc.component.html#L186):
+
+```html
+<ol-toggle [(checked)]="setting2FA" /> ← không truyền label
+```
+
+trong khi demo khác làm đúng:
+
+```html
+<ol-toggle label="Bật âm thanh hiệu ứng làm bài" [(checked)]="toggleBasic1" />
+```
+
+**Nhưng không thể đổ hết cho demo.** Input của `ol-toggle`:
+
+```
+checked · label · description · disabled · size · color · justifyBetween · id
+```
+
+**Không có `ariaLabel`.** Bố cục "chữ bên trái, công tắc bên phải" là bố cục
+hợp lệ và phổ biến (trang cài đặt) — nhưng lib **không cho nơi gọi đặt tên**
+trong ca đó. Hai việc:
+
+1. **lib**: thêm input `ariaLabel` cho `ol-toggle` _(và kiểm các component công
+   tắc khác có cùng thiếu sót không)_;
+2. **docs**: 3 chỗ ở `toggle-doc` dùng `ariaLabel` hoặc `label` + `justifyBetween`.
+
+### 5.2 ✅ `/datepicker` 1 node — KHÔNG phải lỗi
+
+Node đó là `- option [selected]`:
+
+```
+value: ""  ·  selected: true  ·  select cha: pg-ol-datepicker-appendTo  ·  2 option
+```
+
+Đây là **option rỗng làm chỗ giữ** cho ô chọn `appendTo` trong playground
+("không đặt" vs "body"). Option rỗng là cách chuẩn để biểu thị "chưa chọn".
+**Không sửa gì.**
+
+---
+
+## 5bis. 🔴 Phát hiện hệ thống: **0/8 component họ FORM có `ariaLabel`**
+
+Đào từ mục 5.1 ra. Đếm input `ariaLabel` trên toàn thư viện:
+
+| component họ form | có `ariaLabel`? |     | component khác       | có `ariaLabel`? |
+| ----------------- | --------------- | --- | -------------------- | --------------- |
+| `ol-input`        | ❌              |     | `ol-button`          | ✅              |
+| `ol-textarea`     | ❌              |     | `ol-drawer`          | ✅              |
+| `ol-select`       | ❌              |     | `ol-speed-dial`      | ✅              |
+| `ol-timepicker`   | ❌              |     | `ol-spinner`         | ✅              |
+| `ol-checkbox`     | ❌              |     | `ol-clipboard`       | ✅              |
+| `ol-radio`        | ❌              |     | `ol-loading-overlay` | ✅              |
+| `ol-toggle`       | ❌              |     | `ol-table-loading`   | ✅              |
+| `ol-rating`       | ❌              |     |                      |                 |
+
+**0/8 họ form · 7/7 nhóm khác.** Không phải "thư viện không biết `ariaLabel`" —
+mà là họ form bị bỏ sót nguyên cụm.
+
+Hệ quả: mọi bố cục đặt chữ **bên ngoài** component (trang cài đặt, bảng lọc,
+thanh công cụ) đều không có cách đặt tên — đúng ca `/toggle` ở mục 5.1 và ca
+`ol-input` ở [BUG-030] §4.
+
+### Đề nghị làm một lượt
+
+Thêm `readonly ariaLabel = input<string>('')` cho cả 8, đổ vào
+`[attr.aria-label]="ariaLabel() || null"` trên **ô nhập thật** (không phải thẻ
+bọc — xem chú thích của phiên trước ở `ol-button`: đặt `[attr.aria-*]` lên thẻ
+bọc thì thuộc tính dừng ở đó, không tới `<input>`/`<button>` bên trong).
+
+Với `ol-select` và `ol-timepicker`, việc này **đi kèm** bản sửa
+`aria-labelledby` ở [BUG-030] §2 — cùng một lượt chạm file.
 
 ---
 
