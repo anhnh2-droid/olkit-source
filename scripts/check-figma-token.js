@@ -207,8 +207,26 @@ const FIGMA_NGU_NGHIA = {
   'text-white': ['white', 'white'],
   'text-black': ['gray-900', 'gray-900'],
   'text-heading': ['gray-900', 'white'],
-  'text-body': ['gray-600', 'gray-400'],
-  'text-body-subtle': ['gray-500', 'gray-400'],
+  /**
+   * LỆCH FIGMA CÓ CHỦ Ý — nhánh TỐI dùng `gray-300`, Figma khai `gray-400`.
+   *
+   * `gray-400` (#99a1af) trên nền `tertiary`/`quaternary` (cả hai là
+   * `gray-700` #364153 ở chế độ tối) chỉ cho **3,96** — dưới chuẩn WCAG AA
+   * 4,5 cho chữ 12px. Đo `/banner` mục Accessibility: bốn chip
+   * `role="banner"` 110×24px, sáng 6,10 đạt mà tối 3,96 hỏng (BUG-032 §5).
+   *
+   * `gray-300` (#d1d5dc) đưa hai nền đó lên **7,00** và KHÔNG kéo nền nào
+   * xuống: primary 12,05 · secondary 9,96 (trước là 6,82 · 5,64). Đo lại
+   * trên Chrome sau khi sửa: chế độ tối 0 lỗi tương phản trên `/banner`,
+   * `/table`, `/forms`, `/select`, `/dashboard`.
+   *
+   * Người dùng chốt 2026-09-21: "dùng code đi figma làm sau". Khi Figma cập
+   * nhật `gray-300` thì xoá chú thích này và trả hai dòng về dạng thường.
+   *
+   * KHÔNG nới thành bỏ qua cả token: chiều SÁNG vẫn gác đúng theo Figma.
+   */
+  'text-body': ['gray-600', 'gray-300'],
+  'text-body-subtle': ['gray-500', 'gray-300'],
   'text-fg-brand-subtle': ['brand-300', 'brand-300'],
   'text-fg-brand': ['brand-700', 'brand-400'],
   'text-fg-brand-strong': ['brand-900', 'brand-300'],

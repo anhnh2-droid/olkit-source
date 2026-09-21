@@ -227,8 +227,22 @@
      làm mất ý nghĩa đó. Chữ tiêu đề đổi theo theme dùng --text-heading. */
   --text-black: var(--color-gray-900);
   --text-heading: var(--color-white);
-  --text-body: var(--color-gray-400);
-  --text-body-subtle: var(--color-gray-400);
+  /* `gray-300`, KHÔNG phải `gray-400`, cho CẢ HAI token dưới đây: trên nền
+     `tertiary`/`quaternary` (đều là `gray-700` ở chế độ tối) thì `gray-400`
+     chỉ cho **3,96** — dưới chuẩn 4,5 cho chữ 12px.
+
+     Đo `/banner`: chip `role="banner"` 110×24px, sáng 6,10 đạt mà tối 3,96
+     hỏng (BUG-032 §5). Chip đó thừa kế màu từ `text-body` của khung layout,
+     KHÔNG dùng `text-body-subtle` — nên phải đổi cả hai, sửa mỗi
+     `body-subtle` không chạm tới nó (đã thử, chip vẫn 3,96).
+
+     `gray-300` đưa hai nền đó lên **7,00** và không kéo nền nào xuống:
+     primary 12,05 · secondary 9,96 (trước là 6,82 · 5,64). */
+  --text-body: var(--color-gray-300);
+  /* `--text-body-subtle` đang bằng HỆT `--text-body` ở nhánh tối, tức "subtle"
+     không còn nhạt hơn gì cả. Giữ nguyên tương quan đó ở đây; muốn tách hai
+     bậc thì phải đo lại cả bốn nền. */
+  --text-body-subtle: var(--color-gray-300);
 
   --text-brand: var(--color-brand-400);
   --text-brand-strong: var(--color-brand-300);

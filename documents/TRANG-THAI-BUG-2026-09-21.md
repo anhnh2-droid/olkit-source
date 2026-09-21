@@ -26,10 +26,8 @@ Nhánh viết tài liệu: `docs/bug-plan` · nhánh sửa mã: `future/vinhnm`.
 
 ### Lỗi trong THƯ VIỆN (ảnh hưởng mọi consumer)
 
-| bug         | hiện trạng đo được                                                                                                                          | mức    |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| **BUG-025** | `range.component.html:87` — `[id]` vẫn **chỉ ở nhánh `@else`**; nhánh `dualRange` không id, không `aria-label` → 4/8 tay trượt không có tên | 🔴 cao |
-| **BUG-026** | `tab-item.component.html:3-4` vẫn khai `role="tabpanel"` + `aria-labelledby` **vô điều kiện** → panel mồ côi khi `mobile=true`              | 🟠 vừa |
+| bug | hiện trạng đo được | mức |
+| --- | ------------------ | --- |
 
 ### Trợ năng — quét cây trợ năng toàn bộ 47 trang
 
@@ -42,15 +40,15 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 [RA-SOAT-TRO-NANG-TOAN-DOCS](../RA-SOAT-TRO-NANG-TOAN-DOCS.md).
 **34/47 trang sạch**, `/buttons` 609 node 0 lỗi.
 
-### Tương phản chế độ tối
+### Tương phản chế độ tối — ĐÃ XONG
 
-| bug            | hiện trạng                                                                                     | mức    |
-| -------------- | ---------------------------------------------------------------------------------------------- | ------ |
-| **BUG-032 §1** | nút `ol-banner` "Gia hạn ngay": tối **1,67** / sáng 6,78 — ghim `bg-yellow-600` cạnh token lật | 🔴 cao |
-| **BUG-032 §5** | chip `bg-neutral-quaternary`: tối **3,96** / sáng 6,10 — 17 lượt trong lib                     | 🟠 vừa |
+Cả hai mục của BUG-032 đã sửa. Còn **nợ ở chế độ SÁNG**, ngoài phạm vi
+BUG-032 (tài liệu chỉ nêu chế độ tối): `/banner` 9 · `/table` 23 · `/buttons`
+43 · `/select` 6 · `/forms` 4 · `/dashboard` 2. Đo cùng một script, cùng
+ngưỡng WCAG AA.
 
-**4 lỗi / 3.877 phần tử** trên 9 trang, cả 4 đều ở `/banner`, cả 4 **chỉ hỏng
-ở chế độ tối**.
+`/buttons` còn **37 lỗi ở chế độ tối** — nút màu, không liên quan
+`--text-body`, chưa rà.
 
 ### Lỗi TÀI LIỆU (người đọc chép nhầm)
 
@@ -76,13 +74,11 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 ~~1. BUG-027 khoá cuộn~~ · ~~4-5. `ariaLabel` + `aria-labelledby` họ form~~ ·
 ~~7. BUG-024 bảng API~~ — **đã xong**, xem mục 1.
 
-1. **BUG-025** `ol-range` dual — thêm `id` + `aria-label` cho hai tay trượt
-2. **BUG-026** `ol-tabs` mobile — bỏ `role=tabpanel` khi mobile, hoặc dựng tablist thật
-3. **`ol-chart`** mở `TYPES` ra đủ 19 kiểu — rẻ nhất, bịt lỗ hổng test lớn nhất
-4. **BUG-028** bỏ icon sắp xếp giả HOẶC làm thật
-5. **BUG-032** tương phản chế độ tối (banner 1,67 · chip 3,96)
-6. **VIỆC-029** gỡ theme phụ
-7. BUG-022 / BUG-023 — nhiều công, để sau
+1. **VIỆC-029** gỡ 4 theme phụ — 640/1015 dòng `tokens.css` + 2 file TS
+2. **BUG-022 / BUG-023** — nhiều công: ~25 ví dụ thiếu `tsCode`, 4 ví dụ dùng
+   chung `htmlCode`, carousel dạy API cũ
+3. Tương phản chế độ **SÁNG** — 87 lỗi trên 6 trang, chưa có tài liệu bug
+4. `/buttons` chế độ tối 37 lỗi — nút màu, chưa rà
 
 Đo lại `/carousel` và `/tree` trước khi làm: bản sửa họ form có thể đã gỡ
 một phần, tài liệu ghi số CŨ.
@@ -93,7 +89,7 @@ một phần, tài liệu ghi số CŨ.
 
 | phép đo                                  | kết quả                                                     |
 | ---------------------------------------- | ----------------------------------------------------------- |
-| `npx ng test olkit`                      | ✅ 141 file · 1779 test xanh (2026-09-21)                   |
+| `npx ng test olkit`                      | ✅ 145 file · 1820 test xanh (2026-09-21)                   |
 | selector trùng nhau                      | 0                                                           |
 | component công khai vắng mặt khỏi docs   | 0                                                           |
 | route ↔ sidebar                          | 62/63, 0 link chết (`/dashboard` vào bằng logo — đúng)      |
@@ -105,6 +101,8 @@ một phần, tài liệu ghi số CŨ.
 | nhãn `label[for]` hỏng                   | 0/260 trên 7 trang (trừ `/range-slider`, `/forms` — đã ghi) |
 | định danh tiếng Việt                     | 517 → **0** · guard `check:ten-tieng-anh` (2026-09-21)      |
 | guard                                    | 36/36 đạt                                                   |
+| control không tên, 10 trang              | **0**                                                       |
+| tương phản chế độ TỐI, 5 trang           | **0** (trừ `/buttons` 37, chưa rà)                          |
 
 ---
 

@@ -61,7 +61,36 @@ const NGUONG = {
   'icons-doc': [13, 'ngoài thang + outline-brand-700: họ outline-* không có token'],
   'navbar-doc': [10, 'ngoài thang: purple/indigo nhãn gói, gradient from/via-brand'],
   'grid-doc': [7, 'ngoài thang: indigo/emerald/purple phân biệt ô lưới mẫu'],
-  'banner-doc': [6, 'ngoài thang: amber-600 nền banner cảnh báo demo'],
+  /**
+   * NGOẠI LỆ DUY NHẤT: ngưỡng này được NÂNG 6 -> 9 (2026-09-21).
+   *
+   * Quy tắc của guard là ngưỡng chỉ được HẠ. Ghi rõ ở đây vì đây là lần phá
+   * lệ, để lượt sau không coi là tiền lệ.
+   *
+   * Nút "Gia hạn ngay" (`/banner`, mục 5. With CTA Button) trước đây ghim
+   * nền `bg-yellow-600` nhưng để chữ dùng TOKEN `text-fg-warning-strong`.
+   * Token lật theo `.dark` để đọc được trên nền TỐI, còn nút này luôn nền
+   * vàng sáng — cặp màu ra **1,67** ở chế độ tối, gần như tàng hình
+   * (BUG-032 §1).
+   *
+   * Đo 5 phương án, mọi cách dùng token cho chữ đều hỏng ở chế độ tối:
+   *
+   *   bg-yellow-600     + text-fg-warning-strong   sáng 6,78  tối 1,67 ✗
+   *   bg-warning-surface + text-fg-warning-strong  sáng 8,46  tối 1,50 ✗
+   *   bg-warning-surface + text-fg-warning         sáng 3,37  tối 1,31 ✗
+   *   bg-warning-surface + text-heading            sáng 10,83 tối 1,83 ✗
+   *   bg-yellow-600     + text-yellow-950          sáng 6,78  tối 6,78 ✓
+   *
+   * Chỉ ghim CẢ HAI vế mới đạt, nên 3 chỗ (demo + 2 mã mẫu) mỗi chỗ thêm 1
+   * lượt màu thô.
+   *
+   * ĐƯỜNG SỬA GỐC, chưa làm: thư viện chưa có họ token "chữ trên nền màu"
+   * (`--text-on-warning`, `--text-on-brand`…) — grep ra 0. Thêm họ đó là MỞ
+   * RỘNG design system, Figma chưa có, nên cần chốt với thiết kế trước. Khi
+   * có, đổi nút về `bg-warning-surface text-fg-on-warning` rồi HẠ ngưỡng
+   * này về 6.
+   */
+  'banner-doc': [9, 'NÂNG có chủ ý: ghim cả hai vế nút CTA, xem chú thích'],
   'illustrations-doc': [5, 'ngoài thang: viền phân loại nhóm hình'],
   'patterns-doc': [5, 'ngoài thang: gradient nền mẫu'],
   'card-doc': [3, 'shadow-brand-700/15: họ shadow-* màu không có token'],
