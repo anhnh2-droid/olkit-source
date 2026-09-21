@@ -133,6 +133,20 @@ Kết quả: một `ol-tabs` có **0 tablist, 0 tab, 1 tabpanel**.
 
 ---
 
+### 3bis.3 Overlay không khoá cuộn nền — [BUG-027]
+
+`ol-modal`, `ol-drawer`, `ol-command` và select-trong-modal đều khai
+`aria-modal="true"` nhưng **nền vẫn cuộn**: đo `scrollY` 1490 → 1890 khi modal
+đang mở. Thư viện **không có cơ chế khoá cuộn** ở bất kỳ đâu.
+
+Sửa một chỗ được cả bốn: `FocusTrapService` đã là điểm gom chung của ba
+component. Nhớ **đếm tham chiếu** (overlay lồng nhau) và **bù thanh cuộn**.
+
+Phần đang ĐÚNG, đừng làm hỏng: Escape đóng ✅ · tiêu điểm trả về nút mở ✅ ·
+`role`/`aria-modal`/tên ✅.
+
+---
+
 ## 4. Ưu tiên 4 — nợ test
 
 | nhóm         |  loc |  it | test/100 dòng |
