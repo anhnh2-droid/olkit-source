@@ -128,9 +128,67 @@ Bổ sung cho `do-tuong-phan-bon-bay` — đây là **bẫy thứ năm và thứ
 
 ---
 
-## 5. Còn treo — 4 node `(docs)` trên `/banner`
+## 5. ĐÃ chốt — 3 chip `bg-neutral-quaternary` cũng hỏng ở chế độ tối
 
-Ba chuỗi `role="banner"`, `aria-live="polite"`, `focus:ring-2` đo được **3,96**.
-Chúng nằm trong **khối mã mẫu** (chữ đơn sắc trên nền code). Cần xem đó là
-`<code>` trang trí hay chữ thật người dùng phải đọc — **tôi chưa kết luận**,
-người sửa chạy lại script ở mục 3 trên `/banner` rồi quyết.
+Ba node còn treo ở lần đo trước **không phải** khối mã mẫu. Chúng là
+`<span>` thật, **110×24px**, nhìn thấy rõ:
+
+```html
+<span class="font-mono text-xs bg-neutral-quaternary px-2 py-1 rounded">role="banner"</span>
+```
+
+([`banner-doc.component.html:253`](../../src/app/modules/docs/banner-doc/banner-doc.component.html#L253))
+
+| chế độ  | màu chữ            | nền                | tỷ lệ    | chuẩn  |
+| ------- | ------------------ | ------------------ | -------- | ------ |
+| **tối** | `rgb(153,161,175)` | `rgb(54,65,83)`    | **3,96** | 4,5 ❌ |
+| sáng    | `rgb(74,85,101)`   | `rgb(229,231,235)` | **6,10** | 4,5 ✅ |
+
+**Cùng một kiểu lỗi với mục 1**: cặp màu chỉ được kiểm ở chế độ sáng.
+
+### Phạm vi rộng hơn docs
+
+```
+bg-neutral-quaternary trong docs : 7 lượt / 2 trang
+bg-neutral-quaternary trong lib  : 17 lượt
+```
+
+17 lượt trong thư viện **chưa đo từng chỗ** — nhưng vì lỗi nằm ở **cặp token**
+(`--bg-neutral-quaternary` + màu chữ kế thừa `text-body-subtle`) chứ không ở
+một component cụ thể, mọi chỗ dùng cặp này trên nền tối đều cho **3,96**.
+
+> Khớp với [BUG-016] đã ghi trước đó: cặp `quaternary + body-subtle` được báo
+> **3,90/3,96**. Tài liệu này **xác nhận lại bằng phép đo mới** và bổ sung: chế
+> độ **sáng vẫn đạt** (6,10), nên chỉ cần sửa nhánh tối.
+
+### Cách sửa
+
+Sửa ở **token**, không sửa từng chỗ dùng:
+
+- hoặc làm `--bg-neutral-quaternary` **tối hơn** ở nhánh `.dark`,
+- hoặc làm màu chữ mặc định trên nền đó **sáng hơn**.
+
+Cần **4,5** cho chữ 12px. Hiện thiếu `0,54`.
+
+**Kiểm kèm:** đổi token là đổi **17 chỗ trong lib + 7 chỗ trong docs** cùng
+lúc. Sau khi sửa phải quét lại **cả hai** chế độ — nâng nhánh tối có thể kéo
+nhánh sáng xuống dưới ngưỡng.
+
+---
+
+## 6. Tổng kết quét tương phản chế độ tối
+
+| trang       | phần tử đo |                               lỗi thật |
+| ----------- | ---------: | -------------------------------------: |
+| `/banner`   |        307 | **4** (1 nút vàng + 3 chip quaternary) |
+| `/alerts`   |        345 |                                      0 |
+| `/table`    |        400 |                                      0 |
+| `/skeleton` |        285 |                                      0 |
+| `/badge`    |        449 |                                      0 |
+| `/toast`    |        283 |                                      0 |
+| `/card`     |        451 |                                      0 |
+| `/forms`    |        738 |                                      0 |
+| `/select`   |        619 |                                      0 |
+
+**4 lỗi / 3.877 phần tử đo** trên 9 trang. Cả 4 đều ở `/banner`, và cả 4 đều
+**chỉ hỏng ở chế độ tối**.
