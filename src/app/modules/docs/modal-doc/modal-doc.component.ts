@@ -9,6 +9,7 @@ import {
   OlButton,
   OlAlertDialog,
   OlIcon,
+  OlDatepicker,
 } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
@@ -36,6 +37,7 @@ import {
     DocPlaygroundComponent,
     DocKhiNaoDungComponent,
     OlIcon,
+    OlDatepicker,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -102,8 +104,33 @@ export class ModalDocComponent {
   readonly pgOpen = signal<boolean>(false);
 
   readonly alertDialogOpen = signal<boolean>(false);
+
+  /**
+   * Demo `ol-datepicker` TRONG modal — ca mà `appendTo` sinh ra để giải.
+   *
+   * Modal dựng `position: fixed` + `backdrop-filter: blur(4px)`, tức một
+   * stacking context mới. Popup lịch nằm trong đó sẽ bị khung modal cắt khi nó
+   * cao hơn phần còn lại của modal, và không thể vẽ đè ra ngoài.
+   *
+   * Hai datepicker cạnh nhau để so sánh trực tiếp: một mặc định, một
+   * `appendTo="body"`.
+   */
+  readonly datepickerModalOpen = signal<boolean>(false);
+  readonly ngayTrongModal = signal<Date | null>(null);
+  readonly ngayTrongModalBody = signal<Date | null>(null);
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogKetQua = signal<string>('');
+
+  readonly datepickerModalCode = `<ol-modal [(isOpen)]="open" heading="Đăng ký lịch thi" size="base">
+  <div class="space-y-4">
+    <!-- Mặc định: popup nằm TRONG modal, bị khung modal cắt khi thiếu chỗ -->
+    <ol-datepicker label="Ngày thi" [(value)]="ngay" />
+
+    <!-- appendTo="body": popup treo thẳng vào <body>, thoát khỏi
+         stacking context của modal nên không bị cắt -->
+    <ol-datepicker label="Ngày thi (appendTo)" [(value)]="ngay2" appendTo="body" />
+  </div>
+</ol-modal>`;
 
   readonly alertDialogCode = `<ol-alert-dialog
   [(isOpen)]="open"

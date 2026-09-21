@@ -302,3 +302,31 @@
     [properties]="modalFooterProperties"
   ></app-doc-api-table>
 </div>
+
+<!-- Datepicker trong modal — ca appendTo sinh ra để giải -->
+<app-doc-example
+  title="Datepicker trong modal (ca appendTo)"
+  description="Modal dựng position:fixed + backdrop-filter, tức một stacking context mới. Popup lịch nằm trong đó bị khung modal cắt khi nó cao hơn phần còn lại. Hai ô dưới đây giống hệt nhau trừ appendTo: ô thứ hai treo popup thẳng vào body nên thoát khỏi khung modal. Mở modal rồi bấm cả hai để thấy khác biệt."
+  [code]="datepickerModalCode"
+>
+  <ol-button color="brand" size="sm" (click)="datepickerModalOpen.set(true)">
+    Mở modal có datepicker
+  </ol-button>
+
+  <ol-modal [(isOpen)]="datepickerModalOpen" heading="Đăng ký lịch thi" size="base">
+    <div class="space-y-4">
+      <ol-datepicker label="Ngày thi" [(value)]="ngayTrongModal" placeholder="Chọn ngày" />
+
+      <ol-datepicker
+        label='Ngày thi (appendTo="body")'
+        [(value)]="ngayTrongModalBody"
+        placeholder="Chọn ngày"
+        appendTo="body"
+      />
+
+      <p class="text-xs text-body-subtle">
+        Ô trên: popup nằm trong modal. Ô dưới: popup treo vào body, không bị khung modal cắt.
+      </p>
+    </div>
+  </ol-modal>
+</app-doc-example>

@@ -1,20 +1,54 @@
 # BUG-019 — Sáu việc: datepicker trong modal · overflow-x select · chiều cao lệch · progress top bar · template tree · API pagination
 
-Trạng thái: **MỤC 2, 3, 5, 6 ĐÃ SỬA** (2026-09-21) — mục 1 chưa dựng được ca; mục 4 chờ chốt API.
+Trạng thái: **MỤC 1, 2, 3, 5, 6 ĐÃ XONG** (2026-09-21) — chỉ còn mục 4 chờ chốt API.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 
-| #   | việc                                    | kết quả đo                                                                        | mức    |
-| --- | --------------------------------------- | --------------------------------------------------------------------------------- | ------ |
-| 1   | datepicker lỗi trong modal/drawer       | ⚪ **chưa tái hiện** — overlay hiện đúng trên modal; xem §1 phần chưa đo          | ⚪     |
-| 2   | `overflow-y-auto` sinh cuộn ngang       | ✅ **ĐÃ SỬA 2026-09-21** — chặn 5 panel chọn; guard 34 gác. Hướng (2) BẤT KHẢ THI | ✅     |
-| 3   | chiều cao datepicker ≠ input/select     | ✅ **ĐÃ SỬA 2026-09-21** — `py-*` → `h-9/h-10/h-12`; đo lại 36/40/48, lệch 0      | ✅     |
-| 4   | thêm progress top bar + loading overlay | ⚪ **chưa có** — đề nghị tính năng mới                                            | 🟢 mới |
-| 5   | `ng-template` cho `ol-tree-node`        | ⚪ **chưa có** — `ol-select` đã có mẫu để theo                                    | 🟢 mới |
-| 6   | tách option pagination có ổn không      | 🟡 **11 input + 2 cặp bí danh** — nên gom; ưu tiên `type`/`variant` đã ĐÚNG       | 🟡 vừa |
+| #   | việc                                    | kết quả đo                                                                           | mức    |
+| --- | --------------------------------------- | ------------------------------------------------------------------------------------ | ------ |
+| 1   | datepicker lỗi trong modal              | ✅ **ĐÃ DỰNG CA 2026-09-21** — `appendTo` giải đúng: 117px → 374px, 0/35 → đủ ô ngày | ✅     |
+| 2   | `overflow-y-auto` sinh cuộn ngang       | ✅ **ĐÃ SỬA 2026-09-21** — chặn 5 panel chọn; guard 34 gác. Hướng (2) BẤT KHẢ THI    | ✅     |
+| 3   | chiều cao datepicker ≠ input/select     | ✅ **ĐÃ SỬA 2026-09-21** — `py-*` → `h-9/h-10/h-12`; đo lại 36/40/48, lệch 0         | ✅     |
+| 4   | thêm progress top bar + loading overlay | ⚪ **chưa có** — đề nghị tính năng mới                                               | 🟢 mới |
+| 5   | `ng-template` cho `ol-tree-node`        | ⚪ **chưa có** — `ol-select` đã có mẫu để theo                                       | 🟢 mới |
+| 6   | tách option pagination có ổn không      | 🟡 **11 input + 2 cặp bí danh** — nên gom; ưu tiên `type`/`variant` đã ĐÚNG          | 🟡 vừa |
 
 ---
 
-## 1. ⚪ Datepicker trong modal — chưa tái hiện, nhưng tìm ra cấu trúc đáng ngờ
+## 1. ✅ Datepicker trong modal — ĐÃ DỰNG CA VÀ ĐO ĐƯỢC
+
+> **ĐÃ DỰNG DEMO 2026-09-21.** Mục này nói "không có demo thì không ai đo được
+> ca này" — đã thêm demo vào `/modal` với HAI datepicker cạnh nhau, giống hệt
+> nhau trừ `appendTo`.
+>
+> ### Đo được: `appendTo` GIẢI ĐÚNG ca này
+>
+> |                   | popup cao | ô ngày thấy được | footer   |
+> | ----------------- | --------- | ---------------- | -------- |
+> | mặc định          | **117px** | **0/35**         | ❌ khuất |
+> | `appendTo="body"` | **374px** | đủ               | ✅       |
+>
+> Popup mặc định bị co mất **257px (≈70%)**. Ảnh chụp cho thấy nó bị **cắt
+> ngang giữa hàng ngày đầu tiên**.
+>
+> ### Nguyên nhân — KHÔNG phải z-index hay pointer-events
+>
+> Mục này nghi ngờ `pointer-events` và đã tự bác bỏ (đúng). Nguyên nhân thật:
+> **Floating UI tính chỗ trống theo KHUNG CUỘN gần nhất**. Modal có
+> `overflow: hidden auto` nên chính nó là khung cuộn; chỗ dưới ô nhập trong
+> modal chỉ 117px, `size` middleware đặt trần đúng 117px.
+>
+> `appendTo="body"` thoát khỏi khung đó nên được 374px đầy đủ.
+>
+> Cấu trúc modal đo được, khớp mục này mô tả: `position: fixed` · `z-index: 80`
+> · `backdrop-filter: blur(4px)` · **`overflow: hidden auto`**.
+>
+> ### Kết luận cho người dùng thư viện
+>
+> Đặt datepicker (hoặc select/autocomplete) trong modal, drawer, hay bất kỳ
+> khung `overflow` nào **thì phải dùng `appendTo="body"`**. Demo mới trên
+> `/modal` nói rõ điều đó.
+
+### Nội dung nghiên cứu gốc
 
 ### Cấu trúc modal — đúng là ca khó
 

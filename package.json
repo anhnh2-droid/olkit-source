@@ -45,7 +45,8 @@
     "check:select": "node scripts/check-select-value.js",
     "check:click-ban-phim": "node scripts/check-click-ban-phim.js",
     "check:overlay-lat": "node scripts/check-overlay-lat.js",
-    "check:cuon-ngang": "node scripts/check-cuon-ngang-panel.js"
+    "check:cuon-ngang": "node scripts/check-cuon-ngang-panel.js",
+    "check:chu-thich-the": "node scripts/check-chu-thich-trong-the.js"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
