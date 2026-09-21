@@ -16,6 +16,9 @@ Nhánh viết tài liệu: `docs/bug-plan` · nhánh sửa mã: `future/vinhnm`.
 | **đánh giá §2.3**         | `ol-collapse` không có ngữ nghĩa trợ năng      | commit `6539c0a` — thêm `contentId`, `ol-button` chuyển tiếp `aria*`, kèm `collapse-a11y.spec.ts` (8 test) |
 | **BUG-022 §3 (một phần)** | thiếu `tsCode`                                 | commit `5b6ac1c` — đã vá `modal-doc`, `progress-doc`                                                       |
 | **BUG-016 §5**            | tương phản bộ đếm avatar-group ở chế độ tối    | commit `59b9a18`                                                                                           |
+| **BUG-027**               | overlay không khoá cuộn nền                    | commit `1a53a15` — khoá ở `FocusTrapService`, đếm overlay; `scroll-lock.spec.ts` 8 test                    |
+| **BUG-024**               | bảng API gắn thuộc tính sai component          | commit `a29e983` — **3 chỗ sai** chứ không phải 1; thêm chiều C cho `check:bang-api`                       |
+| **BUG-030 · BUG-031**     | 8 component họ form không có `ariaLabel`       | commit `0bb38ae` — đo Chrome: `/timepicker` 39→0, `/select` 32→0, `/checkbox-radio` 29→0, `/forms` 15→0    |
 
 ---
 
@@ -25,17 +28,15 @@ Nhánh viết tài liệu: `docs/bug-plan` · nhánh sửa mã: `future/vinhnm`.
 
 | bug         | hiện trạng đo được                                                                                                                          | mức    |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| **BUG-027** | `focus-trap.service.ts` **không có** mã khoá cuộn → mở modal/drawer/command, nền vẫn cuộn (scrollY 1490 → 1890)                             | 🔴 cao |
 | **BUG-025** | `range.component.html:87` — `[id]` vẫn **chỉ ở nhánh `@else`**; nhánh `dualRange` không id, không `aria-label` → 4/8 tay trượt không có tên | 🔴 cao |
 | **BUG-026** | `tab-item.component.html:3-4` vẫn khai `role="tabpanel"` + `aria-labelledby` **vô điều kiện** → panel mồ côi khi `mobile=true`              | 🟠 vừa |
 
 ### Trợ năng — quét cây trợ năng toàn bộ 47 trang
 
-| bug               | hiện trạng                                                                                                      | mức    |
-| ----------------- | --------------------------------------------------------------------------------------------------------------- | ------ |
-| **BUG-030**       | `ol-select` 32/32 combobox không tên (`<div role=combobox>` thiếu `aria-labelledby`); `ol-carousel` 9/16 nút    | 🔴 cao |
-| **BUG-031**       | `ol-timepicker` 39 (cùng lỗi); `ol-checkbox-radio-form` 29 (`inputId` mặc định rỗng); `ol-tree-node` 18 nút gập | 🔴 cao |
-| **BUG-031 §5bis** | **0/8 component họ form có `ariaLabel`** — gốc của 4 trang cùng lúc                                             | 🔴 cao |
+| bug            | hiện trạng                                                           | mức    |
+| -------------- | -------------------------------------------------------------------- | ------ |
+| **BUG-030 §3** | `ol-carousel` 9/16 nút chưa có tên — CHƯA đo lại sau bản sửa họ form | 🟠 vừa |
+| **BUG-031 §4** | `ol-tree-node` 18 nút gập — CHƯA đo lại                              | 🟠 vừa |
 
 Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 [RA-SOAT-TRO-NANG-TOAN-DOCS](../RA-SOAT-TRO-NANG-TOAN-DOCS.md).
@@ -53,14 +54,13 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 
 ### Lỗi TÀI LIỆU (người đọc chép nhầm)
 
-| bug            | hiện trạng đo được                                                                                         | mức           |
-| -------------- | ---------------------------------------------------------------------------------------------------------- | ------------- |
-| **BUG-024**    | `drawer-doc.component.ts` vẫn ghi `name: 'headingLevel'` cho `ol-drawer` — component **không có** input đó | 🟠 vừa        |
-| **BUG-028**    | `table-doc.component.html` có **0** `aria-sort`, 4 icon sắp xếp vẫn không bấm được                         | 🟠 vừa        |
-| **BUG-022 §1** | 210 `<button>` thô trong phần render của docs                                                              | 🟡 nhiều công |
-| **BUG-022 §3** | ~25 ví dụ còn thiếu `tsCode`                                                                               | 🟡            |
-| **BUG-023**    | mã mẫu không tả đúng demo (4 ví dụ dùng chung `htmlCode`, carousel dạy API cũ)                             | 🟡            |
-| **VIỆC-029**   | gỡ 4 theme phụ — 640/1015 dòng `tokens.css` + 2 file TS                                                    | 🟡            |
+| bug            | hiện trạng đo được                                                                 | mức           |
+| -------------- | ---------------------------------------------------------------------------------- | ------------- |
+| **BUG-028**    | `table-doc.component.html` có **0** `aria-sort`, 4 icon sắp xếp vẫn không bấm được | 🟠 vừa        |
+| **BUG-022 §1** | 210 `<button>` thô trong phần render của docs                                      | 🟡 nhiều công |
+| **BUG-022 §3** | ~25 ví dụ còn thiếu `tsCode`                                                       | 🟡            |
+| **BUG-023**    | mã mẫu không tả đúng demo (4 ví dụ dùng chung `htmlCode`, carousel dạy API cũ)     | 🟡            |
+| **VIỆC-029**   | gỡ 4 theme phụ — 640/1015 dòng `tokens.css` + 2 file TS                            | 🟡            |
 
 ### Nợ test
 
@@ -73,16 +73,19 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 
 ## 3. Thứ tự đề nghị làm tiếp
 
-1. **BUG-027** khoá cuộn — sửa **một chỗ** (`FocusTrapService`) được cả 4 overlay
-2. **BUG-025** `ol-range` dual — thêm `id` + `aria-label` cho hai tay trượt
-3. **BUG-026** `ol-tabs` mobile — bỏ `role=tabpanel` khi mobile, hoặc dựng tablist thật
-4. **`ariaLabel` cho 8 component họ form** — một lượt gỡ 4 trang (BUG-031 §5bis)
-5. **`aria-labelledby` cho `ol-select` + `ol-timepicker`** — cùng lượt chạm file với (4)
-6. **`ol-chart`** mở `TYPES` ra đủ 19 kiểu — rẻ nhất, bịt lỗ hổng test lớn nhất
-7. **BUG-024** sửa bảng API (`headingLevel` gắn nhầm 3 component)
-8. **BUG-028** bỏ icon sắp xếp giả HOẶC làm thật
-9. **VIỆC-029** gỡ theme phụ
-10. BUG-022 / BUG-023 — nhiều công, để sau
+~~1. BUG-027 khoá cuộn~~ · ~~4-5. `ariaLabel` + `aria-labelledby` họ form~~ ·
+~~7. BUG-024 bảng API~~ — **đã xong**, xem mục 1.
+
+1. **BUG-025** `ol-range` dual — thêm `id` + `aria-label` cho hai tay trượt
+2. **BUG-026** `ol-tabs` mobile — bỏ `role=tabpanel` khi mobile, hoặc dựng tablist thật
+3. **`ol-chart`** mở `TYPES` ra đủ 19 kiểu — rẻ nhất, bịt lỗ hổng test lớn nhất
+4. **BUG-028** bỏ icon sắp xếp giả HOẶC làm thật
+5. **BUG-032** tương phản chế độ tối (banner 1,67 · chip 3,96)
+6. **VIỆC-029** gỡ theme phụ
+7. BUG-022 / BUG-023 — nhiều công, để sau
+
+Đo lại `/carousel` và `/tree` trước khi làm: bản sửa họ form có thể đã gỡ
+một phần, tài liệu ghi số CŨ.
 
 ---
 
@@ -90,7 +93,7 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 
 | phép đo                                  | kết quả                                                     |
 | ---------------------------------------- | ----------------------------------------------------------- |
-| `npx ng test olkit`                      | ✅ 138 file · 1742 test xanh                                |
+| `npx ng test olkit`                      | ✅ 141 file · 1779 test xanh (2026-09-21)                   |
 | selector trùng nhau                      | 0                                                           |
 | component công khai vắng mặt khỏi docs   | 0                                                           |
 | route ↔ sidebar                          | 62/63, 0 link chết (`/dashboard` vào bằng logo — đúng)      |
@@ -100,6 +103,8 @@ Gom **172 node** không tên về **4 nguyên nhân gốc** — chi tiết ở
 | vùng chạm < 24px **trong component lib** | 0                                                           |
 | phần tử trông mờ mà vẫn bấm được         | 0/1331                                                      |
 | nhãn `label[for]` hỏng                   | 0/260 trên 7 trang (trừ `/range-slider`, `/forms` — đã ghi) |
+| định danh tiếng Việt                     | 517 → **0** · guard `check:ten-tieng-anh` (2026-09-21)      |
+| guard                                    | 36/36 đạt                                                   |
 
 ---
 

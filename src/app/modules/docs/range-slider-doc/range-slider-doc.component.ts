@@ -226,5 +226,12 @@ export class MyRangeComponent {
       default: "''",
       description: 'Id của ô nhập. Bỏ trống thì component tự sinh id tăng dần để gắn nhãn.',
     },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Tên trợ năng khi KHÔNG có `label`. Ở chế độ `dualRange`, tên này được ghép với vai trò từng tay trượt — `<label for>` chỉ nối được MỘT trong hai.',
+    },
   ];
 }

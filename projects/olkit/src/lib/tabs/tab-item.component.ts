@@ -52,4 +52,22 @@ export class OlTabItem {
     const items = this.parentTabs.items();
     return items[currentIdx] === this;
   });
+
+  /**
+   * Có dựng `role="tabpanel"` hay không (BUG-026).
+   *
+   * Ở chế độ `mobile` với các variant `default`/`pills`/`border-bottom`/
+   * `underline`, `ol-tabs` render một `<select>` thay cho hàng tab — KHÔNG
+   * sinh `role="tab"` nào. Panel vẫn khai `role="tabpanel"` +
+   * `aria-labelledby="<tabId>"` thì nó thành **panel mồ côi**: vai trò đòi
+   * phải có một `tab` điều khiển nó, mà `aria-labelledby` lại trỏ vào một id
+   * KHÔNG TỒN TẠI trong DOM.
+   *
+   * ARIA hỏng tệ hơn không có ARIA: bộ đọc màn hình thông báo một cấu trúc
+   * tab không hề tồn tại. Chế độ `<select>` đã tự có tên ("Chọn tab") nên bỏ
+   * hẳn vai trò là đúng, không phải mất mát.
+   *
+   * Không có `parentTabs` (dùng `ol-tab-item` rời) thì giữ nguyên hành vi cũ.
+   */
+  readonly hasTabRole = computed(() => !this.parentTabs?.isMobileDropdown());
 }

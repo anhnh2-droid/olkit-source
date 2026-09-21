@@ -8,7 +8,9 @@
   @if (label() || showValue()) {
     <div class="flex items-center justify-between mb-2 text-sm font-medium">
       @if (label()) {
-        <label [for]="inputId()" class="text-heading">{{ label() }}</label>
+        <label [for]="dualRange() ? minThumbId() : inputId()" class="text-heading">{{
+          label()
+        }}</label>
       }
       @if (showValue()) {
         <span class="text-fg-brand font-semibold ms-auto">
@@ -57,6 +59,9 @@
 
         <!-- Min Input Thumb -->
         <input
+          [id]="minThumbId()"
+          [attr.aria-label]="minThumbLabel()"
+          [attr.aria-describedby]="describedBy()"
           type="range"
           [min]="min()"
           [max]="max()"
@@ -69,6 +74,9 @@
 
         <!-- Max Input Thumb -->
         <input
+          [id]="maxThumbId()"
+          [attr.aria-label]="maxThumbLabel()"
+          [attr.aria-describedby]="describedBy()"
           type="range"
           [min]="min()"
           [max]="max()"
@@ -124,6 +132,9 @@
   }
 
   @if (helperText()) {
-    <p class="mt-1 text-xs text-body-subtle">{{ helperText() }}</p>
+    <!-- [id] BẮT BUỘC: `aria-describedby` của ô nhập trỏ vào `helperId()`,
+         thiếu id thì nó trỏ vào hư không và phần mô tả không bao giờ được
+         đọc. `ol-input` đã gắn từ đầu, `ol-range` quên. -->
+    <p [id]="helperId()" class="mt-1 text-xs text-body-subtle">{{ helperText() }}</p>
   }
 </div>

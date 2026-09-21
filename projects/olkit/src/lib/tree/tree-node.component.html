@@ -24,9 +24,17 @@
   >
     <!-- Expand Toggle Button -->
     @if (node().children && node().children!.length > 0) {
+      <!--
+        Nút chỉ có icon nên PHẢI có tên: đo `/tree` ra 18 nút gập không tên
+        trong cây trợ năng. `aria-expanded` cho biết trạng thái, `aria-label`
+        cho biết nút này gập/mở NHÁNH NÀO — nhiều nút giống hệt nhau trên một
+        trang, chỉ "Mở rộng" thôi thì vẫn không phân biệt được.
+      -->
       <button
         type="button"
         (click)="handleToggle($event)"
+        [attr.aria-expanded]="!!node().expanded"
+        [attr.aria-label]="(node().expanded ? 'Thu gọn ' : 'Mở rộng ') + (node().label || 'nhánh')"
         class="w-5 h-5 flex items-center justify-center rounded text-body-subtle hover:text-heading transition-colors shrink-0"
       >
         @if (toggleIcon() === 'plus-minus') {
@@ -56,6 +64,7 @@
       <div class="flex items-center justify-center shrink-0" (click)="$event.stopPropagation()">
         <ol-checkbox
           [standalone]="true"
+          [ariaLabel]="'Chọn ' + (node().label || 'nhánh')"
           [checked]="node().selected ?? false"
           [indeterminate]="indeterminate()"
           [disabled]="node().disabled ?? false"

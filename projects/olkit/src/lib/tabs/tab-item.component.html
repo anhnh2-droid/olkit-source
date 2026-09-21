@@ -1,7 +1,13 @@
 @if (isActive()) {
+  <!--
+    `role` và `aria-labelledby` đi theo NHAU và chỉ có khi hàng tab thật sự
+    tồn tại — xem `hasTabRole`. Ở chế độ `<select>` (mobile), không có
+    `role="tab"` nào nên panel sẽ mồ côi và `aria-labelledby` trỏ vào id
+    không tồn tại.
+  -->
   <div
-    role="tabpanel"
-    [attr.aria-labelledby]="tabId()"
+    [attr.role]="hasTabRole() ? 'tabpanel' : null"
+    [attr.aria-labelledby]="hasTabRole() ? tabId() : null"
     class="flex min-h-0 flex-1 flex-col focus:outline-none animate-in fade-in duration-150"
   >
     <ng-content />

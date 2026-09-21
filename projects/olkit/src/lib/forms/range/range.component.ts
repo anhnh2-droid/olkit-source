@@ -58,6 +58,37 @@ export class OlRange implements ControlValueAccessor {
   protected readonly inputId = computed(() => this.id() || this.generatedId);
 
   readonly helperId = computed(() => `${this.inputId()}-helper`);
+
+  /**
+   * Id riêng cho HAI tay trượt ở chế độ `dualRange`.
+   *
+   * Nhánh `dualRange` trước đây không có `[id]`, không `aria-label`, không
+   * `aria-describedby` — `<label for>` ở trên trỏ vào `inputId()` mà không
+   * input nào mang id đó. Đo `/range-slider`: **4/8 tay trượt không có tên**
+   * trong cây trợ năng (BUG-025).
+   *
+   * Người dùng bàn phím nghe "slider" trống trơn, không biết mình đang kéo
+   * đầu nào của khoảng.
+   */
+  readonly minThumbId = computed(() => `${this.inputId()}-min`);
+  readonly maxThumbId = computed(() => `${this.inputId()}-max`);
+
+  /**
+   * Tên của từng tay trượt: ghép nhãn chung với vai trò.
+   *
+   * Có `label()` thì ra "Khoảng giá — giá trị nhỏ nhất"; không có thì lùi về
+   * `ariaLabel()` của nơi gọi, rồi mới tới tên trần. KHÔNG để trống: ở chế độ
+   * dual, `<label for>` chỉ nối được MỘT trong hai tay trượt.
+   */
+  readonly ariaLabel = input<string>('');
+  readonly minThumbLabel = computed(() => {
+    const base = this.label() || this.ariaLabel();
+    return base ? `${base} — giá trị nhỏ nhất` : 'Giá trị nhỏ nhất';
+  });
+  readonly maxThumbLabel = computed(() => {
+    const base = this.label() || this.ariaLabel();
+    return base ? `${base} — giá trị lớn nhất` : 'Giá trị lớn nhất';
+  });
   readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
   readonly ariaInvalid = computed(() => null);
 

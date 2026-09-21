@@ -28,6 +28,7 @@
         <button
           type="button"
           (click)="goTo($index)"
+          [attr.aria-label]="'Tới ảnh ' + ($index + 1) + ' trên ' + slideCount()"
           class="w-3 h-3 rounded-full"
           [class.bg-white]="activeIndex() === $index"
           [class.bg-white/50]="activeIndex() !== $index"
@@ -46,7 +47,7 @@
         class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-dark/30 group-hover:bg-white/50 dark:group-hover:bg-dark/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-hidden"
       >
         <ol-icon name="chevron-left" size="xs" />
-        <span class="sr-only">Previous</span>
+        <span class="sr-only">Ảnh trước</span>
       </span>
     </button>
     <button
@@ -58,7 +59,7 @@
         class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-dark/30 group-hover:bg-white/50 dark:group-hover:bg-dark/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-hidden"
       >
         <ol-icon name="chevron-right" size="xs" />
-        <span class="sr-only">Next</span>
+        <span class="sr-only">Ảnh sau</span>
       </span>
     </button>
   }

@@ -34,6 +34,23 @@ const GOC = 'projects/olkit/src/lib';
 /** Chuỗi hiển thị viết thẳng trong attribute template. */
 const RE_ATTR = /(aria-label|title|alt|placeholder)="([^"{}]+)"/g;
 
+/**
+ * Chữ trong `<span class="sr-only">` — CHỈ trình đọc màn hình nghe thấy.
+ *
+ * Đây là chuỗi hiển thị thật, chỉ khác là hiển thị bằng giọng nói. Guard
+ * trước không quét nên `ol-carousel` giữ "Previous"/"Next" tiếng Anh giữa
+ * một thư viện tiếng Việt mà vẫn báo ĐẠT — không ai nhìn thấy để sửa, vì
+ * `sr-only` vô hình trên màn hình.
+ *
+ * Bỏ qua nội dung có `{{ }}`: đó là dữ liệu chạy lúc runtime, không phải
+ * chuỗi viết cứng.
+ *
+ * KHÔNG dùng `\bsr-only\b`: dấu `-` là ranh giới từ trong regex nên nó khớp
+ * luôn `not-sr-only` — class NGƯỢC nghĩa, dùng để BỎ ẩn. Mẫu thử nhúng bắt
+ * được ngay khi viết sai.
+ */
+const RE_SR_ONLY = /<span[^>]*class="(?:[^"]*\s)?sr-only(?:\s[^"]*)?"[^>]*>([^<{]+)<\/span>/g;
+
 /** Chuỗi có dạng câu chữ trong `.ts` (bắt đầu bằng chữ hoa). */
 const RE_TS = /'([A-Z][a-z]+(?: [A-Za-z]+){0,4})'/g;
 
@@ -79,6 +96,14 @@ const hong = [];
   ].map((m) => m[1]);
   if (g.join('|') !== 'Remove avatar|Enter') hong.push('regex .ts hỏng: ' + g);
 }
+{
+  const mau =
+    '<span class="sr-only">Previous</span><span class="x sr-only y">Ảnh sau</span>' +
+    '<span class="sr-only">{{ dongText() }}</span><span class="not-sr-only">Bỏ qua</span>';
+  const g = [...mau.matchAll(new RegExp(RE_SR_ONLY.source, 'g'))].map((m) => m[1]);
+  if (g.join('|') !== 'Previous|Ảnh sau')
+    hong.push('regex sr-only hỏng (chờ "Previous|Ảnh sau"): ' + g.join('|'));
+}
 if (coDau('Remove') || !coDau('Ảnh')) hong.push('phép đo dấu hỏng');
 if (!bocChuThich('a<!--x-->b').includes('ab')) hong.push('không bóc được chú thích HTML');
 if (bocChuThich('/* x */a').trim() !== 'a') hong.push('không bóc được chú thích khối');
@@ -103,6 +128,13 @@ for (const f of tep) {
     if (!v || KY_THUAT.test(v) || VIET_KHONG_DAU.has(v)) continue;
     soChuoi++;
     if (!coDau(v)) loi.push(`${ten}  ${m[1]}="${v}"`);
+  }
+
+  for (const m of src.matchAll(new RegExp(RE_SR_ONLY.source, 'g'))) {
+    const v = m[1].trim();
+    if (!v || KY_THUAT.test(v) || VIET_KHONG_DAU.has(v)) continue;
+    soChuoi++;
+    if (!coDau(v)) loi.push(`${ten}  <span class="sr-only">${v}</span>`);
   }
 
   // Sai dương (3): dữ liệu sinh tự động, tên do nhà cung cấp đặt.
