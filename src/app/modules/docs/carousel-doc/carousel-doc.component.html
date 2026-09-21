@@ -28,9 +28,23 @@
     [indicators]="$any(pgState()['indicators'])"
     [controls]="$any(pgState()['controls'])"
   >
-    <div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
-    <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
-    <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">Trang 3</div>
+    <!--
+      `ol-carousel-slide`, KHÔNG phải `<div>` thô. Bản cũ của component này
+      từng sai (`absolute inset-0` làm 3 slide chồng nhau) nên docs phải
+      chiếu `<div>` vào; component đã sửa, hai ví dụ bên dưới đã chuyển,
+      chỉ playground kẹt lại ở cách cũ (BUG-023 §2).
+    -->
+    <ol-carousel-slide>
+      <div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
+    </ol-carousel-slide>
+    <ol-carousel-slide>
+      <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
+    </ol-carousel-slide>
+    <ol-carousel-slide>
+      <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">
+        Trang 3
+      </div>
+    </ol-carousel-slide>
   </ol-carousel>
 </app-doc-playground>
 

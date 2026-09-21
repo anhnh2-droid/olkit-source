@@ -159,6 +159,36 @@ export class MyFormComponent {
   readonly selected = signal('opt1');
 }`;
 
+  /**
+   * Mã mẫu RIÊNG cho ví dụ 2 và 4.
+   *
+   * Cả ba ví dụ (1 · 2 · 4) trước đây dùng chung `checkboxHtml` — mã mẫu của
+   * ví dụ 1. Mở mục "Kích Thước" ra thì đoạn mã hiện lên KHÔNG có một chữ
+   * `size` nào (đếm: 0 lượt), còn mục "Khung Danh Sách" không có khung nào
+   * (BUG-023 §1).
+   */
+  readonly sizesHtml = `<ol-checkbox size="sm" label="Kích thước Nhỏ (Small - 16px)" [(checked)]="cbSm" />
+<ol-checkbox size="base" label="Kích thước Chuẩn (Medium - 16px)" [(checked)]="cbMd" />
+<ol-checkbox size="lg" label="Kích thước Lớn (Large - 20px)" [(checked)]="cbLg" />`;
+
+  readonly listGroupHtml = `<!-- Khung viền, mỗi dòng cách nhau bằng divide-y -->
+<div class="rounded-md border border-default divide-y divide-default bg-neutral-primary overflow-hidden">
+  <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
+    <ol-checkbox
+      label="Toán học 12 (Nâng cao)"
+      description="45 bài giảng, 120 đề luyện thi"
+      [(checked)]="monToan"
+    />
+  </div>
+  <div class="p-3.5 hover:bg-neutral-secondary/60 transition-colors">
+    <ol-checkbox
+      label="Vật lý 12 (Chuyên đề Điện xoay chiều)"
+      description="30 bài giảng, 80 đề luyện thi"
+      [(checked)]="monLy"
+    />
+  </div>
+</div>`;
+
   readonly checkboxHtml = `<!-- Checkbox cơ bản, có mô tả & trạng thái Indeterminate -->
 <ol-checkbox label="Nhận thông báo bài học mới" [(checked)]="cbValue1" />
 <ol-checkbox 

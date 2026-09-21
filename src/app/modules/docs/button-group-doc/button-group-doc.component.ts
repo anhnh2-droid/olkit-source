@@ -188,6 +188,29 @@ export class FilterGroupDemoComponent {
 }`;
 
   // Code snippets for copy/paste
+  /**
+   * Mã mẫu RIÊNG cho ví dụ bộ lọc thời gian.
+   *
+   * Trước đây nó dùng chung `defaultExampleCode` với ví dụ "1. Bảng Kích
+   * Thước & Màu Sắc" — mã mẫu đó tả một ma trận trưng bày, không có trạng
+   * thái chọn nào, trong khi demo này xoay quanh đúng việc đó (BUG-023 §1).
+   */
+  readonly filterExampleCode = `<ol-button-group size="sm">
+  @for (muc of cacMoc; track muc.id) {
+    <button
+      type="button"
+      (click)="chonMoc(muc.id)"
+      [class]="
+        mocDangChon() === muc.id
+          ? 'px-3 py-1.5 text-sm border border-default bg-brand-softer font-semibold text-fg-brand'
+          : 'px-3 py-1.5 text-sm border border-default bg-neutral-primary font-medium text-heading hover:bg-neutral-secondary'
+      "
+    >
+      {{ muc.nhan }}
+    </button>
+  }
+</ol-button-group>`;
+
   readonly defaultExampleCode = `<ol-button-group size="sm">
   <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Ngày</button>
   <button type="button" class="px-3 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Tuần</button>

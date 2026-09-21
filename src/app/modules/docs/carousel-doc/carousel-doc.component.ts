@@ -89,9 +89,11 @@ export class CarouselDocComponent {
   // Code snippets
   readonly heroCarouselHtml = `<div class="max-w-3xl">
   <ol-carousel [(activeIndex)]="heroIndex" [slideCount]="heroSlides().length" [indicators]="true" [controls]="true">
-    @for (slide of heroSlides(); track slide.id; let i = $index) {
-      @if (heroIndex() === i) {
-        <div class="w-full h-full flex items-center justify-center rounded-lg bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12 transition-all">
+    <!-- KHÔNG cần @if chọn slide: ol-carousel dựng track trượt translateX
+         và tự lo việc đó. Bọc mỗi slide trong ol-carousel-slide. -->
+    @for (slide of heroSlides(); track slide.id) {
+      <ol-carousel-slide>
+        <div class="w-full h-full flex items-center justify-center rounded-md bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12">
           <div class="max-w-md space-y-3 text-center sm:text-left">
             <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
             <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
@@ -101,18 +103,18 @@ export class CarouselDocComponent {
             </div>
           </div>
         </div>
-      }
+      </ol-carousel-slide>
     }
   </ol-carousel>
 </div>`;
 
   readonly heroCarouselTs = `import { Component, signal } from '@angular/core';
-import { OlCarousel, OlBadge, OlButton } from '@edmicro/olkit';
+import { OlCarousel, OlCarouselSlide, OlBadge, OlButton } from '@edmicro/olkit';
 
 @Component({
   selector: 'app-carousel-hero-demo',
   standalone: true,
-  imports: [OlCarousel, OlBadge, OlButton],
+  imports: [OlCarousel, OlCarouselSlide, OlBadge, OlButton],
   templateUrl: './carousel-hero-demo.component.html'
 })
 export class CarouselHeroDemoComponent {

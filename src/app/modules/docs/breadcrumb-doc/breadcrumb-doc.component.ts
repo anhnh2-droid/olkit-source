@@ -93,6 +93,33 @@ export class BreadcrumbDocComponent {
   };
 
   // 1. Default & Background Code & TS
+  /**
+   * Mã mẫu RIÊNG cho ví dụ 6 "Mục Đường Dẫn Đơn".
+   *
+   * Trước đây nó dùng chung `defaultAndBackgroundCode` với ví dụ 1, nhưng ví
+   * dụ 6 là BẢNG ĐỐI CHIẾU ba trạng thái dựng bằng thẻ thô — mã mẫu của ví
+   * dụ 1 tả một `ol-breadcrumb` hoàn chỉnh, không dính gì tới nó
+   * (BUG-023 §1).
+   */
+  readonly itemStatesCode = `<!-- Ba trạng thái của MỘT mục, dựng thẳng bằng thẻ thô để
+     thấy rõ khác biệt. Dùng thật thì đặt trong thẻ ol-breadcrumb. -->
+
+<!-- Initial -->
+<div class="flex items-center gap-1.5 text-sm text-body font-medium">
+  <ol-icon name="home" size="sm" />
+  <span>Trang chủ</span>
+  <ol-icon name="chevron-right" size="xs" class="text-fg-disabled" />
+</div>
+
+<!-- Hover: đổi màu chữ + gạch chân -->
+<div class="flex items-center gap-1.5 text-sm text-fg-brand font-medium underline">
+  <ol-icon name="home" size="sm" />
+  <span>Trang chủ</span>
+</div>
+
+<!-- Current: đậm, không bấm được -->
+<span class="text-sm font-semibold text-heading" aria-current="page">Chi tiết</span>`;
+
   readonly defaultAndBackgroundCode = `<!-- 1.1 Type = Default (Figma #1148:31318) -->
 <ol-breadcrumb variant="default">
   <ol-breadcrumb-item href="/" icon="home">Trang chủ</ol-breadcrumb-item>
