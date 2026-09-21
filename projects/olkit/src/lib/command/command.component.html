@@ -36,7 +36,11 @@
         </kbd>
       </div>
 
-      <div id="ol-command-list" role="listbox" class="max-h-80 overflow-y-auto p-2">
+      <div
+        id="ol-command-list"
+        role="listbox"
+        class="max-h-80 overflow-y-auto overflow-x-hidden p-2"
+      >
         @for (group of filteredGroups(); track group.label) {
           <p class="px-2 pb-1 pt-2 text-xs font-medium text-body-subtle">{{ group.label }}</p>
 

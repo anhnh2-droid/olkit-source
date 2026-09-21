@@ -300,13 +300,24 @@
             </div>
           </div>
         }
+        <!--
+          `overflow-x-hidden` KHAI RÕ: khai `overflow-y-auto` một mình thì trình
+          duyệt tự tính `overflow-x` thành `auto` (spec CSS: một trục `visible`
+          còn trục kia khác `visible` là không hợp lệ). Đo được `scrollWidth
+          765 > 620` khi option có `white-space: nowrap`.
+
+          Chỉ chặn ở PANEL CHỌN có bề rộng cố định — nội dung phải vừa bề ngang.
+          KHÔNG chặn ở khung chứa nội dung tự do (`device-mockup`,
+          `chat-container`, `drawer`): ở đó người dùng chiếu nội dung bất kỳ
+          vào, chặn là cắt mất phần rộng của họ.
+        -->
         <div
           #danhSach
           role="listbox"
           [id]="listboxId()"
           [attr.aria-multiselectable]="multiple() ? 'true' : null"
           (scroll)="onPanelScroll($event)"
-          class="flex-1 min-h-0 overflow-y-auto p-2"
+          class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2"
         >
           @if (waitingForTerm()) {
             <!-- Chưa gõ đủ `minTermLength`: "không tìm thấy" là sai sự thật, vì
@@ -357,6 +368,15 @@
                 `ol-dropdown-item` cũng đã chốt `rounded-sm` cho mục menu, nên
                 đây còn là giữ nhất quán trong lib.
               -->
+                <!--
+                  `min-w-0` cho phép hàng CO lại, điều kiện cần để `truncate`
+                  của người dùng chạy. Nhưng nó KHÔNG tự chặn tràn: đo bằng cách
+                  tiêm `white-space: nowrap` vào hàng — panel vẫn `scrollWidth
+                  1763 > 831`. Chỉ `overflow: hidden` đặt trên CHÍNH phần tử nội
+                  dung mới chặn được, mà phần tử đó do người dùng chiếu vào qua
+                  `optionTemplate` nên lib không với tới. `overflow-x-hidden` ở
+                  panel là lớp chặn cuối.
+                -->
                 <div
                   role="option"
                   [id]="optionId(row.chiSo)"
@@ -365,7 +385,7 @@
                   [attr.aria-disabled]="row.item?.disabled ? 'true' : null"
                   (click)="selectItem(row.item); $event.stopPropagation()"
                   [style.height.px]="virtualScroll() ? itemHeight() : null"
-                  class="flex items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
+                  class="flex min-w-0 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors"
                   [class.cursor-pointer]="!row.item?.disabled"
                   [class.cursor-not-allowed]="row.item?.disabled"
                   [class.bg-neutral-tertiary-medium]="

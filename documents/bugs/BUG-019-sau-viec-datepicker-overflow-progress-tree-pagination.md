@@ -3,14 +3,14 @@
 Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 
-| #   | việc                                    | kết quả đo                                                                   | mức    |
-| --- | --------------------------------------- | ---------------------------------------------------------------------------- | ------ |
-| 1   | datepicker lỗi trong modal/drawer       | ⚪ **chưa tái hiện** — overlay hiện đúng trên modal; xem §1 phần chưa đo     | ⚪     |
-| 2   | `overflow-y-auto` sinh cuộn ngang       | 🟡 **xác nhận cơ chế**, lib nên tự chặn thay vì để người dùng vá             | 🟡 vừa |
-| 3   | chiều cao datepicker ≠ input/select     | ✅ **ĐÃ SỬA 2026-09-21** — `py-*` → `h-9/h-10/h-12`; đo lại 36/40/48, lệch 0 | ✅     |
-| 4   | thêm progress top bar + loading overlay | ⚪ **chưa có** — đề nghị tính năng mới                                       | 🟢 mới |
-| 5   | `ng-template` cho `ol-tree-node`        | ⚪ **chưa có** — `ol-select` đã có mẫu để theo                               | 🟢 mới |
-| 6   | tách option pagination có ổn không      | 🟡 **11 input + 2 cặp bí danh** — nên gom; ưu tiên `type`/`variant` đã ĐÚNG  | 🟡 vừa |
+| #   | việc                                    | kết quả đo                                                                        | mức    |
+| --- | --------------------------------------- | --------------------------------------------------------------------------------- | ------ |
+| 1   | datepicker lỗi trong modal/drawer       | ⚪ **chưa tái hiện** — overlay hiện đúng trên modal; xem §1 phần chưa đo          | ⚪     |
+| 2   | `overflow-y-auto` sinh cuộn ngang       | ✅ **ĐÃ SỬA 2026-09-21** — chặn 5 panel chọn; guard 34 gác. Hướng (2) BẤT KHẢ THI | ✅     |
+| 3   | chiều cao datepicker ≠ input/select     | ✅ **ĐÃ SỬA 2026-09-21** — `py-*` → `h-9/h-10/h-12`; đo lại 36/40/48, lệch 0      | ✅     |
+| 4   | thêm progress top bar + loading overlay | ⚪ **chưa có** — đề nghị tính năng mới                                            | 🟢 mới |
+| 5   | `ng-template` cho `ol-tree-node`        | ⚪ **chưa có** — `ol-select` đã có mẫu để theo                                    | 🟢 mới |
+| 6   | tách option pagination có ổn không      | 🟡 **11 input + 2 cặp bí danh** — nên gom; ưu tiên `type`/`variant` đã ĐÚNG       | 🟡 vừa |
 
 ---
 
@@ -63,7 +63,43 @@ Spec đó 4/4 xanh nhưng **không phủ ca này** — đó là lỗ hổng đá
 
 ---
 
-## 2. 🟡 `overflow-y-auto` kéo theo `overflow-x: auto` — xác nhận đúng
+## 2. ✅ `overflow-y-auto` kéo theo `overflow-x: auto` — ĐÃ SỬA
+
+> **ĐÃ SỬA 2026-09-21 — nhưng chỉ hướng (1); hướng (2) đo ra BẤT KHẢ THI.**
+>
+> **Làm:** thêm `overflow-x-hidden` vào **5 panel chọn bề rộng cố định** —
+> `select`, `autocomplete`, `timepicker` (×2), danh sách lệnh của `command`.
+>
+> **CỐ Ý KHÔNG làm 5 chỗ còn lại** mà mục này liệt kê: `device-mockup` (×2),
+> `chat-container`, `drawer`, và lớp phủ toàn màn của `command`. Đó là khung
+> chứa **nội dung tự do** — người dùng chiếu nội dung bất kỳ vào, chặn cuộn
+> ngang là **cắt mất** phần rộng của họ. Mục này gom cả 10 chỗ thành một danh
+> sách là gộp nhầm hai loại khác hẳn nhau.
+>
+> **Hướng (2) — "thêm `min-w-0` để người dùng không cần biết mẹo" — KHÔNG
+> chạy.** Thử bốn cách trên DOM thật, tiêm `white-space: nowrap`:
+>
+> | cách                                         | panel còn tràn?                    |
+> | -------------------------------------------- | ---------------------------------- |
+> | A. không làm gì                              | ✅ tràn (`scrollWidth 1763 > 831`) |
+> | B. `min-w-0` trên HÀNG option                | ✅ **vẫn tràn 1763**               |
+> | C. `overflow: hidden` trên CHÍNH phần tử con | ❌ hết tràn (831)                  |
+> | D. `flex-1 min-w-0 truncate` trên con        | ❌ hết tràn (831)                  |
+>
+> `min-w-0` trên hàng chỉ cho hàng CO, không ép con co. Chỉ C/D chặn được, mà
+> phần tử đó do người dùng chiếu vào qua `optionTemplate` — **lib không với
+> tới**. Vẫn giữ `min-w-0` trên hàng vì nó là điều kiện cần để `truncate` của
+> người dùng chạy, nhưng đã ghi rõ trong template rằng nó KHÔNG phải liều thuốc.
+>
+> `overflow-x-hidden` ở panel là **lớp chặn cuối**: không hết tràn nội dung,
+> nhưng không còn thanh cuộn ngang và không phá nội dung tự xuống dòng (đo:
+> nội dung dài tự xuống dòng vẫn hiện đủ, `caoTang: true`).
+>
+> Guard 34 `check:cuon-ngang` gác 6 vùng cuộn trong 4 panel. Nó bỏ qua lớp phủ
+> `fixed inset-0` — chính guard này đã bắt được sai dương của tôi khi tôi khai
+> gác cả file `command.component.html`.
+
+### Nội dung nghiên cứu gốc
 
 ### Người dùng nêu đúng cơ chế CSS
 
