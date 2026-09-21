@@ -27,6 +27,9 @@ import {
 } from '../../../common/doc-api-table/doc-api-table.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 
+/** Bốn cột sắp xếp được của bảng bài tập. */
+export type SortColumn = 'title' | 'deadline' | 'score' | 'status';
+
 export interface AssignmentRecord {
   id: string;
   title: string;
@@ -234,11 +237,58 @@ export class TableDocComponent {
     },
   ]);
 
-  // Lọc và tìm kiếm dữ liệu bảng bài tập
+  /**
+   * Sắp xếp bảng — cột đang sắp và chiều sắp.
+   *
+   * Demo trước đây có BỐN icon `sort` chỉ để trang trí: bấm không phản ứng,
+   * không tab tới được, `aria-sort` bằng 0 trên toàn repo, trong khi mô tả
+   * hứa "Hỗ trợ sorting". Người dùng chuột bấm tưởng hỏng, người dùng bàn
+   * phím không biết có tồn tại (BUG-028 §3).
+   *
+   * `ol-table` là KHUNG — `<thead>`/`<th>` do nơi gọi viết, nên sắp xếp làm
+   * ở đây là đúng vai, không phải thiếu tính năng của thư viện.
+   */
+  readonly sortColumn = signal<SortColumn | null>(null);
+  readonly sortDirection = signal<'asc' | 'desc'>('asc');
+
+  /**
+   * Bấm cột: lần đầu sắp tăng, bấm lại đảo chiều, bấm lần ba bỏ sắp xếp.
+   *
+   * Ba trạng thái chứ không phải hai: không có đường quay về thứ tự gốc thì
+   * người dùng lỡ tay bấm là mất luôn thứ tự ban đầu.
+   */
+  toggleSort(column: SortColumn): void {
+    if (this.sortColumn() !== column) {
+      this.sortColumn.set(column);
+      this.sortDirection.set('asc');
+    } else if (this.sortDirection() === 'asc') {
+      this.sortDirection.set('desc');
+    } else {
+      this.sortColumn.set(null);
+    }
+    this.currentPage.set(1);
+  }
+
+  /** Giá trị `aria-sort` của một cột — `null` thì không đặt thuộc tính. */
+  ariaSortOf(column: SortColumn): 'ascending' | 'descending' | null {
+    if (this.sortColumn() !== column) return null;
+    return this.sortDirection() === 'asc' ? 'ascending' : 'descending';
+  }
+
+  /**
+   * `dd/MM/yyyy` KHÔNG so sánh được bằng chuỗi: `'10/04/2026' < '30/01/2026'`
+   * theo thứ tự chữ, nhưng tháng 4 sau tháng 1. Phải đổi sang ngày thật.
+   */
+  private deadlineValue(raw: string): number {
+    const [d, m, y] = raw.split('/').map(Number);
+    return new Date(y, (m ?? 1) - 1, d ?? 1).getTime();
+  }
+
+  // Lọc, tìm kiếm rồi SẮP XẾP dữ liệu bảng bài tập
   readonly filteredAssignments = computed(() => {
     const q = this.searchQuery().toLowerCase().trim();
     const f = this.selectedFilter();
-    return this.assignments().filter((item) => {
+    const list = this.assignments().filter((item) => {
       const matchQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -246,6 +296,26 @@ export class TableDocComponent {
         item.studentEmail.toLowerCase().includes(q);
       const matchFilter = f === 'all' || item.status === f;
       return matchQuery && matchFilter;
+    });
+
+    const col = this.sortColumn();
+    if (!col) return list;
+
+    const dir = this.sortDirection() === 'asc' ? 1 : -1;
+    // `slice()` trước `sort()`: `sort` đổi TẠI CHỖ. Ở đây `filter` đã trả
+    // mảng mới nên không sao, nhưng giữ `slice()` làm nếp — đổi `filter`
+    // thành đường tắt trả thẳng `this.assignments()` là ghi đè dữ liệu gốc.
+    return list.slice().sort((a, b) => {
+      switch (col) {
+        case 'title':
+          return dir * a.title.localeCompare(b.title, 'vi');
+        case 'deadline':
+          return dir * (this.deadlineValue(a.deadline) - this.deadlineValue(b.deadline));
+        case 'score':
+          return dir * (a.score - b.score);
+        case 'status':
+          return dir * a.status.localeCompare(b.status, 'vi');
+      }
     });
   });
 
@@ -424,34 +494,34 @@ export class TableDocComponent {
     <table class="w-full text-left border-collapse text-xs text-body">
       <thead class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default">
         <tr>
-          <th class="p-3.5 w-12 text-center">
+          <th scope="col" class="p-3.5 w-12 text-center">
             <ol-checkbox [standalone]="true" size="sm" [checked]="allOnPageSelected()" [indeterminate]="partiallySelected()" (checkedChange)="toggleSelectAll()" />
           </th>
-          <th class="py-3 px-4">
-            <div class="flex items-center gap-1.5">
-              <span>Bài tập & Học sinh</span>
-              <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-            </div>
+          <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('title')">
+            <button type="button" (click)="toggleSort('title')" class="flex w-full items-center gap-1.5 font-bold uppercase tracking-wider">
+              <span>Bài tập &amp; Học sinh</span>
+              <ol-icon [name]="sortColumn() !== 'title' ? 'sort' : sortDirection() === 'asc' ? 'alt-arrow-up' : 'alt-arrow-down'" size="xs" [class]="sortColumn() === 'title' ? 'text-fg-brand' : 'text-fg-disabled'" />
+            </button>
           </th>
-          <th class="py-3 px-4">
-            <div class="flex items-center gap-1.5">
+          <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('deadline')">
+            <button type="button" (click)="toggleSort('deadline')" class="flex w-full items-center gap-1.5 font-bold uppercase tracking-wider">
               <span>Hạn nộp</span>
-              <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-            </div>
+              <ol-icon [name]="sortColumn() !== 'deadline' ? 'sort' : sortDirection() === 'asc' ? 'alt-arrow-up' : 'alt-arrow-down'" size="xs" [class]="sortColumn() === 'deadline' ? 'text-fg-brand' : 'text-fg-disabled'" />
+            </button>
           </th>
-          <th class="py-3 px-4 text-center">
-            <div class="flex items-center justify-center gap-1.5">
+          <th scope="col" class="py-3 px-4 text-center" [attr.aria-sort]="ariaSortOf('score')">
+            <button type="button" (click)="toggleSort('score')" class="flex w-full items-center justify-center gap-1.5 font-bold uppercase tracking-wider">
               <span>Điểm</span>
-              <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-            </div>
+              <ol-icon [name]="sortColumn() !== 'score' ? 'sort' : sortDirection() === 'asc' ? 'alt-arrow-up' : 'alt-arrow-down'" size="xs" [class]="sortColumn() === 'score' ? 'text-fg-brand' : 'text-fg-disabled'" />
+            </button>
           </th>
-          <th class="py-3 px-4">
-            <div class="flex items-center gap-1.5">
+          <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('status')">
+            <button type="button" (click)="toggleSort('status')" class="flex w-full items-center gap-1.5 font-bold uppercase tracking-wider">
               <span>Trạng thái</span>
-              <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-            </div>
+              <ol-icon [name]="sortColumn() !== 'status' ? 'sort' : sortDirection() === 'asc' ? 'alt-arrow-up' : 'alt-arrow-down'" size="xs" [class]="sortColumn() === 'status' ? 'text-fg-brand' : 'text-fg-disabled'" />
+            </button>
           </th>
-          <th class="py-3 px-4 text-right">Thao tác</th>
+          <th scope="col" class="py-3 px-4 text-right">Thao tác</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-default">
@@ -522,6 +592,8 @@ export class TableDocComponent {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlAvatar, OlBadge, OlButton, OlCheckbox, OlIcon, OlPagination } from '@edmicro/olkit';
+
+type SortColumn = 'title' | 'deadline' | 'score' | 'status';
 
 interface AssignmentRecord {
   id: string;

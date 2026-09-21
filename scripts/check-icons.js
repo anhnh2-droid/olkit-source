@@ -167,7 +167,13 @@ function quetBieuThuc(noiDung, file, ketQua) {
       // Bỏ chuỗi dùng làm KHOÁ TRA BẢN ĐỒ: `pgState()['icon']` là khoá của
       // đối tượng trạng thái, không phải tên icon. Nhận ra bằng dấu ngoặc
       // vuông kẹp hai bên.
-      const bieuThuc = m[1].replace(/\[\s*'[^']*'\s*\]/g, '[]');
+      const bieuThuc = m[1]
+        .replace(/\[\s*'[^']*'\s*\]/g, '[]')
+        // Bỏ chuỗi làm VẾ SO SÁNH: `sortColumn() !== 'title' ? 'sort' : …`
+        // — `'title'` là tên CỘT đem so, chỉ `'sort'` mới là tên icon. Không
+        // lọc thì guard báo ma đúng trên mã viết chuẩn, và người đọc quen
+        // bỏ qua báo động sẽ bỏ sót luôn tên icon hỏng thật.
+        .replace(/[!=]==?\s*'[^']*'/g, '');
       // chuỗi đơn đã có mẫu riêng bắt; ở đây lấy mọi chuỗi trong biểu thức
       for (const c of bieuThuc.matchAll(CHUOI_DON)) {
         if (BO_QUA_TRONG_BIEU_THUC.has(c[1])) continue;
@@ -256,6 +262,7 @@ const MAU_THU = `
   const x = { icon: 'ten-icon-khong-co-that-c' };
   readonly icon = input<string>('ten-icon-khong-co-that-d');
   <ol-icon [name]="co() ? 'ten-icon-khong-co-that-e' : 'ten-icon-khong-co-that-f'" />
+  <ol-icon [name]="cot() === 'ten-cot-khong-phai-icon' ? 'sort' : 'ten-icon-khong-co-that-g'" />
   @for (ic of ['ten-icon-khong-co-that-g', 'star']; track ic) {}
   <ol-icon-shape [icon]="$any(pgState()['icon'])" />
   readonly selectedIcon = signal<string>('ten-icon-khong-co-that-h');
@@ -292,6 +299,18 @@ const sotMauThu = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', '
 );
 if (sotMauThu.length) {
   console.error(`SCRIPT HỎNG — mẫu quét bỏ sót nhánh: ${sotMauThu.join(', ')}`);
+  process.exit(2);
+}
+
+/**
+ * ĐỐI CHỨNG ÂM cho nhánh lọc vế so sánh.
+ *
+ * `[name]="cot() === 'ten-cot' ? 'sort' : …"` — `'ten-cot'` là tên CỘT đem
+ * so, không phải tên icon. Gỡ bộ lọc thì mục này đỏ ngay, thay vì guard âm
+ * thầm báo ma trên mã viết chuẩn (đã xảy ra: 5 tên ma / 8 lượt ở table-doc).
+ */
+if (batDuoc.has('ten-cot-khong-phai-icon')) {
+  console.error('SCRIPT HỎNG — nhặt cả chuỗi làm vế so sánh, sẽ báo ma trên mã đúng.');
   process.exit(2);
 }
 

@@ -52,7 +52,7 @@
   description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
   tag="ol-table"
   slotContent="<thead>
-  <tr><th>Học sinh</th><th>Điểm</th></tr>
+  <tr><th scope=&quot;col&quot;>Học sinh</th><th scope=&quot;col&quot;>Điểm</th></tr>
 </thead>
 <tbody>
   <tr><td>Nguyễn Hoàng Giang</td><td>9,5</td></tr>
@@ -68,8 +68,8 @@
   >
     <thead>
       <tr>
-        <th class="px-4 py-2 text-left">Học sinh</th>
-        <th class="px-4 py-2 text-left">Điểm</th>
+        <th scope="col" class="px-4 py-2 text-left">Học sinh</th>
+        <th scope="col" class="px-4 py-2 text-left">Điểm</th>
       </tr>
     </thead>
     <tbody>
@@ -172,7 +172,7 @@
           class="bg-brand-soft/50 text-2xs font-bold uppercase tracking-wider text-body border-b border-default"
         >
           <tr>
-            <th class="p-3.5 w-12 text-center">
+            <th scope="col" class="p-3.5 w-12 text-center">
               <ol-checkbox
                 [standalone]="true"
                 size="sm"
@@ -181,31 +181,87 @@
                 (checkedChange)="toggleSelectAll()"
               />
             </th>
-            <th class="py-3 px-4">
-              <div class="flex items-center gap-1.5">
-                <span>Bài tập & Học sinh</span>
-                <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-              </div>
+            <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('title')">
+              <button
+                type="button"
+                (click)="toggleSort('title')"
+                class="flex w-full items-center gap-1.5 rounded-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                <span>Bài tập &amp; Học sinh</span>
+                <ol-icon
+                  [name]="
+                    sortColumn() !== 'title'
+                      ? 'sort'
+                      : sortDirection() === 'asc'
+                        ? 'alt-arrow-up'
+                        : 'alt-arrow-down'
+                  "
+                  size="xs"
+                  [class]="sortColumn() === 'title' ? 'text-fg-brand' : 'text-fg-disabled'"
+                />
+              </button>
             </th>
-            <th class="py-3 px-4">
-              <div class="flex items-center gap-1.5">
+            <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('deadline')">
+              <button
+                type="button"
+                (click)="toggleSort('deadline')"
+                class="flex w-full items-center gap-1.5 rounded-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
                 <span>Hạn nộp</span>
-                <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-              </div>
+                <ol-icon
+                  [name]="
+                    sortColumn() !== 'deadline'
+                      ? 'sort'
+                      : sortDirection() === 'asc'
+                        ? 'alt-arrow-up'
+                        : 'alt-arrow-down'
+                  "
+                  size="xs"
+                  [class]="sortColumn() === 'deadline' ? 'text-fg-brand' : 'text-fg-disabled'"
+                />
+              </button>
             </th>
-            <th class="py-3 px-4 text-center">
-              <div class="flex items-center justify-center gap-1.5">
+            <th scope="col" class="py-3 px-4 text-center" [attr.aria-sort]="ariaSortOf('score')">
+              <button
+                type="button"
+                (click)="toggleSort('score')"
+                class="flex w-full items-center justify-center gap-1.5 rounded-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
                 <span>Điểm</span>
-                <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-              </div>
+                <ol-icon
+                  [name]="
+                    sortColumn() !== 'score'
+                      ? 'sort'
+                      : sortDirection() === 'asc'
+                        ? 'alt-arrow-up'
+                        : 'alt-arrow-down'
+                  "
+                  size="xs"
+                  [class]="sortColumn() === 'score' ? 'text-fg-brand' : 'text-fg-disabled'"
+                />
+              </button>
             </th>
-            <th class="py-3 px-4">
-              <div class="flex items-center gap-1.5">
+            <th scope="col" class="py-3 px-4" [attr.aria-sort]="ariaSortOf('status')">
+              <button
+                type="button"
+                (click)="toggleSort('status')"
+                class="flex w-full items-center gap-1.5 rounded-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
                 <span>Trạng thái</span>
-                <ol-icon name="sort" size="xs" class="text-fg-disabled"></ol-icon>
-              </div>
+                <ol-icon
+                  [name]="
+                    sortColumn() !== 'status'
+                      ? 'sort'
+                      : sortDirection() === 'asc'
+                        ? 'alt-arrow-up'
+                        : 'alt-arrow-down'
+                  "
+                  size="xs"
+                  [class]="sortColumn() === 'status' ? 'text-fg-brand' : 'text-fg-disabled'"
+                />
+              </button>
             </th>
-            <th class="py-3 px-4 text-right">Thao tác</th>
+            <th scope="col" class="py-3 px-4 text-right">Thao tác</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-default">
@@ -312,12 +368,12 @@
           class="bg-neutral-tertiary/80 font-bold uppercase text-2xs text-body border-b border-default"
         >
           <tr>
-            <th class="py-3 px-4">Mã số</th>
-            <th class="py-3 px-4">Tên bài thi</th>
-            <th class="py-3 px-4 text-center">Số câu</th>
-            <th class="py-3 px-4 text-center">Thời gian</th>
-            <th class="py-3 px-4">Khối lớp</th>
-            <th class="py-3 px-4 text-right">Lượt thi</th>
+            <th scope="col" class="py-3 px-4">Mã số</th>
+            <th scope="col" class="py-3 px-4">Tên bài thi</th>
+            <th scope="col" class="py-3 px-4 text-center">Số câu</th>
+            <th scope="col" class="py-3 px-4 text-center">Thời gian</th>
+            <th scope="col" class="py-3 px-4">Khối lớp</th>
+            <th scope="col" class="py-3 px-4 text-right">Lượt thi</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-default">
@@ -358,11 +414,11 @@
           class="bg-neutral-secondary/80 font-bold uppercase text-2xs text-body-subtle border-b border-default"
         >
           <tr>
-            <th class="py-3 px-4">Thí sinh</th>
-            <th class="py-3 px-4 text-center">Điểm A00</th>
-            <th class="py-3 px-4">Tiến độ ôn tập</th>
-            <th class="py-3 px-4">Đánh giá</th>
-            <th class="py-3 px-4 text-right">Xếp loại</th>
+            <th scope="col" class="py-3 px-4">Thí sinh</th>
+            <th scope="col" class="py-3 px-4 text-center">Điểm A00</th>
+            <th scope="col" class="py-3 px-4">Tiến độ ôn tập</th>
+            <th scope="col" class="py-3 px-4">Đánh giá</th>
+            <th scope="col" class="py-3 px-4 text-right">Xếp loại</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-default">
@@ -427,12 +483,16 @@
   description="Figma ol-table-row có năm trạng thái: Mặc định · Sọc · Di chuột · Đã chọn · Vô hiệu. Dùng ol-table-row thay cho tr — nhớ rằng nếu dán mã này vào một file .html TĨNH thì parser HTML sẽ đá thẻ ra khỏi bảng; Angular không dính vì dựng DOM bằng createElement."
   [htmlCode]="rowStatesHtml"
 >
-  <ol-table [hoverable]="true">
+  <ol-table [hoverable]="true" caption="Trạng thái hàng trong bảng điểm">
     <thead class="border-b border-default bg-neutral-secondary-medium">
       <tr>
-        <th class="px-4 py-2.5 text-left text-xs font-semibold text-heading">Học sinh</th>
-        <th class="px-4 py-2.5 text-left text-xs font-semibold text-heading">Trạng thái</th>
-        <th class="px-4 py-2.5 text-right text-xs font-semibold text-heading">Điểm</th>
+        <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold text-heading">
+          Học sinh
+        </th>
+        <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold text-heading">
+          Trạng thái
+        </th>
+        <th scope="col" class="px-4 py-2.5 text-right text-xs font-semibold text-heading">Điểm</th>
       </tr>
     </thead>
     <tbody>
