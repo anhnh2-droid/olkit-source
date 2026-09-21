@@ -1,6 +1,6 @@
 # BUG-021 — `ol-select` tô sẵn option đầu khi chưa chọn gì · Enter ngay là chọn nhầm
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
+Trạng thái: **ĐÃ SỬA** (2026-09-21) — kèm một lỗi thứ hai tài liệu không nêu.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 Nguồn: người dùng chụp modal "Đăng ký môn học" trên `/select` — ô select chưa
 chọn gì nhưng mở ra thì dòng "Toán" đã bị bôi đen.
@@ -12,6 +12,37 @@ chọn gì nhưng mở ra thì dòng "Toán" đã bị bôi đen.
 | phạm vi     | **8/8 ô chưa chọn** đã thử — cả `multiple` lẫn đơn chọn         |
 
 ---
+
+> ## ✅ ĐÃ SỬA 2026-09-21
+>
+> `chiSoMucDangChon()` trả `-1` thay vì `0` khi chưa chọn gì. Đo lại `/select`:
+> **5/5 ô chưa chọn** hết bị tô — trước là 5/5 dính.
+>
+> ### Lỗi THỨ HAI mà tài liệu không nêu
+>
+> Sửa một dòng như mục 3 đề xuất là **tạo lỗi mới**. Từ `activeIndex = -1`,
+> công thức vòng `(i + huong + tong) % tong` cho ArrowUp ra `tong - 2` — **bỏ
+> qua mục cuối**. Tính thật: `tong=5` ra 3 (đúng phải là 4), `tong=8` ra 6
+> (đúng phải là 7).
+>
+> Phải chuẩn hoá trước khi vòng: `if (i < 0) i = huong === 1 ? -1 : 0;`
+>
+> ### Sáu spec cũ khoá đúng hành vi lỗi
+>
+> Sửa mã xong thì 6 test đỏ — chúng đều `mo()` rồi thao tác ngay, giả định
+> option đầu đã được đánh dấu. Một cái tên thẳng là **"chưa chọn gì thì về mục
+> ĐẦU"**, và một cái là **"Enter chọn mục đang đánh dấu"** — tức chính ca
+> "Enter ngay là chọn nhầm".
+>
+> Đã sửa cả 6, tách những cái cần thành hai test: một cho trạng thái vừa mở,
+> một cho sau khi điều hướng.
+>
+> ### Một ca trông như lỗi nhưng KHÔNG phải
+>
+> Ô "Các môn đăng ký" vẫn tô mục đầu. Nhưng nó **đã chọn** Toán + Vật lí (5
+> chip trên trigger), chỉ là `hideSelected` ẩn chúng khỏi danh sách nên không
+> option nào mang `aria-selected="true"`. Phép đo lọc theo `aria-selected` đã
+> phân loại nhầm. Tô ở đây là đúng — người dùng đã tương tác.
 
 ## 1. Đo
 

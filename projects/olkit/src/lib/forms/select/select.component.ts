@@ -629,7 +629,16 @@ export class OlSelect implements ControlValueAccessor {
 
   /**
    * Chỉ số của mục ĐANG CHỌN trong danh sách đã lọc — điểm nhảy tới khi mở
-   * panel. Chưa chọn gì, hoặc mục đang chọn đã bị lọc/ẩn mất, thì về mục đầu.
+   * panel. CHƯA CHỌN GÌ thì trả `-1`: không mục nào được đánh dấu.
+   *
+   * Bản trước trả `0` cho ca chưa chọn, nên mở dropdown ra là option đầu đã có
+   * nền xám đặc trong khi `aria-selected="false"` — người dùng NHÌN thấy "đã
+   * chọn Toán" còn trình đọc màn hình NGHE "chưa chọn gì". Nặng hơn: bấm Enter
+   * ngay lúc đó là **chọn nhầm option đầu**. Đo /select: 5/5 ô chưa chọn đều
+   * dính (BUG-021).
+   *
+   * Đây đúng là hậu quả mà chú thích của `mo()` từng cảnh báo cho ca ĐÃ có giá
+   * trị — bản sửa đó chữa nửa trên mà giữ nguyên nửa dưới.
    *
    * Đa chọn: lấy mục chọn ĐẦU TIÊN còn nhìn thấy. `hideSelected` ẩn hết mục
    * đã chọn nên ở đó luôn rơi về 0 — đúng, vì không còn mục nào để nhảy tới.
@@ -638,7 +647,7 @@ export class OlSelect implements ControlValueAccessor {
     const ds = this.selectableItems();
     if (!ds.length) return -1;
     const daChon = this.selectedValues();
-    if (!daChon.length) return 0;
+    if (!daChon.length) return -1;
     const i = ds.findIndex((item) => daChon.some((v) => this.bangNhau(v, this.getItemValue(item))));
     return i >= 0 ? i : 0;
   }
@@ -900,6 +909,11 @@ export class OlSelect implements ControlValueAccessor {
   private diChuyen(huong: 1 | -1, tong: number): void {
     if (!tong) return;
     let i = this.activeIndex();
+    // Chưa có mục nào đánh dấu (`-1`): ArrowDown về mục ĐẦU, ArrowUp về mục
+    // CUỐI. Không chuẩn hoá thì công thức `(i + huong + tong) % tong` cho
+    // ArrowUp ra `tong - 2` — tính thật với tong=5 ra 3 (đúng phải là 4), với
+    // tong=8 ra 6 (đúng phải là 7). Tức là bỏ qua mục cuối.
+    if (i < 0) i = huong === 1 ? -1 : 0;
     // Vòng qua mục bị vô hiệu, dừng khi quay đủ một vòng để không lặp vô tận.
     for (let d = 0; d < tong; d++) {
       i = (i + huong + tong) % tong;

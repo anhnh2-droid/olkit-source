@@ -112,8 +112,22 @@ describe('OlSelect — combobox', () => {
       expect(combo().getAttribute('aria-expanded')).toBe('true');
     });
 
-    it('aria-activedescendant trỏ mục đang đánh dấu', () => {
+    /**
+     * Sửa theo BUG-021: mở ra mà chưa điều hướng thì KHÔNG mục nào được đánh
+     * dấu, nên không có `aria-activedescendant`. Trước đây nó trỏ sẵn mục đầu
+     * trong khi `aria-selected="false"` — mâu thuẫn giữa cái nhìn thấy và cái
+     * trình đọc màn hình đọc ra.
+     */
+    it('aria-activedescendant: chưa điều hướng thì KHÔNG trỏ đâu cả', () => {
       cmp.mo();
+      on();
+      expect(combo().getAttribute('aria-activedescendant')).toBeFalsy();
+    });
+
+    it('aria-activedescendant trỏ mục đang đánh dấu sau khi điều hướng', () => {
+      cmp.mo();
+      on();
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       const id = combo().getAttribute('aria-activedescendant');
       expect(id).toBeTruthy();
@@ -254,6 +268,9 @@ describe('OlSelect — combobox', () => {
     it('ArrowDown/Up di chuyển và NHẢY QUA mục disabled', () => {
       cmp.mo();
       on();
+      // BUG-021: mở ra chưa đánh dấu mục nào; ArrowDown đầu tiên mới về mục 0
+      expect(cmp.activeIndex()).toBe(-1);
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       expect(cmp.activeIndex()).toBe(0);
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       expect(cmp.activeIndex()).toBe(1);
@@ -264,8 +281,22 @@ describe('OlSelect — combobox', () => {
       expect(cmp.activeIndex()).toBe(0);
     });
 
-    it('Enter chọn mục đang đánh dấu', () => {
+    /**
+     * BUG-021: Enter NGAY sau khi mở không được chọn gì — trước đây nó chọn
+     * nhầm option đầu vì mục đó bị đánh dấu sẵn.
+     */
+    it('Enter ngay sau khi mở KHÔNG chọn gì', () => {
       cmp.mo();
+      on();
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      on();
+      expect(h().val()).toBeFalsy();
+    });
+
+    it('Enter chọn mục đang đánh dấu sau khi điều hướng', () => {
+      cmp.mo();
+      on();
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
       on();
@@ -511,6 +542,9 @@ describe('OlSelect — combobox', () => {
     it('mục ĐANG ĐÁNH DẤU dùng đúng token Figma, không phải neutral-secondary', () => {
       cmp.mo();
       on();
+      // BUG-021: phải điều hướng mới có mục được đánh dấu
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      on();
       const cls = [...opts()[0].classList];
       expect(cls).toContain('bg-neutral-tertiary-medium');
       // #F9FAFB — sai màu, lệch Figma một bậc
@@ -533,7 +567,15 @@ describe('OlSelect — combobox', () => {
       on();
       const nenSang = () =>
         opts().filter((m) => [...m.classList].includes('bg-neutral-tertiary-medium')).length;
+
+      // BUG-021: vừa mở, chưa điều hướng -> KHÔNG mục nào có nền
+      expect(nenSang()).toBe(0);
+
+      combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      on();
       expect(nenSang()).toBe(1);
+      expect([...opts()[0].classList]).toContain('bg-neutral-tertiary-medium');
+
       combo().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
       on();
       expect(nenSang()).toBe(1);

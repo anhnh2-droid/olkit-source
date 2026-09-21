@@ -378,12 +378,17 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     expect(muc?.getAttribute('aria-selected')).toBe('true');
   });
 
-  it('chưa chọn gì thì về mục ĐẦU — đối chứng cho ca trên', () => {
+  /**
+   * Sửa theo BUG-021: chưa chọn gì thì KHÔNG đánh dấu mục nào (`-1`). Bản cũ
+   * trả `0` nên option đầu bị tô sẵn dù `aria-selected="false"`, và bấm Enter
+   * ngay là chọn nhầm.
+   */
+  it('chưa chọn gì thì KHÔNG đánh dấu mục nào — đối chứng cho ca trên', () => {
     f.componentInstance.val.set(null);
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(cmp.activeIndex()).toBe(0);
+    expect(cmp.activeIndex()).toBe(-1);
   });
 
   /**
