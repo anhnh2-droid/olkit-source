@@ -37,13 +37,23 @@ describe('OlChart', () => {
     expect(el.textContent).toContain('Theo tháng');
   });
 
-  it('mỗi kiểu dựng được mà không nổ', () => {
+  /**
+   * ĐỦ 19 KIỂU nay ở `chart-all-types.spec.ts`, kèm đúng nguồn dữ liệu của
+   * từng kiểu và phép đếm hình vẽ thật. Ở đây chỉ giữ ba kiểu phổ biến làm
+   * chốt chặn nhanh — danh sách `['bar','line','pie']` cũ là 3/19, lỗ hổng
+   * test lớn nhất thư viện.
+   */
+  it('ba kiểu phổ biến dựng được mà không nổ', () => {
     const TYPES: ChartType[] = ['bar', 'line', 'pie'];
     for (const type of TYPES) {
       setInputs({
         type,
         categories: ['T1', 'T2', 'T3'],
         series: [{ name: 'Lớp A', data: [5, 7, 9] }],
+        dataPoints: [
+          { label: 'Toán', value: 40 },
+          { label: 'Lí', value: 60 },
+        ],
       });
       expect({ type, hasChildren: el.children.length > 0 }).toEqual({ type, hasChildren: true });
     }
