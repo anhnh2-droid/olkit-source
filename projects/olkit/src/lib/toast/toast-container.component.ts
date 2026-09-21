@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlToast } from './toast.component';
 import { OlToastService } from './toast.service';
@@ -8,6 +8,16 @@ import { ToastPosition } from './toast.interface';
   selector: 'ol-toast-container',
   standalone: true,
   imports: [CommonModule, OlToast],
+  /**
+   * `OnPush` — 107/108 component trong lib đã có, đây là cái cuối.
+   *
+   * An toàn vì template gọi `toastService.toasts$()` TRỰC TIẾP (qua
+   * `getToastsByPosition`), tức signal được đọc trong ngữ cảnh phản ứng nên
+   * Angular tự đánh dấu kiểm tra lại khi nó đổi. Nếu ai đổi sang lưu kết quả
+   * vào biến thường rồi đọc biến đó thì `OnPush` sẽ làm toast không hiện —
+   * `toast-onpush.spec.ts` khoá lại ca này.
+   */
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (position of positions; track position) {
       <div [class]="getContainerClasses(position)">

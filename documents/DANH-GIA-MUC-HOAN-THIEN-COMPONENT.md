@@ -75,7 +75,19 @@ const TYPES: ChartType[] = ['bar', 'line', 'pie'];
 Đây là **mảng mã không được gác lớn nhất thư viện** (1968 dòng). Sửa rẻ: đổi
 `TYPES` thành cả union rồi chạy lại.
 
-### 2.2 🟠 `ol-toast-container` thiếu `OnPush` — 1/108 component
+### 2.2 ✅ `ol-toast-container` thiếu `OnPush` — ĐÃ SỬA 2026-09-21
+
+> Đã thêm `ChangeDetectionStrategy.OnPush`. Đếm lại: **108/108**.
+>
+> An toàn vì template gọi `toastService.toasts$()` TRỰC TIẾP qua
+> `getToastsByPosition`, tức signal đọc trong ngữ cảnh phản ứng.
+>
+> Khoá bằng `toast-onpush.spec.ts` (5 test) — kiểm **HÀNH VI**, không kiểm chuỗi
+> `changeDetection`: nếu ai đổi sang lưu signal vào biến thường rồi đọc biến đó,
+> `OnPush` sẽ làm toast KHÔNG HIỆN mà không có lỗi nào, và phép kiểm sự tồn tại
+> của `OnPush` vẫn xanh. Đối chứng âm (tiêm đúng lỗi đó) đỏ 4/5 test.
+
+### 2.2b (gốc) Nội dung nghiên cứu
 
 107/108 component có `ChangeDetectionStrategy.OnPush`; riêng
 [`toast-container.component.ts`](../projects/olkit/src/lib/toast/toast-container.component.ts)
@@ -108,6 +120,11 @@ gì) và mới được vá. Mức test hiện tại: 4 `it()`.
 
 Đây là hạng mục tôi ghi ở BUG-019 (progress top bar + loading overlay), đang
 được làm. **Không nên đụng vào.**
+
+> **Cập nhật 2026-09-21**: ba file đó nay ĐÃ XONG — có 20 test
+> (`progress-bar-loading.spec.ts`), demo trên `/progress`, và đều vào gói
+> publish. Bảng trên là ảnh chụp giữa lúc làm. Kỳ vọng "110/110" ở ghi chú bên
+> dưới đã đạt.
 
 > ⚠️ **Cột `export` đổi GIỮA LÚC đo.** Lúc quét lần đầu, cả ba chưa có trong
 > `public-api.ts`, và `OlProgressBarTop` là class duy nhất vắng mặt trong
