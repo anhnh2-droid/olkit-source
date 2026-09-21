@@ -50,6 +50,8 @@ ngưỡng WCAG AA.
 `/buttons` còn **37 lỗi ở chế độ tối** — nút màu, không liên quan
 `--text-body`, chưa rà.
 
+_Mọi bug trong `documents/bugs/` đã xử lý xong._
+
 ### Lỗi TÀI LIỆU (người đọc chép nhầm)
 
 | bug            | hiện trạng đo được                                                                 | mức           |
@@ -62,10 +64,11 @@ ngưỡng WCAG AA.
 
 ### Nợ test
 
-| việc                                                           | số đo                     |
-| -------------------------------------------------------------- | ------------------------- |
-| `ol-chart` — 19 kiểu, test chỉ chạm 3 (`['bar','line','pie']`) | 0,8 test/100 dòng         |
-| `modal` (2,2) · `drawer` (2,3) · `speed-dial` (1,0)            | vật chứa, bug hay rơi vào |
+| việc                                                | số đo                     |
+| --------------------------------------------------- | ------------------------- |
+| `modal` (2,2) · `drawer` (2,3) · `speed-dial` (1,0) | vật chứa, bug hay rơi vào |
+
+`ol-chart` đã xong — 3/19 → **19/19 kiểu**, 15 → 37 test (commit `e895c56`).
 
 ---
 
@@ -74,11 +77,16 @@ ngưỡng WCAG AA.
 ~~1. BUG-027 khoá cuộn~~ · ~~4-5. `ariaLabel` + `aria-labelledby` họ form~~ ·
 ~~7. BUG-024 bảng API~~ — **đã xong**, xem mục 1.
 
-1. **VIỆC-029** gỡ 4 theme phụ — 640/1015 dòng `tokens.css` + 2 file TS
-2. **BUG-022 / BUG-023** — nhiều công: ~25 ví dụ thiếu `tsCode`, 4 ví dụ dùng
-   chung `htmlCode`, carousel dạy API cũ
-3. Tương phản chế độ **SÁNG** — 87 lỗi trên 6 trang, chưa có tài liệu bug
-4. `/buttons` chế độ tối 37 lỗi — nút màu, chưa rà
+**Hết bug trong `documents/bugs/`.** Còn bốn việc CHƯA có tài liệu, đo được
+trong lúc làm:
+
+1. Tương phản chế độ **SÁNG** — 87 lỗi / 6 trang (`/buttons` 43 · `/table` 23
+   · `/banner` 9 · `/select` 6 · `/forms` 4 · `/dashboard` 2)
+2. `/buttons` chế độ **TỐI** 37 lỗi — nút màu, không liên quan `--text-body`
+3. **BUG-022 §1**: 210 `<button>` thô trong phần render của docs. Con số là
+   vùng cần soát, không phải 210 lỗi — một số nằm trong `ng-content` của
+   `ol-dropdown`/`ol-navbar` nên thẻ thô là đúng
+4. Đổ giá trị cho theme **Tiểu học** — khung đã dựng, chờ bản thiết kế
 
 Đo lại `/carousel` và `/tree` trước khi làm: bản sửa họ form có thể đã gỡ
 một phần, tài liệu ghi số CŨ.
@@ -100,7 +108,7 @@ một phần, tài liệu ghi số CŨ.
 | phần tử trông mờ mà vẫn bấm được         | 0/1331                                                      |
 | nhãn `label[for]` hỏng                   | 0/260 trên 7 trang (trừ `/range-slider`, `/forms` — đã ghi) |
 | định danh tiếng Việt                     | 517 → **0** · guard `check:ten-tieng-anh` (2026-09-21)      |
-| guard                                    | 36/36 đạt                                                   |
+| guard                                    | 36/36 đạt (thêm `check:ten-tieng-anh`)                      |
 | control không tên, 10 trang              | **0**                                                       |
 | tương phản chế độ TỐI, 5 trang           | **0** (trừ `/buttons` 37, chưa rà)                          |
 
