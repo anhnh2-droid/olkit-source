@@ -102,6 +102,31 @@ export class ButtonGroupDocComponent {
   };
 
   // Interactive states for examples
+  /**
+   * Bốn kiểu căn lề văn bản.
+   *
+   * `text-align-center`/`lucide:text-align-justify` chứ không phải
+   * `align-center`/`align-justify` — hai tên sau KHÔNG có trong registry (đã
+   * tra registry). `text-align-justify` CHỈ có ở bộ lucide nên phải
+   * ghi kèm tiền tố. Bản cũ né bằng cách dùng lại `align-top` cho cả hai nút
+   * giữa, thành ra hai nút cùng hình cùng tên.
+   */
+  readonly alignOptions = [
+    { value: 'left', icon: 'align-left', label: 'Căn trái' },
+    { value: 'center', icon: 'mynaui:text-align-center', label: 'Căn giữa' },
+    { value: 'justify', icon: 'lucide:text-align-justify', label: 'Căn đều' },
+    { value: 'right', icon: 'align-right', label: 'Căn phải' },
+  ];
+
+  /** Năm mốc thời gian của demo bộ lọc — dựng bằng `@for` thay vì lặp tay. */
+  readonly timeFilters = [
+    { value: 'day', label: 'Ngày' },
+    { value: 'week', label: 'Tuần' },
+    { value: 'month', label: 'Tháng' },
+    { value: 'year', label: 'Năm' },
+    { value: 'decade', label: 'Thập kỷ' },
+  ];
+
   readonly selectedTimeFilter = signal<string>('month');
   readonly selectedVerticalTime = signal<string>('month');
   readonly counterValue = signal<number>(104);
@@ -328,45 +353,69 @@ export class FilterGroupDemoComponent {
   </button>
 </ol-button-group>`;
 
+  readonly onlyIconsTs = `import { Component, signal } from '@angular/core';
+import { OlButtonGroup, OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlButtonGroup, OlButton, OlIcon],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly canhDangChon = signal<string>('left');
+
+  // 'mynaui:'/'lucide:' là BẮT BUỘC ở hai tên dưới — chúng chỉ có ở một bộ,
+  // gọi tên trần thì icon không render và không có lỗi nào báo.
+  readonly cacKieuCanLe = [
+    { value: 'left', icon: 'align-left', label: 'Căn trái' },
+    { value: 'center', icon: 'mynaui:text-align-center', label: 'Căn giữa' },
+    { value: 'justify', icon: 'lucide:text-align-justify', label: 'Căn đều' },
+    { value: 'right', icon: 'align-right', label: 'Căn phải' },
+  ];
+}`;
+
   readonly onlyIconsCode = `<ol-button-group size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-left" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-top" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="align-top" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-right" size="xs" />
-  </button>
+  @for (canh of cacKieuCanLe; track canh.value) {
+    <ol-button
+      size="sm"
+      [iconOnly]="true"
+      [color]="canhDangChon() === canh.value ? 'brand' : 'secondary'"
+      [outline]="canhDangChon() !== canh.value"
+      [ariaLabel]="canh.label"
+      (btnClick)="canhDangChon.set(canh.value)"
+    >
+      <ol-icon leftIcon [name]="canh.icon" size="xs" />
+    </ol-button>
+  }
 </ol-button-group>`;
 
-  readonly verticalCode = `<ol-button-group orientation="vertical" size="sm" class="w-48">
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Ngày</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Tuần</button>
-  <button type="button" class="w-full px-3 py-2 text-sm text-left border border-default bg-neutral-secondary text-heading font-semibold">Tháng</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Năm</button>
-  <button type="button" class="w-full px-3 py-2 text-sm font-medium text-left border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">Thập kỷ</button>
+  readonly verticalCode = `<ol-button-group orientation="vertical" size="sm" class="w-40">
+  @for (moc of cacMoc; track moc.value) {
+    <ol-button
+      size="sm"
+      [color]="mocDangChon() === moc.value ? 'brand' : 'secondary'"
+      [outline]="mocDangChon() !== moc.value"
+      (btnClick)="mocDangChon.set(moc.value)"
+    >
+      {{ moc.label }}
+    </ol-button>
+  }
 </ol-button-group>`;
 
   readonly verticalIconsCode = `<ol-button-group orientation="vertical" size="sm">
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-left" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-top" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-secondary text-heading">
-    <ol-icon name="align-top" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="align-right" size="xs" />
-  </button>
-  <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
-    <ol-icon name="menu-dots" size="xs" />
-  </button>
+  @for (canh of cacKieuCanLe; track canh.value) {
+    <ol-button
+      size="sm"
+      [iconOnly]="true"
+      [color]="canhDangChon() === canh.value ? 'brand' : 'secondary'"
+      [outline]="canhDangChon() !== canh.value"
+      [ariaLabel]="canh.label"
+      (btnClick)="canhDangChon.set(canh.value)"
+    >
+      <ol-icon leftIcon [name]="canh.icon" size="xs" />
+    </ol-button>
+  }
 </ol-button-group>`;
 
   readonly buttonGroupApiProperties: DocApiProperty[] = [

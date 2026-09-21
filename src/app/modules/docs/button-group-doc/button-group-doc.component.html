@@ -173,61 +173,22 @@
     [tsCode]="filterTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        (click)="setTimeFilter('day')"
-        [class]="
-          selectedTimeFilter() === 'day'
-            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Ngày
-      </button>
-      <button
-        type="button"
-        (click)="setTimeFilter('week')"
-        [class]="
-          selectedTimeFilter() === 'week'
-            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Tuần
-      </button>
-      <button
-        type="button"
-        (click)="setTimeFilter('month')"
-        [class]="
-          selectedTimeFilter() === 'month'
-            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Tháng
-      </button>
-      <button
-        type="button"
-        (click)="setTimeFilter('year')"
-        [class]="
-          selectedTimeFilter() === 'year'
-            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Năm
-      </button>
-      <button
-        type="button"
-        (click)="setTimeFilter('decade')"
-        [class]="
-          selectedTimeFilter() === 'decade'
-            ? 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'px-3 py-1.5 text-sm border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Thập kỷ
-      </button>
+      <!--
+        `ol-button` chứ không phải `<button>` thô: `ol-button-group` đã có
+        selector `[&>*:first-child_button]` — nó được thiết kế để nhận CẢ hai,
+        và `ol-button` cho đúng bốn chiều cao của design system (28/36/40/48)
+        thay vì chiều cao tự chế.
+      -->
+      @for (moc of timeFilters; track moc.value) {
+        <ol-button
+          size="sm"
+          [color]="selectedTimeFilter() === moc.value ? 'brand' : 'secondary'"
+          [outline]="selectedTimeFilter() !== moc.value"
+          (btnClick)="setTimeFilter(moc.value)"
+        >
+          {{ moc.label }}
+        </ol-button>
+      }
     </ol-button-group>
   </app-doc-example>
 
@@ -447,57 +408,33 @@
     title="11. Only Icons (Căn lề văn bản)"
     description="Bộ nút căn trái, căn giữa, căn đều và căn phải."
     [htmlCode]="onlyIconsCode"
-    [tsCode]="buttonGroupTs"
+    [tsCode]="onlyIconsTs"
   >
     <ol-button-group size="sm">
-      <button
-        type="button"
-        (click)="setAlign('left')"
-        [class]="
-          selectedAlign() === 'left'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trái"
-      >
-        <ol-icon name="align-left" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setAlign('center')"
-        [class]="
-          selectedAlign() === 'center'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trên"
-      >
-        <ol-icon name="align-top" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setAlign('justify')"
-        [class]="
-          selectedAlign() === 'justify'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trên"
-      >
-        <ol-icon name="align-top" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setAlign('right')"
-        [class]="
-          selectedAlign() === 'right'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn phải"
-      >
-        <ol-icon name="align-right" size="xs" />
-      </button>
+      <!--
+        Trước đây bốn nút icon dựng bằng `<button>` thô với `w-9 h-9` tự chế.
+        `ol-button [iconOnly]` cho đúng thang kích thước design system, và
+        `ariaLabel` là input THẬT của nó — đặt `[attr.aria-label]` lên
+        `<ol-button>` thì thuộc tính dừng ở thẻ bọc, không tới `<button>`.
+
+        Sửa kèm hai lỗi dữ liệu: hai nút giữa vốn dùng CHUNG icon
+        `align-top` và CHUNG nhãn "Căn trên" — cùng hình, cùng tên, không
+        phân biệt được. Registry không có `align-center`/`align-justify`
+        (đã tra), nhưng có `text-align-center`/`text-align-justify` — đúng
+        ngữ nghĩa hơn cho căn lề VĂN BẢN.
+      -->
+      @for (canh of alignOptions; track canh.value) {
+        <ol-button
+          size="sm"
+          [iconOnly]="true"
+          [color]="selectedAlign() === canh.value ? 'brand' : 'secondary'"
+          [outline]="selectedAlign() !== canh.value"
+          [ariaLabel]="canh.label"
+          (btnClick)="setAlign(canh.value)"
+        >
+          <ol-icon leftIcon [name]="canh.icon" size="xs" />
+        </ol-button>
+      }
     </ol-button-group>
   </app-doc-example>
 
@@ -509,61 +446,16 @@
     [tsCode]="filterTs"
   >
     <ol-button-group orientation="vertical" size="sm" class="w-48">
-      <button
-        type="button"
-        (click)="setVerticalTime('day')"
-        [class]="
-          selectedVerticalTime() === 'day'
-            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Ngày
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalTime('week')"
-        [class]="
-          selectedVerticalTime() === 'week'
-            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Tuần
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalTime('month')"
-        [class]="
-          selectedVerticalTime() === 'month'
-            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Tháng
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalTime('year')"
-        [class]="
-          selectedVerticalTime() === 'year'
-            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Năm
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalTime('decade')"
-        [class]="
-          selectedVerticalTime() === 'decade'
-            ? 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-brand-softer font-semibold text-fg-brand'
-            : 'w-full px-3 py-2 text-sm text-left border border-default text-heading hover:bg-neutral-secondary transition-colors bg-neutral-primary font-medium'
-        "
-      >
-        Thập kỷ
-      </button>
+      @for (moc of timeFilters; track moc.value) {
+        <ol-button
+          size="sm"
+          [color]="selectedVerticalTime() === moc.value ? 'brand' : 'secondary'"
+          [outline]="selectedVerticalTime() !== moc.value"
+          (btnClick)="setVerticalTime(moc.value)"
+        >
+          {{ moc.label }}
+        </ol-button>
+      }
     </ol-button-group>
   </app-doc-example>
 
@@ -572,64 +464,30 @@
     title="13. Vertical with Icons (Xếp dọc có icon)"
     description="Nhóm nút biểu tượng xếp dọc với nút dấu ba chấm mở rộng."
     [htmlCode]="verticalIconsCode"
-    [tsCode]="buttonGroupTs"
+    [tsCode]="onlyIconsTs"
   >
     <ol-button-group orientation="vertical" size="sm">
-      <button
-        type="button"
-        (click)="setVerticalAlign('left')"
-        [class]="
-          selectedVerticalAlign() === 'left'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trái"
+      @for (canh of alignOptions; track canh.value) {
+        <ol-button
+          size="sm"
+          [iconOnly]="true"
+          [color]="selectedVerticalAlign() === canh.value ? 'brand' : 'secondary'"
+          [outline]="selectedVerticalAlign() !== canh.value"
+          [ariaLabel]="canh.label"
+          (btnClick)="setVerticalAlign(canh.value)"
+        >
+          <ol-icon leftIcon [name]="canh.icon" size="xs" />
+        </ol-button>
+      }
+      <ol-button
+        size="sm"
+        color="secondary"
+        [outline]="true"
+        [iconOnly]="true"
+        ariaLabel="Thêm thao tác"
       >
-        <ol-icon name="align-left" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalAlign('center')"
-        [class]="
-          selectedVerticalAlign() === 'center'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trên"
-      >
-        <ol-icon name="align-top" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalAlign('justify')"
-        [class]="
-          selectedVerticalAlign() === 'justify'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn trên"
-      >
-        <ol-icon name="align-top" size="xs" />
-      </button>
-      <button
-        type="button"
-        (click)="setVerticalAlign('right')"
-        [class]="
-          selectedVerticalAlign() === 'right'
-            ? 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-brand-softer text-fg-brand'
-            : 'w-9 h-9 flex items-center justify-center border border-default hover:bg-neutral-secondary hover:text-heading cursor-pointer transition-colors bg-neutral-primary text-body'
-        "
-        aria-label="Căn phải"
-      >
-        <ol-icon name="align-right" size="xs" />
-      </button>
-      <button
-        type="button"
-        class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary text-body hover:text-heading cursor-pointer transition-colors"
-        aria-label="Thêm thao tác"
-      >
-        <ol-icon name="menu-dots" size="xs" />
-      </button>
+        <ol-icon leftIcon name="menu-dots" size="xs" />
+      </ol-button>
     </ol-button-group>
   </app-doc-example>
 </div>
