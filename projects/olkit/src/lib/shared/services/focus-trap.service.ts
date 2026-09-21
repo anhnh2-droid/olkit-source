@@ -12,6 +12,19 @@ export class OlFocusTrapService {
   private focusableElements: HTMLElement[] = [];
 
   /**
+   * ĐẾM overlay đang mở, không dùng cờ bật/tắt.
+   *
+   * Mở modal rồi mở `ol-command` từ trong nó: đóng cái sau KHÔNG được nhả khoá
+   * khi cái trước còn mở. Cờ boolean sẽ nhả sớm và nền cuộn lại giữa lúc modal
+   * vẫn hiện — cùng lớp lỗi với `OlProgressBarService`.
+   */
+  private soOverlayDangMo = 0;
+
+  /** Giá trị `overflow`/`paddingRight` của `body` trước khi khoá, để trả lại. */
+  private overflowGoc = '';
+  private paddingRightGoc = '';
+
+  /**
    * Selector cho các elements có thể focus được
    */
   private readonly focusableSelector = [
@@ -45,12 +58,20 @@ export class OlFocusTrapService {
 
     // Add event listener cho tab key
     document.addEventListener('keydown', this.handleKeyDown);
+
+    this.khoaCuon();
   }
 
   /**
    * Release focus trap và restore focus về element trước đó
    */
   public release(): void {
+    // Nhả khoá TRƯỚC lệnh thoát sớm: cả ba component gọi `release()` kể cả khi
+    // chưa trap (nhánh `else` của effect, và `onDestroy`). Đặt `nhaCuon()` sau
+    // `if (!this.trapElement) return` thì bộ đếm không giảm và khoá cuộn không
+    // bao giờ nhả — nền kẹt không cuộn được sau khi đóng overlay.
+    this.nhaCuon();
+
     if (!this.trapElement) return;
 
     // Remove event listener
@@ -65,6 +86,62 @@ export class OlFocusTrapService {
     this.trapElement = null;
     this.focusableElements = [];
     this.previousActiveElement = null;
+  }
+
+  /**
+   * Khoá cuộn trang nền.
+   *
+   * `aria-modal="true"` là lời hứa với trợ năng rằng phần còn lại của trang
+   * không tương tác được. Đo `/modal` trước khi sửa: overlay mở mà
+   * `body.overflow` vẫn `visible`, lăn chuột làm nền trôi 1317 → 1717 trong
+   * khi overlay đứng yên — người dùng mất ngữ cảnh (BUG-027).
+   *
+   * Khoá trên phần tử CUỘN THẬT (`document.scrollingElement`), KHÔNG mặc định
+   * là `body`. Đo `/modal`: `scrollingElement` là `<html>` với
+   * `scrollTop 1817`, còn `body.scrollTop` = 0 — đặt `overflow: hidden` trên
+   * `body` thì nền vẫn cuộn y nguyên (đã thử: 1317 → 1717).
+   *
+   * Bù `padding-right` bằng đúng bề rộng thanh cuộn: đặt `overflow: hidden`
+   * làm thanh cuộn dọc biến mất nên trang giật ngang vài px nếu không bù.
+   *
+   * KHÔNG dùng `position: fixed`: cách đó phải tự lưu và trả lại `scrollY`,
+   * quên là trang nhảy về đầu khi đóng. `overflow: hidden` giữ nguyên vị trí.
+   */
+  private khoaCuon(): void {
+    if (typeof document === 'undefined') return;
+    this.soOverlayDangMo++;
+    if (this.soOverlayDangMo > 1) return; // đã khoá rồi
+
+    const el = this.phanTuCuon();
+    this.overflowGoc = el.style.overflow;
+    this.paddingRightGoc = el.style.paddingRight;
+
+    const beRongThanhCuon = window.innerWidth - document.documentElement.clientWidth;
+    el.style.overflow = 'hidden';
+    if (beRongThanhCuon > 0) {
+      const demHienTai = parseFloat(getComputedStyle(el).paddingRight) || 0;
+      el.style.paddingRight = `${demHienTai + beRongThanhCuon}px`;
+    }
+  }
+
+  /**
+   * Phần tử cuộn thật của trang. `document.scrollingElement` là `<html>` ở chế
+   * độ chuẩn và `<body>` ở chế độ quirks — không đoán, hỏi trình duyệt.
+   */
+  private phanTuCuon(): HTMLElement {
+    return (document.scrollingElement as HTMLElement | null) ?? document.body;
+  }
+
+  /** Nhả khoá khi overlay CUỐI cùng đóng. */
+  private nhaCuon(): void {
+    if (typeof document === 'undefined') return;
+    if (this.soOverlayDangMo === 0) return; // gọi thừa — không cho âm
+    this.soOverlayDangMo--;
+    if (this.soOverlayDangMo > 0) return;
+
+    const el = this.phanTuCuon();
+    el.style.overflow = this.overflowGoc;
+    el.style.paddingRight = this.paddingRightGoc;
   }
 
   /**
