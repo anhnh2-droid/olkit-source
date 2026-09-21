@@ -108,6 +108,31 @@ Ngoài ra 11 component có thuộc tính không được tả, nặng nhất `ol
 
 ---
 
+## 3bis. Hai lỗi TRỢ NĂNG trong thư viện — mới tìm 2026-09-21
+
+### 3bis.1 `ol-range` dual: 4/8 tay trượt KHÔNG có tên — [BUG-025]
+
+`dualRange=true` → `<label [for]>` vẫn dựng nhưng `[id]` chỉ có ở nhánh đơn,
+nên nhãn trỏ vào hư không. Hai tay trượt **không `aria-label`, không `id`,
+không nằm trong `<label>`** → trình đọc màn hình gặp hai slider trống giống hệt
+nhau, không biết cái nào là cận dưới/cận trên.
+
+Nặng thêm: vẫn **tab tới được** (`focus()` thành công 4/4) — nhận tiêu điểm mà
+không tự giới thiệu, tệ hơn cả bị ẩn.
+
+Thêm: **8/8** thanh trượt thiếu `aria-valuetext` → đọc "250000" thay vì
+"250.000 đồng".
+
+### 3bis.2 `ol-tabs` mobile: panel mồ côi — [BUG-026]
+
+`[mobile]="true"` đổi danh sách tab thành `<select>`, nhưng `ol-tab-item` vẫn
+khai `role="tabpanel"` + `aria-labelledby="ol-tab-39"` — id đó **không bao giờ
+tồn tại** vì nút `role="tab"` không được dựng.
+
+Kết quả: một `ol-tabs` có **0 tablist, 0 tab, 1 tabpanel**.
+
+---
+
 ## 4. Ưu tiên 4 — nợ test
 
 | nhóm         |  loc |  it | test/100 dòng |
