@@ -1,6 +1,6 @@
 # BUG-019 — Sáu việc: datepicker trong modal · overflow-x select · chiều cao lệch · progress top bar · template tree · API pagination
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
+Trạng thái: **MỤC 2, 3, 5, 6 ĐÃ SỬA** (2026-09-21) — mục 1 chưa dựng được ca; mục 4 chờ chốt API.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 
 | #   | việc                                    | kết quả đo                                                                        | mức    |

@@ -111,7 +111,7 @@ export class OlSpinner {
    * - white: border-white
    * - success: border-emerald-600  (ngoài Figma)
    * - warning: border-yellow-500   (ngoài Figma)
-   * - danger: border-rose-600      (ngoài Figma)
+   * - danger: text-fg-danger       (token — trùng rose-600 ở chế độ sáng)
    * - gray: border-gray-400        (ngoài Figma)
    */
   readonly color = input<OlSpinnerColor>('brand');
@@ -143,7 +143,22 @@ export class OlSpinner {
         classes.push('text-yellow-500');
         break;
       case 'danger':
-        classes.push('text-rose-600');
+        /**
+         * `text-fg-danger` thay `text-rose-600` (BUG-015 mục 3).
+         *
+         * Ở chế độ SÁNG hai màu trùng khít `rgb(236, 0, 63)` — đã đo, nên thay
+         * không đổi giao diện hiện có. Ở chế độ TỐI chúng LỆCH: `rose-600`
+         * đứng yên `rgb(236,0,63)` còn `fg-danger` sáng lên `rgb(255,32,86)`.
+         * Tức đây không chỉ là dọn màu thô mà còn sửa một lỗi: spinner danger
+         * trước đây không sáng lên trên nền tối.
+         *
+         * `success` và `warning` GIỮ NGUYÊN bậc số: đo được `emerald-600`
+         * (0,153,102) vs `fg-success` (0,122,85) và `yellow-500` (255,176,0)
+         * vs `fg-warning` (143,95,0) — lệch thật, thay là đổi giao diện.
+         * `fg-warning` là màu CHỮ nâu sẫm, dùng cho nét vẽ sẽ tối khó thấy.
+         * Cần Figma chốt sắc độ cho nét đồ hoạ trước khi đụng vào.
+         */
+        classes.push('text-fg-danger');
         break;
       case 'gray':
         classes.push('text-fg-disabled');

@@ -209,12 +209,14 @@ describe('OlSpinner', () => {
       expect(container?.classList.contains('text-yellow-500')).toBe(true);
     });
 
-    it('should apply danger color (text-rose-600)', () => {
+    it('should apply danger color (text-fg-danger)', () => {
       fixture.componentRef.setInput('color', 'danger');
       fixture.detectChanges();
 
       const container = compiled.querySelector('[role="status"]');
-      expect(container?.classList.contains('text-rose-600')).toBe(true);
+      expect(container?.classList.contains('text-fg-danger')).toBe(true);
+      // ĐỐI CHỨNG: màu thô cũ phải BIẾN MẤT, không tồn tại song song
+      expect(container?.classList.contains('text-rose-600')).toBe(false);
     });
 
     it('should apply gray color (text-fg-disabled)', () => {
@@ -342,7 +344,7 @@ describe('OlSpinner', () => {
       const container = compiled.querySelector('[role="status"]');
       const pulse = compiled.querySelector('.animate-ping');
 
-      expect(container?.classList.contains('text-rose-600')).toBe(true);
+      expect(container?.classList.contains('text-fg-danger')).toBe(true);
       expect(pulse?.classList.contains('w-3')).toBe(true);
       expect(pulse?.classList.contains('h-3')).toBe(true);
     });

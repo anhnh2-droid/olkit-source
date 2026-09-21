@@ -1,6 +1,6 @@
 # BUG-014 — Playground: cột thuộc tính chỉ hiện 31-81% · 99 lượt màu thô vì Figma thiếu trục màu
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
+Trạng thái: **MỤC 1 ĐÃ SỬA** (2026-09-21) — mục 4 (99 lượt màu thô) chờ Figma vẽ trục màu.
 Ngày ghi: 2026-09-16 · Đo ở cổng **4311**, theme mặc định
 (`data-theme = null`, không `.dark`), viewport 1280×900.
 
@@ -19,7 +19,30 @@ giả** (mã mẫu, đè nhau), và **một phát hiện phụ** (màu thô tron
 
 ---
 
-## 1. 🔴 Cột thuộc tính cao cố định 352px, nội dung tới 1130px
+## 1. ✅ Cột thuộc tính cao cố định 352px — ĐÃ SỬA
+
+> **ĐÃ SỬA 2026-09-21 — hướng (1) như mục này khuyên, có điều chỉnh.**
+>
+> `lg:h-[22rem]` (cố định 352px) → `lg:max-h-160` (trần 640px). Đo lại
+> `/autocomplete`: **24% → 44%**, che mất 1095px → 807px.
+>
+> Số đo của mục này hơi lạc quan: đo lại thấy `/autocomplete` có **21 control**
+> và nội dung **1447px**, chỉ thấy **24%** (mục này ghi 17 control / 1130px /
+> 31%).
+>
+> **Điều chỉnh so với đề xuất:** không bỏ hẳn chiều cao mà dùng TRẦN. Bỏ hẳn
+> thì trang 21 control kéo khung playground cao 1447px — dài hơn một màn hình.
+>
+> Khung xem trước bên cạnh phải đổi `lg:h-[22rem]` → `lg:min-h-88` (cùng 352px):
+> hai cột là ô grid nên tự `stretch`; giữ `h-` cứng ở đó sẽ khoá chiều cao
+> chung và cột thuộc tính lại bị xén như cũ. Đo xác nhận `haiCotBangNhau: true`.
+>
+> **Dấu hiệu còn nội dung bên dưới** — mục này yêu cầu đúng. Dùng
+> `overflow-y-scroll` (thanh cuộn luôn hiện). Đã thử `mask-image` mờ mép dưới
+> và **BỎ**: CSS thuần không biết có cuộn được hay không nên trang 4 control
+> (`/tree`) cũng bị mờ vô cớ — đo `moVoCo: true`.
+
+### Nội dung nghiên cứu gốc
 
 ### Đo
 

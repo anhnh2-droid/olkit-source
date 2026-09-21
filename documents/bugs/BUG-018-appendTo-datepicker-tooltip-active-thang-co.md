@@ -1,6 +1,6 @@
 # BUG-018 — Năm việc người dùng nêu: 2 cần làm, 3 không tái hiện
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
+Trạng thái: **MỤC 3 ĐÃ SỬA** (2026-09-21) — mục 4 chờ chốt thiết kế; mục 1, 2, 5 không phải lỗi.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 Nguồn: năm việc người dùng nêu kèm ảnh chụp kết quả tìm kiếm `'lg'`.
 

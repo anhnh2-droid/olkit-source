@@ -1,6 +1,6 @@
 # BUG-015 — 2 màu outline ngoài spec Figma · rà nốt 19 lượt màu thô
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
+Trạng thái: **MỤC 3 ĐÃ SỬA** (2026-09-21) — mục 1, 2, 4 chờ Figma chốt.
 Ngày ghi: 2026-09-17 · Đo ở cổng **4311**, theme mặc định, viewport 1280×900.
 Nối tiếp [FIGMA-CAN-VE-THEM.md](../FIGMA-CAN-VE-THEM.md) mục 4 — rà 19 lượt màu
 thô còn lại theo đúng quy trình 4 bước ghi ở đó.
@@ -147,7 +147,26 @@ tồn tại. Không phải nợ.
 
 ---
 
-## 3. 🟢 `ol-spinner` — một màu thay được ngay
+## 3. ✅ `ol-spinner` — một màu thay được ngay — ĐÃ SỬA
+
+> **ĐÃ SỬA 2026-09-21.** `text-rose-600` → `text-fg-danger` trong
+> `spinner.component.ts`.
+>
+> **Đo thêm được một điều mục này KHÔNG nêu:** hai màu chỉ trùng ở chế độ
+> SÁNG. Ở chế độ TỐI chúng **lệch** — `rose-600` đứng yên `rgb(236,0,63)` còn
+> `fg-danger` sáng lên `rgb(255,32,86)`. Tức thay không chỉ dọn màu thô mà còn
+> **sửa một lỗi**: spinner danger trước đây không sáng lên trên nền tối.
+> (Đo có sentinel `.text-heading` ra trắng để chắc chế độ tối đã bật thật.)
+>
+> `success` và `warning` **GIỮ NGUYÊN** bậc số như mục này kết luận — đo lại
+> khớp từng số: `emerald-600` (0,153,102) vs `fg-success` (0,122,85);
+> `yellow-500` (255,176,0) vs `fg-warning` (143,95,0). Vẫn cần Figma chốt sắc
+> độ cho nét đồ hoạ.
+>
+> Spec cũ khoá đúng `text-rose-600` ở **hai** chỗ (dòng 217 và 345) — đã đổi cả
+> hai và thêm đối chứng "màu thô cũ phải biến mất".
+
+### Nội dung nghiên cứu gốc
 
 | màu thô            | token             | giá trị                             | khớp             |
 | ------------------ | ----------------- | ----------------------------------- | ---------------- |

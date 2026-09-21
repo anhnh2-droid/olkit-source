@@ -48,13 +48,34 @@
   <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px]">
     <!-- Khung xem trước -->
     <div
-      class="flex items-center justify-center border-b border-default bg-neutral-primary p-6 sm:p-8 min-h-44 lg:min-h-0 lg:h-[22rem] lg:border-b-0 lg:border-e"
+      class="flex items-center justify-center border-b border-default bg-neutral-primary p-6 sm:p-8 min-h-44 lg:min-h-88 lg:border-b-0 lg:border-e"
     >
       <ng-content />
     </div>
 
     <!-- Bảng chỉnh prop -->
-    <div class="space-y-3.5 bg-neutral-secondary p-4 lg:h-[22rem] lg:overflow-y-auto">
+    <!--
+      `lg:max-h-` chứ KHÔNG `lg:h-`: chiều cao CỐ ĐỊNH 22rem (352px) không liên
+      quan gì tới số control, nên trang nhiều thuộc tính bị xén nặng. Đo
+      /autocomplete: 21 control, nội dung 1447px, khung 352px — **chỉ thấy 24%**,
+      che mất 1095px. Người đọc không có dấu hiệu nào báo còn nội dung bên dưới
+      nên dễ tưởng đó là toàn bộ API.
+
+      Trần 40rem cho ~11 control thấy ngay (trước là ~5) mà khung playground
+      không cao quá một màn hình. Trang ít control thì cột co theo nội dung, hết
+      khoảng trắng thừa.
+
+      Khung xem trước bên cạnh đổi sang `lg:min-h-88` (352px, đúng bằng chiều
+      cao cũ): hai cột là ô grid nên tự `stretch` bằng nhau; giữ `h-` cứng ở đó
+      sẽ khoá luôn chiều cao chung và cột thuộc tính lại bị xén như cũ.
+
+      `overflow-y-scroll` chứ không `auto`: trang nhiều control vẫn phải cuộn,
+      và người đọc cần DẤU HIỆU thấy được rằng còn nội dung bên dưới — không có
+      gì báo thì dễ tưởng đang xem toàn bộ API. Đã thử `mask-image` mờ mép dưới
+      và BỎ: CSS thuần không biết có cuộn được hay không, nên trang 4 control
+      (/tree) cũng bị mờ vô cớ — đo `moVoCo: true`.
+    -->
+    <div class="space-y-3.5 bg-neutral-secondary p-4 lg:max-h-160 lg:overflow-y-scroll">
       <p class="text-2xs font-semibold uppercase tracking-wide text-body-subtle">Thuộc tính</p>
 
       @for (control of controls(); track control.name) {
