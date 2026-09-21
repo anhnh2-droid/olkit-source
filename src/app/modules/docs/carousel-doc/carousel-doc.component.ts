@@ -97,7 +97,7 @@ export class CarouselDocComponent {
           <div class="max-w-md space-y-3 text-center sm:text-left">
             <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
             <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
-            <p class="text-xs text-brand-100">{{slide.description}}</p>
+            <p class="text-xs text-white">{{slide.description}}</p>
             <div class="pt-2">
               <ol-button color="light" size="sm">Xem khóa học ngay</ol-button>
             </div>
@@ -153,7 +153,7 @@ export class CarouselHeroDemoComponent {
       <div class="w-full h-full flex items-center justify-center bg-brand text-white p-8 rounded-lg">
         <div class="text-center space-y-1">
           <div class="text-3xl font-extrabold">Slide 1</div>
-          <p class="text-xs text-brand-100">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
+          <p class="text-xs text-white">Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.</p>
         </div>
       </div>
     }

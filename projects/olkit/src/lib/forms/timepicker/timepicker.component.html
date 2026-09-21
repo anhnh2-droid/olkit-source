@@ -21,7 +21,7 @@
   <div class="flex items-stretch w-full shadow-xs">
     @if (addonType() === 'left') {
       <div
-        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body-subtle shrink-0 rounded-s-md"
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-e-0 text-body shrink-0 rounded-s-md"
         [class.h-9]="size() === 'sm'"
         [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"
@@ -80,7 +80,8 @@
           class="truncate font-normal"
           [class.text-sm]="size() === 'sm' || size() === 'base'"
           [class.text-base]="size() === 'lg' || size() === 'xl'"
-          [class.text-body-subtle]="!value()"
+          [class.text-body-subtle]="!value() && state() !== 'error'"
+          [class.text-body]="!value() && state() === 'error'"
           [class.text-heading]="!!value()"
         >
           {{ value() || placeholder() }}
@@ -104,7 +105,7 @@
 
     @if (addonType() === 'right') {
       <div
-        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body-subtle shrink-0 rounded-e-md"
+        class="flex items-center justify-center px-3 bg-neutral-tertiary border border-default border-s-0 text-body shrink-0 rounded-e-md"
         [class.h-9]="size() === 'sm'"
         [class.h-10]="size() === 'base'"
         [class.h-12]="size() === 'lg'"

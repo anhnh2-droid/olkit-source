@@ -187,7 +187,18 @@
           <span class="truncate">{{ singleLabel() }}</span>
         }
       } @else if (!hasValue()) {
-        <span class="truncate text-body-subtle">{{ placeholder() }}</span>
+        <!--
+          Ở trạng thái LỖI, nền đổi sang `bg-danger-soft` (#fef0f2) và
+          `text-body-subtle` chỉ còn **4,36** — dưới chuẩn 4,5. Nền `success`
+          (#ecfdf5) cho 4,59, vừa đủ, nên chỉ nhánh lỗi cần đậm hơn.
+          `text-body` trên nền đó ra 6,82 (sáng) và 10,66 (tối).
+        -->
+        <span
+          class="truncate"
+          [class.text-body-subtle]="state() !== 'error'"
+          [class.text-body]="state() === 'error'"
+          >{{ placeholder() }}</span
+        >
       }
 
       <!--

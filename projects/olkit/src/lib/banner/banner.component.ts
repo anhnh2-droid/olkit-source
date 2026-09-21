@@ -38,9 +38,28 @@ const POSITION_CLASSES: Record<BannerPosition, string> = {
     'fixed bottom-4 left-4 right-4 z-toast rounded-md shadow-lg max-w-screen-xl mx-auto',
 };
 
+/**
+ * `brand` và `gradient` dùng nền ĐEN mờ, không phải trắng mờ.
+ *
+ * Chip `bg-white/20` làm SÁNG nền lên 20%, nên chữ trắng tụt xuống **3,56**
+ * ở hai chỗ — dưới chuẩn 4,5:
+ *
+ *   gradient   điểm SÁNG NHẤT của dải là `rgb(81,104,172)`
+ *   brand      nền `bg-brand` ở CHẾ ĐỘ TỐI lật thành `rgb(81,104,172)`
+ *              (sáng là `rgb(43,65,130)` nên chế độ sáng vẫn đạt 5,52)
+ *
+ * Hai đường khác nhau nhưng ra đúng cùng một màu nền, và cả hai đều chỉ lộ
+ * ra khi đo — chế độ sáng của `brand` vẫn đúng nên không ai thấy.
+ *
+ * Đo trên nền đó: `white/20` 3,56 · `white/10` 4,35 · bỏ chip 5,35 ·
+ * **`black/20` 7,42**. Nền đen mờ vừa đạt vừa giữ cảm giác chip nổi.
+ *
+ * `dark` giữ `white/10` — nền của nó vốn tối nên chip sáng mờ là đúng
+ * (đo: 13,32).
+ */
 const BADGE_CLASSES: Record<BannerVariant, string> = {
-  brand: 'bg-white/20 text-white',
-  gradient: 'bg-white/20 text-white',
+  brand: 'bg-black/20 text-white',
+  gradient: 'bg-black/20 text-white',
   warning: 'bg-warning-medium text-fg-warning-strong',
   dark: 'bg-white/10 text-white',
   subtle: 'bg-neutral-quaternary text-heading',

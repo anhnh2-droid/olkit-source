@@ -41,12 +41,19 @@
   </div>
 } @else if (card()) {
   <!-- Card Checkbox Layout -->
+  <!--
+    Nền THẺ dùng `bg-neutral-primary`, KHÔNG phải `bg-white`: `bg-white` ghim
+    #FFFFFF ở cả hai chế độ, nên ở chế độ tối thẻ trắng còn nhãn
+    `text-heading` cũng trắng — tương phản **1,00**. Đo `/checkbox-radio` mục
+    "Gói dịch vụ". Ô VUÔNG của checkbox vẫn giữ `bg-white`, nó phải trắng ở
+    cả hai chế độ.
+  -->
   <label
     [for]="inputId()"
     class="relative flex items-start gap-3.5 p-4 border rounded-md cursor-pointer shadow-xs select-none transition-colors duration-150"
     [class.bg-brand-softer]="checked() && !disabled()"
     [class.border-brand]="checked() && !disabled()"
-    [class.bg-white]="!checked() && !disabled()"
+    [class.bg-neutral-primary]="!checked() && !disabled()"
     [class.border-default-strong]="!checked() && !disabled()"
     [class.hover:border-default-strong]="!checked() && !disabled()"
     [class.opacity-60]="disabled()"

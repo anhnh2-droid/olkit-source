@@ -18,7 +18,7 @@
   tag="ol-carousel"
   slotContent='<div class="flex h-48 items-center justify-center bg-brand-softer text-fg-brand">Trang 1</div>
 <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
-<div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">Trang 3</div>'
+<div class="flex h-48 items-center justify-center bg-success-soft text-fg-success-strong">Trang 3</div>'
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
@@ -41,7 +41,7 @@
       <div class="flex h-48 items-center justify-center bg-neutral-tertiary text-body">Trang 2</div>
     </ol-carousel-slide>
     <ol-carousel-slide>
-      <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success">
+      <div class="flex h-48 items-center justify-center bg-success-soft text-fg-success-strong">
         Trang 3
       </div>
     </ol-carousel-slide>
@@ -126,7 +126,7 @@
             <div class="max-w-md space-y-3 text-center sm:text-left">
               <ol-badge [theme]="slide.badgeTheme" size="xs">{{ slide.badge }}</ol-badge>
               <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{ slide.title }}</h3>
-              <p class="text-xs text-brand-100">{{ slide.description }}</p>
+              <p class="text-xs text-white">{{ slide.description }}</p>
               <div class="pt-2">
                 <ol-button color="light" size="sm">Xem khóa học ngay</ol-button>
               </div>
@@ -158,7 +158,7 @@
         >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 1</div>
-            <p class="text-xs text-brand-100">
+            <p class="text-xs text-white">
               Chỉ hiển thị Indicator chấm tròn, ẩn nút điều hướng hai bên.
             </p>
           </div>
@@ -166,7 +166,7 @@
       </ol-carousel-slide>
       <ol-carousel-slide>
         <div
-          class="w-full h-full flex items-center justify-center bg-success text-white p-8 rounded-lg"
+          class="w-full h-full flex items-center justify-center bg-success-strong text-white p-8 rounded-lg"
         >
           <div class="text-center space-y-1">
             <div class="text-3xl font-extrabold">Slide 2</div>

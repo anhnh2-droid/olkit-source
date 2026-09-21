@@ -1,3 +1,12 @@
+<!--
+  Nền thẻ dùng `bg-neutral-primary`, KHÔNG phải `bg-white`: `bg-white` ghim
+  #FFFFFF ở CẢ HAI chế độ, nên ở chế độ tối thẻ trắng còn chữ `text-heading`
+  cũng trắng — tương phản **1,00**, chữ biến mất hoàn toàn. Đo
+  `/checkbox-radio` mục 5 (thẻ chọn giáo viên).
+
+  Ô TRÒN của radio bên dưới VẪN giữ `bg-white` — nó phải trắng ở cả hai chế
+  độ, đó là mặt trong của nút chọn chứ không phải nền thẻ.
+-->
 @if (card()) {
   <!-- Card Radio Layout -->
   <label
@@ -5,7 +14,7 @@
     class="relative flex items-start gap-3.5 p-4 border rounded-md cursor-pointer shadow-xs select-none transition-colors duration-150"
     [class.bg-brand-softer]="isChecked && !disabled()"
     [class.border-brand]="isChecked && !disabled()"
-    [class.bg-white]="!isChecked && !disabled()"
+    [class.bg-neutral-primary]="!isChecked && !disabled()"
     [class.border-default-strong]="!isChecked && !disabled()"
     [class.hover:border-default-strong]="!isChecked && !disabled()"
     [class.opacity-60]="disabled()"
