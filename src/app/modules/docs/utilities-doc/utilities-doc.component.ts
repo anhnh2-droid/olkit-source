@@ -106,6 +106,35 @@ export class UtilitiesDocComponent {
     },
   ];
 
+  readonly commandTs = `import { Component, signal } from '@angular/core';
+import { OlCommand, OlButton, type CommandGroup, type CommandItem } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlCommand, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+  readonly daChon = signal('');
+
+  readonly nhomLenh: CommandGroup[] = [
+    {
+      label: 'Điều hướng',
+      items: [
+        { id: 'home', label: 'Trang chủ', icon: 'home', keywords: ['trang chu'] },
+        { id: 'docs', label: 'Tài liệu', icon: 'book', keywords: ['tai lieu'] },
+      ],
+    },
+  ];
+
+  chonLenh(item: CommandItem): void {
+    this.daChon.set(item.label);
+    this.mo.set(false);
+  }
+}`;
+
   onCommandDemo(item: CommandItem): void {
     this.commandChosen.set(item.label);
   }

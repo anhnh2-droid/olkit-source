@@ -163,6 +163,27 @@ export class ViDuComponent {
     this.alertDialogOpen.set(true);
   }
 
+  readonly alertDialogTs = `import { Component, signal } from '@angular/core';
+import { OlAlertDialog, OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlAlertDialog, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+  readonly sacThai = signal<'danger' | 'warning' | 'brand'>('danger');
+  readonly ketQua = signal<string>('');
+
+  moHopThoai(sacThai: 'danger' | 'warning' | 'brand'): void {
+    this.sacThai.set(sacThai);
+    this.ketQua.set('');
+    this.mo.set(true);
+  }
+}`;
+
   readonly modalHeaderProperties: DocApiProperty[] = [
     {
       name: 'heading',

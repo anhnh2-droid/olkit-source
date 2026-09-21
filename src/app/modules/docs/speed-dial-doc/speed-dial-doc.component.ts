@@ -113,6 +113,36 @@ export class SpeedDialDocComponent {
     },
   ];
 
+  /**
+   * Dùng chung cho ba ví dụ 3-5: cả ba đều gọi `handleAction($event.label)`
+   * và đọc `standardActions`, nên tách ba khối gần giống hệt nhau chỉ làm
+   * người đọc phải so từng dòng để tìm khác biệt.
+   */
+  readonly actionHandlerTs = `import { Component, inject, signal } from '@angular/core';
+import { OlSpeedDial, OlToastService, type SpeedDialAction } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSpeedDial],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  private readonly toast = inject(OlToastService);
+  readonly thaoTacCuoi = signal<string>('');
+
+  readonly danhSachThaoTac: SpeedDialAction[] = [
+    { icon: 'screen-share', label: 'Chia sẻ đề thi', onClick: () => this.xuLy('Chia sẻ đề thi') },
+    { icon: 'printer', label: 'In tài liệu', onClick: () => this.xuLy('In tài liệu') },
+    { icon: 'bookmark', label: 'Lưu bài làm', onClick: () => this.xuLy('Lưu bài làm') },
+  ];
+
+  xuLy(thongBao: string): void {
+    this.thaoTacCuoi.set(thongBao);
+    this.toast.info(thongBao, { title: 'Speed Dial Event', duration: 3000 });
+  }
+}`;
+
   handleAction(message: string): void {
     this.lastAction.set(message);
     this.toast.info(message, {

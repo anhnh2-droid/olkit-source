@@ -239,6 +239,7 @@
   title="Hộp thoại bắt buộc trả lời (ol-alert-dialog)"
   description="Dựng trên ol-modal chứ không viết lại lớp phủ hay bẫy focus. Khác ba chỗ: role=alertdialog để bộ đọc màn hình đọc luôn phần mô tả; không đóng được bằng bấm ra ngoài và không có nút X; bố cục cố định hai nút. Cần nội dung tự do thì dùng thẳng ol-modal."
   [code]="alertDialogCode"
+  [tsCode]="alertDialogTs"
 >
   <div class="flex flex-wrap items-center gap-3">
     <ol-button color="danger" size="sm" (click)="openAlertDialog('danger')">Xoá bài tập</ol-button>

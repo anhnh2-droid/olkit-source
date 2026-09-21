@@ -1004,6 +1004,49 @@ export class MyComponent {
   /** Mật khẩu demo cho variant `strength` của ol-helper. */
   readonly demoPassword = signal<string>('abc');
 
+  readonly inputAddonsTs = `import { Component, signal } from '@angular/core';
+import { OlInput, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlInput, OlIcon],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly website = signal<string>('edmicro');
+  readonly gia = signal<string>('250.000');
+  readonly hienMatKhau = signal<boolean>(false);
+}`;
+
+  readonly helperTs = `import { Component, signal } from '@angular/core';
+import { OlInput, OlHelper, type HelperRule } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlInput, OlHelper],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly matKhau = signal<string>('');
+
+  // Hàm thường, KHÔNG phải computed: \`ol-helper\` đọc lại mỗi lần render
+  readonly luatMatKhau = (): HelperRule[] => {
+    const v = this.matKhau();
+    return [
+      { label: 'Ít nhất 8 ký tự', valid: v.length >= 8 },
+      { label: 'Có chữ hoa', valid: /[A-Z]/.test(v) },
+      { label: 'Có chữ số', valid: /[0-9]/.test(v) },
+    ];
+  };
+
+  readonly tienDoMatKhau = (): number => {
+    const luat = this.luatMatKhau();
+    return Math.round((luat.filter((r) => r.valid).length / luat.length) * 100);
+  };
+}`;
+
   readonly passwordRules = (): HelperRule[] => {
     const v = this.demoPassword();
     return [

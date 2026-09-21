@@ -373,10 +373,10 @@ export class SelectDocComponent {
   readonly trackedSubject = signal<string>('');
   readonly eventLog = signal<string[]>([]);
 
-  logEvent(ten: string, data?: unknown): void {
-    const gio = new Date().toLocaleTimeString('vi-VN');
-    const mo = data === undefined ? '' : ` → ${JSON.stringify(data)}`;
-    this.eventLog.update((ds) => [`${gio}  (${ten})${mo}`, ...ds].slice(0, 6));
+  logEvent(name: string, data?: unknown): void {
+    const time = new Date().toLocaleTimeString('vi-VN');
+    const detail = data === undefined ? '' : ` → ${JSON.stringify(data)}`;
+    this.eventLog.update((list) => [`${time}  (${name})${detail}`, ...list].slice(0, 6));
   }
 
   // ── 15. Giá trị set trước khi options tải xong (race condition) ──
@@ -656,6 +656,73 @@ readonly dsKhoi = [
   placeholder="Chọn đề thi..."
 />
 <ol-button (btnClick)="taiDeThi()">Tải lại (giả lập 1,5s)</ol-button>`;
+
+  readonly nhieuTs = `import { Component, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly monHoc = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'li' },
+    { label: 'Hoá học', value: 'hoa' },
+  ];
+
+  // multiple bật thì value là MẢNG, không phải chuỗi
+  readonly daChon = signal<string[]>(['toan', 'li']);
+}`;
+
+  readonly modalTs = `import { Component, signal } from '@angular/core';
+import { OlSelect, OlModal, OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSelect, OlModal, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly monHoc = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+  ];
+
+  readonly moModal = signal(false);
+  readonly monDaChon = signal<string>('');
+}`;
+
+  readonly sukienTs = `import { Component, signal } from '@angular/core';
+import { OlSelect } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSelect],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly monHoc = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+  ];
+
+  readonly monDaChon = signal<string>('');
+  readonly nhatKy = signal<string[]>([]);
+
+  // Giữ 6 dòng gần nhất, mới nhất lên đầu
+  ghiNhatKy(ten: string, data?: unknown): void {
+    const gio = new Date().toLocaleTimeString('vi-VN');
+    const chiTiet = data === undefined ? '' : \` → \${JSON.stringify(data)}\`;
+    this.nhatKy.update((ds) => [\`\${gio}  (\${ten})\${chiTiet}\`, ...ds].slice(0, 6));
+  }
+}`;
 
   readonly raceTs = `import { form, FormField } from '@angular/forms/signals';
 

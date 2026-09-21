@@ -111,6 +111,7 @@
   title="2. Bốn hướng mở"
   description="Trục placement của Figma: trái · phải · trên · dưới."
   [htmlCode]="placementHtml"
+  [tsCode]="placementTs"
 >
   <div class="flex flex-wrap gap-2">
     @for (placement of PLACEMENTS; track placement) {
@@ -136,6 +137,7 @@
   title="3. Đủ ba phần: đầu, thân, chân"
   description="ol-drawer-header và ol-drawer-footer khớp hai component riêng của Figma."
   [htmlCode]="fullExampleHtml"
+  [tsCode]="fullExampleTs"
 >
   <ol-button color="brand" (btnClick)="fullOpen.set(true)">Giao bài tập</ol-button>
 

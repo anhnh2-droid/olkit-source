@@ -161,6 +161,7 @@
   title="Bảng lệnh ⌘K (ol-command)"
   description="Gõ để tìm rồi nhảy thẳng tới nơi cần. Lọc theo chữ ĐÃ BỎ DẤU cả hai phía nên gõ 'dang nhap' vẫn ra 'Đăng nhập'. Thanh đầu trang của chính docs này đang dùng nó — trước đây chỗ đó là một ô input giả, chú thích trong mã ghi thẳng 'mockup' và phím ⌘K không làm gì."
   [code]="commandCode"
+  [tsCode]="commandTs"
 >
   <div class="flex flex-wrap items-center gap-3">
     <ol-button color="brand" size="sm" (click)="commandOpen.set(true)">Mở bảng lệnh</ol-button>

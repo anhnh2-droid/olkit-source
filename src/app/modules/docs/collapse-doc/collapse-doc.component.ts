@@ -73,6 +73,33 @@ export class DemoComponent {
   readonly collapsed = signal(true);
 }`;
 
+  /**
+   * Mã mẫu RIÊNG cho ví dụ 2. Trước đây nó dùng chung `basicHtml` với ví dụ
+   * 1, nhưng điểm khác biệt duy nhất của ví dụ này nằm đúng ở giá trị khởi
+   * tạo — dùng chung thì người đọc không thấy chỗ khác nhau (BUG-023).
+   */
+  readonly openByDefaultHtml = `<ol-button (btnClick)="dangGap.set(!dangGap())">
+  {{ dangGap() ? 'Mở ra' : 'Thu gọn' }}
+</ol-button>
+
+<ol-collapse [(collapsed)]="dangGap">
+  <p class="text-sm text-body">Nội dung hiện ngay khi trang tải.</p>
+</ol-collapse>`;
+
+  readonly openByDefaultTs = `import { Component, signal } from '@angular/core';
+import { OlCollapse, OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlCollapse, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  // false = ĐANG MỞ SẴN. Đặt true thì vùng nội dung gập từ đầu.
+  readonly dangGap = signal(false);
+}`;
+
   readonly apiProperties: DocApiProperty[] = [
     {
       name: 'collapsed',

@@ -107,6 +107,7 @@
   title="2. Chọn nhiều — chip, trần số lượng, ẩn mục đã chọn"
   description="multiple bật thì value là MẢNG. maxSelectedItems đặt trần, hideSelected bỏ mục đã chọn khỏi danh sách cho đỡ rối."
   [htmlCode]="nhieuHtml"
+  [tsCode]="nhieuTs"
 >
   <div class="max-w-sm">
     <ol-select
@@ -185,6 +186,7 @@
   title="6. Đặt trong modal — appendTo"
   description='Modal tạo stacking context và cắt phần tràn, nên danh sách để trong cây DOM sẽ bị lấp hoặc bị cắt. appendTo="body" đẩy nó ra ngoài. Mở modal rồi bấm ô chọn để thấy danh sách nằm trọn vẹn trên modal.'
   [htmlCode]="modalHtml"
+  [tsCode]="modalTs"
 >
   <div class="flex items-center gap-3">
     <ol-button color="brand" (btnClick)="modalOpen.set(true)">Mở modal có ô chọn</ol-button>
@@ -429,6 +431,7 @@
   title="15. Bảy sự kiện"
   description="Thao tác vào ô chọn bên trái để xem sự kiện chạy về bên phải. (added) và (removed) chỉ phát khi multiple bật."
   [htmlCode]="sukienHtml"
+  [tsCode]="sukienTs"
 >
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <ol-select

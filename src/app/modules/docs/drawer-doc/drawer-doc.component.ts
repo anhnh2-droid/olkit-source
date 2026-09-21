@@ -130,6 +130,38 @@ export class DemoComponent {
   </ol-drawer-footer>
 </ol-drawer>`;
 
+  readonly placementTs = `import { Component, signal } from '@angular/core';
+import { OlDrawer, OlDrawerHeader, OlButton, type DrawerPlacement } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+  readonly huong = signal<DrawerPlacement>('left');
+
+  moTheoHuong(h: DrawerPlacement): void {
+    this.huong.set(h);
+    this.mo.set(true);
+  }
+}`;
+
+  readonly fullExampleTs = `import { Component, signal } from '@angular/core';
+import { OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader, OlDrawerFooter, OlButton],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly mo = signal(false);
+}`;
+
   readonly drawerApi: DocApiProperty[] = [
     {
       name: 'isOpen',
