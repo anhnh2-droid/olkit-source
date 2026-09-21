@@ -1,6 +1,6 @@
 # BUG-018 — Năm việc người dùng nêu: 2 cần làm, 3 không tái hiện
 
-Trạng thái: **MỤC 3 ĐÃ SỬA** (2026-09-21) — mục 4 chờ chốt thiết kế; mục 1, 2, 5 không phải lỗi.
+Trạng thái: **ĐÃ SỬA HẾT** (2026-09-21) — mục 2 và 3 sửa xong; mục 1, 4, 5 không phải lỗi.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 Nguồn: năm việc người dùng nêu kèm ảnh chụp kết quả tìm kiếm `'lg'`.
 
@@ -9,7 +9,7 @@ Nguồn: năm việc người dùng nêu kèm ảnh chụp kết quả tìm ki�
 | 1   | `appendTo="body"` datepicker chạy từ góc màn hình | ⚪ **KHÔNG tái hiện** — đo đúng popup: treo body, lệch 0, trong màn hình. Tôi đo nhầm lịch nhúng | ⚪      |
 | 2   | chọn tháng thì mất popup                          | ⚪ **không tái hiện** — popup vẫn mở, đổi đúng sang chế độ chọn ngày                             | ⚪      |
 | 3   | tooltip đã có ở mọi nơi chưa                      | ✅ **ĐÃ SỬA 2026-09-21** — `ol-button` tự gắn tooltip từ `ariaLabel` khi `iconOnly`              | ✅      |
-| 4   | màu active sidebar/navbar → nền đậm chữ sáng      | 🟡 hiện là **nền xám nhạt + chữ xanh**; đã đo 3 phương án thay                                   | 🟡 vừa  |
+| 4   | màu active sidebar/navbar → nền đậm chữ sáng      | ✅ **ĐÃ SỬA 2026-09-21** — nền đặc `bg-brand` + chữ trắng + gạch mép trái                        | ✅      |
 | 5   | còn lẫn `'l'` và `'lg'`                           | ⚪ **KHÔNG phải lỗi** — Figma tự nó dùng cả hai; nhưng lộ **6 bí danh `md` chết**                | 🟢 thấp |
 
 ---
@@ -233,7 +233,51 @@ tự gắn, và tăng kích thước mọi nút icon trong bundle.
 
 ---
 
-## 3. 🟡 Màu active sidebar — hiện nền nhạt, đổi sang nền đậm
+## 3. ✅ Màu active sidebar — ĐÃ SỬA (nền đặc theo yêu cầu người dùng)
+
+> **ĐÃ SỬA 2026-09-21.** Người dùng chốt **phương án C**: nền đặc `bg-brand`
+> (#2B4182) + chữ trắng, **có** gạch mép trái, làm **cả** sidebar lẫn navbar.
+>
+> ### Tra Figma trước — và nó có spec
+>
+> Mục này hỏi "Figma có vẽ trạng thái active không?". **Có**, ở
+> [dieu-huong.md](../dieu-huong.md) dòng 231:
+>
+> > Khi Active: Nền `#F5F8FF`, Chữ `#2B4182 font-semibold`, Icon `#2B4182`,
+> > Thanh gạch mép trái `border-l-4 border-brand-700`.
+>
+> Hai điều lộ ra:
+>
+> 1. Nền chuẩn là `#F5F8FF` (= `bg-brand-softer`), code đang dùng `#F9FAFB`
+>    (`bg-neutral-secondary-medium`) — **xám trung tính, sai họ màu**.
+> 2. Figma có **thanh gạch mép trái** mà code **thiếu hẳn** (`border-left: 0px`).
+>
+> **LỆCH FIGMA CÓ CHỦ Ý**: người dùng muốn đậm hơn spec. Nền đặc nổi bật
+> **9.63** so với nền trang, trong khi `#F5F8FF` chỉ 1.06 — gần như không
+> phân biệt được. Cần cập nhật Figma sau.
+>
+> ### Gạch mép trái: không dùng màu Figma ghi
+>
+> `border-brand-700` trên nền đặc là **cùng đúng màu nền** — đo nổi bật `1.0`,
+> tức VÔ HÌNH. Đã thử `border-brand-subtle`: nổi 7.04 ở chế độ sáng nhưng chỉ
+> **2.32** ở chế độ tối vì token lật màu theo nền. Chốt `border-white` — ổn
+> định cả hai: **9.63 / 5.35**.
+>
+> ### Đo cả hai chế độ như mục này dặn
+>
+> |      | nền     | chữ   | tương phản  |
+> | ---- | ------- | ----- | ----------- |
+> | sáng | #2B4182 | trắng | **9.63** ✅ |
+> | tối  | #5168AC | trắng | **5.35** ✅ |
+>
+> (sentinel `.text-heading` ra trắng, xác nhận chế độ tối bật thật)
+>
+> `ol-navbar-item` dùng **cùng bộ class** với sidebar nên sửa song song — đã
+> kiểm như mục này dặn.
+>
+> Đo DOM sau khi sửa: 21 mục active, nền #2B4182, chữ 9.63, gạch 4px #FFFFFF.
+
+### Nội dung nghiên cứu gốc
 
 ### Hiện trạng
 

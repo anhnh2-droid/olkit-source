@@ -44,11 +44,22 @@ describe('OlSidebarItem — class trạng thái', () => {
     expect(classes()).toContain('cursor-pointer');
   });
 
-  it('active — thêm text-fg-brand, nền và chữ đậm theo Figma', () => {
+  /**
+   * Đổi 2026-09-21: active nay là NỀN ĐẶC brand + chữ trắng + gạch mép trái.
+   * Bản cũ dùng `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính, nổi
+   * bật so với nền trang chỉ 1.06 lần nên mục đang mở không rõ.
+   *
+   * LỆCH FIGMA có chủ ý (Figma ghi #F5F8FF) — người dùng chốt đậm hơn.
+   */
+  it('active — nền đặc brand, chữ trắng, gạch mép trái', () => {
     setInputs({ active: true });
 
-    expect(classes()).toContain('text-fg-brand');
-    expect(classes()).toContain('bg-neutral-secondary-medium');
+    expect(classes()).toContain('text-white');
+    expect(classes()).toContain('bg-brand');
+    expect(classes()).toContain('border-l-4');
+    expect(classes()).toContain('border-white');
+    // ĐỐI CHỨNG: màu xám cũ phải biến mất
+    expect(classes()).not.toContain('bg-neutral-secondary-medium');
     expect(classes()).toContain('font-semibold');
   });
 
@@ -61,8 +72,9 @@ describe('OlSidebarItem — class trạng thái', () => {
   });
 
   it('giữ luật [&.active] cho routerLinkActive', () => {
-    expect(classes()).toContain('[&.active]:text-fg-brand');
-    expect(classes()).toContain('[&.active]:bg-neutral-secondary-medium');
+    expect(classes()).toContain('[&.active]:text-white');
+    expect(classes()).toContain('[&.active]:bg-brand');
+    expect(classes()).toContain('[&.active]:border-l-4');
     expect(classes()).toContain('[&.active]:font-semibold');
   });
 

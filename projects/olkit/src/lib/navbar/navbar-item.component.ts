@@ -24,8 +24,9 @@ export class OlNavbarItem {
     return [
       'inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0',
       'text-body hover:text-fg-brand hover:bg-neutral-secondary-medium',
-      '[&.active]:text-fg-brand [&.active]:bg-neutral-secondary-medium [&.active]:font-semibold',
-      this.active() ? 'text-fg-brand bg-neutral-secondary-medium font-semibold' : '',
+      /** Cùng luật active với `ol-sidebar-item` — xem chú thích đầy đủ ở đó. */
+      '[&.active]:text-white [&.active]:bg-brand [&.active]:font-semibold [&.active]:border-l-4 [&.active]:border-white',
+      this.active() ? 'text-white bg-brand font-semibold border-l-4 border-white' : '',
       this.disabled() ? 'opacity-50 pointer-events-none' : 'cursor-pointer',
     ]
       .filter(Boolean)
