@@ -1,0 +1,252 @@
+import { TestBed } from '@angular/core/testing';
+import { OlProgressBarService } from './progress-bar.service';
+import { OlProgressBarTop } from './progress-bar-top.component';
+import { OlLoadingOverlay } from './loading-overlay.component';
+
+/**
+ * Spec cho `OlProgressBarService` · `ol-progress-bar-top` ·
+ * `ol-loading-overlay` (BUG-019 mục 4).
+ *
+ * Dự án chạy zoneless nên `fakeAsync`/`tick` của Angular không dùng được —
+ * theo nếp `tooltip.directive.spec.ts`: fake timers của Vitest.
+ *
+ * Trọng tâm: service ĐẾM VIỆC chứ không đặt cờ bật/tắt. Hai lời gọi HTTP song
+ * song thì `done()` của cái xong trước KHÔNG được tắt thanh khi cái kia còn
+ * chạy — cờ boolean sẽ tắt sớm và thanh nhấp nháy.
+ */
+describe('OlProgressBarService', () => {
+  let s: OlProgressBarService;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    TestBed.configureTestingModule({ providers: [OlProgressBarService] });
+    s = TestBed.inject(OlProgressBarService);
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
+  it('chưa gọi gì thì ẩn', () => {
+    expect(s.hienThi()).toBe(false);
+    expect(s.phanTram()).toBe(0);
+  });
+
+  it('start hiện thanh, done ẩn lại', () => {
+    s.start();
+    expect(s.hienThi()).toBe(true);
+
+    s.done();
+    expect(s.hienThi()).toBe(false);
+  });
+
+  /**
+   * Ca chính: hai việc song song. Đây là lý do dùng BỘ ĐẾM chứ không phải cờ.
+   */
+  it('hai việc song song: done cái đầu KHÔNG tắt thanh', () => {
+    s.start();
+    s.start();
+    expect(s.hienThi()).toBe(true);
+
+    s.done(); // việc 1 xong, việc 2 còn chạy
+    expect(s.hienThi()).toBe(true);
+
+    s.done(); // việc 2 xong
+    expect(s.hienThi()).toBe(false);
+  });
+
+  it('ba việc lồng nhau vẫn đúng', () => {
+    s.start();
+    s.start();
+    s.start();
+    s.done();
+    s.done();
+    expect(s.hienThi()).toBe(true);
+    s.done();
+    expect(s.hienThi()).toBe(false);
+  });
+
+  /**
+   * ĐỐI CHỨNG: `done()` gọi thừa không được làm bộ đếm âm. Nếu âm thì lần
+   * `start()` sau sẽ không hiện thanh (0 + 1 = 1 nhưng -1 + 1 = 0).
+   */
+  it('done gọi thừa không làm bộ đếm âm', () => {
+    s.done();
+    s.done();
+    expect(s.hienThi()).toBe(false);
+
+    s.start();
+    expect(s.hienThi()).toBe(true); // vẫn hiện được
+  });
+
+  it('phần trăm bò dần nhưng KHÔNG tới 100 khi chưa xong', () => {
+    s.start();
+    const dau = s.phanTram();
+
+    vi.advanceTimersByTime(1000);
+    const sau = s.phanTram();
+
+    expect(sau).toBeGreaterThan(dau);
+    // không biết bao lâu nên không được tới 100 trước khi việc xong
+    expect(sau).toBeLessThan(100);
+  });
+
+  it('bò tới tối đa 90 rồi dừng', () => {
+    s.start();
+    vi.advanceTimersByTime(30_000); // rất lâu
+    expect(s.phanTram()).toBeLessThanOrEqual(90);
+  });
+
+  it('done đẩy tới 100 rồi mới về 0', () => {
+    s.start();
+    vi.advanceTimersByTime(600);
+    s.done();
+
+    // đủ thời gian cho hiệu ứng chạy hết
+    expect(s.phanTram()).toBe(100);
+
+    vi.advanceTimersByTime(400);
+    expect(s.phanTram()).toBe(0);
+  });
+
+  it('reset tắt ngay mọi việc đang chạy', () => {
+    s.start();
+    s.start();
+    s.reset();
+
+    expect(s.hienThi()).toBe(false);
+    expect(s.phanTram()).toBe(0);
+  });
+});
+
+describe('ol-progress-bar-top', () => {
+  beforeEach(async () => {
+    vi.useFakeTimers();
+    await TestBed.configureTestingModule({
+      imports: [OlProgressBarTop],
+      providers: [OlProgressBarService],
+    }).compileComponents();
+  });
+
+  afterEach(() => {
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
+  });
+
+  it('không vẽ gì khi chưa có việc nào', () => {
+    const f = TestBed.createComponent(OlProgressBarTop);
+    f.detectChanges();
+    expect((f.nativeElement as HTMLElement).querySelector('div')).toBeNull();
+  });
+
+  it('vẽ thanh khi service báo đang chạy', () => {
+    const f = TestBed.createComponent(OlProgressBarTop);
+    f.componentInstance.service.start();
+    f.detectChanges();
+
+    const el = f.nativeElement as HTMLElement;
+    const thanh = el.querySelector('div');
+    expect(thanh).toBeTruthy();
+    expect(thanh!.className).toContain('fixed');
+    expect(thanh!.className).toContain('z-toast');
+  });
+
+  /**
+   * Thanh là chỉ báo TRANG TRÍ: khai `role="progressbar"` với giá trị bò dần
+   * giả sẽ bắt trình đọc màn hình đọc một con số vô nghĩa liên tục.
+   */
+  it('aria-hidden, KHÔNG có role progressbar', () => {
+    const f = TestBed.createComponent(OlProgressBarTop);
+    f.componentInstance.service.start();
+    f.detectChanges();
+
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelector('[aria-hidden="true"]')).toBeTruthy();
+    expect(el.querySelector('[role="progressbar"]')).toBeNull();
+  });
+
+  it('đổi color thì đổi class nền', () => {
+    const f = TestBed.createComponent(OlProgressBarTop);
+    f.detectChanges();
+    expect(f.componentInstance.barClasses()).toBe('bg-brand');
+
+    f.componentRef.setInput('color', 'danger');
+    f.detectChanges();
+    expect(f.componentInstance.barClasses()).toBe('bg-danger-surface');
+  });
+});
+
+describe('ol-loading-overlay', () => {
+  const dung = async (props: Record<string, unknown> = {}) => {
+    await TestBed.configureTestingModule({ imports: [OlLoadingOverlay] }).compileComponents();
+    const f = TestBed.createComponent(OlLoadingOverlay);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('loading=false thì không vẽ gì', async () => {
+    const f = await dung({ loading: false });
+    expect((f.nativeElement as HTMLElement).querySelector('[role="status"]')).toBeNull();
+  });
+
+  it('phủ VÙNG (mặc định): absolute, không fixed', async () => {
+    const f = await dung({ loading: true });
+    const cls = f.componentInstance.wrapperClasses();
+
+    expect(cls).toContain('absolute');
+    expect(cls).not.toContain('fixed');
+    // z-raised đủ cho phủ vùng; z-modal sẽ đè cả dropdown của component khác
+    expect(cls).toContain('z-raised');
+  });
+
+  it('phủ TOÀN MÀN: fixed inset-0 z-modal', async () => {
+    const f = await dung({ loading: true, fullscreen: true });
+    const cls = f.componentInstance.wrapperClasses();
+
+    expect(cls).toContain('fixed');
+    expect(cls).toContain('inset-0');
+    expect(cls).toContain('z-modal');
+    expect(cls).not.toContain('absolute');
+  });
+
+  it('spinner to hơn ở chế độ toàn màn', async () => {
+    const f = await dung({ loading: true });
+    expect(f.componentInstance.spinnerSize()).toBe('base');
+
+    f.componentRef.setInput('fullscreen', true);
+    f.detectChanges();
+    expect(f.componentInstance.spinnerSize()).toBe('lg');
+  });
+
+  /**
+   * Overlay CHẶN thao tác nên người dùng cần biết vì sao không bấm được —
+   * khác thanh top bar (trang trí, `aria-hidden`).
+   */
+  it('có role=status và aria-live để trình đọc màn hình thông báo', async () => {
+    const f = await dung({ loading: true });
+    const el = (f.nativeElement as HTMLElement).querySelector('[role="status"]');
+
+    expect(el).toBeTruthy();
+    expect(el!.getAttribute('aria-live')).toBe('polite');
+    expect(el!.getAttribute('aria-label')).toBe('Đang tải');
+  });
+
+  it('text rỗng thì chỉ hiện spinner', async () => {
+    const f = await dung({ loading: true });
+    const el = f.nativeElement as HTMLElement;
+
+    expect(el.querySelector('ol-spinner')).toBeTruthy();
+    expect(el.querySelector('p')).toBeNull();
+  });
+
+  it('có text thì hiện cả chữ', async () => {
+    const f = await dung({ loading: true, text: 'Đang lưu bài làm...' });
+    const el = f.nativeElement as HTMLElement;
+
+    expect(el.querySelector('p')?.textContent?.trim()).toBe('Đang lưu bài làm...');
+  });
+});

@@ -114,6 +114,9 @@ export * from './lib/popover/popover-content.component';
 
 // 24. Progress
 export * from './lib/progress/progress.component';
+export * from './lib/progress/progress-bar.service';
+export * from './lib/progress/progress-bar-top.component';
+export * from './lib/progress/loading-overlay.component';
 
 // 25. Rating
 export * from './lib/rating/rating.component';

@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DocKhiNaoDungComponent } from '../../../common/doc-khi-nao-dung/doc-khi-nao-dung.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { OlProgress, OlIcon, OlButton, OlBadge, OlSkeleton } from '@edmicro/olkit';
+import { OlProgressBarTop } from '../../../../../projects/olkit/src/lib/progress/progress-bar-top.component';
+import { OlLoadingOverlay } from '../../../../../projects/olkit/src/lib/progress/loading-overlay.component';
+import { OlProgressBarService } from '../../../../../projects/olkit/src/lib/progress/progress-bar.service';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -20,6 +23,8 @@ import {
   imports: [
     CommonModule,
     OlProgress,
+    OlProgressBarTop,
+    OlLoadingOverlay,
     OlIcon,
     OlButton,
     OlBadge,
@@ -35,6 +40,60 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressDocComponent {
+  /** Thanh tiến trình mép trên + lớp phủ chặn thao tác (BUG-019 mục 4). */
+  readonly progressBar = inject(OlProgressBarService);
+  readonly dangTaiVung = signal<boolean>(false);
+  readonly dangLuuToanMan = signal<boolean>(false);
+
+  /** Chạy thử top bar: bật rồi tự tắt sau 2,5 giây. */
+  thuTopBar(): void {
+    this.progressBar.start();
+    setTimeout(() => this.progressBar.done(), 2500);
+  }
+
+  /** Chạy thử HAI việc song song — chứng minh thanh không tắt sớm. */
+  thuSongSong(): void {
+    this.progressBar.start();
+    this.progressBar.start();
+    setTimeout(() => this.progressBar.done(), 1200);
+    setTimeout(() => this.progressBar.done(), 3000);
+  }
+
+  thuPhuVung(): void {
+    this.dangTaiVung.set(true);
+    setTimeout(() => this.dangTaiVung.set(false), 2000);
+  }
+
+  thuPhuToanMan(): void {
+    this.dangLuuToanMan.set(true);
+    setTimeout(() => this.dangLuuToanMan.set(false), 1800);
+  }
+
+  readonly topBarCode = `// Service — gọi từ router guard hay HTTP interceptor
+private pb = inject(OlProgressBarService);
+
+pb.start();   // bắt đầu một việc
+pb.done();    // kết thúc một việc
+
+// HTTP interceptor: done() trong finalize để lỗi cũng tắt thanh
+intercept(req: HttpRequest<unknown>, next: HttpHandler) {
+  this.pb.start();
+  return next.handle(req).pipe(finalize(() => this.pb.done()));
+}`;
+
+  readonly topBarHtml = `<!-- Đặt MỘT LẦN ở app root -->
+<ol-progress-bar-top />
+<router-outlet />`;
+
+  readonly overlayVungHtml = `<!-- Phủ MỘT VÙNG: cha PHẢI có class relative -->
+<div class="relative">
+  <ol-loading-overlay [loading]="dangTai()" text="Đang tải danh sách..." />
+  <ol-table ... />
+</div>`;
+
+  readonly overlayToanManHtml = `<!-- Phủ TOÀN MÀN: chặn mọi thao tác -->
+<ol-loading-overlay [loading]="dangLuu()" [fullscreen]="true" text="Đang lưu bài làm..." />`;
+
   /** Tám màu · bốn bậc · ba vị trí nhãn — đọc thẳng từ `progress.component.ts`. */
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'progress', type: 'number', value: 65, default: 0, min: 0, max: 100 },
@@ -124,7 +183,7 @@ export class ProgressDocComponent {
   <ol-progress [progress]="courseProgress()" label="Tiến độ khóa học Luyện thi THPT" [showProgress]="true" color="brand" />
 </div>`;
 
-  readonly basicProgressTs = `import { Component, signal } from '@angular/core';
+  readonly basicProgressTs = `import { Component, inject, signal } from '@angular/core';
 import { OlProgress } from '@edmicro/olkit';
 
 @Component({

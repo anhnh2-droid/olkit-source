@@ -199,3 +199,29 @@ ngược — nên **đừng suy từ lý do ghi sẵn trong guard**, phải đo 
 | 7   | Kiểm 4 nhóm còn lại theo cách ở mục 4                                | cả hai    | 🟡                                |
 
 Việc (1) và (2) làm được **ngay**, không chờ Figma.
+
+---
+
+## Thêm 2026-09-21 — hai component dựng trước khi Figma vẽ
+
+| #   | component             | hiện trạng Figma                                  | đã dựng |
+| --- | --------------------- | ------------------------------------------------- | ------- |
+| 8   | `ol-progress-bar-top` | ❌ node `3283:24173` **chỉ có** thanh trong luồng | ✅ code |
+| 9   | `ol-loading-overlay`  | ❌ Figma không có lớp phủ chặn thao tác           | ✅ code |
+
+Người dùng chốt dựng trước, ghi lại để thiết kế vẽ sau (BUG-019 mục 4).
+
+**Dựng theo gì**: thông lệ phổ biến (nprogress cho top bar) + token sẵn có của
+lib, không tự đặt màu mới:
+
+| chỗ                      | token dùng            | lý do                                                                     |
+| ------------------------ | --------------------- | ------------------------------------------------------------------------- |
+| nền thanh top bar        | `bg-brand`            | khớp `theme="brand"` mà Figma quy định cho `ol-progress`                  |
+| nền lớp phủ              | `bg-overlay-backdrop` | đúng token `ol-modal` · `ol-drawer` · `ol-command` đang dùng              |
+| z-index top bar          | `z-toast` (100)       | bậc cao nhất; thanh phải thấy được cả khi modal (80) mở                   |
+| z-index overlay toàn màn | `z-modal` (80)        | ngang modal, chặn toàn bộ trang                                           |
+| z-index overlay phủ vùng | `z-raised` (10)       | chỉ cần trên nội dung cùng khung; `z-modal` sẽ đè dropdown component khác |
+
+**Cần thiết kế chốt khi vẽ**: độ dày thanh (đang 2px = `h-0.5`), có hiệu ứng
+sọc động không, màu nền lớp phủ ở chế độ tối, và spinner trong overlay dùng cỡ
+nào (đang `base` khi phủ vùng, `lg` khi toàn màn).

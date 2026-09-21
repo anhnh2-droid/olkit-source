@@ -1,6 +1,6 @@
 # BUG-019 — Sáu việc: datepicker trong modal · overflow-x select · chiều cao lệch · progress top bar · template tree · API pagination
 
-Trạng thái: **MỤC 1, 2, 3, 5, 6 ĐÃ XONG** (2026-09-21) — chỉ còn mục 4 chờ chốt API.
+Trạng thái: **ĐÃ XONG HẾT 6 MỤC** (2026-09-21).
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 
 | #   | việc                                    | kết quả đo                                                                           | mức    |
@@ -8,7 +8,7 @@ Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặ
 | 1   | datepicker lỗi trong modal              | ✅ **ĐÃ DỰNG CA 2026-09-21** — `appendTo` giải đúng: 117px → 374px, 0/35 → đủ ô ngày | ✅     |
 | 2   | `overflow-y-auto` sinh cuộn ngang       | ✅ **ĐÃ SỬA 2026-09-21** — chặn 5 panel chọn; guard 34 gác. Hướng (2) BẤT KHẢ THI    | ✅     |
 | 3   | chiều cao datepicker ≠ input/select     | ✅ **ĐÃ SỬA 2026-09-21** — `py-*` → `h-9/h-10/h-12`; đo lại 36/40/48, lệch 0         | ✅     |
-| 4   | thêm progress top bar + loading overlay | ⚪ **chưa có** — đề nghị tính năng mới                                               | 🟢 mới |
+| 4   | thêm progress top bar + loading overlay | ✅ **ĐÃ DỰNG 2026-09-21** — service đếm việc + overlay 2 chế độ; Figma thiếu đã ghi  | ✅     |
 | 5   | `ng-template` cho `ol-tree-node`        | ⚪ **chưa có** — `ol-select` đã có mẫu để theo                                       | 🟢 mới |
 | 6   | tách option pagination có ổn không      | 🟡 **11 input + 2 cặp bí danh** — nên gom; ưu tiên `type`/`variant` đã ĐÚNG          | 🟡 vừa |
 
@@ -305,7 +305,52 @@ cap.forEach(([ten, dp, inp]) =>
 
 ---
 
-## 4. 🟢 Progress top bar + loading overlay — chưa có, đề nghị mới
+## 4. ✅ Progress top bar + loading overlay — ĐÃ DỰNG
+
+> **ĐÃ DỰNG 2026-09-21.** Ba câu mục này hỏi, trả lời xong rồi mới code:
+>
+> | câu hỏi                            | trả lời                                                                                                                      |
+> | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+> | Figma vẽ chưa?                     | **Chưa** — node `3283:24173` chỉ có thanh trong luồng. Người dùng chốt dựng trước, đã ghi vào `FIGMA-CAN-VE-THEM.md` mục 8–9 |
+> | top bar: component hay service?    | **Service** `OlProgressBarService` + `<ol-progress-bar-top />` chỉ để vẽ. Đúng nếp `OlToastService`                          |
+> | overlay phủ toàn màn hay một vùng? | **Cả hai**, một component với input `fullscreen`                                                                             |
+>
+> ### Service ĐẾM VIỆC, không đặt cờ
+>
+> Đây là điểm dễ sai nhất. Hai lời gọi HTTP song song thì `done()` của cái xong
+> trước KHÔNG được tắt thanh. Đo trên Chrome:
+>
+> | mốc        | việc            | thanh           |
+> | ---------- | --------------- | --------------- |
+> | 301ms      | cả hai chạy     | hiện            |
+> | **1405ms** | **việc 1 xong** | **vẫn hiện** ✅ |
+> | 2207ms     | việc 2 còn      | hiện            |
+> | 3608ms     | cả hai xong     | ẩn              |
+>
+> Cờ boolean sẽ tắt ở mốc 1405 và thanh nhấp nháy.
+>
+> ### Một lỗi tự gây, test bắt được
+>
+> Bản đầu kiểm `if (t >= 90) return` TRƯỚC khi cộng, nên bước cuối vẫn nhảy qua
+> trần — đo được **90.44**. Sửa thành `Math.min(90, …)`.
+>
+> ### Trợ năng: hai component khác nhau có chủ ý
+>
+> - top bar: `aria-hidden`, **KHÔNG** `role="progressbar"` — nó là chỉ báo
+>   trang trí cho việc không rõ thời lượng; khai `progressbar` với giá trị bò
+>   dần giả sẽ bắt trình đọc màn hình đọc một con số vô nghĩa liên tục.
+> - overlay: `role="status"` + `aria-live="polite"` — nó **CHẶN** thao tác nên
+>   người dùng cần biết vì sao không bấm được.
+>
+> ### Ràng buộc đã ghi rõ trong tài liệu component
+>
+> Chế độ phủ vùng cần cha có `position: relative`. Lib không tự thêm được vì
+> không với tới phần tử đó. Demo trên `/progress` có ghi chú tại chỗ.
+>
+> +20 test, 3 đối chứng âm (dùng cờ thay bộ đếm · bỏ chặn `done()` gọi thừa ·
+> bỏ kẹp trần 90) đều đỏ đúng chỗ.
+
+### Nội dung nghiên cứu gốc
 
 ```
 grep "progress-bar|top-bar|loading-overlay|OlLoadingOverlay|nprogress" lib → 0 kết quả
