@@ -58,6 +58,9 @@
         type="button"
         (click)="togglePreviewDark()"
         [attr.aria-pressed]="previewDark()"
+        [attr.aria-label]="
+          previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'
+        "
         [attr.title]="previewDark() ? 'Xem khối này ở chế độ sáng' : 'Xem khối này ở chế độ tối'"
         [class]="
           previewDark()

@@ -5,7 +5,7 @@ import { OlClipboard } from './clipboard.component';
  * Spec khoá hành vi sao chép của `ol-clipboard`.
  *
  * `copy()` từng có thân RỖNG nên bấm nút không sao chép gì, và nhánh
- * "Copied!" trong template không bao giờ hiện vì `copied` không ai đặt.
+ * "Đã sao chép" trong template không bao giờ hiện vì `copied` không ai đặt.
  * Không có trang docs nào cho component này nên không đo được trên DOM thật.
  */
 describe('OlClipboard — sao chép', () => {
@@ -36,7 +36,7 @@ describe('OlClipboard — sao chép', () => {
 
   it('chưa bấm thì chưa ở trạng thái đã chép', () => {
     expect(fixture.componentInstance.copied()).toBe(false);
-    expect(button().textContent).not.toContain('Copied');
+    expect(button().textContent).not.toContain('Đã sao chép');
   });
 
   it('bấm nút ghi đúng nội dung vào clipboard', async () => {
@@ -58,7 +58,9 @@ describe('OlClipboard — sao chép', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.copied()).toBe(true);
-    expect(button().textContent).toContain('Copied');
+    // BUG-013 mục 2: chuỗi hiển thị đổi từ `Copied!` sang tiếng Việt
+    expect(button().textContent).toContain('Đã sao chép');
+    expect(button().textContent).not.toContain('Copied');
   });
 
   it('targetValue rỗng thì không gọi clipboard', async () => {

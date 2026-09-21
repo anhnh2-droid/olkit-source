@@ -1,6 +1,6 @@
 # BUG-013 — 43 điều khiển câm · 1 class chết · 5 chuỗi tiếng Anh
 
-Trạng thái: **MỤC 3 ĐÃ SỬA** (2026-09-18) — mục 1, 2, 3b vẫn mở.
+Trạng thái: **MỤC 1, 2, 3 ĐÃ SỬA** (mục 1+2 ngày 2026-09-21) — chỉ còn mục 3b (tương phản, cần kiểm tay).
 
 > **Cập nhật 2026-09-18** — mục 3 `bg-neutral-inverse` đã sửa: đo lại thấy
 > token đó KHÔNG tồn tại trong `theme.css` nên Tailwind không sinh CSS, chữ
@@ -62,7 +62,34 @@ nghĩa là snapshot hỏng, không phải "trang sạch".
 
 ---
 
-## 1. `ol-stepper` (39) và `ol-clipboard` (4) — nút chỉ có icon, không tên
+## 1. ✅ `ol-stepper` (39) và `ol-clipboard` (4) — ĐÃ SỬA
+
+> **ĐÃ SỬA 2026-09-21.** Đo lại `/stepper`: **39 nút câm → 0** (61 nút, đối
+> chứng dương đạt). `/clipboard`: 4 nút câm → 0.
+>
+> **`ol-stepper`** — thêm `nhanBuoc(i)` sinh nhãn dạng
+> `"Bước 1 — Thông tin — đã hoàn thành"`. Nhãn nói cả SỐ BƯỚC, TIÊU ĐỀ và
+> TRẠNG THÁI, vì icon check/lỗi vốn mang thông tin trạng thái — mất icon là mất
+> nghĩa. Gắn vào **5 chỗ** (5 biến thể nút bước), giữ nguyên `aria-current`.
+>
+> Một chỗ suýt sót: grep đếm 5 nhưng lần thay đầu chỉ khớp 4 — chỗ thứ 5 thụt
+> lề khác. Phải đếm lại sau khi thay.
+>
+> **`ol-clipboard`** — sửa cả ba lỗi mục này nêu: thêm `ariaLabel` (mặc định
+> `'Sao chép'`), thêm `.sr-only` dự phòng cho nhánh "chưa sao chép", và đổi
+> `Copied!` → input `copiedText` mặc định `'Đã sao chép'` (đóng luôn mục 2 cho
+> phần này).
+>
+> ### Số liệu "docs app 0 nút câm" ĐÃ LẠC HẬU
+>
+> Đo lại `/clipboard` thấy **4 nút câm trong docs app**: nút đổi theme ở header
+> (`layout.html`) và 3 nút xem-chế-độ-tối trong `app-doc-example`. Nút header
+> còn dùng `title="Toggle Dark Mode"` — tiếng Anh, và `title` không phải tên
+> đọc được. Đã thêm `aria-label` + `aria-pressed` tiếng Việt cho cả hai.
+>
+> Sau khi sửa: **0/25 nút câm** trên toàn trang.
+
+### Nội dung nghiên cứu gốc
 
 ### Đo bằng accessibility tree
 

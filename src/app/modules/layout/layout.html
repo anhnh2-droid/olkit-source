@@ -82,7 +82,9 @@
             type="button"
             (click)="toggleDarkMode()"
             class="p-1.5 sm:p-2 text-body hover:text-heading hover:bg-neutral-secondary rounded-base border border-transparent hover:border-default focus:outline-hidden cursor-pointer"
-            title="Toggle Dark Mode"
+            [attr.aria-label]="isDarkMode() ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'"
+            [attr.aria-pressed]="isDarkMode()"
+            [attr.title]="isDarkMode() ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'"
           >
             @if (isDarkMode()) {
               <ol-icon name="sun" size="base" class="text-yellow-400" />

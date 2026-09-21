@@ -50,7 +50,7 @@ export class DemoComponent {}`;
   <ol-clipboard targetValue="npm i &#64;edmicro/olkit" />
 </div>`;
 
-  readonly thoiGianHtml = `<!-- Giữ trạng thái "Copied!" trong 5 giây thay vì 2 giây mặc định -->
+  readonly thoiGianHtml = `<!-- Giữ trạng thái "Đã sao chép" trong 5 giây thay vì 2 giây mặc định -->
 <ol-clipboard targetValue="mã cần sao chép" [resetAfter]="5000" />`;
 
   readonly apiProperties: DocApiProperty[] = [

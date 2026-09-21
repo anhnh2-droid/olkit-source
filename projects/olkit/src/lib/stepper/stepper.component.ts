@@ -34,6 +34,42 @@ export type StepperBreakpoint = 'desktop' | 'mobile';
 })
 export class OlStepper {
   readonly currentStep = model<number>(0);
+  /**
+   * Tên đọc được cho nút của một bước.
+   *
+   * Nút bước chỉ chiếu icon ở 3/4 nhánh (`completed` -> check, `error` ->
+   * info-circle, có `icon` riêng -> icon đó); chỉ nhánh cuối mới có số thứ tự
+   * làm chữ. `ol-icon` không tự sinh tên đọc được nên **bước càng hoàn thành
+   * thì càng mất tên** — ngược hẳn mong đợi.
+   *
+   * Đo `/stepper` bằng accessibility tree: **39/61 nút câm** (BUG-013 mục 1).
+   *
+   * Nhãn gồm số thứ tự + tiêu đề (nếu có) + trạng thái, để người dùng trình
+   * đọc màn hình biết đang ở đâu mà không phải đoán từ icon.
+   */
+  nhanBuoc(i: number): string {
+    const step = this.steps()[i];
+    const tieuDe = step?.title?.() ?? '';
+    const phan = [`Bước ${i + 1}`];
+    if (tieuDe) phan.push(tieuDe);
+
+    switch (step?.effectiveState?.()) {
+      case 'completed':
+        phan.push('đã hoàn thành');
+        break;
+      case 'active':
+        phan.push('đang thực hiện');
+        break;
+      case 'error':
+        phan.push('có lỗi');
+        break;
+      case 'disabled':
+        phan.push('chưa mở');
+        break;
+    }
+    return phan.join(' — ');
+  }
+
   readonly variant = input<StepperVariant>('default');
   readonly orientation = input<StepperOrientation>('horizontal');
   readonly breakpoint = input<StepperBreakpoint>('desktop');
