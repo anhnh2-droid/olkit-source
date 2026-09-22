@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -10,6 +10,10 @@ import {
   OlAlertDialog,
   OlIcon,
   OlDatepicker,
+  OlDateRangePicker,
+  OlTimepicker,
+  OlToggle,
+  DateRange,
 } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
@@ -38,6 +42,9 @@ import {
     DocWhenToUseComponent,
     OlIcon,
     OlDatepicker,
+    OlDateRangePicker,
+    OlTimepicker,
+    OlToggle,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -118,6 +125,44 @@ export class ModalDocComponent {
   readonly datepickerModalOpen = signal<boolean>(false);
   readonly ngayTrongModal = signal<Date | null>(null);
   readonly ngayTrongModalBody = signal<Date | null>(null);
+  /**
+   * Bàn thử ĐỦ LOẠI datepicker trong modal.
+   *
+   * Khối `appendTo` ở trên chỉ có `ol-datepicker` đơn. Nhưng mỗi loại lại cao
+   * một kiểu, mà cao bao nhiêu mới là thứ quyết định nó có bị khung modal cắt
+   * hay không — đo /datepicker: popup đơn 117px, dual month **368px**. Ô đơn
+   * vừa khít nên lỗi không lộ; chỉ loại cao mới phơi ra.
+   *
+   * Một công tắc `appendTo` chung cho cả bốn ô, để bật tắt mà so ngay tại chỗ
+   * thay vì phải nhớ trạng thái của hai ô riêng.
+   */
+  readonly pickerLabModalOpen = signal<boolean>(false);
+  readonly pickerLabAppendToBody = signal<boolean>(false);
+  readonly pickerLabSize = signal<'sm' | 'base' | 'lg' | 'xl'>('base');
+  readonly pickerLabSingle = signal<Date | null>(null);
+  readonly pickerLabRangeDual = signal<DateRange | null>(null);
+  readonly pickerLabRangeJoined = signal<DateRange | null>(null);
+  readonly pickerLabTime = signal<string>('');
+
+  /** `appendTo` nhận `'body' | null`, không nhận boolean. */
+  readonly pickerLabAppendTo = computed<'body' | null>(() =>
+    this.pickerLabAppendToBody() ? 'body' : null,
+  );
+
+  readonly pickerLabSizes: ReadonlyArray<'sm' | 'base' | 'lg' | 'xl'> = ['sm', 'base', 'lg', 'xl'];
+
+  /**
+   * Modal HẸP để dựng đúng ca gây lỗi.
+   *
+   * Bốn ô cùng hiện thì modal tự cao 567px, chỗ trống dưới ô nhập là 304px —
+   * popup dual month 292px vừa lọt, lỗi KHÔNG lộ. Bàn thử mà không phơi được
+   * lỗi thì vô dụng.
+   *
+   * Bật cờ này thì chỉ còn MỘT ô dual month, modal co lại nên ô nhập nằm sát
+   * đáy — đúng thế người dùng gặp trong form ngắn.
+   */
+  readonly pickerLabCompact = signal<boolean>(false);
+
   readonly alertDialogTone = signal<'danger' | 'warning' | 'brand'>('danger');
   readonly alertDialogResult = signal<string>('');
 
@@ -145,6 +190,69 @@ export class ViDuComponent {
   readonly open = signal(false);
   readonly ngay = signal<Date | null>(null);
   readonly ngay2 = signal<Date | null>(null);
+}`;
+
+  readonly pickerLabHtml = `<ol-modal [(isOpen)]="open" title="Bàn thử datepicker" size="lg">
+  <!-- Một công tắc chung cho cả bốn ô, để so ngay tại chỗ -->
+  <ol-toggle [(checked)]="raBody" label="appendTo=&quot;body&quot;" />
+
+  <ol-datepicker
+    label="Ngày đơn"
+    [(value)]="single"
+    [size]="size"
+    [appendTo]="raBody ? 'body' : null"
+  />
+
+  <ol-date-range-picker
+    variant="dual-inputs"
+    [dualMonth]="true"
+    [(value)]="rangeDual"
+    [size]="size"
+    [appendTo]="raBody ? 'body' : null"
+  />
+
+  <ol-date-range-picker
+    variant="joined"
+    label="Khoảng ngày (joined)"
+    [(value)]="rangeJoined"
+    [size]="size"
+    [appendTo]="raBody ? 'body' : null"
+  />
+
+  <ol-timepicker
+    label="Giờ thi"
+    [(value)]="time"
+    [size]="size"
+    [appendTo]="raBody ? 'body' : null"
+  />
+</ol-modal>`;
+
+  readonly pickerLabTs = `import { Component, signal } from '@angular/core';
+import {
+  OlModal,
+  OlDatepicker,
+  OlDateRangePicker,
+  OlTimepicker,
+  OlToggle,
+  DateRange,
+} from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlModal, OlDatepicker, OlDateRangePicker, OlTimepicker, OlToggle],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly open = signal(false);
+  // Bật lên khi popup bị khung modal cắt.
+  readonly raBody = signal(false);
+  readonly size = signal<'sm' | 'base' | 'lg' | 'xl'>('base');
+
+  readonly single = signal<Date | null>(null);
+  readonly rangeDual = signal<DateRange | null>(null);
+  readonly rangeJoined = signal<DateRange | null>(null);
+  readonly time = signal('');
 }`;
 
   readonly alertDialogCode = `<ol-alert-dialog

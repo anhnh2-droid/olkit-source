@@ -332,3 +332,85 @@
     </div>
   </ol-modal>
 </app-doc-example>
+
+<!-- Bàn thử: ĐỦ LOẠI datepicker trong một modal, công tắc appendTo chung -->
+<app-doc-example
+  title="Bàn thử: đủ loại datepicker trong modal"
+  description="Khối trên chỉ có ol-datepicker đơn — popup nó cao 117px nên vừa khít khung modal, lỗi không lộ ra. Nhưng dual month cao 368px: đó mới là loại phơi ra vấn đề. Bốn ô dưới đây dùng CHUNG một công tắc appendTo và một thang cỡ, để bật tắt mà so ngay tại chỗ. Mở modal, bấm từng ô khi tắt công tắc rồi bật lại — popup dual month bị khung modal cắt khi tắt, thoát ra khi bật."
+  [htmlCode]="pickerLabHtml"
+  [tsCode]="pickerLabTs"
+>
+  <ol-button color="brand" size="sm" (click)="pickerLabModalOpen.set(true)">
+    Mở bàn thử datepicker
+  </ol-button>
+
+  <ol-modal [(isOpen)]="pickerLabModalOpen" title="Bàn thử datepicker trong modal" size="lg">
+    <div class="space-y-4">
+      <!-- Hàng điều khiển: một công tắc + một thang cỡ cho cả bốn ô -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-md bg-neutral-secondary border border-default"
+      >
+        <div class="flex flex-wrap items-center gap-4">
+          <ol-toggle [(checked)]="pickerLabAppendToBody" label='appendTo="body"' />
+          <ol-toggle [(checked)]="pickerLabCompact" label="Modal ngắn (ca gây lỗi)" />
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-medium text-body-subtle">Cỡ:</span>
+          @for (s of pickerLabSizes; track s) {
+            <ol-button
+              size="xs"
+              [color]="pickerLabSize() === s ? 'brand' : 'secondary'"
+              (btnClick)="pickerLabSize.set(s)"
+            >
+              {{ s }}
+            </ol-button>
+          }
+        </div>
+      </div>
+
+      @if (!pickerLabCompact()) {
+        <ol-datepicker
+          label="1. Ngày đơn (ol-datepicker)"
+          [(value)]="pickerLabSingle"
+          [size]="pickerLabSize()"
+          [appendTo]="pickerLabAppendTo()"
+          placeholder="Chọn ngày"
+        />
+      }
+
+      <ol-date-range-picker
+        variant="dual-inputs"
+        [dualMonth]="true"
+        [(value)]="pickerLabRangeDual"
+        [size]="pickerLabSize()"
+        [appendTo]="pickerLabAppendTo()"
+        helperText="Popup hai tháng — loại cao nhất, 368px. Đây là ca phơi ra lỗi."
+      />
+
+      @if (!pickerLabCompact()) {
+        <ol-date-range-picker
+          variant="joined"
+          label="3. Khoảng ngày nối tiếp (joined)"
+          [(value)]="pickerLabRangeJoined"
+          [size]="pickerLabSize()"
+          [appendTo]="pickerLabAppendTo()"
+        />
+
+        <ol-timepicker
+          label="4. Giờ (ol-timepicker)"
+          [(value)]="pickerLabTime"
+          [size]="pickerLabSize()"
+          [appendTo]="pickerLabAppendTo()"
+        />
+      }
+
+      <p class="text-xs text-body-subtle">
+        Công tắc đang
+        <strong class="text-heading">{{ pickerLabAppendToBody() ? 'BẬT' : 'TẮT' }}</strong
+        >: popup treo vào {{ pickerLabAppendToBody() ? 'thẻ body' : 'trong modal' }}. Đổi cỡ để kiểm
+        cả bốn ô cùng đi theo một thang.
+      </p>
+    </div>
+  </ol-modal>
+</app-doc-example>
