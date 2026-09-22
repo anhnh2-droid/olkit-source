@@ -213,18 +213,20 @@
                   <span
                     class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
                   >
-                    <ol-icon [name]="n.icon" size="sm" />
+                    <ol-icon name="solar:bell-bold-duotone" size="sm" />
                   </span>
                   <span class="min-w-0 flex-1">
                     <span
                       class="block truncate text-xs"
-                      [class]="n.read ? 'font-normal text-body' : 'font-semibold text-heading'"
+                      [class]="n.isRead ? 'font-normal text-body' : 'font-semibold text-heading'"
                     >
                       {{ n.title }}
                     </span>
-                    <span class="mt-0.5 block text-2xs text-body-subtle">{{ n.time }}</span>
+                    <span class="mt-0.5 block text-2xs text-body-subtle">{{
+                      n.time * 1000 | date: 'HH:mm · dd/MM'
+                    }}</span>
                   </span>
-                  @if (!n.read) {
+                  @if (!n.isRead) {
                     <span
                       class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
                       aria-hidden="true"
@@ -256,120 +258,15 @@
     </header>
 
     <!-- ── Nội dung ──────────────────────────────────────────────────── -->
+    <!--
+      Nội dung màn — do router quyết định.
+
+      Trước đây chỗ này nhúng cứng nội dung demo (bảng đổi quyền, thẻ số liệu,
+      khối kiểm cuộn), nên khung không dùng lại được cho màn nào khác. Nay là
+      `<router-outlet />`: khung lo menu và thanh trên, màn lo phần ruột.
+    -->
     <main class="flex flex-1 flex-col gap-4">
-      <!--
-        Bảng điều khiển của bản demo — sản phẩm thật không có.
-
-        `rounded-md` = 12px theo bảng radius của thư viện (`md` và `base` cùng
-        12px; `xl` và `2xl` cùng 24px). Khớp thẻ nội dung bên dưới, KHÔNG khớp
-        header 24px — hai tầng khác nhau thì bo khác nhau là có chủ đích.
-      -->
-      <div
-        class="flex flex-wrap items-center gap-2 rounded-md border border-default bg-neutral-primary p-3"
-      >
-        <a routerLink="/demo">
-          <ol-button size="xs" color="ghost">
-            <ol-icon name="alt-arrow-left" size="xs" class="mr-1" />
-            <span>Danh sách</span>
-          </ol-button>
-        </a>
-
-        <span class="ms-2 text-xs font-medium text-body-subtle">Quyền:</span>
-        @for (r of roles; track r.value) {
-          <ol-button
-            size="xs"
-            [color]="role() === r.value ? 'brand' : 'secondary'"
-            (btnClick)="setRole(r.value)"
-          >
-            {{ r.label }}
-          </ol-button>
-        }
-
-        <!--
-          Dòng trạng thái menu — ẩn dưới `md`.
-
-          Ở mobile không có menu trái lẫn thanh kéo nào, nên câu "kéo thanh ở
-          mép phải menu" chỉ vào một thứ không tồn tại trên màn đó.
-        -->
-        <span class="ms-auto hidden text-xs text-body-subtle md:block">
-          Menu {{ collapsed() ? 'thu gọn · 70px' : 'mở · 270px' }} — kéo thanh ở mép phải menu
-        </span>
-      </div>
-
-      <!-- Thẻ số liệu -->
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        @for (s of stats; track s.label) {
-          <ol-card padding="md">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <p class="truncate text-xs font-medium text-body-subtle">{{ s.label }}</p>
-                <p class="mt-1 text-2xl font-bold text-heading">{{ s.value }}</p>
-                <p class="mt-1 truncate text-xs text-body-subtle">{{ s.delta }}</p>
-              </div>
-              <span
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
-              >
-                <ol-icon [name]="s.icon" size="base" />
-              </span>
-            </div>
-          </ol-card>
-        }
-      </div>
-
-      <!--
-        Hai cột nội dung.
-
-        `[&>*]:min-w-0`: ô lưới mặc định `min-width: auto`, nghĩa là nó KHÔNG
-        co nhỏ hơn nội dung. Đo ở 375px trước khi thêm: lưới rộng 241px nhưng
-        `grid-template-columns` ra 262px — ruột thẻ (hàng icon + nhãn + badge)
-        đẩy cột phình 21px, trang sinh cuộn ngang 380/375. Lưới thẻ số liệu
-        không dính vì ruột nó đã có `min-w-0` sẵn.
-      -->
-      <div class="grid gap-4 [&>*]:min-w-0 lg:grid-cols-3">
-        <ol-card padding="md" class="lg:col-span-2">
-          <h2 class="text-sm font-semibold text-heading">Hoạt động gần đây</h2>
-          <ul class="mt-3 divide-y divide-default">
-            @for (item of config().groups[0].items.slice(0, 5); track item.id) {
-              <li class="flex items-center gap-3 py-2.5">
-                <ol-icon [name]="item.icon" size="sm" class="shrink-0 text-fg-brand" />
-                <span class="min-w-0 flex-1 truncate text-sm text-body">{{ item.label }}</span>
-                <ol-badge theme="gray" size="xs">Hôm nay</ol-badge>
-              </li>
-            }
-          </ul>
-        </ol-card>
-
-        <ol-card padding="md">
-          <h2 class="text-sm font-semibold text-heading">Nhắc việc</h2>
-          <p class="mt-2 text-xs leading-relaxed text-body">
-            Vùng nội dung này chỉ là chỗ giữ chỗ để thấy layout đổi theo màn: từ
-            <code class="text-2xs">md</code> trở lên là menu cố định bên trái và thanh trên trong
-            suốt trôi theo trang; dưới ngưỡng đó menu ẩn hẳn, thanh trên dính đỉnh và điều hướng
-            chuyển xuống navbar đáy.
-          </p>
-          <p class="mt-3 text-xs leading-relaxed text-body">
-            Thu gọn menu bằng thanh kéo ở mép phải của nó — nội dung dịch theo cùng nhịp nhờ biến
-            <code class="text-2xs">--sidebar-width</code>. Thu cửa sổ xuống dưới 768px để xem bản
-            mobile: 4 chức năng đầu lên navbar, phần còn lại vào nút Menu.
-          </p>
-        </ol-card>
-      </div>
-
-      <!-- Khối dài để kiểm cuộn: thanh trên phải dính, menu phải đứng yên -->
-      <ol-card padding="md" class="block">
-        <h2 class="text-sm font-semibold text-heading">Kiểm cuộn</h2>
-        <p class="mt-2 text-xs text-body">
-          Cuộn xuống — desktop: menu bên trái đứng yên, thanh trên trôi theo trang. Mobile: thanh
-          trên dính đỉnh, navbar dính đáy.
-        </p>
-        <div class="mt-3 space-y-2">
-          @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
-            <div class="rounded-md bg-neutral-secondary p-3 text-xs text-body-subtle">
-              Dòng nội dung {{ n }}
-            </div>
-          }
-        </div>
-      </ol-card>
+      <router-outlet />
     </main>
   </div>
 
@@ -399,8 +296,8 @@
     aria-label="Điều hướng chính"
   >
     @for (item of primaryItems(); track item.id) {
-      <button
-        type="button"
+      <a
+        [routerLink]="item.route"
         class="flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 transition-colors"
         [class]="activeId() === item.id ? 'text-fg-brand' : 'text-body-subtle hover:text-heading'"
         [attr.aria-current]="activeId() === item.id ? 'page' : null"
@@ -421,7 +318,7 @@
         <span class="w-full truncate px-0.5 text-center text-2xs leading-tight">
           {{ item.shortLabel ?? item.label }}
         </span>
-      </button>
+      </a>
     }
 
     <!--
@@ -511,8 +408,8 @@
       @if (overflowItems().length > 0) {
         <div class="border-t border-default py-1">
           @for (item of overflowItems(); track item.id) {
-            <button
-              type="button"
+            <a
+              [routerLink]="item.route"
               class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start transition-colors"
               [class]="
                 activeId() === item.id
@@ -520,11 +417,11 @@
                   : 'text-body hover:bg-neutral-secondary'
               "
               [attr.aria-current]="activeId() === item.id ? 'page' : null"
-              (click)="onItemClick(item); menuOpen.set(false)"
+              (click)="onItemClick(item)"
             >
               <ol-icon [name]="item.icon" size="base" class="shrink-0" />
               <span class="min-w-0 flex-1 truncate text-sm">{{ item.label }}</span>
-            </button>
+            </a>
           }
         </div>
       }
@@ -554,12 +451,49 @@
         <button
           type="button"
           class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start text-fg-danger transition-colors hover:bg-danger-soft hover:text-fg-danger-strong"
-          (click)="menuOpen.set(false)"
+          (click)="onLogout()"
         >
           <ol-icon name="solar:logout-2-bold-duotone" size="base" class="shrink-0" />
           <span class="min-w-0 flex-1 truncate text-sm">Đăng xuất</span>
         </button>
       </div>
     </div>
+  }
+
+  <!--
+    ── BA PHẦN TỬ DÙNG CHUNG — mỗi thứ CHỈ MỘT trong cả ứng dụng ────────
+
+    Đặt ở khung chứ không ở từng màn. Để mỗi màn tự dựng thì chuyển trang sẽ có
+    lúc hai cái chồng nhau, và mười màn là mười bản sao của cùng một đoạn.
+  -->
+
+  <!-- Thanh tải ở đỉnh — tự chạy theo điều hướng, không chặn thao tác -->
+  <ol-progress-bar-top />
+
+  <!-- Lớp phủ chặn thao tác — chỉ khi thao tác tiếp theo sẽ hỏng nếu bấm tiếp -->
+  <ol-loading-overlay
+    [loading]="loading.blocking()"
+    [text]="loading.blockingMessage()"
+    [fullscreen]="true"
+  />
+
+  <!--
+    Hộp xác nhận dùng chung — mở bằng `DialogService.confirm()`.
+
+    Thư viện không có dialog service: `ol-alert-dialog` mở bằng `[(isOpen)]` ở
+    component cha. Một hộp ở đây thay cho mỗi màn tự khai một cái.
+  -->
+  @if (confirmDialog(); as confirm) {
+    <ol-alert-dialog
+      [isOpen]="true"
+      [heading]="confirm.heading"
+      [description]="confirm.description ?? ''"
+      [tone]="confirm.tone ?? 'danger'"
+      [confirmText]="confirm.confirmText ?? 'Xác nhận'"
+      [cancelText]="confirm.cancelText ?? 'Huỷ'"
+      (confirm)="onConfirmAccept()"
+      (cancel)="onConfirmDismiss()"
+      (closed)="onConfirmDismiss()"
+    />
   }
 </div>

@@ -415,7 +415,7 @@ export const routes: Routes = [
     ],
   },
   /**
-   * Khu DEMO — NGOÀI `children` của `LayoutComponent`.
+   * Khu ỨNG DỤNG Ôn Luyện v4 — NGOÀI `children` của `LayoutComponent`.
    *
    * Đặt ở cấp này nên các trang demo render thẳng vào `<router-outlet />` gốc,
    * không có sidebar và header của docs. Cần vậy vì màn đăng nhập phải chiếm
@@ -426,8 +426,9 @@ export const routes: Routes = [
    * (`dashboard`) nên vẫn dưới ngưỡng.
    */
   {
-    path: 'demo',
-    loadChildren: () => import('./modules/demo/demo.routes').then((m) => m.DEMO_ROUTES),
+    path: 'onluyenv4',
+    loadChildren: () =>
+      import('./modules/onluyenv4/onluyenv4.routes').then((m) => m.ONLUYENV4_ROUTES),
   },
   {
     path: '**',

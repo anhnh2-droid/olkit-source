@@ -22,19 +22,31 @@ export function loadRoutes(): string[] {
   }
 
   /**
-   * Route con của khu demo — đọc từ `demo.routes.ts`.
+   * Route con của khu ứng dụng — đọc từ `onluyenv4.routes.ts`.
    *
-   * `app.routes.ts` chỉ khai `path: 'demo'` với `loadChildren`, nên regex trên
-   * không thấy route con. Không đọc thêm thì `/demo/login` nằm ngoài bộ rà.
+   * `app.routes.ts` chỉ khai `path: 'onluyenv4'` với `loadChildren`, nên regex
+   * trên không thấy route con. Không đọc thêm thì mọi màn nằm ngoài bộ rà.
+   *
+   * Đây là lý do MỌI đường dẫn cấp một của khu đó khai trong một file: tách ra
+   * nhiều file theo nghiệp vụ thì phép đọc này bỏ sót im lặng.
    */
-  const demoSrc = readFileSync(join(process.cwd(), 'src/app/modules/demo/demo.routes.ts'), 'utf8');
-  const demoPaths = [...demoSrc.matchAll(/path:\s*'([^']*)'/g)]
+  const appSrc = readFileSync(
+    join(process.cwd(), 'src/app/modules/onluyenv4/onluyenv4.routes.ts'),
+    'utf8',
+  );
+  const appPaths = [...appSrc.matchAll(/path:\s*'([^']*)'/g)]
     .map((m) => m[1])
-    .map((p) => (p ? `demo/${p}` : 'demo'));
+    .map((p) => (p ? `onluyenv4/${p}` : 'onluyenv4'));
 
-  if (!demoPaths.includes('demo/login')) {
-    throw new Error('Không đọc được route con của khu demo — bộ rà sẽ bỏ sót /demo/login.');
+  // Đối chứng dương: phép đọc hỏng và "khu rỗng" trông giống hệt nhau.
+  if (appPaths.length < 20) {
+    throw new Error(
+      `Chỉ đọc được ${appPaths.length} route từ onluyenv4.routes.ts — quá ít, phép đọc hỏng.`,
+    );
+  }
+  if (!appPaths.includes('onluyenv4/login')) {
+    throw new Error('Không đọc được route con của khu ứng dụng — bộ rà sẽ bỏ sót trang đăng nhập.');
   }
 
-  return [...new Set([...paths.filter((p) => p !== 'demo'), ...demoPaths])];
+  return [...new Set([...paths.filter((p) => p !== 'onluyenv4'), ...appPaths])];
 }

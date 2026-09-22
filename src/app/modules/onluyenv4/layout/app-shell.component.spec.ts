@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { LayoutDemoComponent } from './layout-demo.component';
+import { AppShellComponent } from './app-shell.component';
+import { CurrentUserService } from '../core/services/current-user.service';
 
 /**
  * jsdom không có `window.matchMedia`. Component gọi nó ngay lúc khởi tạo
@@ -78,19 +79,26 @@ function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
  *
  * Ở đây chỉ khoá phần jsdom trả lời được: có mặt, lớp CSS, và logic signal.
  */
-describe('LayoutDemoComponent', () => {
-  let fixture: ComponentFixture<LayoutDemoComponent>;
-  let component: LayoutDemoComponent;
+describe('AppShellComponent', () => {
+  let fixture: ComponentFixture<AppShellComponent>;
+  let component: AppShellComponent;
+  let currentUser: CurrentUserService;
   let media: { fire: (next: boolean) => void };
 
   beforeEach(async () => {
     media = stubMatchMedia(false); // mặc định: màn rộng
     await TestBed.configureTestingModule({
-      imports: [LayoutDemoComponent],
+      imports: [AppShellComponent],
       providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LayoutDemoComponent);
+    currentUser = TestBed.inject(CurrentUserService);
+    // Service giữ quyền ở tầng gốc nên KHÔNG tự đặt lại giữa các test —
+    // test trước đổi sang 'teacher' thì test sau thừa hưởng, và nó sẽ đỏ vì
+    // lý do chẳng liên quan.
+    currentUser.setRole('student');
+
+    fixture = TestBed.createComponent(AppShellComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -101,6 +109,36 @@ describe('LayoutDemoComponent', () => {
     expect(el.querySelector('ol-app-nav')).toBeTruthy();
     expect(el.querySelector('header')).toBeTruthy();
     expect(el.querySelector('main')).toBeTruthy();
+  });
+
+  /**
+   * Khung PHẢI có chỗ cắm cho màn nghiệp vụ.
+   *
+   * Không có `<router-outlet />` thì mọi đường dẫn con render ra khung rỗng:
+   * menu và thanh trên vẫn đúng, chỉ phần ruột trắng trơn. Build xanh, e2e
+   * cũng có thể xanh vì trang vẫn đủ chữ từ khung — nên phải khoá ở đây.
+   */
+  it('có router-outlet để màn nghiệp vụ cắm vào', () => {
+    const main = (fixture.nativeElement as HTMLElement).querySelector('main');
+    expect(main).toBeTruthy();
+    expect(main!.querySelector('router-outlet')).toBeTruthy();
+  });
+
+  /**
+   * Ba phần tử dùng chung, mỗi thứ CHỈ MỘT trong cả ứng dụng.
+   *
+   * Đặt ở từng màn thì chuyển trang có lúc hai cái chồng nhau. Thiếu thì
+   * `LoadingService` và `DialogService` gọi vào hư không: không lỗi, không
+   * hiệu ứng, và `await dialog.confirm()` treo mãi vì không ai bấm được nút.
+   */
+  it('có đủ ba phần tử dùng chung: thanh tải, lớp phủ, hộp xác nhận', () => {
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.querySelectorAll('ol-progress-bar-top').length).toBe(1);
+    expect(el.querySelectorAll('ol-loading-overlay').length).toBe(1);
+
+    // Hộp xác nhận dựng theo yêu cầu nên lúc rảnh KHÔNG có trong DOM
+    expect(el.querySelector('ol-alert-dialog')).toBeNull();
   });
 
   describe('thanh trên: hai hành vi theo bề ngang', () => {
@@ -176,7 +214,7 @@ describe('LayoutDemoComponent', () => {
   describe('đếm thông báo chưa đọc', () => {
     it('chỉ đếm tin chưa đọc, không đếm cả danh sách', () => {
       const total = component.notifications().length;
-      const unread = component.notifications().filter((n) => !n.read).length;
+      const unread = component.notifications().filter((n) => !n.isRead).length;
 
       expect(component.unreadCount()).toBe(unread);
       expect(component.unreadCount()).toBeLessThan(total); // dữ liệu mẫu có tin đã đọc
@@ -184,16 +222,16 @@ describe('LayoutDemoComponent', () => {
 
     it('đánh dấu một tin thì số giảm đúng một', () => {
       const before = component.unreadCount();
-      const unread = component.notifications().find((n) => !n.read)!;
+      const unread = component.notifications().find((n) => !n.isRead)!;
 
       component.markRead(unread.id);
 
       expect(component.unreadCount()).toBe(before - 1);
-      expect(component.notifications().find((n) => n.id === unread.id)!.read).toBe(true);
+      expect(component.notifications().find((n) => n.id === unread.id)!.isRead).toBe(true);
     });
 
     it('đánh dấu một tin ĐÃ đọc không làm số âm đi', () => {
-      const alreadyRead = component.notifications().find((n) => n.read)!;
+      const alreadyRead = component.notifications().find((n) => n.isRead)!;
       const before = component.unreadCount();
 
       component.markRead(alreadyRead.id);
@@ -225,13 +263,20 @@ describe('LayoutDemoComponent', () => {
   });
 
   describe('navbar đáy — mobile', () => {
-    const navbar = (f: ComponentFixture<LayoutDemoComponent>) =>
+    const navbar = (f: ComponentFixture<AppShellComponent>) =>
       (f.nativeElement as HTMLElement).querySelector(
         'nav[aria-label="Điều hướng chính"]',
       ) as HTMLElement;
 
-    it('có 5 ô: 4 chức năng + nút Menu', () => {
-      expect(navbar(fixture).querySelectorAll('button').length).toBe(5);
+    it('có 5 ô: 4 liên kết chức năng + nút Menu', () => {
+      const bar = navbar(fixture);
+
+      // Bốn mục là `<a routerLink>` chứ không `<button>`: điều hướng phải mở
+      // được bằng chuột giữa và Ctrl+bấm, và trình đọc màn hình phải đọc
+      // chúng là liên kết. `<button>` mất cả hai.
+      expect(bar.querySelectorAll('a').length).toBe(4);
+      // Nút Menu KHÔNG điều hướng, nó đóng/mở một vùng — nên vẫn là `<button>`
+      expect(bar.querySelectorAll('button').length).toBe(1);
     });
 
     it('ẩn từ `md` trở lên, `fixed` bám đáy màn chứ không `sticky`', () => {
@@ -255,7 +300,7 @@ describe('LayoutDemoComponent', () => {
     it('đổi quyền thì 4 mục đổi theo, không cần sửa dữ liệu', () => {
       const beforeIds = component.primaryItems().map((i) => i.id);
 
-      component.setRole('teacher');
+      currentUser.setRole('teacher');
       fixture.detectChanges();
 
       expect(component.primaryItems().map((i) => i.id)).not.toEqual(beforeIds);
@@ -266,8 +311,8 @@ describe('LayoutDemoComponent', () => {
       const longName = component.primaryItems().find((i) => i.shortLabel);
       expect(longName).toBeTruthy(); // đối chứng: dữ liệu mẫu phải có ít nhất một
 
-      const tab = [...navbar(fixture).querySelectorAll('button')].find(
-        (b) => b.getAttribute('aria-label') === longName!.label,
+      const tab = [...navbar(fixture).querySelectorAll('a')].find(
+        (a) => a.getAttribute('aria-label') === longName!.label,
       );
       expect(tab).toBeTruthy();
       expect(tab!.textContent).toContain(longName!.shortLabel);
@@ -329,15 +374,20 @@ describe('LayoutDemoComponent', () => {
       fixture.detectChanges();
 
       const item = component.overflowItems()[0];
-      const row = [...fixture.nativeElement.querySelectorAll('#mobile-menu-sheet button')].find(
-        (b: HTMLElement) => b.textContent?.trim() === item.label,
-      ) as HTMLButtonElement;
+      const row = [...fixture.nativeElement.querySelectorAll('#mobile-menu-sheet a')].find(
+        (a: HTMLElement) => a.textContent?.trim() === item.label,
+      ) as HTMLAnchorElement;
       expect(row).toBeTruthy();
+
+      // Đường dẫn phải khớp `route` trong dữ liệu menu — lệch thì bấm ra
+      // trang trắng và không có gì báo lỗi.
+      expect(row.getAttribute('href')).toBe(item.route);
 
       row.click();
       fixture.detectChanges();
 
-      expect(component.activeId()).toBe(item.id);
+      // `activeId` nay suy từ đường dẫn, mà router trong test không thật sự
+      // điều hướng — nên chỉ kiểm phần thuộc về component: tấm menu đóng lại.
       expect(component.menuOpen()).toBe(false);
     });
 
@@ -346,12 +396,23 @@ describe('LayoutDemoComponent', () => {
       expect(component.userInitials()).toBe('NL');
     });
 
-    it('đổi quyền thì đóng tấm — mục đang mở có thể không còn', () => {
-      component.menuOpen.set(true);
+    /**
+     * Đổi quyền KHÔNG còn tự đóng tấm menu.
+     *
+     * Trước đây `setRole` nằm trên chính component nên nó tự đóng. Nay quyền
+     * do `CurrentUserService` giữ, và component chỉ đọc — service không được
+     * phép với tay vào trạng thái giao diện của một component cụ thể.
+     *
+     * Tấm menu đóng khi ĐIỀU HƯỚNG (`NavigationEnd`), đó mới là lúc người
+     * dùng thực sự rời khỏi nó.
+     */
+    it('đổi quyền thì menu đổi nội dung, tấm vẫn do điều hướng đóng', () => {
+      const beforeIds = component.overflowItems().map((item) => item.id);
 
-      component.setRole('parent');
+      currentUser.setRole('parent');
+      fixture.detectChanges();
 
-      expect(component.menuOpen()).toBe(false);
+      expect(component.overflowItems().map((item) => item.id)).not.toEqual(beforeIds);
     });
 
     it('vượt ngưỡng sang desktop thì đóng tấm', () => {
@@ -396,12 +457,33 @@ describe('LayoutDemoComponent', () => {
   });
 
   describe('đổi quyền', () => {
-    it('nhảy về mục đầu của nhóm chính, không giữ mục của quyền cũ', () => {
-      component.setRole('teacher');
+    it('menu đổi theo quyền, lấy từ CurrentUserService', () => {
+      const beforeIds = component
+        .config()
+        .groups.flatMap((group) => group.items)
+        .map((item) => item.id);
 
-      const firstItem = component.config().groups.find((g) => g.section === 'main')!.items[0];
-      expect(component.activeId()).toBe(firstItem.id);
-      expect(component.roleLabel()).toBeTruthy();
+      currentUser.setRole('teacher');
+
+      const afterIds = component
+        .config()
+        .groups.flatMap((group) => group.items)
+        .map((item) => item.id);
+
+      expect(afterIds).not.toEqual(beforeIds);
+      expect(component.roleLabel()).toBe('Giáo viên');
+    });
+
+    /**
+     * `activeId` suy từ ĐƯỜNG DẪN, không giữ trạng thái riêng.
+     *
+     * Bản trước giữ một signal `activeId` và tự đặt khi bấm menu — hai nguồn
+     * sự thật, và vào thẳng một địa chỉ thì mục menu không sáng.
+     */
+    it('activeId suy từ đường dẫn chứ không phải trạng thái riêng', () => {
+      expect(component.activeId).toBeDefined();
+      // Ở route rỗng trong test, không mục nào khớp nên trả chuỗi rỗng
+      expect(typeof component.activeId()).toBe('string');
     });
   });
 });

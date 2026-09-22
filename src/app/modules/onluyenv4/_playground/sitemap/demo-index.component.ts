@@ -48,7 +48,7 @@ export class DemoIndexComponent {
           name: 'Đăng nhập SSO',
           description:
             'Cổng xác thực tập trung: chọn loại tài khoản, tên đăng nhập, mật khẩu, và 5 lối đăng nhập ngoài.',
-          path: '/demo/login',
+          path: '/onluyenv4/login',
           status: 'done',
           icon: 'login-3',
         },
@@ -66,10 +66,10 @@ export class DemoIndexComponent {
       description: 'Thanh điều hướng, thanh trên — bộ khung mọi màn dùng chung.',
       screens: [
         {
-          name: 'Layout app đầy đủ',
+          name: 'Trang chủ trong khung app',
           description:
-            'Khung ba vùng: menu cố định bên trái, thanh trên dính đỉnh, nội dung cuộn. Thu gọn bằng thanh kéo ở mép menu.',
-          path: '/demo/layout',
+            'Khung ba vùng có router: menu trái, thanh trên, navbar đáy trên di động. Bên trong là trang chủ học sinh với năm khối dữ liệu.',
+          path: '/onluyenv4',
           status: 'done',
           icon: 'lucide:layout-dashboard',
         },
@@ -77,7 +77,7 @@ export class DemoIndexComponent {
           name: 'Menu điều hướng',
           description:
             'Sáu biến thể Figma (3 quyền × 2 trạng thái) dựng bằng một component, dữ liệu truyền từ ngoài.',
-          path: '/demo/app-nav',
+          path: '/onluyenv4/_playground/app-nav',
           status: 'done',
           icon: 'lucide:layout-panel-left',
         },

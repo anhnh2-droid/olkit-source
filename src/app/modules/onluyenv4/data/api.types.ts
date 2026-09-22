@@ -1,0 +1,322 @@
+/**
+ * Hợp đồng dữ liệu với backend — viết theo API `app.onluyen.vn` bản hiện tại.
+ *
+ * ## Vì sao có file này
+ *
+ * Bản cũ (`loop-web`, Angular 19) khai kiểu rất lỏng: phần lớn service trả
+ * `any`, nhiều khối không có interface nào. Hệ quả là hình dạng dữ liệu chỉ
+ * tồn tại trong đầu người viết và trong template — đổi một trường ở backend
+ * thì không chỗ nào báo lỗi, phải chờ giao diện vỡ mới biết.
+ *
+ * Ở đây khai CHẶT. Trường nào đọc được chắc chắn từ mã bản cũ thì ghi đúng
+ * kiểu; trường nào suy từ template thì đánh dấu `@suyDoan` trong chú thích để
+ * người sau biết chỗ nào cần hỏi lại backend.
+ *
+ * ## Ba dạng phản hồi cùng tồn tại
+ *
+ * Backend hiện KHÔNG thống nhất một vỏ bọc. Đừng ép về một dạng — làm thế thì
+ * lúc nối HTTP thật phải sửa lại toàn bộ:
+ *
+ *   1. bọc đầy đủ   `ApiEnvelope<T>`  — đa số endpoint
+ *   2. mảng trần     `T[]`             — `/subject/{gradeId}`, mission
+ *   3. khoá riêng    `{ notifications: [] }` — thông báo
+ *
+ * Chi tiết từng endpoint xem `../docs/api-contract.md`.
+ *
+ * ## Quy ước chung
+ *
+ * - **Mọi mốc thời gian là epoch GIÂY**, không phải mili giây. Giao diện phải
+ *   nhân 1000 trước khi đưa vào `new Date()`. Bản cũ làm vậy ở mọi template.
+ * - **Thời lượng cũng tính bằng giây** (`duration`), giao diện tự chia 60.
+ * - **Id là ObjectId MongoDB 24 ký tự hex.** Khối trường học dùng `_id`, khối
+ *   bài tập và lớp dùng `id` / `assignId` / `classId` — không đồng nhất.
+ */
+
+// ── Vỏ bọc phản hồi ──────────────────────────────────────────────────
+
+/**
+ * Vỏ bọc chuẩn của phần lớn endpoint.
+ *
+ * Lấy nguyên hình dạng từ một bản ghi phản hồi thật của backend, nên có vài
+ * trường không dùng tới (`elapsed`, `percent`) — vẫn khai để khi nối HTTP thật
+ * không bị TypeScript báo thừa trường.
+ */
+export interface ApiEnvelope<T> {
+  success: boolean;
+
+  data: T;
+
+  /** Tổng bản ghi khi phân trang. Endpoint không phân trang trả 0. */
+  totalRecords: number;
+
+  /** Thời gian xử lý phía máy chủ, giây. Chỉ để chẩn đoán. */
+  elapsed: number;
+
+  /** Giờ máy chủ, epoch GIÂY — dùng để so hạn thay vì giờ máy người dùng. */
+  timeServer: number;
+
+  /** Giờ máy chủ đã định dạng sẵn `dd/MM/yyyy HH:mm`. */
+  timeResp: string;
+
+  message: string;
+
+  /** Phần trăm tiến độ với tác vụ chạy dài. Thường 0. */
+  percent: number;
+
+  /**
+   * **1 là thành công**, không phải 0.
+   *
+   * Dễ nhầm vì `ResponseStatus` của bản cũ lại khai `ok = 0`. Hai thứ khác
+   * nhau: enum đó dùng cho một nhóm endpoint khác. Với vỏ bọc này, mã bản cũ
+   * kiểm `res?.status === 1`.
+   */
+  status: number;
+}
+
+/** Phản hồi thông báo — bọc bằng khoá riêng, không dùng `data`. */
+export interface NotificationResponse {
+  notifications: NotificationItem[];
+}
+
+// ── Thống kê học tập ─────────────────────────────────────────────────
+
+/**
+ * `GET /school-online/report/practice/grades` — trả **object trần**, không bọc.
+ *
+ * Số liệu tự luyện tích luỹ của học sinh, hiện ở đầu trang chủ.
+ */
+export interface PracticeReport {
+  /** Tổng số câu đã làm. */
+  totalQuestion: number;
+
+  totalCorrect: number;
+
+  /** Số câu bỏ qua. */
+  totalSkip: number;
+
+  /**
+   * Tổng thời gian luyện, **giây**.
+   *
+   * Bản cũ chia 60 ra phút và chặn trần ở 7 ngày — dữ liệu thật từng có bản
+   * ghi lớn bất thường.
+   */
+  totalTimePractice: number;
+
+  /** Nội dung đang luyện dở, để nút "Học tiếp" trỏ tới. */
+  dataPractice: PracticeProgress | null;
+}
+
+export interface PracticeProgress {
+  problemName: string;
+
+  /** 0–100. */
+  percentComplete: number;
+
+  subjectId: string;
+  problemId: string;
+  stepId: string;
+}
+
+// ── Môn học ──────────────────────────────────────────────────────────
+
+/**
+ * `GET /subject/{gradeId}` — trả **mảng trần**.
+ *
+ * Lưu ý `id` là **chuỗi mã môn** (`TOANTHPT`, `VANTHPT`), dù bản cũ khai
+ * `number`. Khai sai kiểu ở đó không lộ ra vì mọi chỗ dùng đều là `any`.
+ */
+export interface Subject {
+  /** Mã môn dạng chuỗi, ví dụ `TOANTHPT`. */
+  id: string;
+
+  name: string;
+
+  /** Khối lớp, `C6`–`C12`. */
+  gradeId: string;
+
+  countTest: number;
+  countProblem: number;
+
+  /** Thứ tự hiển thị. */
+  order: number;
+
+  /** Có quyền vào học hay không. */
+  isAccess: boolean;
+
+  /** Tiến độ hoàn thành 0–100. @suyDoan bản cũ khai `any`. */
+  totalProgess: number;
+}
+
+// ── Bài tập ──────────────────────────────────────────────────────────
+
+/**
+ * Trạng thái một bài tập được giao.
+ *
+ * Tám giá trị, không gộp được: bốn giá trị đầu là tiến trình làm bài, bốn giá
+ * trị sau là ràng buộc thời gian. Một bài chưa làm mà hết hạn (`TimeOutDontDo`)
+ * khác hẳn một bài chưa làm còn hạn (`ToDo`).
+ */
+export enum AssignmentStatus {
+  /** Chưa làm, còn hạn. */
+  ToDo = 0,
+  Doing = 1,
+  /** Đã nộp, chờ chấm. */
+  Submitted = 2,
+  /** Đã chấm xong. */
+  Done = 3,
+  /** Chưa tới giờ mở. */
+  NotOpen = 4,
+  /** Đã nộp nhưng chưa tới giờ xem kết quả. */
+  WaitingResult = 5,
+  /** Hết giờ khi đang làm dở. */
+  TimeOut = 6,
+  /** Hết hạn mà chưa làm. */
+  Expired = 7,
+}
+
+/** Nhãn tiếng Việt cho từng trạng thái — lấy theo chữ bản cũ đang hiện. */
+export const ASSIGNMENT_STATUS_LABEL: Record<AssignmentStatus, string> = {
+  [AssignmentStatus.ToDo]: 'Chờ làm bài',
+  [AssignmentStatus.Doing]: 'Đang làm',
+  [AssignmentStatus.Submitted]: 'Đã gửi bài',
+  [AssignmentStatus.Done]: 'Đã làm xong',
+  [AssignmentStatus.NotOpen]: 'Chưa mở',
+  [AssignmentStatus.WaitingResult]: 'Chưa đến giờ xem kết quả',
+  [AssignmentStatus.TimeOut]: 'Hết thời gian',
+  [AssignmentStatus.Expired]: 'Quá hạn',
+};
+
+export enum AssignmentKind {
+  /** Bài tự luyện. */
+  Practice = 0,
+  /** Bài kiểm tra. */
+  Test = 1,
+}
+
+/**
+ * `GET /school-online/assignment/assign-student-suggest` — bọc `{ data: [] }`.
+ *
+ * Bài tập sắp tới hạn, giao diện gom nhóm theo `classId`.
+ */
+export interface Assignment {
+  assignId: string;
+  classId: string;
+  className: string;
+
+  name: string;
+
+  status: AssignmentStatus;
+  assignmentType: AssignmentKind;
+
+  /** Epoch **giây**. */
+  timeStart: number;
+  /** Epoch **giây**. */
+  timeEnd: number;
+
+  /** Thời lượng làm bài, **giây**. */
+  duration: number;
+
+  /** Số chốt kiểm tra trong bài. */
+  countCheckPoint: number;
+
+  teacherNameAssign: string;
+  teacherAvatar: string;
+
+  /** Tỉ lệ đã làm 0–100. */
+  rateDoing: number;
+
+  /** Ảnh bìa. Rỗng thì giao diện tự dùng icon theo môn. */
+  image: string;
+
+  /**
+   * Mã môn. Backend trả **mảng** dù mỗi bài chỉ thuộc một môn; bản cũ luôn lấy
+   * phần tử đầu. Xem mục đề nghị trong `../docs/api-contract.md`.
+   */
+  subjectCode: string[];
+
+  /** Nhãn loại bài đã dựng sẵn phía máy chủ. @suyDoan chỉ thấy trong template. */
+  typeName: string;
+}
+
+// ── Nhiệm vụ ─────────────────────────────────────────────────────────
+
+export enum MissionStatus {
+  ToDo = 0,
+  Doing = 1,
+  Done = 2,
+  Expired = 3,
+}
+
+export const MISSION_STATUS_LABEL: Record<MissionStatus, string> = {
+  [MissionStatus.ToDo]: 'Chưa làm',
+  [MissionStatus.Doing]: 'Đang làm',
+  [MissionStatus.Done]: 'Đã hoàn thành',
+  [MissionStatus.Expired]: 'Hết hạn',
+};
+
+/**
+ * `GET /school-online/mission/list-mission-suggest` — trả **mảng trần**.
+ *
+ * Toàn bộ hình dạng này là **@suyDoan**: bản cũ không có interface nào cho
+ * nhiệm vụ, các trường dưới đây đọc ngược từ template.
+ *
+ * Lưu ý giao diện phải tự tính lại trạng thái: nếu `endTime` đã qua giờ máy
+ * chủ mà `statusMission` vẫn là `Doing`, phải hiện thành `Expired`. Backend
+ * không tự cập nhật trạng thái theo thời gian.
+ */
+export interface Mission {
+  _id: string;
+  title: string;
+
+  /** Tên lớp kèm môn, ví dụ `12D5 - Toán`. */
+  classSubjectName: string;
+
+  statusMission: MissionStatus;
+
+  /** Epoch **giây**. */
+  endTime: number;
+}
+
+// ── Bài giảng điện tử ────────────────────────────────────────────────
+
+/**
+ * `GET {ETS}Student/list-course-by-time` — bọc `{ data: [] }`.
+ *
+ * Toàn bộ hình dạng là **@suyDoan**, đọc ngược từ template bản cũ.
+ */
+export interface CourseProgress {
+  _id: string;
+  name: string;
+  classSubjectName: string;
+
+  /** 0–100. */
+  progress: number;
+
+  /** Epoch **giây**. */
+  timeEnd: number;
+}
+
+// ── Thông báo ────────────────────────────────────────────────────────
+
+/**
+ * `GET /notification/messages` — bọc trong khoá `notifications`.
+ *
+ * Bản cũ có lớp `Notify` nhưng **thiếu ba trường** mà template vẫn dùng
+ * (`id`, `title`, `time`). Khai đủ ở đây.
+ */
+export interface NotificationItem {
+  id: string;
+  title: string;
+  content: string;
+
+  /** Epoch **giây**. */
+  time: number;
+
+  isRead: boolean;
+
+  /** Đường dẫn mở khi bấm. Rỗng thì thông báo chỉ để đọc. */
+  link?: string;
+
+  /** Mã loại, ví dụ `Assign_Class_Student`. Dùng để chọn icon. */
+  typeNotification?: string;
+}

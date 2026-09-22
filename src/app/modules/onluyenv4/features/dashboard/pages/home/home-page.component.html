@@ -1,0 +1,298 @@
+<!--
+  Trang chủ học sinh — năm khối, năm endpoint.
+
+  Mỗi khối tự lo trạng thái tải của mình: khối nào có dữ liệu thì hiện ngay,
+  không chờ bốn khối kia. Một cờ `loading` chung nghĩa là một endpoint chậm giữ
+  cả trang trong khung xương.
+-->
+
+<!-- ── Lời chào + thống kê học tập ─────────────────────────────────── -->
+<section>
+  <h1 class="text-xl font-bold text-heading">Chào {{ displayName() }}</h1>
+  <p class="mt-1 text-sm text-body-subtle">Cùng xem hôm nay bạn cần làm gì nhé.</p>
+
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    @if (loadingReport()) {
+      <!--
+        Bốn khung xương đúng bằng bốn thẻ thật, không phải một khối chung.
+
+        Khung xương phải có hình dạng gần với nội dung sắp tới, nếu không lúc
+        dữ liệu về bố cục nhảy một nhịp thấy rõ.
+      -->
+      @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+        <ol-card padding="md">
+          <ol-skeleton type="text" width="60%" />
+          <div class="mt-3">
+            <ol-skeleton type="text" width="40%" height="28px" />
+          </div>
+          <div class="mt-2">
+            <ol-skeleton type="text" width="70%" />
+          </div>
+        </ol-card>
+      }
+    } @else if (practiceReport(); as report) {
+      <ol-card padding="md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="truncate text-xs font-medium text-body-subtle">Câu đã làm</p>
+            <p class="mt-1 text-2xl font-bold text-heading">
+              {{ report.totalQuestion | number }}
+            </p>
+            <p class="mt-1 truncate text-xs text-body-subtle">
+              {{ report.totalCorrect | number }} câu đúng
+            </p>
+          </div>
+          <ol-icon-shape icon="solar:notebook-bold-duotone" color="brand" size="base" />
+        </div>
+      </ol-card>
+
+      <ol-card padding="md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="truncate text-xs font-medium text-body-subtle">Tỉ lệ đúng</p>
+            <p class="mt-1 text-2xl font-bold text-heading">{{ accuracy() }}%</p>
+            <p class="mt-1 truncate text-xs text-body-subtle">
+              bỏ qua {{ report.totalSkip | number }} câu
+            </p>
+          </div>
+          <ol-icon-shape icon="solar:target-bold-duotone" color="green" size="base" />
+        </div>
+      </ol-card>
+
+      <ol-card padding="md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="truncate text-xs font-medium text-body-subtle">Giờ tự học</p>
+            <p class="mt-1 text-2xl font-bold text-heading">{{ practiceHours() }}h</p>
+            <p class="mt-1 truncate text-xs text-body-subtle">tổng thời gian luyện</p>
+          </div>
+          <ol-icon-shape icon="solar:clock-circle-bold-duotone" color="yellow" size="base" />
+        </div>
+      </ol-card>
+
+      <ol-card padding="md">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="truncate text-xs font-medium text-body-subtle">Bài cần làm</p>
+            <p class="mt-1 text-2xl font-bold text-heading">{{ pendingAssignments().length }}</p>
+            <p class="mt-1 truncate text-xs text-body-subtle">chưa nộp hoặc đang làm</p>
+          </div>
+          <ol-icon-shape icon="solar:clipboard-list-bold-duotone" color="red" size="base" />
+        </div>
+      </ol-card>
+    }
+  </div>
+
+  <!--
+    Học tiếp phần đang dở.
+
+    Chỉ hiện khi backend trả `dataPractice` — học sinh chưa luyện bài nào thì
+    trường này rỗng và một thẻ "Học tiếp" trỏ vào hư không là vô nghĩa.
+  -->
+  @if (!loadingReport() && practiceReport()?.dataPractice; as practice) {
+    <ol-card padding="md" class="mt-4 block">
+      <div class="flex flex-wrap items-center gap-4">
+        <ol-icon-shape icon="solar:play-circle-bold-duotone" color="brand" size="lg" />
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-medium text-body-subtle">Đang học dở</p>
+          <p class="mt-0.5 truncate text-sm font-semibold text-heading">
+            {{ practice.problemName }}
+          </p>
+          <div class="mt-2 max-w-md">
+            <ol-progress [progress]="practice.percentComplete" size="sm" color="brand" />
+          </div>
+        </div>
+        <a
+          [routerLink]="['/onluyenv4/tu-hoc']"
+          class="shrink-0 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-strong"
+        >
+          Học tiếp
+        </a>
+      </div>
+    </ol-card>
+  }
+</section>
+
+<!-- ── Bài tập + nhiệm vụ ──────────────────────────────────────────── -->
+<section class="grid gap-4 [&>*]:min-w-0 lg:grid-cols-3">
+  <!-- Bài tập sắp hạn -->
+  <ol-card padding="md" class="lg:col-span-2">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-sm font-semibold text-heading">Bài tập sắp hạn</h2>
+      <a
+        [routerLink]="['/onluyenv4/lop-hoc-so']"
+        class="text-xs font-medium text-fg-brand hover:underline"
+      >
+        Xem tất cả
+      </a>
+    </div>
+
+    @if (loadingAssignments()) {
+      <div class="mt-3 space-y-3">
+        @for (placeholder of [1, 2, 3]; track placeholder) {
+          <div class="flex items-center gap-3">
+            <ol-skeleton type="avatar" width="40px" height="40px" />
+            <div class="flex-1">
+              <ol-skeleton type="text" width="70%" />
+              <div class="mt-1.5">
+                <ol-skeleton type="text" width="40%" />
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (pendingAssignments().length > 0) {
+      <ul class="mt-2 divide-y divide-default">
+        @for (item of pendingAssignments(); track item.assignId) {
+          <li class="flex items-center gap-3 py-3">
+            <ol-icon-shape
+              [icon]="
+                item.assignmentType === 1
+                  ? 'solar:clipboard-check-bold-duotone'
+                  : 'solar:notebook-bold-duotone'
+              "
+              color="brand"
+              size="base"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-medium text-heading">{{ item.name }}</p>
+              <p class="mt-0.5 truncate text-xs text-body-subtle">
+                {{ item.className }} · hạn {{ item.timeEnd * 1000 | date: 'HH:mm dd/MM' }}
+              </p>
+            </div>
+            <ol-badge [theme]="assignmentTheme(item.status)" size="xs" class="shrink-0">
+              {{ assignmentLabel(item.status) }}
+            </ol-badge>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="py-6">
+        <ol-empty
+          icon="solar:check-circle-bold-duotone"
+          title="Không còn bài nào"
+          description="Bạn đã làm hết bài tập được giao."
+          size="sm"
+        />
+      </div>
+    }
+  </ol-card>
+
+  <!-- Nhiệm vụ -->
+  <ol-card padding="md">
+    <h2 class="text-sm font-semibold text-heading">Nhiệm vụ</h2>
+
+    @if (loadingMissions()) {
+      <div class="mt-3 space-y-3">
+        @for (placeholder of [1, 2, 3]; track placeholder) {
+          <div>
+            <ol-skeleton type="text" width="80%" />
+            <div class="mt-1.5">
+              <ol-skeleton type="text" width="50%" />
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (missions().length > 0) {
+      <ul class="mt-2 divide-y divide-default">
+        @for (mission of missions(); track mission._id) {
+          <li class="py-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="min-w-0 flex-1 text-sm text-body">{{ mission.title }}</p>
+              <ol-badge [theme]="missionTheme(mission)" size="xs" class="shrink-0">
+                {{ missionLabel(mission) }}
+              </ol-badge>
+            </div>
+            <p class="mt-0.5 truncate text-xs text-body-subtle">
+              {{ mission.classSubjectName }}
+            </p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="py-6">
+        <ol-empty icon="solar:clipboard-list-bold-duotone" title="Chưa có nhiệm vụ" size="sm" />
+      </div>
+    }
+  </ol-card>
+</section>
+
+<!-- ── Bài giảng đang học ──────────────────────────────────────────── -->
+<section>
+  <h2 class="mb-3 text-sm font-semibold text-heading">Bài giảng đang học</h2>
+
+  @if (loadingCourses()) {
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+        <ol-card padding="md">
+          <ol-skeleton type="text" width="80%" />
+          <div class="mt-2">
+            <ol-skeleton type="text" width="50%" />
+          </div>
+          <div class="mt-3">
+            <ol-skeleton type="text" height="8px" />
+          </div>
+        </ol-card>
+      }
+    </div>
+  } @else if (courses().length > 0) {
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      @for (course of courses(); track course._id) {
+        <ol-card padding="md">
+          <p class="line-clamp-2 min-h-10 text-sm font-medium text-heading">{{ course.name }}</p>
+          <p class="mt-1 truncate text-xs text-body-subtle">{{ course.classSubjectName }}</p>
+          <div class="mt-3">
+            <ol-progress
+              [progress]="course.progress"
+              size="sm"
+              [color]="course.progress >= 100 ? 'success' : 'brand'"
+            />
+          </div>
+          <p class="mt-2 text-xs text-body-subtle">
+            {{ course.progress }}% · đến {{ course.timeEnd * 1000 | date: 'dd/MM/yyyy' }}
+          </p>
+        </ol-card>
+      }
+    </div>
+  } @else {
+    <ol-card padding="md">
+      <div class="py-6">
+        <ol-empty icon="solar:videocamera-bold-duotone" title="Chưa có bài giảng nào" size="sm" />
+      </div>
+    </ol-card>
+  }
+</section>
+
+<!-- ── Môn học ─────────────────────────────────────────────────────── -->
+<section>
+  <h2 class="mb-3 text-sm font-semibold text-heading">Môn học của bạn</h2>
+
+  @if (loadingSubjects()) {
+    <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+      @for (placeholder of [1, 2, 3, 4, 5, 6]; track placeholder) {
+        <ol-card padding="sm">
+          <ol-skeleton type="text" width="70%" />
+          <div class="mt-2">
+            <ol-skeleton type="text" height="8px" />
+          </div>
+        </ol-card>
+      }
+    </div>
+  } @else {
+    <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+      @for (subject of accessibleSubjects(); track subject.id) {
+        <a [routerLink]="['/onluyenv4/tu-hoc']" class="block">
+          <ol-card padding="sm" class="h-full transition-shadow hover:shadow-md">
+            <p class="truncate text-sm font-medium text-heading">{{ subject.name }}</p>
+            <p class="mt-0.5 truncate text-xs text-body-subtle">
+              {{ subject.countProblem | number }} câu
+            </p>
+            <div class="mt-2">
+              <ol-progress [progress]="subject.totalProgess" size="sm" color="brand" />
+            </div>
+          </ol-card>
+        </a>
+      }
+    </div>
+  }
+</section>
