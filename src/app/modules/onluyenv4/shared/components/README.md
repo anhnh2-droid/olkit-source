@@ -2,12 +2,22 @@
 
 Component dùng lại ở **hai màn trở lên**, không có trạng thái riêng.
 
-Trống vì lượt này mới có một màn (trang chủ) — chưa có gì để dùng chung. Đặt ở
-đây khi một mảnh xuất hiện lần thứ hai, đừng sao chép.
+| component | dùng khi |
+|---|---|
+| `page-header/` | đầu mọi màn: tiêu đề · mô tả · hàng nút · đường dẫn phân cấp |
+| `page-state/` | vùng dữ liệu đang tải / lỗi / rỗng |
 
-Dự kiến: `page-header/` (tiêu đề + đường dẫn + hàng nút) · `page-state/` (gộp
-khung xương, rỗng, lỗi vào một chỗ) · `data-table/` (bọc `ol-table` +
-`ol-pagination`).
+## Không có `confirm-dialog` ở đây
 
-**Dấu hiệu đặt nhầm chỗ:** component ở đây mà cần biết người dùng là học sinh
-hay giáo viên thì nó không thuộc `shared/` — chuyển vào `features/`.
+Hộp xác nhận nằm **trong khung ứng dụng** (`layout/app-shell.component.html`),
+gọi qua `DialogService.confirm()`. Một hộp cho cả ứng dụng, không phải một
+component mỗi màn tự đặt — hai hộp chồng nhau khi chuyển trang là lỗi rất khó
+lần ra.
+
+## Dấu hiệu đặt nhầm chỗ
+
+Component ở đây mà cần biết người dùng là học sinh hay giáo viên thì nó không
+thuộc `shared/` — chuyển vào `features/`.
+
+Mảnh chỉ một màn dùng cũng không thuộc đây; để trong `features/<màn>/components/`
+tới khi nó xuất hiện lần thứ hai.

@@ -3,7 +3,11 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+} from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -16,6 +20,14 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'top',
         anchorScrolling: 'enabled',
       }),
+      /**
+       * Tham số đường dẫn vào thẳng `input()` của component.
+       *
+       * Không bật thì màn có `:id` phải tự `inject(ActivatedRoute)` và đọc
+       * `snapshot` — mà snapshot chỉ đọc một lần, nên điều hướng giữa hai bản
+       * ghi mà router dùng lại component sẽ giữ nguyên dữ liệu cũ.
+       */
+      withComponentInputBinding(),
     ),
   ],
 };

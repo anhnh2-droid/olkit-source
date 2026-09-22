@@ -36,6 +36,14 @@ export function loadRoutes(): string[] {
   );
   const appPaths = [...appSrc.matchAll(/path:\s*'([^']*)'/g)]
     .map((m) => m[1])
+    /**
+     * Bỏ route có tham số (`lop-hoc-so/:classId`).
+     *
+     * Mở nguyên văn thì trình duyệt nhận URL chứa dấu hai chấm, không khớp
+     * route nào, và bộ rà báo đỏ vì trang rỗng — trong khi màn đó hoàn toàn
+     * bình thường. Muốn rà màn chi tiết thì viết test riêng với một mã thật.
+     */
+    .filter((p) => !p.includes(':'))
     .map((p) => (p ? `onluyenv4/${p}` : 'onluyenv4'));
 
   // Đối chứng dương: phép đọc hỏng và "khu rỗng" trông giống hệt nhau.
