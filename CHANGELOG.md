@@ -9,8 +9,28 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ## 1.1.2 — 2026-09-22
 
-Bản trợ năng và tương phản. **Tương thích ngược hoàn toàn** — mọi tên bị đổi
-đều giữ bí danh `@deprecated`, không xoá thứ gì đã publish.
+> ### ⚠ THAY ĐỔI PHÁ VỠ — đọc trước khi nâng cấp
+>
+> **`appendTo` mặc định đổi từ `null` sang `'body'`** ở bảy component:
+> `ol-select`, `ol-datepicker`, `ol-date-range-picker`, `ol-timepicker`,
+> `ol-autocomplete`, `ol-dropdown`, `ol-popover`.
+>
+> Lớp nổi của chúng nay treo thẳng vào `<body>` thay vì nằm trong cây DOM của
+> component. Lợi: hết bị modal / drawer / bảng có `overflow: hidden` cắt, không
+> phải tự biết mà bật nữa.
+>
+> **Ai bị ảnh hưởng:** CSS hoặc mã nhắm vào panel qua cây DOM —
+> `.form-cua-toi ol-select .panel { … }` — sẽ không khớp nữa, và **hỏng im
+> lặng**, không có lỗi nào báo.
+>
+> Mức độ: 30 spec của chính repo này vỡ ngay sau khi đổi.
+>
+> **Quay về hành vi cũ:** đặt `[appendTo]="null"` trên component đó.
+
+Bản trợ năng và tương phản, cộng một thay đổi phá vỡ ở lớp nổi (khối trên).
+
+Về **API**: không xoá thứ gì đã publish — mọi tên bị đổi đều giữ bí danh
+`@deprecated`. Thứ phá vỡ là HÀNH VI MẶC ĐỊNH, không phải chữ ký hàm.
 
 28 commit chạm mã nguồn thư viện, 44 component.
 
@@ -98,9 +118,51 @@ lỗi** WCAG AA sau khi sửa.
 Thay vào đó có khung `[data-theme="tieu-hoc"]`, **hiện còn rỗng** — đặt vào
 chưa có tác dụng gì.
 
+### Lớp nổi (`appendTo`)
+
+- **Sửa lỗi nặng: click vào chính panel làm panel tự đóng.** Bảy component đều
+  kiểm click-ra-ngoài bằng một phép duy nhất (`path.includes(host)` hoặc
+  `host.contains(target)`), chỉ đúng khi panel là con của host. Với
+  `appendTo="body"` panel đã ra `.ol-overlay-container` nên click vào nó bị coi
+  là click ra ngoài.
+
+  Hậu quả đo được: `ol-date-range-picker` trong modal — bấm ngày bắt đầu là
+  popup đóng ngay, range cần hai ngày nên **không chọn nổi ngày kết thúc**.
+
+- `OlOverlayContainer.getContainer()` nay tìm container đã có trong DOM trước
+  khi tạo mới, thay vì mỗi injector một cái.
+
+### Thanh cuộn ở chế độ tối
+
+`color-scheme` chưa được khai ở đâu, nên trình duyệt không biết trang đang tối
+và vẫn vẽ thanh cuộn **sáng** — vệt trắng chói trên nền tối. Nay `:root` khai
+`light`, `.dark` khai `dark`, kèm kiểu dáng khớp thang màu (sáng `gray-200` ·
+tối `gray-600`).
+
+`color-scheme` cũng sửa luôn những thứ khác do trình duyệt vẽ: mũi tên
+`<select>`, nút tăng giảm `<input type="number">`, lịch `<input type="date">`,
+nền ô nhập tự điền.
+
+### Sửa lỗi thêm
+
+- **`ol-datepicker` popup hai tháng** — cột phím tắt và hai lịch không nằm
+  ngang hàng: `w-full` buộc khối lịch xuống dòng dưới, popup cần 554px trong
+  khi chỗ trống chỉ 358px nên bị cắt mất hàng ngày cuối và footer. Nay
+  `md:w-auto`; nội dung cần giảm còn 402px.
+- **Footer của popup** cuộn theo vùng lịch nên nút "Xác nhận" phải cuộn mới
+  thấy. Nay footer ghim lại, chỉ vùng ngày cuộn.
+- **`ol-date-range-picker variant="joined"` không nghe `[size]`** — khoá cứng
+  `text-sm py-2` nên mọi cỡ đều ra 36px. Nay theo đúng thang họ form:
+  `sm` 36 · `base` 40 · `lg` 48 · `xl` 52 (px).
+- **`ol-sidebar-item` và `ol-navbar-item`** — di chuột vào mục đang mở thì nền
+  đặc brand bị thay bằng xám nhạt, mục active trông như mất trạng thái.
+  Nguyên nhân: `:hover` tính như một class nên thắng `bg-brand` bất kể thứ tự.
+  Nay hover chỉ áp cho mục không active; mục active hover thì **đậm thêm**.
+
 ### Ghi chú cho người nâng cấp
 
-Không có thay đổi phá vỡ. Các tên dưới đây vẫn dùng được nhưng đã
+Ngoài `appendTo` ở khối đầu, không có thay đổi phá vỡ nào khác. Các tên dưới
+đây vẫn dùng được nhưng đã
 `@deprecated`, sẽ bỏ ở bản major sau:
 
 | tên cũ                           | dùng thay              |
