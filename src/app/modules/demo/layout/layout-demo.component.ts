@@ -13,11 +13,20 @@ import {
   OlBadge,
   OlButton,
   OlCard,
+  OlDropdown,
   OlIcon,
-  OlInput,
   type AppNavItem,
 } from '@edmicro/olkit';
 import { NAV_MENUS, ROLE_LABELS, type UserRole } from '../app-nav/app-nav-menus';
+
+/** Một dòng thông báo trong dropdown của thanh trên. */
+interface DemoNotification {
+  id: string;
+  icon: string;
+  title: string;
+  time: string;
+  read: boolean;
+}
 
 /**
  * Layout app đầy đủ — menu Ôn Luyện + thanh trên + vùng nội dung.
@@ -42,7 +51,7 @@ import { NAV_MENUS, ROLE_LABELS, type UserRole } from '../app-nav/app-nav-menus'
 @Component({
   selector: 'app-layout-demo',
   standalone: true,
-  imports: [RouterLink, OlAppNav, OlButton, OlIcon, OlInput, OlAvatar, OlBadge, OlCard],
+  imports: [RouterLink, OlAppNav, OlButton, OlIcon, OlBadge, OlCard, OlDropdown],
   templateUrl: './layout-demo.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -66,8 +75,48 @@ export class LayoutDemoComponent {
    * menu ở màn hẹp là quyền của họ, không giành tay lái.
    */
   private readonly narrowScreen = window.matchMedia('(max-width: 767px)');
+
+  /**
+   * Màn hẹp hay không, dưới dạng signal.
+   *
+   * `narrowScreen.matches` đọc trực tiếp trong `computed()` thì KHÔNG phản
+   * ứng — `MediaQueryList` không phải signal, Angular không biết nó đổi. Phải
+   * gương nó ra signal và cập nhật trong trình nghe `change`.
+   */
+  private readonly isNarrow = signal<boolean>(this.narrowScreen.matches);
   readonly activeId = signal<string>('lop-hoc-so');
-  readonly searchTerm = signal<string>('');
+
+  /**
+   * Thông báo mẫu — nằm TRONG dropdown của thanh trên.
+   *
+   * Để `signal` chứ không mảng hằng vì "đánh dấu đã đọc" phải đổi được giá
+   * trị; mảng hằng thì nút bấm không có gì để làm.
+   */
+  readonly notifications = signal<ReadonlyArray<DemoNotification>>([
+    {
+      id: 'n1',
+      icon: 'solar:clipboard-list-bold-duotone',
+      title: 'Bài tập Toán 9 — hạn nộp còn 2 ngày',
+      time: '10 phút trước',
+      read: false,
+    },
+    {
+      id: 'n2',
+      icon: 'solar:chat-round-dots-bold-duotone',
+      title: 'Cô Lan đã trả lời câu hỏi của bạn',
+      time: '1 giờ trước',
+      read: false,
+    },
+    {
+      id: 'n3',
+      icon: 'solar:medal-ribbon-star-bold-duotone',
+      title: 'Bạn đạt 9,0 bài kiểm tra Vật lí',
+      time: 'Hôm qua',
+      read: true,
+    },
+  ]);
+
+  readonly unreadCount = computed(() => this.notifications().filter((n) => !n.read).length);
 
   readonly roles: ReadonlyArray<{ value: UserRole; label: string }> = (
     Object.keys(ROLE_LABELS) as UserRole[]
@@ -77,6 +126,20 @@ export class LayoutDemoComponent {
 
   /** Bề rộng menu — thanh trên và nội dung dịch theo giá trị này. */
   readonly navWidth = computed(() => (this.collapsed() ? '70px' : '270px'));
+
+  /**
+   * Lề trái của cột phải = bề rộng menu + khe.
+   *
+   * Khe 3rem từ `md` trở lên (16px lề menu + 32px chỗ nút thu gọn), 2rem dưới
+   * `md` vì nút ẩn ở đó — 32px trống không phục vụ gì trong khi cột nội dung
+   * ở 375px chỉ còn 241px.
+   */
+  readonly columnOffset = computed(() =>
+    !this.isNarrow() ? 'calc(var(--sidebar-width) + 3rem)' : 'calc(var(--sidebar-width) + 2rem)',
+  );
+
+  /** Nhãn quyền đang chọn — dòng đường dẫn trên thanh trên. */
+  readonly roleLabel = computed(() => ROLE_LABELS[this.role()]);
 
   /** Nhãn của mục đang chọn, để làm tiêu đề trang. */
   readonly activeLabel = computed(() => {
@@ -129,7 +192,10 @@ export class LayoutDemoComponent {
   constructor() {
     if (this.narrowScreen.matches) this.collapsed.set(true);
 
-    const onChange = (e: MediaQueryListEvent) => this.collapsed.set(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      this.collapsed.set(e.matches);
+      this.isNarrow.set(e.matches);
+    };
     this.narrowScreen.addEventListener('change', onChange);
     this.destroyRef.onDestroy(() => this.narrowScreen.removeEventListener('change', onChange));
   }
@@ -142,6 +208,14 @@ export class LayoutDemoComponent {
 
   onItemClick(item: AppNavItem): void {
     this.activeId.set(item.id);
+  }
+
+  markRead(id: string): void {
+    this.notifications.update((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  }
+
+  markAllRead(): void {
+    this.notifications.update((list) => list.map((n) => ({ ...n, read: true })));
   }
 
   toggleDark(): void {

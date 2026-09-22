@@ -86,66 +86,165 @@
   </button>
 
   <!--
-    Cột phải: thanh trên + nội dung. Lề trái = bề rộng menu + hai lề 16px.
+    Cột phải: thanh trên + nội dung.
+
+    Lề trái = bề rộng menu + khe. Lề phải và lề dưới 16px để KHỚP lề của menu —
+    trước đây lề trái do biến này lo còn lề phải do `p-6` của `<main>` lo, ra
+    16px ≠ 24px, nhìn lệch sang phải.
+
+    Khe đổi theo màn: từ `md` trở lên là 3rem (16px lề menu + 32px chỗ cho nút
+    thu gọn); dưới `md` nút ẩn (`hidden md:flex`) nên 32px đó thành khoảng
+    trống vô dụng — thu về 2rem, trả 16px cho nội dung, đáng kể khi cột chỉ
+    còn 241px ở 375px.
   -->
   <div
-    class="flex min-h-screen flex-col transition-[margin] duration-200"
-    [style.margin-inline-start]="'calc(var(--sidebar-width) + 3rem)'"
+    class="flex min-h-screen flex-col gap-4 p-4 ps-0 transition-[margin] duration-200"
+    [style.margin-inline-start]="columnOffset()"
   >
-    <!-- ── Thanh trên ────────────────────────────────────────────────── -->
+    <!--
+      ── Thanh trên: THẺ NỔI, không phải dải chạm mép ────────────────
+
+      Header cũ bo 0px và dính `top: 0` — thứ duy nhất vuông góc trong layout,
+      trong khi menu bo 24px và thẻ nội dung bo 12px. Nay nó cũng là một thẻ:
+      bo 16px, có lề, nền đặc, đổ bóng nhẹ.
+
+      `sticky top-4` chứ không `top-0`: giữ đúng lề 16px khi cuộn, nếu không
+      thẻ chạm mép trên và mất cảm giác "nổi". Cột cha phải có `pt-4` khớp con
+      số đó — thiếu thì lúc chưa cuộn header ở 0px, cuộn vào mới nhảy xuống
+      16px, thành cú giật ngay đầu thao tác.
+
+      `z-30` dưới nút thu gọn (`z-40`) để tooltip của nút không bị header đè.
+    -->
     <header
-      class="sticky top-0 z-20 flex items-center gap-3 border-b border-default bg-neutral-primary/90 px-6 backdrop-blur"
+      class="sticky top-4 z-30 flex items-center gap-3 rounded-2xl border border-default bg-neutral-primary px-5 shadow-sm"
       [style.height]="'var(--header-height)'"
     >
       <!--
-        Header KHÔNG có nút đóng/mở: nút đó đã ra khe giữa menu và nội dung.
+        Tiêu đề + đường dẫn. Header cũ chỉ có một dòng tiêu đề nên 900px giữa
+        bỏ trống; hai dòng lấp đủ chiều cao 64px mà không phải nhét thêm nút.
 
-        Dưới 768px menu tự thu gọn theo `matchMedia` nên vẫn không cần nút ở
-        đây — người dùng màn hẹp luôn thấy menu ở dạng 70px.
+        Đường dẫn ẩn dưới `sm`: ở 375px bề ngang cột chỉ còn 241px, hai dòng
+        chữ chen nhau thành rối chứ không thành thông tin.
       -->
       <div class="min-w-0 flex-1">
-        <h1 class="truncate text-base font-semibold text-heading">{{ activeLabel() }}</h1>
-      </div>
-
-      <!-- Ô tìm: ẩn dưới 1024px để nhường chỗ cho tiêu đề -->
-      <div class="hidden w-64 lg:block">
-        <ol-input
-          size="sm"
-          placeholder="Tìm lớp, bài tập…"
-          [(value)]="searchTerm"
-          [leftIcon]="true"
+        <p
+          class="hidden truncate text-2xs font-medium uppercase tracking-wide text-body-subtle sm:block"
         >
-          <ol-icon leftIcon name="solar:magnifer-bold-duotone" size="sm" />
-        </ol-input>
+          {{ roleLabel() }} · Ôn Luyện
+        </p>
+        <h1 class="truncate text-base font-semibold leading-tight text-heading">
+          {{ activeLabel() }}
+        </h1>
       </div>
 
-      <ol-button
-        size="xs"
-        color="ghost"
-        [iconOnly]="true"
-        [ariaLabel]="darkMode() ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'"
-        (btnClick)="toggleDark()"
+      <!--
+        Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
+        `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
+      -->
+      <ol-dropdown placement="bottom-end" menuClass="w-80 !rounded-2xl mt-2">
+        <button
+          trigger
+          type="button"
+          class="relative flex size-9 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+          aria-label="Thông báo"
+        >
+          <ol-icon name="solar:bell-bold-duotone" size="base" />
+          @if (unreadCount() > 0) {
+            <!--
+              Badge ra GÓC nút, không nằm trong lòng nút. Đo bản đầu đặt
+              `end-1.5 top-1.5`: nút 36px, badge 16px nên nó rơi vào giữa, đè
+              lên chính cái chuông. Ra mép thì icon còn nguyên.
+
+              `ring-2 ring-neutral-primary` tách badge khỏi icon bằng một vòng
+              cùng màu nền header — không có nó, số đỏ dính vào nét chuông.
+            -->
+            <span
+              class="absolute -end-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-danger text-2xs font-bold leading-none text-white ring-2 ring-neutral-primary"
+              [attr.aria-label]="unreadCount() + ' thông báo chưa đọc'"
+            >
+              {{ unreadCount() }}
+            </span>
+          }
+        </button>
+
+        <div class="p-1">
+          <div class="flex items-center justify-between px-2.5 py-2">
+            <span class="text-sm font-semibold text-heading">Thông báo</span>
+            @if (unreadCount() > 0) {
+              <button
+                type="button"
+                class="cursor-pointer text-xs font-medium text-fg-brand hover:underline"
+                (click)="markAllRead()"
+              >
+                Đánh dấu đã đọc
+              </button>
+            }
+          </div>
+
+          <ul class="max-h-80 overflow-y-auto">
+            @for (n of notifications(); track n.id) {
+              <li>
+                <button
+                  type="button"
+                  class="flex w-full cursor-pointer items-start gap-2.5 rounded-md p-2.5 text-start transition-colors hover:bg-neutral-secondary"
+                  (click)="markRead(n.id)"
+                >
+                  <span
+                    class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
+                  >
+                    <ol-icon [name]="n.icon" size="sm" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span
+                      class="block truncate text-xs"
+                      [class]="n.read ? 'font-normal text-body' : 'font-semibold text-heading'"
+                    >
+                      {{ n.title }}
+                    </span>
+                    <span class="mt-0.5 block text-2xs text-body-subtle">{{ n.time }}</span>
+                  </span>
+                  @if (!n.read) {
+                    <span
+                      class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
+                      aria-hidden="true"
+                    ></span>
+                  }
+                </button>
+              </li>
+            } @empty {
+              <li class="px-2.5 py-6 text-center text-xs text-body-subtle">
+                Chưa có thông báo nào
+              </li>
+            }
+          </ul>
+        </div>
+      </ol-dropdown>
+
+      <!-- Nút sáng/tối ở NGOÀI, icon duotone -->
+      <button
+        type="button"
+        class="flex size-9 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+        [attr.aria-label]="darkMode() ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'"
+        (click)="toggleDark()"
       >
         <ol-icon
           [name]="darkMode() ? 'solar:sun-bold-duotone' : 'solar:moon-bold-duotone'"
           size="base"
         />
-      </ol-button>
-
-      <ol-button size="xs" color="ghost" [iconOnly]="true" ariaLabel="Thông báo">
-        <ol-icon name="solar:bell-bold-duotone" size="base" />
-      </ol-button>
-
-      @if (config().user; as user) {
-        <ol-avatar size="sm" [text]="user.name.slice(-1)" [alt]="user.name" class="shrink-0" />
-      }
+      </button>
     </header>
 
     <!-- ── Nội dung ──────────────────────────────────────────────────── -->
-    <main class="flex-1 p-6">
-      <!-- Bảng điều khiển của bản demo — sản phẩm thật không có -->
+    <main class="flex flex-1 flex-col gap-4">
+      <!--
+        Bảng điều khiển của bản demo — sản phẩm thật không có.
+
+        `rounded-md` = 12px theo bảng radius của thư viện (`md` và `base` cùng
+        12px; `xl` và `2xl` cùng 24px). Khớp thẻ nội dung bên dưới, KHÔNG khớp
+        header 24px — hai tầng khác nhau thì bo khác nhau là có chủ đích.
+      -->
       <div
-        class="mb-6 flex flex-wrap items-center gap-2 rounded-md border border-default bg-neutral-primary p-3"
+        class="flex flex-wrap items-center gap-2 rounded-md border border-default bg-neutral-primary p-3"
       >
         <a routerLink="/demo">
           <ol-button size="xs" color="ghost">
@@ -190,8 +289,16 @@
         }
       </div>
 
-      <!-- Hai cột nội dung -->
-      <div class="mt-6 grid gap-4 lg:grid-cols-3">
+      <!--
+        Hai cột nội dung.
+
+        `[&>*]:min-w-0`: ô lưới mặc định `min-width: auto`, nghĩa là nó KHÔNG
+        co nhỏ hơn nội dung. Đo ở 375px trước khi thêm: lưới rộng 241px nhưng
+        `grid-template-columns` ra 262px — ruột thẻ (hàng icon + nhãn + badge)
+        đẩy cột phình 21px, trang sinh cuộn ngang 380/375. Lưới thẻ số liệu
+        không dính vì ruột nó đã có `min-w-0` sẵn.
+      -->
+      <div class="grid gap-4 [&>*]:min-w-0 lg:grid-cols-3">
         <ol-card padding="md" class="lg:col-span-2">
           <h2 class="text-sm font-semibold text-heading">Hoạt động gần đây</h2>
           <ul class="mt-3 divide-y divide-default">
@@ -219,7 +326,7 @@
       </div>
 
       <!-- Khối dài để kiểm cuộn: thanh trên phải dính, menu phải đứng yên -->
-      <ol-card padding="md" class="mt-4 block">
+      <ol-card padding="md" class="block">
         <h2 class="text-sm font-semibold text-heading">Kiểm cuộn</h2>
         <p class="mt-2 text-xs text-body">
           Cuộn xuống: menu bên trái đứng yên, thanh trên dính đỉnh.
