@@ -23,6 +23,20 @@ export interface AppNavItem {
   /** Chữ hiển thị. Ở trạng thái thu gọn, chữ này thành tên trợ năng. */
   label: string;
 
+  /**
+   * Nhãn rút gọn cho chỗ hẹp — navbar đáy trên mobile.
+   *
+   * Đo ở 375px: navbar 5 ô, mỗi ô 75px. Nhãn dài hơn ~10 ký tự bị cắt cụt
+   * ("Lịch học trực tuyến" cần 95px), và 8/15 nhãn của ba quyền mẫu vượt
+   * ngưỡng đó — tức không phải ca hiếm.
+   *
+   * Rút tự động bằng thuật toán ra chữ vô nghĩa, nên để nơi dùng tự đặt.
+   * Bỏ trống thì dùng `label`; chỗ hẹp vẫn nên đặt cho chắc.
+   *
+   * KHÔNG thay `label` ở tooltip và trợ năng — hai chỗ đó vẫn đọc tên đầy đủ.
+   */
+  shortLabel?: string;
+
   /** Tên icon theo `OlIconService` — dạng ngắn (`star`) hoặc có tiền tố bộ. */
   icon: string;
 

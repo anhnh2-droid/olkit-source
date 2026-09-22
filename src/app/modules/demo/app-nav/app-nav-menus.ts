@@ -28,10 +28,16 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
         items: [
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
           { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'solar:notes-bold-duotone' },
-          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'solar:calendar-bold-duotone' },
+          {
+            id: 'lich-hoc',
+            label: 'Lịch học trực tuyến',
+            shortLabel: 'Lịch học',
+            icon: 'solar:calendar-bold-duotone',
+          },
           {
             id: 'lop-truc-tuyen',
             label: 'Lớp học trực tuyến',
+            shortLabel: 'Trực tuyến',
             icon: 'solar:videocamera-bold-duotone',
           },
           { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
@@ -62,11 +68,13 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
           {
             id: 'lop-truc-tuyen',
             label: 'Lớp học trực tuyến',
+            shortLabel: 'Trực tuyến',
             icon: 'solar:videocamera-bold-duotone',
           },
           {
             id: 'xay-dung-hoc-lieu',
             label: 'Xây dựng học liệu số',
+            shortLabel: 'Học liệu',
             icon: 'solar:notes-bold-duotone',
           },
           {
@@ -104,10 +112,25 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
       {
         section: 'main',
         items: [
-          { id: 'ket-qua', label: 'Kết quả học tập', icon: 'solar:chart-2-bold-duotone' },
+          {
+            id: 'ket-qua',
+            label: 'Kết quả học tập',
+            shortLabel: 'Kết quả',
+            icon: 'solar:chart-2-bold-duotone',
+          },
           { id: 'hoat-dong', label: 'Hoạt động', icon: 'solar:clipboard-list-bold-duotone' },
-          { id: 'tien-do', label: 'Tiến độ hoạt động', icon: 'solar:pie-chart-bold-duotone' },
-          { id: 'ket-qua-lop', label: 'Kết quả trên lớp', icon: 'solar:notes-bold-duotone' },
+          {
+            id: 'tien-do',
+            label: 'Tiến độ hoạt động',
+            shortLabel: 'Tiến độ',
+            icon: 'solar:pie-chart-bold-duotone',
+          },
+          {
+            id: 'ket-qua-lop',
+            label: 'Kết quả trên lớp',
+            shortLabel: 'Trên lớp',
+            icon: 'solar:notes-bold-duotone',
+          },
           { id: 'ket-qua-tu-hoc', label: 'Kết quả tự học', icon: 'solar:lightbulb-bold-duotone' },
           { id: 'plus', label: 'Ôn luyện Plus', icon: 'solar:crown-star-bold-duotone' },
         ],

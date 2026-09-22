@@ -30,12 +30,14 @@ function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
 /**
  * Layout app mẫu — khoá những chỗ đã vỡ hoặc dễ vỡ lại.
  *
- * ## 1. Thanh trên là THẺ NỔI
+ * ## 1. Thanh trên có HAI hành vi
  *
- * Bản đầu `border-b` + `top-0` + bo 0px — thứ duy nhất vuông góc giữa menu bo
- * 24px và thẻ nội dung bo 12px. Anh báo "header đang khác kiểu với giao diện".
- * Test khoá `rounded-2xl` và `sticky top-4`: ai đó đổi về `top-0` là lúc chưa
- * cuộn header ở 0px còn cuộn vào nhảy xuống 16px, thành cú giật.
+ * Desktop: trong suốt, không viền, KHÔNG dính — trôi theo trang.
+ * Mobile: dính đỉnh, nền đặc.
+ *
+ * Nền đặc khi dính là bắt buộc: header trong suốt mà dính thì nội dung cuộn
+ * qua bên dưới hiện xuyên lên, chữ chồng chữ. Test khoá cặp `md:static` +
+ * `md:bg-transparent` đi liền với `sticky top-0` + `bg-neutral-primary`.
  *
  * ## 2. Ô tìm kiếm và avatar đã BỎ
  *
@@ -48,12 +50,16 @@ function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
  * `unreadCount()` là `computed` trên mảng thông báo. Dễ hỏng theo hai chiều:
  * đếm cả tin đã đọc, hoặc `markAllRead` sửa tại chỗ khiến signal không phát.
  *
- * ## 4. Khe cột co theo màn
+ * ## 4. Khe cột và điều hướng mobile
  *
- * `columnOffset()` trả 3rem từ `md` trở lên (chỗ cho nút thu gọn) và 2rem
- * dưới đó (nút ẩn). Đọc `narrowScreen.matches` thẳng trong `computed` thì
- * KHÔNG phản ứng — `MediaQueryList` không phải signal. Test khoá chuỗi trả về
- * để lần sửa sau không âm thầm về lại một giá trị cứng.
+ * `columnOffset()` trả 3rem từ `md` trở lên và **0** dưới đó — menu trái ẩn
+ * hẳn nên chừa lề cho nó là cắt mất bề ngang không vì lý do gì. Đọc
+ * `narrowScreen.matches` thẳng trong `computed` thì KHÔNG phản ứng —
+ * `MediaQueryList` không phải signal.
+ *
+ * `primaryItems()` lấy 4 mục đầu nhóm chính lên navbar đáy, `overflowItems()`
+ * gom phần còn lại CỘNG nhóm phụ vào tấm menu. Sót nhóm phụ là những mục đó
+ * biến mất hoàn toàn trên mobile — không thanh bên nào chứa chúng nữa.
  *
  * ## Vì sao KHÔNG kiểm màu, bo góc thật, tương phản ở đây
  *
@@ -63,9 +69,12 @@ function stubMatchMedia(matches: boolean): { fire: (next: boolean) => void } {
  * được đã đo trên Chrome ở 6 bề ngang
  * (1440/1280/1024/768/500/375), cả sáng lẫn tối:
  *
- *   header bo 24px = menu bo 24px · cùng top 16px · lề phải 16px
- *   0 phần tử tràn · không cuộn ngang · header.top 16 → 16 khi cuộn
- *   tương phản 55/55 phần tử đạt AA ở cả hai chế độ (đối chứng dương = 21)
+ *   desktop: header `static`, nền `rgba(0,0,0,0)`, không viền, không bóng,
+ *            cuộn thì top 16 → -260 (trôi theo trang)
+ *   mobile:  header `sticky`, nền trắng, top 0 → 0 khi cuộn; navbar `fixed`
+ *            cách đáy 0px, 5 ô, 15/15 nhãn vừa ô ở cả ba quyền
+ *   8 bề ngang (1440…320): ngưỡng chuyển đúng ở 768/767, 0 tràn, 0 cuộn ngang
+ *   tương phản 19/19 đạt AA cả hai chế độ (đối chứng dương = 21)
  *
  * Ở đây chỉ khoá phần jsdom trả lời được: có mặt, lớp CSS, và logic signal.
  */
@@ -94,24 +103,45 @@ describe('LayoutDemoComponent', () => {
     expect(el.querySelector('main')).toBeTruthy();
   });
 
-  describe('thanh trên là thẻ nổi', () => {
-    it('bo góc và dính ở 16px, không phải dải chạm mép', () => {
+  describe('thanh trên: hai hành vi theo bề ngang', () => {
+    it('desktop trong suốt, không viền, KHÔNG dính', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
       const cls = header.className;
 
-      expect(cls).toContain('rounded-2xl');
-      expect(cls).toContain('sticky');
-      expect(cls).toContain('top-4');
+      expect(cls).toContain('md:static');
+      expect(cls).toContain('md:bg-transparent');
+      expect(cls).toContain('md:border-0');
 
-      // Dải chạm mép cũ: bám đỉnh và có đường kẻ dưới thay vì bóng
-      expect(cls).not.toContain('top-0');
-      expect(cls).not.toContain('border-b');
+      // Thẻ nổi cũ: bo góc + bóng. Không còn.
+      expect(cls).not.toContain('rounded-2xl');
+      expect(cls).not.toContain('shadow-sm');
     });
 
-    it('cột cha có lề trên khớp `top-4`, nếu không header giật khi cuộn', () => {
+    it('mobile dính đỉnh VÀ có nền đặc — dính mà trong suốt là chữ chồng chữ', () => {
+      const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+      const cls = header.className;
+
+      expect(cls).toContain('sticky');
+      expect(cls).toContain('top-0');
+      expect(cls).toContain('bg-neutral-primary');
+      expect(cls).toContain('border-b');
+    });
+
+    it('mobile kéo header ra sát mép ngang, bù `p-4` của cột cha', () => {
+      const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+      const cls = header.className;
+
+      // Thiếu `-mx-4` thì dải nền dừng cách mép 16px, hở hai khe
+      expect(cls).toContain('-mx-4');
+      expect(cls).toContain('md:mx-0');
+    });
+
+    it('cột cha chừa chỗ cho navbar đáy — navbar `fixed` không chiếm chỗ', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
       const column = header.parentElement as HTMLElement;
-      expect(column.className).toContain('p-4');
+
+      expect(column.className).toContain('pb-24');
+      expect(column.className).toContain('md:pb-4');
     });
 
     it('không còn ô tìm kiếm và avatar', () => {
@@ -194,20 +224,160 @@ describe('LayoutDemoComponent', () => {
     });
   });
 
+  describe('navbar đáy — mobile', () => {
+    const navbar = (f: ComponentFixture<LayoutDemoComponent>) =>
+      (f.nativeElement as HTMLElement).querySelector(
+        'nav[aria-label="Điều hướng chính"]',
+      ) as HTMLElement;
+
+    it('có 5 ô: 4 chức năng + nút Menu', () => {
+      expect(navbar(fixture).querySelectorAll('button').length).toBe(5);
+    });
+
+    it('ẩn từ `md` trở lên, `fixed` bám đáy màn chứ không `sticky`', () => {
+      const cls = navbar(fixture).className;
+
+      expect(cls).toContain('md:hidden');
+      expect(cls).toContain('fixed');
+      expect(cls).toContain('bottom-0');
+      // `sticky` cần nằm trong dòng chảy cuộn; navbar phải bám đáy MÀN HÌNH
+      // kể cả khi nội dung ngắn hơn một màn.
+      expect(cls).not.toContain('sticky');
+    });
+
+    it('4 mục lấy từ đầu nhóm chính, không phải cờ khai riêng', () => {
+      const main = component.config().groups.find((g) => g.section === 'main')!.items;
+
+      expect(component.primaryItems().length).toBe(4);
+      expect(component.primaryItems().map((i) => i.id)).toEqual(main.slice(0, 4).map((i) => i.id));
+    });
+
+    it('đổi quyền thì 4 mục đổi theo, không cần sửa dữ liệu', () => {
+      const beforeIds = component.primaryItems().map((i) => i.id);
+
+      component.setRole('teacher');
+      fixture.detectChanges();
+
+      expect(component.primaryItems().map((i) => i.id)).not.toEqual(beforeIds);
+      expect(component.primaryItems().length).toBe(4);
+    });
+
+    it('hiện `shortLabel` nhưng `aria-label` giữ tên đầy đủ', () => {
+      const longName = component.primaryItems().find((i) => i.shortLabel);
+      expect(longName).toBeTruthy(); // đối chứng: dữ liệu mẫu phải có ít nhất một
+
+      const tab = [...navbar(fixture).querySelectorAll('button')].find(
+        (b) => b.getAttribute('aria-label') === longName!.label,
+      );
+      expect(tab).toBeTruthy();
+      expect(tab!.textContent).toContain(longName!.shortLabel);
+      expect(tab!.textContent).not.toContain(longName!.label);
+    });
+  });
+
+  describe('tấm menu mobile', () => {
+    it('mặc định đóng — không render gì, không chỉ ẩn bằng class', () => {
+      // Ẩn bằng `hidden` thì các nút bên trong vẫn tab tới được dù không thấy
+      expect(component.menuOpen()).toBe(false);
+      expect(fixture.nativeElement.querySelector('#mobile-menu-sheet')).toBeNull();
+    });
+
+    it('bấm nút Menu thì mở', () => {
+      const menuButton = fixture.nativeElement.querySelector(
+        'button[aria-controls="mobile-menu-sheet"]',
+      ) as HTMLButtonElement;
+
+      menuButton.click();
+      fixture.detectChanges();
+
+      expect(component.menuOpen()).toBe(true);
+      expect(fixture.nativeElement.querySelector('#mobile-menu-sheet')).toBeTruthy();
+      expect(menuButton.getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('chứa NỐT nhóm phụ, không chỉ phần đuôi nhóm chính', () => {
+      const footerItems = component
+        .config()
+        .groups.filter((g) => g.section !== 'main')
+        .flatMap((g) => g.items);
+      expect(footerItems.length).toBeGreaterThan(0); // đối chứng: dữ liệu mẫu có nhóm phụ
+
+      const inSheet = component.overflowItems().map((i) => i.id);
+      for (const item of footerItems) {
+        // Sót nhóm phụ là những mục đó biến mất hẳn trên mobile
+        expect(inSheet).toContain(item.id);
+      }
+    });
+
+    it('primary và overflow không chồng nhau và phủ hết mọi mục', () => {
+      const allIds = component
+        .config()
+        .groups.flatMap((g) => g.items)
+        .map((i) => i.id);
+      const split = [
+        ...component.primaryItems().map((i) => i.id),
+        ...component.overflowItems().map((i) => i.id),
+      ];
+
+      expect(split.length).toBe(allIds.length);
+      expect(new Set(split).size).toBe(split.length); // không mục nào lặp
+      expect([...split].sort()).toEqual([...allIds].sort());
+    });
+
+    it('chọn một mục thì đóng tấm lại', () => {
+      component.menuOpen.set(true);
+      fixture.detectChanges();
+
+      const item = component.overflowItems()[0];
+      const row = [...fixture.nativeElement.querySelectorAll('#mobile-menu-sheet button')].find(
+        (b: HTMLElement) => b.textContent?.trim() === item.label,
+      ) as HTMLButtonElement;
+      expect(row).toBeTruthy();
+
+      row.click();
+      fixture.detectChanges();
+
+      expect(component.activeId()).toBe(item.id);
+      expect(component.menuOpen()).toBe(false);
+    });
+
+    it('chữ cái tài khoản lấy HAI TỪ CUỐI — tên Việt đặt họ trước', () => {
+      // "Nguyễn Nhật Linh" phải ra "NL", không phải "NN"
+      expect(component.userInitials()).toBe('NL');
+    });
+
+    it('đổi quyền thì đóng tấm — mục đang mở có thể không còn', () => {
+      component.menuOpen.set(true);
+
+      component.setRole('parent');
+
+      expect(component.menuOpen()).toBe(false);
+    });
+
+    it('vượt ngưỡng sang desktop thì đóng tấm', () => {
+      component.menuOpen.set(true);
+
+      media.fire(false); // sang màn rộng
+
+      // Để kẹt `true` là lớp phủ vẫn tính toán và `aria-expanded` nói dối
+      expect(component.menuOpen()).toBe(false);
+    });
+  });
+
   describe('khe cột co theo bề ngang màn', () => {
     it('màn rộng: khe 3rem, chừa chỗ cho nút thu gọn', () => {
       expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 3rem)');
     });
 
-    it('vượt ngưỡng sang màn hẹp: khe co về 2rem vì nút thu gọn ẩn', () => {
+    it('vượt ngưỡng sang màn hẹp: khe về 0 vì menu trái ẩn hẳn', () => {
       media.fire(true);
 
-      expect(component.columnOffset()).toBe('calc(var(--sidebar-width) + 2rem)');
-      // cùng lúc menu phải tự thu — ở 375px menu 270px chỉ chừa 241px nội dung
+      // Chừa lề cho một menu đã ẩn là cắt mất bề ngang không vì lý do gì
+      expect(component.columnOffset()).toBe('0px');
       expect(component.collapsed()).toBe(true);
     });
 
-    it('quay lại màn rộng thì khe giãn ra, không kẹt ở 2rem', () => {
+    it('quay lại màn rộng thì khe giãn ra, không kẹt ở 0', () => {
       media.fire(true);
       media.fire(false);
 

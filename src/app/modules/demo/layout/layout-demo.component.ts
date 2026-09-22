@@ -128,15 +128,75 @@ export class LayoutDemoComponent {
   readonly navWidth = computed(() => (this.collapsed() ? '70px' : '270px'));
 
   /**
-   * Lề trái của cột phải = bề rộng menu + khe.
+   * Lề trái của cột phải.
    *
-   * Khe 3rem từ `md` trở lên (16px lề menu + 32px chỗ nút thu gọn), 2rem dưới
-   * `md` vì nút ẩn ở đó — 32px trống không phục vụ gì trong khi cột nội dung
-   * ở 375px chỉ còn 241px.
+   * Desktop: bề rộng menu + 3rem (16px lề menu + 32px chỗ nút thu gọn).
+   *
+   * Mobile: **0**. Menu trái ẩn hẳn dưới `md`, nên chừa lề cho nó là cắt mất
+   * bề ngang không vì lý do gì — ở 375px cột chỉ còn 241px, mất thêm 118px
+   * nữa là không còn gì để hiện.
    */
   readonly columnOffset = computed(() =>
-    !this.isNarrow() ? 'calc(var(--sidebar-width) + 3rem)' : 'calc(var(--sidebar-width) + 2rem)',
+    this.isNarrow() ? '0px' : 'calc(var(--sidebar-width) + 3rem)',
   );
+
+  /** Tấm menu mobile đang mở hay không. */
+  readonly menuOpen = signal<boolean>(false);
+
+  /**
+   * Số chức năng hiện thẳng trên navbar đáy.
+   *
+   * Bốn, vì ô thứ năm là nút Menu. Trên màn 375px, 5 ô cho mỗi ô 75px — vừa
+   * đủ icon 24px và một dòng nhãn 10px không xuống dòng. Sáu ô thì mỗi ô
+   * 62px và nhãn bắt đầu bị cắt.
+   */
+  private static readonly PRIMARY_COUNT = 4;
+
+  /** Mọi mục thuộc nhóm chính của quyền đang chọn. */
+  private readonly mainItems = computed(
+    () => this.config().groups.find((g) => g.section === 'main')?.items ?? [],
+  );
+
+  /**
+   * Bốn mục lên navbar đáy — lấy thẳng từ đầu nhóm chính.
+   *
+   * Không khai cờ `primary` riêng trong dữ liệu: đổi quyền là đổi luôn bốn
+   * mục, không phải sửa cả ba bộ menu cho khớp.
+   */
+  readonly primaryItems = computed(() =>
+    this.mainItems().slice(0, LayoutDemoComponent.PRIMARY_COUNT),
+  );
+
+  /**
+   * Phần còn lại, vào tấm menu.
+   *
+   * Gồm cả nhóm phụ (`footer`) chứ không chỉ phần đuôi nhóm chính — dưới
+   * `md` không còn thanh bên nào chứa chúng, bỏ sót là chúng biến mất khỏi
+   * giao diện.
+   */
+  readonly overflowItems = computed(() => [
+    ...this.mainItems().slice(LayoutDemoComponent.PRIMARY_COUNT),
+    ...this.config()
+      .groups.filter((g) => g.section !== 'main')
+      .flatMap((g) => g.items),
+  ]);
+
+  /**
+   * Chữ cái đầu của tên, cho ô tròn tài khoản.
+   *
+   * Lấy HAI TỪ CUỐI: tên người Việt đặt họ trước, "Nguyễn Nhật Linh" phải ra
+   * "NL" chứ không "NN".
+   */
+  readonly userInitials = computed(() => {
+    const name = this.config().user?.name?.trim();
+    if (!name) return '';
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(-2)
+      .map((w) => w[0]?.toUpperCase() ?? '')
+      .join('');
+  });
 
   /** Nhãn quyền đang chọn — dòng đường dẫn trên thanh trên. */
   readonly roleLabel = computed(() => ROLE_LABELS[this.role()]);
@@ -195,6 +255,10 @@ export class LayoutDemoComponent {
     const onChange = (e: MediaQueryListEvent) => {
       this.collapsed.set(e.matches);
       this.isNarrow.set(e.matches);
+      // Sang desktop thì tấm menu mobile không còn chỗ hiện (`md:hidden`) —
+      // để `menuOpen` kẹt `true` là lớp phủ vẫn tính toán và `aria-expanded`
+      // nói dối, dù mắt không thấy gì.
+      if (!e.matches) this.menuOpen.set(false);
     };
     this.narrowScreen.addEventListener('change', onChange);
     this.destroyRef.onDestroy(() => this.narrowScreen.removeEventListener('change', onChange));
@@ -202,6 +266,7 @@ export class LayoutDemoComponent {
 
   setRole(role: UserRole): void {
     this.role.set(role);
+    this.menuOpen.set(false);
     const first = NAV_MENUS[role].groups.find((g) => g.section === 'main')?.items[0];
     this.activeId.set(first?.id ?? '');
   }
