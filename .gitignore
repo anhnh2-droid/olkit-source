@@ -75,3 +75,10 @@ CLAUDE.md
 #   node scripts/khoi-phuc-catalog.js
 # Chỉ cần khi muốn chạy lại scripts/gen-registry-metadata.js.
 src/assets/iconify/
+
+# Playwright — kết quả chạy e2e, sinh lại được
+/test-results/
+/e2e-report/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
