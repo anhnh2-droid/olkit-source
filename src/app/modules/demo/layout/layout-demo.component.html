@@ -1,0 +1,175 @@
+<!--
+  Layout app đầy đủ: menu · thanh trên · nội dung.
+
+  `--sidebar-width` khai ở phần tử gốc, cả ba vùng đọc chung. Đổi một chỗ thì
+  thanh trên và nội dung trượt theo cùng nhịp 200ms với menu — làm bằng class
+  Tailwind thì phải khai hai nhánh ở MỌI phần tử liên quan và hiệu ứng giật.
+-->
+<div
+  class="min-h-screen bg-neutral-secondary"
+  [style.--sidebar-width]="navWidth()"
+  [style.--header-height]="'64px'"
+>
+  <!--
+    Menu cố định bên trái.
+
+    `fixed` chứ không `sticky`: menu phải đứng yên khi cuộn nội dung, và chiều
+    cao bằng đúng màn hình trừ hai lề 16px.
+  -->
+  <div
+    class="fixed bottom-4 start-4 top-4 z-30 transition-[width] duration-200"
+    [style.width]="'var(--sidebar-width)'"
+  >
+    <ol-app-nav
+      class="h-full"
+      [config]="config()"
+      [(collapsed)]="collapsed"
+      [activeId]="activeId()"
+      [showRail]="true"
+      (itemClick)="onItemClick($event)"
+    />
+  </div>
+
+  <!--
+    Cột phải: thanh trên + nội dung. Lề trái = bề rộng menu + hai lề 16px.
+  -->
+  <div
+    class="flex min-h-screen flex-col transition-[margin] duration-200"
+    [style.margin-inline-start]="'calc(var(--sidebar-width) + 2rem)'"
+  >
+    <!-- ── Thanh trên ────────────────────────────────────────────────── -->
+    <header
+      class="sticky top-0 z-20 flex items-center gap-3 border-b border-default bg-neutral-primary/90 px-6 backdrop-blur"
+      [style.height]="'var(--header-height)'"
+    >
+      <!-- Nút thu gọn cho màn hẹp: thanh kéo của menu ẩn dưới 768px -->
+      <ol-button
+        size="xs"
+        color="ghost"
+        [iconOnly]="true"
+        class="md:hidden"
+        [ariaLabel]="collapsed() ? 'Mở rộng menu' : 'Thu gọn menu'"
+        (btnClick)="collapsed.set(!collapsed())"
+      >
+        <ol-icon name="solar:hamburger-menu-bold-duotone" size="base" />
+      </ol-button>
+
+      <div class="min-w-0 flex-1">
+        <h1 class="truncate text-base font-semibold text-heading">{{ activeLabel() }}</h1>
+      </div>
+
+      <!-- Ô tìm: ẩn dưới 1024px để nhường chỗ cho tiêu đề -->
+      <div class="hidden w-64 lg:block">
+        <ol-input
+          size="sm"
+          placeholder="Tìm lớp, bài tập…"
+          [(value)]="searchTerm"
+          [leftIcon]="true"
+        >
+          <ol-icon leftIcon name="solar:magnifer-bold-duotone" size="sm" />
+        </ol-input>
+      </div>
+
+      <ol-button size="xs" color="ghost" [iconOnly]="true" ariaLabel="Thông báo">
+        <ol-icon name="solar:bell-bold-duotone" size="base" />
+      </ol-button>
+
+      @if (config().user; as user) {
+        <ol-avatar size="sm" [text]="user.name.slice(-1)" [alt]="user.name" class="shrink-0" />
+      }
+    </header>
+
+    <!-- ── Nội dung ──────────────────────────────────────────────────── -->
+    <main class="flex-1 p-6">
+      <!-- Bảng điều khiển của bản demo — sản phẩm thật không có -->
+      <div
+        class="mb-6 flex flex-wrap items-center gap-2 rounded-md border border-default bg-neutral-primary p-3"
+      >
+        <a routerLink="/demo">
+          <ol-button size="xs" color="ghost">
+            <ol-icon name="alt-arrow-left" size="xs" class="mr-1" />
+            <span>Danh sách</span>
+          </ol-button>
+        </a>
+
+        <span class="ms-2 text-xs font-medium text-body-subtle">Quyền:</span>
+        @for (r of roles; track r.value) {
+          <ol-button
+            size="xs"
+            [color]="role() === r.value ? 'brand' : 'secondary'"
+            (btnClick)="setRole(r.value)"
+          >
+            {{ r.label }}
+          </ol-button>
+        }
+
+        <span class="ms-auto text-xs text-body-subtle">
+          Menu {{ collapsed() ? 'thu gọn · 70px' : 'mở · 270px' }} — kéo thanh ở mép phải menu
+        </span>
+      </div>
+
+      <!-- Thẻ số liệu -->
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        @for (s of stats; track s.label) {
+          <ol-card padding="md">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-medium text-body-subtle">{{ s.label }}</p>
+                <p class="mt-1 text-2xl font-bold text-heading">{{ s.value }}</p>
+                <p class="mt-1 truncate text-xs text-body-subtle">{{ s.delta }}</p>
+              </div>
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-softer text-fg-brand"
+              >
+                <ol-icon [name]="s.icon" size="base" />
+              </span>
+            </div>
+          </ol-card>
+        }
+      </div>
+
+      <!-- Hai cột nội dung -->
+      <div class="mt-6 grid gap-4 lg:grid-cols-3">
+        <ol-card padding="md" class="lg:col-span-2">
+          <h2 class="text-sm font-semibold text-heading">Hoạt động gần đây</h2>
+          <ul class="mt-3 divide-y divide-default">
+            @for (item of config().groups[0].items.slice(0, 5); track item.id) {
+              <li class="flex items-center gap-3 py-2.5">
+                <ol-icon [name]="item.icon" size="sm" class="shrink-0 text-fg-brand" />
+                <span class="min-w-0 flex-1 truncate text-sm text-body">{{ item.label }}</span>
+                <ol-badge theme="gray" size="xs">Hôm nay</ol-badge>
+              </li>
+            }
+          </ul>
+        </ol-card>
+
+        <ol-card padding="md">
+          <h2 class="text-sm font-semibold text-heading">Nhắc việc</h2>
+          <p class="mt-2 text-xs leading-relaxed text-body">
+            Vùng nội dung này chỉ là chỗ giữ chỗ để thấy layout ba vùng hoạt động: menu cố định bên
+            trái, thanh trên dính đỉnh, nội dung cuộn.
+          </p>
+          <p class="mt-3 text-xs leading-relaxed text-body">
+            Thu gọn menu bằng thanh kéo ở mép phải của nó — thanh trên và nội dung dịch theo cùng
+            nhịp nhờ biến <code class="text-2xs">--sidebar-width</code>.
+          </p>
+        </ol-card>
+      </div>
+
+      <!-- Khối dài để kiểm cuộn: thanh trên phải dính, menu phải đứng yên -->
+      <ol-card padding="md" class="mt-4 block">
+        <h2 class="text-sm font-semibold text-heading">Kiểm cuộn</h2>
+        <p class="mt-2 text-xs text-body">
+          Cuộn xuống: menu bên trái đứng yên, thanh trên dính đỉnh.
+        </p>
+        <div class="mt-3 space-y-2">
+          @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
+            <div class="rounded-md bg-neutral-secondary p-3 text-xs text-body-subtle">
+              Dòng nội dung {{ n }}
+            </div>
+          }
+        </div>
+      </ol-card>
+    </main>
+  </div>
+</div>

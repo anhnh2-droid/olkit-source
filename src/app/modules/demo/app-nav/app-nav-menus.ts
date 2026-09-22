@@ -27,20 +27,24 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
         section: 'main',
         items: [
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
-          { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'lucide:sticky-notes' },
-          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'lucide:calendar' },
-          { id: 'lop-truc-tuyen', label: 'Lớp học trực tuyến', icon: 'lucide:video' },
-          { id: 'tu-hoc', label: 'Tự học', icon: 'lucide:lightbulb' },
-          { id: 'plus', label: 'Ôn luyện Plus', icon: 'lucide:crown' },
-          { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'lucide:trophy' },
+          { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'solar:notes-bold-duotone' },
+          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'solar:calendar-bold-duotone' },
+          {
+            id: 'lop-truc-tuyen',
+            label: 'Lớp học trực tuyến',
+            icon: 'solar:videocamera-bold-duotone',
+          },
+          { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
+          { id: 'plus', label: 'Ôn luyện Plus', icon: 'solar:crown-star-bold-duotone' },
+          { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'solar:cup-star-bold-duotone' },
           { id: 'ai-convo', label: 'AI Convo', icon: 'solar:chat-round-bold-duotone' },
         ],
       },
       {
         section: 'footer',
         items: [
-          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'lucide:chart-bar' },
-          { id: 'ma-kich-hoat', label: 'Mã kích hoạt', icon: 'mynaui:hash-circle' },
+          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'solar:chart-2-bold-duotone' },
+          { id: 'ma-kich-hoat', label: 'Mã kích hoạt', icon: 'solar:hashtag-circle-bold-duotone' },
           { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
         ],
       },
@@ -55,9 +59,21 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
         items: [
           { id: 'trang-chu', label: 'Trang chủ', icon: 'solar:home-2-bold-duotone' },
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
-          { id: 'lop-truc-tuyen', label: 'Lớp học trực tuyến', icon: 'lucide:video' },
-          { id: 'xay-dung-hoc-lieu', label: 'Xây dựng học liệu số', icon: 'lucide:sticky-notes' },
-          { id: 'kiem-tra', label: 'Kiểm tra, đánh giá', icon: 'lucide:clipboard-check' },
+          {
+            id: 'lop-truc-tuyen',
+            label: 'Lớp học trực tuyến',
+            icon: 'solar:videocamera-bold-duotone',
+          },
+          {
+            id: 'xay-dung-hoc-lieu',
+            label: 'Xây dựng học liệu số',
+            icon: 'solar:notes-bold-duotone',
+          },
+          {
+            id: 'kiem-tra',
+            label: 'Kiểm tra, đánh giá',
+            icon: 'solar:clipboard-check-bold-duotone',
+          },
           { id: 'chuyen-mon', label: 'Quản lý chuyên môn', icon: 'solar:medal-star-bold-duotone' },
           {
             id: 'lop-chu-nhiem',
@@ -70,8 +86,12 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
       {
         section: 'footer',
         items: [
-          { id: 'bao-cao', label: 'Báo cáo, Thống kê', icon: 'lucide:chart-pie' },
-          { id: 'thanh-toan', label: 'Theo dõi thanh toán', icon: 'lucide:clipboard-list' },
+          { id: 'bao-cao', label: 'Báo cáo, Thống kê', icon: 'solar:pie-chart-bold-duotone' },
+          {
+            id: 'thanh-toan',
+            label: 'Theo dõi thanh toán',
+            icon: 'solar:clipboard-list-bold-duotone',
+          },
           { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
         ],
       },
@@ -84,19 +104,19 @@ export const NAV_MENUS: Record<UserRole, AppNavConfig> = {
       {
         section: 'main',
         items: [
-          { id: 'ket-qua', label: 'Kết quả học tập', icon: 'lucide:chart-bar' },
-          { id: 'hoat-dong', label: 'Hoạt động', icon: 'lucide:clipboard-list' },
-          { id: 'tien-do', label: 'Tiến độ hoạt động', icon: 'lucide:chart-pie' },
-          { id: 'ket-qua-lop', label: 'Kết quả trên lớp', icon: 'lucide:sticky-notes' },
-          { id: 'ket-qua-tu-hoc', label: 'Kết quả tự học', icon: 'lucide:lightbulb' },
-          { id: 'plus', label: 'Ôn luyện Plus', icon: 'lucide:crown' },
+          { id: 'ket-qua', label: 'Kết quả học tập', icon: 'solar:chart-2-bold-duotone' },
+          { id: 'hoat-dong', label: 'Hoạt động', icon: 'solar:clipboard-list-bold-duotone' },
+          { id: 'tien-do', label: 'Tiến độ hoạt động', icon: 'solar:pie-chart-bold-duotone' },
+          { id: 'ket-qua-lop', label: 'Kết quả trên lớp', icon: 'solar:notes-bold-duotone' },
+          { id: 'ket-qua-tu-hoc', label: 'Kết quả tự học', icon: 'solar:lightbulb-bold-duotone' },
+          { id: 'plus', label: 'Ôn luyện Plus', icon: 'solar:crown-star-bold-duotone' },
         ],
       },
       {
         section: 'footer',
         items: [
-          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'lucide:chart-bar' },
-          { id: 'ma-kich-hoat', label: 'Mã kích hoạt', icon: 'mynaui:hash-circle' },
+          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'solar:chart-2-bold-duotone' },
+          { id: 'ma-kich-hoat', label: 'Mã kích hoạt', icon: 'solar:hashtag-circle-bold-duotone' },
           { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
         ],
       },

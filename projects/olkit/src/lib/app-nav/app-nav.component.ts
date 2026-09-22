@@ -91,6 +91,17 @@ export class OlAppNav {
   /** Phát khi bấm thẻ tài khoản — nơi dùng mở menu đổi tài khoản, đăng xuất. */
   readonly userClick = output<void>();
 
+  /**
+   * Hiện thanh kéo (rail) ở mép phải để thu gọn / mở lại.
+   *
+   * Tắt mặc định vì nó chỉ hợp khi menu đứng cạnh nội dung trong một layout
+   * thật. Dùng menu rời (như trang docs) thì thanh này lơ lửng vô nghĩa.
+   */
+  readonly showRail = input<boolean>(false);
+
+  /** Chữ trên tooltip của thanh kéo, đổi theo trạng thái. */
+  readonly railLabel = computed(() => (this.collapsed() ? 'Mở rộng' : 'Thu gọn'));
+
   /** Mục của phần trên. */
   readonly mainItems = computed<AppNavItem[]>(() =>
     this.config()
@@ -124,8 +135,15 @@ export class OlAppNav {
    * tính thì cái sau thắng, cái trước mất im lặng.
    */
   itemClasses(item: AppNavItem): string {
+    /**
+     * `rounded-md` = 12px theo Figma `ol-app-sidebar-item` (#5301:338).
+     *
+     * KHÔNG dùng `rounded-xl`: trong thang này `--radius-xl` là **24px**, gấp
+     * đôi thiết kế — đo trên trình duyệt thấy mục bo 24px. Đúng cái bẫy đã ghi
+     * trong CLAUDE.md cho `ol-sidebar-item`.
+     */
     const base =
-      'flex h-11 items-center gap-2 rounded-xl p-2.5 text-base transition-colors ol-app-nav-item';
+      'flex h-11 items-center gap-2 rounded-md p-2.5 text-base transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     const active = this.activeId() === item.id;

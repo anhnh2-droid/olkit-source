@@ -21,6 +21,11 @@ export const DEMO_ROUTES: Routes = [
     loadComponent: () => import('./login/login-demo.component').then((m) => m.LoginDemoComponent),
   },
   {
+    path: 'layout',
+    loadComponent: () =>
+      import('./layout/layout-demo.component').then((m) => m.LayoutDemoComponent),
+  },
+  {
     path: 'app-nav',
     loadComponent: () =>
       import('./app-nav/app-nav-demo.component').then((m) => m.AppNavDemoComponent),

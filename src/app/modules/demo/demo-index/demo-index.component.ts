@@ -66,6 +66,14 @@ export class DemoIndexComponent {
       description: 'Thanh điều hướng, thanh trên — bộ khung mọi màn dùng chung.',
       screens: [
         {
+          name: 'Layout app đầy đủ',
+          description:
+            'Khung ba vùng: menu cố định bên trái, thanh trên dính đỉnh, nội dung cuộn. Thu gọn bằng thanh kéo ở mép menu.',
+          path: '/demo/layout',
+          status: 'done',
+          icon: 'lucide:layout-dashboard',
+        },
+        {
           name: 'Menu điều hướng',
           description:
             'Sáu biến thể Figma (3 quyền × 2 trạng thái) dựng bằng một component, dữ liệu truyền từ ngoài.',

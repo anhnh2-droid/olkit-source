@@ -20,7 +20,7 @@
   phần dưới dính đáy, khoảng trống ở giữa.
 -->
 <nav
-  class="flex h-full flex-col justify-between overflow-hidden rounded-2xl pt-6 transition-[width] duration-200"
+  class="relative flex h-full flex-col justify-between rounded-2xl pt-6 transition-[width] duration-200"
   style="
     background-image: linear-gradient(
       164.52deg,
@@ -31,8 +31,62 @@
   [style.width]="navWidth()"
   [attr.aria-label]="'Menu điều hướng'"
 >
+  <!--
+    THANH KÉO (rail) — thu gọn / mở lại bằng một cú bấm ở mép phải.
+
+    Dựng theo đúng hành vi mẫu người dùng đưa:
+
+      · hai vạch dọc 8×2px, bo hai đầu ngoài
+      · hover thì xoay ±40° thành hình mũi tên, và đậm lên
+      · tooltip trượt từ trái sang, chỉ hiện khi hover
+      · vùng bấm rộng 28px dù vạch chỉ 2px — ngón tay và chuột cần chỗ
+
+    Đặt TRONG `<nav>` với `absolute` chứ không `fixed` như mẫu: `fixed` neo
+    theo màn hình nên menu đặt ở đâu nó cũng nhảy về mép trái. `absolute` bám
+    đúng mép phải của chính menu, và `group/rail` cho hover đi xuyên xuống hai
+    vạch con.
+
+    `hidden md:flex`: dưới 768px menu thường chuyển sang dạng ngăn kéo, thanh
+    kéo không còn nghĩa.
+  -->
+  @if (showRail()) {
+    <button
+      type="button"
+      class="group/rail absolute end-0 top-1/2 z-20 hidden h-12 w-7 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-white/60 md:flex"
+      [attr.aria-label]="railLabel() + ' menu'"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="toggle()"
+    >
+      <span class="flex flex-col items-center">
+        <span
+          aria-hidden="true"
+          class="block h-2 w-0.5 origin-bottom rounded-t-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:rotate-[40deg] group-hover/rail:bg-white/70"
+        ></span>
+        <span
+          aria-hidden="true"
+          class="block h-2 w-0.5 origin-top rounded-b-full bg-white/40 transition-all duration-100 ease-linear group-hover/rail:-rotate-[40deg] group-hover/rail:bg-white/70"
+        ></span>
+      </span>
+
+      <!--
+        Tooltip tự dựng, không dùng `olTooltip`: directive đó treo panel ra
+        `.ol-overlay-container` nên không chạy được hiệu ứng trượt gắn với
+        `group-hover` của chính nút.
+      -->
+      <span
+        class="pointer-events-none absolute start-full -ms-1 -translate-x-0.5 whitespace-nowrap rounded-md border border-default bg-heading px-2 py-0.5 text-xs font-medium text-white opacity-0 shadow-xs transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+      >
+        {{ railLabel() }}
+      </span>
+    </button>
+  }
   <!-- ── Phần trên: logo + menu chính ───────────────────────────────── -->
-  <div class="flex flex-col gap-7 overflow-hidden px-5">
+  <!--
+    `overflow-hidden` đặt ở VÙNG CON, không ở `<nav>`: `<nav>` phải cho tooltip
+    của thanh kéo tràn ra ngoài mép, nhưng nội dung vẫn cần bị cắt theo bo góc
+    24px — nhãn dài ở bề rộng 70px sẽ thò ra khỏi khung bo.
+  -->
+  <div class="flex flex-col gap-7 overflow-hidden rounded-t-2xl px-5">
     <div class="flex items-center justify-center">
       @if (logoSrc()) {
         <img [src]="logoSrc()" alt="Ôn Luyện" class="h-10 w-auto max-w-full object-contain" />
@@ -64,7 +118,7 @@
   </div>
 
   <!-- ── Phần dưới: menu phụ + thẻ tài khoản ────────────────────────── -->
-  <div class="flex flex-col gap-[7px] overflow-hidden px-5 pb-5">
+  <div class="flex flex-col gap-[7px] overflow-hidden rounded-b-2xl px-5 pb-5">
     @if (showDivider()) {
       <!-- `aria-hidden`: đường kẻ là dấu hiệu nhìn, trình đọc màn hình không cần -->
       <div class="h-px w-full bg-white/60" aria-hidden="true"></div>
@@ -84,7 +138,7 @@
     @if (config().user; as user) {
       <button
         type="button"
-        class="mt-[30px] flex w-full cursor-pointer items-center gap-2 rounded-xl p-1 text-start transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]"
+        class="mt-[30px] flex w-full cursor-pointer items-center gap-2 rounded-md p-1 text-start transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]"
         (click)="userClick.emit()"
       >
         <ol-avatar

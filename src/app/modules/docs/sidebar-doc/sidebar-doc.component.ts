@@ -63,18 +63,22 @@ export class SidebarDocComponent {
         section: 'main',
         items: [
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
-          { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'lucide:sticky-notes' },
-          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'lucide:calendar' },
-          { id: 'lop-truc-tuyen', label: 'Lớp học trực tuyến', icon: 'lucide:video' },
-          { id: 'tu-hoc', label: 'Tự học', icon: 'lucide:lightbulb' },
-          { id: 'plus', label: 'Ôn luyện Plus', icon: 'lucide:crown' },
-          { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'lucide:trophy' },
+          { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'solar:notes-bold-duotone' },
+          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'solar:calendar-bold-duotone' },
+          {
+            id: 'lop-truc-tuyen',
+            label: 'Lớp học trực tuyến',
+            icon: 'solar:videocamera-bold-duotone',
+          },
+          { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
+          { id: 'plus', label: 'Ôn luyện Plus', icon: 'solar:crown-star-bold-duotone' },
+          { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'solar:cup-star-bold-duotone' },
         ],
       },
       {
         section: 'footer',
         items: [
-          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'lucide:chart-bar' },
+          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'solar:chart-2-bold-duotone' },
           { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
         ],
       },
@@ -113,7 +117,7 @@ export class ViDuComponent {
         section: 'main',
         items: [
           { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
-          { id: 'tu-hoc', label: 'Tự học', icon: 'lucide:lightbulb' },
+          { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
         ],
       },
       {
@@ -159,6 +163,13 @@ export class ViDuComponent {
       default: "''",
       description:
         'Ảnh logo. Bỏ trống thì dựng chữ Ônluyện; ở trạng thái thu gọn rút còn ÔL vì logo đầy đủ rộng 155px không lọt khung 70px.',
+    },
+    {
+      name: 'showRail',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Hiện thanh kéo ở mép phải để thu gọn / mở lại: hai vạch dọc xoay ±40° khi rê chuột, kèm tooltip trượt ra. Tắt mặc định vì nó chỉ hợp khi menu đứng cạnh nội dung trong một layout thật — menu rời thì thanh này lơ lửng vô nghĩa. Tự ẩn dưới 768px.',
     },
     {
       name: 'width / collapsedWidth',

@@ -24,14 +24,14 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
       {
         section: 'main',
         items: [
-          { id: 'a', label: 'Mục A', icon: 'lucide:crown' },
-          { id: 'b', label: 'Mục B', icon: 'lucide:calendar' },
-          { id: 'c', label: 'Mục C', icon: 'lucide:video', disabled: true },
+          { id: 'a', label: 'Mục A', icon: 'solar:crown-star-bold-duotone' },
+          { id: 'b', label: 'Mục B', icon: 'solar:calendar-bold-duotone' },
+          { id: 'c', label: 'Mục C', icon: 'solar:videocamera-bold-duotone', disabled: true },
         ],
       },
       {
         section: 'footer',
-        items: [{ id: 'z', label: 'Mục Z', icon: 'lucide:trophy' }],
+        items: [{ id: 'z', label: 'Mục Z', icon: 'solar:cup-star-bold-duotone' }],
       },
     ],
     user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
@@ -68,8 +68,14 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
   it('tách vùng theo section chứ không theo thứ tự mảng', () => {
     fixture.componentRef.setInput('config', {
       groups: [
-        { section: 'footer', items: [{ id: 'z', label: 'Z', icon: 'lucide:trophy' }] },
-        { section: 'main', items: [{ id: 'a', label: 'A', icon: 'lucide:crown' }] },
+        {
+          section: 'footer',
+          items: [{ id: 'z', label: 'Z', icon: 'solar:cup-star-bold-duotone' }],
+        },
+        {
+          section: 'main',
+          items: [{ id: 'a', label: 'A', icon: 'solar:crown-star-bold-duotone' }],
+        },
       ],
     } satisfies AppNavConfig);
     fixture.detectChanges();
@@ -169,12 +175,87 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
     });
   });
 
+  /**
+   * Thanh kéo — dựng theo mẫu người dùng đưa: hai vạch dọc xoay ±40° khi hover,
+   * tooltip trượt ra.
+   *
+   * Đo trên Chrome: vùng bấm 28×48px, hai vạch 2×8px bo nửa ngoài, nằm giữa
+   * chiều dọc, sát mép phải menu, tooltip `opacity: 0` chờ hover.
+   */
+  describe('thanh kéo (rail)', () => {
+    const rail = () => el().querySelector('button[aria-expanded]');
+
+    it('tắt mặc định — menu rời thì thanh này lơ lửng vô nghĩa', () => {
+      expect(rail()).toBeNull();
+    });
+
+    it('bật thì có nút, mang aria-expanded theo trạng thái', () => {
+      fixture.componentRef.setInput('showRail', true);
+      fixture.detectChanges();
+
+      expect(rail(), 'đối chứng dương: nút phải xuất hiện').toBeTruthy();
+      expect(rail()!.getAttribute('aria-expanded')).toBe('true');
+
+      component.collapsed.set(true);
+      fixture.detectChanges();
+      expect(rail()!.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('bấm thì đảo trạng thái thu gọn', () => {
+      fixture.componentRef.setInput('showRail', true);
+      fixture.detectChanges();
+
+      expect(component.collapsed()).toBe(false);
+      (rail() as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(component.collapsed()).toBe(true);
+    });
+
+    /** Nhãn đổi theo trạng thái, không phải một chữ cố định. */
+    it('nhãn và tên trợ năng đổi theo trạng thái', () => {
+      fixture.componentRef.setInput('showRail', true);
+      fixture.detectChanges();
+      expect(component.railLabel()).toBe('Thu gọn');
+      expect(rail()!.getAttribute('aria-label')).toBe('Thu gọn menu');
+
+      component.collapsed.set(true);
+      fixture.detectChanges();
+      expect(component.railLabel()).toBe('Mở rộng');
+      expect(rail()!.getAttribute('aria-label')).toBe('Mở rộng menu');
+    });
+
+    /** Hai vạch là dấu hiệu NHÌN — trình đọc màn hình không cần đọc. */
+    it('hai vạch mang aria-hidden', () => {
+      fixture.componentRef.setInput('showRail', true);
+      fixture.detectChanges();
+      const vach = rail()!.querySelectorAll('span[aria-hidden="true"]');
+      expect(vach.length).toBe(2);
+    });
+  });
+
+  /**
+   * Bo góc mục: 12px theo Figma #5301:338.
+   *
+   * `rounded-xl` trong thang này là **24px**, gấp đôi thiết kế — đo trên trình
+   * duyệt thấy mục bo 24px trước khi sửa. Cùng bẫy đã ghi cho `ol-sidebar-item`.
+   */
+  it('mục bo 12px (rounded-md), KHÔNG phải rounded-xl 24px', () => {
+    const cls = items().map((e) => e.className);
+    expect(cls[0]).toContain('rounded-md');
+    expect(cls[0]).not.toContain('rounded-xl');
+  });
+
   /** Đường kẻ chỉ vẽ khi phần dưới có mục — không thì thừa một vạch. */
   it('không có mục phụ thì không vẽ đường kẻ', () => {
     expect(component.showDivider()).toBe(true);
 
     fixture.componentRef.setInput('config', {
-      groups: [{ section: 'main', items: [{ id: 'a', label: 'A', icon: 'lucide:crown' }] }],
+      groups: [
+        {
+          section: 'main',
+          items: [{ id: 'a', label: 'A', icon: 'solar:crown-star-bold-duotone' }],
+        },
+      ],
     } satisfies AppNavConfig);
     fixture.detectChanges();
     expect(component.showDivider()).toBe(false);
