@@ -108,4 +108,53 @@ describe('OlSidebarItem — class trạng thái', () => {
     expect([...itemEl.classList]).toContain('rounded-md');
     expect([...itemEl.classList]).not.toContain('rounded-xl');
   });
+
+  /**
+   * Hover KHÔNG được xoá trạng thái active.
+   *
+   * `:hover` tính như một class, nên `hover:bg-neutral-secondary-medium` đạt
+   * độ đặc hiệu (0,2,0) và thắng `bg-brand` (0,1,0) của mục active — thắng
+   * bất kể thứ tự luật, nên đảo vị trí trong chuỗi class KHÔNG sửa được. Hậu
+   * quả: di chuột vào mục đang mở thì nền đặc brand bị thay bằng xám nhạt.
+   *
+   * Cách chặn: `not-[.active]:hover:` cho nhánh thường và
+   * `[&.active]:hover:bg-brand-strong` cho nhánh active.
+   *
+   * ## Vì sao kiểm CLASS chứ không kiểm màu
+   *
+   * jsdom không tính CSS của Tailwind nên `getComputedStyle` ở đây luôn trả
+   * màu rỗng. Màu thật đã đo trên Chrome bằng hover thật:
+   *
+   *   sáng — active thường #2B4182, active hover **#203165** (đậm hơn)
+   *   tối  — active thường #5168AC, active hover **#2B4182**, tương phản 9,63
+   *   mục thường hover vẫn #F9FAFB như cũ, không đổi hành vi
+   */
+  describe('hover không nuốt trạng thái active', () => {
+    it('hover nền xám bị chặn bởi not-[.active]', () => {
+      const cls = classes();
+      // đối chứng dương: phải tìm được class hover, nếu không là chọn nhầm thẻ
+      const hoverBg = cls.filter((c) => c.includes('hover:bg-'));
+      expect(hoverBg.length).toBeGreaterThan(0);
+      // nền xám CHỈ được gắn kèm not-[.active]
+      expect(cls).toContain('not-[.active]:hover:bg-neutral-secondary-medium');
+      expect(cls).not.toContain('hover:bg-neutral-secondary-medium');
+    });
+
+    it('mục active có hover riêng, đậm hơn', () => {
+      expect(classes()).toContain('[&.active]:hover:bg-brand-strong');
+    });
+
+    /**
+     * `active()` phải gắn luôn class `.active` — nếu không, hai selector trên
+     * chỉ bắt được nhánh `routerLinkActive` (class do router gắn lúc chạy),
+     * còn nhánh truyền input sẽ rơi về hover xám.
+     */
+    it('active() gắn class .active để hai selector trên bắt được', () => {
+      setInputs({ active: true });
+      expect(classes()).toContain('active');
+
+      setInputs({ active: false });
+      expect(classes()).not.toContain('active');
+    });
+  });
 });

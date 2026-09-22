@@ -94,4 +94,27 @@ describe('OlNavbarItem — class trạng thái', () => {
       }
     }
   });
+
+  /**
+   * Cùng lỗi với `ol-sidebar-item`: `:hover` tính như một class nên
+   * `hover:bg-neutral-secondary-medium` (0,2,0) thắng `bg-brand` (0,1,0), di
+   * chuột vào mục đang mở là nền đặc brand bị thay bằng xám nhạt. Xem chú
+   * thích đầy đủ trong `sidebar-item.component.spec.ts`.
+   */
+  describe('hover không nuốt trạng thái active', () => {
+    it('hover nền xám bị chặn bởi not-[.active]', () => {
+      // đối chứng dương: phải tìm được class hover, nếu không là chọn nhầm thẻ
+      expect(classes().filter((c) => c.includes('hover:bg-')).length).toBeGreaterThan(0);
+      expect(classes()).toContain('not-[.active]:hover:bg-neutral-secondary-medium');
+      expect(classes()).not.toContain('hover:bg-neutral-secondary-medium');
+    });
+
+    it('mục active có hover riêng, đậm hơn; active() gắn class .active', () => {
+      expect(classes()).toContain('[&.active]:hover:bg-brand-strong');
+      setInputs({ active: true });
+      expect(classes()).toContain('active');
+      setInputs({ active: false });
+      expect(classes()).not.toContain('active');
+    });
+  });
 });
