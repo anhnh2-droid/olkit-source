@@ -39,7 +39,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'e2e-report' }]],
 
   use: {
-    baseURL: 'http://localhost:4200',
+    baseURL: 'http://localhost:4201',
     /** Chỉ giữ dấu vết của lần thử lại — tránh phình thư mục. */
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -55,12 +55,22 @@ export default defineConfig({
   /**
    * Tự dựng dev server nếu chưa chạy.
    *
-   * `reuseExistingServer` bật khi chạy tay: cổng 4200 thường đã có sẵn, dựng
-   * lại mất gần một phút. Trên CI thì luôn dựng mới cho sạch.
+   * Cổng **4201**, không phải 4200: `angular.json` khai `serve.options.port:
+   * 4201`, nên `ng serve` luôn mở ở đó.
+   *
+   * File này viết 4200 nên `webServer` tự dựng rồi chờ sai cổng, hết 180s và
+   * báo "Timed out waiting from config.webServer". Nó CHỈ chạy được khi tình
+   * cờ đã có sẵn một server ở 4200 để `reuseExistingServer` dùng lại — đúng
+   * tình huống lúc viết bộ rà, nên lỗi lọt qua.
+   *
+   * Sửa ở đây chứ không đổi `angular.json` vì 4201 là cổng dự án đã chọn.
+   *
+   * `reuseExistingServer` bật khi chạy tay: dựng lại mất gần một phút. Trên CI
+   * thì luôn dựng mới cho sạch.
    */
   webServer: {
     command: 'npm start',
-    url: 'http://localhost:4200',
+    url: 'http://localhost:4201',
     reuseExistingServer: !process.env['CI'],
     timeout: 180_000,
   },
