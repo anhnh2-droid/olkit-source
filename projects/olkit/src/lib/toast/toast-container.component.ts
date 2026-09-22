@@ -18,13 +18,29 @@ import { ToastPosition } from './toast.interface';
    * `toast-onpush.spec.ts` khoá lại ca này.
    */
   changeDetection: ChangeDetectionStrategy.OnPush,
+  /**
+   * `@if` quanh mỗi vùng: KHÔNG render `<div>` khi vùng đó không có toast.
+   *
+   * Trước đây sáu `<div>` vị trí luôn tồn tại. Chúng có `p-4`, nên một vùng
+   * rỗng vẫn là hộp **32×32** `fixed` ở đúng vị trí của nó, và `:host > div`
+   * đặt `pointer-events: auto` cho nó — tức một ô vô hình hứng chuột.
+   *
+   * Đo ở 375×812 trên `/demo/layout`: vùng `bottom-center` rỗng đè lên ô giữa
+   * của navbar đáy, `elementFromPoint` tại tâm ô "Lịch học" trả về chính cái
+   * div toast, ô đó bấm không ăn. Không có toast nào hiện nên nhìn màn hình
+   * không thấy gì bất thường.
+   */
   template: `
     @for (position of positions; track position) {
-      <div [class]="getContainerClasses(position)">
-        @for (toast of getToastsByPosition(position); track toast.id) {
-          <ol-toast [config]="toast" (dismiss)="toastService.dismiss(toast.id)" />
+      @if (getToastsByPosition(position); as toasts) {
+        @if (toasts.length > 0) {
+          <div [class]="getContainerClasses(position)">
+            @for (toast of toasts; track toast.id) {
+              <ol-toast [config]="toast" (dismiss)="toastService.dismiss(toast.id)" />
+            }
+          </div>
         }
-      </div>
+      }
     }
   `,
   styles: [
