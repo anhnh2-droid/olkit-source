@@ -71,7 +71,15 @@ describe('OlSelect — appendTo thoát stacking context và overflow', () => {
     const p = panel();
     expect(p).toBeTruthy();
     expect(f.nativeElement.contains(p)).toBe(true);
-    expect(document.querySelector('.ol-overlay-container')).toBeNull();
+    /**
+     * Kiểm container KHÔNG CHỨA panel này, chứ không kiểm container vắng mặt.
+     *
+     * `OlOverlayContainer` nay dùng lại container đã có trong DOM (sửa để
+     * container không chồng chất qua các `TestBed`), nên một test chạy trước
+     * có thể đã tạo nó. Mong nó `null` là neo vào thứ không còn đúng — đo
+     * được: test này đỏ 1 trên 3 lần chạy, tuỳ thứ tự file.
+     */
+    expect(document.querySelector('.ol-overlay-container')?.contains(p) ?? false).toBe(false);
   });
 
   it('BẬT appendTo thì panel ra khỏi component, vào container trên body', () => {

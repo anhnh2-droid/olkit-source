@@ -41,9 +41,26 @@ export class OlOverlayContainer {
    */
   private currentZ = 1000;
 
-  /** Container chung, tạo một lần rồi dùng lại. */
+  /**
+   * Container chung, tạo một lần rồi dùng lại.
+   *
+   * Tìm trong DOM trước khi tạo mới. Service khai `providedIn: 'root'` nên mỗi
+   * injector dựng một instance với `host = null` — trong ứng dụng thật chỉ có
+   * một injector, nhưng mỗi `TestBed` là một cái. Không tìm lại thì container
+   * chồng chất: đo được 4 test `select-append-to.spec.ts` đỏ 1 trên 3 lần
+   * chạy, vì chúng giả định CHỈ MỘT container.
+   *
+   * Dùng lại cũng đúng hơn về mặt hành vi: hai instance service không nên vẽ
+   * ra hai lớp phủ chồng nhau.
+   */
   getContainer(): HTMLElement {
     if (this.host && this.host.isConnected) return this.host;
+
+    const existing = this.doc.querySelector<HTMLElement>('.ol-overlay-container');
+    if (existing?.isConnected) {
+      this.host = existing;
+      return existing;
+    }
 
     const el = this.doc.createElement('div');
     el.className = 'ol-overlay-container';

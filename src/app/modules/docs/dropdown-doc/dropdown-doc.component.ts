@@ -99,10 +99,10 @@ export class DropdownDocComponent {
     {
       name: 'appendTo',
       type: 'select',
-      options: ['', 'body'],
-      value: '',
-      default: '',
-      hint: "Đặt 'body' khi component nằm trong modal/drawer có overflow:hidden",
+      options: ['body', ''],
+      value: 'body',
+      default: 'body',
+      hint: "Mặc định 'body' — lớp nổi treo ra ngoài nên không bị khung cắt. Để rỗng để giữ trong cây DOM của component.",
     },
   ];
 
