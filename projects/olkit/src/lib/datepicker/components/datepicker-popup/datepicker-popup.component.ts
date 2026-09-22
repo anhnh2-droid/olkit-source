@@ -94,6 +94,21 @@ export class OlDatepickerPopup {
     this.inline() ? '' : 'max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain',
   );
 
+  /**
+   * Trần cho KHỐI LỊCH, để footer ghim lại còn vùng ngày cuộn.
+   *
+   * `wrapperClasses` đặt trần cho cả popup nên footer cuộn theo — đo
+   * /datepicker ở 1278px: footer cao 49px, đáy ở 383 trong khung 350, tràn
+   * 33px, nút "Xác nhận" phải cuộn mới thấy. Trần đặt thêm ở đây cho khối chứa
+   * `[lịch + footer]`, còn `overflow` nằm ở riêng vùng lịch bên trong.
+   *
+   * Trừ đi `p-3.5`/`sm:p-5` của wrapper: dùng `calc` thay số cứng vì đệm đổi
+   * theo breakpoint.
+   */
+  readonly calendarBlockClasses = computed(() =>
+    this.inline() ? '' : 'max-h-[calc(var(--ol-dp-max-height,85svh)-2rem)] min-h-0',
+  );
+
   readonly showTwoMonths = computed(
     () => this.dualMonth() && this.screenWidth() >= OlDatepickerPopup.MIN_WIDTH_TWO_MONTHS,
   );

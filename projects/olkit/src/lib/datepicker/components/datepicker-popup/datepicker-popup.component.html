@@ -43,7 +43,19 @@
   <!-- Calendar Content -->
   @if (showTwoMonths() && state.viewMode() === 'day') {
     <!-- Dual-Month (Stacked vertically on mobile/tablet or narrow containers, side-by-side on wide containers) -->
-    <div class="flex flex-col w-full">
+    <!--
+      `md:w-auto` chứ KHÔNG để `w-full` trần: cha là `flex-wrap`, nên `w-full`
+      buộc khối lịch chiếm trọn dòng và bị đẩy XUỐNG DƯỚI cột preset thay vì
+      nằm cạnh. Đo /datepicker ở 1278px (range picker, dualMonth + 4 preset):
+      preset ở y=21 cao 152px rộng 130px, khối lịch ở **y=173** — xuống dòng,
+      để trống 544px bên phải. Popup cần 554px trong khi chỗ trống hai phía
+      chỉ 358px, nên `max-height` cắt mất hàng ngày cuối và footer.
+
+      Giữ `w-full` ở màn hẹp: dưới `md` cột preset là hàng NGANG trên cùng
+      (`flex-row` + `border-b`), lúc đó khối lịch phải chiếm trọn dòng dưới.
+      Breakpoint khớp đúng chỗ preset đổi chiều.
+    -->
+    <div class="flex flex-col w-full md:w-auto {{ calendarBlockClasses() }}">
       <!--
         `flex-wrap` chứ KHÔNG phải `sm:flex-row`: hai lịch mỗi cái `w-63` (252px)
         cứng, nên xếp ngang cần tối thiểu ~560px kể cả đệm. `sm:` bật từ 640px —
@@ -54,7 +66,20 @@
         Breakpoint đo BỀ RỘNG MÀN, không đo chỗ còn lại cho component. `flex-wrap`
         đo chỗ thật: đủ thì nằm ngang, không đủ thì tự xuống dòng.
       -->
-      <div class="flex flex-wrap items-start justify-center gap-4 sm:gap-6">
+      <!--
+        Vùng LỊCH cuộn riêng, footer ở NGOÀI vùng này nên luôn thấy.
+
+        Trước đây trần + `overflow-y-auto` áp cho cả wrapper ngoài, nên footer
+        cuộn theo: đo /datepicker ở 1278px (dualMonth + 4 preset), nội dung cần
+        402px mà chỗ trống hai phía chỉ 358px — footer cao 49px có đáy ở 383
+        trong khung 350, **tràn 33px**. Nút "Xác nhận" phải cuộn mới thấy.
+
+        `min-h-0` là bắt buộc: con của flex mặc định `min-height: auto`, không
+        co nhỏ hơn nội dung nên `overflow-y-auto` không bao giờ kích hoạt.
+      -->
+      <div
+        class="flex flex-wrap items-start justify-center gap-4 sm:gap-6 min-h-0 overflow-y-auto overscroll-contain"
+      >
         <!-- Month 1 (Left / Top) -->
         <div class="flex flex-col w-63 max-w-full">
           <div

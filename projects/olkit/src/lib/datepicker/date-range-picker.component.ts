@@ -218,6 +218,49 @@ export class OlDateRangePicker implements ControlValueAccessor {
     }
   });
 
+  /**
+   * Cỡ cho biến thể `joined` — khung bọc mang viền, hai input bên trong trong
+   * suốt. Phải tách khỏi `inputSizeClasses()`: ở đây chiều cao thuộc về KHUNG,
+   * không thuộc về input.
+   *
+   * Trước đây nhánh `joined` khoá cứng `text-sm py-2` nên `[size]` không có
+   * tác dụng gì. Đo /datepicker: `dual-inputs` ra 40px theo `h-10`, còn
+   * `joined` luôn **36px** ở mọi cỡ — suy từ `py-2` + cỡ chữ, không theo thang
+   * `h-*` của họ form. Đúng lỗi BUG-019 đã sửa cho `ol-datepicker`, sót lại ở
+   * nhánh này.
+   *
+   * Khung có `p-1` = 4px mỗi cạnh, nên input con lùi 8px để TỔNG chiều cao
+   * khớp thang: h-9 → h-7, h-10 → h-8, h-12 → h-10, h-13 → h-11.
+   */
+  readonly joinedWrapperClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'h-9';
+      case 'lg':
+        return 'h-12';
+      case 'xl':
+        return 'h-13';
+      case 'base':
+      default:
+        return 'h-10';
+    }
+  });
+
+  /** Input bên trong khung `joined` — trừ đi `p-1` của khung. */
+  readonly joinedInputClasses = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return 'h-7 text-xs';
+      case 'lg':
+        return 'h-10 text-base';
+      case 'xl':
+        return 'h-11 text-base';
+      case 'base':
+      default:
+        return 'h-8 text-sm';
+    }
+  });
+
   // ControlValueAccessor
   writeValue(val: DateRange | null): void {
     if (Array.isArray(val)) {

@@ -110,6 +110,7 @@
 
         <div
           class="flex items-center gap-2 bg-neutral-primary border border-default-medium rounded-md p-1 shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle focus-within:border-brand dark:focus-within:border-brand-subtle transition-all cursor-pointer"
+          [class]="joinedWrapperClasses()"
           (click)="togglePopup($event)"
         >
           <!-- Start Date Input -->
@@ -123,7 +124,8 @@
               (input)="onStartInputChange($any($event.target).value)"
               [placeholder]="startPlaceholder()"
               [disabled]="disabled()"
-              class="block w-full bg-transparent text-heading placeholder:text-body-subtle text-sm ps-9 py-2 pe-2 focus:outline-hidden cursor-pointer"
+              class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
+              [class]="joinedInputClasses()"
             />
           </div>
 
@@ -141,7 +143,8 @@
               (input)="onEndInputChange($any($event.target).value)"
               [placeholder]="endPlaceholder()"
               [disabled]="disabled()"
-              class="block w-full bg-transparent text-heading placeholder:text-body-subtle text-sm ps-9 py-2 pe-2 focus:outline-hidden cursor-pointer"
+              class="block w-full bg-transparent text-heading placeholder:text-body-subtle ps-9 pe-2 focus:outline-hidden cursor-pointer"
+              [class]="joinedInputClasses()"
             />
           </div>
 
