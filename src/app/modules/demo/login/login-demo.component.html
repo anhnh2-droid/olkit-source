@@ -1,0 +1,217 @@
+<!--
+  Màn đăng nhập SSO — bám bố cục bản gốc, ruột dùng component olkit.
+
+  Hai màu nền khai làm biến cục bộ ngay trên phần tử gốc của màn:
+
+    --demo-bg    #1e2e5c  nền xanh đậm phủ toàn màn
+    --demo-card  #5882c1  nền thẻ, phủ 30% alpha như bản gốc
+
+  KHÔNG đưa vào `primitives.css` vì chúng thuộc về màn này, không phải về
+  design system — trang nào khác dùng lại là sai. Đo bản gốc trên Chrome:
+  thẻ `rgba(88,130,193,0.3)` bo 20px rộng 480px.
+-->
+<div
+  class="flex min-h-screen flex-col items-center justify-center px-4 py-10"
+  style="--demo-bg: #1e2e5c; --demo-card: #5882c1; background-color: var(--demo-bg)"
+>
+  <!--
+    Bảng bật tắt trạng thái — CHỈ có ở bản demo, sản phẩm thật không có.
+    Đặt cố định góc phải để dev xem đủ ba ca mà không phải sửa mã.
+  -->
+  <div
+    class="fixed end-4 top-4 z-10 flex items-center gap-1.5 rounded-md bg-neutral-primary p-1.5 shadow-lg"
+  >
+    <span class="ps-1.5 text-xs font-medium text-body-subtle">Trạng thái:</span>
+    @for (s of stateLabels; track s.value) {
+      <ol-button
+        size="xs"
+        [color]="state() === s.value ? 'brand' : 'secondary'"
+        (btnClick)="setState(s.value)"
+      >
+        {{ s.label }}
+      </ol-button>
+    }
+    <a routerLink="/demo" class="ms-1">
+      <ol-button size="xs" color="ghost">
+        <ol-icon name="alt-arrow-left" size="xs" class="mr-1" />
+        <span>Danh sách</span>
+      </ol-button>
+    </a>
+  </div>
+
+  <!--
+    Thẻ chính: 480px, bo 20px — đúng số đo bản gốc.
+
+    `[&_label]:text-white` là BẮT BUỘC, không phải cho đẹp: `ol-input` và
+    `ol-select` vẽ nhãn bằng token `--text-heading`, vốn dành cho nền SÁNG.
+    Đo trên nền xanh này: `rgb(16,24,40)` cho tương phản **1,35** — chuẩn
+    WCAG AA cần ≥ 4,5, tức gần như không đọc được.
+
+    Đây là hệ quả của việc ghim nền ngoài thang token: component không biết
+    nền đã đổi. Ghi đè ở đây chứ không sửa thư viện.
+  -->
+  <div
+    class="w-full max-w-[480px] rounded-[20px] p-7 sm:p-8 [&_label]:text-white"
+    style="background-color: color-mix(in srgb, var(--demo-card) 30%, transparent)"
+  >
+    <!-- Logo và tên dịch vụ -->
+    <div class="text-center">
+      <div class="flex items-center justify-center gap-2.5">
+        <span class="text-2xl font-bold text-white">Ôn<span class="text-warning">luyện</span></span>
+      </div>
+
+      <p class="mt-3 text-sm font-semibold leading-snug text-white">
+        Đăng nhập vào <span class="text-warning">{{ serviceName }}</span>
+      </p>
+    </div>
+
+    <!-- Khối giới thiệu cổng xác thực -->
+    <div class="mt-5">
+      <ol-alert
+        type="info"
+        layout="complex"
+        variant="subtle"
+        icon="shield-check"
+        title="CỔNG XÁC THỰC TẬP TRUNG SSO-ONLUYEN"
+      >
+        <p class="text-xs leading-relaxed">
+          Hệ thống quản lý trường học và học tập số dành cho giáo viên và nhà trường.
+        </p>
+        <div class="mt-2 flex gap-4">
+          <a href="#" class="text-xs font-medium underline">Chính sách bảo mật</a>
+          <a href="#" class="text-xs font-medium underline">Điều khoản dịch vụ</a>
+        </div>
+      </ol-alert>
+    </div>
+
+    <!-- Báo lỗi: chỉ hiện ở trạng thái sai mật khẩu -->
+    @if (hasError()) {
+      <div class="mt-4">
+        <ol-alert type="danger" variant="subtle" title="Đăng nhập không thành công">
+          <p class="text-xs">Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng thử lại.</p>
+        </ol-alert>
+      </div>
+    }
+
+    <!-- Form -->
+    <form class="mt-5 space-y-4" (submit)="$event.preventDefault(); submit()">
+      <ol-select
+        label="Chọn loại tài khoản"
+        [options]="accountTypes"
+        [(value)]="accountType"
+        [searchable]="false"
+        [clearable]="false"
+        [disabled]="isLoading()"
+      />
+
+      <ol-input
+        label="Tên đăng nhập"
+        placeholder="Tên đăng nhập hoặc số điện thoại"
+        [(value)]="username"
+        [state]="fieldState()"
+        [disabled]="isLoading()"
+      />
+
+      <!--
+        Nút hiện/ẩn mật khẩu dựng bằng slot `[rightIcon]` có sẵn của `ol-input`.
+        `ol-input` KHÔNG có sẵn tính năng này — `type` chỉ truyền thẳng xuống
+        thẻ `<input>`. Cách này không phải sửa thư viện.
+      -->
+      <ol-input
+        label="Mật khẩu"
+        placeholder="Mật khẩu"
+        [type]="passwordType()"
+        [(value)]="password"
+        [state]="fieldState()"
+        [disabled]="isLoading()"
+        [rightIcon]="true"
+      >
+        <button
+          rightIcon
+          type="button"
+          class="cursor-pointer text-body-subtle transition-colors hover:text-heading"
+          [attr.aria-label]="passwordVisible() ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+          (click)="togglePassword()"
+        >
+          <ol-icon [name]="passwordVisible() ? 'eye-closed' : 'eye'" size="sm" />
+        </button>
+      </ol-input>
+
+      <div class="flex items-center justify-between gap-3">
+        <!--
+          `[&_span]:text-white` chứ không chỉ `[&_label]`: `ol-checkbox` vẽ
+          nhãn trong `<span>` bên trong `<label>`, nên luật nhắm `label` không
+          với tới chữ. Đo trên nền xanh: `rgb(16,24,40)` cho tương phản
+          **1,95** — dưới chuẩn AA 4,5.
+        -->
+        <ol-checkbox
+          class="[&_span]:text-white"
+          [(checked)]="rememberMe"
+          label="Ghi nhớ đăng nhập"
+          [disabled]="isLoading()"
+        />
+        <a href="#" class="text-sm font-medium text-warning hover:underline">Quên mật khẩu?</a>
+      </div>
+
+      <!--
+        Ba lớp ghi đè, mỗi lớp chữa một lỗi đo được:
+
+        1. `block w-full` + `[&>button]:w-full` — `class` đặt trên `ol-button`
+           rơi vào HOST, không xuống thẻ `<button>` thật bên trong. Đo: nút
+           rộng 517px trong thẻ 480px, **tràn 19px** ra ngoài mép thẻ.
+        2. `[&>button]:whitespace-normal` — `ol-button` khai
+           `whitespace-nowrap` vô điều kiện (`button.component.ts:197`) nên
+           nhãn dài này không xuống dòng được, chữ tràn khỏi viền vàng. Bản
+           gốc cho xuống hai dòng.
+        3. `[&>button]:h-auto [&>button]:py-3` — bỏ chiều cao cố định của cỡ
+           `l` (48px), nếu không hai dòng chữ vẫn bị ép trong một dòng cao.
+      -->
+      <ol-button
+        type="submit"
+        color="warning"
+        size="l"
+        class="block w-full [&>button]:h-auto [&>button]:w-full [&>button]:justify-center [&>button]:whitespace-normal [&>button]:py-3 [&>button]:leading-snug"
+        [loading]="isLoading()"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Đang đăng nhập...' : 'Đăng nhập vào ' + serviceName }}
+      </ol-button>
+
+      <a
+        href="#"
+        class="flex items-center justify-center gap-2 text-xs text-white/80 hover:text-white"
+      >
+        <ol-icon name="alt-arrow-left" size="xs" />
+        <span>Huỷ và quay lại {{ serviceName }}</span>
+      </a>
+    </form>
+
+    <!-- Lối đăng nhập ngoài -->
+    <div class="mt-6">
+      <p class="text-center text-xs font-medium text-white/70">--- hoặc ---</p>
+
+      <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+        @for (p of ssoProviders; track p.label) {
+          <ol-button
+            color="light"
+            size="base"
+            class="block w-full [&>button]:w-full [&>button]:justify-center"
+            [disabled]="isLoading()"
+          >
+            <!-- `leading-none` giữ chữ viết tắt trên một dòng trong ô 20px -->
+            <span
+              class="mr-2 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-brand-softer text-[9px] font-bold leading-none text-fg-brand"
+            >
+              {{ p.initials }}
+            </span>
+            <span class="whitespace-nowrap">{{ p.label }}</span>
+          </ol-button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-6 text-center text-xs text-white/70">
+    © {{ currentYear }} Bản quyền thuộc về Công ty TNHH Giáo dục Edmicro
+  </p>
+</div>

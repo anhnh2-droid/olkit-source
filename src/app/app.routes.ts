@@ -414,6 +414,21 @@ export const routes: Routes = [
       },
     ],
   },
+  /**
+   * Khu DEMO — NGOÀI `children` của `LayoutComponent`.
+   *
+   * Đặt ở cấp này nên các trang demo render thẳng vào `<router-outlet />` gốc,
+   * không có sidebar và header của docs. Cần vậy vì màn đăng nhập phải chiếm
+   * trọn màn như sản phẩm thật.
+   *
+   * Cố ý KHÔNG thêm vào sidebar ở `layout.ts`. `sidebar-matches-routes.spec.ts`
+   * gác hai chiều; chiều "route không lên sidebar" đặt ngưỡng ≤ 11, hiện mới 1
+   * (`dashboard`) nên vẫn dưới ngưỡng.
+   */
+  {
+    path: 'demo',
+    loadChildren: () => import('./modules/demo/demo.routes').then((m) => m.DEMO_ROUTES),
+  },
   {
     path: '**',
     redirectTo: 'dashboard',

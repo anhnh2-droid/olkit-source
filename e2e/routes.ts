@@ -20,5 +20,21 @@ export function loadRoutes(): string[] {
         `Bộ rà sẽ báo xanh giả nếu bỏ qua.`,
     );
   }
-  return [...new Set(paths)];
+
+  /**
+   * Route con của khu demo — đọc từ `demo.routes.ts`.
+   *
+   * `app.routes.ts` chỉ khai `path: 'demo'` với `loadChildren`, nên regex trên
+   * không thấy route con. Không đọc thêm thì `/demo/login` nằm ngoài bộ rà.
+   */
+  const demoSrc = readFileSync(join(process.cwd(), 'src/app/modules/demo/demo.routes.ts'), 'utf8');
+  const demoPaths = [...demoSrc.matchAll(/path:\s*'([^']*)'/g)]
+    .map((m) => m[1])
+    .map((p) => (p ? `demo/${p}` : 'demo'));
+
+  if (!demoPaths.includes('demo/login')) {
+    throw new Error('Không đọc được route con của khu demo — bộ rà sẽ bỏ sót /demo/login.');
+  }
+
+  return [...new Set([...paths.filter((p) => p !== 'demo'), ...demoPaths])];
 }
