@@ -1,3 +1,4 @@
+import { queryOverlay, queryAllOverlay } from '../../shared/testing/overlay-query';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -71,7 +72,7 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     document.querySelector('.ol-overlay-container')?.remove();
   });
 
-  const optionRows = () => [...el.querySelectorAll('[role=option]')] as HTMLElement[];
+  const optionRows = () => queryAllOverlay<HTMLElement>(el, '[role=option]');
   const triggerEl = () => el.querySelector('[role=combobox]') as HTMLElement;
 
   it('đối chứng dương: dựng được, mở ra đủ 4 mục', () => {
@@ -154,7 +155,8 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
 
   // ── 3. vị trí ô tìm ────────────────────────────────────────────────
   /** Ô tìm `inline` nằm TRONG ô đóng; `panel` nằm ngoài, ở lớp nổi. */
-  const searchInput = () => el.querySelector('input[type=text]') as HTMLInputElement | null;
+  /** Ô tìm nằm trong PANEL khi `searchPosition="panel"` — panel đã treo ra body. */
+  const searchInput = () => queryOverlay<HTMLInputElement>(el, 'input[type=text]');
 
   it("mặc định là 'inline' — ô tìm nằm trong ô đóng, giữ nguyên hành vi cũ", () => {
     expect(cmp.searchPosition()).toBe('inline');
@@ -176,7 +178,7 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     expect(triggerEl().contains(i), 'không còn trong ô đóng').toBe(false);
     // Một `<input>` nằm trong listbox là SAI ARIA — mọi con của listbox phải
     // là `option` hoặc `group`.
-    const lb = el.querySelector('[role=listbox]') as HTMLElement;
+    const lb = queryOverlay<HTMLElement>(el, '[role=listbox]') as HTMLElement;
     expect(lb.contains(i), 'không nằm trong listbox').toBe(false);
   });
 
@@ -200,7 +202,7 @@ describe('OlSelect — phần đầu mục và vị trí ô tìm', () => {
     cmp.mo();
     f.detectChanges();
 
-    const lb = el.querySelector('[role=listbox]') as HTMLElement;
+    const lb = queryOverlay<HTMLElement>(el, '[role=listbox]') as HTMLElement;
     const panelBox = lb.parentElement as HTMLElement;
     expect(panelBox.contains(searchInput()), 'hộp bọc chứa ô tìm').toBe(true);
     expect(panelBox.contains(lb), 'hộp bọc chứa listbox').toBe(true);

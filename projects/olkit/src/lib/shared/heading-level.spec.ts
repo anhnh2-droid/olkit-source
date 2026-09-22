@@ -1,3 +1,4 @@
+import { queryAllOverlay } from './testing/overlay-query';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 
@@ -100,8 +101,12 @@ describe('ol-button đặt được tên đọc được', () => {
  * Mặc định giữ NGUYÊN bậc đang chạy để không đổi giao diện hiện có.
  */
 describe('bậc tiêu đề — bảy component còn khoá cứng', () => {
+  /**
+   * Gộp host và overlay container: `ol-popover` có `appendTo` mặc định `'body'`
+   * nên tiêu đề của nó không còn nằm trong `f.nativeElement`.
+   */
   const headingTags = (el: HTMLElement): string[] =>
-    [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => h.tagName);
+    queryAllOverlay(el, 'h1,h2,h3,h4,h5,h6').map((h) => h.tagName);
 
   const expectHeadingLevel = async (
     Comp: unknown,

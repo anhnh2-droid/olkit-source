@@ -484,7 +484,7 @@ export class ExampleComponent {
     {
       name: 'appendTo',
       type: "input<'body' | null>",
-      default: 'null',
+      default: '"body"',
       description:
         "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
     },
@@ -585,7 +585,7 @@ export class ExampleComponent {
     {
       name: 'appendTo',
       type: "input<'body' | null>",
-      default: 'null',
+      default: '"body"',
       description:
         "Đặt 'body' để đẩy khung lịch ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
     },

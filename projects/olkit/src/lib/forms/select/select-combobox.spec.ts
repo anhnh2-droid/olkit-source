@@ -1,3 +1,8 @@
+import {
+  queryOverlay,
+  queryAllOverlay,
+  overlayTextContent,
+} from '../../shared/testing/overlay-query';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -84,23 +89,37 @@ describe('OlSelect — combobox', () => {
     cmp = f.debugElement.children[0].componentInstance as OlSelect;
   });
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    /**
+     * HUỶ component để nó tự gỡ panel khỏi `.ol-overlay-container`.
+     *
+     * Container là của cả phiên. Không huỷ thì panel của 43 test tích lại,
+     * `queryOverlay` lấy nhầm panel cũ. Đo: bỏ dòng này ra thì 8 đỏ thành 11.
+     * `clearOverlayContainer()` một mình KHÔNG đủ — nó xoá DOM nhưng component
+     * vẫn giữ hàm gỡ trỏ vào phần tử đã biến mất.
+     */
+    f?.destroy();
+    TestBed.resetTestingModule();
+  });
 
   const h = () => f.componentInstance;
   const on = () => f.detectChanges();
   const combo = () => el.querySelector('[role=combobox]') as HTMLElement;
-  const opts = () => [...el.querySelectorAll('[role=option]')] as HTMLElement[];
+  /** Mục và listbox nằm trong PANEL — `appendTo` mặc định đẩy nó ra body. */
+  const opts = () => queryAllOverlay<HTMLElement>(el, '[role=option]');
+  const listbox = () => queryOverlay<HTMLElement>(el, '[role=listbox]');
 
   describe('mở / đóng và ARIA', () => {
     it('đối chứng dương: dựng được combobox, đóng thì KHÔNG có listbox', () => {
       expect(combo()).toBeTruthy();
-      expect(el.querySelector('[role=listbox]')).toBeNull();
+      expect(listbox()).toBeNull();
     });
 
     it('bấm thì mở, hiện listbox đủ mục, phát opened', () => {
       combo().click();
       on();
-      expect(el.querySelector('[role=listbox]')).toBeTruthy();
+      expect(listbox()).toBeTruthy();
       expect(opts().length).toBe(4);
       expect(h().openCount).toBe(1);
     });
@@ -159,7 +178,7 @@ describe('OlSelect — combobox', () => {
       cmp.onSearchInput('zzz');
       on();
       expect(opts().length).toBe(0);
-      expect(el.textContent).toContain('Không tìm thấy kết quả');
+      expect(overlayTextContent(el)).toContain('Không tìm thấy kết quả');
     });
   });
 
@@ -360,7 +379,7 @@ describe('OlSelect — combobox', () => {
       on();
       expect(h().searchTerms).toEqual([]);
       expect(cmp.waitingForTerm()).toBe(true);
-      expect(el.textContent).toContain('Gõ để tìm kiếm');
+      expect(overlayTextContent(el)).toContain('Gõ để tìm kiếm');
     });
 
     it('huỷ component thì GỠ hẹn giờ đang chờ', () => {
@@ -459,8 +478,7 @@ describe('OlSelect — combobox', () => {
      * `role="listbox"` chỉ lo cuộn. Tách ra vì `searchPosition="panel"` đặt ô
      * tìm NGOÀI listbox — một `<input>` trong listbox là sai ARIA.
      */
-    const panelBox = () =>
-      (el.querySelector('[role=listbox]') as HTMLElement).parentElement as HTMLElement;
+    const panelBox = () => (listbox() as HTMLElement).parentElement as HTMLElement;
 
     it('panel dùng token -medium, KHÔNG dùng bậc thường', () => {
       cmp.mo();
@@ -478,7 +496,7 @@ describe('OlSelect — combobox', () => {
       on();
       // Bo góc ở HỘP BỌC (nó mang nền và viền), đệm ở vùng cuộn bên trong.
       expect([...panelBox().classList]).toContain('rounded-md'); // --radius-md = 12px
-      const innerCls = [...(el.querySelector('[role=listbox]') as HTMLElement).classList];
+      const innerCls = [...(listbox() as HTMLElement).classList];
       expect(innerCls).toContain('p-2'); // 8px
       expect(innerCls).not.toContain('p-1.5'); // 6px — lệch Figma
     });
@@ -502,7 +520,7 @@ describe('OlSelect — combobox', () => {
       h().groupKey.set('mon');
       cmp.mo();
       on();
-      const groupHeader = el.querySelector('[role=presentation]') as HTMLElement;
+      const groupHeader = queryOverlay(el, '[role=presentation]') as HTMLElement;
       expect(groupHeader).toBeTruthy(); // đối chứng dương
       const cls = [...groupHeader.classList];
       expect(cls).toContain('px-2.5'); // 10px

@@ -90,16 +90,20 @@ export class OlDatepicker implements ControlValueAccessor {
   /**
    * Đẩy khung lịch ra `<body>` thay vì để trong cây DOM của component.
    *
-   * Cần khi component nằm trong modal / drawer / bảng có `overflow: hidden`:
-   * khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING CONTEXT —
-   * z-index của lớp nổi không thoát ra được — và `overflow: hidden` CẮT luôn
-   * phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ
-   * hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
+   * **Mặc định `'body'`** (từ bản này). Trước đây mặc định `null` — panel nằm
+   * trong cây DOM của component, nên hễ đặt vào modal / drawer / bảng có
+   * `overflow: hidden` là bị cắt, và người dùng phải tự biết mà bật. Đo
+   * /modal: khung modal có `z-index` + `backdrop-filter` nên TẠO STACKING
+   * CONTEXT — z-index của lớp nổi không thoát ra được — và `overflow: hidden`
+   * CẮT luôn phần tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi
+   * cái thứ hai. Xem chú thích đầy đủ trong `OlOverlayContainer`.
    *
-   * Mặc định TẮT để không đổi hành vi mã đang chạy. Cùng tên và cùng ý nghĩa
-   * với `appendTo` của ng-select và PrimeNG.
+   * Đặt `null` để quay về hành vi cũ: cần khi CSS của nơi dùng nhắm vào panel
+   * qua cây DOM (`.form-cua-toi ol-select .panel`) — selector kiểu đó chết khi
+   * panel treo ra ngoài. Cùng tên và cùng ý nghĩa với `appendTo` của ng-select
+   * và PrimeNG.
    */
-  readonly appendTo = input<'body' | null>(null);
+  readonly appendTo = input<'body' | null>('body');
 
   readonly showFooter = input<boolean>(true);
   readonly inline = input<boolean>(false);

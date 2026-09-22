@@ -6,6 +6,7 @@ import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
 import { OlTimepicker } from '../forms/timepicker/timepicker.component';
 import { OlSelect } from '../forms/select/select.component';
 import { OlAutocomplete } from '../forms/autocomplete/autocomplete.component';
+import { OlDropdown } from '../dropdown/dropdown.component';
 
 /**
  * `appendTo="body"` làm panel TỰ ĐÓNG khi bấm vào chính nó.
@@ -102,6 +103,7 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
       type: OlAutocomplete,
       isOpen: (c: never) => (c as OlAutocomplete).isOpen(),
     },
+    { name: 'ol-dropdown', type: OlDropdown, isOpen: (c: never) => (c as OlDropdown).isOpen() },
   ];
 
   for (const row of CASES) {
@@ -131,8 +133,14 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
        * Dựng sự kiện có `composedPath` chứa panel mà KHÔNG chứa host — đúng
        * thứ trình duyệt gửi khi panel đã treo ra `.ol-overlay-container`.
        */
+      /** `ol-dropdown` đặt tên `menuRef`, năm cái kia là `panel`. */
+      const refs = comp as {
+        panel?: () => ElementRef<HTMLElement> | undefined;
+        menuRef?: () => ElementRef<HTMLElement> | undefined;
+      };
       const panelEl =
-        (comp as { panel?: () => ElementRef<HTMLElement> | undefined }).panel?.()?.nativeElement ??
+        refs.panel?.()?.nativeElement ??
+        refs.menuRef?.()?.nativeElement ??
         host.querySelector<HTMLElement>('[class*="z-dropdown"]');
       expect(panelEl).toBeTruthy(); // đối chứng: không có panel thì không kiểm được gì
 

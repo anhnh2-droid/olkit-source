@@ -877,9 +877,9 @@ taiDeThi(): void {
     {
       name: 'appendTo',
       type: "'body' | null",
-      default: 'null',
+      default: '"body"',
       description:
-        'Đặt `"body"` để đẩy danh sách ra ngoài cây DOM. Cần khi ô nằm trong modal/drawer/bảng có `overflow: hidden`.',
+        '**Mặc định `"body"`** — lớp nổi treo thẳng vào `<body>` nên không bị modal/drawer/bảng có `overflow: hidden` cắt. Đặt `null` để quay về cây DOM của component: cần khi CSS của bạn nhắm vào panel qua cây DOM.',
     },
     {
       name: 'maxSelectedItems',

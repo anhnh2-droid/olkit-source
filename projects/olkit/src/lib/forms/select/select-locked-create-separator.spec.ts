@@ -1,3 +1,4 @@
+import { queryOverlay, queryAllOverlay } from '../../shared/testing/overlay-query';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -195,14 +196,14 @@ describe('OlSelect — chip khoá · tạo mới · đường ngăn nhóm', () =
 
   // ── 6b. đường ngăn giữa nhóm ───────────────────────────────────────
   const separatorCount = () =>
-    f.nativeElement.querySelectorAll('[role=listbox] .border-t.border-default-subtle').length;
+    queryAllOverlay(f.nativeElement, '[role=listbox] .border-t.border-default-subtle').length;
 
   it('groupSeparator TẮT thì không kẻ đường nào', () => {
     f.componentInstance.groupKey.set('subjectGroup');
     f.detectChanges();
     cmp.mo();
     f.detectChanges();
-    expect(f.nativeElement.querySelectorAll('[role=listbox]').length, 'đối chứng dương').toBe(1);
+    expect(queryAllOverlay(f.nativeElement, '[role=listbox]').length, 'đối chứng dương').toBe(1);
     expect(separatorCount()).toBe(0);
   });
 
