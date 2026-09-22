@@ -7,6 +7,23 @@
 
 :root {
   /* -------------------------------------------------------------------------
+     -1. COLOR SCHEME — thanh cuộn, ô chọn gốc, ô nhập gốc
+     -------------------------------------------------------------------------
+     `color-scheme` là thứ DUY NHẤT nói cho trình duyệt biết trang đang sáng
+     hay tối. Nó đổi màu những phần do TRÌNH DUYỆT vẽ, không phải CSS của ta:
+     thanh cuộn, mũi tên `<select>`, nút tăng giảm `<input type=number>`, lịch
+     của `<input type=date>`, nền ô nhập tự điền.
+
+     Thiếu nó: đo /select ở chế độ tối được `color-scheme: normal`, nên thanh
+     cuộn vẫn SÁNG trên nền tối — ba vệt trắng chói ở mép phải trang, cạnh
+     sidebar và trong cột thuộc tính.
+
+     Đặt ở `:root`/`.dark` chứ không ở `body`: thanh cuộn của trang do phần tử
+     gốc quyết định, đặt ở `body` là không ăn.
+     ------------------------------------------------------------------------- */
+  color-scheme: light;
+
+  /* -------------------------------------------------------------------------
      0. BORDER RADIUS SCALE (Default Figma - Modern)
      ------------------------------------------------------------------------- */
   --radius-none: 0px;
@@ -219,6 +236,9 @@
    DARK MODE
    ============================================================================= */
 .dark {
+  /* Xem chú thích ở `:root`. Đây là thứ làm thanh cuộn chuyển sang màu tối. */
+  color-scheme: dark;
+
   /* 1. Colors / Text - Dark */
   --text-white: #ffffff;
   /* Theo Figma colors/text/text-black: giữ gray/900 ở CẢ light lẫn dark.
