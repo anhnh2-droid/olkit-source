@@ -141,9 +141,20 @@ export class OlAppNav {
      * KHÔNG dùng `rounded-xl`: trong thang này `--radius-xl` là **24px**, gấp
      * đôi thiết kế — đo trên trình duyệt thấy mục bo 24px. Đúng cái bẫy đã ghi
      * trong CLAUDE.md cho `ol-sidebar-item`.
+     *
+     * ## Thu gọn: bỏ đệm ngang và căn giữa
+     *
+     * Đệm 10px mỗi bên chỉ đúng khi mục rộng 230px (270 trừ hai lề 20px). Ở
+     * bề rộng 70px, vùng chứa còn `padding: 0 20px` nên mục chỉ rộng **30px**
+     * — icon 24px không lọt vào phần trong 10px, bị đẩy **lệch 5px** khỏi tâm.
+     * Đo trên Chrome ở trạng thái thu gọn.
+     *
+     * Nên khi thu gọn: đệm ngang về 0, `justify-center`, và mục rộng đúng ô
+     * vuông 44px cho đều với chiều cao.
      */
-    const base =
-      'flex h-11 items-center gap-2 rounded-md p-2.5 text-base transition-colors ol-app-nav-item';
+    const base = this.collapsed()
+      ? 'mx-auto flex size-11 shrink-0 items-center justify-center rounded-md text-base transition-colors ol-app-nav-item'
+      : 'flex h-11 items-center gap-2 rounded-md p-2.5 text-base transition-colors ol-app-nav-item';
     if (item.disabled) return `${base} opacity-40 pointer-events-none`;
 
     const active = this.activeId() === item.id;
