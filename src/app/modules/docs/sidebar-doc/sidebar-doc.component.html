@@ -578,6 +578,53 @@
       </div>
     </div>
   </app-doc-example>
+
+  <!-- Ví dụ 5: ol-app-nav — thanh điều hướng riêng của sản phẩm -->
+  <app-doc-example
+    title="5. Menu điều hướng ứng dụng (ol-app-nav · Figma #5303:30109)"
+    description="Component RIÊNG, không phải biến thể của ol-sidebar: nền gradient navy cố định, cấu trúc chốt sẵn (logo → menu chính → đường kẻ → menu phụ → thẻ tài khoản), nhận dữ liệu qua một đối tượng thay vì qua ng-content. Sáu biến thể Figma (3 quyền × 2 trạng thái) dựng bằng một component — đổi quyền là đổi dữ liệu, đổi trạng thái là bật cờ collapsed."
+    [htmlCode]="appNavCode"
+    [tsCode]="appNavTs"
+  >
+    <div class="rounded-lg border border-default bg-neutral-secondary p-6">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-body-subtle">Trạng thái:</span>
+        <ol-button
+          size="xs"
+          [color]="!appNavCollapsed() ? 'brand' : 'secondary'"
+          (btnClick)="appNavCollapsed.set(false)"
+        >
+          Mở · 270px
+        </ol-button>
+        <ol-button
+          size="xs"
+          [color]="appNavCollapsed() ? 'brand' : 'secondary'"
+          (btnClick)="appNavCollapsed.set(true)"
+        >
+          Thu gọn · 70px
+        </ol-button>
+        <a routerLink="/demo/app-nav" class="ms-auto">
+          <ol-button size="xs" color="ghost">
+            <span>Xem đủ 3 quyền</span>
+            <ol-icon name="alt-arrow-right" size="xs" class="ml-1" />
+          </ol-button>
+        </a>
+      </div>
+
+      <!--
+        Khung cao cố định: `ol-app-nav` cao 100% của cha, nên không đặt trần
+        thì nó co về đúng chiều cao nội dung và ba vùng dính vào nhau.
+      -->
+      <div class="h-[560px]">
+        <ol-app-nav
+          class="h-full"
+          [config]="appNavConfig"
+          [collapsed]="appNavCollapsed()"
+          activeId="lop-hoc-so"
+        />
+      </div>
+    </div>
+  </app-doc-example>
 </div>
 
 <!-- 3. API Reference -->
@@ -601,6 +648,11 @@
       componentName="OlSidebarGroup (ol-sidebar-group)"
       [properties]="sidebarGroupApiProperties"
     />
+  </div>
+
+  <div>
+    <h2 class="text-xl font-bold text-heading mb-4">App Nav API Reference</h2>
+    <app-doc-api-table componentName="OlAppNav (ol-app-nav)" [properties]="appNavApiProperties" />
   </div>
 
   <div>

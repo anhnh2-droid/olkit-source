@@ -131,7 +131,7 @@ export class OlAppNav {
     const active = this.activeId() === item.id;
     return active
       ? `${base} ol-app-nav-item-active font-medium`
-      : `${base} cursor-pointer hover:bg-[var(--ol-nav-hover)]`;
+      : `${base} cursor-pointer hover:bg-[var(--bg-app-nav-hover,#5168ac)]`;
   }
 
   /**

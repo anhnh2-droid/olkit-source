@@ -1,15 +1,20 @@
 <!--
   Menu điều hướng Ôn Luyện — Figma `ol-app-nav` (#5303:30109).
 
-  Ba biến cục bộ, khai ngay trên phần tử gốc:
+  Màu lấy từ TOKEN, không ghim hex:
 
-    --ol-nav-from   #445a9a  điểm đầu gradient
-    --ol-nav-to     #0f2977  điểm cuối
-    --ol-nav-hover  brand-600, nền mục khi rê chuột
+    --bg-app-nav-from   điểm đầu gradient  (--color-navy-from)
+    --bg-app-nav-to     điểm cuối          (--color-navy-to)
+    --bg-app-nav-hover  nền mục khi rê chuột (--color-brand-600)
 
-  KHÔNG đưa vào `primitives.css`: hai màu gradient là bản sắc của MỘT sản phẩm,
-  không phải bậc màu dùng chung. `--ol-nav-hover` thì lấy từ token thật
-  (`--color-brand-600`) vì nó đúng là một bậc của thang brand.
+  Bản đầu tôi ghim thẳng `#445a9a` và `#0f2977` vào đây với lý do "bản sắc của
+  một sản phẩm, không phải bậc màu dùng chung". Lý do đó sai chỗ: primitives là
+  nơi MỌI màu gốc nằm, kể cả màu chỉ một component dùng. Ghim trong template
+  thì `check:tokens` không thấy (guard chỉ quét class Tailwind bậc số, không
+  quét `style=`), và đổi màu phải sửa từng nơi dùng.
+
+  Giá trị dự phòng giữ lại để component vẫn vẽ đúng khi nơi dùng quên nhập
+  `tokens.css` — đã xảy ra tới bản 1.0.14, gói publish không có file CSS nào.
 
   Bố cục `justify-between` chia ba vùng như Figma: phần trên co theo nội dung,
   phần dưới dính đáy, khoảng trống ở giữa.
@@ -17,10 +22,11 @@
 <nav
   class="flex h-full flex-col justify-between overflow-hidden rounded-2xl pt-6 transition-[width] duration-200"
   style="
-    --ol-nav-from: #445a9a;
-    --ol-nav-to: #0f2977;
-    --ol-nav-hover: var(--color-brand-600, #5168ac);
-    background-image: linear-gradient(164.52deg, var(--ol-nav-from) 0%, var(--ol-nav-to) 100%);
+    background-image: linear-gradient(
+      164.52deg,
+      var(--bg-app-nav-from, #445a9a) 0%,
+      var(--bg-app-nav-to, #0f2977) 100%
+    );
   "
   [style.width]="navWidth()"
   [attr.aria-label]="'Menu điều hướng'"
@@ -78,7 +84,7 @@
     @if (config().user; as user) {
       <button
         type="button"
-        class="mt-[30px] flex w-full cursor-pointer items-center gap-2 rounded-xl p-1 text-start transition-colors hover:bg-[var(--ol-nav-hover)]"
+        class="mt-[30px] flex w-full cursor-pointer items-center gap-2 rounded-xl p-1 text-start transition-colors hover:bg-[var(--bg-app-nav-hover,#5168ac)]"
         (click)="userClick.emit()"
       >
         <ol-avatar

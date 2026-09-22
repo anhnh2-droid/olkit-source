@@ -116,6 +116,16 @@
   --bg-brand-medium: var(--color-brand-200);
   --bg-brand-strong: var(--color-brand-800);
 
+  /* --------------------------------------------------------------------------
+     Nền thanh điều hướng ứng dụng (`ol-app-nav`).
+
+     KHÔNG đổi ở chế độ tối: thanh này vốn đã tối, và Figma chốt một màu duy
+     nhất cho cả hai chế độ. Chữ trên đó luôn trắng.
+     -------------------------------------------------------------------------- */
+  --bg-app-nav-from: var(--color-navy-from);
+  --bg-app-nav-to: var(--color-navy-to);
+  --bg-app-nav-hover: var(--color-brand-600);
+
   /* Dark Background Tokens */
   --bg-dark: var(--color-gray-800);
   --bg-dark-strong: var(--color-gray-900);

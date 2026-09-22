@@ -6,13 +6,17 @@ import {
 } from '../../../common/doc-playground/doc-playground.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   OlSidebar,
   OlSidebarGroup,
   OlSidebarItem,
   OlSidebarSubmenu,
   OlAvatar,
+  OlAppNav,
+  OlButton,
   OlIcon,
+  type AppNavConfig,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -30,7 +34,10 @@ import {
     OlSidebarItem,
     OlSidebarSubmenu,
     OlAvatar,
+    OlAppNav,
+    OlButton,
     OlIcon,
+    RouterLink,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -41,6 +48,139 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarDocComponent {
+  readonly appNavCollapsed = signal<boolean>(false);
+
+  /**
+   * Dữ liệu mẫu cho `ol-app-nav` — lấy quyền Học sinh của Figma.
+   *
+   * Để ở đây chứ không trong component vì đó là điểm chính: `ol-app-nav`
+   * KHÔNG nhúng danh sách nào, nơi dùng truyền vào. Trang `/demo/app-nav` có
+   * đủ ba quyền.
+   */
+  readonly appNavConfig: AppNavConfig = {
+    groups: [
+      {
+        section: 'main',
+        items: [
+          { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
+          { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'lucide:sticky-notes' },
+          { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'lucide:calendar' },
+          { id: 'lop-truc-tuyen', label: 'Lớp học trực tuyến', icon: 'lucide:video' },
+          { id: 'tu-hoc', label: 'Tự học', icon: 'lucide:lightbulb' },
+          { id: 'plus', label: 'Ôn luyện Plus', icon: 'lucide:crown' },
+          { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'lucide:trophy' },
+        ],
+      },
+      {
+        section: 'footer',
+        items: [
+          { id: 'tien-trinh', label: 'Tiến trình học tập', icon: 'lucide:chart-bar' },
+          { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
+        ],
+      },
+    ],
+    user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
+  };
+
+  readonly appNavCode = `<!-- Cao 100% của cha, nên cha phải có chiều cao -->
+<div class="h-screen">
+  <ol-app-nav
+    class="h-full"
+    [config]="navConfig"
+    [(collapsed)]="collapsed"
+    activeId="lop-hoc-so"
+    (itemClick)="onNavigate($event)"
+  />
+</div>`;
+
+  readonly appNavTs = `import { Component, signal } from '@angular/core';
+import { OlAppNav, type AppNavConfig, type AppNavItem } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlAppNav],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly collapsed = signal(false);
+
+  // Dữ liệu từ ngoài — hằng số, tệp JSON, hay API theo quyền tài khoản.
+  // Tách vùng bằng \`section\`, không theo thứ tự mảng.
+  readonly navConfig: AppNavConfig = {
+    groups: [
+      {
+        section: 'main',
+        items: [
+          { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
+          { id: 'tu-hoc', label: 'Tự học', icon: 'lucide:lightbulb' },
+        ],
+      },
+      {
+        section: 'footer',
+        items: [
+          { id: 'ho-tro', label: 'Hướng dẫn & Hỗ trợ', icon: 'solar:question-circle-bold-duotone' },
+        ],
+      },
+    ],
+    user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
+  };
+
+  onNavigate(item: AppNavItem): void {
+    console.log('Bấm mục:', item.id);
+  }
+}`;
+
+  readonly appNavApiProperties: DocApiProperty[] = [
+    {
+      name: 'config',
+      type: 'input.required<AppNavConfig>',
+      default: '—',
+      description:
+        'Danh sách menu và thẻ tài khoản. Tách hai vùng bằng `section: "main" | "footer"`, KHÔNG theo thứ tự mảng. Component không nhúng danh sách nào — nơi dùng nạp từ hằng số, JSON, hay API theo quyền.',
+    },
+    {
+      name: 'collapsed',
+      type: 'model<boolean>',
+      default: 'false',
+      description:
+        'Thu gọn còn 70px, chỉ hiện icon. Hai chiều `[(collapsed)]` vì nút thu gọn thường nằm ngoài component. Khi thu gọn, nhãn BIẾN MẤT khỏi DOM và thay bằng `aria-label` cộng tooltip — không ẩn bằng `hidden` vì trình đọc màn hình vẫn đọc chữ ẩn kiểu đó.',
+    },
+    {
+      name: 'activeId',
+      type: 'input<string | null>',
+      default: 'null',
+      description:
+        'Mục đang chọn, theo `id`. Dùng khi menu KHÔNG đi qua router. Mục có `route` thì `routerLinkActive` tự lo, không cần đặt cái này.',
+    },
+    {
+      name: 'logoSrc',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Ảnh logo. Bỏ trống thì dựng chữ Ônluyện; ở trạng thái thu gọn rút còn ÔL vì logo đầy đủ rộng 155px không lọt khung 70px.',
+    },
+    {
+      name: 'width / collapsedWidth',
+      type: 'input<string>',
+      default: "'270px' / '70px'",
+      description: 'Bề rộng hai trạng thái. Mặc định đúng số đo Figma #5303:30109.',
+    },
+    {
+      name: 'itemClick',
+      type: 'output<AppNavItem>',
+      default: '—',
+      description:
+        'Phát khi bấm một mục. Mục `disabled` KHÔNG phát. Mục có `route` thì router đã lo điều hướng.',
+    },
+    {
+      name: 'userClick',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát khi bấm thẻ tài khoản — nơi dùng mở menu đổi tài khoản, đăng xuất.',
+    },
+  ];
+
   readonly isSidebarCollapsed = signal<boolean>(false);
   readonly isSubmenuOpen = signal<boolean>(true);
   readonly selectedRailItem = signal<string>('home');
