@@ -112,6 +112,20 @@ export class LayoutDemoComponent {
     },
   ];
 
+  /**
+   * Chế độ tối.
+   *
+   * Bật bằng class `.dark` trên `<html>` — đó là cơ chế của olkit
+   * (`@custom-variant dark (&:where(.dark, .dark *))`), không phải
+   * `prefers-color-scheme`. Đặt ở `<html>` chứ không `<body>`: `color-scheme`
+   * và thanh cuộn đọc từ phần tử gốc.
+   *
+   * Khởi tạo theo class ĐANG CÓ chứ không theo `prefers-color-scheme`: trang
+   * docs bao quanh có nút bật riêng, đọc lại trạng thái thật để hai nút không
+   * đá nhau.
+   */
+  readonly darkMode = signal<boolean>(document.documentElement.classList.contains('dark'));
+
   constructor() {
     if (this.narrowScreen.matches) this.collapsed.set(true);
 
@@ -128,5 +142,11 @@ export class LayoutDemoComponent {
 
   onItemClick(item: AppNavItem): void {
     this.activeId.set(item.id);
+  }
+
+  toggleDark(): void {
+    const next = !this.darkMode();
+    this.darkMode.set(next);
+    document.documentElement.classList.toggle('dark', next);
   }
 }

@@ -289,6 +289,29 @@ describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
     expect(cls[0]).not.toContain('rounded-xl');
   });
 
+  /**
+   * Màu chữ trên nền vàng phải là màu GỐC, không phải token ngữ nghĩa.
+   *
+   * `--text-brand-strong` lật theo chế độ: sáng brand-900 `#152147`, tối
+   * brand-300 `#a3baff`. Nhưng nền mục active luôn VÀNG ở cả hai chế độ — nó
+   * ghim `--bg-warning`, không lật.
+   *
+   * Đo ở chế độ tối trước khi sửa: chữ `rgb(163,186,255)` trên nền
+   * `rgb(255,176,0)` cho tương phản **1,04** — gần như không đọc được.
+   *
+   * ## Vì sao kiểm FILE CSS
+   *
+   * Luật nằm ở `isolation.css`, không phải class string của component, vì
+   * trạng thái active có hai đường (router và input `activeId`) và một tên
+   * class cho cả hai. jsdom không tính CSS nên spec này để guard
+   * `check:scrollbar` lo phần token; ở đây chỉ khoá tên class.
+   */
+  it('mục active mang class để isolation.css áp màu', () => {
+    fixture.componentRef.setInput('activeId', 'a');
+    fixture.detectChanges();
+    expect(items()[0].className).toContain('ol-app-nav-item-active');
+  });
+
   /** Đường kẻ chỉ vẽ khi phần dưới có mục — không thì thừa một vạch. */
   it('không có mục phụ thì không vẽ đường kẻ', () => {
     expect(component.showDivider()).toBe(true);

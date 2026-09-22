@@ -289,8 +289,22 @@ ol-alert .rounded-md {
   background-color: var(--bg-warning, #ffc022) !important;
 }
 
+/*
+   Chữ trên nền vàng dùng `--color-brand-900` — màu GỐC, không phải token ngữ
+   nghĩa.
+
+   `--text-brand-strong` lật theo chế độ: sáng là brand-900 `#152147`, tối là
+   brand-300 `#a3baff`. Lật vậy đúng cho chữ brand trên nền TRANG, nhưng nền
+   mục active luôn VÀNG ở cả hai chế độ — nó ghim `--bg-warning`, không lật.
+
+   Hậu quả đo được ở chế độ tối: chữ `rgb(163,186,255)` trên nền
+   `rgb(255,176,0)` cho tương phản **1,04** — gần như không đọc được.
+
+   Màu gốc không lật nên đúng ở cả hai chế độ: đo lại được 9,56 (sáng) và
+   8,73 (tối, nền vàng đậm hơn một bậc).
+*/
 .ol-app-nav-item-active,
 .ol-app-nav-item-active ol-icon,
 .ol-app-nav-item-active span {
-  color: var(--text-brand-strong, #152147) !important;
+  color: var(--color-brand-900, #152147) !important;
 }
