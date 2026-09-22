@@ -261,8 +261,21 @@ export class OlTimepicker implements ControlValueAccessor {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
+    /**
+     * Phải kiểm CẢ PANEL, không chỉ host.
+     *
+     * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
+     * `.ol-overlay-container` — không còn là con của host. Đo trên trình duyệt
+     * với đối chứng dương: bấm vào panel treo ngoài thì
+     * `path.includes(host)` ra **false** và `host.contains(target)` cũng
+     * **false**, nên click vào chính panel bị coi là click ra ngoài và panel
+     * tự đóng. Bấm vào phần tử trong host vẫn ra true (đối chứng).
+     */
     const path = event.composedPath();
-    if (!path.includes(this.elementRef.nativeElement)) {
+    const panelEl = this.panel()?.nativeElement;
+    const clickedInside =
+      path.includes(this.elementRef.nativeElement) || (!!panelEl && path.includes(panelEl));
+    if (!clickedInside) {
       this.isOpen.set(false);
     }
   }

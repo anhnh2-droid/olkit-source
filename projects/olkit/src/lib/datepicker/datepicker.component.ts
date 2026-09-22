@@ -358,7 +358,21 @@ export class OlDatepicker implements ControlValueAccessor {
   onDocumentClick(event: MouseEvent): void {
     if (this.inline()) return;
     const path = event.composedPath();
-    const clickedInside = path.includes(this.hostEl.nativeElement);
+    /**
+     * Phải kiểm CẢ PANEL, không chỉ host.
+     *
+     * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
+     * `.ol-overlay-container` — không còn là con của host, nên click vào chính
+     * popup không nằm trong `composedPath` của host và bị coi là click ra
+     * ngoài. Đo /modal: bật `appendTo` rồi bấm một ngày → popup ĐÓNG NGAY,
+     * range picker cần hai ngày nên người dùng không chọn nổi ngày kết thúc.
+     *
+     * Tắt `appendTo` thì popup ở lại đúng — lỗi chỉ xuất hiện khi treo ra
+     * ngoài, tức đúng ca sinh ra để dùng trong modal.
+     */
+    const panelEl = this.panel()?.nativeElement;
+    const clickedInside =
+      path.includes(this.hostEl.nativeElement) || (!!panelEl && path.includes(panelEl));
     if (!clickedInside) {
       this.closePopup();
     }
