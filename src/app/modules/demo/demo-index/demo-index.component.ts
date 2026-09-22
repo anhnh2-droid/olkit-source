@@ -62,6 +62,20 @@ export class DemoIndexComponent {
       ],
     },
     {
+      name: 'Khung giao diện',
+      description: 'Thanh điều hướng, thanh trên — bộ khung mọi màn dùng chung.',
+      screens: [
+        {
+          name: 'Menu điều hướng',
+          description:
+            'Sáu biến thể Figma (3 quyền × 2 trạng thái) dựng bằng một component, dữ liệu truyền từ ngoài.',
+          path: '/demo/app-nav',
+          status: 'done',
+          icon: 'lucide:layout-panel-left',
+        },
+      ],
+    },
+    {
       name: 'Quản lý trường',
       description: 'Màn nghiệp vụ của giáo viên và nhà trường.',
       screens: [

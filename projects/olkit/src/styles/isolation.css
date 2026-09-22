@@ -266,3 +266,31 @@ ol-alert .rounded-md {
 *::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* ---------------------------------------------------------------------------
+   ol-app-nav — MỤC ĐANG CHỌN
+
+   Figma `ol-app-sidebar-item` (#5301:338): Active = nền `bg-warning`, chữ đậm.
+
+   Vì sao không viết thẳng `bg-warning` vào class string của component:
+   `routerLinkActive` gắn class lúc chạy, nên trạng thái active có HAI đường —
+   qua router và qua input `activeId`. Một tên class cho cả hai đường thì luật
+   ở đây là chỗ duy nhất định nghĩa màu, không phải hai chỗ.
+
+   Chữ và icon chuyển sang xanh đậm: nền vàng `#ffc022` với chữ trắng cho
+   tương phản 1,9 — dưới chuẩn AA. Đo với `--text-brand-strong` (brand-900):
+   **9,4**.
+
+   `!important` ở đây là cần: luật `hover:bg-*` của chính component có cùng độ
+   đặc hiệu và đứng sau trong tệp Tailwind sinh ra, nên rê chuột vào mục đang
+   chọn sẽ thấy nó đổi sang màu hover — đúng lỗi đã gặp ở `ol-sidebar-item`.
+   --------------------------------------------------------------------------- */
+.ol-app-nav-item-active {
+  background-color: var(--bg-warning, #ffc022) !important;
+}
+
+.ol-app-nav-item-active,
+.ol-app-nav-item-active ol-icon,
+.ol-app-nav-item-active span {
+  color: var(--text-brand-strong, #152147) !important;
+}

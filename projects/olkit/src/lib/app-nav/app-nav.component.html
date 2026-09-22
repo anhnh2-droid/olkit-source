@@ -1,0 +1,160 @@
+<!--
+  Menu điều hướng Ôn Luyện — Figma `ol-app-nav` (#5303:30109).
+
+  Ba biến cục bộ, khai ngay trên phần tử gốc:
+
+    --ol-nav-from   #445a9a  điểm đầu gradient
+    --ol-nav-to     #0f2977  điểm cuối
+    --ol-nav-hover  brand-600, nền mục khi rê chuột
+
+  KHÔNG đưa vào `primitives.css`: hai màu gradient là bản sắc của MỘT sản phẩm,
+  không phải bậc màu dùng chung. `--ol-nav-hover` thì lấy từ token thật
+  (`--color-brand-600`) vì nó đúng là một bậc của thang brand.
+
+  Bố cục `justify-between` chia ba vùng như Figma: phần trên co theo nội dung,
+  phần dưới dính đáy, khoảng trống ở giữa.
+-->
+<nav
+  class="flex h-full flex-col justify-between overflow-hidden rounded-2xl pt-6 transition-[width] duration-200"
+  style="
+    --ol-nav-from: #445a9a;
+    --ol-nav-to: #0f2977;
+    --ol-nav-hover: var(--color-brand-600, #5168ac);
+    background-image: linear-gradient(164.52deg, var(--ol-nav-from) 0%, var(--ol-nav-to) 100%);
+  "
+  [style.width]="navWidth()"
+  [attr.aria-label]="'Menu điều hướng'"
+>
+  <!-- ── Phần trên: logo + menu chính ───────────────────────────────── -->
+  <div class="flex flex-col gap-7 overflow-hidden px-5">
+    <div class="flex items-center justify-center">
+      @if (logoSrc()) {
+        <img [src]="logoSrc()" alt="Ôn Luyện" class="h-10 w-auto max-w-full object-contain" />
+      } @else if (collapsed()) {
+        <!--
+          Thu gọn: chỉ chữ tắt. Logo đầy đủ rộng 155px (Figma) nên ở khung 70px
+          nó tràn hẳn ra ngoài — đo được trên trình duyệt, chữ "Ônluyện" bị cắt
+          giữa chừng ở mép trái.
+        -->
+        <span class="text-2xl font-bold text-warning" aria-label="Ôn Luyện">ÔL</span>
+      } @else {
+        <!-- Dự phòng khi chưa truyền ảnh: chữ giữ đúng hai màu của logo -->
+        <span class="whitespace-nowrap text-2xl font-bold text-white">
+          Ôn<span class="text-warning">luyện</span>
+        </span>
+      }
+    </div>
+
+    <ul class="flex flex-col gap-2">
+      @for (item of mainItems(); track item.id) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="navItem"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          />
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- ── Phần dưới: menu phụ + thẻ tài khoản ────────────────────────── -->
+  <div class="flex flex-col gap-[7px] overflow-hidden px-5 pb-5">
+    @if (showDivider()) {
+      <!-- `aria-hidden`: đường kẻ là dấu hiệu nhìn, trình đọc màn hình không cần -->
+      <div class="h-px w-full bg-white/60" aria-hidden="true"></div>
+    }
+
+    <ul class="flex flex-col gap-[7px]">
+      @for (item of footerItems(); track item.id) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="navItem"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          />
+        </li>
+      }
+    </ul>
+
+    @if (config().user; as user) {
+      <button
+        type="button"
+        class="mt-[30px] flex w-full cursor-pointer items-center gap-2 rounded-xl p-1 text-start transition-colors hover:bg-[var(--ol-nav-hover)]"
+        (click)="userClick.emit()"
+      >
+        <ol-avatar
+          size="base"
+          [src]="user.avatarSrc ?? ''"
+          [initials]="userInitials()"
+          [alt]="user.name"
+          class="shrink-0"
+        />
+
+        <!--
+          Khối tên và email chỉ hiện khi mở. Dùng `@if` chứ không ẩn bằng class:
+          ẩn bằng `hidden` thì trình đọc màn hình vẫn đọc, và chữ vẫn chiếm chỗ
+          trong tính toán bố cục ở bề rộng 70px.
+        -->
+        @if (!collapsed()) {
+          <span class="flex min-w-0 flex-1 flex-col gap-0.5 text-white">
+            <span class="truncate text-sm font-semibold">{{ user.name }}</span>
+            @if (user.subtitle) {
+              <span class="truncate text-xs">{{ user.subtitle }}</span>
+            }
+          </span>
+          <ol-icon name="alt-arrow-down" size="xs" class="shrink-0 text-white" />
+        }
+      </button>
+    }
+  </div>
+</nav>
+
+<!--
+  Một mục menu — dùng chung cho cả phần trên lẫn phần dưới.
+
+  Ba nhánh vì ba loại hành vi khác nhau, không gộp được:
+    có `route`  → `<a routerLink>` để router lo điều hướng và trạng thái active
+    không route → `<button>` chỉ phát sự kiện
+    disabled    → vẫn `<button>` nhưng `pointer-events-none` (lo trong class)
+-->
+<ng-template #navItem let-item>
+  @if (item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="ol-app-nav-item-active font-medium"
+      [class]="itemClasses(item)"
+      [olTooltip]="collapsed() ? item.label : ''"
+      tooltipPosition="right"
+      [tooltipDisabled]="!collapsed()"
+      [attr.aria-label]="collapsed() ? item.label : null"
+      (click)="onItemClick(item)"
+    >
+      <ng-container [ngTemplateOutlet]="itemBody" [ngTemplateOutletContext]="{ $implicit: item }" />
+    </a>
+  } @else {
+    <button
+      type="button"
+      [class]="itemClasses(item) + ' w-full text-start'"
+      [olTooltip]="collapsed() ? item.label : ''"
+      tooltipPosition="right"
+      [tooltipDisabled]="!collapsed()"
+      [attr.aria-label]="collapsed() ? item.label : null"
+      [disabled]="item.disabled ?? false"
+      (click)="onItemClick(item)"
+    >
+      <ng-container [ngTemplateOutlet]="itemBody" [ngTemplateOutletContext]="{ $implicit: item }" />
+    </button>
+  }
+</ng-template>
+
+<!-- Ruột một mục: icon 24px + nhãn + huy hiệu. Nhãn ẩn khi thu gọn. -->
+<ng-template #itemBody let-item>
+  <ol-icon [name]="item.icon" size="base" class="shrink-0 text-white" />
+
+  @if (!collapsed()) {
+    <span class="min-w-0 flex-1 truncate text-white">{{ item.label }}</span>
+
+    @if (item.badge) {
+      <ol-badge theme="danger" size="xs" class="shrink-0">{{ item.badge }}</ol-badge>
+    }
+  }
+</ng-template>

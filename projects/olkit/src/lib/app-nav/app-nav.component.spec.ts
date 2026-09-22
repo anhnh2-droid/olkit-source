@@ -1,0 +1,182 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { OlAppNav } from './app-nav.component';
+import type { AppNavConfig } from './app-nav.types';
+
+/**
+ * `ol-app-nav` — Figma #5303:30109.
+ *
+ * Spec khoá bốn thứ dễ vỡ nhất. Số đo và màu đã đo trên Chrome (jsdom không
+ * tính CSS nên ở đây chỉ kiểm được cấu trúc và class):
+ *
+ *   mở        270px · bo 24px · mục cao 44px
+ *   thu gọn   70px · nhãn biến mất, icon còn, aria-label thay nhãn
+ *   active    nền #ffc022, chữ #152147 — tương phản **9,56**
+ *   avatar    "Nguyễn Nhật Linh" → "NL" (hai từ CUỐI, tên Việt để họ trước)
+ */
+describe('OlAppNav — menu điều hướng Ôn Luyện', () => {
+  let fixture: ComponentFixture<OlAppNav>;
+  let component: OlAppNav;
+
+  const CONFIG: AppNavConfig = {
+    groups: [
+      {
+        section: 'main',
+        items: [
+          { id: 'a', label: 'Mục A', icon: 'lucide:crown' },
+          { id: 'b', label: 'Mục B', icon: 'lucide:calendar' },
+          { id: 'c', label: 'Mục C', icon: 'lucide:video', disabled: true },
+        ],
+      },
+      {
+        section: 'footer',
+        items: [{ id: 'z', label: 'Mục Z', icon: 'lucide:trophy' }],
+      },
+    ],
+    user: { name: 'Nguyễn Nhật Linh', subtitle: 'hocsinh.demo@onluyen.vn' },
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [OlAppNav],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(OlAppNav);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('config', CONFIG);
+    fixture.detectChanges();
+  });
+
+  const el = () => fixture.nativeElement as HTMLElement;
+  /** Mục menu = phần tử tương tác có icon bên trong. Loại thẻ tài khoản. */
+  const items = () =>
+    [...el().querySelectorAll('li a, li button')].filter((e) => e.querySelector('ol-icon'));
+
+  it('đối chứng dương: dựng được, tách đúng hai vùng', () => {
+    expect(el().querySelector('nav'), 'thẻ nav').toBeTruthy();
+    expect(component.mainItems().length, 'phần trên').toBe(3);
+    expect(component.footerItems().length, 'phần dưới').toBe(1);
+    expect(items().length, 'tổng mục render ra').toBe(4);
+  });
+
+  /**
+   * Tách vùng theo `section`, KHÔNG theo thứ tự mảng. Nơi dùng khai footer
+   * trước main thì component vẫn phải xếp đúng.
+   */
+  it('tách vùng theo section chứ không theo thứ tự mảng', () => {
+    fixture.componentRef.setInput('config', {
+      groups: [
+        { section: 'footer', items: [{ id: 'z', label: 'Z', icon: 'lucide:trophy' }] },
+        { section: 'main', items: [{ id: 'a', label: 'A', icon: 'lucide:crown' }] },
+      ],
+    } satisfies AppNavConfig);
+    fixture.detectChanges();
+
+    expect(component.mainItems().map((i) => i.id)).toEqual(['a']);
+    expect(component.footerItems().map((i) => i.id)).toEqual(['z']);
+  });
+
+  describe('thu gọn', () => {
+    it('mở: hiện nhãn, không có aria-label thừa', () => {
+      expect(component.navWidth()).toBe('270px');
+      expect(el().textContent).toContain('Mục A');
+      expect(items()[0].getAttribute('aria-label'), 'có nhãn thấy được thì không cần').toBeNull();
+    });
+
+    /**
+     * Nhãn phải BIẾN MẤT khỏi DOM, không chỉ ẩn bằng class: ẩn bằng `hidden`
+     * thì trình đọc màn hình vẫn đọc, và chữ vẫn chiếm chỗ khi tính bố cục ở
+     * bề rộng 70px.
+     */
+    it('thu gọn: nhãn biến mất, aria-label thay thế, icon còn', () => {
+      component.collapsed.set(true);
+      fixture.detectChanges();
+
+      expect(component.navWidth()).toBe('70px');
+      expect(el().textContent).not.toContain('Mục A');
+      expect(el().querySelectorAll('ol-icon').length, 'icon vẫn render').toBeGreaterThan(0);
+      expect(items()[0].getAttribute('aria-label')).toBe('Mục A');
+    });
+
+    it('thu gọn: tên và email trong thẻ tài khoản cũng biến mất', () => {
+      expect(el().textContent).toContain('Nguyễn Nhật Linh');
+      component.collapsed.set(true);
+      fixture.detectChanges();
+      expect(el().textContent).not.toContain('Nguyễn Nhật Linh');
+      expect(el().textContent).not.toContain('hocsinh.demo@onluyen.vn');
+    });
+  });
+
+  describe('trạng thái mục', () => {
+    it('mục đang chọn mang class active', () => {
+      fixture.componentRef.setInput('activeId', 'b');
+      fixture.detectChanges();
+
+      const cls = items().map((e) => e.className);
+      expect(cls[1]).toContain('ol-app-nav-item-active');
+      expect(cls[0], 'mục khác không được có').not.toContain('ol-app-nav-item-active');
+    });
+
+    it('mục disabled: mờ và không nhận con trỏ', () => {
+      const disabledItem = items()[2];
+      expect(disabledItem.className).toContain('opacity-40');
+      expect(disabledItem.className).toContain('pointer-events-none');
+    });
+
+    /**
+     * `itemClick` không được phát cho mục disabled — `pointer-events-none` lo
+     * phần chuột, nhưng gọi thẳng hàm (ví dụ từ bàn phím) vẫn phải chặn.
+     */
+    it('mục disabled KHÔNG phát itemClick', () => {
+      let count = 0;
+      component.itemClick.subscribe(() => count++);
+
+      component.onItemClick(CONFIG.groups[0].items[2]);
+      expect(count, 'disabled: không phát').toBe(0);
+
+      component.onItemClick(CONFIG.groups[0].items[0]);
+      expect(count, 'mục thường: có phát').toBe(1);
+    });
+  });
+
+  /**
+   * `ol-avatar` IN NGUYÊN chuỗi truyền vào `text` — truyền cả họ tên thì nó
+   * hiện trọn tên trong vòng tròn 40px. Đo trên Chrome trước khi sửa: avatar
+   * hiện "Nguyễn Nhật Linh" tràn khung.
+   *
+   * Lấy hai từ CUỐI vì tên Việt để họ trước: "Nguyễn Nhật Linh" → "NL".
+   */
+  describe('chữ cái đầu của avatar', () => {
+    it('lấy hai từ cuối, không phải hai từ đầu', () => {
+      expect(component.userInitials()).toBe('NL');
+    });
+
+    it('tên một từ thì lấy một chữ', () => {
+      fixture.componentRef.setInput('config', {
+        groups: [],
+        user: { name: 'Lan' },
+      } satisfies AppNavConfig);
+      fixture.detectChanges();
+      expect(component.userInitials()).toBe('L');
+    });
+
+    it('không có user thì trả rỗng, không lỗi', () => {
+      fixture.componentRef.setInput('config', { groups: [] } satisfies AppNavConfig);
+      fixture.detectChanges();
+      expect(component.userInitials()).toBe('');
+    });
+  });
+
+  /** Đường kẻ chỉ vẽ khi phần dưới có mục — không thì thừa một vạch. */
+  it('không có mục phụ thì không vẽ đường kẻ', () => {
+    expect(component.showDivider()).toBe(true);
+
+    fixture.componentRef.setInput('config', {
+      groups: [{ section: 'main', items: [{ id: 'a', label: 'A', icon: 'lucide:crown' }] }],
+    } satisfies AppNavConfig);
+    fixture.detectChanges();
+    expect(component.showDivider()).toBe(false);
+  });
+});
