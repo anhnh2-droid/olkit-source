@@ -1,6 +1,6 @@
 # BUG-035 — `ol-jumbotron`: dòng mô tả **chìm vào nền** ở chế độ tối
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu, chờ duyệt.
+Trạng thái: **ĐÃ SỬA 2026-09-23** — xem mục 6.
 Ngày ghi: 2026-09-23 · **cổng 4201**, viewport 1000×700.
 **Lỗi thư viện.** Thấy rõ bằng mắt, không cần máy đo.
 
@@ -99,3 +99,19 @@ input')` không với tới. Lọc theo class `text-fg-disabled` mới bắt đ�
 ### 5.3 Tràn ngang 375px — **0 route** ✅
 
 Quét cả 64 trang ở viewport 375×812: không trang nào tràn. Responsive sạch.
+
+---
+
+## 6. Đã sửa
+
+`[class.text-fg-brand-soft]` → `[class.text-fg-white]` + `[class.opacity-90]`
+cho biến thể nền brand. Biến thể `light` giữ nguyên — nó đi theo nền trang nên
+`dark:` ở đó là đúng.
+
+Tách `opacity-90` khỏi màu chứ **không** viết `text-fg-white/90`: cú pháp
+opacity kép không sinh CSS ở dự án này, class vẫn nằm trong `classList` mà
+phần tử mất màu.
+
+Xác nhận bằng ảnh chụp cả hai chế độ — dòng mô tả đọc rõ. Spec khoá ba điều:
+chữ trắng · opacity tách riêng · biến thể `light` không bị sửa nhầm. Tiêm lại
+token cũ thì spec đỏ.

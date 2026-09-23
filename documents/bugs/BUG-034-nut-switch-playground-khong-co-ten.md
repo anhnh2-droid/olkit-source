@@ -1,6 +1,6 @@
 # BUG-034 — Công tắc trong playground docs không có tên trợ năng: **133 nút / 50 trang**
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu, chờ duyệt.
+Trạng thái: **ĐÃ SỬA 2026-09-23** — xem mục 6.
 Ngày ghi: 2026-09-23 · **cổng 4201**, viewport 1440×900.
 **Lỗi DOCS APP**, không phải lỗi thư viện. Một chỗ sửa, sửa hết cả 50 trang.
 
@@ -76,9 +76,12 @@ và cho `<label>` một `[id]` tương ứng. Hoặc gọn hơn:
 Cách thứ hai đơn giản hơn nhưng bỏ mất phần `hint` nếu control có.
 
 **Nên kèm guard:** `check-nut-khong-nhan.js` đã tồn tại và gác đúng loại lỗi
-này, nhưng nó chỉ quét `projects/olkit/src/lib` — không với tới `src/app`.
-Cùng khoảng trống với `check-tokens` trước đây (xem `guard-vung-quet-hep-hon-ma`
-trong ghi chú). Mở rộng phạm vi thì lỗi này không tái phát.
+này.
+
+*Đính chính khi sửa:* guard **đã** quét cả `src/app` — phỏng đoán "thiếu phạm
+vi" ở trên là **sai**. Lỗ hổng thật nằm ở điều kiện: nó chỉ gác nút **có icon
+bên trong** (`/<ol-icon|<svg|<img/`), mà công tắc playground dựng bằng hai
+`<span>` trang trí nên lọt qua.
 
 ---
 
@@ -106,3 +109,31 @@ trúc tiêu đề sẽ thấy mục lục hụt một tầng.
 ### 5.3 Ảnh thiếu `alt` — **0 lượt** ✅
 
 Không có ảnh nào thiếu. Ghi lại để lần sau khỏi quét lại.
+
+---
+
+## 6. Đã sửa
+
+### 6.1 Nút switch — thêm `aria-labelledby`
+
+`<label>` nhận thêm `[id]="'pg-lb-' + tag() + '-' + control.name"`, nút trỏ
+vào bằng `[attr.aria-labelledby]`. Đo lại 64 route: **133 → 0**.
+
+### 6.2 Guard — đổi điều kiện, không phải đổi phạm vi
+
+`chiCoIcon()` → `khongCoChu()`: chỉ hỏi "nút này có chữ để đọc không?", bỏ
+đòi hỏi phải có icon.
+
+Đổi xong guard bắt thêm **8 ca**, truy từng cái:
+
+| ca | kết luận |
+|---|---|
+| `ol-dropdown`, `ol-popover` bọc `<ng-content>` | sai dương — chữ do nơi gọi truyền |
+| `ol-bottom-nav` bọc `ngTemplateOutlet` | sai dương — cùng lý do |
+| 4 ca ở docs | sai dương — **chú thích** nhắc chữ `<button>`, regex bắt nhầm |
+| nút avatar `/dropdown` | **lỗi thật** — đã thêm `aria-label="Mở menu tài khoản"` |
+
+Ba nhánh miễn trừ đều kèm mẫu thử nhúng. Chú thích bị thay bằng khoảng trắng
+**cùng độ dài** trước khi quét, để số dòng báo lỗi không lệch.
+
+Tiêm lại lỗi gốc (xoá `aria-labelledby`) thì guard đỏ — bản cũ thì không.

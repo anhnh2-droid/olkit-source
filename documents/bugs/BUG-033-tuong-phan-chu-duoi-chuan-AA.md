@@ -1,6 +1,6 @@
 # BUG-033 — Tương phản chữ dưới chuẩn AA: **93 lượt / 12 trang**
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu, chờ duyệt.
+Trạng thái: **SỬA MỘT PHẦN 2026-09-23** — mục 4 việc 2 xong; việc 1 và 3 chờ quyết định.
 Ngày ghi: 2026-09-23 · **cổng 4201**, viewport 1440×900, chế độ sáng.
 Quét toàn bộ **64 route** docs.
 
@@ -118,7 +118,7 @@ giữa các cấp.
 | # | việc | phạm vi | rủi ro |
 |---|---|---|---|
 | 1 | `/colors`: chữ đổi theo độ sáng ô | 1 trang docs | thấp |
-| 2 | Dấu phân cách breadcrumb: `text-fg-disabled` → `text-body-subtle` | 1 component | thấp |
+| 2 | ~~Dấu phân cách breadcrumb~~ **ĐÃ SỬA 2026-09-23**: `text-fg-disabled` → `text-body-subtle`, đo lại **2,60 → 4,83** | 1 component | thấp |
 | 3 | `--text-body-subtle` `gray-500` → `gray-600` | **50 file** | **cao** — phải đo lại 4 nền × 2 chế độ |
 
 Mục 3 là mục gốc, cũng là mục nguy hiểm nhất. Nên làm 1 và 2 trước.

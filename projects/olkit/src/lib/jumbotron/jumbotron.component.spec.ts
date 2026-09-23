@@ -104,3 +104,61 @@ describe('OlJumbotron', () => {
     });
   });
 });
+
+/**
+ * BUG-035 — dòng mô tả trên nền brand phải là chữ TRẮNG.
+ *
+ * Bản cũ dùng `text-fg-brand-soft`, mà `--text-brand-soft` lật theo nền TRANG
+ * (brand-100 ở sáng, brand-900 ở tối). Jumbotron tự tô gradient brand đậm ở
+ * CẢ HAI chế độ nên lật xong thành xanh đậm trên xanh đậm — đo /jumbotron:
+ * sáng 1,20 · tối 1,29, ảnh chụp cho thấy chữ chìm hẳn.
+ *
+ * Cùng loại lỗi với BUG-032 (`ol-banner` nút vàng trên nền vàng): token lật
+ * đúng, nhưng lật theo nền trang trong khi component có nền riêng.
+ */
+describe('OlJumbotron — màu chữ mô tả trên nền brand', () => {
+  let fixture: ComponentFixture<OlJumbotron>;
+
+  const subtitle = () =>
+    (fixture.nativeElement as HTMLElement).querySelector('p.max-w-2xl') as HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [OlJumbotron] }).compileComponents();
+    fixture = TestBed.createComponent(OlJumbotron);
+    fixture.componentRef.setInput('subtitle', 'Mô tả');
+    fixture.detectChanges();
+  });
+
+  it('nền brand: chữ TRẮNG, không dùng token lật theo nền trang', () => {
+    const cls = [...subtitle().classList];
+
+    expect(cls).toContain('text-fg-white');
+    expect(cls).not.toContain('text-fg-brand-soft');
+  });
+
+  /**
+   * Tách `opacity-90` khỏi màu chứ KHÔNG viết `text-fg-white/90`: cú pháp
+   * opacity kép không sinh CSS ở dự án này — class vẫn nằm trong `classList`
+   * mà phần tử mất màu, build vẫn xanh.
+   */
+  it('mờ bằng opacity-90 riêng, không dùng cú pháp opacity kép', () => {
+    const cls = [...subtitle().classList];
+
+    expect(cls).toContain('opacity-90');
+    expect(cls.some((c) => c.includes('/90'))).toBe(false);
+  });
+
+  /**
+   * Biến thể `light` đi theo nền TRANG nên `dark:` ở đó là đúng — đừng sửa
+   * nhầm sang chữ trắng.
+   */
+  it('biến thể light GIỮ token theo nền trang', () => {
+    fixture.componentRef.setInput('variant', 'light');
+    fixture.detectChanges();
+
+    const cls = [...subtitle().classList];
+    expect(cls).toContain('text-body');
+    expect(cls).toContain('dark:text-gray-300');
+    expect(cls).not.toContain('text-fg-white');
+  });
+});

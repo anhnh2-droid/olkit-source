@@ -71,7 +71,18 @@
   }
 
   @if (!isCurrent() && showSeparator()) {
-    <span class="text-fg-disabled flex items-center select-none" aria-hidden="true">
+    <!--
+      Dấu ngăn dùng `text-body-subtle`, KHÔNG `text-fg-disabled`.
+
+      `text-fg-disabled` (#99A1AF) trên nền trắng chỉ đạt **2,60** — có
+      `aria-hidden` nên không vi phạm WCAG, nhưng người nhìn kém khó thấy ranh
+      giới giữa các cấp. `text-body-subtle` (#6B7280) đạt 4,83 mà vẫn nhạt hơn
+      chữ của chặng, nên vẫn ra "dấu ngăn" chứ không cạnh tranh với nội dung.
+
+      KHÁC dòng trên: chặng `disabled` giữ `text-fg-disabled` — đó là chuẩn
+      trạng thái khoá của thư viện, và WCAG miễn trừ phần tử không bấm được.
+    -->
+    <span class="text-body-subtle flex items-center select-none" aria-hidden="true">
       @switch (effectiveSeparator()) {
         @case ('slash') {
           <span class="text-xs font-normal">/</span>
