@@ -24,7 +24,7 @@ import { OlIconShape } from '../icon-shape/icon-shape.component';
     -->
     <div class="flex items-start justify-between gap-3 py-3">
       @if (icon()) {
-        <ol-icon-shape [icon]="icon()" size="lg" color="gray" type="square" class="shrink-0" />
+        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
       }
       <div class="min-w-0 flex-1">
         @if (heading()) {

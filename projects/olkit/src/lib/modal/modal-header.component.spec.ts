@@ -64,11 +64,24 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
     expect(el().textContent).toContain('Xác nhận');
   });
 
-  it('đặt icon thì dựng ol-icon-shape mang đúng tên', () => {
+  /**
+   * Bốn số Figma #1149:71412: khung 48px · bo 12px · icon 28px · nền
+   * `bg-neutral-primary-medium` kèm viền `border-default-medium`.
+   *
+   * Trong `ol-icon-shape` chỉ nhánh `color="white"` có cặp nền+viền đó;
+   * `gray` ra nền xám đặc KHÔNG viền. Lượt dựng đầu dùng `gray` — đo /modal
+   * ra nền rgb(243,244,246) và viền 0px, lệch Figma mà build vẫn xanh.
+   */
+  it('đặt icon thì dựng ol-icon-shape đúng khuôn Figma', () => {
     setInputs({ heading: 'Xác nhận', icon: 'danger-triangle' });
 
     const shape = el().querySelector('ol-icon-shape');
-    expect(shape).toBeTruthy();
+    expect(shape, 'phải dựng khung — đối chứng dương').toBeTruthy();
+
+    // `size=lg` cho khung 48px + icon 28px; `white` cho nền trắng + viền
+    expect(shape!.getAttribute('size')).toBe('lg');
+    expect(shape!.getAttribute('color')).toBe('white');
+    expect(shape!.getAttribute('type')).toBe('square');
   });
 
   /**

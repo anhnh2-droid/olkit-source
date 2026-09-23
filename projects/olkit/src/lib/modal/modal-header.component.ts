@@ -27,7 +27,7 @@ import { OlIconShape } from '../icon-shape/icon-shape.component';
     -->
     <div class="flex items-start justify-between gap-3 p-3">
       @if (icon()) {
-        <ol-icon-shape [icon]="icon()" size="lg" color="gray" type="square" class="shrink-0" />
+        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
       }
       <div class="min-w-0 flex-1">
         @if (heading()) {
@@ -88,6 +88,11 @@ export class OlModalHeader {
    * Figma `Type=Icon + Heading & helper text` (#1149:71412) vẽ khung 48px bo
    * 12px, icon 28px bên trong. Đó đúng là `ol-icon-shape` size `lg`, nên dùng
    * lại thay vì tự vẽ khung.
+   *
+   * `color="white"` chứ KHÔNG `gray`: Figma bind nền
+   * `bg-neutral-primary-medium` (trắng) kèm viền `border-default-medium`, mà
+   * trong `ol-icon-shape` chỉ nhánh `white` có cặp đó — `gray` ra nền xám đặc
+   * và KHÔNG viền. Đo /modal lượt đầu: nền rgb(243,244,246), viền 0px.
    */
   readonly icon = input<string>('');
 
