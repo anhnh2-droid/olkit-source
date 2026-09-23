@@ -129,17 +129,14 @@ export class OlPopover {
     });
 
     // Escape đóng popover
+    /** Vào ngăn xếp Escape khi mở — chỉ lớp trên cùng đóng. */
     effect((onCleanup) => {
       if (!this.isOpen() || !this.closeOnEscape()) return;
-      const onKeydown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          this.close();
-          this.triggerRef()?.nativeElement.focus();
-        }
-      };
-      document.addEventListener('keydown', onKeydown);
-      onCleanup(() => document.removeEventListener('keydown', onKeydown));
+      const release = this.overlayContainer.register(() => {
+        this.close();
+        this.triggerRef()?.nativeElement.focus();
+      });
+      onCleanup(release);
     });
 
     // Click ra ngoài đóng popover

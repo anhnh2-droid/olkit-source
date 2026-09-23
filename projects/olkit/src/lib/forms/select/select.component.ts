@@ -355,6 +355,8 @@ export class OlSelect implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi panel đang đóng. */
+  private releaseEscape: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
   private wasOpen = false;
   private hengio: ReturnType<typeof setTimeout> | null = null;
@@ -390,6 +392,16 @@ export class OlSelect implements ControlValueAccessor {
         this.donDepPanel();
         return;
       }
+
+      /**
+       * Vào ngăn xếp Escape.
+       *
+       * Phím Escape của chính ô nhập (`onKeydown`) chỉ chạy khi ô ĐANG CÓ
+       * FOCUS. Panel mở mà focus nằm trong panel thì phím không tới được ô, và
+       * lớp dưới (modal) bắt trước — đo trên `/select`: Escape đóng modal còn
+       * panel ở nguyên.
+       */
+      this.releaseEscape ??= this.overlayContainer.register(() => this.close());
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -427,6 +439,9 @@ export class OlSelect implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   // ── Số đã lọc sạch ───────────────────────────────────────────────

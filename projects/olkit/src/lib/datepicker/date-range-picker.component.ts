@@ -114,6 +114,8 @@ export class OlDateRangePicker implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
+  private releaseEscape: (() => void) | null = null;
   /** Hàm gỡ theo dõi trần chiều cao popup. */
   private stopTrackingHeight: (() => void) | null = null;
 
@@ -141,6 +143,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
         this.donDepPanel();
         return;
       }
+
+      // Vào ngăn xếp Escape — chỉ lớp trên cùng đóng.
+      this.releaseEscape ??= this.overlayContainer.register(() => this.closePopup());
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -410,6 +415,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   @HostListener('document:click', ['$event'])
@@ -434,10 +442,5 @@ export class OlDateRangePicker implements ControlValueAccessor {
     if (!clickedInside) {
       this.closePopup();
     }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.closePopup();
   }
 }

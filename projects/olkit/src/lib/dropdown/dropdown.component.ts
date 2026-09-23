@@ -57,6 +57,8 @@ export class OlDropdown {
   private cleanupAutoUpdate: (() => void) | null = null;
   /** Hàm trả menu về chỗ cũ khi đóng. */
   private detachMenu: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
+  private releaseEscape: (() => void) | null = null;
 
   readonly label = input<string | null>(null);
   readonly isOpen = model<boolean>(false);
@@ -98,7 +100,19 @@ export class OlDropdown {
       const floating = this.menuRef()?.nativeElement;
 
       this.stopAutoUpdate();
-      if (!open || !reference || !floating) return;
+      if (!open || !reference || !floating) {
+        // Rời ngăn xếp Escape khi đóng.
+        this.releaseEscape?.();
+        this.releaseEscape = null;
+        return;
+      }
+
+      // Vào ngăn xếp Escape — chỉ lớp trên cùng đóng, nên dropdown mở trong
+      // modal không còn kéo modal đóng theo.
+      this.releaseEscape ??= this.overlayContainer.register(() => {
+        this.hide();
+        this.triggerButtonRef()?.nativeElement.focus();
+      });
 
       // Gắn ra body TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong
       // DOM, đổi cha sau khi tính toạ độ là lệch chỗ.
@@ -191,14 +205,6 @@ export class OlDropdown {
       ) {
         this.hide();
       }
-    }
-  }
-
-  @HostListener('window:keydown.escape')
-  onEscape(): void {
-    if (this.isOpen()) {
-      this.hide();
-      this.triggerButtonRef()?.nativeElement.focus();
     }
   }
 

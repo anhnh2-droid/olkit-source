@@ -1,8 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  HostListener,
   computed,
+  effect,
+  inject,
   input,
   model,
   output,
@@ -10,6 +11,7 @@ import {
 import { OlButton, type ButtonColor } from '../button/button.component';
 import { OlIconShape, type IconShapeColor } from '../icon-shape/icon-shape.component';
 import { OlModal } from '../modal/modal.component';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 /** Mức độ nặng nhẹ của việc sắp làm — quyết định màu icon và màu nút xác nhận. */
 export type AlertDialogTone = 'danger' | 'warning' | 'brand';
@@ -76,6 +78,33 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlAlertDialog {
+  private readonly overlayContainer = inject(OlOverlayContainer);
+
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
+  private releaseEscape: (() => void) | null = null;
+
+  constructor() {
+    /**
+     * Tự vào ngăn xếp Escape, KHÔNG dựa vào `ol-modal` bên trong.
+     *
+     * Modal chỉ đăng ký khi `dismissible` bật, mà ở đây nó tắt để chặn bấm ra
+     * ngoài — hộp thoại cảnh báo phải được trả lời bằng nút, không phải bấm
+     * lạc chỗ. Nhưng WAI-ARIA đòi `alertdialog` đóng được bằng Esc, nên phải
+     * tự đăng ký.
+     *
+     * Đóng bằng Esc rơi vào nhánh AN TOÀN (`onCancel`), không phải `confirm` —
+     * phím thoát không được coi là đồng ý với một thao tác phá huỷ.
+     */
+    effect(() => {
+      if (this.isOpen()) {
+        this.releaseEscape ??= this.overlayContainer.register(() => this.onCancel());
+      } else {
+        this.releaseEscape?.();
+        this.releaseEscape = null;
+      }
+    });
+  }
+
   readonly isOpen = model<boolean>(false);
 
   /**
@@ -125,10 +154,6 @@ export class OlAlertDialog {
    * đòi `alertdialog` phải đóng được bằng Esc, nên xử lý ở đây, và cho nó rơi
    * vào nhánh AN TOÀN chứ không phải nhánh xác nhận.
    */
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.isOpen()) this.onCancel();
-  }
 
   onConfirm(): void {
     this.confirm.emit();

@@ -121,6 +121,14 @@ export class OlDatepicker implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+
+  /**
+   * Hàm gỡ khỏi ngăn xếp Escape. `null` khi popup đang đóng.
+   *
+   * Xem `OlOverlayContainer.register` — chỉ lớp TRÊN CÙNG đóng khi nhấn
+   * Escape, nên datepicker mở trong modal không còn kéo modal đóng theo.
+   */
+  private releaseEscape: (() => void) | null = null;
   /** Hàm gỡ theo dõi trần chiều cao popup. */
   private stopTrackingHeight: (() => void) | null = null;
 
@@ -154,6 +162,10 @@ export class OlDatepicker implements ControlValueAccessor {
         this.donDepPanel();
         return;
       }
+
+      // Vào ngăn xếp Escape khi mở. Đăng ký ở đây chứ không trong `openPopup`
+      // để mọi đường mở popup đều đi qua — kể cả mở bằng bàn phím.
+      this.releaseEscape ??= this.overlayContainer.register(() => this.closePopup());
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -356,6 +368,9 @@ export class OlDatepicker implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   @HostListener('document:click', ['$event'])
@@ -380,10 +395,5 @@ export class OlDatepicker implements ControlValueAccessor {
     if (!clickedInside) {
       this.closePopup();
     }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.closePopup();
   }
 }
