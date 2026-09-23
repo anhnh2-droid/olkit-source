@@ -8,6 +8,7 @@ import { OlInputCounter } from './input-counter/input-counter.component';
 import { OlSelect } from './select/select.component';
 import { OlAutocomplete } from './autocomplete/autocomplete.component';
 import { OlIconService } from '../icon/icon.service';
+import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
 
 /**
  * Họ ô nhập phải DÙNG CHUNG token: cùng nền, cùng bo góc, cùng thang cỡ.
@@ -69,6 +70,40 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
     const frame = el.querySelector('[class*="border"]') as HTMLElement;
     expect([...frame.classList]).not.toContain('bg-neutral-primary');
   });
+
+  /**
+   * `ol-date-range-picker` bỏ sót ở đợt chuẩn hoá họ form: nó đã lấy chiều
+   * cao, đệm, bo góc từ `field-tokens.ts` nhưng NỀN thì tự khai
+   * `bg-neutral-primary` (trắng) ở ba chỗ — khung `joined` và hai ô nhập của
+   * biến thể dual inputs.
+   *
+   * Trên nền trang trắng thì ô trắng nhìn như KHÔNG CÓ NỀN, trong khi
+   * `ol-datepicker` ngay cạnh là #F9FAFB. Đo /datepicker trước khi sửa:
+   * date-range `rgb(255,255,255)` vs datepicker `rgb(249,250,251)`.
+   */
+  /**
+   * `joined` và `dual-inputs` nằm trong hai nhánh `@if` LOẠI TRỪ nhau, nên
+   * phải có hai test — mỗi `it` dựng TestBed một lần, gọi `build` hai lần
+   * trong cùng một test thì Angular ném "test module has already been
+   * instantiated".
+   *
+   * Lượt viết spec đầu chỉ dựng biến thể mặc định: tiêm lỗi vào khung
+   * `joined` mà test vẫn xanh.
+   */
+  for (const variant of ['dual-inputs', 'joined'] as const) {
+    it(`ol-date-range-picker variant=${variant} cùng nền với ol-input`, () => {
+      const el = build(OlDateRangePicker, { variant });
+
+      expect(el.innerHTML, 'phải dùng nền chung — đối chứng dương').toContain(SHARED_BG);
+
+      const frames = [...el.querySelectorAll('[class*="border-default-medium"]')] as HTMLElement[];
+      expect(frames.length, 'phải tìm được khung — đối chứng dương').toBeGreaterThan(0);
+
+      for (const k of frames) {
+        expect([...k.classList]).not.toContain('bg-neutral-primary');
+      }
+    });
+  }
 
   /**
    * `rounded-lg` là 16px — `ol-textarea` từng là component DUY NHẤT trong họ

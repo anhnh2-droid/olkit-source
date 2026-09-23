@@ -49,7 +49,7 @@
                 (input)="onStartInputChange($any($event.target).value)"
                 [placeholder]="startPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-neutral-primary border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-3"
+                class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-3"
                 [class]="inputSizeClasses()"
               />
             </div>
@@ -79,7 +79,7 @@
                 (input)="onEndInputChange($any($event.target).value)"
                 [placeholder]="endPlaceholder()"
                 [disabled]="disabled()"
-                class="block w-full bg-neutral-primary border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-8"
+                class="block w-full bg-neutral-secondary-medium border border-default-medium text-heading placeholder:text-body-subtle focus:outline-hidden focus:ring-2 focus:ring-brand-subtle focus:border-brand dark:focus:border-brand-subtle shadow-xs cursor-pointer transition-colors ps-10 pe-8"
                 [class]="inputSizeClasses()"
               />
 
@@ -109,7 +109,7 @@
         }
 
         <div
-          class="flex items-center gap-2 bg-neutral-primary border border-default-medium rounded-md p-1 shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle focus-within:border-brand dark:focus-within:border-brand-subtle transition-all cursor-pointer"
+          class="flex items-center gap-2 bg-neutral-secondary-medium border border-default-medium rounded-md p-1 shadow-xs focus-within:ring-2 focus-within:ring-brand-subtle focus-within:border-brand dark:focus-within:border-brand-subtle transition-all cursor-pointer"
           [class]="joinedWrapperClasses()"
           (click)="togglePopup($event)"
         >
