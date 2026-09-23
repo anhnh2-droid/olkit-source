@@ -16,10 +16,13 @@ import { OlIconShape } from '../icon-shape/icon-shape.component';
   template: `
     <!--
       PHẲNG, KHÔNG đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23), cùng lý do và cùng
-      món nợ với \`ol-modal-header\`. Đệm đổi từ \`pb-4\` sang \`p-3\` cho khớp
-      modal; \`ol-drawer\` bọc ngoài có \`p-4\` riêng nên tổng vẫn cân.
+      món nợ với \`ol-modal-header\`.
+
+      Đệm chỉ có chiều DỌC (\`py-3\`): \`ol-drawer\` bọc ngoài đã có \`p-3\` lo
+      phần ngang. Để \`p-3\` ở cả hai là cộng dồn 12 + 12 — đo /drawer trước
+      khi sửa: tiêu đề cách mép 29px còn chữ thân 17px, lệch đúng 12px.
     -->
-    <div class="flex items-start justify-between gap-3 p-3">
+    <div class="flex items-start justify-between gap-3 py-3">
       @if (icon()) {
         <ol-icon-shape [icon]="icon()" size="lg" color="gray" type="square" class="shrink-0" />
       }

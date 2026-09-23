@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlModalHeader } from './modal-header.component';
 import { OlDrawerHeader } from '../drawer/drawer-header.component';
+import { OlModal } from './modal.component';
 
 /**
  * Spec cho `ol-modal-header` và `ol-drawer-header` sau đợt làm phẳng
@@ -107,6 +108,32 @@ describe('OlModalHeader — icon, mô tả phụ, phẳng', () => {
   });
 });
 
+/**
+ * Ba phần của hộp thoại phải cùng một con số đệm, nếu không chữ thân bài thụt
+ * vào sâu hơn tiêu đề và trông như lỗi căn lề.
+ *
+ * Thân từng là `p-6` (24px) trong khi header/footer `p-3` — lệch đúng gấp đôi.
+ * Đo /modal cổng 4201 sau khi sửa: tiêu đề · chữ thân · nút X đều cách mép
+ * khung 13px (12 đệm + 1 viền), nút cuối footer cách mép PHẢI cũng 13px.
+ */
+describe('OlModal — ba phần cùng đệm', () => {
+  it('thân bài dùng p-3 như header và footer, không phải p-6', async () => {
+    await TestBed.configureTestingModule({ imports: [OlModal] }).compileComponents();
+    const f = TestBed.createComponent(OlModal);
+    f.componentRef.setInput('isOpen', true);
+    f.detectChanges();
+
+    const el = f.nativeElement as HTMLElement;
+    const than = [...el.querySelectorAll('div')].find((d) =>
+      [...d.classList].includes('space-y-4'),
+    );
+
+    expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
+    expect([...than!.classList]).toContain('p-3');
+    expect([...than!.classList]).not.toContain('p-6');
+  });
+});
+
 describe('ol-modal-header và ol-drawer-header — cùng một khuôn', () => {
   const build = async <T>(t: new () => T): Promise<ComponentFixture<T>> => {
     await TestBed.configureTestingModule({ imports: [t as never] }).compileComponents();
@@ -139,5 +166,31 @@ describe('ol-modal-header và ol-drawer-header — cùng một khuôn', () => {
 
       TestBed.resetTestingModule();
     }
+  });
+});
+
+/**
+ * Ba phần của hộp thoại phải cùng một con số đệm, nếu không chữ thân bài thụt
+ * vào sâu hơn tiêu đề và trông như lỗi căn lề.
+ *
+ * Thân từng là `p-6` (24px) trong khi header/footer `p-3` — lệch đúng gấp đôi.
+ * Đo /modal cổng 4201 sau khi sửa: tiêu đề · chữ thân · nút X đều cách mép
+ * khung 13px (12 đệm + 1 viền), nút cuối footer cách mép PHẢI cũng 13px.
+ */
+describe('OlModal — ba phần cùng đệm', () => {
+  it('thân bài dùng p-3 như header và footer, không phải p-6', async () => {
+    await TestBed.configureTestingModule({ imports: [OlModal] }).compileComponents();
+    const f = TestBed.createComponent(OlModal);
+    f.componentRef.setInput('isOpen', true);
+    f.detectChanges();
+
+    const el = f.nativeElement as HTMLElement;
+    const than = [...el.querySelectorAll('div')].find((d) =>
+      [...d.classList].includes('space-y-4'),
+    );
+
+    expect(than, 'phải tìm được khối thân — đối chứng dương').toBeTruthy();
+    expect([...than!.classList]).toContain('p-3');
+    expect([...than!.classList]).not.toContain('p-6');
   });
 });

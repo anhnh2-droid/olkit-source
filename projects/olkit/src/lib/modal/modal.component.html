@@ -52,7 +52,12 @@
         }
 
         <!-- Modal Body Content -->
-        <div class="p-6 space-y-4 text-body leading-relaxed text-sm md:text-base">
+        <!--
+          Đệm 12px BẰNG header và footer — chữ thân bài thẳng hàng với tiêu đề.
+          Trước đây `p-6` (24px) trong khi hai phần kia `p-3`, nên nội dung
+          thụt vào sâu hơn tiêu đề đúng 12px, nhìn như lỗi căn lề.
+        -->
+        <div class="p-3 space-y-4 text-body leading-relaxed text-sm md:text-base">
           <ng-content />
         </div>
 

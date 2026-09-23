@@ -14,7 +14,7 @@ export type DrawerFooterLayout = 'two-buttons' | 'three-buttons' | 'stacked' | '
   standalone: true,
   template: `
     <!-- PHẲNG, không đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23), xem ol-modal-footer. -->
-    <div footer-frame class="p-3" [class]="layoutClasses()">
+    <div footer-frame class="py-3" [class]="layoutClasses()">
       <ng-content />
     </div>
   `,
