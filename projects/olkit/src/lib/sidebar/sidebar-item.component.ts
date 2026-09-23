@@ -68,13 +68,14 @@ export class OlSidebarItem {
        * `brand-50`: hai bậc số không lật theo `.dark`, nên chế độ tối sẽ ra
        * nền trắng-xanh trên nền đen. Lớp ngữ nghĩa tự lật sang brand-900/950.
        *
-       * Gạch mép trái giữ `border-brand` — trên nền nhạt thì nó nổi rõ, khác
-       * đời 2 phải dùng `border-white` vì gạch brand trùng màu nền đặc.
+       * KHÔNG còn gạch mép trái 4px (đã gỡ): nền `bg-brand-soft` tự nó đã
+       * đánh dấu mục đang mở đủ rõ, gạch thêm là dấu hiệu thứ hai cho cùng
+       * một trạng thái. Nó còn ăn 4px đệm trái nên chữ của mục active lệch
+       * so với các mục còn lại. Gỡ rồi thì `ol-sidebar-item` và
+       * `ol-sidebar-submenu` cùng không có gạch — trước đây lệch nhau.
        */
-      '[&.active]:text-fg-brand [&.active]:bg-brand-soft [&.active]:font-semibold [&.active]:border-l-4 [&.active]:border-brand',
-      this.active()
-        ? 'active text-fg-brand bg-brand-soft font-semibold border-l-4 border-brand'
-        : '',
+      '[&.active]:text-fg-brand [&.active]:bg-brand-soft [&.active]:font-semibold',
+      this.active() ? 'active text-fg-brand bg-brand-soft font-semibold' : '',
       /**
        * Hover của mục ĐANG active: ĐẬM thêm, không nhạt đi.
        *

@@ -55,14 +55,16 @@ describe('OlSidebarItem — class trạng thái', () => {
    * Chữ phải đổi theo nền: `text-white` trên nền nhạt tương phản 1.9, không
    * đọc nổi.
    */
-  it('active — nền nhạt brand, chữ brand, gạch mép trái', () => {
+  it('active — nền nhạt brand, chữ brand, KHÔNG gạch mép trái', () => {
     setInputs({ active: true });
 
     expect(classes()).toContain('bg-brand-soft');
     expect(classes()).toContain('text-fg-brand');
-    expect(classes()).toContain('border-l-4');
-    expect(classes()).toContain('border-brand');
     expect(classes()).toContain('font-semibold');
+
+    // Gạch 4px đã gỡ: nền đã đánh dấu đủ, và gạch ăn 4px làm chữ lệch hàng
+    expect(classes()).not.toContain('border-l-4');
+    expect(classes()).not.toContain('border-brand');
 
     // ĐỐI CHỨNG: cả hai màu đời trước phải biến mất
     expect(classes()).not.toContain('bg-neutral-secondary-medium');
@@ -77,11 +79,12 @@ describe('OlSidebarItem — class trạng thái', () => {
     expect(classes()).not.toContain('cursor-pointer');
   });
 
-  it('giữ luật [&.active] cho routerLinkActive', () => {
+  it('giữ luật [&.active] cho routerLinkActive, và không kèm gạch', () => {
     expect(classes()).toContain('[&.active]:text-fg-brand');
     expect(classes()).toContain('[&.active]:bg-brand-soft');
-    expect(classes()).toContain('[&.active]:border-l-4');
     expect(classes()).toContain('[&.active]:font-semibold');
+    expect(classes()).not.toContain('[&.active]:border-l-4');
+    expect(classes()).not.toContain('[&.active]:border-brand');
   });
 
   it('không còn tên màu thô ở mọi tổ hợp', () => {

@@ -44,8 +44,9 @@ export class OlSidebarSubmenu {
        * Gắn kèm chuỗi literal `active` để selector `not-[.active]:` ở trên bắt
        * được — thiếu nó thì hover vẫn áp lên chính nút đang mở.
        *
-       * KHÔNG có gạch mép trái: gạch dành cho mục lá đang mở. Nút cha chỉ là
-       * chỗ bung nhóm, đánh dấu ngang hàng với lá sẽ có hai gạch cạnh nhau.
+       * KHÔNG có gạch mép trái — và `ol-sidebar-item` nay cũng không, nên hai
+       * thành phần cùng nhóm đánh dấu active giống hệt nhau. Trước đây chỉ
+       * mục lá có gạch, chú thích cũ ở đây viện lý do đó; lý do đã hết.
        */
       this.active() || this.isOpen()
         ? 'active text-fg-brand bg-brand-soft font-semibold hover:bg-brand-medium'
