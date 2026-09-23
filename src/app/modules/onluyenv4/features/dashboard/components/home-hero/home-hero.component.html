@@ -2,6 +2,22 @@
   Hero trang chủ học sinh — Figma `OckDRYqRuFcR2w0itFWLS6` node `286:27155`,
   khung gốc **1024×279**.
 
+  ## Vì sao nền là PNG chứ không phải SVG
+
+  Đo ngày 2026-09-24 bằng Figma Plugin API, xuất node `286:26664`:
+
+    SVG          342 KB   — trong đó 184 KB (54%) là ẢNH RASTER nhúng base64
+                            qua 43 thẻ `<image>`
+    PNG           81 KB
+
+  Chính thiết kế Figma đã dùng ảnh bitmap cho phần trang trí (bóng đổ mềm,
+  chuyển màu phức tạp ở bút chì, sách, mũ tốt nghiệp). Xuất SVG KHÔNG biến
+  chúng thành vector — chỉ bọc đúng những ảnh đó vào trong SVG rồi cộng thêm
+  phần đầu. Nặng gấp 4 lần mà không nét hơn.
+
+  Mascot thì ngược lại: vector thuần 36 path, nên giữ SVG (11 KB) và luôn nét
+  ở mọi kích thước. Nó cũng là điểm nhìn chính, 305px, có mắt sắc nét.
+
   ## Vì sao nền là MỘT ảnh, không phải nhiều SVG rời
 
   Artboard Figma có đúng hai con: nhóm trang trí (`286:26664`) và mascot
@@ -26,9 +42,18 @@
   Ảnh nền trang trí hiện ở MỌI bề ngang (xem chú thích tại chỗ). Bản trước ẩn
   nó dưới 1280px, làm cả dải tablet trống trơn.
 
-  Khung dùng `min-h`, KHÔNG phải `aspect-ratio`. Thử `aspect-[1024/279]` thì
-  ở 1024px khung chỉ cao 188px trong khi chữ cần 298px — chữ tràn 146px ra
-  ngoài và bị `overflow-hidden` cắt mất hai dòng cuối. Đã đo.
+  Khung dùng `min-h` dưới `xl`, `aspect-[1024/279]` từ `xl` trở lên.
+
+  Dưới 1280px KHÔNG dùng được tỷ lệ cứng: thử thì ở 1024px khung chỉ cao 188px
+  trong khi chữ cần 298px, tràn 146px và bị cắt mất hai dòng.
+
+  KHÔNG dùng `aspect-ratio` ở đây, dù nó nghe hợp lý. Thử rồi: `aspect` cộng
+  `max-h` thì trình duyệt ưu tiên chiều cao và tự BÓP BỀ NGANG cho khớp tỷ lệ
+  — đo ở 1940px khung tụt còn 1248px trong khi hero rộng 1606px, hụt 358px
+  bên phải thành một dải trắng. Đã chụp và thấy.
+
+  Từ `xl` chỉ nâng `min-h` lên 300px: khung rộng ra thì ảnh nền `object-cover`
+  có thêm chiều cao để không phải phóng quá lớn, mà bề ngang vẫn phủ đủ.
 
   Hệ quả: khung có thể CAO HƠN tỷ lệ ảnh. Khối nền+mèo bên dưới vì thế neo
   đáy và giữ tỷ lệ riêng, phần trên để gradient CSS lo.
@@ -38,7 +63,7 @@
   vỡ từng từ ("Xin / chào,"). Đã chụp và thấy.
 -->
 <div
-  class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 sm:px-8 sm:py-6 lg:min-h-[279px] lg:px-10 lg:py-9"
+  class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 sm:px-8 sm:py-6 lg:min-h-[279px] lg:px-10 lg:py-9 xl:min-h-[300px]"
 >
   <!--
     Nền trang trí — hiện ở MỌI bề ngang, neo theo mép PHẢI DƯỚI.
@@ -60,10 +85,7 @@
 
     `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
   -->
-  <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 aspect-[1024/279] min-h-[55%]"
-    aria-hidden="true"
-  >
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
     <img
       [src]="assetBase + 'hero-bg.png'"
       alt=""
@@ -94,7 +116,7 @@
   </div>
 
   <!-- ── Nội dung ────────────────────────────────────────────────────── -->
-  <div class="relative z-20 lg:max-w-[58%]">
+  <div class="relative z-20 lg:max-w-[46%]">
     <p class="enter enter-1 text-2xl font-bold text-heading sm:text-3xl">Xin chào,</p>
 
     <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:

@@ -149,8 +149,8 @@ describe('HomeHeroComponent', () => {
    * cả dải 640-1279px mất sạch mây, bút chì, bóng vàng — đo 15 bề ngang ngày
    * 2026-09-24 thấy rõ.
    *
-   * Cách đúng: khung `aspect-[1024/279]` neo đáy, mascot nằm TRONG khung đó
-   * nên mọi toạ độ phần trăm quy theo đúng hệ 1024×279.
+   * Khung nền phủ hết bề ngang và neo đáy; mascot màn rộng nằm TRONG khung đó
+   * nên toạ độ phần trăm của nó quy theo cùng một hệ với ảnh.
    */
   it('ảnh nền hiện ở mọi bề ngang, nằm trong khung đúng tỷ lệ', () => {
     const bg = [...el.querySelectorAll('img')].find((i) =>
@@ -159,10 +159,15 @@ describe('HomeHeroComponent', () => {
     expect(bg).toBeTruthy();
     expect(bg!.className).not.toContain('hidden');
 
-    // Khung cha phải giữ tỷ lệ ảnh và neo đáy.
+    // Khung cha phủ HẾT bề ngang và neo đáy — KHÔNG dùng `aspect-ratio`.
+    //
+    // `aspect` cộng `max-h` thì trình duyệt ưu tiên chiều cao rồi tự bóp bề
+    // ngang cho khớp tỷ lệ: đo ở 1940px khung tụt còn 1248px trong khi hero
+    // rộng 1606px, hụt 358px thành dải trắng bên phải. Đã chụp và thấy.
     const stage = bg!.parentElement;
-    expect(stage?.className).toContain('aspect-[1024/279]');
+    expect(stage?.className).toContain('inset-x-0');
     expect(stage?.className).toContain('bottom-0');
+    expect(stage?.className).not.toContain('aspect-');
 
     // Mascot màn rộng nằm CÙNG khung đó — nếu không, toạ độ phần trăm sai hệ.
     expect(stage?.querySelector('.mascot')).toBeTruthy();
