@@ -5,8 +5,18 @@
   thanh trên và nội dung trượt theo cùng nhịp 200ms với menu — làm bằng class
   Tailwind thì phải khai hai nhánh ở MỌI phần tử liên quan và hiệu ứng giật.
 -->
+<!--
+  Hoạ tiết nền — 13 icon môn học lặp theo lưới 403×460.
+
+  Figma vẽ lớp này (`161:795`) bằng 192 frame rời phủ 1543×1506. Không nhúng
+  cả 192: đó là cách Figma vẽ, không phải cách web làm. Xuất MỘT ô lặp rồi để
+  `background-repeat` lo phần còn lại — 10 KB vector thuần, 0 ảnh raster.
+
+  Đặt ở khung ngoài cùng nên mọi màn trong `onluyenv4` đều có, không phải
+  khai lại ở từng trang.
+-->
 <div
-  class="min-h-screen bg-neutral-secondary"
+  class="onluyenv4-stage min-h-screen bg-neutral-secondary"
   [style.--sidebar-width]="navWidth()"
   [style.--header-height]="'64px'"
 >
@@ -152,6 +162,30 @@
           {{ activeLabel() }}
         </h1>
       </div>
+
+      <!--
+        Ô truy cập nhanh bài học theo ID trong bộ sách Ôn Luyện.
+
+        Figma node `191:15277`, chú thích thiết kế ghi rõ: "Thanh truy cập bài
+        học từ ID trong bộ sách Ôn luyện".
+
+        Chỉ hiện từ `lg`: dưới đó header còn ~430px cho cả tiêu đề hai dòng,
+        chuông và nút sáng/tối — nhét thêm ô nhập thì ô nào cũng bị bóp tới
+        mức không gõ nổi. Người dùng điện thoại vào bài qua menu, không gõ ID.
+
+        `[(value)]` chứ không `(input)`: cần đọc lại giá trị khi bấm Enter.
+      -->
+      <form class="hidden min-w-0 max-w-sm flex-1 lg:block" (submit)="openContentById($event)">
+        <ol-input
+          class="block"
+          ariaLabel="Nhập ID nội dung từ bộ sách Ôn Luyện"
+          placeholder="Nhập ID nội dung từ bộ sách Ôn luyện tại đây"
+          [rightIcon]="true"
+          [(value)]="contentId"
+        >
+          <ol-icon rightIcon name="mynaui:search" size="base" class="text-body-subtle" />
+        </ol-input>
+      </form>
 
       <!--
         Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.

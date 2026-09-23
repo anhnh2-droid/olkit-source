@@ -15,6 +15,7 @@ import {
   OlAppNav,
   OlDropdown,
   OlIcon,
+  OlInput,
   OlLoadingOverlay,
   OlProgressBarTop,
   type AppNavItem,
@@ -56,12 +57,14 @@ import type { NotificationItem } from '../data/api.types';
     RouterOutlet,
     OlAppNav,
     OlIcon,
+    OlInput,
     OlDropdown,
     OlProgressBarTop,
     OlLoadingOverlay,
     OlAlertDialog,
   ],
   templateUrl: './app-shell.component.html',
+  styleUrl: './app-shell.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShellComponent {
@@ -217,6 +220,30 @@ export class AppShellComponent {
   readonly darkMode = signal<boolean>(
     typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
   );
+
+  /**
+   * ID nội dung người dùng gõ ở thanh trên.
+   *
+   * `signal` chứ không `FormControl`: ô này chỉ có một giá trị, không cần
+   * validator, không nằm trong biểu mẫu nào lớn hơn.
+   */
+  readonly contentId = signal<string>('');
+
+  /**
+   * Mở bài học theo ID.
+   *
+   * Chặn `submit` mặc định để trình duyệt không tải lại trang. ID rỗng thì
+   * không làm gì — bấm Enter trên ô trống mà nhảy trang là hành vi lạ.
+   *
+   * CÒN NỢ: backend chưa có endpoint tra ID ra bài học. Tạm điều hướng sang
+   * màn học liệu; khi có API thì tra trước rồi mới đi.
+   */
+  openContentById(event: Event): void {
+    event.preventDefault();
+    const id = this.contentId().trim();
+    if (!id) return;
+    void this.router.navigateByUrl(`/onluyenv4/hoc-lieu-so`);
+  }
 
   constructor() {
     if (this.narrowScreen) {

@@ -195,10 +195,33 @@ describe('AppShellComponent', () => {
       expect(column.className).toContain('md:pb-4');
     });
 
-    it('không còn ô tìm kiếm và avatar', () => {
+    /**
+     * Ô nhập trên header là ô TRUY CẬP THEO ID, không phải ô tìm kiếm.
+     *
+     * Anh Vinh từng chốt bỏ ô tìm kiếm, và spec này từng khoá `ol-input` phải
+     * là `null`. Thiết kế mới (Figma `191:15277`) đưa lại một ô nhập nhưng
+     * chức năng khác hẳn: gõ ID nội dung trong bộ sách để vào thẳng bài, chú
+     * thích thiết kế ghi rõ điều đó.
+     *
+     * Vẫn khoá: KHÔNG có avatar ở header (avatar nằm dưới chân menu trái), và
+     * ô nhập phải đúng là ô ID chứ không phải ô tìm kiếm chung.
+     */
+    it('header có ô truy cập theo ID, không có avatar', () => {
       const header = fixture.nativeElement.querySelector('header') as HTMLElement;
-      expect(header.querySelector('ol-input')).toBeNull();
       expect(header.querySelector('ol-avatar')).toBeNull();
+
+      const input = header.querySelector('ol-input');
+      expect(input).toBeTruthy();
+      // Nhãn trợ năng phải nói rõ là ID, không phải "tìm kiếm".
+      expect(input!.getAttribute('arialabel') ?? '').toContain('ID');
+    });
+
+    /** Ô ID chỉ hiện từ `lg` — dưới đó header không đủ chỗ. */
+    it('ô truy cập ID ẩn dưới ngưỡng lg', () => {
+      const form = fixture.nativeElement.querySelector('header form') as HTMLElement;
+      expect(form).toBeTruthy();
+      expect(form.className).toContain('hidden');
+      expect(form.className).toContain('lg:block');
     });
 
     it('nút sáng/tối nằm NGOÀI dropdown và dùng icon duotone', () => {
