@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { OlDatepicker } from './datepicker.component';
-import { OlDateRangePicker } from './date-range-picker.component';
+import { OlDatepicker } from '../datepicker/datepicker.component';
+import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
+import { OlSelect } from './select/select.component';
 
 /**
  * Nút xoá phải hiện NGAY KHI GÕ, kể cả lúc chữ chưa thành ngày hợp lệ.
@@ -20,9 +21,17 @@ import { OlDateRangePicker } from './date-range-picker.component';
  *
  * ## Vì sao spec này cần thiết
  *
- * Bốn ô nhập của thư viện có `clearable`, hai trong số đó phân tích chuỗi
- * thành kiểu khác (ngày). Lỗi chỉ lộ khi gõ DỞ — gõ đủ thì nút hiện bình
- * thường, nên một test gõ trọn "15/03/2026" sẽ xanh mà không chứng minh gì.
+ * Rà cả BỐN component có `clearable` cộng `ol-autocomplete`:
+ *
+ *   ol-input         ✓ vốn đúng — điều kiện là `value()` mà `value` đổi mỗi
+ *                      lần gõ, không qua bước phân tích nào
+ *   ol-autocomplete  ✓ vốn đúng — điều kiện đã có `searchQuery()`
+ *   ol-datepicker    ✗ `value` chỉ đặt khi chuỗi thành ngày hợp lệ
+ *   ol-date-range    ✗ cùng lý do
+ *   ol-select        ✗ `hasClearable()` chỉ nhìn mục đã chọn
+ *
+ * Lỗi chỉ lộ khi gõ DỞ — gõ đủ thì nút hiện bình thường, nên một test gõ trọn
+ * "15/03/2026" sẽ xanh mà không chứng minh gì.
  */
 describe('ol-datepicker — nút xoá hiện khi đang gõ', () => {
   const build = <T>(t: new () => T, props: Record<string, unknown> = {}) => {
@@ -129,5 +138,72 @@ describe('ol-date-range-picker — nút xoá hiện khi đang gõ', () => {
     type(f, '05/0', 1);
 
     expect(clearButtons(f)).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * `ol-select` cùng loại lỗi nhưng khác nguồn: điều kiện cũ là `hasClearable()`
+ * — chỉ nhìn MỤC ĐÃ CHỌN, không nhìn chữ ở ô tìm. Gõ "to" vào ô tìm khi chưa
+ * chọn gì thì không có nút, người dùng phải xoá từng ký tự.
+ *
+ * Đo /select trước khi sửa: gõ "to" xong số nút xoá vẫn 0.
+ *
+ * Nút vốn ĐÃ dọn cả hai thứ — `clear()` gọi `searchQuery.set('')` từ trước —
+ * nên chỉ điều kiện HIỆN là thiếu, không phải hành vi xoá.
+ */
+describe('ol-select — nút xoá hiện khi đang gõ ở ô tìm', () => {
+  const build = (props: Record<string, unknown> = {}) => {
+    TestBed.configureTestingModule({ imports: [OlSelect] });
+    const f = TestBed.createComponent(OlSelect);
+    f.componentRef.setInput('options', [
+      { label: 'Toán', value: 'toan' },
+      { label: 'Văn', value: 'van' },
+    ]);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return f;
+  };
+
+  const clearButtons = (f: ComponentFixture<unknown>) =>
+    (f.nativeElement as HTMLElement).querySelectorAll('button[aria-label*="Xoá"]').length;
+
+  it('chưa chọn, chưa gõ thì KHÔNG có nút — đối chứng âm', () => {
+    expect(clearButtons(build({ clearable: true, searchable: true }))).toBe(0);
+  });
+
+  it('gõ vào ô tìm thì có nút xoá dù CHƯA chọn mục nào', () => {
+    const f = build({ clearable: true, searchable: true });
+
+    f.componentInstance.isOpen.set(true);
+    f.detectChanges();
+    f.componentInstance.onSearchInput('to');
+    f.detectChanges();
+
+    expect(clearButtons(f)).toBe(1);
+  });
+
+  it('xoá hết chữ thì nút biến mất trở lại', () => {
+    const f = build({ clearable: true, searchable: true });
+
+    f.componentInstance.isOpen.set(true);
+    f.detectChanges();
+    f.componentInstance.onSearchInput('to');
+    f.detectChanges();
+    expect(clearButtons(f), 'phải có nút trước đã — đối chứng dương').toBe(1);
+
+    f.componentInstance.onSearchInput('');
+    f.detectChanges();
+    expect(clearButtons(f)).toBe(0);
+  });
+
+  /**
+   * Chiều ngược lại vẫn phải giữ: chọn mục rồi thì có nút, không phụ thuộc ô
+   * tìm. Thiếu vế này thì một cài đặt "chỉ nhìn searchQuery" cũng làm hai test
+   * trên xanh.
+   */
+  it('ĐỐI CHỨNG: chọn mục rồi thì có nút dù ô tìm rỗng', () => {
+    const f = build({ clearable: true, value: 'toan' });
+
+    expect(clearButtons(f)).toBe(1);
   });
 });

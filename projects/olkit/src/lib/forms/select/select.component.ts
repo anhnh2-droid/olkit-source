@@ -611,6 +611,21 @@ export class OlSelect implements ControlValueAccessor {
   readonly hasClearable = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
 
   /**
+   * Có gì để nút xoá dọn hay không — mục đã chọn HOẶC chữ đang gõ ở ô tìm.
+   *
+   * `hasClearable()` chỉ nhìn mục đã chọn, nên gõ vào ô tìm mà chưa chọn gì
+   * thì không có nút — người dùng gõ sai phải xoá từng ký tự. Đo /select: gõ
+   * "to" vào ô tìm, số nút xoá vẫn 0.
+   *
+   * Nút dọn cả hai thứ (`clear()` đã gọi `searchQuery.set('')`), nên điều
+   * kiện hiện phải nhìn cả hai — cùng lý do với `hasContent()` của
+   * `ol-datepicker`.
+   */
+  readonly hasSomethingToClear = computed(
+    () => this.hasClearable() || (this.searchQuery() ?? '').trim().length > 0,
+  );
+
+  /**
    * Có hiện lối tạo mục mới không.
    *
    * Đòi chữ đang gõ KHÔNG trùng nhãn nào đã có (so không phân biệt hoa
