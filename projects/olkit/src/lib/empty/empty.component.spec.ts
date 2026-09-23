@@ -109,7 +109,9 @@ describe('OlEmpty — ol-empty', () => {
     class TestHostActionComponent {}
 
     TestBed.resetTestingModule();
-    await TestBed.configureTestingModule({ imports: [TestHostActionComponent] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [TestHostActionComponent],
+    }).compileComponents();
     const hostFixture = TestBed.createComponent(TestHostActionComponent);
     hostFixture.detectChanges();
 

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlDrawer, type DrawerPlacement, type DrawerSize } from './drawer.component';
 import { OlDrawerHeader } from './drawer-header.component';
+import { OlDrawerFooter } from './drawer-footer.component';
 
 /**
  * Spec khoá `ol-drawer` (Figma trang ⤷ Drawer).
@@ -213,3 +214,74 @@ describe('OlDrawer', () => {
     });
   });
 });
+
+/**
+ * Đệm KHÔNG cộng dồn giữa panel và phần đầu/chân.
+ *
+ * ## Lỗi
+ *
+ * `ol-drawer` có `p-4` bọc ngoài, rồi `ol-drawer-header`/`footer` lại thêm
+ * `p-3` — tổng 16 + 12 ở hai cạnh ngang. Đo /drawer trước khi sửa: tiêu đề và
+ * nút cách mép 29px còn chữ thân 17px, lệch đúng 12px.
+ *
+ * Nay panel lo phần NGANG (`p-3`), hai component con chỉ giữ phần DỌC
+ * (`py-3`). Ba phần nhờ đó thẳng hàng lề trái — đo lại: cả ba 13px (12 đệm +
+ * 1 viền).
+ *
+ * Spec này khoá cơ chế, không khoá con số: đổi 12px thành số khác là việc
+ * thiết kế bình thường, nhưng để cả hai tầng cùng có đệm NGANG thì lệch trở
+ * lại.
+ */
+describe('OlDrawer — đệm không cộng dồn', () => {
+  const render = async <T>(t: new () => T) => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [t as never] }).compileComponents();
+    const f = TestBed.createComponent(t);
+    f.detectChanges();
+    return f.nativeElement as HTMLElement;
+  };
+
+  it('panel lo đệm NGANG, header/footer chỉ giữ đệm DỌC', async () => {
+    const el = await render(HostPadding);
+
+    const panel = el.querySelector('[role="dialog"]') as HTMLElement;
+    const header = el.querySelector('ol-drawer-header > div') as HTMLElement;
+    const footer = el.querySelector('[footer-frame]') as HTMLElement;
+
+    expect(panel, 'phải dựng được panel — đối chứng dương').toBeTruthy();
+    expect(header, 'phải dựng được header').toBeTruthy();
+    expect(footer, 'phải dựng được footer').toBeTruthy();
+
+    // Panel: đệm ĐỦ BỐN CẠNH
+    expect([...panel.classList].some((c) => /^p-\d/.test(c))).toBe(true);
+
+    // Header/footer: CHỈ đệm dọc, không `p-*` bốn cạnh
+    for (const [name, e] of [
+      ['header', header],
+      ['footer', footer],
+    ] as const) {
+      const cls = [...e.classList];
+      expect({ name, hasVerticalPadding: cls.some((c) => /^py-\d/.test(c)) }).toEqual({
+        name,
+        hasVerticalPadding: true,
+      });
+      expect({ name, hasAllSidePadding: cls.some((c) => /^p-\d/.test(c)) }).toEqual({
+        name,
+        hasAllSidePadding: false,
+      });
+    }
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [OlDrawer, OlDrawerHeader, OlDrawerFooter],
+  template: `
+    <ol-drawer [isOpen]="true">
+      <ol-drawer-header heading="Tiêu đề" />
+      <div class="flex-1"><p>Thân</p></div>
+      <ol-drawer-footer><button type="button">Lưu</button></ol-drawer-footer>
+    </ol-drawer>
+  `,
+})
+class HostPadding {}

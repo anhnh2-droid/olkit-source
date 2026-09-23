@@ -18,6 +18,11 @@ const THEME_CLASSES: Record<string, string[]> = {
   gray: ['bg-neutral-secondary', 'border-default-medium', 'text-heading'],
   // Theme=White: bg-neutral-primary-soft #FFFFFF, border-default #E5E7EB, text-heading
   white: ['bg-neutral-primary-soft', 'border-default', 'text-heading'],
+  /*
+   * `ghost` CHƯA CÓ TRONG FIGMA (thêm 2026-09-23) — khuôn bê từ `ol-button`
+   * case 'ghost'. Đừng gỡ khi đối chiếu Figma thấy thừa; còn nợ vẽ biến thể.
+   */
+  ghost: ['bg-transparent', 'border-transparent', 'text-heading'],
 };
 
 describe('OlBadge', () => {
@@ -37,6 +42,27 @@ describe('OlBadge', () => {
         for (const w of wanted) expect(classes).toContain(w);
       });
     }
+  });
+
+  /**
+   * `ghost` giữ `border-transparent` chứ KHÔNG bỏ hẳn `border`.
+   *
+   * Badge khai `'border'` cứng trong `badgeClasses`, nên bỏ đi là ghost thấp
+   * hơn badge thường đúng 2px — lệch hàng khi đặt cạnh nhau. Đo /badge:
+   * ghost và brand cùng 20px.
+   */
+  it('ghost giữ viền trong suốt để CAO BẰNG badge thường', () => {
+    fixture.componentRef.setInput('color', 'ghost');
+    fixture.detectChanges();
+    const ghost = fixture.componentInstance.badgeClasses();
+
+    expect(ghost).toContain('border');
+    expect(ghost).toContain('border-transparent');
+
+    // ĐỐI CHỨNG: badge thường cũng có `border`, tức hai bên cùng chiếm chỗ
+    fixture.componentRef.setInput('color', 'brand');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.badgeClasses()).toContain('border');
   });
 
   describe('kích thước khớp Figma', () => {

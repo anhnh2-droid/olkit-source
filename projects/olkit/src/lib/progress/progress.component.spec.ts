@@ -165,3 +165,85 @@ describe('OlProgress', () => {
     }
   });
 });
+
+/**
+ * Trợ năng: `ol-progress` phải khai `role="progressbar"` cùng thang giá trị.
+ *
+ * ## Lỗi
+ *
+ * Component không có ARIA nào — trình đọc màn hình gọi đây là một khối trống,
+ * người dùng không biết có thanh tiến độ, càng không biết đang bao nhiêu phần
+ * trăm. Đo /progress 2026-09-23: **71 thanh trên trang, 0 cái có role**.
+ *
+ * Bộ e2e của dự án bắt được lỗi này (`accessibility-and-isolation.spec.ts`);
+ * spec đơn vị ở đây khoá lại để không cần chạy cả bộ e2e mới biết vỡ.
+ *
+ * ## Vì sao role nằm ở ĐƯỜNG RAY
+ *
+ * WAI-ARIA đọc giá trị từ chính thẻ mang `role`, mà thanh chạy bên trong chỉ
+ * là phần tô màu — đặt role ở đó thì `aria-valuenow` gắn vào phần tử không
+ * đại diện cho cả thanh.
+ */
+describe('OlProgress — trợ năng', () => {
+  let fixture: ComponentFixture<OlProgress>;
+
+  const rail = () => (fixture.nativeElement as HTMLElement).querySelector('[role="progressbar"]');
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [OlProgress] }).compileComponents();
+    fixture = TestBed.createComponent(OlProgress);
+    fixture.detectChanges();
+  });
+
+  it('có role="progressbar" — đối chứng dương', () => {
+    expect(rail()).toBeTruthy();
+  });
+
+  it('thang giá trị đủ ba mốc và khớp progress()', () => {
+    fixture.componentRef.setInput('progress', 42);
+    fixture.detectChanges();
+
+    const el = rail()!;
+    expect(el.getAttribute('aria-valuenow')).toBe('42');
+    expect(el.getAttribute('aria-valuemin')).toBe('0');
+    expect(el.getAttribute('aria-valuemax')).toBe('100');
+  });
+
+  it('aria-valuenow đi theo progress khi đổi', () => {
+    fixture.componentRef.setInput('progress', 10);
+    fixture.detectChanges();
+    expect(rail()!.getAttribute('aria-valuenow')).toBe('10');
+
+    fixture.componentRef.setInput('progress', 90);
+    fixture.detectChanges();
+    expect(rail()!.getAttribute('aria-valuenow')).toBe('90');
+  });
+
+  /**
+   * Có nhãn thì dùng làm tên trợ năng; không có thì KHÔNG bịa một chuỗi tiếng
+   * Việt cố định — để nơi gọi tự đặt.
+   */
+  it('aria-label lấy theo label, rỗng thì không render thuộc tính', () => {
+    expect(rail()!.getAttribute('aria-label')).toBeNull();
+
+    fixture.componentRef.setInput('label', 'Tiến độ ôn tập');
+    fixture.detectChanges();
+    expect(rail()!.getAttribute('aria-label')).toBe('Tiến độ ôn tập');
+  });
+
+  /**
+   * Role ở ĐƯỜNG RAY, không ở thanh chạy. Thanh chạy là con của rail và mang
+   * `style.width` theo phần trăm.
+   */
+  it('role nằm ở đường ray, không ở thanh chạy', () => {
+    fixture.componentRef.setInput('progress', 50);
+    fixture.detectChanges();
+
+    const el = rail()!;
+    const bar = el.firstElementChild as HTMLElement;
+
+    expect(bar, 'đường ray phải có thanh chạy bên trong').toBeTruthy();
+    expect(bar.getAttribute('role')).toBeNull();
+    expect(bar.style.width).toBe('50%');
+  });
+});
