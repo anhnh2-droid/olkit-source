@@ -770,9 +770,9 @@ taiDeThi(): void {
     { name: 'label', type: 'string', default: "''", description: 'Nhãn hiện phía trên ô.' },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
-      description: 'Cỡ ô. Theo ba bậc chiều cao của Figma.',
+      description: 'Cỡ ô. Bốn bậc chiều cao dùng chung của họ form: 36/40/48/52px.',
     },
     {
       name: 'state',

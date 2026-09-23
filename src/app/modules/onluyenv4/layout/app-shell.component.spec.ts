@@ -89,7 +89,20 @@ describe('AppShellComponent', () => {
     media = stubMatchMedia(false); // mặc định: màn rộng
     await TestBed.configureTestingModule({
       imports: [AppShellComponent],
-      providers: [provideRouter([])],
+      // Route BẮT HẾT, không phải mảng rỗng.
+      //
+      // Bên dưới có ca `row.click()` bấm vào một `<a routerLink>` của tấm menu
+      // (trỏ `/onluyenv4/...`, xem `nav-menus.ts`). Cú bấm kích hoạt điều
+      // hướng THẬT; với `provideRouter([])` thì không route nào khớp và phép
+      // điều hướng thất bại BẤT ĐỒNG BỘ — tới nơi sau khi Vitest đã huỷ
+      // TestBed, nên nổi lên thành `NG0205: Injector has already been
+      // destroyed`, không quy được về test nào.
+      //
+      // Đã đo: chỉ DỰNG `[routerLink]` thì vô hại, kể cả route nhiều đoạn.
+      // Chính cú BẤM mới là nguyên nhân. Test vẫn xanh 34/34 nên không ai
+      // thấy, chỉ có dòng "Errors 1" kèm cảnh báo dương tính giả.
+      // `check:spec-router` gác chuyện này.
+      providers: [provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
 
     currentUser = TestBed.inject(CurrentUserService);

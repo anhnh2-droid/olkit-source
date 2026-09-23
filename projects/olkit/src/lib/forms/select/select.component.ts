@@ -34,9 +34,15 @@ import { trackOverlayPosition } from '../../shared/services/overlay-position';
  *
  * Cùng cách xử lý với `variant`/`currentPage` của `ol-pagination`.
  *
- * LƯU Ý cho lượt sau: họ form nay là `sm | base | lg | xl` (`ol-input`,
- * `ol-timepicker`, `ol-datepicker`). `ol-select` **thiếu `xl`** — thêm được
- * nhưng là mở rộng API, cần chốt trước.
+ * Họ form là `sm | base | lg | xl` (`ol-input`, `ol-timepicker`,
+ * `ol-datepicker`), và `ol-select` **có đủ cả bốn** — `xl` đi qua bảng chuẩn
+ * `FIELD_HEIGHT`/`FIELD_PADDING_X` trong `forms/shared/field-tokens.ts` như
+ * mọi cỡ khác.
+ *
+ * (Chú thích cũ ở đây ghi "ol-select thiếu xl" — đã LẠC HẬU, gỡ 2026-09-23.
+ * Bảng API của ba trang docs chép theo nó nên cũng thiếu `xl`; `check:api:days`
+ * bắt được, nhưng guard đó chưa bao giờ chạy vì vòng lặp gọi guard dùng regex
+ * `check:[a-z-]*` — không khớp tên có HAI dấu hai chấm.)
  */
 export type SelectSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 export type SelectState = 'default' | 'error' | 'success';

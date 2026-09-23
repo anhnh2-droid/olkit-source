@@ -677,7 +677,7 @@ export class MyComponent {
     { name: 'step', type: 'number', default: '1', description: 'Bước nhảy mỗi lần bấm.' },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
       description:
         'Cỡ khối. Figma không có trục Size cho component này — đây là mở rộng của thư viện.',
