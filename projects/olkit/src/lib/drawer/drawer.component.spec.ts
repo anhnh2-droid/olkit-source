@@ -1,23 +1,27 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlDrawer, type DrawerPlacement } from './drawer.component';
+import { OlDrawer, type DrawerPlacement, type DrawerSize } from './drawer.component';
 import { OlDrawerHeader } from './drawer-header.component';
 
 /**
- * Spec khoá `ol-drawer` (Figma trang ⤷ Drawer — component này CHƯA có trang
- * docs nên spec là chốt chặn duy nhất).
+ * Spec khoá `ol-drawer` (Figma trang ⤷ Drawer).
  *
- * Lớp phủ dùng chung token `bg-overlay-backdrop` với ol-modal và ol-backdrop.
+ * Kiểm tra toàn diện:
+ *   - Lớp phủ overlay, token bg-overlay-backdrop
+ *   - 4 hướng trượt vào (left, right, top, bottom)
+ *   - Các cấp kích thước size (sm, base, lg, xl, full)
+ *   - Lớp biến đổi hoạt họa ẩn hiddenTransform
+ *   - Phương thức điều khiển: open(), close(), toggle()
+ *   - Sự kiện đóng closed
+ *   - Tương tác nhấp vào lớp phủ closeOnBackdrop
+ *   - Nhãn trợ năng ariaLabel
+ *   - Xử lý nút đóng duy nhất khi có/không có OlDrawerHeader
  */
 describe('OlDrawer', () => {
   let fixture: ComponentFixture<OlDrawer>;
+  let component: OlDrawer;
   let el: HTMLElement;
 
-  /**
-   * Template có HAI chỗ mang `aria-hidden="true"`: lớp phủ và icon SVG trong
-   * nút đóng. Bộ chọn phải bám `div.fixed.inset-0`; dùng `[aria-hidden="true"]`
-   * trần thì khi tắt lớp phủ phép chọn vẫn trả về icon.
-   */
   const backdrop = () =>
     el.querySelector('div.fixed.inset-0[aria-hidden="true"]') as HTMLElement | null;
 
@@ -29,6 +33,7 @@ describe('OlDrawer', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlDrawer] }).compileComponents();
     fixture = TestBed.createComponent(OlDrawer);
+    component = fixture.componentInstance;
     el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
@@ -79,14 +84,101 @@ describe('OlDrawer', () => {
     }
   });
 
-  /**
-   * `ol-drawer` và `ol-drawer-header` cùng tự vẽ nút đóng và cùng mặc định
-   * bật — dùng chung là HIỆN HAI CHỮ X. Đo DOM /drawer 2026-09-16 đếm được 2
-   * nút trong cùng một ngăn kéo. Nay có header thì drawer nhường nút cho nó.
-   */
+  describe('phương thức điều khiển & sự kiện', () => {
+    it('open() mở drawer', () => {
+      expect(component.isOpen()).toBe(false);
+      component.open();
+      expect(component.isOpen()).toBe(true);
+    });
+
+    it('close() đóng drawer và phát sự kiện closed', () => {
+      setInputs({ isOpen: true });
+      let closedFired = false;
+      component.closed.subscribe(() => (closedFired = true));
+
+      component.close();
+      expect(component.isOpen()).toBe(false);
+      expect(closedFired).toBe(true);
+    });
+
+    it('toggle() chuyển đổi trạng thái', () => {
+      expect(component.isOpen()).toBe(false);
+      component.toggle();
+      expect(component.isOpen()).toBe(true);
+      component.toggle();
+      expect(component.isOpen()).toBe(false);
+    });
+  });
+
+  describe('hướng ẩn hiddenTransform', () => {
+    const EXPECTED: Record<DrawerPlacement, string> = {
+      left: '-translate-x-full',
+      right: 'translate-x-full',
+      top: '-translate-y-full',
+      bottom: 'translate-y-full',
+    };
+
+    for (const [placement, expected] of Object.entries(EXPECTED) as [DrawerPlacement, string][]) {
+      it(`placement=${placement} -> ${expected}`, () => {
+        setInputs({ placement });
+        expect(component.hiddenTransform()).toBe(expected);
+      });
+    }
+  });
+
+  describe('kích thước panelClasses', () => {
+    it('cạnh ngang (left/right) định vị bề rộng SIZE_X', () => {
+      const EXPECTED_X: Record<DrawerSize, string> = {
+        sm: 'w-64',
+        base: 'w-80',
+        lg: 'w-96',
+        xl: 'w-[32rem]',
+        full: 'w-screen',
+      };
+      for (const [size, expected] of Object.entries(EXPECTED_X) as [DrawerSize, string][]) {
+        setInputs({ placement: 'left', size });
+        expect(component.panelClasses()).toContain(expected);
+      }
+    });
+
+    it('cạnh dọc (top/bottom) định vị chiều cao SIZE_Y', () => {
+      const EXPECTED_Y: Record<DrawerSize, string> = {
+        sm: 'h-48',
+        base: 'h-64',
+        lg: 'h-96',
+        xl: 'h-[32rem]',
+        full: 'h-screen',
+      };
+      for (const [size, expected] of Object.entries(EXPECTED_Y) as [DrawerSize, string][]) {
+        setInputs({ placement: 'bottom', size });
+        expect(component.panelClasses()).toContain(expected);
+      }
+    });
+  });
+
+  describe('tương tác Backdrop & Nhãn trợ năng', () => {
+    it('onBackdropClick() đóng drawer khi closeOnBackdrop=true', () => {
+      setInputs({ isOpen: true, closeOnBackdrop: true });
+      component.onBackdropClick();
+      expect(component.isOpen()).toBe(false);
+    });
+
+    it('onBackdropClick() KHÔNG đóng khi closeOnBackdrop=false', () => {
+      setInputs({ isOpen: true, closeOnBackdrop: false });
+      component.onBackdropClick();
+      expect(component.isOpen()).toBe(true);
+    });
+
+    it('ariaLabel được gán vào thuộc tính aria-label của panel', () => {
+      setInputs({ isOpen: true, ariaLabel: 'Menu tiện ích mở rộng' });
+      const panel = el.querySelector('[role="dialog"]') as HTMLElement;
+      expect(panel.getAttribute('aria-label')).toBe('Menu tiện ích mở rộng');
+    });
+  });
+
   describe('không hiện hai nút đóng', () => {
-    const countCloseButtons = (el: HTMLElement) =>
-      [...el.querySelectorAll('button')].filter(
+    const countCloseButtons = (hostEl: HTMLElement) =>
+      [...hostEl.querySelectorAll('button')].filter(
         (b) => /đóng/i.test(b.getAttribute('aria-label') ?? '') || b.querySelector('ol-icon'),
       ).length;
 

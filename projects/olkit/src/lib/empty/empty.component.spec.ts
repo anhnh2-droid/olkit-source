@@ -1,10 +1,15 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlEmpty } from './empty.component';
 
 /**
- * `ol-empty` chưa có node Figma. Hình dạng rút từ chỗ duy nhất trong thư viện
- * đang tự dựng trạng thái rỗng — `ol-autocomplete` — nên spec khoá đúng hai cỡ:
- * `sm` cho bên trong bảng thả xuống, `base` cho giữa trang.
+ * Spec khoá `ol-empty` (Figma trang ⤷ Tables).
+ *
+ * Kiểm tra toàn diện:
+ *   - Hai cỡ: sm (cho bên trong dropdown) và base (cho giữa trang)
+ *   - Tiêu đề (title), mô tả (description), icon-shape
+ *   - Chiếu các nút hành động qua slot [actions]
+ *   - Token màu ngữ nghĩa
  */
 describe('OlEmpty — ol-empty', () => {
   let fixture: ComponentFixture<OlEmpty>;
@@ -29,7 +34,6 @@ describe('OlEmpty — ol-empty', () => {
     expect(el.querySelector('ol-icon-shape')).toBeNull();
   });
 
-  // Figma `ol-table-empty`: đệm dọc 64px ngang 24px, khoảng cách 8px.
   it('cỡ base canh giữa, đệm 64/24px theo Figma', () => {
     expect([...wrapper().classList]).toEqual(
       expect.arrayContaining([
@@ -90,5 +94,28 @@ describe('OlEmpty — ol-empty', () => {
         ),
       );
     expect([...new Set(rawColors)]).toEqual([]);
+  });
+
+  it('chiếu nút hành động qua slot [actions]', async () => {
+    @Component({
+      standalone: true,
+      imports: [OlEmpty],
+      template: `
+        <ol-empty title="Chưa có khoá học">
+          <button actions type="button" class="btn-create">Tạo khoá học mới</button>
+        </ol-empty>
+      `,
+    })
+    class TestHostActionComponent {}
+
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [TestHostActionComponent] }).compileComponents();
+    const hostFixture = TestBed.createComponent(TestHostActionComponent);
+    hostFixture.detectChanges();
+
+    const hostEl = hostFixture.nativeElement as HTMLElement;
+    const actionBtn = hostEl.querySelector('.btn-create');
+    expect(actionBtn).toBeTruthy();
+    expect(actionBtn?.textContent).toContain('Tạo khoá học mới');
   });
 });

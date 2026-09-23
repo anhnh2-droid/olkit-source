@@ -28,10 +28,31 @@ describe('OlNavDropdown', () => {
     expect(f.componentInstance.isOpen()).toBe(false);
   });
 
+  /**
+   * Bắn phím THẬT vào `document` chứ không gọi thẳng phương thức: từ
+   * 2026-09-23 component đăng ký vào ngăn xếp Escape dùng chung
+   * (`OlOverlayContainer`) thay vì tự nghe bằng `@HostListener`, nên không còn
+   * phương thức nào để gọi. Gọi thẳng cũng bỏ lọt đúng thứ cần kiểm — rằng
+   * đăng ký có thật sự xảy ra.
+   */
   it('Escape đóng menu đang mở', () => {
     const f = build();
     f.componentInstance.toggle();
-    f.componentInstance.handleEscape();
+    f.detectChanges();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    f.detectChanges();
+
+    expect(f.componentInstance.isOpen()).toBe(false);
+  });
+
+  it('menu ĐÓNG thì Escape không làm gì — đối chứng âm', () => {
+    const f = build();
+    f.detectChanges();
+
+    expect(() =>
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })),
+    ).not.toThrow();
     expect(f.componentInstance.isOpen()).toBe(false);
   });
 

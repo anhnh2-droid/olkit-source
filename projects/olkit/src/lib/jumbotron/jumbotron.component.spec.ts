@@ -4,35 +4,41 @@ import { OlJumbotron, type JumbotronVariant } from './jumbotron.component';
 /**
  * Spec khoá `ol-jumbotron` (Figma trang ⤷ Jumbotron).
  *
- * Figma chỉ định nghĩa biến thể nền brand; `gradient`, `dark`, `light` là mở
- * rộng NGOÀI Figma nên giữ bậc số — khoá lại để lần rà sau không đổi nhầm sang
- * token rồi làm vỡ diện mạo.
+ * Kiểm tra toàn diện:
+ *   - Các biến thể: brand, dark, gradient, light
+ *   - Tiêu đề, phụ đề và nội dung hiển thị
+ *   - Bậc thẻ tiêu đề headingLevel (h1–h6)
+ *   - Huy hiệu badgeText và lớp màu badgeClasses đạt chuẩn WCAG AA
  */
 describe('OlJumbotron', () => {
   let fixture: ComponentFixture<OlJumbotron>;
+  let component: OlJumbotron;
+  let el: HTMLElement;
 
-  const wrapper = () => (fixture.nativeElement as HTMLElement).firstElementChild as HTMLElement;
+  const wrapper = () => el.firstElementChild as HTMLElement;
 
-  const setInputs = (variant: JumbotronVariant) => {
-    fixture.componentRef.setInput('variant', variant);
+  const setInputs = (props: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [OlJumbotron] }).compileComponents();
     fixture = TestBed.createComponent(OlJumbotron);
+    component = fixture.componentInstance;
+    el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
   });
 
   it('mỗi biến thể dựng đúng một vỏ', () => {
     for (const variant of ['brand', 'dark', 'gradient', 'light'] as JumbotronVariant[]) {
-      setInputs(variant);
+      setInputs({ variant });
       expect({ variant, co: !!wrapper() }).toEqual({ variant, co: true });
     }
   });
 
   it('biến thể brand đi qua token, không dùng bậc số', () => {
-    setInputs('brand');
+    setInputs({ variant: 'brand' });
     const rawColors = [...wrapper().classList].filter((c) =>
       /^(?:(?:dark|hover|focus):)*(?:bg|text|border)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo)-\d{2,3}$/.test(
         c,
@@ -42,12 +48,59 @@ describe('OlJumbotron', () => {
   });
 
   it('tiêu đề và phụ đề hiện đúng nội dung', () => {
-    fixture.componentRef.setInput('title', 'Ôn Luyện');
-    fixture.componentRef.setInput('subtitle', 'Học mọi lúc');
-    fixture.detectChanges();
+    setInputs({
+      title: 'Ôn Luyện',
+      subtitle: 'Học mọi lúc',
+    });
 
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    const text = el.textContent ?? '';
     expect(text).toContain('Ôn Luyện');
     expect(text).toContain('Học mọi lúc');
+  });
+
+  describe('bậc tiêu đề headingLevel', () => {
+    it('mặc định render thẻ h1', () => {
+      setInputs({ title: 'Khởi đầu môn Toán' });
+      const h1 = el.querySelector('h1');
+      expect(h1).toBeTruthy();
+      expect(h1?.textContent).toContain('Khởi đầu môn Toán');
+    });
+
+    it('headingLevel=2 render thẻ h2', () => {
+      setInputs({ title: 'Chuyên đề Vật lí', headingLevel: 2 });
+      expect(el.querySelector('h2')).toBeTruthy();
+      expect(el.querySelector('h1')).toBeNull();
+    });
+
+    it('headingLevel 1..6 render đúng thẻ tương ứng', () => {
+      for (const level of [1, 2, 3, 4, 5, 6] as const) {
+        setInputs({ title: `Bậc H${level}`, headingLevel: level });
+        expect(el.querySelector(`h${level}`)).toBeTruthy();
+      }
+    });
+  });
+
+  describe('huy hiệu badgeText & độ tương phản', () => {
+    it('có badgeText thì render khối huy hiệu', () => {
+      setInputs({ badgeText: 'Mới ra mắt' });
+      const badge = el.querySelector('span');
+      expect(badge?.textContent).toContain('Mới ra mắt');
+    });
+
+    it('variant="light" dùng màu cảnh báo nhẹ để đạt chuẩn WCAG AA', () => {
+      setInputs({ variant: 'light', badgeText: 'Thông báo' });
+      const classes = component.badgeClasses();
+      expect(classes).toContain('bg-warning-soft');
+      expect(classes).toContain('text-fg-warning');
+    });
+
+    it('các variant nền tối dùng chữ vàng trên nền mờ', () => {
+      for (const v of ['brand', 'dark', 'gradient'] as JumbotronVariant[]) {
+        setInputs({ variant: v, badgeText: 'Nổi bật' });
+        const classes = component.badgeClasses();
+        expect(classes).toContain('text-fg-yellow');
+        expect(classes).toContain('bg-white/5');
+      }
+    });
   });
 });

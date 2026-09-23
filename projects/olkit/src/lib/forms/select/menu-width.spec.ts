@@ -1,6 +1,6 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OlSelect } from './select.component';
 
 /**
@@ -49,8 +49,22 @@ describe('OlSelect — bề rộng panel', () => {
    * Tìm ở `document` chứ không `fixture.nativeElement`: `appendTo="body"` mặc
    * định đẩy panel ra `.ol-overlay-container` treo dưới `<body>`, ngoài cây
    * DOM của fixture.
+   *
+   * Lấy cái MỚI NHẤT, không phải cái đầu tiên: `TestBed` không dọn panel giữa
+   * các test, nên `querySelector` trả panel của test TRƯỚC — còn mang
+   * `w-full` — làm hai test đo bề rộng đỏ chập chờn tuỳ thứ tự chạy. Cùng loại
+   * lỗi với ngăn xếp Escape: trạng thái rò rỉ qua `document` giữa các test.
    */
-  const panel = () => document.querySelector('.z-dropdown') as HTMLElement | null;
+  const panel = () => {
+    const all = document.querySelectorAll('.z-dropdown');
+    return (all[all.length - 1] as HTMLElement) ?? null;
+  };
+
+  /** Dọn panel còn treo dưới `<body>` — TestBed không tự làm. */
+  afterEach(() => {
+    for (const el of document.querySelectorAll('.ol-overlay-container, .z-dropdown')) el.remove();
+    TestBed.resetTestingModule();
+  });
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();

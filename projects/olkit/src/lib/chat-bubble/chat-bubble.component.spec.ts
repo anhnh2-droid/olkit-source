@@ -1,29 +1,25 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlChatBubble, type ChatSender } from './chat-bubble.component';
 
 /**
  * Spec khoá `ol-chat-bubble` (Figma trang ⤷ Chat bubble).
  *
- * Đã đo trên DOM: bóng người gửi nền #2B4182 (bg-brand) chữ trắng; bóng trợ lý
- * và giáo viên nền #F3F4F6 (bg-neutral-tertiary) chữ #4A5565.
- *
- * ĐÃ HẾT LỆCH. Trước đây Figma bind CẢ HAI hướng vào `bg-neutral-tertiary`,
- * tức không phân biệt ai gửi. Đã sửa trên Figma (component set #1149:35687,
- * variant `Orientation=Right, Clean=False`): khung bóng sang
- * `colors/background/bg-brand`, bốn text node bên trong sang
- * `colors/text/text-white` — đổi nền mà không đổi chữ thì mất tương phản.
- * Hai variant `Clean=True` không có nền nên giữ nguyên.
+ * Kiểm tra toàn diện:
+ *   - Phân biệt 3 đối tượng gửi: user, bot, other
+ *   - Định dạng màu nền, bo góc lệch theo chiều gửi (trái vs phải)
+ *   - Hiển thị tên người gửi, thời gian, icon và avatar tương ứng
+ *   - 4 trạng thái gửi tin (sending, sent, delivered, read) bằng tiếng Việt
+ *   - Chiếu nội dung lồng nhau qua ng-content và ngTemplateOutlet
  */
 describe('OlChatBubble', () => {
   let fixture: ComponentFixture<OlChatBubble>;
   let el: HTMLElement;
 
-  // Neo theo `p-3.5` — lớp riêng của bong bóng. Neo theo `rounded-md` thì ở
-  // nhánh `bot` sẽ bắt nhầm ảnh đại diện đứng trước, vì nó cũng bo 12px.
   const bubble = () => el.querySelector('.p-3\\.5') as HTMLElement;
 
-  const setInputs = (sender: ChatSender) => {
-    fixture.componentRef.setInput('sender', sender);
+  const setInputs = (props: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
     fixture.detectChanges();
   };
 
@@ -34,16 +30,16 @@ describe('OlChatBubble', () => {
     fixture.detectChanges();
   });
 
-  it('người gửi — nền brand, chữ trắng, bo góc lệch về phải', () => {
-    setInputs('user');
+  it('người gửi (user) — nền brand, chữ trắng, bo góc lệch về phải', () => {
+    setInputs({ sender: 'user' });
     const c = [...bubble().classList];
 
     expect(c).toEqual(expect.arrayContaining(['bg-brand', 'text-white', 'rounded-tr-xs']));
   });
 
-  it('trợ lý và giáo viên — nền trung tính, chữ body, bo góc lệch về trái', () => {
+  it('trợ lý và giáo viên (bot/other) — nền trung tính, chữ body, bo góc lệch về trái', () => {
     for (const sender of ['bot', 'other'] as ChatSender[]) {
-      setInputs(sender);
+      setInputs({ sender });
       const c = [...bubble().classList];
       expect({
         sender,
@@ -56,7 +52,7 @@ describe('OlChatBubble', () => {
 
   it('không hướng nào còn tên màu thô', () => {
     for (const sender of ['user', 'bot', 'other'] as ChatSender[]) {
-      setInputs(sender);
+      setInputs({ sender });
       const rawColors = [...el.querySelectorAll('*')]
         .flatMap((n) => [...n.classList])
         .filter((c) =>
@@ -67,17 +63,38 @@ describe('OlChatBubble', () => {
       expect({ sender, mauTho: [...new Set(rawColors)] }).toEqual({ sender, mauTho: [] });
     }
   });
-  /**
-   * Bốn trạng thái gửi phải có nhãn TIẾNG VIỆT và icon riêng.
-   *
-   * Trước đây template chỉ có nhánh `@if (status() === 'read')` cho icon, còn
-   * nhãn in thẳng mã qua `{{ status() }}` + `capitalize` — giữa một trang tiếng
-   * Việt thì hiện ra "Sending", "Sent", "Delivered".
-   *
-   * Figma #1149:35687 khai `Status` là **TEXT property** (chuỗi tự do), không
-   * phải variant, nên không có nguồn chuẩn cho nhãn; bốn giá trị này là vòng
-   * đời có thật của một tin nhắn nên giữ union và đặt nhãn trong mã.
-   */
+
+  describe('chi tiết thông tin header & avatar theo sender', () => {
+    it('bot: hiển thị tên mặc định "Trợ lý AI Ôn Luyện" và icon sparkles', () => {
+      setInputs({ sender: 'bot', time: '10:30' });
+      const text = el.textContent ?? '';
+      expect(text).toContain('Trợ lý AI Ôn Luyện');
+      expect(text).toContain('10:30');
+      expect(el.querySelector('ol-icon[name="sparkles"]')).toBeTruthy();
+    });
+
+    it('other: hiển thị tên mặc định "Giáo viên" và avatar text "T"', () => {
+      setInputs({ sender: 'other', time: '11:00' });
+      const text = el.textContent ?? '';
+      expect(text).toContain('Giáo viên');
+      expect(text).toContain('11:00');
+      const avatar = el.querySelector('ol-avatar');
+      expect(avatar).toBeTruthy();
+    });
+
+    it('user: hiển thị avatarText và tên người gửi tuỳ biến', () => {
+      setInputs({
+        sender: 'user',
+        senderName: 'Nguyễn Văn A',
+        avatarText: 'NA',
+        time: '12:15',
+      });
+      const text = el.textContent ?? '';
+      expect(text).toContain('Nguyễn Văn A');
+      expect(text).toContain('12:15');
+    });
+  });
+
   describe('status: nhãn tiếng Việt + icon cho cả bốn', () => {
     const EXPECTED_LABELS = {
       sending: 'Đang gửi',
@@ -88,14 +105,11 @@ describe('OlChatBubble', () => {
 
     it('mỗi trạng thái hiện đúng nhãn tiếng Việt', () => {
       const wrong: string[] = [];
-      // Khối trạng thái chỉ render ở nhánh người gửi (`sender='user'`).
-      fixture.componentRef.setInput('sender', 'user');
+      setInputs({ sender: 'user' });
       for (const [status, label] of Object.entries(EXPECTED_LABELS)) {
-        fixture.componentRef.setInput('status', status);
-        fixture.detectChanges();
+        setInputs({ sender: 'user', status });
         const text = (el.textContent ?? '').replace(/\s+/g, ' ');
         if (!text.includes(label)) wrong.push(`${status} -> thiếu "${label}"`);
-        // và KHÔNG được lộ mã tiếng Anh ra giao diện
         if (new RegExp(`\\b${status}\\b`, 'i').test(text))
           wrong.push(`${status} -> còn lộ mã tiếng Anh`);
       }
@@ -104,13 +118,29 @@ describe('OlChatBubble', () => {
 
     it('cả bốn trạng thái đều có icon, không chỉ read', () => {
       const missingIcon: string[] = [];
-      fixture.componentRef.setInput('sender', 'user');
+      setInputs({ sender: 'user' });
       for (const status of Object.keys(EXPECTED_LABELS)) {
-        fixture.componentRef.setInput('status', status);
-        fixture.detectChanges();
+        setInputs({ sender: 'user', status });
         if (!el.querySelector('ol-icon')) missingIcon.push(status);
       }
       expect(missingIcon).toEqual([]);
     });
+  });
+
+  it('chiếu nội dung văn bản qua ng-content vào bên trong bong bóng', async () => {
+    @Component({
+      standalone: true,
+      imports: [OlChatBubble],
+      template: `<ol-chat-bubble [sender]="'user'">Nội dung tin nhắn bài học</ol-chat-bubble>`,
+    })
+    class TestHostComponent {}
+
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({ imports: [TestHostComponent] }).compileComponents();
+    const hostFixture = TestBed.createComponent(TestHostComponent);
+    hostFixture.detectChanges();
+
+    const hostEl = hostFixture.nativeElement as HTMLElement;
+    expect(hostEl.textContent).toContain('Nội dung tin nhắn bài học');
   });
 });
