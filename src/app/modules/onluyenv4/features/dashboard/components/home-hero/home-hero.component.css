@@ -3,7 +3,11 @@
  *
  * Chỉ dùng `transform` và `opacity`: hai thuộc tính duy nhất trình duyệt chạy
  * trên GPU mà không phải tính lại bố cục. Dùng `top`/`left`/`width` thì mỗi
- * khung hình là một lượt reflow, và với 4 lớp chạy vô hạn thì quạt máy kêu.
+ * khung hình là một lượt reflow.
+ *
+ * CHỈ MASCOT chạy vòng lặp. Mây và các hình trang trí nay nằm trong ảnh nền
+ * (xem chú thích đầu `home-hero.component.html`) nên không tách ra hoạt hoạ
+ * riêng được — đổi lại nền khớp Figma từng pixel. Đánh đổi có chủ ý.
  *
  * `prefers-reduced-motion` PHẢI khai ở đây, xem cuối file.
  *
@@ -19,6 +23,24 @@
  * chỗ.
  */
 
+/**
+ * Nền gradient hero — GHIM CỨNG hex theo yêu cầu (anh Vinh chốt 2026-09-23).
+ *
+ * Lấy nguyên từ Figma `hero-bg.svg`: `linearGradient` từ (0.76, 5.50) tới
+ * (1016.30, 274.93) trên khung 1026×282, tức nghiêng 14,85° dưới phương
+ * ngang — CSS `104.85deg` (CSS lấy 0deg = hướng lên, 90deg = sang phải).
+ *
+ * Bốn điểm dừng đúng bằng Figma. Dùng CSS thay vì thẻ `<img>` nền: một phần
+ * tử ít hơn, và gradient CSS co giãn theo khung mà không cần `object-fit`.
+ *
+ * KHÔNG token hoá bốn màu này: chúng chỉ dùng ở một màn, đưa vào `tokens.css`
+ * là làm phình hệ thống dùng chung. Thiết kế cũng chưa khai biến màu cho
+ * chúng — CÒN NỢ: hỏi thiết kế bổ sung biến.
+ */
+.hero-stage {
+  background-image: linear-gradient(104.85deg, #dbedfe 0%, #e1f0fe 31%, #bae1fe 59%, #a2d6fd 93%);
+}
+
 /* Cú mèo nhấp nhô. Biên độ 7px trên tổng chiều cao 285px ≈ 2,5% — đủ thấy là
    đang "thở", chưa tới mức làm người đọc mất tập trung khỏi phần chữ. */
 @keyframes mascot-float {
@@ -31,57 +53,10 @@
   }
 }
 
-/* Mây xa: chậm và biên độ nhỏ. Hai lớp mây chạy khác chu kỳ (7s và 5s) để
-   chúng không bao giờ trùng pha — trùng pha thì cả khung ảnh trông như đang
-   rung chứ không phải trôi. */
-@keyframes drift-slow {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(6px, -4px);
-  }
-}
-
-/* Mây gần: nhanh hơn, biên độ gấp đôi. Chênh lệch này tạo cảm giác chiều sâu
-   (parallax) — vật gần di chuyển nhiều hơn vật xa. */
-@keyframes drift-fast {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-12px, 6px);
-  }
-}
-
-/* Chữ hiện khi vào trang. Chạy MỘT lần, không lặp. */
-@keyframes enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .mascot {
   animation: mascot-float 3s ease-in-out infinite;
   /* Nâng lên lớp riêng của trình duyệt. Không có dòng này thì mỗi khung hình
      trình duyệt vẽ lại cả vùng hero chứ không riêng con mèo. */
-  will-change: transform;
-}
-
-.cloud-slow {
-  animation: drift-slow 7s ease-in-out infinite;
-  will-change: transform;
-}
-
-.cloud-fast {
-  animation: drift-fast 5s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -122,8 +97,6 @@
  */
 @media (prefers-reduced-motion: reduce) {
   .mascot,
-  .cloud-slow,
-  .cloud-fast,
   .enter {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -1,125 +1,141 @@
 <!--
-  Hero trang chủ học sinh.
+  Hero trang chủ học sinh — Figma `OckDRYqRuFcR2w0itFWLS6` node `286:27155`,
+  khung gốc **1024×279**.
 
-  Ngưỡng chia cột là `lg` (1024px), KHÔNG phải `sm`.
+  ## Vì sao nền là MỘT ảnh, không phải nhiều SVG rời
 
-  Lý do đo được: `AppShell` cho sidebar desktop hiện từ `md` (768px), nên ở
-  đúng 768px cột nội dung chỉ còn ~434px. Chia hai cột ở đó thì chữ vỡ từng từ
-  ("Xin / chào,", "6 bài / tập / cần / nộp") — đã chụp và thấy.
+  Artboard Figma có đúng hai con: nhóm trang trí (`286:26664`) và mascot
+  (`286:27037`). Nhóm trang trí chứa **202 node** — mũ tốt nghiệp, đồng hồ,
+  sách mở, bút chì, máy bay giấy, ngôi sao, quả cầu, ba bóng vàng, năm cụm
+  mây, cánh cung. Riêng bút chì được vẽ bằng ~150 lát gradient chồng nhau.
 
-    < 1024px   một cột, chữ trên, mèo dưới, ẨN mây
-    >= 1024px  hai cột: chữ trái, mèo phải 305px, hiện mây
-    >= 1280px  ba số liệu mới xếp NGANG
+  Đã thử ghép tay từng mảnh SVG: sai tỷ lệ và lệch vị trí, vì toạ độ trong
+  JSX là phần trăm LỒNG NHAU nhiều tầng. Xuất trọn nhóm ra SVG thì được
+  **350 KB** — nặng gấp 4 lần ảnh.
 
-  Ba số liệu có ngưỡng riêng (`xl`) cao hơn ngưỡng chia cột (`lg`): ở đúng
-  1024px cột nội dung còn ~680px, xếp ngang ba mục thì mỗi mục ~190px và chữ
-  "6 bài tập cần nộp" vỡ thành hai dòng — đã chụp và thấy.
+  Nên: nền là một ảnh xuất thẳng từ nhóm đó (81 KB, đúng từng pixel), còn
+  **mascot tách riêng dạng SVG** để hoạt hoạ độc lập và luôn nét — nó là điểm
+  nhìn chính, 305px, có mắt sắc nét.
 
-  Mây ẩn dưới `lg` vì cột hẹp thì chúng đè lên chữ, và ở 390px vừa rối vừa tốn
-  CPU hoạt hoạ mà mắt gần như không thấy.
+  ## Ba bậc màn
+
+    < 1024px   một cột, mèo xuống dưới phần chữ, chỉ có gradient
+    >= 1024px  hai cột: chữ trái, mèo phải; vẫn chỉ gradient
+    >= 1280px  ba số liệu xếp ngang VÀ hiện ảnh nền trang trí
+
+  Ngưỡng chia cột là `lg` chứ không `sm`: `AppShell` cho sidebar hiện từ `md`
+  (768px) nên ở đúng 768px cột nội dung chỉ còn ~434px, chia hai cột thì chữ
+  vỡ từng từ ("Xin / chào,"). Đã chụp và thấy.
 -->
 <div
-  class="relative overflow-hidden rounded-lg bg-brand-softer px-5 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8"
+  class="hero-stage relative overflow-hidden rounded-lg px-5 py-6 sm:px-8 sm:py-7 lg:min-h-[279px] lg:px-10 lg:py-9"
 >
-  <!-- Nền gradient. `aria-hidden` vì nó thuần trang trí, trình đọc màn hình
-       không cần biết. -->
+  <!--
+    Nền trang trí. Chỉ từ `xl` (1280px) — KHÔNG phải `lg`.
+
+    Ảnh vẽ cho khung 1024×279, tỷ lệ 3,7:1. Đo ngày 2026-09-23: ở viewport
+    1024px cột nội dung chỉ còn 690px và hero cao 368px (chữ xuống dòng), tỷ
+    lệ thành 1,87:1 — `object-cover` phóng ảnh lên gấp đôi rồi cắt, làm lộ mũ
+    tốt nghiệp và đồng hồ vốn phải khuất sau cú mèo. Đã chụp và thấy.
+
+    Từ 1280px hero rộng 946px, tỷ lệ 3,4:1 — đủ gần để ảnh khớp. Dưới ngưỡng
+    đó để gradient CSS của `.hero-stage` lo phần nền.
+
+    `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
+  -->
   <img
-    [src]="assetBase + 'hero-bg.svg'"
+    [src]="assetBase + 'hero-bg.png'"
     alt=""
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    class="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-right xl:block"
   />
 
-  <!-- Ba cụm mây — chỉ từ `sm` trở lên. Mỗi cụm một tốc độ để có chiều sâu. -->
-  <img
-    [src]="assetBase + 'hero-cloud-1.svg'"
-    alt=""
-    aria-hidden="true"
-    class="cloud-slow pointer-events-none absolute -left-12 -top-6 hidden w-52 lg:block"
-  />
-  <img
-    [src]="assetBase + 'hero-cloud-2.svg'"
-    alt=""
-    aria-hidden="true"
-    class="cloud-fast pointer-events-none absolute -left-10 bottom-0 hidden w-36 lg:block"
-  />
-  <img
-    [src]="assetBase + 'hero-cloud-3.svg'"
-    alt=""
-    aria-hidden="true"
-    class="cloud-slow pointer-events-none absolute -right-4 bottom-2 hidden w-32 lg:block"
-  />
+  <!-- ── Nội dung ────────────────────────────────────────────────────── -->
+  <div class="relative z-20 lg:max-w-[58%]">
+    <p class="enter enter-1 text-2xl font-bold text-heading sm:text-3xl">Xin chào,</p>
 
-  <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-    <!-- ── Cột chữ ─────────────────────────────────────────────────── -->
-    <div class="min-w-0 flex-1">
-      <p class="enter enter-1 text-2xl font-bold text-heading sm:text-3xl">Xin chào,</p>
-
-      <p class="enter enter-2 mt-1 text-2xl font-extrabold text-fg-brand sm:text-3xl">
-        {{ displayName() }}
-      </p>
-
-      <div class="enter enter-3 mt-5 flex items-center gap-2">
-        <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
-        <span class="text-base font-semibold text-heading">Hôm nay bạn có</span>
-      </div>
-
-      <!--
-        `divide-default` để dạng TRẦN, chỉ `divide-x` mới gắn `xl:`.
-
-        Viết `xl:divide-default` thì Tailwind không sinh CSS — cả repo chưa chỗ
-        nào dùng màu này kèm biến thể breakpoint, nên luật đó không tồn tại
-        trong bản build. Guard `check:class-vo-hieu` bắt được. Màu viền vô hại
-        khi chưa có `divide-x`: không có đường kẻ thì không thấy màu.
-
-        Ba số liệu. Mobile xếp dọc và BỎ đường kẻ dọc — kẻ dọc giữa hai dòng
-        chồng lên nhau trông như lỗi hiển thị.
-      -->
-      <div
-        class="enter enter-4 mt-3 flex flex-col gap-3 divide-default xl:flex-row xl:items-start xl:gap-0 xl:divide-x"
-      >
-        @for (stat of stats(); track stat.id) {
-          <div class="xl:px-4 xl:first:ps-0">
-            <p
-              class="text-sm font-semibold"
-              [class.text-heading]="stat.count > 0"
-              [class.text-body-subtle]="stat.count === 0"
-            >
-              {{ stat.count }} {{ stat.label }}
-            </p>
-
-            <!--
-              Mục có việc thì bấm được, mục rỗng thì không.
-              `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn
-              để thẻ `<a>` thì bàn phím vẫn tab vào một liên kết vô nghĩa.
-            -->
-            @if (stat.count > 0) {
-              <a
-                [routerLink]="stat.route"
-                class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-fg-brand hover:underline"
-              >
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </a>
-            } @else {
-              <span
-                class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-body-subtle"
-              >
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </span>
-            }
-          </div>
-        }
-      </div>
+    <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
+         tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
+    <div class="enter enter-2 mt-1 flex items-center gap-2">
+      <p class="text-2xl font-extrabold text-fg-brand sm:text-3xl">{{ displayName() }}</p>
+      <img
+        [src]="assetBase + 'hero-book.png'"
+        alt=""
+        aria-hidden="true"
+        class="h-9 w-auto shrink-0 sm:h-11"
+      />
     </div>
 
-    <!-- ── Cú mèo ──────────────────────────────────────────────────── -->
-    <img
-      [src]="assetBase + 'mascot-owl.svg'"
-      alt=""
-      aria-hidden="true"
-      class="mascot mx-auto w-44 shrink-0 sm:w-52 lg:mx-0 lg:w-[305px]"
-    />
+    <div class="enter enter-3 mt-5 flex items-center gap-2">
+      <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
+      <span class="text-base font-semibold text-heading">Hôm nay bạn có</span>
+    </div>
+
+    <!--
+      `divide-default` để dạng TRẦN, chỉ `divide-x` mới gắn `xl:`.
+
+      Viết `xl:divide-default` thì Tailwind không sinh CSS — cả repo chưa chỗ
+      nào dùng màu này kèm biến thể breakpoint nên luật đó không tồn tại trong
+      bản build. Guard `check:class-vo-hieu` bắt được.
+
+      Mobile xếp dọc và bỏ đường kẻ dọc: kẻ dọc giữa hai dòng chồng nhau trông
+      như lỗi hiển thị.
+    -->
+    <div
+      class="enter enter-4 mt-3 flex flex-col gap-3 divide-default xl:flex-row xl:items-start xl:gap-0 xl:divide-x"
+    >
+      @for (stat of stats(); track stat.id) {
+        <div class="xl:px-4 xl:first:ps-0">
+          <p
+            class="text-sm font-semibold"
+            [class.text-heading]="stat.count > 0"
+            [class.text-body-subtle]="stat.count === 0"
+          >
+            {{ stat.count }} {{ stat.label }}
+          </p>
+
+          <!--
+            Mục có việc thì bấm được, mục rỗng thì không.
+            `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn để
+            thẻ `<a>` thì bàn phím vẫn tab vào một liên kết không dẫn đi đâu.
+          -->
+          @if (stat.count > 0) {
+            <a
+              [routerLink]="stat.route"
+              class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-fg-brand hover:underline"
+            >
+              {{ stat.action }}
+              <ol-icon name="arrow-right" size="xs" />
+            </a>
+          } @else {
+            <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-body-subtle">
+              {{ stat.action }}
+              <ol-icon name="arrow-right" size="xs" />
+            </span>
+          }
+        </div>
+      }
+    </div>
   </div>
+  <!--
+    Cú mèo — node Figma ở (622, 26) cỡ 305×285.
+
+    Nhưng `top` là **12,3%** chứ không phải 26/279 = 9,32%: SVG xuất ra chỉ
+    305,091×276,68, tức Figma đã cắt 8,32px khoảng trống phía trên (cây node
+    cho thấy nhóm ảnh "Ñëîé 2" nằm ở y=8 trong instance). Đặt theo 9,32% thì
+    mèo cao hơn thiết kế 8px — ảnh hiệu số lộ viền vàng quanh toàn thân.
+
+    y thật = 26 + 8,32 = 34,32 → 34,32/279 = 12,3%.
+
+    Dưới `lg` nó nằm trong luồng, SAU phần chữ — nên khai cuối template. Đặt
+    tuyệt đối ở màn hẹp thì hoặc đè lên chữ, hoặc phải thu nhỏ tới mức không
+    còn nhìn ra. Để mèo trước chữ thì người đọc phải cuộn qua một hình trang
+    trí mới tới lời chào.
+  -->
+  <img
+    [src]="assetBase + 'mascot-owl.svg'"
+    alt=""
+    aria-hidden="true"
+    class="mascot pointer-events-none relative z-10 mx-auto mt-8 block w-44 sm:w-52 lg:absolute lg:left-[60.74%] lg:top-[12.3%] lg:m-0 lg:w-[29.79%]"
+  />
 </div>

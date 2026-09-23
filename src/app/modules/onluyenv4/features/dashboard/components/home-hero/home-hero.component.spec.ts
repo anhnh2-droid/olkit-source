@@ -39,9 +39,8 @@ describe('HomeHeroComponent', () => {
   });
 
   /** Đối chứng dương: khối này đỏ thì mọi khẳng định bên dưới vô nghĩa. */
-  it('dựng được, có mascot và ba ô số liệu', () => {
+  it('dựng được, có mascot', () => {
     expect(el.querySelector('.mascot')).toBeTruthy();
-    expect(el.querySelectorAll('.cloud-slow, .cloud-fast').length).toBe(3);
   });
 
   it('hiện tên học sinh truyền vào', () => {
@@ -83,7 +82,7 @@ describe('HomeHeroComponent', () => {
       trình đọc màn hình vẫn nhắc tới chúng. */
   it('mọi ảnh đều là trang trí, ẩn khỏi trình đọc màn hình', () => {
     const imgs = [...el.querySelectorAll('img')];
-    expect(imgs.length).toBe(5); // nền + 3 mây + mascot
+    expect(imgs.length).toBe(3); // nền + mascot + sách tím
     for (const img of imgs) {
       expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('aria-hidden')).toBe('true');
@@ -98,19 +97,38 @@ describe('HomeHeroComponent', () => {
    * Ba số liệu còn cao hơn nữa (`xl`) vì ở 1024px chúng vẫn vỡ dòng.
    */
   it('ngưỡng chia cột là lg, ngưỡng xếp ngang số liệu là xl', () => {
-    const row = el.querySelector('.relative.flex.flex-col');
-    expect(row?.className).toContain('lg:flex-row');
-    expect(row?.className).not.toContain('sm:flex-row');
+    // Từ `lg` mascot rời khỏi luồng và đặt tuyệt đối bên phải — đó là lúc bố
+    // cục thành hai cột.
+    const m = el.querySelector('.mascot');
+    expect(m?.className).toContain('lg:absolute');
+    expect(m?.className).not.toContain('sm:absolute');
 
+    // Ba số liệu có ngưỡng RIÊNG, cao hơn: ở 1024px chúng vẫn vỡ dòng.
     const stats = el.querySelector('.enter-4');
     expect(stats?.className).toContain('xl:flex-row');
+    expect(stats?.className).not.toContain('lg:flex-row');
   });
 
-  /** Mây chỉ hiện từ `lg` — dưới đó chúng đè lên chữ. */
-  it('mây ẩn dưới ngưỡng lg', () => {
-    for (const cloud of el.querySelectorAll('.cloud-slow, .cloud-fast')) {
-      expect(cloud.className).toContain('hidden');
-      expect(cloud.className).toContain('lg:block');
-    }
+  /**
+   * Ảnh nền chỉ hiện từ `xl` (1280px), KHÔNG phải `lg`.
+   *
+   * Đo ở viewport 1024px: hero chỉ rộng 690px và cao 368px (chữ xuống dòng),
+   * tỷ lệ 1,87:1 so với 3,7:1 của ảnh — `object-cover` cắt lệch và làm lộ mũ
+   * tốt nghiệp, đồng hồ vốn phải khuất sau cú mèo.
+   */
+  it('ảnh nền ẩn dưới ngưỡng xl', () => {
+    const bg = [...el.querySelectorAll('img')].find((i) =>
+      (i.getAttribute('src') ?? '').includes('hero-bg'),
+    );
+    expect(bg).toBeTruthy();
+    expect(bg!.className).toContain('hidden');
+    expect(bg!.className).toContain('xl:block');
+    expect(bg!.className).not.toContain('lg:block');
+  });
+
+  /** Mascot phải là SVG — nó là điểm nhìn chính, phóng to phải còn nét. */
+  it('mascot dùng SVG, không phải ảnh raster', () => {
+    const m = el.querySelector('.mascot');
+    expect(m?.getAttribute('src')).toContain('.svg');
   });
 });
