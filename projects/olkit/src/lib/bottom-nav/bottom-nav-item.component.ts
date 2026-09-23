@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OlIcon } from '../icon/icon.component';
-import { OlBadge, BadgeTheme } from '../badge/badge.component';
+import { OlBadge, BadgeColor } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-bottom-nav-item',
@@ -19,7 +19,7 @@ export class OlBottomNavItem {
   readonly icon = input<string>('');
   readonly label = input<string>('');
   readonly badge = input<string | number | null>(null);
-  readonly badgeTheme = input<BadgeTheme>('danger');
+  readonly badgeColor = input<BadgeColor>('danger');
   readonly isCenterAction = input<boolean>(false);
   readonly active = input<boolean>(false);
 

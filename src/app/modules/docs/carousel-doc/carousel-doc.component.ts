@@ -16,7 +16,7 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
 export interface PromoSlide {
   id: string;
   badge: string;
-  badgeTheme: 'brand' | 'green' | 'yellow' | 'danger';
+  badgeColor: 'brand' | 'green' | 'yellow' | 'danger';
   title: string;
   description: string;
   bgGradient: string;
@@ -47,7 +47,7 @@ export class CarouselDocComponent {
     {
       id: '1',
       badge: 'Khóa học nổi bật 2026',
-      badgeTheme: 'yellow',
+      badgeColor: 'yellow',
       title: 'Luyện Thi THPT Quốc Gia Toàn Diện',
       description: 'Bám sát cấu trúc đề minh họa mới nhất từ Bộ Giáo Dục.',
       bgGradient: 'from-brand-900 via-brand-700 to-indigo-800',
@@ -55,7 +55,7 @@ export class CarouselDocComponent {
     {
       id: '2',
       badge: 'Chuyên đề 9+',
-      badgeTheme: 'green',
+      badgeColor: 'green',
       title: 'Khảo Sát & Ứng Dụng Đạo Hàm Nâng Cao',
       description: 'Hơn 50 dạng toán thực tế và phương pháp giải nhanh trắc nghiệm.',
       bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800',
@@ -63,7 +63,7 @@ export class CarouselDocComponent {
     {
       id: '3',
       badge: 'Sự kiện đặc biệt',
-      badgeTheme: 'brand',
+      badgeColor: 'brand',
       title: 'Đấu Trường Live Quiz Toàn Quốc',
       description: 'Thi đấu trực tiếp cùng 10.000+ sĩ tử khối A, B, D toàn quốc.',
       bgGradient: 'from-purple-900 via-purple-800 to-fuchsia-800',
@@ -95,7 +95,7 @@ export class CarouselDocComponent {
       <ol-carousel-slide>
         <div class="w-full h-full flex items-center justify-center rounded-md bg-linear-to-r {{slide.bgGradient}} text-white p-8 md:p-12">
           <div class="max-w-md space-y-3 text-center sm:text-left">
-            <ol-badge [theme]="slide.badgeTheme" size="xs">{{slide.badge}}</ol-badge>
+            <ol-badge [color]="slide.badgeColor" size="xs">{{slide.badge}}</ol-badge>
             <h3 class="text-2xl md:text-3xl font-bold leading-tight">{{slide.title}}</h3>
             <p class="text-xs text-white">{{slide.description}}</p>
             <div class="pt-2">
@@ -123,7 +123,7 @@ export class CarouselHeroDemoComponent {
     {
       id: '1',
       badge: 'Khóa học nổi bật 2026',
-      badgeTheme: 'yellow',
+      badgeColor: 'yellow',
       title: 'Luyện Thi THPT Quốc Gia Toàn Diện',
       description: 'Bám sát cấu trúc đề minh họa mới nhất từ Bộ Giáo Dục.',
       bgGradient: 'from-brand-900 via-brand-700 to-indigo-800'
@@ -131,7 +131,7 @@ export class CarouselHeroDemoComponent {
     {
       id: '2',
       badge: 'Chuyên đề 9+',
-      badgeTheme: 'green',
+      badgeColor: 'green',
       title: 'Khảo Sát & Ứng Dụng Đạo Hàm Nâng Cao',
       description: 'Hơn 50 dạng toán thực tế và phương pháp giải nhanh trắc nghiệm.',
       bgGradient: 'from-emerald-900 via-teal-800 to-cyan-800'
@@ -139,7 +139,7 @@ export class CarouselHeroDemoComponent {
     {
       id: '3',
       badge: 'Sự kiện đặc biệt',
-      badgeTheme: 'brand',
+      badgeColor: 'brand',
       title: 'Đấu Trường Live Quiz Toàn Quốc',
       description: 'Thi đấu trực tiếp cùng 10.000+ sĩ tử toàn quốc.',
       bgGradient: 'from-purple-900 via-purple-800 to-fuchsia-800'

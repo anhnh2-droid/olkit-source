@@ -303,7 +303,7 @@ export class FilterGroupDemoComponent {
   <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium border border-default bg-neutral-primary text-heading hover:bg-neutral-secondary">
     <ol-icon name="mail" size="xs" />
     <span>Tin nhắn</span>
-    <ol-badge theme="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
+    <ol-badge color="danger" size="sm" class="rounded-full px-1.5 py-0 text-2xs font-bold">1</ol-badge>
   </button>
   <button type="button" class="w-9 h-9 flex items-center justify-center border border-default bg-neutral-primary hover:bg-neutral-secondary">
     <ol-icon name="chevron-down" size="xs" />

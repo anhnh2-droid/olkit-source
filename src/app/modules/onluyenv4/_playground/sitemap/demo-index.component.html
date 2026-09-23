@@ -8,7 +8,7 @@
   <header class="border-b border-default bg-neutral-primary">
     <div class="mx-auto max-w-5xl px-6 py-10">
       <div class="flex items-center gap-2.5">
-        <ol-badge theme="brand" size="sm">Demo</ol-badge>
+        <ol-badge color="brand" size="sm">Demo</ol-badge>
         <span class="text-xs font-medium text-body-subtle">dựng bằng @edmicro/olkit</span>
       </div>
 
@@ -47,7 +47,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="text-sm font-semibold text-heading">{{ screen.name }}</h3>
-                    <ol-badge [theme]="statusTheme[screen.status]" size="xs">
+                    <ol-badge [color]="statusTheme[screen.status]" size="xs">
                       {{ statusLabel[screen.status] }}
                     </ol-badge>
                   </div>

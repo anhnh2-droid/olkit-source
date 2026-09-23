@@ -97,7 +97,7 @@
         <span class="text-2xs text-body-subtle font-mono"> ({{ node().count }}) </span>
       }
       @if (node().badge) {
-        <ol-badge [theme]="node().badgeTheme || 'brand'" size="xs" shape="pill">
+        <ol-badge [color]="node().badgeColor || 'brand'" size="xs" shape="pill">
           {{ node().badge }}
         </ol-badge>
       }

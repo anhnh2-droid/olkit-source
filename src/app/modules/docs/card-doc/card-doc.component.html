@@ -131,10 +131,10 @@
         </div>
         <ol-card [interactive]="true" padding="md" rounded="xl" shadow="xs">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
-            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
+            <ol-badge color="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
               >Toán 12</ol-badge
             >
-            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0"
+            <ol-badge color="success" size="sm" shape="pill" class="shrink-0"
               >Đã làm 15/20 câu</ol-badge
             >
           </div>
@@ -163,10 +163,10 @@
           class="border-brand-subtle! shadow-md! shadow-brand-700/15!"
         >
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
-            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
+            <ol-badge color="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
               >Vật lý 12</ol-badge
             >
-            <ol-badge theme="warning" size="sm" shape="pill" class="shrink-0"
+            <ol-badge color="warning" size="sm" shape="pill" class="shrink-0"
               >Chưa nộp bài</ol-badge
             >
           </div>
@@ -193,10 +193,10 @@
         </div>
         <ol-card [selected]="true" padding="md" rounded="xl">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
-            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
+            <ol-badge color="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
               >Hoá học 12</ol-badge
             >
-            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0">Điểm 9.5</ol-badge>
+            <ol-badge color="success" size="sm" shape="pill" class="shrink-0">Điểm 9.5</ol-badge>
           </div>
           <h3 class="text-base font-bold text-heading mb-1.5 leading-snug wrap-break-word">
             Este - Lipit và các dạng bài tập este hóa
@@ -217,10 +217,10 @@
         </div>
         <ol-card padding="md" rounded="xl" class="border-2! border-brand! ring-4 ring-brand-subtle">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
-            <ol-badge theme="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
+            <ol-badge color="brand" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
               >Tiếng Anh 12</ol-badge
             >
-            <ol-badge theme="gray" size="sm" shape="pill" class="shrink-0">50 câu hỏi</ol-badge>
+            <ol-badge color="gray" size="sm" shape="pill" class="shrink-0">50 câu hỏi</ol-badge>
           </div>
           <h3 class="text-base font-bold text-heading mb-1.5 leading-snug wrap-break-word">
             Reading Comprehension & Grammar Practice
@@ -245,10 +245,10 @@
         </div>
         <ol-card [disabled]="true" padding="md" rounded="xl">
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
-            <ol-badge theme="gray" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
+            <ol-badge color="gray" size="sm" shape="pill" class="min-w-0 flex-1 truncate"
               >Sinh học 12</ol-badge
             >
-            <ol-badge theme="danger" size="sm" shape="pill" class="shrink-0">Đã đóng</ol-badge>
+            <ol-badge color="danger" size="sm" shape="pill" class="shrink-0">Đã đóng</ol-badge>
           </div>
           <h3 class="text-base font-bold text-heading mb-1.5 leading-snug wrap-break-word">
             Di truyền học quần thể và tiến hóa
@@ -276,14 +276,14 @@
         >
           <div class="flex items-center justify-between gap-2 mb-3 min-w-0">
             <ol-badge
-              [theme]="selectedBtvnCard() === 99 ? 'brand' : 'gray'"
+              [color]="selectedBtvnCard() === 99 ? 'brand' : 'gray'"
               size="sm"
               shape="pill"
               class="min-w-0 flex-1 truncate"
             >
               {{ selectedBtvnCard() === 99 ? 'Đang chọn bài tập này' : 'Chưa chọn bài tập' }}
             </ol-badge>
-            <ol-badge theme="success" size="sm" shape="pill" class="shrink-0">Sẵn sàng</ol-badge>
+            <ol-badge color="success" size="sm" shape="pill" class="shrink-0">Sẵn sàng</ol-badge>
           </div>
           <h3 class="text-base font-bold text-heading mb-1.5 leading-snug wrap-break-word">
             Đề ôn tập thi thử học kỳ I - Toán 12
@@ -325,7 +325,7 @@
       imgAlt="Khoá học Toán"
     >
       <div class="flex items-center gap-2 mb-2">
-        <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
+        <ol-badge color="brand" size="sm">Khoá học</ol-badge>
         <span class="text-xs text-body-subtle">45 bài học</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Toán học nâng cao THPT Quốc Gia</h3>
@@ -346,7 +346,7 @@
       imgAlt="Khoá học Tiếng Anh"
     >
       <div class="flex items-center gap-2 mb-2">
-        <ol-badge theme="success" size="sm">IELTS Intensive</ol-badge>
+        <ol-badge color="success" size="sm">IELTS Intensive</ol-badge>
         <span class="text-xs text-body-subtle">Band 7.0+</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Luyện thi IELTS Cấp tốc 30 ngày</h3>
@@ -367,7 +367,7 @@
       imgAlt="Khoá học Vật lý"
     >
       <div class="flex items-center gap-2 mb-2">
-        <ol-badge theme="warning" size="sm">Vật lý 12</ol-badge>
+        <ol-badge color="warning" size="sm">Vật lý 12</ol-badge>
         <span class="text-xs text-body-subtle">Trọng tâm</span>
       </div>
       <h3 class="text-base font-bold text-heading mb-2">Tổng ôn Vật lý 12 Toàn diện</h3>
@@ -398,7 +398,7 @@
       imgAlt="Lớp học"
     >
       <div class="flex items-center gap-2 mb-2">
-        <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
+        <ol-badge color="warning" size="sm">Học kỳ II</ol-badge>
         <span class="text-xs text-body-subtle">Khai giảng 15/09</span>
       </div>
       <h3 class="text-lg font-bold text-heading mb-2">Chinh phục 9+ môn Hoá học 12</h3>
@@ -433,7 +433,7 @@
         </div>
         <div class="flex items-center justify-center gap-2 mb-1">
           <h3 class="text-base font-bold text-heading">Nguyễn Minh Anh</h3>
-          <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
+          <ol-badge color="brand" size="sm" shape="pill">PRO</ol-badge>
         </div>
         <p class="text-xs text-body-subtle mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
 
@@ -455,7 +455,7 @@
         </div>
         <div class="flex items-center justify-center gap-2 mb-1">
           <h3 class="text-base font-bold text-heading">Thầy Lê Hoàng Long</h3>
-          <ol-badge theme="success" size="sm" shape="pill">Master</ol-badge>
+          <ol-badge color="success" size="sm" shape="pill">Master</ol-badge>
         </div>
         <p class="text-xs text-body-subtle mb-5">Giáo viên Toán học · Chuyên gia Luyện thi</p>
 
@@ -477,7 +477,7 @@
         </div>
         <div class="flex items-center justify-center gap-2 mb-1">
           <h3 class="text-base font-bold text-heading">Cô Trần Thu Hà</h3>
-          <ol-badge theme="warning" size="sm" shape="pill">Top 1</ol-badge>
+          <ol-badge color="warning" size="sm" shape="pill">Top 1</ol-badge>
         </div>
         <p class="text-xs text-body-subtle mb-5">Giáo viên Vật lý · Thủ khoa Sư phạm</p>
 

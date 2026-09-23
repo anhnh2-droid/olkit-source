@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
-import { OlBadge, BadgeTheme } from '../badge/badge.component';
+import { OlBadge, BadgeColor } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-sidebar-submenu',
@@ -14,7 +14,7 @@ export class OlSidebarSubmenu {
   readonly label = input<string>('');
   readonly icon = input<string | null>(null);
   readonly badge = input<string | number | null>(null);
-  readonly badgeTheme = input<BadgeTheme>('brand');
+  readonly badgeColor = input<BadgeColor>('brand');
   readonly isOpen = model<boolean>(false);
   readonly active = input<boolean>(false);
 

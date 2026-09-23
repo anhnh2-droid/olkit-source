@@ -133,7 +133,7 @@ export class BlocksDocComponent {
 </ol-accordion>`;
 
   readonly heroHtml = `<div class="text-center">
-  <ol-badge theme="brand" shape="pill">Năm học 2025–2026</ol-badge>
+  <ol-badge color="brand" shape="pill">Năm học 2025–2026</ol-badge>
   <h1 class="mt-4 text-4xl font-bold text-heading">Ôn thi có lộ trình</h1>
   <p class="mt-3 text-body">Hơn 10.000 đề bám sát chương trình mới.</p>
   <ol-button-group class="mt-6">
@@ -170,7 +170,7 @@ export class BlocksDocComponent {
 
   readonly ctaHtml = `<ol-card padding="lg">
   <div class="flex flex-col items-center gap-4 text-center">
-    <ol-badge theme="brand" shape="pill">Miễn phí 14 ngày</ol-badge>
+    <ol-badge color="brand" shape="pill">Miễn phí 14 ngày</ol-badge>
     <h3 class="text-2xl font-bold text-heading">Nhận đề mới mỗi tuần</h3>
     <p class="max-w-md text-body">Để lại email, chúng tôi gửi bộ đề mới nhất.</p>
     <div class="flex w-full max-w-md gap-2">
@@ -239,7 +239,7 @@ export class BlocksDocComponent {
         </div>
       </ol-aspect-ratio>
       <div class="p-4">
-        <ol-badge theme="gray" shape="pill">{{ p.tag }}</ol-badge>
+        <ol-badge color="gray" shape="pill">{{ p.tag }}</ol-badge>
         <h4 class="mt-2 font-semibold text-heading">{{ p.title }}</h4>
         <p class="mt-1 text-sm text-body">{{ p.excerpt }}</p>
         <ol-separator class="my-3" />
@@ -295,7 +295,7 @@ export class BlocksDocComponent {
   readonly pricingHtml = `<div class="grid gap-4 md:grid-cols-2">
   @for (p of plans(); track p.name) {
     <ol-card padding="lg" [variant]="p.highlight ? 'selected' : 'default'">
-      @if (p.highlight) { <ol-badge theme="brand" shape="pill">Phổ biến nhất</ol-badge> }
+      @if (p.highlight) { <ol-badge color="brand" shape="pill">Phổ biến nhất</ol-badge> }
       <p class="mt-2 font-semibold text-heading">{{ p.name }}</p>
       <p class="text-3xl font-bold text-heading">{{ p.price }}</p>
       <p class="text-sm text-body-subtle">{{ p.note }}</p>

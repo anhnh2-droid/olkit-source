@@ -1122,8 +1122,8 @@ export class ViDuComponent {
 
 <!-- Type=Tags — nơi gọi tự đặt ol-badge -->
 <ol-helper type="tags">
-  <ol-badge tags theme="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
-  <ol-badge tags theme="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
+  <ol-badge tags color="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
+  <ol-badge tags color="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
 </ol-helper>
 
 <!-- Type=features -->

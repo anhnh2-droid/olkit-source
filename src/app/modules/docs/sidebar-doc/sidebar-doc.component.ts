@@ -316,7 +316,7 @@ export class ViDuComponent {
       <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
     </ol-sidebar-submenu>
 
-    <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+    <ol-sidebar-item icon="inbox" [badge]="'4'" badgeColor="danger">Tin nhắn</ol-sidebar-item>
     <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
     <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
   </ol-sidebar-group>
@@ -442,7 +442,7 @@ export class DefaultSidebarComponent {
           <ol-sidebar-item [dot]="true">Báo cáo</ol-sidebar-item>
           <ol-sidebar-item [dot]="true">Lớp chủ nhiệm</ol-sidebar-item>
         </ol-sidebar-submenu>
-        <ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+        <ol-sidebar-item icon="inbox" [badge]="'4'" badgeColor="danger">Tin nhắn</ol-sidebar-item>
         <ol-sidebar-item icon="users-group">Học sinh</ol-sidebar-item>
         <ol-sidebar-item icon="headphones">Hỗ trợ trực tuyến</ol-sidebar-item>
       </div>
@@ -539,7 +539,7 @@ export class SidebarHeadersComponent {}`;
 <ol-sidebar-item icon="check-circle" [active]="true">Bài tập</ol-sidebar-item>
 
 <!-- 3. Type=With badge (#1149:82710) -->
-<ol-sidebar-item icon="inbox" [badge]="'4'" badgeTheme="danger">Tin nhắn</ol-sidebar-item>
+<ol-sidebar-item icon="inbox" [badge]="'4'" badgeColor="danger">Tin nhắn</ol-sidebar-item>
 
 <!-- 4. State=Title (#3197:18998) -->
 <ol-sidebar-group title="QUẢN LÝ HỆ THỐNG">
@@ -648,7 +648,7 @@ export class SidebarItemStatesComponent {}`;
       description: 'Nội dung huy hiệu đếm bên phải (Figma Badge: 4).',
     },
     {
-      name: 'badgeTheme',
+      name: 'badgeColor',
       type: 'input<BadgeTheme>',
       default: "'brand'",
       description: "Màu sắc huy hiệu: 'brand' | 'danger' | 'success' | 'warning' | 'neutral'.",
@@ -702,7 +702,7 @@ export class SidebarItemStatesComponent {}`;
       description: 'Nội dung huy hiệu đếm bên phải nhãn.',
     },
     {
-      name: 'badgeTheme',
+      name: 'badgeColor',
       type: 'input<BadgeTheme>',
       default: "'brand'",
       description: "Màu sắc huy hiệu: 'brand' | 'danger' | 'success' | 'warning' | 'neutral'.",

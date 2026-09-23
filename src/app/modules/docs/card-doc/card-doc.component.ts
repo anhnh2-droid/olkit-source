@@ -242,8 +242,8 @@ export class CtaCardDemoComponent {}`;
 <!-- 1. Trạng thái Mặc định (Default) -->
 <ol-card [interactive]="true" padding="md" rounded="xl" shadow="xs">
   <div class="flex items-center justify-between gap-2 mb-3">
-    <ol-badge theme="brand" size="sm" shape="pill">Toán 12</ol-badge>
-    <ol-badge theme="success" size="sm" shape="pill">Đã làm 15/20 câu</ol-badge>
+    <ol-badge color="brand" size="sm" shape="pill">Toán 12</ol-badge>
+    <ol-badge color="success" size="sm" shape="pill">Đã làm 15/20 câu</ol-badge>
   </div>
   <h4 class="text-base font-bold text-heading mb-1.5">
     Khảo sát sự biến thiên và vẽ đồ thị hàm số
@@ -270,7 +270,7 @@ export class CtaCardDemoComponent {}`;
   readonly defaultCardCode = `<!-- Thẻ cơ bản có hình ảnh (Default / Image Card) -->
 <ol-card imgSrc="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80" imgAlt="Khoá học">
   <div class="flex items-center gap-2 mb-2">
-    <ol-badge theme="brand" size="sm">Khoá học</ol-badge>
+    <ol-badge color="brand" size="sm">Khoá học</ol-badge>
     <span class="text-xs text-body-subtle">45 bài học</span>
   </div>
   <h4 class="text-lg font-bold text-heading mb-2">
@@ -288,7 +288,7 @@ export class CtaCardDemoComponent {}`;
   readonly splitCardCode = `<!-- Thẻ bố cục ngang (Split Card / Horizontal) -->
 <ol-card [horizontal]="true" imgSrc="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop&q=80" imgAlt="Lớp học">
   <div class="flex items-center gap-2 mb-2">
-    <ol-badge theme="warning" size="sm">Học kỳ II</ol-badge>
+    <ol-badge color="warning" size="sm">Học kỳ II</ol-badge>
     <span class="text-xs text-body-subtle">Khai giảng 15/09</span>
   </div>
   <h4 class="text-lg font-bold text-heading mb-2">
@@ -311,7 +311,7 @@ export class CtaCardDemoComponent {}`;
     </div>
     <div class="flex items-center justify-center gap-2 mb-1">
       <h4 class="text-lg font-bold text-heading">Nguyễn Minh Anh</h4>
-      <ol-badge theme="brand" size="sm" shape="pill">PRO</ol-badge>
+      <ol-badge color="brand" size="sm" shape="pill">PRO</ol-badge>
     </div>
     <p class="text-xs text-body-subtle mb-5">Giáo viên Ngữ văn · 8 năm kinh nghiệm</p>
     

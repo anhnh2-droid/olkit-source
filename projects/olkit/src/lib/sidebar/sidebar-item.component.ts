@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OlIcon } from '../icon/icon.component';
-import { OlBadge, BadgeTheme } from '../badge/badge.component';
+import { OlBadge, BadgeColor } from '../badge/badge.component';
 
 @Component({
   selector: 'ol-sidebar-item',
@@ -18,7 +18,7 @@ export class OlSidebarItem {
   readonly href = input<string | null>(null);
   readonly icon = input<string | null>(null);
   readonly badge = input<string | number | null>(null);
-  readonly badgeTheme = input<BadgeTheme>('brand');
+  readonly badgeColor = input<BadgeColor>('brand');
   readonly active = input<boolean>(false);
   readonly disabled = input<boolean>(false);
   readonly dot = input<boolean>(false);
