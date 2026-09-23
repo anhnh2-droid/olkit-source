@@ -25,6 +25,7 @@ import {
   type Subject,
 } from '../../../../data/api.types';
 import { CurrentUserService } from '../../../../core/services/current-user.service';
+import { HomeHeroComponent } from '../../components/home-hero/home-hero.component';
 import { DashboardService } from '../../services/dashboard.service';
 
 /**
@@ -46,6 +47,7 @@ import { DashboardService } from '../../services/dashboard.service';
     DatePipe,
     DecimalPipe,
     RouterLink,
+    HomeHeroComponent,
     OlCard,
     OlBadge,
     OlIcon,

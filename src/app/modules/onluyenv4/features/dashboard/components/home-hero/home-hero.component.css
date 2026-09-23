@@ -1,0 +1,131 @@
+/**
+ * Hoạt hoạ hero — TẤT CẢ nằm trong file này.
+ *
+ * Chỉ dùng `transform` và `opacity`: hai thuộc tính duy nhất trình duyệt chạy
+ * trên GPU mà không phải tính lại bố cục. Dùng `top`/`left`/`width` thì mỗi
+ * khung hình là một lượt reflow, và với 4 lớp chạy vô hạn thì quạt máy kêu.
+ *
+ * `prefers-reduced-motion` PHẢI khai ở đây, xem cuối file.
+ *
+ * Bản đầu bỏ qua vì tưởng olkit đã tắt toàn cục ở
+ * `projects/olkit/src/lib/shared/styles/animations.css` (dòng 319). Đo bằng
+ * Playwright với `reducedMotion: 'reduce'` thì thời lượng vẫn 3s — file đó
+ * KHÔNG được nạp toàn cục, chỉ từng component olkit tự `import` nó. Giả định
+ * sai, phép đo bắt được.
+ *
+ * Thời lượng lấy theo token `--anim-*` của olkit ở những chỗ khớp; bốn hoạt
+ * hoạ vòng lặp dưới đây dài hơn thang token (3–7 giây) nên ghi thẳng số —
+ * token dừng ở 500ms, thêm bậc mới vào thư viện chỉ để phục vụ một màn là sai
+ * chỗ.
+ */
+
+/* Cú mèo nhấp nhô. Biên độ 7px trên tổng chiều cao 285px ≈ 2,5% — đủ thấy là
+   đang "thở", chưa tới mức làm người đọc mất tập trung khỏi phần chữ. */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Mây xa: chậm và biên độ nhỏ. Hai lớp mây chạy khác chu kỳ (7s và 5s) để
+   chúng không bao giờ trùng pha — trùng pha thì cả khung ảnh trông như đang
+   rung chứ không phải trôi. */
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+}
+
+/* Mây gần: nhanh hơn, biên độ gấp đôi. Chênh lệch này tạo cảm giác chiều sâu
+   (parallax) — vật gần di chuyển nhiều hơn vật xa. */
+@keyframes drift-fast {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-12px, 6px);
+  }
+}
+
+/* Chữ hiện khi vào trang. Chạy MỘT lần, không lặp. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mascot {
+  animation: mascot-float 3s ease-in-out infinite;
+  /* Nâng lên lớp riêng của trình duyệt. Không có dòng này thì mỗi khung hình
+     trình duyệt vẽ lại cả vùng hero chứ không riêng con mèo. */
+  will-change: transform;
+}
+
+.cloud-slow {
+  animation: drift-slow 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cloud-fast {
+  animation: drift-fast 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/**
+ * Bốn mục chữ hiện lần lượt, lệch 80ms.
+ *
+ * `both` giữ trạng thái đầu trước khi hoạt hoạ chạy — thiếu nó thì phần tử
+ * loé lên ở opacity 1 rồi mới tụt về 0, thấy rõ một nháy.
+ */
+.enter {
+  animation: enter-up var(--anim-duration-normal, 300ms) var(--anim-spring, ease-out) both;
+}
+
+.enter-1 {
+  animation-delay: 0ms;
+}
+.enter-2 {
+  animation-delay: 80ms;
+}
+.enter-3 {
+  animation-delay: 160ms;
+}
+.enter-4 {
+  animation-delay: 240ms;
+}
+
+/**
+ * Tắt hoạt hoạ cho người dùng đã chọn giảm chuyển động.
+ *
+ * Bắt buộc khai tại đây, không thừa: `animations.css` của olkit có khối tương
+ * tự nhưng chỉ được nạp bởi các component olkit tự import nó — không phải một
+ * lớp toàn cục. Đo ngày 2026-09-23: bỏ khối này thì `reducedMotion: 'reduce'`
+ * vẫn cho `animation-duration: 3s`.
+ *
+ * Dùng `0.01ms` chứ không `none`: hoạt hoạ vẫn chạy xong đúng một lần nên
+ * trạng thái cuối (`enter-up` để lại opacity 1) được giữ. Đặt `none` thì phần
+ * tử kẹt ở opacity 0 — chữ biến mất hoàn toàn với chính người dùng cần nó nhất.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .cloud-slow,
+  .cloud-fast,
+  .enter {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
