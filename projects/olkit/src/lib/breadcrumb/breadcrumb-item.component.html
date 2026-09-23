@@ -27,16 +27,44 @@
       </a>
     }
   } @else {
+    <!--
+      Thứ tự ba nhánh là CỐ Ý: `disabled` đứng TRƯỚC `isCurrent`. Mục cuối mà
+      cũng bị khoá thì phải hiện là khoá — ngược lại người dùng thấy nó y hệt
+      trang hiện tại và không hiểu vì sao bấm không được.
+
+      Màu theo chuẩn disabled của thư viện (`bg-disabled` + `text-fg-disabled`,
+      đúng Figma State=Disabled, xem button.component.ts). KHÔNG dùng
+      `opacity-50`: mẫu đó chỉ còn 2 component dùng, và thư viện đang có bốn
+      bậc opacity song song chưa hội tụ.
+
+      `dark:text-heading` cho mục cuối là NGOẠI LỆ CÓ ĐO, đừng gỡ vì tưởng thừa
+      (token thường tự lật theo `.dark`). Ở nhánh tối `--text-body-subtle` bị
+      đặt BẰNG HỆT `--text-body` — cả hai đều gray-300 — nên mục cuối và mục
+      thường ra cùng một màu, hai trạng thái không phân biệt được. Đo
+      /breadcrumb 2026-09-23: sáng 107,114,128 vs 74,85,101 (khác); tối
+      209,213,219 vs 209,213,219 (TRÙNG).
+
+      Không sửa token chung vì không bậc nào thoả: quét cả thang ở nhánh tối,
+      gray-400 chỉ đạt 3,96 trên nền quaternary và gray-500 đạt 2,13 — đều dưới
+      AA 4,5; chỉ gray-200 đạt (8,32) nhưng nó SÁNG hơn body, tức "subtle" nổi
+      hơn "body", ngược ngữ nghĩa. Mà 50 file đang dùng token đó.
+
+      `text-heading` ở nhánh tối là trắng: tách rõ khỏi gray-300, và trang đang
+      đứng đáng nổi hơn các cấp cha. Chế độ sáng giữ nguyên #6B7280 đúng Figma.
+    -->
     <span
       class="inline-flex items-center gap-1.5 text-sm select-none"
       [class]="
-        isCurrent()
-          ? 'font-medium text-body-subtle'
-          : status() === 'hover'
-            ? 'font-medium text-fg-brand dark:text-fg-brand cursor-pointer'
-            : 'font-medium text-body'
+        disabled()
+          ? 'font-medium text-fg-disabled cursor-not-allowed'
+          : isCurrent()
+            ? 'font-medium text-body-subtle dark:text-heading'
+            : status() === 'hover'
+              ? 'font-medium text-fg-brand dark:text-fg-brand cursor-pointer'
+              : 'font-medium text-body'
       "
-      [attr.aria-current]="isCurrent() ? 'page' : null"
+      [attr.aria-current]="isCurrent() && !disabled() ? 'page' : null"
+      [attr.aria-disabled]="disabled() ? 'true' : null"
     >
       <ng-container *ngTemplateOutlet="contentTpl" />
     </span>

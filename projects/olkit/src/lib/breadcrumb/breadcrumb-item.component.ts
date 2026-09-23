@@ -31,6 +31,18 @@ export class OlBreadcrumbItem {
   readonly showSeparator = input<boolean>(true);
   readonly separator = input<BreadcrumbSeparator | null>(null);
 
+  /**
+   * Chặng không bấm được — ví dụ cấp cha mà người dùng chưa có quyền xem.
+   *
+   * VƯỢT FIGMA CÓ CHỦ Ý (2026-09-23): `ol-breadcrumb-item` #1148:31348 chỉ vẽ
+   * ba Status — Initial · Hover · Active. Không có Disabled. Đây là mở rộng
+   * theo yêu cầu, không phải đọc sót thiết kế; đừng gỡ khi đối chiếu Figma.
+   *
+   * Khác `current`: `current` là trang ĐANG đứng (mục cuối, có `aria-current`),
+   * còn `disabled` là chặng có tồn tại nhưng không đi tới được.
+   */
+  readonly disabled = input<boolean>(false);
+
   private readonly parentBreadcrumb = inject(
     forwardRef(() => OlBreadcrumb),
     {
@@ -46,7 +58,13 @@ export class OlBreadcrumbItem {
     return this.separator() || this.parentBreadcrumb?.separator() || 'chevron';
   });
 
+  /**
+   * `disabled` phải chặn ở ĐÂY, không chỉ đổi màu: còn sinh thẻ `<a href>` thì
+   * vẫn bấm được, vẫn Tab tới được, vẫn mở bằng chuột giữa — tô mờ chỉ làm
+   * người dùng tưởng nó hỏng.
+   */
   readonly isLink = computed(
-    () => !this.isCurrent() && (this.routerLink() !== null || this.href() !== null),
+    () =>
+      !this.isCurrent() && !this.disabled() && (this.routerLink() !== null || this.href() !== null),
   );
 }

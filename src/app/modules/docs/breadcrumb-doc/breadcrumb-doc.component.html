@@ -275,6 +275,22 @@
       </div>
     </div>
   </app-doc-example>
+
+  <!-- Ví dụ 7: Chặng bị khoá -->
+  <app-doc-example
+    title="7. Chặng Bị Khoá (disabled)"
+    description="Chặng có tồn tại nhưng không đi tới được — ví dụ cấp cha người dùng chưa có quyền xem. Khác [current]: current là trang đang đứng (mục cuối, có aria-current), disabled là chặng giữa đường không bấm được. Mục khoá không sinh thẻ a nên cũng không Tab tới được. Figma chưa vẽ trạng thái này (#1148:31348 chỉ có Initial, Hover, Active)."
+    [htmlCode]="disabledCode"
+  >
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      <ol-breadcrumb>
+        <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+        <ol-breadcrumb-item [disabled]="true">Khối 12 (chưa có quyền)</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Toán</ol-breadcrumb-item>
+        <ol-breadcrumb-item [current]="true">Hàm số</ol-breadcrumb-item>
+      </ol-breadcrumb>
+    </div>
+  </app-doc-example>
 </div>
 
 <!-- 3. API Reference -->
