@@ -618,10 +618,13 @@ export class OlSelect implements ControlValueAccessor {
    * "to" vào ô tìm, số nút xoá vẫn 0.
    *
    * Nút dọn cả hai thứ (`clear()` đã gọi `searchQuery.set('')`), nên điều
-   * kiện hiện phải nhìn cả hai — cùng lý do với `hasContent()` của
-   * `ol-datepicker`.
+   * kiện hiện phải nhìn cả hai.
+   *
+   * Tên `hasContent` dùng CHUNG với `ol-datepicker` và `ol-date-range-picker`
+   * — cùng một khái niệm thì cùng một tên, để người đọc mã không phải nhớ ba
+   * cách gọi cho một thứ.
    */
-  readonly hasSomethingToClear = computed(
+  readonly hasContent = computed(
     () => this.hasClearable() || (this.searchQuery() ?? '').trim().length > 0,
   );
 
