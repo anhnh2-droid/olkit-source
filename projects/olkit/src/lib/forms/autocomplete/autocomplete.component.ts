@@ -27,7 +27,7 @@ import { trackOverlayPosition } from '../../shared/services/overlay-position';
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
  * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
  */
-export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'md';
+export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 export type AutocompleteState = 'default' | 'error' | 'success';
 
 export interface AutocompleteOption {

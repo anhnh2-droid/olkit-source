@@ -13,7 +13,7 @@ import { OlIcon } from '../../icon/icon.component';
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
  * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
  */
-export type InputCounterSize = 'sm' | 'base' | 'lg' | 'md';
+export type InputCounterSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 
 let nextInputCounterId = 0;
 
@@ -105,7 +105,7 @@ export class OlInputCounter implements ControlValueAccessor {
   protected readonly groupClasses = computed(() =>
     this.ghost()
       ? 'relative inline-flex items-center overflow-hidden'
-      : 'relative inline-flex items-center rounded-md shadow-xs border border-default bg-neutral-primary overflow-hidden',
+      : 'relative inline-flex items-center rounded-md shadow-xs border border-default-medium bg-neutral-primary overflow-hidden',
   );
 
   /** Nút trong chế độ `ghost` cũng phải bỏ nền và đường ngăn. */

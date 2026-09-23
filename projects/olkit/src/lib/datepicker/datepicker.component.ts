@@ -15,6 +15,12 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
+import {
+  FIELD_HEIGHT,
+  FIELD_PADDING_X,
+  FIELD_RADIUS,
+  FIELD_TEXT,
+} from '../forms/shared/field-tokens';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -228,20 +234,21 @@ export class OlDatepicker implements ControlValueAccessor {
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        // `rounded-md` (12px) chứ KHÔNG `rounded-lg` (16px): Figma quy định
-        // "bo góc 12px" cho ô nhập họ form (`bieu-mau.md:40`), và `ol-input`
-        // dùng `rounded-md` cho CẢ BỐN cỡ. Đo trước khi sửa: datepicker `sm`
-        // ra 16px trong khi `ol-input`/`ol-select` cùng cỡ ra 12px.
-        return 'h-9 px-3 ps-9 text-xs rounded-md';
+        // Đệm và cỡ chữ lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`).
+        // Đo trước khi chuẩn hoá: datepicker dùng `px-3/3.5/4` và `text-xs`
+        // trong khi `ol-input` dùng `px-2.5/3/3.5` và `text-sm` — lệch 2px cả
+        // đệm lẫn cỡ chữ, đặt cạnh nhau trong một hàng là thấy ngay.
+        //
+        // `ps-*` thay `px-*` ở phía trái để chừa chỗ cho icon lịch; phần bên
+        // phải vẫn theo bảng chuẩn.
+        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ps-9 ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
       case 'lg':
-        return 'h-12 px-4 ps-11 text-base rounded-md';
+        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ps-11 ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
       case 'xl':
-        // Thêm cho khớp `ol-input` (`h-13` = 52px). Thiếu cỡ này thì đặt
-        // datepicker cạnh `ol-input size="xl"` là so le 12px.
-        return 'h-13 px-4 ps-11 text-base rounded-md';
+        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ps-11 ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
       case 'base':
       default:
-        return 'h-10 px-3.5 ps-10 text-sm rounded-md';
+        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ps-10 ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
     }
   });
 

@@ -19,6 +19,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { FIELD_PADDING_X, type FieldSize } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
@@ -37,7 +38,7 @@ import { trackOverlayPosition } from '../../shared/services/overlay-position';
  * `ol-timepicker`, `ol-datepicker`). `ol-select` **thiếu `xl`** — thêm được
  * nhưng là mở rộng API, cần chốt trước.
  */
-export type SelectSize = 'sm' | 'base' | 'lg' | 'md';
+export type SelectSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 export type SelectState = 'default' | 'error' | 'success';
 
 export interface SelectOption {
@@ -339,14 +340,35 @@ export class OlSelect implements ControlValueAccessor {
   readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
-  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
+  /**
+   * Cỡ đã bỏ bí danh `'md'`.
+   *
+   * Khai kiểu trả về là `FieldSize` chứ không để TypeScript suy: suy ra sẽ
+   * giữ `'md'` trong kiểu hợp dù giá trị không bao giờ là `'md'`, và mọi chỗ
+   * tra bảng chuẩn sẽ báo lỗi "Property 'md' does not exist".
+   */
+  protected readonly resolvedSize = computed<FieldSize>(() => {
+    const size = this.size();
+    return size === 'md' ? 'base' : size;
+  });
 
   /**
    * Padding trái: 10 khi có icon, 3.5 khi không.
    * Không dùng `[class.ps-3.5]` vì Angular cắt phần sau dấu chấm — nó render
    * ra `ps-3` (12px thay vì 14px).
    */
-  readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
+  /**
+   * Đệm trái theo bảng chuẩn, KHÔNG khoá cứng một giá trị cho mọi cỡ.
+   *
+   * Bản cũ trả `ps-3.5` (14px) cho cả bốn cỡ, trong khi `ol-input` dùng
+   * 10/12/14/16px. Đặt `ol-select size="sm"` cạnh `ol-input size="sm"` là
+   * lệch 4px, và ở `xl` lệch 2px theo chiều ngược lại.
+   *
+   * Có icon trái thì `ps-10` cố định — chỗ đó dành cho icon, không phải đệm.
+   */
+  readonly paddingStartClass = computed(() =>
+    this.leftIcon() ? 'ps-10' : FIELD_PADDING_X[this.resolvedSize()].replace('px-', 'ps-'),
+  );
 
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};

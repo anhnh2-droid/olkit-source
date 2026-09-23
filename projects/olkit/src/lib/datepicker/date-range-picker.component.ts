@@ -15,6 +15,12 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
+import {
+  FIELD_HEIGHT,
+  FIELD_PADDING_X,
+  FIELD_RADIUS,
+  FIELD_TEXT,
+} from '../forms/shared/field-tokens';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -215,15 +221,17 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        // `rounded-md` — xem chú thích ở `ol-datepicker`.
-        return 'h-9 px-3 text-xs rounded-md';
+        // Lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`) — xem chú thích
+        // ở `ol-datepicker`. Bản cũ dùng `px-3` và `text-xs`, lệch 2px cả đệm
+        // lẫn cỡ chữ so với `ol-input`.
+        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
       case 'lg':
-        return 'h-12 px-4 text-base rounded-md';
+        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
       case 'xl':
-        return 'h-13 px-4 text-base rounded-md';
+        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
       case 'base':
       default:
-        return 'h-10 px-3.5 text-sm rounded-md';
+        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
     }
   });
 

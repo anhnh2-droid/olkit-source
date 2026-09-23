@@ -4,7 +4,7 @@ import { OlAutocomplete, type AutocompleteState } from './autocomplete.component
 /**
  * Spec khoá VIỀN của autocomplete theo trục `state` và trạng thái mở.
  *
- *   default (đóng)  border-default   #E5E7EB
+ *   default (đóng)  border-default-medium   #E5E7EB (sáng) · gray-700 (tối)
  *   error           border-danger    #EC003F
  *   success         border-success   #007A55
  *   đang mở         border-brand     #2B4182
@@ -17,7 +17,12 @@ describe('OlAutocomplete — viền loại trừ theo state và trạng thái m�
   let fixture: ComponentFixture<OlAutocomplete>;
   let el: HTMLElement;
 
-  const BORDERS = ['border-default', 'border-brand', 'border-danger', 'border-success'] as const;
+  const BORDERS = [
+    'border-default-medium',
+    'border-brand',
+    'border-danger',
+    'border-success',
+  ] as const;
 
   /** Thẻ box mang viền (div ngoài cùng của ô nhập). */
   const box = () => el.querySelector('div.relative.flex.items-center') as HTMLElement;
@@ -40,7 +45,7 @@ describe('OlAutocomplete — viền loại trừ theo state và trạng thái m�
   });
 
   const EXPECTED: Record<AutocompleteState, string> = {
-    default: 'border-default',
+    default: 'border-default-medium',
     error: 'border-danger',
     success: 'border-success',
   };

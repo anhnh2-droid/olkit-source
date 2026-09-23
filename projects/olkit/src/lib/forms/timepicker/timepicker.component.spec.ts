@@ -19,7 +19,7 @@ describe('OlTimepicker — viền loại trừ theo state và trạng thái mở
   let el: HTMLElement;
 
   const BORDERS = [
-    'border-default',
+    'border-default-medium',
     'border-brand',
     'border-danger-subtle',
     'border-success-subtle',
@@ -46,7 +46,7 @@ describe('OlTimepicker — viền loại trừ theo state và trạng thái mở
   });
 
   const EXPECTED: Record<TimepickerState, string> = {
-    default: 'border-default',
+    default: 'border-default-medium',
     error: 'border-danger-subtle',
     success: 'border-success-subtle',
   };

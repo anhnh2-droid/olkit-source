@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OlDatepicker } from './datepicker.component';
 import { OlDateRangePicker } from './date-range-picker.component';
+import { FIELD_TEXT } from '../forms/shared/field-tokens';
 
 /**
  * Ô nhập của datepicker co giãn theo `size` qua `inputSizeClasses()`, nhưng
@@ -79,17 +80,20 @@ describe('Datepicker — icon lịch co theo size của ô', () => {
     return inp ? [...inp.classList] : [];
   };
 
+  /**
+   * Cỡ chữ đọc từ BẢNG CHUẨN, không chép tay.
+   *
+   * Bản cũ khai `sm: 'text-xs'` ngay trong spec. Khi chuẩn hoá họ form đổi
+   * `sm` thành `text-sm` (14px, khớp `ol-input`) thì spec đỏ — và nó đỏ vì
+   * chép giá trị, không phải vì component sai. Đọc từ bảng thì spec đi theo.
+   */
   it('ol-date-range-picker: ô nhập co theo size, không khoá cứng', () => {
-    const expected: Record<string, string> = {
-      sm: 'text-xs',
-      base: 'text-sm',
-      lg: 'text-base',
-    };
+    const expected = FIELD_TEXT;
     for (const [size] of SIZE_PAIRS) {
       const cls = inputClasses(size);
       // ĐỐI CHỨNG DƯƠNG: phải tìm được ô nhập
       expect(cls.length).toBeGreaterThan(0);
-      expect(cls).toContain(expected[size]);
+      expect(cls).toContain(expected[size as keyof typeof expected]);
     }
   });
 
