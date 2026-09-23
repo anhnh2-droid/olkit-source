@@ -12,7 +12,7 @@
     [attr.aria-selected]="!!node().selected"
     [attr.aria-disabled]="node().disabled ? true : null"
     (focus)="nodeFocus.emit(node().id)"
-    class="group flex cursor-pointer items-center gap-2 rounded-lg border-2 border-transparent px-2.5 py-1.5 text-sm outline-hidden transition-colors focus:outline-hidden focus-visible:border-brand"
+    class="group flex cursor-pointer items-center gap-2 rounded-lg border-2 border-transparent p-1 text-sm outline-hidden transition-colors focus:outline-hidden focus-visible:border-brand"
     [class.bg-brand-softer]="node().selected"
     [class.text-fg-brand]="node().selected"
     [class.font-medium]="node().selected"
@@ -79,9 +79,7 @@
       cho người dùng vẽ cả hàng là mất ARIA đã làm đúng chuẩn ở BUG-017.
     -->
     @if (nodeTemplate()) {
-      <ng-container
-        *ngTemplateOutlet="nodeTemplate()!; context: { $implicit: node(), node: node() }"
-      />
+      <ng-container *ngTemplateOutlet="nodeTemplate()!; context: tplContext()" />
     } @else {
       <!-- Node Icon (if provided) -->
       @if (node().icon) {
@@ -104,6 +102,16 @@
         </ol-badge>
       }
     }
+    <!--
+      Hành động cuối hàng. Đặt NGOÀI cặp @if/@else ở trên là có chủ ý: nút phải
+      hiện cả khi người dùng tự vẽ nội dung bằng `nodeTemplate`. Đưa vào trong
+      nhánh @else thì bật `nodeTemplate` là nút biến mất — build vẫn xanh.
+    -->
+    @if (actionsTemplate()) {
+      <span class="ms-auto flex shrink-0 items-center gap-1">
+        <ng-container *ngTemplateOutlet="actionsTemplate()!; context: tplContext()" />
+      </span>
+    }
   </div>
   <!-- Children Nodes (Indented 20px guide line + pl-5 child offset) -->
   @if (node().expanded && node().children && node().children!.length > 0) {
@@ -112,6 +120,7 @@
         <ol-tree-node
           [node]="child"
           [nodeTemplate]="nodeTemplate()"
+          [actionsTemplate]="actionsTemplate()"
           [checkable]="checkable()"
           [selectionMode]="selectionMode()"
           [toggleIcon]="toggleIcon()"

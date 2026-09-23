@@ -178,6 +178,70 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="6. Tự Vẽ Nội Dung Hàng (#nodeTemplate)"
+  description="Đặt ng-template #nodeTemplate bên trong ol-tree để tự vẽ phần nội dung mỗi hàng — ở đây là tên mục kèm người phụ trách và thời điểm sửa. Ngữ cảnh cho let-node, let-level và let-selected. Lưu ý: bật template này thì icon, nhãn, count và badge mặc định nhường chỗ hết; chỉ muốn thêm nút ở cuối hàng thì dùng #actionsTemplate ở ví dụ 7."
+  [htmlCode]="nodeTemplateHtml"
+  [tsCode]="nodeTemplateTs"
+>
+  <div class="max-w-md">
+    <ol-tree [nodes]="ownerTree()">
+      <ng-template #nodeTemplate let-node let-level="level" let-selected="selected">
+        <div class="flex min-w-0 flex-1 items-center gap-2">
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-medium text-heading">{{ node.label }}</span>
+            <span class="block truncate text-xs text-body-subtle">
+              {{ node.data?.owner }} · {{ node.data?.updated }}
+            </span>
+          </span>
+          @if (level === 0) {
+            <ol-badge color="brand" size="xs" shape="pill">Gốc</ol-badge>
+          }
+          @if (selected) {
+            <ol-icon name="check-circle" size="xs" class="text-fg-success" />
+          }
+        </div>
+      </ng-template>
+    </ol-tree>
+  </div>
+</app-doc-example>
+
+<app-doc-example
+  title="7. Nút Hành Động Cuối Hàng (#actionsTemplate)"
+  description="Đặt ng-template #actionsTemplate để gắn nút vào cuối mỗi hàng. Khác #nodeTemplate: icon, nhãn và số câu hỏi mặc định VẪN GIỮ NGUYÊN, nút chỉ cộng thêm vào cuối. Nút hiện ở MỌI cấp của cây — mở Chương 1 để thấy nút ở cấp ba."
+  [htmlCode]="actionsTemplateHtml"
+  [tsCode]="actionsTemplateTs"
+>
+  <div class="max-w-lg space-y-3">
+    <ol-tree [nodes]="teacherTree()">
+      <ng-template #actionsTemplate let-node>
+        <ol-button
+          size="xs"
+          color="ghost"
+          [iconOnly]="true"
+          ariaLabel="Sửa mục"
+          (btnClick)="onNodeAction(node, 'Sửa')"
+        >
+          <ol-icon name="pen" size="xs" />
+        </ol-button>
+        <ol-button
+          size="xs"
+          color="ghost"
+          [iconOnly]="true"
+          ariaLabel="Xoá mục"
+          (btnClick)="onNodeAction(node, 'Xoá')"
+        >
+          <ol-icon name="trash" size="xs" />
+        </ol-button>
+      </ng-template>
+    </ol-tree>
+
+    <p class="text-xs text-body-subtle">
+      Lần bấm gần nhất: <span class="font-medium text-heading">{{ nodeAction() }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-variant-matrix
   title="Ma trận SelectionMode × ToggleIcon"
