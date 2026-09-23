@@ -300,10 +300,29 @@ export class ViDuComponent {
       description: 'Tiêu đề hộp thoại.',
     },
     {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Icon đầu tiêu đề, dựng bằng ol-icon-shape 48px theo Figma Type=Icon + Heading & helper text. Để rỗng thì không dựng khung.',
+    },
+    {
+      name: 'description',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả phụ ngay dưới tiêu đề. Cùng tên với ol-drawer-header.',
+    },
+    {
       name: 'supportingText',
       type: 'string',
       default: "''",
-      description: 'Dòng mô tả phụ ngay dưới tiêu đề.',
+      description: 'Bí danh cũ của description. Truyền cả hai thì description thắng.',
+    },
+    {
+      name: 'helperText',
+      type: 'input<string>',
+      default: "''",
+      description: 'Bí danh cũ theo tên của ol-drawer-header. Dùng description thay thế.',
     },
     {
       name: 'headingLevel',

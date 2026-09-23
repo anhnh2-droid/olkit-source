@@ -17,7 +17,7 @@
         class="relative bg-neutral-primary rounded-md shadow-2xl border border-default overflow-hidden"
       >
         @if (title() || dismissible()) {
-          <div class="flex items-center justify-between p-5 border-b border-default-subtle">
+          <div class="flex items-center justify-between p-3">
             @switch (headingLevel()) {
               @case (1) {
                 <h1 class="text-xl font-bold text-heading">{{ title() }}</h1>
@@ -57,9 +57,7 @@
         </div>
 
         <!-- Modal Footer Actions Slot -->
-        <div
-          class="p-5 border-t border-default-subtle bg-neutral-secondary flex items-center justify-end gap-3"
-        >
+        <div footer-frame class="p-3 flex items-center justify-end gap-3">
           <ng-content select="[footer]">
             <button
               type="button"
