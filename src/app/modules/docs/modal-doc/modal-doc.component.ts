@@ -14,6 +14,11 @@ import {
   OlTimepicker,
   OlToggle,
   DateRange,
+  OlModalHeader,
+  OlInput,
+  OlSelect,
+  OlTextarea,
+  SelectOption,
 } from '@edmicro/olkit';
 import {
   DocPlaygroundComponent,
@@ -45,6 +50,10 @@ import {
     OlDateRangePicker,
     OlTimepicker,
     OlToggle,
+    OlModalHeader,
+    OlInput,
+    OlSelect,
+    OlTextarea,
   ],
   templateUrl: './modal-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -136,6 +145,95 @@ export class ModalDocComponent {
    * Một công tắc `appendTo` chung cho cả bốn ô, để bật tắt mà so ngay tại chỗ
    * thay vì phải nhớ trạng thái của hai ô riêng.
    */
+  readonly formModalHtml = `<!-- title="" + [dismissible]="false" là BẮT BUỘC khi dùng ol-modal-header:
+     để nguyên thì ol-modal tự dựng phần đầu riêng, thành hai tiêu đề
+     và hai nút đóng chồng nhau. -->
+<ol-modal [(isOpen)]="moModal" title="" [dismissible]="false" size="base">
+  <ol-modal-header
+    icon="notebook"
+    heading="Giao bài tập mới"
+    description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
+    (closeClick)="moModal.set(false)"
+  />
+
+  <div class="space-y-4">
+    <ol-input
+      label="Tên bài tập"
+      [(value)]="ten"
+      placeholder="Ví dụ: Ôn tập chương 1"
+      [required]="true"
+      [clearable]="true"
+      helperText="Tên hiển thị trong danh sách bài của học sinh."
+    />
+
+    <ol-select label="Môn học" [options]="monOptions" [(value)]="mon" [required]="true" />
+
+    <!-- appendTo="body": popup lịch cao hơn khung modal thì bị cắt nếu
+         treo bên trong. Xem ví dụ "ca appendTo" ở trên. -->
+    <ol-datepicker label="Hạn nộp" [(value)]="hanNop" appendTo="body" />
+
+    <ol-textarea label="Ghi chú cho học sinh" [(value)]="ghiChu" [rows]="3" />
+  </div>
+
+  <div footer>
+    <ol-button color="tertiary" size="sm" (btnClick)="moModal.set(false)">Huỷ</ol-button>
+    <ol-button color="brand" size="sm" (btnClick)="luu()">Giao bài</ol-button>
+  </div>
+</ol-modal>`;
+
+  readonly formModalTs = `import { Component, signal } from '@angular/core';
+import {
+  OlModal,
+  OlModalHeader,
+  OlInput,
+  OlSelect,
+  OlTextarea,
+  OlDatepicker,
+  OlButton,
+  SelectOption,
+} from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-giao-bai-tap',
+  standalone: true,
+  imports: [OlModal, OlModalHeader, OlInput, OlSelect, OlTextarea, OlDatepicker, OlButton],
+  templateUrl: './giao-bai-tap.component.html',
+})
+export class GiaoBaiTapComponent {
+  readonly moModal = signal(false);
+
+  readonly ten = signal('');
+  readonly mon = signal<string | null>(null);
+  readonly hanNop = signal<Date | null>(null);
+  readonly ghiChu = signal('');
+
+  readonly monOptions: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'ly' },
+  ];
+
+  luu(): void {
+    // gọi API ở đây
+    this.moModal.set(false);
+  }
+}`;
+
+  /** Mẫu biểu mẫu: modal có icon shape, mô tả phụ và các ô nhập. */
+  readonly formModalOpen = signal<boolean>(false);
+  readonly fmTitle = signal<string>('');
+  readonly fmSubject = signal<string | null>(null);
+  readonly fmDueDate = signal<Date | null>(null);
+  readonly fmNote = signal<string>('');
+
+  readonly fmSubjectOptions: SelectOption[] = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'ly' },
+  ];
+
   readonly pickerLabModalOpen = signal<boolean>(false);
   readonly pickerLabAppendToBody = signal<boolean>(false);
   readonly pickerLabSize = signal<'sm' | 'base' | 'lg' | 'xl'>('base');
@@ -235,6 +333,11 @@ import {
   OlTimepicker,
   OlToggle,
   DateRange,
+  OlModalHeader,
+  OlInput,
+  OlSelect,
+  OlTextarea,
+  SelectOption,
 } from '@edmicro/olkit';
 
 @Component({

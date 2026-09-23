@@ -56,7 +56,23 @@ let uniqueDatepickerId = 0;
      * trong khi popup dải ngày cần 716px — popup phá khung cha, mép phải 1093px
      * ở khung 768px, **54 nút ngày nằm ngoài màn không bấm được**.
      */
-    class: 'relative inline-block',
+    class: 'relative',
+    /**
+     * `block w-full` CÓ ĐIỀU KIỆN, không phải class tĩnh.
+     *
+     * Ba ô cùng họ (`ol-input`, `ol-select`, `ol-textarea`) đều là
+     * `block w-full` nên giãn đầy khung cha. Datepicker để `inline-block` nên
+     * co theo nội dung — đặt bốn ô cạnh nhau trong một modal thì ô ngày hẹp
+     * hơn hẳn: đo /modal ba ô kia 646px, ô ngày 345px.
+     *
+     * Vẫn KHÔNG đặt tĩnh: chế độ `inline` dựng lịch thật, rộng hơn ô nhập
+     * nhiều, và `w-full` ở đó làm popup dải ngày phá khung cha — đo
+     * /datepicker 2026-09-16: mép phải 1093px ở khung 768px, 54 nút ngày nằm
+     * ngoài màn không bấm được.
+     */
+    '[class.block]': '!inline()',
+    '[class.w-full]': '!inline()',
+    '[class.inline-block]': 'inline()',
     '[class.z-dropdown]': 'isOpen()',
   },
 })
@@ -140,6 +156,18 @@ export class OlDatepicker implements ControlValueAccessor {
 
   readonly isOpen = signal<boolean>(false);
   readonly inputValue = signal<string>('');
+
+  /**
+   * Có gì để xoá hay không — dựa vào CHỮ TRONG Ô, không chỉ `value`.
+   *
+   * `value` chỉ được đặt khi chuỗi phân tích thành ngày hợp lệ (`if (parsed)`
+   * trong `onInputChange`). Gõ dở "15/0" thì ô đã có chữ mà `value` vẫn rỗng,
+   * nên nút xoá không hiện — đúng lúc người dùng gõ sai và cần xoá đi gõ lại.
+   * Đo /datepicker: gõ "15/0" nút không hiện, gõ đủ "15/03/2026" mới hiện.
+   */
+  readonly hasContent = computed(
+    () => !!this.value() || (this.inputValue() ?? '').trim().length > 0,
+  );
 
   private onChange: (val: Date | null) => void = () => {};
   private onTouched: () => void = () => {};

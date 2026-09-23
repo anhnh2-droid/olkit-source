@@ -84,7 +84,7 @@
               />
 
               <!-- Clear button on the right input -->
-              @if (clearable() && value() && (value()![0] || value()![1]) && !disabled()) {
+              @if (clearable() && hasContent() && !disabled()) {
                 <button
                   type="button"
                   (click)="clearRange($event)"
@@ -149,7 +149,7 @@
           </div>
 
           <!-- Clear Button -->
-          @if (clearable() && value() && (value()![0] || value()![1]) && !disabled()) {
+          @if (clearable() && hasContent() && !disabled()) {
             <button
               type="button"
               (click)="clearRange($event)"

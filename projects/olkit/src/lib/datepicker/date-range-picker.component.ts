@@ -129,6 +129,18 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly startInputValue = signal<string>('');
   readonly endInputValue = signal<string>('');
 
+  /**
+   * Có gì để xoá hay không — dựa vào CHỮ TRONG Ô, không chỉ `value`.
+   * Cùng lý do với `ol-datepicker`: `value` chỉ đặt khi chuỗi phân tích được.
+   */
+  readonly hasContent = computed(
+    () =>
+      !!this.value()?.[0] ||
+      !!this.value()?.[1] ||
+      (this.startInputValue() ?? '').trim().length > 0 ||
+      (this.endInputValue() ?? '').trim().length > 0,
+  );
+
   private onChange: (val: DateRange | null) => void = () => {};
   private onTouched: () => void = () => {};
 

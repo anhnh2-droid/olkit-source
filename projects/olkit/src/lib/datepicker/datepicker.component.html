@@ -1,9 +1,10 @@
-<div
-  class="relative inline-block"
-  [class.w-full]="!inline()"
-  [class.max-w-sm]="!inline()"
-  [class.z-dropdown]="isOpen()"
->
+<!--
+  KHÔNG ghim `max-w-sm`: `ol-input`, `ol-select`, `ol-textarea` đều để nơi gọi
+  quyết định bề rộng, chỉ `ol-datepicker` tự giới hạn 384px. Đặt bốn ô cạnh
+  nhau trong một modal thì ô ngày hẹp hơn hẳn — đo /modal: ba ô kia 646px, ô
+  ngày 345px. Muốn hẹp thì bọc ngoài, như mọi ô nhập khác trong họ.
+-->
+<div class="relative inline-block" [class.w-full]="!inline()" [class.z-dropdown]="isOpen()">
   @if (inline()) {
     <!-- Inline Calendar Mode -->
     <ol-datepicker-popup
@@ -46,7 +47,7 @@
 
         <!-- Clear Button or Arrow Dropdown -->
         <div class="absolute inset-y-0 inset-e-0 flex items-center pe-3 gap-1">
-          @if (clearable() && value() && !disabled()) {
+          @if (clearable() && hasContent() && !disabled()) {
             <button
               type="button"
               (click)="clearInput($event)"
