@@ -6,6 +6,7 @@ import {
   CourseProgress,
   Mission,
   PracticeReport,
+  StreakReport,
   Subject,
 } from '../../../data/api.types';
 import { mockApi, mockEnvelope } from '../../../data/mock.helper';
@@ -14,6 +15,7 @@ import SUBJECTS from '../../../data/dashboard/subjects.json';
 import { ASSIGNMENTS } from '../../../data/dashboard/assignments.data';
 import { COURSES } from '../../../data/dashboard/courses.data';
 import { MISSIONS } from '../../../data/dashboard/missions.data';
+import { STREAK_REPORT } from '../../../data/dashboard/streak.data';
 
 /**
  * Dữ liệu cho trang chủ.
@@ -38,6 +40,17 @@ export class DashboardService {
   /** `GET /school-online/report/practice/grades` — object trần, không bọc. */
   getPracticeReport(): Observable<PracticeReport> {
     return mockApi(PRACTICE_REPORT as PracticeReport);
+  }
+
+  /**
+   * Chuỗi ngày học — endpoint **ĐỀ NGHỊ**, backend chưa có.
+   *
+   * Đề xuất `GET /school-online/streak/current`, trả object trần. Xem
+   * `../../../docs/api-contract.md`. Khai sẵn ở đây để component không phải
+   * biết nó là dữ liệu giả; nối API thật thì chỉ thay thân hàm.
+   */
+  getStreak(): Observable<StreakReport> {
+    return mockApi(STREAK_REPORT);
   }
 
   /** `GET /subject/{gradeId}` — mảng trần. */

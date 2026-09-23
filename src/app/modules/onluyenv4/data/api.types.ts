@@ -320,3 +320,33 @@ export interface NotificationItem {
   /** Mã loại, ví dụ `Assign_Class_Student`. Dùng để chọn icon. */
   typeNotification?: string;
 }
+
+/**
+ * Chuỗi ngày học — bảy ngày gần nhất.
+ *
+ * Backend CHƯA có endpoint này; xem `docs/api-contract.md` mục đề nghị. Kiểu
+ * khai trước để component và mock cùng nói một ngôn ngữ, đổi sang HTTP thật
+ * thì chỉ thay thân service.
+ *
+ * `days` luôn đúng bảy phần tử, cũ nhất trước. Để máy chủ quyết định ngày nào
+ * là "hôm nay" thay vì suy từ đồng hồ máy khách: học sinh đổi múi giờ hoặc
+ * chỉnh giờ máy thì chuỗi phải giữ nguyên.
+ */
+export interface StreakDayItem {
+  /** Ngày dạng `YYYY-MM-DD`, theo giờ máy chủ. */
+  date: string;
+
+  /** Hôm đó có hoạt động học không. */
+  isDone: boolean;
+}
+
+export interface StreakReport {
+  /** Số ngày liên tiếp tính tới hôm nay. `0` nghĩa là chuỗi đã đứt. */
+  currentStreak: number;
+
+  /** Chuỗi dài nhất từng đạt — để sau này hiện "kỷ lục". */
+  longestStreak: number;
+
+  /** Đúng bảy phần tử, cũ nhất trước. */
+  days: StreakDayItem[];
+}

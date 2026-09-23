@@ -22,10 +22,15 @@ import {
   type CourseProgress,
   type Mission,
   type PracticeReport,
+  type StreakReport,
   type Subject,
 } from '../../../../data/api.types';
 import { CurrentUserService } from '../../../../core/services/current-user.service';
 import { HomeHeroComponent } from '../../components/home-hero/home-hero.component';
+import {
+  StreakBarComponent,
+  type StreakDay,
+} from '../../components/streak-bar/streak-bar.component';
 import { DashboardService } from '../../services/dashboard.service';
 
 /**
@@ -48,6 +53,7 @@ import { DashboardService } from '../../services/dashboard.service';
     DecimalPipe,
     RouterLink,
     HomeHeroComponent,
+    StreakBarComponent,
     OlCard,
     OlBadge,
     OlIcon,
@@ -73,12 +79,14 @@ export class HomePageComponent {
   readonly missions = signal<Mission[]>([]);
   readonly courses = signal<CourseProgress[]>([]);
   readonly subjects = signal<Subject[]>([]);
+  readonly streak = signal<StreakReport | null>(null);
 
   readonly loadingReport = signal<boolean>(true);
   readonly loadingAssignments = signal<boolean>(true);
   readonly loadingMissions = signal<boolean>(true);
   readonly loadingCourses = signal<boolean>(true);
   readonly loadingSubjects = signal<boolean>(true);
+  readonly loadingStreak = signal<boolean>(true);
 
   // ── Số liệu suy ra ─────────────────────────────────────────────────
 
@@ -122,6 +130,32 @@ export class HomePageComponent {
       .sort((a, b) => a.order - b.order),
   );
 
+  /**
+   * Bảy ngày cho thanh chuỗi.
+   *
+   * Nhãn thứ tính TẠI ĐÂY chứ không để máy chủ trả: đó là chuỗi hiển thị, mà
+   * máy chủ trả ngày dạng `YYYY-MM-DD` là đủ. Trả sẵn nhãn tiếng Việt thì
+   * backend phải biết ngôn ngữ giao diện.
+   *
+   * `getDay()` trả 0 cho Chủ nhật, 1 cho Thứ hai — nên bảng tra bắt đầu bằng
+   * 'CN'. Viết nhầm thứ tự thì lệch đúng một ngày, và lệch một ngày thì nhìn
+   * bảy ô vẫn thấy "hợp lý", rất khó phát hiện.
+   */
+  readonly streakDays = computed<StreakDay[]>(() => {
+    const report = this.streak();
+    if (!report) return [];
+    const WEEKDAY = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const today = new Date().toLocaleDateString('sv-SE');
+    return report.days.map((day) => {
+      const isToday = day.date === today;
+      return {
+        label: isToday ? 'Nay' : WEEKDAY[new Date(day.date).getDay()],
+        done: day.isDone,
+        today: isToday,
+      };
+    });
+  });
+
   constructor() {
     this.loadAll();
   }
@@ -163,6 +197,14 @@ export class HomePageComponent {
       .subscribe((data) => {
         this.courses.set(data);
         this.loadingCourses.set(false);
+      });
+
+    this.dashboard
+      .getStreak()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data) => {
+        this.streak.set(data);
+        this.loadingStreak.set(false);
       });
 
     this.dashboard

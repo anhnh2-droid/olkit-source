@@ -334,6 +334,36 @@ Có hai endpoint lịch ở nơi khác nhưng trang chủ không gọi:
 
 ---
 
+## 4b. Thiếu hẳn: chuỗi ngày học
+
+Thiết kế trang chủ mới (Figma `OckDRYqRuFcR2w0itFWLS6` node `286:28392`) có
+thanh **"Chuỗi N ngày"** với bảy ô đánh dấu bảy ngày gần nhất. Không endpoint
+nào hiện có trả dữ liệu này.
+
+> **[Đề nghị] Cần endpoint chuỗi ngày học.**
+> Đề xuất `GET /school-online/streak/current`, trả object trần:
+>
+> | trường          | kiểu    | ghi chú                                          |
+> | --------------- | ------- | ------------------------------------------------ |
+> | `currentStreak` | number  | số ngày liên tiếp tính tới hôm nay; `0` = đã đứt |
+> | `longestStreak` | number  | kỷ lục, để sau này hiện huy hiệu                 |
+> | `days`          | array   | **đúng bảy** phần tử, cũ nhất trước              |
+> | `days[].date`   | string  | `YYYY-MM-DD` theo **giờ máy chủ**                |
+> | `days[].isDone` | boolean | hôm đó có hoạt động học không                    |
+>
+> **Ngày phải do máy chủ quyết định**, không suy từ đồng hồ máy khách: học
+> sinh đổi múi giờ hoặc chỉnh giờ máy thì chuỗi phải giữ nguyên. Hiện frontend
+> so `days[].date` với ngày máy khách để biết ô nào là "Nay" — chấp nhận được
+> vì chỉ ảnh hưởng hiển thị, nhưng nếu backend trả thêm cờ `isToday` thì bỏ
+> được phép so đó.
+>
+> Nhãn thứ ("T2".."CN") **frontend tự dựng** từ `date`. Backend trả sẵn nhãn
+> tiếng Việt thì phải biết ngôn ngữ giao diện — không nên.
+
+Tạm thời dùng dữ liệu giả ở `data/dashboard/streak.data.ts`.
+
+---
+
 ## 5. Tóm tắt đề nghị
 
 Xếp theo mức ảnh hưởng.
@@ -345,6 +375,7 @@ Xếp theo mức ảnh hưởng.
 | 1   | Endpoint lịch học hôm nay            | [4](#4-thiếu-hẳn-lịch-học)                                 |
 | 2   | Endpoint đánh dấu thông báo đã đọc   | [3.6](#36-thông-báo-chắcsuy)                               |
 | 3   | Phân trang cho nhiệm vụ và bài giảng | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
+| 3b  | Endpoint chuỗi ngày học              | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
 
 ### Cần xác nhận — frontend đang đoán
 
