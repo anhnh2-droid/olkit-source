@@ -36,6 +36,8 @@ import {
 })
 export class AutocompleteDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'matchTriggerWidth', type: 'boolean', value: true, default: true },
+    { name: 'menuClass', type: 'text', value: '', default: '' },
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Gõ để tìm…', default: '' },
     { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
@@ -421,6 +423,20 @@ export class MyAutocompleteComponent {
       default: '"body"',
       description:
         "Đặt 'body' để đẩy danh sách gợi ý ra ngoài cây DOM của component. Cần khi component nằm trong modal / drawer / bảng có overflow:hidden — khung modal tạo stacking context nên z-index không thoát ra được, và overflow:hidden cắt luôn phần tràn. Cùng tên và ý nghĩa với appendTo của ng-select và PrimeNG.",
+    },
+    {
+      name: 'menuClass',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Lớp Tailwind cho panel thả xuống. Chỉ có tác dụng khi matchTriggerWidth tắt — bề rộng đặt bằng style inline nên thắng mọi lớp.',
+    },
+    {
+      name: 'matchTriggerWidth',
+      type: 'input<boolean>',
+      default: 'true',
+      description:
+        'Panel rộng đúng bằng ô neo. Tắt khi nội dung cần rộng hơn ô: nhãn dài, hai cột, hoặc nội dung tuỳ biến.',
     },
   ];
 

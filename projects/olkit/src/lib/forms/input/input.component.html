@@ -102,6 +102,26 @@
       [class.cursor-not-allowed]="disabled()"
     />
 
+    <!--
+      NÚT XOÁ — đặt TRƯỚC icon trạng thái.
+
+      Icon lỗi/thành công chỉ để đọc, nút xoá thì bấm được; đặt nút sau thì ở
+      trạng thái lỗi nó biến mất, đúng lúc người dùng muốn xoá đi gõ lại.
+
+      Ẩn khi `readonly` hoặc `disabled`: ô không sửa được thì nút xoá là mời
+      bấm vào chỗ không làm gì.
+    -->
+    @if (clearable() && value() && !disabled() && !readonly()) {
+      <button
+        type="button"
+        class="flex shrink-0 cursor-pointer items-center rounded-full p-0.5 pe-3 text-body-subtle transition-colors hover:text-heading"
+        [attr.aria-label]="clearAriaLabel()"
+        (click)="clearValue($event)"
+      >
+        <ol-icon name="close" size="xs" />
+      </button>
+    }
+
     <!-- Right Icon / Status Icon -->
     @if (state() === 'error') {
       <div class="flex items-center pe-3 shrink-0 text-fg-danger">

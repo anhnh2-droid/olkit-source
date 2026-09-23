@@ -184,6 +184,27 @@ export class OlSelect implements ControlValueAccessor {
    * và PrimeNG.
    */
   readonly appendTo = input<'body' | null>('body');
+  /**
+   * Lớp Tailwind cho panel thả xuống.
+   *
+   * Cùng tên và cùng ý nghĩa với `menuClass` của `ol-dropdown`.
+   *
+   * Chỉ có tác dụng khi `matchTriggerWidth` TẮT: bề rộng panel được đặt bằng
+   * `style.width` inline, mà style inline thắng mọi lớp Tailwind.
+   */
+  readonly menuClass = input<string>('');
+
+  /**
+   * Panel rộng đúng bằng ô neo hay không. Mặc định **bật** — giữ hành vi cũ.
+   *
+   * Tắt khi nội dung cần rộng hơn ô: nhãn dài, hai cột, hoặc nội dung tuỳ
+   * biến truyền qua `ng-template`. Lúc đó `menuClass` mới có chỗ tác dụng.
+   *
+   * ```html
+   * <ol-select [matchTriggerWidth]="false" menuClass="w-96" … />
+   * ```
+   */
+  readonly matchTriggerWidth = input<boolean>(true);
 
   /** Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn. */
   readonly maxSelectedItems = input<number>(0);
@@ -440,7 +461,7 @@ export class OlSelect implements ControlValueAccessor {
       if (!this.stopTracking) {
         this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
           offset: 4,
-          matchWidth: true,
+          matchWidth: this.matchTriggerWidth(),
         });
       }
     });

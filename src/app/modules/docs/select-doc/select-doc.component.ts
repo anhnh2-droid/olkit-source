@@ -41,7 +41,15 @@ export class SelectDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Chọn...', default: 'Chọn...' },
-    { name: 'size', type: 'select', options: ['sm', 'base', 'lg'], value: 'base', default: 'base' },
+    {
+      name: 'size',
+      type: 'select',
+      options: ['sm', 'base', 'lg', 'xl'],
+      value: 'base',
+      default: 'base',
+    },
+    { name: 'matchTriggerWidth', type: 'boolean', value: true, default: true },
+    { name: 'menuClass', type: 'text', value: '', default: '' },
     {
       name: 'state',
       type: 'select',
@@ -1003,6 +1011,20 @@ taiDeThi(): void {
       default: "''",
       description:
         'Tên trợ năng khi KHÔNG có `label`. Có `label` thì combobox đã trỏ vào nhãn bằng `aria-labelledby`.',
+    },
+    {
+      name: 'menuClass',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Lớp Tailwind cho panel thả xuống. Chỉ có tác dụng khi matchTriggerWidth tắt — bề rộng đặt bằng style inline nên thắng mọi lớp.',
+    },
+    {
+      name: 'matchTriggerWidth',
+      type: 'input<boolean>',
+      default: 'true',
+      description:
+        'Panel rộng đúng bằng ô neo. Tắt khi nội dung cần rộng hơn ô: nhãn dài, hai cột, hoặc nội dung tuỳ biến.',
     },
   ];
 

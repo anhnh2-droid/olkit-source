@@ -70,6 +70,8 @@ import {
 })
 export class FormsDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'clearable', type: 'boolean', value: false, default: false },
+    { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
     { name: 'value', type: 'text', value: '', default: '' },
     { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
     { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
@@ -961,6 +963,25 @@ export class MyComponent {
       default: "''",
       description:
         'Tên trợ năng khi ô nhập không có nhãn nhìn thấy được — bố cục đặt chữ bên ngoài component (bảng lọc, thanh công cụ). Có `label` thì không cần.',
+    },
+    {
+      name: 'clearable',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Hiện nút xoá khi ô có chữ. Mặc định TẮT, khác ol-select và ol-datepicker — ô nhập chữ thì người dùng vẫn chọn-hết-rồi-gõ-đè.',
+    },
+    {
+      name: 'clearAriaLabel',
+      type: 'input<string>',
+      default: "'Xoá nội dung'",
+      description: 'Tên trợ năng của nút xoá.',
+    },
+    {
+      name: 'cleared',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát khi người dùng bấm nút xoá.',
     },
   ];
 
