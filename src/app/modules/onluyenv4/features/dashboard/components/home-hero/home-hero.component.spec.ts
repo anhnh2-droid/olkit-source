@@ -102,16 +102,16 @@ describe('HomeHeroComponent', () => {
     // Hai bản mascot loại trừ nhau ở ngưỡng `lg`: bản trong luồng ẩn đi, bản
     // trong khung tỷ lệ hiện ra. Đó là lúc bố cục thành hai cột.
     // Thứ tự trong DOM: bản khung-tỷ-lệ khai TRƯỚC (nó nằm trong khối nền ở
-    // đầu template), bản trong luồng khai sau cùng.
-    const [inStage, inFlow] = [...el.querySelectorAll('.mascot')];
-    expect(inFlow.className).toContain('lg:hidden');
+    // đầu template), bản đặt-tuyệt-đối khai sau cùng.
+    const [inStage, floating] = [...el.querySelectorAll('.mascot')];
+    expect(floating.className).toContain('sm:hidden');
     expect(inStage.className).toContain('lg:block');
-    expect(inFlow.className).not.toContain('sm:hidden');
 
-    // Ba số liệu có ngưỡng RIÊNG, cao hơn: ở 1024px chúng vẫn vỡ dòng.
+    // Ba số liệu dùng LƯỚI 3 cột từ `sm`, không phải đổi chiều flex. Xếp dọc
+    // tới tận `xl` làm hero cao 575px ở 768px — đo được, đã sửa.
     const stats = el.querySelector('.enter-4');
-    expect(stats?.className).toContain('xl:flex-row');
-    expect(stats?.className).not.toContain('lg:flex-row');
+    expect(stats?.className).toContain('grid');
+    expect(stats?.className).toContain('sm:grid-cols-3');
   });
 
   /**
@@ -124,13 +124,21 @@ describe('HomeHeroComponent', () => {
   it('hai bản mascot loại trừ nhau, không bao giờ cùng hiện', () => {
     const all = [...el.querySelectorAll('.mascot')];
     expect(all.length).toBe(2);
-    const [inStage, inFlow] = all;
-    // Bản trong luồng: hiện mặc định, ẩn từ lg.
-    expect(inFlow.className).toContain('block');
-    expect(inFlow.className).toContain('lg:hidden');
-    // Bản trong khung tỷ lệ: ẩn mặc định, hiện từ lg.
+    const [inStage, floating] = all;
+
+    // Bản đặt-tuyệt-đối: chỉ hiện DƯỚI `sm` (640px).
+    expect(floating.className).toContain('block');
+    expect(floating.className).toContain('sm:hidden');
+    // Nó thò ra ngoài khung để không chiếm chiều cao — đo ở 390px: hero từ
+    // 454px xuống 322px sau khi rời khỏi luồng.
+    expect(floating.className).toContain('absolute');
+
+    // Bản trong khung tỷ lệ: ẩn mặc định, hiện từ `lg`.
     expect(inStage.className).toContain('hidden');
     expect(inStage.className).toContain('lg:block');
+
+    // Dải 640-1023px KHÔNG có mascot nào: ba số liệu xếp ngang chiếm trọn bề
+    // ngang cột, mascot chen vào là che chữ. Đã chụp 768px và thấy.
   });
 
   /**

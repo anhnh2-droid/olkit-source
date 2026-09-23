@@ -38,7 +38,7 @@
   vỡ từng từ ("Xin / chào,"). Đã chụp và thấy.
 -->
 <div
-  class="hero-stage relative overflow-hidden rounded-lg px-5 py-6 sm:px-8 sm:py-7 lg:min-h-[279px] lg:px-10 lg:py-9"
+  class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 sm:px-8 sm:py-6 lg:min-h-[279px] lg:px-10 lg:py-9"
 >
   <!--
     Nền trang trí — hiện ở MỌI bề ngang, neo theo mép PHẢI DƯỚI.
@@ -60,12 +60,15 @@
 
     `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
   -->
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 aspect-[1024/279]" aria-hidden="true">
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 aspect-[1024/279] min-h-[55%]"
+    aria-hidden="true"
+  >
     <img
       [src]="assetBase + 'hero-bg.png'"
       alt=""
       aria-hidden="true"
-      class="absolute inset-0 h-full w-full"
+      class="absolute inset-0 h-full w-full object-cover object-right-bottom"
     />
 
     <!--
@@ -134,10 +137,10 @@
       như lỗi hiển thị.
     -->
     <div
-      class="enter enter-4 mt-3 flex flex-col gap-3 divide-default xl:flex-row xl:items-start xl:gap-0 xl:divide-x"
+      class="enter enter-4 mt-3 grid grid-cols-1 gap-3 divide-default sm:grid-cols-3 sm:gap-0 sm:divide-x"
     >
       @for (stat of stats(); track stat.id) {
-        <div class="xl:px-4 xl:first:ps-0">
+        <div class="min-w-0 sm:px-4 sm:first:ps-0">
           <p
             class="text-sm font-semibold"
             [class.text-heading]="stat.count > 0"
@@ -172,9 +175,19 @@
   <!--
     Cú mèo cho màn HẸP — bản cho màn rộng nằm trong khung tỷ lệ phía trên.
 
-    Bản cho màn HẸP (< lg): nằm trong luồng, SAU phần chữ — nên khai cuối
-    template. Đặt tuyệt đối ở màn hẹp thì hoặc đè lên chữ, hoặc phải thu nhỏ
-    tới mức không còn nhìn ra.
+    Bản cho màn HẸP (< lg): đặt TUYỆT ĐỐI ở góc phải dưới và cố ý thò ra
+    ngoài khung (`-bottom-6`), `overflow-hidden` cắt phần thừa.
+
+    Trước đó nó nằm trong luồng nên cộng thêm ~180px vào chiều cao hero — đo
+    ở 390px ra 454px trong khi chữ chỉ cần 250px. Thò ra ngoài thì mèo không
+    chiếm chiều cao nào: 390px còn 322px, 640px còn 234px.
+
+    Chỉ hiện DƯỚI `sm` (640px). Từ 640 tới 1023px ba số liệu đã xếp ngang và
+    chiếm trọn bề ngang cột — thử đặt mèo ở đó thì nó chen vào giữa chữ, kể cả
+    khi đã cho `z-0` để nằm sau. Đã chụp 768px và thấy. Dải đó để ảnh nền lo
+    phần trang trí, mèo nhường chỗ cho chữ.
+
+    Từ `lg` dùng bản trong khung tỷ lệ, có đủ chỗ cho cả hai.
 
     Từ `lg` trở lên dùng bản nằm trong khung tỷ lệ ở trên; hai bản loại trừ
     nhau bằng `lg:hidden` / `lg:block` nên không bao giờ hiện cùng lúc.
@@ -183,6 +196,6 @@
     [src]="assetBase + 'mascot-owl.svg'"
     alt=""
     aria-hidden="true"
-    class="mascot pointer-events-none relative z-10 mx-auto mt-8 block w-44 sm:w-52 lg:hidden"
+    class="mascot pointer-events-none absolute -bottom-8 -right-8 z-0 block w-32 opacity-90 sm:hidden"
   />
 </div>
