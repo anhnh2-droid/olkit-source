@@ -82,7 +82,9 @@ describe('HomeHeroComponent', () => {
       trình đọc màn hình vẫn nhắc tới chúng. */
   it('mọi ảnh đều là trang trí, ẩn khỏi trình đọc màn hình', () => {
     const imgs = [...el.querySelectorAll('img')];
-    expect(imgs.length).toBe(2); // nền + mascot (sách tím nay dựng bằng CSS)
+    // Ba ảnh: nền + HAI bản mascot (một cho màn hẹp, một cho màn rộng — xem
+    // ca "đúng một bản mascot hiện" bên dưới). Sách tím dựng bằng CSS.
+    expect(imgs.length).toBe(3);
     for (const img of imgs) {
       expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('aria-hidden')).toBe('true');
@@ -97,11 +99,14 @@ describe('HomeHeroComponent', () => {
    * Ba số liệu còn cao hơn nữa (`xl`) vì ở 1024px chúng vẫn vỡ dòng.
    */
   it('ngưỡng chia cột là lg, ngưỡng xếp ngang số liệu là xl', () => {
-    // Từ `lg` mascot rời khỏi luồng và đặt tuyệt đối bên phải — đó là lúc bố
-    // cục thành hai cột.
-    const m = el.querySelector('.mascot');
-    expect(m?.className).toContain('lg:absolute');
-    expect(m?.className).not.toContain('sm:absolute');
+    // Hai bản mascot loại trừ nhau ở ngưỡng `lg`: bản trong luồng ẩn đi, bản
+    // trong khung tỷ lệ hiện ra. Đó là lúc bố cục thành hai cột.
+    // Thứ tự trong DOM: bản khung-tỷ-lệ khai TRƯỚC (nó nằm trong khối nền ở
+    // đầu template), bản trong luồng khai sau cùng.
+    const [inStage, inFlow] = [...el.querySelectorAll('.mascot')];
+    expect(inFlow.className).toContain('lg:hidden');
+    expect(inStage.className).toContain('lg:block');
+    expect(inFlow.className).not.toContain('sm:hidden');
 
     // Ba số liệu có ngưỡng RIÊNG, cao hơn: ở 1024px chúng vẫn vỡ dòng.
     const stats = el.querySelector('.enter-4');
@@ -110,20 +115,49 @@ describe('HomeHeroComponent', () => {
   });
 
   /**
-   * Ảnh nền chỉ hiện từ `xl` (1280px), KHÔNG phải `lg`.
+   * Đúng MỘT bản mascot hiện ở mỗi bề ngang.
    *
-   * Đo ở viewport 1024px: hero chỉ rộng 690px và cao 368px (chữ xuống dòng),
-   * tỷ lệ 1,87:1 so với 3,7:1 của ảnh — `object-cover` cắt lệch và làm lộ mũ
-   * tốt nghiệp, đồng hồ vốn phải khuất sau cú mèo.
+   * Hai bản cùng hiện thì màn rộng có hai con mèo; cả hai cùng ẩn thì hero
+   * trống. Class loại trừ nhau (`lg:hidden` / `lg:block`) là thứ bảo đảm
+   * điều đó — ca này khoá chính cặp class ấy, vì jsdom không tính media query.
    */
-  it('ảnh nền ẩn dưới ngưỡng xl', () => {
+  it('hai bản mascot loại trừ nhau, không bao giờ cùng hiện', () => {
+    const all = [...el.querySelectorAll('.mascot')];
+    expect(all.length).toBe(2);
+    const [inStage, inFlow] = all;
+    // Bản trong luồng: hiện mặc định, ẩn từ lg.
+    expect(inFlow.className).toContain('block');
+    expect(inFlow.className).toContain('lg:hidden');
+    // Bản trong khung tỷ lệ: ẩn mặc định, hiện từ lg.
+    expect(inStage.className).toContain('hidden');
+    expect(inStage.className).toContain('lg:block');
+  });
+
+  /**
+   * Ảnh nền hiện ở MỌI bề ngang, trong một khung giữ đúng tỷ lệ 1024:279.
+   *
+   * Bản trước ẩn nó dưới 1280px vì `object-cover` phóng ảnh rồi cắt giữa, làm
+   * lộ mũ tốt nghiệp và đồng hồ vốn phải khuất sau cú mèo. Nhưng ẩn hẳn thì
+   * cả dải 640-1279px mất sạch mây, bút chì, bóng vàng — đo 15 bề ngang ngày
+   * 2026-09-24 thấy rõ.
+   *
+   * Cách đúng: khung `aspect-[1024/279]` neo đáy, mascot nằm TRONG khung đó
+   * nên mọi toạ độ phần trăm quy theo đúng hệ 1024×279.
+   */
+  it('ảnh nền hiện ở mọi bề ngang, nằm trong khung đúng tỷ lệ', () => {
     const bg = [...el.querySelectorAll('img')].find((i) =>
       (i.getAttribute('src') ?? '').includes('hero-bg'),
     );
     expect(bg).toBeTruthy();
-    expect(bg!.className).toContain('hidden');
-    expect(bg!.className).toContain('xl:block');
-    expect(bg!.className).not.toContain('lg:block');
+    expect(bg!.className).not.toContain('hidden');
+
+    // Khung cha phải giữ tỷ lệ ảnh và neo đáy.
+    const stage = bg!.parentElement;
+    expect(stage?.className).toContain('aspect-[1024/279]');
+    expect(stage?.className).toContain('bottom-0');
+
+    // Mascot màn rộng nằm CÙNG khung đó — nếu không, toạ độ phần trăm sai hệ.
+    expect(stage?.querySelector('.mascot')).toBeTruthy();
   });
 
   /**
