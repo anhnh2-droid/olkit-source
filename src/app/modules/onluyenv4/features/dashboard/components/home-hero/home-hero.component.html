@@ -58,12 +58,24 @@
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
     <div class="enter enter-2 mt-1 flex items-center gap-2">
       <p class="text-2xl font-extrabold text-fg-brand sm:text-3xl">{{ displayName() }}</p>
-      <img
-        [src]="assetBase + 'hero-book.png'"
-        alt=""
-        aria-hidden="true"
-        class="h-9 w-auto shrink-0 sm:h-11"
-      />
+      <!--
+        Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
+
+        Figma vẽ nó bằng chính CSS (node `286:27096`): bìa gradient tím
+        `#a78bfa -> #6d28d9` nghiêng 150deg, gáy sẫm bên trái, nhãn trắng và
+        ruy băng đỏ. Không có node ảnh nào để xuất.
+
+        Bản trước dùng PNG 54×67 xuất từ Figma. Đo lại: ảnh đó **không có
+        vùng trong suốt nào** — 3618/3618 pixel đều đục, viền trắng đặc 7px ở
+        cạnh dưới và phải. Trên nền xanh của hero thấy rõ một khung trắng.
+        Dựng bằng CSS thì hết viền, và nét ở mọi kích thước.
+      -->
+      <span class="book relative block shrink-0" aria-hidden="true">
+        <span class="book-cover"></span>
+        <span class="book-spine"></span>
+        <span class="book-label"></span>
+        <span class="book-ribbon"></span>
+      </span>
     </div>
 
     <div class="enter enter-3 mt-5 flex items-center gap-2">

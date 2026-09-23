@@ -82,7 +82,7 @@ describe('HomeHeroComponent', () => {
       trình đọc màn hình vẫn nhắc tới chúng. */
   it('mọi ảnh đều là trang trí, ẩn khỏi trình đọc màn hình', () => {
     const imgs = [...el.querySelectorAll('img')];
-    expect(imgs.length).toBe(3); // nền + mascot + sách tím
+    expect(imgs.length).toBe(2); // nền + mascot (sách tím nay dựng bằng CSS)
     for (const img of imgs) {
       expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('aria-hidden')).toBe('true');
@@ -124,6 +124,24 @@ describe('HomeHeroComponent', () => {
     expect(bg!.className).toContain('hidden');
     expect(bg!.className).toContain('xl:block');
     expect(bg!.className).not.toContain('lg:block');
+  });
+
+  /**
+   * Sách tím dựng bằng CSS, KHÔNG phải ảnh.
+   *
+   * Bản trước dùng PNG 54×67 xuất từ Figma. Đo bằng canvas: 3618/3618 pixel
+   * đều đục, viền trắng đặc 7px cạnh dưới và phải — trên nền xanh của hero
+   * thấy rõ một khung trắng. Figma cũng vẽ nó bằng CSS chứ không phải ảnh.
+   */
+  it('sách tím là CSS, không phải thẻ img', () => {
+    const book = el.querySelector('.book');
+    expect(book).toBeTruthy();
+    expect(book?.tagName.toLowerCase()).toBe('span');
+    // Bốn lớp: bìa, gáy, nhãn, ruy băng.
+    expect(book?.querySelectorAll('span').length).toBe(4);
+    // Đối chứng: không ảnh nào trỏ tới file sách nữa.
+    const srcs = [...el.querySelectorAll('img')].map((i) => i.getAttribute('src') ?? '');
+    expect(srcs.some((s) => s.includes('book'))).toBe(false);
   });
 
   /** Mascot phải là SVG — nó là điểm nhìn chính, phóng to phải còn nét. */

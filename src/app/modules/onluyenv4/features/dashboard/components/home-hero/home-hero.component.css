@@ -102,3 +102,79 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/**
+ * Cuốn sách tím cạnh tên học sinh.
+ *
+ * Dựng bằng CSS theo đúng số đo Figma node `286:27096` (khung 45×52 trong
+ * khung hero 1024×279). Figma cũng vẽ nó bằng CSS chứ không phải ảnh — không
+ * có node nào xuất ra được.
+ *
+ * Bản trước dùng PNG 54×67. Đo bằng canvas: **3618/3618 pixel đều đục**, viền
+ * trắng đặc 7px ở cạnh dưới và phải — trên nền xanh thấy rõ khung trắng.
+ *
+ * Tỉ lệ giữ theo `em` để sách lớn nhỏ theo cỡ chữ của tên bên cạnh, không
+ * phải khai lại ở từng breakpoint.
+ */
+.book {
+  /*
+   * Kích thước TUYỆT ĐỐI, không dùng `em`.
+   *
+   * `em` tính theo cỡ chữ của chính `<span>` này — 16px kế thừa từ khối cha,
+   * KHÔNG phải 30px của thẻ `<p>` tên bên cạnh. Đo hai lần: 0,98em ra 16×19px
+   * và 1,43em ra 23×24px, trong khi Figma là 43×46px.
+   *
+   * Cỡ mobile nhỏ hơn cho cân với chữ `text-2xl` (24px).
+   */
+  width: 32px;
+  height: 34px;
+}
+
+@media (min-width: 640px) {
+  .book {
+    width: 43px;
+    height: 46px;
+  }
+}
+
+.book > span {
+  position: absolute;
+  display: block;
+}
+
+/* Bìa: gradient 150deg, bo góc phải nhiều hơn góc trái (gáy sách). */
+.book-cover {
+  inset: 0 0 0 11%;
+  border-radius: 7% 14% 14% 7%;
+  background-image: linear-gradient(150deg, #a78bfa 0%, #6d28d9 100%);
+  box-shadow: 0 1px 3px rgb(45 15 95 / 0.4);
+}
+
+/* Gáy sách bên trái, sẫm hơn bìa. */
+.book-spine {
+  inset: 0 auto 0 0;
+  width: 22%;
+  border-radius: 7% 0 0 7%;
+  background-image: linear-gradient(150deg, #8b5cf6 0%, #5b21b6 100%);
+}
+
+/* Nhãn trắng trên bìa. */
+.book-label {
+  top: 16%;
+  left: 22%;
+  width: 46%;
+  height: 26%;
+  border-radius: 2px;
+  background-image: linear-gradient(160deg, #ffffff 0%, #edefea 100%);
+  box-shadow: 0 1px 2px rgb(45 15 95 / 0.35);
+}
+
+/* Ruy băng đỏ thò xuống dưới mép sách. */
+.book-ribbon {
+  bottom: -12%;
+  left: 62%;
+  width: 17%;
+  height: 34%;
+  background: #e7000b;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
