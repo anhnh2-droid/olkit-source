@@ -38,13 +38,27 @@ export class OlSidebar {
 
   readonly sidebarClasses = computed(() => {
     const classes = [
-      // `relative` để thanh kéo `absolute end-0` bám đúng mép phải sidebar.
+      // `relative` để thanh kéo `absolute -end-4` bám đúng mép phải sidebar.
       // Thiếu nó thì nút neo theo tổ tiên định vị gần nhất — thường là `body`,
       // và nút văng ra mép màn hình.
       'relative flex flex-col h-full bg-neutral-primary transition-all duration-300 ease-in-out select-none',
     ];
     if (this.bordered()) {
       classes.push('border-r border-default');
+    }
+    /**
+     * Chừa 16px bên phải cho thanh kéo: 4px hở · vạch 8px · 4px hở.
+     *
+     * Sidebar TỰ chừa chứ không trông chờ layout ngoài. Nút dùng `absolute`
+     * nên không chiếm chỗ trong luồng; không có `me-4` thì nó nằm đè lên nội
+     * dung bên cạnh, và khoảng hở hai bên phụ thuộc vào việc người dùng có
+     * nhớ đặt `gap` hay không.
+     *
+     * Chỉ thêm khi nút thật sự hiện — `showRail` tắt hoặc `collapsible` tắt
+     * thì 16px này là khoảng trống không ai giải thích được.
+     */
+    if (this.showRail() && this.collapsible()) {
+      classes.push('me-4');
     }
     return classes.join(' ');
   });

@@ -46,7 +46,8 @@ export class OlSidebarItem {
        */
       'text-body not-[.active]:hover:text-fg-brand not-[.active]:hover:bg-brand-softer',
       /**
-       * Trạng thái active: NỀN NHẠT brand + chữ brand + gạch mép trái 4px.
+       * Trạng thái active: NỀN NHẠT brand + chữ brand. Không gạch mép trái —
+       * xem lý do ở cuối khối này.
        *
        * Ba đời màu, ghi lại để không quay vòng:
        *
