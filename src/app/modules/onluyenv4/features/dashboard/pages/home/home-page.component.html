@@ -31,6 +31,14 @@
      thêm một lượt gọi mạng cho nó là thừa. -->
 <app-explore-grid />
 
+<!-- ── Bài kiểm tra thịnh hành ─────────────────────────────────────
+     Dải cuộn ngang, kèm lọc theo môn. Figma đặt ngay sau "Gợi ý khám phá". -->
+<app-trending-tests
+  [tests]="trendingForView()"
+  [loading]="loadingTrending()"
+  (selectTest)="openTest($event)"
+/>
+
 <!-- ── Bài tập + nhiệm vụ ──────────────────────────────────────────── -->
 <section class="grid gap-4 [&>*]:min-w-0 lg:grid-cols-3">
   <!-- Bài tập sắp hạn -->

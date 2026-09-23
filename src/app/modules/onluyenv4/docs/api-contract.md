@@ -364,6 +364,40 @@ Tạm thời dùng dữ liệu giả ở `data/dashboard/streak.data.ts`.
 
 ---
 
+## 4c. Thiếu hẳn: bài kiểm tra thịnh hành
+
+Thiết kế trang chủ mới (Figma `OckDRYqRuFcR2w0itFWLS6` node `161:1972`) có dải
+**"Bài kiểm tra thịnh hành"** — thẻ cuộn ngang kèm bộ lọc theo môn. Không
+endpoint nào hiện có trả danh sách này.
+
+> **[Đề nghị] Cần endpoint bài kiểm tra thịnh hành.**
+> Đề xuất `GET /school-online/exam/trending?limit=10`, trả mảng trần đã sắp
+> theo `attemptCount` giảm dần:
+>
+> | trường         | kiểu   | ghi chú                                      |
+> | -------------- | ------ | -------------------------------------------- |
+> | `id`           | string |                                              |
+> | `title`        | string |                                              |
+> | `duration`     | number | **giây**, không phải phút — xem lưu ý dưới   |
+> | `thumbnail`    | string | rỗng nếu chưa có ảnh; giao diện hiện gradient |
+> | `subjectName`  | string | tên môn hiển thị, dùng cho bộ lọc            |
+> | `attemptCount` | number | số lượt làm — cơ sở xếp hạng                 |
+>
+> **`duration` tính bằng GIÂY** cho khớp `PracticeReport.totalTimePractice` và
+> mọi trường thời lượng khác của hệ thống. Trả bằng phút thì một ngày nào đó
+> có bài 90 giây sẽ hiện "1 phút". Giao diện tự đổi sang phút khi hiển thị.
+>
+> **Bộ lọc môn frontend tự rút từ `subjectName`** của chính danh sách trả về,
+> không cần endpoint riêng cho danh sách môn: lọc trong một dải 10 phần tử,
+> gọi thêm một lượt mạng cho nó là thừa.
+>
+> Sắp xếp để BACKEND lo. Frontend sắp lại thì phải tải hết rồi mới sắp, mà
+> "thịnh hành" vốn là thứ chỉ máy chủ biết (lượt làm toàn hệ thống).
+
+Tạm thời dùng dữ liệu giả ở `data/dashboard/trending-tests.data.ts`.
+
+---
+
 ## 5. Tóm tắt đề nghị
 
 Xếp theo mức ảnh hưởng.
@@ -376,6 +410,7 @@ Xếp theo mức ảnh hưởng.
 | 2   | Endpoint đánh dấu thông báo đã đọc   | [3.6](#36-thông-báo-chắcsuy)                               |
 | 3   | Phân trang cho nhiệm vụ và bài giảng | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
 | 3b  | Endpoint chuỗi ngày học              | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
+| 3c  | Endpoint bài kiểm tra thịnh hành     | [4c](#4c-thiếu-hẳn-bài-kiểm-tra-thịnh-hành)                |
 
 ### Cần xác nhận — frontend đang đoán
 

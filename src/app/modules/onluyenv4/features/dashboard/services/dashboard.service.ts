@@ -8,6 +8,7 @@ import {
   PracticeReport,
   StreakReport,
   Subject,
+  TrendingTestItem,
 } from '../../../data/api.types';
 import { mockApi, mockEnvelope } from '../../../data/mock.helper';
 import PRACTICE_REPORT from '../../../data/dashboard/practice-report.json';
@@ -16,6 +17,7 @@ import { ASSIGNMENTS } from '../../../data/dashboard/assignments.data';
 import { COURSES } from '../../../data/dashboard/courses.data';
 import { MISSIONS } from '../../../data/dashboard/missions.data';
 import { STREAK_REPORT } from '../../../data/dashboard/streak.data';
+import { TRENDING_TESTS } from '../../../data/dashboard/trending-tests.data';
 
 /**
  * Dữ liệu cho trang chủ.
@@ -51,6 +53,16 @@ export class DashboardService {
    */
   getStreak(): Observable<StreakReport> {
     return mockApi(STREAK_REPORT);
+  }
+
+  /**
+   * Bài kiểm tra thịnh hành — endpoint **ĐỀ NGHỊ**, backend chưa có.
+   *
+   * Đề xuất `GET /school-online/exam/trending?limit=10`, trả mảng trần đã sắp
+   * theo `attemptCount` giảm dần. Xem `../../../docs/api-contract.md` mục 4c.
+   */
+  getTrendingTests(): Observable<TrendingTestItem[]> {
+    return mockApi(TRENDING_TESTS);
   }
 
   /** `GET /subject/{gradeId}` — mảng trần. */

@@ -350,3 +350,29 @@ export interface StreakReport {
   /** Đúng bảy phần tử, cũ nhất trước. */
   days: StreakDayItem[];
 }
+
+/**
+ * Bài kiểm tra "thịnh hành" trên trang chủ.
+ *
+ * Backend CHƯA có endpoint này; xem `docs/api-contract.md` mục 4c.
+ *
+ * `duration` tính bằng **giây** như mọi trường thời lượng khác của hệ thống
+ * (`PracticeReport.totalTimePractice` cũng vậy). Giao diện tự đổi sang phút —
+ * để backend trả phút thì một ngày nào đó có bài 90 giây sẽ hiện "1 phút".
+ */
+export interface TrendingTestItem {
+  id: string;
+  title: string;
+
+  /** Thời lượng làm bài, **giây**. */
+  duration: number;
+
+  /** Ảnh bìa. Chuỗi rỗng nghĩa là chưa có ảnh, giao diện hiện nền gradient. */
+  thumbnail: string;
+
+  /** Tên môn hiển thị, ví dụ `Toán`. Dùng cho bộ lọc. */
+  subjectName: string;
+
+  /** Số lượt làm — cơ sở xếp hạng "thịnh hành". */
+  attemptCount: number;
+}

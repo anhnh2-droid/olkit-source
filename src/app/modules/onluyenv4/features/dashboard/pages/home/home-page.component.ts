@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DestroyRef } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   OlBadge,
   OlCard,
@@ -24,6 +24,7 @@ import {
   type PracticeReport,
   type StreakReport,
   type Subject,
+  type TrendingTestItem,
 } from '../../../../data/api.types';
 import { CurrentUserService } from '../../../../core/services/current-user.service';
 import { HomeHeroComponent } from '../../components/home-hero/home-hero.component';
@@ -32,6 +33,10 @@ import {
   type StreakDay,
 } from '../../components/streak-bar/streak-bar.component';
 import { ExploreGridComponent } from '../../components/explore-grid/explore-grid.component';
+import {
+  TrendingTestsComponent,
+  type TrendingTest,
+} from '../../components/trending-tests/trending-tests.component';
 import { DashboardService } from '../../services/dashboard.service';
 
 /**
@@ -56,6 +61,7 @@ import { DashboardService } from '../../services/dashboard.service';
     HomeHeroComponent,
     StreakBarComponent,
     ExploreGridComponent,
+    TrendingTestsComponent,
     OlCard,
     OlBadge,
     OlIcon,
@@ -71,6 +77,7 @@ export class HomePageComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly dashboard = inject(DashboardService);
   private readonly currentUser = inject(CurrentUserService);
+  private readonly router = inject(Router);
 
   readonly displayName = this.currentUser.displayName;
 
@@ -82,6 +89,7 @@ export class HomePageComponent {
   readonly courses = signal<CourseProgress[]>([]);
   readonly subjects = signal<Subject[]>([]);
   readonly streak = signal<StreakReport | null>(null);
+  readonly trendingTests = signal<TrendingTestItem[]>([]);
 
   readonly loadingReport = signal<boolean>(true);
   readonly loadingAssignments = signal<boolean>(true);
@@ -89,6 +97,7 @@ export class HomePageComponent {
   readonly loadingCourses = signal<boolean>(true);
   readonly loadingSubjects = signal<boolean>(true);
   readonly loadingStreak = signal<boolean>(true);
+  readonly loadingTrending = signal<boolean>(true);
 
   // ── Số liệu suy ra ─────────────────────────────────────────────────
 
@@ -158,6 +167,23 @@ export class HomePageComponent {
     });
   });
 
+  /**
+   * Đổi bản ghi API sang thứ component cần.
+   *
+   * `duration` API trả bằng GIÂY, component nhận PHÚT — đổi ở đây chứ không
+   * để component tự chia: component chỉ vẽ, không nên biết đơn vị của backend.
+   */
+  readonly trendingForView = computed<TrendingTest[]>(() =>
+    this.trendingTests().map((item) => ({
+      id: item.id,
+      title: item.title,
+      durationMinutes: Math.round(item.duration / 60),
+      thumbnailUrl: item.thumbnail,
+      subject: item.subjectName,
+      route: `/onluyenv4/kiem-tra`,
+    })),
+  );
+
   constructor() {
     this.loadAll();
   }
@@ -210,12 +236,31 @@ export class HomePageComponent {
       });
 
     this.dashboard
+      .getTrendingTests()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data) => {
+        this.trendingTests.set(data);
+        this.loadingTrending.set(false);
+      });
+
+    this.dashboard
       .getSubjects()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data) => {
         this.subjects.set(data);
         this.loadingSubjects.set(false);
       });
+  }
+
+  /**
+   * Mở một bài kiểm tra.
+   *
+   * Điều hướng ở TRANG, không ở component con: `trending-tests` chỉ phát ra
+   * "người dùng chọn bài này", còn đi đâu là việc của màn chứa nó. Nhờ vậy
+   * component dùng lại được ở màn khác với đích khác.
+   */
+  openTest(test: TrendingTest): void {
+    void this.router.navigateByUrl(test.route);
   }
 
   // ── Nhãn và màu ────────────────────────────────────────────────────
