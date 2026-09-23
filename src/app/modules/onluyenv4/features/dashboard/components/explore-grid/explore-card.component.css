@@ -1,0 +1,40 @@
+/**
+ * Làm tan mép hình minh hoạ vào nền thẻ.
+ *
+ * ## Vì sao cần
+ *
+ * Sáu PNG minh hoạ mang theo NỀN GRADIENT nướng sẵn, không phải nền trong suốt
+ * (lý do: export node minh hoạ đứng một mình từ Figma trả ảnh trắng trơn — xem
+ * chú thích trong `explore-card.component.ts`). Nền nướng sẵn chỉ khớp tuyệt
+ * đối khi thẻ rộng ĐÚNG 326px như Figma.
+ *
+ * Đo trên Chrome ngày 2026-09-24: ở cửa sổ 1280px thẻ rộng 303px, ở 1920px
+ * rộng 517px. Tại 517px thấy rõ một HÌNH CHỮ NHẬT sáng hơn quanh hình minh hoạ
+ * — gradient trong ảnh và gradient của thẻ lệch pha vì thẻ đã giãn.
+ *
+ * ## Cách chữa
+ *
+ * Mờ dần hai mép TRÁI và TRÊN của ảnh (hai mép nằm giữa thẻ), để không còn
+ * đường biên nào để mắt bắt. Hai mép PHẢI và DƯỚI không mờ: chúng trùng mép
+ * thẻ, mờ đi thì thành viền sáng ngược lại.
+ *
+ * 28% là ngưỡng đo được: dưới ~20% vẫn thấy biên, trên ~35% bắt đầu ăn vào nét
+ * vẽ (thử ba mức, so ảnh chụp ở thẻ rộng 517px).
+ *
+ * `mask-composite` GIAO hai dải mờ để góc trên-trái mờ theo cả hai chiều;
+ * thiếu nó thì hai dải cộng lại và góc đó vẫn đục.
+ *
+ * Tiền tố `-webkit-` đứng TRƯỚC bản chuẩn, và giá trị của hai bản KHÁC NHAU
+ * (`source-in` với `intersect`) — đây không phải bản sao chép thừa, WebKit
+ * dùng từ khoá riêng.
+ */
+.explore-illustration {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 28%),
+    linear-gradient(to bottom, transparent 0, #000 28%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 28%),
+    linear-gradient(to bottom, transparent 0, #000 28%);
+  mask-composite: intersect;
+}

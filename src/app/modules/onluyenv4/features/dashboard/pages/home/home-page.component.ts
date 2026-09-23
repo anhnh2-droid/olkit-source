@@ -31,6 +31,7 @@ import {
   StreakBarComponent,
   type StreakDay,
 } from '../../components/streak-bar/streak-bar.component';
+import { ExploreGridComponent } from '../../components/explore-grid/explore-grid.component';
 import { DashboardService } from '../../services/dashboard.service';
 
 /**
@@ -54,6 +55,7 @@ import { DashboardService } from '../../services/dashboard.service';
     RouterLink,
     HomeHeroComponent,
     StreakBarComponent,
+    ExploreGridComponent,
     OlCard,
     OlBadge,
     OlIcon,

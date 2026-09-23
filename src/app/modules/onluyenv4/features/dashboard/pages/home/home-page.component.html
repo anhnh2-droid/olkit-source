@@ -25,6 +25,12 @@
   <app-streak-bar [days]="streakDays()" [streakCount]="streak()?.currentStreak ?? 0" />
 }
 
+<!-- ── Gợi ý khám phá ──────────────────────────────────────────────
+     Sáu điểm vào tính năng. Dữ liệu ghim CỨNG trong `explore-grid`, không
+     qua API: đây là menu tính năng cố định, không đổi theo người dùng nên
+     thêm một lượt gọi mạng cho nó là thừa. -->
+<app-explore-grid />
+
 <!-- ── Bài tập + nhiệm vụ ──────────────────────────────────────────── -->
 <section class="grid gap-4 [&>*]:min-w-0 lg:grid-cols-3">
   <!-- Bài tập sắp hạn -->
