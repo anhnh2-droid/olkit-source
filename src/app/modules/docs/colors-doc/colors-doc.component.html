@@ -36,31 +36,47 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-3">
         @for (step of palette.scale; track step.step) {
+          <!--
+            Màu chữ đè lên ô: hex CỐ ĐỊNH, chọn theo độ sáng thật của ô
+            (`isLightSwatch`), KHÔNG dùng token `text-heading`/`text-body`.
+
+            Token lật theo chế độ tối, mà ô màu giữ nguyên màu ở cả hai chế
+            độ — nên ở chế độ tối chữ hoá sáng trên ô sáng. Đo bản cũ trên
+            cổng 4201: sáng 76/420 chuỗi chữ dưới chuẩn AA, tối 241/420.
+
+            `#1a1a1a` là đen tinh của hệ thiết kế, không phải `#000`.
+
+            CÒN LẠI 5 ô KHÔNG đạt AA, và không sửa được ở đây: indigo-500
+            (4,42) · violet-500 (4,49) · purple-500 (4,40) · fuchsia-500
+            (4,22) · pink-500 (4,28). Đó là màu bão hoà tầm trung — cả chữ
+            đen lẫn chữ trắng đều thiếu, tốt nhất chỉ 4,49/4,5.
+
+            Ba cách KHÔNG dùng, ghi lại để khỏi thử lại:
+              · `text-shadow` viền chữ — WCAG 1.4.3 không tính bóng chữ vào
+                tỷ lệ, chỉ làm con số đo được đẹp lên chứ không đạt chuẩn.
+              · phóng chữ lên ngưỡng "chữ lớn" (>=18,66px đậm, ngưỡng 3,0 —
+                cả 5 ô đều qua) — ô chỉ rộng 80,5px, mã hex 7 ký tự ở 18,66px
+                chiếm ~92px, TRÀN ô.
+              · đổi màu ô cho dễ đọc — thì không còn là bảng trưng màu nữa.
+
+            Mã hex hiển thị ngay trong ô, và bấm vào là copy, nên thông tin
+            không phụ thuộc vào việc đọc được chữ. Giữ nguyên, ghi nhận là
+            giới hạn có chủ ý.
+          -->
           <div
             (click)="copyColor(getColorValue(step.varName))"
             class="group cursor-pointer rounded-md p-3 flex flex-col justify-between h-28 hover:shadow-md border border-default/40 relative overflow-hidden"
             [style.background-color]="'var(' + step.varName + ')'"
+            [style.color]="isLightSwatch(step.varName) ? '#1a1a1a' : '#ffffff'"
           >
-            <span
-              class="text-xs font-bold"
-              [class.text-heading]="step.isDarkText"
-              [class.text-white]="!step.isDarkText"
-            >
+            <span class="text-xs font-bold">
               {{ step.step }}
             </span>
             <div class="flex flex-col">
-              <span
-                class="text-[11px] font-mono font-medium tracking-tight"
-                [class.text-body]="step.isDarkText"
-                [class.text-white/90]="!step.isDarkText"
-              >
+              <span class="text-[11px] font-mono font-medium tracking-tight">
                 {{ getColorValue(step.varName) }}
               </span>
-              <span
-                class="text-[9px] opacity-0 group-hover:opacity-100 font-mono mt-0.5"
-                [class.text-heading]="step.isDarkText"
-                [class.text-white]="!step.isDarkText"
-              >
+              <span class="text-[9px] opacity-0 group-hover:opacity-100 font-mono mt-0.5">
                 Copy
               </span>
             </div>

@@ -58,7 +58,15 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
             </div>
             <span class="text-2xl font-bold tracking-tight text-white">Ôn Luyện</span>
           </div>
-          <span class="text-xs font-semibold text-body-subtle">Inverted Logo (Nền tối)</span>
+          <!-- Nhãn nằm trên khung nền TỐI cố định (không đổi theo chế độ), nên
+               dùng text-fg-white + opacity-80 chứ không dùng token
+               text-body-subtle — token đó lật theo nền TRANG và ở chế độ sáng
+               chỉ cho 3,67 trên nền #101828. Cùng loại lỗi với BUG-035.
+               (Chú thích này nằm trong template literal nên KHÔNG dùng dấu
+               huyền — nó đóng chuỗi sớm, lỗi TS hiện ở chỗ chẳng liên quan.) -->
+          <span class="text-xs font-semibold text-fg-white opacity-80"
+            >Inverted Logo (Nền tối)</span
+          >
         </div>
 
         <!-- Variant 3: Monochrome Logo -->

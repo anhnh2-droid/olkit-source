@@ -82,10 +82,17 @@ gradient, không đo trên nền tổ tiên.
 
 Ghi lại để lần sau khỏi điều tra lại.
 
-### 5.1 `/colors` — 348 lượt ở chế độ tối
+### 5.1 `/colors` — 348 lượt ở chế độ tối → **ĐÃ SỬA 2026-09-23**
 
-Bảng màu: chữ đè lên chính ô màu đang trưng bày. Bản chất trang, không sửa
-được bằng token. Xem `BUG-033` mục 3.1.
+Kết luận "bản chất trang, không sửa được" ở đây **sai**. Đo lại cho thấy phần
+lớn là lỗi thật, cùng loại với chính BUG-035 này: màu chữ dùng token lật theo
+nền TRANG, trong khi ô màu giữ nguyên màu ở cả hai chế độ.
+
+Sửa bằng cách tính màu chữ theo độ sáng thật của ô và dùng hex cố định:
+chế độ tối **241 → 10**, chế độ sáng **76 → 10**. Chi tiết ở `BUG-033` mục 7.1.
+
+Mười lượt còn lại là 5 ô bão hoà tầm trung, thiếu 0,01–0,28 — giới hạn thật,
+đã ghi rõ trong mã kèm ba cách đã loại. Xem `BUG-033` mục 7.2.
 
 ### 5.2 `checkbox-radio` — 3 lượt: **sai dương**
 

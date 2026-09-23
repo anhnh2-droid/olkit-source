@@ -243,7 +243,12 @@
     />
     <div class="text-xs text-body-subtle">
       FormControl Value:
-      <code class="bg-neutral-tertiary px-2 py-1 rounded">{{ reactiveControl.value | json }}</code>
+      <!-- `text-body` chứ không thừa kế `text-body-subtle` của thẻ cha: trên
+           nền `bg-neutral-tertiary` (gray-100) thì subtle chỉ được 4,39, dưới
+           chuẩn 4,5. Thẻ cha nằm trên nền trắng nên nó vẫn đạt (4,83). -->
+      <code class="bg-neutral-tertiary px-2 py-1 rounded text-body">{{
+        reactiveControl.value | json
+      }}</code>
     </div>
   </div>
 </app-doc-example>
