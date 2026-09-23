@@ -45,22 +45,28 @@ describe('OlSidebarItem — class trạng thái', () => {
   });
 
   /**
-   * Đổi 2026-09-21: active nay là NỀN ĐẶC brand + chữ trắng + gạch mép trái.
-   * Bản cũ dùng `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính, nổi
-   * bật so với nền trang chỉ 1.06 lần nên mục đang mở không rõ.
+   * Ba đời màu active, ghi lại để không quay vòng:
    *
-   * LỆCH FIGMA có chủ ý (Figma ghi #F5F8FF) — người dùng chốt đậm hơn.
+   *   1. `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính, nổi bật so
+   *      với nền trang chỉ 1.06 lần nên mục đang mở không rõ
+   *   2. `bg-brand` (#2B4182) + chữ trắng — rõ nhưng nặng
+   *   3. **hiện tại** `bg-brand-soft` (#E3EAFF = brand-100) + `text-fg-brand`
+   *
+   * Chữ phải đổi theo nền: `text-white` trên nền nhạt tương phản 1.9, không
+   * đọc nổi.
    */
-  it('active — nền đặc brand, chữ trắng, gạch mép trái', () => {
+  it('active — nền nhạt brand, chữ brand, gạch mép trái', () => {
     setInputs({ active: true });
 
-    expect(classes()).toContain('text-white');
-    expect(classes()).toContain('bg-brand');
+    expect(classes()).toContain('bg-brand-soft');
+    expect(classes()).toContain('text-fg-brand');
     expect(classes()).toContain('border-l-4');
-    expect(classes()).toContain('border-white');
-    // ĐỐI CHỨNG: màu xám cũ phải biến mất
-    expect(classes()).not.toContain('bg-neutral-secondary-medium');
+    expect(classes()).toContain('border-brand');
     expect(classes()).toContain('font-semibold');
+
+    // ĐỐI CHỨNG: cả hai màu đời trước phải biến mất
+    expect(classes()).not.toContain('bg-neutral-secondary-medium');
+    expect(classes()).not.toContain('text-white');
   });
 
   it('disabled — mờ đi và chặn tương tác, không còn cursor-pointer', () => {
@@ -72,8 +78,8 @@ describe('OlSidebarItem — class trạng thái', () => {
   });
 
   it('giữ luật [&.active] cho routerLinkActive', () => {
-    expect(classes()).toContain('[&.active]:text-white');
-    expect(classes()).toContain('[&.active]:bg-brand');
+    expect(classes()).toContain('[&.active]:text-fg-brand');
+    expect(classes()).toContain('[&.active]:bg-brand-soft');
     expect(classes()).toContain('[&.active]:border-l-4');
     expect(classes()).toContain('[&.active]:font-semibold');
   });
@@ -130,18 +136,22 @@ describe('OlSidebarItem — class trạng thái', () => {
    *   mục thường hover vẫn #F9FAFB như cũ, không đổi hành vi
    */
   describe('hover không nuốt trạng thái active', () => {
-    it('hover nền xám bị chặn bởi not-[.active]', () => {
+    it('hover nền nhạt bị chặn bởi not-[.active]', () => {
       const cls = classes();
       // đối chứng dương: phải tìm được class hover, nếu không là chọn nhầm thẻ
       const hoverBg = cls.filter((c) => c.includes('hover:bg-'));
       expect(hoverBg.length).toBeGreaterThan(0);
-      // nền xám CHỈ được gắn kèm not-[.active]
-      expect(cls).toContain('not-[.active]:hover:bg-neutral-secondary-medium');
-      expect(cls).not.toContain('hover:bg-neutral-secondary-medium');
+
+      // Nền hover CHỈ được gắn kèm `not-[.active]`. Dạng trần sẽ thắng nền
+      // active vì `:hover` đạt độ đặc hiệu (0,2,0) so với (0,1,0).
+      expect(cls).toContain('not-[.active]:hover:bg-brand-softer');
+      expect(cls).not.toContain('hover:bg-brand-softer');
     });
 
-    it('mục active có hover riêng, đậm hơn', () => {
-      expect(classes()).toContain('[&.active]:hover:bg-brand-strong');
+    it('mục active có hover riêng, đậm hơn một bậc', () => {
+      // brand-200 so với nền active brand-100 — vẫn đọc được chữ brand, và
+      // vẫn phân biệt được với hover của mục thường (brand-50).
+      expect(classes()).toContain('[&.active]:hover:bg-brand-medium');
     });
 
     /**

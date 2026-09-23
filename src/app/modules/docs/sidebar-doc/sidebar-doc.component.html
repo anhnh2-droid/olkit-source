@@ -46,6 +46,7 @@
       [collapsed]="$any(pgState()['collapsed'])"
       [collapsible]="$any(pgState()['collapsible'])"
       [bordered]="$any(pgState()['bordered'])"
+      [showRail]="$any(pgState()['showRail'])"
       [width]="$any(pgState()['width'])"
       [collapsedWidth]="$any(pgState()['collapsedWidth'])"
     >
@@ -603,7 +604,7 @@
         >
           Thu gọn · 70px
         </ol-button>
-        <a routerLink="/demo/app-nav" class="ms-auto">
+        <a routerLink="/onluyenv4/_playground/app-nav" class="ms-auto">
           <ol-button size="xs" color="ghost">
             <span>Xem đủ 3 quyền</span>
             <ol-icon name="alt-arrow-right" size="xs" class="ml-1" />
@@ -662,4 +663,79 @@
       [properties]="sidebarSubmenuApiProperties"
     />
   </div>
+
+  <app-doc-example
+    title="6. Sidebar Ôn Luyện — thanh kéo thu gọn và màu brand"
+    description="Mẫu dùng thật: thanh kéo ở mép phải để thu gọn (showRail), hover nền brand-softer (#F5F8FF), mục đang mở nền brand-soft (#E3EAFF) kèm gạch mép trái. Thanh kéo ẩn dưới md — màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch 8px sát mép rất khó trúng bằng ngón tay."
+    [htmlCode]="onluyenSidebarCode"
+    [tsCode]="onluyenSidebarTs"
+  >
+    <div class="rounded-lg border border-default bg-neutral-secondary p-6">
+      <p class="mb-4 text-xs text-body-subtle">
+        Rê chuột vào mép phải thanh bên để thấy thanh kéo, hoặc bấm nút bên dưới.
+      </p>
+
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-body-subtle">Trạng thái:</span>
+        <ol-button
+          size="xs"
+          [color]="!onluyenCollapsed() ? 'brand' : 'secondary'"
+          (btnClick)="onluyenCollapsed.set(false)"
+        >
+          Mở · 260px
+        </ol-button>
+        <ol-button
+          size="xs"
+          [color]="onluyenCollapsed() ? 'brand' : 'secondary'"
+          (btnClick)="onluyenCollapsed.set(true)"
+        >
+          Thu gọn · 72px
+        </ol-button>
+      </div>
+
+      <!--
+        Khung cao cố định: `ol-sidebar` cao 100% của cha, nên không đặt trần thì
+        nó co về đúng chiều cao nội dung và thanh kéo (căn giữa theo chiều dọc)
+        không có chỗ để nằm.
+      -->
+      <div class="h-[420px]">
+        <ol-sidebar class="h-full" [(collapsed)]="onluyenCollapsed" [showRail]="true">
+          <div header class="border-b border-default px-4 py-4">
+            <span class="text-lg font-bold text-heading">
+              @if (!onluyenCollapsed()) {
+                Ôn<span class="text-fg-brand">luyện</span>
+              } @else {
+                Ô<span class="text-fg-brand">L</span>
+              }
+            </span>
+          </div>
+
+          @for (item of onluyenMenu; track item.id) {
+            <!--
+              Nhãn truyền qua `ng-content`, không có input `label`. Khi thu gọn
+              thì bỏ hẳn chữ chứ không ẩn bằng `hidden`: chữ ẩn kiểu đó trình
+              đọc màn hình vẫn đọc, và ô 72px sẽ có chữ tràn ra ngoài.
+            -->
+            <!--
+              `ol-sidebar-item` KHÔNG có output nào — nội dung qua `ng-content`,
+              điều hướng qua `routerLink`. Ở trang docs không điều hướng thật,
+              nên bọc một `<button>` để bàn phím vẫn chọn được mục.
+            -->
+            <button
+              type="button"
+              class="block w-full text-start"
+              [attr.aria-current]="item.id === onluyenActiveId() ? 'page' : null"
+              (click)="onluyenActiveId.set(item.id)"
+            >
+              <ol-sidebar-item [icon]="item.icon" [active]="item.id === onluyenActiveId()">
+                @if (!onluyenCollapsed()) {
+                  {{ item.label }}
+                }
+              </ol-sidebar-item>
+            </button>
+          }
+        </ol-sidebar>
+      </div>
+    </div>
+  </app-doc-example>
 </div>

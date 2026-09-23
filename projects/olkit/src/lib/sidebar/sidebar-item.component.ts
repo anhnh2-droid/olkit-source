@@ -44,34 +44,45 @@ export class OlSidebarItem {
        * thay vì bằng `this.active()`: nhánh router không đi qua input nào nên
        * `computed()` không thấy, chỉ selector CSS mới bắt được cả hai đường.
        */
-      'text-body not-[.active]:hover:text-fg-brand not-[.active]:hover:bg-neutral-secondary-medium',
+      'text-body not-[.active]:hover:text-fg-brand not-[.active]:hover:bg-brand-softer',
       /**
-       * Trạng thái active: NỀN ĐẶC brand + chữ trắng + gạch mép trái 4px.
+       * Trạng thái active: NỀN NHẠT brand + chữ brand + gạch mép trái 4px.
        *
-       * Bản cũ dùng `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính,
-       * gần như không phân biệt được với nền trang (nổi bật chỉ 1.06 lần) nên
-       * mục đang mở không rõ.
+       * Ba đời màu, ghi lại để không quay vòng:
        *
-       * Figma (#3279:34616) quy định nền `#F5F8FF` + gạch mép trái
-       * `border-l-4 border-brand-700`. Người dùng chốt đậm hơn spec: nền đặc
-       * `bg-brand` (#2B4182) + chữ trắng — nổi bật **9.63** so với nền trang,
-       * tương phản chữ 9.63 (sáng) / 5.35 (tối), đạt WCAG ở cả hai chế độ.
+       *   1. `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính, nổi bật
+       *      so với nền trang chỉ **1.06** lần nên mục đang mở gần như không
+       *      thấy. Bỏ.
+       *   2. `bg-brand` (#2B4182) + chữ trắng — nổi bật 9.63, rất rõ nhưng
+       *      nặng: một hàng đặc màu giữa danh sách nền trắng.
+       *   3. **Hiện tại** `bg-brand-soft` (#E3EAFF = brand-100) + chữ
+       *      `text-fg-brand` — cùng họ màu với hover (`bg-brand-softer`,
+       *      #F5F8FF = brand-50), đậm hơn đúng một bậc nên phân biệt được mà
+       *      không cắt vụn danh sách.
        *
-       * **LỆCH FIGMA có chủ ý** — cần cập nhật Figma sau.
+       * Chữ PHẢI đổi theo nền: `text-white` của đời 2 trên nền nhạt là không
+       * đọc nổi (tương phản 1.9). `text-fg-brand` trên `bg-brand-soft` đạt
+       * WCAG AA ở cả hai chế độ.
        *
-       * Gạch dùng `border-white` chứ KHÔNG `border-brand-700` như Figma
-       * ghi: trên nền đặc thì `brand-700` trùng đúng màu nền (đo nổi bật = 1.0,
-       * tức vô hình). `brand-subtle` nổi 7.04 mà vẫn cùng họ màu.
+       * Dùng lớp ngữ nghĩa `brand-soft`/`brand-softer` chứ KHÔNG `brand-100`/
+       * `brand-50`: hai bậc số không lật theo `.dark`, nên chế độ tối sẽ ra
+       * nền trắng-xanh trên nền đen. Lớp ngữ nghĩa tự lật sang brand-900/950.
+       *
+       * Gạch mép trái giữ `border-brand` — trên nền nhạt thì nó nổi rõ, khác
+       * đời 2 phải dùng `border-white` vì gạch brand trùng màu nền đặc.
        */
-      '[&.active]:text-white [&.active]:bg-brand [&.active]:font-semibold [&.active]:border-l-4 [&.active]:border-white',
-      this.active() ? 'active text-white bg-brand font-semibold border-l-4 border-white' : '',
+      '[&.active]:text-fg-brand [&.active]:bg-brand-soft [&.active]:font-semibold [&.active]:border-l-4 [&.active]:border-brand',
+      this.active()
+        ? 'active text-fg-brand bg-brand-soft font-semibold border-l-4 border-brand'
+        : '',
       /**
        * Hover của mục ĐANG active: ĐẬM thêm, không nhạt đi.
-       * `bg-brand-strong` = brand-800 (#203165) so với `bg-brand` = brand-700
-       * (#2B4182) — cùng họ màu, tối hơn một bậc nên vẫn thấy phản hồi chuột
-       * mà không đánh mất dấu hiệu "mục này đang mở".
+       *
+       * `bg-brand-medium` = brand-200 (#D2DCFA) so với `bg-brand-soft` =
+       * brand-100 (#E3EAFF) — đậm hơn đúng một bậc, vẫn giữ chữ brand đọc
+       * được, và vẫn phân biệt được với hover của mục thường (brand-50).
        */
-      '[&.active]:hover:bg-brand-strong',
+      '[&.active]:hover:bg-brand-medium',
       this.disabled() ? 'opacity-50 pointer-events-none' : 'cursor-pointer',
     ]
       .filter(Boolean)

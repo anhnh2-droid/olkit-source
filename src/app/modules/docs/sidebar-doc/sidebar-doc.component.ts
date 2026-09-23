@@ -48,13 +48,82 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarDocComponent {
+  // ── Ví dụ 6: sidebar Ôn Luyện ─────────────────────────────────────
+
+  readonly onluyenCollapsed = signal<boolean>(false);
+  readonly onluyenActiveId = signal<string>('lop-hoc-so');
+
+  /**
+   * Menu mẫu — lấy đúng năm mục đầu của quyền Học sinh.
+   *
+   * Không nhập từ `onluyenv4/layout/nav-menus.ts`: trang docs KHÔNG được phụ
+   * thuộc vào một khu ứng dụng cụ thể, nếu không xoá khu đó là trang docs vỡ.
+   */
+  readonly onluyenMenu: ReadonlyArray<{ id: string; label: string; icon: string }> = [
+    { id: 'lop-hoc-so', label: 'Lớp học số', icon: 'solar:calendar-add-bold-duotone' },
+    { id: 'hoc-lieu-so', label: 'Học liệu số', icon: 'solar:notes-bold-duotone' },
+    { id: 'lich-hoc', label: 'Lịch học trực tuyến', icon: 'solar:calendar-bold-duotone' },
+    { id: 'tu-hoc', label: 'Tự học', icon: 'solar:lightbulb-bold-duotone' },
+    { id: 'cuoc-thi', label: 'Cuộc thi', icon: 'solar:cup-star-bold-duotone' },
+  ];
+
+  readonly onluyenSidebarCode = `<!-- Cao 100% của cha, nên cha phải có chiều cao -->
+<div class="h-[420px]">
+  <ol-sidebar class="h-full" [(collapsed)]="collapsed" [showRail]="true">
+    <div header class="border-b border-default px-4 py-4">
+      <span class="text-lg font-bold text-heading">Ôn<span class="text-fg-brand">luyện</span></span>
+    </div>
+
+    @for (item of menu; track item.id) {
+      <!-- Dùng thật thì truyền routerLink; ol-sidebar-item không có output nào -->
+      <ol-sidebar-item
+        [icon]="item.icon"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        @if (!collapsed()) {
+          {{ item.label }}
+        }
+      </ol-sidebar-item>
+    }
+  </ol-sidebar>
+</div>`;
+
+  readonly onluyenSidebarTs = `import { Component, signal } from '@angular/core';
+import { OlSidebar, OlSidebarItem } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlSidebar, OlSidebarItem],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly collapsed = signal(false);
+
+  readonly menu = [
+    {
+      id: 'lop-hoc-so',
+      label: 'Lớp học số',
+      route: '/lop-hoc-so',
+      icon: 'solar:calendar-add-bold-duotone',
+    },
+    {
+      id: 'hoc-lieu-so',
+      label: 'Học liệu số',
+      route: '/hoc-lieu-so',
+      icon: 'solar:notes-bold-duotone',
+    },
+  ];
+}`;
+
   readonly appNavCollapsed = signal<boolean>(false);
 
   /**
    * Dữ liệu mẫu cho `ol-app-nav` — lấy quyền Học sinh của Figma.
    *
    * Để ở đây chứ không trong component vì đó là điểm chính: `ol-app-nav`
-   * KHÔNG nhúng danh sách nào, nơi dùng truyền vào. Trang `/demo/app-nav` có
+   * KHÔNG nhúng danh sách nào, nơi dùng truyền vào. Trang `/onluyenv4/_playground/app-nav` có
    * đủ ba quyền.
    */
   readonly appNavConfig: AppNavConfig = {
@@ -531,6 +600,13 @@ export class SidebarItemStatesComponent {}`;
       default: 'true',
       description: 'Hiển thị viền phân cách bên phải.',
     },
+    {
+      name: 'showRail',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Hiện thanh kéo ở mép phải để thu gọn / mở rộng. Ẩn dưới md — màn hẹp thường thay thanh bên bằng ngăn kéo trượt. Không vẽ khi collapsible=false.',
+    },
   ];
 
   readonly sidebarItemApiProperties: DocApiProperty[] = [
@@ -649,6 +725,7 @@ export class SidebarItemStatesComponent {}`;
     { name: 'collapsed', type: 'boolean', value: false, default: false },
     { name: 'collapsible', type: 'boolean', value: true, default: true },
     { name: 'bordered', type: 'boolean', value: true, default: true },
+    { name: 'showRail', type: 'boolean', value: false, default: false },
     { name: 'width', type: 'text', value: '260px', default: '260px' },
     { name: 'collapsedWidth', type: 'text', value: '72px', default: '72px' },
   ];

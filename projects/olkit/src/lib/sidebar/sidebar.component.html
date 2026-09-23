@@ -4,6 +4,66 @@
   role="navigation"
   aria-label="Thanh điều hướng bên"
 >
+  <!--
+    THANH KÉO thu gọn / mở rộng — nằm ở mép phải sidebar.
+
+    Đặt ở mép chứ không thành một nút riêng trong phần đầu: nút trong đầu
+    chiếm một dòng và biến mất khi sidebar thu gọn, đúng lúc người dùng cần nó
+    nhất để mở lại.
+
+    `absolute end-0` cần `relative` trên chính `<aside>` — xem `sidebarClasses`.
+
+    Ẩn dưới `md`: màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch
+    8px sát mép màn hình rất khó trúng bằng ngón tay.
+  -->
+  @if (showRail() && collapsible()) {
+    <button
+      type="button"
+      class="group/rail absolute end-0 top-1/2 z-20 hidden h-12 w-7 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand md:flex"
+      [attr.aria-label]="railLabel() + ' thanh điều hướng'"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="toggle()"
+    >
+      <!--
+        Hai vạch xoay NGƯỢC CHIỀU nhau, và chiều xoay đổi theo trạng thái —
+        mũi tên chỉ hướng SẼ ĐI, không chỉ hướng đang đứng:
+
+          đang mở    mũi tên chỉ TRÁI   (bấm là thu gọn)
+          đang thu   mũi tên chỉ PHẢI   (bấm là mở rộng)
+
+        Vạch trên xoay `+40deg` thì vạch dưới phải `-40deg`. Cùng chiều thì hai
+        vạch thành hình chữ V nằm ngang, không ra mũi tên.
+      -->
+      <span class="flex flex-col items-center">
+        <span
+          aria-hidden="true"
+          class="block h-2.5 w-0.5 origin-bottom rounded-t-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+          [class]="
+            collapsed() ? 'group-hover/rail:-rotate-[40deg]' : 'group-hover/rail:rotate-[40deg]'
+          "
+        ></span>
+        <span
+          aria-hidden="true"
+          class="block h-2.5 w-0.5 origin-top rounded-b-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+          [class]="
+            collapsed() ? 'group-hover/rail:rotate-[40deg]' : 'group-hover/rail:-rotate-[40deg]'
+          "
+        ></span>
+      </span>
+
+      <!--
+        Tooltip tự dựng, KHÔNG dùng directive `olTooltip`: directive đó treo
+        panel ra `.ol-overlay-container` nên không chạy được hiệu ứng trượt gắn
+        với `group-hover` của chính nút này.
+      -->
+      <span
+        class="pointer-events-none absolute start-full ms-1 -translate-x-0.5 whitespace-nowrap rounded-md bg-heading px-2 py-0.5 text-xs font-medium text-neutral-primary opacity-0 shadow-lg transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+      >
+        {{ railLabel() }}
+      </span>
+    </button>
+  }
+
   <!-- Sidebar Header Slot -->
   <div class="shrink-0">
     <ng-content select="[slot=header], [header]" />
