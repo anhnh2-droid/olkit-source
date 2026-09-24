@@ -168,21 +168,28 @@ describe('OlBreadcrumbItem', () => {
   });
 
   /**
-   * Mục cuối phải PHÂN BIỆT được với mục thường ở cả hai chế độ.
+   * Mục ĐANG ĐỨNG dùng `text-heading` — ĐẬM HƠN các cấp cha, ở cả hai chế độ.
    *
-   * Ở nhánh tối `--text-body-subtle` bị đặt bằng hệt `--text-body` (cả hai
-   * gray-300), nên chỉ dựa vào token là hai trạng thái trùng màu — đo
-   * /breadcrumb 2026-09-23 ra đúng `rgb(209,213,219)` cho cả hai.
+   * Đổi 2026-09-24 theo yêu cầu người dùng. LỆCH FIGMA CÓ CHỦ Ý: Figma
+   * `ol-breadcrumb-item` #1148:31348 `Status=Active` bind
+   * `colors/text/text-body-subtle` = #6B7280, mà đo ở chế độ SÁNG nó chỉ đạt
+   * tương phản **4,83** trong khi các cấp cha (`text-body`) đạt **7,56** —
+   * trang đang đứng NHẠT HƠN cấp cha, ngược ngữ nghĩa.
    *
-   * Không sửa token chung được: quét cả thang xám ở nhánh tối, gray-400 chỉ
-   * đạt 3,96 trên nền quaternary, gray-500 đạt 2,13 — dưới AA; gray-200 đạt
-   * nhưng sáng hơn `body` nên ngược ngữ nghĩa. Và 50 file đang dùng token đó.
+   * `text-heading` cho 17,75 (sáng) và 20,13 (tối), và tự lật theo `.dark` nên
+   * không cần nhánh `dark:` riêng như bản cũ — bản cũ phải viết
+   * `text-body-subtle dark:text-heading` vì ở nhánh tối `--text-body-subtle`
+   * bị đặt BẰNG HỆT `--text-body`, hai trạng thái trùng màu.
+   *
+   * Khoá cả hai chiều: phải CÓ `text-heading`, và phải KHÔNG CÒN cặp cũ —
+   * thiếu chiều sau thì ai thêm lại `text-body-subtle` vẫn xanh.
    */
-  it('mục cuối có nhánh dark riêng để không trùng màu mục thường', () => {
+  it('mục đang đứng dùng text-heading, đậm hơn cấp cha ở cả hai chế độ', () => {
     const f = build({ label: 'Trang này', current: true });
     const cls = [...(f.nativeElement as HTMLElement).querySelector('span')!.classList];
 
-    expect(cls).toContain('text-body-subtle');
-    expect(cls).toContain('dark:text-heading');
+    expect(cls).toContain('text-heading');
+    expect(cls).not.toContain('text-body-subtle');
+    expect(cls).not.toContain('dark:text-heading');
   });
 });

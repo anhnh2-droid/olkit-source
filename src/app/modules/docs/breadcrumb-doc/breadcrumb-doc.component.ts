@@ -264,6 +264,29 @@ import { OlBreadcrumb, OlIcon } from '@edmicro/olkit';
 export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
   // 5. With Badge Code & TS
+  readonly blockedClickCount = signal(0);
+
+  readonly clickableCode = `<ol-breadcrumb>
+  <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+
+  <!-- Vẫn là liên kết (Tab tới được, trình đọc màn hình đọc là liên kết)
+       nhưng bấm KHÔNG điều hướng — nơi dùng tự quyết qua (itemClick). -->
+  <ol-breadcrumb-item
+    routerLink="/bai-tap"
+    [clickable]="false"
+    (itemClick)="confirmBeforeLeaving()"
+  >Bài đang soạn</ol-breadcrumb-item>
+
+  <ol-breadcrumb-item [current]="true">Câu 3</ol-breadcrumb-item>
+</ol-breadcrumb>`;
+
+  readonly clickableTs = `readonly blockedClickCount = signal(0);
+
+confirmBeforeLeaving(): void {
+  // Nơi dùng tự quyết: hỏi xác nhận, lưu nháp, rồi mới điều hướng.
+  this.blockedClickCount.update((n) => n + 1);
+}`;
+
   readonly disabledCode = `<ol-breadcrumb>
   <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
   <!-- Chặng khoá: không sinh thẻ a, mang aria-disabled, không Tab tới được -->
@@ -398,6 +421,20 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       default: 'false',
       description:
         'Chặng không bấm được — không sinh thẻ a, mang aria-disabled, chữ đổi sang màu khoá. Khác current: current là trang đang đứng, disabled là chặng có tồn tại nhưng không đi tới được. Figma chưa vẽ trạng thái này.',
+    },
+    {
+      name: 'clickable',
+      type: 'input<boolean>',
+      default: 'true',
+      description:
+        'Cho phép bấm để chuyển trang hay không. Tắt thì chặng VẪN là thẻ a có href — Tab tới được, trình đọc màn hình vẫn đọc là liên kết, vẫn xem được đích ở thanh trạng thái — chỉ không tự điều hướng. Khác disabled: disabled bỏ hẳn thẻ a. Dùng khi cần hỏi xác nhận trước khi rời trang đang sửa dở.',
+    },
+    {
+      name: 'itemClick',
+      type: 'output<MouseEvent>',
+      default: '—',
+      description:
+        'Phát khi bấm vào chặng, kể cả khi clickable=false. Nhờ vậy nơi dùng chặn điều hướng mặc định rồi tự quyết: hỏi xác nhận, lưu nháp, hay điều hướng bằng đường khác.',
     },
   ];
 }

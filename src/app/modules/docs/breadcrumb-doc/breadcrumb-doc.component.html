@@ -291,6 +291,30 @@
       </ol-breadcrumb>
     </div>
   </app-doc-example>
+
+  <app-doc-example
+    title="8. Chặn chuyển trang (clickable)"
+    description="Chặng VẪN là liên kết — chữ xanh khi rê chuột, Tab tới được, trình đọc màn hình vẫn đọc là liên kết, vẫn xem được đích ở thanh trạng thái — nhưng bấm KHÔNG tự điều hướng. Dùng khi cần hỏi xác nhận trước khi rời trang đang sửa dở, hoặc nơi dùng tự điều hướng qua (itemClick). Khác [disabled]: disabled bỏ hẳn thẻ a, chặng thành chữ xám không Tab tới được. Bấm thử hai chặng dưới đây: chặng đầu đi ngay, chặng thứ hai chỉ đếm số lần bấm."
+    [htmlCode]="clickableCode"
+    [tsCode]="clickableTs"
+  >
+    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto space-y-3">
+      <ol-breadcrumb>
+        <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+        <ol-breadcrumb-item
+          routerLink="/button"
+          [clickable]="false"
+          (itemClick)="blockedClickCount.set(blockedClickCount() + 1)"
+          >Bài đang soạn (chặn)</ol-breadcrumb-item
+        >
+        <ol-breadcrumb-item [current]="true">Câu 3</ol-breadcrumb-item>
+      </ol-breadcrumb>
+      <p class="text-sm text-body-subtle">
+        Đã bấm chặng bị chặn: <strong class="text-heading">{{ blockedClickCount() }}</strong> lần —
+        trang không đổi.
+      </p>
+    </div>
+  </app-doc-example>
 </div>
 
 <!-- 3. API Reference -->
