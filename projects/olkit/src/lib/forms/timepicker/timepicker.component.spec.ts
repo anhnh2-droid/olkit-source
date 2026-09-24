@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
 import { OlTimepicker, type TimepickerSize, type TimepickerState } from './timepicker.component';
 
 /**
@@ -147,13 +148,37 @@ describe('OlTimepicker — trục Size khớp Figma', () => {
    * Bất biến so sánh toàn phần: khẳng định rời rạc ("xl có h-13") bỏ lọt các
    * class mà `xl` quên thừa hưởng — đúng kiểu lỗi đã bắt được ở floating-label,
    * nơi `xl` mất `text-base` vì một lookahead regex chặn nhầm.
+   *
+   * Loại trừ CHIỀU CAO và ĐỆM NGANG: cả hai là thứ `xl` được phép khác `lg`
+   * theo bảng chuẩn họ form (`FIELD_HEIGHT` 48/52px, `FIELD_PADDING_X`
+   * 14/16px). Mọi class còn lại — cỡ chữ, bo góc, viền — phải y hệt.
    */
-  it('xl thừa hưởng mọi thứ của lg trừ chiều cao', () => {
+  it('xl thừa hưởng mọi thứ của lg trừ chiều cao và đệm ngang', () => {
+    const sizeSpecific = new Set(['h-12', 'h-13', FIELD_PADDING_X['lg'], FIELD_PADDING_X['xl']]);
     const get = (size: TimepickerSize) => {
       setInputs(size);
-      return [...trigger().classList].filter((c) => c !== 'h-12' && c !== 'h-13').sort();
+      return [...trigger().classList].filter((c) => !sizeSpecific.has(c)).sort();
     };
     expect(get('xl')).toEqual(get('lg'));
+  });
+
+  /**
+   * Đệm ngang và cỡ chữ lấy từ BẢNG CHUẨN, không ghim cứng trong template.
+   *
+   * Trước 2026-09-24 template ghim `px-3.5` cho mọi cỡ và không đặt cỡ chữ nào
+   * — đo trên /datepicker mục 8, ô timepicker hiện chữ 16px trong khi ba ô
+   * cùng hàng (`ol-input`, `ol-select`, `ol-datepicker`) hiện 14px ở sm/base.
+   */
+  it('đệm ngang và cỡ chữ lấy từ bảng chuẩn họ form', () => {
+    for (const size of Object.keys(HEIGHTS) as TimepickerSize[]) {
+      setInputs(size);
+      const c = trigger().classList;
+      expect({
+        size,
+        hasPaddingX: c.contains(FIELD_PADDING_X[size]),
+        hasTextSize: c.contains(FIELD_TEXT[size]),
+      }).toEqual({ size, hasPaddingX: true, hasTextSize: true });
+    }
   });
 });
 

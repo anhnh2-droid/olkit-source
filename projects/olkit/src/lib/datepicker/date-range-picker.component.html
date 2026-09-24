@@ -27,7 +27,7 @@
         >
           <!-- From Input -->
           <div class="flex flex-col gap-1.5">
-            <label class="flex items-center gap-1 text-sm font-medium text-body select-none">
+            <label class="flex items-center gap-1 text-sm font-medium text-heading select-none">
               <span>{{ fromLabel() }}</span>
               @if (required()) {
                 <span class="text-fg-danger font-bold">*</span>
@@ -57,7 +57,7 @@
 
           <!-- To Input -->
           <div class="flex flex-col gap-1.5">
-            <label class="flex items-center gap-1 text-sm font-medium text-body select-none">
+            <label class="flex items-center gap-1 text-sm font-medium text-heading select-none">
               <span>{{ toLabel() }}</span>
               @if (required()) {
                 <span class="text-fg-danger font-bold">*</span>
@@ -100,7 +100,7 @@
       } @else {
         <!-- Joined Single Container Variant -->
         @if (label()) {
-          <label class="flex items-center gap-1 text-sm font-medium text-body">
+          <label class="flex items-center gap-1 text-sm font-medium text-heading">
             <span>{{ label() }}</span>
             @if (required()) {
               <span class="text-fg-danger font-bold">*</span>

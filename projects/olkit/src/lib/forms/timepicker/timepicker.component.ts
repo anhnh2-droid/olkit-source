@@ -18,6 +18,7 @@ import { OlScrollArea } from '../../scroll-area/scroll-area.component';
 import { OlIcon } from '../../icon/icon.component';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
 
@@ -73,6 +74,24 @@ export class OlTimepicker implements ControlValueAccessor {
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
   readonly size = input<TimepickerSize>('base');
+
+  /**
+   * Đệm ngang và cỡ chữ theo BẢNG CHUẨN họ form.
+   *
+   * Trước đây template ghim cứng `px-3.5` (14px cho mọi cỡ) và không đặt cỡ
+   * chữ nào, nên nó thừa kế 16px mặc định. Đo trên /datepicker mục 8 ngày
+   * 2026-09-24, đặt cạnh ba ô kia:
+   *
+   *   sm/base   timepicker chữ 16px · ba ô kia 14px
+   *   mọi cỡ    timepicker đệm 14px · input 10/12/14/16px theo cỡ
+   *
+   * Gom vào MỘT chuỗi thay vì nhiều `[class.px-*]`: Angular cắt tên class ở
+   * dấu chấm nên `[class.px-2.5]` render ra `px-2`, lệch 2px so với thiết kế.
+   */
+  protected readonly fieldTextClasses = computed(() => {
+    const size = this.size();
+    return `${FIELD_PADDING_X[size]} ${FIELD_TEXT[size]}`;
+  });
   readonly state = input<TimepickerState>('default');
   /**
    * Khai bằng `model()` thay vì `input()` để Reactive Forms khoá được component:
