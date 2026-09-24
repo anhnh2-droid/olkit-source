@@ -4,6 +4,8 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlTimepicker, OlIcon } from '@edmicro/olkit';
+import { OlModal } from '../../../../../projects/olkit/src/lib/modal/modal.component';
+import { OlButton } from '../../../../../projects/olkit/src/lib/button/button.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -24,6 +26,8 @@ import {
     FormsModule,
     OlTimepicker,
     OlIcon,
+    OlModal,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -96,6 +100,24 @@ export class TimepickerDocComponent {
   };
 
   // Time models
+  readonly modalOpen = signal<boolean>(false);
+  readonly modalTime = signal<string>('');
+
+  readonly modalHtml = `<!-- appendTo mặc định LÀ 'body' — không phải truyền gì thêm.
+     Modal tạo stacking context (z-index + backdrop-filter) nên z-index của
+     lớp nổi không thoát ra được, và overflow:hidden cắt luôn phần tràn. Hai
+     lỗi chồng nhau, z-index một mình không chữa nổi cái thứ hai. -->
+<ol-modal [(isOpen)]="modalOpen" title="Đặt lịch ôn tập" size="sm">
+  <ol-timepicker label="Giờ bắt đầu" [(value)]="modalTime" />
+</ol-modal>
+
+<!-- Đặt null để quay về hành vi cũ: panel nằm trong cây DOM của component.
+     Cần khi CSS của nơi dùng nhắm vào panel qua cây DOM. -->
+<ol-timepicker label="Giờ bắt đầu" [appendTo]="null" />`;
+
+  readonly modalTs = `readonly modalOpen = signal(false);
+readonly modalTime = signal('');`;
+
   readonly time24 = signal<string>('08:30');
   readonly time12 = signal<string>('02:45 PM');
   readonly timePreset = signal<string>('09:00');

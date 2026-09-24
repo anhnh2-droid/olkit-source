@@ -3,7 +3,7 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlAutocomplete, OlIcon } from '@edmicro/olkit';
+import { OlAutocomplete, OlButton, OlIcon, OlModal } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -24,6 +24,8 @@ import {
     FormsModule,
     OlAutocomplete,
     OlIcon,
+    OlModal,
+    OlButton,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -35,6 +37,23 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AutocompleteDocComponent {
+  readonly modalOpen = signal<boolean>(false);
+  readonly modalValue = signal<string>('');
+
+  readonly modalHtml = `<!-- appendTo mặc định LÀ 'body' — không phải truyền gì thêm.
+     Modal tạo stacking context (z-index + backdrop-filter) nên z-index của
+     danh sách gợi ý không thoát ra được, và overflow:hidden cắt luôn phần
+     tràn. Hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ hai. -->
+<ol-modal [(isOpen)]="modalOpen" title="Tìm trường học" size="sm">
+  <ol-autocomplete label="Trường" [options]="pgOptions" [(value)]="modalValue" />
+</ol-modal>
+
+<!-- Đặt null để quay về hành vi cũ: danh sách nằm trong cây DOM component. -->
+<ol-autocomplete label="Trường" [options]="pgOptions" [appendTo]="null" />`;
+
+  readonly modalTs = `readonly modalOpen = signal(false);
+readonly modalValue = signal('');`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'matchTriggerWidth', type: 'boolean', value: true, default: true },
     { name: 'menuClass', type: 'text', value: '', default: '' },

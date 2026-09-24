@@ -426,6 +426,28 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="Đặt trong modal — appendTo"
+  description="appendTo mặc định LÀ 'body', không phải truyền gì thêm. Modal tạo stacking context (z-index + backdrop-filter) nên z-index của bảng chọn giờ không thoát ra được, và overflow:hidden cắt luôn phần tràn — hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ hai. Đo bằng cách bọc ol-timepicker trong khung overflow:hidden + stacking context: bảng giờ vào thẳng div.ol-overlay-container treo ở body, giữ nguyên 280x287px, không phần tử nào nằm trong khung cắt. Đặt [appendTo]=&quot;null&quot; để quay về hành vi cũ khi CSS của nơi dùng nhắm vào panel qua cây DOM."
+  [htmlCode]="modalHtml"
+  [tsCode]="modalTs"
+>
+  <div class="flex items-center gap-3">
+    <ol-button color="brand" (btnClick)="modalOpen.set(true)">Mở modal có ô chọn giờ</ol-button>
+    <span class="text-sm text-body-subtle">Đã chọn: {{ modalTime() || '(chưa chọn)' }}</span>
+  </div>
+
+  <ol-modal [(isOpen)]="modalOpen" title="Đặt lịch ôn tập" size="sm">
+    <div class="space-y-4">
+      <p class="text-sm text-body">
+        Bảng chọn giờ dưới đây thoát ra ngoài hộp thoại thay vì bị cắt — không cần truyền
+        <code class="text-xs">appendTo</code> vì đó đã là mặc định.
+      </p>
+      <ol-timepicker label="Giờ bắt đầu" [(value)]="modalTime" placeholder="Chọn giờ..." />
+    </div>
+  </ol-modal>
+</app-doc-example>
+
 <!-- 8. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

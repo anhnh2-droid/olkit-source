@@ -172,6 +172,33 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="Đặt trong modal — appendTo"
+  description="appendTo mặc định LÀ 'body', không phải truyền gì thêm. Modal tạo stacking context (z-index + backdrop-filter) nên z-index của danh sách gợi ý không thoát ra được, và overflow:hidden cắt luôn phần tràn — hai lỗi chồng nhau, z-index một mình không chữa nổi cái thứ hai. Đo bằng cách bọc ol-autocomplete trong khung overflow:hidden + stacking context: danh sách vào div.ol-overlay-container treo ở body, không phần tử nào nằm trong khung cắt, điểm giữa vẫn bấm được. Đặt [appendTo]=&quot;null&quot; để quay về hành vi cũ khi CSS của nơi dùng nhắm vào panel qua cây DOM."
+  [htmlCode]="modalHtml"
+  [tsCode]="modalTs"
+>
+  <div class="flex items-center gap-3">
+    <ol-button color="brand" (btnClick)="modalOpen.set(true)">Mở modal có ô gợi ý</ol-button>
+    <span class="text-sm text-body-subtle">Đã chọn: {{ modalValue() || '(chưa chọn)' }}</span>
+  </div>
+
+  <ol-modal [(isOpen)]="modalOpen" title="Tìm trường học" size="sm">
+    <div class="space-y-4">
+      <p class="text-sm text-body">
+        Danh sách gợi ý dưới đây thoát ra ngoài hộp thoại thay vì bị cắt — không cần truyền
+        <code class="text-xs">appendTo</code> vì đó đã là mặc định.
+      </p>
+      <ol-autocomplete
+        label="Trường"
+        [options]="pgOptions"
+        [(value)]="modalValue"
+        placeholder="Gõ để tìm..."
+      />
+    </div>
+  </ol-modal>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

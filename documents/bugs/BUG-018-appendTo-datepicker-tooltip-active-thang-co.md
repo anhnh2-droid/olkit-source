@@ -1,16 +1,19 @@
 # BUG-018 — Năm việc người dùng nêu: 2 cần làm, 3 không tái hiện
 
-Trạng thái: **ĐÃ SỬA HẾT** (2026-09-21) — mục 2 và 3 sửa xong; mục 1, 4, 5 không phải lỗi.
+Trạng thái: **ĐÃ SỬA HẾT** — mục 3, 4 sửa xong; mục 1, 2, 5 không tái hiện.
+Cập nhật 2026-09-24: hai mục "chưa rà" ở cuối tài liệu **đã rà xong**, và màu
+active của mục 4 đã qua thêm hai đời nữa — đọc §3 và §6 trước khi dùng lại số
+liệu trong bảng.
 Ngày ghi: 2026-09-21 · Đo ở cổng **4201**, viewport 1280×900, theme mặc định.
 Nguồn: năm việc người dùng nêu kèm ảnh chụp kết quả tìm kiếm `'lg'`.
 
-| #   | việc người dùng nêu                               | kết quả đo                                                                                       | mức     |
-| --- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| 1   | `appendTo="body"` datepicker chạy từ góc màn hình | ⚪ **KHÔNG tái hiện** — đo đúng popup: treo body, lệch 0, trong màn hình. Tôi đo nhầm lịch nhúng | ⚪      |
-| 2   | chọn tháng thì mất popup                          | ⚪ **không tái hiện** — popup vẫn mở, đổi đúng sang chế độ chọn ngày                             | ⚪      |
-| 3   | tooltip đã có ở mọi nơi chưa                      | ✅ **ĐÃ SỬA 2026-09-21** — `ol-button` tự gắn tooltip từ `ariaLabel` khi `iconOnly`              | ✅      |
-| 4   | màu active sidebar/navbar → nền đậm chữ sáng      | ✅ **ĐÃ SỬA 2026-09-21** — nền đặc `bg-brand` + chữ trắng + gạch mép trái                        | ✅      |
-| 5   | còn lẫn `'l'` và `'lg'`                           | ⚪ **KHÔNG phải lỗi** — Figma tự nó dùng cả hai; nhưng lộ **6 bí danh `md` chết**                | 🟢 thấp |
+| #   | việc người dùng nêu                               | kết quả đo                                                                                                                              | mức     |
+| --- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1   | `appendTo="body"` datepicker chạy từ góc màn hình | ⚪ **KHÔNG tái hiện** — đo đúng popup: treo body, lệch 0, trong màn hình. Tôi đo nhầm lịch nhúng                                        | ⚪      |
+| 2   | chọn tháng thì mất popup                          | ⚪ **không tái hiện** — popup vẫn mở, đổi đúng sang chế độ chọn ngày                                                                    | ⚪      |
+| 3   | tooltip đã có ở mọi nơi chưa                      | ✅ **ĐÃ SỬA 2026-09-21** — `ol-button` tự gắn tooltip từ `ariaLabel` khi `iconOnly`                                                     | ✅      |
+| 4   | màu active sidebar/navbar → nền đậm chữ sáng      | ✅ **ĐÃ SỬA** — 21/09 nền đặc; **23/09 sidebar sang nền nhạt `bg-brand-soft`, bỏ gạch mép; 24/09 navbar mới bám theo** (xem ghi chú §3) | ✅      |
+| 5   | còn lẫn `'l'` và `'lg'`                           | ⚪ **KHÔNG phải lỗi** — Figma tự nó dùng cả hai; nhưng lộ **6 bí danh `md` chết**                                                       | 🟢 thấp |
 
 ---
 
@@ -235,8 +238,17 @@ tự gắn, và tăng kích thước mọi nút icon trong bundle.
 
 ## 3. ✅ Màu active sidebar — ĐÃ SỬA (nền đặc theo yêu cầu người dùng)
 
-> **ĐÃ SỬA 2026-09-21.** Người dùng chốt **phương án C**: nền đặc `bg-brand`
-> (#2B4182) + chữ trắng, **có** gạch mép trái, làm **cả** sidebar lẫn navbar.
+> **ĐÃ SỬA 2026-09-21, rồi ĐỔI TIẾP hai lần — đọc hết trước khi dùng lại.**
+>
+> | ngày  | commit    | màu active                                                                                                                                     |
+> | ----- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+> | 21/09 | `89b2e49` | nền đặc `bg-brand` + chữ trắng + gạch mép trái, **cả** sidebar lẫn navbar                                                                      |
+> | 23/09 | `c978f10` | sidebar sang nền nhạt `bg-brand-soft` + `text-fg-brand` — nền đặc "rõ nhưng nặng, một hàng đặc màu giữa danh sách nền trắng"                   |
+> | 23/09 | `224d048` | sidebar gỡ gạch mép trái 4px — nền đã đánh dấu đủ rõ, và gạch ăn 4px đệm trái làm chữ lệch                                                     |
+> | 24/09 | `6c422f5` | **navbar mới bám theo** — nó kẹt ở đời 2 suốt ba ngày vì chú thích trong mã ghi "cùng luật với ol-sidebar-item" nên hai đợt sửa sau đều bỏ qua |
+>
+> Đoạn dưới đây là nội dung gốc ngày 21/09, giữ nguyên để tra cứu — **số liệu
+> trong đó là của đời 2, không còn đúng với mã hiện tại**.
 >
 > ### Tra Figma trước — và nó có spec
 >
@@ -378,12 +390,78 @@ Việc (1) làm được ngay. Việc (2)(3) cần quyết định thiết kế.
 mô tả rõ hơn màn hình/thao tác, vì cấu hình mặc định của `/datepicker` đo ra
 đúng.
 
-### Chưa rà — để lượt sau
+### Chưa rà — ĐÃ RÀ XONG 2026-09-24
 
-- `appendTo` của `ol-timepicker` và `ol-autocomplete`: hai component **có**
-  input này nhưng playground **không có control** để bật, nên chưa đo được qua
-  UI. Phải dựng ca thử riêng.
-- Datepicker ở **360 / 768px** và **trong modal/drawer** — ba ngữ cảnh nghi ngờ
-  ở §1.
+- ~~`appendTo` của `ol-timepicker` và `ol-autocomplete`~~ — xem §6.
+- ~~Datepicker ở **360 / 768px** và **trong modal/drawer**~~ — đã rà, xem §7.
 
 Mỗi việc kèm test Vitest + đo DOM thật, báo số runner **thực sự tìm thấy**.
+
+---
+
+## 6. ✅ `appendTo` của timepicker + autocomplete — CHẠY ĐÚNG, thiếu MẪU
+
+Hai component **có** input `appendTo` và có mô tả trong bảng API, nhưng không
+có khối `doc-example` nào dùng nó — trong khi `ol-select` cạnh đó có khối
+"6. Đặt trong modal — appendTo". Người đọc thấy tên input mà không thấy nó
+giải quyết vấn đề gì.
+
+### Đo trước khi viết mẫu (2026-09-24, cổng 4201)
+
+Dựng ca thử: bọc component trong `div` có `overflow:hidden` + `position:relative`
+
+- `z-index:1` + `backdrop-filter` — đúng bộ thuộc tính khiến modal cắt lớp nổi.
+
+| component         | panel vào đâu                     | kích thước                    | trong khung cắt | bấm được |
+| ----------------- | --------------------------------- | ----------------------------- | --------------- | -------- |
+| `ol-timepicker`   | `div.ol-overlay-container` ở body | 280×287px, y hệt lúc chưa bọc | không           | có       |
+| `ol-autocomplete` | `div.ol-overlay-container` ở body | 248×62px                      | không           | có       |
+
+**Cả hai chạy đúng** — `appendTo` mặc định `'body'` từ trước, không phải sửa
+thư viện. Chỉ thiếu mẫu.
+
+### Bẫy đo phải ghi lại
+
+Lần đo đầu báo `ol-timepicker` "panel KHÔNG vào overlay-container" — **sai**.
+Script đọc `ct.firstElementChild` ngay sau khi bấm, lúc container chưa nhận
+con. Đo lại bằng cách đếm `ol-scroll-area` và tra `closest()` thì ra 2/2 cột
+giờ đều nằm trong container, 0 cột nằm trong khung cắt. Suýt báo lỗi không có
+thật vào thư viện.
+
+### Đã thêm
+
+Khối "Đặt trong modal — appendTo" vào `/timepicker` và `/autocomplete`, dùng
+`ol-modal` thật (không phải khung giả). Đo trong modal thật: bảng giờ 280×287px
+và danh sách gợi ý 422×54px, cả hai `closest('ol-modal')` = null, bấm được,
+nằm trọn trong viewport.
+
+---
+
+## 7. ✅ Datepicker ở 360/768px và trong modal — CHẠY ĐÚNG
+
+Ba ngữ cảnh nghi ngờ ở §1, đo ngày 2026-09-24 (cổng 4201). Tiêu chí "bấm
+được": tâm phần tử nằm trong viewport **và** `elementFromPoint` trúng chính nó
+— không dùng `rect.right` vì nó cho sai dương.
+
+### Trên trang `/datepicker`
+
+| bề rộng | popup   | vị trí     | bấm được    | tràn  |
+| ------- | ------- | ---------- | ----------- | ----- |
+| 360px   | 282×362 | (37, 172)  | có (BUTTON) | không |
+| 768px   | 294×374 | (385, 162) | có (BUTTON) | không |
+| 1200px  | 294×374 | (385, 227) | có (BUTTON) | không |
+
+### Trong modal (khối sẵn có ở `/modal`)
+
+| bề rộng | popup   | `closest('ol-modal')` | bấm được | tràn  |
+| ------- | ------- | --------------------- | -------- | ----- |
+| 360px   | 282×362 | null                  | có       | không |
+| 768px   | 294×374 | null                  | có       | không |
+| 1200px  | 294×374 | null                  | có       | không |
+
+Popup thoát ra `div.ol-overlay-container` ở cả ba bề rộng, không phần tử nào
+còn nằm trong `ol-modal`. **Không tái hiện được lỗi người dùng mô tả** — giống
+kết luận §1. Nếu còn gặp, cần thêm: trang nào, thao tác trước đó, cỡ màn hình.
+
+Ngữ cảnh **drawer** vẫn chưa dựng được — chưa có khối demo nào đặt datepicker
+trong `ol-drawer`.
