@@ -1,7 +1,9 @@
 # BUG-023 — Mã mẫu không mô tả đúng demo đang hiển thị
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** (đã in `location.port` mọi phép đo).
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Có guard `npm run check:ma-mau`, đang ĐẠT.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** (đã in `location.port` mọi phép đo).
 
 Tiếp BUG-022. BUG-022 đếm ví dụ **thiếu** `tsCode`; tài liệu này soi ví dụ **có
 đủ mã nhưng mã đó không khớp với thứ đang render** — nguy hiểm hơn, vì trang

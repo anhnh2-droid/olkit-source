@@ -36,10 +36,10 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
               <tr
                 class="border-b border-default text-xs uppercase tracking-wider text-body-subtle bg-neutral-secondary"
               >
-                <th class="p-3">Token Name</th>
-                <th class="p-3">CSS Variable</th>
-                <th class="p-3">Pixel / Rem</th>
-                <th class="p-3">Visual Preview</th>
+                <th scope="col" class="p-3">Token Name</th>
+                <th scope="col" class="p-3">CSS Variable</th>
+                <th scope="col" class="p-3">Pixel / Rem</th>
+                <th scope="col" class="p-3">Visual Preview</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-default">

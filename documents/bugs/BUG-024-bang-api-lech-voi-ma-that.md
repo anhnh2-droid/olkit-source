@@ -1,7 +1,9 @@
 # BUG-024 — Bảng API lệch với mã thật · `headingLevel` gắn nhầm component
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Nhánh `docs/bug-plan`.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Có guard `npm run check:bang-api` và `check:api`, cả hai đang ĐẠT.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Nhánh `docs/bug-plan`.
 
 Quét **94** thẻ `<app-doc-api-table>` trên 51 trang, so tên thuộc tính trong
 bảng với `input()`/`model()`/`output()` thật của component.

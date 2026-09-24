@@ -245,7 +245,7 @@ export class TableDocComponent {
    * hứa "Hỗ trợ sorting". Người dùng chuột bấm tưởng hỏng, người dùng bàn
    * phím không biết có tồn tại (BUG-028 §3).
    *
-   * `ol-table` là KHUNG — `<thead>`/`<th>` do nơi gọi viết, nên sắp xếp làm
+   * `ol-table` là KHUNG — `<thead>`/`<th scope="col">` do nơi gọi viết, nên sắp xếp làm
    * ở đây là đúng vai, không phải thiếu tính năng của thư viện.
    */
   readonly sortColumn = signal<SortColumn | null>(null);
@@ -765,12 +765,12 @@ export class InteractiveTableComponent {
     <table class="w-full text-left border-collapse text-xs text-body">
       <thead class="bg-neutral-tertiary/80 font-bold uppercase text-2xs text-body border-b border-default">
         <tr>
-          <th class="py-3 px-4">Mã số</th>
-          <th class="py-3 px-4">Tên bài thi</th>
-          <th class="py-3 px-4 text-center">Số câu</th>
-          <th class="py-3 px-4 text-center">Thời gian</th>
-          <th class="py-3 px-4">Khối lớp</th>
-          <th class="py-3 px-4 text-right">Lượt thi</th>
+          <th scope="col" class="py-3 px-4">Mã số</th>
+          <th scope="col" class="py-3 px-4">Tên bài thi</th>
+          <th scope="col" class="py-3 px-4 text-center">Số câu</th>
+          <th scope="col" class="py-3 px-4 text-center">Thời gian</th>
+          <th scope="col" class="py-3 px-4">Khối lớp</th>
+          <th scope="col" class="py-3 px-4 text-right">Lượt thi</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-default">
@@ -828,11 +828,11 @@ export class StripedTableComponent {
     <table class="w-full text-left border-collapse text-xs text-body">
       <thead class="bg-neutral-secondary/80 font-bold uppercase text-2xs text-body-subtle border-b border-default">
         <tr>
-          <th class="py-3 px-4">Thí sinh</th>
-          <th class="py-3 px-4 text-center">Điểm A00</th>
-          <th class="py-3 px-4">Tiến độ ôn tập</th>
-          <th class="py-3 px-4">Đánh giá</th>
-          <th class="py-3 px-4 text-right">Xếp loại</th>
+          <th scope="col" class="py-3 px-4">Thí sinh</th>
+          <th scope="col" class="py-3 px-4 text-center">Điểm A00</th>
+          <th scope="col" class="py-3 px-4">Tiến độ ôn tập</th>
+          <th scope="col" class="py-3 px-4">Đánh giá</th>
+          <th scope="col" class="py-3 px-4 text-right">Xếp loại</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-default">

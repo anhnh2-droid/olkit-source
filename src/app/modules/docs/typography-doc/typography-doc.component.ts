@@ -73,10 +73,10 @@ interface TypeScaleItem {
               <tr
                 class="border-b border-default text-xs uppercase tracking-wider text-body-subtle bg-neutral-secondary"
               >
-                <th class="p-3">Level / Class</th>
-                <th class="p-3">Size / Line-height</th>
-                <th class="p-3">Usage</th>
-                <th class="p-3">Preview Sample</th>
+                <th scope="col" class="p-3">Level / Class</th>
+                <th scope="col" class="p-3">Size / Line-height</th>
+                <th scope="col" class="p-3">Usage</th>
+                <th scope="col" class="p-3">Preview Sample</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-default">

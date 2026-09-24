@@ -1,8 +1,10 @@
 # BUG-030 — Control không có tên cho trợ năng: `ol-select` 32/32 · `ol-carousel` 9/16
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900.
-**Lỗi thư viện.** Ảnh hưởng mọi consumer.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Có spec `form-family-a11y-name.spec.ts` gác tên trợ năng cho cả họ form.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900.
+> **Lỗi thư viện.** Ảnh hưởng mọi consumer.
 
 Phát hiện bằng **cây trợ năng** (`agent-browser snapshot -i`), không phải quét
 thuộc tính — cách quét cũ bỏ sót vì `label[for]` _có mặt_ trong HTML.

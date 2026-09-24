@@ -54,9 +54,9 @@ export class MyKbdComponent {}`;
   <table class="w-full text-xs text-left border border-default rounded-md">
     <thead class="bg-neutral-secondary text-body font-semibold">
       <tr>
-        <th class="p-3 border-b border-default">Hành động</th>
-        <th class="p-3 border-b border-default">Phím tắt</th>
-        <th class="p-3 border-b border-default">Mô tả</th>
+        <th scope="col" class="p-3 border-b border-default">Hành động</th>
+        <th scope="col" class="p-3 border-b border-default">Phím tắt</th>
+        <th scope="col" class="p-3 border-b border-default">Mô tả</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-default">

@@ -1,8 +1,10 @@
 # BUG-031 — Thêm 4 nhóm control không có tên: `ol-timepicker` · `ol-checkbox-radio-form` · `ol-tree-node` · toggle
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** bằng **cây trợ năng**.
-Tiếp [BUG-030], cùng phương pháp, quét thêm 9 trang.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Cùng spec với BUG-030; `ol-select` tự sinh id khi nơi gọi không truyền.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** bằng **cây trợ năng**.
+> Tiếp [BUG-030], cùng phương pháp, quét thêm 9 trang.
 
 ---
 

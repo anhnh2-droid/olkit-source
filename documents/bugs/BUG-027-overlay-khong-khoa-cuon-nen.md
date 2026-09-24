@@ -1,8 +1,10 @@
 # BUG-027 — Mở modal/drawer/command: **nền vẫn cuộn được**
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900.
-**Lỗi thư viện.** Ảnh hưởng mọi consumer dùng `@edmicro/olkit`.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — `FocusTrapService` đã có `lockScroll()` / `unlockScroll()` gọi đúng cặp, kể cả nhánh `onDestroy`.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900.
+> **Lỗi thư viện.** Ảnh hưởng mọi consumer dùng `@edmicro/olkit`.
 
 |             |                                                                    |
 | ----------- | ------------------------------------------------------------------ |

@@ -1,7 +1,9 @@
 # BUG-028 — Bảng: thiếu `scope`/tên · icon sắp xếp **giả**, bấm không có gì
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900, trang `/table`.
+Trạng thái: ✅ **ĐÃ SỬA HẾT** (2026-09-24) — Mục 3 (sort giả) đã sửa từ trước — spec `table-sort.spec.ts` 8/8 xanh. Mục 1-2 (`scope`) sửa 2026-09-24: thêm `scope="col"` cho **34 thẻ `<th>`** trên 7 file, nay 64/64 có scope. Mục `caption` đo lại thì **2/2 demo `<ol-table>` đã có** — con số "0/7" trong tài liệu đếm nhầm cả `ol-table-row` và `ol-table-loading`. Thêm guard `npm run check:th-scope` (mẫu thử 6/6, tiêm lỗi bắt đúng dòng).
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, viewport 1280×900, trang `/table`.
 
 Hai việc khác nhau, gom một tài liệu vì cùng ở trang bảng:
 

@@ -1,8 +1,10 @@
 # BUG-026 — `ol-tabs` chế độ `mobile`: `role="tabpanel"` mồ côi, `aria-labelledby` trỏ tab đã bị xoá
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, trang `/tabs`.
-**Lỗi trong thư viện**, cùng họ với [BUG-025].
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Có spec `tabs-mobile-panel-role.spec.ts`, chạy 7/7 xanh — `role="tabpanel"` chỉ sinh khi hàng tab thật sự tồn tại.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, trang `/tabs`.
+> **Lỗi trong thư viện**, cùng họ với [BUG-025].
 
 |            |                                                                                                                                              |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |

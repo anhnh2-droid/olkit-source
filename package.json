@@ -13,6 +13,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test olkit",
     "check:tokens": "node scripts/check-tokens.js",
+    "check:th-scope": "node scripts/check-th-scope.js",
     "check:tokens:docs": "node scripts/check-tokens-docs.js",
     "check:api": "node scripts/check-docs-api.js",
     "check:icons": "node scripts/check-icons.js",

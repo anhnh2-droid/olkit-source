@@ -39,11 +39,11 @@ import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.componen
               <tr
                 class="border-b border-default text-xs uppercase tracking-wider text-body-subtle bg-neutral-secondary"
               >
-                <th class="p-3">Breakpoint</th>
-                <th class="p-3">Min Width</th>
-                <th class="p-3">Columns</th>
-                <th class="p-3">Margin</th>
-                <th class="p-3">Gutter</th>
+                <th scope="col" class="p-3">Breakpoint</th>
+                <th scope="col" class="p-3">Min Width</th>
+                <th scope="col" class="p-3">Columns</th>
+                <th scope="col" class="p-3">Margin</th>
+                <th scope="col" class="p-3">Gutter</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-default">

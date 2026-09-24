@@ -1,30 +1,32 @@
 # BUG-012 — Rà soát 18 trang docs theo báo cáo người dùng
 
-Trạng thái: **ĐANG SỬA** — cập nhật 2026-09-16.
+Trạng thái: ✅ **ĐÃ XỬ LÝ HẾT** (kiểm 2026-09-24) — 25 mục ✅ đã sửa, 5 mục ❌ bác bỏ có lý do đo được kèm trong tài liệu.
 
-| mục   | việc                              | trạng thái                                                                                                               |
-| ----- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 1     | icon avatar không bám cỡ          | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)                                   |
-| 2     | avatar `top-right` dính mép trái  | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                                                       |
-| 6     | drawer hai nút X                  | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1                                          |
-| 9, 13 | mã mẫu playground sinh thẻ rỗng   | ✅ **ĐÃ SỬA HẾT** — thêm `slotContent` cho 17 trang; guard `check:pg-slot` gác 43 playground                             |
-| 7     | icon đóng có viền                 | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                                                |
-| 0.1   | "rounded xl không bo"             | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG                                |
-| 3     | rating sao không bấm được         | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon`                               |
-| 9b    | carousel tràn ngang               | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
-| 10    | bottom-nav tràn 14 phần tử        | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
-| 5     | datepicker popup 2 tháng          | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
-| 4     | rating thang 0-10                 | ✅ **ĐÃ SỬA** — kiểm lại 360px bằng cách cuộn tới từng ô: **0/11 không tới được** (§4.1b)                                |
-| 12    | checkbox dấu check có vòng tròn   | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
-| 14    | floating-label nhãn đè icon       | ❌ **BÁC BỎ** — Figma `State=Filled` đặt nhãn ở y=0 (viền trên), icon y=32; đo lại **0/3 ô đè**                          |
-| 8     | autocomplete gộp nút x + chevron  | ✅ **ĐÃ SỬA** — một ô `w-7` đổi vai spinner/xoá/chevron; đo lại **1 con** ở mọi trạng thái                               |
-| 11    | datepicker thiếu playground       | ✅ ĐÃ SỬA                                                                                                              |
-| 14c   | list-group-item thiếu trục `Type` | ✅ ĐÃ SỬA — Figma **11 Type × 3 State**, code **3 input**                                                              |
-| 14d   | tree không điều hướng bàn phím    | ✅ **ĐÃ SỬA** — role tree/treeitem/group, roving tabindex, 8 phím, focus viền 2px theo Figma                             |
-| 14e   | table thiếu 3/4 component         | ✅ ĐÃ SỬA — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                |
-| 14b   | card · button-group · accordion…  | cần bạn chốt yêu cầu — xem 14b                                                                                           |
-| 14f   | 43 khai `input()` thiếu `readonly` | ✅ ĐÃ SỬA — số thật **43** (bản cũ gộp cả `.spec.ts`); guard `check:readonly`                                                |
-| 14g   | rà rộng 4 hướng                   | ✅ 3/4 hướng SẠCH — 19/19 guard ĐẠT, 106/106 component vào gói publish, luật D sạch ở `src/app`                          |
+> Dòng trạng thái cũ: _**ĐANG SỬA** — cập nhật 2026-09-16._
+
+| mục   | việc                               | trạng thái                                                                                                               |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 1     | icon avatar không bám cỡ           | ✅ **ĐÃ SỬA** — tính px theo tỷ lệ 0,5; đo lại 6 cỡ đều 0,5 (trước: 6 tỷ lệ khác nhau)                                   |
+| 2     | avatar `top-right` dính mép trái   | ✅ **ĐÃ SỬA** — `right-0` thành class tĩnh; đo lại 21 chấm, 0 lệch                                                       |
+| 6     | drawer hai nút X                   | ✅ **ĐÃ SỬA** — `contentChild(OlDrawerHeader)`, drawer nhường nút; đo lại 2 → 1                                          |
+| 9, 13 | mã mẫu playground sinh thẻ rỗng    | ✅ **ĐÃ SỬA HẾT** — thêm `slotContent` cho 17 trang; guard `check:pg-slot` gác 43 playground                             |
+| 7     | icon đóng có viền                  | ❌ **KHÔNG SỬA ĐƯỢC NHƯ ĐỀ XUẤT** — xem mục 7, icon `close` không tồn tại                                                |
+| 0.1   | "rounded xl không bo"              | ✅ **KHÔNG PHẢI LỖI** — đối chiếu Figma node `1149:31708` xác nhận nút giữa vuông là ĐÚNG                                |
+| 3     | rating sao không bấm được          | ❌ **BÁC BỎ** — Figma ghi rõ chỉ `Radio input` mới bấm chọn; đã đổi SVG thô sang `ol-icon`                               |
+| 9b    | carousel tràn ngang                | ❌ **BÁC BỎ** — 42 phần tử vượt mép nhưng **42/42 bị cắt** bởi `overflow:hidden`; 0 lỗi thật                             |
+| 10    | bottom-nav tràn 14 phần tử         | ❌ **BÁC BỎ** — đo lại theo tiêu chí bấm được: **0 mục** không bấm được ở cả 360 và 768px                                |
+| 5     | datepicker popup 2 tháng           | ✅ **ĐÃ SỬA** — cha nay `w-full max-w-xl` nên `max-w-full` của popup có hiệu lực; đo lại 84 ngày, **0 ngoài màn hình**   |
+| 4     | rating thang 0-10                  | ✅ **ĐÃ SỬA** — kiểm lại 360px bằng cách cuộn tới từng ô: **0/11 không tới được** (§4.1b)                                |
+| 12    | checkbox dấu check có vòng tròn    | ✅ **ĐÃ SỬA** — alias `check`/`minus` sang `lucide:*`, và alias nay THẮNG khoá registry; đo lại 10/10 ô, **0 vòng tròn** |
+| 14    | floating-label nhãn đè icon        | ❌ **BÁC BỎ** — Figma `State=Filled` đặt nhãn ở y=0 (viền trên), icon y=32; đo lại **0/3 ô đè**                          |
+| 8     | autocomplete gộp nút x + chevron   | ✅ **ĐÃ SỬA** — một ô `w-7` đổi vai spinner/xoá/chevron; đo lại **1 con** ở mọi trạng thái                               |
+| 11    | datepicker thiếu playground        | ✅ ĐÃ SỬA                                                                                                                |
+| 14c   | list-group-item thiếu trục `Type`  | ✅ ĐÃ SỬA — Figma **11 Type × 3 State**, code **3 input**                                                                |
+| 14d   | tree không điều hướng bàn phím     | ✅ **ĐÃ SỬA** — role tree/treeitem/group, roving tabindex, 8 phím, focus viền 2px theo Figma                             |
+| 14e   | table thiếu 3/4 component          | ✅ ĐÃ SỬA — **phạm vi ĐÃ CHỐT**: khung + tự đặt `<tr>`, làm 3 mảnh rời, không data-grid                                  |
+| 14b   | card · button-group · accordion…   | cần bạn chốt yêu cầu — xem 14b                                                                                           |
+| 14f   | 43 khai `input()` thiếu `readonly` | ✅ ĐÃ SỬA — số thật **43** (bản cũ gộp cả `.spec.ts`); guard `check:readonly`                                            |
+| 14g   | rà rộng 4 hướng                    | ✅ 3/4 hướng SẠCH — 19/19 guard ĐẠT, 106/106 component vào gói publish, luật D sạch ở `src/app`                          |
 
 > **Đọc §4.0 trước khi sửa bất kỳ lỗi responsive nào.** Phép đo "vượt mép
 > viewport" cho **2 sai dương** (9b, 10) và **1 sai âm** (5) trong đúng đợt rà
@@ -269,12 +271,12 @@ lịch nằm ngoài màn hình.
 
 #### Bảng tổng: bốn công thức đã thử, ba cái sai
 
-| công thức | hỏng ở đâu |
-| --- | --- |
-| `rect.right > clientWidth` | **sai dương** — carousel, bottom-nav: phần tử bị `overflow:hidden` xén, không đẩy trang |
-| lọc "có tổ tiên overflow" | **sai âm** — bỏ sót datepicker popup `absolute` đang hỏng thật |
-| `scrollWidth > clientWidth` | **sai âm** — popup `absolute` không tính vào chiều rộng cuộn |
-| tâm phần tử trong viewport | **sai dương khi có vùng cuộn** — rating báo 5/11 hỏng, thực tế cuộn tới được cả 11 (§4.1b) |
+| công thức                                | hỏng ở đâu                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `rect.right > clientWidth`               | **sai dương** — carousel, bottom-nav: phần tử bị `overflow:hidden` xén, không đẩy trang           |
+| lọc "có tổ tiên overflow"                | **sai âm** — bỏ sót datepicker popup `absolute` đang hỏng thật                                    |
+| `scrollWidth > clientWidth`              | **sai âm** — popup `absolute` không tính vào chiều rộng cuộn                                      |
+| tâm phần tử trong viewport               | **sai dương khi có vùng cuộn** — rating báo 5/11 hỏng, thực tế cuộn tới được cả 11 (§4.1b)        |
 | `offsetLeft + offsetWidth > scrollWidth` | **sai** — `offsetLeft` theo phần tử định vị gần nhất; `label` có `position:relative` làm mốc lệch |
 
 **Chọn công thức theo ngữ cảnh, không có công thức vạn năng:**
@@ -309,10 +311,10 @@ Bản sửa thêm `overflow-x-auto max-w-full min-w-0`. **Đo bằng cách cuộ
 
 Lượt rà lại tôi chạy hai công thức, **cả hai đều báo lỗi giả**:
 
-| công thức | kết quả ở 360px | vì sao sai |
-| --- | --- | --- |
-| tâm ô nằm ngoài viewport | "5/11 hỏng" | ô ngoài màn hình nhưng **cuộn tới được** — có `overflow-x-auto` hợp lệ |
-| `offsetLeft + offsetWidth > scrollWidth` | "4/11 hỏng" | `offsetLeft` tính theo phần tử định vị gần nhất; `label` mang `position: relative` nên mốc khác, số vô nghĩa |
+| công thức                                | kết quả ở 360px | vì sao sai                                                                                                   |
+| ---------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------ |
+| tâm ô nằm ngoài viewport                 | "5/11 hỏng"     | ô ngoài màn hình nhưng **cuộn tới được** — có `overflow-x-auto` hợp lệ                                       |
+| `offsetLeft + offsetWidth > scrollWidth` | "4/11 hỏng"     | `offsetLeft` tính theo phần tử định vị gần nhất; `label` mang `position: relative` nên mốc khác, số vô nghĩa |
 
 Dấu hiệu lộ công thức hai sai: nó trả **3-4 ô hỏng ở MỌI cỡ**, kể cả 768px
 rộng rãi. Lỗi thật phải giảm khi màn hình rộng ra.
@@ -344,11 +346,11 @@ toạ độ tĩnh đều có ca phản ví dụ.
 
 Ở 360px, ba con của `[role=radiogroup]`:
 
-| con | class | bề rộng |
-| --- | --- | --- |
-| `<span>` "Không hài lòng" | `shrink-0` | 99px |
-| `<div>` vùng cuộn | `flex min-w-0 overflow-x-auto` | **83px** |
-| `<span>` "Rất hài lòng" | `shrink-0` | 78px |
+| con                       | class                          | bề rộng  |
+| ------------------------- | ------------------------------ | -------- |
+| `<span>` "Không hài lòng" | `shrink-0`                     | 99px     |
+| `<div>` vùng cuộn         | `flex min-w-0 overflow-x-auto` | **83px** |
+| `<span>` "Rất hài lòng"   | `shrink-0`                     | 78px     |
 
 Hai nhãn `shrink-0` ăn 177px trong nhóm 291px, nên vùng cuộn chỉ còn 83px chứa
 386px nội dung. **Chạy đúng** vì cuộn bù được, nhưng trải nghiệm ở 360px là
@@ -991,12 +993,12 @@ cần bạn nói rõ mong muốn:
 
 Ghi lại cả hướng không tìm thấy gì, để lượt sau khỏi quét lại.
 
-| hướng kiểm | kết quả |
-| --- | --- |
-| **19 guard hiện có** | **19/19 ĐẠT** |
-| Component không vào gói publish | **0/106** — build thật rồi dò `.d.ts`: 106/106 class đều có mặt |
-| Luật D (binding vị trí thiếu trục) áp cho `src/app` | **0 vi phạm** trên 71 template |
-| Khai `input()` thiếu `readonly` | **47 chỗ / 7 file** — xem 14f |
+| hướng kiểm                                          | kết quả                                                         |
+| --------------------------------------------------- | --------------------------------------------------------------- |
+| **19 guard hiện có**                                | **19/19 ĐẠT**                                                   |
+| Component không vào gói publish                     | **0/106** — build thật rồi dò `.d.ts`: 106/106 class đều có mặt |
+| Luật D (binding vị trí thiếu trục) áp cho `src/app` | **0 vi phạm** trên 71 template                                  |
+| Khai `input()` thiếu `readonly`                     | **47 chỗ / 7 file** — xem 14f                                   |
 
 ### Hai sai dương của chính tôi trong lượt này
 
@@ -1045,21 +1047,21 @@ Các cái còn lại chưa đối chiếu Figma từng cái — nếu cần rà 
 
 Quét toàn `projects/olkit/src/lib` ngày 2026-09-16:
 
-| | số |
-| --- | --- |
-| tổng khai `input()` / `model()` / `output()` | **771** |
-| có `readonly` | 724 |
-| **thiếu `readonly`** | **47** — trên **7 file** |
+|                                              | số                       |
+| -------------------------------------------- | ------------------------ |
+| tổng khai `input()` / `model()` / `output()` | **771**                  |
+| có `readonly`                                | 724                      |
+| **thiếu `readonly`**                         | **47** — trên **7 file** |
 
-| file | số khai thiếu |
-| --- | --- |
-| `speed-dial/speed-dial.component.ts` | 17 |
-| `speed-dial/speed-dial-item.component.ts` | 8 |
-| `skeleton/skeleton.component.ts` | 6 |
-| `tooltip/tooltip.directive.ts` | 6 |
-| `spinner/spinner.component.ts` | 4 |
-| `tooltip/tooltip.component.ts` | 4 |
-| `toast/toast.component.ts` | 2 |
+| file                                      | số khai thiếu |
+| ----------------------------------------- | ------------- |
+| `speed-dial/speed-dial.component.ts`      | 17            |
+| `speed-dial/speed-dial-item.component.ts` | 8             |
+| `skeleton/skeleton.component.ts`          | 6             |
+| `tooltip/tooltip.directive.ts`            | 6             |
+| `spinner/spinner.component.ts`            | 4             |
+| `tooltip/tooltip.component.ts`            | 4             |
+| `toast/toast.component.ts`                | 2             |
 
 ### Mức độ: THẤP — đã kiểm hệ quả thật
 

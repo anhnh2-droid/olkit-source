@@ -1,7 +1,15 @@
 # BUG-007 — Đồng bộ toàn app theo olkit: icon check tàng hình · carousel không chạy · màu thô 2.700+ lượt
 
-Trạng thái: **năm trong sáu mục ĐÃ ĐÓNG**; còn lại phần docs của §3
-(thẻ HTML thô), xem bảng cập nhật trong chính §3.
+Trạng thái: ✅ **ĐÃ ĐÓNG CẢ SÁU MỤC** (kiểm 2026-09-24).
+
+§3 phần docs: `check:tokens:docs` **ĐẠT** — màu thô còn **121 lượt / 16 nhóm**
+(tài liệu ghi 491 lượt lúc đo lần đầu). 173 thẻ `<button>` thô còn lại trong
+`.html` là các ca đã quyết định **GIỮ** có lý do ghi từng ca ở bảng cuối §3 —
+chúng đang trưng bày chính hình dạng đó (mô hình thanh điều hướng, input-group
+ghép liền, nút minh hoạ tooltip). Không phải nợ máy móc, không có gì để làm
+tiếp trừ khi thiết kế đổi ý.
+
+> Dòng trạng thái cũ: _**năm trong sáu mục ĐÃ ĐÓNG**; còn lại phần docs của §3 (thẻ HTML thô), xem bảng cập nhật trong chính §3._
 
 Kiểm lại ngày 2026-09-15 bằng đo thật, không đọc nhãn:
 §1 đo /stepper — 20 icon `check`, tương phản thấp nhất **9,06** (chuẩn 3,0),

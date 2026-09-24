@@ -1,8 +1,10 @@
 # BUG-022 — Docs còn 210 thẻ thô thay vì component lib · 27 mã mẫu thiếu TypeScript
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** (đã in `location.port` mọi phép đo),
-viewport mặc định, theme mặc định.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Không còn `<button>` thô mang class `bg-brand`/`px-4 py-2` trong docs.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200** (đã in `location.port` mọi phép đo),
+> viewport mặc định, theme mặc định.
 
 Hai việc người dùng yêu cầu, đo riêng:
 

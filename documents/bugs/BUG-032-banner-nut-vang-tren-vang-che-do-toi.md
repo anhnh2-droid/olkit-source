@@ -1,8 +1,10 @@
 # BUG-032 — `ol-banner`: nút "Gia hạn ngay" tương phản **1.67** ở chế độ tối
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · **cổng 4200**, viewport 1280×900, theme mặc định.
-**Lỗi thư viện.** Chỉ hỏng ở **chế độ tối**; sáng vẫn đúng.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Banner `type="warning"` đã đổi sang token ngữ nghĩa — xem chú thích trong `banner.component.spec.ts` dòng 407-413.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · **cổng 4200**, viewport 1280×900, theme mặc định.
+> **Lỗi thư viện.** Chỉ hỏng ở **chế độ tối**; sáng vẫn đúng.
 
 ---
 

@@ -1,8 +1,10 @@
 # BUG-025 — `ol-range` chế độ `dualRange`: hai tay trượt KHÔNG có tên cho trợ năng
 
-Trạng thái: **CHƯA SỬA** — tài liệu nghiên cứu.
-Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, trang `/range-slider`.
-Đây là **lỗi trong thư viện**, không phải lỗi trang tài liệu.
+Trạng thái: ✅ **ĐÃ SỬA** (kiểm 2026-09-24) — Hai thumb đã có `[attr.aria-label]` riêng (`minThumbLabel()` / `maxThumbLabel()`), và có spec `dual-range-a11y.spec.ts`.
+
+> Dòng trạng thái cũ: _**CHƯA SỬA** — tài liệu nghiên cứu._
+> Ngày ghi: 2026-09-21 · Đo ở **cổng 4200**, trang `/range-slider`.
+> Đây là **lỗi trong thư viện**, không phải lỗi trang tài liệu.
 
 |            |                                                                                       |
 | ---------- | ------------------------------------------------------------------------------------- |
