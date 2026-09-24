@@ -9,10 +9,24 @@ import { OlIconShape } from '../icon-shape/icon-shape.component';
  * Component lo phần khung dùng chung; nội dung giàu hơn lắp qua <ng-content>.
  */
 /*
- * GHÉP VỚI `ol-modal`: phần đầu của `ol-modal` nằm trong `@if (title() ||
- * dismissible())`, nên muốn dùng component này thì phải TẮT nó đi —
- * `title=""` kèm `[dismissible]="false"` — rồi lắp vào `<ng-content />` trần
- * của phần thân. Để nguyên `title` là lồng hai khung `p-5 border-b`.
+ * GHÉP VỚI `ol-modal`: lắp thẳng vào, KHÔNG phải tắt gì cả.
+ *
+ * `ol-modal` dùng `contentChild(OlModalHeader)` để tự nhận ra có header lồng
+ * vào rồi thôi không dựng phần đầu mặc định (xem `showDefaultHeader`).
+ *
+ * ```html
+ * <ol-modal [(isOpen)]="open">
+ *   <ol-modal-header heading="Tiêu đề" (closeClick)="open.set(false)" />
+ *   …nội dung…
+ * </ol-modal>
+ * ```
+ *
+ * Trước đây phải tự tắt bằng `title=""` kèm `[dismissible]="false"`, quên một
+ * trong hai là lồng HAI khung header chồng nhau và nút đóng hiện hai lần —
+ * build vẫn xanh nên chỉ nhìn mới thấy.
+ *
+ * Nút đóng: header này có `closeClick` riêng, người dùng tự nối. `ol-modal`
+ * không chen nút vào header lồng ngoài.
  */
 @Component({
   selector: 'ol-modal-header',

@@ -16,7 +16,12 @@
       <div
         class="relative bg-neutral-primary rounded-md shadow-2xl border border-default overflow-hidden"
       >
-        @if (title() || dismissible()) {
+        <!--
+          Phần đầu MẶC ĐỊNH — chỉ dựng khi người dùng KHÔNG tự lắp
+          `<ol-modal-header>`. Xem `showDefaultHeader` trong `.ts`: lắp cả hai
+          là hai khung `p-3` chồng nhau và nút đóng hiện hai lần.
+        -->
+        @if (showDefaultHeader()) {
           <div class="flex items-center justify-between p-3">
             @switch (headingLevel()) {
               @case (1) {

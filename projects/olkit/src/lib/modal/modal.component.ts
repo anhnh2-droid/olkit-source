@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  contentChild,
   Component,
   DestroyRef,
   ElementRef,
@@ -14,6 +15,11 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
+/**
+ * Chỉ dùng làm KHOÁ cho `contentChild`, không đưa vào `imports` của component.
+ * `modal-header` không import ngược lại `modal` nên không có vòng lặp.
+ */
+import { OlModalHeader } from './modal-header.component';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
 import { OlOverlayContainer } from '../shared/services/overlay-container.service';
@@ -67,6 +73,29 @@ export class OlModal {
   readonly title = input<string>('');
   readonly size = input<ModalSize>('base');
   readonly dismissible = input<boolean>(true);
+
+  /**
+   * Có `<ol-modal-header>` lồng bên trong không.
+   *
+   * Dùng để KHÔNG dựng phần đầu mặc định khi người dùng đã tự lắp header
+   * riêng. Trước đây phải tắt tay bằng `title=""` kèm `[dismissible]="false"`
+   * — quên một trong hai là lồng HAI khung header chồng nhau, mà build vẫn
+   * xanh nên chỉ nhìn mới thấy.
+   *
+   * `descendants: false` để chỉ bắt header là CON TRỰC TIẾP. Một `ol-modal`
+   * lồng trong nội dung của modal này thì header của nó không tính.
+   */
+  private readonly projectedHeader = contentChild(OlModalHeader, { descendants: false });
+
+  /**
+   * Có dựng phần đầu mặc định không.
+   *
+   * Người dùng lắp `ol-modal-header` riêng thì thôi — nếu không sẽ có hai
+   * khung `p-3` chồng nhau, nút đóng hiện hai lần.
+   */
+  protected readonly showDefaultHeader = computed(
+    () => !this.projectedHeader() && (this.title() !== '' || this.dismissible()),
+  );
   readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');
 
