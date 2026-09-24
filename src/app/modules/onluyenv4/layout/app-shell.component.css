@@ -33,7 +33,19 @@
   z-index: 0;
   background-image: url('/assets/images/onluyenv4/pattern-tile.svg');
   background-repeat: repeat;
-  background-size: 403px 460px;
+  background-size: 760px 760px;
+  /*
+   * Độ đậm đặt Ở ĐÂY, không ghim vào file SVG.
+   *
+   * Chỉnh một số ở một chỗ dễ hơn sửa 12 thuộc tính `stroke-opacity` rải rác
+   * trong SVG.
+   *
+   * Anh Vinh xem bản đầu (0,07 trên ô 403×460, SÁU icon dày) và yêu cầu nhạt
+   * hơn. Chụp so ba mức trên cùng khung 1600×1000: 0,04 gần như mất hẳn hoạ
+   * tiết, 0,08 vẫn còn nặng. Chốt 0,06 — nhạt hơn bản cũ mà vẫn nhìn ra, nhất
+   * là khi ô lặp nay thưa gấp ba.
+   */
+  opacity: 0.06;
   /* `pointer-events: none` bắt buộc: `fixed inset-0` phủ kín màn, thiếu dòng
      này thì không bấm được gì trên trang. */
   pointer-events: none;
@@ -62,10 +74,14 @@
 /**
  * Chế độ tối: hoạ tiết mờ hơn nữa.
  *
- * Icon vẽ bằng `#2684FC` ở opacity 0,07 — trên nền sáng là vừa phải, trên nền
- * `#030712` của chế độ tối thì xanh nổi lên rõ hơn hẳn vì tương phản với nền
- * tối lớn hơn. Giảm còn 40% để giữ đúng mức "thoáng qua mới thấy".
+ * Icon vẽ bằng `#2684FC` — trên nền `#030712` của chế độ tối thì xanh nổi lên
+ * rõ hơn hẳn vì tương phản với nền lớn hơn, nên phải giảm.
+ *
+ * SỐ TUYỆT ĐỐI, không phải tỉ lệ. Bản trước ghi `opacity: 0.4` kèm chú thích
+ * "giảm còn 40%" — nhưng CSS THAY THẾ chứ không nhân. Đo ngày 2026-09-24:
+ * sáng 0,06 · tối 0,4, tức chế độ tối ĐẬM GẤP 6,7 LẦN, ngược hẳn ý đồ. Lỗi
+ * này có từ lúc viết (khi đó là 0,07 so 0,4 — gấp 5,7 lần) nhưng chưa ai đo.
  */
 :host-context(.dark) .onluyenv4-stage::before {
-  opacity: 0.4;
+  opacity: 0.035;
 }
