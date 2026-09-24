@@ -444,5 +444,23 @@ export class OlDatepicker implements ControlValueAccessor {
    */
   ngOnDestroy(): void {
     this.closePopup();
+
+    /**
+     * Gọi THẲNG `donDepPanel()`, không trông vào `effect`.
+     *
+     * Việc trả panel về chỗ cũ nằm trong `effect()` ở constructor. Angular
+     * DỪNG mọi effect của component ngay khi huỷ, nên `closePopup()` ở trên
+     * đặt `isOpen = false` mà effect không bao giờ chạy để dọn.
+     *
+     * Với `appendTo="body"` panel đã treo vào `.ol-overlay-container` — không
+     * còn là con của component — nên Angular xoá cây DOM của component mà panel
+     * VẪN Ở LẠI. Nó mất luôn liên kết với ô nhập nên Floating UI trả về toạ độ
+     * `(0, 0)`: popup nhảy lên góc trái trên màn hình và không cách nào đóng
+     * được vì component đã biến mất. Đúng hiện tượng anh Vinh mô tả.
+     *
+     * Chỉ "thỉnh thoảng" vì nó cần popup ĐANG MỞ lúc chuyển trang; đóng trước
+     * rồi mới chuyển thì effect đã kịp dọn.
+     */
+    this.donDepPanel();
   }
 }

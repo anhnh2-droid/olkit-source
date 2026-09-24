@@ -268,3 +268,86 @@ describe('OlBadge — bí danh theme không nuốt color', () => {
     expect(colorOf({ theme: 'gray' })).toBe('gray');
   });
 });
+
+/**
+ * `[bordered]="false"` — bỏ viền nhưng GIỮ nền và màu chữ.
+ *
+ * Khác `color="ghost"`: ghost bỏ cả nền lẫn viền và ép chữ về `text-heading`,
+ * tức nó là một MÀU. `bordered` là thuộc tính độc lập, dùng được với cả 12 màu.
+ *
+ * Spec khoá hai vế, vế thứ hai mới là phần dễ hỏng: bỏ viền mà mất luôn nền
+ * thì badge thành trong suốt, nhìn giống ghost và không ai phân biệt được.
+ */
+describe('ol-badge [bordered]', () => {
+  let fixture: ComponentFixture<OlBadge>;
+  let el: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [OlBadge] }).compileComponents();
+    fixture = TestBed.createComponent(OlBadge);
+    el = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  const badgeBox = () => el.querySelector('span, a') as HTMLElement;
+
+  const setInputs = (props: Record<string, unknown>) => {
+    for (const [k, v] of Object.entries(props)) fixture.componentRef.setInput(k, v);
+    fixture.detectChanges();
+  };
+
+  it('mặc định CÓ viền (đối chứng dương)', () => {
+    setInputs({ color: 'brand' });
+    const cls = badgeBox().className;
+    expect(cls).toContain('border-brand-subtle');
+    expect(cls).not.toContain('border-transparent');
+  });
+
+  it('bordered=false: bỏ class viền màu, thay bằng border-transparent', () => {
+    setInputs({ color: 'brand', bordered: false });
+    const cls = badgeBox().className;
+    expect(cls).not.toContain('border-brand-subtle');
+    expect(cls).toContain('border-transparent');
+  });
+
+  /**
+   * Vế quan trọng nhất: NỀN và CHỮ phải còn nguyên.
+   *
+   * Nếu chỉ kiểm "hết viền" thì một bản sửa kiểu `classes.length = 0` cũng
+   * làm test xanh, trong khi badge mất sạch màu.
+   */
+  it('bordered=false vẫn GIỮ nền và màu chữ của color', () => {
+    setInputs({ color: 'brand', bordered: false });
+    const cls = badgeBox().className;
+    expect(cls).toContain('bg-brand-softer');
+    expect(cls).toContain('text-fg-brand-strong');
+  });
+
+  it('giữ độ dày viền để không thấp hơn badge thường', () => {
+    setInputs({ color: 'danger', bordered: false });
+    // `border` (độ dày) còn, chỉ màu viền thành trong suốt.
+    expect(badgeBox().className.split(' ')).toContain('border');
+  });
+
+  it('dùng được với mọi màu, không chỉ một', () => {
+    for (const [mau, nen] of [
+      ['danger', 'bg-danger-soft'],
+      ['success', 'bg-success-soft'],
+      ['warning', 'bg-warning-soft'],
+    ] as const) {
+      setInputs({ color: mau, bordered: false });
+      const cls = badgeBox().className;
+      expect(cls).toContain(nen);
+      expect(cls).toContain('border-transparent');
+    }
+  });
+
+  /** Chỉ còn ĐÚNG MỘT class viền — hai cái thì trình duyệt tự chọn. */
+  it('không để lại hai class viền cùng lúc', () => {
+    setInputs({ color: 'success', bordered: false });
+    const viens = badgeBox()
+      .className.split(' ')
+      .filter((c) => c.startsWith('border-'));
+    expect(viens).toEqual(['border-transparent']);
+  });
+});

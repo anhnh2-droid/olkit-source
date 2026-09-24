@@ -116,6 +116,7 @@ export class BadgeDocComponent {
       default: 'default',
     },
     { name: 'rounded', type: 'boolean', value: false, default: false },
+    { name: 'bordered', type: 'boolean', value: true, default: true, hint: 'Bỏ viền, giữ màu' },
     { name: 'avatarText', type: 'text', value: '', default: '' },
     { name: 'secondaryText', type: 'text', value: '', default: '' },
     { name: 'loading', type: 'boolean', value: false, default: false },
@@ -235,6 +236,17 @@ export class RemovableBadgeDemoComponent {
         '(nền trong suốt, chữ text-heading). Kiểu còn nhận năm bí danh nữa — red→danger, ' +
         'green→success, yellow→warning, default→brand, dark→gray — nên 12 giá trị khai ' +
         'báo chỉ ra 7 màu phân biệt (đo DOM).',
+    },
+    {
+      name: 'bordered',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Có vẽ viền không. Tắt thì GIỮ nguyên nền và màu chữ của color — dùng được với ' +
+        'cả 12 giá trị màu. Khác color="ghost": ghost bỏ cả nền lẫn viền và ép chữ về ' +
+        'text-heading, tức nó là một màu, còn bordered là thuộc tính độc lập. Độ dày ' +
+        'viền vẫn giữ (đổi thành trong suốt) vì badge tính chiều cao theo hộp viền — bỏ ' +
+        'hẳn là badge thấp hơn badge thường đúng 2px khi đặt cạnh nhau.',
     },
     {
       name: 'size',

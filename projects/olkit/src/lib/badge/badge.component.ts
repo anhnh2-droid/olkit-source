@@ -68,6 +68,22 @@ export class OlBadge {
   readonly color = input<BadgeColor>('gray');
 
   /**
+   * Có vẽ viền không. Tắt thì giữ nguyên nền và màu chữ của `color`.
+   *
+   * Viền là thuộc tính ĐỘC LẬP với màu, nên tách thành input riêng thay vì
+   * thêm giá trị vào `BadgeColor`: làm thành màu thì muốn "brand không viền"
+   * và "danger không viền" phải nhân đôi cả bảng 12 màu thành 24.
+   *
+   * Khác `color="ghost"`: ghost bỏ CẢ nền lẫn viền và ép chữ về `text-heading`
+   * — nó là một màu. `[bordered]="false"` chỉ bỏ viền.
+   *
+   * Class `border` VẪN giữ (đổi thành `border-transparent`) chứ không bỏ hẳn:
+   * badge tính chiều cao theo hộp viền, bỏ đi là badge không viền thấp hơn
+   * badge thường đúng 2px khi đặt cạnh nhau. Cùng lý do với `ghost`.
+   */
+  readonly bordered = input<boolean>(true);
+
+  /**
    * @deprecated Dùng `color`.
    *
    * Bản cũ hoà giải hai input bằng cách SO VỚI GIÁ TRỊ MẶC ĐỊNH — `theme`
@@ -213,6 +229,22 @@ export class OlBadge {
         // Figma Theme=Gray: nền bg-neutral-secondary, viền border-default-medium
         classes.push('bg-neutral-secondary', 'border-default-medium', 'text-heading');
         break;
+    }
+
+    /*
+     * `[bordered]="false"` — bỏ viền, GIỮ nền và màu chữ.
+     *
+     * Phải LỌC class viền của màu ra rồi mới thêm `border-transparent`: hai
+     * class viền cùng lúc thì trình duyệt chọn theo thứ tự luật trong file CSS
+     * chứ không theo thứ tự đẩy vào mảng, nên kết quả đổi theo bản build.
+     *
+     * `border` (độ dày) vẫn giữ — xem chú thích ở input `bordered`.
+     */
+    if (!this.bordered()) {
+      for (let i = classes.length - 1; i >= 0; i--) {
+        if (classes[i].startsWith('border-')) classes.splice(i, 1);
+      }
+      classes.push('border-transparent');
     }
 
     return classes.join(' ');
