@@ -1,11 +1,29 @@
-<a
-  [routerLink]="routerLink() || undefined"
-  [routerLinkActive]="routerLinkActive()"
-  [routerLinkActiveOptions]="routerLinkActiveOptions()"
-  [href]="href() || undefined"
-  [class]="itemClasses()"
-  [attr.aria-disabled]="disabled()"
->
+<!--
+  BA NHÁNH, `routerLinkActive` CHỈ ở nhánh có `routerLink`.
+
+  Bản cũ dùng MỘT `<a>` mang cả `[routerLink]`, `[routerLinkActive]` và
+  `[class]="itemClasses()"`. Hai thứ sau cùng ghi vào thuộc tính `class`, và
+  `RouterLinkActive` ghi SAU nên nó thắng: chuỗi `'active …'` mà `itemClasses()`
+  thêm khi `[active]="true"` bị nuốt sạch.
+
+  Tách nhánh thôi KHÔNG đủ — nhánh `routerLink` vẫn có cả hai directive trên
+  cùng thẻ. Nên `routerLinkActive` chỉ gắn khi `active()` TẮT: đã ép active
+  bằng input thì không còn gì để directive tính, hai bên hết tranh nhau.
+
+  Hỏng im lặng — nền và chữ vẫn đúng (chúng nằm trong cùng chuỗi), chỉ riêng
+  chữ `active` mất. Hậu quả chỉ lộ ra khi rê chuột: đo /navbar 2026-09-24, mục
+  đang mở NHẠT ĐI (#e3eaff -> #f5f8ff) vì `not-[.active]:hover:bg-brand-softer`
+  vẫn áp dụng, còn `[&.active]:hover:bg-brand-medium` thì không. Sidebar cùng
+  bộ class nhưng ĐẬM LÊN đúng (#d2dcfa) vì nó đã tách nhánh từ trước.
+
+  Unit test KHÔNG bắt được: `provideRouter([])` không có route nào khớp nên
+  directive không chạm vào `class`, test xanh trong khi trình duyệt hỏng.
+
+  Nội dung gói trong `ng-template` và chiếu lại bằng `ngTemplateOutlet`: khai
+  nhiều `<ng-content>` không `select` — kể cả ở các nhánh loại trừ nhau —
+  thì Angular chỉ chiếu vào MỘT chỗ và thực tế mất ở mọi nhánh.
+-->
+<ng-template #itemContent>
   @if (icon()) {
     <ol-icon [name]="icon()!" size="sm" class="shrink-0"></ol-icon>
   }
@@ -13,4 +31,24 @@
     <span class="whitespace-nowrap">{{ label() }}</span>
   }
   <ng-content />
-</a>
+</ng-template>
+
+@if (routerLink()) {
+  <a
+    [routerLink]="routerLink()"
+    [routerLinkActive]="active() ? '' : routerLinkActive()"
+    [routerLinkActiveOptions]="routerLinkActiveOptions()"
+    [class]="itemClasses()"
+    [attr.aria-disabled]="disabled()"
+  >
+    <ng-container [ngTemplateOutlet]="itemContent" />
+  </a>
+} @else if (href()) {
+  <a [href]="href()" [class]="itemClasses()" [attr.aria-disabled]="disabled()">
+    <ng-container [ngTemplateOutlet]="itemContent" />
+  </a>
+} @else {
+  <a [class]="itemClasses()" [attr.aria-disabled]="disabled()">
+    <ng-container [ngTemplateOutlet]="itemContent" />
+  </a>
+}

@@ -8,10 +8,23 @@
 -->
 <ng-template #noiDungLong><ng-content /></ng-template>
 
+<!--
+  `routerLinkActive` chỉ gắn khi `active()` TẮT.
+
+  `RouterLinkActive` và `[class]="itemClasses()"` cùng ghi vào thuộc tính
+  `class`, directive ghi SAU nên nó thắng: kết hợp `routerLink` + `[active]`
+  thì chuỗi `'active …'` bị nuốt. Hỏng IM LẶNG — nền và chữ vẫn đúng (cùng
+  chuỗi), chỉ riêng chữ `active` mất, nên `not-[.active]:hover:*` vẫn áp dụng
+  và mục đang mở NHẠT ĐI khi rê chuột thay vì đậm lên.
+
+  Đã ép active bằng input thì không còn gì để directive tính — tắt nó đi là
+  hết tranh nhau. Bắt được khi đối chiếu với `ol-navbar-item` ngày 2026-09-24;
+  trang docs không lộ vì các mục active ở đây dùng nhánh `div`/`href`.
+-->
 @if (routerLink()) {
   <a
     [routerLink]="routerLink()"
-    [routerLinkActive]="routerLinkActive()"
+    [routerLinkActive]="active() ? '' : routerLinkActive()"
     [routerLinkActiveOptions]="routerLinkActiveOptions()"
     [class]="itemClasses()"
     [attr.aria-disabled]="disabled()"
