@@ -27,6 +27,28 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
  * không xử lý được ca modal chồng modal, mỗi lớp mở sau phải nằm trên lớp
  * trước.
  */
+/**
+ * Một lớp nổi đang mở trong ngăn xếp.
+ *
+ * `contains` cho phép ngăn xếp biết một cú click thuộc về lớp nào. Thiếu nó
+ * thì mỗi component phải tự nghe `document:click` và tự đoán — mà chúng không
+ * biết nhau, nên MỘT cú bấm ra ngoài đóng luôn mọi lớp: mở datepicker trong
+ * modal rồi bấm nền là mất cả hộp thoại đang điền dở. Đo /modal ngày
+ * 2026-09-24 xác nhận đúng như vậy.
+ */
+export interface OverlayLayer {
+  /** Đóng lớp này. */
+  close: () => void;
+
+  /**
+   * Phần tử được bấm có thuộc lớp này không (kể cả phần đã treo ra `<body>`).
+   *
+   * Trả `undefined` nghĩa là lớp không tham gia cơ chế click-ngoài — nó tự lo,
+   * hoặc chỉ đóng bằng Escape và nút đóng.
+   */
+  contains?: (target: EventTarget | null) => boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class OlOverlayContainer {
   private readonly doc = inject(DOCUMENT);
@@ -125,10 +147,17 @@ export class OlOverlayContainer {
    * Dùng mảng chứ không `Set`: thứ tự chính là thông tin cần, và một lớp không
    * thể mở hai lần nên không sợ trùng.
    */
-  private readonly openLayers: Array<() => void> = [];
+  private readonly openLayers: OverlayLayer[] = [];
 
   /** Trình nghe Escape duy nhất, gắn khi có lớp đầu tiên mở. */
   private escapeListener: ((event: KeyboardEvent) => void) | null = null;
+
+  /**
+   * Trình nghe click duy nhất — cùng nguyên tắc với Escape.
+   *
+   * Bấm ra ngoài chỉ đóng lớp TRÊN CÙNG, lớp dưới chờ cú bấm sau.
+   */
+  private clickListener: ((event: MouseEvent) => void) | null = null;
 
   /**
    * Đăng ký một lớp nổi vừa mở. Trả hàm gỡ — gọi khi lớp đóng.
@@ -161,18 +190,20 @@ export class OlOverlayContainer {
    * Hàm gỡ **an toàn khi gọi nhiều lần** — `close()` thường chạy cả từ phím
    * Escape lẫn từ nút đóng, và cả hai đường đều gọi nó.
    */
-  register(close: () => void): () => void {
-    this.openLayers.push(close);
+  register(close: () => void, contains?: (target: EventTarget | null) => boolean): () => void {
+    const layer: OverlayLayer = { close, contains };
+    this.openLayers.push(layer);
     this.ensureEscapeListener();
+    if (contains) this.ensureClickListener();
 
     let released = false;
     return () => {
       if (released) return;
       released = true;
 
-      const i = this.openLayers.indexOf(close);
+      const i = this.openLayers.indexOf(layer);
       if (i !== -1) this.openLayers.splice(i, 1);
-      this.teardownEscapeListenerIfIdle();
+      this.teardownListenersIfIdle();
     };
   }
 
@@ -194,7 +225,7 @@ export class OlOverlayContainer {
       // CHỈ lớp trên cùng đóng. Lớp dưới chờ lần nhấn sau.
       event.preventDefault();
       event.stopPropagation();
-      top();
+      top.close();
     };
 
     // `capture: true` để chạy TRƯỚC mọi `@HostListener` còn sót lại ở
@@ -202,12 +233,79 @@ export class OlOverlayContainer {
     this.doc.addEventListener('keydown', this.escapeListener, true);
   }
 
-  /** Gỡ trình nghe khi lớp cuối cùng đóng — không để nó nghe vô ích. */
-  private teardownEscapeListenerIfIdle(): void {
-    if (this.openLayers.length > 0 || !this.escapeListener) return;
+  /**
+   * Trình nghe click duy nhất cho cả ngăn xếp.
+   *
+   * ## Vì sao không để mỗi component tự nghe
+   *
+   * Trước đây `ol-datepicker`, `ol-select`, `ol-dropdown`… mỗi cái một
+   * `@HostListener('document:click')`. Chúng không biết nhau, nên một cú bấm
+   * ra ngoài kích hoạt TẤT CẢ cùng lúc: mở datepicker trong modal rồi bấm nền
+   * thì cả datepicker lẫn modal cùng đóng, người dùng mất hộp thoại đang điền
+   * dở. Đo /modal ngày 2026-09-24: `dp=1, modal=true` -> sau MỘT cú bấm còn
+   * `dp=0, modal=false`.
+   *
+   * Escape đã giải đúng từ trước (xem `ensureEscapeListener`); đây là áp cùng
+   * nguyên tắc cho chuột.
+   *
+   * ## Chỉ lớp TRÊN CÙNG đóng
+   *
+   * Click nằm trong lớp trên cùng -> không đóng gì. Nằm ngoài -> đóng đúng lớp
+   * đó, và `stopPropagation` chặn lớp dưới nhận cùng cú bấm ấy.
+   *
+   * Lớp không khai `contains` thì bị bỏ qua hoàn toàn — nó tự lo phần click
+   * của mình, ngăn xếp không đoán thay.
+   */
+  private ensureClickListener(): void {
+    if (this.clickListener) return;
 
-    this.doc.removeEventListener('keydown', this.escapeListener, true);
-    this.escapeListener = null;
+    this.clickListener = (event: MouseEvent) => {
+      // Duyệt từ trên xuống, dừng ở lớp đầu tiên có khai `contains`.
+      for (let i = this.openLayers.length - 1; i >= 0; i--) {
+        const layer = this.openLayers[i];
+        if (!layer.contains) continue;
+
+        // Bấm TRONG lớp trên cùng: không đóng gì cả.
+        if (layer.contains(event.target)) return;
+
+        /**
+         * Bấm ngoài: đóng đúng lớp này, và chặn lớp dưới nhận cùng cú bấm.
+         *
+         * Điều kiện chặn là "CÒN LỚP NÀO bên dưới", không phải "còn lớp nào
+         * khai `contains`". Modal đóng qua `onBackdropClick` — sự kiện click
+         * trên chính lớp nền, KHÔNG đi qua ngăn xếp này — nên nó không khai
+         * `contains`. Lọc theo `contains` thì `hasLayerBelow` ra `false` và
+         * modal vẫn đóng cùng lượt: đo /modal thấy bấm một cú là mất cả hai.
+         *
+         * Chặn vô điều kiện cũng sai: khi CHỈ có một lớp mở, nút mà người dùng
+         * vừa bấm không nhận được sự kiện. Đo bằng bộ test thư viện: 1-2 ca đỏ
+         * mỗi lượt, 4/4 lượt, trong khi mã gốc 3/3 lượt xanh.
+         *
+         * Nên: có lớp dưới thì chặn, không có thì để sự kiện đi tiếp.
+         */
+        if (i > 0) event.stopPropagation();
+        layer.close();
+        return;
+      }
+    };
+
+    // `capture: true` để chạy TRƯỚC `@HostListener` của component, nhờ đó
+    // `stopPropagation` mới chặn được chúng.
+    this.doc.addEventListener('click', this.clickListener, true);
+  }
+
+  /** Gỡ hai trình nghe khi lớp cuối cùng đóng — không để chúng nghe vô ích. */
+  private teardownListenersIfIdle(): void {
+    if (this.openLayers.length > 0) return;
+
+    if (this.escapeListener) {
+      this.doc.removeEventListener('keydown', this.escapeListener, true);
+      this.escapeListener = null;
+    }
+    if (this.clickListener) {
+      this.doc.removeEventListener('click', this.clickListener, true);
+      this.clickListener = null;
+    }
   }
 
   /**

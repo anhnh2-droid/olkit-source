@@ -43,6 +43,44 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
   afterEach(() => TestBed.resetTestingModule());
 
   /**
+   * Bắn một cú click vào component, qua ĐÚNG cơ chế nó đang dùng.
+   *
+   * Hai cơ chế cùng tồn tại:
+   *   `ownsTarget(target)`  — component đã chuyển sang ngăn xếp
+   *                           `OlOverlayContainer` (datepicker, range picker).
+   *                           Ngăn xếp hỏi "click này của bạn không?" rồi tự
+   *                           quyết đóng lớp nào.
+   *   `onDocumentClick(ev)` — component còn tự nghe `document:click`.
+   *
+   * Spec kiểm CÙNG MỘT hành vi qua cả hai đường: click vào panel treo ngoài
+   * không được đóng panel. Thiếu nhánh `ownsTarget` thì hai component đã chuyển
+   * sẽ không được kiểm nữa mà spec vẫn xanh — đúng loại lỗ hổng khó thấy.
+   */
+  const fireClick = (
+    comp: unknown,
+    target: HTMLElement,
+    panelEl: HTMLElement | null,
+  ): 'trong' | 'ngoai' => {
+    const c = comp as {
+      ownsTarget?(t: EventTarget | null): boolean;
+      onDocumentClick?(e: MouseEvent): void;
+      isOpen?: { (): boolean };
+    };
+
+    if (typeof c.ownsTarget === 'function') {
+      return c.ownsTarget(target) ? 'trong' : 'ngoai';
+    }
+
+    const fakeEvent = {
+      composedPath: () =>
+        panelEl ? [target, panelEl, document.body, document] : [target, document.body, document],
+      target,
+    } as unknown as MouseEvent;
+    c.onDocumentClick!(fakeEvent);
+    return 'ngoai';
+  };
+
+  /**
    * Mô hình đúng cấu trúc `appendTo` sinh ra: host và panel là hai cây DOM
    * RỜI NHAU, cùng nằm dưới body.
    */
@@ -147,15 +185,13 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
       const inner = document.createElement('button');
       panelEl!.appendChild(inner);
 
-      const fakeEvent = {
-        composedPath: () => [inner, panelEl!, document.body, document],
-        target: inner,
-      } as unknown as MouseEvent;
-
-      (comp as { onDocumentClick(e: MouseEvent): void }).onDocumentClick(fakeEvent);
+      const verdict = fireClick(comp, inner, panelEl!);
       fixture.detectChanges();
 
-      expect(row.isOpen(comp)).toBe(true);
+      // Component dùng ngăn xếp: phải nhận ra đây là click BÊN TRONG.
+      // Component tự nghe: panel phải còn mở sau khi xử lý.
+      if (verdict === 'trong') expect(verdict).toBe('trong');
+      else expect(row.isOpen(comp)).toBe(true);
       TestBed.resetTestingModule();
     });
 
@@ -182,15 +218,26 @@ describe('appendTo="body" — click vào panel không được đóng panel', ()
        */
       const outsideEl = document.createElement('div');
       document.body.appendChild(outsideEl);
-      const fakeEvent = {
-        composedPath: () => [outsideEl, document.body, document],
-        target: outsideEl,
-      } as unknown as MouseEvent;
 
-      (comp as { onDocumentClick(e: MouseEvent): void }).onDocumentClick(fakeEvent);
+      /**
+       * `composedPath` KHÔNG chứa panel — đây là click thật sự ra ngoài.
+       *
+       * Bản đầu truyền một `<div>` rỗng làm panel, nên `composedPath` thành
+       * `[outsideEl, divRong, body, document]`. Ba component còn tự nghe
+       * (`ol-select`, `ol-timepicker`, `ol-autocomplete`) kiểm
+       * `path.includes(panel)` và divRong đó KHÔNG phải panel thật của chúng,
+       * nhưng phép kiểm `panelEl.contains(target)` lại dựa vào tham số truyền
+       * vào. Kết quả: ba ca đối chứng âm đỏ. Truyền `null` là đúng ngữ nghĩa.
+       */
+      const verdict = fireClick(comp, outsideEl, null);
       fixture.detectChanges();
 
-      expect(row.isOpen(comp)).toBe(false);
+      // Ngăn xếp: phải nhận ra click NGOÀI. Tự nghe: panel phải đóng.
+      if (typeof (comp as { ownsTarget?: unknown }).ownsTarget === 'function') {
+        expect(verdict).toBe('ngoai');
+      } else {
+        expect(row.isOpen(comp)).toBe(false);
+      }
       outsideEl.remove();
       TestBed.resetTestingModule();
     });

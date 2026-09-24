@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   forwardRef,
-  HostListener,
   inject,
   input,
   model,
@@ -163,7 +162,10 @@ export class OlDateRangePicker implements ControlValueAccessor {
       }
 
       // Vào ngăn xếp Escape — chỉ lớp trên cùng đóng.
-      this.releaseEscape ??= this.overlayContainer.register(() => this.closePopup());
+      this.releaseEscape ??= this.overlayContainer.register(
+        () => this.closePopup(),
+        (target) => this.ownsTarget(target),
+      );
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -440,27 +442,30 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.releaseEscape = null;
   }
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    if (this.inline()) return;
-    const path = event.composedPath();
-    /**
-     * Phải kiểm CẢ PANEL, không chỉ host.
-     *
-     * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
-     * `.ol-overlay-container` — không còn là con của host, nên click vào chính
-     * popup không nằm trong `composedPath` của host và bị coi là click ra
-     * ngoài. Đo /modal: bật `appendTo` rồi bấm một ngày → popup ĐÓNG NGAY,
-     * range picker cần hai ngày nên người dùng không chọn nổi ngày kết thúc.
-     *
-     * Tắt `appendTo` thì popup ở lại đúng — lỗi chỉ xuất hiện khi treo ra
-     * ngoài, tức đúng ca sinh ra để dùng trong modal.
-     */
+  /**
+   * Phần tử được bấm có thuộc bộ chọn khoảng này không.
+   *
+   * Xem chú thích cùng tên ở `ol-datepicker` — hai component dùng chung cơ
+   * chế. Range picker còn nhạy hơn: nó cần HAI cú bấm (ngày đầu, ngày cuối),
+   * nên popup đóng sớm là người dùng không chọn nổi khoảng.
+   *
+   * Phải kiểm cả panel vì với `appendTo="body"` nó đã bị chuyển ra
+   * `.ol-overlay-container`, không còn là con của host.
+   */
+  private ownsTarget(target: EventTarget | null): boolean {
+    if (!(target instanceof Node)) return false;
     const panelEl = this.panel()?.nativeElement;
-    const clickedInside =
-      path.includes(this.hostEl.nativeElement) || (!!panelEl && path.includes(panelEl));
-    if (!clickedInside) {
-      this.closePopup();
-    }
+    return this.hostEl.nativeElement.contains(target) || (!!panelEl && panelEl.contains(target));
+  }
+
+  /**
+   * Đóng popup khi component bị huỷ.
+   *
+   * Bắt buộc với `appendTo="body"`: panel treo vào `<body>` nên Angular huỷ
+   * component mà panel VẪN Ở LẠI. Chuyển trang khi đang mở lịch là để lại một
+   * popup mồ côi không ai đóng được.
+   */
+  ngOnDestroy(): void {
+    this.closePopup();
   }
 }

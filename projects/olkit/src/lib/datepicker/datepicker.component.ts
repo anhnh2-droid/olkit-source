@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   forwardRef,
-  HostListener,
   inject,
   input,
   model,
@@ -199,7 +198,10 @@ export class OlDatepicker implements ControlValueAccessor {
 
       // Vào ngăn xếp Escape khi mở. Đăng ký ở đây chứ không trong `openPopup`
       // để mọi đường mở popup đều đi qua — kể cả mở bằng bàn phím.
-      this.releaseEscape ??= this.overlayContainer.register(() => this.closePopup());
+      this.releaseEscape ??= this.overlayContainer.register(
+        () => this.closePopup(),
+        (target) => this.ownsTarget(target),
+      );
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -408,27 +410,39 @@ export class OlDatepicker implements ControlValueAccessor {
     this.releaseEscape = null;
   }
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    if (this.inline()) return;
-    const path = event.composedPath();
-    /**
-     * Phải kiểm CẢ PANEL, không chỉ host.
-     *
-     * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
-     * `.ol-overlay-container` — không còn là con của host, nên click vào chính
-     * popup không nằm trong `composedPath` của host và bị coi là click ra
-     * ngoài. Đo /modal: bật `appendTo` rồi bấm một ngày → popup ĐÓNG NGAY,
-     * range picker cần hai ngày nên người dùng không chọn nổi ngày kết thúc.
-     *
-     * Tắt `appendTo` thì popup ở lại đúng — lỗi chỉ xuất hiện khi treo ra
-     * ngoài, tức đúng ca sinh ra để dùng trong modal.
-     */
+  /**
+   * Phần tử được bấm có thuộc datepicker này không.
+   *
+   * Ngăn xếp `OlOverlayContainer` gọi hàm này để biết một cú click là "trong"
+   * hay "ngoài". Trước đây mỗi component tự nghe `document:click`, nên một cú
+   * bấm ra ngoài đóng luôn MỌI lớp — mở datepicker trong modal rồi bấm nền là
+   * mất cả hộp thoại đang điền dở. Đo /modal ngày 2026-09-24 xác nhận.
+   *
+   * ## Phải kiểm CẢ PANEL, không chỉ host
+   *
+   * Với `appendTo="body"` panel đã bị `overlayContainer.attach()` chuyển ra
+   * `.ol-overlay-container` — không còn là con của host, nên click vào chính
+   * popup bị coi là click ra ngoài. Đo /modal: bật `appendTo` rồi bấm một
+   * ngày → popup ĐÓNG NGAY, range picker cần hai ngày nên người dùng không
+   * chọn nổi ngày kết thúc.
+   *
+   * Tắt `appendTo` thì popup ở lại đúng — lỗi chỉ xuất hiện khi treo ra ngoài,
+   * tức đúng ca sinh ra để dùng trong modal.
+   */
+  private ownsTarget(target: EventTarget | null): boolean {
+    if (!(target instanceof Node)) return false;
     const panelEl = this.panel()?.nativeElement;
-    const clickedInside =
-      path.includes(this.hostEl.nativeElement) || (!!panelEl && path.includes(panelEl));
-    if (!clickedInside) {
-      this.closePopup();
-    }
+    return this.hostEl.nativeElement.contains(target) || (!!panelEl && panelEl.contains(target));
+  }
+
+  /**
+   * Đóng popup khi component bị huỷ.
+   *
+   * Bắt buộc với `appendTo="body"`: panel treo vào `<body>` chứ không phải cây
+   * DOM của component, nên Angular huỷ component mà panel VẪN Ở LẠI. Chuyển
+   * trang khi đang mở lịch là để lại một popup mồ côi không ai đóng được.
+   */
+  ngOnDestroy(): void {
+    this.closePopup();
   }
 }
