@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -65,6 +65,26 @@ export class BreadcrumbDocComponent {
       hint: 'Ký hiệu ngăn giữa các mục',
     },
     { name: 'contained', type: 'boolean', value: false, default: false },
+    /*
+     * Hai control dưới đây thuộc `ol-breadcrumb-item`, KHÔNG phải
+     * `ol-breadcrumb`. Gộp chung một playground vì hai component luôn dùng
+     * kèm nhau, và tách ra thành hai bảng điều khiển thì người đọc phải nhớ
+     * mục nào ăn theo bảng nào.
+     */
+    {
+      name: 'itemClickable',
+      type: 'boolean',
+      value: true,
+      default: true,
+      hint: 'Tắt: chặng giữa vẫn là liên kết nhưng bấm không chuyển trang',
+    },
+    {
+      name: 'itemDisabled',
+      type: 'boolean',
+      value: false,
+      default: false,
+      hint: 'Bật: chặng giữa bỏ hẳn thẻ <a>, không Tab tới được',
+    },
   ];
 
   /**
@@ -264,6 +284,22 @@ import { OlBreadcrumb, OlIcon } from '@edmicro/olkit';
 export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
   // 5. With Badge Code & TS
+  readonly pgClickCount = signal(0);
+
+  /**
+   * Câu chú thích dưới playground. Để trong `computed()` chứ KHÔNG viết ba
+   * ngôi lồng nhau thẳng trong interpolation: chuỗi nhiều dòng có dấu `}` làm
+   * Angular tưởng đang đóng khối `@if`, build đỏ ở "NG5002: Unexpected closing
+   * block" — lỗi hiện ở thẻ `</p>` chẳng liên quan.
+   */
+  readonly pgClickHint = computed(() => {
+    const state = this.pgState();
+    if (state['itemDisabled']) return 'đang disabled — không có thẻ <a>, bấm không ăn';
+    return state['itemClickable']
+      ? 'clickable bật — bấm là chuyển trang'
+      : 'clickable tắt — vẫn là liên kết, bấm không chuyển trang';
+  });
+
   readonly blockedClickCount = signal(0);
 
   readonly clickableCode = `<ol-breadcrumb>

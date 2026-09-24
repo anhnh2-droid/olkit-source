@@ -30,10 +30,32 @@
     [variant]="$any(pgState()['variant'])"
     [separator]="$any(pgState()['separator'])"
   >
-    <ol-breadcrumb-item href="#" icon="home">Trang chủ</ol-breadcrumb-item>
-    <ol-breadcrumb-item href="#">Bài tập</ol-breadcrumb-item>
+    <!--
+      Chặng giữa trỏ `/badge` — một route CÓ THẬT và KHÁC trang hiện tại.
+      Hai điều kiện đều cần:
+        · route không tồn tại thì rơi vào `redirectTo: 'dashboard'`, bấm xong
+          nhảy sang dashboard chứ không tới đích ghi trên `href`;
+        · trỏ về chính `/breadcrumb` thì router không đẩy history, và phép thử
+          "clickable có chặn được không" mất luôn đối chứng — không phân biệt
+          nổi chuyển trang với không chuyển. Đã thử cả hai cách, đều hỏng.
+      Bấm khi `clickable` bật thì rời trang thật; đó là hành vi đúng, và người
+      đọc bấm Back là về lại.
+    -->
+    <ol-breadcrumb-item routerLink="/breadcrumb" icon="home">Trang chủ</ol-breadcrumb-item>
+    <ol-breadcrumb-item
+      routerLink="/badge"
+      [clickable]="$any(pgState()['itemClickable'])"
+      [disabled]="$any(pgState()['itemDisabled'])"
+      (itemClick)="pgClickCount.set(pgClickCount() + 1)"
+      >Bài tập</ol-breadcrumb-item
+    >
     <ol-breadcrumb-item [current]="true">Học sinh</ol-breadcrumb-item>
   </ol-breadcrumb>
+
+  <p class="mt-3 text-sm text-body-subtle">
+    Bấm chặng “Bài tập”: đã bấm <strong class="text-heading">{{ pgClickCount() }}</strong> lần ·
+    {{ pgClickHint() }}
+  </p>
 </app-doc-playground>
 
 <app-doc-when-to-use
