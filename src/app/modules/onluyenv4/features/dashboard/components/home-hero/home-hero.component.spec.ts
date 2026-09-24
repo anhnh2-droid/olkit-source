@@ -204,8 +204,8 @@ describe('HomeHeroComponent', () => {
   it('chữ hero dùng màu cố định, không dùng token lật theo chế độ', () => {
     setInputs({ displayName: 'Nguyễn Nhật Linh', assignmentCount: 6 });
 
-    const coMau = [...el.querySelectorAll('.hero-title, .hero-name, .hero-muted')];
-    expect(coMau.length).toBeGreaterThan(3);
+    const fixedColorNodes = [...el.querySelectorAll('.hero-title, .hero-name, .hero-muted')];
+    expect(fixedColorNodes.length).toBeGreaterThan(3);
 
     // Không phần tử nào trong hero còn mang token lật.
     const TOKEN_LAT = ['text-heading', 'text-body-subtle', 'text-fg-brand'];
