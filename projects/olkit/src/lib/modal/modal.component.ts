@@ -14,7 +14,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OlIcon } from '../icon/icon.component';
 /**
  * Chỉ dùng làm KHOÁ cho `contentChild`, không đưa vào `imports` của component.
  * `modal-header` không import ngược lại `modal` nên không có vòng lặp.
@@ -40,7 +39,7 @@ export type OlModalRole = 'dialog' | 'alertdialog';
 @Component({
   selector: 'ol-modal',
   standalone: true,
-  imports: [CommonModule, OlIcon, OlModalHeader],
+  imports: [CommonModule, OlModalHeader],
   templateUrl: './modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
