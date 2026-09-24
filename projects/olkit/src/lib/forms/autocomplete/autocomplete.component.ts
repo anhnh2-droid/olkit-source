@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FIELD_PADDING_X, FIELD_TEXT, type FieldSize } from '../shared/field-tokens';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
 
@@ -84,7 +85,31 @@ export class OlAutocomplete implements ControlValueAccessor {
 
   /** Cỡ đã quy bí danh: `'md'` -> `'base'`. Template so với cái này. */
 
-  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
+  protected readonly resolvedSize = computed<FieldSize>(() => {
+    const size = this.size();
+    // `md` là BÍ DANH của `base` — gập ở đây để kiểu trả về đúng `FieldSize`,
+    // nhờ vậy tra bảng chuẩn không cần ép kiểu.
+    return size === 'md' ? 'base' : size;
+  });
+
+  /**
+   * Đệm ngang theo BẢNG CHUẨN họ form. Chỉ dùng khi KHÔNG `multiple` —
+   * chế độ nhiều thẻ có đệm riêng (`px-1.5 py-1`) vì các thẻ tự mang đệm.
+   *
+   * Ba lỗi cũ gộp làm một chỗ này (đo /autocomplete 2026-09-24):
+   *   sm    `[class.px-2.5]` -> Angular CẮT ở dấu chấm, render `px-2` = 8px
+   *         thay vì 10px. Đây là lý do phải gom vào chuỗi, không bind lẻ.
+   *   base  dùng chung `px-3.5` với `lg` = 14px, bảng chuẩn quy định 12px.
+   *   xl    có `px-4` nhưng nằm ở `[class.px-4]` rời, dễ lệch khỏi ba cỡ kia.
+   */
+  protected readonly fieldPaddingClass = computed(() => FIELD_PADDING_X[this.resolvedSize()]);
+
+  /**
+   * Cỡ chữ theo BẢNG CHUẨN. Trước đây `[class.text-base]` chỉ khai cho `lg`,
+   * `xl` không có nhánh nào nên rơi về 16px MẶC ĐỊNH của trình duyệt — trùng
+   * giá trị đúng một cách tình cờ, hỏng ngay khi cỡ gốc đổi.
+   */
+  protected readonly fieldTextClass = computed(() => FIELD_TEXT[this.resolvedSize()]);
   readonly state = input<AutocompleteState>('default');
   readonly required = input<boolean>(false);
   readonly showAsterisk = input<boolean>(false);

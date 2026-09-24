@@ -33,8 +33,6 @@
     [class.min-h-10]="resolvedSize() === 'base'"
     [class.min-h-12]="resolvedSize() === 'lg'"
     [class.min-h-13]="resolvedSize() === 'xl'"
-    [class.px-2.5]="!multiple() && resolvedSize() === 'sm'"
-    [class.px-4]="!multiple() && resolvedSize() === 'xl'"
     [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
     [class.border-brand]="isOpen() && state() === 'default'"
     [class.ring-2]="isOpen()"
@@ -46,10 +44,7 @@
     [class.bg-disabled]="disabled() || readonly()"
     [class.cursor-not-allowed]="disabled()"
     [class.opacity-60]="disabled()"
-    [ngClass]="{
-      'px-1.5 py-1': multiple(),
-      'px-3.5': !multiple() && (resolvedSize() === 'base' || resolvedSize() === 'lg'),
-    }"
+    [ngClass]="multiple() ? 'px-1.5 py-1' : fieldPaddingClass()"
   >
     <!--
       Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
@@ -113,8 +108,7 @@
       (focus)="onInputFocus()"
       (keydown)="onKeyDown($event)"
       class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
-      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
-      [class.text-base]="resolvedSize() === 'lg'"
+      [ngClass]="fieldTextClass()"
     />
 
     <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.

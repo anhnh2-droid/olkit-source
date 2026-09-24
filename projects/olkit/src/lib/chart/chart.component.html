@@ -1,18 +1,23 @@
 <!--
-  Màu SVG của chart. 13/51 lượt bậc số đã đổi sang token (đo getComputedStyle
+  Màu SVG của chart. 16/51 lượt bậc số đã đổi sang token (đo getComputedStyle
   khớp CẢ HAI chế độ):
 
     text-gray-100 dark:text-gray-800  ->  text-neutral-tertiary
     text-gray-200 dark:text-gray-800  ->  text-default
     fill-gray-500 dark:fill-gray-400  ->  fill-body-subtle
     fill-gray-600 dark:fill-gray-400  ->  fill-body
+    text-gray-700 dark:text-gray-300  ->  text-body   (3 lượt, 2026-09-24)
 
-  38 lượt còn lại GIỮ bậc số vì không token nào khớp — chúng đảo chiều hoặc
+  Ba lượt cuối: chú thích cũ xếp chúng vào nhóm "không token nào khớp", đo lại
+  thì `--text-body` đổi ĐÚNG chiều #4a5565 -> #d1d5db, và giá trị tối TRÙNG
+  KHÍT gray-300 cũ. Sáng nhạt hơn một bậc (#364153 -> #4a5565), tương phản
+  trên nền trắng vẫn 7,56 — dư chuẩn AA 4,5.
+
+  35 lượt còn lại GIỮ bậc số vì không token nào khớp — chúng đảo chiều hoặc
   không đổi theo chế độ, khác mọi token hiện có (đã tra 20 token):
 
     fill-gray-400 / dark:fill-gray-500      tối ĐẬM hơn sáng
     stroke-gray-300 / dark:stroke-gray-700  tối đậm hơn sáng
-    text-gray-700 / dark:text-gray-300      sáng đậm, tối nhạt
     fill-gray-600 / dark:fill-gray-300
     fill-gray-900, stroke-gray-900          không đổi theo chế độ
 
@@ -1105,8 +1110,7 @@
           [class.line-through]="s.hidden"
           [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
-          [class.text-gray-700]="!s.hidden"
-          [class.dark:text-gray-300]="!s.hidden"
+          [class.text-body]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"
         >
           <span
@@ -1133,8 +1137,7 @@
           [class.line-through]="s.hidden"
           [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
-          [class.text-gray-700]="!s.hidden"
-          [class.dark:text-gray-300]="!s.hidden"
+          [class.text-body]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"
         >
           <span
@@ -1161,8 +1164,7 @@
           [class.line-through]="s.hidden"
           [class.text-body-subtle]="s.hidden"
           [class.dark:text-body-subtle]="s.hidden"
-          [class.text-gray-700]="!s.hidden"
-          [class.dark:text-gray-300]="!s.hidden"
+          [class.text-body]="!s.hidden"
           title="Nhấp để ẩn/hiện chuỗi này trên biểu đồ"
         >
           <span

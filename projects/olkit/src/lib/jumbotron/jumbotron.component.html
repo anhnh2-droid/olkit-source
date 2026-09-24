@@ -1,8 +1,17 @@
 <!--
-  Ba class `dark:*` bậc số còn lại, đo hex ở chế độ tối rồi mới quyết:
-    dark:border-gray-800  #1e2939 = `border-default`     -> ĐÃ THAY
-    dark:bg-gray-900      #101828  không token nào khớp  -> giữ
-    dark:text-gray-300    #d1d5db  không token nào khớp  -> giữ
+  Ba class `dark:*` bậc số cũ, ĐÃ GỠ HẾT (2026-09-24). Chú thích trước đây ghi
+  "không token nào khớp" là SAI — phép đo cũ đọc hex từ file CSS và lấy nhầm
+  lần khai trong khối `.dark`, nên token nào cũng ra giá trị chế độ tối.
+
+  Đo lại trên Chrome, đọc `getComputedStyle` ở CẢ HAI chế độ (đối chứng dương:
+  `--text-heading` #101828 -> #ffffff), ba token này TỰ ĐỔI theo `.dark`:
+
+    --bg-secondary      #f9fafb -> #030712
+    --text-body         #4a5565 -> #d1d5db   (trùng khít gray-300 cũ)
+    --bg-primary-soft   #ffffff -> #101828   (trùng khít gray-900 cũ)
+
+  Nên `dark:bg-gray-900` và `dark:text-gray-300` chỉ ĐÈ LÊN token đã đúng:
+  nhìn không khác gì, nhưng token đổi là hỏng ngay mà không ai thấy.
 -->
 <!-- Figma trang Jumbotron chỉ định nghĩa biến thể nền brand; các biến thể
      `gradient`, `dark`, `light` bên dưới là mở rộng NGOÀI Figma nên giữ
@@ -20,7 +29,6 @@
   [class.bg-gray-900]="variant() === 'dark'"
   [class.border-gray-800]="variant() === 'dark'"
   [class.bg-neutral-secondary]="variant() === 'light'"
-  [class.dark:bg-gray-900]="variant() === 'light'"
   [class.border-default]="variant() === 'light'"
   [class.dark:border-default]="variant() === 'light'"
   [class.text-heading]="variant() === 'light'"
@@ -94,7 +102,6 @@
         [class.text-fg-white]="variant() !== 'light'"
         [class.opacity-90]="variant() !== 'light'"
         [class.text-body]="variant() === 'light'"
-        [class.dark:text-gray-300]="variant() === 'light'"
       >
         {{ subtitle() }}
       </p>

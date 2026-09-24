@@ -149,16 +149,22 @@ describe('OlJumbotron — màu chữ mô tả trên nền brand', () => {
   });
 
   /**
-   * Biến thể `light` đi theo nền TRANG nên `dark:` ở đó là đúng — đừng sửa
-   * nhầm sang chữ trắng.
+   * Biến thể `light` đi theo nền TRANG — chữ phải là `text-body`, KHÔNG phải
+   * chữ trắng của các biến thể nền đặc.
+   *
+   * Bỏ `dark:text-gray-300` (2026-09-24): `--text-body` tự đổi #4a5565 ->
+   * #d1d5db theo `.dark`, mà #d1d5db chính là gray-300 — nhánh `dark:` chỉ
+   * ĐÈ LÊN token đã đúng. Nhìn không khác gì, nhưng token đổi là hỏng ngay.
+   * Spec nay khẳng định KHÔNG còn nhánh ghim màu nào, để lần sau không ai
+   * thêm lại.
    */
-  it('biến thể light GIỮ token theo nền trang', () => {
+  it('biến thể light dùng token, không ghim bậc số trong nhánh dark', () => {
     fixture.componentRef.setInput('variant', 'light');
     fixture.detectChanges();
 
     const cls = [...subtitle().classList];
     expect(cls).toContain('text-body');
-    expect(cls).toContain('dark:text-gray-300');
     expect(cls).not.toContain('text-fg-white');
+    expect(cls.filter((c) => /^dark:(?:text|bg|border)-gray-\d/.test(c))).toEqual([]);
   });
 });
