@@ -45,22 +45,32 @@ describe('OlNavbarItem — class trạng thái', () => {
   });
 
   /**
-   * Đổi 2026-09-21: active nay là NỀN ĐẶC brand + chữ trắng + gạch mép trái.
-   * Bản cũ dùng `bg-neutral-secondary-medium` (#F9FAFB) — xám trung tính, nổi
-   * bật so với nền trang chỉ 1.06 lần nên mục đang mở không rõ.
+   * Đồng bộ 2026-09-24: active BÁM THEO `ol-sidebar-item` — nền nhạt
+   * `bg-brand-soft` + chữ `text-fg-brand`, KHÔNG gạch mép trái.
    *
-   * LỆCH FIGMA có chủ ý (Figma ghi #F5F8FF) — người dùng chốt đậm hơn.
+   * Ba đời màu (chi tiết trong `sidebar-item.component.ts`):
+   *   1. `bg-neutral-secondary-medium` — xám, nổi bật chỉ 1.06 lần
+   *   2. `bg-brand` đặc + chữ trắng — rõ nhưng nặng
+   *   3. **nay** `bg-brand-soft` + `text-fg-brand`
+   *
+   * Navbar kẹt ở đời 2 từ 21/09 đến 24/09 vì sidebar đổi sang đời 3 mà navbar
+   * không được đổi theo. Spec này khoá cả hai chiều: phải CÓ class đời 3, và
+   * phải KHÔNG CÒN class của đời 1 lẫn đời 2 — thiếu chiều thứ hai thì lần
+   * sau ai thêm lại nền đặc vẫn xanh.
    */
-  it('active — nền đặc brand, chữ trắng, gạch mép trái', () => {
+  it('active — nền brand nhạt, chữ brand, không gạch mép', () => {
     setInputs({ active: true });
 
-    expect(classes()).toContain('text-white');
-    expect(classes()).toContain('bg-brand');
-    expect(classes()).toContain('border-l-4');
-    expect(classes()).toContain('border-white');
-    // ĐỐI CHỨNG: màu xám cũ phải biến mất
-    expect(classes()).not.toContain('bg-neutral-secondary-medium');
+    expect(classes()).toContain('text-fg-brand');
+    expect(classes()).toContain('bg-brand-soft');
     expect(classes()).toContain('font-semibold');
+
+    // ĐỐI CHỨNG: đời 1 (xám) và đời 2 (nền đặc + gạch) phải biến mất
+    expect(classes()).not.toContain('bg-neutral-secondary-medium');
+    expect(classes()).not.toContain('bg-brand');
+    expect(classes()).not.toContain('text-white');
+    expect(classes()).not.toContain('border-l-4');
+    expect(classes()).not.toContain('border-white');
   });
 
   it('disabled — mờ đi và chặn tương tác, không còn cursor-pointer', () => {
@@ -75,9 +85,8 @@ describe('OlNavbarItem — class trạng thái', () => {
   it('giữ luật [&.active] cho routerLinkActive', () => {
     // Tailwind sinh luật từ chính chuỗi này; mất nó thì điều hướng router
     // không còn tô sáng mục đang mở.
-    expect(classes()).toContain('[&.active]:text-white');
-    expect(classes()).toContain('[&.active]:bg-brand');
-    expect(classes()).toContain('[&.active]:border-l-4');
+    expect(classes()).toContain('[&.active]:text-fg-brand');
+    expect(classes()).toContain('[&.active]:bg-brand-soft');
     expect(classes()).toContain('[&.active]:font-semibold');
   });
 
@@ -97,20 +106,21 @@ describe('OlNavbarItem — class trạng thái', () => {
 
   /**
    * Cùng lỗi với `ol-sidebar-item`: `:hover` tính như một class nên
-   * `hover:bg-neutral-secondary-medium` (0,2,0) thắng `bg-brand` (0,1,0), di
-   * chuột vào mục đang mở là nền đặc brand bị thay bằng xám nhạt. Xem chú
-   * thích đầy đủ trong `sidebar-item.component.spec.ts`.
+   * `hover:bg-brand-softer` (0,2,0) thắng `bg-brand-soft` (0,1,0), di chuột
+   * vào mục đang mở là nền active bị thay bằng nền hover nhạt hơn — mục trông
+   * như mất trạng thái. Xem chú thích đầy đủ trong
+   * `sidebar-item.component.spec.ts`.
    */
   describe('hover không nuốt trạng thái active', () => {
-    it('hover nền xám bị chặn bởi not-[.active]', () => {
+    it('hover nền brand nhạt bị chặn bởi not-[.active]', () => {
       // đối chứng dương: phải tìm được class hover, nếu không là chọn nhầm thẻ
       expect(classes().filter((c) => c.includes('hover:bg-')).length).toBeGreaterThan(0);
-      expect(classes()).toContain('not-[.active]:hover:bg-neutral-secondary-medium');
-      expect(classes()).not.toContain('hover:bg-neutral-secondary-medium');
+      expect(classes()).toContain('not-[.active]:hover:bg-brand-softer');
+      expect(classes()).not.toContain('hover:bg-brand-softer');
     });
 
     it('mục active có hover riêng, đậm hơn; active() gắn class .active', () => {
-      expect(classes()).toContain('[&.active]:hover:bg-brand-strong');
+      expect(classes()).toContain('[&.active]:hover:bg-brand-medium');
       setInputs({ active: true });
       expect(classes()).toContain('active');
       setInputs({ active: false });
