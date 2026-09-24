@@ -173,6 +173,109 @@ export class TreeDocComponent {
    * Cây cho ví dụ 6 và 7. Ba cấp là CỐ Ý: `#actionsTemplate` phải hiện ở mọi
    * cấp, cây một cấp không cho thấy điều đó.
    */
+  // ── 8. Cập nhật dữ liệu — đo bằng nút bấm ────────────────────────
+  /**
+   * Cây cho khối "cập nhật dữ liệu". Tách riêng khỏi `teacherTree` vì khối này
+   * THAY cả mảng liên tục, không nên đụng vào dữ liệu các khối khác đang dùng.
+   */
+  readonly liveTree = signal<OlTreeNode[]>([
+    {
+      id: 'lop-10',
+      label: 'Lớp 10',
+      icon: 'folder',
+      expanded: true,
+      children: [
+        { id: 'l10-dai-so', label: 'Đại số', icon: 'document-text' },
+        { id: 'l10-hinh-hoc', label: 'Hình học', icon: 'document-text' },
+        { id: 'l10-thong-ke', label: 'Thống kê', icon: 'document-text' },
+      ],
+    },
+    {
+      id: 'lop-11',
+      label: 'Lớp 11',
+      icon: 'folder',
+      expanded: true,
+      children: [
+        { id: 'l11-luong-giac', label: 'Lượng giác', icon: 'document-text' },
+        { id: 'l11-to-hop', label: 'Tổ hợp — Xác suất', icon: 'document-text' },
+      ],
+    },
+  ]);
+
+  readonly reloadCount = signal(0);
+
+  /**
+   * Tải lại TOÀN BỘ: mảng mới, object mới, id GIỮ NGUYÊN.
+   *
+   * Đây là cách nơi dùng hay làm nhất (gọi API rồi `set` kết quả), và là ca
+   * từng làm `effect` focus chạy lại ở mọi nút. Giữ nguyên id là điều kiện để
+   * `track node.id` không dựng lại DOM.
+   */
+  reloadAll(): void {
+    const round = this.reloadCount() + 1;
+    this.reloadCount.set(round);
+    this.liveTree.set([
+      {
+        id: 'lop-10',
+        label: 'Lớp 10',
+        icon: 'folder',
+        expanded: true,
+        children: [
+          { id: 'l10-dai-so', label: `Đại số (lần ${round})`, icon: 'document-text' },
+          { id: 'l10-hinh-hoc', label: 'Hình học', icon: 'document-text' },
+          { id: 'l10-thong-ke', label: 'Thống kê', icon: 'document-text' },
+        ],
+      },
+      {
+        id: 'lop-11',
+        label: 'Lớp 11',
+        icon: 'folder',
+        expanded: true,
+        children: [
+          { id: 'l11-luong-giac', label: 'Lượng giác', icon: 'document-text' },
+          { id: 'l11-to-hop', label: 'Tổ hợp — Xác suất', icon: 'document-text' },
+        ],
+      },
+    ]);
+  }
+
+  /** Đổi nhãn MỘT nút, giữ nguyên mọi object khác — cách tốn ít việc nhất. */
+  renameOne(): void {
+    const round = this.reloadCount() + 1;
+    this.reloadCount.set(round);
+    this.liveTree.update((ds) =>
+      ds.map((d) =>
+        d.id !== 'lop-11'
+          ? d
+          : {
+              ...d,
+              children: d.children!.map((c) =>
+                c.id !== 'l11-to-hop' ? c : { ...c, label: `Tổ hợp — Xác suất (lần ${round})` },
+              ),
+            },
+      ),
+    );
+  }
+
+  readonly liveUpdateHtml = `<!-- Tải lại toàn bộ: mảng mới, object mới, id GIỮ NGUYÊN -->
+<ol-tree [(nodes)]="liveTree" />
+
+<ol-button (btnClick)="reloadAll()">Tải lại toàn bộ</ol-button>
+<ol-button (btnClick)="renameOne()">Đổi một nhãn</ol-button>`;
+
+  readonly liveUpdateTs = `reloadAll(): void {
+  // Gọi API rồi set kết quả — id giữ nguyên là điều kiện để track không
+  // dựng lại DOM.
+  this.liveTree.set(ketQuaTuMayChu);
+}
+
+renameOne(): void {
+  // Chỉ thay object của đúng nút cần đổi.
+  this.liveTree.update((ds) =>
+    ds.map((d) => (d.id !== 'lop-11' ? d : { ...d, children: suaCon(d.children) })),
+  );
+}`;
+
   readonly teacherTree = signal<OlTreeNode[]>([
     {
       id: 't-1',
