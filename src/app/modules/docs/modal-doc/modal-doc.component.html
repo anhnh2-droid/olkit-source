@@ -56,6 +56,9 @@
   <ol-modal
     [headingLevel]="$any(pgState()['headingLevel'])"
     [title]="$any(pgState()['title'])"
+    [icon]="$any(pgState()['icon'])"
+    [description]="$any(pgState()['description'])"
+    [showClose]="$any(pgState()['showClose'])"
     [size]="$any(pgState()['size'])"
     [placement]="$any(pgState()['placement'])"
     [backdrop]="$any(pgState()['backdrop'])"
@@ -426,14 +429,20 @@
     Mở modal giao bài tập
   </ol-button>
 
-  <ol-modal [(isOpen)]="formModalOpen" title="" [dismissible]="false" size="base">
-    <ol-modal-header
-      icon="notebook"
-      heading="Giao bài tập mới"
-      description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
-      (closeClick)="formModalOpen.set(false)"
-    />
-
+  <!--
+    Từ 2026-09-24 không cần lắp `ol-modal-header` thủ công nữa: `ol-modal` nhận
+    thẳng `icon` và `description`, và `[dismissible]="false"` KHÔNG còn ẩn nút X
+    (đã tách thành `showClose`). Trước đây phải đặt `title=""` rồi khai lại
+    tiêu đề qua `heading` của header, chỉ để lấy lại nút đóng.
+  -->
+  <ol-modal
+    [(isOpen)]="formModalOpen"
+    title="Giao bài tập mới"
+    icon="notebook"
+    description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
+    [dismissible]="false"
+    size="base"
+  >
     <div class="space-y-4">
       <ol-input
         label="Tên bài tập"

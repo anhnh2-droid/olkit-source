@@ -21,39 +21,29 @@
           `<ol-modal-header>`. Xem `showDefaultHeader` trong `.ts`: lắp cả hai
           là hai khung `p-3` chồng nhau và nút đóng hiện hai lần.
         -->
+        <!--
+          Phần đầu mặc định DÙNG LẠI `ol-modal-header` thay vì dựng lại sáu
+          nhánh `@switch` cho `headingLevel` cộng một nút đóng.
+
+          Bản cũ chép khuôn: modal có `title` thì tự vẽ `<h1..h6>` + nút X, còn
+          ai cần `icon` hay `description` phải lắp `ol-modal-header` thủ công —
+          mà lắp rồi thì `title` bị bỏ qua, phải khai lại qua `heading`. Hai
+          khuôn song song nên sửa một bên là lệch bên kia.
+
+          Nay `ol-modal` nhận thẳng `icon`/`description` và chuyển xuống. Lắp
+          `ol-modal-header` riêng vẫn được khi cần thứ phần đầu mặc định không
+          có (`supportingText`, `helperText`) — lúc đó `showDefaultHeader` tự
+          tắt, không có hai khung chồng nhau.
+        -->
         @if (showDefaultHeader()) {
-          <div class="flex items-center justify-between p-3">
-            @switch (headingLevel()) {
-              @case (1) {
-                <h1 class="text-xl font-bold text-heading">{{ title() }}</h1>
-              }
-              @case (2) {
-                <h2 class="text-xl font-bold text-heading">{{ title() }}</h2>
-              }
-              @case (4) {
-                <h4 class="text-xl font-bold text-heading">{{ title() }}</h4>
-              }
-              @case (5) {
-                <h5 class="text-xl font-bold text-heading">{{ title() }}</h5>
-              }
-              @case (6) {
-                <h6 class="text-xl font-bold text-heading">{{ title() }}</h6>
-              }
-              @default {
-                <h3 class="text-xl font-bold text-heading">{{ title() }}</h3>
-              }
-            }
-            @if (dismissible()) {
-              <button
-                type="button"
-                (click)="hide()"
-                class="text-body-subtle hover:text-heading hover:bg-neutral-tertiary rounded-md text-sm w-9 h-9 ms-auto inline-flex justify-center items-center cursor-pointer transition-colors focus:outline-hidden focus:ring-2 focus:ring-brand-subtle"
-                aria-label="Đóng hộp thoại"
-              >
-                <ol-icon name="close" size="sm" />
-              </button>
-            }
-          </div>
+          <ol-modal-header
+            [heading]="title()"
+            [headingLevel]="headingLevel()"
+            [icon]="icon()"
+            [description]="description()"
+            [showClose]="closeVisible()"
+            (closeClick)="hide()"
+          />
         }
 
         <!-- Modal Body Content -->
@@ -66,8 +56,28 @@
           <ng-content />
         </div>
 
-        <!-- Modal Footer Actions Slot -->
-        <div footer-frame class="p-3 flex items-center justify-end gap-3">
+        <!--
+          Modal Footer Actions Slot.
+
+          `[&>[footer]]:*` áp thẳng lên PHẦN TỬ ĐƯỢC CHIẾU VÀO, không chỉ lên
+          khung này. Nơi dùng gần như luôn bọc nút trong một `<div footer>`, mà
+          `gap-3` của khung thì áp giữa khung và các con TRỰC TIẾP của nó —
+          tức giữa cái `div` đó và anh em của nó, KHÔNG phải giữa hai nút bên
+          trong. Đo /modal ngày 2026-09-24: modal "Giao bài tập mới" có hai nút
+          cách nhau đúng **0px**, dính liền.
+
+          Quét toàn repo lúc đó: 13 chỗ dùng `<div footer>`, chỉ 1 chỗ tự nhớ
+          thêm `class="flex gap-2"`; 0 chỗ dùng `ol-modal-footer`. Bắt nơi dùng
+          nhớ một class mà 12/13 chỗ quên thì đó là lỗi của API, không phải lỗi
+          người dùng — nên component tự lo.
+
+          `justify-end` và `gap-3` giữ nguyên trên khung để nhánh KHÔNG bọc
+          `div` (chiếu thẳng nhiều `ol-button`) vẫn đúng.
+        -->
+        <div
+          footer-frame
+          class="p-3 flex items-center justify-end gap-3 [&>[footer]]:flex [&>[footer]]:flex-wrap [&>[footer]]:items-center [&>[footer]]:gap-3"
+        >
           <ng-content select="[footer]">
             <button
               type="button"

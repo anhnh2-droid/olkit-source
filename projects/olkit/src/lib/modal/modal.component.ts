@@ -40,7 +40,7 @@ export type OlModalRole = 'dialog' | 'alertdialog';
 @Component({
   selector: 'ol-modal',
   standalone: true,
-  imports: [CommonModule, OlIcon],
+  imports: [CommonModule, OlIcon, OlModalHeader],
   templateUrl: './modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -71,8 +71,59 @@ export class OlModal {
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly isOpen = model<boolean>(false);
   readonly title = input<string>('');
+
+  /**
+   * Icon đứng trước tiêu đề ở phần đầu mặc định.
+   *
+   * Thêm 2026-09-24 cùng `description`. Trước đó `ol-modal` chỉ có `title`,
+   * nên muốn có icon hay dòng mô tả là phải lắp `ol-modal-header` thủ công —
+   * và lắp rồi thì `title` bị bỏ qua, phải khai lại qua `heading`. Đo trên
+   * /modal: 13 chỗ dùng modal, chỗ nào cần icon đều lặp lại đúng khuôn đó.
+   *
+   * Vẫn dùng `ol-modal-header` được khi cần thứ phần đầu mặc định không có
+   * (`supportingText`, `helperText`, nút tuỳ biến); lắp nó vào thì phần đầu
+   * mặc định tự tắt, xem `showDefaultHeader`.
+   */
+  readonly icon = input<string>('');
+
+  /** Dòng mô tả dưới tiêu đề ở phần đầu mặc định. Xem chú thích ở `icon`. */
+  readonly description = input<string>('');
   readonly size = input<ModalSize>('base');
+  /**
+   * Cho phép đóng hộp thoại bằng Escape hoặc bấm ra nền mờ.
+   *
+   * Tắt khi người dùng BUỘC phải chọn một phương án — xác nhận xoá, đồng ý
+   * điều khoản. Không còn ẩn nút X nữa: xem `showClose`.
+   */
   readonly dismissible = input<boolean>(true);
+
+  /**
+   * Có vẽ nút X ở góc phải phần đầu không. Mặc định **theo `dismissible`**.
+   *
+   * TÁCH KHỎI `dismissible` (2026-09-24). Trước đây một input gánh BỐN việc —
+   * hiện nút X, đóng bằng Escape, đóng khi bấm nền, và quyết định có dựng
+   * phần đầu — nên `[dismissible]="false"` (chỉ định chặn bấm-ra-ngoài) kéo
+   * theo MẤT nút X. Người dùng phải tự lắp `ol-modal-header` để lấy lại nút,
+   * tức phải khai lại cả tiêu đề vốn đã truyền qua `title`.
+   *
+   * Nay ba trường hợp tách bạch:
+   *
+   *   `[dismissible]="false"`                     chặn Escape + nền mờ, VẪN có nút X
+   *   `[dismissible]="false" [showClose]="false"` không lối thoát nào ngoài nút trong nội dung
+   *   `[showClose]="false"`                       giấu nút X, vẫn đóng được bằng Escape/nền
+   *
+   * Mặc định `true` — nút X LUÔN hiện trừ khi tắt tường minh.
+   *
+   * ĐÂY LÀ THAY ĐỔI PHÁ VỠ so với bản trước: `[dismissible]="false"` vốn ẩn
+   * nút X, nay vẫn giữ. Nơi nào thật sự muốn không có lối thoát nào phải thêm
+   * `[showClose]="false"`. Đổi vì hành vi cũ là LỖI chứ không phải lựa chọn:
+   * người dùng chặn bấm-ra-ngoài rồi mất nút đóng, phải tự lắp
+   * `ol-modal-header` để lấy lại — tức khai lại tiêu đề đã truyền qua `title`.
+   */
+  readonly showClose = input<boolean>(true);
+
+  /** Nút X có hiện không. Tách hẳn khỏi `dismissible` từ 2026-09-24. */
+  protected readonly closeVisible = computed(() => this.showClose());
 
   /**
    * Có `<ol-modal-header>` lồng bên trong không.
@@ -94,7 +145,7 @@ export class OlModal {
    * khung `p-3` chồng nhau, nút đóng hiện hai lần.
    */
   protected readonly showDefaultHeader = computed(
-    () => !this.projectedHeader() && (this.title() !== '' || this.dismissible()),
+    () => !this.projectedHeader() && (this.title() !== '' || this.closeVisible()),
   );
   readonly backdrop = input<OlModalBackdrop>('dynamic');
   readonly placement = input<ModalPlacement>('center');

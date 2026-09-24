@@ -192,10 +192,22 @@ describe('OlModal', () => {
       expect(component.isOpen()).toBe(false);
     });
 
-    it('dismissible=false thì ẩn nút đóng (X)', () => {
+    /**
+     * Đổi 2026-09-24: `dismissible=false` KHÔNG còn ẩn nút X.
+     *
+     * Trước đây một input gánh bốn việc, nên chặn bấm-ra-ngoài thì mất luôn
+     * nút đóng — người dùng phải tự lắp `ol-modal-header` để lấy lại, tức khai
+     * lại tiêu đề đã truyền qua `title`. Nay tách thành `showClose`, xem
+     * `modal-show-close.spec.ts`.
+     */
+    it('dismissible=false vẫn GIỮ nút đóng (X)', () => {
       setInputs({ isOpen: true, title: 'Hộp thoại không cho huỷ', dismissible: false });
-      const closeBtn = el.querySelector('button[aria-label="Đóng hộp thoại"]');
-      expect(closeBtn).toBeNull();
+      expect(el.querySelector('button[aria-label="Đóng hộp thoại"]')).not.toBeNull();
+    });
+
+    it('showClose=false mới là thứ ẩn nút đóng (X)', () => {
+      setInputs({ isOpen: true, title: 'Hộp thoại không cho huỷ', showClose: false });
+      expect(el.querySelector('button[aria-label="Đóng hộp thoại"]')).toBeNull();
     });
   });
 

@@ -44,12 +44,22 @@ export type AlertDialogTone = 'danger' | 'warning' | 'brand';
   standalone: true,
   imports: [OlModal, OlButton, OlIconShape],
   template: `
+    <!--
+      showClose=false là BẮT BUỘC từ 2026-09-24: showClose đã TÁCH khỏi
+      dismissible, nên chỉ tắt dismissible thì nút X VẪN hiện. Hộp thoại này
+      buộc người dùng chọn một trong hai nút, không có lối thoát thứ ba.
+
+      Hai bẫy đã mắc khi viết chú thích này, ghi lại: chú thích đặt XEN GIỮA
+      danh sách thuộc tính làm hỏng build với NG1002; và dấu nháy ngược trong
+      chú thích đóng template literal sớm, lỗi hiện ở dòng chẳng liên quan.
+    -->
     <ol-modal
       [isOpen]="isOpen()"
       (isOpenChange)="isOpen.set($event)"
       [role]="'alertdialog'"
       size="sm"
       [dismissible]="false"
+      [showClose]="false"
       backdrop="static"
       (closed)="closed.emit()"
     >

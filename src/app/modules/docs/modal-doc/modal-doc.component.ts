@@ -67,6 +67,27 @@ export class ModalDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'title', type: 'text', value: 'Xác nhận nộp bài', default: '' },
     {
+      name: 'icon',
+      type: 'text',
+      value: 'danger-triangle',
+      default: '',
+      hint: 'Icon trước tiêu đề — không cần lắp ol-modal-header nữa',
+    },
+    {
+      name: 'description',
+      type: 'text',
+      value: 'Bài đã nộp không sửa lại được.',
+      default: '',
+      hint: 'Dòng mô tả dưới tiêu đề',
+    },
+    {
+      name: 'showClose',
+      type: 'boolean',
+      value: true,
+      default: true,
+      hint: 'Tách khỏi dismissible: tắt dismissible vẫn giữ nút X',
+    },
+    {
       name: 'size',
       type: 'select',
       options: ['sm', 'base', 'lg', 'xl', '2xl'],

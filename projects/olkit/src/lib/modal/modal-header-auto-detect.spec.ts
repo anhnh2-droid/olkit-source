@@ -33,9 +33,19 @@ describe('ol-modal tự nhận ol-modal-header lồng vào', () => {
    * số gộp — bản đầu của spec này đếm nhầm và ba ca đỏ oan. Lọc theo tổ tiên:
    * nút nằm trong `ol-modal-header` là của header, không tính.
    */
+  /**
+   * Đếm MỌI nút đóng, không loại trừ `ol-modal-header` nữa.
+   *
+   * Từ 2026-09-24 phần đầu mặc định DÙNG LẠI chính `ol-modal-header` thay vì
+   * chép khuôn `<h1..h6>` + nút X. Nên bộ lọc `!b.closest('ol-modal-header')`
+   * cũ nay loại nhầm cả nút mặc định, và phép đếm luôn ra 0.
+   *
+   * Thứ spec này cần khoá vẫn không đổi: phải có ĐÚNG MỘT nút đóng, không
+   * phải hai khung header chồng nhau.
+   */
   const countDefaultCloseButtons = (el: HTMLElement) =>
     [...el.querySelectorAll('button')].filter(
-      (b) => b.getAttribute('aria-label') === 'Đóng hộp thoại' && !b.closest('ol-modal-header'),
+      (b) => b.getAttribute('aria-label') === 'Đóng hộp thoại',
     ).length;
 
   it('KHÔNG lồng header: dựng phần đầu mặc định (đối chứng dương)', async () => {
@@ -54,7 +64,9 @@ describe('ol-modal tự nhận ol-modal-header lồng vào', () => {
     // Có tiêu đề và có đúng MỘT nút đóng mặc định.
     expect(el.textContent).toContain('Tiêu đề');
     expect(countDefaultCloseButtons(el)).toBe(1);
-    expect(el.querySelectorAll('ol-modal-header').length).toBe(0);
+    // ĐÚNG MỘT `ol-modal-header` — của chính phần đầu mặc định, không phải hai
+    // khung chồng nhau.
+    expect(el.querySelectorAll('ol-modal-header').length).toBe(1);
   });
 
   it('CÓ lồng header: KHÔNG dựng phần đầu mặc định nữa', async () => {
@@ -79,9 +91,9 @@ describe('ol-modal tự nhận ol-modal-header lồng vào', () => {
     expect(el.querySelectorAll('ol-modal-header').length).toBe(1);
     expect(el.textContent).toContain('Tiêu đề riêng');
 
-    // …và `ol-modal` KHÔNG dựng nút đóng mặc định nữa. Đây là phần chính:
-    // trước khi sửa, nút này vẫn hiện nên modal có hai nút đóng.
-    expect(countDefaultCloseButtons(el)).toBe(0);
+    // …và ĐÚNG MỘT nút đóng, của chính header đó. Đây là phần chính: trước
+    // khi sửa, `ol-modal` dựng thêm phần đầu của nó nên modal có HAI nút đóng.
+    expect(countDefaultCloseButtons(el)).toBe(1);
   });
 
   /**
@@ -110,7 +122,9 @@ describe('ol-modal tự nhận ol-modal-header lồng vào', () => {
 
     expect(el.textContent).toContain('Tiêu đề mới');
     expect(el.textContent).not.toContain('Tiêu đề cũ');
-    expect(countDefaultCloseButtons(el)).toBe(0);
+    // MỘT header, MỘT nút đóng — không phải hai khung chồng nhau.
+    expect(el.querySelectorAll('ol-modal-header').length).toBe(1);
+    expect(countDefaultCloseButtons(el)).toBe(1);
   });
 
   /**
@@ -140,8 +154,12 @@ describe('ol-modal tự nhận ol-modal-header lồng vào', () => {
     f.detectChanges();
     const el = f.nativeElement as HTMLElement;
 
-    // Modal ngoài vẫn dựng phần đầu của nó.
+    // Modal ngoài vẫn dựng phần đầu của nó => HAI header, HAI nút đóng: một
+    // của modal ngoài, một của modal trong. Không có ràng buộc `descendants:
+    // false` thì modal ngoài tưởng mình đã có header và bỏ phần đầu của nó,
+    // lúc đó chỉ còn 1.
     expect(el.textContent).toContain('Modal ngoài');
-    expect(countDefaultCloseButtons(el)).toBe(1);
+    expect(el.querySelectorAll('ol-modal-header').length).toBe(2);
+    expect(countDefaultCloseButtons(el)).toBe(2);
   });
 });
