@@ -96,13 +96,47 @@ export class OlTreeNodeItem {
     expanded: !!this.node().expanded,
   }));
 
+  /**
+   * Chỉ `id` của nút, tách khỏi cả object.
+   *
+   * `effect` bên dưới đọc tín hiệu này thay vì `this.node()`: đọc cả object
+   * thì effect chạy lại mỗi lần nơi dùng thay MẢNG gốc — kiểu tải lại danh
+   * sách từ máy chủ — dù chính nút này không đổi gì. `computed` chỉ phát tín
+   * hiệu khi GIÁ TRỊ đổi, mà `id` là chuỗi nên so sánh bằng `===`: tải lại
+   * 100 nút với cùng id thì effect không chạy lần nào.
+   */
+  private readonly nodeId = computed(() => this.node().id);
+
   constructor() {
-    // Điều hướng bằng phím chỉ đổi `focusedId`; phải gọi `.focus()` thật thì
-    // trình duyệt mới chuyển con trỏ và vẽ vòng focus.
+    /*
+     * Điều hướng bằng phím chỉ đổi `focusedId`; phải gọi `.focus()` thật thì
+     * trình duyệt mới chuyển con trỏ.
+     *
+     * HAI ĐIỀU KIỆN CHẶN, cả hai đều có lý do đo được:
+     *
+     * 1. Đọc `nodeId()` chứ không `node()`. Đo bằng ca thử "tải lại toàn bộ
+     *    cây, id giữ nguyên": bản cũ effect chạy lại và CƯỚP focus khỏi phần
+     *    tử người dùng đang đứng (đo được focus nhảy từ nút ngoài cây vào một
+     *    `div` trong cây).
+     *
+     * 2. Chỉ lấy focus khi focus ĐANG Ở TRONG CÂY. Người dùng bấm ra ô tìm
+     *    kiếm rồi dữ liệu tự cập nhật thì con trỏ đang ở ô tìm — kéo nó về cây
+     *    là cướp thao tác đang làm dở. `focusedId` chỉ được đặt khi điều hướng
+     *    bằng phím, nhưng nó KHÔNG TỰ XOÁ khi người dùng rời cây.
+     *
+     * Hệ quả phụ, cũng là thứ người dùng báo: `.focus()` gọi BẰNG MÃ làm
+     * `:focus-visible` khớp, nên viền brand 2px hiện ra sau mỗi lần cập nhật
+     * dữ liệu — trông như "viền đen to" trên nền sẫm. Chặn effect chạy oan là
+     * hết luôn viền oan.
+     */
     effect(() => {
-      if (this.focusedId() !== this.node().id) return;
+      if (this.focusedId() !== this.nodeId()) return;
       const el = this.hang()?.nativeElement;
-      if (el && document.activeElement !== el) el.focus();
+      if (!el || document.activeElement === el) return;
+      // Chỉ cướp focus khi nó vốn đã ở trong cây này.
+      const tree = el.closest('[role="tree"]');
+      if (tree && !tree.contains(document.activeElement)) return;
+      el.focus();
     });
   }
 
