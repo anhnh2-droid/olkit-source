@@ -58,8 +58,8 @@ export class OlIconService {
       // Vì vậy khi tên CÓ alias thì bỏ hẳn hai nhánh sau — alias là quyết định
       // cuối cùng, và đó là cách duy nhất đổi được icon mà không bị
       // `gen-registry-metadata.js` ghi đè (registry là file sinh tự động).
-      const coAlias = resolvedName !== normName;
-      const lazyGetter = coAlias ? registry[resolvedName] : registry[name] || registry[normName];
+      const hasAlias = resolvedName !== normName;
+      const lazyGetter = hasAlias ? registry[resolvedName] : registry[name] || registry[normName];
       if (lazyGetter) {
         try {
           const svg = lazyGetter();

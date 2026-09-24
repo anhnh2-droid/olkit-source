@@ -213,6 +213,17 @@ const TU_VIET = [
   'huong',
   'muon',
   'nhieu',
+  // Bổ sung 2026-09-24 — bảy định danh thật đã lọt vì thiếu các từ này:
+  // `phatThayDoi` ×2, `coIconPhai`, `coIconTrai`, `boDau`, `donDepPanel`,
+  // `hienNutDong`. `co`/`bo`/`don` là từ NGẮN, dễ trùng âm tiếng Anh
+  // (`color`, `bold`, `done`) — nhưng `tachTu` cắt theo camelCase nên
+  // `colorMode` ra ['color','mode'], không ra 'co'. Đã đo: 0 sai dương mới.
+  'phat',
+  'thay',
+  'bo',
+  'dep',
+  'co',
+  'don',
 ];
 
 /**
@@ -426,7 +437,24 @@ function duyet(thuMuc, ra = []) {
 // Kiểm CƠ CHẾ bằng tên bịa, không neo vào định danh thật nào: tiêm lỗi vào mã
 // không làm mục này đỏ, nên nó không che được lỗi thật.
 const hong = [];
-for (const viet of ['soLuong', 'danhSach', 'khoaCuon', 'tenFile', 'dongMuc', 'chiSoMuc']) {
+for (const viet of [
+  'soLuong',
+  'danhSach',
+  'khoaCuon',
+  'tenFile',
+  'dongMuc',
+  'chiSoMuc',
+  // Từ Việt bổ sung 2026-09-24. Trước đó 7 định danh thật lọt qua vì từ điển
+  // thiếu `hien`, `nut`, `phat`, `thay`, `bo`, `dau`, `dep`, `phai`, `trai` —
+  // guard in ĐẠT trong khi `hienNutDong`, `phatThayDoi`, `coIconPhai`,
+  // `boDau`, `donDepPanel` vẫn còn trong thư viện.
+  'hienNut',
+  'phatThayDoi',
+  'boDauCach',
+  'donDepKhung',
+  'canhPhaiTrai',
+  'anMucChon',
+]) {
   if (!laTiengViet(viet)) hong.push(`bỏ sót tên Việt: ${viet}`);
 }
 // `RE_METHOD` phải bắt method của class (không có từ khoá đứng trước) nhưng

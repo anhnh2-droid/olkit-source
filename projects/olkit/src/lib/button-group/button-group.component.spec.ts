@@ -53,9 +53,9 @@ describe('OlButtonGroup', () => {
         orientation,
         middle: c.includes('[&>*:not(:first-child):not(:last-child)]:rounded-none'),
       }).toEqual({ orientation, middle: true });
-      expect({ orientation, donLe: c.includes('[&>*:only-child]:rounded-md') }).toEqual({
+      expect({ orientation, singleItem: c.includes('[&>*:only-child]:rounded-md') }).toEqual({
         orientation,
-        donLe: true,
+        singleItem: true,
       });
     }
   });

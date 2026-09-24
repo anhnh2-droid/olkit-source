@@ -268,7 +268,7 @@ export class OlAutocomplete implements ControlValueAccessor {
       const raBody = this.appendTo() === 'body';
 
       if (!open || !el) {
-        this.donDepPanel();
+        this.detachPanelNow();
         return;
       }
 
@@ -304,12 +304,12 @@ export class OlAutocomplete implements ControlValueAccessor {
 
     this.destroyRef.onDestroy(() => {
       if (this.hengio) clearTimeout(this.hengio);
-      this.donDepPanel();
+      this.detachPanelNow();
     });
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
-  private donDepPanel(): void {
+  private detachPanelNow(): void {
     if (this.stopTracking) {
       this.stopTracking();
       this.stopTracking = null;
@@ -475,7 +475,7 @@ export class OlAutocomplete implements ControlValueAccessor {
     this.searchQuery.set(val);
     this.isOpen.set(true);
     this.activeIndex.set(0);
-    this.phatSearch(val);
+    this.emitSearch(val);
   }
 
   /**
@@ -488,7 +488,7 @@ export class OlAutocomplete implements ControlValueAccessor {
    *
    * Dưới `minTermLength` thì KHÔNG phát: nơi gọi không phải tự kiểm lại.
    */
-  private phatSearch(val: string): void {
+  private emitSearch(val: string): void {
     if (this.hengio) {
       clearTimeout(this.hengio);
       this.hengio = null;

@@ -106,7 +106,7 @@ export class OlTextarea implements ControlValueAccessor {
   }
 
   /** Gọi từ template mỗi khi giá trị đổi, để form biết. */
-  protected phatThayDoi(val: string): void {
+  protected emitChange(val: string): void {
     this.value.set(val);
     this.onChange(val);
   }

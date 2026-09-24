@@ -246,7 +246,7 @@ export class OlTimepicker implements ControlValueAccessor {
       const raBody = this.appendTo() === 'body';
 
       if (!open || !el) {
-        this.donDepPanel();
+        this.detachPanelNow();
         return;
       }
 
@@ -271,7 +271,7 @@ export class OlTimepicker implements ControlValueAccessor {
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
-  private donDepPanel(): void {
+  private detachPanelNow(): void {
     if (this.stopTracking) {
       this.stopTracking();
       this.stopTracking = null;

@@ -25,7 +25,7 @@
         [placeholder]="placeholder()"
         [maxLength]="maxLength() ?? 5000"
         [ngModel]="value()"
-        (ngModelChange)="phatThayDoi($event)"
+        (ngModelChange)="emitChange($event)"
         (blur)="markTouched()"
         class="block w-full p-3.5 text-sm rounded-base outline-none border font-normal shadow-xs"
         [class.border-default-medium]="state() === 'default' || disabled()"
@@ -72,7 +72,7 @@
         [disabled]="disabled()"
         [placeholder]="placeholder() || 'Viết bình luận hoặc phản hồi...'"
         [ngModel]="value()"
-        (ngModelChange)="phatThayDoi($event)"
+        (ngModelChange)="emitChange($event)"
         (blur)="markTouched()"
         class="block w-full p-3.5 text-sm text-body bg-transparent border-0 outline-none resize-none placeholder:text-body-subtle"
       ></textarea>

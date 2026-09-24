@@ -438,7 +438,7 @@ export class OlSelect implements ControlValueAccessor {
       const raBody = this.appendTo() === 'body';
 
       if (!open || !el) {
-        this.donDepPanel();
+        this.detachPanelNow();
         return;
       }
 
@@ -474,12 +474,12 @@ export class OlSelect implements ControlValueAccessor {
 
     this.destroyRef.onDestroy(() => {
       if (this.hengio) clearTimeout(this.hengio);
-      this.donDepPanel();
+      this.detachPanelNow();
     });
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
-  private donDepPanel(): void {
+  private detachPanelNow(): void {
     if (this.stopTracking) {
       this.stopTracking();
       this.stopTracking = null;
@@ -895,14 +895,14 @@ export class OlSelect implements ControlValueAccessor {
     this.searchQuery.set(val);
     this.activeIndex.set(0);
     this.scrollTop.set(0);
-    this.phatSearch(val);
+    this.emitSearch(val);
   }
 
   /**
    * Phát `search` có GỠ NẢY. Gõ "nguyễn văn a" là 12 phím — không gỡ nảy thì
    * 12 lượt gọi API, mà chỉ lượt cuối có ích.
    */
-  private phatSearch(val: string): void {
+  private emitSearch(val: string): void {
     if (this.hengio) {
       clearTimeout(this.hengio);
       this.hengio = null;

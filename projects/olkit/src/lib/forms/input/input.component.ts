@@ -119,11 +119,11 @@ export class OlInput implements ControlValueAccessor {
    * lệch 2px so với thiết kế.
    */
   readonly paddingClasses = computed(() => {
-    const coIconTrai = this.leftIcon() && !this.addOnIcon();
-    const coIconPhai = this.rightIcon() || this.state() === 'error' || this.state() === 'success';
+    const hasLeadingIcon = this.leftIcon() && !this.addOnIcon();
+    const hasTrailingIcon = this.rightIcon() || this.state() === 'error' || this.state() === 'success';
 
     const classes: string[] = [];
-    if (!coIconTrai) {
+    if (!hasLeadingIcon) {
       switch (this.size()) {
         case 'sm':
           classes.push('px-2.5');
@@ -140,7 +140,7 @@ export class OlInput implements ControlValueAccessor {
     } else {
       classes.push('ps-2.5');
     }
-    if (coIconPhai) classes.push('pe-2.5');
+    if (hasTrailingIcon) classes.push('pe-2.5');
 
     return classes.join(' ');
   });
@@ -170,7 +170,7 @@ export class OlInput implements ControlValueAccessor {
   }
 
   /** Gọi từ template mỗi khi giá trị đổi, để form biết. */
-  protected phatThayDoi(val: string): void {
+  protected emitChange(val: string): void {
     this.value.set(val);
     this.onChange(val);
   }

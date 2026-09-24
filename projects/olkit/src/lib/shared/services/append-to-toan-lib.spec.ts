@@ -52,7 +52,7 @@ describe('appendTo — toàn bộ component có lớp nổi', () => {
    * component — dựng 7 cái trong một `it` thì TestBed ném "already
    * instantiated".
    */
-  const coInput = (t: unknown, ten: string) => {
+  const hasInput = (t: unknown, ten: string) => {
     const def = (t as { ɵcmp?: { inputs?: Record<string, unknown> } }).ɵcmp;
     return !!def?.inputs && ten in def.inputs;
   };
@@ -60,12 +60,12 @@ describe('appendTo — toàn bộ component có lớp nổi', () => {
   it('đối chứng dương: đọc được bảng input của component', () => {
     // `options` chắc chắn có ở ol-select — nếu cách đọc sai thì test này đỏ
     // trước, không để test dưới báo sai vì lý do khác.
-    expect(coInput(OlSelect, 'options')).toBe(true);
-    expect(coInput(OlSelect, 'khong-ton-tai-abc')).toBe(false);
+    expect(hasInput(OlSelect, 'options')).toBe(true);
+    expect(hasInput(OlSelect, 'khong-ton-tai-abc')).toBe(false);
   });
 
   it('CẢ BẢY component đều nhận input appendTo', () => {
-    const missing = CAN_APPEND_TO.filter(([, t]) => !coInput(t, 'appendTo')).map(([n]) => n);
+    const missing = CAN_APPEND_TO.filter(([, t]) => !hasInput(t, 'appendTo')).map(([n]) => n);
     expect(missing).toEqual([]);
   });
 

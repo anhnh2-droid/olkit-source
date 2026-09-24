@@ -171,8 +171,8 @@ describe('OlCheckboxRadioForm — Figma ol-checkbox-radio-form', () => {
 
   it('bấm thẻ thì chọn/bỏ chọn và bắn changed', () => {
     setInputs({ label: 'x' });
-    const thay: boolean[] = [];
-    fixture.componentInstance.changed.subscribe((v) => thay.push(v));
+    const changes: boolean[] = [];
+    fixture.componentInstance.changed.subscribe((v) => changes.push(v));
 
     card().click();
     fixture.detectChanges();
@@ -181,7 +181,7 @@ describe('OlCheckboxRadioForm — Figma ol-checkbox-radio-form', () => {
     card().click();
     fixture.detectChanges();
     expect(fixture.componentInstance.checked()).toBe(false);
-    expect(thay).toEqual([true, false]);
+    expect(changes).toEqual([true, false]);
   });
 
   /** Ô tròn đã chọn thì bấm lại không bỏ chọn — đúng lối radio của trình duyệt. */

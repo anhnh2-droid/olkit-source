@@ -157,7 +157,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
       const raBody = this.appendTo() === 'body';
 
       if (!open || !el) {
-        this.donDepPanel();
+        this.detachPanelNow();
         return;
       }
 
@@ -428,7 +428,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */
-  private donDepPanel(): void {
+  private detachPanelNow(): void {
     if (this.stopTrackingHeight) {
       this.stopTrackingHeight();
       this.stopTrackingHeight = null;
@@ -469,7 +469,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.closePopup();
 
     /**
-     * Gọi THẲNG `donDepPanel()`, không trông vào `effect`.
+     * Gọi THẲNG `detachPanelNow()`, không trông vào `effect`.
      *
      * Việc trả panel về chỗ cũ nằm trong `effect()` ở constructor. Angular
      * DỪNG mọi effect của component ngay khi huỷ, nên `closePopup()` ở trên
@@ -484,6 +484,6 @@ export class OlDateRangePicker implements ControlValueAccessor {
      * Chỉ "thỉnh thoảng" vì nó cần popup ĐANG MỞ lúc chuyển trang; đóng trước
      * rồi mới chuyển thì effect đã kịp dọn.
      */
-    this.donDepPanel();
+    this.detachPanelNow();
   }
 }
