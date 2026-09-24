@@ -48,7 +48,7 @@
       }
       @if (badge() !== null && badge() !== undefined && badge() !== '') {
         <span class="absolute -top-1.5 -right-2">
-          <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+          <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
         </span>
       }
     </div>

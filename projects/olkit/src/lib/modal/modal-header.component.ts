@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlIcon } from '../icon/icon.component';
+import { OlIconShape } from '../icon-shape/icon-shape.component';
 
 /**
  * Tiêu đề Modal — khớp Figma `ol-modal-header` (node 1149:71403).
@@ -16,9 +17,18 @@ import { OlIcon } from '../icon/icon.component';
 @Component({
   selector: 'ol-modal-header',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlIcon, OlIconShape],
   template: `
-    <div class="flex items-start justify-between gap-3 p-5 border-b border-default-subtle">
+    <!--
+      PHẲNG, KHÔNG đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23) theo yêu cầu thiết
+      kế. Figma \`ol-modal-header\` #1149:71403 vẫn còn \`border-b border-default\`
+      và mô tả component còn ghi "đường kẻ dưới" là quy ước chung ba overlay.
+      CÒN NỢ sửa Figma cho khớp — đừng thêm lại khi đối chiếu thấy lệch.
+    -->
+    <div class="flex items-start justify-between gap-3 p-3">
+      @if (icon()) {
+        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
+      }
       <div class="min-w-0 flex-1">
         @if (heading()) {
           @switch (headingLevel()) {
@@ -42,8 +52,8 @@ import { OlIcon } from '../icon/icon.component';
             }
           }
         }
-        @if (supportingText()) {
-          <p class="mt-1 text-sm text-body">{{ supportingText() }}</p>
+        @if (descriptionText()) {
+          <p class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
         }
         <ng-content />
       </div>
@@ -71,7 +81,47 @@ export class OlModalHeader {
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(3);
   readonly heading = input<string>('');
+
+  /**
+   * Icon đầu tiêu đề. Rỗng thì KHÔNG dựng khung — không để lại thẻ trống.
+   *
+   * Figma `Type=Icon + Heading & helper text` (#1149:71412) vẽ khung 48px bo
+   * 12px, icon 28px bên trong. Đó đúng là `ol-icon-shape` size `lg`, nên dùng
+   * lại thay vì tự vẽ khung.
+   *
+   * `color="white"` chứ KHÔNG `gray`: Figma bind nền
+   * `bg-neutral-primary-medium` (trắng) kèm viền `border-default-medium`, mà
+   * trong `ol-icon-shape` chỉ nhánh `white` có cặp đó — `gray` ra nền xám đặc
+   * và KHÔNG viền. Đo /modal lượt đầu: nền rgb(243,244,246), viền 0px.
+   */
+  readonly icon = input<string>('');
+
+  /**
+   * Mô tả phụ dưới tiêu đề.
+   *
+   * Tên `description` theo `ol-alert-dialog` — thứ dựng trên chính `ol-modal`
+   * — và `ol-empty`. `helperText` mang nghĩa "chú thích dưới ô nhập" ở họ form
+   * (16 component dùng), đặt cho tiêu đề hộp thoại là lệch nghĩa.
+   */
+  readonly description = input<string>('');
+
+  /** @deprecated Dùng `description`. Giữ để không phá mã đang chạy. */
   readonly supportingText = input<string>('');
+  /** @deprecated Dùng `description`. Tên cũ của `ol-drawer-header`. */
+  readonly helperText = input<string>('');
+
+  /**
+   * Cái nào được TRUYỀN thì thắng — không phụ thuộc giá trị.
+   *
+   * `ol-badge` từng hoà giải hai input cùng nghĩa bằng cách so với giá trị mặc
+   * định (`theme` thắng trừ khi nó bằng `'gray'`), nên truyền cả hai thì một
+   * cái bị nuốt im lặng. Ở đây chuỗi rỗng là "không truyền", nên chỉ cần lấy
+   * cái đầu tiên khác rỗng.
+   */
+  readonly descriptionText = computed(
+    () => this.description() || this.supportingText() || this.helperText(),
+  );
+
   readonly showClose = input<boolean>(true);
 
   readonly closeClick = output<void>();

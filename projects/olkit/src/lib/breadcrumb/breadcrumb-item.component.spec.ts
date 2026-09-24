@@ -111,4 +111,78 @@ describe('OlBreadcrumbItem', () => {
       'Tự đặt',
     );
   });
+
+  /**
+   * `disabled` VƯỢT FIGMA có chủ ý (#1148:31348 chỉ có Initial · Hover ·
+   * Active). Vì là mở rộng nên spec phải khoá đủ ba mặt, thiếu một là chặng
+   * khoá chỉ MỜ ĐI chứ vẫn bấm được:
+   *
+   *   1. không sinh thẻ `<a>` — còn thẻ là còn Tab tới, còn mở bằng chuột giữa
+   *   2. có `aria-disabled` — trình đọc màn hình phải biết
+   *   3. đổi màu sang token disabled của thư viện
+   */
+  describe('disabled', () => {
+    it('KHÔNG sinh thẻ a, dù có routerLink hay href', () => {
+      for (const link of [{ routerLink: '/a' }, { href: '/a' }]) {
+        const f = build({ label: 'Khoá', disabled: true, ...link });
+        expect(f.debugElement.query(By.css('a'))).toBeNull();
+      }
+
+      // ĐỐI CHỨNG DƯƠNG: bỏ disabled thì thẻ a xuất hiện lại
+      const f = build({ label: 'Mở', routerLink: '/a' });
+      expect(f.debugElement.query(By.css('a'))).not.toBeNull();
+    });
+
+    it('mang aria-disabled, và KHÔNG render aria-disabled="false" khi bình thường', () => {
+      const locked = build({ label: 'Khoá', disabled: true });
+      expect(
+        (locked.nativeElement as HTMLElement).querySelector('[aria-disabled="true"]'),
+      ).not.toBeNull();
+
+      const normal = build({ label: 'Thường' });
+      expect((normal.nativeElement as HTMLElement).querySelector('[aria-disabled]')).toBeNull();
+    });
+
+    it('dùng token disabled của thư viện, không dùng opacity', () => {
+      const f = build({ label: 'Khoá', disabled: true });
+      const span = (f.nativeElement as HTMLElement).querySelector('span')!;
+      const cls = [...span.classList];
+
+      expect(cls).toContain('text-fg-disabled');
+      expect(cls).toContain('cursor-not-allowed');
+      expect(cls.some((c) => c.startsWith('opacity-'))).toBe(false);
+    });
+
+    /**
+     * Mục cuối mà cũng bị khoá: phải hiện là KHOÁ, không phải là trang hiện
+     * tại. Nếu nhánh `disabled` đứng sau `isCurrent` thì test này đỏ.
+     */
+    it('disabled THẮNG isCurrent về màu, và nhường aria-current', () => {
+      const f = build({ label: 'Vừa cuối vừa khoá', current: true, disabled: true });
+      const span = (f.nativeElement as HTMLElement).querySelector('span')!;
+
+      expect([...span.classList]).toContain('text-fg-disabled');
+      expect([...span.classList]).not.toContain('text-body-subtle');
+      expect(span.getAttribute('aria-current')).toBeNull();
+    });
+  });
+
+  /**
+   * Mục cuối phải PHÂN BIỆT được với mục thường ở cả hai chế độ.
+   *
+   * Ở nhánh tối `--text-body-subtle` bị đặt bằng hệt `--text-body` (cả hai
+   * gray-300), nên chỉ dựa vào token là hai trạng thái trùng màu — đo
+   * /breadcrumb 2026-09-23 ra đúng `rgb(209,213,219)` cho cả hai.
+   *
+   * Không sửa token chung được: quét cả thang xám ở nhánh tối, gray-400 chỉ
+   * đạt 3,96 trên nền quaternary, gray-500 đạt 2,13 — dưới AA; gray-200 đạt
+   * nhưng sáng hơn `body` nên ngược ngữ nghĩa. Và 50 file đang dùng token đó.
+   */
+  it('mục cuối có nhánh dark riêng để không trùng màu mục thường', () => {
+    const f = build({ label: 'Trang này', current: true });
+    const cls = [...(f.nativeElement as HTMLElement).querySelector('span')!.classList];
+
+    expect(cls).toContain('text-body-subtle');
+    expect(cls).toContain('dark:text-heading');
+  });
 });

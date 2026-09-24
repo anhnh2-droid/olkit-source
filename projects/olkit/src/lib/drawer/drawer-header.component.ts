@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OlIcon } from '../icon/icon.component';
+import { OlIconShape } from '../icon-shape/icon-shape.component';
 
 /**
  * Tiêu đề của Drawer — khớp Figma `ol-drawer-header` (node 1149:37184).
@@ -11,9 +12,20 @@ import { OlIcon } from '../icon/icon.component';
 @Component({
   selector: 'ol-drawer-header',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlIcon, OlIconShape],
   template: `
-    <div class="flex items-start justify-between gap-3 border-b border-default pb-4">
+    <!--
+      PHẲNG, KHÔNG đường kẻ — CỐ Ý LỆCH FIGMA (2026-09-23), cùng lý do và cùng
+      món nợ với \`ol-modal-header\`.
+
+      Đệm chỉ có chiều DỌC (\`py-3\`): \`ol-drawer\` bọc ngoài đã có \`p-3\` lo
+      phần ngang. Để \`p-3\` ở cả hai là cộng dồn 12 + 12 — đo /drawer trước
+      khi sửa: tiêu đề cách mép 29px còn chữ thân 17px, lệch đúng 12px.
+    -->
+    <div class="flex items-start justify-between gap-3 py-3">
+      @if (icon()) {
+        <ol-icon-shape [icon]="icon()" size="lg" color="white" type="square" class="shrink-0" />
+      }
       <div class="min-w-0 flex-1">
         @if (heading()) {
           @switch (headingLevel()) {
@@ -37,8 +49,8 @@ import { OlIcon } from '../icon/icon.component';
             }
           }
         }
-        @if (helperText()) {
-          <p class="mt-1 text-sm text-body">{{ helperText() }}</p>
+        @if (descriptionText()) {
+          <p class="mt-1 text-sm text-body">{{ descriptionText() }}</p>
         }
         <ng-content />
       </div>
@@ -67,7 +79,19 @@ export class OlDrawerHeader {
    */
   readonly headingLevel = input<1 | 2 | 3 | 4 | 5 | 6>(2);
   readonly heading = input<string>('');
+
+  /** Icon đầu tiêu đề. Rỗng thì KHÔNG dựng khung. Xem `ol-modal-header`. */
+  readonly icon = input<string>('');
+
+  /** Mô tả phụ dưới tiêu đề. Cùng tên với `ol-modal-header`. */
+  readonly description = input<string>('');
+
+  /** @deprecated Dùng `description`. Giữ để không phá mã đang chạy. */
   readonly helperText = input<string>('');
+
+  /** Cái nào được TRUYỀN thì thắng. Xem chú thích ở `ol-modal-header`. */
+  readonly descriptionText = computed(() => this.description() || this.helperText());
+
   readonly showClose = input<boolean>(true);
 
   readonly closeClick = output<void>();

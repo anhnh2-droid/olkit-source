@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlTabs } from './tabs.component';
-import { BadgeTheme } from '../badge/badge.component';
+import { BadgeColor } from '../badge/badge.component';
 
 let nextTabId = 0;
 
@@ -31,7 +31,7 @@ export class OlTabItem {
   readonly icon = input<string | null>(null);
   readonly avatar = input<string | null>(null);
   readonly badge = input<string | number | null>(null);
-  readonly badgeTheme = input<BadgeTheme>('brand');
+  readonly badgeColor = input<BadgeColor>('brand');
   readonly disabled = input<boolean>(false);
 
   readonly displayLabel = computed(() => this.label() || this.title() || '');

@@ -1,0 +1,108 @@
+<!--
+  Thẻ gợi ý khám phá.
+
+  `min-h-[204px]` chứ không `h-[204px]`: Figma chốt 204px ở bề ngang 326px,
+  nhưng ở cột hẹp hơn (lưới 2 cột tại 768px cột chỉ ~207px) mô tả xuống ba
+  dòng và chiều cao cứng sẽ cắt mất chữ. Cho phép cao thêm, không cho thấp đi.
+
+  Nền và bóng đặt qua `[style]` — xem chú thích "Vì sao màu đi qua [style]"
+  trong `explore-card.component.ts`.
+-->
+<article
+  class="flex min-h-[204px] flex-col justify-between overflow-hidden rounded-[22px] pb-4 pl-5 pr-3.5 pt-3.5"
+  [style.background]="tone().background"
+  [style.box-shadow]="tone().shadow"
+>
+  <!-- Nửa trên: nhãn nhóm + nút ghim, rồi tiêu đề + mô tả. -->
+  <div class="flex flex-col gap-1.5">
+    <div class="flex items-center gap-2">
+      <!--
+        Nhãn nhóm. `min-w-0` để chuỗi dài không đẩy nút ghim tràn khỏi thẻ ở
+        cột hẹp — không có nó thì chữ đẩy nút ra ngoài vùng `overflow-hidden`
+        và nút biến mất, người dùng không ghim được nữa.
+      -->
+      <p
+        class="text-2xs min-w-0 flex-1 font-extrabold uppercase leading-[14px] tracking-[1.4px]"
+        [style.color]="tone().accent"
+      >
+        {{ item().eyebrow }}
+      </p>
+
+      <!--
+        Nút ghim. Chỉ có icon nên bắt buộc `aria-label`, và nhãn đổi theo trạng
+        thái để trình đọc màn hình biết bấm vào sẽ ghim hay bỏ ghim.
+
+        `aria-pressed` chứ không chỉ đổi icon: đổi icon là tín hiệu THỊ GIÁC,
+        người dùng trình đọc màn hình không nhận được.
+      -->
+      <button
+        type="button"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/55 transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2"
+        [style.color]="tone().accent"
+        [style.outline-color]="tone().accent"
+        [attr.aria-label]="pinLabel()"
+        [attr.aria-pressed]="item().pinned ?? false"
+        (click)="pinToggle.emit(item().id)"
+      >
+        <ol-icon [name]="pinIcon()" [size]="20" data-testid="explore-pin-icon" />
+      </button>
+    </div>
+
+    <!-- `pr-1.5` theo Figma: mô tả dừng sớm hơn mép phải một nhịp. -->
+    <div class="flex flex-col gap-1.5 pr-1.5">
+      <!--
+        Tiêu đề. `line-clamp-1` giữ đúng một dòng như Figma; tiêu đề dài hơn
+        thì cắt bằng dấu ba chấm chứ không đẩy mô tả xuống làm vỡ chiều cao.
+      -->
+      <p
+        class="line-clamp-1 text-lg font-semibold leading-7 tracking-[-0.45px]"
+        [style.color]="text.title"
+        data-testid="explore-card-title"
+      >
+        {{ item().title }}
+      </p>
+
+      <!-- Mô tả tối đa hai dòng — Figma vẽ thẻ dài nhất đúng hai dòng. -->
+      <p class="line-clamp-2 text-base leading-6" [style.color]="text.description">
+        {{ item().description }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Nửa dưới: nút CTA bên trái, hình minh hoạ bên phải. -->
+  <div class="flex items-end justify-between gap-2 pt-3">
+    <!--
+      Nút CTA là `<a routerLink>` chứ không `<button>`: nó điều hướng sang màn
+      khác, nên phải mở được bằng chuột giữa và Ctrl+bấm như mọi liên kết.
+    -->
+    <a
+      [routerLink]="item().route"
+      class="flex shrink-0 items-center gap-1.5 rounded-full bg-white/75 px-[13px] py-2 text-xs font-semibold transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
+      [style.color]="tone().accent"
+      [style.outline-color]="tone().accent"
+    >
+      {{ item().action }}
+      <ol-icon name="mynaui:arrow-right" [size]="15" />
+    </a>
+
+    <!--
+      Hình minh hoạ. `alt=""` + `aria-hidden` vì nó lặp lại ý của tiêu đề ngay
+      bên cạnh — đọc lên chỉ làm dài thêm mà không thêm thông tin.
+
+      `-mb-4 -mr-3.5` kéo ảnh ra sát hai mép thẻ, bù lại đúng `pb-4 pr-3.5` của
+      khung: ảnh mang sẵn nền gradient nên phải chạm mép, chừa đệm thì lộ ra
+      một viền lệch màu. `h-[54px] w-auto` giữ đúng chiều cao Figma và để bề
+      ngang tự theo tỉ lệ — sáu ảnh rộng khác nhau (52..74px).
+    -->
+    <img
+      [src]="illustration()"
+      alt=""
+      aria-hidden="true"
+      class="explore-illustration -mb-4 -mr-3.5 h-[54px] w-auto shrink-0 select-none"
+      width="74"
+      height="54"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</article>

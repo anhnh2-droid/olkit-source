@@ -19,6 +19,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { FIELD_PADDING_X, type FieldSize } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
 import { trackOverlayPosition } from '../../shared/services/overlay-position';
@@ -33,11 +34,17 @@ import { trackOverlayPosition } from '../../shared/services/overlay-position';
  *
  * Cùng cách xử lý với `variant`/`currentPage` của `ol-pagination`.
  *
- * LƯU Ý cho lượt sau: họ form nay là `sm | base | lg | xl` (`ol-input`,
- * `ol-timepicker`, `ol-datepicker`). `ol-select` **thiếu `xl`** — thêm được
- * nhưng là mở rộng API, cần chốt trước.
+ * Họ form là `sm | base | lg | xl` (`ol-input`, `ol-timepicker`,
+ * `ol-datepicker`), và `ol-select` **có đủ cả bốn** — `xl` đi qua bảng chuẩn
+ * `FIELD_HEIGHT`/`FIELD_PADDING_X` trong `forms/shared/field-tokens.ts` như
+ * mọi cỡ khác.
+ *
+ * (Chú thích cũ ở đây ghi "ol-select thiếu xl" — đã LẠC HẬU, gỡ 2026-09-23.
+ * Bảng API của ba trang docs chép theo nó nên cũng thiếu `xl`; `check:api:days`
+ * bắt được, nhưng guard đó chưa bao giờ chạy vì vòng lặp gọi guard dùng regex
+ * `check:[a-z-]*` — không khớp tên có HAI dấu hai chấm.)
  */
-export type SelectSize = 'sm' | 'base' | 'lg' | 'md';
+export type SelectSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 export type SelectState = 'default' | 'error' | 'success';
 
 export interface SelectOption {
@@ -183,6 +190,27 @@ export class OlSelect implements ControlValueAccessor {
    * và PrimeNG.
    */
   readonly appendTo = input<'body' | null>('body');
+  /**
+   * Lớp Tailwind cho panel thả xuống.
+   *
+   * Cùng tên và cùng ý nghĩa với `menuClass` của `ol-dropdown`.
+   *
+   * Chỉ có tác dụng khi `matchTriggerWidth` TẮT: bề rộng panel được đặt bằng
+   * `style.width` inline, mà style inline thắng mọi lớp Tailwind.
+   */
+  readonly menuClass = input<string>('');
+
+  /**
+   * Panel rộng đúng bằng ô neo hay không. Mặc định **bật** — giữ hành vi cũ.
+   *
+   * Tắt khi nội dung cần rộng hơn ô: nhãn dài, hai cột, hoặc nội dung tuỳ
+   * biến truyền qua `ng-template`. Lúc đó `menuClass` mới có chỗ tác dụng.
+   *
+   * ```html
+   * <ol-select [matchTriggerWidth]="false" menuClass="w-96" … />
+   * ```
+   */
+  readonly matchTriggerWidth = input<boolean>(true);
 
   /** Tối đa bao nhiêu mục được chọn ở chế độ đa chọn. 0 = không giới hạn. */
   readonly maxSelectedItems = input<number>(0);
@@ -339,14 +367,35 @@ export class OlSelect implements ControlValueAccessor {
   readonly describedBy = computed(() => (this.helperText() ? this.helperId() : null));
   readonly ariaInvalid = computed(() => (this.state() === 'error' ? 'true' : null));
 
-  protected readonly resolvedSize = computed(() => (this.size() === 'md' ? 'base' : this.size()));
+  /**
+   * Cỡ đã bỏ bí danh `'md'`.
+   *
+   * Khai kiểu trả về là `FieldSize` chứ không để TypeScript suy: suy ra sẽ
+   * giữ `'md'` trong kiểu hợp dù giá trị không bao giờ là `'md'`, và mọi chỗ
+   * tra bảng chuẩn sẽ báo lỗi "Property 'md' does not exist".
+   */
+  protected readonly resolvedSize = computed<FieldSize>(() => {
+    const size = this.size();
+    return size === 'md' ? 'base' : size;
+  });
 
   /**
    * Padding trái: 10 khi có icon, 3.5 khi không.
    * Không dùng `[class.ps-3.5]` vì Angular cắt phần sau dấu chấm — nó render
    * ra `ps-3` (12px thay vì 14px).
    */
-  readonly paddingStartClass = computed(() => (this.leftIcon() ? 'ps-10' : 'ps-3.5'));
+  /**
+   * Đệm trái theo bảng chuẩn, KHÔNG khoá cứng một giá trị cho mọi cỡ.
+   *
+   * Bản cũ trả `ps-3.5` (14px) cho cả bốn cỡ, trong khi `ol-input` dùng
+   * 10/12/14/16px. Đặt `ol-select size="sm"` cạnh `ol-input size="sm"` là
+   * lệch 4px, và ở `xl` lệch 2px theo chiều ngược lại.
+   *
+   * Có icon trái thì `ps-10` cố định — chỗ đó dành cho icon, không phải đệm.
+   */
+  readonly paddingStartClass = computed(() =>
+    this.leftIcon() ? 'ps-10' : FIELD_PADDING_X[this.resolvedSize()].replace('px-', 'ps-'),
+  );
 
   private onChange: (val: any) => void = () => {};
   private onTouched: () => void = () => {};
@@ -355,6 +404,8 @@ export class OlSelect implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi panel đang đóng. */
+  private releaseEscape: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
   private wasOpen = false;
   private hengio: ReturnType<typeof setTimeout> | null = null;
@@ -391,6 +442,16 @@ export class OlSelect implements ControlValueAccessor {
         return;
       }
 
+      /**
+       * Vào ngăn xếp Escape.
+       *
+       * Phím Escape của chính ô nhập (`onKeydown`) chỉ chạy khi ô ĐANG CÓ
+       * FOCUS. Panel mở mà focus nằm trong panel thì phím không tới được ô, và
+       * lớp dưới (modal) bắt trước — đo trên `/select`: Escape đóng modal còn
+       * panel ở nguyên.
+       */
+      this.releaseEscape ??= this.overlayContainer.register(() => this.close());
+
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
         this.detachPanel = this.overlayContainer.attach(el);
@@ -406,7 +467,7 @@ export class OlSelect implements ControlValueAccessor {
       if (!this.stopTracking) {
         this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
           offset: 4,
-          matchWidth: true,
+          matchWidth: this.matchTriggerWidth(),
         });
       }
     });
@@ -427,6 +488,9 @@ export class OlSelect implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   // ── Số đã lọc sạch ───────────────────────────────────────────────
@@ -551,6 +615,24 @@ export class OlSelect implements ControlValueAccessor {
    * gì: nút chết còn khó hiểu hơn là không có nút.
    */
   readonly hasClearable = computed(() => this.selectedValues().some((v) => !this.isLocked(v)));
+
+  /**
+   * Có gì để nút xoá dọn hay không — mục đã chọn HOẶC chữ đang gõ ở ô tìm.
+   *
+   * `hasClearable()` chỉ nhìn mục đã chọn, nên gõ vào ô tìm mà chưa chọn gì
+   * thì không có nút — người dùng gõ sai phải xoá từng ký tự. Đo /select: gõ
+   * "to" vào ô tìm, số nút xoá vẫn 0.
+   *
+   * Nút dọn cả hai thứ (`clear()` đã gọi `searchQuery.set('')`), nên điều
+   * kiện hiện phải nhìn cả hai.
+   *
+   * Tên `hasContent` dùng CHUNG với `ol-datepicker` và `ol-date-range-picker`
+   * — cùng một khái niệm thì cùng một tên, để người đọc mã không phải nhớ ba
+   * cách gọi cho một thứ.
+   */
+  readonly hasContent = computed(
+    () => this.hasClearable() || (this.searchQuery() ?? '').trim().length > 0,
+  );
 
   /**
    * Có hiện lối tạo mục mới không.

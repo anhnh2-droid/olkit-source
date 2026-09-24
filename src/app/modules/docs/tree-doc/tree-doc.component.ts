@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlTree, OlTreeNode, OlIcon, OlSkeleton } from '@edmicro/olkit';
+import { OlTree, OlTreeNode, OlIcon, OlSkeleton, OlButton, OlBadge } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -28,6 +28,8 @@ import {
     DocVariantMatrixComponent,
     DocWhenToUseComponent,
     OlSkeleton,
+    OlButton,
+    OlBadge,
   ],
   templateUrl: './tree-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -166,6 +168,62 @@ export class TreeDocComponent {
       ],
     },
   ]);
+
+  /**
+   * Cây cho ví dụ 6 và 7. Ba cấp là CỐ Ý: `#actionsTemplate` phải hiện ở mọi
+   * cấp, cây một cấp không cho thấy điều đó.
+   */
+  readonly teacherTree = signal<OlTreeNode[]>([
+    {
+      id: 't-1',
+      label: 'Giải tích 12',
+      icon: 'folder',
+      expanded: true,
+      children: [
+        {
+          id: 't-1-1',
+          label: 'Chương 1 — Khảo sát hàm số',
+          expanded: true,
+          children: [
+            { id: 't-1-1-1', label: 'Bài 1 — Tính đơn điệu', count: 24 },
+            { id: 't-1-1-2', label: 'Bài 2 — Cực trị của hàm số', count: 18 },
+          ],
+        },
+        { id: 't-1-2', label: 'Chương 2 — Hàm số mũ và logarit', count: 31 },
+      ],
+    },
+  ]);
+
+  /** Ví dụ 6: mỗi mục kèm người phụ trách và số câu hỏi. */
+  readonly ownerTree = signal<OlTreeNode[]>([
+    {
+      id: 'o-1',
+      label: 'Ngân hàng câu hỏi Toán 12',
+      expanded: true,
+      data: { owner: 'Cô Nguyễn Thu Hà', updated: 'Sửa 2 giờ trước' },
+      children: [
+        {
+          id: 'o-1-1',
+          label: 'Đại số',
+          expanded: true,
+          data: { owner: 'Thầy Trần Văn Nam', updated: 'Sửa hôm qua' },
+          children: [
+            {
+              id: 'o-1-1-1',
+              label: 'Phương trình mũ',
+              data: { owner: 'Thầy Trần Văn Nam', updated: 'Sửa 3 ngày trước' },
+            },
+          ],
+        },
+      ],
+    },
+  ]);
+
+  readonly nodeAction = signal<string>('Chưa bấm nút nào');
+
+  onNodeAction(node: OlTreeNode, viec: string): void {
+    this.nodeAction.set(`${viec}: ${node.label}`);
+  }
 
   readonly lastSelectedNode = signal<string>('Tìm khoảng đồng biến, nghịch biến (ID: c1-1-2)');
 
@@ -347,6 +405,107 @@ export class TreeBorderedDemoComponent {
   }
 }`;
 
+  readonly nodeTemplateHtml = `<!-- #nodeTemplate: TỰ VẼ nội dung hàng.
+     Bật lên thì icon/nhãn/count/badge mặc định nhường chỗ hết. -->
+<ol-tree [nodes]="ownerTree()">
+  <ng-template #nodeTemplate let-node let-level="level" let-selected="selected">
+    <div class="flex min-w-0 flex-1 items-center gap-2">
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-sm font-medium text-heading">{{ node.label }}</span>
+        <span class="block truncate text-xs text-body-subtle">
+          {{ node.data?.owner }} · {{ node.data?.updated }}
+        </span>
+      </span>
+      @if (level === 0) {
+        <ol-badge color="brand" size="xs" shape="pill">Gốc</ol-badge>
+      }
+      @if (selected) {
+        <ol-icon name="check-circle" size="xs" class="text-fg-success" />
+      }
+    </div>
+  </ng-template>
+</ol-tree>`;
+
+  readonly nodeTemplateTs = `import { Component, signal } from '@angular/core';
+import { OlTree, OlTreeNode, OlBadge, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-owner-demo',
+  standalone: true,
+  imports: [OlTree, OlBadge, OlIcon],
+  templateUrl: './tree-owner-demo.component.html',
+})
+export class TreeOwnerDemoComponent {
+  readonly ownerTree = signal<OlTreeNode[]>([
+    {
+      id: 'o-1',
+      label: 'Ngân hàng câu hỏi Toán 12',
+      expanded: true,
+      data: { owner: 'Cô Nguyễn Thu Hà', updated: 'Sửa 2 giờ trước' },
+      children: [
+        {
+          id: 'o-1-1',
+          label: 'Đại số',
+          data: { owner: 'Thầy Trần Văn Nam', updated: 'Sửa hôm qua' },
+        },
+      ],
+    },
+  ]);
+}`;
+
+  readonly actionsTemplateHtml = `<!-- #actionsTemplate: THÊM nút vào cuối hàng.
+     Khác #nodeTemplate — icon, nhãn, count, badge mặc định VẪN GIỮ NGUYÊN.
+     Nút hiện ở MỌI cấp của cây, không phải chỉ cấp một. -->
+<ol-tree [nodes]="teacherTree()">
+  <ng-template #actionsTemplate let-node>
+    <ol-button
+      size="xs"
+      color="ghost"
+      [iconOnly]="true"
+      ariaLabel="Sửa"
+      (btnClick)="onNodeAction(node, 'Sửa')"
+    >
+      <ol-icon name="pen" size="xs" />
+    </ol-button>
+    <ol-button
+      size="xs"
+      color="ghost"
+      [iconOnly]="true"
+      ariaLabel="Xoá"
+      (btnClick)="onNodeAction(node, 'Xoá')"
+    >
+      <ol-icon name="trash" size="xs" />
+    </ol-button>
+  </ng-template>
+</ol-tree>`;
+
+  readonly actionsTemplateTs = `import { Component, signal } from '@angular/core';
+import { OlTree, OlTreeNode, OlButton, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-tree-actions-demo',
+  standalone: true,
+  imports: [OlTree, OlButton, OlIcon],
+  templateUrl: './tree-actions-demo.component.html',
+})
+export class TreeActionsDemoComponent {
+  readonly teacherTree = signal<OlTreeNode[]>([
+    {
+      id: 't-1',
+      label: 'Giải tích 12',
+      icon: 'folder',
+      expanded: true,
+      children: [
+        { id: 't-1-2', label: 'Chương 2 — Hàm số mũ và logarit', count: 31 },
+      ],
+    },
+  ]);
+
+  onNodeAction(node: OlTreeNode, viec: string): void {
+    console.log(viec, node.label);
+  }
+}`;
+
   readonly emptyStateHtml = `<!-- Trạng thái RỖNG -->
 <div class="flex flex-col items-center justify-center p-10 text-center bg-neutral-primary rounded-lg border border-default">
   <div class="w-14 h-14 mb-3 rounded-full bg-neutral-tertiary flex items-center justify-center">
@@ -386,7 +545,19 @@ export class TreeBorderedDemoComponent {
       type: 'number',
       default: '0',
       description:
-        'Độ sâu của nút, quyết định khoảng thụt vào bên trái. ol-tree tự truyền khi dựng cây.',
+        'Độ sâu của nút, dùng cho aria-level và truyền vào ngữ cảnh template. ol-tree tự truyền khi dựng cây. Không quyết định thụt lề — thụt lề do khối con dùng ml-5 pl-5 cố định.',
+    },
+    {
+      name: 'nodeTemplate',
+      type: 'TemplateRef | null',
+      default: 'null',
+      description: 'Template thay nội dung hàng. ol-tree tự truyền xuống mọi cấp; không tự đặt.',
+    },
+    {
+      name: 'actionsTemplate',
+      type: 'TemplateRef | null',
+      default: 'null',
+      description: 'Template nút cuối hàng. ol-tree tự truyền xuống mọi cấp; không tự đặt.',
     },
     {
       name: 'checkable',
@@ -472,7 +643,14 @@ export class TreeBorderedDemoComponent {
       type: '@ContentChild TemplateRef',
       default: '—',
       description:
-        'Template tuỳ biến cho nội dung mỗi hàng, khai bằng <ng-template #nodeTemplate let-node>.',
+        'Template THAY nội dung mỗi hàng (icon · nhãn · count · badge), khai bằng <ng-template #nodeTemplate let-node>. Ngữ cảnh: node, level, selected, expanded. Bật lên thì bốn thứ mặc định nhường chỗ hết — chỉ muốn thêm nút ở cuối thì dùng actionsTemplate.',
+    },
+    {
+      name: 'actionsTemplate',
+      type: '@ContentChild TemplateRef',
+      default: '—',
+      description:
+        'Template THÊM nút/hành động vào cuối mỗi hàng, khai bằng <ng-template #actionsTemplate let-node>. Cộng thêm chứ không thay thế: nội dung mặc định vẫn giữ. Hiện ở mọi cấp của cây và dùng chung được với nodeTemplate.',
     },
   ];
 }

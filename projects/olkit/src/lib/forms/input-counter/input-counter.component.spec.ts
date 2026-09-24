@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlInputCounter, type InputCounterSize } from './input-counter.component';
+import { FIELD_TEXT } from '../shared/field-tokens';
 
 /**
  * Spec khoá hành vi đếm của `ol-input-counter`.
@@ -91,12 +92,20 @@ describe('OlInputCounter', () => {
      * `base` là cỡ chuẩn theo Figma, `md` là BÍ DANH của nó — hai khoá phải
      * cho cùng lớp. Bảng liệt kê cả hai nên vòng `for` dưới kiểm luôn cả
      * hai, không cần mục riêng. Xem BUG-011.
+     *
+     * Cỡ CHỮ đọc từ bảng chuẩn (`forms/shared/field-tokens.ts`), không chép
+     * tay: bản cũ khai `sm: 'text-xs'` và khi chuẩn hoá họ form đổi `sm` thành
+     * 14px thì spec đỏ vì chép giá trị, không phải vì component sai.
+     *
+     * Bề rộng `w-*` vẫn khai ở đây — nó riêng của component này, không thuộc
+     * thang chung.
      */
     const EXPECTED: Record<InputCounterSize, { button: string; input: string; text: string }> = {
-      sm: { button: 'w-9', input: 'w-14', text: 'text-xs' },
-      base: { button: 'w-10', input: 'w-16', text: 'text-sm' },
-      md: { button: 'w-10', input: 'w-16', text: 'text-sm' },
-      lg: { button: 'w-12', input: 'w-20', text: 'text-base' },
+      sm: { button: 'w-9', input: 'w-14', text: FIELD_TEXT.sm },
+      base: { button: 'w-10', input: 'w-16', text: FIELD_TEXT.base },
+      md: { button: 'w-10', input: 'w-16', text: FIELD_TEXT.base },
+      lg: { button: 'w-12', input: 'w-20', text: FIELD_TEXT.lg },
+      xl: { button: 'w-13', input: 'w-24', text: FIELD_TEXT.xl },
     };
 
     for (const [size, expected] of Object.entries(EXPECTED) as [

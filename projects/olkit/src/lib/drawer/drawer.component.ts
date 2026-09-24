@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlDrawerHeader } from './drawer-header.component';
 import { OlIcon } from '../icon/icon.component';
 
@@ -34,6 +35,7 @@ export type DrawerSize = 'sm' | 'base' | 'lg' | 'xl' | 'full';
 })
 export class OlDrawer {
   private readonly focusTrap = inject(OlFocusTrapService);
+  private readonly overlayContainer = inject(OlOverlayContainer);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -64,16 +66,17 @@ export class OlDrawer {
 
   constructor() {
     // Escape đóng drawer — chỉ gắn listener khi đang mở.
+    /**
+     * Vào ngăn xếp Escape khi mở, ra khi đóng.
+     *
+     * Bản cũ tự gắn `document.addEventListener('keydown')`. Không ai chặn lan
+     * truyền nên một phím Escape đóng MỌI lớp đang mở — mở dropdown trong
+     * ngăn kéo rồi nhấn Escape là mất cả hai.
+     */
     effect((onCleanup) => {
       if (!this.isOpen() || !this.closeOnEscape()) return;
-      const onKeydown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          this.close();
-        }
-      };
-      document.addEventListener('keydown', onKeydown);
-      onCleanup(() => document.removeEventListener('keydown', onKeydown));
+      const release = this.overlayContainer.register(() => this.close());
+      onCleanup(release);
     });
 
     // Giữ focus trong drawer khi mở, trả focus về chỗ cũ khi đóng.

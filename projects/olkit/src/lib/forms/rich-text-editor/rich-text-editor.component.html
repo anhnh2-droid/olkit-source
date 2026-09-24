@@ -103,7 +103,7 @@
       [id]="inputId()"
       [attr.aria-invalid]="ariaInvalid()"
       [attr.aria-describedby]="describedBy()"
-      [disabled]="disabled()"
+      [attr.disabled]="disabled() ? '' : null"
       [placeholder]="placeholder()"
       [ngModel]="currentValue"
       (ngModelChange)="onModelChange($event)"
@@ -113,6 +113,6 @@
   </div>
 
   @if (helperText()) {
-    <p class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
+    <p [id]="helperId()" class="mt-1.5 text-xs text-body">{{ helperText() }}</p>
   }
 </div>

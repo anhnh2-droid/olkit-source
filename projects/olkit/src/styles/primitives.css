@@ -14,6 +14,23 @@
   --color-brand-900: #152147;
   --color-brand-950: #0d142b;
 
+  /* --------------------------------------------------------------------------
+     NAVY GRADIENT — nền thanh điều hướng ứng dụng
+
+     Hai màu này KHÔNG nằm trên thang brand: đo khoảng cách RGB tới bậc gần
+     nhất đều là **26 đơn vị** (`#445a9a` ↔ brand-600, `#0f2977` ↔ brand-800),
+     tức khác nhìn thấy được chứ không phải ai đó gõ lệch một bậc.
+
+     Figma `ol-app-nav` (#5303:30109) chốt
+     `linear-gradient(164.52deg, #445A9A, #0F2977)`.
+
+     Khai ở đây thay vì ghim hex trong template vì đó là chỗ MỌI màu gốc nằm —
+     ghim trong template thì `check:tokens` không thấy (guard chỉ quét class
+     Tailwind bậc số, không quét `style=`), và đổi màu phải sửa từng nơi dùng.
+     -------------------------------------------------------------------------- */
+  --color-navy-from: #445a9a;
+  --color-navy-to: #0f2977;
+
   /* Slate */
   --color-slate-50: #f8fafc;
   --color-slate-100: #f1f5f9;

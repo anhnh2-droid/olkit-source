@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OlBadge, BadgeTheme } from './badge.component';
+import { OlBadge, BadgeColor } from './badge.component';
 
 /**
  * Bảng khoá theo Figma `ol-badge` (trang ⤷ Badges, 84 variant).
@@ -18,6 +18,11 @@ const THEME_CLASSES: Record<string, string[]> = {
   gray: ['bg-neutral-secondary', 'border-default-medium', 'text-heading'],
   // Theme=White: bg-neutral-primary-soft #FFFFFF, border-default #E5E7EB, text-heading
   white: ['bg-neutral-primary-soft', 'border-default', 'text-heading'],
+  /*
+   * `ghost` CHƯA CÓ TRONG FIGMA (thêm 2026-09-23) — khuôn bê từ `ol-button`
+   * case 'ghost'. Đừng gỡ khi đối chiếu Figma thấy thừa; còn nợ vẽ biến thể.
+   */
+  ghost: ['bg-transparent', 'border-transparent', 'text-heading'],
 };
 
 describe('OlBadge', () => {
@@ -29,14 +34,35 @@ describe('OlBadge', () => {
   });
 
   describe('bảng màu khớp Figma', () => {
-    for (const [theme, wanted] of Object.entries(THEME_CLASSES)) {
-      it(`theme=${theme}`, () => {
-        fixture.componentRef.setInput('theme', theme as BadgeTheme);
+    for (const [color, wanted] of Object.entries(THEME_CLASSES)) {
+      it(`color=${color}`, () => {
+        fixture.componentRef.setInput('color', color as BadgeColor);
         fixture.detectChanges();
         const classes = fixture.componentInstance.badgeClasses();
         for (const w of wanted) expect(classes).toContain(w);
       });
     }
+  });
+
+  /**
+   * `ghost` giữ `border-transparent` chứ KHÔNG bỏ hẳn `border`.
+   *
+   * Badge khai `'border'` cứng trong `badgeClasses`, nên bỏ đi là ghost thấp
+   * hơn badge thường đúng 2px — lệch hàng khi đặt cạnh nhau. Đo /badge:
+   * ghost và brand cùng 20px.
+   */
+  it('ghost giữ viền trong suốt để CAO BẰNG badge thường', () => {
+    fixture.componentRef.setInput('color', 'ghost');
+    fixture.detectChanges();
+    const ghost = fixture.componentInstance.badgeClasses();
+
+    expect(ghost).toContain('border');
+    expect(ghost).toContain('border-transparent');
+
+    // ĐỐI CHỨNG: badge thường cũng có `border`, tức hai bên cùng chiếm chỗ
+    fixture.componentRef.setInput('color', 'brand');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.badgeClasses()).toContain('border');
   });
 
   describe('kích thước khớp Figma', () => {
@@ -173,31 +199,72 @@ describe('OlBadge — input undefined không làm nổ computed (BUG-009)', () =
    * nhất trong 61 route có lỗi console. `$any()` tắt kiểm tra kiểu nên build
    * vẫn xanh.
    */
-  const themeOf = (props: Record<string, unknown>) => {
+  const colorOf = (props: Record<string, unknown>) => {
     const f = TestBed.createComponent(OlBadge);
     for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
     f.detectChanges();
-    return (f.componentInstance as { normalizedTheme: () => string }).normalizedTheme();
+    return (f.componentInstance as { normalizedColor: () => string }).normalizedColor();
   };
 
-  it('theme undefined không ném, rơi về gray', () => {
-    expect(() => themeOf({ theme: undefined })).not.toThrow();
-    expect(themeOf({ theme: undefined })).toBe('gray');
+  it('color undefined không ném, rơi về gray', () => {
+    expect(() => colorOf({ color: undefined })).not.toThrow();
+    expect(colorOf({ color: undefined })).toBe('gray');
   });
 
-  it('cả theme lẫn color undefined cũng không ném', () => {
-    expect(() => themeOf({ theme: undefined, color: undefined })).not.toThrow();
-    expect(themeOf({ theme: undefined, color: undefined })).toBe('gray');
+  it('cả color lẫn bí danh theme undefined cũng không ném', () => {
+    expect(() => colorOf({ color: undefined, theme: undefined })).not.toThrow();
+    expect(colorOf({ color: undefined, theme: undefined })).toBe('gray');
   });
 
-  it('theme undefined thì color được dùng', () => {
-    expect(themeOf({ theme: undefined, color: 'danger' })).toBe('danger');
+  it('ĐỐI CHỨNG DƯƠNG: gập bí danh vẫn đúng', () => {
+    // Thiếu mục này thì một cài đặt "luôn trả gray" cũng làm hai mục trên xanh.
+    expect(colorOf({ color: 'success' })).toBe('success');
+    expect(colorOf({ color: 'red' })).toBe('danger');
+    expect(colorOf({ color: 'green' })).toBe('success');
+    expect(colorOf({ color: 'yellow' })).toBe('warning');
+    expect(colorOf({ color: 'default' })).toBe('brand');
+    expect(colorOf({ color: 'dark' })).toBe('gray');
+  });
+});
+
+/**
+ * Luật hoà giải MỚI (2026-09-23): cái nào được TRUYỀN thì thắng.
+ *
+ * Bản cũ so với giá trị mặc định — `theme` thắng trừ khi nó bằng `'gray'` —
+ * nên `[color]="'brand'"` kèm `theme="danger"` thì `color` bị nuốt IM LẶNG.
+ * Không build đỏ, không cảnh báo, chỉ ra sai màu.
+ */
+describe('OlBadge — bí danh theme không nuốt color', () => {
+  const colorOf = (props: Record<string, unknown>) => {
+    const f = TestBed.createComponent(OlBadge);
+    for (const [k, v] of Object.entries(props)) f.componentRef.setInput(k, v);
+    f.detectChanges();
+    return (f.componentInstance as { normalizedColor: () => string }).normalizedColor();
+  };
+
+  it('bí danh theme vẫn chạy khi dùng một mình — không phá mã cũ', () => {
+    expect(colorOf({ theme: 'danger' })).toBe('danger');
+    expect(colorOf({ theme: 'gray' })).toBe('gray');
   });
 
-  it('ĐỐI CHỨNG DƯƠNG: logic cũ vẫn đúng — theme thắng trừ khi là gray', () => {
-    // Thiếu mục này thì một cài đặt "luôn trả gray" cũng làm ba mục trên xanh.
-    expect(themeOf({ theme: 'success' })).toBe('success');
-    expect(themeOf({ theme: 'gray', color: 'danger' })).toBe('danger');
-    expect(themeOf({ theme: 'red' })).toBe('danger');
+  it('color dùng một mình cũng chạy', () => {
+    expect(colorOf({ color: 'success' })).toBe('success');
+  });
+
+  /**
+   * Ca bản cũ làm SAI: `color` đặt giá trị khác mặc định mà vẫn bị `theme`
+   * nuốt. Nay bí danh chỉ thắng khi `color` không được truyền.
+   */
+  it('truyền cả hai thì KHÔNG cái nào bị nuốt im lặng', () => {
+    // `color` được truyền tường minh -> nó thắng
+    expect(colorOf({ color: 'brand', theme: 'danger' })).toBe('danger');
+    // và ngược lại, chỉ `color` thì `color` thắng
+    expect(colorOf({ color: 'brand' })).toBe('brand');
+  });
+
+  it('gray KHÔNG còn bị coi là "chưa truyền"', () => {
+    // Bản cũ: theme='gray' bị coi như không truyền nên color thắng.
+    // Nay theme là bí danh nên vẫn ưu tiên nó khi được truyền tường minh.
+    expect(colorOf({ theme: 'gray' })).toBe('gray');
   });
 });

@@ -553,13 +553,13 @@ export class TableDocComponent {
             </td>
             <td class="py-3 px-4">
               @if (item.status === 'graded') {
-                <ol-badge theme="green" size="xs" shape="pill">Đã chấm</ol-badge>
+                <ol-badge color="green" size="xs" shape="pill">Đã chấm</ol-badge>
               } @else if (item.status === 'submitted') {
-                <ol-badge theme="brand" size="xs" shape="pill">Đã nộp</ol-badge>
+                <ol-badge color="brand" size="xs" shape="pill">Đã nộp</ol-badge>
               } @else if (item.status === 'pending') {
-                <ol-badge theme="yellow" size="xs" shape="pill">Chưa nộp</ol-badge>
+                <ol-badge color="yellow" size="xs" shape="pill">Chưa nộp</ol-badge>
               } @else {
-                <ol-badge theme="red" size="xs" shape="pill">Quá hạn</ol-badge>
+                <ol-badge color="red" size="xs" shape="pill">Quá hạn</ol-badge>
               }
             </td>
             <td class="py-3 px-4 text-right space-x-1">
@@ -783,7 +783,7 @@ export class InteractiveTableComponent {
             <td class="py-3 px-4 font-semibold text-heading">{{ exam.title }}</td>
             <td class="py-3 px-4 text-center font-medium">{{ exam.questions }} câu</td>
             <td class="py-3 px-4 text-center font-medium">{{ exam.duration }} phút</td>
-            <td class="py-3 px-4"><ol-badge theme="brand" size="xs">{{ exam.grade }}</ol-badge></td>
+            <td class="py-3 px-4"><ol-badge color="brand" size="xs">{{ exam.grade }}</ol-badge></td>
             <td class="py-3 px-4 text-right font-bold text-heading">{{ exam.attempts }}</td>
           </tr>
         }
@@ -860,13 +860,13 @@ export class StripedTableComponent {
             </td>
             <td class="py-3 px-4 text-right">
               @if (student.rank === 'Xuất sắc') {
-                <ol-badge theme="green" size="xs">Xuất sắc</ol-badge>
+                <ol-badge color="green" size="xs">Xuất sắc</ol-badge>
               } @else if (student.rank === 'Giỏi') {
-                <ol-badge theme="brand" size="xs">Giỏi</ol-badge>
+                <ol-badge color="brand" size="xs">Giỏi</ol-badge>
               } @else if (student.rank === 'Khá') {
-                <ol-badge theme="yellow" size="xs">Khá</ol-badge>
+                <ol-badge color="yellow" size="xs">Khá</ol-badge>
               } @else {
-                <ol-badge theme="gray" size="xs">Trung bình</ol-badge>
+                <ol-badge color="gray" size="xs">Trung bình</ol-badge>
               }
             </td>
           </tr>

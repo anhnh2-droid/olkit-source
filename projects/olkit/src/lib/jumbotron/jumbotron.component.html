@@ -71,11 +71,28 @@
       }
     }
 
-    <!-- Subtitle / Description -->
+    <!--
+      Subtitle / Description
+
+      Biến thể nền BRAND dùng `text-fg-white` + `opacity-90`, KHÔNG
+      `text-fg-brand-soft`. Tách hai class chứ không viết `text-fg-white/90`:
+      cú pháp opacity kép không sinh CSS ở dự án này, class vẫn nằm trong
+      `classList` mà phần tử mất màu.
+
+      `--text-brand-soft` lật theo nền TRANG (brand-100 ở sáng, brand-900 ở
+      tối), nhưng jumbotron tự tô gradient brand đậm ở CẢ HAI chế độ — lật
+      xong thành xanh đậm trên xanh đậm. Đo /jumbotron: sáng 1,20 · tối 1,29,
+      ảnh chụp cho thấy dòng mô tả chìm hẳn (BUG-035).
+
+      Nền gradient nên mọi phép đo tự động đều sai — phải xác nhận bằng ảnh.
+
+      Biến thể `light` giữ nguyên: nó đi theo nền trang nên `dark:` là đúng.
+    -->
     @if (subtitle()) {
       <p
         class="text-sm md:text-base max-w-2xl"
-        [class.text-fg-brand-soft]="variant() !== 'light'"
+        [class.text-fg-white]="variant() !== 'light'"
+        [class.opacity-90]="variant() !== 'light'"
         [class.text-body]="variant() === 'light'"
         [class.dark:text-gray-300]="variant() === 'light'"
       >

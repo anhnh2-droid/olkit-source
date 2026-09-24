@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostListener,
   computed,
+  effect,
   inject,
   input,
   model,
@@ -11,6 +12,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 import { OlTooltipDirective } from '../tooltip/tooltip.directive';
 import {
   SpeedDialAction,
@@ -51,6 +53,28 @@ const TRIGGER_COLOR_CLASSES: Record<SpeedDialColor, string> = {
 })
 export class OlSpeedDial {
   private readonly elementRef = inject(ElementRef);
+  private readonly overlayContainer = inject(OlOverlayContainer);
+
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
+  private releaseEscape: (() => void) | null = null;
+
+  constructor() {
+    /**
+     * Vào ngăn xếp Escape khi mở, ra khi đóng.
+     *
+     * Bản cũ nghe `document:keydown.escape` riêng nên nút nổi mở trong một
+     * modal sẽ kéo modal đóng theo — cả hai cùng bắt một phím, không ai biết
+     * ai đang ở trên.
+     */
+    effect(() => {
+      if (this.isOpen() && this.closeOnEscape()) {
+        this.releaseEscape ??= this.overlayContainer.register(() => this.close());
+      } else {
+        this.releaseEscape?.();
+        this.releaseEscape = null;
+      }
+    });
+  }
 
   // Inputs
   readonly direction = input<SpeedDialDirection>('top');
@@ -229,13 +253,6 @@ export class OlSpeedDial {
       this.isOpen() &&
       !this.elementRef.nativeElement.contains(event.target)
     ) {
-      this.close();
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.closeOnEscape() && this.isOpen()) {
       this.close();
     }
   }

@@ -14,7 +14,7 @@
 
     <div class="flex items-center gap-2">
       @if (badge() !== null && badge() !== undefined && badge() !== '') {
-        <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+        <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
       }
       <ol-icon
         name="chevron-right"

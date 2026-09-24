@@ -1,0 +1,58 @@
+<!--
+  Thanh chuỗi ngày học.
+
+  Khung ÔM nội dung (`w-fit`) và căn giữa, không giãn hết bề ngang: Figma vẽ
+  nó như một viên thuốc gọn giữa trang. `max-w-full` để ở màn hẹp nó không
+  tràn ra ngoài.
+
+  Dưới `sm` thì cuộn ngang thay vì xuống dòng — bảy ô tròn vỡ thành hai hàng
+  trông như lỗi, còn cuộn ngang thì người dùng hiểu ngay là còn nữa bên phải.
+-->
+<div
+  class="mx-auto flex w-fit max-w-full items-center gap-3 overflow-x-auto rounded-full border border-default bg-neutral-primary px-4 py-3 sm:overflow-visible"
+>
+  <!-- Cụm chữ bên trái -->
+  <div class="flex shrink-0 items-center gap-2.5">
+    <ol-icon name="mynaui:fire" [size]="32" class="text-fg-warning" />
+
+    <div class="min-w-0">
+      <p class="text-sm font-semibold text-heading">Chuỗi {{ streakCount() }} ngày</p>
+      <p class="text-xs font-medium text-body-subtle">{{ hint() }}</p>
+    </div>
+  </div>
+
+  <!-- Kẻ ngăn. `aria-hidden` vì thuần trang trí. -->
+  <div class="h-8 w-px shrink-0 bg-default" aria-hidden="true"></div>
+
+  <!--
+    Bảy ô.
+
+    `<ul>` chứ không `<div>`: đây là một danh sách bảy mục, trình đọc màn hình
+    thông báo "danh sách 7 mục" để người dùng biết độ dài trước khi nghe hết.
+  -->
+  <ul class="flex shrink-0 items-start gap-3 sm:gap-3.5">
+    @for (day of days(); track day.label) {
+      <li class="flex flex-col items-center gap-0.5">
+        <!--
+          Ô tròn. Gom màu vào MỘT chuỗi qua ba-ngôi thay vì hai `[class.bg-*]`
+          rời: hai class nền cùng lúc thì trình duyệt chọn theo thứ tự luật
+          trong file CSS chứ không theo thứ tự viết, kết quả đổi theo bản build.
+        -->
+        <span
+          class="flex size-5 items-center justify-center rounded-full"
+          [class]="day.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'"
+        >
+          <ol-icon [name]="day.done ? 'mynaui:check' : 'mynaui:x'" [size]="12" />
+        </span>
+
+        <!-- Nhãn ngày. Hôm nay in đậm màu thương hiệu để mắt bắt được ngay. -->
+        <span
+          class="text-2xs whitespace-nowrap"
+          [class]="day.today ? 'font-semibold text-fg-brand' : 'font-medium text-body-subtle'"
+        >
+          {{ day.label }}
+        </span>
+      </li>
+    }
+  </ul>
+</div>

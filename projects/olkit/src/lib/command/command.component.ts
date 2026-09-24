@@ -16,6 +16,7 @@ import {
 import { OlEmpty } from '../empty/empty.component';
 import { OlIcon } from '../icon/icon.component';
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 /** Một lệnh trong bảng. `keywords` để tìm được bằng từ khác với chữ hiển thị. */
 export interface CommandItem {
@@ -77,6 +78,7 @@ export const boDau = stripDiacritics;
 })
 export class OlCommand {
   private readonly focusTrap = inject(OlFocusTrapService);
+  private readonly overlayContainer = inject(OlOverlayContainer);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
@@ -125,6 +127,22 @@ export class OlCommand {
   readonly activeId = computed(() => this.flatItems()[this.activeIndex()]?.id ?? null);
 
   constructor() {
+    /**
+     * Đăng ký vào ngăn xếp Escape dùng chung — như 10 overlay còn lại.
+     *
+     * Trước đây `ol-command` tự bắt Escape trong `onKeydown` của panel, tức
+     * nhận qua BUBBLING. Ngăn xếp nghe ở `document` với `capture: true` và gọi
+     * `stopPropagation()`, nên khi có lớp khác đang mở thì sự kiện bị chặn
+     * trước khi tới panel — bảng lệnh không đóng được. Lỗi này lộ ra dưới dạng
+     * test "Escape đóng và phát closed" chập chờn: chạy riêng file thì xanh,
+     * chạy cả bộ thì thỉnh thoảng đỏ tuỳ thứ tự worker của Vitest.
+     */
+    effect((onCleanup) => {
+      if (!this.isOpen()) return;
+      const release = this.overlayContainer.register(() => this.close());
+      onCleanup(release);
+    });
+
     effect(() => {
       const el = this.panel()?.nativeElement;
       if (this.isOpen() && el) {
@@ -207,10 +225,6 @@ export class OlCommand {
     const items = this.flatItems();
 
     switch (event.key) {
-      case 'Escape':
-        event.preventDefault();
-        this.close();
-        return;
       case 'ArrowDown':
         event.preventDefault();
         if (items.length) this.activeIndex.set((this.activeIndex() + 1) % items.length);

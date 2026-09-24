@@ -518,7 +518,7 @@ export class NavItemStatesExampleComponent {
       description: 'Dòng phụ nhỏ dưới nhãn, dùng cho tab hai dòng.',
     },
     {
-      name: 'badgeTheme',
+      name: 'badgeColor',
       type: "'brand' | 'danger' | 'success' | 'warning' | 'neutral'",
       default: "'brand'",
       description: 'Màu huy hiệu đếm hiển thị bên phải nhãn tab.',

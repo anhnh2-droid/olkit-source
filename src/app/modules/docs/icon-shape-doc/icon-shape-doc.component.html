@@ -140,7 +140,10 @@
         [icon]="selectedIcon()"
       />
       <div class="mt-4 text-center">
-        <span class="text-xs font-mono text-body-subtle bg-neutral-tertiary px-2.5 py-1 rounded-md">
+        <!-- Chuỗi mã trên nền `bg-neutral-tertiary` (gray-100): `text-body-subtle`
+             chỉ cho 4,39 ở chế độ sáng, dưới chuẩn 4,5. `text-body` cho 6,87.
+             Mã mẫu càng cần đọc rõ vì người đọc copy nó ra dùng. -->
+        <span class="text-xs font-mono text-body bg-neutral-tertiary px-2.5 py-1 rounded-md">
           &lt;ol-icon-shape type="{{ selectedType() }}" size="{{ selectedSize() }}" color="{{
             selectedColor()
           }}" icon="{{ selectedIcon() }}" /&gt;

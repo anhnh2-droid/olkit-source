@@ -76,12 +76,21 @@ test.describe('Rà sức khoẻ toàn bộ trang docs', () => {
       const response = await page.goto(`/${route}`, { waitUntil: 'networkidle' });
       expect(response?.status(), 'trang phải trả 2xx').toBeLessThan(400);
 
-      // Chờ Angular dựng xong nội dung thật.
-      await page.waitForSelector('main', { timeout: 15_000 });
+      /**
+       * Chờ nội dung thật, KHÔNG chờ thẻ `<main>`.
+       *
+       * Trang docs bọc trong `LayoutComponent` nên có `<main>`, nhưng khu
+       * `/demo` khai ngoài layout để chiếm trọn màn — `/demo/login` không có
+       * thẻ đó và bộ rà treo 15 giây rồi đỏ.
+       */
+      await page.waitForFunction(() => (document.body.textContent ?? '').trim().length > 100, {
+        timeout: 15_000,
+      });
       await page.waitForTimeout(600);
 
       const health = await page.evaluate(() => {
-        const main = document.querySelector('main');
+        // `<main>` chỉ có ở trang bọc layout docs; khu /demo không có.
+        const content = document.querySelector('main') ?? document.body;
 
         /**
          * Tràn ngang: chỉ đếm phần tử NGƯỜI DÙNG BẤM ĐƯỢC mà nằm ngoài mép phải.
@@ -152,7 +161,7 @@ test.describe('Rà sức khoẻ toàn bộ trang docs', () => {
           iconRong: emptyIcons,
           anhHong: brokenImages,
           tranNgang: overflowing,
-          doDaiNoiDung: (main?.textContent ?? '').trim().length,
+          doDaiNoiDung: (content.textContent ?? '').trim().length,
           rongTrang: document.documentElement.scrollWidth,
           rongMan: window.innerWidth,
         };

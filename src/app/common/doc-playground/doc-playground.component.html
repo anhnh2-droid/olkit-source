@@ -80,7 +80,18 @@
 
       @for (control of controls(); track control.name) {
         <div>
+          <!--
+            `[id]` trên nhãn để nút `role="switch"` bên dưới trỏ vào bằng
+            `aria-labelledby`.
+
+            `[for]` KHÔNG đủ cho `<button>`: trình đọc màn hình lấy tên nút
+            theo thứ tự nội dung -> aria-labelledby -> aria-label -> title,
+            `<label for>` không nằm trong chuỗi đó. Quét 64 route ngày
+            2026-09-23 đếm được 133 nút không tên, tất cả là công tắc ở đây
+            (BUG-034).
+          -->
           <label
+            [id]="'pg-lb-' + tag() + '-' + control.name"
             [for]="'pg-' + tag() + '-' + control.name"
             class="block text-xs font-medium text-heading mb-1"
           >
@@ -105,6 +116,7 @@
                 type="button"
                 role="switch"
                 [id]="'pg-' + tag() + '-' + control.name"
+                [attr.aria-labelledby]="'pg-lb-' + tag() + '-' + control.name"
                 [attr.aria-checked]="valueOf(control.name)"
                 (click)="setValue(control.name, !valueOf(control.name))"
                 class="relative inline-flex h-5 w-9 min-w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"

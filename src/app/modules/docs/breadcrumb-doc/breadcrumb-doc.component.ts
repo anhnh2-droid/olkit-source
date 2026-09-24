@@ -264,6 +264,14 @@ import { OlBreadcrumb, OlIcon } from '@edmicro/olkit';
 export class BreadcrumbOnlyButtonsExampleComponent {}`;
 
   // 5. With Badge Code & TS
+  readonly disabledCode = `<ol-breadcrumb>
+  <ol-breadcrumb-item routerLink="/" icon="home">Trang chủ</ol-breadcrumb-item>
+  <!-- Chặng khoá: không sinh thẻ a, mang aria-disabled, không Tab tới được -->
+  <ol-breadcrumb-item [disabled]="true">Khối 12 (chưa có quyền)</ol-breadcrumb-item>
+  <ol-breadcrumb-item href="#">Toán</ol-breadcrumb-item>
+  <ol-breadcrumb-item [current]="true">Hàm số</ol-breadcrumb-item>
+</ol-breadcrumb>`;
+
   readonly withBadgeCode = `<!-- Type = With badge (Figma #1148:31328) -->
 <ol-breadcrumb>
   <ol-breadcrumb-item href="/onluyen">onluyen.vn</ol-breadcrumb-item>
@@ -377,6 +385,19 @@ export class BreadcrumbWithBadgeExampleComponent {}`;
       type: 'boolean',
       default: 'false',
       description: 'Đánh dấu mục cuối — trang hiện tại; mục này không còn là liên kết bấm được.',
+    },
+    {
+      name: 'separator',
+      type: "'chevron' | 'slash' | 'arrow' | 'dot' | null",
+      default: 'null',
+      description: 'Dấu phân cách riêng cho mục này, thắng separator của breadcrumb cha.',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Chặng không bấm được — không sinh thẻ a, mang aria-disabled, chữ đổi sang màu khoá. Khác current: current là trang đang đứng, disabled là chặng có tồn tại nhưng không đi tới được. Figma chưa vẽ trạng thái này.',
     },
   ];
 }

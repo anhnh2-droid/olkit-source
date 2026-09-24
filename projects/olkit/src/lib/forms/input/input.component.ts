@@ -4,6 +4,7 @@ import {
   computed,
   input,
   model,
+  output,
   forwardRef,
 } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
@@ -79,6 +80,23 @@ export class OlInput implements ControlValueAccessor {
   readonly addOnIcon = input<boolean>(false);
   readonly leftIcon = input<boolean>(false);
   readonly rightIcon = input<boolean>(false);
+
+  /**
+   * Hiện nút xoá khi ô có chữ.
+   *
+   * Mặc định **TẮT**, khác `ol-select` và `ol-datepicker` (mặc định bật).
+   * Lý do: hai cái kia chọn từ danh sách nên xoá là thao tác thường gặp, còn
+   * ô nhập chữ thì người dùng vẫn chọn-hết-rồi-gõ-đè như mọi ô nhập khác.
+   * Bật sẵn cho MỌI `ol-input` đang chạy là thêm một nút vào giao diện của
+   * người khác mà họ không yêu cầu.
+   */
+  readonly clearable = input<boolean>(false);
+
+  /** Tên trợ năng của nút xoá. Đổi được khi ô có nghĩa cụ thể. */
+  readonly clearAriaLabel = input<string>('Xoá nội dung');
+
+  /** Phát khi người dùng bấm nút xoá — nơi dùng biết để tải lại danh sách. */
+  readonly cleared = output<void>();
   readonly rightHelperText = input<string>('');
   readonly id = input<string>('');
 
@@ -155,6 +173,20 @@ export class OlInput implements ControlValueAccessor {
   protected phatThayDoi(val: string): void {
     this.value.set(val);
     this.onChange(val);
+  }
+
+  /**
+   * Xoá nội dung ô.
+   *
+   * `stopPropagation` vì nút nằm TRONG thẻ bọc: thiếu nó thì cú bấm lan ra
+   * thẻ bọc, và ở component có hành vi bấm-để-mở (select, datepicker) sẽ mở
+   * panel ngay sau khi xoá.
+   */
+  protected clearValue(event: MouseEvent): void {
+    event.stopPropagation();
+    this.value.set('');
+    this.onChange('');
+    this.cleared.emit();
   }
 
   /** Gọi khi rời ô nhập — form dùng để đánh dấu `touched`. */

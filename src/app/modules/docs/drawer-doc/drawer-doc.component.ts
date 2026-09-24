@@ -228,10 +228,22 @@ export class ViDuComponent {
       description: 'Bậc thẻ tiêu đề (h1–h6), để trang không bị nhảy bậc hay lặp <h1>.',
     },
     {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description: 'Icon đầu tiêu đề, dựng bằng ol-icon-shape 48px. Để rỗng thì không dựng khung.',
+    },
+    {
+      name: 'description',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng mô tả nhỏ dưới tiêu đề. Cùng tên với ol-modal-header.',
+    },
+    {
       name: 'helperText',
       type: 'input<string>',
       default: "''",
-      description: 'Dòng mô tả nhỏ dưới tiêu đề.',
+      description: 'Bí danh cũ của description. Truyền cả hai thì description thắng.',
     },
     {
       name: 'showClose',

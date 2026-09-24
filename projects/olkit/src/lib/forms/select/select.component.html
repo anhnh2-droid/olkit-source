@@ -62,8 +62,9 @@
       [class.min-h-9]="resolvedSize() === 'sm'"
       [class.min-h-10]="resolvedSize() === 'base'"
       [class.min-h-12]="resolvedSize() === 'lg'"
+      [class.min-h-13]="resolvedSize() === 'xl'"
       [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
-      [class.text-base]="resolvedSize() === 'lg'"
+      [class.text-base]="resolvedSize() === 'lg' || resolvedSize() === 'xl'"
       [class.cursor-pointer]="!disabled() && !readonly()"
       [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled()"
       [class.text-body]="state() === 'default' && !disabled()"
@@ -228,7 +229,7 @@
       <div class="absolute inset-y-0 inset-e-0 flex w-10 items-center justify-end pe-3.5">
         @if (loading()) {
           <ol-spinner size="xs" color="brand" />
-        } @else if (clearable() && hasClearable() && !disabled() && !readonly()) {
+        } @else if (clearable() && hasContent() && !disabled() && !readonly()) {
           <button
             type="button"
             (click)="clear($event)"
@@ -283,7 +284,9 @@
       -->
       <div
         #panel
-        class="absolute z-dropdown w-full overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg flex flex-col max-h-[var(--ol-overlay-max-height,24rem)]"
+        class="absolute z-dropdown overflow-hidden rounded-md border border-default-medium bg-neutral-primary-medium shadow-lg flex flex-col max-h-[var(--ol-overlay-max-height,24rem)]"
+        [class.w-full]="matchTriggerWidth()"
+        [class]="menuClass()"
       >
         @if (searchable() && searchPosition() === 'panel') {
           <div class="border-b border-default-subtle p-2">

@@ -4,7 +4,7 @@ export interface OlTreeNode {
   icon?: string;
   count?: number;
   badge?: string;
-  badgeTheme?: 'brand' | 'green' | 'yellow' | 'red' | 'gray';
+  badgeColor?: 'brand' | 'green' | 'yellow' | 'red' | 'gray';
   children?: OlTreeNode[];
   expanded?: boolean;
   selected?: boolean;

@@ -414,6 +414,22 @@ export const routes: Routes = [
       },
     ],
   },
+  /**
+   * Khu ỨNG DỤNG Ôn Luyện v4 — NGOÀI `children` của `LayoutComponent`.
+   *
+   * Đặt ở cấp này nên các trang demo render thẳng vào `<router-outlet />` gốc,
+   * không có sidebar và header của docs. Cần vậy vì màn đăng nhập phải chiếm
+   * trọn màn như sản phẩm thật.
+   *
+   * Cố ý KHÔNG thêm vào sidebar ở `layout.ts`. `sidebar-matches-routes.spec.ts`
+   * gác hai chiều; chiều "route không lên sidebar" đặt ngưỡng ≤ 11, hiện mới 1
+   * (`dashboard`) nên vẫn dưới ngưỡng.
+   */
+  {
+    path: 'onluyenv4',
+    loadChildren: () =>
+      import('./modules/onluyenv4/onluyenv4.routes').then((m) => m.ONLUYENV4_ROUTES),
+  },
   {
     path: '**',
     redirectTo: 'dashboard',

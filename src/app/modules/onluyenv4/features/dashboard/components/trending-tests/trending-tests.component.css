@@ -1,0 +1,55 @@
+/**
+ * Dải cuộn ngang cho khối "Bài kiểm tra thịnh hành".
+ *
+ * Viết ở đây chứ không dùng class Tailwind rời vì cần ba thứ mà Tailwind
+ * không có sẵn cặp đôi tương ứng: ẩn thanh cuộn theo hai engine khác nhau,
+ * và mở rộng vùng cuộn ra sát mép màn hình.
+ */
+.trending-rail {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  /* Neo từng thẻ khi cuộn — thả tay là thẻ tự khớp mép trái, không dừng giữa
+     chừng để lộ nửa thẻ cụt. */
+  scroll-snap-type: x mandatory;
+  /* Chừa chỗ cho bóng đổ khi rê chuột — thiếu thì bóng bị vùng cuộn cắt cụt. */
+  padding-block: 4px;
+}
+
+/*
+ * KHÔNG dùng `margin-inline` âm để kéo dải ra sát mép.
+ *
+ * Nghe hợp lý — thẻ cuối cùng khi cuộn tới nơi sẽ chạm mép thay vì dừng cách
+ * một khoảng. Nhưng phần tử cha không có `overflow-hidden`, nên phần lề âm
+ * tràn thẳng ra ngoài: đo ở 1440px thấy trang tràn ngang 8px và thanh cuộn
+ * ngang hiện ở toàn trang. Đã đo, không đoán.
+ */
+
+.trending-rail > * {
+  scroll-snap-align: start;
+}
+
+/**
+ * Ẩn thanh cuộn.
+ *
+ * Dải này cuộn bằng cách kéo hoặc vuốt; thanh cuộn ngang nằm dưới các thẻ làm
+ * khối cao thêm ~15px trên Windows và cắt ngang bố cục. Phải khai CẢ HAI:
+ * `::-webkit-scrollbar` cho Chrome/Safari, `scrollbar-width` cho Firefox.
+ */
+.trending-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-rail {
+  scrollbar-width: none;
+}
+
+/**
+ * Nền ảnh bìa — gradient xanh theo Figma node `161:1993`.
+ *
+ * Đặt dưới thẻ `<img>` để lúc ảnh chưa tải xong, hoặc đường dẫn hỏng, khung
+ * vẫn có màu thay vì hở một ô trắng giữa thẻ.
+ */
+.trending-thumb {
+  background-image: linear-gradient(163deg, #5cb8ff 0%, #1447e6 100%);
+}

@@ -39,7 +39,7 @@ export class BadgeDocComponent {
    * `default→brand`, `dark→gray`. Đo DOM 39 badge trên trang: đúng 6 cặp
    * nền/chữ phân biệt. Ma trận bày 6 cột thật, năm alias ghi ở bảng API.
    */
-  readonly matrixThemes = ['brand', 'gray', 'white', 'danger', 'warning', 'success'];
+  readonly matrixThemes = ['brand', 'gray', 'white', 'danger', 'warning', 'success', 'ghost'];
   /**
    * `BadgeSize` khai ba giá trị nhưng đo DOM chỉ ra **hai** kích thước: `xs` và
    * `sm` cùng sinh `h-5` + chữ 12px + class y hệt nhau; chỉ `lg` khác (`h-7`,
@@ -79,7 +79,7 @@ export class BadgeDocComponent {
    */
   readonly playgroundControls: PlaygroundControl[] = [
     {
-      name: 'theme',
+      name: 'color',
       type: 'select',
       options: [
         'brand',
@@ -88,6 +88,7 @@ export class BadgeDocComponent {
         'danger',
         'warning',
         'success',
+        'ghost',
         'dark',
         'red',
         'yellow',
@@ -120,25 +121,6 @@ export class BadgeDocComponent {
     { name: 'loading', type: 'boolean', value: false, default: false },
     { name: 'removable', type: 'boolean', value: false, default: false },
     { name: 'href', type: 'text', value: '', default: '' },
-    {
-      name: 'color',
-      type: 'select',
-      options: [
-        'brand',
-        'gray',
-        'white',
-        'danger',
-        'warning',
-        'success',
-        'default',
-        'dark',
-        'red',
-        'yellow',
-        'green',
-      ],
-      value: 'gray',
-      default: 'gray',
-    },
     { name: 'avatar', type: 'icon', value: '', default: '' },
   ];
 
@@ -201,55 +183,58 @@ export class RemovableBadgeDemoComponent {
     });
   }
 
-  readonly themesCode = `<ol-badge theme="brand">Brand</ol-badge>
-<ol-badge theme="gray">Gray</ol-badge>
-<ol-badge theme="white">White</ol-badge>
-<ol-badge theme="success">Success</ol-badge>
-<ol-badge theme="warning">Warning</ol-badge>
-<ol-badge theme="danger">Danger</ol-badge>`;
+  readonly themesCode = `<ol-badge color="brand">Brand</ol-badge>
+<ol-badge color="gray">Gray</ol-badge>
+<ol-badge color="white">White</ol-badge>
+<ol-badge color="success">Success</ol-badge>
+<ol-badge color="warning">Warning</ol-badge>
+<ol-badge color="danger">Danger</ol-badge>
+<ol-badge color="ghost">Ghost</ol-badge>`;
 
-  readonly sizesCode = `<ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-<ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>`;
+  readonly sizesCode = `<ol-badge color="brand" size="sm">Cỡ sm (20px)</ol-badge>
+<ol-badge color="brand" size="lg">Cỡ lg (28px)</ol-badge>`;
 
-  readonly shapesCode = `<ol-badge theme="brand" shape="square">Square (6px)</ol-badge>
-<ol-badge theme="brand" shape="pill">Pill (Bo tròn)</ol-badge>`;
+  readonly shapesCode = `<ol-badge color="brand" shape="square">Square (6px)</ol-badge>
+<ol-badge color="brand" shape="pill">Pill (Bo tròn)</ol-badge>`;
 
-  readonly withDotCode = `<ol-badge theme="success" [dot]="true">Đã nộp bài</ol-badge>
-<ol-badge theme="warning" [dot]="true">Đang chấm</ol-badge>
-<ol-badge theme="danger" [dot]="true">Quá hạn</ol-badge>
-<ol-badge theme="brand" [dot]="true">Mới giao</ol-badge>
-<ol-badge theme="gray" [dot]="true">Chưa bắt đầu</ol-badge>`;
+  readonly withDotCode = `<ol-badge color="success" [dot]="true">Đã nộp bài</ol-badge>
+<ol-badge color="warning" [dot]="true">Đang chấm</ol-badge>
+<ol-badge color="danger" [dot]="true">Quá hạn</ol-badge>
+<ol-badge color="brand" [dot]="true">Mới giao</ol-badge>
+<ol-badge color="gray" [dot]="true">Chưa bắt đầu</ol-badge>`;
 
-  readonly withIconCode = `<ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
-<ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
-<ol-badge theme="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
-<ol-badge theme="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>`;
+  readonly withIconCode = `<ol-badge color="brand" leftIcon="clock">15 phút</ol-badge>
+<ol-badge color="success" leftIcon="check">Chính xác 100%</ol-badge>
+<ol-badge color="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
+<ol-badge color="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>`;
 
-  readonly withAvatarCode = `<ol-badge theme="brand" avatarText="NH">Nguyễn Hoàng</ol-badge>
-<ol-badge theme="success" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
-<ol-badge theme="gray" avatarText="GV">Giáo viên chấm</ol-badge>`;
+  readonly withAvatarCode = `<ol-badge color="brand" avatarText="NH">Nguyễn Hoàng</ol-badge>
+<ol-badge color="success" avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg">Bonnie Green</ol-badge>
+<ol-badge color="gray" avatarText="GV">Giáo viên chấm</ol-badge>`;
 
-  readonly withLoaderCode = `<ol-badge theme="brand" [loading]="true">Đang đồng bộ</ol-badge>
-<ol-badge theme="warning" [loading]="true">Đang nộp bài...</ol-badge>
-<ol-badge theme="success" [loading]="true">Đang lưu đề</ol-badge>`;
+  readonly withLoaderCode = `<ol-badge color="brand" [loading]="true">Đang đồng bộ</ol-badge>
+<ol-badge color="warning" [loading]="true">Đang nộp bài...</ol-badge>
+<ol-badge color="success" [loading]="true">Đang lưu đề</ol-badge>`;
 
-  readonly withSecondaryCode = `<ol-badge theme="brand" secondaryText="Khối 12">Môn Toán</ol-badge>
-<ol-badge theme="warning" secondaryText="2 ngày">Hết hạn</ol-badge>
-<ol-badge theme="success" secondaryText="40/40">Đạt điểm tối đa</ol-badge>`;
+  readonly withSecondaryCode = `<ol-badge color="brand" secondaryText="Khối 12">Môn Toán</ol-badge>
+<ol-badge color="warning" secondaryText="2 ngày">Hết hạn</ol-badge>
+<ol-badge color="success" secondaryText="40/40">Đạt điểm tối đa</ol-badge>`;
 
-  readonly removableCode = `<ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
-<ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
-<ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>`;
+  readonly removableCode = `<ol-badge color="brand" [removable]="true" (dismiss)="dismissBadge('badge1')">Toán học</ol-badge>
+<ol-badge color="success" [removable]="true" (dismiss)="dismissBadge('badge2')">Đã duyệt</ol-badge>
+<ol-badge color="danger" [removable]="true" (dismiss)="dismissBadge('badge3')">Bộ lọc: Lớp 10A1</ol-badge>`;
 
   readonly badgeApiProperties: DocApiProperty[] = [
     {
-      name: 'theme',
-      type: "'brand' | 'gray' | 'white' | 'danger' | 'warning' | 'success'",
+      name: 'color',
+      type: "'brand' | 'gray' | 'white' | 'danger' | 'warning' | 'success' | 'ghost'",
       default: "'gray'",
       description:
-        'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma. Kiểu còn nhận năm bí danh ' +
-        'nữa — red→danger, green→success, yellow→warning, default→brand, dark→gray — ' +
-        'nên 11 giá trị khai báo chỉ ra 6 màu phân biệt (đo DOM).',
+        'Màu nền, chữ và viền theo bảng màu ngữ cảnh Figma. Sáu màu đầu lấy từ Figma ' +
+        '#1146:22250; ghost là màu thứ bảy chưa có trong Figma, bê khuôn từ ol-button ' +
+        '(nền trong suốt, chữ text-heading). Kiểu còn nhận năm bí danh nữa — red→danger, ' +
+        'green→success, yellow→warning, default→brand, dark→gray — nên 12 giá trị khai ' +
+        'báo chỉ ra 7 màu phân biệt (đo DOM).',
     },
     {
       name: 'size',
@@ -315,10 +300,13 @@ export class RemovableBadgeDemoComponent {
         'Kiểu nhãn theo trục Type của Figma: chấm tròn, kèm ảnh đại diện, kèm vòng quay tải hoặc kèm chữ phụ.',
     },
     {
-      name: 'color',
-      type: 'BadgeTheme',
-      default: "'gray'",
-      description: 'Bí danh của theme, giữ để tương thích ngược. Nên dùng theme.',
+      name: 'theme',
+      type: 'BadgeColor',
+      default: "''",
+      description:
+        'Bí danh cũ của color, giữ để tương thích ngược. Nên dùng color — đó là tên ' +
+        'ol-button và 9 component khác dùng cho cùng trục này. Truyền cả hai thì cái ' +
+        'nào được truyền tường minh sẽ thắng, không cái nào bị nuốt im lặng.',
     },
     {
       name: 'rounded',

@@ -120,7 +120,7 @@ export class IPhoneMockupDemoComponent {}`;
           <h4 class="text-sm font-bold text-heading">Bảng Điều Khiển Giáo Viên</h4>
           <p class="text-2xs text-body-subtle">Lớp 12A1 - Môn Toán</p>
         </div>
-        <ol-badge theme="green" size="xs">45 học sinh</ol-badge>
+        <ol-badge color="green" size="xs">45 học sinh</ol-badge>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center text-xs">
         <div class="p-2 rounded-lg bg-brand-softer">

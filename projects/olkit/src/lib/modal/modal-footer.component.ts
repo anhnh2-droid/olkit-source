@@ -9,9 +9,15 @@ export type ModalFooterLayout = 'buttons' | 'three-buttons' | 'buttons-links' | 
  * Nút thật do nơi dùng truyền vào qua <ng-content>; component lo bố cục.
  *
  * KHÔNG lắp vào slot `[footer]` của `ol-modal`. Slot đó ĐÃ nằm sẵn trong một
- * khung `p-5 border-t bg-neutral-secondary` do chính `ol-modal` dựng, nên lắp
- * thêm component này vào là LỒNG HAI KHUNG. Đo /modal (2026-09-16): đệm cộng
- * dồn 20 + 20 = 40px, hai viền trên 1px chồng nhau, nền lặp hai lần.
+ * khung do chính `ol-modal` dựng, nên lắp thêm component này vào là LỒNG HAI
+ * KHUNG. Đo /modal (2026-09-16, khi cả hai còn `p-5`): đệm cộng dồn 20 + 20 =
+ * 40px, hai viền trên chồng nhau, nền lặp hai lần.
+ *
+ * Từ 2026-09-23 cả hai khung đều PHẲNG (không viền, không nền) nên lỗi lồng
+ * khung KHÓ THẤY hơn hẳn — chỉ còn đệm cộng dồn 12 + 12 = 24px. Vì vậy cả hai
+ * khung mang thuộc tính dấu `footer-frame`, và spec đếm số thẻ mang dấu đó
+ * phải bằng 1. Neo vào dấu chứ không vào `p-3`: đổi con số đệm là việc thiết
+ * kế bình thường, không nên làm đỏ một spec vốn gác chuyện khác.
  *
  * Dùng nó khi tự dựng hộp thoại (không qua `ol-modal`), hoặc trong `ol-drawer`
  * — `ol-drawer` chỉ có `<ng-content />` TRẦN nên ghép vừa khít. Đó là lý do
@@ -23,7 +29,13 @@ export type ModalFooterLayout = 'buttons' | 'three-buttons' | 'buttons-links' | 
   selector: 'ol-modal-footer',
   standalone: true,
   template: `
-    <div class="p-5 border-t border-default-subtle bg-neutral-secondary" [class]="layoutClasses()">
+    <!--
+      PHẲNG: không đường kẻ, không nền. CỐ Ý LỆCH FIGMA (2026-09-23) ở phần
+      đường kẻ — Figma #1149:71444 còn \`border-t\`. Phần NỀN thì ngược lại:
+      Figma vốn không có nền, \`bg-neutral-secondary\` cũ mới là chỗ thừa.
+      CÒN NỢ sửa Figma phần đường kẻ.
+    -->
+    <div footer-frame class="p-3" [class]="layoutClasses()">
       <ng-content />
     </div>
   `,

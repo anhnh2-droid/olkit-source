@@ -186,10 +186,10 @@
 
             @if (item.badge() !== null && item.badge() !== undefined && item.badge() !== '') {
               <ol-badge
-                [theme]="
+                [color]="
                   i === currentIndex() && (variant() === 'pills' || variant() === 'vertical-pills')
                     ? 'white'
-                    : item.badgeTheme()
+                    : item.badgeColor()
                 "
                 size="xs"
                 shape="pill"

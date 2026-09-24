@@ -27,7 +27,7 @@ import { trackOverlayPosition } from '../../shared/services/overlay-position';
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
  * giữ cho mã cũ chạy tiếp và sẽ bỏ ở bản sau — dùng `'base'` cho mã mới.
  */
-export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'md';
+export type AutocompleteSize = 'sm' | 'base' | 'lg' | 'xl' | 'md';
 export type AutocompleteState = 'default' | 'error' | 'success';
 
 export interface AutocompleteOption {
@@ -110,6 +110,27 @@ export class OlAutocomplete implements ControlValueAccessor {
    * và PrimeNG.
    */
   readonly appendTo = input<'body' | null>('body');
+  /**
+   * Lớp Tailwind cho panel thả xuống.
+   *
+   * Cùng tên và cùng ý nghĩa với `menuClass` của `ol-dropdown`.
+   *
+   * Chỉ có tác dụng khi `matchTriggerWidth` TẮT: bề rộng panel được đặt bằng
+   * `style.width` inline, mà style inline thắng mọi lớp Tailwind.
+   */
+  readonly menuClass = input<string>('');
+
+  /**
+   * Panel rộng đúng bằng ô neo hay không. Mặc định **bật** — giữ hành vi cũ.
+   *
+   * Tắt khi nội dung cần rộng hơn ô: nhãn dài, hai cột, hoặc nội dung tuỳ
+   * biến truyền qua `ng-template`. Lúc đó `menuClass` mới có chỗ tác dụng.
+   *
+   * ```html
+   * <ol-select [matchTriggerWidth]="false" menuClass="w-96" … />
+   * ```
+   */
+  readonly matchTriggerWidth = input<boolean>(true);
 
   readonly groupBy = input<string>('');
 
@@ -180,6 +201,8 @@ export class OlAutocomplete implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi panel đang đóng. */
+  private releaseEscape: (() => void) | null = null;
   private stopTracking: (() => void) | null = null;
 
   private readonly destroyRef = inject(DestroyRef);
@@ -224,6 +247,16 @@ export class OlAutocomplete implements ControlValueAccessor {
         return;
       }
 
+      /**
+       * Vào ngăn xếp Escape.
+       *
+       * Phím Escape của chính ô nhập (`onKeydown`) chỉ chạy khi ô ĐANG CÓ
+       * FOCUS. Panel mở mà focus nằm trong panel thì phím không tới được ô, và
+       * lớp dưới (modal) bắt trước — đo trên `/select`: Escape đóng modal còn
+       * panel ở nguyên.
+       */
+      this.releaseEscape ??= this.overlayContainer.register(() => this.isOpen.set(false));
+
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
         this.detachPanel = this.overlayContainer.attach(el);
@@ -239,7 +272,7 @@ export class OlAutocomplete implements ControlValueAccessor {
       if (!this.stopTracking) {
         this.stopTracking = trackOverlayPosition(this.elementRef.nativeElement as HTMLElement, el, {
           offset: 4,
-          matchWidth: true,
+          matchWidth: this.matchTriggerWidth(),
         });
       }
     });
@@ -260,6 +293,9 @@ export class OlAutocomplete implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   @HostListener('document:click', ['$event'])

@@ -13,6 +13,10 @@
  */
 const KEO_THEM = {
   'modal-doc': ['ol-alert-dialog'],
+  // /sidebar có thêm bảng cho `ol-app-nav` — component RIÊNG của sản phẩm,
+  // nằm ở thư mục `app-nav/`. Không khai thì 5 dòng bảng bị báo oan là
+  // "không ứng với input nào" vì guard chỉ gom họ theo tên trang.
+  'sidebar-doc': ['ol-app-nav'],
 };
 
 /**

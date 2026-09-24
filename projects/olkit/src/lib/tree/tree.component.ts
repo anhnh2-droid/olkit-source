@@ -49,6 +49,26 @@ export class OlTree {
    */
   @ContentChild('nodeTemplate') nodeTemplate?: TemplateRef<unknown>;
 
+  /**
+   * Nút/hành động gắn ở CUỐI mỗi hàng, khai bằng `#actionsTemplate`:
+   *
+   * ```html
+   * <ol-tree [nodes]="nodes">
+   *   <ng-template #actionsTemplate let-node>
+   *     <ol-button size="xs" color="ghost" (btnClick)="sua(node)">Sửa</ol-button>
+   *   </ng-template>
+   * </ol-tree>
+   * ```
+   *
+   * Khác `#nodeTemplate` ở chỗ nó **cộng thêm** chứ không thay thế: icon, nhãn,
+   * count và badge mặc định vẫn nguyên. `#nodeTemplate` là all-or-nothing —
+   * bật lên thì phải tự vẽ lại cả bốn thứ đó, nên chỉ muốn thêm một nút ở cuối
+   * mà phải dùng nó là chép thừa.
+   *
+   * Dùng được ĐỒNG THỜI với `#nodeTemplate`: nút vẫn hiện ở cả hai nhánh.
+   */
+  @ContentChild('actionsTemplate') actionsTemplate?: TemplateRef<unknown>;
+
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<OlTreeSelectionMode>('single');
   readonly bordered = input<boolean>(false);

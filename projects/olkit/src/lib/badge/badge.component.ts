@@ -3,18 +3,32 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 import { OlAvatar } from '../avatar/avatar.component';
 
-export type BadgeTheme =
+/**
+ * Sáu màu CHUẨN (Figma `ol-badge` #1146:22250, trục `Theme`, 126 biến thể):
+ * Gray · White · Brand · Danger · Warning · Success.
+ *
+ * `ghost` là màu THỨ BẢY, CHƯA CÓ TRONG FIGMA — thêm 2026-09-23 theo yêu cầu,
+ * bê khuôn từ `ol-button` (nền trong suốt, chữ `text-heading`). Đừng gỡ khi
+ * đối chiếu Figma thấy thừa; còn nợ vẽ biến thể `Theme=Ghost`.
+ *
+ * Năm giá trị cuối là BÍ DANH, `normalizedColor()` gập về sáu màu chuẩn.
+ */
+export type BadgeColor =
   | 'brand'
   | 'gray'
   | 'white'
   | 'danger'
   | 'warning'
   | 'success'
+  | 'ghost'
   | 'default'
   | 'dark'
   | 'red'
   | 'yellow'
   | 'green';
+
+/** @deprecated Tên cũ của `BadgeColor`. Giữ để không phá mã đang chạy. */
+export type BadgeTheme = BadgeColor;
 
 export type BadgeSize = 'xs' | 'sm' | 'lg';
 export type BadgeShape = 'square' | 'pill';
@@ -47,8 +61,22 @@ export type BadgeType = 'default' | 'dot' | 'avatar' | 'loader' | 'secondary';
   },
 })
 export class OlBadge {
-  readonly theme = input<BadgeTheme>('gray');
-  readonly color = input<BadgeTheme>('gray'); // alias for theme
+  /**
+   * Màu ngữ nghĩa của nhãn. Tên `color` cho khớp `ol-button` và 9 component
+   * khác trong thư viện — badge từng là chỗ duy nhất gọi trục này là `theme`.
+   */
+  readonly color = input<BadgeColor>('gray');
+
+  /**
+   * @deprecated Dùng `color`.
+   *
+   * Bản cũ hoà giải hai input bằng cách SO VỚI GIÁ TRỊ MẶC ĐỊNH — `theme`
+   * thắng trừ khi nó bằng `'gray'` — nên `[color]="'brand'"` kèm
+   * `theme="danger"` thì `color` bị nuốt im lặng, không gì báo lỗi.
+   *
+   * Nay: cái nào được TRUYỀN thì thắng. Chuỗi rỗng là "không truyền".
+   */
+  readonly theme = input<BadgeColor | ''>('');
   readonly size = input<BadgeSize>('sm');
   readonly shape = input<BadgeShape>('square');
   readonly rounded = input<boolean>(false); // alias for shape === 'pill'
@@ -66,17 +94,14 @@ export class OlBadge {
 
   readonly dismiss = output<MouseEvent>();
 
-  readonly normalizedTheme = computed<string>(() => {
-    // `theme` và `color` đều khai mặc định 'gray', nhưng Angular CHỈ dùng giá
-    // trị mặc định khi input không được bind — bind ra `undefined` thì đè mất.
-    // Playground `/badge` bind `[theme]="$any(pgState()['theme'])"` với
-    // `pgState` thiếu khoá `color`, nên `.toLowerCase()` nổ ngay lúc tải trang.
+  readonly normalizedColor = computed<string>(() => {
+    // Bí danh `theme` mặc định là chuỗi RỖNG, khác `color` mặc định `'gray'`:
+    // nhờ vậy "không truyền" phân biệt được với "truyền đúng giá trị mặc
+    // định", nên không cần so giá trị như bản cũ.
     //
-    // Giữ nguyên ý cũ — "theme thắng trừ khi nó là giá trị mặc định" — nhưng
-    // chặn undefined ở cả hai nhánh.
-    const t = this.theme();
-    const c = this.color();
-    const raw = (t && t !== 'gray' ? t : (c ?? 'gray')).toLowerCase();
+    // Vẫn chặn `undefined`: playground bind `$any(pgState()['color'])` mà
+    // `pgState` thiếu khoá thì `.toLowerCase()` nổ lúc tải trang (BUG-009).
+    const raw = ((this.theme() ?? '') || (this.color() ?? '') || 'gray').toLowerCase();
     switch (raw) {
       case 'red':
         return 'danger';
@@ -98,7 +123,7 @@ export class OlBadge {
   });
 
   readonly badgeClasses = computed(() => {
-    const t = this.normalizedTheme();
+    const t = this.normalizedColor();
     const s = this.size();
     const isPill = this.isPill();
 
@@ -176,6 +201,13 @@ export class OlBadge {
       case 'white':
         classes.push('bg-neutral-primary-soft', 'border-default', 'text-heading');
         break;
+      // CHƯA CÓ TRONG FIGMA (thêm 2026-09-23) — khuôn lấy từ `ol-button`
+      // case 'ghost'. Giữ `border-transparent` chứ không bỏ hẳn `border`:
+      // badge khai `'border'` cứng ở trên, bỏ đi là ghost thấp hơn badge
+      // thường đúng 2px.
+      case 'ghost':
+        classes.push('bg-transparent', 'border-transparent', 'text-heading');
+        break;
       case 'gray':
       default:
         // Figma Theme=Gray: nền bg-neutral-secondary, viền border-default-medium
@@ -193,7 +225,7 @@ export class OlBadge {
    * biến `--text-*` qua `--color-fg-*`, đúng giá trị Figma bind.
    */
   readonly dotClasses = computed(() => {
-    const t = this.normalizedTheme();
+    const t = this.normalizedColor();
     switch (t) {
       case 'brand':
         return 'bg-fg-brand-strong';
@@ -205,6 +237,7 @@ export class OlBadge {
         return 'bg-success-strong';
       case 'white':
       case 'gray':
+      case 'ghost':
       default:
         return 'bg-heading';
     }

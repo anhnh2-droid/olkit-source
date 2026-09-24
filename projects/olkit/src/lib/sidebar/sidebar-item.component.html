@@ -26,7 +26,7 @@
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
-      <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+      <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
     }
   </a>
 } @else if (href()) {
@@ -41,7 +41,7 @@
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
-      <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+      <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
     }
   </a>
 } @else {
@@ -56,7 +56,7 @@
     </div>
 
     @if (badge() !== null && badge() !== undefined && badge() !== '') {
-      <ol-badge [theme]="badgeTheme()" size="xs" shape="pill">{{ badge() }}</ol-badge>
+      <ol-badge [color]="badgeColor()" size="xs" shape="pill">{{ badge() }}</ol-badge>
     }
   </div>
 }

@@ -364,7 +364,9 @@ describe('OlButtonGroup — bo góc phải THẮNG rounded-md của ol-button', 
 
   it('cả hai hướng đều có đủ luật cho đầu, giữa, cuối và con duy nhất', () => {
     for (const direction of ['horizontal', 'vertical']) {
-      const c = classesFor({ orientation: direction }).filter((x) => x.includes('_button]:rounded'));
+      const c = classesFor({ orientation: direction }).filter((x) =>
+        x.includes('_button]:rounded'),
+      );
       expect(c.some((x) => x.includes(':first-child_button'))).toBe(true);
       expect(c.some((x) => x.includes(':last-child_button'))).toBe(true);
       expect(c.some((x) => x.includes('not(:first-child)'))).toBe(true);

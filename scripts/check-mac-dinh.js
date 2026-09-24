@@ -103,8 +103,11 @@ const lib = traLib();
 
 // ── Mẫu thử nhúng ─────────────────────────────────────────────────────────
 const hong = [];
-if (lib.get('ol-badge')?.macDinh.get('theme') !== 'gray') {
-  hong.push('không đọc được mặc định ol-badge.theme');
+// Mẫu kiểm CƠ CHẾ đọc mặc định, không kiểm giá trị của riêng badge. Neo cũ là
+// `ol-badge.theme` = 'gray'; `theme` nay là bí danh mặc định chuỗi rỗng nên
+// chuyển sang `color` — trục thật, mặc định vẫn 'gray'.
+if (lib.get('ol-badge')?.macDinh.get('color') !== 'gray') {
+  hong.push('không đọc được mặc định ol-badge.color');
 }
 // Sai dương (4): chuỗi có dấu phẩy phải đọc TRỌN, không cắt giữa.
 if (lib.get('ol-command')?.macDinh.get('placeholder') !== 'Tìm lệnh, trang, thiết lập…') {

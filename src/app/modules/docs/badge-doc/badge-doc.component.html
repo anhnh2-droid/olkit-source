@@ -31,7 +31,6 @@
     [type]="$any(pgState()['type'])"
     [rounded]="$any(pgState()['rounded'])"
     [avatarText]="$any(pgState()['avatarText'])"
-    [theme]="$any(pgState()['theme'])"
     [size]="$any(pgState()['size'])"
     [shape]="$any(pgState()['shape'])"
     [leftIcon]="$any(pgState()['leftIcon']) || null"
@@ -97,18 +96,19 @@
 
 <!-- 2. Bảng Màu Ngữ Cảnh Chuẩn (6 Themes) -->
 <app-doc-example
-  title="1. Bảng Màu Ngữ Cảnh (Themes)"
-  description="6 màu chuẩn theo hệ thống màu Ôn Luyện: Brand, Gray, White, Success, Warning, Danger."
+  title="1. Bảng Màu Ngữ Cảnh (color)"
+  description="6 màu chuẩn theo hệ thống màu Ôn Luyện: Brand, Gray, White, Success, Warning, Danger. Ghost là màu thứ bảy — nền trong suốt, dùng khi nhãn nằm trên nền đã có màu và không cần thêm một khối màu nữa. Ghost chưa có trong Figma, khuôn lấy từ ol-button."
   [htmlCode]="themesCode"
   [tsCode]="badgeTs"
 >
   <div class="flex flex-wrap items-center gap-3">
-    <ol-badge theme="brand">Brand</ol-badge>
-    <ol-badge theme="gray">Gray</ol-badge>
-    <ol-badge theme="white">White</ol-badge>
-    <ol-badge theme="success">Success</ol-badge>
-    <ol-badge theme="warning">Warning</ol-badge>
-    <ol-badge theme="danger">Danger</ol-badge>
+    <ol-badge color="brand">Brand</ol-badge>
+    <ol-badge color="gray">Gray</ol-badge>
+    <ol-badge color="white">White</ol-badge>
+    <ol-badge color="success">Success</ol-badge>
+    <ol-badge color="warning">Warning</ol-badge>
+    <ol-badge color="danger">Danger</ol-badge>
+    <ol-badge color="ghost">Ghost</ol-badge>
   </div>
 </app-doc-example>
 
@@ -122,12 +122,12 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-3">
-      <ol-badge theme="brand" size="xs">Cỡ xs</ol-badge>
-      <ol-badge theme="brand" size="sm">Cỡ sm (20px)</ol-badge>
-      <ol-badge theme="brand" size="lg">Cỡ lg (28px)</ol-badge>
-      <ol-badge theme="success" size="xs">Hoàn thành</ol-badge>
-      <ol-badge theme="success" size="sm">Hoàn thành</ol-badge>
-      <ol-badge theme="success" size="lg">Hoàn thành</ol-badge>
+      <ol-badge color="brand" size="xs">Cỡ xs</ol-badge>
+      <ol-badge color="brand" size="sm">Cỡ sm (20px)</ol-badge>
+      <ol-badge color="brand" size="lg">Cỡ lg (28px)</ol-badge>
+      <ol-badge color="success" size="xs">Hoàn thành</ol-badge>
+      <ol-badge color="success" size="sm">Hoàn thành</ol-badge>
+      <ol-badge color="success" size="lg">Hoàn thành</ol-badge>
     </div>
   </app-doc-example>
 
@@ -139,10 +139,10 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-3">
-      <ol-badge theme="brand" shape="square">Square (6px)</ol-badge>
-      <ol-badge theme="brand" shape="pill">Pill (Rounded-full)</ol-badge>
-      <ol-badge theme="danger" shape="square">Square</ol-badge>
-      <ol-badge theme="danger" shape="pill">Pill</ol-badge>
+      <ol-badge color="brand" shape="square">Square (6px)</ol-badge>
+      <ol-badge color="brand" shape="pill">Pill (Rounded-full)</ol-badge>
+      <ol-badge color="danger" shape="square">Square</ol-badge>
+      <ol-badge color="danger" shape="pill">Pill</ol-badge>
     </div>
   </app-doc-example>
 </div>
@@ -157,7 +157,7 @@
   [rowHints]="themeHints"
 >
   <ng-template #cell let-theme let-size="col">
-    <ol-badge [theme]="$any(theme)" [size]="$any(size)">Nhãn</ol-badge>
+    <ol-badge [color]="$any(theme)" [size]="$any(size)">Nhãn</ol-badge>
   </ng-template>
 </app-doc-variant-matrix>
 
@@ -171,7 +171,7 @@
 >
   <ng-template #cell let-theme let-type="col">
     <ol-badge
-      [theme]="$any(theme)"
+      [color]="$any(theme)"
       [type]="$any(type)"
       [leftIcon]="type === 'icon' ? 'check-circle' : null"
       [avatarText]="type === 'avatar' ? 'NL' : null"
@@ -190,7 +190,7 @@
   [rowHints]="themeHints"
 >
   <ng-template #cell let-theme let-shape="col">
-    <ol-badge [theme]="$any(theme)" [shape]="$any(shape)">Nhãn</ol-badge>
+    <ol-badge [color]="$any(theme)" [shape]="$any(shape)">Nhãn</ol-badge>
   </ng-template>
 </app-doc-variant-matrix>
 
@@ -206,11 +206,11 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-2.5">
-      <ol-badge theme="success" [dot]="true">Đã nộp bài</ol-badge>
-      <ol-badge theme="warning" [dot]="true">Đang chấm</ol-badge>
-      <ol-badge theme="danger" [dot]="true">Quá hạn</ol-badge>
-      <ol-badge theme="brand" [dot]="true">Mới giao</ol-badge>
-      <ol-badge theme="gray" [dot]="true">Chưa bắt đầu</ol-badge>
+      <ol-badge color="success" [dot]="true">Đã nộp bài</ol-badge>
+      <ol-badge color="warning" [dot]="true">Đang chấm</ol-badge>
+      <ol-badge color="danger" [dot]="true">Quá hạn</ol-badge>
+      <ol-badge color="brand" [dot]="true">Mới giao</ol-badge>
+      <ol-badge color="gray" [dot]="true">Chưa bắt đầu</ol-badge>
     </div>
   </app-doc-example>
 
@@ -222,10 +222,10 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-2.5">
-      <ol-badge theme="brand" leftIcon="clock">15 phút</ol-badge>
-      <ol-badge theme="success" leftIcon="check">Chính xác 100%</ol-badge>
-      <ol-badge theme="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
-      <ol-badge theme="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>
+      <ol-badge color="brand" leftIcon="clock">15 phút</ol-badge>
+      <ol-badge color="success" leftIcon="check">Chính xác 100%</ol-badge>
+      <ol-badge color="warning" leftIcon="danger-circle">Cần xem lại</ol-badge>
+      <ol-badge color="gray" rightIcon="alt-arrow-right">Xem chi tiết</ol-badge>
     </div>
   </app-doc-example>
 
@@ -237,17 +237,17 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-2.5">
-      <ol-badge theme="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
+      <ol-badge color="brand" size="sm" avatarText="NH">Nguyễn Hoàng</ol-badge>
       <ol-badge
-        theme="success"
+        color="success"
         size="sm"
         avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
         >Bonnie Green</ol-badge
       >
-      <ol-badge theme="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
-      <ol-badge theme="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
+      <ol-badge color="gray" size="sm" avatarText="GV">Giáo viên chấm</ol-badge>
+      <ol-badge color="brand" size="lg" avatarText="NH">Cỡ Lg: Nguyễn Hoàng</ol-badge>
       <ol-badge
-        theme="success"
+        color="success"
         size="lg"
         avatar="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
         >Cỡ Lg: Bonnie Green</ol-badge
@@ -263,9 +263,9 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-2.5">
-      <ol-badge theme="brand" [loading]="true">Đang đồng bộ</ol-badge>
-      <ol-badge theme="warning" [loading]="true">Đang nộp bài...</ol-badge>
-      <ol-badge theme="success" [loading]="true">Đang lưu đề</ol-badge>
+      <ol-badge color="brand" [loading]="true">Đang đồng bộ</ol-badge>
+      <ol-badge color="warning" [loading]="true">Đang nộp bài...</ol-badge>
+      <ol-badge color="success" [loading]="true">Đang lưu đề</ol-badge>
     </div>
   </app-doc-example>
 
@@ -277,9 +277,9 @@
     [tsCode]="badgeTs"
   >
     <div class="flex flex-wrap items-center gap-2.5">
-      <ol-badge theme="brand" secondaryText="Khối 12">Môn Toán</ol-badge>
-      <ol-badge theme="warning" secondaryText="2 ngày">Hết hạn</ol-badge>
-      <ol-badge theme="success" secondaryText="40/40">Đạt điểm tối đa</ol-badge>
+      <ol-badge color="brand" secondaryText="Khối 12">Môn Toán</ol-badge>
+      <ol-badge color="warning" secondaryText="2 ngày">Hết hạn</ol-badge>
+      <ol-badge color="success" secondaryText="40/40">Đạt điểm tối đa</ol-badge>
     </div>
   </app-doc-example>
 
@@ -293,22 +293,22 @@
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2.5">
         @if (visibleBadges()['badge1']) {
-          <ol-badge theme="brand" [removable]="true" (dismiss)="dismissBadge('badge1')"
+          <ol-badge color="brand" [removable]="true" (dismiss)="dismissBadge('badge1')"
             >Toán học</ol-badge
           >
         }
         @if (visibleBadges()['badge2']) {
-          <ol-badge theme="success" [removable]="true" (dismiss)="dismissBadge('badge2')"
+          <ol-badge color="success" [removable]="true" (dismiss)="dismissBadge('badge2')"
             >Đã duyệt</ol-badge
           >
         }
         @if (visibleBadges()['badge3']) {
-          <ol-badge theme="danger" [removable]="true" (dismiss)="dismissBadge('badge3')"
+          <ol-badge color="danger" [removable]="true" (dismiss)="dismissBadge('badge3')"
             >Bộ lọc: Lớp 10A1</ol-badge
           >
         }
         @if (visibleBadges()['badge4']) {
-          <ol-badge theme="warning" [removable]="true" (dismiss)="dismissBadge('badge4')"
+          <ol-badge color="warning" [removable]="true" (dismiss)="dismissBadge('badge4')"
             >Sắp thi</ol-badge
           >
         }

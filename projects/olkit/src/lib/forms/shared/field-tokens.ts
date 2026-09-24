@@ -1,0 +1,157 @@
+/**
+ * Bảng chuẩn kích thước và trạng thái cho MỌI ô nhập của thư viện.
+ *
+ * ## Vì sao cần
+ *
+ * Chín component họ form từng tự khai kích thước riêng, và chúng trôi khỏi
+ * nhau. Đo ngày 2026-09-23 trên chín component:
+ *
+ *   thiếu cỡ `xl`   3 component  (select · autocomplete · input-counter)
+ *   nền sai          3 component  (autocomplete · timepicker · datepicker)
+ *   viền sai         5 component
+ *   đệm ngang lệch   2px ở cả ba cỡ đầu (datepicker so với input)
+ *   cỡ chữ `sm` lệch 2px (14px vs 12px)
+ *
+ * Nền và viền lệch **chỉ lộ ở chế độ tối**: sáng thì `--bg-secondary` và
+ * `--bg-secondary-medium` cùng ra `#f9fafb`, tối thì `gray-950` vs `gray-800`.
+ * Nên lỗi sống rất lâu — người dựng nhìn chế độ sáng, thấy giống hệt nhau.
+ *
+ * Đọc từ đây thì thêm ô nhập mới cũng tự khớp, và đổi thang chỉ sửa một chỗ.
+ *
+ * ## Không gộp chiều cao với đệm ngang
+ *
+ * Hai thứ tách riêng vì component có icon cần `ps-*` thay `px-*`. Gộp lại thì
+ * mỗi component phải cắt chuỗi ra để bỏ phần đệm — dễ sai hơn là ghép vào.
+ */
+
+/** Bốn cỡ của họ form. Trùng `InputSize`, `SelectSize`, `DatepickerSize`. */
+export type FieldSize = 'sm' | 'base' | 'lg' | 'xl';
+
+/** Ba trạng thái hiển thị. */
+export type FieldState = 'default' | 'error' | 'success';
+
+/**
+ * Chiều cao theo cỡ — **cố định bằng `h-*`**, không suy từ `py-*`.
+ *
+ * Suy từ đệm dọc thì chiều cao phụ thuộc `line-height` của cỡ chữ và không
+ * bao giờ khớp thang chung. Đo trước khi chuẩn hoá: datepicker ra 34/42/54
+ * trong khi input ra 36/40/48 — đặt cạnh nhau là so le ngay, nặng nhất ở `lg`.
+ *
+ * `xl` (52px) là cỡ mới nhất; ba component còn thiếu nó sẽ so le 12px khi đặt
+ * cạnh một `ol-input size="xl"`.
+ */
+export const FIELD_HEIGHT: Record<FieldSize, string> = {
+  sm: 'h-9',
+  base: 'h-10',
+  lg: 'h-12',
+  xl: 'h-13',
+};
+
+/**
+ * Chiều cao TỐI THIỂU — cho component cao theo nội dung.
+ *
+ * `ol-select` nhiều lựa chọn, `ol-tag-input` nhiều thẻ: chúng phải giãn ra khi
+ * nội dung xuống dòng, nên `h-*` cố định sẽ cắt mất. Giá trị bằng đúng
+ * `FIELD_HEIGHT` để một dòng vẫn cao bằng các ô khác.
+ */
+export const FIELD_MIN_HEIGHT: Record<FieldSize, string> = {
+  sm: 'min-h-9',
+  base: 'min-h-10',
+  lg: 'min-h-12',
+  xl: 'min-h-13',
+};
+
+/**
+ * Đệm ngang theo Figma `ol-input`: sm 10px · base 12px · lg 14px · xl 16px.
+ *
+ * KHÔNG dùng `[class.px-2.5]` trên template: Angular cắt phần sau dấu chấm
+ * nên nó render ra `px-2`, lệch 2px so với thiết kế. Phải gom vào một chuỗi.
+ */
+export const FIELD_PADDING_X: Record<FieldSize, string> = {
+  sm: 'px-2.5',
+  base: 'px-3',
+  lg: 'px-3.5',
+  xl: 'px-4',
+};
+
+/**
+ * Cỡ chữ theo cỡ ô.
+ *
+ * `sm` là **14px** (`text-sm`), không phải 12px. Datepicker từng dùng
+ * `text-xs` nên chữ trong ô nhỏ hơn hẳn các ô cùng hàng.
+ */
+export const FIELD_TEXT: Record<FieldSize, string> = {
+  sm: 'text-sm',
+  base: 'text-sm',
+  lg: 'text-base',
+  xl: 'text-base',
+};
+
+/**
+ * Nền · viền · vòng focus theo trạng thái.
+ *
+ * Dùng `-medium` cho cả nền lẫn viền ở trạng thái thường. Hai tên gần giống
+ * nhau (`bg-neutral-secondary` vs `bg-neutral-secondary-medium`) nhưng **khác
+ * hẳn ở chế độ tối**, nên nhầm một chữ là ô đó lệch màu mà chế độ sáng không
+ * lộ ra.
+ *
+ * Dùng `focus-within:` chứ không `focus:`: viền nằm trên thẻ bọc, còn focus
+ * rơi vào `<input>` bên trong. `focus:` trên thẻ bọc không bao giờ khớp.
+ */
+export const FIELD_STATE: Record<FieldState, string> = {
+  default:
+    'bg-neutral-secondary-medium border-default-medium ' +
+    'focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-subtle ' +
+    'dark:focus-within:ring-brand-950',
+  error:
+    'bg-danger-soft border-danger ' +
+    'focus-within:border-danger focus-within:ring-2 focus-within:ring-danger-medium',
+  success:
+    'bg-success-soft border-success ' +
+    'focus-within:border-success focus-within:ring-2 focus-within:ring-success-medium',
+};
+
+/** Nền và con trỏ khi ô bị khoá. Áp đè lên `FIELD_STATE`. */
+export const FIELD_DISABLED = 'bg-disabled opacity-60 cursor-not-allowed';
+
+/** Bo góc — 12px cho mọi cỡ, theo Figma `bieu-mau.md`. */
+export const FIELD_RADIUS = 'rounded-md';
+
+/**
+ * Lớp của nhãn phía trên ô.
+ *
+ * `text-heading` chứ không `text-body`: nhãn là thứ người dùng đọc đầu tiên để
+ * biết ô này hỏi gì, nó phải đậm hơn chữ phụ.
+ */
+export const FIELD_LABEL = 'inline-flex items-center gap-1 text-sm font-medium text-heading';
+
+/** Khoảng cách nhãn → ô. */
+export const FIELD_LABEL_GAP = 'mb-1.5';
+
+/** Dấu sao bắt buộc. */
+export const FIELD_ASTERISK = 'text-fg-danger font-bold';
+
+/**
+ * Chữ trợ giúp dưới ô, đổi màu theo trạng thái.
+ *
+ * Trạng thái lỗi mà chữ vẫn màu phụ thì người dùng không biết dòng đó là lời
+ * giải thích lỗi hay chú thích thường.
+ */
+export const FIELD_HELPER: Record<FieldState, string> = {
+  default: 'text-xs text-body',
+  error: 'text-xs text-fg-danger',
+  success: 'text-xs text-fg-success',
+};
+
+/** Khoảng cách ô → chữ trợ giúp. */
+export const FIELD_HELPER_GAP = 'mt-1.5';
+
+/**
+ * Gộp chiều cao · đệm ngang · cỡ chữ · bo góc cho một cỡ.
+ *
+ * Tiện cho component không có icon. Component có icon tự ghép từ các bảng
+ * riêng để thay `px-*` bằng `ps-*`.
+ */
+export function fieldSizeClasses(size: FieldSize): string {
+  return [FIELD_HEIGHT[size], FIELD_PADDING_X[size], FIELD_TEXT[size], FIELD_RADIUS].join(' ');
+}

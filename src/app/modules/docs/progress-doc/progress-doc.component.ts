@@ -303,7 +303,7 @@ export class ProgressSizeDemoComponent {}`;
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Toán Học</span>
-      <ol-badge theme="green" size="xs">85% Hoàn thành</ol-badge>
+      <ol-badge color="green" size="xs">85% Hoàn thành</ol-badge>
     </div>
     <ol-progress [progress]="85" color="success" size="sm" />
   </div>
@@ -311,7 +311,7 @@ export class ProgressSizeDemoComponent {}`;
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Vật Lý</span>
-      <ol-badge theme="brand" size="xs">72% Hoàn thành</ol-badge>
+      <ol-badge color="brand" size="xs">72% Hoàn thành</ol-badge>
     </div>
     <ol-progress [progress]="72" color="brand" size="sm" />
   </div>
@@ -319,7 +319,7 @@ export class ProgressSizeDemoComponent {}`;
   <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs space-y-3">
     <div class="flex items-center justify-between">
       <span class="font-bold text-sm text-heading">Hóa Học</span>
-      <ol-badge theme="yellow" size="xs">60% Hoàn thành</ol-badge>
+      <ol-badge color="yellow" size="xs">60% Hoàn thành</ol-badge>
     </div>
     <ol-progress [progress]="60" color="warning" size="sm" />
   </div>
@@ -332,7 +332,7 @@ import { OlProgress, OlBadge } from '@edmicro/olkit';
 interface SubjectProgress {
   name: string;
   progress: number;
-  badgeTheme: 'green' | 'brand' | 'yellow';
+  badgeColor: 'green' | 'brand' | 'yellow';
   color: 'success' | 'brand' | 'warning';
 }
 
@@ -344,9 +344,9 @@ interface SubjectProgress {
 })
 export class ProgressMultiSubjectDemoComponent {
   readonly subjects: SubjectProgress[] = [
-    { name: 'Toán Học', progress: 85, badgeTheme: 'green', color: 'success' },
-    { name: 'Vật Lý', progress: 72, badgeTheme: 'brand', color: 'brand' },
-    { name: 'Hóa Học', progress: 60, badgeTheme: 'yellow', color: 'warning' },
+    { name: 'Toán Học', progress: 85, badgeColor: 'green', color: 'success' },
+    { name: 'Vật Lý', progress: 72, badgeColor: 'brand', color: 'brand' },
+    { name: 'Hóa Học', progress: 60, badgeColor: 'yellow', color: 'warning' },
   ];
 }`;
 

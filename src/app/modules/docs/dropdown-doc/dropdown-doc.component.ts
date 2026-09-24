@@ -222,7 +222,7 @@ export class DefaultDropdownDemoComponent {
         <div class="text-xs text-body-subtle truncate">giaovien@onluyen.vn</div>
       </div>
     </div>
-    <ol-badge theme="brand" size="sm">Cơ bản</ol-badge>
+    <ol-badge color="brand" size="sm">Cơ bản</ol-badge>
   </div>
 
   <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
@@ -657,7 +657,7 @@ export class HeadingButtonDropdownDemoComponent {}`;
           <div class="text-[11px] text-fg-brand">Hoạt động 1 phút trước</div>
         </div>
       </div>
-      <ol-badge theme="brand" size="sm">Online</ol-badge>
+      <ol-badge color="brand" size="sm">Online</ol-badge>
     </div>
 
     <div class="flex items-center justify-between p-2 rounded-md hover:bg-neutral-secondary cursor-pointer">

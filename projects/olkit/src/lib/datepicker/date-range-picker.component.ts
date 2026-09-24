@@ -15,6 +15,12 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
+import {
+  FIELD_HEIGHT,
+  FIELD_PADDING_X,
+  FIELD_RADIUS,
+  FIELD_TEXT,
+} from '../forms/shared/field-tokens';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -114,12 +120,26 @@ export class OlDateRangePicker implements ControlValueAccessor {
   private readonly overlayContainer = inject(OlOverlayContainer);
   /** Hàm trả panel về chỗ cũ + hàm ngắt theo dõi vị trí. */
   private detachPanel: (() => void) | null = null;
+  /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
+  private releaseEscape: (() => void) | null = null;
   /** Hàm gỡ theo dõi trần chiều cao popup. */
   private stopTrackingHeight: (() => void) | null = null;
 
   readonly isOpen = signal<boolean>(false);
   readonly startInputValue = signal<string>('');
   readonly endInputValue = signal<string>('');
+
+  /**
+   * Có gì để xoá hay không — dựa vào CHỮ TRONG Ô, không chỉ `value`.
+   * Cùng lý do với `ol-datepicker`: `value` chỉ đặt khi chuỗi phân tích được.
+   */
+  readonly hasContent = computed(
+    () =>
+      !!this.value()?.[0] ||
+      !!this.value()?.[1] ||
+      (this.startInputValue() ?? '').trim().length > 0 ||
+      (this.endInputValue() ?? '').trim().length > 0,
+  );
 
   private onChange: (val: DateRange | null) => void = () => {};
   private onTouched: () => void = () => {};
@@ -141,6 +161,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
         this.donDepPanel();
         return;
       }
+
+      // Vào ngăn xếp Escape — chỉ lớp trên cùng đóng.
+      this.releaseEscape ??= this.overlayContainer.register(() => this.closePopup());
 
       // `appendTo="body"` chỉ đổi CHỖ TREO, không đổi cách định vị.
       if (raBody && !this.detachPanel) {
@@ -210,15 +233,17 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly inputSizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
-        // `rounded-md` — xem chú thích ở `ol-datepicker`.
-        return 'h-9 px-3 text-xs rounded-md';
+        // Lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`) — xem chú thích
+        // ở `ol-datepicker`. Bản cũ dùng `px-3` và `text-xs`, lệch 2px cả đệm
+        // lẫn cỡ chữ so với `ol-input`.
+        return `${FIELD_HEIGHT.sm} ${FIELD_PADDING_X.sm} ${FIELD_TEXT.sm} ${FIELD_RADIUS}`;
       case 'lg':
-        return 'h-12 px-4 text-base rounded-md';
+        return `${FIELD_HEIGHT.lg} ${FIELD_PADDING_X.lg} ${FIELD_TEXT.lg} ${FIELD_RADIUS}`;
       case 'xl':
-        return 'h-13 px-4 text-base rounded-md';
+        return `${FIELD_HEIGHT.xl} ${FIELD_PADDING_X.xl} ${FIELD_TEXT.xl} ${FIELD_RADIUS}`;
       case 'base':
       default:
-        return 'h-10 px-3.5 text-sm rounded-md';
+        return `${FIELD_HEIGHT.base} ${FIELD_PADDING_X.base} ${FIELD_TEXT.base} ${FIELD_RADIUS}`;
     }
   });
 
@@ -410,6 +435,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
       this.detachPanel();
       this.detachPanel = null;
     }
+    // Rời ngăn xếp Escape. Gọi được nhiều lần — hàm gỡ tự chặn lần thứ hai.
+    this.releaseEscape?.();
+    this.releaseEscape = null;
   }
 
   @HostListener('document:click', ['$event'])
@@ -434,10 +462,5 @@ export class OlDateRangePicker implements ControlValueAccessor {
     if (!clickedInside) {
       this.closePopup();
     }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.closePopup();
   }
 }

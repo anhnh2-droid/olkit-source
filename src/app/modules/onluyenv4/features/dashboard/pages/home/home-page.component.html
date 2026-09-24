@@ -1,0 +1,40 @@
+<!--
+  Trang chủ học sinh — năm khối, năm endpoint.
+
+  Mỗi khối tự lo trạng thái tải của mình: khối nào có dữ liệu thì hiện ngay,
+  không chờ bốn khối kia. Một cờ `loading` chung nghĩa là một endpoint chậm giữ
+  cả trang trong khung xương.
+-->
+
+<!-- ── Hero: lời chào + ba số liệu hôm nay ─────────────────────────
+     Toàn bộ ảnh, hoạt hoạ và responsive gom trong `components/home-hero/`. -->
+<app-home-hero
+  [displayName]="displayName()"
+  [assignmentCount]="pendingAssignments().length"
+  [liveClassCount]="0"
+  [examCount]="0"
+/>
+
+<!-- ── Chuỗi ngày học ──────────────────────────────────────────────
+     Figma đặt thanh này căn giữa, ngay dưới hero. -->
+@if (loadingStreak()) {
+  <!-- Khung xương đúng hình dạng thanh thật: cùng chiều cao, cùng bo tròn.
+       Lệch hình dạng thì lúc dữ liệu về bố cục nhảy một nhịp thấy rõ. -->
+  <ol-skeleton type="custom" width="100%" height="64px" rounded="full" class="block max-w-md" />
+} @else {
+  <app-streak-bar [days]="streakDays()" [streakCount]="streak()?.currentStreak ?? 0" />
+}
+
+<!-- ── Gợi ý khám phá ──────────────────────────────────────────────
+     Sáu điểm vào tính năng. Dữ liệu ghim CỨNG trong `explore-grid`, không
+     qua API: đây là menu tính năng cố định, không đổi theo người dùng nên
+     thêm một lượt gọi mạng cho nó là thừa. -->
+<app-explore-grid />
+
+<!-- ── Bài kiểm tra thịnh hành ─────────────────────────────────────
+     Dải cuộn ngang, kèm lọc theo môn. Figma đặt ngay sau "Gợi ý khám phá". -->
+<app-trending-tests
+  [tests]="trendingForView()"
+  [loading]="loadingTrending()"
+  (selectTest)="openTest($event)"
+/>

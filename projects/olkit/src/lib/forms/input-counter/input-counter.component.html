@@ -19,7 +19,9 @@
         [class.w-10]="resolvedSize() === 'base'"
         [class.h-10]="resolvedSize() === 'base'"
         [class.w-12]="resolvedSize() === 'lg'"
+        [class.w-13]="resolvedSize() === 'xl'"
         [class.h-12]="resolvedSize() === 'lg'"
+        [class.h-13]="resolvedSize() === 'xl'"
       >
         <ol-icon name="minus" size="xs" />
       </button>
@@ -35,13 +37,14 @@
       class="bg-transparent border-0 text-center text-heading font-medium outline-none"
       [class.w-14]="resolvedSize() === 'sm'"
       [class.h-9]="resolvedSize() === 'sm'"
-      [class.text-xs]="resolvedSize() === 'sm'"
       [class.w-16]="resolvedSize() === 'base'"
       [class.h-10]="resolvedSize() === 'base'"
-      [class.text-sm]="resolvedSize() === 'base'"
+      [class.text-sm]="resolvedSize() === 'sm' || resolvedSize() === 'base'"
       [class.w-20]="resolvedSize() === 'lg'"
+      [class.w-24]="resolvedSize() === 'xl'"
       [class.h-12]="resolvedSize() === 'lg'"
-      [class.text-base]="resolvedSize() === 'lg'"
+      [class.h-13]="resolvedSize() === 'xl'"
+      [class.text-base]="resolvedSize() === 'lg' || resolvedSize() === 'xl'"
       readonly
     />
 
@@ -57,7 +60,9 @@
       [class.w-10]="resolvedSize() === 'base'"
       [class.h-10]="resolvedSize() === 'base'"
       [class.w-12]="resolvedSize() === 'lg'"
+      [class.w-13]="resolvedSize() === 'xl'"
       [class.h-12]="resolvedSize() === 'lg'"
+      [class.h-13]="resolvedSize() === 'xl'"
     >
       <ol-icon name="plus" size="xs" />
     </button>

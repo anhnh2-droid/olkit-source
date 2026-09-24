@@ -16,6 +16,7 @@ import { CommonModule } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 
 import { OlFocusTrapService } from '../shared/services/focus-trap.service';
+import { OlOverlayContainer } from '../shared/services/overlay-container.service';
 
 export type ModalSize = 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 export type ModalPlacement =
@@ -40,6 +41,17 @@ export type OlModalRole = 'dialog' | 'alertdialog';
 export class OlModal {
   private readonly focusTrap = inject(OlFocusTrapService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly overlayContainer = inject(OlOverlayContainer);
+
+  /**
+   * Hàm gỡ khỏi ngăn xếp Escape. `null` khi modal đang đóng.
+   *
+   * Modal KHÔNG gọi `overlayContainer.attach()` — nó nằm trong cây DOM của
+   * chính nó chứ không treo ra `<body>`. Nhưng vẫn phải vào ngăn xếp Escape,
+   * nếu không lớp nổi mở bên trong nó (datepicker, dropdown) sẽ kéo nó đóng
+   * theo khi nhấn Escape.
+   */
+  private releaseEscape: (() => void) | null = null;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 
@@ -76,12 +88,23 @@ export class OlModal {
       const el = this.panel()?.nativeElement;
       if (this.isOpen() && el) {
         this.focusTrap.trap(el);
+        // Vào ngăn xếp Escape. `dismissible=false` thì KHÔNG đăng ký: modal đó
+        // cố ý không cho đóng bằng phím, đăng ký rồi nuốt phím sẽ chặn luôn
+        // lớp dưới mà chẳng đóng gì.
+        if (this.dismissible()) {
+          this.releaseEscape ??= this.overlayContainer.register(() => this.hide());
+        }
       } else {
         this.focusTrap.release();
+        this.releaseEscape?.();
+        this.releaseEscape = null;
       }
     });
 
-    this.destroyRef.onDestroy(() => this.focusTrap.release());
+    this.destroyRef.onDestroy(() => {
+      this.focusTrap.release();
+      this.releaseEscape?.();
+    });
   }
 
   readonly placementClasses = computed(() => {
@@ -119,13 +142,6 @@ export class OlModal {
         return 'max-w-2xl';
     }
   });
-
-  @HostListener('window:keydown.escape')
-  handleEscapeKey(): void {
-    if (this.isOpen() && this.dismissible()) {
-      this.hide();
-    }
-  }
 
   onBackdropClick(event: MouseEvent): void {
     if (

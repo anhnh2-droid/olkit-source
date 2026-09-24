@@ -18,7 +18,24 @@
     <span class="text-base font-medium text-body shrink-0">{{ label() }}</span>
   }
 
+  <!--
+    `role="progressbar"` + ba thuộc tính `aria-value*` nằm ở ĐƯỜNG RAY, không
+    ở thanh chạy bên trong: WAI-ARIA đọc giá trị từ thẻ mang role, mà thanh
+    chạy chỉ là phần tô màu.
+
+    Thiếu chúng thì trình đọc màn hình gọi đây là một khối trống, người dùng
+    không biết có thanh tiến độ, càng không biết đang bao nhiêu phần trăm. Đo
+    /progress 2026-09-23: 71 thanh trên trang, 0 cái có role.
+
+    `aria-label` lấy theo `label()` khi có; không có nhãn thì để nơi gọi tự
+    đặt qua `[attr.aria-label]` ở host — không bịa nhãn tiếng Việt cố định.
+  -->
   <div
+    role="progressbar"
+    [attr.aria-valuenow]="progress()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-label]="label() || null"
     class="w-full bg-neutral-quaternary rounded-full overflow-hidden"
     [class.flex-1]="labelPosition() === 'side'"
     [class]="heightClass()"

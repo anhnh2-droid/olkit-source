@@ -8,6 +8,8 @@ import { OlInputCounter } from './input-counter/input-counter.component';
 import { OlSelect } from './select/select.component';
 import { OlAutocomplete } from './autocomplete/autocomplete.component';
 import { OlIconService } from '../icon/icon.service';
+import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
+import { OlDatepicker } from '../datepicker/datepicker.component';
 
 /**
  * Họ ô nhập phải DÙNG CHUNG token: cùng nền, cùng bo góc, cùng thang cỡ.
@@ -49,6 +51,34 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
 
   const SHARED_BG = 'bg-neutral-secondary-medium';
 
+  /**
+   * Bề rộng: cả họ để NƠI GỌI quyết định, không component nào tự ghim.
+   *
+   * `ol-datepicker` từng là ngoại lệ — host `inline-block` (co theo nội dung)
+   * cộng `max-w-sm` trong template. Đặt bốn ô cạnh nhau trong một modal thì ba
+   * ô kia 646px còn ô ngày 345px. Đo /modal 2026-09-23.
+   *
+   * Vẫn phải giữ `inline-block` cho chế độ `inline`: ở đó component dựng lịch
+   * thật, `w-full` làm popup dải ngày phá khung cha.
+   */
+  it('ol-datepicker giãn đầy như cả họ, KHÔNG tự ghim bề rộng', () => {
+    const el = build(OlDatepicker);
+    const host = el.closest('ol-datepicker') ?? el;
+
+    expect([...host.classList]).toContain('w-full');
+    expect([...host.classList]).toContain('block');
+    expect([...host.classList]).not.toContain('inline-block');
+    expect(el.innerHTML).not.toContain('max-w-sm');
+  });
+
+  it('chế độ inline GIỮ inline-block — popup lịch không được giãn đầy', () => {
+    const el = build(OlDatepicker, { inline: true });
+    const host = el.closest('ol-datepicker') ?? el;
+
+    expect([...host.classList]).toContain('inline-block');
+    expect([...host.classList]).not.toContain('w-full');
+  });
+
   it('đối chứng dương: ol-input dùng đúng nền chuẩn của họ', () => {
     const el = build(OlInput);
     expect(el.innerHTML).toContain(SHARED_BG);
@@ -69,6 +99,40 @@ describe('forms — token nhất quán giữa các ô nhập', () => {
     const frame = el.querySelector('[class*="border"]') as HTMLElement;
     expect([...frame.classList]).not.toContain('bg-neutral-primary');
   });
+
+  /**
+   * `ol-date-range-picker` bỏ sót ở đợt chuẩn hoá họ form: nó đã lấy chiều
+   * cao, đệm, bo góc từ `field-tokens.ts` nhưng NỀN thì tự khai
+   * `bg-neutral-primary` (trắng) ở ba chỗ — khung `joined` và hai ô nhập của
+   * biến thể dual inputs.
+   *
+   * Trên nền trang trắng thì ô trắng nhìn như KHÔNG CÓ NỀN, trong khi
+   * `ol-datepicker` ngay cạnh là #F9FAFB. Đo /datepicker trước khi sửa:
+   * date-range `rgb(255,255,255)` vs datepicker `rgb(249,250,251)`.
+   */
+  /**
+   * `joined` và `dual-inputs` nằm trong hai nhánh `@if` LOẠI TRỪ nhau, nên
+   * phải có hai test — mỗi `it` dựng TestBed một lần, gọi `build` hai lần
+   * trong cùng một test thì Angular ném "test module has already been
+   * instantiated".
+   *
+   * Lượt viết spec đầu chỉ dựng biến thể mặc định: tiêm lỗi vào khung
+   * `joined` mà test vẫn xanh.
+   */
+  for (const variant of ['dual-inputs', 'joined'] as const) {
+    it(`ol-date-range-picker variant=${variant} cùng nền với ol-input`, () => {
+      const el = build(OlDateRangePicker, { variant });
+
+      expect(el.innerHTML, 'phải dùng nền chung — đối chứng dương').toContain(SHARED_BG);
+
+      const frames = [...el.querySelectorAll('[class*="border-default-medium"]')] as HTMLElement[];
+      expect(frames.length, 'phải tìm được khung — đối chứng dương').toBeGreaterThan(0);
+
+      for (const k of frames) {
+        expect([...k.classList]).not.toContain('bg-neutral-primary');
+      }
+    });
+  }
 
   /**
    * `rounded-lg` là 16px — `ol-textarea` từng là component DUY NHẤT trong họ

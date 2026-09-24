@@ -171,7 +171,7 @@
               <div class="text-xs text-body-subtle truncate">giaovien@onluyen.vn</div>
             </div>
           </div>
-          <ol-badge theme="brand" size="sm">Cơ bản</ol-badge>
+          <ol-badge color="brand" size="sm">Cơ bản</ol-badge>
         </div>
 
         <ol-dropdown-item icon="user" label="Hồ sơ cá nhân" href="#profile" />
@@ -652,7 +652,7 @@
                 <div class="text-[11px] text-fg-brand">Hoạt động 1 phút trước</div>
               </div>
             </div>
-            <ol-badge theme="brand" size="sm">Online</ol-badge>
+            <ol-badge color="brand" size="sm">Online</ol-badge>
           </div>
 
           <div
@@ -1238,9 +1238,12 @@
 
       <!-- 4. User Avatar Only Trigger -->
       <ol-dropdown>
+        <!-- `aria-label` bắt buộc: nút chỉ có ảnh đại diện, không chữ nào
+             để trình đọc màn hình đọc. -->
         <button
           slot="trigger"
           type="button"
+          aria-label="Mở menu tài khoản"
           class="cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-subtle/30 rounded-full transition-all"
         >
           <ol-avatar text="MA" size="sm" />

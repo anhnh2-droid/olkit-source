@@ -414,3 +414,58 @@
     </div>
   </ol-modal>
 </app-doc-example>
+
+<!-- Mẫu biểu mẫu: icon shape + mô tả phụ + các ô nhập -->
+<app-doc-example
+  title="Mẫu biểu mẫu: icon, mô tả phụ và các ô nhập"
+  description="Dùng ol-modal-header thay cho [title] để có icon và mô tả phụ — hai thứ [title] không nhận. Phải tắt title và dismissible của ol-modal, nếu không sẽ có HAI phần đầu và HAI nút đóng chồng nhau. Thân bài xếp các ô theo một cột, ô ngày dùng appendTo='body' để popup không bị khung modal cắt."
+  [htmlCode]="formModalHtml"
+  [tsCode]="formModalTs"
+>
+  <ol-button color="brand" size="sm" (btnClick)="formModalOpen.set(true)">
+    Mở modal giao bài tập
+  </ol-button>
+
+  <ol-modal [(isOpen)]="formModalOpen" title="" [dismissible]="false" size="base">
+    <ol-modal-header
+      icon="notebook"
+      heading="Giao bài tập mới"
+      description="Học sinh nhận thông báo ngay khi bạn bấm Giao bài."
+      (closeClick)="formModalOpen.set(false)"
+    />
+
+    <div class="space-y-4">
+      <ol-input
+        label="Tên bài tập"
+        [(value)]="fmTitle"
+        placeholder="Ví dụ: Ôn tập chương 1"
+        [required]="true"
+        [clearable]="true"
+        helperText="Tên hiển thị trong danh sách bài của học sinh."
+      />
+
+      <ol-select
+        label="Môn học"
+        [options]="fmSubjectOptions"
+        [(value)]="fmSubject"
+        placeholder="Chọn môn"
+        [required]="true"
+      />
+
+      <ol-datepicker
+        label="Hạn nộp"
+        [(value)]="fmDueDate"
+        placeholder="Chọn ngày"
+        appendTo="body"
+        helperText="Quá hạn thì học sinh vẫn nộp được nhưng bị đánh dấu muộn."
+      />
+
+      <ol-textarea label="Ghi chú cho học sinh" [(value)]="fmNote" [rows]="3" />
+    </div>
+
+    <div footer>
+      <ol-button color="tertiary" size="sm" (btnClick)="formModalOpen.set(false)">Huỷ</ol-button>
+      <ol-button color="brand" size="sm" (btnClick)="formModalOpen.set(false)">Giao bài</ol-button>
+    </div>
+  </ol-modal>
+</app-doc-example>

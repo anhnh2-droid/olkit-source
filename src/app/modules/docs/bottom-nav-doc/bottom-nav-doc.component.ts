@@ -556,7 +556,7 @@ export class BottomMediaPlayerBarComponent {
       description: 'Huy hiệu số đếm thông báo trên góc biểu tượng.',
     },
     {
-      name: 'badgeTheme',
+      name: 'badgeColor',
       type: 'input<BadgeTheme>',
       default: "'danger'",
       description: 'Chủ đề màu sắc huy hiệu: brand | danger | success | warning | neutral.',

@@ -82,3 +82,9 @@ src/assets/iconify/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+/docme
+
+# Cấu hình của agent khác (OpenAI Codex). `.codex/AGENTS.md` là bản SAO lạc
+# hậu của `AGENTS.md` ở gốc — giữ ở máy, không đưa vào repo để khỏi có hai
+# bản hướng dẫn lệch nhau.
+/.codex/

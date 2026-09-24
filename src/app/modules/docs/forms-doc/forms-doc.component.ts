@@ -70,6 +70,8 @@ import {
 })
 export class FormsDocComponent {
   readonly playgroundControls: PlaygroundControl[] = [
+    { name: 'clearable', type: 'boolean', value: false, default: false },
+    { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
     { name: 'value', type: 'text', value: '', default: '' },
     { name: 'label', type: 'text', value: 'Họ và tên', default: '' },
     { name: 'placeholder', type: 'text', value: 'Nguyễn Văn A', default: '' },
@@ -675,7 +677,7 @@ export class MyComponent {
     { name: 'step', type: 'number', default: '1', description: 'Bước nhảy mỗi lần bấm.' },
     {
       name: 'size',
-      type: "'sm' | 'base' | 'lg'",
+      type: "'sm' | 'base' | 'lg' | 'xl'",
       default: "'base'",
       description:
         'Cỡ khối. Figma không có trục Size cho component này — đây là mở rộng của thư viện.',
@@ -962,6 +964,25 @@ export class MyComponent {
       description:
         'Tên trợ năng khi ô nhập không có nhãn nhìn thấy được — bố cục đặt chữ bên ngoài component (bảng lọc, thanh công cụ). Có `label` thì không cần.',
     },
+    {
+      name: 'clearable',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Hiện nút xoá khi ô có chữ. Mặc định TẮT, khác ol-select và ol-datepicker — ô nhập chữ thì người dùng vẫn chọn-hết-rồi-gõ-đè.',
+    },
+    {
+      name: 'clearAriaLabel',
+      type: 'input<string>',
+      default: "'Xoá nội dung'",
+      description: 'Tên trợ năng của nút xoá.',
+    },
+    {
+      name: 'cleared',
+      type: 'output<void>',
+      default: '—',
+      description: 'Phát khi người dùng bấm nút xoá.',
+    },
   ];
 
   readonly textareaApiProperties: DocApiProperty[] = [
@@ -1101,8 +1122,8 @@ export class ViDuComponent {
 
 <!-- Type=Tags — nơi gọi tự đặt ol-badge -->
 <ol-helper type="tags">
-  <ol-badge tags theme="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
-  <ol-badge tags theme="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
+  <ol-badge tags color="gray" avatarText="MA" [removable]="true">Minh Anh</ol-badge>
+  <ol-badge tags color="gray" avatarText="GB" [removable]="true">Gia Bảo</ol-badge>
 </ol-helper>
 
 <!-- Type=features -->

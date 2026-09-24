@@ -6,10 +6,15 @@ import { OlModalFooter } from './modal-footer.component';
 /**
  * `ol-modal-footer` và slot `[footer]` của `ol-modal` KHÔNG ghép được với nhau.
  *
- * `ol-modal` chiếu `[footer]` vào bên trong một khung nó tự dựng sẵn
- * (`p-5 border-t bg-neutral-secondary`), mà `ol-modal-footer` dựng đúng khung
- * y hệt — nên lắp vào là LỒNG HAI KHUNG. Đo /modal (2026-09-16): đệm cộng dồn
- * 20 + 20 = 40px, hai viền trên 1px chồng nhau, nền lặp hai lần.
+ * `ol-modal` chiếu `[footer]` vào bên trong một khung nó tự dựng sẵn, mà
+ * `ol-modal-footer` dựng đúng khung y hệt — nên lắp vào là LỒNG HAI KHUNG.
+ * Đo /modal (2026-09-16, khi cả hai còn `p-5 border-t bg-neutral-secondary`):
+ * đệm cộng dồn 20 + 20 = 40px, hai viền trên chồng nhau, nền lặp hai lần.
+ *
+ * Từ 2026-09-23 hai khung đã PHẲNG (bỏ viền, bỏ nền) nên lỗi lồng khung khó
+ * thấy hơn hẳn: chỉ còn đệm cộng dồn. Vì vậy spec này neo vào thuộc tính dấu
+ * `footer-frame` chứ KHÔNG vào `p-5`/`border-t` như bản cũ — đổi con số đệm là
+ * việc thiết kế bình thường, không nên làm đỏ một spec vốn gác chuyện khác.
  *
  * Đối chiếu: `ol-drawer` chỉ có `<ng-content />` TRẦN nên `ol-drawer-footer`
  * ghép vừa khít — dùng 9 lượt trong docs, còn `ol-modal-footer` 0 lượt.
@@ -49,11 +54,8 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
 
   it('ol-modal TỰ dựng khung chân quanh slot [footer]', () => {
     const el = render(HostModal).nativeElement as HTMLElement;
-    const frames = [...el.querySelectorAll('div')].filter(
-      (d) => d.classList.contains('border-t') && d.classList.contains('p-5'),
-    );
+    const frames = [...el.querySelectorAll('[footer-frame]')];
     expect(frames.length).toBe(1);
-    expect(frames[0].classList.contains('bg-neutral-secondary')).toBe(true);
     // nút của người dùng nằm BÊN TRONG khung đó
     expect(frames[0].querySelector('button')?.textContent).toContain('Lưu');
   });
@@ -61,9 +63,7 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
   it('ol-modal-footer dựng khung y hệt — nên lắp vào slot là lồng hai lớp', () => {
     const el = render(HostFooter).nativeElement as HTMLElement;
     const inner = el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement;
-    for (const c of ['p-5', 'border-t', 'bg-neutral-secondary']) {
-      expect([...inner.classList]).toContain(c);
-    }
+    expect(inner.hasAttribute('footer-frame')).toBe(true);
   });
 
   /**
@@ -76,7 +76,7 @@ describe('OlModalFooter — ràng buộc ghép với OlModal', () => {
     const cls = [
       ...(el.querySelector('ol-modal-footer')!.firstElementChild as HTMLElement).classList,
     ];
-    expect(cls).toContain('p-5');
+    expect(cls).toContain('p-3');
     expect(cls).toContain('justify-end');
   });
 });

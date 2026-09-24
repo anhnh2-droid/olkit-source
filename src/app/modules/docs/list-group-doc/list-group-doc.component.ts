@@ -169,7 +169,7 @@ export class ListGroupDocComponent {
           <ol-icon name="book" size="sm" class="text-fg-brand"></ol-icon>
           <span class="font-medium">Chuyên đề 1: Hàm số và Đồ thị</span>
         </div>
-        <ol-badge theme="brand" size="xs">Đang học</ol-badge>
+        <ol-badge color="brand" size="xs">Đang học</ol-badge>
       </div>
     </ol-list-group-item>
 
@@ -179,7 +179,7 @@ export class ListGroupDocComponent {
           <ol-icon name="pencil" size="sm" class="text-fg-success"></ol-icon>
           <span class="font-medium">Chuyên đề 2: Khảo sát hàm số nâng cao</span>
         </div>
-        <ol-badge theme="green" size="xs">Hoàn thành</ol-badge>
+        <ol-badge color="green" size="xs">Hoàn thành</ol-badge>
       </div>
     </ol-list-group-item>
 
@@ -189,7 +189,7 @@ export class ListGroupDocComponent {
           <ol-icon name="lock" size="sm"></ol-icon>
           <span>Chuyên đề 3: Tích phân ứng dụng (Chưa mở)</span>
         </div>
-        <ol-badge theme="gray" size="xs">Khóa</ol-badge>
+        <ol-badge color="gray" size="xs">Khóa</ol-badge>
       </div>
     </ol-list-group-item>
   </ol-list-group>
@@ -374,7 +374,7 @@ export class ActivityLogComponent {
           <ol-icon name="document-text" size="sm" class="text-fg-brand"></ol-icon>
           <span class="font-medium text-heading">Bài tập môn Toán chưa nộp</span>
         </div>
-        <ol-badge theme="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
+        <ol-badge color="red" size="xs" shape="pill">3 bài quá hạn</ol-badge>
       </div>
     </ol-list-group-item>
 
@@ -384,7 +384,7 @@ export class ActivityLogComponent {
           <ol-icon name="bell" size="sm" class="text-fg-warning"></ol-icon>
           <span class="font-medium text-heading">Thông báo từ phòng Đào tạo</span>
         </div>
-        <ol-badge theme="brand" size="xs" shape="pill">12 mới</ol-badge>
+        <ol-badge color="brand" size="xs" shape="pill">12 mới</ol-badge>
       </div>
     </ol-list-group-item>
 
@@ -394,7 +394,7 @@ export class ActivityLogComponent {
           <ol-icon name="chat" size="sm" class="text-fg-success"></ol-icon>
           <span class="font-medium text-heading">Tin nhắn từ giáo viên</span>
         </div>
-        <ol-badge theme="green" size="xs" shape="pill">5 tin nhắn</ol-badge>
+        <ol-badge color="green" size="xs" shape="pill">5 tin nhắn</ol-badge>
       </div>
     </ol-list-group-item>
 
@@ -404,7 +404,7 @@ export class ActivityLogComponent {
           <ol-icon name="star" size="sm" class="text-fg-warning"></ol-icon>
           <span class="font-medium text-heading">Thành tích mới đạt được</span>
         </div>
-        <ol-badge theme="yellow" size="xs" shape="pill">2 huy hiệu</ol-badge>
+        <ol-badge color="yellow" size="xs" shape="pill">2 huy hiệu</ol-badge>
       </div>
     </ol-list-group-item>
   </ol-list-group>
@@ -433,7 +433,7 @@ export class NotificationListComponent {}`;
             <div class="text-xs text-body-subtle">{{ setting.description }}</div>
           </div>
           @if (setting.enabled) {
-            <ol-badge theme="green" size="xs">Đang bật</ol-badge>
+            <ol-badge color="green" size="xs">Đang bật</ol-badge>
           }
         </div>
       </ol-list-group-item>

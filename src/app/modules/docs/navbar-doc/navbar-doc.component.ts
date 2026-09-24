@@ -92,7 +92,7 @@ export class NavbarDocComponent {
 
     <ol-navbar-item>
       <span>Nhà trường</span>
-      <ol-badge theme="brand" size="xs" shape="pill">Mới</ol-badge>
+      <ol-badge color="brand" size="xs" shape="pill">Mới</ol-badge>
     </ol-navbar-item>
   </div>
 

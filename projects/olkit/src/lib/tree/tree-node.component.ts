@@ -41,6 +41,14 @@ export class OlTreeNodeItem {
    * BUG-017 — họ không có cách nào biết phải khai lại những thứ đó.
    */
   readonly nodeTemplate = input<TemplateRef<unknown> | null>(null);
+
+  /**
+   * Template cho phần CUỐI hàng — nút, menu, hành động.
+   *
+   * Cộng thêm chứ không thay thế: dựng NGOÀI cặp `@if (nodeTemplate())` nên
+   * hiện ở cả hai nhánh, dùng chung được với `nodeTemplate`.
+   */
+  readonly actionsTemplate = input<TemplateRef<unknown> | null>(null);
   readonly checkable = input<boolean>(false);
   readonly selectionMode = input<OlTreeNodeSelectionMode>('single');
   readonly toggleIcon = input<OlTreeNodeToggleIcon>('chevron');
@@ -69,6 +77,24 @@ export class OlTreeNodeItem {
   protected readonly ariaExpanded = computed<boolean | null>(() =>
     this.node().children?.length ? !!this.node().expanded : null,
   );
+
+  /**
+   * Ngữ cảnh cho CẢ HAI template. Một `computed` dùng chung chứ không viết
+   * object thẳng trong template: viết thẳng thì mỗi lần dò thay đổi lại sinh
+   * một object mới, `ngTemplateOutlet` thấy khác tham chiếu nên dựng lại nội
+   * dung — mất cả trạng thái bên trong nút người dùng đặt vào.
+   *
+   * `$implicit` cho `let-node`; `node` cho `let-n="node"`. Ba khoá còn lại bắt
+   * kịp `ol-autocomplete` (đã có `selected`) và mở thêm `level`/`expanded` —
+   * hàng cây thường cần biết mình sâu bao nhiêu để thụt chữ hay đổi cỡ.
+   */
+  protected readonly tplContext = computed(() => ({
+    $implicit: this.node(),
+    node: this.node(),
+    level: this.level(),
+    selected: !!this.node().selected,
+    expanded: !!this.node().expanded,
+  }));
 
   constructor() {
     // Điều hướng bằng phím chỉ đổi `focusedId`; phải gọi `.focus()` thật thì

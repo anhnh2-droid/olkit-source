@@ -4,6 +4,85 @@
   role="navigation"
   aria-label="Thanh điều hướng bên"
 >
+  <!--
+    THANH KÉO thu gọn / mở rộng — nằm NGOÀI sidebar, giữa sidebar và nội dung.
+
+    Đặt ở mép chứ không thành một nút riêng trong phần đầu: nút trong đầu
+    chiếm một dòng và biến mất khi sidebar thu gọn, đúng lúc người dùng cần nó
+    nhất để mở lại.
+
+    ## Bố cục 4 + 8 + 4
+
+    Bật `showRail` thì `sidebarClasses` thêm `me-4` (16px) — chính sidebar tự
+    chừa chỗ, không trông chờ layout ngoài. Nút neo `-end-4` nên đứng trọn
+    trong 16px đó: 4px hở bên sidebar, vạch 8px ở giữa, 4px hở bên nội dung.
+
+    Nút rộng `w-2` (8px), neo `end-[-13px]`: hở đúng 4px mỗi bên trong khoảng
+    16px. Con số 13 chứ không phải 12 vì `right` đo từ PADDING BOX — `bordered`
+    bật thì viền 1px nằm ngoài mốc đó, thiếu 1px là lệch 3/5.
+
+    KHÔNG dùng `translate-x-[calc(100%+4px)]`: Tailwind không sinh CSS cho
+    `calc()` trong giá trị tuỳ ý của `translate`, class vẫn nằm trong
+    `classList` mà `getComputedStyle` trả `transform: none` — đã đo ra đúng
+    như vậy. Class chết không báo lỗi, chỉ lặng lẽ không làm gì.
+
+    Vùng bấm hẹp (8px) là đánh đổi có chủ ý để giữ đúng khoảng hở hai bên.
+    Chiều cao `h-12` (48px) bù lại — mục tiêu 8×48 vẫn trúng được bằng chuột,
+    và nút đã ẩn dưới `md` nên không phải lo ngón tay.
+
+    `absolute` cần `relative` trên chính `<aside>` — xem `sidebarClasses`.
+
+    Ẩn dưới `md`: màn hẹp thường thay sidebar bằng ngăn kéo trượt, và một vạch
+    8px sát mép màn hình rất khó trúng bằng ngón tay.
+  -->
+  @if (showRail() && collapsible()) {
+    <button
+      type="button"
+      class="group/rail absolute end-[-13px] top-1/2 z-20 hidden h-12 w-2 -translate-y-1/2 cursor-pointer items-center justify-center outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand md:flex"
+      [attr.aria-label]="railLabel() + ' thanh điều hướng'"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="toggle()"
+    >
+      <!--
+        Hai vạch xoay NGƯỢC CHIỀU nhau, và chiều xoay đổi theo trạng thái —
+        mũi tên chỉ hướng SẼ ĐI, không chỉ hướng đang đứng:
+
+          đang mở    mũi tên chỉ TRÁI   (bấm là thu gọn)
+          đang thu   mũi tên chỉ PHẢI   (bấm là mở rộng)
+
+        Vạch trên xoay `+40deg` thì vạch dưới phải `-40deg`. Cùng chiều thì hai
+        vạch thành hình chữ V nằm ngang, không ra mũi tên.
+      -->
+      <span class="flex flex-col items-center">
+        <span
+          aria-hidden="true"
+          class="block h-2.5 w-0.5 origin-bottom rounded-t-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+          [class]="
+            collapsed() ? 'group-hover/rail:-rotate-[40deg]' : 'group-hover/rail:rotate-[40deg]'
+          "
+        ></span>
+        <span
+          aria-hidden="true"
+          class="block h-2.5 w-0.5 origin-top rounded-b-full bg-body-subtle transition-all duration-100 ease-linear group-hover/rail:bg-heading"
+          [class]="
+            collapsed() ? 'group-hover/rail:rotate-[40deg]' : 'group-hover/rail:-rotate-[40deg]'
+          "
+        ></span>
+      </span>
+
+      <!--
+        Tooltip tự dựng, KHÔNG dùng directive `olTooltip`: directive đó treo
+        panel ra `.ol-overlay-container` nên không chạy được hiệu ứng trượt gắn
+        với `group-hover` của chính nút này.
+      -->
+      <span
+        class="pointer-events-none absolute start-full ms-1 -translate-x-0.5 whitespace-nowrap rounded-md bg-heading px-2 py-0.5 text-xs font-medium text-neutral-primary opacity-0 shadow-lg transition-all duration-200 ease-out group-hover/rail:translate-x-0 group-hover/rail:opacity-100"
+      >
+        {{ railLabel() }}
+      </span>
+    </button>
+  }
+
   <!-- Sidebar Header Slot -->
   <div class="shrink-0">
     <ng-content select="[slot=header], [header]" />
