@@ -753,6 +753,46 @@ taiDeThi(): void {
   }, 1500);
 }`;
 
+  /**
+   * Danh sách nhãn DÀI — lý do duy nhất để tắt `matchTriggerWidth`. Nhãn ngắn
+   * thì panel rộng bằng ô là vừa đẹp, không cần đụng tới hai input này.
+   */
+  readonly monHocDaiOptions = [
+    { label: 'Khoa học tự nhiên — Vật lí, Hoá học, Sinh học (lớp 10)', value: 'khtn10' },
+    { label: 'Khoa học xã hội — Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật', value: 'khxh' },
+    { label: 'Toán học và Thống kê — chuyên đề học tập nâng cao', value: 'toan-nc' },
+    { label: 'Ngữ văn — chuyên đề đọc hiểu và nghị luận văn học', value: 'van-nc' },
+  ];
+
+  readonly menuClassHtml = `<!-- Panel rộng bằng ô (mặc định): nhãn dài bị cắt -->
+<ol-select label="Mặc định — panel bằng ô" [options]="monHocDaiOptions" />
+
+<!-- Tắt matchTriggerWidth rồi panel mới nhận được menuClass -->
+<ol-select
+  label="Panel rộng 24rem"
+  [options]="monHocDaiOptions"
+  [matchTriggerWidth]="false"
+  menuClass="w-96"
+/>
+
+<!-- menuClass nhận MỌI lớp Tailwind, không riêng bề rộng.
+     Cần tiền tố ! vì panel đã khai sẵn rounded-md và border-default-medium:
+     hai lớp cùng thuộc tính thì trình duyệt chọn theo thứ tự luật trong file
+     CSS, không theo thứ tự class trên thẻ. -->
+<ol-select
+  label="Panel bo góc to, viền brand"
+  [options]="monHocDaiOptions"
+  [matchTriggerWidth]="false"
+  menuClass="w-[30rem] !rounded-lg !border-brand"
+/>`;
+
+  readonly menuClassTs = `readonly monHocDaiOptions = [
+  { label: 'Khoa học tự nhiên — Vật lí, Hoá học, Sinh học (lớp 10)', value: 'khtn10' },
+  { label: 'Khoa học xã hội — Lịch sử, Địa lí, Giáo dục kinh tế và pháp luật', value: 'khxh' },
+  { label: 'Toán học và Thống kê — chuyên đề học tập nâng cao', value: 'toan-nc' },
+  { label: 'Ngữ văn — chuyên đề đọc hiểu và nghị luận văn học', value: 'van-nc' },
+];`;
+
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [
     {

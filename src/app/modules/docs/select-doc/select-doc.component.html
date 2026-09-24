@@ -493,6 +493,38 @@
   </div>
 </app-doc-example>
 
+<app-doc-example
+  title="17. Panel rộng hơn ô — matchTriggerWidth + menuClass"
+  description="Mặc định panel rộng ĐÚNG BẰNG ô neo, đặt bằng style.width inline — mà style inline thắng mọi lớp Tailwind, nên truyền menuClass lúc này không có tác dụng gì. Phải tắt [matchTriggerWidth] trước thì bề rộng inline mới được gỡ và menuClass mới nhận. Đo ba ô dưới đây: 245px (rộng bằng ô, style.width có giá trị) → 384px (w-96, style.width biến mất và w-full bị gỡ) → 480px (w-[30rem]). menuClass nhận mọi lớp Tailwind chứ không riêng bề rộng, nhưng lớp nào trùng thuộc tính với chuỗi class tĩnh của panel thì phải thêm ! — panel đã khai sẵn rounded-md và border-default-medium, hai lớp cùng thuộc tính thì trình duyệt chọn theo thứ tự luật trong file CSS chứ không theo thứ tự class trên thẻ."
+  [htmlCode]="menuClassHtml"
+  [tsCode]="menuClassTs"
+>
+  <div class="grid gap-4 sm:grid-cols-3 max-w-3xl">
+    <ol-select
+      label="Mặc định — panel bằng ô"
+      [options]="monHocDaiOptions"
+      placeholder="Chọn tổ hợp..."
+      helperText="Nhãn dài bị cắt"
+    />
+    <ol-select
+      label="Panel rộng 24rem"
+      [options]="monHocDaiOptions"
+      [matchTriggerWidth]="false"
+      menuClass="w-96"
+      placeholder="Chọn tổ hợp..."
+      helperText="Đọc được trọn nhãn"
+    />
+    <ol-select
+      label="Panel bo góc to, viền brand"
+      [options]="monHocDaiOptions"
+      [matchTriggerWidth]="false"
+      menuClass="w-[30rem] !rounded-lg !border-brand"
+      placeholder="Chọn tổ hợp..."
+      helperText="menuClass không chỉ để chỉnh bề rộng"
+    />
+  </div>
+</app-doc-example>
+
 <section class="mt-12">
   <div class="mb-6">
     <h2 class="text-xl font-bold text-heading mb-4">Select API Reference</h2>
