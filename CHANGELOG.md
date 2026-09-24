@@ -9,11 +9,86 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ## 1.1.4 — 2026-09-24
 
-Toàn bộ là sửa lỗi hiển thị và dọn nội bộ. **Không có thay đổi phá vỡ**: không
-`input`/`output` nào đổi tên, không component nào đổi selector, mọi định danh
-được đổi ở bản này đều là `private`/`protected` hoặc biến cục bộ trong hàm.
+> ### ⚠ MỘT THAY ĐỔI PHÁ VỠ — `[dismissible]="false"` không còn ẩn nút X
+>
+> Số hiệu là **patch**, nhưng bản này có một thay đổi phá vỡ.
+>
+> `ol-modal` trước đây để `dismissible` gánh BỐN việc cùng lúc: hiện nút X,
+> đóng bằng Escape, đóng khi bấm nền mờ, và quyết định có dựng phần đầu. Nên
+> `[dismissible]="false"` — vốn chỉ để chặn bấm-ra-ngoài — kéo theo MẤT nút
+> đóng, và người dùng phải tự lắp `ol-modal-header` để lấy lại, tức khai lại
+> tiêu đề vốn đã truyền qua `title`.
+>
+> Nay tách thành `showClose` (mặc định `true`):
+>
+> ```html
+> <!-- TRƯỚC: mất nút X -->
+> <ol-modal [dismissible]="false" title="Xác nhận xoá">…</ol-modal>
+>
+> <!-- SAU: vẫn có nút X. Muốn giữ hành vi cũ thì thêm showClose -->
+> <ol-modal [dismissible]="false" [showClose]="false" title="Xác nhận xoá">…</ol-modal>
+> ```
+>
+> **Phải làm gì:** tìm mọi chỗ dùng `[dismissible]="false"`. Chỗ nào thật sự
+> muốn không có lối thoát nào thì thêm `[showClose]="false"`; chỗ nào chỉ muốn
+> chặn bấm-ra-ngoài thì không phải sửa gì — nút X hiện lại chính là thứ bản này
+> sửa. `ol-alert-dialog` trong thư viện đã được cập nhật sẵn.
+
+### Thêm mới
+
+**`ol-modal` nhận thẳng `icon` và `description`** — không cần lắp
+`ol-modal-header` thủ công nữa chỉ để có icon hay dòng mô tả. Trước đây lắp
+header riêng thì `title` bị bỏ qua, phải khai lại qua `heading`. Phần đầu mặc
+định nay dùng lại chính `ol-modal-header` thay vì chép khuôn riêng, nên một chỗ
+sửa là cả hai nơi khớp.
+
+**`ol-breadcrumb-item` thêm `[clickable]` và `(itemClick)`** — chặn điều hướng
+mà VẪN giữ thẻ `<a>`: Tab tới được, trình đọc màn hình vẫn đọc là liên kết, vẫn
+xem được đích ở thanh trạng thái. Khác `disabled`, vốn bỏ hẳn thẻ `<a>`. Dùng
+khi cần hỏi xác nhận trước khi rời trang đang sửa dở.
 
 ### Sửa lỗi
+
+**`ol-modal` — nút ở đáy dính nhau.** Đo `/modal`: hai nút cách nhau đúng
+**0px**. Khung slot footer có `gap-3` nhưng `gap` chỉ áp giữa khung và con TRỰC
+TIẾP, mà nơi dùng gần như luôn bọc nút trong một `<div footer>` — nên gap áp
+giữa `div` đó và anh em của nó, không phải giữa hai nút bên trong. Quét repo:
+13 chỗ dùng `<div footer>`, chỉ 1 chỗ tự nhớ thêm `class="flex gap-2"`. Nay
+component tự lo, không phải sửa mã nơi dùng.
+
+**`ol-navbar-item` — trạng thái active lệch `ol-sidebar-item`.** Sidebar đổi
+sang nền nhạt `bg-brand-soft` và bỏ gạch mép trái từ 23/09, navbar kẹt lại ở
+nền đặc `bg-brand` + chữ trắng + gạch 4px suốt ba ngày. Đo cạnh nhau 4 trạng
+thái × 2 chế độ: nay 4/4 khớp.
+
+**`ol-navbar-item` và `ol-sidebar-item` — `RouterLinkActive` nuốt class
+`active`.** Kết hợp `routerLink` + `[active]="true"` thì chuỗi class mà
+`itemClasses()` thêm bị directive ghi đè. Hỏng im lặng: nền và chữ vẫn đúng,
+chỉ riêng chữ `active` mất, nên rê chuột vào mục đang mở làm nó NHẠT ĐI thay vì
+đậm lên.
+
+**`ol-breadcrumb-item` — chữ không thẳng hàng.** Cỡ chữ đều 14px nhưng chữ của
+mục CÓ ICON nằm cao hơn 1,5px: host không khai `display` nên rơi về `inline` và
+tính chiều cao theo dòng chữ, mục có `<svg>` 16px thì host cao 23px trong khi
+mục không icon chỉ 20px — `items-center` căn giữa ba hộp cao khác nhau.
+
+**`ol-breadcrumb-item` — trạng thái đang đứng quá nhạt.** Ở chế độ sáng nó cho
+tương phản **4,83** trong khi các cấp cha đạt **7,56**, tức trang đang đứng nhạt
+hơn cấp cha nó. Nay `text-heading`: 17,75 (sáng) và 20,13 (tối).
+
+**`ol-tree` — cập nhật dữ liệu cướp focus và nháy viền.** `effect` gọi
+`.focus()` đọc CẢ object node, nên nơi dùng thay mảng gốc (tải lại từ máy chủ)
+là effect chạy lại ở mọi nút, kéo con trỏ khỏi chỗ người dùng đang đứng. Kèm
+theo đó `.focus()` gọi bằng mã làm `:focus-visible` khớp nên viền 2px hiện sau
+mỗi lần cập nhật. DOM thì KHÔNG bị dựng lại — `track node.id` vẫn đúng.
+
+**`ol-autocomplete` — ba lỗi kích thước.** `[class.px-2.5]` bị Angular cắt ở
+dấu chấm nên render `px-2` = 8px thay vì 10px; cỡ `base` dùng chung `px-3.5`
+với `lg`; cỡ `xl` không có nhánh cỡ chữ nào.
+
+**Chế độ tối — gỡ màu ghim đè token** ở `ol-jumbotron` (2 chỗ) và `ol-chart`
+(3 chỗ). `dark:bg-gray-900` và `dark:text-gray-300` đè lên token vốn đã tự đổi
+đúng; giá trị trùng khít nên nhìn không khác gì, nhưng token đổi là hỏng ngay.
 
 **Đồng bộ bốn ô nhập khi đặt cạnh nhau** — đo trên `/datepicker` mục 8, so
 `ol-input` · `ol-select` · `ol-timepicker` · `ol-datepicker` ở cả bốn cỡ, hai
