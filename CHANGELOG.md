@@ -7,6 +7,55 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## 1.1.4 — 2026-09-24
+
+Toàn bộ là sửa lỗi hiển thị và dọn nội bộ. **Không có thay đổi phá vỡ**: không
+`input`/`output` nào đổi tên, không component nào đổi selector, mọi định danh
+được đổi ở bản này đều là `private`/`protected` hoặc biến cục bộ trong hàm.
+
+### Sửa lỗi
+
+**Đồng bộ bốn ô nhập khi đặt cạnh nhau** — đo trên `/datepicker` mục 8, so
+`ol-input` · `ol-select` · `ol-timepicker` · `ol-datepicker` ở cả bốn cỡ, hai
+chế độ sáng/tối:
+
+- `ol-timepicker` ghim cứng `px-3.5` cho mọi cỡ và không đặt cỡ chữ nào nên
+  thừa kế 16px mặc định — ở `sm`/`base` nó hiện chữ **16px** trong khi ba ô
+  cạnh nó 14px. Nay lấy từ bảng chuẩn: đệm 10/12/14/16px, chữ 14/14/16/16px.
+- `ol-select` hiện giá trị bằng `text-body`, hai ô kia dùng `text-heading` —
+  ba màu chữ khác nhau trên cùng một hàng. Đã thống nhất `text-heading`.
+- Nhãn của `ol-datepicker` (1 chỗ) và `ol-date-range-picker` (3 chỗ) dùng
+  `text-body`, lệch với `ol-input`/`ol-select`/`ol-timepicker`. Đã thống nhất.
+
+Sau khi sửa, bốn ô khớp nhau: cao 36/40/48/52px · bo góc 12px · đệm và cỡ chữ
+theo bảng · màu chữ và màu nhãn trùng ở cả hai chế độ.
+
+**`ol-autocomplete` — ba lỗi kích thước**, cùng gốc là bind từng cỡ rời rạc:
+
+- cỡ `sm`: `[class.px-2.5]` — Angular **cắt tên class ở dấu chấm** nên nó
+  render thành `px-2` = **8px thay vì 10px**. Build vẫn xanh, không gì báo.
+- cỡ `base`: dùng chung `px-3.5` với `lg` = 14px, đúng phải là 12px.
+- cỡ `xl`: không có nhánh cỡ chữ nào nên rơi về 16px mặc định của trình duyệt
+  — trùng giá trị đúng một cách tình cờ, hỏng ngay khi cỡ gốc đổi.
+
+**Chế độ tối — gỡ màu ghim đè lên token** (`ol-jumbotron` 2 chỗ, `ol-chart` 3
+chỗ): `dark:bg-gray-900` và `dark:text-gray-300` đè lên token vốn đã tự đổi
+đúng theo `.dark`. Giá trị trùng khít nên nhìn không khác gì — nhưng token đổi
+là hỏng ngay mà không ai thấy. Tương phản của `ol-jumbotron` biến thể `light` ở
+chế độ tối **tăng 12,04 → 13,66**.
+
+### Nội bộ
+
+- 15 định danh còn tiếng Việt đã đổi sang tiếng Anh (`donDepPanel` →
+  `detachPanelNow`, `phatThayDoi` → `emitChange`…). Tất cả đều `private`/
+  `protected` hoặc biến cục bộ — **không ảnh hưởng mã đang dùng gói**.
+- Guard `check:ten-tieng-anh` thiếu 6 từ trong từ điển nên in ĐẠT trong khi 15
+  định danh trên vẫn còn; đã bổ sung kèm mẫu thử hai chiều.
+- Thêm spec chốt cỡ `xl` của `ol-select` và `ol-autocomplete` — trang docs chỉ
+  trưng ba cỡ nên cỡ đó chưa từng được đo.
+
+Kiểm: 2049/2049 test thư viện · 215/215 e2e · 39/39 guard.
+
 ## 1.1.3 — 2026-09-24
 
 > ### ⚠ HAI THAY ĐỔI PHÁ VỠ — đọc trước khi nâng cấp
