@@ -221,12 +221,15 @@ Chạy `npm run check:<tên>`. Mã trong thư mục này bị 11 guard soi:
 
 ```bash
 npm run build
-npx ng test olkit-source --watch=false      # mốc hiện tại: 254 test
+npx ng test olkit-source --watch=false      # mốc hiện tại: 253 test
 npm run e2e
 
-for g in $(grep -o '"check:[a-z-]*"' package.json | tr -d '"' | sort -u); do
+# Lớp ký tự PHẢI có dấu hai chấm. Bản cũ viết [a-z-]* nên lặng lẽ bỏ qua
+# ba guard có hai dấu hai chấm (check:api:days...), báo "34 guard sạch"
+# trong khi một trong ba đang đỏ.
+for g in $(grep -o '"check:[a-z:-]*"' package.json | tr -d '"' | sort -u); do
   npm run "$g" >/dev/null 2>&1 || echo "✗ $g"
-done                                         # 34 guard, phải sạch
+done                                         # 39 guard, phải sạch
 ```
 
 Máy chủ phát triển chạy cổng **4201**, không phải 4200. Đo trên trình duyệt thì
