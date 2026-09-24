@@ -35,7 +35,8 @@ export interface OverlayPositionOptions {
   matchWidth?: boolean;
   /**
    * Tên biến CSS nhận trần chiều cao. Mặc định `--ol-overlay-max-height`.
-   * Component phải dùng nó trong `max-h-[var(...)]`, nếu không trần vô tác dụng.
+   * Component phải dùng nó trong class `max-h-` với biến đó, nếu không trần vô
+   * tác dụng.
    */
   maxHeightVar?: string;
 }

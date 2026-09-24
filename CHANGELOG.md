@@ -7,6 +7,124 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## 1.1.3 — 2026-09-24
+
+> ### ⚠ HAI THAY ĐỔI PHÁ VỠ — đọc trước khi nâng cấp
+>
+> Số hiệu là **patch**, nhưng bản này có hai thay đổi phá vỡ. Đọc hết khối này
+> trước khi nâng.
+>
+> #### 1. `ol-badge`: `theme` đổi thành `color`
+>
+> `theme` nay là **bí danh `@deprecated`**, `color` là tên chính. Đây là trục
+> màu duy nhất trong thư viện từng gọi là `theme` — `ol-button` và chín
+> component khác đều dùng `color`.
+>
+> ```html
+> <!-- cũ -->
+> <ol-badge theme="danger">…</ol-badge>
+> <!-- mới -->
+> <ol-badge color="danger">…</ol-badge>
+> ```
+>
+> **Mã cũ vẫn chạy** — bí danh còn nguyên. Nhưng bản cũ hoà giải hai input
+> bằng cách SO VỚI GIÁ TRỊ MẶC ĐỊNH (`theme` thắng trừ khi bằng `'gray'`), nên
+> `[color]="'brand'"` kèm `theme="danger"` thì `color` **bị nuốt im lặng** —
+> không build đỏ, không cảnh báo, chỉ ra sai màu. Nay cái nào được truyền thì
+> thắng.
+>
+> **Ai bị ảnh hưởng:** ai truyền CẢ HAI trên một thẻ. Nếu chỉ dùng `theme`,
+> kết quả không đổi.
+>
+> Bốn input công khai cũng đổi tên: `badgeTheme` -> `badgeColor` ở
+> `ol-sidebar-item`, `ol-sidebar-submenu`, `ol-tab-item`, `ol-bottom-nav-item`;
+> và field `badgeTheme` của `OlTreeNode`.
+>
+> #### 2. `ol-modal` / `ol-drawer`: bỏ đường kẻ header và footer
+>
+> Header không còn `border-b`, footer không còn `border-t` lẫn nền
+> `bg-neutral-secondary`. Đệm ba phần thống nhất **12px**.
+>
+> **Ai bị ảnh hưởng:** ai dựa vào đường kẻ đó để phân tách thị giác. Muốn giữ
+> thì tự thêm `border-b border-default` vào nội dung slot.
+>
+> Đây là **lệch Figma có chủ ý** theo yêu cầu thiết kế phẳng — Figma
+> `#1149:71403` và `#1149:71444` vẫn còn đường kẻ, còn nợ sửa lại cho khớp.
+
+Bản này nặng về **họ form** và **lớp nổi**: chín component form nay dùng chung
+một bảng kích thước, và ngăn xếp Escape của bảy component overlay được viết
+lại cho đúng.
+
+34 commit chạm mã nguồn thư viện.
+
+### Thêm
+
+- **`ol-app-nav`** — menu điều hướng riêng của Ôn Luyện: icon Solar duotone,
+  thanh kéo thu gọn, ba quyền (học sinh / giáo viên / phụ huynh). Hai export
+  mới trong `public-api.ts` (`app-nav.component`, `app-nav.types`).
+- **Nút xoá cho `ol-input`** (`clearable`), và bề rộng panel chỉnh được ở
+  `ol-select` / `ol-autocomplete` (`panelWidth`).
+- **Icon ở header modal và drawer** — `icon` dựng `ol-icon-shape` 48px theo
+  Figma `#1149:71412`. Để rỗng thì không dựng thẻ trống.
+- **`actionsTemplate` cho `ol-tree`** — slot nút gắn ở CUỐI mỗi hàng, giữ
+  nguyên icon · nhãn · count · badge mặc định. Khác `nodeTemplate` ở chỗ đó:
+  `nodeTemplate` là all-or-nothing, bật lên thì bốn phần kia biến mất.
+  Ngữ cảnh template giàu hơn: thêm `level`, `selected`, `expanded`.
+- **Chặng `disabled` cho `ol-breadcrumb-item`** — không sinh thẻ `<a>`, có
+  `aria-disabled`, con trỏ `not-allowed`. Figma chỉ vẽ ba trạng thái
+  (Initial · Hover · Active) nên đây là **mở rộng ngoài Figma**.
+- **Màu `ghost` cho `ol-badge`** — nền trong suốt, chữ `text-heading`. Giữ
+  `border-transparent` chứ không bỏ hẳn `border`: badge khai `border` cứng nên
+  bỏ đi là ghost thấp hơn badge thường 2px. **Chưa có trong Figma**
+  (`#1146:22250` chỉ có sáu màu), còn nợ vẽ biến thể `Theme=Ghost`.
+
+### Đồng bộ kích thước họ form
+
+- **Bảng chuẩn dùng chung cho chín component** (`forms/shared/field-tokens.ts`):
+  chiều cao `36 / 40 / 48 / 52px` cho `sm / base / lg / xl`, kèm đệm ngang và
+  cỡ chữ tương ứng.
+
+  Trước đó mỗi component tự suy chiều cao từ `py-*`, nên nó phụ thuộc
+  `line-height` của cỡ chữ và không bao giờ khớp thang chung — đo trước khi
+  sửa: datepicker ra `34/42/54` trong khi input ra `36/40/48`, đặt cạnh nhau
+  là so le ngay.
+
+- **`ol-select` có `size="xl"`** — trước đây union khai `xl` nhưng bảng API
+  docs không ghi, nên không ai biết là dùng được.
+
+### Sửa lỗi
+
+- **Ngăn xếp Escape** — nhấn Escape chỉ đóng **lớp trên cùng**. Trước đó mọi
+  overlay đang mở cùng nghe sự kiện nên đóng hết một lượt. `ol-command` và
+  `ol-nav-dropdown` còn tự xử lý riêng, nay dùng chung ngăn xếp.
+- **Nút xoá hiện khi ĐANG GÕ** ở `ol-select`, `ol-datepicker`,
+  `ol-date-range-picker`. Trước đó phải bấm ra ngoài ô mới thấy nút.
+- **`ol-progress` thiếu `role="progressbar"`** — trình đọc màn hình không
+  thông báo tiến trình.
+- **`ol-date-range-picker` dùng sai nền** — `bg-neutral-primary` thay vì
+  `bg-neutral-secondary-medium` của họ form.
+- **Thanh cuộn vẫn SÁNG ở chế độ tối** — thiếu `color-scheme: dark`.
+- **Hover nuốt trạng thái active** ở `ol-sidebar-item` và `ol-navbar-item`.
+- **`ol-toast`**: vùng rỗng vẫn để lại hộp 32×32 hứng chuột, che nội dung bên dưới.
+- **`ol-app-nav`**: icon lệch tâm khi thu gọn.
+- **`ol-datepicker`**: popup dual-month lệch bố cục, và biến thể `joined`
+  không nghe `[size]`.
+
+### Trợ năng
+
+- **Dấu phân cách breadcrumb** `text-fg-disabled` -> `text-body-subtle` — đo
+  tương phản **2,60 -> 4,83** (chuẩn AA là 4,5).
+- **Mục cuối breadcrumb trùng màu mục thường ở chế độ tối** — cả hai đều ra
+  `rgb(209,213,219)` vì `--text-body-subtle` ở nhánh `.dark` bằng hệt
+  `--text-body`. Sửa riêng breadcrumb bằng `dark:text-heading`.
+- **`ol-icon-shape` ở header modal/drawer dùng sai màu** so với Figma.
+
+### Gỡ bỏ
+
+- **Gạch mép trái 4px của mục sidebar đang chọn** — theo yêu cầu thiết kế.
+
+---
+
 ## 1.1.2 — 2026-09-22
 
 > ### ⚠ THAY ĐỔI PHÁ VỠ — đọc trước khi nâng cấp

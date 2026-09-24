@@ -86,7 +86,7 @@ export class OlDatepickerPopup {
   /**
    * Trần chiều cao + cuộn CHỈ cho popup nổi.
    *
-   * Dùng `[class]` trả chuỗi chứ KHÔNG `[class.max-h-[var(...)]]`: tên class
+   * Dùng `[class]` trả chuỗi chứ KHÔNG `[class.max-h-…]` với giá trị tuỳ ý: tên class
    * chứa dấu chấm và ngoặc vuông nên Angular cắt hỏng tên khi dùng class
    * binding từng cái (`[class.h-1.5]` ra `h-1`).
    */
