@@ -66,6 +66,16 @@ export * from './lib/dropdown/dropdown-header.component';
 export * from './lib/footer/footer.component';
 
 // 17. Forms
+/**
+ * Bảng chuẩn kích thước họ form — chiều cao, đệm ngang, cỡ chữ theo bốn cỡ
+ * `sm | base | lg | xl`.
+ *
+ * Export vì người dùng thư viện cần `FieldSize` để khai biến cỡ dùng chung
+ * cho nhiều ô cùng lúc, và cần `FIELD_HEIGHT` khi tự dựng một ô nhập phải
+ * cao bằng các ô olkit đặt cạnh. Trước đây nó chỉ dùng nội bộ nên không ai
+ * ngoài thư viện chạm tới được.
+ */
+export * from './lib/forms/shared/field-tokens';
 export * from './lib/forms/label/label.component';
 export * from './lib/forms/helper/helper.component';
 export * from './lib/forms/checkbox-radio-form/checkbox-radio-form.component';

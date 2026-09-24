@@ -69,9 +69,18 @@
 
       <!-- Dropdown Popup -->
       @if (isOpen()) {
+        <!--
+          `rounded-base` PHẢI khớp bo góc của `ol-datepicker-popup` bên trong.
+
+          Khung này mang `shadow-2xl` nhưng trước đây không có `rounded` nào,
+          nên bóng đổ vẽ theo hình CHỮ NHẬT VUÔNG trong khi popup bên trong bo
+          12px — hai góc dưới lộ ra hai vệt vuông xám. Đo ngày 2026-09-24: hai
+          khung cùng 294×374, khung ngoài `radius: 0px`, khung trong
+          `radius: 12px`.
+        -->
         <div
           #panel
-          class="absolute z-dropdown animate-in fade-in zoom-in-95 duration-100 shadow-2xl"
+          class="absolute z-dropdown animate-in fade-in zoom-in-95 duration-100 rounded-base shadow-2xl"
         >
           <ol-datepicker-popup
             [showFooter]="showFooter()"

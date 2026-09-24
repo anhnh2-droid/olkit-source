@@ -311,6 +311,37 @@
   </div>
 </app-doc-example>
 
+<!-- 8. So kích thước với các ô nhập khác -->
+<app-doc-example
+  title="8. Đặt cạnh các ô nhập khác — so chiều cao"
+  description="Datepicker phải cao BẰNG ĐÚNG ol-input, ol-select, ol-timepicker ở cùng cỡ: thang chung của họ form là 36 / 40 / 48 / 52px (forms/shared/field-tokens.ts). Trước khi chuẩn hoá, datepicker ra 34/42/54 trong khi input ra 36/40/48 — đặt cạnh nhau là so le ngay, nặng nhất ở lg. Mỗi hàng dưới đây có nhãn để thấy cả phần tiêu đề có thẳng nhau không, vì nhãn lệch thì ô lệch theo."
+  [htmlCode]="sizeMatrixHtml"
+  [tsCode]="sizeMatrixTs"
+>
+  <div class="space-y-8">
+    @for (size of fieldSizes; track size.value) {
+      <div>
+        <div class="mb-3 flex items-baseline gap-2">
+          <span class="text-sm font-semibold text-heading">{{ size.label }}</span>
+          <span class="text-xs text-body-subtle">cao chuẩn {{ size.height }}px</span>
+        </div>
+
+        <!--
+          `items-end` chứ không `items-center`: mỗi ô có nhãn riêng ở trên,
+          căn giữa thì ô nào nhãn dài hơn sẽ đẩy phần điều khiển lệch xuống và
+          không so được chiều cao nữa.
+        -->
+        <div class="grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ol-input label="Ô nhập" placeholder="Nhập nội dung" [size]="size.value" />
+          <ol-select label="Ô chọn" placeholder="Chọn một mục" [options]="sizeDemoOptions" [size]="size.value" />
+          <ol-timepicker label="Giờ" [size]="size.value" />
+          <ol-datepicker label="Ngày" placeholder="Chọn ngày" [size]="size.value" />
+        </div>
+      </div>
+    }
+  </div>
+</app-doc-example>
+
 <!-- API Documentation -->
 <div class="space-y-6 mt-12">
   <h2 class="text-2xl font-bold text-heading">API Reference</h2>

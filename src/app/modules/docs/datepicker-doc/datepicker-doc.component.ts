@@ -10,6 +10,11 @@ import {
   DateRange,
   formatDate,
   OlIcon,
+  OlInput,
+  OlSelect,
+  OlTimepicker,
+  type FieldSize,
+  type SelectOption,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -37,6 +42,9 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocWhenToUseComponent,
+    OlInput,
+    OlSelect,
+    OlTimepicker,
   ],
   templateUrl: './datepicker-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -206,6 +214,54 @@ export class MyDateComponent {
   }
 
   // Snippets
+  // ── Khối 8: so kích thước với các ô nhập khác ──────────────────────
+
+  /**
+   * Bốn cỡ của họ form, kèm chiều cao chuẩn.
+   *
+   * Số lấy từ `FIELD_HEIGHT` trong `projects/olkit/src/lib/forms/shared/
+   * field-tokens.ts` — `h-9 / h-10 / h-12 / h-13` tức 36 / 40 / 48 / 52px.
+   * Ghi thẳng số vào đây để người đọc docs so được bằng mắt mà không phải mở
+   * mã thư viện; nếu thang đổi thì spec `forms-token-consistency` sẽ đỏ.
+   */
+  readonly fieldSizes: ReadonlyArray<{ value: FieldSize; label: string; height: number }> = [
+    { value: 'sm', label: 'Small (sm)', height: 36 },
+    { value: 'base', label: 'Base (mặc định)', height: 40 },
+    { value: 'lg', label: 'Large (lg)', height: 48 },
+    { value: 'xl', label: 'Extra large (xl)', height: 52 },
+  ];
+
+  /** Ba lựa chọn mẫu cho `ol-select` trong khối so kích thước. */
+  readonly sizeDemoOptions: SelectOption[] = [
+    { value: 'toan', label: 'Toán' },
+    { value: 'ly', label: 'Vật lí' },
+    { value: 'hoa', label: 'Hoá học' },
+  ];
+
+  readonly sizeMatrixHtml = `<!-- Bốn ô cùng cỡ phải cao BẰNG NHAU -->
+<div class="grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <ol-input label="Ô nhập" placeholder="Nhập nội dung" size="lg" />
+  <ol-select label="Ô chọn" placeholder="Chọn một mục" [options]="options" size="lg" />
+  <ol-timepicker label="Giờ" size="lg" />
+  <ol-datepicker label="Ngày" placeholder="Chọn ngày" size="lg" />
+</div>`;
+
+  readonly sizeMatrixTs = `import { Component } from '@angular/core';
+import { OlDatepicker, OlInput, OlSelect, OlTimepicker, type SelectOption } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-vi-du',
+  standalone: true,
+  imports: [OlDatepicker, OlInput, OlSelect, OlTimepicker],
+  templateUrl: './vi-du.component.html',
+})
+export class ViDuComponent {
+  readonly options: SelectOption[] = [
+    { value: 'toan', label: 'Toán' },
+    { value: 'ly', label: 'Vật lí' },
+  ];
+}`;
+
   readonly basicSnippet = `<!-- 1. Single Datepicker cơ bản -->
 <ol-datepicker [(value)]="singleDate" placeholder="Chọn ngày" />
 
