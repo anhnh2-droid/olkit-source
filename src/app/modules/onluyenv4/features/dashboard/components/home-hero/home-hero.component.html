@@ -117,12 +117,12 @@
 
   <!-- ── Nội dung ────────────────────────────────────────────────────── -->
   <div class="relative z-20 lg:max-w-[46%]">
-    <p class="enter enter-1 text-2xl font-bold text-heading sm:text-3xl">Xin chào,</p>
+    <p class="hero-title enter enter-1 text-2xl font-bold sm:text-3xl">Xin chào,</p>
 
     <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
     <div class="enter enter-2 mt-1 flex items-center gap-2">
-      <p class="text-2xl font-extrabold text-fg-brand sm:text-3xl">{{ displayName() }}</p>
+      <p class="hero-name text-2xl font-extrabold sm:text-3xl">{{ displayName() }}</p>
       <!--
         Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
 
@@ -145,7 +145,7 @@
 
     <div class="enter enter-3 mt-5 flex items-center gap-2">
       <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
-      <span class="text-base font-semibold text-heading">Hôm nay bạn có</span>
+      <span class="hero-title text-base font-semibold">Hôm nay bạn có</span>
     </div>
 
     <!--
@@ -165,8 +165,8 @@
         <div class="min-w-0 sm:px-4 sm:first:ps-0">
           <p
             class="text-sm font-semibold"
-            [class.text-heading]="stat.count > 0"
-            [class.text-body-subtle]="stat.count === 0"
+            [class.hero-title]="stat.count > 0"
+            [class.hero-muted]="stat.count === 0"
           >
             {{ stat.count }} {{ stat.label }}
           </p>
@@ -179,13 +179,13 @@
           @if (stat.count > 0) {
             <a
               [routerLink]="stat.route"
-              class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-fg-brand hover:underline"
+              class="hero-name mt-1 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
             >
               {{ stat.action }}
               <ol-icon name="arrow-right" size="xs" />
             </a>
           } @else {
-            <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-body-subtle">
+            <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
               {{ stat.action }}
               <ol-icon name="arrow-right" size="xs" />
             </span>

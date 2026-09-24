@@ -191,6 +191,31 @@ describe('HomeHeroComponent', () => {
     expect(srcs.some((s) => s.includes('book'))).toBe(false);
   });
 
+  /**
+   * Chữ trong hero KHÔNG dùng token lật theo chế độ.
+   *
+   * Hero tự tô gradient xanh nhạt cố định ở cả hai chế độ. Dùng `text-heading`
+   * thì ở chế độ tối nó lật thành trắng — đo được 1,20 trên nền `#dbedfe`,
+   * chụp ảnh thấy "Xin chào," gần như vô hình. Cùng loại lỗi với BUG-035.
+   *
+   * Ca này khoá cả hai chiều: phải CÓ class màu cố định, và KHÔNG được có
+   * token lật. Thiếu vế thứ hai thì thêm lại `text-heading` vẫn xanh.
+   */
+  it('chữ hero dùng màu cố định, không dùng token lật theo chế độ', () => {
+    setInputs({ displayName: 'Nguyễn Nhật Linh', assignmentCount: 6 });
+
+    const coMau = [...el.querySelectorAll('.hero-title, .hero-name, .hero-muted')];
+    expect(coMau.length).toBeGreaterThan(3);
+
+    // Không phần tử nào trong hero còn mang token lật.
+    const TOKEN_LAT = ['text-heading', 'text-body-subtle', 'text-fg-brand'];
+    for (const node of el.querySelectorAll('p, span, a')) {
+      for (const token of TOKEN_LAT) {
+        expect(node.classList.contains(token)).toBe(false);
+      }
+    }
+  });
+
   /** Mascot phải là SVG — nó là điểm nhìn chính, phóng to phải còn nét. */
   it('mascot dùng SVG, không phải ảnh raster', () => {
     const m = el.querySelector('.mascot');

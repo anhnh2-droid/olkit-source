@@ -178,3 +178,50 @@
   background: #e7000b;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
 }
+
+/**
+ * Màu chữ trong hero — KHÔNG lật theo chế độ tối.
+ *
+ * Hero tự tô gradient xanh nhạt cố định ở CẢ HAI chế độ (`.hero-stage`). Dùng
+ * token ngữ nghĩa ở đây là sai: `text-heading` lật thành trắng ở chế độ tối,
+ * nên "Xin chào," và "Hôm nay bạn có" thành chữ trắng trên nền xanh nhạt.
+ *
+ * Đo ngày 2026-09-24 ở chế độ tối, 9 lượt dưới chuẩn:
+ *   "Xin chào," / "Hôm nay bạn có"   trắng trên #dbedfe -> 1,20  (cần 3,0 / 4,5)
+ *   "Nguyễn Nhật Linh"               #8c9ed4 trên #dbedfe -> 2,21 (cần 3,0)
+ *   ba số liệu + ba liên kết          #d1d5db trên #dbedfe -> 1,23 (cần 4,5)
+ * Chụp ảnh xác nhận: hai dòng đầu gần như vô hình.
+ *
+ * Cùng loại lỗi với BUG-035 (`ol-jumbotron`) và với chính khối `explore-card`
+ * bên cạnh — token lật theo nền TRANG trong khi component có nền riêng.
+ *
+ * Hex lấy đúng từ Figma node `286:27155`, không suy từ token.
+ *
+ * PHÉP ĐO CŨNG TỪNG SAI ở đây: hàm đọc nền chỉ xét `backgroundColor` nên
+ * xuyên qua mọi gradient, báo nền là `rgb(3,7,18)` của trang và cho 24 lượt
+ * sai dương ở `explore-grid`. Phải xét cả `backgroundImage`.
+ */
+.hero-title {
+  color: #1c274c;
+}
+
+.hero-name {
+  color: #2b4182;
+}
+
+/**
+ * Chữ của mục KHÔNG có việc ("0 lịch học trực tuyến").
+ *
+ * `#4a5565` chứ không `#6b7280` như Figma vẽ: đo trên nền gradient của hero
+ * thì `#6b7280` chỉ được **4,04**, thiếu 0,46 so với chuẩn AA 4,5 cho chữ
+ * 12-14px. `#4a5565` cho 6,32.
+ *
+ * Vẫn nhạt hơn rõ rệt so với mục có việc (`#1c274c`) nên vai trò "mờ đi" giữ
+ * nguyên — chỉ là mờ vừa đủ để đọc được.
+ *
+ * LỆCH FIGMA CÓ CHỦ Ý (2026-09-24), lý do là trợ năng. CÒN NỢ: báo thiết kế
+ * để họ chỉnh lại trong Figma.
+ */
+.hero-muted {
+  color: #4a5565;
+}

@@ -221,7 +221,7 @@ Chạy `npm run check:<tên>`. Mã trong thư mục này bị 11 guard soi:
 
 ```bash
 npm run build
-npx ng test olkit-source --watch=false      # mốc hiện tại: 191 test
+npx ng test olkit-source --watch=false      # mốc hiện tại: 254 test
 npm run e2e
 
 for g in $(grep -o '"check:[a-z-]*"' package.json | tr -d '"' | sort -u); do
@@ -233,13 +233,50 @@ Máy chủ phát triển chạy cổng **4201**, không phải 4200. Đo trên t
 in `location.port` và `location.pathname` trong chính phép đo — server lặng lẽ
 nhảy cổng khác khi 4201 bận, và mọi số đo sau đó thành vô nghĩa.
 
+## Trang chủ dựng lại theo Figma (2026-09-24)
+
+Bản cũ (bảng số liệu) đã thay hẳn bằng thiết kế Figma
+`OckDRYqRuFcR2w0itFWLS6` node `286:29087`. Sáu khối, mỗi khối một component
+trong `features/dashboard/components/`:
+
+| khối                    | component                 | dữ liệu                                        |
+| ----------------------- | ------------------------- | ---------------------------------------------- |
+| Hero + 3 số liệu        | `home-hero/`              | `getPracticeReport()` sẵn có                   |
+| Chuỗi ngày học          | `streak-bar/`             | mock + endpoint đề nghị (`api-contract.md` 4b) |
+| 6 thẻ Gợi ý khám phá    | `explore-grid/`           | ghim hằng số — menu tính năng cố định          |
+| Bài kiểm tra thịnh hành | `trending-tests/`         | mock + endpoint đề nghị (mục 4c)               |
+| Ô truy cập theo ID      | trong `app-shell`         | chưa có endpoint tra ID                        |
+| Hoạ tiết nền            | `app-shell.component.css` | một ô lặp SVG 10 KB                            |
+
+Ảnh ở `src/assets/images/onluyenv4/`. Mascot là SVG (vector thuần, 11 KB);
+nền hero là PNG (81 KB) vì bản SVG nặng 342 KB mà **54% là ảnh raster nhúng**
+— chính Figma đã dùng bitmap cho bóng đổ mềm, xuất SVG không làm nó thành
+vector.
+
 ## Đã đo trên Chrome
 
 Trang chủ `/onluyenv4`, lượt dựng đầu:
 
 ```
 khung xương 51 phần tử → 0 sau khi dữ liệu về   (độ trễ giả hoạt động)
-17 thẻ · 11 huy hiệu · 1907 ký tự nội dung
 11/11 mục menu điều hướng đúng và tự tô sáng
 0 lỗi console
 ```
+
+Responsive — đo 12-20 bề ngang cho mỗi khối, từ 320px tới 2560px:
+
+```
+tràn ngang           0px ở TẤT CẢ bề ngang
+chiều cao hero       234-338px (bản đầu 454-575px, đã thu gọn)
+6 thẻ khám phá       1 -> 2 -> 3 cột, thẻ cao 204px ở mọi mốc
+bài kiểm tra         cuộn ngang mọi bề ngang, 6 thẻ, 0 ảnh lỗi
+ô truy cập ID        ẩn dưới 1024px (header không đủ chỗ)
+```
+
+Ba ngưỡng responsive phải ĐO mới biết, đừng chép từ Figma:
+
+- Chia cột hero là `lg` chứ không `sm`: `AppShell` cho sidebar hiện từ `md`
+  (768px) nên ở đúng 768px cột nội dung chỉ còn ~434px.
+- Lưới thẻ khám phá dùng `@container`, không dùng breakpoint cửa sổ — cùng lý
+  do trên.
+- Mascot ẩn ở dải 640-1023px: ba số liệu đã xếp ngang và chiếm trọn bề ngang.
