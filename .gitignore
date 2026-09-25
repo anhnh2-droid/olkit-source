@@ -88,3 +88,10 @@ src/assets/iconify/
 # hậu của `AGENTS.md` ở gốc — giữ ở máy, không đưa vào repo để khỏi có hai
 # bản hướng dẫn lệch nhau.
 /.codex/
+
+# Script đo DOM tạm thời, viết trong lúc gỡ một lỗi cụ thể.
+# Chúng neo vào selector của giao diện TẠI THỜI ĐIỂM ĐÓ nên chết rất nhanh:
+# đợt 2026-09-25 còn lại 9 file, chạy thử thì 9/9 đều hỏng vì hero đã đổi.
+# Đo xong lấy kết quả ghi vào commit rồi bỏ file đi; muốn giữ lại cách đo thì
+# viết thành guard trong scripts/check-*.js để nó tự chạy và tự hỏng khi lạc hậu.
+*.tmp.js
