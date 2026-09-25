@@ -3,7 +3,9 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon } from '@edmicro/olkit';
+import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon,
+  OlIconStack,
+} from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
@@ -29,11 +31,27 @@ import {
     DocApiTableComponent,
     FigmaLinkComponent,
     DocWhenToUseComponent,
+    OlIconStack,
   ],
   templateUrl: './icon-shape-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconShapeDocComponent {
+  // ── ol-icon-stack ────────────────────────────────────────────────
+  readonly stackHtml = `<!-- Nơi gọi chỉ việc đặt icon vào; cỡ, bo góc và vòng viền
+     do component áp lên con qua biến thể *: của Tailwind. -->
+<ol-icon-stack size="base" counter="+3">
+  <ol-icon name="document" />
+  <ol-icon name="play" />
+  <ol-icon name="chart-bar" />
+</ol-icon-stack>
+
+<!-- Logo tròn -->
+<ol-icon-stack rounded="full"> … </ol-icon-stack>
+
+<!-- Ô CUỐI nằm trên — dùng khi ô cuối là thứ cần nhấn -->
+<ol-icon-stack [reverse]="true"> … </ol-icon-stack>`;
+
   /** Thuộc tính đem ra chỉnh — khớp API thật của ol-icon-shape. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
@@ -249,6 +267,40 @@ export class StatCardsDemoComponent {}`;
   // `materialsCode` đã GỘP vào `statCardsCode`: demo 6 dựng cả Mẫu A và
   // Mẫu B nhưng `doc-example` chỉ nhận MỘT `htmlCode`, nên tách hai chuỗi
   // thì nửa sau không bao giờ hiện ra cho người đọc copy.
+
+  readonly iconStackApiProperties: DocApiProperty[] = [
+    {
+      name: 'size',
+      type: "input<'sm' | 'base' | 'lg'>",
+      default: "'base'",
+      description: 'Đổi cả cỡ ô con, khoảng chồng lẫn cỡ chữ ô đếm.',
+    },
+    {
+      name: 'rounded',
+      type: "input<'lg' | 'full'>",
+      default: "'lg'",
+      description: "Bo góc từng ô. 'full' cho logo tròn, 'lg' cho biểu tượng vuông.",
+    },
+    {
+      name: 'reverse',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Lật thứ tự chồng: ô CUỐI nằm trên. Làm bằng flex-row-reverse chứ không z-index — z-index cần stacking context và hỏng khi component nằm trong phần tử có transform hay opacity.',
+    },
+    {
+      name: 'counter',
+      type: 'input<string | number | null>',
+      default: 'null',
+      description: 'Số đếm "+N" ở cuối dải. null thì không vẽ.',
+    },
+    {
+      name: 'counterAriaLabel',
+      type: 'input<string>',
+      default: "'mục khác'",
+      description: 'Nhãn trợ năng của ô đếm.',
+    },
+  ];
 
   readonly iconShapeApiProperties: DocApiProperty[] = [
     {

@@ -50,6 +50,8 @@ const TRANG_GOP = {
   ],
   // `ol-item` tài liệu hoá ở /list-group: cùng cách xếp, chỉ khác thẻ bọc.
   'list-group-doc': ['ol-list-group', 'ol-list-group-item', 'ol-item'],
+  // `ol-icon-stack` cùng trang với `ol-icon-shape`: hai cách trình bày icon.
+  'icon-shape-doc': ['ol-icon-shape', 'ol-icon-stack'],
   'range-slider-doc': ['ol-range'],
   'utilities-doc': [
     'ol-command',

@@ -567,10 +567,67 @@
   </div>
 </app-doc-example>
 
+<!-- ol-icon-stack -->
+<app-doc-example
+  title="Chồng icon (ol-icon-stack)"
+  description="Cùng cơ chế với ol-avatar-group nhưng cho icon và logo: mặc định bo vừa thay vì tròn, và mỗi ô có nền để icon một màu vẫn tách khỏi icon bên dưới. Vòng viền quanh mỗi ô mang màu NỀN TRANG (ring-buffer) chứ không màu trắng — ở chế độ tối viền trắng là đường kẻ chói quanh mỗi icon."
+  [htmlCode]="stackHtml"
+>
+  <div class="space-y-5">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Ba cỡ, kèm số đếm
+      </p>
+      <div class="flex items-center gap-8">
+        <ol-icon-stack size="sm" counter="+3">
+          <ol-icon name="document" />
+          <ol-icon name="play" />
+          <ol-icon name="chart-bar" />
+        </ol-icon-stack>
+
+        <ol-icon-stack size="base" counter="+3">
+          <ol-icon name="document" />
+          <ol-icon name="play" />
+          <ol-icon name="chart-bar" />
+        </ol-icon-stack>
+
+        <ol-icon-stack size="lg" counter="+3">
+          <ol-icon name="document" />
+          <ol-icon name="play" />
+          <ol-icon name="chart-bar" />
+        </ol-icon-stack>
+      </div>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        rounded="full" và reverse — ô CUỐI nằm trên
+      </p>
+      <div class="flex items-center gap-8">
+        <ol-icon-stack rounded="full">
+          <ol-icon name="document" />
+          <ol-icon name="play" />
+          <ol-icon name="chart-bar" />
+        </ol-icon-stack>
+
+        <ol-icon-stack [reverse]="true">
+          <ol-icon name="document" />
+          <ol-icon name="play" />
+          <ol-icon name="chart-bar" />
+        </ol-icon-stack>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 7. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Icon Shape API Reference</h2>
+    <app-doc-api-table
+      componentName="OlIconStack (ol-icon-stack)"
+      [properties]="iconStackApiProperties"
+    />
     <app-doc-api-table
       componentName="OlIconShape (ol-icon-shape)"
       [properties]="iconShapeApiProperties"
