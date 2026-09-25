@@ -240,7 +240,72 @@
     <h2 class="text-xl font-bold text-heading mb-4">Empty API Reference</h2>
     <app-doc-api-table componentName="OlEmpty (ol-empty)" [properties]="emptyApiProperties" />
   </div>
+  <div>
+    <app-doc-api-table
+      componentName="OlScrollspy (ol-scrollspy)"
+      [properties]="scrollspyApiProperties"
+    />
+  </div>
 </div>
+
+<!-- ol-scrollspy -->
+<app-doc-example
+  title="Mục lục tự đánh dấu (ol-scrollspy)"
+  description="Cuộn khung bên phải để xem mục lục bên trái tự sáng theo phần đang đọc. Dùng IntersectionObserver chứ không nghe sự kiện scroll — nghe scroll thì mỗi khung hình phải đo lại vị trí MỌI phần, trang 63 mục như docs này là 63 phép đo mỗi lần cuộn."
+  [htmlCode]="scrollspyHtml"
+  [tsCode]="scrollspyTs"
+>
+  <div class="flex gap-6">
+    <!--
+      `scrollRoot` trỏ vào khung cuộn bên phải.
+
+      Thiếu nó thì `IntersectionObserver` quan sát theo VIEWPORT: cả khung con
+      nằm trong tầm mắt nên mọi phần đều "đang hiện", và cuộn từ đầu tới đáy
+      không mục nào sáng — đo được trước khi thêm input này.
+    -->
+    <ol-scrollspy
+      class="w-48 shrink-0"
+      [items]="spyItems"
+      [scrollRoot]="spyBox"
+      rootMargin="-10% 0px -60% 0px"
+      [smoothScroll]="spySmooth()"
+      (activeChange)="spyActive.set($event)"
+    />
+
+    <div #spyBox class="h-64 flex-1 overflow-y-auto rounded-lg border border-default p-4">
+      <!--
+        Mỗi phần cao ít nhất bằng khung (`min-h-56` vs khung `h-64`).
+
+        Nội dung ngắn thì bốn phần gói gọn trong một màn hình, khung chỉ cuộn
+        được 98px và mục lục gần như đứng yên — đo được: cuộn từ 0% tới 100%
+        chỉ đổi một lần. Mẫu phải đủ dài để thấy nó hoạt động.
+      -->
+      @for (muc of spyItems; track muc.id) {
+        <section [id]="muc.id" class="mb-8 min-h-56">
+          <h4 class="mb-2 text-sm font-semibold text-heading">{{ muc.label }}</h4>
+          <p class="text-sm text-body">
+            Nội dung phần "{{ muc.label }}". Cuộn tiếp để xem mục lục bên trái đổi theo.
+          </p>
+        </section>
+      }
+    </div>
+  </div>
+
+  <div class="mt-2 flex flex-wrap items-center gap-3">
+    <p class="text-xs text-body-subtle">
+      Phần đang xem: <span class="font-mono text-fg-brand">{{ spyActive() || '(chưa cuộn)' }}</span>
+    </p>
+
+    <!--
+      `smoothScroll` đổi cách NHẢY khi bấm mục, không đổi việc đánh dấu. Tắt
+      khi trang tự lo cuộn (router anchor, thư viện cuộn riêng) — hai cơ chế
+      cuộn cùng lúc thì khung giật ngược.
+    -->
+    <ol-button size="xs" color="tertiary" (btnClick)="spySmooth.set(!spySmooth())">
+      smoothScroll: {{ spySmooth() ? 'bật' : 'tắt' }}
+    </ol-button>
+  </div>
+</app-doc-example>
 
 <!-- Sự kiện đóng bảng lệnh và cuộn mượt -->
 <app-doc-example

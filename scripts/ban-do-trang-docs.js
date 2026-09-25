@@ -49,7 +49,14 @@ const TRANG_GOP = {
     'ol-toggle-group',
   ],
   'range-slider-doc': ['ol-range'],
-  'utilities-doc': ['ol-command', 'ol-scroll-area', 'ol-separator', 'ol-aspect-ratio', 'ol-empty'],
+  'utilities-doc': [
+    'ol-command',
+    'ol-scroll-area',
+    'ol-separator',
+    'ol-aspect-ratio',
+    'ol-empty',
+    'ol-scrollspy',
+  ],
 };
 
 /**

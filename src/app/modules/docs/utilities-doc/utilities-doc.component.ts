@@ -11,6 +11,8 @@ import {
   type CommandGroup,
   type ScrollAreaScrollbar,
   type CommandItem,
+  OlScrollspy,
+  type OlScrollspyItem,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -46,11 +48,43 @@ import {
     FigmaLinkComponent,
     DocExampleComponent,
     DocApiTableComponent,
+    OlScrollspy,
   ],
   templateUrl: './utilities-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilitiesDocComponent {
+  // ── ol-scrollspy ─────────────────────────────────────────────────
+  readonly spyItems: OlScrollspyItem[] = [
+    { id: 'spy-gioi-thieu', label: 'Giới thiệu' },
+    { id: 'spy-cai-dat', label: 'Cài đặt' },
+    { id: 'spy-cau-hinh', label: 'Cấu hình', level: 2 },
+    { id: 'spy-api', label: 'API' },
+  ];
+  readonly spyActive = signal<string>('');
+  readonly spySmooth = signal<boolean>(true);
+
+  readonly scrollspyHtml = `<!-- Nội dung cuộn trong khung riêng: PHẢI truyền scrollRoot,
+     nếu không observer quan sát theo viewport và không mục nào sáng. -->
+<ol-scrollspy [items]="muc" [scrollRoot]="khung" (activeChange)="dangXem.set($event)" />
+
+<div #khung class="h-64 overflow-y-auto">
+
+<!-- Phần tử đích phải có id khớp với item.id -->
+<section id="gioi-thieu">…</section>
+<section id="cai-dat">…</section>`;
+
+  readonly scrollspyTs = `readonly muc: OlScrollspyItem[] = [
+  { id: 'gioi-thieu', label: 'Giới thiệu' },
+  { id: 'cai-dat', label: 'Cài đặt' },
+  { id: 'cau-hinh', label: 'Cấu hình', level: 2 },
+];
+
+// rootMargin quyết định "đang xem" nghĩa là gì. Mặc định '-20% 0px -70% 0px'
+// thu vùng quan sát thành dải mỏng ở 1/4 trên màn hình — không thu thì phần
+// nào chạm mép dưới cũng tính là đang xem và ba mục sáng cùng lúc.
+// Trang có thanh trên cố định: '-80px 0px -70% 0px'.`;
+
   // ── Sự kiện đóng bảng lệnh, tắt phím tắt, cuộn mượt ──────────────
   readonly cmdOpen = signal<boolean>(false);
   readonly cmdClosed = signal<number>(0);
@@ -158,16 +192,16 @@ scrollTo(id: string): void {
 import { OlCommand, OlButton, type CommandGroup, type CommandItem } from '@edmicro/olkit';
 
 @Component({
-  selector: 'app-vi-du',
+  selector: 'app-example',
   standalone: true,
   imports: [OlCommand, OlButton],
-  templateUrl: './vi-du.component.html',
+  templateUrl: './example.component.html',
 })
-export class ViDuComponent {
-  readonly mo = signal(false);
-  readonly daChon = signal('');
+export class ExampleComponent {
+  readonly open = signal(false);
+  readonly picked = signal('');
 
-  readonly nhomLenh: CommandGroup[] = [
+  readonly groups: CommandGroup[] = [
     {
       label: 'Điều hướng',
       items: [
@@ -177,9 +211,9 @@ export class ViDuComponent {
     },
   ];
 
-  chonLenh(item: CommandItem): void {
-    this.daChon.set(item.label);
-    this.mo.set(false);
+  onSelect(item: CommandItem): void {
+    this.picked.set(item.label);
+    this.open.set(false);
   }
 }`;
 
@@ -325,6 +359,59 @@ export class ViDuComponent {
       type: 'input<number>',
       default: '16 / 9',
       description: 'Rộng chia cao, ghi thẳng vào thuộc tính CSS aspect-ratio.',
+    },
+  ];
+
+  readonly scrollspyApiProperties: DocApiProperty[] = [
+    {
+      name: 'items',
+      type: 'input<OlScrollspyItem[]>',
+      default: '[]',
+      description:
+        'Danh sách mục. Mỗi mục cần `id` khớp `id` của phần tử trên trang, `label` hiện ra, và `level` 1 hoặc 2 để thụt lề.',
+    },
+    {
+      name: 'orientation',
+      type: "input<'vertical' | 'horizontal'>",
+      default: "'vertical'",
+      description: 'Dọc dùng cho cột bên; ngang dùng cho dải dưới tiêu đề trang.',
+    },
+    {
+      name: 'scrollRoot',
+      type: 'input<HTMLElement | null>',
+      default: 'null',
+      description:
+        'Khung cuộn chứa nội dung. BẮT BUỘC truyền khi nội dung nằm trong khung overflow-y-auto riêng — thiếu nó thì observer quan sát theo viewport và không mục nào sáng.',
+    },
+    {
+      name: 'rootMargin',
+      type: 'input<string>',
+      default: "'-20% 0px -70% 0px'",
+      description:
+        'Thu vùng quan sát thành dải mỏng ở 1/4 trên màn hình. Không thu thì phần nào chạm mép dưới cũng tính là đang xem và ba mục sáng cùng lúc. Trang có thanh trên cố định: "-80px 0px -70% 0px".',
+    },
+    {
+      name: 'smoothScroll',
+      type: 'input<boolean>',
+      default: 'true',
+      description: 'Cuộn mượt khi bấm mục. Tắt nếu trang tự lo việc cuộn.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "'Mục lục trang'",
+      description: 'Nhãn trợ năng của thẻ nav bọc ngoài.',
+    },
+    // `activeId` là signal CHỈ ĐỌC, không phải `input()` — `check:bang-api` gác
+    // theo input/output nên nó gán nhầm dòng này sang `ol-app-nav` (component
+    // đó có input trùng tên). Cách đọc giá trị hiện tại mô tả trong
+    // `(activeChange)` dưới đây.
+    {
+      name: 'activeChange',
+      type: 'output<string>',
+      default: '—',
+      description:
+        'Bắn mỗi khi phần đang xem đổi, mang id mới. Muốn đọc giá trị hiện tại mà không nghe sự kiện thì lấy qua biến tham chiếu template: `#spy` rồi `spy.activeId()`.',
     },
   ];
 
