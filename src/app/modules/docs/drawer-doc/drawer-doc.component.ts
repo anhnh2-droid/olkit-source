@@ -117,6 +117,45 @@ export class DemoComponent {
   <p class="text-sm text-body">Mở từ {{ placement() }}.</p>
 </ol-drawer>`;
 
+  /**
+   * Bốn bố cục chân ngăn kéo, khớp bốn biến thể Figma `ol-drawer-footer`.
+   *
+   * Khai thành mảng chứ không viết tay bốn khối: thêm một bố cục vào thư viện
+   * mà quên trang này thì `check:mau-bien-the` báo đỏ, còn bốn khối rời thì ai
+   * cũng tưởng đã đủ.
+   */
+  readonly footerLayouts = [
+    { value: 'two-buttons' as const, mota: 'Hai nút, cân đều — dùng nhiều nhất.' },
+    { value: 'three-buttons' as const, mota: 'Ba nút chia đều ba cột.' },
+    { value: 'stacked' as const, mota: 'Xếp chồng dọc, cho màn hẹp.' },
+    { value: 'buttons-links' as const, mota: 'Nút chính kèm liên kết phụ.' },
+  ];
+
+  readonly footerLayoutsHtml = `<!-- Bốn bố cục; nút thật truyền qua ng-content -->
+<ol-drawer-footer layout="two-buttons">
+  <ol-button color="tertiary" size="sm">Huỷ</ol-button>
+  <ol-button color="brand" size="sm">Lưu</ol-button>
+</ol-drawer-footer>
+
+<ol-drawer-footer layout="three-buttons">
+  <ol-button color="tertiary" size="sm">Huỷ</ol-button>
+  <ol-button color="secondary" size="sm">Lưu nháp</ol-button>
+  <ol-button color="brand" size="sm">Lưu</ol-button>
+</ol-drawer-footer>
+
+<!-- Xếp chồng dọc, cho màn hẹp -->
+<ol-drawer-footer layout="stacked">
+  <ol-button color="tertiary" size="sm">Huỷ</ol-button>
+  <ol-button color="secondary" size="sm">Lưu nháp</ol-button>
+  <ol-button color="brand" size="sm">Lưu</ol-button>
+</ol-drawer-footer>
+
+<!-- Nút chính kèm liên kết phụ -->
+<ol-drawer-footer layout="buttons-links">
+  <ol-button color="brand" size="sm">Lưu</ol-button>
+  <a href="#" class="text-sm font-medium text-fg-brand hover:underline">Xem hướng dẫn</a>
+</ol-drawer-footer>`;
+
   readonly fullExampleHtml = `<ol-drawer [(isOpen)]="mo" placement="right" size="lg">
   <ol-drawer-header heading="Giao bài tập" helperText="Chọn lớp và hạn nộp" />
 

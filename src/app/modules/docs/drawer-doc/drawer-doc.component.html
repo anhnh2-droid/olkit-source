@@ -156,6 +156,36 @@
   </ol-drawer>
 </app-doc-example>
 
+<!-- 4. Bốn bố cục chân ngăn kéo -->
+<app-doc-example
+  title="4. Bốn bố cục chân ngăn kéo"
+  description="ol-drawer-footer lo BỐ CỤC, nút thật do nơi dùng truyền vào qua ng-content. Vẽ ngoài ngăn kéo để so bốn kiểu cạnh nhau — trong ngăn kéo thì mỗi lần chỉ thấy một. 'stacked' dành cho màn hẹp, nơi ba nút xếp ngang sẽ chật."
+  [htmlCode]="footerLayoutsHtml"
+>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    @for (l of footerLayouts; track l.value) {
+      <div class="rounded-lg border border-default p-4">
+        <p class="mb-3 font-mono text-xs font-semibold text-body-subtle">{{ l.value }}</p>
+        <p class="mb-3 text-xs text-body-subtle">{{ l.mota }}</p>
+
+        <ol-drawer-footer [layout]="l.value">
+          @if (l.value === 'buttons-links') {
+            <ol-button color="brand" size="sm">Lưu</ol-button>
+            <a href="#" class="text-sm font-medium text-fg-brand hover:underline">Xem hướng dẫn</a>
+          } @else if (l.value === 'two-buttons') {
+            <ol-button color="tertiary" size="sm">Huỷ</ol-button>
+            <ol-button color="brand" size="sm">Lưu</ol-button>
+          } @else {
+            <ol-button color="tertiary" size="sm">Huỷ</ol-button>
+            <ol-button color="secondary" size="sm">Lưu nháp</ol-button>
+            <ol-button color="brand" size="sm">Lưu</ol-button>
+          }
+        </ol-drawer-footer>
+      </div>
+    }
+  </div>
+</app-doc-example>
+
 <!-- 5. API -->
 <div class="space-y-8 mt-12">
   <div>
