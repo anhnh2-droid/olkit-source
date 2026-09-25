@@ -36,7 +36,11 @@ export interface OverlayPositionOptions {
   /**
    * Tên biến CSS nhận trần chiều cao. Mặc định `--ol-overlay-max-height`.
    * Component phải dùng nó trong class `max-h-` với biến đó, nếu không trần vô
-   * tác dụng.
+   * tác dụng — xem `select.component.html` làm mẫu.
+   *
+   * Đừng viết tên class đầy đủ kèm dấu ba chấm ra đây: Tailwind quét file thô,
+   * không phân biệt chú thích với mã, nên chuỗi đó cũng bị sinh thành luật CSS
+   * và làm build cảnh báo `Unexpected token Delim`.
    */
   maxHeightVar?: string;
 }

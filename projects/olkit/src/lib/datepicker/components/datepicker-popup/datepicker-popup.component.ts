@@ -86,9 +86,13 @@ export class OlDatepickerPopup {
   /**
    * Trần chiều cao + cuộn CHỈ cho popup nổi.
    *
-   * Dùng `[class]` trả chuỗi chứ KHÔNG `[class.max-h-…]` với giá trị tuỳ ý: tên class
-   * chứa dấu chấm và ngoặc vuông nên Angular cắt hỏng tên khi dùng class
+   * Dùng `[class]` trả chuỗi chứ KHÔNG `[class.max-h-…]` với giá trị tuỳ ý: tên
+   * class chứa dấu chấm và ngoặc vuông nên Angular cắt hỏng tên khi dùng class
    * binding từng cái (`[class.h-1.5]` ra `h-1`).
+   *
+   * Dấu `…` ở trên là cố ý, không phải ba chấm ASCII: Tailwind quét file thô,
+   * không phân biệt chú thích với mã, nên tên class đầy đủ viết trong chú thích
+   * cũng bị sinh thành luật CSS và làm build cảnh báo `Unexpected token Delim`.
    */
   readonly wrapperClasses = computed(() =>
     this.inline() ? '' : 'max-h-[var(--ol-dp-max-height,85svh)] overflow-y-auto overscroll-contain',
