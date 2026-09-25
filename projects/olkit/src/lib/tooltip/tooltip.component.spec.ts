@@ -98,8 +98,26 @@ describe('OlTooltip', () => {
       expect(tooltip?.classList.contains('rounded-lg')).toBe(true);
       expect(tooltip?.classList.contains('text-sm')).toBe(true);
       expect(tooltip?.classList.contains('font-medium')).toBe(true);
-      expect(tooltip?.classList.contains('whitespace-nowrap')).toBe(true);
       expect(tooltip?.classList.contains('z-tooltip')).toBe(true);
+    });
+
+    /**
+     * Nội dung dài phải XUỐNG DÒNG trong `max-w-xs`, không tràn ra ngoài.
+     *
+     * Bản cũ khai CẢ `whitespace-nowrap` lẫn `max-w-xs`. Hai class mâu thuẫn
+     * nhau và `nowrap` thắng: `max-width` chỉ bó cái HỘP, còn chữ chạy thẳng
+     * ra ngoài. Đo /tooltip 2026-09-25 với nội dung 160 ký tự — hộp đúng
+     * 320px nhưng `scrollWidth` lên **1070px**, chữ tràn khỏi nền tối ra cả
+     * hai phía.
+     *
+     * Khoá CẢ HAI CHIỀU: phải có `break-words` + `max-w-xs`, và phải KHÔNG
+     * còn `whitespace-nowrap` — thiếu chiều sau thì ai thêm lại nó vẫn xanh.
+     */
+    it('nội dung dài xuống dòng trong max-w-xs, không dùng whitespace-nowrap', () => {
+      const tooltip = fixture.nativeElement.querySelector('[role="tooltip"]');
+      expect(tooltip?.classList.contains('max-w-xs')).toBe(true);
+      expect(tooltip?.classList.contains('break-words')).toBe(true);
+      expect(tooltip?.classList.contains('whitespace-nowrap')).toBe(false);
     });
   });
 
