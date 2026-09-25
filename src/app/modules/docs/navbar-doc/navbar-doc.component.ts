@@ -46,6 +46,34 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarDocComponent {
+  // ── Sự kiện mở/đóng menu di động ─────────────────────────────────
+  readonly mobileMenuState = signal<string>('(chưa bấm)');
+  readonly mobileToggleCount = signal<number>(0);
+
+  /**
+   * Giá trị bắn ra là trạng thái MỚI, không phải trạng thái cũ.
+   *
+   * `true` khi vừa mở, `false` khi vừa đóng. Đọc ngược là khoá cuộn nền đúng
+   * lúc menu đóng và thả đúng lúc menu mở — lỗi nhìn thấy ngay nhưng dễ viết
+   * sai vì tên sự kiện là "toggle".
+   */
+  onMobileToggle(isOpen: boolean): void {
+    this.mobileMenuState.set(isOpen ? 'true — vừa MỞ' : 'false — vừa ĐÓNG');
+    this.mobileToggleCount.update((n) => n + 1);
+  }
+
+  readonly mobileMenuHtml = `<ol-navbar brandName="Ôn Luyện" (onToggleMobileMenu)="onToggle($event)">
+  <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
+  <ol-navbar-item href="#">Bài tập</ol-navbar-item>
+</ol-navbar>`;
+
+  readonly mobileMenuTs = `// Giá trị bắn ra là trạng thái MỚI: true khi vừa mở, false khi vừa đóng.
+// Đọc ngược là khoá cuộn nền đúng lúc menu ĐÓNG — dễ viết sai vì tên sự
+// kiện là "toggle".
+onToggle(dangMo: boolean): void {
+  document.body.style.overflow = dangMo ? 'hidden' : '';
+}`;
+
   readonly lastSearchResult = signal<string>('');
   readonly isMobileCoursesExpanded = signal<boolean>(false);
   readonly isMobileExercisesExpanded = signal<boolean>(false);

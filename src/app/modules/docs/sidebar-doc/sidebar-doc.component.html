@@ -617,12 +617,33 @@
         thì nó co về đúng chiều cao nội dung và ba vùng dính vào nhau.
       -->
       <div class="h-[560px]">
+        <!--
+          `(itemClick)` và `(userClick)` là hai output duy nhất, và là cách
+          DUY NHẤT để biết người dùng bấm gì: `config` là `input.required` nên
+          danh sách mục do nơi dùng truyền vào, còn điều hướng thì component
+          không tự làm.
+
+          `activeId` bind vào signal chứ không ghi cứng — không thì bấm mục
+          nào cũng thấy mục cũ sáng, trông như bấm hụt.
+        -->
         <ol-app-nav
           class="h-full"
           [config]="appNavConfig"
           [collapsed]="appNavCollapsed()"
-          activeId="lop-hoc-so"
+          [activeId]="appNavActive()"
+          (itemClick)="onAppNavItem($event)"
+          (userClick)="appNavUserClicks.set(appNavUserClicks() + 1)"
         />
+      </div>
+
+      <div class="mt-3 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+        <p class="text-xs text-body">
+          Mục vừa bấm:
+          <span class="font-mono text-fg-brand">{{ appNavLastItem() || '(chưa bấm)' }}</span>
+        </p>
+        <p class="mt-1 text-xs text-body">
+          Số lần bấm khối người dùng: <span class="font-mono">{{ appNavUserClicks() }}</span>
+        </p>
       </div>
     </div>
   </app-doc-example>

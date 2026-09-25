@@ -852,6 +852,33 @@
     </app-doc-example>
   </div>
 
+  <!-- Sự kiện mở/đóng menu di động -->
+  <app-doc-example
+    title="Sự kiện mở/đóng menu di động — (onToggleMobileMenu)"
+    description="Nút ba gạch chỉ hiện dưới breakpoint md. Thu hẹp cửa sổ xuống dưới 768px rồi bấm nó để xem sự kiện. Giá trị bắn ra là trạng thái MỚI: true khi vừa mở, false khi vừa đóng — dùng để khoá cuộn nền hoặc đóng các lớp nổi khác."
+    [htmlCode]="mobileMenuHtml"
+    [tsCode]="mobileMenuTs"
+  >
+    <div class="overflow-hidden rounded-lg border border-default">
+      <ol-navbar
+        brandName="Ôn Luyện"
+        [sticky]="false"
+        [bordered]="false"
+        (onToggleMobileMenu)="onMobileToggle($event)"
+      >
+        <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
+        <ol-navbar-item href="#">Bài tập</ol-navbar-item>
+        <ol-navbar-item href="#">Đề thi</ol-navbar-item>
+      </ol-navbar>
+    </div>
+
+    <p class="mt-3 text-xs text-body-subtle">
+      Lần bắn gần nhất:
+      <span class="font-mono text-fg-brand">{{ mobileMenuState() }}</span>
+      · số lần bấm: <span class="font-mono">{{ mobileToggleCount() }}</span>
+    </p>
+  </app-doc-example>
+
   <!-- 3. API Reference -->
   <div class="space-y-8 mt-12">
     <div class="border-b border-default pb-4">

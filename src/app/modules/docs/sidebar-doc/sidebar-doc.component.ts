@@ -17,6 +17,7 @@ import {
   OlButton,
   OlIcon,
   type AppNavConfig,
+  type AppNavItem,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -118,6 +119,24 @@ export class ViDuComponent {
 }`;
 
   readonly appNavCollapsed = signal<boolean>(false);
+  readonly appNavActive = signal<string>('lop-hoc-so');
+  readonly appNavLastItem = signal<string>('');
+  readonly appNavUserClicks = signal<number>(0);
+
+  /**
+   * `ol-app-nav` KHÔNG tự điều hướng — nó chỉ báo mục nào được bấm.
+   *
+   * Nơi dùng vừa đánh dấu mục đang chọn vừa tự gọi router. Tách như vậy vì một
+   * mục có thể không có đường dẫn (mở hộp thoại, gọi hàm), và hai mục có thể
+   * trỏ cùng route với tham số khác nhau.
+   *
+   * Phải cập nhật `activeId` ở đây: ghi cứng thì bấm mục nào cũng thấy mục cũ
+   * sáng, trông như bấm hụt.
+   */
+  onAppNavItem(item: AppNavItem): void {
+    this.appNavActive.set(item.id);
+    this.appNavLastItem.set(`${item.label} (${item.id})`);
+  }
 
   /**
    * Dữ liệu mẫu cho `ol-app-nav` — lấy quyền Học sinh của Figma.
