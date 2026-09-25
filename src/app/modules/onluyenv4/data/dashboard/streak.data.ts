@@ -1,4 +1,4 @@
-import { StreakReport } from '../api.types';
+import { StreakDayItem, StreakReport } from '../api.types';
 
 /**
  * Chuỗi ngày học — endpoint ĐỀ NGHỊ, backend chưa có.
@@ -31,7 +31,9 @@ function daysAgo(n: number): string {
  */
 export const STREAK_REPORT: StreakReport = {
   currentStreak: 1,
-  longestStreak: 12,
+  // Khớp chuỗi dài nhất tính được từ `STREAK_HISTORY` (9). Khai số khác thì
+  // trang chuỗi ngày học hiện kỷ lục mâu thuẫn với chính lịch nó vẽ ra.
+  longestStreak: 9,
   days: [
     { date: daysAgo(6), isDone: true },
     { date: daysAgo(5), isDone: true },
@@ -42,3 +44,43 @@ export const STREAK_REPORT: StreakReport = {
     { date: daysAgo(0), isDone: true },
   ],
 };
+
+/**
+ * Lịch sử 90 ngày cho TRANG chuỗi ngày học (`/chuoi-ngay-hoc`).
+ *
+ * ## Vì sao tách khỏi `STREAK_REPORT` thay vì nới nó ra 90 ngày
+ *
+ * Header nạp `STREAK_REPORT` ở MỌI màn. Nhồi 90 phần tử vào đó là bắt mọi
+ * người dùng tải dữ liệu mà 89/90 phần tử chỉ một trang dùng tới. Hai hằng
+ * số, hai endpoint — đúng cách backend sẽ chia.
+ *
+ * ## Hình dạng dữ liệu cố ý
+ *
+ * Mảng sinh theo quy tắc chứ không ghi tay 90 dòng, nhưng KHÔNG ngẫu nhiên:
+ * `Math.random()` làm mỗi lần tải ra một lịch khác, ảnh chụp so sánh vô dụng
+ * và lỗi "vẽ sai ô" biến mất khi tải lại. Quy tắc dưới đây tất định:
+ *
+ * - nghỉ Chủ nhật (`getDay() === 0`) — ai cũng có ngày nghỉ, và ô trống nằm
+ *   rải đều làm lộ lỗi căn lịch theo cột
+ * - nghỉ thêm một đợt DÀI ở ngày thứ 62-75 — để nhánh "chuỗi đứt" có dữ liệu,
+ *   và để `longestStreak` lớn hơn `currentStreak` một cách nhìn thấy được
+ * - đợt nghỉ đó nằm trong quãng XA (ngày 62-75 tính ngược), nên "30 ngày gần
+ *   nhất" và "30 ngày xa nhất" ra hai con số KHÁC nhau. Bản đầu đặt nó ở ngày
+ *   40-46: cả hai quãng cùng ra 25, và phép đo cắt nhầm đầu/cuối mảng vẫn
+ *   khớp — spec xanh trong khi mã sai
+ * - bảy ngày gần nhất khớp `STREAK_REPORT` để hai màn không mâu thuẫn nhau
+ */
+function isRestDay(daysAgoCount: number): boolean {
+  // Bảy ngày gần nhất: chép đúng STREAK_REPORT, không tự suy ra.
+  if (daysAgoCount <= 6) {
+    return !STREAK_REPORT.days[6 - daysAgoCount].isDone;
+  }
+  if (daysAgoCount >= 62 && daysAgoCount <= 75) return true;
+  return new Date(daysAgo(daysAgoCount)).getDay() === 0;
+}
+
+/** 90 ngày gần nhất, CŨ NHẤT TRƯỚC — cùng thứ tự với `STREAK_REPORT.days`. */
+export const STREAK_HISTORY: StreakDayItem[] = Array.from({ length: 90 }, (_, i) => {
+  const daysAgoCount = 89 - i;
+  return { date: daysAgo(daysAgoCount), isDone: !isRestDay(daysAgoCount) };
+});

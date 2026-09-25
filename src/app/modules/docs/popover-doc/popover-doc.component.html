@@ -152,9 +152,9 @@
   </div>
 </app-doc-example>
 
-<!-- 6. Nội dung có cấu trúc -->
+<!-- 5. Nội dung có cấu trúc -->
 <app-doc-example
-  title="4. Nội dung có cấu trúc"
+  title="5. Nội dung có cấu trúc"
   description="ol-popover-content chia sẵn phần tiêu đề, thân và chân theo Figma ol-popover-content."
   [htmlCode]="structuredHtml"
 >
@@ -167,7 +167,27 @@
   </ol-popover>
 </app-doc-example>
 
-<!-- 6. API -->
+<!-- 6. Nội dung tương tác -->
+<app-doc-example
+  title="6. Nội dung tương tác — đi được bằng bàn phím"
+  description="Đặt nút hay liên kết vào trong bảng nổi thì người dùng bàn phím phải tới được chúng. Panel treo ra cuối body nên trong thứ tự DOM nó nằm SAU cả trang; không xử lý riêng thì Tab từ nút mở nhảy thẳng xuống nội dung trang, bỏ qua bảng nổi đang mở trước mắt. Thử: bấm Tab tới nút dưới, Enter để mở, rồi Tab tiếp — tiêu điểm đi vào trong bảng, hết mục thì ra tiếp trang."
+  [htmlCode]="interactiveHtml"
+>
+  <ol-popover title="Xoá bài kiểm tra">
+    <ol-button trigger color="tertiary">Xoá bài kiểm tra</ol-button>
+
+    <div class="space-y-3">
+      <p class="text-sm text-body">Bài kiểm tra và toàn bộ bài làm của học sinh sẽ bị xoá.</p>
+
+      <div class="flex gap-2">
+        <ol-button color="secondary" size="sm">Huỷ</ol-button>
+        <ol-button color="danger" size="sm">Xoá</ol-button>
+      </div>
+    </div>
+  </ol-popover>
+</app-doc-example>
+
+<!-- 7. API -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>

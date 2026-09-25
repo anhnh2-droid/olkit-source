@@ -126,6 +126,20 @@ export class DemoComponent {}`;
   </ol-popover-content>
 </ol-popover>`;
 
+  readonly interactiveHtml = `<!-- Nút bên trong: Tab từ nút mở sẽ đi vào, hết mục thì ra tiếp trang -->
+<ol-popover title="Xoá bài kiểm tra">
+  <ol-button trigger color="tertiary">Xoá bài kiểm tra</ol-button>
+
+  <div class="space-y-3">
+    <p class="text-sm text-body">Bài kiểm tra và toàn bộ bài làm của học sinh sẽ bị xoá.</p>
+
+    <div class="flex gap-2">
+      <ol-button color="secondary" size="sm">Huỷ</ol-button>
+      <ol-button color="danger" size="sm">Xoá</ol-button>
+    </div>
+  </div>
+</ol-popover>`;
+
   readonly delayHtml = `<!-- Bật tắt liên tục khi con trỏ đi ngang -->
 <ol-popover trigger="hover" title="Không độ trễ">
   <ol-button trigger color="tertiary">Rê chuột</ol-button>

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { OlIcon } from '@edmicro/olkit';
 import type { StreakDay } from '../../core/services/streak.service';
 
@@ -26,7 +27,7 @@ import type { StreakDay } from '../../core/services/streak.service';
 @Component({
   selector: 'app-streak-menu',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlIcon, RouterLink],
   templateUrl: './streak-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

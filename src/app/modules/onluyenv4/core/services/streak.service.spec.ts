@@ -98,4 +98,90 @@ describe('StreakService', () => {
       expect(days.some((d) => !d.done)).toBe(true);
     });
   });
+
+  describe('lịch sử dài cho trang riêng', () => {
+    /** Đối chứng dương: chưa gọi thì phải RỖNG, không phải đã có sẵn. */
+    it('chưa gọi loadHistory thì lịch sử rỗng', () => {
+      expect(service.history()).toEqual([]);
+      expect(service.totalDone()).toBe(0);
+      expect(service.doneLast30()).toBe(0);
+    });
+
+    it('loadHistory xong thì có 90 ngày', async () => {
+      service.loadHistory();
+      await wait(700);
+      expect(service.history().length).toBe(90);
+    });
+
+    /**
+     * Header nạp ở mọi màn nên hai lượt nạp phải độc lập: `load()` không được
+     * kéo theo 90 ngày, `loadHistory()` không được ghi đè bảy ô.
+     */
+    it('load() KHÔNG kéo theo lịch sử dài', async () => {
+      service.load();
+      await wait(700);
+      expect(service.days().length).toBe(7);
+      expect(service.history()).toEqual([]);
+    });
+
+    it('gọi loadHistory nhiều lần chỉ tải MỘT lượt', async () => {
+      service.loadHistory();
+      await wait(700);
+      const first = service.history();
+
+      service.loadHistory();
+      service.loadHistory();
+      await wait(700);
+
+      expect(service.history()).toBe(first);
+    });
+
+    it('lịch sử xếp cũ nhất trước, ngày cuối là hôm nay', async () => {
+      service.loadHistory();
+      await wait(700);
+
+      const days = service.history();
+      const today = new Date().toLocaleDateString('sv-SE');
+      expect(days[days.length - 1].date).toBe(today);
+      expect(days[0].date < days[days.length - 1].date).toBe(true);
+    });
+
+    /**
+     * `doneLast30` phải cắt từ CUỐI mảng. Cắt nhầm từ đầu vẫn ra một con số
+     * trông hợp lý, nên phải so với phép cắt độc lập chứ không chỉ kiểm > 0.
+     */
+    it('doneLast30 đếm đúng 30 ngày GẦN NHẤT', async () => {
+      service.loadHistory();
+      await wait(700);
+
+      const last30 = service.history().slice(-30);
+      expect(service.doneLast30()).toBe(last30.filter((d) => d.isDone).length);
+      expect(service.doneLast30()).toBeLessThanOrEqual(30);
+    });
+
+    it('totalDone đếm toàn bộ lịch sử', async () => {
+      service.loadHistory();
+      await wait(700);
+
+      const done = service.history().filter((d) => d.isDone).length;
+      expect(service.totalDone()).toBe(done);
+      expect(done).toBeGreaterThan(0);
+      expect(done).toBeLessThan(90); // có ngày nghỉ, nếu không nhánh "chưa học" không chạy
+    });
+
+    /** Kỷ lục lấy từ API phải KHỚP chuỗi dài nhất tính được từ lịch sử. */
+    it('longestStreak khớp chuỗi dài nhất trong lịch sử', async () => {
+      service.load();
+      service.loadHistory();
+      await wait(700);
+
+      let cur = 0;
+      let max = 0;
+      for (const d of service.history()) {
+        cur = d.isDone ? cur + 1 : 0;
+        max = Math.max(max, cur);
+      }
+      expect(service.longestStreak()).toBe(max);
+    });
+  });
 });

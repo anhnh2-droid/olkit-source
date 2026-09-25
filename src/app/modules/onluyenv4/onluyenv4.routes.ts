@@ -84,6 +84,22 @@ export const ONLUYENV4_ROUTES: Routes = [
         component: PlaceholderPageComponent,
         data: { title: 'Tiến trình học tập' },
       },
+
+      /**
+       * Chuỗi ngày học — mở từ nút lửa ở header, KHÔNG có trong menu trái.
+       *
+       * Không thêm vào `nav-menus.ts`: menu trái là các khu nghiệp vụ, còn đây
+       * là màn chi tiết của một chỉ số trên header. Thêm vào đó sẽ là mục thứ
+       * hai dẫn tới cùng chỗ, và menu trái dài thêm một dòng không cần.
+       */
+      {
+        path: 'chuoi-ngay-hoc',
+        loadComponent: () =>
+          import('./features/streak/pages/streak/streak-page.component').then(
+            (m) => m.StreakPageComponent,
+          ),
+        data: { title: 'Chuỗi ngày học' },
+      },
       {
         path: 'ma-kich-hoat',
         component: PlaceholderPageComponent,

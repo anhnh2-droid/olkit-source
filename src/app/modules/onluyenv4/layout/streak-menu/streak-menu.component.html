@@ -59,11 +59,19 @@
     }
   </ul>
 
-  <!--
-    CHỖ CHỪA cho nút "Xem chi tiết" dẫn sang trang chuỗi ngày học.
+  <!-- Kẻ ngăn trước nút. `aria-hidden` vì thuần trang trí. -->
+  <div class="my-3 h-px w-full bg-default" aria-hidden="true"></div>
 
-    Chưa thêm vì trang đó CHƯA TỒN TẠI (2026-09-25, người dùng chốt hoãn) —
-    thêm nút dẫn tới route chưa khai thì bấm ra trang trắng, và không có gì
-    báo lỗi. Khi làm trang, thêm ở đây kèm một kẻ ngăn nữa phía trên.
+  <!--
+    Dẫn sang trang chuỗi ngày học (`/onluyenv4/chuoi-ngay-hoc`, khai trong
+    `onluyenv4.routes.ts`). Dùng `routerLink` chứ không `href`: `href` nạp lại
+    cả ứng dụng, mất trạng thái và chớp trắng một nhịp.
   -->
+  <a
+    routerLink="/onluyenv4/chuoi-ngay-hoc"
+    class="flex items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-semibold text-fg-brand transition-colors hover:bg-brand-softer"
+  >
+    Xem chi tiết
+    <ol-icon name="mynaui:chevron-right" [size]="16" />
+  </a>
 </div>

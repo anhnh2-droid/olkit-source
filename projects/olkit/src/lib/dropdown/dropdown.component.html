@@ -4,7 +4,7 @@
   (contextmenu)="onContextMenu($event)"
 >
   <!-- Custom Slot Trigger or Default Button -->
-  <div (click)="onTriggerClick()">
+  <div (click)="onTriggerClick()" (keydown)="onTriggerKeydown($event)">
     <ng-content select="[slot=trigger], [trigger]" />
     @if (label()) {
       <button

@@ -82,6 +82,43 @@ export class OlPopover {
   /** Hàm trả panel về chỗ cũ khi đóng. */
   private detachPanel: (() => void) | null = null;
 
+  /**
+   * Selector cho phần tử nhận được tiêu điểm.
+   *
+   * `tabindex="-1"` bị loại: đó là dấu hiệu tác giả cố ý đưa phần tử ra khỏi
+   * đường Tab. `:disabled` cũng loại — trình duyệt không cho nó nhận tiêu điểm.
+   */
+  private static readonly FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  /**
+   * Phần tử nhận tiêu điểm bên trong `root`, theo thứ tự nhìn thấy.
+   *
+   * Lọc phần ẩn bằng `[hidden]`/`[aria-hidden]` chứ KHÔNG `offsetParent`:
+   * `offsetParent` là `null` với mọi phần tử trong `position: fixed` — mà panel
+   * nổi hay dùng đúng kiểu định vị đó — nên danh sách sẽ rỗng và toàn bộ xử lý
+   * Tab lặng lẽ không chạy.
+   */
+  private focusablesIn(root: HTMLElement): HTMLElement[] {
+    return [...root.querySelectorAll<HTMLElement>(OlPopover.FOCUSABLE)].filter(
+      (el) => !el.closest('[hidden], [aria-hidden="true"]'),
+    );
+  }
+
+  /**
+   * Phần tử nhận tiêu điểm đứng ngay sau `element` trong thứ tự Tab của trang.
+   *
+   * Loại chính panel ra: nó treo cuối `<body>` nên nếu tính cả thì "phần tử sau
+   * nút trigger" lại rơi vào panel vừa đóng.
+   */
+  private nextFocusableAfter(element: HTMLElement, panel: HTMLElement): HTMLElement | null {
+    const all = [...document.body.querySelectorAll<HTMLElement>(OlPopover.FOCUSABLE)].filter(
+      (el) => !panel.contains(el) && !el.closest('[hidden], [aria-hidden="true"]'),
+    );
+    const index = all.indexOf(element);
+    return index === -1 ? null : (all[index + 1] ?? null);
+  }
+
   constructor() {
     // Định vị thật bằng floating-ui: có flip + shift nên không bị cắt ở mép
     // viewport. Trước đây placement được khai nhưng KHÔNG dùng — panel luôn
@@ -126,6 +163,64 @@ export class OlPopover {
         (coordinates) => this.positioning.applyPosition(floating, coordinates),
         options,
       );
+    });
+
+    /**
+     * Cho Tab đi vào panel, và ra đúng chỗ khi hết.
+     *
+     * `appendTo="body"` treo panel ra cuối `<body>`, nên trong thứ tự DOM nó
+     * nằm SAU toàn bộ nội dung trang. Bàn phím đi theo thứ tự DOM chứ không
+     * theo vị trí nhìn thấy — không có xử lý riêng thì Tab từ nút trigger nhảy
+     * sang phần tử kế tiếp của trang và panel mở ngay trước mắt không bao giờ
+     * tới được. Cùng lỗi đã đo và sửa ở `ol-dropdown`.
+     *
+     * Popover thường chỉ chứa chữ, nên lỗi này chưa lộ ra ở trang tài liệu (đo
+     * 2026-09-25: cả 24 mẫu đều 0 phần tử nhận tiêu điểm). Nhưng hễ ai đặt một
+     * nút hay liên kết vào trong, nó hỏng ngay — và hỏng lặng lẽ.
+     */
+    effect((onCleanup) => {
+      const open = this.isOpen();
+      const panel = this.panelRef()?.nativeElement;
+      const trigger = this.triggerRef()?.nativeElement;
+      if (!open || !panel || !trigger) return;
+
+      const onTriggerKeydown = (event: KeyboardEvent) => {
+        if (event.key !== 'Tab' || event.shiftKey) return;
+        const first = this.focusablesIn(panel)[0];
+        if (!first) return;
+        event.preventDefault();
+        first.focus();
+      };
+
+      const onPanelKeydown = (event: KeyboardEvent) => {
+        if (event.key !== 'Tab') return;
+        const items = this.focusablesIn(panel);
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        if (index === -1) return;
+
+        // Rời mục cuối: đóng rồi đi tiếp NHƯ THỂ panel chưa mở. Không vòng về
+        // đầu — bẫy vòng tròn chỉ đúng cho hộp thoại, không cho lớp nổi cạnh
+        // một nút mà người dùng còn muốn đi tiếp.
+        if (!event.shiftKey && index === items.length - 1) {
+          event.preventDefault();
+          this.close();
+          (this.nextFocusableAfter(trigger, panel) ?? trigger).focus();
+          return;
+        }
+
+        // Lùi khỏi mục đầu: về nút trigger, giữ panel mở.
+        if (event.shiftKey && index === 0) {
+          event.preventDefault();
+          trigger.focus();
+        }
+      };
+
+      trigger.addEventListener('keydown', onTriggerKeydown);
+      panel.addEventListener('keydown', onPanelKeydown);
+      onCleanup(() => {
+        trigger.removeEventListener('keydown', onTriggerKeydown);
+        panel.removeEventListener('keydown', onPanelKeydown);
+      });
     });
 
     // Escape đóng popover
