@@ -235,7 +235,15 @@
       <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
       <div class="enter enter-2 mt-1 flex items-center gap-2">
-        <p class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</p>
+        <!--
+          `<h1>` chứ không `<p>`: đây là tiêu đề của trang chủ, và trước đó
+          trang KHÔNG có `<h1>` nào trong `<main>` — `<h1>` duy nhất là chữ
+          "Trang chủ" ở header, ngoài vùng nội dung. Trình đọc màn hình dựng
+          mục lục theo cấp tiêu đề, nên trang nhảy thẳng vào `<h2>` là mất mốc
+          trên cùng. Cỡ chữ không đổi: `text-2xl`/`text-4xl` vẫn giữ nguyên,
+          chỉ đổi thẻ.
+        -->
+        <h1 class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</h1>
         <!--
         Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
 
@@ -312,10 +320,19 @@
             `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn để
             thẻ `<a>` thì bàn phím vẫn tab vào một liên kết không dẫn đi đâu.
           -->
+            <!--
+              `py-1` để vùng bấm cao 24px, đúng sàn WCAG 2.5.8 (Target Size
+              Minimum). Chữ 12px một mình chỉ cho hộp cao 16px — đo được, và
+              16px là mục tiêu rất khó trúng bằng ngón tay.
+              `-my-1` bù lại đúng phần đệm vừa thêm ở CẢ HAI cạnh, nên khoảng
+              cách nhìn thấy giữ nguyên và hero không cao thêm. Bù mỗi cạnh
+              trên (`-mt-0.5`) là chưa đủ — đo được hero cao thêm 2px ở 390,
+              768 và 1024px.
+            -->
             @if (stat.count > 0) {
               <a
                 [routerLink]="stat.route"
-                class="hero-name mt-1 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+                class="hero-name -my-1 mt-0.5 inline-flex items-center gap-1 py-1 text-xs font-semibold hover:underline"
               >
                 {{ stat.action }}
                 <ol-icon name="arrow-right" size="xs" />
