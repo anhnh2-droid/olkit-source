@@ -171,6 +171,7 @@ export * from './lib/tooltip';
 // 35. Icon & Vector Asset System
 export * from './lib/icon';
 export * from './lib/icon-shape/icon-shape.component';
+export * from './lib/item/item.component';
 
 // 36. Bottom Navigation
 export * from './lib/bottom-nav/bottom-nav.component';

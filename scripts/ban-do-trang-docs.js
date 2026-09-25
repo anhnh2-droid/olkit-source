@@ -48,6 +48,8 @@ const TRANG_GOP = {
     'ol-helper',
     'ol-toggle-group',
   ],
+  // `ol-item` tài liệu hoá ở /list-group: cùng cách xếp, chỉ khác thẻ bọc.
+  'list-group-doc': ['ol-list-group', 'ol-list-group-item', 'ol-item'],
   'range-slider-doc': ['ol-range'],
   'utilities-doc': [
     'ol-command',

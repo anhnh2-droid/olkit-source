@@ -12,6 +12,68 @@
   </p>
 </header>
 
+<!-- ol-item -->
+<app-doc-example
+  title="Dòng nội dung độc lập (ol-item)"
+  description="Cùng cách xếp với ol-list-group-item — dẫn đầu · tiêu đề + mô tả · hành động — nhưng KHÔNG phải thẻ li, nên đặt được ở bất cứ đâu: trong thẻ, trong ngăn kéo, trong kết quả tìm kiếm. Hai khe [lead] và [actions] nhận icon, avatar, nút hay huy hiệu tuỳ ý."
+  [htmlCode]="itemHtml"
+  [tsCode]="itemTs"
+>
+  <div class="max-w-lg space-y-4">
+    <div class="divide-y divide-default rounded-lg border border-default">
+      <ol-item
+        title="Đề kiểm tra giữa kì"
+        description="Toán 12 · hạn 20/10 · 45 phút"
+        [interactive]="true"
+        (itemClick)="itemPicked.set('Đề kiểm tra giữa kì')"
+      >
+        <ol-icon-shape lead icon="document" color="brand" size="sm" />
+        <ol-badge actions color="warning" size="sm">Sắp hết hạn</ol-badge>
+      </ol-item>
+
+      <ol-item
+        title="Bài giảng: Hàm số bậc hai"
+        description="Đã xem 12 phút / 28 phút"
+        [interactive]="true"
+        (itemClick)="itemPicked.set('Bài giảng: Hàm số bậc hai')"
+      >
+        <ol-icon-shape lead icon="play" color="green" size="sm" />
+        <ol-button actions size="xs" color="tertiary">Tiếp tục</ol-button>
+      </ol-item>
+
+      <!-- Dòng TĨNH: không interactive, không href — bấm không phát gì. -->
+      <ol-item title="Lớp 12A1" description="42 học sinh" icon="users-group-rounded" />
+    </div>
+
+    <p class="text-xs text-body-subtle">
+      Dòng vừa bấm: <span class="font-mono text-fg-brand">{{ itemPicked() || '(chưa bấm)' }}</span>
+    </p>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Ba cỡ · align="start" cho mô tả dài
+      </p>
+      <div class="divide-y divide-default rounded-lg border border-default">
+        <ol-item size="sm" title="Cỡ sm" description="Dùng trong danh sách dày" icon="document" />
+        <ol-item
+          size="base"
+          align="center"
+          title="Cỡ base, căn giữa"
+          description="Mặc định — mô tả một dòng thì căn giữa là đẹp nhất"
+          icon="document"
+        />
+        <ol-item
+          size="lg"
+          align="start"
+          title="Cỡ lg, căn đầu"
+          description="Mô tả dài hai ba dòng thì icon căn giữa trông như trôi lơ lửng, nên căn theo mép trên."
+          icon="document"
+        />
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- Khi nào dùng / Lưu ý — chuẩn tài liệu: người đọc cần biết
        component này HỢP với việc gì và SAI ở đâu, không chỉ có API. -->
 <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -402,6 +464,9 @@
         <ol-list-group-item>
           <div class="flex w-full items-center justify-between gap-4">
             <div>
+    <app-doc-api-table componentName="OlItem (ol-item)" [properties]="itemApiProperties" />
+  </div>
+  <div>
               <div class="font-medium text-heading">{{ plan.name }}</div>
               <div class="text-xs text-body-subtle">{{ plan.description }}</div>
             </div>

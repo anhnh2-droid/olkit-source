@@ -1,0 +1,59 @@
+<!--
+  `<a>` khi có `href`, `<div>` khi không.
+
+  Đổi thẻ chứ không chỉ đổi màu: để thẻ `<a>` cho một dòng không dẫn đi đâu thì
+  bàn phím vẫn Tab vào và trình đọc màn hình vẫn đọc là "liên kết".
+-->
+@if (href() && !disabled()) {
+  <a [href]="href()" [class]="rootClasses()" (click)="onClick($event)">
+    <ng-container [ngTemplateOutlet]="ruot" />
+  </a>
+} @else {
+  <div
+    [class]="rootClasses()"
+    [attr.aria-disabled]="disabled() ? 'true' : null"
+    [attr.role]="interactive() && !disabled() ? 'button' : null"
+    [attr.tabindex]="interactive() && !disabled() ? 0 : null"
+    (click)="onClick($event)"
+    (keydown)="onKeyActivate($event)"
+  >
+    <ng-container [ngTemplateOutlet]="ruot" />
+  </div>
+}
+
+<ng-template #ruot>
+  <!--
+    Khe `[lead]` đè lên lối tắt `icon`: nơi gọi truyền cả hai thì khe thắng,
+    vì nó cụ thể hơn. Không dùng `@if` trên `<ng-content>` — nội dung chiếu
+    qua nhiều nhánh loại trừ nhau vẫn mất ruột (xem `ol-dropdown`).
+  -->
+  <span class="shrink-0 empty:hidden">
+    <ng-content select="[lead]" />
+
+    <!--
+      Lối tắt `icon` nằm TRONG cùng khe `[lead]`, sau nội dung chiếu.
+
+      Không tách hai `<span>` rồi ẩn cái sau bằng `:has()`: nơi gọi truyền cả
+      hai thì có hai phần dẫn đầu cạnh nhau, mà đây là ca hiếm — người viết chỉ
+      dùng một trong hai. Đặt chung một khe thì thứ tự tự nhiên và không cần
+      selector CSS nào.
+    -->
+    @if (icon()) {
+      <ol-icon [name]="icon()" [size]="iconSize()" class="text-body-subtle" />
+    }
+  </span>
+
+  <span class="min-w-0 flex-1">
+    @if (title()) {
+      <span class="block truncate" [class]="titleClasses()">{{ title() }}</span>
+    }
+    @if (description()) {
+      <span class="mt-0.5 block" [class]="descriptionClasses()">{{ description() }}</span>
+    }
+    <ng-content />
+  </span>
+
+  <span class="shrink-0 empty:hidden">
+    <ng-content select="[actions]" />
+  </span>
+</ng-template>
