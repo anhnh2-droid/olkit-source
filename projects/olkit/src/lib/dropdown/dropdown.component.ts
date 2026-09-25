@@ -59,6 +59,8 @@ export class OlDropdown {
   private detachMenu: (() => void) | null = null;
   /** Hàm gỡ khỏi ngăn xếp Escape. `null` khi đang đóng. */
   private releaseEscape: (() => void) | null = null;
+  /** Hàm gỡ listener Tab trên panel. `null` khi đang đóng. */
+  private releaseMenuKeydown: (() => void) | null = null;
 
   readonly label = input<string | null>(null);
   readonly isOpen = model<boolean>(false);
@@ -104,6 +106,11 @@ export class OlDropdown {
         // Rời ngăn xếp Escape khi đóng.
         this.releaseEscape?.();
         this.releaseEscape = null;
+        // Gỡ listener Tab. Phải ở ĐÂY chứ không trong `stopAutoUpdate()`: hàm
+        // đó chạy đầu MỖI lần effect, kể cả những lần chỉ đổi vị trí — gỡ ở đó
+        // thì listener bị tháo giữa chừng và không gắn lại kịp.
+        this.releaseMenuKeydown?.();
+        this.releaseMenuKeydown = null;
         return;
       }
 
@@ -111,13 +118,24 @@ export class OlDropdown {
       // modal không còn kéo modal đóng theo.
       this.releaseEscape ??= this.overlayContainer.register(() => {
         this.hide();
-        this.triggerButtonRef()?.nativeElement.focus();
+        this.triggerElement()?.focus();
       });
 
       // Gắn ra body TRƯỚC khi định vị: floating-ui đo theo vị trí thật trong
       // DOM, đổi cha sau khi tính toạ độ là lệch chỗ.
       if (this.appendTo() === 'body' && !this.detachMenu) {
         this.detachMenu = this.overlayContainer.attach(floating);
+      }
+
+      // Nghe Tab bằng addEventListener chứ KHÔNG `(keydown)` trong template:
+      // ruột panel tới qua `<ng-content>`, mà nội dung chiếu giữ ngữ cảnh DOM
+      // của nơi KHAI BÁO nó, không phải của template này — nên sự kiện từ ruột
+      // không bao giờ chạm listener khai trong `dropdown.component.html`. Đo
+      // 2026-09-25: `defaultPrevented` vẫn false sau khi bong bóng xong.
+      if (!this.releaseMenuKeydown) {
+        const onKeydown = (event: KeyboardEvent) => this.onMenuKeydown(event);
+        floating.addEventListener('keydown', onKeydown);
+        this.releaseMenuKeydown = () => floating.removeEventListener('keydown', onKeydown);
       }
 
       const options = {
@@ -250,6 +268,152 @@ export class OlDropdown {
         this.hideTimeoutId = null;
         this.hide();
       }, HOVER_HIDE_DELAY_MS);
+    }
+  }
+
+  /**
+   * Danh sách phần tử nhận được tiêu điểm, theo thứ tự nhìn thấy.
+   *
+   * `tabindex="-1"` bị loại: đó là dấu hiệu tác giả cố ý đưa phần tử ra khỏi
+   * đường Tab. `:disabled` cũng loại — trình duyệt không cho nó nhận tiêu điểm.
+   *
+   * Lọc phần ẩn bằng `[hidden]`/`[aria-hidden]` chứ KHÔNG `offsetParent`:
+   * `offsetParent` là `null` với mọi phần tử trong `position: fixed`, và luôn
+   * `null` trong jsdom — dùng nó thì danh sách rỗng, hàm thoát sớm, và toàn bộ
+   * xử lý Tab lặng lẽ không chạy. Đã mắc: spec đỏ 3 ca trong khi trình duyệt
+   * thật vẫn đúng, vì hai môi trường cho `offsetParent` khác nhau.
+   */
+  private focusableItems(): HTMLElement[] {
+    const menu = this.menuRef()?.nativeElement;
+    if (!menu) return [];
+
+    return [
+      ...menu.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter((el) => !el.closest('[hidden], [aria-hidden="true"]'));
+  }
+
+  /**
+   * Nút mở panel, kể cả khi nơi dùng tự khai qua slot `[trigger]`.
+   *
+   * `triggerButtonRef` CHỈ có giá trị với nút mặc định của component — hai
+   * nhánh `@if` trong template vẽ ra nó. Nơi dùng truyền nút riêng qua
+   * `<ng-content select="[trigger]">` thì cả hai nhánh đều không chạy và ref
+   * là `undefined`. Đo 2026-09-25: header onluyenv4 (streak, chuông) đều dùng
+   * nút slot, nên mọi xử lý bám vào ref đó lặng lẽ không chạy — gồm cả việc
+   * trả tiêu điểm về nút sau khi Escape, vốn có từ trước.
+   *
+   * Nên tìm nút thật trong cây DOM của host khi không có ref.
+   */
+  private triggerElement(): HTMLElement | null {
+    const fromRef = this.triggerButtonRef()?.nativeElement;
+    if (fromRef) return fromRef;
+
+    const host = this.elementRef.nativeElement as HTMLElement;
+    return host.querySelector<HTMLElement>(
+      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+  }
+
+  /**
+   * Phần tử nhận tiêu điểm đứng ngay sau `element` trong thứ tự Tab của trang.
+   *
+   * Quét từ `<body>` và loại chính panel ra: panel treo cuối `<body>` nên nếu
+   * tính cả nó thì "phần tử sau nút trigger" lại rơi vào panel vừa đóng.
+   */
+  private nextFocusableAfter(element: HTMLElement): HTMLElement | null {
+    const menu = this.menuRef()?.nativeElement;
+    const all = [
+      ...document.body.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter((el) => !menu?.contains(el) && !el.closest('[hidden], [aria-hidden="true"]'));
+
+    const index = all.indexOf(element);
+    return index === -1 ? null : (all[index + 1] ?? null);
+  }
+
+  /**
+   * Tab từ nút trigger khi panel đang mở → nhảy VÀO mục đầu panel.
+   *
+   * Vì sao cần: `appendTo="body"` treo panel ra cuối `<body>`, nên trong thứ
+   * tự DOM nó nằm SAU toàn bộ nội dung trang. Bàn phím đi theo thứ tự DOM chứ
+   * không theo vị trí nhìn thấy, nên Tab từ nút trigger nhảy sang phần tử kế
+   * tiếp trong header rồi xuống thân trang — panel mở ngay trước mắt mà không
+   * bao giờ tới được. Đo 2026-09-25: 8 lượt Tab, không lượt nào vào panel.
+   *
+   * KHÔNG cuốn tiêu điểm lúc mở: người dùng chuột không cần, và nhảy tiêu điểm
+   * khi họ chưa yêu cầu là cướp quyền điều khiển. Chỉ khi họ chủ động nhấn Tab
+   * mới dẫn vào — đúng lúc họ đang tìm đường đi tiếp.
+   *
+   * Shift+Tab bỏ qua: người dùng đang muốn lùi RA, giữ họ lại là bẫy.
+   */
+  onTriggerKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab' || event.shiftKey || !this.isOpen()) return;
+
+    const first = this.focusableItems()[0];
+    if (!first) return;
+
+    event.preventDefault();
+    first.focus();
+  }
+
+  /**
+   * Tab BÊN TRONG panel — giữ đường đi liền mạch với chỗ panel đang hiện.
+   *
+   * Panel nằm cuối `<body>` nên nếu để trình duyệt tự xử, Tab ở mục cuối sẽ
+   * rơi xuống phần tử sau panel trong DOM (thường là hết trang), còn Shift+Tab
+   * ở mục đầu nhảy ngược lên thân trang — cả hai đều bỏ qua nút trigger, tức
+   * người dùng mất mốc quay về.
+   *
+   * KHÔNG bẫy vòng tròn như hộp thoại: chuẩn WAI-ARIA cho menu quy định Tab
+   * phải THOÁT được ra trang. Nên:
+   *
+   * - Tab ở mục CUỐI → đóng panel, trả tiêu điểm về nút trigger rồi để trình
+   *   duyệt đi tiếp bình thường (phần tử sau nút trong header)
+   * - Shift+Tab ở mục ĐẦU → về thẳng nút trigger, panel vẫn mở để người dùng
+   *   còn thấy mình vừa rời khỏi đâu
+   *
+   * Giữa các mục thì không can thiệp — panel là một khối liền trong DOM nên
+   * trình duyệt tự đi đúng.
+   */
+  onMenuKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Tab' || !this.isOpen()) return;
+
+    const items = this.focusableItems();
+    if (!items.length) return;
+
+    const current = document.activeElement as HTMLElement | null;
+    const index = current ? items.indexOf(current) : -1;
+    if (index === -1) return;
+
+    const trigger = this.triggerElement();
+
+    if (!event.shiftKey && index === items.length - 1) {
+      // Rời khỏi mục cuối: đóng panel rồi đi tiếp NHƯ THỂ panel chưa từng mở,
+      // tức sang phần tử ngay sau nút trigger.
+      //
+      // Phải tự tìm và focus, không thể chỉ `trigger.focus()` rồi thả cho
+      // trình duyệt: sự kiện Tab đang phát từ phần tử TRONG PANEL, nên trình
+      // duyệt tính bước kế tiếp từ panel — mà panel nằm cuối `<body>` nên bước
+      // đó rơi xuống tận thân trang. Đo được: nhảy thẳng vào menu trái, bỏ qua
+      // hai nút còn lại trong header.
+      if (!trigger) return;
+      event.preventDefault();
+      this.hide();
+
+      const next = this.nextFocusableAfter(trigger);
+      (next ?? trigger).focus();
+      return;
+    }
+
+    if (event.shiftKey && index === 0) {
+      // Lùi khỏi mục đầu: về nút trigger. Chặn ở đây vì nếu không, trình duyệt
+      // lùi tiếp vào thân trang — bỏ qua chính nút vừa mở panel.
+      if (!trigger) return;
+      event.preventDefault();
+      trigger.focus();
     }
   }
 

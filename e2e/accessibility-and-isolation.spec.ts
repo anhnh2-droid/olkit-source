@@ -116,6 +116,132 @@ test.describe('2. Kiểm thử Điều hướng Bàn phím & Bẫy tiêu điểm
       await page.keyboard.press('Escape');
     }
   });
+
+  /**
+   * Tab phải VÀO được panel dropdown.
+   *
+   * `appendTo="body"` treo panel ra cuối `<body>`, nên trong thứ tự DOM nó nằm
+   * SAU toàn bộ nội dung trang. Bàn phím đi theo thứ tự DOM chứ không theo vị
+   * trí nhìn thấy — không có xử lý riêng thì Tab từ nút trigger nhảy sang phần
+   * tử kế tiếp của trang, và panel mở ngay trước mắt vẫn không bao giờ tới
+   * được. Đo 2026-09-25 trước khi sửa: 8 lượt Tab, không lượt nào vào panel.
+   *
+   * Kiểm ở đây chứ KHÔNG phải spec Vitest: panel chỉ thật sự rời ra `<body>`
+   * trong trình duyệt thật. Trong jsdom nó giữ nguyên class `hidden` và không
+   * đổi cha, nên listener Tab chưa gắn và mọi phép kiểm phím trượt — đã thử
+   * năm cách dựng TestBed, không cách nào tái hiện được.
+   *
+   * Dùng header onluyenv4 vì nó khai nút trigger qua slot `[trigger]` — đúng
+   * cách phần lớn nơi dùng thật khai, và chính nhánh đó từng làm mọi xử lý
+   * tiêu điểm lặng lẽ không chạy.
+   */
+  test('Tab từ nút trigger đi vào panel dropdown, không nhảy qua trang', async ({ page }) => {
+    await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1200);
+
+    const trigger = page.locator('button[aria-label*="Chuỗi"]').first();
+    await expect(trigger).toBeVisible();
+
+    // Mở bằng BÀN PHÍM, đúng đường người dùng bàn phím đi
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+
+    // Đối chứng dương: panel phải thật sự mở, nếu không mọi khẳng định dưới vô nghĩa
+    const panelItems = page.locator('.ol-overlay-container li');
+    await expect(panelItems.first()).toBeVisible();
+
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(250);
+
+    const inPanel = await page.evaluate(
+      () => !!document.activeElement?.closest('.ol-overlay-container'),
+    );
+    expect(inPanel).toBe(true);
+  });
+
+  /**
+   * Rời mục cuối thì ĐÓNG panel và đi tiếp như thể panel chưa từng mở — không
+   * vòng về đầu. Chuẩn WAI-ARIA cho menu quy định Tab phải thoát được ra trang;
+   * bẫy vòng tròn chỉ đúng cho hộp thoại (xem ca modal ở trên).
+   */
+  test('Tab hết panel thì thoát ra trang, không bẫy vòng tròn', async ({ page }) => {
+    await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1200);
+
+    // Chuông thông báo: panel nhiều mục nên đo được cả quãng đi lẫn lúc thoát
+    const bell = page.locator('button[aria-label*="hông báo"]').first();
+    await bell.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+
+    const soMuc = await page.evaluate(() => {
+      const panel = document.querySelector('.ol-overlay-container [role="menu"]');
+      return panel?.querySelectorAll('a[href], button:not([disabled])').length ?? 0;
+    });
+    expect(soMuc).toBeGreaterThan(1); // đối chứng: panel một mục không đo được quãng đi
+
+    // `soMuc + 1` lượt: lượt ĐẦU đưa tiêu điểm từ nút trigger vào mục thứ nhất,
+    // rồi `soMuc - 1` lượt đi hết các mục còn lại, lượt CUỐI mới là lượt thoát.
+    // Đếm đúng `soMuc` thì dừng ngay ở mục cuối, chưa rời panel — ca đỏ mà mã
+    // vẫn đúng.
+    for (let i = 0; i < soMuc + 1; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(120);
+    }
+
+    const sau = await page.evaluate(() => ({
+      trongPanel: !!document.activeElement?.closest('.ol-overlay-container'),
+      panelConMo: !!document.querySelector('.ol-overlay-container li'),
+    }));
+
+    expect(sau.trongPanel).toBe(false); // đã ra ngoài, KHÔNG vòng lại mục đầu
+    expect(sau.panelConMo).toBe(false); // và panel tự đóng theo
+  });
+
+  /**
+   * Escape phải trả tiêu điểm về nút trigger, kể cả khi nút đó khai qua slot.
+   *
+   * `triggerButtonRef` là `viewChild` nên CHỈ có giá trị với nút mặc định của
+   * component. Nơi dùng truyền nút riêng qua `<ng-content select="[trigger]">`
+   * thì ref là `undefined`, và mọi xử lý bám vào nó lặng lẽ không chạy — gồm cả
+   * việc trả tiêu điểm sau Escape, vốn đã có từ trước mà không ai phát hiện.
+   */
+  test('Escape đóng dropdown và trả tiêu điểm về nút trigger dạng slot', async ({ page }) => {
+    await page.goto('/onluyenv4', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1200);
+
+    const trigger = page.locator('button[aria-label*="Chuỗi"]').first();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+    await expect(page.locator('.ol-overlay-container li').first()).toBeVisible();
+
+    // Phải Tab VÀO panel trước rồi mới Escape.
+    //
+    // Mở panel KHÔNG cướp tiêu điểm (cố ý — người dùng chuột không cần), nên
+    // nhấn Escape ngay sau khi mở thì tiêu điểm vẫn đang ở nút và phép kiểm
+    // "trả về nút" luôn đúng dù mã sai. Đo 2026-09-25: ca này xanh cả khi đã
+    // tiêm lỗi bỏ nhánh tìm nút slot — nó không kiểm gì cả.
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(250);
+    const daVaoPanel = await page.evaluate(
+      () => !!document.activeElement?.closest('.ol-overlay-container'),
+    );
+    expect(daVaoPanel).toBe(true); // đối chứng: chưa vào được thì ca dưới vô nghĩa
+
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
+    const sau = await page.evaluate(() => ({
+      panelDong: document.querySelectorAll('.ol-overlay-container li').length === 0,
+      // tiêu điểm về đúng nút vừa mở panel
+      veNut: (document.activeElement?.getAttribute('aria-label') ?? '').includes('Chuỗi'),
+    }));
+
+    expect(sau.panelDong).toBe(true);
+    expect(sau.veNut).toBe(true);
+  });
 });
 
 test.describe('3. Kiểm thử Lớp cách ly bảo vệ (isolation.css)', () => {
