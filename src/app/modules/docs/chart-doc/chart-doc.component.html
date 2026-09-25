@@ -425,6 +425,36 @@
   </div>
 </app-doc-example>
 
+<!-- Tắt chú giải và lưới -->
+<app-doc-example
+  title="Tắt chú giải và lưới — showLegend, showGrid"
+  description="Cả hai mặc định BẬT. Tắt chú giải khi biểu đồ chỉ có một dãy số — chú giải một mục là dòng chữ thừa. Tắt lưới khi biểu đồ nhỏ đặt trong thẻ, nơi mỗi đường kẻ là một thứ gây nhiễu; biểu đồ cần đọc số chính xác thì giữ lưới."
+  [htmlCode]="chartFlagsHtml"
+>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Mặc định — có cả hai
+      </p>
+      <ol-chart type="bar" [categories]="flagsCategories" [series]="flagsSeries" [height]="200" />
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Tắt cả hai — gọn cho thẻ nhỏ
+      </p>
+      <ol-chart
+        type="bar"
+        [categories]="flagsCategories"
+        [series]="flagsSeries"
+        [height]="200"
+        [showLegend]="false"
+        [showGrid]="false"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-api-table
   title="Đặc Tả API OlChart (Full Specs)"

@@ -180,6 +180,36 @@
   </div>
 </app-doc-example>
 
+<!-- Hai khe hai đầu thanh -->
+<app-doc-example
+  title="Hai khe hai đầu thanh — [slot=prefix] và [slot=suffix]"
+  description="Hai khe cắm icon hoặc nhãn vào hai đầu thanh trượt, nằm NGOÀI vùng kéo nên không cản thao tác. Dùng cho thang có hướng rõ ràng — nhỏ/lớn, chậm/nhanh, ít/nhiều — để người dùng biết kéo về phía nào mà không phải đọc số."
+  [htmlCode]="slotsHtml"
+>
+  <div class="max-w-md space-y-6">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Icon hai đầu — cỡ chữ
+      </p>
+      <ol-range [(value)]="fontSize" [min]="12" [max]="24">
+        <ol-icon slot="prefix" name="lucide:type" [size]="14" class="text-body-subtle" />
+        <ol-icon slot="suffix" name="lucide:type" [size]="22" class="text-body-subtle" />
+      </ol-range>
+      <p class="mt-1 text-xs text-body-subtle">Cỡ chữ: {{ fontSize() }}px</p>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Nhãn hai đầu — độ khó đề thi
+      </p>
+      <ol-range [(value)]="difficulty" [min]="0" [max]="100">
+        <span slot="prefix" class="text-xs font-medium text-body-subtle">Dễ</span>
+        <span slot="suffix" class="text-xs font-medium text-body-subtle">Khó</span>
+      </ol-range>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

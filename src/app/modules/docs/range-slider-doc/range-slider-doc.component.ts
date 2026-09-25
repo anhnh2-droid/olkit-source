@@ -32,6 +32,21 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RangeSliderDocComponent {
+  // ── Hai khe hai đầu thanh ────────────────────────────────────────
+  readonly fontSize = signal<number>(16);
+  readonly difficulty = signal<number>(40);
+
+  readonly slotsHtml = `<!-- Khe nằm NGOÀI vùng kéo nên không cản thao tác -->
+<ol-range [(value)]="coChu" [min]="12" [max]="24">
+  <ol-icon slot="prefix" name="lucide:type" [size]="14" />
+  <ol-icon slot="suffix" name="lucide:type" [size]="22" />
+</ol-range>
+
+<ol-range [(value)]="doKho" [min]="0" [max]="100">
+  <span slot="prefix">Dễ</span>
+  <span slot="suffix">Khó</span>
+</ol-range>`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', label: 'Nhãn', type: 'text', value: 'Mức độ khó', default: '' },
     { name: 'value', label: 'Giá trị', type: 'number', value: 50, default: 50, min: 0, max: 100 },
