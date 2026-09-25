@@ -697,6 +697,23 @@
       helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
       (filesChanged)="uploadedFiles2.set($event)"
     />
+
+    <!--
+      `multiple` cho chọn NHIỀU tệp một lượt. Không bật thì chọn tệp thứ hai
+      sẽ THAY tệp thứ nhất — người dùng tưởng đã đính kèm cả hai và chỉ phát
+      hiện khi nộp xong.
+    -->
+    <div>
+      <ol-file-input
+        label="Ảnh minh hoạ bài giảng (chọn nhiều)"
+        [multiple]="true"
+        helperText="Giữ Ctrl/Cmd để chọn nhiều ảnh cùng lúc"
+        (filesChanged)="uploadedFiles3.set($event)"
+      />
+      <p class="mt-1 text-xs text-body-subtle">
+        Đã chọn: <span class="font-mono">{{ uploadedFiles3().length }}</span> tệp
+      </p>
+    </div>
   </div>
 </app-doc-example>
 
@@ -934,7 +951,21 @@
       <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
         masked — che ký tự như ô mật khẩu
       </p>
-      <ol-otp-input [length]="6" [masked]="true" [(value)]="otpMasked" />
+      <!--
+        `(completed)` bắn khi điền ĐỦ số ô — dùng để tự gửi mã đi, khỏi bắt
+        người dùng bấm thêm nút Xác nhận. Không bắt nó thì ô OTP chỉ là ô nhập
+        thường chia nhỏ.
+      -->
+      <ol-otp-input
+        [length]="6"
+        [masked]="true"
+        [(value)]="otpMasked"
+        (completed)="otpCompleted.set($event)"
+      />
+      <p class="mt-1 text-xs text-body-subtle">
+        Mã đã điền đủ:
+        <span class="font-mono text-fg-brand">{{ otpCompleted() || '(chưa đủ 6 số)' }}</span>
+      </p>
     </div>
 
     <div>

@@ -74,6 +74,7 @@ export class FormsDocComponent {
   readonly lookupResult = signal<string>('');
   readonly helperClicks = signal<number>(0);
   readonly otpMasked = signal<string>('');
+  readonly otpCompleted = signal<string>('');
   readonly syncGoogle = signal<boolean>(true);
 
   /**
@@ -242,6 +243,7 @@ onCleared(): void {
   // 9. Files
   readonly uploadedFiles1 = signal<File[]>([]);
   readonly uploadedFiles2 = signal<File[]>([]);
+  readonly uploadedFiles3 = signal<File[]>([]);
 
   // 10. OTP & Tags
   readonly otpVal = signal<string>('246810');

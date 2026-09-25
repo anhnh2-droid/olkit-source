@@ -201,6 +201,25 @@
   </div>
 </app-doc-example>
 
+<!-- Icon trong huy hiệu -->
+<app-doc-example
+  title="Icon trong huy hiệu — [slot=badge-icon]"
+  description="Khe này chỉ hiện khi có badgeText — huy hiệu không có chữ thì không vẽ ra, nên icon cắm vào cũng biến mất. Dùng để thêm dấu hiệu trực quan cho nhãn: ngôi sao cho tính năng mới, đồng hồ cho thời hạn."
+  [htmlCode]="badgeIconHtml"
+>
+  <ol-jumbotron
+    badgeText="Tính năng mới"
+    title="Luyện đề theo AI"
+    subtitle="Hệ thống gợi ý đề phù hợp trình độ dựa trên kết quả bài làm gần nhất."
+  >
+    <ol-icon slot="badge-icon" name="star" [size]="14" />
+
+    <div slot="actions" class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand">Dùng thử</ol-button>
+    </div>
+  </ol-jumbotron>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-api-table
   title="Đặc Tả API OlJumbotron (ol-jumbotron)"
