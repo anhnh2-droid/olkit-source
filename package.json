@@ -32,6 +32,7 @@
     "check:input-undefined": "node scripts/check-input-undefined.js",
     "check:bang-api": "node scripts/check-bang-api.js",
     "check:ma-mau": "node scripts/check-ma-mau.js",
+    "check:gia-tri-ma-mau": "node scripts/check-gia-tri-ma-mau.js",
     "check:class-vo-hieu": "node scripts/check-class-vo-hieu.js",
     "check:dark-ghim-mau": "node scripts/check-dark-ghim-mau.js",
     "check:mac-dinh": "node scripts/check-mac-dinh.js",
