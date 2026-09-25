@@ -15,15 +15,8 @@
   [examCount]="0"
 />
 
-<!-- ── Chuỗi ngày học ──────────────────────────────────────────────
-     Figma đặt thanh này căn giữa, ngay dưới hero. -->
-@if (loadingStreak()) {
-  <!-- Khung xương đúng hình dạng thanh thật: cùng chiều cao, cùng bo tròn.
-       Lệch hình dạng thì lúc dữ liệu về bố cục nhảy một nhịp thấy rõ. -->
-  <ol-skeleton type="custom" width="100%" height="64px" rounded="full" class="block max-w-md" />
-} @else {
-  <app-streak-bar [days]="streakDays()" [streakCount]="streak()?.currentStreak ?? 0" />
-}
+<!-- Chuỗi ngày học ĐÃ CHUYỂN LÊN HEADER (2026-09-25) — nút gọn lửa + số, bấm
+     mở bảng bảy ô. Xem `layout/streak-menu/`. Bỏ khỏi đây theo yêu cầu. -->
 
 <!-- ── Gợi ý khám phá ──────────────────────────────────────────────
      Sáu điểm vào tính năng. Dữ liệu ghim CỨNG trong `explore-grid`, không

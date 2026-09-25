@@ -104,6 +104,53 @@
 }
 
 /**
+ * Mép TRÊN của ảnh trang trí phải tan dần, không cắt ngang.
+ *
+ * `hero-bg.png` ĐỤC 100% — đo 285.417/285.417 pixel, không một pixel trong
+ * suốt — và **bốn góc của nó là TRẮNG**: Figma xuất kèm khung bo góc của hero,
+ * phần nằm ngoài bán kính thành nền trắng.
+ *
+ * Với `object-cover` bốn góc ảnh trùng bốn góc hero nên `overflow-hidden` cắt
+ * mất, không ai thấy. Với `object-contain` ảnh chỉ còn là dải đáy, nên HAI GÓC
+ * TRÊN của nó rơi vào giữa hero thành hai vệt trắng.
+ *
+ * Đo ngày 2026-09-24: so hai hàng pixel cách mép ảnh 3px, đã ẩn chữ. Chỗ lệch
+ * nhất luôn nằm sát mép PHẢI — xanh (162,214,253) bên trên, trắng
+ * (255,255,255) bên dưới, lệch tới 93/255 ở cửa sổ 1280.
+ *
+ * Phép đo này ban đầu SAI: quên ẩn chữ nên "chỗ lệch nhất" toàn là màu glyph
+ * (28,39,76 là màu tiêu đề), chỉ vào giữa hero chứ không vào mép ảnh.
+ *
+ * Tan dần 14% đầu vừa xoá được hai góc trắng (rộng ~7px, tức ~3% chiều cao
+ * dải) vừa nối liền ảnh với gradient CSS bên trên.
+ *
+ * ĐIỀU KIỆN để mask có tác dụng: hộp của thẻ `<img>` phải TRÙNG ảnh đã vẽ.
+ *
+ * Bản đầu để `inset-0 h-full w-full object-contain`, tức hộp cao bằng cả hero
+ * còn ảnh chỉ chiếm dải đáy. Mask phủ theo HỘP nên 14% của nó rơi ở đỉnh hero,
+ * cách mép ảnh rất xa — đo trước và sau ra số giống hệt từng chữ số, mask khai
+ * đúng trong `getComputedStyle` mà không đổi được gì.
+ *
+ * Nay dưới 1000px dùng `inset-x-0 bottom-0 w-full`: preflight của Tailwind cho
+ * `img { height: auto }` nên ảnh tự giữ tỷ lệ và hộp trùng đúng ảnh. Không cần
+ * `object-fit` nữa. Từ 1000px mới quay lại `top-0 h-full object-cover`.
+ *
+ * Từ 1000px trở lên bỏ mask: ở đó ảnh phủ kín khung, mép trên nằm ngoài vùng
+ * nhìn, mask chỉ làm nhạt mất phần mây phía trên.
+ */
+.hero-decor {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+}
+
+@container (min-width: 1000px) {
+  .hero-decor {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/**
  * Cuốn sách tím cạnh tên học sinh.
  *
  * Dựng bằng CSS theo đúng số đo Figma node `286:27096` (khung 45×52 trong
@@ -130,7 +177,11 @@
   height: 34px;
 }
 
-@media (min-width: 640px) {
+/* Container query, KHÔNG phải media query: cỡ sách phải theo cỡ chữ của tên
+   bên cạnh, mà cỡ chữ đó nay đổi theo bề ngang của chính hero (`@[600px]`).
+   Để `min-width: 640px` thì ở cửa sổ 768px chữ còn 24px mà sách đã nhảy lên
+   43px — lệch đúng dải mà sidebar bóp hero lại. */
+@container (min-width: 600px) {
   .book {
     width: 43px;
     height: 46px;

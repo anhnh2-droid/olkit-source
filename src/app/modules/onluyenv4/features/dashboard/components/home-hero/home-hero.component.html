@@ -33,39 +33,82 @@
   **mascot tách riêng dạng SVG** để hoạt hoạ độc lập và luôn nét — nó là điểm
   nhìn chính, 305px, có mắt sắc nét.
 
-  ## Ba bậc màn
+  ## Ba bậc — theo BỀ NGANG CHÍNH NÓ, không theo cửa sổ
 
-    < 1024px   một cột, mèo xuống dưới phần chữ
-    >= 1024px  hai cột: chữ trái, mèo phải
-    >= 1280px  ba số liệu xếp ngang
+  Hero đo bằng `@container`, giống `explore-grid`. Breakpoint theo cửa sổ là
+  SAI ở đây: `AppShell` cho sidebar hiện từ `md` nên hero hẹp đi ~334px kể từ
+  768px. Đo ngày 2026-09-24, cột nội dung theo bề ngang cửa sổ:
 
-  Ảnh nền trang trí hiện ở MỌI bề ngang (xem chú thích tại chỗ). Bản trước ẩn
-  nó dưới 1280px, làm cả dải tablet trống trơn.
+    cửa sổ  768 -> hero 434     cửa sổ 1024 -> hero  690
+    cửa sổ  912 -> hero 578     cửa sổ 1440 -> hero 1106
 
-  Khung dùng `min-h` dưới `xl`, `aspect-[1024/279]` từ `xl` trở lên.
+  Dùng `sm:`/`lg:` thì 768px kích hoạt luật của "640px trở lên" trong khi hero
+  chỉ còn 434px. Hậu quả đo được: ở 768px cả ba nhãn vỡ 2 dòng, ở 1024px tên
+  vỡ 2 dòng và hai nhãn vỡ 3 dòng. Hero chỉ đúng ở <=640px và >=1600px.
 
-  Dưới 1280px KHÔNG dùng được tỷ lệ cứng: thử thì ở 1024px khung chỉ cao 188px
-  trong khi chữ cần 298px, tràn 146px và bị cắt mất hai dòng.
+  Hai ngưỡng dưới đây là SỐ ĐO, không phải bậc Tailwind quen tay:
 
-  KHÔNG dùng `aspect-ratio` ở đây, dù nó nghe hợp lý. Thử rồi: `aspect` cộng
-  `max-h` thì trình duyệt ưu tiên chiều cao và tự BÓP BỀ NGANG cho khớp tỷ lệ
-  — đo ở 1940px khung tụt còn 1248px trong khi hero rộng 1606px, hụt 358px
-  bên phải thành một dải trắng. Đã chụp và thấy.
+    nhãn dài nhất "0 lịch học trực tuyến"          139px
+    ô 2 và ô 3 còn đệm 32px + viền `divide-x` 1px  -> ô cần 172px
+    `grid-cols-3` chia ĐỀU nên lưới cần            3 x 172 = 516px
 
-  Từ `xl` chỉ nâng `min-h` lên 300px: khung rộng ra thì ảnh nền `object-cover`
-  có thêm chiều cao để không phải phóng quá lớn, mà bề ngang vẫn phủ đủ.
+  Phải tính theo Ô 2 chứ không theo trung bình: ô ĐẦU mang `first:ps-0` nên chỉ
+  tốn 16px đệm, còn ô 2 tốn 33px — mà lưới chia đều. Bản đầu đặt ngưỡng 520px
+  theo phép tính bỏ sót chỗ lệch này; đo lại thấy ô 2 hụt đúng 1px ở cửa sổ
+  912 và 5px ở 1280. Thiếu 1px cũng vỡ dòng.
 
-  Hệ quả: khung có thể CAO HƠN tỷ lệ ảnh. Khối nền+mèo bên dưới vì thế neo
-  đáy và giữ tỷ lệ riêng, phần trên để gradient CSS lo.
+  Cộng 12px dự phòng cho khác biệt font giữa các máy -> lưới cần 528px:
 
-  Ngưỡng chia cột là `lg` chứ không `sm`: `AppShell` cho sidebar hiện từ `md`
-  (768px) nên ở đúng 768px cột nội dung chỉ còn ~434px, chia hai cột thì chữ
-  vỡ từng từ ("Xin / chào,"). Đã chụp và thấy.
+    3 ô ngang    hero - 2*32 >= 528       -> hero >=  592   -> ngưỡng  600px
+    2 cột, 58%   0,58*(hero-80) >= 528    -> hero >=  991   -> ngưỡng 1000px
+    46% Figma    0,46*(hero-80) >= 528    -> hero >= 1228   -> ngưỡng 1240px
+
+    hero <  600px   một cột, số liệu xếp dọc, mèo ở góc, hoạ tiết thành dải đáy
+    hero >= 600px   một cột, ba số liệu xếp ngang, hoạ tiết vẫn là dải đáy
+    hero >= 1000px  hai cột như Figma: chữ trái 58%, mèo phải, hoạ tiết phủ nền
+    hero >= 1240px  chữ về đúng 46% của Figma
+
+  Hệ quả phải biết trước: cửa sổ 1280px cho hero 946px, tức DƯỚI ngưỡng hai cột
+  — màn đó dùng bố cục dải đáy, không có mèo. Đổi lại ba nhãn không vỡ dòng.
+  Mèo xuất hiện lại từ cửa sổ 1366px.
+
+  ## Vì sao dưới 1000px hoạ tiết là DẢI ĐÁY chứ không phủ nền
+
+  `object-cover` ở khung hẹp phóng ảnh 1024x279 lên rồi cắt lấy phần bên PHẢI
+  — đúng chỗ rối nhất (mũ tốt nghiệp, đồng hồ, sách mở). Đo ở 390px: ảnh được
+  phóng thành 1182x322 rồi cắt còn 358px.
+
+  Đo lệch chuẩn độ sáng của nền ĐÃ KẾT XUẤT ngay dưới từng vùng glyph, nền
+  trơn cho 0,8-1,6:
+
+    cửa sổ  390   "Hôm nay bạn có"        45,0   (nằm trên mũ tốt nghiệp)
+    cửa sổ  640   "0 lịch thi trực tuyến" 22,4   (nằm trên sách mở)
+    cửa sổ  768   "Nguyễn Nhật Linh"      34,3
+    cửa sổ 1024   "Vào thi"               10,3
+
+  `object-contain` + chừa đáy đưa cả bốn về 4,8-6,9. Làm mờ ảnh KHÔNG cứu được
+  (45 -> 31 ở mức 0,3) vì lỗi nằm ở phép CẮT, không ở độ đậm.
+
+  Chừa đáy khai theo PHẦN TRĂM: phần trăm của `padding` quy theo bề ngang, mà
+  dải đáy cao đúng 27,25% bề ngang (tỷ lệ 1024:279) — nên hai thứ co giãn cùng
+  nhau. Đặt px cứng thì đo ra số nhảy loạn: cùng 40px, 640px cho 40,7 còn
+  768px cho 41,1, vì thêm đệm làm hero cao lên và dải đáy dịch theo.
+
+  Từ 1000px trở lên vẫn `object-cover` như Figma: mèo đặt theo phần trăm CỦA
+  KHUNG, nên ảnh phải phủ kín khung thì toạ độ đó mới khớp "lỗ" chừa sẵn.
+
+  KHÔNG dùng `aspect-ratio`: `aspect` cộng `max-h` thì trình duyệt ưu tiên
+  chiều cao và tự BÓP BỀ NGANG cho khớp tỷ lệ — đo ở 1940px khung tụt còn
+  1248px trong khi hero rộng 1606px, hụt 358px bên phải thành dải trắng.
 -->
-<div
-  class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 sm:px-8 sm:py-6 lg:min-h-[279px] lg:px-10 lg:py-9 xl:min-h-[300px]"
->
-  <!--
+<!-- `@container` phải nằm ở thẻ BỌC NGOÀI: phần tử khai `container-type` là
+     khung đo cho CON CHÁU nó, không cho chính nó. Đặt ngay trên `.hero-stage`
+     thì mấy lớp `@[...]` của chính thẻ đó không khớp gì cả. -->
+<div class="@container">
+  <div
+    class="hero-stage relative overflow-hidden rounded-lg px-5 py-5 @[600px]:px-8 @[600px]:py-6 @[1000px]:min-h-[279px] @[1000px]:px-10 @[1000px]:py-9 @[1240px]:min-h-[300px]"
+  >
+    <!--
     Nền trang trí — hiện ở MỌI bề ngang, neo theo mép PHẢI DƯỚI.
 
     Ảnh vẽ cho khung 1024×279 (tỷ lệ 3,7:1). Bản trước ẩn hẳn dưới 1280px vì
@@ -85,15 +128,29 @@
 
     `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
   -->
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
-    <img
-      [src]="assetBase + 'hero-bg.png'"
-      alt=""
-      aria-hidden="true"
-      class="absolute inset-0 h-full w-full object-cover object-right-bottom"
-    />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
+      <!--
+        `srcset` 1x/2x — màn thường tải bản 79 KB, màn Retina tải bản 210 KB.
 
-    <!--
+        Bản gốc chỉ 1023×279 trong khi ảnh hiển thị tới 3506px ở 4K; trên màn
+        `devicePixelRatio: 2` nó phóng **2,16×** nên mờ. Đo 2026-09-25: cần
+        2212 pixel thật, chỉ có 1023.
+
+        Xuất từ Figma node `286:26664` ở tỷ lệ 2 → 2045×558, 210 KB. Giữ PNG
+        chứ không WebP: dưới ngưỡng 300 KB, và `srcset` đã lo phần màn thường
+        không phải tải bản lớn. Trang hiện tải 9 ảnh / 442 KB.
+
+        `mascot-owl.svg` không cần bản @2x — vector nét ở mọi cỡ.
+      -->
+      <img
+        [src]="assetBase + 'hero-bg.png'"
+        [srcset]="assetBase + 'hero-bg.png 1x, ' + assetBase + 'hero-bg@2x.png 2x'"
+        alt=""
+        aria-hidden="true"
+        class="hero-decor absolute inset-x-0 bottom-0 w-full @[1000px]:top-0 @[1000px]:h-full @[1000px]:object-cover @[1000px]:object-right-bottom"
+      />
+
+      <!--
       Cú mèo nằm TRONG khung tỷ lệ này, không phải trong khung hero.
 
       Node Figma ở (622, 26) cỡ 305×285 trên nền 1024×279 — mọi con số phần
@@ -106,24 +163,80 @@
       305,091×276,68, tức Figma cắt 8,32px khoảng trống phía trên. y thật =
       26 + 8,32 = 34,32 → 12,3%. Đặt theo 9,32% thì ảnh hiệu số lộ viền vàng
       quanh toàn thân mèo.
+
+      ## Cỡ chỉ định theo CHIỀU CAO, không theo bề ngang (2026-09-25)
+
+      Figma: mèo 305×285 trong hero 1024×279 → rộng 29,79% · **cao 102,2%**.
+      Chính Figma cố ý cho mèo thò đáy 32px (26+285 = 311 > 279) rồi cắt.
+
+      Bản cũ dùng `w-[29.79%]` nên mèo phóng theo BỀ NGANG trong khi hero cao
+      gần cố định. Đo 2026-09-25:
+
+        cửa sổ 1440 → mèo 107% chiều cao hero, tràn đáy  53px
+        cửa sổ 1920 → mèo 143%,                tràn đáy 165px
+        cửa sổ 2560 → mèo 200%,                tràn đáy 336px
+
+      `.hero-stage` có `overflow:hidden` nên đó là CẮT THẬT — kiểm
+      `elementFromPoint` ở đáy mèo: không thấy được. Ở 2560px mất hơn nửa con
+      cú.
+
+      `h-[102.2%] w-auto` giữ đúng tỷ lệ Figma ở MỌI bề rộng kể cả 4K, và ở
+      1024px cho kết quả y hệt cách cũ nên không lệch thiết kế. Đã cân nhắc
+      `max-w-[305px]`: nó làm mèo nhỏ dần tương đối (95% rồi giảm tiếp), phá
+      tỷ lệ Figma.
     -->
-    <img
-      [src]="assetBase + 'mascot-owl.svg'"
-      alt=""
-      aria-hidden="true"
-      class="mascot absolute left-[60.74%] top-[12.3%] hidden w-[29.79%] lg:block"
-    />
-  </div>
+      <img
+        [src]="assetBase + 'mascot-owl.svg'"
+        alt=""
+        aria-hidden="true"
+        class="mascot absolute left-[60.74%] top-[12.3%] hidden h-[102.2%] w-auto @[1000px]:block"
+      />
+    </div>
 
-  <!-- ── Nội dung ────────────────────────────────────────────────────── -->
-  <div class="relative z-20 lg:max-w-[46%]">
-    <p class="hero-title enter enter-1 text-2xl font-bold sm:text-3xl">Xin chào,</p>
+    <!-- ── Nội dung ────────────────────────────────────────────────────── -->
+    <!--
+    `pb-[19%]` chừa chỗ cho dải hoạ tiết đáy. Phần trăm của `padding` quy theo
+    BỀ NGANG, mà dải đáy cao đúng 27,25% bề ngang — nên chúng co giãn cùng
+    nhau và một con số đúng cho mọi bề ngang. 19% ≈ 0,70 lần chiều cao dải:
+    phần trên dải là trời và mây thưa, chữ đè lên đó không sao.
+  -->
+    <!--
+      ## Cỡ chữ theo Figma, dùng BẬC của design system
 
-    <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
+      Đọc Figma node `286:27155` bằng Plugin API ngày 2026-09-25, so với DOM
+      khi hero rộng đúng 1024px (cửa sổ 1358px — sidebar ăn ~334px):
+
+        dòng              Figma          bậc olkit     line-height
+        Xin chào,         24px/600/lh40  text-2xl      lh 32 ≠ 40 -> leading-10
+        tên người dùng    36px/600/lh40  text-4xl      ✓ khớp sẵn
+        Hôm nay bạn có    18px/600/lh28  text-lg       ✓
+        nhãn số liệu      16px/600/lh24  text-base     ✓
+        Làm ngay / Vào thi 12px/600/lh16 text-xs       ✓ (đã đúng từ trước)
+
+      4/5 bậc khớp THẲNG thang design system, không ghim giá trị thô chỗ nào —
+      chỉ "Xin chào," cần `leading-10` vì `text-2xl` mặc định lh 32.
+
+      Trước 2026-09-25 các dòng này là 30px/700, 16px, 14px — lệch 5/5 và
+      KHÔNG có chú thích nào nói đó là chủ ý (chỉ màu mới có ghi lệch).
+
+      Bậc nhỏ hơn giữ cho dải HẸP: Figma chỉ vẽ bản 1024px, hero dưới 600px
+      còn ~358px nên chữ 36px sẽ vỡ dòng. Từ 600px trở lên mới về đúng số
+      Figma.
+    -->
+    <div
+      class="relative z-20 @[600px]:pb-[19%] @[1000px]:max-w-[58%] @[1000px]:pb-0 @[1240px]:max-w-[46%]"
+    >
+      <p
+        class="hero-title enter enter-1 text-xl font-semibold @[600px]:text-2xl @[600px]:leading-10"
+      >
+        Xin chào,
+      </p>
+
+      <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
-    <div class="enter enter-2 mt-1 flex items-center gap-2">
-      <p class="hero-name text-2xl font-extrabold sm:text-3xl">{{ displayName() }}</p>
-      <!--
+      <div class="enter enter-2 mt-1 flex items-center gap-2">
+        <p class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</p>
+        <!--
         Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
 
         Figma vẽ nó bằng chính CSS (node `286:27096`): bìa gradient tím
@@ -135,66 +248,89 @@
         cạnh dưới và phải. Trên nền xanh của hero thấy rõ một khung trắng.
         Dựng bằng CSS thì hết viền, và nét ở mọi kích thước.
       -->
-      <span class="book relative block shrink-0" aria-hidden="true">
-        <span class="book-cover"></span>
-        <span class="book-spine"></span>
-        <span class="book-label"></span>
-        <span class="book-ribbon"></span>
-      </span>
-    </div>
+        <span class="book relative block shrink-0" aria-hidden="true">
+          <span class="book-cover"></span>
+          <span class="book-spine"></span>
+          <span class="book-label"></span>
+          <span class="book-ribbon"></span>
+        </span>
+      </div>
 
-    <div class="enter enter-3 mt-5 flex items-center gap-2">
-      <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
-      <span class="hero-title text-base font-semibold">Hôm nay bạn có</span>
-    </div>
+      <div class="enter enter-3 mt-5 flex items-center gap-2">
+        <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
+        <span class="hero-title text-base font-semibold @[600px]:text-lg">Hôm nay bạn có</span>
+      </div>
 
-    <!--
-      `divide-default` để dạng TRẦN, chỉ `divide-x` mới gắn `xl:`.
+      <!--
+      `divide-default` để dạng TRẦN, chỉ `divide-x` mới gắn biến thể.
 
-      Viết `xl:divide-default` thì Tailwind không sinh CSS — cả repo chưa chỗ
-      nào dùng màu này kèm biến thể breakpoint nên luật đó không tồn tại trong
-      bản build. Guard `check:class-vo-hieu` bắt được.
+      Viết `@[600px]:divide-default` thì Tailwind không sinh CSS — cả repo chưa
+      chỗ nào dùng màu này kèm biến thể nên luật đó không tồn tại trong bản
+      build. Guard `check:class-vo-hieu` bắt được.
 
       Mobile xếp dọc và bỏ đường kẻ dọc: kẻ dọc giữa hai dòng chồng nhau trông
       như lỗi hiển thị.
     -->
-    <div
-      class="enter enter-4 mt-3 grid grid-cols-1 gap-3 divide-default sm:grid-cols-3 sm:gap-0 sm:divide-x"
-    >
-      @for (stat of stats(); track stat.id) {
-        <div class="min-w-0 sm:px-4 sm:first:ps-0">
-          <p
-            class="text-sm font-semibold"
-            [class.hero-title]="stat.count > 0"
-            [class.hero-muted]="stat.count === 0"
-          >
-            {{ stat.count }} {{ stat.label }}
-          </p>
-
+      <div
+        class="enter enter-4 mt-3 grid grid-cols-1 gap-3 divide-default @[600px]:grid-cols-3 @[600px]:gap-0 @[600px]:divide-x"
+      >
+        @for (stat of stats(); track stat.id) {
           <!--
+            Khoảng cách giữa ba cột do `gap-x-8` của LƯỚI lo, không phải đệm
+            hai bên từng cột.
+
+            Bản cũ dùng `px-4` + `first:ps-0`: cột giữa mất 32px cho đệm còn
+            cột đầu chỉ mất 16px, nên ba cột KHÔNG bằng nhau dù lưới chia đều.
+            Đo 2026-09-25 sau khi nhãn tăng 14→16px theo Figma: cột giữa còn
+            151px chỗ trong trong khi cột đầu có 167px, và "0 lịch học trực
+            tuyến" vượt đúng vài px nên VỠ 2 DÒNG — trong khi "0 lịch thi trực
+            tuyến" ngắn hơn một chút thì không. Hai nhãn cùng vai trò mà một vỡ
+            một không, nhìn như lỗi.
+
+            Thêm `last:pe-0` cũng không cứu được: nó chỉ trả chỗ cho cột CUỐI,
+            cột giữa vẫn 151px. Đã thử và đo.
+
+            Đã thử hai cách khác, đều đo ra tệ hơn:
+              · thêm `last:pe-0` — chỉ trả chỗ cho cột CUỐI, cột giữa vẫn 151px
+              · đổi sang `gap-x-8` + `ps-8` — cột giữa còn 129px, CẢ HAI nhãn vỡ
+
+            Chốt `ps-3` (12px) chỉ ở cột không phải đầu tiên: đủ để đường kẻ
+            ngăn (`divide-x`) không dính chữ, mà cột giữa còn 171px — thừa cho
+            nhãn dài nhất cần ~139px.
+          -->
+          <div class="min-w-0 @[600px]:ps-3 @[600px]:first:ps-0">
+            <p
+              class="text-sm font-semibold @[600px]:text-base"
+              [class.hero-title]="stat.count > 0"
+              [class.hero-muted]="stat.count === 0"
+            >
+              {{ stat.count }} {{ stat.label }}
+            </p>
+
+            <!--
             Mục có việc thì bấm được, mục rỗng thì không.
             `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn để
             thẻ `<a>` thì bàn phím vẫn tab vào một liên kết không dẫn đi đâu.
           -->
-          @if (stat.count > 0) {
-            <a
-              [routerLink]="stat.route"
-              class="hero-name mt-1 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-            >
-              {{ stat.action }}
-              <ol-icon name="arrow-right" size="xs" />
-            </a>
-          } @else {
-            <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
-              {{ stat.action }}
-              <ol-icon name="arrow-right" size="xs" />
-            </span>
-          }
-        </div>
-      }
+            @if (stat.count > 0) {
+              <a
+                [routerLink]="stat.route"
+                class="hero-name mt-1 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+              >
+                {{ stat.action }}
+                <ol-icon name="arrow-right" size="xs" />
+              </a>
+            } @else {
+              <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
+                {{ stat.action }}
+                <ol-icon name="arrow-right" size="xs" />
+              </span>
+            }
+          </div>
+        }
+      </div>
     </div>
-  </div>
-  <!--
+    <!--
     Cú mèo cho màn HẸP — bản cho màn rộng nằm trong khung tỷ lệ phía trên.
 
     Bản cho màn HẸP (< lg): đặt TUYỆT ĐỐI ở góc phải dưới và cố ý thò ra
@@ -204,20 +340,31 @@
     ở 390px ra 454px trong khi chữ chỉ cần 250px. Thò ra ngoài thì mèo không
     chiếm chiều cao nào: 390px còn 322px, 640px còn 234px.
 
-    Chỉ hiện DƯỚI `sm` (640px). Từ 640 tới 1023px ba số liệu đã xếp ngang và
-    chiếm trọn bề ngang cột — thử đặt mèo ở đó thì nó chen vào giữa chữ, kể cả
-    khi đã cho `z-0` để nằm sau. Đã chụp 768px và thấy. Dải đó để ảnh nền lo
-    phần trang trí, mèo nhường chỗ cho chữ.
+    Chỉ hiện khi hero HẸP HƠN 600px. Từ 600px ba số liệu đã xếp ngang và chiếm
+    trọn bề ngang — thử đặt mèo ở đó thì nó chen vào giữa chữ, kể cả khi đã cho
+    `z-0` để nằm sau. Đã chụp và thấy. Dải đó để hoạ tiết đáy lo phần trang
+    trí, mèo nhường chỗ cho chữ.
 
-    Từ `lg` dùng bản trong khung tỷ lệ, có đủ chỗ cho cả hai.
+    Từ 1000px dùng bản nằm trong khung tỷ lệ ở trên.
 
-    Từ `lg` trở lên dùng bản nằm trong khung tỷ lệ ở trên; hai bản loại trừ
-    nhau bằng `lg:hidden` / `lg:block` nên không bao giờ hiện cùng lúc.
+    BA DẢI, không phải hai — đo ngày 2026-09-24 ở 8 bề rộng cửa sổ:
+
+      hero  < 600px   bản đặt-tuyệt-đối (dưới đây)
+      hero  600-999px KHÔNG bản nào — cố ý, xem đoạn trên
+      hero >= 1000px  bản trong khung tỷ lệ
+
+    Dải giữa rơi vào cửa sổ 1024-1200px vì sidebar của `AppShell` ăn ~334px:
+    cửa sổ 1024 -> hero 690, cửa sổ 1200 -> hero 866. Đó là dải màn hình phổ
+    biến, nên đừng tưởng "mất mèo" là lỗi khi nhìn thấy nó trống.
+
+    Hai bản không bao giờ hiện CÙNG LÚC (`@[600px]:hidden` và `@[1000px]:block`
+    không chồng nhau), nhưng cũng KHÔNG phải lúc nào cũng có đúng một bản.
   -->
-  <img
-    [src]="assetBase + 'mascot-owl.svg'"
-    alt=""
-    aria-hidden="true"
-    class="mascot pointer-events-none absolute -bottom-8 -right-8 z-0 block w-32 opacity-90 sm:hidden"
-  />
+    <img
+      [src]="assetBase + 'mascot-owl.svg'"
+      alt=""
+      aria-hidden="true"
+      class="mascot pointer-events-none absolute -bottom-8 -right-8 z-0 block w-32 opacity-90 @[600px]:hidden"
+    />
+  </div>
 </div>

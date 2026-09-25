@@ -150,6 +150,32 @@ import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
 export class TooltipDelayDemoComponent {}`;
 
   // 5. Icon Buttons & Badges
+  // ── 6. Nội dung dài ────────────────────────────────────────────────
+  /**
+   * Ba mức độ dài, để so cạnh nhau.
+   *
+   * Tách thành hằng số chứ không viết thẳng vào template: chuỗi 160 ký tự
+   * nhồi vào thuộc tính làm dòng HTML dài gấp ba, prettier ngắt xuống dòng và
+   * chuỗi mang thêm khoảng trắng thừa.
+   */
+  readonly shortTip = 'Lưu vào đề thi';
+
+  readonly longTip =
+    'Câu hỏi này đã được dùng trong 12 đề thi thử của ba trường khác nhau trong học kỳ vừa qua, nên học sinh có thể đã gặp.';
+
+  /** Một từ liền không dấu cách — `break-words` phải cắt giữa từ. */
+  readonly urlTip =
+    'https://onluyen.vn/de-thi/toan-hoc-lop-12-chuyen-de-ham-so-bac-hai-va-do-thi-nam-2026';
+
+  readonly longTextHtml = `<!-- Ngắn: hộp ôm sát chữ, max-w-xs chỉ là giới hạn TRÊN -->
+<ol-button [olTooltip]="shortTip">Chú thích ngắn</ol-button>
+
+<!-- Dài: tự xuống dòng trong 320px, không kéo một hàng ra ngoài màn -->
+<ol-button [olTooltip]="longTip">Chú thích dài</ol-button>
+
+<!-- URL không dấu cách: break-words cắt giữa từ -->
+<ol-button [olTooltip]="urlTip">URL không dấu cách</ol-button>`;
+
   readonly realWorldHtml = `<div class="flex items-center gap-3">
   <!-- Nút Icon xóa -->
   <button 

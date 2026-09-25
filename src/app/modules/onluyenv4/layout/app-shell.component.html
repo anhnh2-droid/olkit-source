@@ -188,6 +188,30 @@
       </form>
 
       <!--
+        Chuỗi ngày học — NÚT GỌN, chỉ lửa + số.
+
+        Chuyển lên đây từ trang chủ (2026-09-25). Trước đó nó là viên thuốc
+        ngang 488px giữa trang; header cao 64px và dưới 1024px chỉ còn ~430px
+        trống nên bảy ô không vừa. Nút gọn thì vừa MỌI bề rộng, không phải kèm
+        breakpoint ẩn/hiện như ô tìm kiếm bên trái.
+
+        Bảy ô dọn vào bảng thả xuống — xem `app-streak-menu`.
+      -->
+      <ol-dropdown placement="bottom-end" menuClass="w-72 !rounded-lg mt-2">
+        <button
+          trigger
+          type="button"
+          class="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-body transition-colors hover:bg-neutral-secondary hover:text-heading"
+          [attr.aria-label]="'Chuỗi ' + streakCount() + ' ngày học liên tiếp'"
+        >
+          <ol-icon name="mynaui:fire" size="base" class="text-fg-warning" />
+          <span class="text-sm font-semibold text-heading">{{ streakCount() }}</span>
+        </button>
+
+        <app-streak-menu [days]="streakDays()" [streakCount]="streakCount()" />
+      </ol-dropdown>
+
+      <!--
         Thông báo nằm TRONG dropdown, không phải nút chết ở ngoài.
         `appendTo="body"` mặc định nên panel thoát khỏi `overflow` của header.
       -->

@@ -291,7 +291,17 @@ test.describe('3. Kiểm thử Layout Ứng dụng Toàn diện (/onluyenv4)', (
     await bellBtn.click();
     await page.waitForTimeout(300);
 
-    const notificationDropdown = page.locator('ol-dropdown .p-1, [role=\"menu\"]').first();
+    // Neo vào NỘI DUNG panel, không neo vào tổ tiên.
+    //
+    // Hai điều làm selector cũ (`ol-dropdown .p-1` + `.first()`) hỏng:
+    //   · panel dùng `appendTo=\"body\"` nên nó nằm trong
+    //     `div.ol-overlay-container` ở `<body>`, KHÔNG còn trong `ol-dropdown`
+    //     lẫn `<header>` — mọi selector neo vào tổ tiên đều trượt;
+    //   · từ 2026-09-25 nút chuỗi ngày học là `ol-dropdown` đứng TRƯỚC chuông,
+    //     nên `.first()` trỏ nhầm sang nó.
+    const notificationDropdown = page
+      .locator('.ol-overlay-container .p-1')
+      .filter({ has: page.getByText('Thông báo', { exact: true }) });
     await expect(notificationDropdown).toBeVisible();
 
     // 2. Đánh dấu tất cả đã đọc

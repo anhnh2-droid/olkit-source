@@ -1,19 +1,18 @@
 <!--
-  Thanh chuỗi ngày học.
+  Ruột bảng thả xuống của nút chuỗi ngày học ở header.
 
-  Khung ÔM nội dung (`w-fit`) và căn giữa, không giãn hết bề ngang: Figma vẽ
-  nó như một viên thuốc gọn giữa trang. `max-w-full` để ở màn hẹp nó không
-  tràn ra ngoài.
+  Bố cục DỌC, khác `app-streak-bar` cũ (viên thuốc NGANG đặt giữa trang chủ):
+  panel chỉ rộng 288px nên cụm chữ và bảy ô phải xếp chồng, không cạnh nhau.
+  Bảng màu và cách gộp class thì bê nguyên — xem chú thích ở từng chỗ.
 
-  Dưới `sm` thì cuộn ngang thay vì xuống dòng — bảy ô tròn vỡ thành hai hàng
-  trông như lỗi, còn cuộn ngang thì người dùng hiểu ngay là còn nữa bên phải.
+  Không có `overflow-x-auto`: bảy ô 20px + khoảng cách vừa khít 288px, đo ở
+  panel hẹp nhất. Thêm cuộn ngang vào đây là mời người dùng cuộn một thứ không
+  cuộn được.
 -->
-<div
-  class="mx-auto flex w-fit max-w-full items-center gap-3 overflow-x-auto rounded-full border border-default bg-neutral-primary px-4 py-3 sm:overflow-visible"
->
-  <!-- Cụm chữ bên trái -->
-  <div class="flex shrink-0 items-center gap-2.5">
-    <ol-icon name="mynaui:fire" [size]="32" class="text-fg-warning" />
+<div class="p-3">
+  <!-- Cụm chữ trên cùng -->
+  <div class="flex items-center gap-2.5">
+    <ol-icon name="mynaui:fire" [size]="32" class="shrink-0 text-fg-warning" />
 
     <div class="min-w-0">
       <p class="text-sm font-semibold text-heading">Chuỗi {{ streakCount() }} ngày</p>
@@ -22,15 +21,19 @@
   </div>
 
   <!-- Kẻ ngăn. `aria-hidden` vì thuần trang trí. -->
-  <div class="h-8 w-px shrink-0 bg-default" aria-hidden="true"></div>
+  <div class="my-3 h-px w-full bg-default" aria-hidden="true"></div>
 
   <!--
     Bảy ô.
 
     `<ul>` chứ không `<div>`: đây là một danh sách bảy mục, trình đọc màn hình
     thông báo "danh sách 7 mục" để người dùng biết độ dài trước khi nghe hết.
+
+    `justify-between` chứ không `gap-*` cố định: panel rộng cố định 288px nên
+    chia đều chỗ trống cho kết quả ổn định hơn, không phải chỉnh tay khi đổi
+    bề rộng panel.
   -->
-  <ul class="flex shrink-0 items-start gap-3 sm:gap-3.5">
+  <ul class="flex items-start justify-between">
     @for (day of days(); track day.label) {
       <li class="flex flex-col items-center gap-0.5">
         <!--
@@ -55,4 +58,12 @@
       </li>
     }
   </ul>
+
+  <!--
+    CHỖ CHỪA cho nút "Xem chi tiết" dẫn sang trang chuỗi ngày học.
+
+    Chưa thêm vì trang đó CHƯA TỒN TẠI (2026-09-25, người dùng chốt hoãn) —
+    thêm nút dẫn tới route chưa khai thì bấm ra trang trắng, và không có gì
+    báo lỗi. Khi làm trang, thêm ở đây kèm một kẻ ngăn nữa phía trên.
+  -->
 </div>

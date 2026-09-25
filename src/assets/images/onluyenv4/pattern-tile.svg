@@ -10,14 +10,37 @@
     số icon mỗi ô   6 -> 3
     ô lặp           403×460 -> 760×760  (diện tích gấp 3,1 lần)
     cỡ icon         1,0 -> 1,7-1,9 lần
-    độ đậm          opacity 0,07 -> 0,04 (đặt ở CSS, không ở đây)
+    độ đậm          opacity 0,07 -> 0,06 (đặt ở CSS, không ở đây)
+
+  ## Phần trừ của transform KHÁC NHAU cho từng icon (sửa 2026-09-25)
+
+  Ba icon được vẽ trong ba hệ toạ độ dọc khác nhau — đọc path data thấy rõ:
+
+    icon A  y  34.. 97
+    icon B  y 363..426
+    icon C  y 145..214
+
+  Bản trước dùng chung `translate(-40 -60)` cho cả ba, tức chỉ đúng với icon
+  A. Hậu quả đo được bằng cách vẽ SVG lên canvas 760×760 rồi quét độ trong
+  suốt: **khai 3 icon nhưng chỉ vẽ ra 2** — icon B nằm trọn ở y 813..925,
+  hoàn toàn NGOÀI viewBox nên không bao giờ hiện; icon C tràn đáy 59px nên bị
+  cắt ngang.
+
+  Nay mỗi nhóm trừ đúng TÂM HÌNH HỌC của chính nó, để `translate(Tx Ty)` đặt
+  tâm icon vào đúng điểm mong muốn:
+
+    A  trừ (-55,1 -65,2)  tâm (70, 90)   bbox 121×121  x   9..131 · y  30..150
+    B  trừ (-90,7 -394,5) tâm (470, 300) bbox 122×116  x 409..531 · y 242..358
+    C  trừ (-97,3 -179,8) tâm (210, 520) bbox 155×143  x 133..287 · y 449..591
+
+  Ba icon vẫn rải lệch nhau nên khi lặp không thành hàng lối.
 
   Độ đậm để ở CSS (`app-shell.component.css`) chứ không ghim vào file này:
   chỉnh một số ở một chỗ dễ hơn sửa 12 thuộc tính `stroke-opacity` rải rác.
   Nét cũng mảnh đi (5,2 -> 4) vì icon phóng to thì nét dày lên theo.
 -->
 <g stroke="#2684FC" fill="none">
-  <g transform="translate(70 90) scale(1.8) translate(-40 -60)">
+  <g transform="translate(70 90) scale(1.8) translate(-55.1 -65.2)">
 <g>
 <path d="M56.4319 71.5774C59.9433 70.831 62.1848 67.3794 61.4384 63.868C60.6921 60.3566 57.2405 58.1151 53.7291 58.8615C50.2176 59.6078 47.9761 63.0594 48.7225 66.5709C49.4689 70.0823 52.9205 72.3238 56.4319 71.5774Z" stroke="#2684FC" stroke-opacity="1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M57.7837 77.9354C74.4629 74.3901 86.7739 65.823 85.2812 58.8002C83.7885 51.7774 69.0572 48.9583 52.378 52.5036C35.6989 56.0488 23.3878 64.616 24.8806 71.6388C26.3733 78.6616 41.1046 81.4807 57.7837 77.9354Z" stroke="#2684FC" stroke-opacity="1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -25,7 +48,7 @@
 <path d="M42.717 61.2025C37.4477 77.4197 38.7115 92.3649 45.5398 94.5836C52.3681 96.8022 62.1752 85.4541 67.4445 69.2369C72.7137 53.0197 71.4499 38.0745 64.6216 35.8558C57.7933 33.6372 47.9863 44.9853 42.717 61.2025Z" stroke="#2684FC" stroke-opacity="1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
   </g>
-  <g transform="translate(470 300) scale(1.7) translate(-40 -60)">
+  <g transform="translate(470 300) scale(1.7) translate(-90.7 -394.5)">
 <g>
 <path d="M96.6794 365.133C88.7662 363.16 80.3934 364.412 73.4028 368.612C66.4123 372.812 61.3766 379.618 59.4037 387.531C57.4307 395.444 58.682 403.817 62.8824 410.807C67.0827 417.798 73.888 422.834 81.8012 424.807C86.1109 425.881 89.1754 423.476 90.002 420.161C90.4153 418.503 90.0829 417.012 89.3363 415.769C88.6724 414.195 88.34 412.704 88.7532 411.046C89.5798 407.731 92.8932 405.74 96.5399 406.65L100.187 407.559C104.469 408.63 109.001 408.002 112.831 405.806C116.661 403.61 119.491 400.016 120.73 395.779C123.954 382.85 113.255 369.266 96.6794 365.133Z" stroke="#2684FC" stroke-opacity="1" stroke-width="5.46667" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M74.9033 393.156C76.7342 393.613 78.5885 392.498 79.045 390.668C79.5015 388.837 78.3873 386.982 76.5564 386.526C74.7255 386.069 72.8711 387.183 72.4146 389.014C71.9581 390.845 73.0723 392.7 74.9033 393.156Z" stroke="#2684FC" stroke-opacity="1" stroke-width="5.46667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,7 +56,7 @@
 <path d="M103.159 389.989C104.99 390.446 106.844 389.331 107.301 387.501C107.757 385.67 106.643 383.815 104.812 383.359C102.981 382.902 101.127 384.016 100.671 385.847C100.214 387.678 101.328 389.533 103.159 389.989Z" stroke="#2684FC" stroke-opacity="1" stroke-width="5.46667" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
   </g>
-  <g transform="translate(210 520) scale(1.9) translate(-40 -60)">
+  <g transform="translate(210 520) scale(1.9) translate(-97.3 -179.8)">
 <g>
 <path d="M101.562 162.123C95.4449 153.59 86.128 147.969 72.7384 145.455L59.7714 197.463C73.161 199.976 82.4779 205.597 88.5952 214.131C98.0027 209.468 108.868 208.879 121.87 212.946L134.837 160.938C121.835 156.871 110.97 157.46 101.562 162.123Z" stroke="#2684FC" stroke-opacity="1" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M101.562 162.123L88.5955 214.131" stroke="#2684FC" stroke-opacity="1" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>

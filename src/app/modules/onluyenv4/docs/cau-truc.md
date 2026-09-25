@@ -242,14 +242,14 @@ Bản cũ (bảng số liệu) đã thay hẳn bằng thiết kế Figma
 `OckDRYqRuFcR2w0itFWLS6` node `286:29087`. Sáu khối, mỗi khối một component
 trong `features/dashboard/components/`:
 
-| khối                    | component                 | dữ liệu                                        |
-| ----------------------- | ------------------------- | ---------------------------------------------- |
-| Hero + 3 số liệu        | `home-hero/`              | `getPracticeReport()` sẵn có                   |
-| Chuỗi ngày học          | `streak-bar/`             | mock + endpoint đề nghị (`api-contract.md` 4b) |
-| 6 thẻ Gợi ý khám phá    | `explore-grid/`           | ghim hằng số — menu tính năng cố định          |
-| Bài kiểm tra thịnh hành | `trending-tests/`         | mock + endpoint đề nghị (mục 4c)               |
-| Ô truy cập theo ID      | trong `app-shell`         | chưa có endpoint tra ID                        |
-| Hoạ tiết nền            | `app-shell.component.css` | một ô lặp SVG 10 KB                            |
+| khối                    | component                            | dữ liệu                                                                                     |
+| ----------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Hero + 3 số liệu        | `home-hero/`                         | `getPracticeReport()` sẵn có                                                                |
+| Chuỗi ngày học          | **ở HEADER** — `layout/streak-menu/` | mock + endpoint đề nghị (`api-contract.md` 4b), service ở `core/services/streak.service.ts` |
+| 6 thẻ Gợi ý khám phá    | `explore-grid/`                      | ghim hằng số — menu tính năng cố định                                                       |
+| Bài kiểm tra thịnh hành | `trending-tests/`                    | mock + endpoint đề nghị (mục 4c)                                                            |
+| Ô truy cập theo ID      | trong `app-shell`                    | chưa có endpoint tra ID                                                                     |
+| Hoạ tiết nền            | `app-shell.component.css`            | một ô lặp SVG 10 KB                                                                         |
 
 Ảnh ở `src/assets/images/onluyenv4/`. Mascot là SVG (vector thuần, 11 KB);
 nền hero là PNG (81 KB) vì bản SVG nặng 342 KB mà **54% là ảnh raster nhúng**

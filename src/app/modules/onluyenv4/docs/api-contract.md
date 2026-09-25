@@ -362,6 +362,11 @@ nào hiện có trả dữ liệu này.
 
 Tạm thời dùng dữ liệu giả ở `data/dashboard/streak.data.ts`.
 
+Từ 2026-09-25 dữ liệu này do `core/services/streak.service.ts` giữ, không còn
+`DashboardService`: chuỗi ngày học đã chuyển lên HEADER nên nó theo người dùng
+suốt phiên, mọi màn đều thấy. Service nạp **một lần** cho cả phiên (`load()`),
+gọi `reload()` khi cần làm mới sau một hoạt động học.
+
 ---
 
 ## 4c. Thiếu hẳn: bài kiểm tra thịnh hành
@@ -374,14 +379,14 @@ endpoint nào hiện có trả danh sách này.
 > Đề xuất `GET /school-online/exam/trending?limit=10`, trả mảng trần đã sắp
 > theo `attemptCount` giảm dần:
 >
-> | trường         | kiểu   | ghi chú                                      |
-> | -------------- | ------ | -------------------------------------------- |
-> | `id`           | string |                                              |
-> | `title`        | string |                                              |
-> | `duration`     | number | **giây**, không phải phút — xem lưu ý dưới   |
+> | trường         | kiểu   | ghi chú                                       |
+> | -------------- | ------ | --------------------------------------------- |
+> | `id`           | string |                                               |
+> | `title`        | string |                                               |
+> | `duration`     | number | **giây**, không phải phút — xem lưu ý dưới    |
 > | `thumbnail`    | string | rỗng nếu chưa có ảnh; giao diện hiện gradient |
-> | `subjectName`  | string | tên môn hiển thị, dùng cho bộ lọc            |
-> | `attemptCount` | number | số lượt làm — cơ sở xếp hạng                 |
+> | `subjectName`  | string | tên môn hiển thị, dùng cho bộ lọc             |
+> | `attemptCount` | number | số lượt làm — cơ sở xếp hạng                  |
 >
 > **`duration` tính bằng GIÂY** cho khớp `PracticeReport.totalTimePractice` và
 > mọi trường thời lượng khác của hệ thống. Trả bằng phút thì một ngày nào đó

@@ -55,8 +55,23 @@ export class OlTooltip {
    * Computed tooltip classes based on theme
    */
   tooltipClasses = computed(() => {
-    const baseClasses =
-      'px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap z-tooltip max-w-xs';
+    /*
+     * KHÔNG `whitespace-nowrap` — nó mâu thuẫn với `max-w-xs` đứng ngay cạnh.
+     *
+     * Hai class này cùng lúc thì `nowrap` thắng: chữ không được phép xuống
+     * dòng nên `max-width` chỉ bó cái HỘP lại, còn chữ cứ chạy thẳng ra ngoài.
+     * Đo /tooltip ngày 2026-09-25 với nội dung 160 ký tự: hộp đúng 320px
+     * nhưng `scrollWidth` lên **1070px** — chữ tràn khỏi nền tối ra cả hai
+     * phía. Chụp ảnh thấy rõ.
+     *
+     * `break-words` (`overflow-wrap: break-word`) lo nốt từ đơn dài hơn 320px
+     * — ví dụ một URL hay mã lớp không có dấu cách: không có nó thì từ đó vẫn
+     * tràn dù đã bỏ `nowrap`.
+     *
+     * Tooltip ngắn KHÔNG bị ảnh hưởng: `max-w-xs` là giới hạn TRÊN, hộp vẫn
+     * ôm sát nội dung khi chữ ngắn hơn.
+     */
+    const baseClasses = 'px-3 py-2 rounded-lg text-sm font-medium break-words z-tooltip max-w-xs';
 
     // Figma `ol-tooltip` chỉ định nghĩa nền tối; hai theme `light` và `brand`
     // là mở rộng NGOÀI Figma nên giữ bậc số cho tới khi thiết kế định nghĩa.

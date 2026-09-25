@@ -92,53 +92,68 @@ describe('HomeHeroComponent', () => {
   });
 
   /**
-   * Ngưỡng responsive đo được, không chọn bừa.
+   * Ngưỡng đo theo BỀ NGANG CHÍNH HERO (`@container`), không theo cửa sổ.
    *
-   * `lg` (1024px) chứ không `sm`: `AppShell` cho sidebar hiện từ `md` (768px),
-   * nên ở 768px cột nội dung chỉ còn ~434px và chia hai cột làm chữ vỡ từng từ.
-   * Ba số liệu còn cao hơn nữa (`xl`) vì ở 1024px chúng vẫn vỡ dòng.
+   * Breakpoint viewport SAI ở đây: `AppShell` cho sidebar hiện từ 768px nên
+   * hero hẹp đi ~334px. Đo 2026-09-24: cửa sổ 768 -> hero 434, cửa sổ 1024 ->
+   * hero 690, cửa sổ 1200 -> hero 866. Dùng `sm:`/`lg:` thì 768px kích hoạt
+   * luật của "640px trở lên" trong khi hero chỉ còn 434px — cả ba nhãn vỡ
+   * 2 dòng.
    */
-  it('ngưỡng chia cột là lg, ngưỡng xếp ngang số liệu là xl', () => {
-    // Hai bản mascot loại trừ nhau ở ngưỡng `lg`: bản trong luồng ẩn đi, bản
-    // trong khung tỷ lệ hiện ra. Đó là lúc bố cục thành hai cột.
+  it('ngưỡng đo theo bề ngang hero, không theo cửa sổ', () => {
     // Thứ tự trong DOM: bản khung-tỷ-lệ khai TRƯỚC (nó nằm trong khối nền ở
     // đầu template), bản đặt-tuyệt-đối khai sau cùng.
     const [inStage, floating] = [...el.querySelectorAll('.mascot')];
-    expect(floating.className).toContain('sm:hidden');
-    expect(inStage.className).toContain('lg:block');
+    expect(floating.className).toContain('@[600px]:hidden');
+    expect(inStage.className).toContain('@[1000px]:block');
 
-    // Ba số liệu dùng LƯỚI 3 cột từ `sm`, không phải đổi chiều flex. Xếp dọc
-    // tới tận `xl` làm hero cao 575px ở 768px — đo được, đã sửa.
+    // Ba số liệu dùng LƯỚI 3 cột từ 600px, không phải đổi chiều flex. Xếp dọc
+    // tới tận 1024px làm hero cao 575px ở 768px — đo được, đã sửa.
     const stats = el.querySelector('.enter-4');
     expect(stats?.className).toContain('grid');
-    expect(stats?.className).toContain('sm:grid-cols-3');
+    expect(stats?.className).toContain('@[600px]:grid-cols-3');
+
+    // ĐỐI CHỨNG: không còn breakpoint viewport nào sót lại trong hero.
+    const conViewport = [...el.querySelectorAll('[class]')]
+      .flatMap((x) => [...x.classList])
+      .filter((c) => /^(sm|md|lg|xl|2xl):/.test(c));
+    expect(conViewport).toEqual([]);
   });
 
   /**
-   * Đúng MỘT bản mascot hiện ở mỗi bề ngang.
+   * Hai bản mascot KHÔNG BAO GIỜ cùng hiện — nhưng cũng không phải lúc nào
+   * cũng có đúng một bản.
    *
-   * Hai bản cùng hiện thì màn rộng có hai con mèo; cả hai cùng ẩn thì hero
-   * trống. Class loại trừ nhau (`lg:hidden` / `lg:block`) là thứ bảo đảm
-   * điều đó — ca này khoá chính cặp class ấy, vì jsdom không tính media query.
+   * BA DẢI, đo 2026-09-24 ở 8 bề rộng cửa sổ:
+   *
+   *   hero  < 600px   bản đặt-tuyệt-đối
+   *   hero  600-999px KHÔNG bản nào — CỐ Ý: ba số liệu đã xếp ngang và chiếm
+   *                   trọn bề ngang, mèo đặt vào là chen giữa chữ
+   *   hero >= 1000px  bản trong khung tỷ lệ
+   *
+   * Dải giữa rơi vào cửa sổ 1024-1200px, tức dải màn hình phổ biến — đừng
+   * tưởng "mất mèo" là lỗi khi nhìn thấy nó trống.
+   *
+   * Ca này khoá cặp class, vì jsdom không tính container query.
    */
-  it('hai bản mascot loại trừ nhau, không bao giờ cùng hiện', () => {
+  it('hai bản mascot không bao giờ cùng hiện', () => {
     const all = [...el.querySelectorAll('.mascot')];
     expect(all.length).toBe(2);
     const [inStage, floating] = all;
 
-    // Bản đặt-tuyệt-đối: chỉ hiện DƯỚI `sm` (640px).
+    // Bản đặt-tuyệt-đối: chỉ hiện khi hero HẸP HƠN 600px.
     expect(floating.className).toContain('block');
-    expect(floating.className).toContain('sm:hidden');
+    expect(floating.className).toContain('@[600px]:hidden');
     // Nó thò ra ngoài khung để không chiếm chiều cao — đo ở 390px: hero từ
     // 454px xuống 322px sau khi rời khỏi luồng.
     expect(floating.className).toContain('absolute');
 
-    // Bản trong khung tỷ lệ: ẩn mặc định, hiện từ `lg`.
+    // Bản trong khung tỷ lệ: ẩn mặc định, hiện từ 1000px.
     expect(inStage.className).toContain('hidden');
-    expect(inStage.className).toContain('lg:block');
+    expect(inStage.className).toContain('@[1000px]:block');
 
-    // Dải 640-1023px KHÔNG có mascot nào: ba số liệu xếp ngang chiếm trọn bề
-    // ngang cột, mascot chen vào là che chữ. Đã chụp 768px và thấy.
+    // Hai ngưỡng KHÔNG chồng nhau — đó là thứ bảo đảm không bao giờ hai bản
+    // cùng hiện. 600 < 1000 nên dải giữa trống, xem chú thích ở trên.
   });
 
   /**
