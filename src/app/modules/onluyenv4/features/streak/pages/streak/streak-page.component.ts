@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
-import { OlCard, OlIcon } from '@edmicro/olkit';
+import { OlCard, OlIcon, OlSkeleton } from '@edmicro/olkit';
 import { StreakService } from '../../../../core/services/streak.service';
 
 /** Một ô trong lưới lịch, đã sẵn sàng để vẽ. */
@@ -40,7 +40,7 @@ interface CalendarMonth {
 @Component({
   selector: 'app-streak-page',
   standalone: true,
-  imports: [OlCard, OlIcon],
+  imports: [OlCard, OlIcon, OlSkeleton],
   templateUrl: './streak-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -99,6 +99,34 @@ export class StreakPageComponent implements OnInit {
       return { label: `Tháng ${Number(month)}/${year}`, cells: [...fillers, ...cells] };
     });
   });
+
+  /**
+   * Số ô của khung xương một tháng: 7 nhãn thứ + 4 hàng × 7 ngày.
+   *
+   * ## Bốn hàng là con số ĐÁNH ĐỔI, không phải con số đúng
+   *
+   * Khung xương không biết trước mỗi tháng mấy hàng — đo dữ liệu thật ngày
+   * 2026-09-25 ra **1, 5, 6, 4 hàng** cho bốn tháng, vì tháng đầu và tháng
+   * cuối của quãng 90 ngày chỉ có vài ngày. Không giá trị cố định nào khớp
+   * được cả bốn.
+   *
+   * Đo ba lựa chọn (độ lệch chiều cao trang lúc dữ liệu về):
+   *
+   * | hàng | 390px | 768px | 1440px |
+   * |------|-------|-------|--------|
+   * | 4    |  56px | 101px |   90px |
+   * | 5    | 239px | 327px |    2px |
+   * | 6    | 422px | 553px |   93px |
+   *
+   * Chọn 4: lệch lớn nhất 101px, và lệch đều ở mọi bề ngang. Năm hàng gần như
+   * hoàn hảo ở 1440px nhưng đánh đổi bằng 239-327px ở màn hẹp — mà màn hẹp là
+   * nơi cuộn nhiều nhất nên cú nhảy ở đó khó chịu hơn.
+   *
+   * Muốn hết lệch thì phải để máy chủ trả sẵn số tháng và số hàng từng tháng,
+   * hoặc dựng khung xương sau khi đã biết quãng ngày — cả hai đều vượt phạm vi
+   * một khung xương.
+   */
+  protected readonly skeletonCells = Array.from({ length: 7 + 4 * 7 });
 
   /** Nhãn cột lịch. `getDay()` trả 0 cho Chủ nhật nên bảng bắt đầu bằng 'CN'. */
   protected readonly weekdayLabels = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];

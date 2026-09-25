@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon, OlSkeleton } from '@edmicro/olkit';
 
 /** Một ô số liệu trong hero: "6 bài tập cần nộp" + liên kết "Làm ngay". */
 export interface HeroStat {
@@ -45,7 +45,7 @@ export interface HeroStat {
 @Component({
   selector: 'app-home-hero',
   standalone: true,
-  imports: [RouterLink, OlIcon],
+  imports: [RouterLink, OlIcon, OlSkeleton],
   templateUrl: './home-hero.component.html',
   styleUrl: './home-hero.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,6 +62,20 @@ export class HomeHeroComponent {
 
   /** Số lịch thi trực tuyến hôm nay. */
   readonly examCount = input<number>(0);
+
+  /**
+   * Ba số liệu đang tải hay đã có.
+   *
+   * Không có cờ này thì trong ~1,5 giây đầu hero hiện "0 bài tập cần nộp" rồi
+   * nhảy sang "6 bài tập cần nộp" — đo được trên trình duyệt. Số 0 trông y hệt
+   * dữ liệu thật nên người dùng đọc phải con số SAI, tệ hơn một khung xương
+   * nói rõ "đang tải".
+   *
+   * Chỉ ba số liệu cần cờ này, KHÔNG phải cả hero: tên hiển thị lấy từ
+   * `CurrentUserService` (đã có sẵn trong cấu hình, không qua mạng) nên vẽ
+   * khung xương cho nó là bắt người dùng chờ một thứ đã sẵn sàng.
+   */
+  readonly loadingStats = input<boolean>(false);
 
   /** Thư mục ảnh — gom một hằng để đổi đường dẫn chỉ sửa một chỗ. */
   protected readonly assetBase = 'assets/images/onluyenv4/';

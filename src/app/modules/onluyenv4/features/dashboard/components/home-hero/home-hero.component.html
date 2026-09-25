@@ -307,13 +307,46 @@
             nhãn dài nhất cần ~139px.
           -->
           <div class="min-w-0 @[600px]:ps-3 @[600px]:first:ps-0">
-            <p
-              class="text-sm font-semibold @[600px]:text-base"
-              [class.hero-title]="stat.count > 0"
-              [class.hero-muted]="stat.count === 0"
-            >
-              {{ stat.count }} {{ stat.label }}
-            </p>
+            @if (loadingStats()) {
+              <!--
+                Khung xương thay cho số liệu khi chưa có dữ liệu.
+
+                Không có nó thì hero hiện "0 bài tập cần nộp" suốt ~1,5 giây rồi
+                nhảy sang số thật — đo được. Số 0 trông y hệt dữ liệu thật nên
+                người dùng đọc phải con số SAI.
+
+                Bề rộng đặt theo phần trăm chứ không px cố định: ba cột co giãn
+                theo bề ngang hero, khung xương rộng cứng sẽ tràn ở màn hẹp.
+
+                Chiều cao ĐẶT BẰNG PX theo số đo thật, không dùng `rem` hay
+                class `h-*`: đo được dòng chữ cao 20px và liên kết 24px. Bản đầu
+                đặt `height="1.25rem"` kèm `class="@[600px]:h-6"` — class đè lên
+                `height` và khung xương thành 26px, khiến hero cao hơn 36px lúc
+                tải rồi TỤT XUỐNG khi dữ liệu về. Bố cục nhảy còn khó chịu hơn
+                con số 0 giả mà khung xương này sinh ra để chữa.
+              -->
+              <ol-skeleton
+                type="custom"
+                width="80%"
+                height="20px"
+                rounded="sm"
+                class="flex [&>div]:!h-5 @[600px]:[&>div]:!h-6"
+              />
+              <ol-skeleton
+                type="custom"
+                width="50%"
+                height="16px"
+                rounded="sm"
+                class="mt-2 flex"
+              />
+            } @else {
+              <p
+                class="text-sm font-semibold @[600px]:text-base"
+                [class.hero-title]="stat.count > 0"
+                [class.hero-muted]="stat.count === 0"
+              >
+                {{ stat.count }} {{ stat.label }}
+              </p>
 
             <!--
             Mục có việc thì bấm được, mục rỗng thì không.
@@ -342,6 +375,7 @@
                 {{ stat.action }}
                 <ol-icon name="arrow-right" size="xs" />
               </span>
+            }
             }
           </div>
         }

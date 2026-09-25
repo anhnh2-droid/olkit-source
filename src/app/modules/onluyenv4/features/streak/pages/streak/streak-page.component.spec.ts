@@ -37,7 +37,7 @@ describe('StreakPageComponent', () => {
   it('vẽ được ba tiêu đề phần', async () => {
     await render();
     expect(el.textContent).toContain('Tuần này');
-    expect(el.textContent).toContain('Ba tháng gần nhất');
+    expect(el.textContent).toContain('90 ngày gần nhất');
     expect(el.textContent).toContain('Kỷ lục');
   });
 
