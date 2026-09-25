@@ -213,6 +213,86 @@
   </app-doc-example>
 </div>
 
+<!-- Phân trang đầy đủ: sự kiện + ba cờ hiển thị -->
+<app-doc-example
+  title="Phân trang nối bảng dữ liệu — sự kiện và ba cờ hiển thị"
+  description="Một thanh phân trang không bắt (pageChange) thì vô dụng: bấm số trang mà bảng không đổi. Ba cờ showInfo / showSizeChanger / showQuickJumper LOẠI TRỪ nhau — mỗi cờ chọn một kiểu thanh khác nhau, bật cùng lúc thì chỉ cái ưu tiên cao nhất sống. Mỗi thanh giữ trang RIÊNG — dùng chung một signal thì thanh khởi tạo sau ghi đè giá trị của thanh trước, và bảng đứng yên dù nút trang đã sáng."
+  [htmlCode]="wiredHtml"
+  [tsCode]="wiredTs"
+>
+  <div class="space-y-4">
+    <!-- Bảng giả lập để thấy phân trang thật sự đổi dữ liệu -->
+    <div class="overflow-hidden rounded-lg border border-default">
+      <table class="w-full text-sm">
+        <thead class="bg-neutral-secondary">
+          <tr>
+            <th scope="col" class="px-3 py-2 text-start font-semibold text-heading">#</th>
+            <th scope="col" class="px-3 py-2 text-start font-semibold text-heading">Học sinh</th>
+            <th scope="col" class="px-3 py-2 text-start font-semibold text-heading">Điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (hs of pagedStudents(); track hs.id) {
+            <tr class="border-t border-default-subtle">
+              <td class="px-3 py-2 text-body-subtle">{{ hs.id }}</td>
+              <td class="px-3 py-2 text-body">{{ hs.name }}</td>
+              <td class="px-3 py-2 font-medium text-heading">{{ hs.score }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!--
+      BA CỜ LOẠI TRỪ NHAU, không cộng dồn.
+
+      `resolvedType` xét theo thứ tự `showQuickJumper` → `showSizeChanger` →
+      `showInfo` rồi trả về MỘT kiểu. Bật cả ba thì chỉ `with-input` sống, hai
+      cái kia im lặng không có tác dụng — đo được: thanh chỉ còn "Đi tới trang
+      / Đi", mất cả dãy số trang. Nên mỗi cờ một thanh riêng.
+    -->
+    <ol-pagination
+      [total]="allStudents.length"
+      [(pageIndex)]="wiredPage"
+      [(pageSize)]="wiredSize"
+      [showInfo]="true"
+      (pageChange)="lastPageEvent.set($event)"
+    />
+
+    <p class="text-xs text-body-subtle">
+      Lần bắn `(pageChange)` gần nhất: trang
+      <span class="font-mono font-semibold text-fg-brand">{{ lastPageEvent() }}</span>
+      — bảng trên đổi theo `[(pageIndex)]` hai chiều, còn `(pageChange)` dùng khi
+      cần chạy thêm việc gì đó, ví dụ gọi API tải trang mới.
+    </p>
+  </div>
+
+  <div class="mt-6 space-y-4 border-t border-default-subtle pt-4">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        showSizeChanger — đổi số dòng mỗi trang
+      </p>
+      <ol-pagination
+        [total]="allStudents.length"
+        [(pageIndex)]="sizeChangerPage"
+        [(pageSize)]="wiredSize"
+        [showSizeChanger]="true"
+      />
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        showQuickJumper — nhảy thẳng tới trang bất kỳ
+      </p>
+      <ol-pagination
+        [total]="allStudents.length"
+        [(pageIndex)]="jumperPage"
+        [showQuickJumper]="true"
+      />
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

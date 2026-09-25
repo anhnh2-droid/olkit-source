@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -33,6 +33,67 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginationDocComponent {
+  // ── Phân trang nối bảng dữ liệu ──────────────────────────────────
+  /** 47 bản ghi — số LẺ để trang cuối không đầy, lộ lỗi tính trang. */
+  readonly allStudents = Array.from({ length: 47 }, (_, i) => ({
+    id: i + 1,
+    name: `Học sinh ${String(i + 1).padStart(2, '0')}`,
+    score: 5 + ((i * 7) % 51) / 10,
+  }));
+
+  readonly wiredPage = signal<number>(1);
+  readonly wiredSize = signal<number>(10);
+  readonly lastPageEvent = signal<number>(1);
+
+  /**
+   * Hai thanh minh hoạ cờ giữ trang RIÊNG.
+   *
+   * Dùng chung `wiredPage` thì thanh khởi tạo sau ghi đè giá trị của thanh
+   * trước — đo được: nút "3" sáng sẵn từ lúc tải trang trong khi bảng vẫn hiện
+   * dòng 1, và bấm gì cũng không đổi.
+   */
+  readonly sizeChangerPage = signal<number>(1);
+  readonly jumperPage = signal<number>(1);
+
+  /**
+   * Lát dữ liệu của trang hiện tại.
+   *
+   * `pageIndex` đếm từ **1**, không phải 0 — trừ một trước khi nhân. Quên chỗ
+   * này thì trang 1 hiện bản ghi 11-20 và không ai thấy mười bản ghi đầu.
+   */
+  readonly pagedStudents = computed(() => {
+    const start = (this.wiredPage() - 1) * this.wiredSize();
+    return this.allStudents.slice(start, start + this.wiredSize());
+  });
+
+  readonly wiredHtml = `<table>
+  @for (hs of pagedStudents(); track hs.id) {
+    <tr><td>{{ hs.id }}</td><td>{{ hs.name }}</td><td>{{ hs.score }}</td></tr>
+  }
+</table>
+
+<ol-pagination
+  [total]="allStudents.length"
+  [(pageIndex)]="page"
+  [(pageSize)]="size"
+  [showInfo]="true"
+  (pageChange)="page.set($event)"
+/>
+
+<!-- Ba cờ LOẠI TRỪ nhau: bật cả ba thì chỉ showQuickJumper sống. -->
+<ol-pagination [total]="47" [(pageIndex)]="page" [showSizeChanger]="true" />
+<ol-pagination [total]="47" [(pageIndex)]="page" [showQuickJumper]="true" />`;
+
+  readonly wiredTs = `readonly page = signal(1);
+readonly size = signal(10);
+
+// \`pageIndex\` đếm từ 1, không phải 0 — trừ một trước khi nhân.
+// Quên chỗ này thì trang 1 hiện bản ghi 11-20.
+readonly pagedStudents = computed(() => {
+  const start = (this.page() - 1) * this.size();
+  return this.allStudents.slice(start, start + this.size());
+});`;
+
   /**
    * Chỉ đưa `type` vào playground. `variant` là **bí danh dự phòng**:
    * `effectiveType()` lấy `type` trước, chỉ rơi về `variant` khi `type` là
