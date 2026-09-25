@@ -186,7 +186,53 @@
   </div>
 </app-doc-example>
 
-<!-- 5. API -->
+<!-- 5. Ngăn kéo bắt buộc hoàn tất -->
+<app-doc-example
+  title="5. Ngăn kéo bắt buộc hoàn tất — closeOnBackdrop, showClose, (closed)"
+  description="Mặc định ngăn kéo đóng được bằng BA cách, và mỗi cách một cờ RIÊNG: closeOnBackdrop (bấm nền mờ), closeOnEscape (phím Escape), showClose (nút ×). Tắt closeOnBackdrop không tắt Escape — đo được: bấm nền thì đứng yên nhưng nhấn Escape vẫn đóng. Với việc dở dang nguy hiểm phải tắt cả ba. (closed) bắn dù đóng bằng cách nào, nên dùng để dọn nháp."
+  [htmlCode]="forceHtml"
+  [tsCode]="forceTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="forceOpen.set(true)">Nộp bài kiểm tra</ol-button>
+    <span class="text-xs text-body-subtle">
+      Số lần ngăn kéo đóng: <span class="font-mono">{{ drawerClosed() }}</span>
+    </span>
+  </div>
+
+  <ol-drawer
+    #forceDrawer
+    [(isOpen)]="forceOpen"
+    placement="right"
+    size="base"
+    ariaLabel="Nộp bài kiểm tra"
+    [closeOnBackdrop]="false"
+    [closeOnEscape]="false"
+    [showClose]="false"
+    (closed)="drawerClosed.set(drawerClosed() + 1)"
+  >
+    <ol-drawer-header heading="Nộp bài kiểm tra" helperText="Kiểm lại trước khi nộp" (closeClick)="forceDrawer.close()" />
+
+    <div class="flex-1 space-y-2 py-4 text-sm text-body">
+      <p>Bấm ra ngoài hay nhấn Escape đều KHÔNG đóng — phải chọn một nút bên dưới.</p>
+      <p class="text-body-subtle">
+        Cần CẢ BA cờ: `closeOnBackdrop=false`, `closeOnEscape=false`, `showClose=false`.
+      </p>
+      <p class="text-body-subtle">
+        Nút dưới gọi `drawer.close()` chứ không `isOpen.set(false)` — ghi thẳng vào
+        signal thì ngăn kéo vẫn đóng nhưng `(closed)` KHÔNG bắn, và phần dọn nháp
+        không chạy.
+      </p>
+    </div>
+
+    <ol-drawer-footer layout="two-buttons">
+      <ol-button color="tertiary" (btnClick)="forceDrawer.close()">Để sau</ol-button>
+      <ol-button color="brand" (btnClick)="forceDrawer.close()">Nộp bài</ol-button>
+    </ol-drawer-footer>
+  </ol-drawer>
+</app-doc-example>
+
+<!-- 6. API -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>

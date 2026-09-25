@@ -40,6 +40,41 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DrawerDocComponent {
+  // ── 5. Ngăn kéo bắt buộc hoàn tất ────────────────────────────────
+  readonly forceOpen = signal<boolean>(false);
+  readonly drawerClosed = signal<number>(0);
+
+  readonly forceHtml = `<!-- Ba lối thoát, BA CỜ RIÊNG — tắt một cái không tắt cái kia.
+     Tắt mỗi closeOnBackdrop thì Escape vẫn đóng được. -->
+<ol-drawer
+  #nganKeo
+  [(isOpen)]="moNganKeo"
+  placement="right"
+  [closeOnBackdrop]="false"
+  [closeOnEscape]="false"
+  [showClose]="false"
+  (closed)="donNhap()"
+>
+  <ol-drawer-header heading="Nộp bài kiểm tra" (closeClick)="nganKeo.close()" />
+
+  <div class="flex-1 py-4">Nội dung…</div>
+
+  <ol-drawer-footer layout="two-buttons">
+    <!-- close() chứ KHÔNG isOpen.set(false): ghi thẳng vào signal thì (closed)
+         không bắn và phần dọn nháp không chạy. -->
+    <ol-button color="tertiary" (btnClick)="nganKeo.close()">Để sau</ol-button>
+    <ol-button color="brand" (btnClick)="nopBai()">Nộp bài</ol-button>
+  </ol-drawer-footer>
+</ol-drawer>`;
+
+  readonly forceTs = `// (closed) bắn dù đóng bằng cách nào — nút, Escape, hay code gọi
+// isOpen.set(false). Nên đây là chỗ duy nhất cần dọn nháp, không phải
+// rải logic dọn vào từng nút.
+donNhap(): void {
+  this.nhapDo.set(null);
+  this.loiHienTai.set('');
+}`;
+
   /** Như modal: `isOpen` trong playground vì drawer là lớp phủ, không thu nhỏ được. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
