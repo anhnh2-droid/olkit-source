@@ -242,6 +242,50 @@ test.describe('2. Kiểm thử Điều hướng Bàn phím & Bẫy tiêu điểm
     expect(sau.panelDong).toBe(true);
     expect(sau.veNut).toBe(true);
   });
+
+  /**
+   * `ol-popover` treo panel ra `<body>` y như dropdown nên dính cùng lỗi.
+   *
+   * Chưa lộ ra ở đâu vì popover thường chỉ chứa chữ — đo 2026-09-25: cả 24 mẫu
+   * trên trang tài liệu đều 0 phần tử nhận tiêu điểm. Nhưng hễ ai đặt một nút
+   * vào trong, nó hỏng ngay và hỏng lặng lẽ. Mẫu "Xoá bài kiểm tra" thêm vào
+   * trang chính là để có chỗ đo.
+   */
+  test('Tab đi vào popover có nội dung tương tác, hết mục thì ra', async ({ page }) => {
+    await page.goto('/popover', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1000);
+
+    const trigger = page.getByRole('button', { name: 'Xoá bài kiểm tra' }).first();
+    await expect(trigger).toBeVisible();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+
+    const soMuc = await page.evaluate(() => {
+      const panel = document.querySelector('.ol-overlay-container > *');
+      return panel?.querySelectorAll('button:not([disabled]), a[href]').length ?? 0;
+    });
+    expect(soMuc).toBe(2); // đối chứng: Huỷ + Xoá, khác đi thì phép đo dưới vô nghĩa
+
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(200);
+    expect(
+      await page.evaluate(() => !!document.activeElement?.closest('.ol-overlay-container')),
+    ).toBe(true);
+
+    // đi nốt các mục rồi thoát
+    for (let i = 0; i < soMuc; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(150);
+    }
+
+    const sau = await page.evaluate(() => ({
+      trongPanel: !!document.activeElement?.closest('.ol-overlay-container'),
+      panelConMo: !!document.querySelector('.ol-overlay-container > *'),
+    }));
+    expect(sau.trongPanel).toBe(false);
+    expect(sau.panelConMo).toBe(false);
+  });
 });
 
 test.describe('3. Kiểm thử Lớp cách ly bảo vệ (isolation.css)', () => {
