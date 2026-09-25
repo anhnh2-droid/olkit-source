@@ -22,6 +22,8 @@ import {
 } from '@edmicro/olkit';
 import { CurrentUserService } from '../core/services/current-user.service';
 import { DialogService } from '../core/services/dialog.service';
+import { StreakService } from '../core/services/streak.service';
+import { StreakMenuComponent } from './streak-menu/streak-menu.component';
 import { LoadingService } from '../core/services/loading.service';
 import { NotifyService } from '../core/services/notify.service';
 import { NOTIFICATIONS } from '../data/dashboard/notifications.data';
@@ -62,6 +64,7 @@ import type { NotificationItem } from '../data/api.types';
     OlProgressBarTop,
     OlLoadingOverlay,
     OlAlertDialog,
+    StreakMenuComponent,
   ],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.css',
@@ -75,6 +78,17 @@ export class AppShellComponent {
   private readonly dialog = inject(DialogService);
   private readonly notify = inject(NotifyService);
   readonly loading = inject(LoadingService);
+
+  /**
+   * Chuỗi ngày học — ở `core/` chứ không `features/dashboard/`.
+   *
+   * Nó hiện ở HEADER nên đi theo người dùng suốt phiên, mọi màn đều thấy.
+   * Khung gọi vào `features/` là ngược tầng; xem chú thích trong chính service.
+   */
+  private readonly streakService = inject(StreakService);
+
+  protected readonly streakCount = this.streakService.streakCount;
+  protected readonly streakDays = this.streakService.days;
 
   readonly collapsed = signal<boolean>(false);
 
@@ -246,6 +260,9 @@ export class AppShellComponent {
   }
 
   constructor() {
+    // Nạp MỘT LẦN cho cả phiên — service tự chặn gọi lại.
+    this.streakService.load();
+
     if (this.narrowScreen) {
       if (this.narrowScreen.matches) this.collapsed.set(true);
 

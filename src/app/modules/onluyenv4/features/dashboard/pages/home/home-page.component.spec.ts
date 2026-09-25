@@ -45,28 +45,24 @@ describe('HomePageComponent', () => {
   });
 
   /** Đối chứng dương: khối này đỏ thì mọi khẳng định bên dưới vô nghĩa. */
-  it('dựng được, hai khối có khung xương bắt đầu ở trạng thái đang tải', () => {
+  it('dựng được, khối bài kiểm tra bắt đầu ở trạng thái đang tải', () => {
     expect(component).toBeTruthy();
-    expect(component.loadingStreak()).toBe(true);
     expect(component.loadingTrending()).toBe(true);
   });
 
   it('dữ liệu chưa về thì chưa có gì để hiện — khung xương phải kịp vẽ', async () => {
     await wait(50);
-    expect(component.streak()).toBeNull();
     expect(component.trendingTests().length).toBe(0);
-    expect(component.loadingStreak()).toBe(true);
+    expect(component.loadingTrending()).toBe(true);
   });
 
-  it('sau độ trễ, cả ba khối đều có dữ liệu', async () => {
+  it('sau độ trễ, cả hai khối đều có dữ liệu', async () => {
     fixture.detectChanges();
     await wait(700);
 
-    expect(component.streak()).not.toBeNull();
     expect(component.trendingTests().length).toBeGreaterThan(0);
     expect(component.assignments().length).toBeGreaterThan(0);
 
-    expect(component.loadingStreak()).toBe(false);
     expect(component.loadingTrending()).toBe(false);
   });
 
@@ -87,47 +83,6 @@ describe('HomePageComponent', () => {
         expect(item.status).not.toBe(AssignmentStatus.Done);
         expect(item.status).not.toBe(AssignmentStatus.NotOpen);
       }
-    });
-  });
-
-  describe('chuỗi ngày học — đổi ngày sang nhãn thứ', () => {
-    it('trả đúng bảy ngày, đúng một ngày là hôm nay', async () => {
-      fixture.detectChanges();
-      await wait(700);
-
-      const days = component.streakDays();
-      expect(days.length).toBe(7);
-
-      const today = days.filter((d) => d.today);
-      expect(today.length).toBe(1);
-      expect(today[0].label).toBe('Nay');
-    });
-
-    it('ngày không phải hôm nay mang nhãn thứ tiếng Việt', async () => {
-      fixture.detectChanges();
-      await wait(700);
-
-      const WEEKDAY_LABELS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-      for (const day of component.streakDays().filter((d) => !d.today)) {
-        expect(WEEKDAY_LABELS).toContain(day.label);
-      }
-    });
-
-    /**
-     * Mock có ngày nghỉ XEN GIỮA — nếu bỏ, nhánh vẽ ô "chưa học" không bao giờ
-     * chạy và lỗi ở đấy chỉ lộ khi nối API thật.
-     */
-    it('giữ nguyên trạng thái học/nghỉ của từng ngày', async () => {
-      fixture.detectChanges();
-      await wait(700);
-
-      const days = component.streakDays();
-      expect(days.some((d) => d.done)).toBe(true);
-      expect(days.some((d) => !d.done)).toBe(true);
-    });
-
-    it('chưa có dữ liệu thì trả mảng rỗng, không phải lỗi', () => {
-      expect(component.streakDays()).toEqual([]);
     });
   });
 
@@ -179,15 +134,16 @@ describe('HomePageComponent', () => {
   it('trang chỉ còn năm khối theo Figma, không còn khối của bản cũ', async () => {
     const el = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
-    // Phải CHỜ dữ liệu: `app-streak-bar` nằm trong nhánh `@else` của
-    // `loadingStreak`, trước đó chỉ có khung xương. Kiểm ngay sau
+    // Phải CHỜ dữ liệu: `app-trending-tests` nằm trong nhánh `@else` của
+    // `loadingTrending`, trước đó chỉ có khung xương. Kiểm ngay sau
     // `detectChanges` thì nó là `null` vì lý do chẳng liên quan gì tới việc
     // đang khoá.
     await wait(700);
     fixture.detectChanges();
 
     expect(el.querySelector('app-home-hero')).toBeTruthy();
-    expect(el.querySelector('app-streak-bar')).toBeTruthy();
+    // Chuỗi ngày học ĐÃ LÊN HEADER (2026-09-25) — không còn trong trang.
+    expect(el.querySelector('app-streak-bar')).toBeNull();
     expect(el.querySelector('app-explore-grid')).toBeTruthy();
     expect(el.querySelector('app-trending-tests')).toBeTruthy();
 
