@@ -129,8 +129,22 @@
     `aria-hidden` vì thuần trang trí — trình đọc màn hình không cần biết.
   -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full" aria-hidden="true">
+      <!--
+        `srcset` 1x/2x — màn thường tải bản 79 KB, màn Retina tải bản 210 KB.
+
+        Bản gốc chỉ 1023×279 trong khi ảnh hiển thị tới 3506px ở 4K; trên màn
+        `devicePixelRatio: 2` nó phóng **2,16×** nên mờ. Đo 2026-09-25: cần
+        2212 pixel thật, chỉ có 1023.
+
+        Xuất từ Figma node `286:26664` ở tỷ lệ 2 → 2045×558, 210 KB. Giữ PNG
+        chứ không WebP: dưới ngưỡng 300 KB, và `srcset` đã lo phần màn thường
+        không phải tải bản lớn. Trang hiện tải 9 ảnh / 442 KB.
+
+        `mascot-owl.svg` không cần bản @2x — vector nét ở mọi cỡ.
+      -->
       <img
         [src]="assetBase + 'hero-bg.png'"
+        [srcset]="assetBase + 'hero-bg.png 1x, ' + assetBase + 'hero-bg@2x.png 2x'"
         alt=""
         aria-hidden="true"
         class="hero-decor absolute inset-x-0 bottom-0 w-full @[1000px]:top-0 @[1000px]:h-full @[1000px]:object-cover @[1000px]:object-right-bottom"
