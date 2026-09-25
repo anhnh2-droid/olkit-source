@@ -84,6 +84,13 @@ export interface StudentScoreRecord {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableDocComponent {
+  // ── Khung xương bảng ─────────────────────────────────────────────
+  readonly loadingHeaderHtml = `<!-- Mặc định vẽ CẢ hàng tiêu đề -->
+<ol-table-loading [rows]="3" [columns]="3" />
+
+<!-- Bảng thật đã có tiêu đề riêng ở trên: tắt để khỏi hai hàng chồng nhau -->
+<ol-table-loading [rows]="3" [columns]="3" [showHeader]="false" />`;
+
   readonly searchQuery = signal<string>('');
   readonly selectedFilter = signal<string>('all');
   readonly currentPage = signal<number>(1);

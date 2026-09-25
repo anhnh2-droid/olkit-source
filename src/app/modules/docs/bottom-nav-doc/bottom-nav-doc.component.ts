@@ -32,6 +32,17 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomNavDocComponent {
+  // ── Nút hành động giữa ───────────────────────────────────────────
+  readonly centerActionHtml = `<!-- Chỉ MỘT mục bật cờ: hai nút nổi cạnh nhau thì
+     không còn cái nào nổi bật. -->
+<ol-bottom-nav>
+  <ol-bottom-nav-item icon="home" label="Trang chủ" [active]="true" />
+  <ol-bottom-nav-item icon="document" label="Bài tập" />
+  <ol-bottom-nav-item icon="add-circle" label="Tạo mới" [isCenterAction]="true" />
+  <ol-bottom-nav-item icon="chart-bar" label="Kết quả" />
+  <ol-bottom-nav-item icon="user" label="Cá nhân" />
+</ol-bottom-nav>`;
+
   readonly activeDefaultTab = signal<string>('courses');
   readonly activeBorderedTab = signal<string>('courses');
   readonly activeActionTab = signal<string>('home');

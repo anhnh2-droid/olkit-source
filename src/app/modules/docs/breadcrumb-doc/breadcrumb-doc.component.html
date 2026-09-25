@@ -339,6 +339,39 @@
   </app-doc-example>
 </div>
 
+<!-- Tắt dấu ngăn -->
+<app-doc-example
+  title="Tắt dấu ngăn — showSeparator"
+  description="Mặc định mỗi mục tự vẽ dấu ngăn phía TRƯỚC nó, nên mục đầu tiên không có. Tắt cờ này khi tự dựng dấu ngăn bằng CSS, hoặc khi một mục cần dính liền mục trước — ví dụ tên trang kèm huy hiệu trạng thái."
+  [htmlCode]="separatorFlagHtml"
+>
+  <div class="space-y-4">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Mặc định — mỗi mục một dấu ngăn
+      </p>
+      <ol-breadcrumb>
+        <ol-breadcrumb-item href="#">Lớp học</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Toán 12</ol-breadcrumb-item>
+        <ol-breadcrumb-item [active]="true">Đề kiểm tra giữa kì</ol-breadcrumb-item>
+      </ol-breadcrumb>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Mục cuối tắt dấu ngăn — dính liền mục trước
+      </p>
+      <ol-breadcrumb>
+        <ol-breadcrumb-item href="#">Lớp học</ol-breadcrumb-item>
+        <ol-breadcrumb-item href="#">Toán 12</ol-breadcrumb-item>
+        <ol-breadcrumb-item [showSeparator]="false" [active]="true">
+          <ol-badge color="success" size="sm">Đã nộp</ol-badge>
+        </ol-breadcrumb-item>
+      </ol-breadcrumb>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
