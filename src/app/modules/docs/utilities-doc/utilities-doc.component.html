@@ -241,3 +241,47 @@
     <app-doc-api-table componentName="OlEmpty (ol-empty)" [properties]="emptyApiProperties" />
   </div>
 </div>
+
+<!-- Sự kiện đóng bảng lệnh và cuộn mượt -->
+<app-doc-example
+  title="Sự kiện đóng bảng lệnh, tắt phím tắt, và cuộn mượt"
+  description="(closed) của ol-command bắn khi bảng lệnh đóng — dù bằng Escape, bấm ra ngoài, hay chọn một mục. Cờ hotkey mặc định TRUE nên ⌘K/Ctrl+K mở được ở mọi nơi; tắt khi trang đã dùng phím đó cho việc khác. ol-scroll-area có smooth để nhảy tới mục có hoạt ảnh thay vì giật một nhịp."
+  [htmlCode]="commandExtrasHtml"
+  [tsCode]="commandExtrasTs"
+>
+  <div class="space-y-5">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" (btnClick)="cmdOpen.set(true)">Mở bảng lệnh (mẫu sự kiện)</ol-button>
+      <span class="text-xs text-body-subtle">
+        Số lần đóng: <span class="font-mono text-fg-brand">{{ cmdClosed() }}</span>
+        · phím tắt ⌘K đã TẮT ở mẫu này
+      </span>
+    </div>
+
+    <ol-command
+      [(isOpen)]="cmdOpen"
+      [groups]="cmdGroups"
+      [hotkey]="false"
+      (closed)="cmdClosed.set(cmdClosed() + 1)"
+    />
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        smooth — bấm nút để nhảy, có hoạt ảnh cuộn
+      </p>
+      <div class="flex gap-2">
+        <ol-button size="sm" color="tertiary" (btnClick)="scrollTo('muc-1')">Mục 1</ol-button>
+        <ol-button size="sm" color="tertiary" (btnClick)="scrollTo('muc-5')">Mục 5</ol-button>
+      </div>
+
+      <ol-scroll-area #smoothArea [smooth]="true" class="mt-2 block h-40 rounded-lg border border-default">
+        <div class="space-y-6 p-3">
+          @for (i of [1, 2, 3, 4, 5]; track i) {
+            <p [id]="'muc-' + i" class="text-sm text-body">Mục {{ i }} — nội dung dài để có chỗ cuộn.</p>
+          }
+        </div>
+      </ol-scroll-area>
+    </div>
+  </div>
+</app-doc-example>
+

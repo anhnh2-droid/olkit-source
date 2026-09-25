@@ -51,6 +51,54 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilitiesDocComponent {
+  // ── Sự kiện đóng bảng lệnh, tắt phím tắt, cuộn mượt ──────────────
+  readonly cmdOpen = signal<boolean>(false);
+  readonly cmdClosed = signal<number>(0);
+  readonly cmdGroups = [
+    {
+      label: 'Điều hướng',
+      items: [
+        { id: 'home', label: 'Trang chủ', icon: 'home', hint: '/' },
+        { id: 'exams', label: 'Đề kiểm tra', icon: 'document-text', hint: '/de-thi' },
+      ],
+    },
+    {
+      label: 'Hành động',
+      items: [{ id: 'new', label: 'Tạo đề mới', icon: 'add-circle', hint: '⌘N' }],
+    },
+  ];
+
+  /**
+   * Cuộn tới một mục trong `ol-scroll-area`.
+   *
+   * `smooth` chỉ đặt `scroll-smooth` lên vùng cuộn — hoạt ảnh do trình duyệt
+   * lo. Nên `scrollIntoView()` thường là đủ, không cần `behavior: 'smooth'`
+   * lặp lại; khai cả hai thì trang tôn trọng `prefers-reduced-motion` ở một
+   * chỗ mà bỏ qua ở chỗ kia.
+   */
+  scrollTo(id: string): void {
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }
+
+  readonly commandExtrasHtml = `<!-- hotkey mặc định TRUE (⌘K/Ctrl+K). Tắt khi trang đã dùng phím đó. -->
+<ol-command [(isOpen)]="moBangLenh" [groups]="nhomLenh" [hotkey]="false" (closed)="demDong()" />
+
+<!-- smooth: nhảy tới mục có hoạt ảnh thay vì giật một nhịp -->
+<ol-scroll-area [smooth]="true" class="block h-40">
+  <p id="muc-1">Mục 1…</p>
+</ol-scroll-area>`;
+
+  readonly commandExtrasTs = `// (closed) bắn dù đóng bằng Escape, bấm ra ngoài, hay chọn một mục —
+// nên đây là chỗ duy nhất cần dọn, không phải rải vào từng nhánh.
+demDong(): void {
+  this.tuKhoa.set('');
+}
+
+// smooth chỉ đặt scroll-smooth lên vùng cuộn; hoạt ảnh do trình duyệt lo.
+scrollTo(id: string): void {
+  document.getElementById(id)?.scrollIntoView({ block: 'start' });
+}`;
+
   readonly separatorCode = `<!-- Ngang -->
 <ol-separator />
 
