@@ -1,12 +1,15 @@
 # Đối chiếu olkit ↔ reui.io
 
-> Khảo sát tháng 9/2026. Nguồn: `https://reui.io/r/registry.json` (1,78 MB,
-> 1719 mục — 77 `registry:ui`, 1638 `registry:block`, 4 hook).
-> Phía olkit đọc từ file thật: `public-api.ts` (85 dòng export, 85/85 resolve
-> được), 45 thư mục `lib/`, 93 selector `ol-*`, 64 file spec.
+> **Đo lần gần nhất: 2026-09-25.** Nguồn: `https://reui.io/r/registry.json`
+> (1,92 MB, **1805 mục** — 77 `registry:ui`, 1724 `registry:block`, 4 hook).
+> Phía olkit đọc từ file thật: `public-api.ts`, 50 thư mục `lib/`,
+> **111 selector** `ol-*` (kể cả directive), 165 file spec.
 >
-> Trang reui render bằng JS nên `WebFetch` chỉ lấy được title; toàn bộ số liệu
-> dưới đây lấy từ `registry.json` và sitemap, không phải từ trang hiển thị.
+> Trang reui render bằng JS nên `WebFetch` chỉ lấy được title; mọi số liệu
+> dưới đây lấy từ `registry.json`, không phải từ trang hiển thị.
+>
+> **Bảng này hết hạn nhanh.** Bản 2026-09-15 sai 10/22 mục chỉ sau mười ngày.
+> Trước khi tin số nào, xem ngày đo ở mục 1 và chạy lại lệnh tái lập ở đó.
 
 ---
 
@@ -26,86 +29,79 @@ main). Giữ attribution ở `NOTICE` hoặc README khi tham chiếu.
 
 ---
 
-## 1. Bảng chính — 74 primitive của reui
+## 1. Bảng chính — 81 primitive của reui
 
-74 primitive rút từ nhóm demo `c-<tên>-<số>` trong registry.
+> **Đo lại 2026-09-25.** Bản trước (2026-09-15) đã lạc hậu: **10/22 mục** nó
+> liệt là "thiếu" nay đã làm xong (`label`, `field`→`ol-helper`,
+> `toggle-group`, `empty`, `separator`, `alert-dialog`, `command`,
+> `scroll-area`, `aspect-ratio`, `number-field`→`ol-input-counter`). Nó còn tự
+> mâu thuẫn: xếp `radio-group` vào CẢ bảng "tên khác, không phải thiếu" lẫn
+> bảng "thật sự thiếu".
+>
+> Bài học: bảng đối chiếu phải ghi **ngày đo** và **lệnh tái lập**, nếu không
+> lần sau người đọc tin vào số cũ.
+>
+> Tái lập:
+>
+> ```bash
+> curl -sL -o /tmp/reui.json https://reui.io/r/registry.json
+> # primitive = tên rút từ nhóm demo `c-<tên>-<số>`
+> ```
+>
+> Registry 2026-09-25: **1805 mục** (trước 1719) — 77 `registry:ui`,
+> 1724 `registry:block`, 4 hook. Primitive rút được: **81** (trước 74).
 
-### 1.1 Đã có, chỉ cần đối chiếu variant — 29
+**olkit có 60 · thiếu 21.** Nhưng 21 không phải 21 việc:
 
-`accordion` · `alert` · `autocomplete` · `avatar` · `badge` · `breadcrumb` ·
-`button` · `button-group` · `card` · `carousel` · `chart` · `checkbox` ·
-`drawer` · `input` · `kbd` · `pagination` · `popover` · `progress` · `rating` ·
-`select` · `skeleton` · `spinner` · `stepper` · `table` · `tabs` · `textarea` ·
-`timeline` · `toggle` · `tree`
+### 1.1 ĐÃ CÓ dưới tên khác — 3
 
-### 1.2 Đã có nhưng reui gọi tên khác — 14 cặp, KHÔNG phải thiếu
+| reui           | olkit                                                   | bằng chứng                                                                                  |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `context-menu` | `ol-dropdown trigger="context"`                         | `dropdown.component.ts:26` — neo vào con trỏ qua mốc ẩn 0×0, chặn menu mặc định trình duyệt |
+| `hover-card`   | `ol-popover trigger="hover"` + `openDelay`/`closeDelay` | `popover.component.ts:18,74` — chú thích nói thẳng đây là hover-card                        |
+| `input-group`  | `ol-input` `prefixText`/`suffixText`/`addOnIcon`        | `input.component.ts:78-83`                                                                  |
 
-| reui | olkit | | reui | olkit |
-|---|---|---|---|---|
-| `dialog` | `ol-modal` | | `combobox` | `ol-autocomplete` |
-| `sheet` | `ol-drawer` | | `input-otp` | `ol-otp-input` |
-| `switch` | `ol-toggle` | | `radio-group` | `ol-radio` |
-| `slider` | `ol-range` | | `file-upload` | `ol-file-input` |
-| `sonner` | `ol-toast` | | `date-selector` | `ol-datepicker` |
-| `tooltip` | `[olTooltip]` | | `collapsible` | `ol-collapse` |
-| `dropdown-menu` | `ol-dropdown` | | `icon-tile` | `ol-icon-shape` |
+### 1.2 GỠ CÓ CHỦ ĐÍCH — 1, không làm lại
 
-Giữ tên `ol-*` hiện có, không đổi API đang chạy. Ghi vào
-[`naming-convention.md`](./naming-convention.md).
+`native-select` — `ol-select` từng là `<select>` gốc bọc khung Figma, đã viết
+lại thành listbox để có tìm kiếm / đa chọn / gom nhóm / cuộn ảo
+(`select.component.ts:97-102`). Làm lại là đi lùi.
 
-### 1.3 Thật sự thiếu — 31
+### 1.3 CẦN PACKAGE NGOÀI — 10, ngoài phạm vi
 
-#### A. Làm được ngay, KHÔNG cần package ngoài — 22
+`cascader` · `code-block` · `data-grid` · `event-calendar` · `filters` ·
+`gantt` · `kanban` · `sortable` · `phone-input` · `questionnaire`.
 
-| Component | Demo reui | Figma | Ưu tiên | Ghi chú |
-|---|---|---|---|---|
-| `label` | 13 | ✅ `ol-label` #1149:94727 (3 variant) | **P0** | Figma đã vẽ, code thiếu |
-| `field` | 11 | ✅ `ol-helper` #1149:94741 (5 variant) | **P0** | Figma đã vẽ |
-| `toggle-group` | 16 | ⚠️ `ol-toggle-group` #1149:54513 | **P0** | Figma có, code chưa |
-| `radio-group` | 17 | ⚠️ trong trang Checkbox&radio | **P0** | |
-| `empty` | 20 | ❌ | P1 | trạng thái rỗng, dùng lại nhiều |
-| `separator` | 6 | ❌ | P1 | |
-| `alert-dialog` | 14 | ❌ | P1 | dựng trên `ol-modal` |
-| `input-group` | 40 | ⚠️ `ol-input` Type=Add-on/Inner button | P1 | |
-| `number-field` | 6 | ⚠️ `ol-input-counter` gần nghĩa | P1 | |
-| `context-menu` | 10 | ❌ | P1 | |
-| `hover-card` | 8 | ❌ | P1 | |
-| `command` | 8 | ❌ | P1 | bảng lệnh ⌘K |
-| `scroll-area` | 5 | ❌ | P2 | |
-| `aspect-ratio` | 8 | ❌ | P2 | |
-| `item` | 12 | ❌ | P2 | |
-| `menubar` | 5 | ❌ | P2 | |
-| `navigation-menu` | 4 | ❌ | P2 | |
-| `native-select` | 6 | ❌ | P2 | |
-| `resizable` | 10 | ❌ | P2 | |
-| `scrollspy` | 2 | ❌ | P2 | |
-| `icon-stack` | 6 | ❌ | P2 | |
-| `frame` | 19 | ❌ | P2 | |
+Lệnh cấm thêm dependency. Xem mục 4.
 
-#### B. Cần package ngoài — HOÃN, chờ duyệt từng cái — 9
+### 1.4 CÒN LẠI — 7 mục làm được
 
-| Component | Demo | Package reui dùng |
-|---|---|---|
-| `data-grid` | 34 | `@tanstack/react-table` + `@dnd-kit/*` |
-| `calendar` | 30 | `react-day-picker`, `date-fns` |
-| `code-block` | 27 | `shiki` |
-| `cascader` | 20 | `@base-ui/react`, `@tanstack/react-virtual` |
-| `filters` | 12 | `date-fns`, `@tanstack/react-table` |
-| `phone-input` | 8 | `react-phone-number-input` |
-| `sortable` | 8 | `@dnd-kit/*` |
-| `gantt` | 7 | `@date-fns/tz`, `date-fns` |
-| `kanban` | 6 | `@dnd-kit/*` |
-| `event-calendar` | 5 | `@date-fns/tz`, `date-fns` |
+**Thiếu một phần (3)** — mở rộng cái đang có:
 
-Lệnh cấm thêm dependency → nhóm này thuộc mục "Hoãn — vẽ sau".
+| mục               | đang có                                                                                    | còn thiếu                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `item`            | `ol-list-group-item`: chỉ `active`/`disabled`/`href`/`itemClick` + một `<ng-content>` trần | cấu trúc icon + tiêu đề + mô tả + hành động. Cấu trúc này CÓ ở `ol-checkbox-radio-form` nhưng luôn kèm checkbox/radio |
+| `navigation-menu` | `ol-nav-dropdown`: panel một cột                                                           | panel nhiều cột (mega-menu). Grep `megamenu` toàn repo: 0                                                             |
+| `icon-stack`      | `ol-avatar-group`: chồng avatar bằng margin âm + `counter` "+N"                            | bản cho icon/logo thuần; `ol-icon-shape` hoàn toàn đơn lẻ                                                             |
 
-### 1.4 olkit có mà reui không — 64 selector
+**Thiếu hẳn (4)**:
 
-Phần lớn là **component con** (`accordion-item`, `modal-header`,
-`drawer-footer`, `tree-node`, `carousel-slide`, `popover-content`…) và
-**component riêng của Ôn Luyện** (`chat-bubble`, `device-mockup`, `jumbotron`,
-`speed-dial`, `download-app-button`, `floating-label`, `bottom-nav`,
-`icon-shape`, `clipboard`, `gallery`, `list-group`). Không cần làm gì.
+| mục         | việc                                                                              | ghi chú                             |
+| ----------- | --------------------------------------------------------------------------------- | ----------------------------------- |
+| `menubar`   | thanh File/Edit/View: `role="menubar"`, mũi tên ngang, rê sang menu kế là mở luôn | web ít dùng                         |
+| `resizable` | khung chia kéo đổi kích thước (splitter)                                          |                                     |
+| `scrollspy` | mục lục tự đánh dấu phần đang xem — `IntersectionObserver`                        | chính docs olkit cần (63 trang dài) |
+| `frame`     | khung bọc trang trí                                                               | giá trị thấp nhất                   |
+
+### 1.5 Chiều ngược — olkit có mà reui KHÔNG: 22 component độc lập
+
+`app-nav` · `avatar-group` · `backdrop` · `banner` · `bottom-nav` ·
+`chat-container` · `clipboard` · `date-range-picker` · `device-mockup` ·
+`download-app-button` · `floating-label` · `footer` · `gallery` · `icon` ·
+`jumbotron` · `list-group` · `loading-overlay` · `navbar` ·
+`rich-text-editor` · `speed-dial` · `tag-input` · `timepicker`
+
+Phần lớn là component riêng của Ôn Luyện, không mượn từ đâu.
 
 ---
 
@@ -114,21 +110,21 @@ Phần lớn là **component con** (`accordion-item`, `modal-header`,
 reui có 1638 mục `registry:block`, nhưng 1105 trong đó là **demo primitive**
 (`c-button-1`…`c-button-61`). Block thật: **533**.
 
-| Nhóm | Số | | Nhóm | Số |
-|---|---|---|---|---|
-| `card` | 43 | | `kanban-board` | 10 |
-| `chart` | 30 | | `product-card` | 10 |
-| `app-shell` | 21 | | `schedule` | 10 |
-| `auth` | 20 | | `onboarding` | 9 |
-| `hero` | 16 | | `profile` | 9 |
-| `settings` | 16 | | `timeline` | 9 |
-| `stats` | 15 | | `dashboard` | 8 |
-| `dialog` | 14 | | `checkout` | 7 |
-| `empty-state` | 14 | | `wizard` | 7 |
-| `navbar` | 13 | | `blog` · `faq` · `cta` · `contact` | 6 mỗi nhóm |
-| `ai-chat` | 12 | | `product-detail` · `receipt` · `review` | 6 mỗi nhóm |
-| `form` | 12 | | `solution-*` (9 nhóm) | 1–11 |
-| `list` · `sheet` | 11 | | `data-grid-*` (7 nhóm) | 2–7 |
+| Nhóm             | Số  |     | Nhóm                                    | Số         |
+| ---------------- | --- | --- | --------------------------------------- | ---------- |
+| `card`           | 43  |     | `kanban-board`                          | 10         |
+| `chart`          | 30  |     | `product-card`                          | 10         |
+| `app-shell`      | 21  |     | `schedule`                              | 10         |
+| `auth`           | 20  |     | `onboarding`                            | 9          |
+| `hero`           | 16  |     | `profile`                               | 9          |
+| `settings`       | 16  |     | `timeline`                              | 9          |
+| `stats`          | 15  |     | `dashboard`                             | 8          |
+| `dialog`         | 14  |     | `checkout`                              | 7          |
+| `empty-state`    | 14  |     | `wizard`                                | 7          |
+| `navbar`         | 13  |     | `blog` · `faq` · `cta` · `contact`      | 6 mỗi nhóm |
+| `ai-chat`        | 12  |     | `product-detail` · `receipt` · `review` | 6 mỗi nhóm |
+| `form`           | 12  |     | `solution-*` (9 nhóm)                   | 1–11       |
+| `list` · `sheet` | 11  |     | `data-grid-*` (7 nhóm)                  | 2–7        |
 
 **Giai đoạn 3** dựng ở docs app (`src/`), không vào thư viện. Nhóm ít phụ thuộc
 nhất, nên làm trước: `hero` · `cta` · `faq` · `contact` · `blog` · `stats` ·
