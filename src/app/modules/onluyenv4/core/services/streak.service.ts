@@ -1,9 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DestroyRef } from '@angular/core';
-import { STREAK_REPORT } from '../../data/dashboard/streak.data';
+import { STREAK_HISTORY, STREAK_REPORT } from '../../data/dashboard/streak.data';
 import { mockApi } from '../../data/mock.helper';
-import type { StreakReport } from '../../data/api.types';
+import type { StreakDayItem, StreakReport } from '../../data/api.types';
 
 /**
  * Một ô trong dải bảy ngày, đã sẵn sàng để vẽ.
@@ -82,6 +82,30 @@ export class StreakService {
     });
   });
 
+  /**
+   * Lịch sử dài cho TRANG chuỗi ngày học. Rỗng cho tới khi gọi `loadHistory()`.
+   *
+   * Tách khỏi `days` bảy ô: header nạp ở mọi màn, còn 90 ngày chỉ một trang
+   * cần — nhồi chung là bắt mọi người tải thứ 89/90 phần tử không ai xem.
+   */
+  private readonly historyDays = signal<StreakDayItem[]>([]);
+  readonly history = this.historyDays.asReadonly();
+  private hasRequestedHistory = false;
+
+  /** Số ngày đã học trong toàn bộ lịch sử đã nạp. */
+  readonly totalDone = computed(() => this.historyDays().filter((d) => d.isDone).length);
+
+  /** Kỷ lục — lấy từ API, không tự tính, để khớp cả quãng trước lịch sử đã nạp. */
+  readonly longestStreak = computed(() => this.report()?.longestStreak ?? 0);
+
+  /**
+   * Số ngày đã học trong 30 ngày gần nhất.
+   *
+   * Cắt từ CUỐI mảng vì lịch sử xếp cũ nhất trước. Cắt từ đầu là lấy nhầm
+   * quãng xa nhất — sai mà nhìn vẫn "hợp lý", rất khó thấy.
+   */
+  readonly doneLast30 = computed(() => this.historyDays().slice(-30).filter((d) => d.isDone).length);
+
   /** Nạp lần đầu. Gọi nhiều lần cũng chỉ chạm mạng một lượt. */
   load(): void {
     if (this.hasRequested) return;
@@ -92,6 +116,15 @@ export class StreakService {
   /** Buộc tải lại — dùng sau khi người dùng hoàn thành một hoạt động học. */
   reload(): void {
     this.fetch();
+  }
+
+  /** Nạp lịch sử dài. Chỉ trang chuỗi ngày học gọi; cũng chỉ chạm mạng một lượt. */
+  loadHistory(): void {
+    if (this.hasRequestedHistory) return;
+    this.hasRequestedHistory = true;
+    mockApi(STREAK_HISTORY)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ next: (data) => this.historyDays.set(data) });
   }
 
   private fetch(): void {

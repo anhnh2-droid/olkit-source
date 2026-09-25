@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { StreakMenuComponent } from './streak-menu.component';
 import type { StreakDay } from '../../core/services/streak.service';
@@ -34,7 +35,9 @@ describe('StreakMenuComponent', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       imports: [StreakMenuComponent],
-      providers: [provideZonelessChangeDetection()],
+      // `provideRouter` vì panel có liên kết `routerLink` sang trang chuỗi ngày
+      // học; thiếu nó thì mọi ca đỏ ở bước dựng, không phải ở điều đang kiểm.
+      providers: [provideZonelessChangeDetection(), provideRouter([])],
     });
     fixture = TestBed.createComponent(StreakMenuComponent);
     el = fixture.nativeElement as HTMLElement;
@@ -54,11 +57,15 @@ describe('StreakMenuComponent', () => {
   /**
    * Hai loại ô phải khác nền. Đếm cả hai phía rồi so tổng: chỉ đếm một phía
    * thì một ô mang CẢ HAI class vẫn lọt.
+   *
+   * Khoanh trong `li` chứ không quét cả panel: nút "Xem chi tiết" mang
+   * `hover:bg-brand-softer`, và `[class*="bg-brand"]` trần đếm luôn nó — spec
+   * đỏ vì một nút, trong khi bảy ô vẫn đúng.
    */
   it('ô đã học và ô chưa học khác nền', () => {
     render(SEVEN_DAYS, 12);
-    const doneCount = el.querySelectorAll('[class*="bg-brand"]').length;
-    const missedCount = el.querySelectorAll('[class*="bg-neutral-quaternary"]').length;
+    const doneCount = el.querySelectorAll('li [class*="bg-brand"]').length;
+    const missedCount = el.querySelectorAll('li [class*="bg-neutral-quaternary"]').length;
 
     expect({ doneCount, missedCount, total: doneCount + missedCount }).toEqual({
       doneCount: 5,
@@ -69,7 +76,8 @@ describe('StreakMenuComponent', () => {
 
   it('nhãn hôm nay in đậm màu thương hiệu', () => {
     render(SEVEN_DAYS, 12);
-    const nay = [...el.querySelectorAll('[class*="text-fg-brand"]')];
+    // cùng lý do: nút "Xem chi tiết" cũng mang `text-fg-brand`
+    const nay = [...el.querySelectorAll('li [class*="text-fg-brand"]')];
     expect(nay.length).toBe(1);
     expect(nay[0].textContent?.trim()).toBe('Nay');
   });
@@ -96,5 +104,16 @@ describe('StreakMenuComponent', () => {
     render([], 5);
     expect(el.querySelectorAll('li').length).toBe(0);
     expect(el.textContent).toContain('Chuỗi 5 ngày');
+  });
+
+  /**
+   * Nút dẫn sang trang chuỗi ngày học. Neo vào ĐÍCH chứ không chữ hiển thị:
+   * đổi chữ là việc thường, đổi đích là lỗi điều hướng.
+   */
+  it('có liên kết sang trang chuỗi ngày học', () => {
+    render(SEVEN_DAYS, 12);
+    const link = el.querySelector('a[href="/onluyenv4/chuoi-ngay-hoc"]');
+    expect(link).toBeTruthy();
+    expect(link!.textContent).toContain('Xem chi tiết');
   });
 });
