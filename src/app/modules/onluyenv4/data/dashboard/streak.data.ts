@@ -29,11 +29,46 @@ function daysAgo(n: number): string {
  * Bốn ngày đầu đã học, hai ngày cuối tuần nghỉ, hôm nay đã học lại — nên
  * `currentStreak` là **1**, khớp ảnh Figma ("Chuỗi 1 ngày").
  */
+/**
+ * Một ngày có phải ngày nghỉ không. Xem chú thích `STREAK_HISTORY` bên dưới.
+ */
+function isRestDay(daysAgoCount: number): boolean {
+  // Bảy ngày gần nhất: bốn ngày học, hai ngày nghỉ cuối tuần, hôm nay học lại.
+  const RECENT = [true, true, true, true, false, false, true];
+  if (daysAgoCount <= 6) return !RECENT[6 - daysAgoCount];
+  if (daysAgoCount >= 62 && daysAgoCount <= 75) return true;
+  return new Date(daysAgo(daysAgoCount)).getDay() === 0;
+}
+
+/** 90 ngày gần nhất, cũ nhất trước. */
+function buildHistory(): StreakDayItem[] {
+  return Array.from({ length: 90 }, (_, i) => {
+    const daysAgoCount = 89 - i;
+    return { date: daysAgo(daysAgoCount), isDone: !isRestDay(daysAgoCount) };
+  });
+}
+
+/** Chuỗi ngày học liên tiếp dài nhất trong một mảng ngày. */
+function longestStreakIn(days: StreakDayItem[]): number {
+  let current = 0;
+  let longest = 0;
+  for (const day of days) {
+    current = day.isDone ? current + 1 : 0;
+    longest = Math.max(longest, current);
+  }
+  return longest;
+}
+
 export const STREAK_REPORT: StreakReport = {
   currentStreak: 1,
-  // Khớp chuỗi dài nhất tính được từ `STREAK_HISTORY` (9). Khai số khác thì
-  // trang chuỗi ngày học hiện kỷ lục mâu thuẫn với chính lịch nó vẽ ra.
-  longestStreak: 9,
+  /**
+   * TÍNH từ `STREAK_HISTORY`, không ghim số.
+   *
+   * Ghim `9` thì spec đỏ theo LỊCH: dữ liệu giả sinh từ đồng hồ, nên chuỗi dài
+   * nhất đổi theo hôm nay là thứ mấy — đo được 9 ngày 2026-09-25 rồi 10 ngày
+   * 2026-09-26. Một con số đúng hôm nay sai vào ngày mai là nợ chờ sẵn.
+   */
+  longestStreak: longestStreakIn(buildHistory()),
   days: [
     { date: daysAgo(6), isDone: true },
     { date: daysAgo(5), isDone: true },
@@ -70,17 +105,11 @@ export const STREAK_REPORT: StreakReport = {
  *   khớp — spec xanh trong khi mã sai
  * - bảy ngày gần nhất khớp `STREAK_REPORT` để hai màn không mâu thuẫn nhau
  */
-function isRestDay(daysAgoCount: number): boolean {
-  // Bảy ngày gần nhất: chép đúng STREAK_REPORT, không tự suy ra.
-  if (daysAgoCount <= 6) {
-    return !STREAK_REPORT.days[6 - daysAgoCount].isDone;
-  }
-  if (daysAgoCount >= 62 && daysAgoCount <= 75) return true;
-  return new Date(daysAgo(daysAgoCount)).getDay() === 0;
-}
-
-/** 90 ngày gần nhất, CŨ NHẤT TRƯỚC — cùng thứ tự với `STREAK_REPORT.days`. */
-export const STREAK_HISTORY: StreakDayItem[] = Array.from({ length: 90 }, (_, i) => {
-  const daysAgoCount = 89 - i;
-  return { date: daysAgo(daysAgoCount), isDone: !isRestDay(daysAgoCount) };
-});
+/**
+ * 90 ngày gần nhất, CŨ NHẤT TRƯỚC — cùng thứ tự với `STREAK_REPORT.days`.
+ *
+ * Dùng chung `buildHistory()` với `longestStreak` ở trên. Trước đây file có
+ * HAI hàm `isRestDay` trùng tên với quy tắc chép tay giống nhau — sửa một chỗ
+ * mà quên chỗ kia thì kỷ lục và lịch nói khác nhau.
+ */
+export const STREAK_HISTORY: StreakDayItem[] = buildHistory();
