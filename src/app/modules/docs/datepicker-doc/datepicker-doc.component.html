@@ -152,7 +152,24 @@
         startPlaceholder="Chọn ngày"
         endPlaceholder="12 Jan 2025"
         [presets]="customPresets"
+        (rangeChange)="onRangeChange($event)"
       />
+
+      <!--
+        `(rangeChange)` là output DUY NHẤT của `ol-date-range-picker`.
+
+        Ở biến thể KHÔNG nhúng (`inline` = false, mặc định) nó chỉ bắn khi bấm
+        **Xác nhận** — chọn ngày hay bấm preset đều chưa bắn, vì người dùng còn
+        có thể đổi ý hoặc bấm Huỷ. Biến thể `[inline]="true"` thì bắn ngay khi
+        đủ hai đầu, không có nút xác nhận nào.
+
+        Đo được điều này khi viết mẫu: bấm preset "7 ngày qua" rồi kiểm thì
+        sự kiện chưa bắn, tưởng hỏng — thật ra phải bấm Xác nhận.
+      -->
+      <p class="mt-2 text-xs text-body-subtle">
+        Lần bắn `(rangeChange)` gần nhất:
+        <span class="font-mono text-fg-brand">{{ lastRangeText() }}</span>
+      </p>
     </div>
 
     <!-- Variant 2: Joined Range Input -->
@@ -262,10 +279,21 @@
 >
   <div class="grid grid-cols-1 @lg:grid-cols-2 gap-6 items-start">
     <div>
+      <!--
+        Bắt CẢ BỐN output thay vì chỉ `(dateChange)` rồi tự convert.
+
+        Bản trước demo chỉ nghe `(dateChange)` và tính ba định dạng kia trong
+        `.ts` — trong khi mã mẫu ngay dưới lại bắt đủ bốn. Hai thứ dạy ngược
+        nhau: người đọc copy mã mẫu sẽ viết bốn hàm, còn demo bảo họ tự tính.
+        Ba output kia chính là lý do dùng datepicker này thay vì tự xử lý.
+      -->
       <ol-datepicker
         label="Chọn ngày làm bài"
         [(value)]="outputDateObj"
-        (dateChange)="onDateOutputChange($event)"
+        (dateChange)="outputDateObj.set($event)"
+        (timestampChange)="outputTimestamp.set($event)"
+        (isoChange)="outputIso.set($event)"
+        (formattedChange)="outputFormatted.set($event)"
         helperText="Thay đổi ngày để xem dữ liệu tương ứng"
       />
     </div>
