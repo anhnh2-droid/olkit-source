@@ -40,6 +40,61 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverDocComponent {
+  // ── 7. Sự kiện và khe chân ───────────────────────────────────────
+  readonly loadingProfile = signal<boolean>(false);
+  readonly profileScore = signal<string>('—');
+  readonly closeCount = signal<number>(0);
+  private profileLoaded = false;
+
+  /**
+   * Tải hồ sơ LƯỜI — chỉ ở lần mở đầu tiên.
+   *
+   * Popover thường nằm rải khắp một bảng dài; tải sẵn cho mọi dòng là hàng
+   * chục lượt gọi mạng cho thứ người dùng chỉ mở một hai cái.
+   */
+  loadProfile(): void {
+    if (this.profileLoaded) return;
+    this.profileLoaded = true;
+    this.loadingProfile.set(true);
+    setTimeout(() => {
+      this.profileScore.set('8,4');
+      this.loadingProfile.set(false);
+    }, 500);
+  }
+
+  readonly lazyHtml = `<ol-popover title="Hồ sơ học sinh" (opened)="loadProfile()" (closed)="onClosed()">
+  <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
+
+  <!-- hasFooter MỞ khe [footer]. Thiếu cờ này thì khe không tồn tại
+       và nút bạn cắm vào biến mất im lặng. -->
+  <ol-popover-content heading="Nguyễn Văn An" [hasFooter]="true">
+    @if (loading()) {
+      <p>Đang tải hồ sơ…</p>
+    } @else {
+      <p>Lớp 12A1 · Điểm trung bình {{ score() }}</p>
+    }
+
+    <div footer class="flex justify-end gap-2">
+      <ol-button color="tertiary" size="sm">Đóng</ol-button>
+      <ol-button color="brand" size="sm">Xem chi tiết</ol-button>
+    </div>
+  </ol-popover-content>
+</ol-popover>`;
+
+  readonly lazyTs = `private loaded = false;
+
+// Popover thường nằm rải khắp một bảng dài; tải sẵn cho mọi dòng là hàng
+// chục lượt gọi mạng cho thứ người dùng chỉ mở một hai cái.
+loadProfile(): void {
+  if (this.loaded) return;
+  this.loaded = true;
+  this.loading.set(true);
+  this.api.getProfile(this.id).subscribe((hs) => {
+    this.score.set(hs.diemTrungBinh);
+    this.loading.set(false);
+  });
+}`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'title', type: 'text', value: 'Gợi ý làm bài', default: '' },
     {
