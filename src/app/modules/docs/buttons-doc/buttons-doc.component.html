@@ -522,6 +522,36 @@
   </div>
 </app-doc-example>
 
+<!-- Sự kiện bấm -->
+<app-doc-example
+  title="Sự kiện bấm — (btnClick) chứ không (click)"
+  description="ol-button phát (btnClick) mang MouseEvent gốc. Dùng (click) trên thẻ ol-button vẫn chạy vì sự kiện DOM bong bóng lên, nhưng nó bắn cả khi nút disabled — ol-button chặn (btnClick) ở trạng thái disabled và loading, còn (click) thì không. Đó là khác biệt duy nhất nhưng quan trọng."
+  [htmlCode]="clickHtml"
+  [tsCode]="clickTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="incrementClick()">Bấm thử</ol-button>
+    <ol-button color="secondary" [disabled]="true" (btnClick)="incrementClick()">
+      Disabled — không bắn
+    </ol-button>
+    <ol-button color="secondary" [loading]="true" (btnClick)="incrementClick()">
+      Loading — không bắn
+    </ol-button>
+
+    <span class="text-xs text-body-subtle">
+      Số lần bắn: <span class="font-mono text-fg-brand">{{ clickCount() }}</span>
+    </span>
+  </div>
+
+  <div class="mt-4">
+    <ol-download-app-button store="appstore" (btnClick)="storeClicks.set(storeClicks() + 1)" />
+    <p class="mt-2 text-xs text-body-subtle">
+      ol-download-app-button cũng dùng (btnClick):
+      <span class="font-mono">{{ storeClicks() }}</span> lần
+    </p>
+  </div>
+</app-doc-example>
+
 <!-- API Reference -->
 <div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">

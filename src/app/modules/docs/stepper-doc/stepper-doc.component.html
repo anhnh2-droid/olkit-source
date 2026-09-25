@@ -579,6 +579,39 @@
   </app-doc-example>
 </div>
 
+<!-- Sự kiện đổi bước -->
+<app-doc-example
+  title="Sự kiện đổi bước — kiểm dữ liệu trước khi cho đi tiếp"
+  description="(stepChange) là output DUY NHẤT. Nó bắn SAU khi bước đã đổi, nên không dùng để chặn — muốn chặn thì kiểm trước lúc gọi hàm chuyển bước. Hai nút dưới gọi `stepper.next()`/`prev()` chứ không `currentStep.set()` — ghi thẳng vào signal thì bước vẫn đổi nhưng `(stepChange)` KHÔNG bắn, và phần tải dữ liệu bước mới không chạy."
+  [htmlCode]="stepEventHtml"
+  [tsCode]="stepEventTs"
+>
+  <div class="space-y-4">
+    <ol-stepper #eventStepper [(currentStep)]="eventStep" (stepChange)="onStepChange($event)">
+      <ol-step-item title="Chọn môn" />
+      <ol-step-item title="Chọn đề" />
+      <ol-step-item title="Xác nhận" />
+    </ol-stepper>
+
+    <div class="rounded-lg border border-default bg-neutral-secondary/40 p-3">
+      <p class="text-sm text-body">{{ stepContent() }}</p>
+      <p class="mt-2 text-xs text-body-subtle">
+        Lần bắn `(stepChange)` gần nhất: bước
+        <span class="font-mono text-fg-brand">{{ lastStepEvent() }}</span>
+      </p>
+    </div>
+
+    <div class="flex gap-2">
+      <ol-button color="tertiary" size="sm" [disabled]="eventStep() === 0" (btnClick)="eventStepper.prev()">
+        Quay lại
+      </ol-button>
+      <ol-button color="brand" size="sm" [disabled]="eventStep() === 2" (btnClick)="eventStepper.next()">
+        Tiếp theo
+      </ol-button>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

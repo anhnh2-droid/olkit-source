@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
@@ -34,6 +34,44 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperDocComponent {
+  // ── Sự kiện đổi bước ─────────────────────────────────────────────
+  readonly eventStep = signal<number>(0);
+  readonly lastStepEvent = signal<string>('(chưa có)');
+
+  private readonly STEP_TEXT = [
+    'Chọn môn học muốn ôn tập.',
+    'Chọn đề kiểm tra phù hợp trình độ.',
+    'Xác nhận và bắt đầu làm bài.',
+  ];
+  readonly stepContent = computed(() => this.STEP_TEXT[this.eventStep()] ?? '');
+
+  /**
+   * `(stepChange)` bắn SAU khi bước đã đổi — không dùng để CHẶN.
+   *
+   * Muốn chặn người dùng đi tiếp khi dữ liệu chưa hợp lệ thì kiểm TRƯỚC lúc
+   * gọi hàm chuyển bước, hoặc dùng `[linear]="true"` để buộc đi tuần tự. Bắt
+   * sự kiện này rồi quay bước về là giật hình và người dùng thấy bước sau
+   * nhấp nháy.
+   */
+  onStepChange(index: number): void {
+    this.lastStepEvent.set(String(index));
+  }
+
+  readonly stepEventHtml = `<!-- Nút gọi stepper.next()/prev() chứ KHÔNG currentStep.set():
+     ghi thẳng vào signal thì (stepChange) không bắn. -->
+<ol-stepper #stepper [(currentStep)]="buoc" (stepChange)="onStepChange($event)">
+  <ol-step-item title="Chọn môn" />
+  <ol-step-item title="Chọn đề" />
+  <ol-step-item title="Xác nhận" />
+</ol-stepper>`;
+
+  readonly stepEventTs = `// (stepChange) bắn SAU khi bước đã đổi — KHÔNG dùng để chặn.
+// Muốn chặn thì kiểm trước lúc gọi hàm chuyển bước, hoặc [linear]="true".
+onStepChange(index: number): void {
+  this.buocDangXem.set(index);
+  this.taiDuLieuBuoc(index);
+}`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     {
       name: 'variant',

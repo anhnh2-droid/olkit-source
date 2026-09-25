@@ -34,6 +34,27 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonsDocComponent {
+  // ── Sự kiện bấm ──────────────────────────────────────────────────
+  // `clickCount` và `incrementClick()` ĐÃ CÓ sẵn ở dưới — dùng lại, không
+  // khai thêm signal trùng tên.
+  readonly storeClicks = signal<number>(0);
+
+  readonly clickHtml = `<ol-button color="brand" (btnClick)="dem()">Bấm thử</ol-button>
+
+<!-- (btnClick) KHÔNG bắn khi disabled hay loading — (click) thì vẫn bắn. -->
+<ol-button [disabled]="true" (btnClick)="dem()">Disabled</ol-button>
+<ol-button [loading]="true" (btnClick)="dem()">Loading</ol-button>
+
+<ol-download-app-button store="appstore" (btnClick)="moCuaHang()" />`;
+
+  readonly clickTs = `readonly soLan = signal(0);
+
+// Dùng (btnClick) chứ không (click): ol-button chặn (btnClick) ở trạng thái
+// disabled và loading, còn (click) bong bóng lên từ DOM nên vẫn bắn.
+dem(): void {
+  this.soLan.update((n) => n + 1);
+}`;
+
   /** Thuộc tính đem ra chỉnh trong playground — khớp API thật của ol-button. */
   readonly playgroundControls: PlaygroundControl[] = [
     {
