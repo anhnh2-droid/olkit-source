@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
@@ -34,6 +34,56 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccordionDocComponent {
+  // ── Sự kiện bung/thu — tải nội dung lười ─────────────────────────
+  readonly subjects = [
+    { id: 'toan', name: 'Toán 12' },
+    { id: 'van', name: 'Ngữ văn 12' },
+    { id: 'anh', name: 'Tiếng Anh 12' },
+  ];
+  readonly loadedSubjects = signal<Record<string, string>>({});
+  readonly accordionClosed = signal<number>(0);
+  readonly loadedCount = computed(() => Object.keys(this.loadedSubjects()).length);
+
+  /**
+   * Tải danh sách bài khi mục được bung.
+   *
+   * Cờ chặn là chính `loadedSubjects()[id]` — đã có dữ liệu thì thôi. Không có
+   * nó thì mỗi lần bung lại gọi lại, và nội dung nhấp nháy "Đang tải…" dù đã
+   * có sẵn.
+   */
+  loadSubject(id: string): void {
+    if (this.loadedSubjects()[id]) return;
+    setTimeout(() => {
+      const lessonCount = { toan: 42, van: 35, anh: 28 }[id] ?? 0;
+      this.loadedSubjects.update((m) => ({ ...m, [id]: `${lessonCount} bài giảng · 12 đề kiểm tra` }));
+    }, 450);
+  }
+
+  readonly lazyAccordionHtml = `<ol-accordion>
+  @for (mon of subjects; track mon.id) {
+    <ol-accordion-item
+      [title]="mon.name"
+      (opened)="loadSubject(mon.id)"
+      (closed)="onClosed()"
+    >
+      @if (loaded()[mon.id]) {
+        <p>{{ loaded()[mon.id] }}</p>
+      } @else {
+        <p>Đang tải danh sách bài…</p>
+      }
+    </ol-accordion-item>
+  }
+</ol-accordion>`;
+
+  readonly lazyAccordionTs = `// Cờ chặn là chính dữ liệu đã có. Không có nó thì mỗi lần bung lại gọi
+// lại, và nội dung nhấp nháy "Đang tải…" dù đã sẵn.
+loadSubject(id: string): void {
+  if (this.loaded()[id]) return;
+  this.api.getLessons(id).subscribe((ds) => {
+    this.loaded.update((m) => ({ ...m, [id]: ds }));
+  });
+}`;
+
   readonly item1Open = signal<boolean>(true);
   readonly item2Open = signal<boolean>(false);
   readonly item3Open = signal<boolean>(false);

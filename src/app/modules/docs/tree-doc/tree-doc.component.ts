@@ -35,6 +35,53 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeDocComponent {
+  // ── Sự kiện tick ô chọn ──────────────────────────────────────────
+  readonly checkableNodes: OlTreeNode[] = [
+    {
+      id: 'dai-so',
+      label: 'Đại số',
+      expanded: true,
+      children: [
+        { id: 'ham-so', label: 'Hàm số và đồ thị' },
+        { id: 'logarit', label: 'Mũ và logarit' },
+      ],
+    },
+    {
+      id: 'hinh-hoc',
+      label: 'Hình học',
+      expanded: true,
+      children: [
+        { id: 'toa-do', label: 'Toạ độ không gian' },
+        { id: 'the-tich', label: 'Thể tích khối đa diện' },
+      ],
+    },
+  ];
+
+  readonly checkedNames = signal<string[]>([]);
+
+  /**
+   * Cộng dồn danh sách đã tick.
+   *
+   * Sự kiện mang CẢ node lẫn `checked`, nên không phải tra ngược từ id ra tên.
+   * Bỏ tick thì lọc ra khỏi danh sách — dùng `label` làm khoá ở đây cho gọn,
+   * mã thật nên dùng `id` vì hai node có thể trùng tên.
+   */
+  onNodeCheck(e: { node: OlTreeNode; checked: boolean }): void {
+    this.checkedNames.update((ds) =>
+      e.checked ? [...new Set([...ds, e.node.label])] : ds.filter((x) => x !== e.node.label),
+    );
+  }
+
+  readonly checkTreeHtml = `<ol-tree [nodes]="nodes" [checkable]="true" (nodeCheck)="onNodeCheck($event)" />`;
+
+  readonly checkTreeTs = `// Sự kiện mang CẢ node lẫn checked — không phải tra ngược từ id ra tên.
+// Mã thật nên dùng \`node.id\` làm khoá vì hai node có thể trùng label.
+onNodeCheck(e: { node: OlTreeNode; checked: boolean }): void {
+  this.daChon.update((ds) =>
+    e.checked ? [...new Set([...ds, e.node.id])] : ds.filter((x) => x !== e.node.id),
+  );
+}`;
+
   /**
    * `toggleIcon` là trục CHỌN KIỂU mũi tên (`'chevron' | 'plus-minus'`), KHÔNG
    * phải tên icon — truyền tên registry vào sẽ lỗi build TS2322.
