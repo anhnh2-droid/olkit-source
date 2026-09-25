@@ -199,7 +199,77 @@
   </ol-modal>
 </app-doc-example>
 
-<!-- 3. API Reference -->
+<!-- 3. Tám sự kiện -->
+<app-doc-example
+  title="3. Tám sự kiện — nhật ký thời gian thực"
+  description="Gõ, chọn, xoá, đóng mở danh sách rồi xem nhật ký bên phải. ol-autocomplete phát tám sự kiện; (selectionChange) bắn mỗi lần giá trị đổi, còn (added)/(removed) chỉ bắn ở chế độ đa chọn nên nhìn được từng thẻ vào ra."
+  [htmlCode]="eventsHtml"
+  [tsCode]="eventsTs"
+>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <ol-autocomplete
+      [(value)]="trackedSubjects"
+      [options]="subjectOptions"
+      [multiple]="true"
+      label="Môn học phụ trách"
+      placeholder="Gõ để tìm môn…"
+      (search)="logEvent('search', $event)"
+      (opened)="logEvent('opened')"
+      (closed)="logEvent('closed')"
+      (added)="logEvent('added', $event)"
+      (removed)="logEvent('removed', $event)"
+      (cleared)="logEvent('cleared')"
+      (selectionChange)="logEvent('selectionChange', $event)"
+    />
+
+    <div class="min-h-40 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Nhật ký sự kiện
+      </p>
+      @if (eventLog().length) {
+        <ul class="space-y-1">
+          @for (dong of eventLog(); track $index) {
+            <li class="truncate font-mono text-xs text-body">{{ dong }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="text-xs text-body-subtle italic">Chưa có sự kiện nào.</p>
+      }
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 4. Tìm từ xa + tạo mục mới -->
+<app-doc-example
+  title="4. Tìm từ xa và tạo mục mới"
+  description="Hai cờ đổi hẳn cách dùng. remoteSearch: danh sách KHÔNG lọc tại chỗ mà chờ (search) trả về — gõ ít nhất 2 ký tự rồi đợi 600ms giả lập mạng. allowCreate: gõ thứ không có trong danh sách thì khối rỗng hiện nút 'Thêm mới: …', bấm vào bắn (createOption) và nơi dùng tự quyết thêm hay không."
+  [htmlCode]="remoteHtml"
+  [tsCode]="remoteTs"
+>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <ol-autocomplete
+      [(value)]="remoteSchool"
+      [options]="remoteOptions()"
+      [remoteSearch]="true"
+      [loading]="remoteLoading()"
+      [minTermLength]="2"
+      label="Trường học (tìm từ xa)"
+      placeholder="Gõ ít nhất 2 ký tự…"
+      (search)="searchRemote($event)"
+    />
+
+    <ol-autocomplete
+      [(value)]="createdTag"
+      [options]="tagOptions()"
+      [allowCreate]="true"
+      label="Nhãn (gõ tên mới để tạo)"
+      placeholder="Gõ tên chưa có, ví dụ: Ôn thi HK2"
+      (createOption)="createTag($event)"
+    />
+  </div>
+</app-doc-example>
+
+<!-- 5. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Autocomplete API Reference</h2>
