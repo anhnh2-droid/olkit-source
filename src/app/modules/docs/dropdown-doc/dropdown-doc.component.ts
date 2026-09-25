@@ -60,6 +60,61 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownDocComponent {
+  // ── Sự kiện mở/đóng + slot triggerIcon + mục đang chọn ───────────
+  readonly classes = signal<string[]>([]);
+  readonly loadingClasses = signal<boolean>(false);
+  readonly selectedClass = signal<string>('');
+  readonly openCount = signal<number>(0);
+  private classesLoaded = false;
+
+  /**
+   * Tải danh sách LƯỜI — chỉ ở lần mở đầu tiên.
+   *
+   * Đây là lý do chính người ta cần `(opened)`: một trang có mười dropdown mà
+   * tải sẵn cả mười là mười lượt gọi mạng cho thứ người dùng có thể không bao
+   * giờ mở. Cờ `classesLoaded` chặn lần hai — không có nó thì mỗi lần mở lại
+   * gọi lại, và danh sách nhấp nháy "Đang tải…" dù dữ liệu đã có.
+   */
+  loadClasses(): void {
+    if (this.classesLoaded) return;
+    this.classesLoaded = true;
+    this.loadingClasses.set(true);
+    setTimeout(() => {
+      this.classes.set(['12A1', '12A2', '12A3', '11B1']);
+      this.loadingClasses.set(false);
+    }, 500);
+  }
+
+  readonly lifecycleHtml = `<ol-dropdown label="Chọn lớp" (opened)="loadClasses()" (closed)="onClosed()">
+  <!-- Slot [triggerIcon] cắm icon vào nút MẶC ĐỊNH của dropdown.
+       Không dùng được với slot [trigger] — lúc đó nút là của bạn. -->
+  <ol-icon triggerIcon name="users-group-rounded" size="sm" />
+
+  @if (loading()) {
+    <div class="px-3 py-2 text-sm text-body-subtle">Đang tải…</div>
+  } @else {
+    @for (lop of classes(); track lop) {
+      <ol-dropdown-item [active]="lop === selected()" (itemClick)="selected.set(lop)">
+        {{ lop }}
+      </ol-dropdown-item>
+    }
+  }
+</ol-dropdown>`;
+
+  readonly lifecycleTs = `private loaded = false;
+
+// Chỉ tải ở lần mở ĐẦU TIÊN. Không có cờ chặn thì mỗi lần mở lại gọi lại,
+// và danh sách nhấp nháy "Đang tải…" dù dữ liệu đã có.
+loadClasses(): void {
+  if (this.loaded) return;
+  this.loaded = true;
+  this.loading.set(true);
+  this.api.getClasses().subscribe((ds) => {
+    this.classes.set(ds);
+    this.loading.set(false);
+  });
+}`;
+
   /**
    * `autoClose` kiểu là `boolean | 'inside' | 'outside'` — bốn giá trị dùng
    * được chứ không phải hai. Playground dùng `select` với chuỗi rồi quy đổi
