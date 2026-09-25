@@ -1,7 +1,7 @@
 /**
  * Hoạ tiết nền cho toàn khu `onluyenv4`.
  *
- * Một ô lặp 403×460 chứa 13 icon môn học, xuất từ Figma node `161:795`.
+ * Một ô lặp 760×760 chứa 3 icon môn học, xuất từ Figma node `161:795`.
  *
  * ## Vì sao lặp một ô, không nhúng cả lớp
  *
@@ -10,7 +10,7 @@
  * cách Figma vẽ chứ không phải cách web làm: nặng, và màn rộng hơn 1543px
  * vẫn hở.
  *
- * `background-repeat` để trình duyệt lặp — 10 KB, phủ mọi kích thước.
+ * `background-repeat` để trình duyệt lặp — 4,7 KB, phủ mọi kích thước.
  *
  * ## Vì sao dùng `::before` chứ không đặt thẳng `background-image`
  *

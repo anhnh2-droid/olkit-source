@@ -149,12 +149,33 @@
       305,091×276,68, tức Figma cắt 8,32px khoảng trống phía trên. y thật =
       26 + 8,32 = 34,32 → 12,3%. Đặt theo 9,32% thì ảnh hiệu số lộ viền vàng
       quanh toàn thân mèo.
+
+      ## Cỡ chỉ định theo CHIỀU CAO, không theo bề ngang (2026-09-25)
+
+      Figma: mèo 305×285 trong hero 1024×279 → rộng 29,79% · **cao 102,2%**.
+      Chính Figma cố ý cho mèo thò đáy 32px (26+285 = 311 > 279) rồi cắt.
+
+      Bản cũ dùng `w-[29.79%]` nên mèo phóng theo BỀ NGANG trong khi hero cao
+      gần cố định. Đo 2026-09-25:
+
+        cửa sổ 1440 → mèo 107% chiều cao hero, tràn đáy  53px
+        cửa sổ 1920 → mèo 143%,                tràn đáy 165px
+        cửa sổ 2560 → mèo 200%,                tràn đáy 336px
+
+      `.hero-stage` có `overflow:hidden` nên đó là CẮT THẬT — kiểm
+      `elementFromPoint` ở đáy mèo: không thấy được. Ở 2560px mất hơn nửa con
+      cú.
+
+      `h-[102.2%] w-auto` giữ đúng tỷ lệ Figma ở MỌI bề rộng kể cả 4K, và ở
+      1024px cho kết quả y hệt cách cũ nên không lệch thiết kế. Đã cân nhắc
+      `max-w-[305px]`: nó làm mèo nhỏ dần tương đối (95% rồi giảm tiếp), phá
+      tỷ lệ Figma.
     -->
       <img
         [src]="assetBase + 'mascot-owl.svg'"
         alt=""
         aria-hidden="true"
-        class="mascot absolute left-[60.74%] top-[12.3%] hidden w-[29.79%] @[1000px]:block"
+        class="mascot absolute left-[60.74%] top-[12.3%] hidden h-[102.2%] w-auto @[1000px]:block"
       />
     </div>
 
@@ -165,15 +186,42 @@
     nhau và một con số đúng cho mọi bề ngang. 19% ≈ 0,70 lần chiều cao dải:
     phần trên dải là trời và mây thưa, chữ đè lên đó không sao.
   -->
+    <!--
+      ## Cỡ chữ theo Figma, dùng BẬC của design system
+
+      Đọc Figma node `286:27155` bằng Plugin API ngày 2026-09-25, so với DOM
+      khi hero rộng đúng 1024px (cửa sổ 1358px — sidebar ăn ~334px):
+
+        dòng              Figma          bậc olkit     line-height
+        Xin chào,         24px/600/lh40  text-2xl      lh 32 ≠ 40 -> leading-10
+        tên người dùng    36px/600/lh40  text-4xl      ✓ khớp sẵn
+        Hôm nay bạn có    18px/600/lh28  text-lg       ✓
+        nhãn số liệu      16px/600/lh24  text-base     ✓
+        Làm ngay / Vào thi 12px/600/lh16 text-xs       ✓ (đã đúng từ trước)
+
+      4/5 bậc khớp THẲNG thang design system, không ghim giá trị thô chỗ nào —
+      chỉ "Xin chào," cần `leading-10` vì `text-2xl` mặc định lh 32.
+
+      Trước 2026-09-25 các dòng này là 30px/700, 16px, 14px — lệch 5/5 và
+      KHÔNG có chú thích nào nói đó là chủ ý (chỉ màu mới có ghi lệch).
+
+      Bậc nhỏ hơn giữ cho dải HẸP: Figma chỉ vẽ bản 1024px, hero dưới 600px
+      còn ~358px nên chữ 36px sẽ vỡ dòng. Từ 600px trở lên mới về đúng số
+      Figma.
+    -->
     <div
       class="relative z-20 @[600px]:pb-[19%] @[1000px]:max-w-[58%] @[1000px]:pb-0 @[1240px]:max-w-[46%]"
     >
-      <p class="hero-title enter enter-1 text-2xl font-bold @[600px]:text-3xl">Xin chào,</p>
+      <p
+        class="hero-title enter enter-1 text-xl font-semibold @[600px]:text-2xl @[600px]:leading-10"
+      >
+        Xin chào,
+      </p>
 
       <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
       <div class="enter enter-2 mt-1 flex items-center gap-2">
-        <p class="hero-name text-2xl font-extrabold @[600px]:text-3xl">{{ displayName() }}</p>
+        <p class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</p>
         <!--
         Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
 
@@ -196,7 +244,7 @@
 
       <div class="enter enter-3 mt-5 flex items-center gap-2">
         <ol-icon name="solar:lightbulb-bold" size="sm" class="text-fg-warning" />
-        <span class="hero-title text-base font-semibold">Hôm nay bạn có</span>
+        <span class="hero-title text-base font-semibold @[600px]:text-lg">Hôm nay bạn có</span>
       </div>
 
       <!--
@@ -213,9 +261,32 @@
         class="enter enter-4 mt-3 grid grid-cols-1 gap-3 divide-default @[600px]:grid-cols-3 @[600px]:gap-0 @[600px]:divide-x"
       >
         @for (stat of stats(); track stat.id) {
-          <div class="min-w-0 @[600px]:px-4 @[600px]:first:ps-0">
+          <!--
+            Khoảng cách giữa ba cột do `gap-x-8` của LƯỚI lo, không phải đệm
+            hai bên từng cột.
+
+            Bản cũ dùng `px-4` + `first:ps-0`: cột giữa mất 32px cho đệm còn
+            cột đầu chỉ mất 16px, nên ba cột KHÔNG bằng nhau dù lưới chia đều.
+            Đo 2026-09-25 sau khi nhãn tăng 14→16px theo Figma: cột giữa còn
+            151px chỗ trong trong khi cột đầu có 167px, và "0 lịch học trực
+            tuyến" vượt đúng vài px nên VỠ 2 DÒNG — trong khi "0 lịch thi trực
+            tuyến" ngắn hơn một chút thì không. Hai nhãn cùng vai trò mà một vỡ
+            một không, nhìn như lỗi.
+
+            Thêm `last:pe-0` cũng không cứu được: nó chỉ trả chỗ cho cột CUỐI,
+            cột giữa vẫn 151px. Đã thử và đo.
+
+            Đã thử hai cách khác, đều đo ra tệ hơn:
+              · thêm `last:pe-0` — chỉ trả chỗ cho cột CUỐI, cột giữa vẫn 151px
+              · đổi sang `gap-x-8` + `ps-8` — cột giữa còn 129px, CẢ HAI nhãn vỡ
+
+            Chốt `ps-3` (12px) chỉ ở cột không phải đầu tiên: đủ để đường kẻ
+            ngăn (`divide-x`) không dính chữ, mà cột giữa còn 171px — thừa cho
+            nhãn dài nhất cần ~139px.
+          -->
+          <div class="min-w-0 @[600px]:ps-3 @[600px]:first:ps-0">
             <p
-              class="text-sm font-semibold"
+              class="text-sm font-semibold @[600px]:text-base"
               [class.hero-title]="stat.count > 0"
               [class.hero-muted]="stat.count === 0"
             >
