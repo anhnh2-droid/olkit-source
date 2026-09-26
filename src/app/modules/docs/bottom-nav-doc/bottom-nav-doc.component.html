@@ -671,7 +671,9 @@
   description="Cờ này nâng một mục thành nút tròn nổi giữa thanh, dành cho hành động CHÍNH của màn: tạo mới, quét mã, bắt đầu làm bài. Chỉ nên có MỘT mục bật cờ — hai nút nổi cạnh nhau thì không còn cái nào nổi bật, và người dùng phải đọc chữ mới biết bấm cái nào."
   [htmlCode]="centerActionHtml"
 >
-  <div class="relative h-24 overflow-hidden rounded-lg border border-default bg-neutral-secondary/40">
+  <div
+    class="relative h-24 overflow-hidden rounded-lg border border-default bg-neutral-secondary/40"
+  >
     <ol-bottom-nav class="absolute inset-x-0 bottom-0">
       <ol-bottom-nav-item icon="home" label="Trang chủ" [active]="true" />
       <ol-bottom-nav-item icon="document" label="Bài tập" />

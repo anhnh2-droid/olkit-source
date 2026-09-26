@@ -408,7 +408,8 @@ export class ExampleComponent {
       name: 'rounded',
       type: "input<'sm' | 'md' | 'lg' | 'xl'>",
       default: "'lg'",
-      description: 'Bo góc khung ngoài. Chỉ có tác dụng khi stacked, vì chỉ lúc đó khung mới có viền.',
+      description:
+        'Bo góc khung ngoài. Chỉ có tác dụng khi stacked, vì chỉ lúc đó khung mới có viền.',
     },
     {
       name: 'variant',

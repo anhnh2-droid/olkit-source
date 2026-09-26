@@ -134,11 +134,7 @@ export class OlScrollspy {
     this.destroyRef.onDestroy(() => this.stopObserving());
   }
 
-  private startObserving(
-    list: OlScrollspyItem[],
-    margin: string,
-    root: HTMLElement | null,
-  ): void {
+  private startObserving(list: OlScrollspyItem[], margin: string, root: HTMLElement | null): void {
     const targets = list
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);

@@ -332,13 +332,7 @@
                 rounded="sm"
                 class="flex [&>div]:!h-5 @[600px]:[&>div]:!h-6"
               />
-              <ol-skeleton
-                type="custom"
-                width="50%"
-                height="16px"
-                rounded="sm"
-                class="mt-2 flex"
-              />
+              <ol-skeleton type="custom" width="50%" height="16px" rounded="sm" class="mt-2 flex" />
             } @else {
               <p
                 class="text-sm font-semibold @[600px]:text-base"
@@ -348,12 +342,12 @@
                 {{ stat.count }} {{ stat.label }}
               </p>
 
-            <!--
+              <!--
             Mục có việc thì bấm được, mục rỗng thì không.
             `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn để
             thẻ `<a>` thì bàn phím vẫn tab vào một liên kết không dẫn đi đâu.
           -->
-            <!--
+              <!--
               `py-1` để vùng bấm cao 24px, đúng sàn WCAG 2.5.8 (Target Size
               Minimum). Chữ 12px một mình chỉ cho hộp cao 16px — đo được, và
               16px là mục tiêu rất khó trúng bằng ngón tay.
@@ -362,20 +356,20 @@
               trên (`-mt-0.5`) là chưa đủ — đo được hero cao thêm 2px ở 390,
               768 và 1024px.
             -->
-            @if (stat.count > 0) {
-              <a
-                [routerLink]="stat.route"
-                class="hero-name -my-1 mt-0.5 inline-flex items-center gap-1 py-1 text-xs font-semibold hover:underline"
-              >
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </a>
-            } @else {
-              <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </span>
-            }
+              @if (stat.count > 0) {
+                <a
+                  [routerLink]="stat.route"
+                  class="hero-name -my-1 mt-0.5 inline-flex items-center gap-1 py-1 text-xs font-semibold hover:underline"
+                >
+                  {{ stat.action }}
+                  <ol-icon name="arrow-right" size="xs" />
+                </a>
+              } @else {
+                <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
+                  {{ stat.action }}
+                  <ol-icon name="arrow-right" size="xs" />
+                </span>
+              }
             }
           </div>
         }

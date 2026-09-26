@@ -39,7 +39,9 @@
       <div class="flex items-center gap-3">
         <ol-icon name="mynaui:calendar" [size]="32" class="shrink-0 text-fg-success" />
         <div class="min-w-0">
-          <p class="text-2xl font-bold text-heading">{{ doneLast30() }}<span class="text-base font-semibold text-body-subtle">/30</span></p>
+          <p class="text-2xl font-bold text-heading">
+            {{ doneLast30() }}<span class="text-base font-semibold text-body-subtle">/30</span>
+          </p>
           <p class="text-xs font-medium text-body-subtle">Ngày học tháng qua</p>
         </div>
       </div>
@@ -65,7 +67,9 @@
             -->
             <span
               class="flex size-9 items-center justify-center rounded-full"
-              [class]="day.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'"
+              [class]="
+                day.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'
+              "
             >
               <ol-icon [name]="day.done ? 'mynaui:check' : 'mynaui:x'" [size]="16" />
             </span>

@@ -3,7 +3,12 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlIconShape, IconShapeColor, IconShapeSize, IconShapeType, OlIcon,
+import {
+  OlIconShape,
+  IconShapeColor,
+  IconShapeSize,
+  IconShapeType,
+  OlIcon,
   OlIconStack,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';

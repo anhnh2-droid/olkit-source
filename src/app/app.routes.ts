@@ -351,9 +351,7 @@ export const routes: Routes = [
       {
         path: 'menubar',
         loadChildren: () =>
-          import('./modules/docs/menubar-doc/menubar-doc.routes').then(
-            (m) => m.MENUBAR_DOC_ROUTES,
-          ),
+          import('./modules/docs/menubar-doc/menubar-doc.routes').then((m) => m.MENUBAR_DOC_ROUTES),
       },
       {
         path: 'resizable',

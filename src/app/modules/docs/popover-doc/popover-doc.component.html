@@ -195,7 +195,11 @@
   [tsCode]="lazyTs"
 >
   <div class="flex flex-wrap items-start gap-6">
-    <ol-popover title="Hồ sơ học sinh" (opened)="loadProfile()" (closed)="closeCount.set(closeCount() + 1)">
+    <ol-popover
+      title="Hồ sơ học sinh"
+      (opened)="loadProfile()"
+      (closed)="closeCount.set(closeCount() + 1)"
+    >
       <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
 
       <ol-popover-content heading="Nguyễn Văn An" [hasFooter]="true">

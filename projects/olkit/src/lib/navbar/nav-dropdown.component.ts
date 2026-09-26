@@ -69,7 +69,9 @@ export class OlNavDropdown {
     // mỗi cột 150px — chữ vỡ dòng giữa từ.
     const grid = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' }[cols];
     const anchor = this.fullWidth() ? 'inset-x-0' : this.alignRight() ? 'right-0' : 'left-0';
-    const width = this.fullWidth() ? '' : { 2: 'md:w-[32rem]', 3: 'md:w-[44rem]', 4: 'md:w-[56rem]' }[cols];
+    const width = this.fullWidth()
+      ? ''
+      : { 2: 'md:w-[32rem]', 3: 'md:w-[44rem]', 4: 'md:w-[56rem]' }[cols];
 
     return `${base} grid grid-cols-1 gap-x-6 gap-y-1 px-3 ${grid} ${anchor} ${width} min-w-64`;
   });

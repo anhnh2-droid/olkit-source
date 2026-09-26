@@ -60,8 +60,8 @@ describe('StreakPageComponent', () => {
   it('mỗi tháng bắt đầu đúng cột thứ của ngày mùng 1', async () => {
     await render();
 
-    const months = [...el.querySelectorAll('.grid-cols-7')].filter(
-      (g) => g.querySelector('[aria-label*="học"]'),
+    const months = [...el.querySelectorAll('.grid-cols-7')].filter((g) =>
+      g.querySelector('[aria-label*="học"]'),
     );
     expect(months.length).toBeGreaterThan(0);
 

@@ -55,7 +55,10 @@ export class AccordionDocComponent {
     if (this.loadedSubjects()[id]) return;
     setTimeout(() => {
       const lessonCount = { toan: 42, van: 35, anh: 28 }[id] ?? 0;
-      this.loadedSubjects.update((m) => ({ ...m, [id]: `${lessonCount} bài giảng · 12 đề kiểm tra` }));
+      this.loadedSubjects.update((m) => ({
+        ...m,
+        [id]: `${lessonCount} bài giảng · 12 đề kiểm tra`,
+      }));
     }, 450);
   }
 

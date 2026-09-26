@@ -34,7 +34,10 @@ describe('OlAutocomplete — đệm ngang và cỡ chữ theo bảng chuẩn', (
   it('ô bao ngoài mang đúng class đệm của từng cỡ', () => {
     for (const size of SIZES) {
       const box = build(size).querySelector('[class*=min-h-]')!;
-      expect({ size, has: box.classList.contains(FIELD_PADDING_X[size]) }).toEqual({ size, has: true });
+      expect({ size, has: box.classList.contains(FIELD_PADDING_X[size]) }).toEqual({
+        size,
+        has: true,
+      });
     }
   });
 

@@ -104,7 +104,12 @@ export class StreakService {
    * Cắt từ CUỐI mảng vì lịch sử xếp cũ nhất trước. Cắt từ đầu là lấy nhầm
    * quãng xa nhất — sai mà nhìn vẫn "hợp lý", rất khó thấy.
    */
-  readonly doneLast30 = computed(() => this.historyDays().slice(-30).filter((d) => d.isDone).length);
+  readonly doneLast30 = computed(
+    () =>
+      this.historyDays()
+        .slice(-30)
+        .filter((d) => d.isDone).length,
+  );
 
   /** Nạp lần đầu. Gọi nhiều lần cũng chỉ chạm mạng một lượt. */
   load(): void {

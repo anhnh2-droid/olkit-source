@@ -211,7 +211,11 @@
     [showClose]="false"
     (closed)="drawerClosed.set(drawerClosed() + 1)"
   >
-    <ol-drawer-header heading="Nộp bài kiểm tra" helperText="Kiểm lại trước khi nộp" (closeClick)="forceDrawer.close()" />
+    <ol-drawer-header
+      heading="Nộp bài kiểm tra"
+      helperText="Kiểm lại trước khi nộp"
+      (closeClick)="forceDrawer.close()"
+    />
 
     <div class="flex-1 space-y-2 py-4 text-sm text-body">
       <p>Bấm ra ngoài hay nhấn Escape đều KHÔNG đóng — phải chọn một nút bên dưới.</p>
@@ -219,9 +223,8 @@
         Cần CẢ BA cờ: `closeOnBackdrop=false`, `closeOnEscape=false`, `showClose=false`.
       </p>
       <p class="text-body-subtle">
-        Nút dưới gọi `drawer.close()` chứ không `isOpen.set(false)` — ghi thẳng vào
-        signal thì ngăn kéo vẫn đóng nhưng `(closed)` KHÔNG bắn, và phần dọn nháp
-        không chạy.
+        Nút dưới gọi `drawer.close()` chứ không `isOpen.set(false)` — ghi thẳng vào signal thì ngăn
+        kéo vẫn đóng nhưng `(closed)` KHÔNG bắn, và phần dọn nháp không chạy.
       </p>
     </div>
 

@@ -361,7 +361,12 @@
         -->
         <div class="grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <ol-input label="Ô nhập" placeholder="Nhập nội dung" [size]="size.value" />
-          <ol-select label="Ô chọn" placeholder="Chọn một mục" [options]="sizeDemoOptions" [size]="size.value" />
+          <ol-select
+            label="Ô chọn"
+            placeholder="Chọn một mục"
+            [options]="sizeDemoOptions"
+            [size]="size.value"
+          />
           <ol-timepicker label="Giờ" [size]="size.value" />
           <ol-datepicker label="Ngày" placeholder="Chọn ngày" [size]="size.value" />
         </div>

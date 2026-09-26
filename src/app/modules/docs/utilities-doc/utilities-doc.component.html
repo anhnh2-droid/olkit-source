@@ -438,14 +438,19 @@
         <ol-button size="sm" color="tertiary" (btnClick)="scrollTo('muc-5')">Mục 5</ol-button>
       </div>
 
-      <ol-scroll-area #smoothArea [smooth]="true" class="mt-2 block h-40 rounded-lg border border-default">
+      <ol-scroll-area
+        #smoothArea
+        [smooth]="true"
+        class="mt-2 block h-40 rounded-lg border border-default"
+      >
         <div class="space-y-6 p-3">
           @for (i of [1, 2, 3, 4, 5]; track i) {
-            <p [id]="'muc-' + i" class="text-sm text-body">Mục {{ i }} — nội dung dài để có chỗ cuộn.</p>
+            <p [id]="'muc-' + i" class="text-sm text-body">
+              Mục {{ i }} — nội dung dài để có chỗ cuộn.
+            </p>
           }
         </div>
       </ol-scroll-area>
     </div>
   </div>
 </app-doc-example>
-

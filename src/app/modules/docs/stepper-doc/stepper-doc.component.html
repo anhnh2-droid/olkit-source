@@ -602,10 +602,20 @@
     </div>
 
     <div class="flex gap-2">
-      <ol-button color="tertiary" size="sm" [disabled]="eventStep() === 0" (btnClick)="eventStepper.prev()">
+      <ol-button
+        color="tertiary"
+        size="sm"
+        [disabled]="eventStep() === 0"
+        (btnClick)="eventStepper.prev()"
+      >
         Quay lại
       </ol-button>
-      <ol-button color="brand" size="sm" [disabled]="eventStep() === 2" (btnClick)="eventStepper.next()">
+      <ol-button
+        color="brand"
+        size="sm"
+        [disabled]="eventStep() === 2"
+        (btnClick)="eventStepper.next()"
+      >
         Tiếp theo
       </ol-button>
     </div>

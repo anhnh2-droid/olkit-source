@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { OlIcon } from '../icon/icon.component';
 
@@ -122,12 +116,9 @@ export class OlItem {
   );
 
   protected readonly descriptionClasses = computed(
-    () =>
-      `text-body-subtle ${{ sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this.size()]}`,
+    () => `text-body-subtle ${{ sm: 'text-2xs', base: 'text-xs', lg: 'text-sm' }[this.size()]}`,
   );
 
   /** Cỡ icon lối tắt, theo cỡ dòng. */
-  protected readonly iconSize = computed(
-    () => ({ sm: 16, base: 20, lg: 24 })[this.size()],
-  );
+  protected readonly iconSize = computed(() => ({ sm: 16, base: 20, lg: 24 })[this.size()]);
 }
