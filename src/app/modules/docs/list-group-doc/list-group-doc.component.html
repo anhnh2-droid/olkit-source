@@ -464,12 +464,6 @@
         <ol-list-group-item>
           <div class="flex w-full items-center justify-between gap-4">
             <div>
-              <app-doc-api-table
-                componentName="OlItem (ol-item)"
-                [properties]="itemApiProperties"
-              />
-            </div>
-            <div>
               <div class="font-medium text-heading">{{ plan.name }}</div>
               <div class="text-xs text-body-subtle">{{ plan.description }}</div>
             </div>
@@ -481,6 +475,10 @@
   </div>
 </app-doc-example>
 
+<app-doc-api-table
+  title="Đặc Tả API OlItem (ol-item)"
+  [properties]="itemApiProperties"
+></app-doc-api-table>
 <app-doc-api-table
   title="Đặc Tả API OlListGroup (ol-list-group)"
   [properties]="listGroupApiProperties"

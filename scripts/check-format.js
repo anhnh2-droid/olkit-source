@@ -34,6 +34,29 @@ const GOC = path.join(__dirname, '..');
 /** Cây mã người viết. `dist/`, `node_modules/` và file sinh đều ngoài vùng. */
 const VUNG_QUET = ['projects/olkit/src', 'src/app', 'scripts'];
 
+/**
+ * File cấu hình ở gốc — quét riêng vì chúng không nằm trong thư mục nào.
+ *
+ * KHÔNG gồm `documents/` và `docme/`: 47 file tài liệu lệch format, sửa hết là
+ * 47 diff nhiễu không liên quan việc đang làm. Chúng không ảnh hưởng build hay
+ * mã chạy. Muốn dọn thì làm một lượt riêng rồi thêm vào đây.
+ *
+ * `package-lock.json` do npm sinh, không sửa tay.
+ */
+const FILE_GOC = [
+  'package.json',
+  'angular.json',
+  'vercel.json',
+  '.postcssrc.json',
+  'tsconfig.json',
+  'tsconfig.app.json',
+  'tsconfig.spec.json',
+  'projects/olkit/package.json',
+  'projects/olkit/ng-package.json',
+  'projects/olkit/tsconfig.lib.json',
+  'projects/olkit/tsconfig.spec.json',
+];
+
 const DUOI = new Set(['.ts', '.html', '.css', '.js', '.json', '.md']);
 
 /**
@@ -107,6 +130,10 @@ async function mauThu() {
   for (const v of VUNG_QUET) {
     const d = path.join(GOC, v);
     if (fs.existsSync(d)) files.push(...liet(d));
+  }
+  for (const g of FILE_GOC) {
+    const p = path.join(GOC, g);
+    if (fs.existsSync(p)) files.push(p);
   }
 
   const soDuoc = [];

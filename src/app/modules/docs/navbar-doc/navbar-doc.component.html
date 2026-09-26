@@ -598,15 +598,23 @@
           class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4"
         >
           <!-- 1. Header: Avatar + Action Buttons (#1149:75503) -->
-          <div class="flex items-center justify-between pb-3 border-b border-default">
-            <div class="flex items-center gap-2.5">
+          <!--
+            `flex-wrap` + `min-w-0`: khung mô phỏng khai `max-w-95` (380px) nhưng
+            `w-full` thắng, nên ở màn 320px nó co xuống 218px và hàng nút 175px
+            bị `justify-between` đẩy hẳn ra ngoài (đo được x=318 trên viewport
+            320). Cho xuống dòng thay vì tràn.
+          -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-default"
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
               <ol-avatar text="MA" size="sm"></ol-avatar>
-              <div>
+              <div class="min-w-0">
                 <div class="text-xs font-bold text-heading leading-tight">Nguyễn Minh Anh</div>
-                <div class="text-xs text-body-subtle">giaovien&#64;onluyen.vn</div>
+                <div class="truncate text-xs text-body-subtle">giaovien&#64;onluyen.vn</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex shrink-0 items-center gap-1.5">
               <ol-button size="xs" color="secondary">Đăng nhập</ol-button>
               <ol-button size="xs" color="brand">Nâng cấp</ol-button>
             </div>
