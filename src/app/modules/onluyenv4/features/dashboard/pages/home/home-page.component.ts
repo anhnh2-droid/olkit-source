@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { OlSkeleton } from '@edmicro/olkit';
 import {
   type Assignment,
   AssignmentStatus,
@@ -55,7 +54,7 @@ import { DashboardService } from '../../services/dashboard.service';
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [HomeHeroComponent, ExploreGridComponent, TrendingTestsComponent, OlSkeleton],
+  imports: [HomeHeroComponent, ExploreGridComponent, TrendingTestsComponent],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

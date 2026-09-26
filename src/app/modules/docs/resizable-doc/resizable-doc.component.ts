@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { OlResizable, OlButton, OlIcon } from '@edmicro/olkit';
+import { OlResizable } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
@@ -11,15 +10,7 @@ import {
 @Component({
   selector: 'app-resizable-doc',
   standalone: true,
-  imports: [
-    CommonModule,
-    OlResizable,
-    OlButton,
-    OlIcon,
-    DocExampleComponent,
-    DocApiTableComponent,
-    DocWhenToUseComponent,
-  ],
+  imports: [OlResizable, DocExampleComponent, DocApiTableComponent, DocWhenToUseComponent],
   templateUrl: './resizable-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
