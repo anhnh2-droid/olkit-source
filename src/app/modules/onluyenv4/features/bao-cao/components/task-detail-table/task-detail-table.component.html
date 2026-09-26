@@ -1,0 +1,31 @@
+<div class="overflow-x-auto">
+  <table class="w-full min-w-130 border-collapse">
+    <thead>
+      <tr class="border-b border-default-subtle text-xs font-semibold text-body-subtle">
+        <th scope="col" class="px-4 py-2.5 text-left">Nhiệm vụ</th>
+        <th scope="col" class="px-2 py-2.5 text-right whitespace-nowrap">Điểm TB</th>
+        <th scope="col" class="px-2 py-2.5 text-right whitespace-nowrap">Số HS nộp bài</th>
+        <th scope="col" class="w-85 py-2.5 pr-4 pl-2 text-left">Phổ điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.id) {
+        <tr class="border-b border-default-subtle last:border-b-0">
+          <td class="px-4 py-2.5 text-sm font-semibold text-heading">{{ r.label }}</td>
+          <td class="px-2 py-2.5 text-right text-sm font-bold" [class]="r.avgClass">
+            {{ r.avg }}
+          </td>
+          <td
+            class="px-2 py-2.5 text-right text-sm font-semibold whitespace-nowrap"
+            [class]="r.doersClass"
+          >
+            {{ r.doers }}
+          </td>
+          <td class="py-2 pr-4 pl-2">
+            <app-score-histogram [bins]="r.bins" [decimalSeparator]="decimalSeparator()" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

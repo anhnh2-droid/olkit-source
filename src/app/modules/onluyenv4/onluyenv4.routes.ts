@@ -132,8 +132,7 @@ export const ONLUYENV4_ROUTES: Routes = [
       },
       {
         path: 'bao-cao',
-        component: PlaceholderPageComponent,
-        data: { title: 'Báo cáo, Thống kê' },
+        loadChildren: () => import('./features/bao-cao/report.routes').then((m) => m.REPORT_ROUTES),
       },
       {
         path: 'thanh-toan',

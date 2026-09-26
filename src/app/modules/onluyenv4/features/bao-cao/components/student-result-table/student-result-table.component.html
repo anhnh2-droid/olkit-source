@@ -1,0 +1,94 @@
+<section class="overflow-hidden rounded-md border border-default bg-neutral-primary">
+  <header class="flex flex-wrap items-center gap-3 border-b border-default px-4 py-3">
+    <h2 class="text-base font-bold text-heading">
+      Kết quả học tập học sinh · lớp {{ className() }}
+    </h2>
+    <div class="ml-auto flex items-center gap-2">
+      <ol-button
+        color="alternative"
+        size="sm"
+        [ariaPressed]="weakOnly()"
+        (btnClick)="toggleWeakOnly()"
+      >
+        <ol-icon name="solar:filter-bold-duotone" [size]="15" />
+        {{ weakLabel() }}
+      </ol-button>
+      <ol-button color="alternative" size="sm" (btnClick)="toggleSort()">
+        <ol-icon name="solar:sort-vertical-bold-duotone" [size]="15" />
+        {{ sortLabel() }}
+      </ol-button>
+    </div>
+  </header>
+
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-220 border-collapse">
+      <thead>
+        <tr class="border-b border-default-subtle text-xs font-semibold text-body-subtle">
+          <th scope="col" class="px-4 py-2.5 text-left">Học sinh</th>
+          <th scope="col" class="px-2 py-2.5 text-right">Nhiệm vụ</th>
+          <th scope="col" class="w-37.5 px-2 py-2.5 text-left">Hoàn thành</th>
+          <th scope="col" class="px-2 py-2.5 text-right">Điểm TB</th>
+          <th scope="col" class="px-2 py-2.5 text-right">Bài tự học</th>
+          <th scope="col" class="px-2 py-2.5 text-right">Thời lượng</th>
+          <th scope="col" class="px-2 py-2.5 text-left">Xếp loại</th>
+          <th scope="col" class="px-4 py-2.5"><span class="sr-only">Thao tác</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows(); track r.id) {
+          <tr class="border-b border-default-subtle last:border-b-0">
+            <td class="px-4 py-2">
+              <a [routerLink]="r.link" class="flex items-center gap-2.5 whitespace-nowrap">
+                <ol-avatar size="sm" [initials]="r.initial" [alt]="r.name" />
+                <span class="text-sm font-semibold text-fg-brand-strong">{{ r.name }}</span>
+              </a>
+            </td>
+            <td class="px-2 py-2 text-right text-sm text-body">{{ r.done }}</td>
+            <td class="px-2 py-2">
+              <div class="flex items-center gap-2">
+                <ol-progress
+                  class="flex-1"
+                  size="sm"
+                  [progress]="r.pct"
+                  [color]="r.progressColor"
+                />
+                <span class="min-w-8.5 text-right text-xs font-bold" [class]="r.pctClass">
+                  {{ r.pct }}%
+                </span>
+              </div>
+            </td>
+            <td class="px-2 py-2 text-right text-sm font-bold" [class]="r.scoreClass">
+              {{ r.score }}
+            </td>
+            <td class="px-2 py-2 text-right text-sm text-heading">{{ r.selfCount }}</td>
+            <td class="px-2 py-2 text-right text-sm text-heading">{{ r.selfTime }}</td>
+            <td class="px-2 py-2">
+              <ol-badge shape="pill" size="sm" [color]="r.ratingColor">{{
+                r.ratingLabel
+              }}</ol-badge>
+            </td>
+            <td class="px-4 py-2 text-right whitespace-nowrap">
+              <a
+                [routerLink]="r.link"
+                [attr.aria-label]="'Xem quá trình học tập của ' + r.name"
+                class="text-xs font-semibold text-fg-brand hover:underline"
+              >
+                Xem quá trình học tập
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (!rows().length) {
+    <p class="px-5 py-8.5 text-center text-sm text-body-subtle">
+      @if (weakOnly()) {
+        Không có học sinh nào ở mức cần chú ý trong lớp này.
+      } @else {
+        Lớp chưa có học sinh.
+      }
+    </p>
+  }
+</section>

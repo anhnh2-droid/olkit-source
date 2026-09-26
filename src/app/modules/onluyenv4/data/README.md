@@ -8,14 +8,16 @@ Hợp đồng đầy đủ — endpoint, tham số, chỗ cần backend sửa �
 
 ## Bảng tra: file nào ứng endpoint nào
 
-| file                              | endpoint                                               | dạng trả về             |
-| --------------------------------- | ------------------------------------------------------ | ----------------------- |
-| `dashboard/practice-report.json`  | `GET /school-online/report/practice/grades`            | object trần             |
-| `dashboard/subjects.json`         | `GET /subject/{gradeId}`                               | mảng trần               |
-| `dashboard/assignments.data.ts`   | `GET /school-online/assignment/assign-student-suggest` | `{ data: [] }`          |
-| `dashboard/missions.data.ts`      | `GET /school-online/mission/list-mission-suggest`      | mảng trần               |
-| `dashboard/courses.data.ts`       | `GET {ETS}Student/list-course-by-time`                 | `{ data: [] }`          |
-| `dashboard/notifications.data.ts` | `GET /notification/messages`                           | `{ notifications: [] }` |
+| file                                  | endpoint                                                                   | dạng trả về             |
+| ------------------------------------- | -------------------------------------------------------------------------- | ----------------------- |
+| `dashboard/practice-report.json`      | `GET /school-online/report/practice/grades`                                | object trần             |
+| `dashboard/subjects.json`             | `GET /subject/{gradeId}`                                                   | mảng trần               |
+| `dashboard/assignments.data.ts`       | `GET /school-online/assignment/assign-student-suggest`                     | `{ data: [] }`          |
+| `dashboard/missions.data.ts`          | `GET /school-online/mission/list-mission-suggest`                          | mảng trần               |
+| `dashboard/courses.data.ts`           | `GET {ETS}Student/list-course-by-time`                                     | `{ data: [] }`          |
+| `dashboard/notifications.data.ts`     | `GET /notification/messages`                                               | `{ notifications: [] }` |
+| `bao-cao/teacher-report-context.json` | `GET /teacher/report/context`                                              | object trần             |
+| `bao-cao/teacher-report.data.ts`      | `GET /teacher/report/classes`, `/class/{id}/tasks`, `/class/{id}/students` | object trần             |
 
 Ba dạng trả về khác nhau là **có thật ở backend**, không phải tuỳ tiện. Đừng
 gom về một dạng cho gọn — lúc nối HTTP thật sẽ phải sửa ngược lại.
