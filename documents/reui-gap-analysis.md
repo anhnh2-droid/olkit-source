@@ -10,6 +10,10 @@
 >
 > **Bảng này hết hạn nhanh.** Bản 2026-09-15 sai 10/22 mục chỉ sau mười ngày.
 > Trước khi tin số nào, xem ngày đo ở mục 1 và chạy lại lệnh tái lập ở đó.
+>
+> **Cập nhật 2026-09-26:** 7 mục ở 1.4 đã làm xong, **olkit 67 / 81**. Con số
+> 81 vẫn là của lần đo 2026-09-25 — reui thêm 86 mục trong mười ngày trước đó,
+> nên đừng coi 81 là số hiện tại của reui mà không đo lại.
 
 ---
 
@@ -51,7 +55,9 @@ main). Giữ attribution ở `NOTICE` hoặc README khi tham chiếu.
 > Registry 2026-09-25: **1805 mục** (trước 1719) — 77 `registry:ui`,
 > 1724 `registry:block`, 4 hook. Primitive rút được: **81** (trước 74).
 
-**olkit có 60 · thiếu 21.** Nhưng 21 không phải 21 việc:
+**Đo 2026-09-25: olkit có 60 · thiếu 21.** Nhưng 21 không phải 21 việc — và
+7 trong số đó đã làm xong ngày 2026-09-26 (xem 1.4), nên số hiện tại là
+**67 / 81**:
 
 ### 1.1 ĐÃ CÓ dưới tên khác — 3
 
@@ -74,24 +80,43 @@ lại thành listbox để có tìm kiếm / đa chọn / gom nhóm / cuộn ả
 
 Lệnh cấm thêm dependency. Xem mục 4.
 
-### 1.4 CÒN LẠI — 7 mục làm được
+### 1.4 CÒN LẠI — 7 mục làm được: **ĐÃ LÀM HẾT 2026-09-26**
 
-**Thiếu một phần (3)** — mở rộng cái đang có:
+Cả bảy đã vào thư viện. Ghi lại **cái gì thật sự phải viết** và **cái gì lộ ra
+khi đo** — phần sau mới là phần khó đoán trước.
 
-| mục               | đang có                                                                                    | còn thiếu                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `item`            | `ol-list-group-item`: chỉ `active`/`disabled`/`href`/`itemClick` + một `<ng-content>` trần | cấu trúc icon + tiêu đề + mô tả + hành động. Cấu trúc này CÓ ở `ol-checkbox-radio-form` nhưng luôn kèm checkbox/radio |
-| `navigation-menu` | `ol-nav-dropdown`: panel một cột                                                           | panel nhiều cột (mega-menu). Grep `megamenu` toàn repo: 0                                                             |
-| `icon-stack`      | `ol-avatar-group`: chồng avatar bằng margin âm + `counter` "+N"                            | bản cho icon/logo thuần; `ol-icon-shape` hoàn toàn đơn lẻ                                                             |
+| mục               | làm thế nào                                                                                    | bẫy lộ ra khi đo                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `item`            | component mới `ol-item`: dẫn đầu · tiêu đề + mô tả · hành động                                 | `(click)` và `(keydown.enter)` cùng thẻ thì Angular suy `$event` theo listener ĐẦU — phải dùng `(keydown)` trần rồi tự lọc phím |
+| `scrollspy`       | `ol-scrollspy` + `IntersectionObserver`, đánh dấu mục cuối khi cuộn tới đáy                    | "không đánh dấu" là do nội dung mẫu quá ngắn (98px cuộn được), không phải do mã                                                 |
+| `resizable`       | `ol-resizable`, `size` theo PHẦN TRĂM, `role="separator"` + mũi tên/Home/End                   | lưu pixel thì đổi cửa sổ là tỉ lệ vỡ — nên `model<number>` là phần trăm                                                         |
+| `icon-stack`      | `ol-icon-stack` dùng biến thể con Tailwind `*:size-8 *:ring-2`                                 | `reverse` phải là `flex-row-reverse`, KHÔNG phải `z-index`; và backtick trong chú thích HTML đóng sớm template literal          |
+| `navigation-menu` | mở rộng `ol-nav-dropdown`: thêm `columns: 1\|2\|3\|4` và `fullWidth`, gom vào `panelClasses()` | dưới `md` luôn một cột — hai cột trên màn 390px là mỗi cột 150px, chữ vỡ giữa từ                                                |
+| `frame`           | `ol-frame` bọc nhiều panel, `stacked` dùng `divide-y` + `overflow-hidden`                      | `divide-y` đặt `border-bottom` chứ không `border-top` — phép đo đầu tìm sai thuộc tính nên báo "không có đường kẻ"              |
+| `menubar`         | `ol-menubar`: `role="menubar"`, mũi tên ngang, rê sang menu kế là mở luôn, một panel cùng lúc  | mũi tên phải BỎ QUA menu `disabled` — nút gốc `disabled` không nhận `.focus()`, nhấn End là tiêu điểm rơi về `<body>`           |
 
-**Thiếu hẳn (4)**:
+**Ba quyết định thiết kế đáng ghi lại:**
 
-| mục         | việc                                                                              | ghi chú                             |
-| ----------- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| `menubar`   | thanh File/Edit/View: `role="menubar"`, mũi tên ngang, rê sang menu kế là mở luôn | web ít dùng                         |
-| `resizable` | khung chia kéo đổi kích thước (splitter)                                          |                                     |
-| `scrollspy` | mục lục tự đánh dấu phần đang xem — `IntersectionObserver`                        | chính docs olkit cần (63 trang dài) |
-| `frame`     | khung bọc trang trí                                                               | giá trị thấp nhất                   |
+1. **`menubar` giữ panel TRONG cây DOM**, không treo ra `<body>` như
+   `ol-dropdown`. Thanh menu nằm ngay dưới tiêu đề, không bị `overflow: hidden`
+   của khung cha cắt — nên Tab đi vào panel theo thứ tự tài liệu, khỏi phải làm
+   lại toàn bộ cách xử lý Tab mà `ol-dropdown` đã phải làm.
+
+2. **`context-menu` của reui không thành component riêng.** Nó là
+   `ol-dropdown trigger="context"` — neo vào con trỏ qua mốc ẩn 0×0. Xem 1.1.
+
+3. **Click-ngoài đi qua `OlOverlayContainer.register(close, contains)`**, không
+   component nào tự gắn `document:click`. Tự gắn thì một cú bấm nền đóng MỌI
+   lớp đang mở.
+
+**Trang docs:** `/resizable` và `/menubar` có trang riêng; `scrollspy` + `frame`
+gộp `/utilities`; `icon-stack` gộp `/icon-shape`; `item` gộp `/list-group`;
+mega-menu nằm trong `/navbar`. Mọi ánh xạ khai ở
+`scripts/ban-do-trang-docs.js` — **không khai thì 4 guard lặng lẽ bỏ qua
+component mới**.
+
+**Sau đợt này: olkit 67 / 81 primitive reui.** 14 còn lại = 10 cần package
+ngoài (1.3) + 1 gỡ có chủ đích (1.2) + 3 đã có dưới tên khác (1.1).
 
 ### 1.5 Chiều ngược — olkit có mà reui KHÔNG: 22 component độc lập
 
