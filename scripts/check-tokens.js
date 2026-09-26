@@ -46,12 +46,76 @@ const NGUONG = {
 };
 
 const MAU_THO =
-  /(?:[a-z-]+(?:\[[^\]]*\])?:)*(?:bg|text|border(?:-[trblxyse]{1,2})?|ring|shadow|from|to|via|divide|outline|decoration|accent|caret|fill|stroke|placeholder)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo|orange|pink|teal|cyan|lime|emerald|violet|fuchsia|rose|sky|stone|zinc)-\d{2,3}(?![\w-])/g;
+  /(?:[a-z-]+(?:\[[^\]]*\])?:)*(?:bg|text|border(?:-[trblxyse]{1,2})?|ring(?:-offset)?|shadow|from|to|via|divide(?:-[xy])?|outline|decoration|accent|caret|fill|stroke|placeholder)-(?:gray|red|green|yellow|blue|slate|amber|purple|indigo|orange|pink|teal|cyan|lime|emerald|violet|fuchsia|rose|sky|stone|zinc)-\d{2,3}(?![\w-])/g;
 
 /** Bản sao không cờ /g, chỉ để `test` — xem chú thích ở chỗ dùng. */
 const MAU_THO_DON = new RegExp(MAU_THO.source);
 
 const BO_QUA = (ten) => ten.endsWith('.spec.ts') || ten === 'DEMO.html' || ten === 'README.md';
+
+/**
+ * Mẫu thử nhúng — kiểm CƠ CHẾ nhận dạng, không kiểm giá trị đang gác.
+ *
+ * Neo vào chuỗi TỰ DỰNG: neo vào file thật thì ai sửa file đó là mẫu thử đỏ,
+ * guard `exit 2`, và lỗi thật bị che.
+ *
+ * Bốn ca bắt bốn loại hỏng khác nhau của regex:
+ *   1. bậc số trần phải BẮT
+ *   2. token ngữ nghĩa KHÔNG được bắt (sai dương thì guard vô dụng)
+ *   3. biến thể có tiền tố (`dark:`, `hover:`, `md:`) phải BẮT — bỏ sót nhánh
+ *      này là loại lỗi đã gặp ở guard khác (`rounded-t-xl` lọt `\brounded-xl\b`)
+ *   4. `MAU_THO_DON` phải cho kết quả GIỐNG `MAU_THO` trên nhiều lần gọi — bản
+ *      có cờ /g giữ `lastIndex` nên `test` trả false oan từ lần thứ hai
+ */
+function mauThu() {
+  const loi = [];
+
+  const phaiBat = [
+    'bg-gray-100',
+    'dark:text-red-500',
+    'hover:border-t-blue-300',
+    'md:ring-rose-50',
+    // Biến thể một CẠNH và các họ ít gặp: bỏ nhóm `[trblxyse]` hoặc bớt một
+    // thuộc tính khỏi regex là sót loại này — cùng bẫy đã gặp ở guard bo góc
+    // (`\brounded-xl\b` không thấy `rounded-t-xl`).
+    'divide-y-slate-200',
+    'placeholder-zinc-400',
+    'from-emerald-500',
+    'decoration-fuchsia-600',
+    'ring-offset-gray-100',
+    'divide-x-gray-100',
+  ];
+  for (const m of phaiBat) {
+    if (!new RegExp(MAU_THO.source).test(m)) loi.push(`KHÔNG bắt được bậc số: ${m}`);
+  }
+
+  const khongBat = [
+    'bg-brand',
+    'text-body-subtle',
+    'border-default',
+    'bg-neutral-secondary',
+    // `bg-gray-1000` KHÔNG phải bậc Tailwind (cao nhất 950) — `(?![\w-])` phải
+    // chặn. Bỏ nó là guard báo oan mọi lớp có hậu tố dài hơn.
+    'bg-gray-1000',
+    // Không phải lớp màu thô: một là token, một là cỡ chữ.
+    'shadow-brand-sm',
+    'text-2xl',
+  ];
+  for (const m of khongBat) {
+    if (new RegExp(MAU_THO.source).test(m)) loi.push(`bắt OAN: ${m}`);
+  }
+
+  // Gọi `MAU_THO_DON.test` hai lần trên cùng chuỗi phải cho cùng kết quả.
+  const a = MAU_THO_DON.test('bg-gray-100');
+  const b = MAU_THO_DON.test('bg-gray-100');
+  if (a !== b) loi.push('MAU_THO_DON giữ lastIndex giữa hai lần gọi');
+
+  // `CO_LY_DO` phải nhận ra chú thích giải trình, và KHÔNG nhận chú thích trống.
+  if (!CO_LY_DO.test('// ngoài Figma nên giữ bậc số')) loi.push('CO_LY_DO bỏ sót lý do hợp lệ');
+  if (CO_LY_DO.test('// dọn sau')) loi.push('CO_LY_DO nhận OAN chú thích không giải trình');
+
+  return loi;
+}
 
 function duyet(thuMuc, ra = []) {
   for (const muc of fs.readdirSync(thuMuc, { withFileTypes: true })) {
@@ -73,6 +137,13 @@ const chos = {};
  * bậc số mới lén vào không trốn được dưới ngưỡng đang dư.
  */
 const CO_LY_DO = /Figma|token|getComputedStyle|đo ra|GIỮ bậc số|ngoài Figma|hình vẽ|minh ho/i;
+
+const loiMauThu = mauThu();
+if (loiMauThu.length) {
+  console.error('SCRIPT HỎNG — mẫu thử nhúng không đạt:');
+  for (const l of loiMauThu) console.error('  ' + l);
+  process.exit(2);
+}
 const thieuLyDo = [];
 
 for (const f of duyet(GOC)) {
