@@ -131,6 +131,7 @@ export * from './lib/progress/loading-overlay.component';
 
 // 25. Rating
 export * from './lib/rating/rating.component';
+export * from './lib/resizable/resizable.component';
 
 // 26. Sidebar
 export * from './lib/app-nav/app-nav.component';

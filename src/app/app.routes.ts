@@ -349,6 +349,13 @@ export const routes: Routes = [
           import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
       },
       {
+        path: 'resizable',
+        loadChildren: () =>
+          import('./modules/docs/resizable-doc/resizable-doc.routes').then(
+            (m) => m.RESIZABLE_DOC_ROUTES,
+          ),
+      },
+      {
         path: 'table',
         loadComponent: () =>
           import('./modules/docs/table-doc/table-doc.component').then((m) => m.TableDocComponent),

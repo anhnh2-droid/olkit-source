@@ -1,0 +1,94 @@
+<header class="mb-8">
+  <div class="mb-2 flex items-center gap-3">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Resizable (Khung chia kéo)</h1>
+  </div>
+  <p class="max-w-3xl text-body">
+    Hai khung cạnh nhau, kéo thanh giữa để đổi tỉ lệ. Dùng cho màn có hai vùng cần xem cùng lúc mà
+    tỉ lệ tuỳ người — danh sách và nội dung, đề bài và bài làm, bảng điểm và biểu đồ.
+  </p>
+</header>
+
+<app-doc-when-to-use
+  summary="Hai vùng nội dung cạnh nhau, người dùng tự quyết vùng nào rộng hơn. Tỉ lệ tính theo PHẦN TRĂM nên co giãn theo cửa sổ."
+  [useWhen]="[
+    'Soạn đề: danh sách câu hỏi bên trái, nội dung câu đang sửa bên phải.',
+    'Chấm bài: đề bài phía trên, bài làm của học sinh phía dưới.',
+    'Bảng điểm: bảng số bên trái, biểu đồ bên phải.',
+  ]"
+  [avoidWhen]="[
+    'Tỉ lệ cố định, người dùng không cần đổi — dùng grid hay flex thẳng, khỏi thêm thanh kéo không ai chạm.',
+    'Màn hẹp dưới 640px: hai khung cạnh nhau đều quá chật, xếp dọc bằng breakpoint thì đọc được hơn.',
+    'Ba khung trở lên — component này chia ĐÔI; ba khung thì lồng hai lớp và thanh trong cùng rất khó trúng.',
+  ]"
+/>
+
+<!-- 1. Chia ngang -->
+<app-doc-example
+  title="1. Chia ngang — kéo thanh giữa"
+  description="Rê chuột vào thanh giữa để thấy nó đổi màu, rồi kéo. Hoặc Tab tới thanh và dùng mũi tên trái/phải. (sizeChangeEnd) chỉ bắn khi thả chuột, nên lưu tỉ lệ vào localStorage ở đó là một lượt ghi chứ không phải hàng trăm."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <div class="h-64 overflow-hidden rounded-lg border border-default">
+    <ol-resizable [(size)]="splitH" (sizeChangeEnd)="lastEnd.set($event)">
+      <div first class="h-full bg-neutral-secondary/40 p-4">
+        <p class="text-sm font-semibold text-heading">Danh sách đề thi</p>
+        <p class="mt-1 text-xs text-body-subtle">Khung này rộng {{ splitH() }}%</p>
+      </div>
+      <div second class="h-full p-4">
+        <p class="text-sm font-semibold text-heading">Nội dung đề đang xem</p>
+        <p class="mt-1 text-xs text-body-subtle">Khung này chiếm phần còn lại</p>
+      </div>
+    </ol-resizable>
+  </div>
+
+  <p class="mt-2 text-xs text-body-subtle">
+    Lần bắn `(sizeChangeEnd)` gần nhất:
+    <span class="font-mono text-fg-brand">{{ lastEnd() ?? '(chưa kéo)' }}</span>
+  </p>
+</app-doc-example>
+
+<!-- 2. Chia dọc -->
+<app-doc-example
+  title="2. Chia dọc — trên và dưới"
+  description="Cùng component, đổi direction. Phím mũi tên đổi theo: chia dọc thì dùng lên/xuống, trái/phải không có tác dụng. Chặn dưới 20% và chặn trên 80% để không khung nào biến mất hẳn."
+  [htmlCode]="verticalHtml"
+>
+  <div class="h-72 overflow-hidden rounded-lg border border-default">
+    <ol-resizable direction="vertical" [(size)]="splitV" [minSize]="20" [maxSize]="80">
+      <div first class="h-full bg-neutral-secondary/40 p-4">
+        <p class="text-sm font-semibold text-heading">Đề bài</p>
+        <p class="mt-1 text-xs text-body-subtle">{{ splitV() }}% chiều cao</p>
+      </div>
+      <div second class="h-full p-4">
+        <p class="text-sm font-semibold text-heading">Bài làm của học sinh</p>
+      </div>
+    </ol-resizable>
+  </div>
+</app-doc-example>
+
+<!-- 3. Bàn phím -->
+<app-doc-example
+  title="3. Đi bằng bàn phím"
+  description="Thanh kéo có role=separator và tabindex=0. Tab tới nó rồi thử: mũi tên đổi theo keyboardStep, Home về chặn dưới, End về chặn trên. Bước 25% ở đây để thấy rõ từng nhịp."
+  [tsCode]="keyboardTs"
+>
+  <div class="h-40 overflow-hidden rounded-lg border border-default">
+    <ol-resizable [(size)]="splitH" [keyboardStep]="25" ariaLabel="Tỉ lệ danh sách và nội dung">
+      <div first class="h-full bg-brand-softer p-3">
+        <p class="text-xs font-medium text-heading">{{ splitH() }}%</p>
+      </div>
+      <div second class="h-full p-3">
+        <p class="text-xs text-body-subtle">Tab tới thanh giữa rồi nhấn ← →, Home, End</p>
+      </div>
+    </ol-resizable>
+  </div>
+</app-doc-example>
+
+<!-- 4. API Reference -->
+<div class="mt-12 space-y-8">
+  <div>
+    <h2 class="mb-4 text-xl font-bold text-heading">API Reference</h2>
+    <app-doc-api-table componentName="OlResizable (ol-resizable)" [properties]="apiProperties" />
+  </div>
+</div>

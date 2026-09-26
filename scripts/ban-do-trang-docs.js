@@ -53,6 +53,7 @@ const TRANG_GOP = {
   // `ol-icon-stack` cùng trang với `ol-icon-shape`: hai cách trình bày icon.
   'icon-shape-doc': ['ol-icon-shape', 'ol-icon-stack'],
   'range-slider-doc': ['ol-range'],
+  'resizable-doc': ['ol-resizable'],
   'utilities-doc': [
     'ol-command',
     'ol-scroll-area',

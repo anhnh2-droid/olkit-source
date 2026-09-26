@@ -1,0 +1,33 @@
+<div [class]="rootClasses()">
+  <!--
+    Khung đầu: `flex-basis` theo phần trăm, `grow-0` để không nở thêm.
+    Khung sau lấy `flex-1` nên tự chiếm phần còn lại — không phải tính
+    `100% - x` ở hai chỗ rồi lo chúng lệch nhau.
+  -->
+  <div class="min-h-0 min-w-0 shrink-0 grow-0 overflow-auto" [style.flex-basis]="firstStyle()">
+    <ng-content select="[first]" />
+  </div>
+
+  <!--
+    `role="separator"` với `tabindex="0"` là cách WAI-ARIA quy định cho thanh
+    chia kéo được. `aria-orientation` NGƯỢC với hướng chia: chia ngang thì
+    thanh đứng dọc.
+  -->
+  <div
+    role="separator"
+    [attr.tabindex]="disabled() ? null : 0"
+    [attr.aria-orientation]="ariaOrientation()"
+    [attr.aria-valuenow]="size()"
+    [attr.aria-valuemin]="minSize()"
+    [attr.aria-valuemax]="maxSize()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-disabled]="disabled() ? 'true' : null"
+    [class]="handleClasses()"
+    (pointerdown)="onPointerDown($event)"
+    (keydown)="onKeydown($event)"
+  ></div>
+
+  <div class="min-h-0 min-w-0 flex-1 overflow-auto">
+    <ng-content select="[second]" />
+  </div>
+</div>
