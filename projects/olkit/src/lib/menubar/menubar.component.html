@@ -1,0 +1,63 @@
+<!--
+  Panel nằm TRONG cây DOM của từng menu (`relative` > `absolute`), không treo ra
+  `<body>`: thanh menu không bị `overflow: hidden` của khung cha cắt, nên Tab đi
+  vào panel tự nhiên theo thứ tự tài liệu.
+-->
+@if (hasMenus()) {
+  <div
+    [attr.aria-label]="ariaLabel()"
+    class="flex items-center gap-0.5 rounded-lg border border-default bg-neutral-primary p-1"
+    role="menubar"
+  >
+    @for (menu of menus(); track menu.id; let i = $index) {
+      <div class="relative">
+        <button
+          type="button"
+          [attr.aria-disabled]="menu.disabled ? 'true' : null"
+          [attr.aria-expanded]="openMenuId() === menu.id"
+          [class]="triggerClasses(menu)"
+          [disabled]="menu.disabled"
+          aria-haspopup="menu"
+          role="menuitem"
+          (click)="toggle(menu)"
+          (keydown)="onTriggerKeydown($event, i)"
+          (mouseenter)="onMenuHover(menu)"
+        >
+          {{ menu.label }}
+        </button>
+
+        @if (openMenuId() === menu.id) {
+          <div
+            [attr.aria-label]="menu.label"
+            class="absolute left-0 top-full z-dropdown mt-1 min-w-52 rounded-lg border border-default bg-neutral-primary p-1 shadow-lg"
+            role="menu"
+          >
+            @for (item of menu.items; track item.id) {
+              <!--
+                Kẻ ngăn là phần tử RIÊNG, không phải `border-top` của mục.
+                `first:`/`last:` trong template component khớp mọi thể hiện nên
+                đường kẻ theo biến thể sẽ hiện sai chỗ.
+              -->
+              @if (item.separatorBefore) {
+                <div class="my-1 h-px bg-default" role="separator"></div>
+              }
+              <button
+                type="button"
+                [attr.aria-disabled]="item.disabled ? 'true' : null"
+                [class]="itemClasses(item)"
+                [disabled]="item.disabled"
+                role="menuitem"
+                (click)="onItemClick(menu, item)"
+              >
+                <span>{{ item.label }}</span>
+                @if (item.shortcut) {
+                  <span class="text-xs text-body-subtle">{{ item.shortcut }}</span>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

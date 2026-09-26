@@ -116,6 +116,7 @@ export * from './lib/modal/modal-footer.component';
 export * from './lib/navbar/navbar.component';
 export * from './lib/navbar/navbar-item.component';
 export * from './lib/navbar/nav-dropdown.component';
+export * from './lib/menubar/menubar.component';
 
 // 22. Pagination
 export * from './lib/pagination/pagination.component';

@@ -33,7 +33,7 @@ describe('LayoutComponent — sidebar', () => {
     // 52 sau khi thêm mục `resizable` (2026-09-26). Con số này là MỐC ĐO, không
     // phải ràng buộc thiết kế: thêm trang docs thì cập nhật, và nó tồn tại để
     // bắt trường hợp mục biến mất khỏi sidebar mà không ai để ý.
-    expect(groups.map((n) => n.items.length)).toEqual([10, 52]);
+    expect(groups.map((n) => n.items.length)).toEqual([10, 53]);
   });
 
   /** Blocks tách khỏi CƠ BẢN thành mục cấp cao riêng, đặt trên mọi nhóm. */

@@ -280,6 +280,13 @@ export class LayoutComponent {
       path: '/device-mockup',
       icon: 'lucide:monitor',
     },
+    {
+      id: 'menubar',
+      name: 'Menubar (Thanh menu)',
+      path: '/menubar',
+      badge: 'New',
+      icon: 'lucide:square-menu',
+    },
     { id: 'modal', name: 'Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
     { id: 'tabs', name: 'Nav Tabs (Thẻ tab)', path: '/tabs', icon: 'lucide:app-window' },
     { id: 'navbar', name: 'Navbar (Thanh trên)', path: '/navbar', icon: 'lucide:panel-top' },

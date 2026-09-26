@@ -53,6 +53,7 @@ const TRANG_GOP = {
   // `ol-icon-stack` cùng trang với `ol-icon-shape`: hai cách trình bày icon.
   'icon-shape-doc': ['ol-icon-shape', 'ol-icon-stack'],
   'range-slider-doc': ['ol-range'],
+  'menubar-doc': ['ol-menubar'],
   'resizable-doc': ['ol-resizable'],
   'utilities-doc': [
     'ol-command',
@@ -70,6 +71,19 @@ const TRANG_GOP = {
  * `toastConfigProperties` liệt kê `ToastConfig` — thứ truyền vào
  * `OlToastService.show()`, không có `input()` nào mang tên đó.
  */
-const BANG_INTERFACE = new Set(['toastConfigProperties']);
+const BANG_INTERFACE = new Set([
+  'toastConfigProperties',
+  // `OlMenubarMenu` / `OlMenubarItem` — hình dạng phần tử trong mảng `[menus]`.
+  // Không có `input()` nào tên `label` hay `separatorBefore`; bỏ hai bảng này đi
+  // thì người đọc không biết đặt gì vào mảng.
+  //
+  // CHÚ Ý: tập này khớp theo TÊN TRẦN của biến, không theo trang. Khai
+  // `itemProperties` ở đây là miễn trừ bảng đó trên MỌI trang — lần đầu viết
+  // đúng như vậy và 21 thuộc tính của `ol-accordion-item`, `ol-dropdown-item`,
+  // `ol-tab` lập tức thành "không bảng nào công bố". Tên bảng interface phải
+  // MANG TÊN COMPONENT.
+  'menubarMenuProperties',
+  'menubarItemProperties',
+]);
 
 module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE };

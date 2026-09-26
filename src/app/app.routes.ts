@@ -349,6 +349,13 @@ export const routes: Routes = [
           import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
       },
       {
+        path: 'menubar',
+        loadChildren: () =>
+          import('./modules/docs/menubar-doc/menubar-doc.routes').then(
+            (m) => m.MENUBAR_DOC_ROUTES,
+          ),
+      },
+      {
         path: 'resizable',
         loadChildren: () =>
           import('./modules/docs/resizable-doc/resizable-doc.routes').then(
