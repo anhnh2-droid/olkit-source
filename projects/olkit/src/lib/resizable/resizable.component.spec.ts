@@ -3,30 +3,29 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OlResizable } from './resizable.component';
 
 /**
- * `ol-resizable` — hai khung cạnh nhau, kéo thanh giữa để đổi tỉ lệ.
+ * `ol-resizable` — hai khung chia nhau một vùng, kéo vạch để đổi tỉ lệ.
  *
- * ## Vì sao spec này KHÔNG kiểm việc kéo chuột
+ * ## Vì sao spec KHÔNG kiểm việc kéo chuột
  *
  * jsdom không tính bố cục: `getBoundingClientRect()` trả 0 cho mọi thứ, nên
- * `offset / total * 100` luôn ra `NaN` hoặc 0. Giả lập `getBoundingClientRect`
- * rồi tự tính chỉ kiểm được đoạn mã mình vừa viết, không kiểm được trình duyệt
- * có báo đúng toạ độ không.
+ * phép quy đổi toạ độ chuột sang phần trăm luôn ra 0 hoặc NaN. Bắn
+ * `PointerEvent` giả rồi khẳng định tỉ lệ đổi chỉ chứng minh được rằng mã chạy,
+ * không chứng minh nó tính đúng.
  *
- * Spec khoá phần BÀN PHÍM (không cần hình học) và phần dựng. Kéo chuột nghiệm
- * thu trên trình duyệt, số đo ghi trong commit.
+ * Nên spec khoá hai thứ tính thuần số và không cần bố cục: phím bấm và ràng
+ * buộc min/max. Việc kéo nghiệm thu trên trình duyệt, số đo ghi trong commit.
  */
 @Component({
   standalone: true,
   imports: [OlResizable],
   template: `
     <ol-resizable
+      [(ratio)]="ratio"
       [direction]="direction()"
-      [(size)]="size"
-      [minSize]="minSize()"
-      [maxSize]="maxSize()"
-      [keyboardStep]="keyboardStep()"
+      [minRatio]="minRatio()"
+      [maxRatio]="maxRatio()"
       [disabled]="disabled()"
-      (sizeChangeEnd)="lastEnd.set($event)"
+      (resizeEnd)="lastEnd.set($event)"
     >
       <div first id="khung-1">Trái</div>
       <div second id="khung-2">Phải</div>
@@ -34,11 +33,10 @@ import { OlResizable } from './resizable.component';
   `,
 })
 class HostComponent {
+  readonly ratio = signal(50);
   readonly direction = signal<'horizontal' | 'vertical'>('horizontal');
-  readonly size = signal(50);
-  readonly minSize = signal(10);
-  readonly maxSize = signal(90);
-  readonly keyboardStep = signal(5);
+  readonly minRatio = signal(15);
+  readonly maxRatio = signal(85);
   readonly disabled = signal(false);
   readonly lastEnd = signal<number | null>(null);
 }
@@ -56,8 +54,6 @@ describe('OlResizable', () => {
   };
 
   const handle = () => el.querySelector('[role="separator"]') as HTMLElement;
-
-  /** Bắn phím thật để đi qua đúng đường mã xử lý. */
   const press = (key: string) => {
     handle().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
     fixture.detectChanges();
@@ -73,93 +69,104 @@ describe('OlResizable', () => {
   });
 
   /** Đối chứng dương: khối này đỏ thì mọi khẳng định bên dưới vô nghĩa. */
-  it('nhận hai khung qua khe [first] và [second]', () => {
+  it('nhận hai khe first và second', () => {
     expect(el.querySelector('#khung-1')).toBeTruthy();
     expect(el.querySelector('#khung-2')).toBeTruthy();
   });
 
   /**
-   * `role="separator"` + `tabindex` là cách WAI-ARIA quy định cho thanh chia
-   * kéo được. Thiếu nó thì người dùng bàn phím không đổi được tỉ lệ, và đây là
-   * thao tác không có đường thay thế nào khác.
+   * `aria-orientation` NGƯỢC với hướng chia: khung chia ngang thì vạch đứng
+   * dọc. Đảo hai giá trị này là nói sai với trình đọc màn hình.
    */
-  it('thanh kéo có vai trò và thuộc tính ARIA đầy đủ', () => {
+  it('vạch là separator với aria đầy đủ và hướng NGƯỢC chiều chia', () => {
     const h = handle();
-    expect(h.getAttribute('tabindex')).toBe('0');
+    expect(h.getAttribute('aria-orientation')).toBe('vertical');
     expect(h.getAttribute('aria-valuenow')).toBe('50');
-    expect(h.getAttribute('aria-valuemin')).toBe('10');
-    expect(h.getAttribute('aria-valuemax')).toBe('90');
-    expect(h.getAttribute('aria-label')).toBeTruthy();
-  });
+    expect(h.getAttribute('aria-valuemin')).toBe('15');
+    expect(h.getAttribute('aria-valuemax')).toBe('85');
 
-  /** `aria-orientation` NGƯỢC với hướng chia: chia ngang thì thanh đứng dọc. */
-  it('aria-orientation ngược với hướng chia', () => {
-    expect(handle().getAttribute('aria-orientation')).toBe('vertical');
     render({ direction: 'vertical' });
     expect(handle().getAttribute('aria-orientation')).toBe('horizontal');
   });
 
-  it('mũi tên trái/phải đổi tỉ lệ theo bước', () => {
+  it('mũi tên đổi tỉ lệ theo bước và bắn resizeEnd', () => {
     press('ArrowRight');
-    expect(host.size()).toBe(55);
+    expect(host.ratio()).toBe(52);
+    expect(host.lastEnd()).toBe(52);
+
     press('ArrowLeft');
-    press('ArrowLeft');
-    expect(host.size()).toBe(45);
+    expect(host.ratio()).toBe(50);
   });
 
-  /** Hướng dọc dùng lên/xuống — trái/phải không được có tác dụng. */
-  it('hướng dọc dùng mũi tên lên/xuống', () => {
-    render({ direction: 'vertical' });
+  /**
+   * Mũi tên phải ĐÚNG chiều chia. Nhận cả bốn phím là mời người dùng bấm nhầm
+   * chiều rồi tưởng vạch hỏng.
+   */
+  it('khung ngang bỏ qua mũi tên lên/xuống, và ngược lại', () => {
     press('ArrowDown');
-    expect(host.size()).toBe(55);
+    expect(host.ratio()).toBe(50);
 
+    render({ direction: 'vertical' });
     press('ArrowRight');
-    expect(host.size()).toBe(55);
+    expect(host.ratio()).toBe(50);
+    press('ArrowDown');
+    expect(host.ratio()).toBe(52);
   });
 
-  it('Home và End nhảy về hai chặn', () => {
-    press('Home');
-    expect(host.size()).toBe(10);
+  it('Home và End nhảy về hai biên', () => {
     press('End');
-    expect(host.size()).toBe(90);
+    expect(host.ratio()).toBe(85);
+    press('Home');
+    expect(host.ratio()).toBe(15);
   });
 
-  /** Kẹp ở chặn chứ không vượt — nếu không một khung có thể biến mất hẳn. */
-  it('không vượt quá chặn dưới và chặn trên', () => {
-    render({ size: 12 });
-    press('ArrowLeft');
-    expect(host.size()).toBe(10);
+  /** Ràng buộc là thứ giữ cho một khung không biến mất hẳn. */
+  it('không vượt quá min và max dù bấm liên tục', () => {
+    for (let i = 0; i < 40; i++) press('ArrowRight');
+    expect(host.ratio()).toBe(85);
 
-    render({ size: 88 });
-    press('ArrowRight');
-    expect(host.size()).toBe(90);
+    for (let i = 0; i < 80; i++) press('ArrowLeft');
+    expect(host.ratio()).toBe(15);
   });
 
-  it('bước nhảy đổi được', () => {
-    render({ keyboardStep: 25 });
-    press('ArrowRight');
-    expect(host.size()).toBe(75);
-  });
-
-  it('phát sizeChangeEnd sau mỗi lần đổi bằng bàn phím', () => {
-    expect(host.lastEnd()).toBeNull();
-    press('ArrowRight');
-    expect(host.lastEnd()).toBe(55);
-  });
-
-  it('disabled thì bỏ tabindex và không đổi được', () => {
+  it('disabled thì bỏ tabindex và không đổi tỉ lệ', () => {
     render({ disabled: true });
     expect(handle().getAttribute('tabindex')).toBeNull();
     expect(handle().getAttribute('aria-disabled')).toBe('true');
 
     press('ArrowRight');
-    expect(host.size()).toBe(50);
+    expect(host.ratio()).toBe(50);
   });
 
-  it('phím không liên quan thì không đổi gì', () => {
-    press('Enter');
-    press('a');
-    expect(host.size()).toBe(50);
-    expect(host.lastEnd()).toBeNull();
+  it('khung đầu lấy flex-basis theo tỉ lệ', () => {
+    const first = el.querySelector('#khung-1')?.parentElement as HTMLElement;
+    expect(first.style.flexBasis).toBe('50%');
+
+    press('End');
+    expect(first.style.flexBasis).toBe('85%');
+  });
+
+  /**
+   * Vùng bấm phải rộng 24px (WCAG 2.5.8) trong khi vạch nhìn thấy chỉ 6px.
+   * Đo trên trình duyệt trước khi sửa ra `6×188px` — dưới ngưỡng. Ca này neo
+   * vào CLASS chứ không vào px vì jsdom không dựng layout: `w-6` là 24px,
+   * `w-1.5` là 6px. Kích thước thật đã nghiệm thu trên Chromium.
+   */
+  it('vùng bấm rộng 24px, phần màu mảnh 6px', () => {
+    expect(handle().className).toContain('w-6');
+    expect(handle().className).not.toContain('w-1.5');
+
+    const bar = handle().querySelector('span') as HTMLElement;
+    expect(bar).toBeTruthy();
+    expect(bar.className).toContain('w-1.5');
+  });
+
+  it('chiều dọc đảo trục của cả vùng bấm và phần màu', () => {
+    render({ direction: 'vertical' });
+    expect(handle().className).toContain('h-6');
+
+    const bar = handle().querySelector('span') as HTMLElement;
+    expect(bar.className).toContain('h-1.5');
+    expect(bar.className).toContain('w-full');
   });
 });

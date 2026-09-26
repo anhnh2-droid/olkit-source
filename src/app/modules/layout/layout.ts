@@ -303,7 +303,12 @@ export class LayoutComponent {
       path: '/range-slider',
       icon: 'lucide:sliders-horizontal',
     },
-    { id: 'resizable', name: 'Resizable (Khung chia kéo)', path: '/resizable', icon: 'maximize' },
+    {
+      id: 'resizable',
+      name: 'Resizable (Khung chia kéo)',
+      path: '/resizable',
+      icon: 'lucide:columns-2',
+    },
     {
       id: 'select',
       name: 'Select (Ô chọn)',

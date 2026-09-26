@@ -111,6 +111,7 @@ const TU_VIET = [
   'ket',
   'qua',
   'doc',
+  'truc',
   'ghi',
   'luu',
   'tai',

@@ -14,34 +14,39 @@ import {
 export type OlResizableDirection = 'horizontal' | 'vertical';
 
 /**
- * Hai khung cạnh nhau, kéo thanh giữa để đổi tỉ lệ.
+ * Hai khung chia nhau một vùng, kéo vạch giữa để đổi tỉ lệ.
  *
- * Chưa có node Figma — thanh kéo dùng `bg-default`, khi rê chuột và khi đang
- * kéo chuyển sang `bg-brand` để thấy rõ mình đang cầm cái gì.
+ * Chưa có node Figma — dựng theo design system: vạch kéo dùng `bg-default`,
+ * sáng lên `bg-brand` khi rê chuột hoặc đang kéo.
  *
- * ## Tỉ lệ theo PHẦN TRĂM, không theo pixel
+ * ## Vì sao tỉ lệ phần trăm chứ không pixel
  *
- * `size` là phần trăm khung đầu. Lưu pixel thì đổi cửa sổ là tỉ lệ vỡ — khung
- * trái giữ 400px trong khi cả khối co còn 500px. Phần trăm thì tự co giãn.
+ * Người dùng đổi cỡ cửa sổ thì hai khung phải giãn theo. Lưu pixel thì khung
+ * trái giữ nguyên còn khung phải nuốt toàn bộ phần thêm — tỉ lệ người dùng
+ * chọn biến mất.
  *
- * ## Nghe chuột trên `document`, không trên thanh kéo
+ * ## Bắt chuột trên `document`, không trên vạch
  *
- * Kéo nhanh thì con trỏ rời khỏi thanh trước khi trình duyệt kịp báo — nghe
- * trên chính thanh thì thao tác đứt giữa chừng. Nghe trên `document` thì giữ
- * được tới lúc thả, kể cả khi con trỏ đi ra ngoài cửa sổ.
+ * Kéo nhanh thì con trỏ rời khỏi vạch trước khi trình duyệt kịp gửi sự kiện
+ * tiếp theo; nghe trên chính vạch thì kéo đứt đoạn. Nghe trên `document` lúc
+ * đang kéo và gỡ ngay khi thả.
  *
- * ## Bàn phím là bắt buộc, không phải tuỳ chọn
+ * `setPointerCapture` giải quyết đúng việc này nhưng không có trong jsdom, nên
+ * spec sẽ không chạy được nhánh kéo — dùng `document` thì cả hai môi trường
+ * cùng một đường mã.
  *
- * Thanh kéo có `role="separator"`, `tabindex="0"` và mũi tên trái/phải (hoặc
- * lên/xuống). Chỉ kéo được bằng chuột thì người dùng bàn phím không đổi được
- * tỉ lệ — và đây là thao tác không có đường thay thế nào khác.
+ * ## Bàn phím
+ *
+ * Vạch là `role="separator"` có `tabindex`, mũi tên đổi 2% mỗi lần, Home/End
+ * về hai biên. Không có phần này thì người dùng bàn phím không đổi được tỉ lệ
+ * — và một khung chia đôi không kéo được thì chỉ là hai `<div>` cạnh nhau.
  *
  * ## Lưu ý khi viết test
  *
- * jsdom không có bố cục: `getBoundingClientRect()` trả 0 cho mọi thứ, nên phép
- * tính tỉ lệ từ toạ độ chuột luôn ra `NaN` hoặc 0. Spec khoá phần bàn phím
- * (không cần đo hình học) và phần dựng; việc kéo chuột nghiệm thu trên trình
- * duyệt. Đừng giả lập `getBoundingClientRect` rồi tưởng đã kiểm hành vi thật.
+ * jsdom không tính bố cục: `getBoundingClientRect()` trả 0 cho mọi thứ, nên
+ * phép quy đổi toạ độ chuột sang phần trăm luôn ra `NaN` hoặc 0. Spec khoá
+ * phần bàn phím và ràng buộc min/max (tính thuần số); việc kéo chuột nghiệm
+ * thu trên trình duyệt.
  */
 @Component({
   selector: 'ol-resizable',
@@ -56,30 +61,41 @@ export class OlResizable {
 
   readonly direction = input<OlResizableDirection>('horizontal');
 
-  /** Phần trăm khung ĐẦU, 0-100. Hai chiều: kéo xong tự cập nhật. */
-  readonly size = model<number>(50);
+  /** Tỉ lệ khung ĐẦU, tính bằng phần trăm. Hai chiều để nơi dùng lưu lại được. */
+  readonly ratio = model<number>(50);
 
-  /** Chặn dưới và chặn trên, tính theo phần trăm. */
-  readonly minSize = input<number>(10);
-  readonly maxSize = input<number>(90);
+  /** Chặn dưới và chặn trên, phần trăm. Khung nào cũng không nhỏ hơn `minRatio`. */
+  readonly minRatio = input<number>(15);
+  readonly maxRatio = input<number>(85);
 
-  /** Bước nhảy mỗi lần nhấn mũi tên, theo phần trăm. */
-  readonly keyboardStep = input<number>(5);
-
-  readonly ariaLabel = input<string>('Kéo để đổi tỉ lệ hai khung');
+  /** Bước đổi mỗi lần nhấn mũi tên, phần trăm. */
+  readonly keyboardStep = input<number>(2);
 
   readonly disabled = input<boolean>(false);
 
-  /** Bắn khi THẢ chuột, không bắn liên tục trong lúc kéo. */
-  readonly sizeChangeEnd = output<number>();
+  readonly ariaLabel = input<string>('Kéo để đổi tỉ lệ hai khung');
+
+  /**
+   * Bắn khi thả chuột hoặc nhấn phím — KHÔNG bắn liên tục lúc đang kéo.
+   *
+   * Tên là `resizeEnd` chứ không `ratioChange`: `model()` đã tự sinh
+   * `ratioChange` cho binding hai chiều, khai thêm output trùng tên là lỗi
+   * biên dịch NG1054. Hai thứ cũng khác nghĩa — `ratioChange` bắn mỗi lần giá
+   * trị đổi (kể cả từng nhịp kéo), còn `resizeEnd` chỉ bắn khi người dùng đã
+   * thả tay, đúng lúc nên lưu tỉ lệ xuống máy chủ.
+   */
+  readonly resizeEnd = output<number>();
 
   private readonly dragging = signal<boolean>(false);
-  readonly isDragging = this.dragging.asReadonly();
-
-  private cleanup: (() => void) | null = null;
+  private releaseDrag: (() => void) | null = null;
 
   constructor() {
     this.destroyRef.onDestroy(() => this.stopDrag());
+  }
+
+  /** Ép tỉ lệ vào khoảng cho phép. Tách ra để spec khoá được mà không cần DOM. */
+  clamp(value: number): number {
+    return Math.min(this.maxRatio(), Math.max(this.minRatio(), Math.round(value)));
   }
 
   protected onPointerDown(event: PointerEvent): void {
@@ -90,14 +106,12 @@ export class OlResizable {
     const move = (e: PointerEvent) => this.applyFromPointer(e);
     const up = () => {
       this.stopDrag();
-      this.sizeChangeEnd.emit(this.size());
+      this.resizeEnd.emit(this.ratio());
     };
 
-    // Nghe trên `document`: kéo nhanh thì con trỏ rời khỏi thanh trước khi
-    // trình duyệt kịp báo, và thao tác đứt giữa chừng.
     document.addEventListener('pointermove', move);
-    document.addEventListener('pointerup', up, { once: true });
-    this.cleanup = () => {
+    document.addEventListener('pointerup', up);
+    this.releaseDrag = () => {
       document.removeEventListener('pointermove', move);
       document.removeEventListener('pointerup', up);
     };
@@ -105,74 +119,90 @@ export class OlResizable {
 
   private stopDrag(): void {
     this.dragging.set(false);
-    this.cleanup?.();
-    this.cleanup = null;
+    this.releaseDrag?.();
+    this.releaseDrag = null;
   }
 
   private applyFromPointer(event: PointerEvent): void {
-    const host = this.elementRef.nativeElement as HTMLElement;
-    const box = host.getBoundingClientRect();
-    const isHorizontal = this.direction() === 'horizontal';
+    const box = (this.elementRef.nativeElement as HTMLElement).getBoundingClientRect();
+    const horizontal = this.direction() === 'horizontal';
+    const size = horizontal ? box.width : box.height;
+    if (!size) return;
 
-    const total = isHorizontal ? box.width : box.height;
-    if (!total) return;
-
-    const offset = isHorizontal ? event.clientX - box.left : event.clientY - box.top;
-    this.setSize((offset / total) * 100);
+    const offset = horizontal ? event.clientX - box.left : event.clientY - box.top;
+    this.ratio.set(this.clamp((offset / size) * 100));
   }
 
-  /**
-   * Mũi tên đổi tỉ lệ; Home/End nhảy về hai chặn.
-   *
-   * Dùng `(keydown)` trần rồi tự lọc phím, KHÔNG `(keydown.arrowLeft)`: một
-   * thẻ có nhiều listener khác kiểu sự kiện thì Angular suy `$event` theo cái
-   * đầu, và TS báo lỗi kiểu ở dòng sau.
-   */
   protected onKeydown(event: KeyboardEvent): void {
     if (this.disabled()) return;
-    const isHorizontal = this.direction() === 'horizontal';
+    const horizontal = this.direction() === 'horizontal';
     const step = this.keyboardStep();
 
-    const back = isHorizontal ? 'ArrowLeft' : 'ArrowUp';
-    const forward = isHorizontal ? 'ArrowRight' : 'ArrowDown';
+    // Mũi tên theo ĐÚNG chiều chia: khung ngang thì trái/phải, khung dọc thì
+    // lên/xuống. Nhận cả bốn phím là mời người dùng bấm nhầm chiều rồi tưởng
+    // vạch hỏng.
+    const map: Record<string, number> = horizontal
+      ? { ArrowLeft: -step, ArrowRight: step }
+      : { ArrowUp: -step, ArrowDown: step };
 
     let next: number | null = null;
-    if (event.key === back) next = this.size() - step;
-    else if (event.key === forward) next = this.size() + step;
-    else if (event.key === 'Home') next = this.minSize();
-    else if (event.key === 'End') next = this.maxSize();
+    if (event.key in map) next = this.ratio() + map[event.key];
+    else if (event.key === 'Home') next = this.minRatio();
+    else if (event.key === 'End') next = this.maxRatio();
+
     if (next === null) return;
-
     event.preventDefault();
-    this.setSize(next);
-    this.sizeChangeEnd.emit(this.size());
-  }
-
-  /** Kẹp vào khoảng cho phép rồi ghi. Làm tròn để tránh số lẻ dài. */
-  private setSize(value: number): void {
-    const clamped = Math.min(this.maxSize(), Math.max(this.minSize(), value));
-    this.size.set(Math.round(clamped * 10) / 10);
+    this.ratio.set(this.clamp(next));
+    this.resizeEnd.emit(this.ratio());
   }
 
   protected readonly rootClasses = computed(() =>
     this.direction() === 'horizontal' ? 'flex h-full w-full' : 'flex h-full w-full flex-col',
   );
 
+  /** Kích thước khung đầu — `flex-basis` phần trăm, khung sau lấp phần còn lại. */
+  protected readonly firstStyle = computed(() => `${this.ratio()}%`);
+
   /**
-   * Kích thước khung đầu.
+   * Vạch chia.
    *
-   * Dùng `flex-basis` + `flex-grow: 0` chứ không `width`: khung thứ hai lấy
-   * `flex: 1` nên tự chiếm phần còn lại, không phải tính `100% - x`.
+   * ## Vùng bấm rộng hơn vạch nhìn thấy
+   *
+   * Vạch chỉ dày 6px thì đúng thẩm mỹ nhưng vùng bấm 6px vi phạm WCAG 2.5.8
+   * (ngưỡng 24px) — đo trên trình duyệt ra `6×188px`. Nên vạch nhận
+   * `w-6`/`h-6` để vùng bấm đủ 24px, còn phần MÀU nằm ở `::before` chỉ
+   * 6px ở giữa. Người dùng thấy vạch mảnh, tay và con trỏ thì có 24px để bắt.
+   *
+   * `::before` khai trong `handleBarClasses()` và đặt qua một `<span>` con chứ
+   * không dùng biến thể `before:` của Tailwind: `before:` cần nhiều class cho
+   * cùng một hình và khó đọc hơn một phần tử thật.
    */
-  protected readonly firstStyle = computed(() => `${this.size()}%`);
-
   protected readonly handleClasses = computed(() => {
-    const isHorizontal = this.direction() === 'horizontal';
-    const axis = isHorizontal ? 'w-1.5 cursor-col-resize' : 'h-1.5 cursor-row-resize';
-    const color = this.dragging() ? 'bg-brand' : 'bg-default hover:bg-brand';
-    const off = this.disabled() ? 'cursor-default opacity-50 hover:bg-default' : '';
+    const horizontal = this.direction() === 'horizontal';
+    // 24px theo WCAG 2.5.8; phần màu mảnh hơn nằm trong con.
+    const axis = horizontal ? 'w-6 cursor-col-resize' : 'h-6 cursor-row-resize';
 
-    return `shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-focus-ring ${axis} ${color} ${off}`;
+    return [
+      'group flex shrink-0 items-center justify-center',
+      axis,
+      this.disabled() ? 'cursor-not-allowed' : '',
+      'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  });
+
+  /** Phần MÀU của vạch — mảnh 6px, nằm giữa vùng bấm 24px. */
+  protected readonly handleBarClasses = computed(() => {
+    const horizontal = this.direction() === 'horizontal';
+    const axis = horizontal ? 'h-full w-1.5' : 'h-1.5 w-full';
+    const state = this.disabled()
+      ? 'bg-default'
+      : this.dragging()
+        ? 'bg-brand'
+        : 'bg-default group-hover:bg-brand';
+
+    return ['rounded-full transition-colors', axis, state].join(' ');
   });
 
   protected readonly ariaOrientation = computed(() =>

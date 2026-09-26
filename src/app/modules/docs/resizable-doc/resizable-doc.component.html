@@ -1,87 +1,118 @@
 <header class="mb-8">
   <div class="mb-2 flex items-center gap-3">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Resizable (Khung chia kéo)</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
+      Khung chia kéo được (Resizable)
+    </h1>
   </div>
-  <p class="max-w-3xl text-body">
-    Hai khung cạnh nhau, kéo thanh giữa để đổi tỉ lệ. Dùng cho màn có hai vùng cần xem cùng lúc mà
-    tỉ lệ tuỳ người — danh sách và nội dung, đề bài và bài làm, bảng điểm và biểu đồ.
+  <p class="text-base leading-relaxed text-body">
+    Hai khung chia nhau một vùng, kéo vạch giữa để đổi tỉ lệ. Dùng cho màn có hai vùng làm việc song
+    song mà người dùng muốn tự quyết bên nào rộng hơn.
   </p>
 </header>
 
 <app-doc-when-to-use
-  summary="Hai vùng nội dung cạnh nhau, người dùng tự quyết vùng nào rộng hơn. Tỉ lệ tính theo PHẦN TRĂM nên co giãn theo cửa sổ."
+  summary="Hai vùng làm việc song song, tỉ lệ do người dùng quyết."
   [useWhen]="[
-    'Soạn đề: danh sách câu hỏi bên trái, nội dung câu đang sửa bên phải.',
-    'Chấm bài: đề bài phía trên, bài làm của học sinh phía dưới.',
-    'Bảng điểm: bảng số bên trái, biểu đồ bên phải.',
+    'Danh sách bên trái, nội dung bên phải',
+    'Soạn thảo và xem trước cạnh nhau',
+    'Bảng dữ liệu và bảng chi tiết',
   ]"
   [avoidWhen]="[
-    'Tỉ lệ cố định, người dùng không cần đổi — dùng grid hay flex thẳng, khỏi thêm thanh kéo không ai chạm.',
-    'Màn hẹp dưới 640px: hai khung cạnh nhau đều quá chật, xếp dọc bằng breakpoint thì đọc được hơn.',
-    'Ba khung trở lên — component này chia ĐÔI; ba khung thì lồng hai lớp và thanh trong cùng rất khó trúng.',
+    'Bố cục cố định theo thiết kế — dùng grid Tailwind',
+    'Màn hẹp dưới 768px: hai khung cùng lúc đều quá chật',
+    'Chỉ cần thu gọn một bên — dùng Sidebar hoặc Drawer',
+  ]"
+  [alternatives]="[
+    { label: 'Sidebar', route: '/sidebar', reason: 'thu gọn được nhưng tỉ lệ cố định' },
+    { label: 'Drawer', route: '/drawer', reason: 'phủ lên nội dung thay vì chia chỗ' },
   ]"
 />
 
-<!-- 1. Chia ngang -->
+<!-- 1. Cơ bản -->
 <app-doc-example
-  title="1. Chia ngang — kéo thanh giữa"
-  description="Rê chuột vào thanh giữa để thấy nó đổi màu, rồi kéo. Hoặc Tab tới thanh và dùng mũi tên trái/phải. (sizeChangeEnd) chỉ bắn khi thả chuột, nên lưu tỉ lệ vào localStorage ở đó là một lượt ghi chứ không phải hàng trăm."
+  title="1. Chia ngang — kéo vạch giữa"
+  description="Kéo vạch để đổi tỉ lệ, hoặc Tab vào vạch rồi dùng mũi tên trái/phải (2% mỗi lần), Home/End về hai biên. (resizeEnd) bắn khi THẢ tay chứ không liên tục từng nhịp kéo — đó là lúc nên lưu tỉ lệ xuống máy chủ, không phải mỗi pixel."
   [htmlCode]="basicHtml"
   [tsCode]="basicTs"
 >
   <div class="h-64 overflow-hidden rounded-lg border border-default">
-    <ol-resizable [(size)]="splitH" (sizeChangeEnd)="lastEnd.set($event)">
-      <div first class="h-full bg-neutral-secondary/40 p-4">
-        <p class="text-sm font-semibold text-heading">Danh sách đề thi</p>
-        <p class="mt-1 text-xs text-body-subtle">Khung này rộng {{ splitH() }}%</p>
+    <ol-resizable [(ratio)]="splitRatio" (resizeEnd)="lastSaved.set($event)">
+      <div first class="h-full bg-neutral-secondary/40 p-3">
+        <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+          Danh sách đề
+        </p>
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <p class="truncate py-1 text-sm text-body">Đề kiểm tra số {{ i }}</p>
+        }
       </div>
-      <div second class="h-full p-4">
-        <p class="text-sm font-semibold text-heading">Nội dung đề đang xem</p>
-        <p class="mt-1 text-xs text-body-subtle">Khung này chiếm phần còn lại</p>
+
+      <div second class="h-full p-3">
+        <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">Nội dung</p>
+        <p class="text-sm text-body">
+          Kéo vạch bên trái để đổi tỉ lệ. Hai khung dùng flex-basis phần trăm nên đổi cỡ cửa sổ thì
+          cả hai giãn theo, giữ đúng tỉ lệ bạn chọn.
+        </p>
       </div>
     </ol-resizable>
   </div>
 
   <p class="mt-2 text-xs text-body-subtle">
-    Lần bắn `(sizeChangeEnd)` gần nhất:
-    <span class="font-mono text-fg-brand">{{ lastEnd() ?? '(chưa kéo)' }}</span>
+    Tỉ lệ hiện tại: <span class="font-mono text-fg-brand">{{ splitRatio() }}%</span> · Lần bắn
+    (resizeEnd) gần nhất:
+    <span class="font-mono">{{ lastSaved() !== null ? lastSaved() + '%' : '(chưa thả tay)' }}</span>
   </p>
 </app-doc-example>
 
 <!-- 2. Chia dọc -->
 <app-doc-example
-  title="2. Chia dọc — trên và dưới"
-  description="Cùng component, đổi direction. Phím mũi tên đổi theo: chia dọc thì dùng lên/xuống, trái/phải không có tác dụng. Chặn dưới 20% và chặn trên 80% để không khung nào biến mất hẳn."
-  [htmlCode]="verticalHtml"
+  title="2. Chia dọc — khe first ở TRÊN"
+  description="Mũi tên đổi theo đúng chiều chia: khung dọc dùng lên/xuống, không nhận trái/phải. Nhận cả bốn phím là mời người dùng bấm nhầm chiều rồi tưởng vạch hỏng."
+  [htmlCode]="directionHtml"
 >
   <div class="h-72 overflow-hidden rounded-lg border border-default">
-    <ol-resizable direction="vertical" [(size)]="splitV" [minSize]="20" [maxSize]="80">
-      <div first class="h-full bg-neutral-secondary/40 p-4">
-        <p class="text-sm font-semibold text-heading">Đề bài</p>
-        <p class="mt-1 text-xs text-body-subtle">{{ splitV() }}% chiều cao</p>
+    <ol-resizable direction="vertical" [(ratio)]="verticalRatio">
+      <div first class="h-full bg-neutral-secondary/40 p-3">
+        <p class="text-xs font-semibold tracking-wider text-body-subtle uppercase">Soạn đề</p>
+        <p class="mt-2 text-sm text-body">Vùng nhập nội dung câu hỏi.</p>
       </div>
-      <div second class="h-full p-4">
-        <p class="text-sm font-semibold text-heading">Bài làm của học sinh</p>
+      <div second class="h-full p-3">
+        <p class="text-xs font-semibold tracking-wider text-body-subtle uppercase">Xem trước</p>
+        <p class="mt-2 text-sm text-body">Học sinh sẽ thấy câu hỏi như thế này.</p>
       </div>
     </ol-resizable>
   </div>
 </app-doc-example>
 
-<!-- 3. Bàn phím -->
+<!-- 3. Giới hạn và khoá -->
 <app-doc-example
-  title="3. Đi bằng bàn phím"
-  description="Thanh kéo có role=separator và tabindex=0. Tab tới nó rồi thử: mũi tên đổi theo keyboardStep, Home về chặn dưới, End về chặn trên. Bước 25% ở đây để thấy rõ từng nhịp."
-  [tsCode]="keyboardTs"
+  title="3. Giới hạn tỉ lệ và khoá vạch"
+  description="minRatio/maxRatio giữ cho khung không biến mất hẳn — dùng khi cả hai bên đều có nội dung tối thiểu phải đọc được. disabled giữ vạch hiện ra nhưng không kéo, không Tab vào: dùng khi tỉ lệ do hệ thống quyết ở một số trạng thái."
+  [htmlCode]="limitHtml"
 >
-  <div class="h-40 overflow-hidden rounded-lg border border-default">
-    <ol-resizable [(size)]="splitH" [keyboardStep]="25" ariaLabel="Tỉ lệ danh sách và nội dung">
-      <div first class="h-full bg-brand-softer p-3">
-        <p class="text-xs font-medium text-heading">{{ splitH() }}%</p>
+  <div class="space-y-4">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        minRatio 30 · maxRatio 70 — kéo hết cỡ vẫn thấy cả hai
+      </p>
+      <div class="h-32 overflow-hidden rounded-lg border border-default">
+        <ol-resizable [(ratio)]="lockedRatio" [minRatio]="30" [maxRatio]="70">
+          <div first class="h-full bg-neutral-secondary/40 p-3 text-sm text-body">Khung trái</div>
+          <div second class="h-full p-3 text-sm text-body">Khung phải</div>
+        </ol-resizable>
       </div>
-      <div second class="h-full p-3">
-        <p class="text-xs text-body-subtle">Tab tới thanh giữa rồi nhấn ← →, Home, End</p>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        disabled — vạch hiện nhưng không kéo được
+      </p>
+      <div class="h-32 overflow-hidden rounded-lg border border-default">
+        <ol-resizable [ratio]="50" [disabled]="true">
+          <div first class="h-full bg-neutral-secondary/40 p-3 text-sm text-body">Khung trái</div>
+          <div second class="h-full p-3 text-sm text-body">Khung phải</div>
+        </ol-resizable>
       </div>
-    </ol-resizable>
+    </div>
   </div>
 </app-doc-example>
 
@@ -89,6 +120,9 @@
 <div class="mt-12 space-y-8">
   <div>
     <h2 class="mb-4 text-xl font-bold text-heading">API Reference</h2>
-    <app-doc-api-table componentName="OlResizable (ol-resizable)" [properties]="apiProperties" />
+    <app-doc-api-table
+      componentName="OlResizable (ol-resizable)"
+      [properties]="resizableApiProperties"
+    />
   </div>
 </div>
