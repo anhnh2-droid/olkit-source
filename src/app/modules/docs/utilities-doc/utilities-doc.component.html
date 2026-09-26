@@ -241,12 +241,111 @@
     <app-doc-api-table componentName="OlEmpty (ol-empty)" [properties]="emptyApiProperties" />
   </div>
   <div>
+    <app-doc-api-table componentName="OlFrame (ol-frame)" [properties]="frameApiProperties" />
+  </div>
+  <div>
     <app-doc-api-table
       componentName="OlScrollspy (ol-scrollspy)"
       [properties]="scrollspyApiProperties"
     />
   </div>
 </div>
+
+<!-- ol-frame -->
+<app-doc-example
+  title="Khung bọc nhiều mảng (ol-frame)"
+  description="Xếp nhiều mảng nội dung với khoảng cách ĐỀU. Lồng vài ol-card vào một div rồi tự đặt space-y-* cũng ra kết quả, nhưng mỗi nơi lại chọn một khoảng cách khác và trang trông lộn xộn. stacked dính các mảng thành một khối liền, chỉ còn kẻ ngăn ở giữa — giống ol-list-group nhưng nhận nội dung tuỳ ý."
+  [htmlCode]="frameHtml"
+>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Tách rời — viền ở TỪNG mảng
+      </p>
+      <ol-frame spacing="sm">
+        <ol-card padding="sm">Thông báo chung</ol-card>
+        <ol-card padding="sm">Lịch kiểm tra</ol-card>
+        <ol-card padding="sm">Bài tập về nhà</ol-card>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        stacked — một khối liền, kẻ ngăn ở giữa
+      </p>
+      <ol-frame [stacked]="true">
+        <div class="p-3 text-sm text-body">Thông báo chung</div>
+        <div class="p-3 text-sm text-body">Lịch kiểm tra</div>
+        <div class="p-3 text-sm text-body">Bài tập về nhà</div>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        horizontal + stacked — kẻ ngăn dọc
+      </p>
+      <ol-frame [stacked]="true" [horizontal]="true">
+        <div class="flex-1 p-3 text-center text-sm text-body">Đang học</div>
+        <div class="flex-1 p-3 text-center text-sm text-body">Đã xong</div>
+        <div class="flex-1 p-3 text-center text-sm text-body">Quá hạn</div>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        ghost — bỏ nền và viền, giữ cách xếp
+      </p>
+      <ol-card padding="sm">
+        <ol-frame variant="ghost" [stacked]="true">
+          <div class="py-2 text-sm text-body">Nằm trong thẻ đã có viền</div>
+          <div class="py-2 text-sm text-body">Hai lớp viền lồng nhau trông như lỗi</div>
+        </ol-frame>
+      </ol-card>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ol-frame: bốn khoảng cách và bốn bo góc -->
+<app-doc-example
+  title="Khung bọc — bốn khoảng cách, bốn bo góc"
+  description="spacing đổi khoảng cách khi các mảng TÁCH RỜI. rounded chỉ có tác dụng khi stacked, vì chỉ lúc đó khung mới có viền để bo. variant='default' giữ nền và viền; 'ghost' bỏ cả hai."
+>
+  <div class="space-y-5">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        spacing — xs · sm · base · lg
+      </p>
+      <div class="flex flex-wrap gap-4">
+        @for (s of frameSpacings; track s) {
+          <div>
+            <p class="mb-1 font-mono text-2xs text-body-subtle">{{ s }}</p>
+            <ol-frame [spacing]="s" variant="default">
+              <div class="h-4 w-20 rounded bg-neutral-quaternary"></div>
+              <div class="h-4 w-20 rounded bg-neutral-quaternary"></div>
+            </ol-frame>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        rounded — sm · md · lg · xl (chỉ thấy khi stacked)
+      </p>
+      <div class="flex flex-wrap gap-4">
+        @for (r of frameRadii; track r) {
+          <div>
+            <p class="mb-1 font-mono text-2xs text-body-subtle">{{ r }}</p>
+            <ol-frame [stacked]="true" [rounded]="r">
+              <div class="px-4 py-2 text-xs text-body">Mảng 1</div>
+              <div class="px-4 py-2 text-xs text-body">Mảng 2</div>
+            </ol-frame>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</app-doc-example>
 
 <!-- ol-scrollspy -->
 <app-doc-example

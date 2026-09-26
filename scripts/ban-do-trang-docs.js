@@ -61,6 +61,7 @@ const TRANG_GOP = {
     'ol-aspect-ratio',
     'ol-empty',
     'ol-scrollspy',
+    'ol-frame',
   ],
 };
 

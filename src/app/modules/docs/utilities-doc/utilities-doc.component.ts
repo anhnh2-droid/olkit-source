@@ -13,6 +13,8 @@ import {
   type CommandItem,
   OlScrollspy,
   type OlScrollspyItem,
+  OlFrame,
+  OlCard,
 } from '@edmicro/olkit';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
@@ -49,11 +51,30 @@ import {
     DocExampleComponent,
     DocApiTableComponent,
     OlScrollspy,
+    OlFrame,
+    OlCard,
   ],
   templateUrl: './utilities-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UtilitiesDocComponent {
+  // ── ol-frame ─────────────────────────────────────────────────────
+  readonly frameHtml = `<!-- Tách rời: viền nằm ở TỪNG mảng, khung chỉ lo khoảng cách -->
+<ol-frame spacing="sm">
+  <ol-card padding="sm">Thông báo chung</ol-card>
+  <ol-card padding="sm">Lịch kiểm tra</ol-card>
+</ol-frame>
+
+<!-- stacked: một khối liền, chỉ còn kẻ ngăn ở giữa -->
+<ol-frame [stacked]="true">
+  <div class="p-3">Thông báo chung</div>
+  <div class="p-3">Lịch kiểm tra</div>
+</ol-frame>
+
+<!-- ghost: bỏ nền và viền, giữ cách xếp — dùng khi khung nằm trong thẻ
+     đã có viền, hai lớp viền lồng nhau trông như lỗi hiển thị -->
+<ol-frame variant="ghost" [stacked]="true"> … </ol-frame>`;
+
   // ── ol-scrollspy ─────────────────────────────────────────────────
   readonly spyItems: OlScrollspyItem[] = [
     { id: 'spy-gioi-thieu', label: 'Giới thiệu' },
@@ -361,6 +382,45 @@ export class ExampleComponent {
       description: 'Rộng chia cao, ghi thẳng vào thuộc tính CSS aspect-ratio.',
     },
   ];
+
+  readonly frameApiProperties: DocApiProperty[] = [
+    {
+      name: 'spacing',
+      type: "input<'xs' | 'sm' | 'base' | 'lg'>",
+      default: "'base'",
+      description:
+        'Khoảng cách giữa các mảng. Bị bỏ qua khi stacked — lúc đó các mảng dính liền, chỉ còn kẻ ngăn.',
+    },
+    {
+      name: 'stacked',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Dính các mảng thành một khối liền: bỏ khoảng cách, thêm kẻ ngăn ở giữa và một viền ngoài. Tách rời thì viền nằm ở TỪNG mảng.',
+    },
+    {
+      name: 'horizontal',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Xếp ngang. Đổi cả trục khoảng cách lẫn hướng kẻ ngăn.',
+    },
+    {
+      name: 'rounded',
+      type: "input<'sm' | 'md' | 'lg' | 'xl'>",
+      default: "'lg'",
+      description: 'Bo góc khung ngoài. Chỉ có tác dụng khi stacked, vì chỉ lúc đó khung mới có viền.',
+    },
+    {
+      name: 'variant',
+      type: "input<'default' | 'ghost'>",
+      default: "'default'",
+      description:
+        "'ghost' bỏ nền và viền nhưng GIỮ cách xếp — dùng khi khung nằm trong thẻ đã có viền, hai lớp viền lồng nhau trông như lỗi hiển thị.",
+    },
+  ];
+
+  readonly frameSpacings = ['xs', 'sm', 'base', 'lg'] as const;
+  readonly frameRadii = ['sm', 'md', 'lg', 'xl'] as const;
 
   readonly scrollspyApiProperties: DocApiProperty[] = [
     {

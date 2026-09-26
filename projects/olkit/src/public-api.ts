@@ -65,6 +65,7 @@ export * from './lib/dropdown/dropdown-header.component';
 
 // 16. Footer
 export * from './lib/footer/footer.component';
+export * from './lib/frame/frame.component';
 
 // 17. Forms
 /**
