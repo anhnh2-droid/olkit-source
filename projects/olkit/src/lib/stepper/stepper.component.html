@@ -213,9 +213,22 @@
         }
       </div>
     } @else {
-      <!-- Horizontal Variants: Default | Only Icons | Icons & Text | With Dots -->
+      <!--
+        Horizontal Variants: Default | Only Icons | Icons & Text | With Dots
+
+        `overflow-x-auto` trên khung ngoài: `breakpoint` là input THỦ CÔNG mặc
+        định `desktop`, không tự theo bề rộng màn. Nơi gọi để nguyên mặc định mà
+        người dùng mở trên điện thoại thì bố cục ngang bốn bước đo được
+        **x=402 trên viewport 375** — bước cuối nằm hẳn ngoài mép phải và
+        `<main>` của trang (`overflow-x: hidden`) CẮT MẤT nó, không cuộn tới
+        được.
+
+        Cho dải này tự cuộn ngang thì bước cuối vẫn tới được bằng cách kéo, và
+        trên desktop `justify-between` vẫn dàn đều như cũ vì nội dung vừa khung.
+        Kèm `pb-1` để thanh cuộn không che đường kẻ nối giữa các bước.
+      -->
       <div
-        class="flex items-center justify-between w-full relative"
+        class="flex items-center justify-between w-full relative overflow-x-auto pb-1"
         role="tablist"
         aria-label="Tiến trình các bước"
       >
