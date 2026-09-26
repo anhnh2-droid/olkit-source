@@ -2,10 +2,10 @@
 
 Component dùng lại ở **hai màn trở lên**, không có trạng thái riêng.
 
-| component | dùng khi |
-|---|---|
+| component      | dùng khi                                                     |
+| -------------- | ------------------------------------------------------------ |
 | `page-header/` | đầu mọi màn: tiêu đề · mô tả · hàng nút · đường dẫn phân cấp |
-| `page-state/` | vùng dữ liệu đang tải / lỗi / rỗng |
+| `page-state/`  | vùng dữ liệu đang tải / lỗi / rỗng                           |
 
 ## Không có `confirm-dialog` ở đây
 

@@ -30,7 +30,14 @@ const API = fs.readFileSync(path.join(GOC, 'projects/olkit/src/public-api.ts'), 
 
 /** Cờ tầm thường — không đổi hình dạng đáng kể, không cần mẫu riêng. */
 const CO_TAM_THUONG = new Set([
-  'disabled', 'required', 'readonly', 'checked', 'isOpen', 'visible', 'bordered', 'rounded',
+  'disabled',
+  'required',
+  'readonly',
+  'checked',
+  'isOpen',
+  'visible',
+  'bordered',
+  'rounded',
 ]);
 
 /**
@@ -100,7 +107,8 @@ const docHtml = (trang) => {
   const d = path.join(DOCS, trang);
   if (!fs.existsSync(d)) return '';
   let h = '';
-  for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) h += fs.readFileSync(path.join(d, f), 'utf8');
+  for (const f of fs.readdirSync(d))
+    if (f.endsWith('.html')) h += fs.readFileSync(path.join(d, f), 'utf8');
   return h;
 };
 
@@ -169,7 +177,9 @@ for (const [sel, { outs, slots, bools }] of Object.entries(thuVien)) {
   }
 }
 
-console.log(`Quét ${Object.keys(thuVien).length} component công khai · ${soOut} output · ${soSlot} slot · ${soBool} cờ`);
+console.log(
+  `Quét ${Object.keys(thuVien).length} component công khai · ${soOut} output · ${soSlot} slot · ${soBool} cờ`,
+);
 
 if (chiTiet) {
   for (const t of thieu) console.log(`  ${t.trang} · ${t.sel} · ${t.loai} · ${t.ten}`);
@@ -178,7 +188,8 @@ if (chiTiet) {
 
 if (thieu.length) {
   console.error(`\nKHÔNG ĐẠT: ${thieu.length} chỗ chưa có mẫu (ngưỡng 0)`);
-  for (const t of thieu.slice(0, 12)) console.error(`  ${t.trang} · ${t.sel} · ${t.loai} · ${t.ten}`);
+  for (const t of thieu.slice(0, 12))
+    console.error(`  ${t.trang} · ${t.sel} · ${t.loai} · ${t.ten}`);
   if (thieu.length > 12) console.error(`  … còn ${thieu.length - 12}`);
   console.error('\nThêm mẫu vào `app-doc-example`, hoặc ghi vào BO_QUA nếu là nội bộ.');
   process.exit(1);

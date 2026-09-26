@@ -40,7 +40,16 @@ const BO_QUA = {
   // `color` là bí danh của `theme`; `theme` đã có ma trận đủ màu.
   'ol-badge.color': '*',
   // Tên cũ giữ cho tương thích ngược, `normalizedColor()` gộp về màu thật.
-  'ol-button.color': ['primary', 'default', 'red', 'green', 'yellow', 'alternative', 'light', 'tertiary'],
+  'ol-button.color': [
+    'primary',
+    'default',
+    'red',
+    'green',
+    'yellow',
+    'alternative',
+    'light',
+    'tertiary',
+  ],
   // Nhận cả tên ngắn lẫn tên đầy đủ của cùng một cửa hàng.
   'ol-download-app-button.store': ['google', 'apple', 'google-play'],
   // `type` của thẻ `<button>` — thuộc tính HTML, không đổi hình dạng gì.
@@ -219,7 +228,15 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
         // Khớp giá trị trong nháy: `size="lg"`, `[size]="'lg'"`, `'lg',` trong mảng.
         if (!new RegExp(`'${v}'|"${v}"`).test(noiDung)) vang.push(v);
       }
-      if (vang.length) thieu.push({ trang: d.name, sel, ten, co: giaTri.size - vang.length, tong: giaTri.size, vang });
+      if (vang.length)
+        thieu.push({
+          trang: d.name,
+          sel,
+          ten,
+          co: giaTri.size - vang.length,
+          tong: giaTri.size,
+          vang,
+        });
     }
   }
 }
@@ -227,7 +244,9 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
 const demTrang = {};
 for (const t of thieu) demTrang[t.trang] = (demTrang[t.trang] ?? 0) + t.vang.length;
 
-const NGUONG = JSON.parse(fs.readFileSync(path.join(__dirname, 'nguong-mau-bien-the.json'), 'utf8'));
+const NGUONG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'nguong-mau-bien-the.json'), 'utf8'),
+);
 
 const loi = [];
 for (const [trang, so] of Object.entries(demTrang).sort((a, b) => b[1] - a[1])) {
