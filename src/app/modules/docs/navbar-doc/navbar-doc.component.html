@@ -852,6 +852,66 @@
     </app-doc-example>
   </div>
 
+  <!-- Mega-menu nhiều cột -->
+  <app-doc-example
+    title="Mega-menu — panel nhiều cột"
+    description="ol-nav-dropdown mặc định là panel một cột. Từ columns=2 nó thành lưới: menu có nhiều nhóm mục thì thay vì một cột dài phải cuộn, chia thành cột đứng cạnh nhau và người dùng quét mắt một lượt là thấy hết. Dưới md LUÔN về một cột — hai cột trên màn 390px là mỗi cột 150px, chữ vỡ dòng giữa từ."
+    [htmlCode]="megaMenuHtml"
+  >
+    <div class="overflow-visible rounded-lg border border-default p-4">
+      <ol-nav-dropdown label="Khám phá" [columns]="3">
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Học tập
+          </p>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Bài giảng
+          </a>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Luyện đề
+          </a>
+        </div>
+
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Kiểm tra
+          </p>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Đề thi thử
+          </a>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Kết quả
+          </a>
+        </div>
+
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Cá nhân
+          </p>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Tiến trình
+          </a>
+          <a href="#" class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary">
+            Ghi chú
+          </a>
+        </div>
+      </ol-nav-dropdown>
+
+      <!--
+        `fullWidth` trải panel hết chiều ngang khung cha. Mega-menu bốn cột mà
+        bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm bên phải.
+      -->
+      <div class="mt-3 flex justify-end">
+        <ol-nav-dropdown label="Bốn cột, trải hết ngang" [columns]="4" [fullWidth]="true">
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 1</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 2</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 3</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 4</a></div>
+        </ol-nav-dropdown>
+      </div>
+    </div>
+  </app-doc-example>
+
   <!-- Sự kiện mở/đóng menu di động -->
   <app-doc-example
     title="Sự kiện mở/đóng menu di động — (onToggleMobileMenu)"

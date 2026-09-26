@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  computed,
   Component,
   ElementRef,
   HostListener,
@@ -24,7 +25,54 @@ export class OlNavDropdown {
   readonly icon = input<string | null>(null);
   readonly alignRight = input<boolean>(false);
 
+  /**
+   * Số cột của panel. `1` (mặc định) là menu thường; từ `2` là mega-menu.
+   *
+   * Mega-menu dùng cho menu có nhiều nhóm mục — thay vì một cột dài phải cuộn,
+   * chia thành cột đứng cạnh nhau và người dùng quét mắt một lượt là thấy hết.
+   *
+   * Dưới `md` LUÔN về một cột bất kể giá trị: hai cột trên màn 390px là mỗi
+   * cột 150px, chữ vỡ dòng giữa từ. Ngưỡng theo breakpoint chứ không theo bề
+   * ngang panel vì panel treo tự do, không có container để đo.
+   */
+  readonly columns = input<1 | 2 | 3 | 4>(1);
+
+  /**
+   * Panel rộng bằng cả navbar thay vì bám mép nút.
+   *
+   * Mega-menu nhiều cột mà vẫn bám mép nút thì nửa panel tràn ra ngoài màn
+   * hình khi nút nằm bên phải. Trải hết chiều ngang thì luôn nằm trong khung.
+   */
+  readonly fullWidth = input<boolean>(false);
+
   readonly isOpen = signal<boolean>(false);
+
+  /**
+   * Class của panel.
+   *
+   * Gom vào MỘT chuỗi thay vì nhiều `[class.x]` rời: hai class cùng thuộc tính
+   * thì trình duyệt chọn theo thứ tự luật trong file CSS chứ không theo thứ tự
+   * viết, kết quả đổi theo bản build.
+   */
+  protected readonly panelClasses = computed(() => {
+    const cols = this.columns();
+    const base =
+      'absolute mt-2 bg-neutral-primary rounded-md shadow-2xl border border-default py-2 z-dropdown focus:outline-none transition-all duration-150';
+
+    // Một cột: giữ nguyên hành vi cũ — rộng tối thiểu 64, bám mép nút.
+    if (cols === 1) {
+      const anchor = this.fullWidth() ? 'inset-x-0' : this.alignRight() ? 'right-0' : 'left-0';
+      return `${base} min-w-64 ${anchor}`;
+    }
+
+    // Nhiều cột: lưới, nhưng dưới `md` về một cột. Hai cột trên màn 390px là
+    // mỗi cột 150px — chữ vỡ dòng giữa từ.
+    const grid = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' }[cols];
+    const anchor = this.fullWidth() ? 'inset-x-0' : this.alignRight() ? 'right-0' : 'left-0';
+    const width = this.fullWidth() ? '' : { 2: 'md:w-[32rem]', 3: 'md:w-[44rem]', 4: 'md:w-[56rem]' }[cols];
+
+    return `${base} grid grid-cols-1 gap-x-6 gap-y-1 px-3 ${grid} ${anchor} ${width} min-w-64`;
+  });
 
   private readonly elementRef = inject(ElementRef);
   private readonly overlayContainer = inject(OlOverlayContainer);

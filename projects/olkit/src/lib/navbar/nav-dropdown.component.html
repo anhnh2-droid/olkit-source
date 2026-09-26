@@ -23,14 +23,12 @@
     }
   </div>
 
-  <!-- Dropdown Menu Content -->
-  <div
-    class="absolute mt-2 min-w-64 bg-neutral-primary rounded-md shadow-2xl border border-default py-2 z-dropdown focus:outline-none transition-all duration-150"
-    [class.hidden]="!isOpen()"
-    [class.right-0]="alignRight()"
-    [class.left-0]="!alignRight()"
-    role="menu"
-  >
+  <!--
+    Panel. Class gom trong `panelClasses()` vì `columns` đổi cả cách xếp, bề
+    ngang lẫn cách neo — ba thứ đó phải quyết cùng nhau, tách thành nhiều
+    `[class.x]` rời thì mỗi tổ hợp là một luật CSS chọi nhau.
+  -->
+  <div [class]="panelClasses()" [class.hidden]="!isOpen()" role="menu">
     <ng-content />
   </div>
 </div>

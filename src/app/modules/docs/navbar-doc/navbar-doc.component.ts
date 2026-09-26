@@ -46,6 +46,30 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarDocComponent {
+  // ── Mega-menu nhiều cột ──────────────────────────────────────────
+  readonly megaMenuHtml = `<!-- columns=3: panel thành lưới ba cột từ breakpoint md.
+     Dưới md LUÔN một cột — hai cột trên màn 390px là mỗi cột 150px. -->
+<ol-nav-dropdown label="Khám phá" [columns]="3">
+  <div>
+    <p>Học tập</p>
+    <a href="/bai-giang">Bài giảng</a>
+    <a href="/luyen-de">Luyện đề</a>
+  </div>
+  <div>
+    <p>Kiểm tra</p>
+    <a href="/de-thi">Đề thi thử</a>
+  </div>
+  <div>
+    <p>Cá nhân</p>
+    <a href="/tien-trinh">Tiến trình</a>
+  </div>
+</ol-nav-dropdown>
+
+<!-- fullWidth: panel trải hết chiều ngang navbar thay vì bám mép nút.
+     Mega-menu bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm
+     bên phải. -->
+<ol-nav-dropdown label="Khám phá" [columns]="4" [fullWidth]="true"> … </ol-nav-dropdown>`;
+
   // ── Sự kiện mở/đóng menu di động ─────────────────────────────────
   readonly mobileMenuState = signal<string>('(chưa bấm)');
   readonly mobileToggleCount = signal<number>(0);
@@ -809,6 +833,20 @@ export class NavbarFloatingComponent {}`;
   ];
 
   readonly navDropdownApiProperties: DocApiProperty[] = [
+    {
+      name: 'columns',
+      type: 'input<1 | 2 | 3 | 4>',
+      default: '1',
+      description:
+        'Số cột của panel. 1 là menu thường; từ 2 là mega-menu. Dưới breakpoint md LUÔN về một cột — hai cột trên màn 390px là mỗi cột 150px, chữ vỡ dòng giữa từ.',
+    },
+    {
+      name: 'fullWidth',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Panel trải hết chiều ngang thay vì bám mép nút. Mega-menu nhiều cột mà bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm bên phải.',
+    },
     {
       name: 'label',
       type: 'input<string>',

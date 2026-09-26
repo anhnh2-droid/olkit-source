@@ -84,4 +84,60 @@ describe('OlNavDropdown', () => {
     };
     expect(html(true)).not.toBe(html(false));
   });
+
+  describe('mega-menu — nhiều cột', () => {
+    // Nhận `nativeElement` thay vì cả fixture: `ReturnType<typeof build>` tham
+    // chiếu một `const` khai ở scope ngoài, và thứ tự khởi tạo làm TS báo lỗi
+    // ở dòng chẳng liên quan (dòng trống cuối file).
+    const panel = (root: unknown) =>
+      (root as HTMLElement).querySelector('[role="menu"]') as HTMLElement;
+
+    /** Đối chứng dương: một cột phải giữ nguyên hành vi cũ. */
+    it('mặc định một cột, không phải lưới', () => {
+      const c = panel(build().nativeElement).className;
+      expect(c).toContain('min-w-64');
+      expect(c).not.toContain('grid-cols');
+    });
+
+    it('columns từ 2 trở lên thì panel thành lưới', () => {
+      const c = panel(build({ columns: 3 }).nativeElement).className;
+      expect(c).toContain('grid');
+      expect(c).toContain('md:grid-cols-3');
+    });
+
+    /**
+     * Dưới `md` LUÔN một cột: hai cột trên màn 390px là mỗi cột 150px, chữ vỡ
+     * dòng giữa từ. Khoá `grid-cols-1` trần để không ai bỏ nó đi.
+     */
+    it('màn hẹp về một cột bất kể columns', () => {
+      const c = panel(build({ columns: 4 }).nativeElement).className;
+      expect(c).toContain('grid-cols-1');
+      expect(c).toContain('md:grid-cols-4');
+    });
+
+    it('bề ngang panel tăng theo số cột', () => {
+      expect(panel(build({ columns: 2 }).nativeElement).className).toContain('md:w-[32rem]');
+
+      const c4 = panel(build({ columns: 4 }).nativeElement).className;
+      expect(c4).toContain('md:w-[56rem]');
+      expect(c4).not.toContain('md:w-[32rem]');
+    });
+
+    /**
+     * `fullWidth` trải hết chiều ngang và BỎ bề ngang cố định — giữ cả hai thì
+     * `w-[44rem]` chọi với `inset-x-0` và kết quả đổi theo thứ tự luật CSS.
+     */
+    it('fullWidth dùng inset-x-0, bỏ bề ngang cố định', () => {
+      const c = panel(build({ columns: 3, fullWidth: true }).nativeElement).className;
+      expect(c).toContain('inset-x-0');
+      expect(c).not.toContain('md:w-[44rem]');
+      expect(c).not.toContain('left-0');
+    });
+
+    it('alignRight vẫn có tác dụng với mega-menu', () => {
+      const c = panel(build({ columns: 2, alignRight: true }).nativeElement).className;
+      expect(c).toContain('right-0');
+      expect(c).not.toContain('left-0');
+    });
+  });
 });
