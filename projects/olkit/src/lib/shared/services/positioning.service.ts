@@ -224,6 +224,9 @@ export class OlPositioningService {
     }
 
     arrowElement.style.setProperty(staticSide, '-4px');
+    // Hướng THẬT sau flip — để mũi tên có viền chỉ vẽ hai cạnh quay ra ngoài
+    // (xem ARROW_OUTER_EDGES trong tooltip.component.ts).
+    arrowElement.dataset['side'] = placement.split('-')[0];
   }
 
   /**

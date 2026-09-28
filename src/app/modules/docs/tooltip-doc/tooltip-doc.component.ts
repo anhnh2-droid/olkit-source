@@ -36,7 +36,7 @@ export class TooltipDocComponent {
   // Playground
   readonly tooltipContent = signal<string>('Lưu câu hỏi vào mục yêu thích (Ctrl + S)');
   readonly tooltipPosition = signal<'top' | 'bottom' | 'left' | 'right'>('top');
-  readonly tooltipTheme = signal<'dark' | 'light' | 'brand'>('dark');
+  readonly tooltipTheme = signal<'subtle' | 'dark' | 'light' | 'brand'>('subtle');
   readonly tooltipDelay = signal<number>(150);
   readonly tooltipArrow = signal<boolean>(true);
 
@@ -94,7 +94,10 @@ import { OlTooltipDirective, OlButton } from '@edmicro/olkit';
 export class TooltipPositionsDemoComponent {}`;
 
   // 3. Themes
-  readonly themesHtml = `<!-- Dark Theme (Mặc định) -->
+  readonly themesHtml = `<!-- Subtle (MẶC ĐỊNH, không cần truyền tooltipTheme) — nền Primary 50 -->
+<button type="button" olTooltip="Nộp bài trước 23:59">Subtle (mặc định)</button>
+
+<!-- Dark Theme -->
 <button type="button" olTooltip="Giao diện nền tối cổ điển" tooltipTheme="dark" class="px-3 py-2 bg-dark text-white rounded-lg">
   Dark Theme
 </button>
@@ -216,9 +219,9 @@ export class TooltipRealworldDemoComponent {}`;
     },
     {
       name: 'theme',
-      type: "'dark' | 'light' | 'brand'",
-      default: "'dark'",
-      description: 'Bảng màu của bong bóng.',
+      type: "'subtle' | 'dark' | 'light' | 'brand'",
+      default: "'subtle'",
+      description: 'Bảng màu của bong bóng. subtle = nền Primary 50.',
     },
     {
       name: 'tooltipId',
@@ -249,9 +252,10 @@ export class TooltipRealworldDemoComponent {}`;
     },
     {
       name: 'tooltipTheme',
-      type: "'dark' | 'light' | 'brand'",
-      default: "'dark'",
-      description: 'Tông màu sắc hiển thị (Nền tối dark, Nền sáng light, Nền xanh brand).',
+      type: "'subtle' | 'dark' | 'light' | 'brand'",
+      default: "'subtle'",
+      description:
+        'Tông màu: subtle (mặc định — nền Primary 50, chữ/viền xanh thương hiệu), dark (nền tối), light (nền trắng viền nhẹ), brand (nền xanh đặc). Cả bốn tự đổi theo chế độ tối.',
     },
     {
       name: 'tooltipDelay',
@@ -291,9 +295,9 @@ export class TooltipRealworldDemoComponent {}`;
     {
       name: 'tooltipTheme',
       type: 'select',
-      options: ['dark', 'light', 'brand'],
-      value: 'dark',
-      default: 'dark',
+      options: ['subtle', 'dark', 'light', 'brand'],
+      value: 'subtle',
+      default: 'subtle',
     },
     { name: 'tooltipDelay', type: 'number', value: 150, default: 150, min: 0, max: 1000 },
     { name: 'tooltipArrow', type: 'boolean', value: true, default: true },
