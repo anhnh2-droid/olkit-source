@@ -212,7 +212,57 @@
   </div>
 </app-doc-example>
 
-<!-- 5. API Reference -->
+<!-- 5. Segmented control -->
+<app-doc-example
+  title="5. Chuyển chế độ dạng tab (ol-segmented)"
+  description="Chọn MỘT trong vài chế độ loại trừ nhau trên một rãnh xám, mục đang chọn nổi nền trắng. Khác ol-toggle (chỉ bật/tắt) và ol-tabs (chuyển panel nội dung): đây chọn giá trị, dùng được với ngModel / formControl. Tab vào nhóm rồi dùng phím mũi tên để đổi."
+  [htmlCode]="segmentedHtml"
+  [tsCode]="segmentedTs"
+>
+  <div class="space-y-6 py-2">
+    <div>
+      <span class="block text-xs font-semibold text-body-subtle mb-2"
+        >fullWidth — chia đều khung</span
+      >
+      <ol-segmented
+        [options]="modeOptions"
+        [(value)]="mode"
+        [fullWidth]="true"
+        ariaLabel="Chế độ hoạt động"
+      />
+      <p class="mt-2 text-xs text-body-subtle">
+        Đang chọn: <span class="font-semibold text-heading">{{ mode() }}</span>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-start gap-8">
+      <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2">Có icon</span>
+        <ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
+      </div>
+      <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2">size="sm" + mục khoá</span>
+        <ol-segmented
+          size="sm"
+          [options]="rangeOptions"
+          [(value)]="range"
+          ariaLabel="Khoảng thời gian"
+        />
+      </div>
+      <div>
+        <span class="block text-xs font-semibold text-body-subtle mb-2">disabled cả nhóm</span>
+        <ol-segmented
+          [options]="viewOptions"
+          value="grid"
+          [disabled]="true"
+          ariaLabel="Kiểu hiển thị (khoá)"
+        />
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 6. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Toggle API Reference</h2>
@@ -230,5 +280,14 @@
     </app-doc-variant-matrix>
 
     <app-doc-api-table componentName="OlToggle (ol-toggle)" [properties]="toggleApiProperties" />
+
+    <app-doc-api-table
+      componentName="OlSegmented (ol-segmented)"
+      [properties]="segmentedApiProperties"
+    />
+    <app-doc-api-table
+      componentName="SegmentedOption (phần tử của [options])"
+      [properties]="segmentedOptionProperties"
+    />
   </div>
 </div>

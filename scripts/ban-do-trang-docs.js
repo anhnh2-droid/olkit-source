@@ -17,6 +17,9 @@ const KEO_THEM = {
   // nằm ở thư mục `app-nav/`. Không khai thì 5 dòng bảng bị báo oan là
   // "không ứng với input nào" vì guard chỉ gom họ theo tên trang.
   'sidebar-doc': ['ol-app-nav'],
+  // `ol-segmented` ở /toggle: cùng họ "chọn chế độ" với công tắc, không đủ lớn
+  // để có trang riêng.
+  'toggle-doc': ['ol-segmented'],
 };
 
 /**
@@ -87,6 +90,8 @@ const BANG_INTERFACE = new Set([
   // MANG TÊN COMPONENT.
   'menubarMenuProperties',
   'menubarItemProperties',
+  // `SegmentedOption` — phần tử của `[options]` trong `ol-segmented`.
+  'segmentedOptionProperties',
 ]);
 
 module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE };

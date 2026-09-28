@@ -90,6 +90,7 @@ export * from './lib/forms/radio/radio.component';
 export * from './lib/forms/toggle/toggle.component';
 export * from './lib/forms/toggle-input/toggle-input.component';
 export * from './lib/forms/toggle-group/toggle-group.component';
+export * from './lib/forms/segmented/segmented.component';
 export * from './lib/forms/file-input/file-input.component';
 export * from './lib/forms/file-upload/file-kind';
 export * from './lib/forms/file-upload/file-item.component';

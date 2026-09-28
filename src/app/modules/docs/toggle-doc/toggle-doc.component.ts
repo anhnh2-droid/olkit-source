@@ -3,7 +3,7 @@ import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OlToggle, OlIcon } from '@edmicro/olkit';
+import { OlToggle, OlIcon, OlSegmented, SegmentedOption } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -22,6 +22,7 @@ import {
     CommonModule,
     FormsModule,
     OlToggle,
+    OlSegmented,
     OlIcon,
     DocExampleComponent,
     DocApiTableComponent,
@@ -86,6 +87,25 @@ export class ToggleDocComponent {
   readonly sizeSm = signal<boolean>(true);
   readonly sizeMd = signal<boolean>(true);
 
+  // Segmented
+  readonly modeOptions: SegmentedOption[] = [
+    { value: 'toggle', label: 'Bật tắt' },
+    { value: 'mode-a', label: 'Chế độ A' },
+    { value: 'mode-b', label: 'Chế độ B' },
+  ];
+  readonly viewOptions: SegmentedOption[] = [
+    { value: 'list', label: 'Danh sách', icon: 'lucide:layout-list' },
+    { value: 'grid', label: 'Lưới', icon: 'lucide:layout-grid' },
+  ];
+  readonly rangeOptions: SegmentedOption[] = [
+    { value: 'week', label: 'Tuần' },
+    { value: 'month', label: 'Tháng' },
+    { value: 'year', label: 'Năm học', disabled: true },
+  ];
+  readonly mode = signal<string | number | null>('toggle');
+  readonly view = signal<string | number | null>('list');
+  readonly range = signal<string | number | null>('week');
+
   // Settings row
   readonly setting2FA = signal<boolean>(true);
   readonly settingNotify = signal<boolean>(false);
@@ -130,6 +150,113 @@ export class MyComponent {
   </div>
   <ol-toggle [(checked)]="setting2FA" />
 </div>`;
+
+  readonly segmentedHtml = `<ol-segmented
+  [options]="modeOptions"
+  [(value)]="mode"
+  [fullWidth]="true"
+  ariaLabel="Chế độ hoạt động"
+/>
+
+<!-- Có icon -->
+<ol-segmented [options]="viewOptions" [(value)]="view" ariaLabel="Kiểu hiển thị" />
+
+<!-- Cỡ nhỏ, một mục bị khoá -->
+<ol-segmented size="sm" [options]="rangeOptions" [(value)]="range" ariaLabel="Khoảng thời gian" />
+
+<!-- Trong Reactive Forms -->
+<ol-segmented [options]="modeOptions" [formControl]="modeControl" ariaLabel="Chế độ" />`;
+
+  readonly segmentedTs = `import { Component, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { OlSegmented, SegmentedOption } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlSegmented, ReactiveFormsModule],
+  template: \`...\`,
+})
+export class MyComponent {
+  readonly modeOptions: SegmentedOption[] = [
+    { value: 'toggle', label: 'Bật tắt' },
+    { value: 'mode-a', label: 'Chế độ A' },
+    { value: 'mode-b', label: 'Chế độ B' },
+  ];
+  readonly viewOptions: SegmentedOption[] = [
+    { value: 'list', label: 'Danh sách', icon: 'lucide:layout-list' },
+    { value: 'grid', label: 'Lưới', icon: 'lucide:layout-grid' },
+  ];
+  readonly rangeOptions: SegmentedOption[] = [
+    { value: 'week', label: 'Tuần' },
+    { value: 'month', label: 'Tháng' },
+    { value: 'year', label: 'Năm học', disabled: true },
+  ];
+  readonly mode = signal<string | number | null>('toggle');
+  readonly view = signal<string | number | null>('list');
+  readonly range = signal<string | number | null>('week');
+  readonly modeControl = new FormControl<string | number | null>('mode-a');
+}`;
+
+  readonly segmentedApiProperties: DocApiProperty[] = [
+    {
+      name: 'options',
+      type: 'SegmentedOption[]',
+      default: '[]',
+      description: 'Danh sách lựa chọn, vẽ theo thứ tự trong mảng.',
+    },
+    {
+      name: 'value',
+      type: 'model<string | number | null>',
+      default: 'null',
+      description: 'Giá trị đang chọn (two-way binding, ngModel hoặc formControl). So bằng ===.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'base'",
+      default: "'base'",
+      description: 'Cỡ mục: sm cao 28px chữ 12px, base cao 32px chữ 14px.',
+    },
+    {
+      name: 'fullWidth',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Giãn hết bề ngang khung, các mục chia đều.',
+    },
+    {
+      name: 'disabled',
+      type: 'model<boolean>',
+      default: 'false',
+      description: 'Khoá cả nhóm. Reactive Forms tự đặt qua control.disable().',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'input<string>',
+      default: "''",
+      description: 'Tên nhóm cho bộ đọc màn hình — nên đặt, vì nhóm không có nhãn nhìn thấy.',
+    },
+  ];
+
+  readonly segmentedOptionProperties: DocApiProperty[] = [
+    {
+      name: 'value',
+      type: 'string | number',
+      default: '—',
+      description: 'Giá trị đổ vào model khi chọn.',
+    },
+    { name: 'label', type: 'string', default: '—', description: 'Chữ hiển thị trên mục.' },
+    {
+      name: 'icon',
+      type: 'string',
+      default: '—',
+      description: 'Tên icon đặt trước chữ (tuỳ chọn).',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Khoá riêng mục này; phím mũi tên tự nhảy qua.',
+    },
+  ];
 
   readonly toggleApiProperties: DocApiProperty[] = [
     {
