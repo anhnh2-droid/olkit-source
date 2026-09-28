@@ -40,6 +40,158 @@ export class AutocompleteDocComponent {
   readonly modalOpen = signal<boolean>(false);
   readonly modalValue = signal<string>('');
 
+  // ── 3. Tám sự kiện ───────────────────────────────────────────────
+  readonly subjectOptions = [
+    { label: 'Toán', value: 'toan' },
+    { label: 'Ngữ văn', value: 'van' },
+    { label: 'Tiếng Anh', value: 'anh' },
+    { label: 'Vật lí', value: 'ly' },
+    { label: 'Hoá học', value: 'hoa' },
+  ];
+  readonly trackedSubjects = signal<string[]>([]);
+  readonly eventLog = signal<string[]>([]);
+
+  /**
+   * Ghi sự kiện kèm giờ, mới nhất lên đầu, giữ tối đa 6 dòng.
+   *
+   * Cắt còn 6 chứ không để dồn vô hạn: gõ vài chữ là `(search)` bắn liên tục,
+   * danh sách dài ra sẽ đẩy chính ô nhập ra khỏi tầm nhìn và người đọc không
+   * còn thấy thao tác nào sinh ra dòng nào.
+   */
+  logEvent(name: string, data?: unknown): void {
+    const time = new Date().toLocaleTimeString('vi-VN');
+    const detail = data === undefined ? '' : ` → ${JSON.stringify(data)}`;
+    this.eventLog.update((list) => [`${time}  (${name})${detail}`, ...list].slice(0, 6));
+  }
+
+  readonly eventsHtml = `<ol-autocomplete
+  [(value)]="subjects"
+  [options]="subjectList"
+  [multiple]="true"
+  label="Môn học phụ trách"
+  (search)="logEvent('search', $event)"
+  (opened)="logEvent('opened')"
+  (closed)="logEvent('closed')"
+  (added)="logEvent('added', $event)"
+  (removed)="logEvent('removed', $event)"
+  (cleared)="logEvent('cleared')"
+  (selectionChange)="logEvent('selectionChange', $event)"
+/>`;
+
+  readonly eventsTs = `readonly subjects = signal<string[]>([]);
+readonly eventLog = signal<string[]>([]);
+
+logEvent(name: string, data?: unknown): void {
+  const time = new Date().toLocaleTimeString('vi-VN');
+  const detail = data === undefined ? '' : \` → \${JSON.stringify(data)}\`;
+  // giữ 6 dòng gần nhất, mới nhất lên đầu
+  this.eventLog.update((list) => [\`\${time}  (\${name})\${detail}\`, ...list].slice(0, 6));
+}`;
+
+  readonly remoteHtml = `<!-- Tìm từ xa: KHÔNG lọc tại chỗ, chờ (search) trả về -->
+<ol-autocomplete
+  [(value)]="school"
+  [options]="results()"
+  [remoteSearch]="true"
+  [loading]="loading()"
+  [minTermLength]="2"
+  label="Trường học"
+  (search)="searchRemote($event)"
+/>
+
+<!-- Tạo mục mới: gõ tên chưa có, khối rỗng hiện nút "Thêm mới: …" -->
+<ol-autocomplete
+  [(value)]="tag"
+  [options]="tagList()"
+  [allowCreate]="true"
+  label="Nhãn"
+  (createOption)="createTag($event)"
+/>`;
+
+  readonly remoteTs = `private timer?: ReturnType<typeof setTimeout>;
+
+searchRemote(term: string): void {
+  // Huỷ lần gọi trước: gõ nhanh thì kết quả của lần gõ CŨ có thể về sau và
+  // ghi đè lên kết quả đúng.
+  clearTimeout(this.timer);
+  if (term.length < 2) { this.results.set([]); return; }
+
+  this.dangTai.set(true);
+  this.timer = setTimeout(async () => {
+    this.results.set(await this.api.searchSchools(term));
+    this.dangTai.set(false);
+  }, 600);
+}
+
+createTag(name: string): void {
+  // (createOption) chỉ BÁO tên người dùng gõ — component không tự thêm.
+  const value = name.trim().toLowerCase().replace(/\\s+/g, '-');
+  this.tagList.update((list) => [...list, { label: name, value }]);
+  this.tag.set(value);
+}`;
+
+  // ── 4. Tìm từ xa + tạo mục mới ───────────────────────────────────
+  readonly remoteSchool = signal<string>('');
+  readonly remoteOptions = signal<{ label: string; value: string }[]>([]);
+  readonly remoteLoading = signal<boolean>(false);
+  private remoteTimer?: ReturnType<typeof setTimeout>;
+
+  /** Nguồn giả lập — API thật sẽ trả về từ máy chủ. */
+  private readonly ALL_SCHOOLS = [
+    'THPT Chu Văn An',
+    'THPT Kim Liên',
+    'THPT Lê Quý Đôn',
+    'THPT Nguyễn Huệ',
+    'THPT Phan Đình Phùng',
+    'THPT Việt Đức',
+  ];
+
+  /**
+   * Giả lập gọi mạng: chờ 600ms rồi mới trả kết quả.
+   *
+   * Huỷ lần gọi trước bằng `clearTimeout` — gõ nhanh thì mỗi ký tự là một lần
+   * `(search)`, không huỷ thì kết quả của lần gõ CŨ về sau và ghi đè lên kết
+   * quả đúng. Đây là lỗi kinh điển của tìm-kiếm-từ-xa, nên mẫu phải làm đúng.
+   */
+  searchRemote(term: string): void {
+    clearTimeout(this.remoteTimer);
+    if (term.length < 2) {
+      this.remoteOptions.set([]);
+      this.remoteLoading.set(false);
+      return;
+    }
+    this.remoteLoading.set(true);
+    this.remoteTimer = setTimeout(() => {
+      const tu = term.toLowerCase();
+      this.remoteOptions.set(
+        this.ALL_SCHOOLS.filter((s) => s.toLowerCase().includes(tu)).map((s) => ({
+          label: s,
+          value: s,
+        })),
+      );
+      this.remoteLoading.set(false);
+    }, 600);
+  }
+
+  readonly createdTag = signal<string>('');
+  readonly tagOptions = signal<{ label: string; value: string }[]>([
+    { label: 'Ôn thi HK1', value: 'hk1' },
+    { label: 'Bài tập về nhà', value: 'btvn' },
+  ]);
+
+  /**
+   * `(createOption)` chỉ BÁO tên người dùng gõ — component không tự thêm.
+   *
+   * Nơi dùng quyết định: ở đây thêm thẳng vào danh sách và chọn luôn, nhưng
+   * ứng dụng thật thường gọi API tạo rồi mới thêm khi máy chủ trả về id.
+   */
+  createTag(name: string): void {
+    const value = name.trim().toLowerCase().replace(/\s+/g, '-');
+    if (!value) return;
+    this.tagOptions.update((list) => [...list, { label: name, value }]);
+    this.createdTag.set(value);
+  }
+
   readonly modalHtml = `<!-- appendTo mặc định LÀ 'body' — không phải truyền gì thêm.
      Modal tạo stacking context (z-index + backdrop-filter) nên z-index của
      danh sách gợi ý không thoát ra được, và overflow:hidden cắt luôn phần

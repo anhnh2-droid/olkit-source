@@ -444,7 +444,13 @@
     <div class="flex flex-wrap items-center gap-4">
       <div class="space-y-2">
         <div class="text-xs font-semibold text-body-subtle uppercase">Standard (12px Radius)</div>
-        <div class="flex items-center gap-2">
+        <!--
+          `flex-wrap`: bốn nút trong hàng này đo được 449px trên khung 321px ở
+          viewport 375, nên nút "Thích" nằm hẳn ngoài mép phải (x=436). Cha có
+          `flex-wrap` nhưng nó chỉ cho HAI KHỐI xuống dòng, không cho nút trong
+          từng khối xuống.
+        -->
+        <div class="flex flex-wrap items-center gap-2">
           <ol-button [pill]="false" color="brand">Standard Button</ol-button>
           <ol-button [pill]="false" color="success">Success 12px</ol-button>
           <ol-button [pill]="false" color="danger">Danger 12px</ol-button>
@@ -458,7 +464,7 @@
         <div class="text-xs font-semibold text-body-subtle uppercase">
           Pill Shape (Full Rounded)
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <ol-button [pill]="true" color="brand">Pill Button</ol-button>
           <ol-button [pill]="true" color="success">Success Pill</ol-button>
           <ol-button [pill]="true" color="danger">Danger Pill</ol-button>
@@ -519,6 +525,36 @@
         <ol-icon name="plus" size="sm" />
       </ol-button>
     </div>
+  </div>
+</app-doc-example>
+
+<!-- Sự kiện bấm -->
+<app-doc-example
+  title="Sự kiện bấm — (btnClick) chứ không (click)"
+  description="ol-button phát (btnClick) mang MouseEvent gốc. Dùng (click) trên thẻ ol-button vẫn chạy vì sự kiện DOM bong bóng lên, nhưng nó bắn cả khi nút disabled — ol-button chặn (btnClick) ở trạng thái disabled và loading, còn (click) thì không. Đó là khác biệt duy nhất nhưng quan trọng."
+  [htmlCode]="clickHtml"
+  [tsCode]="clickTs"
+>
+  <div class="flex flex-wrap items-center gap-3">
+    <ol-button color="brand" (btnClick)="incrementClick()">Bấm thử</ol-button>
+    <ol-button color="secondary" [disabled]="true" (btnClick)="incrementClick()">
+      Disabled — không bắn
+    </ol-button>
+    <ol-button color="secondary" [loading]="true" (btnClick)="incrementClick()">
+      Loading — không bắn
+    </ol-button>
+
+    <span class="text-xs text-body-subtle">
+      Số lần bắn: <span class="font-mono text-fg-brand">{{ clickCount() }}</span>
+    </span>
+  </div>
+
+  <div class="mt-4">
+    <ol-download-app-button store="appstore" (btnClick)="storeClicks.set(storeClicks() + 1)" />
+    <p class="mt-2 text-xs text-body-subtle">
+      ol-download-app-button cũng dùng (btnClick):
+      <span class="font-mono">{{ storeClicks() }}</span> lần
+    </p>
   </div>
 </app-doc-example>
 

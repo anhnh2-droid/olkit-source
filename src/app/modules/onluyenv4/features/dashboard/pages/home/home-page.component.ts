@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { OlSkeleton } from '@edmicro/olkit';
 import {
   type Assignment,
   AssignmentStatus,
@@ -55,7 +54,7 @@ import { DashboardService } from '../../services/dashboard.service';
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [HomeHeroComponent, ExploreGridComponent, TrendingTestsComponent, OlSkeleton],
+  imports: [HomeHeroComponent, ExploreGridComponent, TrendingTestsComponent],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -73,6 +72,15 @@ export class HomePageComponent {
   readonly trendingTests = signal<TrendingTestItem[]>([]);
 
   readonly loadingTrending = signal<boolean>(true);
+
+  /**
+   * Ba số liệu của hero đang tải.
+   *
+   * Khởi tạo `true` chứ không `false`: khung xương phải hiện NGAY từ khung hình
+   * đầu. Đặt `false` thì trong ~1,5 giây đầu hero hiện "0 bài tập cần nộp" —
+   * một con số sai trông y hệt dữ liệu thật — rồi mới nhảy sang số đúng.
+   */
+  readonly loadingStats = signal<boolean>(true);
 
   // ── Số liệu suy ra ─────────────────────────────────────────────────
 
@@ -119,7 +127,15 @@ export class HomePageComponent {
     this.dashboard
       .getAssignments()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((data) => this.assignments.set(data));
+      .subscribe({
+        next: (data) => {
+          this.assignments.set(data);
+          this.loadingStats.set(false);
+        },
+        // Lỗi cũng phải tắt khung xương: giữ `true` thì hero kẹt ở trạng thái
+        // tải vĩnh viễn, người dùng không biết là hỏng hay còn chờ.
+        error: () => this.loadingStats.set(false),
+      });
 
     this.dashboard
       .getTrendingTests()

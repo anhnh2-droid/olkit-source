@@ -125,12 +125,35 @@ export class DatepickerDocComponent {
   readonly outputIso = signal<string | null>(new Date().toISOString());
   readonly outputFormatted = signal<string>(formatDate(new Date(), 'DD/MM/YYYY'));
 
-  onDateOutputChange(date: Date | null): void {
-    this.outputDateObj.set(date);
-    this.outputTimestamp.set(date ? date.getTime() : null);
-    this.outputIso.set(date ? date.toISOString() : null);
-    this.outputFormatted.set(date ? formatDate(date, 'DD/MM/YYYY') : '');
+  // ── (rangeChange) của ol-date-range-picker ───────────────────────
+  readonly lastRangeText = signal<string>('(chưa có)');
+
+  /**
+   * Ở biến thể không nhúng, chỉ bắn khi bấm **Xác nhận** (`onPopupApply`).
+   * Chọn ngày hay bấm preset đều chưa bắn. `[inline]="true"` thì bắn ngay khi
+   * đủ hai đầu.
+   *
+   * `DateRange` là TUPLE `[Date | null, Date | null]`, không phải object có
+   * `start`/`end`. Đoán nhầm hình dạng là lỗi TS ngay, nhưng nếu docs viết sai
+   * trong CHUỖI mã mẫu thì không ai bắt được — nên ghi rõ ở đây.
+   */
+  onRangeChange(range: DateRange | null): void {
+    const [start, end] = range ?? [null, null];
+    if (!start || !end) {
+      this.lastRangeText.set('(chưa đủ hai đầu)');
+      return;
+    }
+    const f = (d: Date) => formatDate(d, 'DD/MM/YYYY');
+    this.lastRangeText.set(`${f(start)} → ${f(end)}`);
   }
+
+  /**
+   * ĐÃ BỎ — demo nay bắt thẳng bốn output của component.
+   *
+   * Hàm này từng nghe `(dateChange)` rồi tự tính timestamp/ISO/chuỗi định
+   * dạng. Giữ nó là dạy người đọc làm việc mà component đã làm sẵn, và mâu
+   * thuẫn với chính mã mẫu ngay dưới (mã mẫu bắt đủ bốn).
+   */
 
   readonly dataTypesSnippet = `<!-- Datepicker hỗ trợ lấy đầy đủ các loại dữ liệu đầu ra -->
 <ol-datepicker

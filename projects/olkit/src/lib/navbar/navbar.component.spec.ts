@@ -27,6 +27,21 @@ describe('OlNavbar', () => {
    * không truyền logo thì tên biến mất im lặng — build xanh, không cảnh báo.
    * Hai thứ này độc lập nhau: có thể chỉ có tên, chỉ có logo, hoặc cả hai.
    */
+  /**
+   * Bố cục đổi theo bề rộng THANH, không theo màn hình. Đo /navbar 2026-09-28:
+   * màn 1440px mà khung chỉ 982px, bản `xl:` (theo màn hình) vẫn vẽ desktop và
+   * chật. Ca này chặn ai đó thêm lại một breakpoint theo màn hình.
+   */
+  it('dùng container query: gốc có @container, không còn sm:/md:/lg:/xl: theo màn hình', () => {
+    const nav = el.querySelector('nav')!;
+    expect(nav.className).toContain('@container');
+    setInputs({ showSearch: true, isCollapsed: false });
+    const all = [...el.querySelectorAll('*')].flatMap((n) => [...n.classList]);
+    const viewport = all.filter((c) => /^(sm|md|lg|xl|2xl):/.test(c));
+    expect(viewport).toEqual([]);
+    expect(all.some((c) => c.startsWith('@[78rem]:'))).toBe(true);
+  });
+
   it('hiện tên thương hiệu kể cả khi không có logo', () => {
     setInputs({ brandName: 'Ôn Luyện' });
     expect(el.textContent).toContain('Ôn Luyện');

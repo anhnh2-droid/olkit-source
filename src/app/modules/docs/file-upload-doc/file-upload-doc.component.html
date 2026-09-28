@@ -1,0 +1,362 @@
+<header class="mb-8">
+  <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-heading">
+    Tải tệp lên (File upload)
+  </h1>
+  <p class="text-base leading-relaxed text-body">
+    Nhận tệp từ hộp chọn hoặc kéo thả, kiểm định dạng – dung lượng – số lượng, hiện tệp theo loại
+    (ảnh, PDF, Word, Excel, PowerPoint, video, âm thanh, tệp nén, mã nguồn…) kèm tiến trình tải. Các
+    component KHÔNG tự gọi máy chủ: nơi gọi tải lên và cập nhật trạng thái qua
+    <code class="font-mono text-sm">[(files)]</code>.
+  </p>
+</header>
+
+<app-doc-when-to-use
+  summary="Người dùng cần gửi tệp: bài làm, học liệu, ảnh bìa, bảng điểm."
+  [useWhen]="[
+    'Nộp bài làm dạng ảnh, PDF, Word',
+    'Tải học liệu, bài giảng, video lên lớp',
+    'Chọn ảnh bìa hoặc ảnh đại diện',
+    'Nhập bảng điểm từ Excel',
+  ]"
+  [avoidWhen]="[
+    'Chỉ cần dán liên kết — dùng ô nhập URL',
+    'Tệp phải qua nhiều bước duyệt trước khi lưu — ghép với Stepper',
+  ]"
+  [alternatives]="[
+    { label: 'Forms', route: '/forms', reason: 'ô nhập chữ và số' },
+    { label: 'Stepper', route: '/stepper', reason: 'tải tệp trong luồng nhiều bước' },
+  ]"
+/>
+
+<!-- 1 -->
+<app-doc-example
+  title="1. Ô chọn tệp cơ bản (Figma Default)"
+  description="Nút 'Chọn tệp' của trình duyệt kèm tên tệp đã chọn. Gọn nhất, hợp với form nhiều trường."
+  [htmlCode]="basicHtml"
+>
+  <div class="max-w-sm">
+    <ol-file-input
+      label="Tải tệp lên"
+      helperText="SVG, PNG, JPG hoặc GIF (tối đa 800×400px)."
+      accept="image/*"
+    />
+  </div>
+</app-doc-example>
+
+<!-- 2 -->
+<app-doc-example
+  title="2. Vùng kéo thả nâng cao (Figma Advanced)"
+  description="Cả vùng là một nút: bấm, Tab rồi Enter, hoặc kéo tệp thả vào. Tệp sai định dạng hay quá 30 MB bị loại kèm câu lỗi; tệp hợp lệ hiện thành danh sách có nút xoá."
+  [htmlCode]="dropzoneHtml"
+  [tsCode]="dropzoneTs"
+>
+  <div class="max-w-md">
+    <ol-file-input
+      label="Ảnh bài làm"
+      [dropzone]="true"
+      [multiple]="true"
+      accept="image/*,.pdf"
+      [maxSize]="30 * 1024 * 1024"
+      ctaLabel="Chọn tệp"
+      helperText="Ảnh hoặc PDF, mỗi tệp tối đa 30 MB."
+      (filesChanged)="onDropzoneFiles($event)"
+      (rejected)="onRejected($event)"
+    />
+    <p class="mt-3 text-xs text-body-subtle">
+      Sự kiện gần nhất:
+      <span class="font-mono text-fg-brand">{{ dropzoneLog() || '(chưa có)' }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- 3–6 -->
+<app-doc-example
+  title="3. Khung có tiêu đề — trống · một tệp · nhiều tệp · ảnh bìa"
+  description="Bốn kiểu 'Button header' của Figma. Một tệp: tệp mới THAY tệp cũ, nút đổi thành 'Thay đổi'. Nhiều tệp: chip có nút xem 👁 và ✕, cuộn khi dài. Ảnh bìa: xem trước phủ kín khung; slot [actions] thêm nút riêng như 'Tạo ảnh AI'."
+  [htmlCode]="headerHtml"
+  [tsCode]="headerTs"
+>
+  <div class="grid gap-4 md:grid-cols-2">
+    <ol-file-upload title="Văn bản" [maxSize]="30 * 1024 * 1024" [(files)]="emptyFiles" />
+
+    <ol-file-upload
+      title="Kế hoạch bài dạy"
+      mode="single"
+      accept=".xlsx,.xls,.csv"
+      [(files)]="singleFiles"
+    />
+
+    <div>
+      <ol-file-upload
+        title="Tài liệu liên quan"
+        mode="multiple"
+        [previewable]="true"
+        [(files)]="chipFiles"
+        (filePreview)="previewed.set($event.name)"
+        (fileRemove)="removedLog.set($event.name)"
+      />
+      <p class="mt-1.5 text-xs text-body-subtle">
+        Vừa bấm xem: <span class="font-mono text-fg-brand">{{ previewed() || '(chưa)' }}</span> ·
+        vừa xoá: <span class="font-mono text-fg-brand">{{ removedLog() || '(chưa)' }}</span>
+      </p>
+    </div>
+
+    <ol-file-upload title="Ảnh bìa bài giảng" mode="image" accept="image/*" [(files)]="coverFiles">
+      <ol-button actions size="sm" [pill]="true" color="alternative">
+        <ol-icon name="solar:magic-stick-3-bold-duotone" [size]="16" />
+        Tạo ảnh AI
+      </ol-button>
+    </ol-file-upload>
+  </div>
+</app-doc-example>
+
+<!-- 7 -->
+<app-doc-example
+  title="4. Danh sách có tiến trình tải"
+  description="Chế độ list: mỗi tệp một dòng — icon theo loại, dung lượng, thanh tiến trình khi đang tải, dấu ✓ khi xong, câu lỗi và nút thử lại khi hỏng. Bản demo mô phỏng tải lên; tệp có chữ 'loi' trong tên luôn lỗi ở 60%."
+  [htmlCode]="listHtml"
+  [tsCode]="listTs"
+>
+  <div class="max-w-xl space-y-3">
+    <ol-button size="sm" color="alternative" (btnClick)="addSampleUploads()">
+      <ol-icon name="solar:play-linear" [size]="16" />
+      Thêm 2 tệp mẫu và tải lên
+    </ol-button>
+    <ol-file-upload
+      title="Học liệu bài giảng"
+      mode="list"
+      [previewable]="true"
+      [(files)]="listFiles"
+      (filesAdded)="onListAdded()"
+      (fileRetry)="startUpload([$event.id])"
+    />
+  </div>
+</app-doc-example>
+
+<!-- 8 -->
+<app-doc-example
+  title="5. Các loại tệp"
+  description="Icon và màu tự chọn theo PHẦN MỞ RỘNG (lùi về MIME khi không có đuôi) — 11 loại. Tin đuôi trước MIME vì máy thiếu Office báo MIME của .docx là rỗng."
+  [htmlCode]="kindsHtml"
+>
+  <div class="grid gap-2 sm:grid-cols-2">
+    @for (row of kindRows; track row.kind) {
+      <ol-file-item [file]="row.file" [removable]="false" />
+    }
+  </div>
+</app-doc-example>
+
+<!-- 9 -->
+<app-doc-example
+  title="6. Trạng thái của một tệp"
+  description="Chờ tải · đang tải (có % và nút huỷ) · đã tải (✓) · lỗi (câu lỗi đỏ, viền đỏ, nút thử lại). Trạng thái đọc được bằng chữ, không chỉ bằng màu."
+  [htmlCode]="statusHtml"
+>
+  <div class="max-w-xl space-y-2">
+    @for (f of statusRows; track f.id) {
+      <ol-file-item
+        [file]="f"
+        [previewable]="f.status === 'success'"
+        (remove)="itemLog.set('(remove) ' + $event.name)"
+        (preview)="itemLog.set('(preview) ' + $event.name)"
+        (retry)="itemLog.set('(retry) ' + $event.name)"
+      />
+    }
+    <p class="text-xs text-body-subtle">
+      Sự kiện gần nhất:
+      <span class="font-mono text-fg-brand">{{ itemLog() || '(bấm nút trên một dòng)' }}</span>
+    </p>
+  </div>
+</app-doc-example>
+
+<!-- Dán -->
+<app-doc-example
+  title="7. Dán tệp bằng Ctrl + V / ⌘ + V"
+  description="Chụp màn hình rồi dán thẳng vào — không phải lưu thành tệp trước. Khung này bật pasteFromPage: dán ở BẤT KỲ ĐÂU trên trang đều vào đây (trừ lúc đang gõ trong ô nhập). Các khung khác trên trang nhận tệp dán khi tiêu điểm ở trong khung (bấm hoặc Tab vào rồi dán). Ảnh chụp màn hình luôn tên image.png nên được đổi thành 'Ảnh dán giờ-phút-giây'. Dán chữ thì bỏ qua."
+  [htmlCode]="pasteHtml"
+>
+  <div class="max-w-xl space-y-3">
+    <ol-file-upload
+      title="Ảnh minh chứng"
+      mode="list"
+      accept="image/*"
+      [pasteFromPage]="true"
+      [(files)]="pastedFiles"
+    />
+    <ol-file-dropzone
+      [compact]="true"
+      [pasteHint]="false"
+      hint="Vùng này tắt dòng gợi ý dán (pasteHint = false) — dán khi tiêu điểm ở đây vẫn chạy."
+      (pick)="customPicker.click()"
+      (filesDropped)="onCustomFiles($event)"
+    />
+  </div>
+</app-doc-example>
+
+<!-- Tự dựng -->
+<app-doc-example
+  title="8. Tự dựng giao diện — chỉ mượn vùng kéo thả (ol-file-dropzone)"
+  description="Khi cần cách hiện tệp riêng (ví dụ lưới ảnh bài làm), dùng thẳng ol-file-dropzone: (pick) báo người dùng bấm vào vùng, (filesDropped) trả tệp thả vào — CHƯA kiểm, tự gọi validateFiles() nếu cần. compact cho vùng thấp hơn."
+  [htmlCode]="customHtml"
+  [tsCode]="customTs"
+>
+  <div class="max-w-md">
+    <ol-file-dropzone
+      [compact]="true"
+      hint="Kéo ảnh chụp bài làm vào đây"
+      ctaLabel="Chụp / chọn ảnh"
+      (pick)="customPicker.click()"
+      (filesDropped)="onCustomFiles($event)"
+    />
+    <input
+      #customPicker
+      type="file"
+      class="sr-only"
+      tabindex="-1"
+      accept="image/*"
+      multiple
+      (change)="onCustomInput($event)"
+    />
+    @if (customPicked().length) {
+      <ul class="mt-3 space-y-1 text-xs text-body">
+        @for (p of customPicked(); track p.name) {
+          <li>{{ p.name }} · {{ p.size }}</li>
+        }
+      </ul>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 10 -->
+<app-doc-example
+  title="9. Kiểm định dạng, dung lượng và số lượng"
+  description="Chỉ nhận PDF và Word, mỗi tệp tối đa 2 MB, tối đa 3 tệp. Thử kéo một ảnh, một tệp lớn, hoặc tệp thứ tư: tệp bị loại hiện câu lỗi dưới khung và phát (rejected). Đủ 3 tệp thì nút 'Tải lên' bị khoá."
+  [htmlCode]="validationHtml"
+>
+  <div class="max-w-md">
+    <ol-file-upload
+      title="Bài nộp"
+      [required]="true"
+      mode="multiple"
+      accept=".pdf,.docx"
+      [maxSize]="2 * 1024 * 1024"
+      [maxFiles]="3"
+      helperText="PDF hoặc Word, tối đa 3 tệp, mỗi tệp 2 MB."
+      [(files)]="validatedFiles"
+      (rejected)="onValidationRejected($event)"
+    />
+    @if (validationLog().length) {
+      <p class="mt-3 text-xs text-body-subtle">
+        (rejected):
+        <span class="font-mono text-fg-danger">{{ validationLog().join(' · ') }}</span>
+      </p>
+    }
+  </div>
+</app-doc-example>
+
+<!-- 11 -->
+<app-doc-example
+  title="10. Trạng thái vùng kéo thả (Figma Success · Danger · Disabled)"
+  description="Viền xanh khi đã nộp đủ, viền đỏ khi thiếu hoặc có tệp bị loại, mờ và khoá khi hết hạn nộp."
+  [htmlCode]="stateHtml"
+>
+  <div class="grid gap-4 md:grid-cols-3">
+    <ol-file-input [dropzone]="true" label="Đã nộp" state="success" ctaLabel="" />
+    <ol-file-input
+      [dropzone]="true"
+      label="Chưa nộp"
+      state="error"
+      ctaLabel=""
+      helperText="Bắt buộc nộp trước 23:59."
+    />
+    <ol-file-input [dropzone]="true" label="Đã khoá" [disabled]="true" ctaLabel="" />
+  </div>
+</app-doc-example>
+
+<!-- 11 -->
+<app-doc-example
+  title="11. Tải ảnh và xem trước — một ảnh · nhiều ảnh"
+  description="mode=image: một ảnh bìa, bấm ảnh để xem phóng to. mode=images: nhiều ảnh dạng lưới ô vuông, mỗi ô có ✕ xoá, ô cuối để thêm ảnh; bấm ô nào thì trình xem mở đúng ảnh đó, lướt ‹ › (hoặc phím ← →) qua mọi ảnh, Esc hoặc bấm nền tối để đóng. Lưới dưới đây có sẵn 3 ảnh đã tải lên trước (url) — chọn thêm ảnh từ máy để thử."
+  [htmlCode]="imagesHtml"
+  [tsCode]="imagesTs"
+>
+  <div class="grid max-w-3xl gap-4 md:grid-cols-2">
+    <ol-file-upload
+      title="Ảnh đại diện lớp"
+      mode="image"
+      accept="image/*"
+      [(files)]="avatarFiles"
+      (filePreview)="previewLog.set('Đang xem: ' + $event.name)"
+    />
+    <ol-file-upload
+      title="Ảnh hoạt động ngoại khoá"
+      mode="images"
+      accept="image/*"
+      [maxFiles]="8"
+      helperText="Tối đa 8 ảnh."
+      [(files)]="galleryFiles"
+      (filePreview)="previewLog.set('Đang xem: ' + $event.name)"
+    />
+  </div>
+  <p class="mt-3 text-xs text-body-subtle">
+    (filePreview): <span class="font-mono text-fg-brand">{{ previewLog() || '(chưa)' }}</span>
+  </p>
+</app-doc-example>
+
+<!-- 12 -->
+<app-doc-example
+  title="12. Trình xem ảnh dùng riêng (ol-image-preview)"
+  description="Không cần khung tải tệp: đưa mảng ảnh vào [images], mở bằng [(open)], chọn ảnh bắt đầu bằng [(index)]. Phóng to/thu nhỏ 100%–400%: bấm ảnh để phóng 2× đúng chỗ bấm (bấm lại để về), nút − / + trên thanh, phím + − 0, cuộn chuột; điện thoại chụm hai ngón. Đang phóng thì kéo để xem chỗ khác. Dải ảnh nhỏ ở đáy để nhảy nhanh. Tiêu điểm được giữ trong trình xem và trả về nút đã mở khi đóng; Esc chỉ đóng trình xem nếu nó nằm trong một modal."
+  [htmlCode]="previewHtml"
+  [tsCode]="previewTs"
+>
+  <div class="flex flex-wrap gap-2">
+    @for (img of sampleImages; track img.src; let i = $index) {
+      <button
+        type="button"
+        class="size-24 cursor-zoom-in overflow-hidden rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+        [attr.aria-label]="'Xem ' + img.alt"
+        (click)="openSample(i)"
+      >
+        <img [src]="img.src" [alt]="img.alt" class="size-full object-cover" />
+      </button>
+    }
+  </div>
+  <ol-image-preview
+    [images]="sampleImages"
+    [(open)]="sampleOpen"
+    [(index)]="sampleIndex"
+    (closed)="closedLog.set('Đã đóng sau khi xem ảnh ' + (sampleIndex() + 1))"
+  />
+  <p class="mt-3 text-xs text-body-subtle">
+    (closed): <span class="font-mono text-fg-brand">{{ closedLog() || '(chưa)' }}</span>
+  </p>
+</app-doc-example>
+
+<section class="mt-12 space-y-8">
+  <app-doc-api-table
+    title="Đặc Tả API OlFileUpload (ol-file-upload)"
+    [properties]="uploadProps"
+    [events]="uploadEvents"
+  />
+  <app-doc-api-table
+    title="Đặc Tả API OlImagePreview (ol-image-preview)"
+    [properties]="previewProps"
+    [events]="previewEvents"
+  />
+  <app-doc-api-table
+    title="Đặc Tả API OlFileItem (ol-file-item)"
+    [properties]="itemProps"
+    [events]="itemEvents"
+  />
+  <app-doc-api-table
+    title="Đặc Tả API OlFileDropzone (ol-file-dropzone)"
+    [properties]="dropzoneProps"
+    [events]="dropzoneEvents"
+  />
+  <app-doc-api-table
+    title="Đặc Tả API OlFileInput (ol-file-input)"
+    [properties]="inputProps"
+    [events]="inputEvents"
+  />
+</section>

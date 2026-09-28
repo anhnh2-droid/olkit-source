@@ -12,6 +12,7 @@ export * from './lib/alert';
 // 3. Avatar
 export * from './lib/command/command.component';
 export * from './lib/scroll-area/scroll-area.component';
+export * from './lib/scrollspy/scrollspy.component';
 export * from './lib/alert-dialog/alert-dialog.component';
 export * from './lib/separator/separator.component';
 export * from './lib/aspect-ratio/aspect-ratio.component';
@@ -64,6 +65,7 @@ export * from './lib/dropdown/dropdown-header.component';
 
 // 16. Footer
 export * from './lib/footer/footer.component';
+export * from './lib/frame/frame.component';
 
 // 17. Forms
 /**
@@ -88,7 +90,13 @@ export * from './lib/forms/radio/radio.component';
 export * from './lib/forms/toggle/toggle.component';
 export * from './lib/forms/toggle-input/toggle-input.component';
 export * from './lib/forms/toggle-group/toggle-group.component';
+export * from './lib/forms/segmented/segmented.component';
 export * from './lib/forms/file-input/file-input.component';
+export * from './lib/forms/file-upload/file-kind';
+export * from './lib/forms/file-upload/file-item.component';
+export * from './lib/forms/file-upload/file-dropzone.component';
+export * from './lib/forms/file-upload/file-upload.component';
+export * from './lib/image-preview/image-preview.component';
 export * from './lib/forms/range/range.component';
 export * from './lib/forms/floating-label/floating-label.component';
 export * from './lib/forms/input-counter/input-counter.component';
@@ -114,6 +122,7 @@ export * from './lib/modal/modal-footer.component';
 export * from './lib/navbar/navbar.component';
 export * from './lib/navbar/navbar-item.component';
 export * from './lib/navbar/nav-dropdown.component';
+export * from './lib/menubar/menubar.component';
 
 // 22. Pagination
 export * from './lib/pagination/pagination.component';
@@ -130,6 +139,7 @@ export * from './lib/progress/loading-overlay.component';
 
 // 25. Rating
 export * from './lib/rating/rating.component';
+export * from './lib/resizable/resizable.component';
 
 // 26. Sidebar
 export * from './lib/app-nav/app-nav.component';
@@ -170,6 +180,8 @@ export * from './lib/tooltip';
 // 35. Icon & Vector Asset System
 export * from './lib/icon';
 export * from './lib/icon-shape/icon-shape.component';
+export * from './lib/icon-stack/icon-stack.component';
+export * from './lib/item/item.component';
 
 // 36. Bottom Navigation
 export * from './lib/bottom-nav/bottom-nav.component';

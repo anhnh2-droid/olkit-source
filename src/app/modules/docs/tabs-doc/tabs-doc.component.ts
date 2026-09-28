@@ -37,6 +37,61 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsDocComponent {
+  // ── Sự kiện đổi tab + fullWidth + mobileDropdown ─────────────────
+  readonly reportTab = signal<number>(0);
+  readonly reportLoading = signal<boolean>(false);
+  readonly reportContent = signal<string>('Điểm trung bình toàn trường: 7,8');
+  readonly lastTabEvent = signal<string>('(chưa có)');
+  private reportTimer?: ReturnType<typeof setTimeout>;
+
+  private readonly REPORT_TEXT = [
+    'Điểm trung bình toàn trường: 7,8',
+    'Toán 7,4 · Ngữ văn 8,1 · Tiếng Anh 7,9',
+    '12A1: 8,2 · 12A2: 7,6 · 11B1: 7,3',
+  ];
+
+  /**
+   * Tải nội dung tab khi người dùng bấm, thay vì tải sẵn cả ba.
+   *
+   * `(tabChange)` mang cả `index`, `id` và `title` nên không phải tra ngược từ
+   * chỉ số ra tên tab — chỗ hay sai khi thứ tự tab đổi.
+   *
+   * `clearTimeout` vì người dùng bấm nhanh qua nhiều tab: không huỷ thì nội
+   * dung của tab bấm TRƯỚC về sau và ghi đè lên tab đang xem.
+   */
+  onReportTab(e: { index: number; id?: string; title: string }): void {
+    this.lastTabEvent.set(`index ${e.index} · "${e.title}"`);
+    clearTimeout(this.reportTimer);
+    this.reportLoading.set(true);
+    this.reportTimer = setTimeout(() => {
+      this.reportContent.set(this.REPORT_TEXT[e.index] ?? '');
+      this.reportLoading.set(false);
+    }, 400);
+  }
+
+  readonly wiredTabsHtml = `<ol-tabs [(selectedIndex)]="tab" (tabChange)="onTabChange($event)">
+  <ol-tab-item label="Tổng quan" />
+  <ol-tab-item label="Theo môn" />
+  <ol-tab-item label="Theo lớp" />
+</ol-tabs>
+
+<!-- Chia đều kín chiều ngang -->
+<ol-tabs [fullWidth]="true"> … </ol-tabs>
+
+<!-- Gập cả dải tab thành một ô chọn — cho màn hẹp có nhiều tab -->
+<ol-tabs [mobileDropdown]="true"> … </ol-tabs>`;
+
+  readonly wiredTabsTs = `// (tabChange) mang cả index, id và title — không phải tra ngược từ chỉ số
+// ra tên tab, chỗ hay sai khi thứ tự tab đổi.
+onTabChange(e: { index: number; id?: string; title: string }): void {
+  clearTimeout(this.timer);   // bấm nhanh qua nhiều tab: huỷ lần tải trước
+  this.loading.set(true);
+  this.timer = setTimeout(async () => {
+    this.content.set(await this.api.getReport(e.index));
+    this.loading.set(false);
+  }, 400);
+}`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     {
       name: 'variant',

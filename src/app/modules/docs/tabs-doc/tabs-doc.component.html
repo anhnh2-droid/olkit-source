@@ -434,6 +434,60 @@
   </div>
 </app-doc-example>
 
+<!-- Sự kiện đổi tab + fullWidth + mobileDropdown -->
+<app-doc-example
+  title="Sự kiện đổi tab, kéo full chiều ngang, và gập thành dropdown"
+  description="(tabChange) là output DUY NHẤT — dùng để tải nội dung tab khi người dùng bấm vào, thay vì tải sẵn cả bốn. Nó mang cả index, id và title nên không phải tra ngược. fullWidth chia đều các tab kín chiều ngang. mobileDropdown gập cả dải tab thành một ô chọn — dùng khi có nhiều tab mà màn hẹp, thay vì để chúng cuộn ngang."
+  [htmlCode]="wiredTabsHtml"
+  [tsCode]="wiredTabsTs"
+>
+  <div class="space-y-6">
+    <div>
+      <ol-tabs [(selectedIndex)]="reportTab" (tabChange)="onReportTab($event)">
+        <ol-tab-item label="Tổng quan" />
+        <ol-tab-item label="Theo môn" />
+        <ol-tab-item label="Theo lớp" />
+      </ol-tabs>
+
+      <div class="mt-3 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+        @if (reportLoading()) {
+          <p class="text-sm text-body-subtle">Đang tải dữ liệu tab…</p>
+        } @else {
+          <p class="text-sm text-body">{{ reportContent() }}</p>
+        }
+        <p class="mt-2 text-xs text-body-subtle">
+          Lần bắn `(tabChange)` gần nhất:
+          <span class="font-mono text-fg-brand">{{ lastTabEvent() }}</span>
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        fullWidth — chia đều kín chiều ngang
+      </p>
+      <ol-tabs [fullWidth]="true">
+        <ol-tab-item label="Đang học" />
+        <ol-tab-item label="Đã xong" />
+        <ol-tab-item label="Quá hạn" />
+      </ol-tabs>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        mobileDropdown — gập cả dải tab thành ô chọn
+      </p>
+      <ol-tabs [mobileDropdown]="true">
+        <ol-tab-item label="Toán" />
+        <ol-tab-item label="Ngữ văn" />
+        <ol-tab-item label="Tiếng Anh" />
+        <ol-tab-item label="Vật lí" />
+        <ol-tab-item label="Hoá học" />
+      </ol-tabs>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

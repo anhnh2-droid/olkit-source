@@ -43,6 +43,19 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbDocComponent {
+  // ── Tắt dấu ngăn ─────────────────────────────────────────────────
+  readonly separatorFlagHtml = `<!-- Mỗi mục tự vẽ dấu ngăn phía TRƯỚC nó,
+     nên mục đầu tiên không có. -->
+<ol-breadcrumb>
+  <ol-breadcrumb-item href="#">Lớp học</ol-breadcrumb-item>
+  <ol-breadcrumb-item href="#">Toán 12</ol-breadcrumb-item>
+
+  <!-- Tắt để mục này dính liền mục trước -->
+  <ol-breadcrumb-item [showSeparator]="false" [active]="true">
+    <ol-badge color="success" size="sm">Đã nộp</ol-badge>
+  </ol-breadcrumb-item>
+</ol-breadcrumb>`;
+
   /**
    * `contained` là **bí danh** của `variant="background"`, không phải trục riêng —
    * đọc từ chú thích ngay trong `breadcrumb.component.ts`. Không đưa vào

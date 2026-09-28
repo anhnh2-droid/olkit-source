@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlIcon } from '@edmicro/olkit';
+import { OlIcon, OlSkeleton } from '@edmicro/olkit';
 
 /** Một bài kiểm tra trong dải "thịnh hành". */
 export interface TrendingTest {
@@ -35,7 +35,7 @@ export interface TrendingTest {
 @Component({
   selector: 'app-trending-tests',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlIcon, OlSkeleton],
   templateUrl: './trending-tests.component.html',
   styleUrl: './trending-tests.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -69,6 +69,56 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormsDocComponent {
+  // ── 17. Nút xoá, hành động phụ, khe cắm ──────────────────────────
+  readonly studentCode = signal<string>('');
+  readonly lookupResult = signal<string>('');
+  readonly helperClicks = signal<number>(0);
+  readonly otpMasked = signal<string>('');
+  readonly otpCompleted = signal<string>('');
+  readonly syncGoogle = signal<boolean>(true);
+
+  /**
+   * `(cleared)` để dọn state NGOÀI ô, không chỉ xoá chữ.
+   *
+   * Component tự xoá giá trị rồi — nếu chỉ cần thế thì không ai phải bắt sự
+   * kiện. Lý do có `(cleared)` là những thứ bám theo ô: kết quả tra cứu, lỗi
+   * đang hiện, gợi ý vừa tải. Không dọn thì người dùng xoá mã mà kết quả cũ
+   * vẫn nằm đó, trông như hệ thống nhớ nhầm.
+   */
+  onCodeCleared(): void {
+    this.lookupResult.set('');
+  }
+
+  readonly extrasHtml = `<ol-input
+  label="Mã học sinh"
+  [(value)]="code"
+  [clearable]="true"
+  (cleared)="onCleared()"
+  helperText="Bấm × để xoá mã và huỷ luôn kết quả tra cứu"
+>
+  <!-- Khe cắm nút vào dòng trợ giúp, bên phải -->
+  <button rightHelperAction type="button" (click)="fillSample()">Điền mã mẫu</button>
+</ol-input>
+
+<!-- ol-helper: chữ trợ giúp kèm hành động phụ.
+     type="action" BẮT BUỘC — thiếu nó thì nút không render và (action) không bắn. -->
+<ol-helper type="action" text="Mã gồm 12 ký tự." actionText="Xem hướng dẫn" (action)="openGuide()" />
+
+<!-- masked: che ký tự như ô mật khẩu -->
+<ol-otp-input [length]="6" [masked]="true" [(value)]="otp" />
+
+<!-- Khe [logo] của ol-toggle-input -->
+<ol-toggle-input label="Đồng bộ Google Classroom" togglePosition="end" [(checked)]="sync">
+  <ol-icon logo name="mynaui:google" size="lg" />
+</ol-toggle-input>`;
+
+  readonly extrasTs = `// (cleared) để dọn state NGOÀI ô. Component tự xoá chữ rồi — lý do bắt sự
+// kiện là những thứ bám theo ô: kết quả tra cứu, lỗi đang hiện, gợi ý vừa
+// tải. Không dọn thì xoá mã mà kết quả cũ vẫn nằm đó.
+onCleared(): void {
+  this.lookupResult.set('');
+}`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'clearable', type: 'boolean', value: false, default: false },
     { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
@@ -193,6 +243,7 @@ export class FormsDocComponent {
   // 9. Files
   readonly uploadedFiles1 = signal<File[]>([]);
   readonly uploadedFiles2 = signal<File[]>([]);
+  readonly uploadedFiles3 = signal<File[]>([]);
 
   // 10. OTP & Tags
   readonly otpVal = signal<string>('246810');

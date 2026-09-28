@@ -47,7 +47,7 @@ export class OlTooltipDirective implements OnDestroy {
   readonly tooltipPosition = input<OlTooltipPosition>('top');
 
   /** Tooltip theme */
-  readonly tooltipTheme = input<OlTooltipTheme>('dark');
+  readonly tooltipTheme = input<OlTooltipTheme>('subtle');
 
   /** Delay before showing tooltip (ms) */
   readonly tooltipDelay = input<number>(150);

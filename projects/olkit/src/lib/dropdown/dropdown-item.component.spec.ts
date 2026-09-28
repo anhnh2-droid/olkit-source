@@ -8,15 +8,16 @@ import { OlDropdownItem } from './dropdown-item.component';
  * `itemClasses()` chia ba nhánh LOẠI TRỪ bằng ba-ngôi lồng nhau:
  *
  *   danger            text-fg-danger        · hover:bg-danger-soft
- *   selected/active   bg-brand-softer       · text-fg-brand-strong · font-semibold
+ *   selected/active   bg-brand-soft         · text-fg-brand-strong · font-semibold
  *   thường            text-body             · hover:bg-neutral-tertiary-medium
  *
  * rồi cộng thêm `opacity-40 pointer-events-none cursor-not-allowed` khi
  * `disabled()`. Ba nhánh màu chữ không được phép cùng xuất hiện.
  *
- * `font-medium` gắn vô điều kiện còn `font-semibold` chỉ ở nhánh đang chọn —
- * đo trên DOM thật thì `font-semibold` (600) thắng `font-medium` (500), đúng ý
- * người viết, nhưng nhờ thứ tự luật CSS chứ không nhờ loại trừ tường minh.
+ * Độ đậm nằm TRONG từng nhánh (`font-medium` hoặc `font-semibold`, không bao
+ * giờ cả hai). Bản trước gắn `font-medium` vô điều kiện, VÀ thẻ `<span>` chứa
+ * chữ ghi cứng `font-medium` — nên mục đang chọn đo được 500 dù thẻ ngoài có
+ * `font-semibold` (báo 2026-09-28: "màu chả ra sao").
  */
 describe('OlDropdownItem — class trạng thái', () => {
   let fixture: ComponentFixture<OlDropdownItem>;
@@ -55,15 +56,33 @@ describe('OlDropdownItem — class trạng thái', () => {
     setInputs({ selected: true });
 
     expect(currentTextColors()).toEqual(['text-fg-brand-strong']);
-    expect(classes()).toContain('bg-brand-softer');
+    expect(classes()).toContain('bg-brand-soft');
     expect(classes()).toContain('font-semibold');
+  });
+
+  it('đang chọn: chỉ font-semibold, không kèm font-medium', () => {
+    setInputs({ selected: true });
+    expect(classes()).toContain('font-semibold');
+    expect(classes()).not.toContain('font-medium');
+  });
+
+  /** Chữ nằm trong <span>: ghi cứng độ đậm ở đó là đè mất trạng thái. */
+  it('thẻ span chứa chữ KHÔNG ghi cứng font-*', () => {
+    setInputs({ selected: true });
+    const span = link().querySelector('span')!;
+    expect([...span.classList].filter((c) => c.startsWith('font-'))).toEqual([]);
+  });
+
+  it('hình học theo Figma: lề 8px, bo 8px', () => {
+    expect(classes()).toEqual(expect.arrayContaining(['px-2', 'py-2', 'rounded']));
+    expect(classes()).not.toContain('px-3');
   });
 
   it('active cho kết quả giống selected', () => {
     setInputs({ active: true });
 
     expect(currentTextColors()).toEqual(['text-fg-brand-strong']);
-    expect(classes()).toContain('bg-brand-softer');
+    expect(classes()).toContain('bg-brand-soft');
   });
 
   it('danger — chữ đỏ, thắng cả trạng thái đang chọn', () => {
@@ -71,7 +90,7 @@ describe('OlDropdownItem — class trạng thái', () => {
 
     expect(currentTextColors()).toEqual(['text-fg-danger']);
     expect(classes()).toContain('hover:bg-danger-soft');
-    expect(classes()).not.toContain('bg-brand-softer');
+    expect(classes()).not.toContain('bg-brand-soft');
   });
 
   it('disabled — mờ đi, chặn tương tác, bỏ khỏi thứ tự tab', () => {

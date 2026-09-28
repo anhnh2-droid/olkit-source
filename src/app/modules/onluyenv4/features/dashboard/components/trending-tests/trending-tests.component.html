@@ -91,9 +91,21 @@
         <div
           class="w-[302px] shrink-0 rounded-[27px] border-[1.5px] border-default bg-neutral-primary p-[15px] pb-[21px]"
         >
-          <div class="h-[142px] w-full animate-pulse rounded-[18px] bg-neutral-tertiary"></div>
-          <div class="mt-3.5 h-7 w-4/5 animate-pulse rounded bg-neutral-tertiary"></div>
-          <div class="mt-3.5 h-6 w-1/2 animate-pulse rounded bg-neutral-tertiary"></div>
+          <!--
+            Ba mảng khớp ĐÚNG số đo thẻ thật, đo trên trình duyệt:
+            ảnh 142px · tiêu đề 56px (hai dòng `line-clamp-2`) · chân 32px.
+
+            Bản trước đặt 142/28/24 nên khung xương cao 260px trong khi thẻ
+            thật 296px — lệch 36px, và dải trending TỤT XUỐNG một nhịp đúng lúc
+            dữ liệu về. Chính điều mà chú thích ngay trên hứa tránh.
+
+            `class="flex"` trên `ol-skeleton`: ruột nó là `inline-block`, mà
+            inline-block sinh khoảng trống dòng dưới đáy — đo được host cao hơn
+            ruột 6px.
+          -->
+          <ol-skeleton type="custom" width="100%" height="142px" rounded="lg" class="flex" />
+          <ol-skeleton type="custom" width="80%" height="56px" rounded="sm" class="mt-3.5 flex" />
+          <ol-skeleton type="custom" width="50%" height="32px" rounded="sm" class="mt-3.5 flex" />
         </div>
       }
     </div>

@@ -120,7 +120,8 @@ export class OlInput implements ControlValueAccessor {
    */
   readonly paddingClasses = computed(() => {
     const hasLeadingIcon = this.leftIcon() && !this.addOnIcon();
-    const hasTrailingIcon = this.rightIcon() || this.state() === 'error' || this.state() === 'success';
+    const hasTrailingIcon =
+      this.rightIcon() || this.state() === 'error' || this.state() === 'success';
 
     const classes: string[] = [];
     if (!hasLeadingIcon) {

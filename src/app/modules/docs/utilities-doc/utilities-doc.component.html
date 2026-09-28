@@ -240,4 +240,217 @@
     <h2 class="text-xl font-bold text-heading mb-4">Empty API Reference</h2>
     <app-doc-api-table componentName="OlEmpty (ol-empty)" [properties]="emptyApiProperties" />
   </div>
+  <div>
+    <app-doc-api-table componentName="OlFrame (ol-frame)" [properties]="frameApiProperties" />
+  </div>
+  <div>
+    <app-doc-api-table
+      componentName="OlScrollspy (ol-scrollspy)"
+      [properties]="scrollspyApiProperties"
+    />
+  </div>
 </div>
+
+<!-- ol-frame -->
+<app-doc-example
+  title="Khung bọc nhiều mảng (ol-frame)"
+  description="Xếp nhiều mảng nội dung với khoảng cách ĐỀU. Lồng vài ol-card vào một div rồi tự đặt space-y-* cũng ra kết quả, nhưng mỗi nơi lại chọn một khoảng cách khác và trang trông lộn xộn. stacked dính các mảng thành một khối liền, chỉ còn kẻ ngăn ở giữa — giống ol-list-group nhưng nhận nội dung tuỳ ý."
+  [htmlCode]="frameHtml"
+>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Tách rời — viền ở TỪNG mảng
+      </p>
+      <ol-frame spacing="sm">
+        <ol-card padding="sm">Thông báo chung</ol-card>
+        <ol-card padding="sm">Lịch kiểm tra</ol-card>
+        <ol-card padding="sm">Bài tập về nhà</ol-card>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        stacked — một khối liền, kẻ ngăn ở giữa
+      </p>
+      <ol-frame [stacked]="true">
+        <div class="p-3 text-sm text-body">Thông báo chung</div>
+        <div class="p-3 text-sm text-body">Lịch kiểm tra</div>
+        <div class="p-3 text-sm text-body">Bài tập về nhà</div>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        horizontal + stacked — kẻ ngăn dọc
+      </p>
+      <ol-frame [stacked]="true" [horizontal]="true">
+        <div class="flex-1 p-3 text-center text-sm text-body">Đang học</div>
+        <div class="flex-1 p-3 text-center text-sm text-body">Đã xong</div>
+        <div class="flex-1 p-3 text-center text-sm text-body">Quá hạn</div>
+      </ol-frame>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        ghost — bỏ nền và viền, giữ cách xếp
+      </p>
+      <ol-card padding="sm">
+        <ol-frame variant="ghost" [stacked]="true">
+          <div class="py-2 text-sm text-body">Nằm trong thẻ đã có viền</div>
+          <div class="py-2 text-sm text-body">Hai lớp viền lồng nhau trông như lỗi</div>
+        </ol-frame>
+      </ol-card>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ol-frame: bốn khoảng cách và bốn bo góc -->
+<app-doc-example
+  title="Khung bọc — bốn khoảng cách, bốn bo góc"
+  description="spacing đổi khoảng cách khi các mảng TÁCH RỜI. rounded chỉ có tác dụng khi stacked, vì chỉ lúc đó khung mới có viền để bo. variant='default' giữ nền và viền; 'ghost' bỏ cả hai."
+>
+  <div class="space-y-5">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        spacing — xs · sm · base · lg
+      </p>
+      <div class="flex flex-wrap gap-4">
+        @for (s of frameSpacings; track s) {
+          <div>
+            <p class="mb-1 font-mono text-2xs text-body-subtle">{{ s }}</p>
+            <ol-frame [spacing]="s" variant="default">
+              <div class="h-4 w-20 rounded bg-neutral-quaternary"></div>
+              <div class="h-4 w-20 rounded bg-neutral-quaternary"></div>
+            </ol-frame>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        rounded — sm · md · lg · xl (chỉ thấy khi stacked)
+      </p>
+      <div class="flex flex-wrap gap-4">
+        @for (r of frameRadii; track r) {
+          <div>
+            <p class="mb-1 font-mono text-2xs text-body-subtle">{{ r }}</p>
+            <ol-frame [stacked]="true" [rounded]="r">
+              <div class="px-4 py-2 text-xs text-body">Mảng 1</div>
+              <div class="px-4 py-2 text-xs text-body">Mảng 2</div>
+            </ol-frame>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- ol-scrollspy -->
+<app-doc-example
+  title="Mục lục tự đánh dấu (ol-scrollspy)"
+  description="Cuộn khung bên phải để xem mục lục bên trái tự sáng theo phần đang đọc. Dùng IntersectionObserver chứ không nghe sự kiện scroll — nghe scroll thì mỗi khung hình phải đo lại vị trí MỌI phần, trang 63 mục như docs này là 63 phép đo mỗi lần cuộn."
+  [htmlCode]="scrollspyHtml"
+  [tsCode]="scrollspyTs"
+>
+  <div class="flex gap-6">
+    <!--
+      `scrollRoot` trỏ vào khung cuộn bên phải.
+
+      Thiếu nó thì `IntersectionObserver` quan sát theo VIEWPORT: cả khung con
+      nằm trong tầm mắt nên mọi phần đều "đang hiện", và cuộn từ đầu tới đáy
+      không mục nào sáng — đo được trước khi thêm input này.
+    -->
+    <ol-scrollspy
+      class="w-48 shrink-0"
+      [items]="spyItems"
+      [scrollRoot]="spyBox"
+      rootMargin="-10% 0px -60% 0px"
+      [smoothScroll]="spySmooth()"
+      (activeChange)="spyActive.set($event)"
+    />
+
+    <div #spyBox class="h-64 flex-1 overflow-y-auto rounded-lg border border-default p-4">
+      <!--
+        Mỗi phần cao ít nhất bằng khung (`min-h-56` vs khung `h-64`).
+
+        Nội dung ngắn thì bốn phần gói gọn trong một màn hình, khung chỉ cuộn
+        được 98px và mục lục gần như đứng yên — đo được: cuộn từ 0% tới 100%
+        chỉ đổi một lần. Mẫu phải đủ dài để thấy nó hoạt động.
+      -->
+      @for (muc of spyItems; track muc.id) {
+        <section [id]="muc.id" class="mb-8 min-h-56">
+          <h4 class="mb-2 text-sm font-semibold text-heading">{{ muc.label }}</h4>
+          <p class="text-sm text-body">
+            Nội dung phần "{{ muc.label }}". Cuộn tiếp để xem mục lục bên trái đổi theo.
+          </p>
+        </section>
+      }
+    </div>
+  </div>
+
+  <div class="mt-2 flex flex-wrap items-center gap-3">
+    <p class="text-xs text-body-subtle">
+      Phần đang xem: <span class="font-mono text-fg-brand">{{ spyActive() || '(chưa cuộn)' }}</span>
+    </p>
+
+    <!--
+      `smoothScroll` đổi cách NHẢY khi bấm mục, không đổi việc đánh dấu. Tắt
+      khi trang tự lo cuộn (router anchor, thư viện cuộn riêng) — hai cơ chế
+      cuộn cùng lúc thì khung giật ngược.
+    -->
+    <ol-button size="xs" color="tertiary" (btnClick)="spySmooth.set(!spySmooth())">
+      smoothScroll: {{ spySmooth() ? 'bật' : 'tắt' }}
+    </ol-button>
+  </div>
+</app-doc-example>
+
+<!-- Sự kiện đóng bảng lệnh và cuộn mượt -->
+<app-doc-example
+  title="Sự kiện đóng bảng lệnh, tắt phím tắt, và cuộn mượt"
+  description="(closed) của ol-command bắn khi bảng lệnh đóng — dù bằng Escape, bấm ra ngoài, hay chọn một mục. Cờ hotkey mặc định TRUE nên ⌘K/Ctrl+K mở được ở mọi nơi; tắt khi trang đã dùng phím đó cho việc khác. ol-scroll-area có smooth để nhảy tới mục có hoạt ảnh thay vì giật một nhịp."
+  [htmlCode]="commandExtrasHtml"
+  [tsCode]="commandExtrasTs"
+>
+  <div class="space-y-5">
+    <div class="flex flex-wrap items-center gap-3">
+      <ol-button color="brand" (btnClick)="cmdOpen.set(true)">Mở bảng lệnh (mẫu sự kiện)</ol-button>
+      <span class="text-xs text-body-subtle">
+        Số lần đóng: <span class="font-mono text-fg-brand">{{ cmdClosed() }}</span>
+        · phím tắt ⌘K đã TẮT ở mẫu này
+      </span>
+    </div>
+
+    <ol-command
+      [(isOpen)]="cmdOpen"
+      [groups]="cmdGroups"
+      [hotkey]="false"
+      (closed)="cmdClosed.set(cmdClosed() + 1)"
+    />
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        smooth — bấm nút để nhảy, có hoạt ảnh cuộn
+      </p>
+      <div class="flex gap-2">
+        <ol-button size="sm" color="tertiary" (btnClick)="scrollTo('muc-1')">Mục 1</ol-button>
+        <ol-button size="sm" color="tertiary" (btnClick)="scrollTo('muc-5')">Mục 5</ol-button>
+      </div>
+
+      <ol-scroll-area
+        #smoothArea
+        [smooth]="true"
+        class="mt-2 block h-40 rounded-lg border border-default"
+      >
+        <div class="space-y-6 p-3">
+          @for (i of [1, 2, 3, 4, 5]; track i) {
+            <p [id]="'muc-' + i" class="text-sm text-body">
+              Mục {{ i }} — nội dung dài để có chỗ cuộn.
+            </p>
+          }
+        </div>
+      </ol-scroll-area>
+    </div>
+  </div>
+</app-doc-example>

@@ -188,6 +188,13 @@ export const routes: Routes = [
           import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
       },
       {
+        path: 'file-upload',
+        loadChildren: () =>
+          import('./modules/docs/file-upload-doc/file-upload-doc.routes').then(
+            (m) => m.FILE_UPLOAD_DOC_ROUTES,
+          ),
+      },
+      {
         path: 'floating-label',
         loadComponent: () =>
           import('./modules/docs/floating-label-doc/floating-label-doc.component').then(
@@ -347,6 +354,18 @@ export const routes: Routes = [
         path: 'tooltip',
         loadChildren: () =>
           import('./modules/docs/tooltip-doc/tooltip-doc.routes').then((m) => m.TOOLTIP_DOC_ROUTES),
+      },
+      {
+        path: 'menubar',
+        loadChildren: () =>
+          import('./modules/docs/menubar-doc/menubar-doc.routes').then((m) => m.MENUBAR_DOC_ROUTES),
+      },
+      {
+        path: 'resizable',
+        loadChildren: () =>
+          import('./modules/docs/resizable-doc/resizable-doc.routes').then(
+            (m) => m.RESIZABLE_DOC_ROUTES,
+          ),
       },
       {
         path: 'table',

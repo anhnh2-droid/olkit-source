@@ -581,6 +581,44 @@
   </div>
 </app-doc-example>
 
+<!-- Khe [lead] và cờ standalone -->
+<app-doc-example
+  title="Khe [lead] dẫn đầu và cờ standalone"
+  description="Khe [lead] cắm ảnh, avatar hay icon vào đầu thẻ chọn — dùng khi mỗi lựa chọn cần nhận diện bằng hình, không chỉ chữ. Cờ standalone bỏ nhãn đi kèm, để ô tick đứng một mình trong bảng hoặc danh sách nơi tiêu đề cột đã nói rõ ý nghĩa."
+  [htmlCode]="leadHtml"
+>
+  <div class="max-w-lg space-y-5">
+    <div class="space-y-2">
+      @for (gv of teachers; track gv.id) {
+        <ol-checkbox-radio-form
+          control="radio"
+          [label]="gv.name"
+          [helper]="gv.subject"
+          name="teacher"
+          [value]="gv.id"
+          [checked]="pickedTeacher() === gv.id"
+          (checkedChange)="pickedTeacher.set(gv.id)"
+        >
+          <ol-avatar lead [initials]="gv.initials" size="sm" />
+        </ol-checkbox-radio-form>
+      }
+      <p class="text-xs text-body-subtle">
+        Đang chọn: <span class="font-mono text-fg-brand">{{ pickedTeacher() || '—' }}</span>
+      </p>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        standalone — ô tick đứng một mình, dùng trong bảng
+      </p>
+      <div class="flex items-center gap-4 rounded-lg border border-default p-3">
+        <ol-checkbox [standalone]="true" [(checked)]="rowChecked" />
+        <span class="text-sm text-body">Chọn dòng này</span>
+      </div>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 9. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

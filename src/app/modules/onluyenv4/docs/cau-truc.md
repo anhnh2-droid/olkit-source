@@ -43,7 +43,7 @@ onluyenv4/
 
 ## Bảng tra: mục menu → thư mục
 
-23 mục, hiện 1 đã dựng. Cột "thư mục" là nơi đặt mã khi dựng màn đó.
+23 mục, hiện 2 đã dựng. Cột "thư mục" là nơi đặt mã khi dựng màn đó.
 
 | id                  | tên màn              | thư mục                       |
 | ------------------- | -------------------- | ----------------------------- |
@@ -63,7 +63,7 @@ onluyenv4/
 | `kiem-tra`          | Kiểm tra, đánh giá   | `features/kiem-tra/`          |
 | `chuyen-mon`        | Quản lý chuyên môn   | `features/chuyen-mon/`        |
 | `lop-chu-nhiem`     | Lớp chủ nhiệm        | `features/lop-chu-nhiem/`     |
-| `bao-cao`           | Báo cáo, Thống kê    | `features/bao-cao/`           |
+| `bao-cao`           | Báo cáo, Thống kê    | `features/bao-cao/` ✅        |
 | `thanh-toan`        | Theo dõi thanh toán  | `features/thanh-toan/`        |
 | `ket-qua`           | Kết quả học tập      | `features/ket-qua/`           |
 | `hoat-dong`         | Hoạt động            | `features/hoat-dong/`         |

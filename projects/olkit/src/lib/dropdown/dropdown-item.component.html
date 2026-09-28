@@ -7,7 +7,7 @@
   [attr.aria-disabled]="disabled()"
   [attr.tabindex]="disabled() ? -1 : 0"
 >
-  <div class="flex items-center gap-2.5 min-w-0 flex-1 whitespace-nowrap">
+  <div class="flex items-center gap-1.5 min-w-0 flex-1 whitespace-nowrap">
     @if (icon()) {
       <ol-icon
         [name]="icon()!"
@@ -16,7 +16,12 @@
         [color]="danger() ? 'danger' : isItemActive() ? 'brand' : 'current'"
       ></ol-icon>
     }
-    <span class="text-sm font-medium whitespace-nowrap">
+    <!--
+      KHÔNG gắn font-* ở đây: độ đậm quyết ở thẻ ngoài theo trạng thái. Bản
+      trước ghi cứng `font-medium` nên mục đang chọn không bao giờ đậm lên dù
+      thẻ ngoài có `font-semibold`.
+    -->
+    <span class="text-sm whitespace-nowrap">
       @if (label()) {
         {{ label() }}
       }

@@ -131,11 +131,18 @@
 <!-- 3. Themes -->
 <app-doc-example
   title="3. Tông màu giao diện (Themes)"
-  description="Hỗ trợ 3 phong cách màu sắc: dark (nền tối cổ điển), light (nền trắng viền bóng), brand (nền xanh thương hiệu Ôn Luyện)."
+  description="Bốn tông màu: subtle (MẶC ĐỊNH — nền Primary 50, chữ và viền xanh thương hiệu), dark (nền tối), light (nền trắng viền nhẹ), brand (nền xanh đặc). Cả bốn tự đổi theo chế độ sáng/tối — bấm nút mặt trăng của khung ví dụ để xem. Hai theme có viền (subtle, light) chỉ viền hai cạnh ngoài của mũi tên, nên mũi tên liền mạch với hộp."
   [htmlCode]="themesHtml"
   [tsCode]="themesTs"
 >
   <div class="flex flex-wrap gap-3">
+    <button
+      type="button"
+      olTooltip="Nộp bài trước 23:59"
+      class="px-4 py-2 bg-brand-softer text-fg-brand-strong border border-brand-subtle rounded-lg cursor-pointer"
+    >
+      Subtle (mặc định)
+    </button>
     <button
       type="button"
       olTooltip="Giao diện nền tối cổ điển"

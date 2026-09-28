@@ -267,4 +267,54 @@ describe('OlStepper — icon trên nền NHẠT không được ép trắng', ()
     expect(iconColors.length).toBeGreaterThan(0);
     expect(iconColors).toContain('white');
   });
+
+  /**
+   * Dải bước NGANG phải tự cuộn khi hẹp.
+   *
+   * `breakpoint` là input thủ công mặc định `desktop`, không tự theo bề rộng
+   * màn. Nơi gọi để nguyên mặc định mà người dùng mở trên điện thoại thì bốn
+   * bước đo được **x=402 trên viewport 375** — bước cuối nằm ngoài mép phải và
+   * `<main>` của trang (`overflow-x: hidden`) CẮT MẤT nó.
+   *
+   * Ca này neo vào CLASS chứ không vào px: jsdom không dựng layout nên
+   * `getBoundingClientRect()` trả 0. Kích thước thật đã nghiệm thu trên
+   * Chromium, và `e2e/all-pages-health.spec.ts` gác tiếp ở 375px.
+   */
+  it('dải bước ngang khai overflow-x-auto để bước cuối luôn tới được', () => {
+    @Component({
+      standalone: true,
+      imports: [OlStepper, OlStepItem],
+      template: `
+        <ol-stepper [currentStep]="0">
+          <ol-step-item title="Một" />
+          <ol-step-item title="Hai" />
+        </ol-stepper>
+      `,
+    })
+    class StepperNgangHost {}
+    const f = TestBed.createComponent(StepperNgangHost);
+    f.detectChanges();
+
+    const tablist = f.debugElement.query(By.css('[role="tablist"]')).nativeElement as HTMLElement;
+    expect(tablist.className).toContain('overflow-x-auto');
+  });
+
+  it('dải bước DỌC không cuộn ngang — nó xếp theo chiều dọc', () => {
+    @Component({
+      standalone: true,
+      imports: [OlStepper, OlStepItem],
+      template: `
+        <ol-stepper orientation="vertical" [currentStep]="0">
+          <ol-step-item title="Một" />
+          <ol-step-item title="Hai" />
+        </ol-stepper>
+      `,
+    })
+    class StepperDocHost {}
+    const f = TestBed.createComponent(StepperDocHost);
+    f.detectChanges();
+
+    const tablist = f.debugElement.query(By.css('[role="tablist"]')).nativeElement as HTMLElement;
+    expect(tablist.className).not.toContain('overflow-x-auto');
+  });
 });

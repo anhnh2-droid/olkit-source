@@ -10,7 +10,25 @@ import { Component, ChangeDetectionStrategy, input, computed } from '@angular/co
  * cùng một union, tách thành hai kiểu riêng là để người dùng phải nhớ chúng
  * bằng nhau.
  */
-export type OlTooltipTheme = 'dark' | 'light' | 'brand';
+export type OlTooltipTheme = 'subtle' | 'dark' | 'light' | 'brand';
+
+/**
+ * Viền mũi tên chỉ ở HAI cạnh quay ra ngoài hộp.
+ *
+ * Mũi tên là ô vuông 8px xoay 45°, đặt lòi nửa ra ngoài mép hộp (-4px). Viền
+ * cả bốn cạnh thì nửa nằm TRONG hộp cũng có viền — hiện thành hình thoi nhỏ
+ * lấn vào tooltip (báo 2026-09-28, theme `light`). `data-side` là hướng thật
+ * sau khi tự lật, do `OlPositioningService.applyArrowPosition` ghi vào.
+ *
+ * Xoay 45° theo chiều kim đồng hồ: cạnh dưới + phải quay xuống, trên + trái
+ * quay lên, trên + phải quay sang phải, dưới + trái quay sang trái.
+ */
+const ARROW_OUTER_EDGES = [
+  'data-[side=top]:border-t-0 data-[side=top]:border-l-0',
+  'data-[side=bottom]:border-b-0 data-[side=bottom]:border-r-0',
+  'data-[side=left]:border-b-0 data-[side=left]:border-l-0',
+  'data-[side=right]:border-t-0 data-[side=right]:border-r-0',
+].join(' ');
 
 /** Hướng hiện tooltip so với phần tử đích. */
 export type OlTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
@@ -42,8 +60,8 @@ export class OlTooltip {
   /** Tooltip content text */
   readonly content = input.required<string>();
 
-  /** Theme variant */
-  readonly theme = input<OlTooltipTheme>('dark');
+  /** Theme variant — mặc định `subtle` (nền Primary 50). */
+  readonly theme = input<OlTooltipTheme>('subtle');
 
   /** Tooltip ID for ARIA */
   readonly tooltipId = input<string>('');
@@ -84,7 +102,13 @@ export class OlTooltip {
     //
     // `bg-neutral-primary` + `text-heading` đã tự đảo theo chế độ tối và theo
     // từng theme, nên bỏ hẳn nhánh `dark:` là đủ.
+    //
+    // `subtle` — nền Primary 50 (`bg-brand-softer` = brand-50, tối: brand-950),
+    // chữ `text-fg-brand-strong` (brand-900, tối: brand-300), viền
+    // `border-brand-subtle` (brand-200, tối: brand-800). Cả ba là token ngữ
+    // nghĩa đã có khối `.dark` — KHÔNG ghim `dark:`, cùng lý do với `light`.
     const themeClasses = {
+      subtle: 'bg-brand-softer text-fg-brand-strong border border-brand-subtle shadow-md',
       dark: 'bg-dark text-white shadow-lg',
       light: 'bg-neutral-primary text-heading border border-default shadow-md',
       brand: 'bg-brand text-white shadow-lg',
@@ -100,10 +124,11 @@ export class OlTooltip {
     const baseClasses = 'absolute w-2 h-2 rotate-45';
 
     const themeClasses = {
+      // Phải ĐỒNG BỘ với nền + viền hộp ở `tooltipClasses` — mũi tên là phần
+      // nối liền hộp, lệch màu là thấy ngay đường gãy.
+      subtle: `bg-brand-softer border border-brand-subtle ${ARROW_OUTER_EDGES}`,
       dark: 'bg-dark',
-      // Phải ĐỒNG BỘ với nền hộp ở `tooltipClasses` — mũi tên là phần nối
-      // liền hộp, lệch màu là thấy ngay đường gãy.
-      light: 'bg-neutral-primary border border-default',
+      light: `bg-neutral-primary border border-default ${ARROW_OUTER_EDGES}`,
       brand: 'bg-brand',
     };
 

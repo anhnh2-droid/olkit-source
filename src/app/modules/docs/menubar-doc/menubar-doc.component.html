@@ -1,0 +1,78 @@
+<header class="mb-8">
+  <div class="mb-2 flex items-center gap-3">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Menubar (Thanh menu)</h1>
+  </div>
+  <p class="max-w-3xl text-body">
+    Thanh menu kiểu ứng dụng để bàn — Đề thi · Sửa · Xem. Mở một menu rồi rê sang menu kế là mở
+    luôn, mũi tên trái/phải đi giữa các menu, và chỉ một panel mở cùng lúc.
+  </p>
+</header>
+
+<app-doc-when-to-use
+  summary="Nhiều nhóm lệnh của CÙNG một màn làm việc, gom thành một dải nhãn ngắn. Khác ol-navbar (điều hướng giữa các trang) và khác mấy ol-dropdown xếp cạnh nhau (chúng không biết nhau nên không chuyển menu khi rê chuột)."
+  [useWhen]="[
+    'Màn soạn đề hoặc soạn bài: nhiều nhóm lệnh (tệp, sửa, xem, chèn) mà thanh công cụ icon không gói đủ.',
+    'Người dùng quen phần mềm để bàn và chờ đợi dải Tệp · Sửa · Xem ở đúng chỗ đó.',
+    'Cần cả bàn phím: mũi tên ngang giữa các menu là hành vi WAI-ARIA quy định cho role=menubar.',
+  ]"
+  [avoidWhen]="[
+    'Điều hướng giữa các trang — dùng ol-navbar, nó có logo, liên kết và trạng thái đang xem.',
+    'Chỉ MỘT nhóm lệnh — một ol-dropdown là đủ, thanh menu một nhãn trông như lỗi bố cục.',
+    'Màn cảm ứng hẹp: rê chuột không có, và mấy nhãn sát nhau khó trúng ngón tay. Dùng ol-speed-dial hoặc ol-bottom-nav.',
+  ]"
+/>
+
+<!-- 1. Cơ bản -->
+<app-doc-example
+  title="1. Cơ bản — mở, rê sang menu kế, chọn mục"
+  description="Bấm Đề thi rồi RÊ chuột sang Sửa mà không bấm: panel đổi theo. Đó là điểm khác ba ol-dropdown xếp cạnh nhau. (itemSelect) trả cả menu lẫn item vì hai menu khác nhau có thể có mục cùng id."
+  [htmlCode]="basicHtml"
+  [tsCode]="basicTs"
+>
+  <ol-menubar [menus]="basicMenus" (itemSelect)="pick($event)" />
+
+  <p class="mt-3 text-xs text-body-subtle">
+    Mục vừa chọn:
+    <span class="font-mono text-fg-brand">{{ lastPicked() || '(chưa chọn)' }}</span>
+  </p>
+</app-doc-example>
+
+<!-- 2. Vô hiệu -->
+<app-doc-example
+  title="2. Vô hiệu — hai cấp khác nhau"
+  description="Chấm điểm vô hiệu ở CẤP MENU: bấm không mở, và nhấn mũi tên phải từ Bài làm nhảy thẳng sang Trợ giúp. Huỷ bài làm vô hiệu ở CẤP MỤC: bấm không phát sự kiện và panel vẫn mở."
+  [tsCode]="disabledTs"
+>
+  <ol-menubar [menus]="disabledMenus" (itemSelect)="pick($event)" />
+
+  <p class="mt-3 text-xs text-body-subtle">
+    Mục vừa chọn:
+    <span class="font-mono text-fg-brand">{{ lastPicked() || '(chưa chọn)' }}</span>
+  </p>
+</app-doc-example>
+
+<!-- 3. Bàn phím -->
+<app-doc-example
+  title="3. Bàn phím"
+  description="Tab vào thanh rồi thử → ← Home End ↓ ↵ Esc. Thanh dưới đây là chính mẫu 1 — thao tác bàn phím trên nó cũng cập nhật dòng kết quả."
+  [tsCode]="keyboardTs"
+>
+  <ol-menubar [menus]="basicMenus" ariaLabel="Thanh menu soạn đề" (itemSelect)="pick($event)" />
+
+  <p class="mt-3 text-xs text-body-subtle">
+    Menu đang mở: <span class="font-mono text-fg-brand">(xem openMenuId ở bảng API)</span>
+  </p>
+</app-doc-example>
+
+<!-- 4. Rê chuột -->
+<app-doc-example
+  title="4. Vì sao rê chuột chỉ mở KHI đã có menu mở"
+  description="Thử lướt chuột ngang thanh mà chưa bấm gì: không panel nào bung ra. Bấm một nhãn rồi lướt lại: panel đổi theo. Mở vô điều kiện thì chỉ đi chuột qua thanh cũng làm màn nhảy."
+  [tsCode]="hoverTs"
+>
+  <ol-menubar [menus]="basicMenus" (itemSelect)="pick($event)" />
+</app-doc-example>
+
+<app-doc-api-table title="API — ol-menubar" [properties]="apiProperties" />
+<app-doc-api-table title="Trường của OlMenubarMenu" [properties]="menubarMenuProperties" />
+<app-doc-api-table title="Trường của OlMenubarItem" [properties]="menubarItemProperties" />

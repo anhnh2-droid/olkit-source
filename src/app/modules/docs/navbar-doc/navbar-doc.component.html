@@ -126,195 +126,318 @@
   <div class="space-y-10">
     <!-- Ví dụ 1: Navbar Tiêu Chuẩn LMS -->
     <app-doc-example
-      title="1. Thanh Điều Hướng LMS Tiêu Chuẩn (Global Search & Avatar Profile)"
-      description="Thanh navbar hoàn chỉnh với Logo, danh mục khóa học, thanh tìm kiếm Ctrl+K, chuông thông báo và menu tài khoản cá nhân. Hỗ trợ responsive đa kích thước màn hình."
+      title="1. Thanh Điều Hướng LMS Tiêu Chuẩn (Năm học & Hồ sơ cá nhân)"
+      description="Thanh trên đầy đủ của hệ thống quản lý trường: logo trường · 5 phân hệ (2 phân hệ có menu con) · chọn năm học · thông báo có số chưa đọc · sáng/tối · menu tài khoản. Bố cục đổi theo bề rộng THANH (không theo màn hình): khung hẹp thì phân hệ gập vào ☰; hẹp nữa (điện thoại) thì năm học, thông báo, sáng/tối cũng vào menu gập. Thu hẹp cửa sổ để xem."
       [htmlCode]="standardNavbarCode"
       [tsCode]="standardNavbarTs"
     >
-      <div class="rounded-md bg-neutral-secondary p-3 min-h-75">
-        <ol-navbar
-          [showSearch]="true"
-          [sticky]="false"
-          [bordered]="true"
-          (onSearch)="handleSearch($event)"
-        >
-          <!-- 1. Brand Slot -->
-          <div slot="brand" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+      <div class="min-h-100 rounded-md bg-neutral-secondary p-3">
+        <ol-navbar [sticky]="false" [bordered]="true" [(isCollapsed)]="lmsMenuCollapsed">
+          <!-- Logo + tên trường: min-w-0 + truncate để khung hẹp tên co lại, không đè nút phải. -->
+          <div slot="brand" class="flex min-w-0 items-center gap-2.5">
             <div
-              class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
+              class="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-sm font-bold text-fg-white"
             >
               ÔL
             </div>
-            <div class="whitespace-nowrap">
-              <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-              <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
+            <div class="min-w-0 leading-tight">
+              <span class="block truncate text-sm font-bold text-heading">Ôn Luyện</span>
+              <span class="hidden truncate text-2xs font-medium text-body-subtle @lg:block">
+                Trường THPT Ôn Luyện
+              </span>
             </div>
           </div>
 
-          <!-- 2. Navigation Links Slot -->
-          <div slot="navigation" class="flex items-center gap-1 min-w-0 whitespace-nowrap">
-            <ol-navbar-item [active]="true" label="Trang chủ" icon="home"> </ol-navbar-item>
-
-            <ol-nav-dropdown label="Khóa học" icon="book-open">
-              <ol-dropdown-item icon="square-academic-cap"
-                >Luyện thi THPT Quốc Gia</ol-dropdown-item
-              >
-              <ol-dropdown-item icon="globe">Luyện thi IELTS & TOEIC</ol-dropdown-item>
-              <ol-dropdown-item icon="bookmark">Chương trình THCS & Vào 10</ol-dropdown-item>
-            </ol-nav-dropdown>
-
-            <ol-navbar-item label="Ngân hàng đề"></ol-navbar-item>
-
-            <ol-navbar-item>
-              <span>Nhà trường</span>
-              <ol-badge color="brand" size="xs" shape="pill">Mới</ol-badge>
-            </ol-navbar-item>
-          </div>
-
-          <!-- 3. Actions Slot -->
-          <div slot="actions" class="flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap">
-            <button
-              type="button"
-              class="relative p-2 text-body-subtle hover:text-heading rounded-md hover:bg-neutral-tertiary transition-colors cursor-pointer"
-            >
-              <ol-icon name="bell" size="sm"></ol-icon>
-              <span
-                class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-2xs font-bold text-white"
-                >3</span
-              >
-            </button>
-
-            <ol-nav-dropdown [alignRight]="true">
-              <div
-                slot="trigger"
-                class="flex items-center gap-2 cursor-pointer p-1 rounded-md hover:bg-neutral-tertiary transition-colors"
-              >
-                <ol-avatar text="HL" size="sm"></ol-avatar>
-                <div class="hidden 2xl:block text-left whitespace-nowrap">
-                  <div class="text-xs font-bold text-heading">Hoàng Long</div>
-                  <div class="text-2xs text-body-subtle">Giáo viên Toán</div>
-                </div>
-                <ol-icon name="chevron-down" size="xs" class="text-fg-disabled"></ol-icon>
-              </div>
-
-              <div class="px-4 py-2.5 border-b border-default whitespace-nowrap">
-                <div class="text-xs font-semibold text-heading">Hoàng Long</div>
-                <div class="text-xs text-body-subtle">long.nh&#64;onluyen.vn</div>
-              </div>
-              <ol-dropdown-item icon="user">Hồ sơ cá nhân</ol-dropdown-item>
-              <ol-dropdown-item icon="cog">Cài đặt tài khoản</ol-dropdown-item>
-              <ol-dropdown-item icon="credit-card">Gói cước Pro</ol-dropdown-item>
-              <div class="border-t border-default my-1"></div>
-              <ol-dropdown-item [danger]="true" icon="logout">Đăng xuất</ol-dropdown-item>
-            </ol-nav-dropdown>
-          </div>
-
-          <!-- 4. Mobile Drawer Content (Figma #1149:75488) -->
-          <div slot="mobile-user" class="flex items-center gap-3 pb-3 border-b border-default">
-            <ol-avatar text="HL" size="base"></ol-avatar>
-            <div>
-              <div class="text-sm font-semibold text-heading">Hoàng Long</div>
-              <div class="text-xs text-body-subtle">long.nh&#64;onluyen.vn (Giáo viên)</div>
-            </div>
-          </div>
-
-          <div
-            slot="mobile-links"
-            class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2"
-          >
-            <button
-              type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
-            >
-              <span>Trang chủ</span>
-            </button>
-
-            <!-- Collapsible Course Submenu -->
-            <div>
-              <button
-                type="button"
-                (click)="toggleMobileCourses()"
-                class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
-              >
-                <span>Khóa học trực tuyến</span>
-                <ol-icon
-                  name="chevron-down"
-                  size="xs"
-                  class="text-body-subtle transition-transform duration-200"
-                  [class.rotate-180]="isMobileCoursesExpanded()"
-                ></ol-icon>
-              </button>
-
-              @if (isMobileCoursesExpanded()) {
-                <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand/40 space-y-1.5 py-1">
-                  <button
-                    type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
-                  >
-                    <ol-icon name="square-academic-cap" size="xs" class="text-fg-brand"></ol-icon>
-                    <span>Luyện thi THPT Quốc Gia</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
-                  >
-                    <ol-icon name="globe" size="xs" class="text-fg-brand"></ol-icon>
-                    <span>Luyện thi IELTS &amp; TOEIC</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer transition"
-                  >
-                    <ol-icon name="bookmark" size="xs" class="text-fg-brand"></ol-icon>
-                    <span>Chương trình THCS &amp; Vào 10</span>
-                  </button>
-                </div>
+          <!-- Phân hệ: mục có children thành menu thả xuống, sáng khi đang ở trang con. -->
+          <div slot="navigation" class="flex items-center gap-1">
+            @for (item of lmsMenu; track item.id) {
+              @if (item.children) {
+                <ol-nav-dropdown
+                  [label]="item.label"
+                  [icon]="item.icon"
+                  [active]="isLmsActive(item)"
+                >
+                  @for (child of item.children; track child.id) {
+                    <ol-dropdown-item
+                      [icon]="child.icon"
+                      [active]="lmsPage() === child.id"
+                      (click)="goLms(child.id)"
+                    >
+                      {{ child.label }}
+                    </ol-dropdown-item>
+                  }
+                </ol-nav-dropdown>
+              } @else {
+                <ol-navbar-item
+                  [label]="item.label"
+                  [icon]="item.icon"
+                  [active]="isLmsActive(item)"
+                  (click)="goLms(item.id)"
+                />
               }
-            </div>
+            }
+          </div>
 
+          <div slot="actions" class="flex items-center gap-1 @lg:gap-2">
+            <!-- Năm học — khung hẹp thì vào menu gập. -->
+            <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+              <button
+                slot="trigger"
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex h-9 items-center gap-2 rounded-md border border-default bg-neutral-primary px-3 text-sm whitespace-nowrap text-heading transition-colors hover:bg-neutral-secondary focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
+              >
+                <span class="text-body-subtle">Năm học:</span>
+                <span class="font-semibold">{{ selectedSchoolYear() }}</span>
+                <ol-icon name="chevron-down" size="xs" class="text-body-subtle" />
+              </button>
+              @for (year of schoolYears; track year) {
+                <ol-dropdown-item
+                  icon="solar:calendar-linear"
+                  [active]="year === selectedSchoolYear()"
+                  (click)="selectedSchoolYear.set(year)"
+                >
+                  Năm học {{ year }}
+                </ol-dropdown-item>
+              }
+            </ol-nav-dropdown>
+
+            <!-- Thông báo — khung hẹp thì vào menu gập (bảng 288px tràn mép trái trên điện thoại). -->
+            <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+              <button
+                slot="trigger"
+                type="button"
+                aria-haspopup="true"
+                [attr.aria-label]="'Thông báo, ' + lmsUnread() + ' chưa đọc'"
+                class="relative inline-flex size-9 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-secondary hover:text-heading focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
+              >
+                <ol-icon name="solar:bell-linear" size="sm" />
+                @if (lmsUnread()) {
+                  <span
+                    class="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-surface px-1 text-2xs font-bold text-fg-white"
+                    aria-hidden="true"
+                  >
+                    {{ lmsUnread() }}
+                  </span>
+                }
+              </button>
+              <div class="w-80">
+                <div class="flex items-center justify-between px-2 pt-1 pb-2">
+                  <span class="text-sm font-semibold text-heading">Thông báo</span>
+                  @if (lmsUnread()) {
+                    <button
+                      type="button"
+                      class="rounded-sm text-xs font-medium text-fg-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
+                      (click)="markAllLmsRead()"
+                    >
+                      Đánh dấu đã đọc hết
+                    </button>
+                  }
+                </div>
+                <ul class="space-y-1">
+                  @for (n of lmsNotifications(); track n.id) {
+                    <li>
+                      <button
+                        type="button"
+                        class="flex w-full items-start gap-2.5 rounded px-2 py-2 text-left transition-colors hover:bg-neutral-tertiary-medium focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
+                        (click)="markLmsRead(n.id)"
+                      >
+                        <span
+                          class="mt-1.5 size-2 shrink-0 rounded-full"
+                          [class]="n.unread ? 'bg-brand' : 'bg-transparent'"
+                          aria-hidden="true"
+                        ></span>
+                        <span class="min-w-0">
+                          <span
+                            class="block text-sm whitespace-normal"
+                            [class]="n.unread ? 'font-semibold text-heading' : 'text-body'"
+                          >
+                            {{ n.title }}
+                          </span>
+                          <span class="text-xs text-body-subtle">
+                            {{ n.time }}{{ n.unread ? ' · Chưa đọc' : '' }}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+                <div class="mt-1 border-t border-default pt-1">
+                  <ol-dropdown-item icon="solar:bell-linear">Xem tất cả thông báo</ol-dropdown-item>
+                </div>
+              </div>
+            </ol-nav-dropdown>
+
+            <!-- Sáng/tối — khung hẹp thì vào menu gập. -->
             <button
               type="button"
-              class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
+              [attr.aria-label]="
+                darkPreview() ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'
+              "
+              [attr.aria-pressed]="darkPreview()"
+              (click)="darkPreview.set(!darkPreview())"
+              class="hidden size-9 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-secondary hover:text-heading focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden @lg:inline-flex"
             >
-              <span>Ngân hàng đề thi</span>
+              <ol-icon
+                [name]="darkPreview() ? 'solar:sun-2-linear' : 'solar:moon-linear'"
+                size="sm"
+              />
             </button>
 
+            <!-- Tài khoản — luôn trên thanh. -->
+            <ol-nav-dropdown [alignRight]="true">
+              <button
+                slot="trigger"
+                type="button"
+                aria-haspopup="true"
+                aria-label="Tài khoản của tôi"
+                class="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-heading transition-colors hover:bg-neutral-secondary focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
+              >
+                <ol-icon name="solar:user-circle-linear" [size]="24" />
+              </button>
+              <div class="flex items-center gap-2.5 border-b border-default px-2 pt-1 pb-2.5">
+                <ol-avatar text="HL" size="sm" />
+                <div class="min-w-0 whitespace-nowrap">
+                  <div class="text-sm font-semibold text-heading">Hoàng Long</div>
+                  <div class="text-xs text-body-subtle">Giáo viên Toán · Chủ nhiệm 10A1</div>
+                </div>
+              </div>
+              <ol-dropdown-item icon="solar:user-linear">Hồ sơ cá nhân</ol-dropdown-item>
+              <ol-dropdown-item icon="solar:lock-password-linear">Đổi mật khẩu</ol-dropdown-item>
+              <ol-dropdown-item icon="solar:settings-linear">Cài đặt tài khoản</ol-dropdown-item>
+              <ol-dropdown-item icon="solar:question-circle-linear"
+                >Trợ giúp &amp; hướng dẫn</ol-dropdown-item
+              >
+              <!-- Không my-*: vỏ đã cách các dòng 6px (space-y-1.5). -->
+              <div class="border-t border-default"></div>
+              <ol-dropdown-item [danger]="true" icon="solar:logout-2-linear"
+                >Đăng xuất</ol-dropdown-item
+              >
+            </ol-nav-dropdown>
+          </div>
+
+          <!-- ── Menu gập ───────────────────────────────────────────── -->
+          <div slot="mobile-user" class="flex items-center gap-3 border-b border-default pb-3">
+            <ol-avatar text="HL" size="base" />
+            <div class="min-w-0">
+              <div class="truncate text-sm font-semibold text-heading">Hoàng Long</div>
+              <div class="truncate text-xs text-body-subtle">
+                Giáo viên Toán · Trường THPT Ôn Luyện
+              </div>
+            </div>
+          </div>
+
+          <nav slot="mobile-links" aria-label="Phân hệ" class="flex flex-col gap-1">
+            @for (item of lmsMenu; track item.id) {
+              @if (item.children) {
+                <button
+                  type="button"
+                  [class]="mobileTabClass(isLmsActive(item))"
+                  [attr.aria-expanded]="
+                    lmsExpanded() === item.id || (lmsExpanded() === null && isLmsActive(item))
+                  "
+                  (click)="toggleLmsGroup(item.id)"
+                >
+                  <ol-icon [name]="item.icon" size="sm" />
+                  <span class="flex-1">{{ item.label }}</span>
+                  <ol-icon
+                    name="solar:alt-arrow-down-linear"
+                    size="xs"
+                    class="transition-transform"
+                    [class.rotate-180]="
+                      lmsExpanded() === item.id || (lmsExpanded() === null && isLmsActive(item))
+                    "
+                  />
+                </button>
+                @if (lmsExpanded() === item.id || (lmsExpanded() === null && isLmsActive(item))) {
+                  <div class="ms-5 flex flex-col gap-1 border-s border-default ps-2">
+                    @for (child of item.children; track child.id) {
+                      <button
+                        type="button"
+                        [class]="mobileTabClass(lmsPage() === child.id)"
+                        [attr.aria-current]="lmsPage() === child.id ? 'page' : null"
+                        (click)="goLms(child.id)"
+                      >
+                        <ol-icon [name]="child.icon" size="sm" />
+                        {{ child.label }}
+                      </button>
+                    }
+                  </div>
+                }
+              } @else {
+                <button
+                  type="button"
+                  [class]="mobileTabClass(isLmsActive(item))"
+                  [attr.aria-current]="isLmsActive(item) ? 'page' : null"
+                  (click)="goLms(item.id)"
+                >
+                  <ol-icon [name]="item.icon" size="sm" />
+                  {{ item.label }}
+                </button>
+              }
+            }
+
+            <!-- Thông báo trong menu — chỉ khi chuông đã rời thanh (khung hẹp). -->
             <button
               type="button"
-              class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand transition cursor-pointer text-left"
+              [class]="mobileTabClass(false) + ' @lg:hidden'"
+              (click)="markAllLmsRead()"
             >
-              <span>Nhà trường &amp; Tổ bộ môn</span>
+              <ol-icon name="solar:bell-linear" size="sm" />
+              <span class="flex-1">Thông báo</span>
+              @if (lmsUnread()) {
+                <span
+                  class="rounded-full bg-danger-surface px-1.5 text-2xs font-bold text-fg-white"
+                >
+                  {{ lmsUnread() }} mới
+                </span>
+              }
+            </button>
+          </nav>
+
+          <div slot="mobile-actions" class="space-y-3 border-t border-default pt-3 @lg:hidden">
+            <ol-select
+              label="Năm học"
+              size="sm"
+              [options]="schoolYearOptions"
+              [value]="selectedSchoolYear()"
+              [searchable]="false"
+              [clearable]="false"
+              (valueChange)="selectedSchoolYear.set($event)"
+            />
+            <button
+              type="button"
+              [attr.aria-pressed]="darkPreview()"
+              (click)="darkPreview.set(!darkPreview())"
+              [class]="mobileTabClass(false)"
+            >
+              <ol-icon
+                [name]="darkPreview() ? 'solar:sun-2-linear' : 'solar:moon-linear'"
+                size="sm"
+              />
+              <span class="flex-1">Giao diện tối</span>
+              <span class="text-xs text-body-subtle">{{
+                darkPreview() ? 'Đang bật' : 'Đang tắt'
+              }}</span>
             </button>
           </div>
 
-          <div slot="mobile-actions" class="flex items-center gap-3">
-            <ol-button color="secondary" class="flex-1 justify-center">Đăng nhập</ol-button>
-            <ol-button color="brand" class="flex-1 justify-center">Nâng cấp PRO</ol-button>
-          </div>
-
-          <div
-            slot="mobile-footer"
-            class="pt-2 flex items-center justify-between text-xs text-body-subtle"
-          >
-            <div class="flex items-center gap-1">
-              <ol-icon name="phone" size="xs"></ol-icon>
-              <span>+12 345 67890</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <ol-icon name="inbox" size="xs"></ol-icon>
-              <span>giaovien&#64;onluyen.vn</span>
-            </div>
+          <div slot="mobile-footer" class="border-t border-default pt-3">
+            <button
+              type="button"
+              class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-fg-danger transition-colors hover:bg-danger-soft"
+            >
+              <ol-icon name="solar:logout-2-linear" size="sm" />
+              Đăng xuất
+            </button>
           </div>
         </ol-navbar>
 
-        @if (lastSearchResult()) {
-          <div
-            class="mt-4 p-3 bg-neutral-primary rounded-md border border-default text-xs text-body"
-          >
-            Kết quả tìm kiếm vừa gõ:
-            <span class="font-bold text-fg-brand">{{ lastSearchResult() }}</span>
-          </div>
-        }
+        <p class="mt-4 text-xs text-body-subtle">
+          Đang xem: <span class="font-semibold text-heading">{{ lmsPageLabel() }}</span> · Năm học
+          <span class="font-semibold text-heading">{{ selectedSchoolYear() }}</span> ·
+          <span class="font-semibold text-heading">{{ lmsUnread() }}</span> thông báo chưa đọc
+        </p>
       </div>
     </app-doc-example>
 
@@ -598,15 +721,23 @@
           class="w-full max-w-95 bg-neutral-primary rounded-lg border border-default p-4 shadow-xl space-y-4"
         >
           <!-- 1. Header: Avatar + Action Buttons (#1149:75503) -->
-          <div class="flex items-center justify-between pb-3 border-b border-default">
-            <div class="flex items-center gap-2.5">
+          <!--
+            `flex-wrap` + `min-w-0`: khung mô phỏng khai `max-w-95` (380px) nhưng
+            `w-full` thắng, nên ở màn 320px nó co xuống 218px và hàng nút 175px
+            bị `justify-between` đẩy hẳn ra ngoài (đo được x=318 trên viewport
+            320). Cho xuống dòng thay vì tràn.
+          -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-default"
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
               <ol-avatar text="MA" size="sm"></ol-avatar>
-              <div>
+              <div class="min-w-0">
                 <div class="text-xs font-bold text-heading leading-tight">Nguyễn Minh Anh</div>
-                <div class="text-xs text-body-subtle">giaovien&#64;onluyen.vn</div>
+                <div class="truncate text-xs text-body-subtle">giaovien&#64;onluyen.vn</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex shrink-0 items-center gap-1.5">
               <ol-button size="xs" color="secondary">Đăng nhập</ol-button>
               <ol-button size="xs" color="brand">Nâng cấp</ol-button>
             </div>
@@ -851,6 +982,150 @@
       </div>
     </app-doc-example>
   </div>
+
+  <!-- Mega-menu nhiều cột -->
+  <app-doc-example
+    title="Mega-menu — panel nhiều cột"
+    description="ol-nav-dropdown mặc định là panel một cột. Từ columns=2 nó thành lưới: menu có nhiều nhóm mục thì thay vì một cột dài phải cuộn, chia thành cột đứng cạnh nhau và người dùng quét mắt một lượt là thấy hết. Dưới md LUÔN về một cột — hai cột trên màn 390px là mỗi cột 150px, chữ vỡ dòng giữa từ."
+    [htmlCode]="megaMenuHtml"
+  >
+    <div class="overflow-visible rounded-lg border border-default p-4">
+      <ol-nav-dropdown label="Khám phá" [columns]="3">
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Học tập
+          </p>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Bài giảng
+          </a>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Luyện đề
+          </a>
+        </div>
+
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Kiểm tra
+          </p>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Đề thi thử
+          </a>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Kết quả
+          </a>
+        </div>
+
+        <div class="py-2">
+          <p class="mb-1 px-2 text-2xs font-semibold tracking-wider text-body-subtle uppercase">
+            Cá nhân
+          </p>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Tiến trình
+          </a>
+          <a
+            href="#"
+            class="block rounded px-2 py-1.5 text-sm text-body hover:bg-neutral-secondary"
+          >
+            Ghi chú
+          </a>
+        </div>
+      </ol-nav-dropdown>
+
+      <!--
+        `fullWidth` trải panel hết chiều ngang khung cha. Mega-menu bốn cột mà
+        bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm bên phải.
+      -->
+      <div class="mt-3 flex justify-end">
+        <ol-nav-dropdown label="Bốn cột, trải hết ngang" [columns]="4" [fullWidth]="true">
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 1</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 2</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 3</a></div>
+          <div class="py-2"><a href="#" class="block px-2 py-1 text-sm text-body">Cột 4</a></div>
+        </ol-nav-dropdown>
+      </div>
+    </div>
+  </app-doc-example>
+
+  <!-- Sự kiện mở/đóng menu di động -->
+  <app-doc-example
+    title="Sự kiện mở/đóng menu di động — (onToggleMobileMenu)"
+    description="Nút ba gạch chỉ hiện dưới breakpoint md. Thu hẹp cửa sổ xuống dưới 768px rồi bấm nó để xem sự kiện. Giá trị bắn ra là trạng thái MỚI: true khi vừa mở, false khi vừa đóng — dùng để khoá cuộn nền hoặc đóng các lớp nổi khác."
+    [htmlCode]="mobileMenuHtml"
+    [tsCode]="mobileMenuTs"
+  >
+    <div class="overflow-hidden rounded-lg border border-default">
+      <ol-navbar
+        brandName="Ôn Luyện"
+        [sticky]="false"
+        [bordered]="false"
+        (onToggleMobileMenu)="onMobileToggle($event)"
+      >
+        <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
+        <ol-navbar-item href="#">Bài tập</ol-navbar-item>
+        <ol-navbar-item href="#">Đề thi</ol-navbar-item>
+      </ol-navbar>
+    </div>
+
+    <p class="mt-3 text-xs text-body-subtle">
+      Lần bắn gần nhất:
+      <span class="font-mono text-fg-brand">{{ mobileMenuState() }}</span>
+      · số lần bấm: <span class="font-mono">{{ mobileToggleCount() }}</span>
+    </p>
+  </app-doc-example>
+
+  <!-- Tìm kiếm toàn cục -->
+  <app-doc-example
+    title="Tìm kiếm toàn cục — [showSearch] và (onSearch)"
+    description="Ô tìm ở giữa thanh, hiện từ 1280px trở lên. Gõ rồi nhấn Enter: (onSearch) bắn chuỗi đã gõ. Dưới 1280px ô tìm ẩn, mở menu gập để thấy slot [slot=mobile-footer] — dòng liên hệ cuối menu."
+    [htmlCode]="searchNavbarHtml"
+    [tsCode]="searchNavbarTs"
+  >
+    <div class="overflow-hidden rounded-lg border border-default">
+      <ol-navbar
+        brandName="Ôn Luyện"
+        [sticky]="false"
+        [bordered]="false"
+        [showSearch]="true"
+        searchPlaceholder="Tìm bài học, đề thi…"
+        (onSearch)="lastSearch.set($event)"
+      >
+        <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
+        <ol-navbar-item href="#">Đề thi</ol-navbar-item>
+
+        <div
+          slot="mobile-footer"
+          class="flex items-center justify-between pt-2 text-xs text-body-subtle"
+        >
+          <span class="flex items-center gap-1">
+            <ol-icon name="phone" size="xs" /> 1900 6162
+          </span>
+          <span class="flex items-center gap-1">
+            <ol-icon name="inbox" size="xs" /> hotro&#64;onluyen.vn
+          </span>
+        </div>
+      </ol-navbar>
+    </div>
+
+    <p class="mt-3 text-xs text-body-subtle">
+      Từ khoá vừa tìm:
+      <span class="font-mono text-fg-brand">{{ lastSearch() || '(chưa tìm)' }}</span>
+    </p>
+  </app-doc-example>
 
   <!-- 3. API Reference -->
   <div class="space-y-8 mt-12">

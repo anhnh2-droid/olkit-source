@@ -17,6 +17,7 @@ import {
   OlIcon,
   OlIconShape,
   OlRating,
+  OlItem,
 } from '@edmicro/olkit';
 import {
   DocApiProperty,
@@ -71,11 +72,41 @@ interface MenuItem {
     FigmaLinkComponent,
     DocPlaygroundComponent,
     DocWhenToUseComponent,
+    OlItem,
   ],
   templateUrl: './list-group-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListGroupDocComponent {
+  // ── ol-item ──────────────────────────────────────────────────────
+  readonly itemPicked = signal<string>('');
+
+  readonly itemHtml = `<!-- Dòng bấm được: interactive thêm role=button, tabindex và Enter/Space -->
+<ol-item
+  title="Đề kiểm tra giữa kì"
+  description="Toán 12 · hạn 20/10 · 45 phút"
+  [interactive]="true"
+  (itemClick)="chon('de-kiem-tra')"
+>
+  <ol-icon-shape lead icon="document" color="brand" size="sm" />
+  <ol-badge actions color="warning" size="sm">Sắp hết hạn</ol-badge>
+</ol-item>
+
+<!-- Dòng TĨNH: không interactive, không href — bấm không phát gì -->
+<ol-item title="Lớp 12A1" description="42 học sinh" icon="users-group-rounded" />
+
+<!-- Mô tả dài thì căn đầu: icon căn giữa một khối cao trông như trôi lơ lửng -->
+<ol-item size="lg" align="start" title="…" description="Mô tả dài hai ba dòng…" icon="document" />`;
+
+  readonly itemTs = `// ol-item KHÔNG phải <li> — đặt được ở bất cứ đâu. Muốn danh sách có ngữ
+// nghĩa thì dùng ol-list-group + ol-list-group-item; muốn một dòng đứng
+// riêng trong thẻ hay ngăn kéo thì dùng ol-item.
+readonly daChon = signal('');
+
+chon(id: string): void {
+  this.daChon.set(id);
+}`;
+
   readonly selectedItem = signal<number>(1);
 
   readonly activities: ActivityLog[] = [
@@ -554,6 +585,67 @@ export class EmptyStateComponent {}`;
    * `bordered`/`compact` của /table đã xử trước đây: bảng API hứa thứ không
    * có, người đọc viết theo thì không hiệu lực mà build vẫn xanh.
    */
+  readonly itemApiProperties: DocApiProperty[] = [
+    {
+      name: 'title',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng chữ chính. Cắt bằng dấu ba chấm khi tràn.',
+    },
+    {
+      name: 'description',
+      type: 'input<string>',
+      default: "''",
+      description: 'Dòng phụ dưới tiêu đề, cỡ nhỏ hơn và màu nhạt hơn.',
+    },
+    {
+      name: 'icon',
+      type: 'input<string>',
+      default: "''",
+      description:
+        'Lối tắt cho phần dẫn đầu dạng icon. Nằm trong cùng khe [lead]; truyền cả hai thì có hai phần dẫn đầu cạnh nhau.',
+    },
+    {
+      name: 'size',
+      type: "input<'sm' | 'base' | 'lg'>",
+      default: "'base'",
+      description: 'Đổi cả đệm, cỡ chữ lẫn cỡ icon lối tắt.',
+    },
+    {
+      name: 'align',
+      type: "input<'start' | 'center'>",
+      default: "'center'",
+      description:
+        "Căn phần dẫn đầu và hành động theo chiều dọc. Dùng 'start' khi mô tả dài hai ba dòng — icon căn giữa một khối cao trông như trôi lơ lửng.",
+    },
+    {
+      name: 'interactive',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Thêm role="button", tabindex và phím Enter/Space. Không bật thì dòng chỉ là chữ, bấm không phát gì.',
+    },
+    {
+      name: 'href',
+      type: 'input<string | null>',
+      default: 'null',
+      description:
+        'Biến cả dòng thành thẻ a. Bỏ qua khi disabled — để thẻ a cho dòng không dẫn đi đâu thì bàn phím vẫn Tab vào.',
+    },
+    {
+      name: 'disabled',
+      type: 'input<boolean>',
+      default: 'false',
+      description: 'Làm mờ, chặn sự kiện, và không dựng thẻ a dù có href.',
+    },
+    {
+      name: 'itemClick',
+      type: 'output<MouseEvent>',
+      default: '—',
+      description: 'Bắn khi bấm hoặc nhấn Enter/Space, chỉ với dòng interactive hoặc có href.',
+    },
+  ];
+
   readonly listGroupApiProperties: DocApiProperty[] = [
     {
       name: 'type',

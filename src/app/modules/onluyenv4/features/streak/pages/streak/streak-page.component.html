@@ -39,7 +39,9 @@
       <div class="flex items-center gap-3">
         <ol-icon name="mynaui:calendar" [size]="32" class="shrink-0 text-fg-success" />
         <div class="min-w-0">
-          <p class="text-2xl font-bold text-heading">{{ doneLast30() }}<span class="text-base font-semibold text-body-subtle">/30</span></p>
+          <p class="text-2xl font-bold text-heading">
+            {{ doneLast30() }}<span class="text-base font-semibold text-body-subtle">/30</span>
+          </p>
           <p class="text-xs font-medium text-body-subtle">Ngày học tháng qua</p>
         </div>
       </div>
@@ -65,7 +67,9 @@
             -->
             <span
               class="flex size-9 items-center justify-center rounded-full"
-              [class]="day.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'"
+              [class]="
+                day.done ? 'bg-brand text-fg-white' : 'bg-neutral-quaternary text-body-subtle'
+              "
             >
               <ol-icon [name]="day.done ? 'mynaui:check' : 'mynaui:x'" [size]="16" />
             </span>
@@ -84,14 +88,40 @@
 
   <!-- ── Lịch ba tháng ─────────────────────────────────────────── -->
   <section>
-    <h2 class="mb-3 text-sm font-semibold text-heading">Ba tháng gần nhất</h2>
+    <!--
+      "90 ngày" chứ không "Ba tháng": 90 ngày trải qua BỐN tháng dương lịch
+      (một tháng đầu và một tháng cuối đều chỉ có vài ngày). Đo được 4 thẻ
+      trong khi tiêu đề hứa 3 — nói theo số ngày thì đúng bất kể hôm nay là
+      ngày mấy.
+    -->
+    <h2 class="mb-3 text-sm font-semibold text-heading">90 ngày gần nhất</h2>
 
     @if (loading()) {
       <!-- Khung xương: giữ đúng chiều cao lịch để trang không nhảy khi dữ liệu về. -->
       <div class="grid grid-cols-1 gap-4 @[720px]:grid-cols-3">
-        @for (i of [1, 2, 3]; track i) {
+        @for (i of [1, 2, 3, 4]; track i) {
           <ol-card padding="md">
-            <div class="h-56 animate-pulse rounded-md bg-neutral-quaternary"></div>
+            <!--
+              Khung xương dựng ĐÚNG HÌNH DẠNG lịch thật: nhãn tháng, hàng nhãn
+              thứ, rồi lưới 7 cột ô vuông — không phải một khối chiều cao cứng.
+
+              Chiều cao cứng không dùng được ở đây vì thẻ co giãn theo HAI thứ:
+              bề ngang (ô vuông nên cao = rộng/7) và số hàng lịch của từng
+              tháng. Đo được cùng một thẻ cao 134px ở 390px, 145px ở 768px và
+              362px ở 1440px. Bản trước đặt `h-56` rồi `268px` đều lệch, và
+              trang tụt 310px lúc dữ liệu về ở màn hẹp.
+
+              Sáu hàng là số hàng TỐI ĐA một tháng cần (31 ngày + tối đa 6 ô
+              đệm đầu tháng = 37 ô, chia 7 thành 6 hàng). Đặt ít hơn thì khung
+              xương thấp hơn lịch thật ở tháng dài.
+            -->
+            <ol-skeleton type="custom" width="45%" height="20px" rounded="sm" class="flex" />
+
+            <div class="mt-3 grid grid-cols-7 gap-1" aria-hidden="true">
+              @for (cell of skeletonCells; track $index) {
+                <span class="aspect-square animate-pulse rounded bg-neutral-quaternary"></span>
+              }
+            </div>
           </ol-card>
         }
       </div>

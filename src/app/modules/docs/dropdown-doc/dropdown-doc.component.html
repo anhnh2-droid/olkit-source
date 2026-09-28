@@ -1418,6 +1418,43 @@
   </div>
 </app-doc-example>
 
+<!-- Sự kiện mở/đóng + slot triggerIcon + mục đang chọn -->
+<app-doc-example
+  title="Sự kiện mở/đóng, icon trong nút, mục đang chọn"
+  description="Ba thứ hay cần mà chưa có mẫu. (opened)/(closed) dùng để tải danh sách LƯỜI — chỉ gọi API khi người dùng thật sự mở menu, không tải sẵn cho mọi dropdown trên trang. Slot [triggerIcon] cắm icon vào nút mặc định (đi kèm label, hoặc đứng một mình khi có triggerClass). Cờ active trên item đánh dấu lựa chọn hiện tại."
+  [htmlCode]="lifecycleHtml"
+  [tsCode]="lifecycleTs"
+>
+  <div class="flex flex-wrap items-start gap-6">
+    <ol-dropdown
+      label="Chọn lớp"
+      (opened)="loadClasses()"
+      (closed)="openCount.set(openCount() + 1)"
+    >
+      <ol-icon triggerIcon name="users-group-rounded" size="sm" />
+
+      @if (loadingClasses()) {
+        <div class="px-3 py-2 text-sm text-body-subtle">Đang tải…</div>
+      } @else {
+        @for (lop of classes(); track lop) {
+          <ol-dropdown-item [active]="lop === selectedClass()" (itemClick)="selectedClass.set(lop)">
+            {{ lop }}
+          </ol-dropdown-item>
+        }
+      }
+    </ol-dropdown>
+
+    <div class="min-w-56 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">Trạng thái</p>
+      <p class="text-xs text-body">
+        Lớp đang chọn: <span class="font-semibold text-fg-brand">{{ selectedClass() || '—' }}</span>
+      </p>
+      <p class="mt-1 text-xs text-body">Số lần đóng menu: {{ openCount() }}</p>
+      <p class="mt-1 text-xs text-body-subtle italic">Danh sách chỉ tải ở lần mở ĐẦU TIÊN.</p>
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12 pt-8 border-t border-default">
   <div>

@@ -5,8 +5,9 @@
     @if (label() || icon()) {
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg text-body hover:text-fg-brand hover:bg-neutral-secondary-medium transition-colors focus:outline-none cursor-pointer whitespace-nowrap shrink-0"
+        [class]="triggerClasses()"
         [attr.aria-expanded]="isOpen()"
+        [attr.aria-current]="active() ? 'page' : null"
         aria-haspopup="true"
       >
         @if (icon()) {
@@ -23,14 +24,12 @@
     }
   </div>
 
-  <!-- Dropdown Menu Content -->
-  <div
-    class="absolute mt-2 min-w-64 bg-neutral-primary rounded-md shadow-2xl border border-default py-2 z-dropdown focus:outline-none transition-all duration-150"
-    [class.hidden]="!isOpen()"
-    [class.right-0]="alignRight()"
-    [class.left-0]="!alignRight()"
-    role="menu"
-  >
+  <!--
+    Panel. Class gom trong `panelClasses()` vì `columns` đổi cả cách xếp, bề
+    ngang lẫn cách neo — ba thứ đó phải quyết cùng nhau, tách thành nhiều
+    `[class.x]` rời thì mỗi tổ hợp là một luật CSS chọi nhau.
+  -->
+  <div [class]="panelClasses()" [class.hidden]="!isOpen()" role="menu">
     <ng-content />
   </div>
 </div>

@@ -1,0 +1,38 @@
+<div [class]="rootClasses()">
+  <!--
+    `flex-basis` phần trăm + `min-w-0` để nội dung dài không đẩy khung rộng ra.
+    Thiếu `min-w-0` thì một bảng hay một dòng chữ không ngắt sẽ ép khung giữ
+    nguyên bề rộng và vạch kéo đứng im — lỗi trông như kéo hỏng.
+  -->
+  <div class="min-h-0 min-w-0 overflow-auto" [style.flex-basis]="firstStyle()">
+    <ng-content select="[first]" />
+  </div>
+
+  <!--
+    `role="separator"` với `aria-valuenow` là cách chuẩn báo cho trình đọc màn
+    hình biết đây là vạch chia và đang ở đâu. `aria-orientation` NGƯỢC với
+    hướng chia: khung chia ngang thì vạch đứng dọc.
+
+    Thẻ ngoài rộng 24px cho đủ ngưỡng vùng bấm WCAG 2.5.8; `span` con mới là
+    phần màu mảnh 6px. Xem handleClasses() trong .ts.
+  -->
+  <div
+    [class]="handleClasses()"
+    role="separator"
+    [attr.tabindex]="disabled() ? null : 0"
+    [attr.aria-orientation]="ariaOrientation()"
+    [attr.aria-valuenow]="ratio()"
+    [attr.aria-valuemin]="minRatio()"
+    [attr.aria-valuemax]="maxRatio()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-disabled]="disabled() ? 'true' : null"
+    (pointerdown)="onPointerDown($event)"
+    (keydown)="onKeydown($event)"
+  >
+    <span [class]="handleBarClasses()"></span>
+  </div>
+
+  <div class="min-h-0 min-w-0 flex-1 overflow-auto">
+    <ng-content select="[second]" />
+  </div>
+</div>

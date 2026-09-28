@@ -37,7 +37,7 @@ describe('StreakPageComponent', () => {
   it('vẽ được ba tiêu đề phần', async () => {
     await render();
     expect(el.textContent).toContain('Tuần này');
-    expect(el.textContent).toContain('Ba tháng gần nhất');
+    expect(el.textContent).toContain('90 ngày gần nhất');
     expect(el.textContent).toContain('Kỷ lục');
   });
 
@@ -60,8 +60,8 @@ describe('StreakPageComponent', () => {
   it('mỗi tháng bắt đầu đúng cột thứ của ngày mùng 1', async () => {
     await render();
 
-    const months = [...el.querySelectorAll('.grid-cols-7')].filter(
-      (g) => g.querySelector('[aria-label*="học"]'),
+    const months = [...el.querySelectorAll('.grid-cols-7')].filter((g) =>
+      g.querySelector('[aria-label*="học"]'),
     );
     expect(months.length).toBeGreaterThan(0);
 

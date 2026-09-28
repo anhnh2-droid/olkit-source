@@ -75,6 +75,7 @@ import { OlIconShape } from '../icon-shape/icon-shape.component';
         <button
           type="button"
           (click)="closeClick.emit()"
+          data-ol-dismiss
           aria-label="Đóng hộp thoại"
           class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-body-subtle transition-colors hover:bg-neutral-tertiary hover:text-heading focus:outline-hidden focus:ring-2 focus:ring-brand-subtle cursor-pointer"
         >

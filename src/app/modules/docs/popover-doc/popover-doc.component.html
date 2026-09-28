@@ -187,7 +187,44 @@
   </ol-popover>
 </app-doc-example>
 
-<!-- 7. API -->
+<!-- 7. Sự kiện và khe chân -->
+<app-doc-example
+  title="7. Sự kiện mở/đóng và khe chân bảng nổi"
+  description="(opened)/(closed) là hai output duy nhất — dùng để tải nội dung LƯỜI, chỉ gọi API khi người dùng thật sự mở. ol-popover-content có hasFooter mở khe [footer] cho dải nút Xác nhận/Huỷ; thiếu cờ đó thì khe không tồn tại và nút bạn cắm vào biến mất im lặng."
+  [htmlCode]="lazyHtml"
+  [tsCode]="lazyTs"
+>
+  <div class="flex flex-wrap items-start gap-6">
+    <ol-popover
+      title="Hồ sơ học sinh"
+      (opened)="loadProfile()"
+      (closed)="closeCount.set(closeCount() + 1)"
+    >
+      <ol-button trigger color="tertiary">Xem hồ sơ</ol-button>
+
+      <ol-popover-content heading="Nguyễn Văn An" [hasFooter]="true">
+        @if (loadingProfile()) {
+          <p class="text-sm text-body-subtle">Đang tải hồ sơ…</p>
+        } @else {
+          <p class="text-sm text-body">Lớp 12A1 · Điểm trung bình {{ profileScore() }}</p>
+        }
+
+        <div footer class="flex justify-end gap-2">
+          <ol-button color="tertiary" size="sm">Đóng</ol-button>
+          <ol-button color="brand" size="sm">Xem chi tiết</ol-button>
+        </div>
+      </ol-popover-content>
+    </ol-popover>
+
+    <div class="min-w-56 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">Trạng thái</p>
+      <p class="text-xs text-body">Số lần đóng: {{ closeCount() }}</p>
+      <p class="mt-1 text-xs text-body-subtle italic">Hồ sơ chỉ tải ở lần mở ĐẦU TIÊN.</p>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 8. API -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">API Reference</h2>

@@ -1,0 +1,140 @@
+@if (open() && image(); as img) {
+  <div
+    #panel
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    [attr.aria-label]="'Xem ảnh ' + (current() + 1) + ' / ' + count()"
+    class="fixed inset-0 z-modal flex flex-col bg-overlay-backdrop backdrop-blur-xs outline-hidden"
+    (keydown)="onKeydown($event)"
+  >
+    <!-- Thanh trên: số thứ tự · phóng/thu · đóng. -->
+    <div class="flex items-center justify-between gap-3 px-4 py-3 text-fg-white">
+      <span class="text-sm font-medium tabular-nums" aria-live="polite">
+        @if (count() > 1) {
+          {{ current() + 1 }} / {{ count() }}
+        }
+      </span>
+      <div
+        class="ms-auto flex items-center gap-1 rounded-full bg-neutral-primary p-1 text-heading shadow-lg"
+      >
+        <button
+          type="button"
+          aria-label="Thu nhỏ"
+          class="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-40"
+          [disabled]="!canZoomOut()"
+          (click)="zoomOut()"
+        >
+          <ol-icon name="lucide:zoom-out" size="sm" />
+        </button>
+        <button
+          type="button"
+          aria-label="Về cỡ gốc"
+          class="min-w-12 rounded-full px-1 text-center text-xs font-semibold tabular-nums transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="resetZoom()"
+        >
+          {{ zoomPercent() }}%
+        </button>
+        <button
+          type="button"
+          aria-label="Phóng to"
+          class="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-40"
+          [disabled]="!canZoomIn()"
+          (click)="zoomIn()"
+        >
+          <ol-icon name="lucide:zoom-in" size="sm" />
+        </button>
+      </div>
+      <button
+        type="button"
+        data-ol-dismiss
+        aria-label="Đóng xem ảnh"
+        class="inline-flex size-10 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+        (click)="close()"
+      >
+        <ol-icon name="close" size="base" />
+      </button>
+    </div>
+
+    <!--
+      Ảnh: vừa khung, không cắt (object-contain). Bấm nền tối quanh ảnh để đóng.
+      `overflow-hidden`: ảnh phóng to không được tràn đè lên thanh trên và dải
+      ảnh nhỏ — đo 2026-09-28, ảnh 364% che nút "Phóng to", không bấm được.
+      `tabindex="-1"` ở khung ngoài: bấm vào ảnh (không focus được) thì tiêu
+      điểm ở lại trình xem, phím + − 0 ← → vẫn chạy.
+    -->
+    <div
+      class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pb-4"
+      (click)="onBackdropClick($event)"
+    >
+      <img
+        #mainImage
+        [src]="img.src"
+        [alt]="img.alt || ''"
+        [class]="imageClasses()"
+        [style]="imageStyle()"
+        draggable="false"
+        tabindex="0"
+        (click)="onImageClick($event)"
+        (keydown.enter)="toggleZoom(); $event.preventDefault()"
+        (keydown.space)="toggleZoom(); $event.preventDefault()"
+        (wheel)="onWheel($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerUp($event)"
+      />
+
+      @if (count() > 1) {
+        <button
+          type="button"
+          aria-label="Ảnh trước"
+          class="absolute start-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="prev()"
+        >
+          <ol-icon name="chevron-left" size="base" />
+        </button>
+        <button
+          type="button"
+          aria-label="Ảnh sau"
+          class="absolute end-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-lg transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="next()"
+        >
+          <ol-icon name="chevron-right" size="base" />
+        </button>
+      }
+    </div>
+
+    @if (img.alt) {
+      <p class="truncate px-4 pb-3 text-center text-sm text-fg-white">{{ img.alt }}</p>
+    }
+
+    <!--
+      Dải ảnh nhỏ: thấy các ảnh còn lại, bấm để nhảy tới; ảnh đang xem có viền
+      và tự cuộn vào tầm nhìn. Cuộn ngang khi dài (điện thoại), căn giữa khi
+      ngắn — bằng ms-auto/me-auto ở ô đầu/cuối, KHÔNG justify-center: nó cắt
+      mất các ô đầu khi dải tràn và không cuộn tới được. Lề dưới max() với
+      safe-area: chừa vạch Home của iPhone.
+    -->
+    @if (count() > 1) {
+      <div
+        #thumbStrip
+        class="flex shrink-0 gap-2 overflow-x-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))] [scrollbar-width:none] [&>:first-child]:ms-auto [&>:last-child]:me-auto"
+        role="group"
+        aria-label="Danh sách ảnh"
+      >
+        @for (thumb of images(); track $index; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Xem ảnh ' + (i + 1) + (thumb.alt ? ': ' + thumb.alt : '')"
+            [attr.aria-current]="i === current() ? 'true' : null"
+            [class]="thumbClasses(i)"
+            (click)="index.set(i)"
+          >
+            <img [src]="thumb.src" alt="" class="size-full object-cover" loading="lazy" />
+          </button>
+        }
+      </div>
+    }
+  </div>
+}

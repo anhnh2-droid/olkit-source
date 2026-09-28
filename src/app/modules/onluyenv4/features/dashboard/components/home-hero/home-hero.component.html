@@ -235,7 +235,15 @@
       <!-- Tên + cuốn sách tím. Sách đi LIỀN sau tên chứ không đặt tuyệt đối:
          tên dài ngắn khác nhau thì toạ độ cố định sẽ rơi vào giữa chữ. -->
       <div class="enter enter-2 mt-1 flex items-center gap-2">
-        <p class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</p>
+        <!--
+          `<h1>` chứ không `<p>`: đây là tiêu đề của trang chủ, và trước đó
+          trang KHÔNG có `<h1>` nào trong `<main>` — `<h1>` duy nhất là chữ
+          "Trang chủ" ở header, ngoài vùng nội dung. Trình đọc màn hình dựng
+          mục lục theo cấp tiêu đề, nên trang nhảy thẳng vào `<h2>` là mất mốc
+          trên cùng. Cỡ chữ không đổi: `text-2xl`/`text-4xl` vẫn giữ nguyên,
+          chỉ đổi thẻ.
+        -->
+        <h1 class="hero-name text-2xl font-semibold @[600px]:text-4xl">{{ displayName() }}</h1>
         <!--
         Cuốn sách tím — dựng bằng CSS, KHÔNG dùng ảnh.
 
@@ -299,32 +307,69 @@
             nhãn dài nhất cần ~139px.
           -->
           <div class="min-w-0 @[600px]:ps-3 @[600px]:first:ps-0">
-            <p
-              class="text-sm font-semibold @[600px]:text-base"
-              [class.hero-title]="stat.count > 0"
-              [class.hero-muted]="stat.count === 0"
-            >
-              {{ stat.count }} {{ stat.label }}
-            </p>
+            @if (loadingStats()) {
+              <!--
+                Khung xương thay cho số liệu khi chưa có dữ liệu.
 
-            <!--
+                Không có nó thì hero hiện "0 bài tập cần nộp" suốt ~1,5 giây rồi
+                nhảy sang số thật — đo được. Số 0 trông y hệt dữ liệu thật nên
+                người dùng đọc phải con số SAI.
+
+                Bề rộng đặt theo phần trăm chứ không px cố định: ba cột co giãn
+                theo bề ngang hero, khung xương rộng cứng sẽ tràn ở màn hẹp.
+
+                Chiều cao ĐẶT BẰNG PX theo số đo thật, không dùng `rem` hay
+                class `h-*`: đo được dòng chữ cao 20px và liên kết 24px. Bản đầu
+                đặt `height="1.25rem"` kèm `class="@[600px]:h-6"` — class đè lên
+                `height` và khung xương thành 26px, khiến hero cao hơn 36px lúc
+                tải rồi TỤT XUỐNG khi dữ liệu về. Bố cục nhảy còn khó chịu hơn
+                con số 0 giả mà khung xương này sinh ra để chữa.
+              -->
+              <ol-skeleton
+                type="custom"
+                width="80%"
+                height="20px"
+                rounded="sm"
+                class="flex [&>div]:!h-5 @[600px]:[&>div]:!h-6"
+              />
+              <ol-skeleton type="custom" width="50%" height="16px" rounded="sm" class="mt-2 flex" />
+            } @else {
+              <p
+                class="text-sm font-semibold @[600px]:text-base"
+                [class.hero-title]="stat.count > 0"
+                [class.hero-muted]="stat.count === 0"
+              >
+                {{ stat.count }} {{ stat.label }}
+              </p>
+
+              <!--
             Mục có việc thì bấm được, mục rỗng thì không.
             `<a>` khi bấm được, `<span>` khi không — đổi mỗi màu chữ mà vẫn để
             thẻ `<a>` thì bàn phím vẫn tab vào một liên kết không dẫn đi đâu.
           -->
-            @if (stat.count > 0) {
-              <a
-                [routerLink]="stat.route"
-                class="hero-name mt-1 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-              >
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </a>
-            } @else {
-              <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
-                {{ stat.action }}
-                <ol-icon name="arrow-right" size="xs" />
-              </span>
+              <!--
+              `py-1` để vùng bấm cao 24px, đúng sàn WCAG 2.5.8 (Target Size
+              Minimum). Chữ 12px một mình chỉ cho hộp cao 16px — đo được, và
+              16px là mục tiêu rất khó trúng bằng ngón tay.
+              `-my-1` bù lại đúng phần đệm vừa thêm ở CẢ HAI cạnh, nên khoảng
+              cách nhìn thấy giữ nguyên và hero không cao thêm. Bù mỗi cạnh
+              trên (`-mt-0.5`) là chưa đủ — đo được hero cao thêm 2px ở 390,
+              768 và 1024px.
+            -->
+              @if (stat.count > 0) {
+                <a
+                  [routerLink]="stat.route"
+                  class="hero-name -my-1 mt-0.5 inline-flex items-center gap-1 py-1 text-xs font-semibold hover:underline"
+                >
+                  {{ stat.action }}
+                  <ol-icon name="arrow-right" size="xs" />
+                </a>
+              } @else {
+                <span class="hero-muted mt-1 inline-flex items-center gap-1 text-xs font-medium">
+                  {{ stat.action }}
+                  <ol-icon name="arrow-right" size="xs" />
+                </span>
+              }
             }
           </div>
         }

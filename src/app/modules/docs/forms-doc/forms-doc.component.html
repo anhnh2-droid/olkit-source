@@ -697,6 +697,23 @@
       helperText="Hệ thống sẽ tự động quét virus trước khi lưu trữ."
       (filesChanged)="uploadedFiles2.set($event)"
     />
+
+    <!--
+      `multiple` cho chọn NHIỀU tệp một lượt. Không bật thì chọn tệp thứ hai
+      sẽ THAY tệp thứ nhất — người dùng tưởng đã đính kèm cả hai và chỉ phát
+      hiện khi nộp xong.
+    -->
+    <div>
+      <ol-file-input
+        label="Ảnh minh hoạ bài giảng (chọn nhiều)"
+        [multiple]="true"
+        helperText="Giữ Ctrl/Cmd để chọn nhiều ảnh cùng lúc"
+        (filesChanged)="uploadedFiles3.set($event)"
+      />
+      <p class="mt-1 text-xs text-body-subtle">
+        Đã chọn: <span class="font-mono">{{ uploadedFiles3().length }}</span> tệp
+      </p>
+    </div>
   </div>
 </app-doc-example>
 
@@ -879,7 +896,95 @@
   </div>
 </app-doc-example>
 
-<!-- 17. API Reference -->
+<!-- 17. Nút xoá, hành động phụ, khe cắm -->
+<app-doc-example
+  title="17. Nút xoá trong ô, hành động phụ và các khe cắm"
+  description="Bốn thứ hay dùng mà chưa có mẫu. clearable thêm nút × trong ô và bắn (cleared) khi bấm — dùng để dọn thêm state bên ngoài, không chỉ xoá chữ. Khe [rightHelperAction] cắm nút vào dòng trợ giúp dưới ô. ol-helper có actionText + (action) cho liên kết kiểu 'Quên mật khẩu?'. ol-otp-input với masked che ký tự như ô mật khẩu."
+  [htmlCode]="extrasHtml"
+  [tsCode]="extrasTs"
+>
+  <div class="max-w-md space-y-5">
+    <div>
+      <ol-input
+        label="Mã học sinh"
+        placeholder="Nhập mã hoặc quét thẻ"
+        [(value)]="studentCode"
+        [clearable]="true"
+        (cleared)="onCodeCleared()"
+        helperText="Bấm × để xoá mã và huỷ luôn kết quả tra cứu"
+      >
+        <button
+          rightHelperAction
+          type="button"
+          class="cursor-pointer text-xs font-medium text-fg-brand hover:underline"
+          (click)="studentCode.set('HS-2026-0142')"
+        >
+          Điền mã mẫu
+        </button>
+      </ol-input>
+
+      <p class="mt-1 text-xs text-body-subtle">
+        Kết quả tra cứu:
+        <span class="font-mono text-fg-brand">{{ lookupResult() || '(chưa có)' }}</span>
+      </p>
+    </div>
+
+    <!--
+      `type="action"` là BẮT BUỘC để nút hiện.
+
+      `ol-helper` dùng `@switch (type())`; nhánh vẽ nút nằm trong
+      `@case ('action')`. Khai `actionText` mà quên `type` thì chỉ còn dòng chữ,
+      không nút nào — và `(action)` không bao giờ bắn. Build vẫn xanh, console
+      vẫn sạch, nên lỗi này chỉ lộ khi bấm thử.
+    -->
+    <ol-helper
+      type="action"
+      text="Mã gồm 12 ký tự, in trên thẻ học sinh."
+      actionText="Xem hướng dẫn"
+      (action)="helperClicks.set(helperClicks() + 1)"
+    />
+    <p class="text-xs text-body-subtle">
+      Số lần bấm hành động phụ: <span class="font-mono">{{ helperClicks() }}</span>
+    </p>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        masked — che ký tự như ô mật khẩu
+      </p>
+      <!--
+        `(completed)` bắn khi điền ĐỦ số ô — dùng để tự gửi mã đi, khỏi bắt
+        người dùng bấm thêm nút Xác nhận. Không bắt nó thì ô OTP chỉ là ô nhập
+        thường chia nhỏ.
+      -->
+      <ol-otp-input
+        [length]="6"
+        [masked]="true"
+        [(value)]="otpMasked"
+        (completed)="otpCompleted.set($event)"
+      />
+      <p class="mt-1 text-xs text-body-subtle">
+        Mã đã điền đủ:
+        <span class="font-mono text-fg-brand">{{ otpCompleted() || '(chưa đủ 6 số)' }}</span>
+      </p>
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Khe [logo] của ol-toggle-input
+      </p>
+      <ol-toggle-input
+        label="Đồng bộ với Google Classroom"
+        helper="Bài tập giao trên Ôn Luyện sẽ xuất hiện ở lớp học Google."
+        [(checked)]="syncGoogle"
+        togglePosition="end"
+      >
+        <ol-icon logo name="mynaui:google" size="lg" />
+      </ol-toggle-input>
+    </div>
+  </div>
+</app-doc-example>
+
+<!-- 18. API Reference -->
 <div class="space-y-8 mt-12">
   <div>
     <h2 class="text-xl font-bold text-heading mb-4">Input API Reference</h2>

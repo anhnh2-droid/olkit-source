@@ -43,6 +43,23 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartDocComponent {
+  // ── Tắt chú giải và lưới ─────────────────────────────────────────
+  readonly flagsCategories = ['Toán', 'Văn', 'Anh', 'Lí', 'Hoá'];
+  readonly flagsSeries = [{ name: 'Điểm trung bình', data: [7.4, 8.1, 7.9, 6.8, 7.2] }];
+
+  readonly chartFlagsHtml = `<!-- Cả hai cờ mặc định BẬT -->
+<ol-chart type="bar" [categories]="mon" [series]="diem" [height]="200" />
+
+<!-- Tắt cả hai: gọn cho thẻ nhỏ, một dãy số thì chú giải là chữ thừa -->
+<ol-chart
+  type="bar"
+  [categories]="mon"
+  [series]="diem"
+  [height]="200"
+  [showLegend]="false"
+  [showGrid]="false"
+/>`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     {
       name: 'type',

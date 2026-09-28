@@ -32,6 +32,17 @@ import { DocExampleComponent } from '../../../common/doc-example/doc-example.com
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JumbotronDocComponent {
+  // ── Icon trong huy hiệu ──────────────────────────────────────────
+  readonly badgeIconHtml = `<!-- Khe chỉ hiện khi có badgeText: huy hiệu không chữ
+     thì không vẽ ra, nên icon cắm vào cũng biến mất. -->
+<ol-jumbotron badgeText="Tính năng mới" title="Luyện đề theo AI">
+  <ol-icon slot="badge-icon" name="star" [size]="14" />
+
+  <div slot="actions">
+    <ol-button color="brand">Dùng thử</ol-button>
+  </div>
+</ol-jumbotron>`;
+
   // 1. Gradient Hero Banner
   readonly jumbotronGradientHtml = `<div class="max-w-3xl">
   <ol-jumbotron

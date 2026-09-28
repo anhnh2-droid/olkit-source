@@ -63,7 +63,7 @@
     role="menu"
     [attr.aria-labelledby]="buttonId"
     [class]="
-      'z-dropdown absolute top-0 left-0 min-w-48 bg-neutral-primary rounded-md shadow-xl border border-default p-1.5 focus:outline-hidden transition-opacity duration-150 ' +
+      'z-dropdown absolute top-0 left-0 min-w-48 bg-neutral-primary rounded-md shadow-lg border border-default p-2 space-y-1.5 focus:outline-hidden transition-opacity duration-150 ' +
       (menuClass() ? ' ' + menuClass() : '')
     "
     [class.hidden]="!isOpen()"

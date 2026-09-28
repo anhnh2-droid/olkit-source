@@ -236,4 +236,44 @@ describe('HomeHeroComponent', () => {
     const m = el.querySelector('.mascot');
     expect(m?.getAttribute('src')).toContain('.svg');
   });
+
+  /**
+   * Tên người dùng là tiêu đề CỦA TRANG, không phải một đoạn chữ.
+   *
+   * Trước 2026-09-25 nó là `<p>`, và trang chủ không có `<h1>` nào trong
+   * `<main>` — `<h1>` duy nhất là chữ "Trang chủ" ở header, ngoài vùng nội
+   * dung. Trình đọc màn hình dựng mục lục theo cấp tiêu đề, nên trang nhảy
+   * thẳng vào `<h2>` là mất mốc trên cùng.
+   *
+   * Neo vào THẺ chứ không class: đổi `hero-name` sang tên khác là việc thường,
+   * còn đổi `<h1>` về `<p>` là làm hỏng đúng thứ vừa sửa.
+   */
+  it('tên người dùng là h1, không phải p', () => {
+    setInputs({ displayName: 'Nguyễn Nhật Linh', assignmentCount: 6 });
+
+    const h1 = el.querySelector('h1');
+    expect(h1).toBeTruthy();
+    expect(h1!.textContent?.trim()).toBe('Nguyễn Nhật Linh');
+
+    // đối chứng: đúng MỘT h1, nhiều h1 trong một trang cũng là lỗi cấu trúc
+    expect(el.querySelectorAll('h1').length).toBe(1);
+  });
+
+  /**
+   * Liên kết "Làm ngay" phải có đệm dọc để vùng bấm đạt sàn WCAG 2.5.8 (24px).
+   *
+   * Chữ 12px một mình chỉ cho hộp cao 16px — đo được trên trình duyệt, và 16px
+   * là mục tiêu rất khó trúng bằng ngón tay. Không đo chiều cao thật ở đây vì
+   * jsdom không dựng bố cục; kiểm sự có mặt của lớp đệm và lớp bù là đủ để bắt
+   * việc ai đó gỡ mất một trong hai.
+   */
+  it('liên kết trong cột số liệu có đệm dọc và phần bù', () => {
+    setInputs({ displayName: 'Nguyễn Nhật Linh', assignmentCount: 6 });
+
+    const link = el.querySelector('a.hero-name');
+    expect(link).toBeTruthy();
+    expect(link!.classList.contains('py-1')).toBe(true);
+    // bù ĐỦ hai cạnh: chỉ bù cạnh trên thì hero cao thêm 2px, đã đo được
+    expect(link!.classList.contains('-my-1')).toBe(true);
+  });
 });

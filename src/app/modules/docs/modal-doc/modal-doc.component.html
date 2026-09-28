@@ -265,6 +265,27 @@
   />
 </app-doc-example>
 
+<!-- Nút × của header hỏi trước khi đóng -->
+<app-doc-example
+  title="Nút × hỏi trước khi đóng — (closeClick) của ol-modal-header"
+  description="ol-modal-header không tự đóng modal; nó chỉ bắn (closeClick) và nơi dùng quyết định. Nhờ vậy chèn được một bước hỏi lại khi người dùng đang nhập dở. Nếu chỉ cần đóng thẳng thì dùng showClose của ol-modal, khỏi tự xử lý."
+  [htmlCode]="confirmCloseHtml"
+  [tsCode]="confirmCloseTs"
+>
+  <ol-button color="brand" (btnClick)="draftOpen.set(true)">Soạn thông báo</ol-button>
+
+  <ol-modal [(isOpen)]="draftOpen" [showClose]="false" ariaLabel="Soạn thông báo">
+    <ol-modal-header heading="Soạn thông báo" (closeClick)="tryCloseDraft()" />
+
+    <div class="space-y-3 py-4">
+      <ol-input label="Tiêu đề" placeholder="Nhập tiêu đề…" [(value)]="draftTitle" />
+      @if (draftWarning()) {
+        <p class="text-sm text-fg-danger">Nội dung chưa lưu — bấm × lần nữa để đóng và bỏ nháp.</p>
+      }
+    </div>
+  </ol-modal>
+</app-doc-example>
+
 <!-- API Reference -->
 <div class="mt-12 pt-8 border-t border-default">
   <div class="mb-6">

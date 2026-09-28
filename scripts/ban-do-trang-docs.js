@@ -17,6 +17,9 @@ const KEO_THEM = {
   // nằm ở thư mục `app-nav/`. Không khai thì 5 dòng bảng bị báo oan là
   // "không ứng với input nào" vì guard chỉ gom họ theo tên trang.
   'sidebar-doc': ['ol-app-nav'],
+  // `ol-segmented` ở /toggle: cùng họ "chọn chế độ" với công tắc, không đủ lớn
+  // để có trang riêng.
+  'toggle-doc': ['ol-segmented'],
 };
 
 /**
@@ -48,8 +51,32 @@ const TRANG_GOP = {
     'ol-helper',
     'ol-toggle-group',
   ],
+  // `ol-item` tài liệu hoá ở /list-group: cùng cách xếp, chỉ khác thẻ bọc.
+  'list-group-doc': ['ol-list-group', 'ol-list-group-item', 'ol-item'],
+  // `ol-icon-stack` cùng trang với `ol-icon-shape`: hai cách trình bày icon.
+  'icon-shape-doc': ['ol-icon-shape', 'ol-icon-stack'],
   'range-slider-doc': ['ol-range'],
-  'utilities-doc': ['ol-command', 'ol-scroll-area', 'ol-separator', 'ol-aspect-ratio', 'ol-empty'],
+  'menubar-doc': ['ol-menubar'],
+  'resizable-doc': ['ol-resizable'],
+  // Cả họ tải tệp một chỗ. `ol-file-input` vẫn có mẫu ở /forms, nhưng bảng API
+  // và đủ biến thể (dropzone, maxSize, state) nằm ở đây.
+  'file-upload-doc': [
+    'ol-file-upload',
+    'ol-file-item',
+    'ol-file-dropzone',
+    'ol-file-input',
+    // Trình xem ảnh: ra đời cùng chế độ image/images của khung tải tệp.
+    'ol-image-preview',
+  ],
+  'utilities-doc': [
+    'ol-command',
+    'ol-scroll-area',
+    'ol-separator',
+    'ol-aspect-ratio',
+    'ol-empty',
+    'ol-scrollspy',
+    'ol-frame',
+  ],
 };
 
 /**
@@ -57,6 +84,21 @@ const TRANG_GOP = {
  * `toastConfigProperties` liệt kê `ToastConfig` — thứ truyền vào
  * `OlToastService.show()`, không có `input()` nào mang tên đó.
  */
-const BANG_INTERFACE = new Set(['toastConfigProperties']);
+const BANG_INTERFACE = new Set([
+  'toastConfigProperties',
+  // `OlMenubarMenu` / `OlMenubarItem` — hình dạng phần tử trong mảng `[menus]`.
+  // Không có `input()` nào tên `label` hay `separatorBefore`; bỏ hai bảng này đi
+  // thì người đọc không biết đặt gì vào mảng.
+  //
+  // CHÚ Ý: tập này khớp theo TÊN TRẦN của biến, không theo trang. Khai
+  // `itemProperties` ở đây là miễn trừ bảng đó trên MỌI trang — lần đầu viết
+  // đúng như vậy và 21 thuộc tính của `ol-accordion-item`, `ol-dropdown-item`,
+  // `ol-tab` lập tức thành "không bảng nào công bố". Tên bảng interface phải
+  // MANG TÊN COMPONENT.
+  'menubarMenuProperties',
+  'menubarItemProperties',
+  // `SegmentedOption` — phần tử của `[options]` trong `ol-segmented`.
+  'segmentedOptionProperties',
+]);
 
 module.exports = { KEO_THEM, TRANG_GOP, BANG_INTERFACE };

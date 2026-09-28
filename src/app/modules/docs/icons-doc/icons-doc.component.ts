@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { OlIcon } from '../../../../../projects/olkit/src/lib/icon/icon.component';
 import { OlToastService } from '../../../../../projects/olkit/src/lib/toast/toast.service';
 import type { IconMetadata } from '../../../../../projects/olkit/src/lib/icon/registries/solar.metadata';
+import { searchIcons } from './icon-search';
 
 type IconCollectionId = 'solar' | 'mynaui' | 'olkit' | 'lucide';
 
@@ -256,6 +257,18 @@ interface BrowserIcon {
                 Xóa bộ lọc
               </button>
             }
+            @if (otherCollectionHits().length) {
+              <span class="text-xs text-body-subtle">· Cũng có trong:</span>
+              @for (hit of otherCollectionHits(); track hit.id) {
+                <button
+                  type="button"
+                  (click)="switchCollectionKeepingQuery(hit.id)"
+                  class="rounded-full border border-default px-2 py-0.5 text-xs font-semibold text-fg-brand hover:bg-neutral-secondary"
+                >
+                  {{ hit.label }} ({{ hit.count ?? '…' }})
+                </button>
+              }
+            }
           </div>
 
           <div class="flex items-center gap-3">
@@ -330,7 +343,23 @@ interface BrowserIcon {
           class="rounded-base border border-default bg-neutral-primary py-20 text-center text-body-subtle"
         >
           <ol-icon name="search" size="2xl" class="mx-auto mb-3 opacity-30 text-heading" />
-          <p class="text-sm font-medium">Không tìm thấy icon phù hợp.</p>
+          <p class="text-sm font-medium">
+            Không tìm thấy icon phù hợp trong bộ {{ selectedCollectionLabel() }}.
+          </p>
+          @if (otherCollectionHits().length) {
+            <p class="mt-3 text-xs">Có kết quả ở bộ khác:</p>
+            <div class="mt-2 flex flex-wrap justify-center gap-2">
+              @for (hit of otherCollectionHits(); track hit.id) {
+                <button
+                  type="button"
+                  (click)="switchCollectionKeepingQuery(hit.id)"
+                  class="rounded-base border border-brand px-3 py-1.5 text-xs font-semibold text-fg-brand hover:bg-brand-softer"
+                >
+                  Xem {{ hit.count ?? '…' }} icon ở {{ hit.label }}
+                </button>
+              }
+            </div>
+          }
           <button
             type="button"
             (click)="resetFilters()"
@@ -564,6 +593,11 @@ export class IconsDocComponent {
 
   private readonly toastService = inject(OlToastService);
   private readonly catalogCache = new Map<IconCollectionId, BrowserIcon[]>();
+  /**
+   * Tăng mỗi khi `catalogCache` có thêm bộ. `Map` không phải signal — thiếu
+   * cái này thì gợi ý "Cũng có trong…" không cập nhật khi bộ khác nạp xong.
+   */
+  private readonly catalogVersion = signal(0);
   private readonly styleLabelCache = new Map<IconCollectionId, Map<string, string>>();
   private requestId = 0;
 
@@ -664,16 +698,32 @@ export class IconsDocComponent {
     ];
   });
   readonly filteredIcons = computed(() => {
-    const query = this.searchQuery().trim().toLowerCase();
     const category = this.selectedCategory();
-    return this.iconsByStyle().filter(
-      (icon) =>
-        (category === 'all' || icon.category === category) &&
-        (!query ||
-          `${icon.id} ${icon.label} ${icon.category} ${icon.keywords?.join(' ') ?? ''}`
-            .toLowerCase()
-            .includes(query)),
-    );
+    const byCategory =
+      category === 'all'
+        ? this.iconsByStyle()
+        : this.iconsByStyle().filter((icon) => icon.category === category);
+    return searchIcons(byCategory, this.searchQuery());
+  });
+
+  /**
+   * Số kết quả của cùng câu tìm ở BA bộ còn lại.
+   *
+   * Trang mở sẵn bộ solar; icon `photo` lại chỉ có ở bộ olkit. Không có gợi ý
+   * này thì gõ "photo" ra 0 và người dùng kết luận "tìm kiếm hỏng" (đã xảy ra,
+   * 2026-09-28). Bộ chưa nạp xong thì `count` là `null`.
+   */
+  readonly otherCollectionHits = computed(() => {
+    this.catalogVersion();
+    const query = this.searchQuery().trim();
+    if (!query) return [];
+    return this.collectionOptions
+      .filter((c) => c.id !== this.selectedCollection())
+      .map((c) => {
+        const icons = this.catalogCache.get(c.id);
+        return { id: c.id, label: c.label, count: icons ? searchIcons(icons, query).length : null };
+      })
+      .filter((c) => c.count !== 0);
   });
   readonly totalPages = computed(() =>
     Math.max(1, Math.ceil(this.filteredIcons().length / this.pageSize())),
@@ -700,10 +750,10 @@ export class IconsDocComponent {
     void this.selectCollection('solar');
   }
 
-  async selectCollection(collection: IconCollectionId, force = false) {
+  async selectCollection(collection: IconCollectionId, force = false, keepQuery = false) {
     const currentRequest = ++this.requestId;
     this.selectedCollection.set(collection);
-    this.searchQuery.set('');
+    if (!keepQuery) this.searchQuery.set('');
     this.selectedCategory.set('all');
     this.selectedStyle.set('all');
     this.currentPage.set(1);
@@ -719,21 +769,9 @@ export class IconsDocComponent {
       const metadata = await this.loadMetadata(collection);
       if (currentRequest !== this.requestId) return;
 
-      const labels = new Map(
-        Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
-      );
-      const icons = metadata.icons.map<BrowserIcon>((icon) => ({
-        id: `${metadata.prefix}:${icon.name}`,
-        name: icon.name,
-        label: this.toLabel(icon.name),
-        category: icon.category,
-        style: icon.style,
-        styleLabel: labels.get(icon.style) ?? this.toLabel(icon.style),
-        keywords: icon.keywords,
-        isMulticolor: icon.isMulticolor,
-      }));
-      this.styleLabelCache.set(collection, labels);
+      const icons = this.toBrowserIcons(collection, metadata);
       this.catalogCache.set(collection, icons);
+      this.catalogVersion.update((v) => v + 1);
       this.allIcons.set(icons);
     } catch (error) {
       console.error(`Failed to load ${collection} metadata:`, error);
@@ -741,6 +779,24 @@ export class IconsDocComponent {
     } finally {
       if (currentRequest === this.requestId) this.loading.set(false);
     }
+  }
+
+  /** Metadata → icon cho lưới. Ghi luôn nhãn kiểu nét vào `styleLabelCache`. */
+  private toBrowserIcons(collection: IconCollectionId, metadata: IconMetadata): BrowserIcon[] {
+    const labels = new Map(
+      Object.entries(metadata.styles).map(([id, label]) => [id || 'regular', label]),
+    );
+    this.styleLabelCache.set(collection, labels);
+    return metadata.icons.map<BrowserIcon>((icon) => ({
+      id: `${metadata.prefix}:${icon.name}`,
+      name: icon.name,
+      label: this.toLabel(icon.name),
+      category: icon.category,
+      style: icon.style,
+      styleLabel: labels.get(icon.style) ?? this.toLabel(icon.style),
+      keywords: icon.keywords,
+      isMulticolor: icon.isMulticolor,
+    }));
   }
 
   /**
@@ -774,6 +830,36 @@ export class IconsDocComponent {
   setSearch(value: string) {
     this.searchQuery.set(value);
     this.currentPage.set(1);
+    if (value.trim()) void this.preloadOtherCollections();
+  }
+
+  /** Chuyển sang bộ khác mà GIỮ câu tìm — nút trong gợi ý "Cũng có trong…". */
+  switchCollectionKeepingQuery(collection: IconCollectionId) {
+    void this.selectCollection(collection, false, true);
+  }
+
+  /**
+   * Nạp nền metadata của các bộ CHƯA có trong cache, không đổi bộ đang xem.
+   * Metadata chỉ có tên/nhóm/kiểu nét, không có SVG — rẻ hơn nhiều so với
+   * registry. Chạy một lần mỗi bộ nhờ `catalogCache`.
+   */
+  private preloading = false;
+  private async preloadOtherCollections() {
+    if (this.preloading) return;
+    this.preloading = true;
+    try {
+      for (const c of this.collectionOptions) {
+        if (this.catalogCache.has(c.id)) continue;
+        const metadata = await this.loadMetadata(c.id);
+        this.catalogCache.set(c.id, this.toBrowserIcons(c.id, metadata));
+        this.catalogVersion.update((v) => v + 1);
+      }
+    } catch (error) {
+      // Gợi ý là phụ — hỏng thì chỉ không hiện, không chặn tìm ở bộ đang xem.
+      console.warn('Không nạp được bộ icon để gợi ý:', error);
+    } finally {
+      this.preloading = false;
+    }
   }
   setStyle(value: string) {
     this.selectedStyle.set(value);

@@ -11,6 +11,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OlIcon } from '../icon/icon.component';
 
+/**
+ * Bố cục thanh phân trang (Figma `ol-pagination` #1149:81850).
+ *
+ * `with-dropdown` là BÍ DANH: ≡ `text-buttons` + `[withDropdown]="true"`. Ô
+ * chọn cỡ trang nay là cờ riêng gắn được vào MỌI type; giữ giá trị này vì gói
+ * đã publish. (Chú thích đặt ở đây, không chen giữa các giá trị: guard
+ * `check:gia-tri-ma-mau` đọc union sẽ đứt ở khối chú thích.)
+ */
 export type PaginationType =
   | 'default'
   | 'arrows'
@@ -79,6 +87,17 @@ export class OlPagination {
   readonly showText = input<boolean>(true);
   readonly text = input<string>('');
   readonly showInfo = input<boolean>(false);
+  /**
+   * Thêm ô chọn số dòng mỗi trang ("10 mỗi trang") vào BẤT KỲ type nào — cạnh
+   * dãy số, cạnh hai nút, cạnh ô nhập trang… Trước đây nó chỉ có ở một type
+   * riêng (`with-dropdown`), muốn nó cạnh `arrows` hay `two-buttons` là không
+   * được. Danh sách lấy từ `pageSizeOptions`, đổi thì phát `(pageChange)` về 1.
+   */
+  readonly withDropdown = input<boolean>(false);
+  /**
+   * @deprecated Dùng `withDropdown`. Bí danh: bật là thêm ô chọn cỡ trang. Khi
+   * không đặt `type`, nó vẫn chọn bố cục `with-dropdown` như trước.
+   */
   readonly showSizeChanger = input<boolean>(false);
   readonly showQuickJumper = input<boolean>(false);
 
@@ -112,6 +131,17 @@ export class OlPagination {
     if (this.showInfo()) return 'buttons-helper';
     return 'default';
   });
+
+  /** Bố cục vẽ ra: `with-dropdown` là bí danh nên quy về `text-buttons`. */
+  readonly layoutType = computed<PaginationType>(() => {
+    const t = this.effectiveType();
+    return t === 'with-dropdown' ? 'text-buttons' : t;
+  });
+
+  /** Có vẽ ô chọn cỡ trang không — cờ riêng, độc lập với type. */
+  readonly hasPageSizeDropdown = computed(
+    () => this.withDropdown() || this.showSizeChanger() || this.effectiveType() === 'with-dropdown',
+  );
 
   /**
    * Trang đang xem — gộp `pageIndex` và bí danh `currentPage`.

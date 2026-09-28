@@ -59,6 +59,44 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalDocComponent {
+  // ── Nút × hỏi trước khi đóng ─────────────────────────────────────
+  readonly draftOpen = signal<boolean>(false);
+  readonly draftTitle = signal<string>('');
+  readonly draftWarning = signal<boolean>(false);
+
+  /**
+   * Bấm × lần đầu chỉ CẢNH BÁO, lần hai mới đóng.
+   *
+   * `ol-modal-header` không tự đóng modal — nó chỉ bắn `(closeClick)`. Nhờ vậy
+   * chèn được bước hỏi lại. Nếu chỉ cần đóng thẳng thì dùng `showClose` của
+   * `ol-modal`, khỏi tự xử lý.
+   */
+  tryCloseDraft(): void {
+    if (this.draftTitle().trim() && !this.draftWarning()) {
+      this.draftWarning.set(true);
+      return;
+    }
+    this.draftOpen.set(false);
+    this.draftWarning.set(false);
+    this.draftTitle.set('');
+  }
+
+  readonly confirmCloseHtml = `<!-- showClose=false để dùng nút × của header, tự xử lý việc đóng -->
+<ol-modal [(isOpen)]="mo" [showClose]="false">
+  <ol-modal-header heading="Soạn thông báo" (closeClick)="thuDong()" />
+  <ol-input label="Tiêu đề" [(value)]="tieuDe" />
+</ol-modal>`;
+
+  readonly confirmCloseTs = `// ol-modal-header KHÔNG tự đóng — chỉ bắn (closeClick), nơi dùng quyết định.
+// Nhờ vậy chèn được bước hỏi lại khi người dùng đang nhập dở.
+thuDong(): void {
+  if (this.tieuDe().trim() && !this.canhBao()) {
+    this.canhBao.set(true);
+    return;
+  }
+  this.mo.set(false);
+}`;
+
   /**
    * `isOpen` nằm TRONG playground có chủ đích: modal là lớp phủ toàn màn, không
    * có cách nào xem trước nó thu nhỏ trong khung. Bật công tắc là modal hiện ra

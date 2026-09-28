@@ -541,6 +541,29 @@
   </div>
 </app-doc-example>
 
+<!-- Khung xương không kèm đầu bảng -->
+<app-doc-example
+  title="Khung xương bảng — showHeader"
+  description="ol-table-loading mặc định vẽ CẢ hàng tiêu đề. Tắt showHeader khi bảng thật đã có tiêu đề riêng ở trên và chỉ phần thân đang tải — vẽ hai hàng tiêu đề chồng nhau là thứ người dùng nhìn ra ngay."
+  [htmlCode]="loadingHeaderHtml"
+>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Mặc định — có hàng tiêu đề
+      </p>
+      <ol-table-loading [rows]="3" [columns]="3" />
+    </div>
+
+    <div>
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        showHeader=false — chỉ phần thân
+      </p>
+      <ol-table-loading [rows]="3" [columns]="3" [showHeader]="false" />
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-api-table title="Đặc Tả API OlTable" [properties]="tableApiProperties"></app-doc-api-table>
 

@@ -665,6 +665,25 @@
   </app-doc-example>
 </div>
 
+<!-- Nút hành động giữa -->
+<app-doc-example
+  title="Nút hành động giữa — isCenterAction"
+  description="Cờ này nâng một mục thành nút tròn nổi giữa thanh, dành cho hành động CHÍNH của màn: tạo mới, quét mã, bắt đầu làm bài. Chỉ nên có MỘT mục bật cờ — hai nút nổi cạnh nhau thì không còn cái nào nổi bật, và người dùng phải đọc chữ mới biết bấm cái nào."
+  [htmlCode]="centerActionHtml"
+>
+  <div
+    class="relative h-24 overflow-hidden rounded-lg border border-default bg-neutral-secondary/40"
+  >
+    <ol-bottom-nav class="absolute inset-x-0 bottom-0">
+      <ol-bottom-nav-item icon="home" label="Trang chủ" [active]="true" />
+      <ol-bottom-nav-item icon="document" label="Bài tập" />
+      <ol-bottom-nav-item icon="add-circle" label="Tạo mới" [isCenterAction]="true" />
+      <ol-bottom-nav-item icon="chart-bar" label="Kết quả" />
+      <ol-bottom-nav-item icon="user" label="Cá nhân" />
+    </ol-bottom-nav>
+  </div>
+</app-doc-example>
+
 <!-- 3. API Reference -->
 <div class="space-y-8 mt-12">
   <div>

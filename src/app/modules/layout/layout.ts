@@ -253,6 +253,13 @@ export class LayoutComponent {
       icon: 'lucide:chevron-down',
     },
     {
+      id: 'file-upload',
+      name: 'File Upload (Tải tệp lên)',
+      path: '/file-upload',
+      badge: 'New',
+      icon: 'lucide:file-up',
+    },
+    {
       id: 'floating-label',
       name: 'Floating Label (Nhãn nổi)',
       path: '/floating-label',
@@ -280,6 +287,13 @@ export class LayoutComponent {
       path: '/device-mockup',
       icon: 'lucide:monitor',
     },
+    {
+      id: 'menubar',
+      name: 'Menubar (Thanh menu)',
+      path: '/menubar',
+      badge: 'New',
+      icon: 'lucide:square-menu',
+    },
     { id: 'modal', name: 'Modal (Hộp thoại)', path: '/modal', icon: 'layers' },
     { id: 'tabs', name: 'Nav Tabs (Thẻ tab)', path: '/tabs', icon: 'lucide:app-window' },
     { id: 'navbar', name: 'Navbar (Thanh trên)', path: '/navbar', icon: 'lucide:panel-top' },
@@ -295,6 +309,12 @@ export class LayoutComponent {
       name: 'Range Slider (Thanh trượt)',
       path: '/range-slider',
       icon: 'lucide:sliders-horizontal',
+    },
+    {
+      id: 'resizable',
+      name: 'Resizable (Khung chia kéo)',
+      path: '/resizable',
+      icon: 'lucide:columns-2',
     },
     {
       id: 'select',

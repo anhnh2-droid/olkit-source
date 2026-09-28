@@ -14,12 +14,8 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@edmicro/olkit": [
-        "./projects/olkit/src/public-api.ts"
-      ],
-      "@edmicro/olkit/*": [
-        "./projects/olkit/src/lib/*"
-      ]
+      "@edmicro/olkit": ["./projects/olkit/src/public-api.ts"],
+      "@edmicro/olkit/*": ["./projects/olkit/src/lib/*"]
     }
   },
   "angularCompilerOptions": {

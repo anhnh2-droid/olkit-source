@@ -409,13 +409,14 @@ Xếp theo mức ảnh hưởng.
 
 ### Cần bổ sung — đang chặn tính năng
 
-| #   | việc                                 | mục                                                        |
-| --- | ------------------------------------ | ---------------------------------------------------------- |
-| 1   | Endpoint lịch học hôm nay            | [4](#4-thiếu-hẳn-lịch-học)                                 |
-| 2   | Endpoint đánh dấu thông báo đã đọc   | [3.6](#36-thông-báo-chắcsuy)                               |
-| 3   | Phân trang cho nhiệm vụ và bài giảng | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
-| 3b  | Endpoint chuỗi ngày học              | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
-| 3c  | Endpoint bài kiểm tra thịnh hành     | [4c](#4c-thiếu-hẳn-bài-kiểm-tra-thịnh-hành)                |
+| #   | việc                                      | mục                                                        |
+| --- | ----------------------------------------- | ---------------------------------------------------------- |
+| 1   | Endpoint lịch học hôm nay                 | [4](#4-thiếu-hẳn-lịch-học)                                 |
+| 2   | Endpoint đánh dấu thông báo đã đọc        | [3.6](#36-thông-báo-chắcsuy)                               |
+| 3   | Phân trang cho nhiệm vụ và bài giảng      | [3.4](#34-nhiệm-vụ-suy), [3.5](#35-bài-giảng-đang-học-suy) |
+| 3b  | Endpoint chuỗi ngày học                   | [4b](#4b-thiếu-hẳn-chuỗi-ngày-học)                         |
+| 3c  | Endpoint bài kiểm tra thịnh hành          | [4c](#4c-thiếu-hẳn-bài-kiểm-tra-thịnh-hành)                |
+| 3d  | `needSupportStudentIds` trong báo cáo lớp | [6](#6-báo-cáo-giáo-viên-bộ-môn--onluyenv4bao-cao)         |
 
 ### Cần xác nhận — frontend đang đoán
 
@@ -442,3 +443,47 @@ Xếp theo mức ảnh hưởng.
 
 Mục 9–14 là **thay đổi phá vỡ** với bản cũ. Đề xuất áp dụng cho endpoint mới
 trước, endpoint cũ giữ nguyên tới khi bản cũ ngừng phục vụ.
+
+---
+
+## 6. Báo cáo giáo viên bộ môn — `/onluyenv4/bao-cao`
+
+Nguồn: thiết kế Claude Design "Báo cáo giáo viên bộ môn - standalone" (dự án
+`49d38907-a18d-43cd-bef0-ac3e87e1fa92`) và thư mục `api-samples/` của chính
+dự án đó. Hợp đồng **[Chắc]** — lấy nguyên văn từ mẫu, không suy đoán. Kiểu ở
+`data/api.types.ts` mục "Báo cáo giáo viên bộ môn".
+
+| endpoint                                                                                      | gọi khi               | kiểu                   |
+| --------------------------------------------------------------------------------------------- | --------------------- | ---------------------- |
+| `GET /teacher/report/context`                                                                 | mở màn, một lần       | `TeacherReportContext` |
+| `GET /teacher/report/classes?subjectId&periodId`                                              | mở màn + đổi kỳ       | `TeacherReportClasses` |
+| `GET /teacher/report/class/{classId}/tasks?subjectId&periodId`                                | chọn một lớp          | `ClassTasksReport`     |
+| `GET /teacher/report/class/{classId}/students?subjectId&periodId&sort&weakOnly&page&pageSize` | chọn lớp, đổi lọc/sắp | `ClassStudentsReport`  |
+
+Cả bốn trả object **trần**, không bọc `{ data }`.
+
+Quy ước của nhóm này:
+
+- điểm thang 10, `number`; **`null` khi chưa có bài chấm** — giao diện hiện "—",
+  không hiện 0
+- phần trăm là số nguyên 0–100
+- `scoreBins`: đúng 20 phần tử bước 0,5; cột cuối (9,5–10) tính cả điểm 10
+- `rating` backend tự tính theo `thresholds.rating` ở context
+- `sort`: `completion_asc` (yếu lên đầu) | `name_asc`
+- `weakOnly=true`: chỉ học sinh `completionPct < 60` hoặc `avgScore < 5`
+
+**Ngưỡng tô màu đọc từ `thresholds`**, giao diện không viết cứng. Bản thiết kế
+viết cứng `>= 8` / `>= 6.5` trong script; nối API thật thì trường nào đổi quy
+chế chỉ backend phải sửa.
+
+> **[Đề nghị] Trả sẵn "học sinh cần hỗ trợ" trong `/tasks`.**
+> Thẻ KPI "Học sinh cần hỗ trợ" cần ba em điểm TB thấp nhất lớp. Hiện frontend
+> phải gọi `/students` thêm một lượt KHÔNG lọc chỉ để tính thẻ này, vì bảng học
+> sinh có thể đang lọc `weakOnly` — mà bộ lọc đó dựa trên tỉ lệ hoàn thành, nên
+> một em điểm 5,2 làm đủ bài bị lọc mất khỏi bảng vẫn có thể thuộc ba em thấp
+> nhất. Đề xuất thêm `summary.needSupportStudentIds: string[]` vào
+> `ClassTasksReport`, giống `lowestScoringTaskIds` đã có — bỏ được lượt gọi thừa.
+
+Dữ liệu giả: `data/bao-cao/`. Context chép nguyên văn mẫu; ba endpoint còn lại
+**sinh** cho đủ 8 lớp × 6 kỳ (mẫu chỉ có 1 lớp, 1 kỳ, 4 nhiệm vụ, 5 học sinh),
+từ MỘT lượt mô phỏng để các con số khớp nhau giữa endpoint.

@@ -47,6 +47,30 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxRadioDocComponent {
+  // ── Khe [lead] và cờ standalone ──────────────────────────────────
+  readonly teachers = [
+    { id: 'gv1', name: 'Nguyễn Thu Hiền', subject: 'Toán · 12 năm', initials: 'TH' },
+    { id: 'gv2', name: 'Trần Minh Quân', subject: 'Vật lí · 8 năm', initials: 'MQ' },
+  ];
+  readonly pickedTeacher = signal<string>('');
+  readonly rowChecked = signal<boolean>(false);
+
+  readonly leadHtml = `<!-- Khe [lead] cắm ảnh/avatar/icon vào ĐẦU thẻ chọn -->
+<ol-checkbox-radio-form
+  control="radio"
+  label="Nguyễn Thu Hiền"
+  helper="Toán · 12 năm"
+  name="teacher"
+  value="gv1"
+  [checked]="daChon() === 'gv1'"
+  (checkedChange)="daChon.set('gv1')"
+>
+  <ol-avatar lead initials="TH" size="sm" />
+</ol-checkbox-radio-form>
+
+<!-- standalone: bỏ nhãn đi kèm, ô tick đứng một mình trong bảng -->
+<ol-checkbox [standalone]="true" [(checked)]="chonDong" />`;
+
   /** Năm trục của `ol-checkbox-radio-form` — Figma gộp thành 18 `Type`, code tách bốn. */
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Lớp 12A1', default: '' },

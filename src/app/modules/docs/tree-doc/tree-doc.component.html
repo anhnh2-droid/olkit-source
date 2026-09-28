@@ -268,6 +268,33 @@
   </div>
 </app-doc-example>
 
+<!-- Sự kiện tick ô chọn -->
+<app-doc-example
+  title="Sự kiện tick ô chọn (nodeCheck)"
+  description="Cây có [checkable] thì mỗi node mang một ô tick, nhưng không bắt (nodeCheck) thì không ai biết ai vừa tick — cây có checkbox mà vô nghĩa. Sự kiện mang cả node lẫn trạng thái checked, nên dùng thẳng được để cộng dồn danh sách đã chọn."
+  [htmlCode]="checkTreeHtml"
+  [tsCode]="checkTreeTs"
+>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <ol-tree [nodes]="checkableNodes" [checkable]="true" (nodeCheck)="onNodeCheck($event)" />
+
+    <div class="min-h-32 rounded-lg border border-default bg-neutral-secondary/40 p-3">
+      <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
+        Đã chọn ({{ checkedNames().length }})
+      </p>
+      @if (checkedNames().length) {
+        <ul class="space-y-1">
+          @for (ten of checkedNames(); track ten) {
+            <li class="text-xs text-body">{{ ten }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="text-xs text-body-subtle italic">Chưa tick mục nào.</p>
+      }
+    </div>
+  </div>
+</app-doc-example>
+
 <!-- API Reference Table -->
 <app-doc-variant-matrix
   title="Ma trận SelectionMode × ToggleIcon"

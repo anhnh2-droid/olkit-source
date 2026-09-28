@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import {
   DocPlaygroundComponent,
@@ -12,9 +12,10 @@ import {
   OlNavDropdown,
   OlDropdownItem,
   OlAvatar,
-  OlBadge,
   OlButton,
   OlIcon,
+  OlSelect,
+  SelectOption,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -22,6 +23,21 @@ import {
   DocApiEvent,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
+
+/** Một mục menu thanh trên LMS — có `children` thì là menu thả xuống. */
+interface LmsMenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  children?: { id: string; label: string; icon: string }[];
+}
+
+interface LmsNotification {
+  id: string;
+  title: string;
+  time: string;
+  unread: boolean;
+}
 
 @Component({
   selector: 'app-navbar-doc',
@@ -33,9 +49,9 @@ import {
     OlNavDropdown,
     OlDropdownItem,
     OlAvatar,
-    OlBadge,
     OlButton,
     OlIcon,
+    OlSelect,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -46,18 +62,218 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarDocComponent {
-  readonly lastSearchResult = signal<string>('');
-  readonly isMobileCoursesExpanded = signal<boolean>(false);
+  // ── Mega-menu nhiều cột ──────────────────────────────────────────
+  readonly megaMenuHtml = `<!-- columns=3: panel thành lưới ba cột từ breakpoint md.
+     Dưới md LUÔN một cột — hai cột trên màn 390px là mỗi cột 150px. -->
+<ol-nav-dropdown label="Khám phá" [columns]="3">
+  <div>
+    <p>Học tập</p>
+    <a href="/bai-giang">Bài giảng</a>
+    <a href="/luyen-de">Luyện đề</a>
+  </div>
+  <div>
+    <p>Kiểm tra</p>
+    <a href="/de-thi">Đề thi thử</a>
+  </div>
+  <div>
+    <p>Cá nhân</p>
+    <a href="/tien-trinh">Tiến trình</a>
+  </div>
+</ol-nav-dropdown>
+
+<!-- fullWidth: panel trải hết chiều ngang navbar thay vì bám mép nút.
+     Mega-menu bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm
+     bên phải. -->
+<ol-nav-dropdown label="Khám phá" [columns]="4" [fullWidth]="true"> … </ol-nav-dropdown>`;
+
+  // ── Sự kiện mở/đóng menu di động ─────────────────────────────────
+  readonly mobileMenuState = signal<string>('(chưa bấm)');
+  readonly mobileToggleCount = signal<number>(0);
+
+  /**
+   * Giá trị bắn ra là trạng thái MỚI, không phải trạng thái cũ.
+   *
+   * `true` khi vừa mở, `false` khi vừa đóng. Đọc ngược là khoá cuộn nền đúng
+   * lúc menu đóng và thả đúng lúc menu mở — lỗi nhìn thấy ngay nhưng dễ viết
+   * sai vì tên sự kiện là "toggle".
+   */
+  onMobileToggle(isOpen: boolean): void {
+    this.mobileMenuState.set(isOpen ? 'true — vừa MỞ' : 'false — vừa ĐÓNG');
+    this.mobileToggleCount.update((n) => n + 1);
+  }
+
+  readonly mobileMenuHtml = `<ol-navbar brandName="Ôn Luyện" (onToggleMobileMenu)="onToggle($event)">
+  <ol-navbar-item href="#" [active]="true">Trang chủ</ol-navbar-item>
+  <ol-navbar-item href="#">Bài tập</ol-navbar-item>
+</ol-navbar>`;
+
+  readonly mobileMenuTs = `// Giá trị bắn ra là trạng thái MỚI: true khi vừa mở, false khi vừa đóng.
+// Đọc ngược là khoá cuộn nền đúng lúc menu ĐÓNG — dễ viết sai vì tên sự
+// kiện là "toggle".
+onToggle(dangMo: boolean): void {
+  document.body.style.overflow = dangMo ? 'hidden' : '';
+}`;
+
+  // ── Ví dụ 1: thanh trên LMS ─────────────────────────────────────────
+  //
+  // Menu khai MỘT lần, dùng chung cho thanh desktop và menu gập mobile — hai
+  // bản chép tay là mời chúng lệch nhau (mục thêm ở desktop quên thêm mobile).
+
+  readonly lmsMenu: LmsMenuItem[] = [
+    { id: 'overview', label: 'Tổng quan', icon: 'solar:home-2-linear' },
+    { id: 'attendance', label: 'Điểm danh', icon: 'solar:clipboard-check-linear' },
+    { id: 'emulation', label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear' },
+    {
+      id: 'classes',
+      label: 'Lớp học',
+      icon: 'solar:users-group-rounded-linear',
+      children: [
+        { id: 'class-10a1', label: 'Lớp 10A1 — Chủ nhiệm', icon: 'solar:medal-ribbon-star-linear' },
+        { id: 'class-10a2', label: 'Lớp 10A2', icon: 'solar:users-group-rounded-linear' },
+        { id: 'class-11b1', label: 'Lớp 11B1', icon: 'solar:users-group-rounded-linear' },
+        { id: 'class-all', label: 'Tất cả lớp dạy', icon: 'solar:checklist-minimalistic-linear' },
+      ],
+    },
+    {
+      id: 'reports',
+      label: 'Báo cáo',
+      icon: 'solar:chart-2-linear',
+      children: [
+        { id: 'report-learning', label: 'Kết quả học tập', icon: 'solar:graph-up-linear' },
+        { id: 'report-attendance', label: 'Chuyên cần', icon: 'solar:calendar-linear' },
+        { id: 'report-emulation', label: 'Thi đua theo tuần', icon: 'solar:cup-star-linear' },
+      ],
+    },
+  ];
+
+  /** Trang đang mở — id của mục cấp một HOẶC mục con. */
+  readonly lmsPage = signal<string>('emulation');
+
+  /** Mục cấp một đang sáng: chính nó, hoặc cha của mục con đang mở. */
+  isLmsActive(item: LmsMenuItem): boolean {
+    const page = this.lmsPage();
+    return item.id === page || !!item.children?.some((c) => c.id === page);
+  }
+
+  readonly lmsPageLabel = computed(() => {
+    for (const item of this.lmsMenu) {
+      if (item.id === this.lmsPage()) return item.label;
+      const child = item.children?.find((c) => c.id === this.lmsPage());
+      if (child) return `${item.label} › ${child.label}`;
+    }
+    return '';
+  });
+
+  /** Menu gập (mobile): mở/đóng — đóng lại ngay khi chọn một trang. */
+  readonly lmsMenuCollapsed = signal<boolean>(true);
+  /** Nhóm đang bung trong menu gập. Mặc định bung nhóm chứa trang đang mở. */
+  readonly lmsExpanded = signal<string | null>(null);
+
+  goLms(id: string): void {
+    this.lmsPage.set(id);
+    this.lmsMenuCollapsed.set(true);
+  }
+
+  toggleLmsGroup(id: string): void {
+    this.lmsExpanded.update((cur) => (cur === id ? null : id));
+  }
+
+  readonly schoolYears = ['2026-2027', '2025-2026', '2024-2025'];
+  readonly schoolYearOptions: SelectOption[] = this.schoolYears.map((y) => ({
+    label: y,
+    value: y,
+  }));
+  readonly selectedSchoolYear = signal<string>('2026-2027');
+
+  /**
+   * Nút sáng/tối trong MẪU chỉ đổi icon — không bật `.dark` cho cả trang docs,
+   * vì trang đã có nút riêng ở thanh trên và hai nút tranh nhau một trạng thái.
+   * Ở ứng dụng thật, nối vào service giao diện của app.
+   */
+  readonly darkPreview = signal<boolean>(false);
+
+  readonly lmsNotifications = signal<LmsNotification[]>([
+    {
+      id: 'n1',
+      title: 'Lớp 10A1 còn 5 học sinh chưa điểm danh hôm nay',
+      time: '5 phút trước',
+      unread: true,
+    },
+    {
+      id: 'n2',
+      title: 'Tổ chuyên môn Toán gửi kế hoạch tuần 6',
+      time: '1 giờ trước',
+      unread: true,
+    },
+    {
+      id: 'n3',
+      title: 'Sổ thi đua tuần 5 đã được ban giám hiệu duyệt',
+      time: 'Hôm qua',
+      unread: true,
+    },
+    {
+      id: 'n4',
+      title: 'Nhắc lịch họp hội đồng sư phạm thứ Sáu',
+      time: '2 ngày trước',
+      unread: false,
+    },
+  ]);
+  readonly lmsUnread = computed(() => this.lmsNotifications().filter((n) => n.unread).length);
+
+  markLmsRead(id: string): void {
+    this.lmsNotifications.update((list) =>
+      list.map((n) => (n.id === id ? { ...n, unread: false } : n)),
+    );
+  }
+
+  markAllLmsRead(): void {
+    this.lmsNotifications.update((list) => list.map((n) => ({ ...n, unread: false })));
+  }
+
+  /** Mục trong menu gập — gộp một chuỗi vì đang chọn đổi cả nền lẫn chữ. */
+  mobileTabClass(active: boolean): string {
+    const base =
+      'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm transition-colors';
+    return active
+      ? `${base} bg-brand-soft font-semibold text-fg-brand`
+      : `${base} font-medium text-body hover:bg-neutral-secondary hover:text-heading`;
+  }
+
+  /** Ví dụ "Tìm kiếm toàn cục" — chuỗi `(onSearch)` bắn ra gần nhất. */
+  readonly lastSearch = signal<string>('');
+
+  readonly searchNavbarHtml = `<ol-navbar
+  brandName="Ôn Luyện"
+  [showSearch]="true"
+  searchPlaceholder="Tìm bài học, đề thi…"
+  (onSearch)="lastSearch.set($event)"
+>
+  <ol-navbar-item href="/" [active]="true">Trang chủ</ol-navbar-item>
+  <ol-navbar-item href="/de-thi">Đề thi</ol-navbar-item>
+
+  <!-- Dòng cuối menu gập (dưới 1280px) -->
+  <div slot="mobile-footer" class="flex items-center justify-between pt-2 text-xs text-body-subtle">
+    <span class="flex items-center gap-1"><ol-icon name="phone" size="xs" /> 1900 6162</span>
+    <span class="flex items-center gap-1"><ol-icon name="inbox" size="xs" /> hotro@onluyen.vn</span>
+  </div>
+</ol-navbar>`;
+
+  readonly searchNavbarTs = `import { Component, signal } from '@angular/core';
+import { OlNavbar, OlNavbarItem, OlIcon } from '@edmicro/olkit';
+
+@Component({
+  selector: 'app-search-navbar',
+  standalone: true,
+  imports: [OlNavbar, OlNavbarItem, OlIcon],
+  templateUrl: './search-navbar.component.html',
+})
+export class SearchNavbarComponent {
+  // (onSearch) bắn khi nhấn Enter trong ô tìm, giá trị là chuỗi đã gõ.
+  readonly lastSearch = signal('');
+}`;
+
   readonly isMobileExercisesExpanded = signal<boolean>(false);
   readonly isMobileBorderedCoursesExpanded = signal<boolean>(false);
-
-  handleSearch(query: string): void {
-    this.lastSearchResult.set(query);
-  }
-
-  toggleMobileCourses(): void {
-    this.isMobileCoursesExpanded.update((v) => !v);
-  }
 
   toggleMobileExercises(): void {
     this.isMobileExercisesExpanded.update((v) => !v);
@@ -68,166 +284,142 @@ export class NavbarDocComponent {
   }
 
   // 1. Standard Navbar Code
-  readonly standardNavbarCode = `<ol-navbar [showSearch]="true" [bordered]="true" (onSearch)="handleSearch($event)">
-  <!-- 1. Logo Brand Slot -->
-  <div slot="brand" class="flex items-center gap-2.5">
-    <div class="w-9 h-9 rounded-md bg-brand text-white flex items-center justify-center font-bold text-sm shadow-xs">ÔL</div>
-    <div>
-      <span class="font-bold text-base text-heading leading-none block">Ôn Luyện</span>
-      <span class="text-2xs text-body-subtle font-medium">Hệ Thống Luyện Thi AI</span>
+  readonly standardNavbarCode = `<!-- Bố cục đổi theo bề rộng THANH (container query), không theo màn hình -->
+<ol-navbar [sticky]="true" [(isCollapsed)]="menuCollapsed">
+  <div slot="brand" class="flex min-w-0 items-center gap-2.5">
+    <div class="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-sm font-bold text-fg-white">ÔL</div>
+    <div class="min-w-0 leading-tight">
+      <span class="block truncate text-sm font-bold text-heading">Ôn Luyện</span>
+      <span class="hidden truncate text-2xs text-body-subtle @lg:block">Trường THPT Ôn Luyện</span>
     </div>
   </div>
 
-  <!-- 2. Navigation Links Slot -->
+  <!-- Menu khai MỘT lần trong TS, dùng chung desktop và mobile -->
   <div slot="navigation" class="flex items-center gap-1">
-    <ol-navbar-item [active]="true" label="Trang chủ" icon="home"></ol-navbar-item>
-
-    <ol-nav-dropdown label="Khóa học" icon="book-open">
-      <ol-dropdown-item icon="square-academic-cap">Luyện thi THPT Quốc Gia</ol-dropdown-item>
-      <ol-dropdown-item icon="globe">Luyện thi IELTS & TOEIC</ol-dropdown-item>
-      <ol-dropdown-item icon="bookmark">Chương trình THCS & Vào 10</ol-dropdown-item>
-    </ol-nav-dropdown>
-
-    <ol-navbar-item label="Ngân hàng đề"></ol-navbar-item>
-
-    <ol-navbar-item>
-      <span>Nhà trường</span>
-      <ol-badge color="brand" size="xs" shape="pill">Mới</ol-badge>
-    </ol-navbar-item>
-  </div>
-
-  <!-- 3. Actions Slot (Notification + User Dropdown) -->
-  <div slot="actions" class="flex items-center gap-3">
-    <button type="button" class="relative p-2 text-body-subtle hover:text-heading rounded-md hover:bg-neutral-tertiary">
-      <ol-icon name="bell" size="sm"></ol-icon>
-      <span class="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-2xs font-bold text-white">3</span>
-    </button>
-
-    <ol-nav-dropdown [alignRight]="true">
-      <div slot="trigger" class="flex items-center gap-2 cursor-pointer p-1 rounded-md hover:bg-neutral-tertiary">
-        <ol-avatar text="HL" size="sm"></ol-avatar>
-        <div class="hidden sm:block text-left">
-          <div class="text-xs font-bold text-heading">Hoàng Long</div>
-          <div class="text-2xs text-body-subtle">Giáo viên Toán</div>
-        </div>
-        <ol-icon name="chevron-down" size="xs" class="text-fg-disabled"></ol-icon>
-      </div>
-
-      <div class="px-4 py-2.5 border-b border-default">
-        <div class="text-xs font-semibold text-heading">Hoàng Long</div>
-        <div class="text-xs text-body-subtle">long.nh@onluyen.vn</div>
-      </div>
-      <ol-dropdown-item icon="user">Hồ sơ cá nhân</ol-dropdown-item>
-      <ol-dropdown-item icon="cog">Cài đặt tài khoản</ol-dropdown-item>
-      <ol-dropdown-item icon="credit-card">Gói cước Pro</ol-dropdown-item>
-      <div class="border-t border-default my-1"></div>
-      <ol-dropdown-item [danger]="true" icon="logout">Đăng xuất</ol-dropdown-item>
-    </ol-nav-dropdown>
-  </div>
-
-  <!-- 4. Mobile Drawer Content -->
-  <div slot="mobile-user" class="flex items-center gap-3 pb-3 border-b border-default">
-    <ol-avatar text="HL" size="base"></ol-avatar>
-    <div>
-      <div class="text-sm font-semibold text-heading">Hoàng Long</div>
-      <div class="text-xs text-body-subtle">long.nh@onluyen.vn (Giáo viên)</div>
-    </div>
-  </div>
-
-  <div slot="mobile-links" class="bg-neutral-secondary/60 rounded-md border border-default/60 p-3 space-y-2">
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-      <span>Trang chủ</span>
-    </button>
-
-    <!-- Collapsible Course Item -->
-    <div>
-      <button
-        type="button"
-        (click)="toggleMobileCourses()"
-        class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer"
-      >
-        <span>Khóa học trực tuyến</span>
-        <ol-icon
-          name="chevron-down"
-          size="xs"
-          class="text-body-subtle transition-transform duration-200"
-          [class.rotate-180]="isMobileCoursesExpanded()"
-        ></ol-icon>
-      </button>
-
-      @if (isMobileCoursesExpanded()) {
-        <div class="mt-1.5 ml-2 pl-3 border-l-2 border-brand/40 space-y-1.5 py-1">
-          <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-            <ol-icon name="square-academic-cap" size="xs" class="text-fg-brand"></ol-icon>
-            <span>Luyện thi THPT Quốc Gia</span>
-          </button>
-          <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-            <ol-icon name="globe" size="xs" class="text-fg-brand"></ol-icon>
-            <span>Luyện thi IELTS & TOEIC</span>
-          </button>
-          <button type="button" class="w-full flex items-center gap-2 py-1 text-xs font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-            <ol-icon name="bookmark" size="xs" class="text-fg-brand"></ol-icon>
-            <span>Chương trình THCS & Vào 10</span>
-          </button>
-        </div>
+    @for (item of menu; track item.id) {
+      @if (item.children) {
+        <ol-nav-dropdown [label]="item.label" [icon]="item.icon" [active]="isActive(item)">
+          @for (child of item.children; track child.id) {
+            <ol-dropdown-item [icon]="child.icon" [active]="page() === child.id" (click)="go(child.id)">
+              {{ child.label }}
+            </ol-dropdown-item>
+          }
+        </ol-nav-dropdown>
+      } @else {
+        <ol-navbar-item [label]="item.label" [icon]="item.icon" [active]="isActive(item)" (click)="go(item.id)" />
       }
-    </div>
-
-    <button type="button" class="w-full flex items-center justify-between pb-2 border-b border-default/80 text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-      <span>Ngân hàng đề thi</span>
-    </button>
-
-    <button type="button" class="w-full flex items-center justify-between text-sm font-medium text-body hover:text-fg-brand text-left cursor-pointer">
-      <span>Nhà trường & Tổ bộ môn</span>
-    </button>
+    }
   </div>
 
-  <div slot="mobile-actions" class="flex items-center gap-3">
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-neutral-secondary border border-default text-body hover:bg-neutral-tertiary">
-      Đăng nhập
+  <div slot="actions" class="flex items-center gap-1 @lg:gap-2">
+    <!-- Năm học / thông báo / sáng-tối: khung hẹp thì vào menu gập (hidden @lg:...) -->
+    <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+      <button slot="trigger" type="button" aria-haspopup="true" class="…">
+        Năm học: <b>{{ year() }}</b> <ol-icon name="chevron-down" size="xs" />
+      </button>
+      @for (y of years; track y) {
+        <ol-dropdown-item icon="solar:calendar-linear" [active]="y === year()" (click)="year.set(y)">
+          Năm học {{ y }}
+        </ol-dropdown-item>
+      }
+    </ol-nav-dropdown>
+
+    <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+      <button slot="trigger" type="button" aria-haspopup="true" [attr.aria-label]="'Thông báo, ' + unread() + ' chưa đọc'" class="…">
+        <ol-icon name="solar:bell-linear" size="sm" />
+      </button>
+      <!-- danh sách thông báo, "Đánh dấu đã đọc hết", "Xem tất cả" -->
+    </ol-nav-dropdown>
+
+    <button type="button" class="hidden @lg:inline-flex …" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
+      <ol-icon [name]="dark() ? 'solar:sun-2-linear' : 'solar:moon-linear'" size="sm" />
     </button>
-    <button type="button" class="flex-1 py-2 px-3 text-sm font-semibold rounded-md bg-brand text-white hover:bg-brand shadow-xs">
-      Nâng cấp PRO
-    </button>
+
+    <!-- Tài khoản: LUÔN trên thanh -->
+    <ol-nav-dropdown [alignRight]="true">
+      <button slot="trigger" type="button" aria-haspopup="true" aria-label="Tài khoản của tôi" class="…">
+        <ol-icon name="solar:user-circle-linear" [size]="24" />
+      </button>
+      <ol-dropdown-item icon="solar:user-linear">Hồ sơ cá nhân</ol-dropdown-item>
+      <ol-dropdown-item icon="solar:lock-password-linear">Đổi mật khẩu</ol-dropdown-item>
+      <ol-dropdown-item icon="solar:settings-linear">Cài đặt tài khoản</ol-dropdown-item>
+      <ol-dropdown-item icon="solar:question-circle-linear">Trợ giúp &amp; hướng dẫn</ol-dropdown-item>
+      <div class="border-t border-default"></div>
+      <ol-dropdown-item [danger]="true" icon="solar:logout-2-linear">Đăng xuất</ol-dropdown-item>
+    </ol-nav-dropdown>
   </div>
+
+  <!-- Menu gập: cùng mảng menu, nhóm có children bung/thu tại chỗ -->
+  <nav slot="mobile-links" aria-label="Phân hệ" class="flex flex-col gap-1">
+    @for (item of menu; track item.id) { … }
+  </nav>
+  <div slot="mobile-actions" class="@lg:hidden">
+    <ol-select label="Năm học" size="sm" [options]="yearOptions" [value]="year()" (valueChange)="year.set($event)" />
+  </div>
+  <div slot="mobile-footer"> <!-- Đăng xuất --> </div>
 </ol-navbar>`;
 
-  readonly standardNavbarTs = `import { Component, signal } from '@angular/core';
-import { 
-  OlNavbar, 
-  OlNavbarItem, 
-  OlNavDropdown, 
-  OlDropdownItem, 
-  OlAvatar, 
-  OlBadge, 
-  OlIcon 
+  readonly standardNavbarTs = `import { Component, computed, signal } from '@angular/core';
+import {
+  OlAvatar, OlDropdownItem, OlIcon, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect, SelectOption,
 } from '@edmicro/olkit';
 
-@Component({
-  selector: 'app-navbar-standard',
-  standalone: true,
-  imports: [
-    OlNavbar,
-    OlNavbarItem,
-    OlNavDropdown,
-    OlDropdownItem,
-    OlAvatar,
-    OlBadge,
-    OlIcon
-  ],
-  templateUrl: './navbar-standard.component.html'
-})
-export class NavbarStandardComponent {
-  readonly searchResult = signal<string>('');
-  readonly isMobileCoursesExpanded = signal<boolean>(false);
+interface MenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  children?: { id: string; label: string; icon: string }[];
+}
 
-  handleSearch(query: string): void {
-    console.log('Từ khóa tìm kiếm:', query);
-    this.searchResult.set(query);
+@Component({
+  selector: 'app-lms-navbar',
+  standalone: true,
+  imports: [OlAvatar, OlDropdownItem, OlIcon, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect],
+  templateUrl: './lms-navbar.component.html',
+})
+export class LmsNavbarComponent {
+  readonly menu: MenuItem[] = [
+    { id: 'overview', label: 'Tổng quan', icon: 'solar:home-2-linear' },
+    { id: 'attendance', label: 'Điểm danh', icon: 'solar:clipboard-check-linear' },
+    { id: 'emulation', label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear' },
+    {
+      id: 'classes', label: 'Lớp học', icon: 'solar:users-group-rounded-linear',
+      children: [
+        { id: 'class-10a1', label: 'Lớp 10A1 — Chủ nhiệm', icon: 'solar:medal-ribbon-star-linear' },
+        { id: 'class-all', label: 'Tất cả lớp dạy', icon: 'solar:checklist-minimalistic-linear' },
+      ],
+    },
+    {
+      id: 'reports', label: 'Báo cáo', icon: 'solar:chart-2-linear',
+      children: [
+        { id: 'report-learning', label: 'Kết quả học tập', icon: 'solar:graph-up-linear' },
+        { id: 'report-attendance', label: 'Chuyên cần', icon: 'solar:calendar-linear' },
+      ],
+    },
+  ];
+
+  readonly page = signal('emulation');
+  readonly menuCollapsed = signal(true);
+
+  /** Mục cấp một sáng khi chính nó, hoặc một mục con của nó, đang mở. */
+  isActive(item: MenuItem): boolean {
+    return item.id === this.page() || !!item.children?.some((c) => c.id === this.page());
   }
 
-  toggleMobileCourses(): void {
-    this.isMobileCoursesExpanded.update((v) => !v);
+  /** Chọn trang thì đóng menu gập — ứng dụng thật gọi router.navigate ở đây. */
+  go(id: string): void {
+    this.page.set(id);
+    this.menuCollapsed.set(true);
+  }
+
+  readonly years = ['2026-2027', '2025-2026', '2024-2025'];
+  readonly yearOptions: SelectOption[] = this.years.map((y) => ({ label: y, value: y }));
+  readonly year = signal('2026-2027');
+
+  readonly dark = signal(false);
+  toggleTheme(): void {
+    this.dark.update((v) => !v);
+    document.documentElement.classList.toggle('dark', this.dark());
   }
 }`;
 
@@ -781,6 +973,20 @@ export class NavbarFloatingComponent {}`;
   ];
 
   readonly navDropdownApiProperties: DocApiProperty[] = [
+    {
+      name: 'columns',
+      type: 'input<1 | 2 | 3 | 4>',
+      default: '1',
+      description:
+        'Số cột của panel. 1 là menu thường; từ 2 là mega-menu. Dưới breakpoint md LUÔN về một cột — hai cột trên màn 390px là mỗi cột 150px, chữ vỡ dòng giữa từ.',
+    },
+    {
+      name: 'fullWidth',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Panel trải hết chiều ngang thay vì bám mép nút. Mega-menu nhiều cột mà bám mép nút thì nửa panel tràn ra ngoài màn khi nút nằm bên phải.',
+    },
     {
       name: 'label',
       type: 'input<string>',

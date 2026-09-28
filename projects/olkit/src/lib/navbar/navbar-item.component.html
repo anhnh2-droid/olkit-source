@@ -48,7 +48,17 @@
     <ng-container [ngTemplateOutlet]="itemContent" />
   </a>
 } @else {
-  <a [class]="itemClasses()" [attr.aria-disabled]="disabled()">
+  <!--
+    Không liên kết thì là NÚT, không phải `<a>` trần. `<a>` không `href` không
+    nhận Tab và Enter không kích hoạt được: mục dùng để đổi tab tại chỗ (không
+    điều hướng) thì bàn phím không bấm được (đo /navbar 2026-09-28).
+  -->
+  <button
+    type="button"
+    [class]="itemClasses()"
+    [disabled]="disabled()"
+    [attr.aria-current]="active() ? 'page' : null"
+  >
     <ng-container [ngTemplateOutlet]="itemContent" />
-  </a>
+  </button>
 }

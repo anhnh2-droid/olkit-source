@@ -52,6 +52,8 @@ const BO_QUA = {
   StepState: 'trạng thái suy từ chỉ số bước, không nhận từ ngoài',
   OlDateRangePickerVariant: "'joined' dựng bằng @if trong template con",
   OlGalleryRatio: "'auto' cố ý KHÔNG đặt class aspect-* nào — khối co theo ảnh, khác ba ratio kia",
+  FileRejectReason:
+    'dữ liệu thư viện PHÁT RA trong (rejected) cho nơi gọi đọc — validateFiles() gán, không nhận vào để phân nhánh',
 };
 
 function duyet(thuMuc, ra = []) {
