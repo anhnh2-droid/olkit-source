@@ -19,6 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { BANG_INTERFACE } = require('./ban-do-trang-docs');
 
 const GOC = path.join(__dirname, '..');
 const LIB = path.join(GOC, 'projects/olkit/src/lib');
@@ -197,10 +198,22 @@ for (const d of fs.readdirSync(DOCS, { withFileTypes: true })) {
   // và lọt lưới — đúng ca thử phá đã bắt được. Lọc bằng "có ít nhất một chuỗi
   // nháy đơn", rồi so tập hợp.
   const re = /\{\s*name:\s*'(\w+)',\s*type:\s*"([^"]*'[^"]*)"/g;
+  // Bảng mô tả TRƯỜNG CỦA INTERFACE (khai ở BANG_INTERFACE) không phải input
+  // của component nào. Không bỏ qua thì dòng `color` của `SegmentedOption` bị
+  // so với `ol-toggle.color` cùng trang và bị đòi liệt kê orange/green/red.
+  const laBangInterface = (viTri) => {
+    let chon = null;
+    for (const b of bang) if (b.tu < viTri) chon = b;
+    if (!chon) return false;
+    return ['ApiProperties', 'Properties', 'ApiProps', 'Api', 'Props', ''].some((hau) =>
+      BANG_INTERFACE.has(chon.ten + hau),
+    );
+  };
   for (const m of ts.matchAll(re)) {
     const [, ten, kieu] = m;
     const docs = new Set([...kieu.matchAll(/'([^']+)'/g)].map((x) => x[1]));
     if (!docs.size) continue;
+    if (laBangInterface(m.index)) continue;
     const theoTen = selCuaBang(m.index);
     const thuTu = theoTen ? [theoTen] : dung;
     for (const sel of thuTu) {
