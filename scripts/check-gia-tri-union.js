@@ -54,6 +54,8 @@ const BO_QUA = {
   OlGalleryRatio: "'auto' cố ý KHÔNG đặt class aspect-* nào — khối co theo ảnh, khác ba ratio kia",
   FileRejectReason:
     'dữ liệu thư viện PHÁT RA trong (rejected) cho nơi gọi đọc — validateFiles() gán, không nhận vào để phân nhánh',
+  NavbarDensity:
+    'ghi thẳng ra [data-density] của <nav> cho CSS group-data-[density=…] đọc — duyệt qua mảng DENSITIES, không phân nhánh',
 };
 
 function duyet(thuMuc, ra = []) {

@@ -184,7 +184,7 @@ onToggle(dangMo: boolean): void {
     { label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear', active: false },
     { label: 'Lớp học', icon: 'solar:users-group-rounded-linear', active: false },
   ];
-  readonly collapseAtCode = `<!-- Giữ menu trên thanh tới 768px; từ 768px tới 1248px chỉ hiện icon -->
+  readonly collapseAtCode = `<!-- Giữ menu trên thanh tới 768px; chật thì tự co full → medium → text → chỉ icon -->
 <ol-navbar collapseAt="md" [compactItems]="true">
   <ol-navbar-item icon="solar:home-2-linear" [active]="true">Tổng quan</ol-navbar-item>
   <ol-navbar-item icon="solar:clipboard-check-linear">Điểm danh</ol-navbar-item>
@@ -953,7 +953,7 @@ export class NavbarFloatingComponent {}`;
       type: 'input<boolean>',
       default: 'false',
       description:
-        'Từ mốc gập tới 1248px, mục có icon chỉ hiện icon (chữ vẫn đọc được bằng bộ đọc màn hình, rê chuột thấy tên). Dùng kèm collapseAt="md" hoặc "lg".',
+        'Thanh ĐO chỗ trống thật và tự co 4 nấc thay vì gập menu: full → medium (gốc có data-condensed — nơi gọi ẩn phần phụ bằng group-data-[condensed]/navbar:hidden) → text (bỏ icon đầu mục) → compact (chỉ icon; chữ vẫn đọc được bằng bộ đọc màn hình, rê chuột thấy tên). Nấc hiện tại ở data-density của thẻ nav. Dùng kèm collapseAt="md" hoặc "lg".',
     },
     {
       name: 'searchPlaceholder',

@@ -136,8 +136,9 @@
       <div class="min-h-100 rounded-md bg-neutral-secondary p-3">
         <!--
           collapseAt="md": menu còn trên thanh tới khi thanh hẹp dưới 768px.
-          compactItems: từ 768px tới 1248px mục chỉ còn icon (rê chuột thấy
-          tên), vì 5 mục đủ chữ + nhóm nút bên phải cần ~1183px.
+          compactItems: thanh ĐO chỗ trống và tự co 4 nấc — full → medium (bỏ
+          dòng tên trường, chữ "Năm học:" nhờ group-data-[condensed]) → text
+          (bỏ icon đầu mục) → compact (chỉ icon). Mọi mục luôn cùng một kiểu.
         -->
         <ol-navbar
           [sticky]="false"
@@ -155,7 +156,9 @@
             </div>
             <div class="min-w-0 leading-tight">
               <span class="block truncate text-sm font-bold text-heading">Ôn Luyện</span>
-              <span class="hidden truncate text-2xs font-medium text-body-subtle @[78rem]:block">
+              <span
+                class="hidden truncate text-2xs font-medium text-body-subtle @lg:block group-data-[condensed]/navbar:hidden"
+              >
                 Trường THPT Ôn Luyện
               </span>
             </div>
@@ -201,8 +204,8 @@
                 [attr.aria-label]="'Năm học ' + selectedSchoolYear()"
                 class="inline-flex h-9 items-center gap-2 rounded-md border border-default bg-neutral-primary px-3 text-sm whitespace-nowrap text-heading transition-colors hover:bg-neutral-secondary focus-visible:ring-2 focus-visible:ring-brand-subtle focus-visible:outline-hidden"
               >
-                <!-- Khung vừa: bỏ chữ "Năm học:", nút gọn còn mỗi số năm. -->
-                <span class="hidden text-body-subtle @[78rem]:inline">Năm học:</span>
+                <!-- Thanh chật (data-condensed): bỏ chữ "Năm học:", còn mỗi số năm. -->
+                <span class="text-body-subtle group-data-[condensed]/navbar:hidden">Năm học:</span>
                 <span class="font-semibold">{{ selectedSchoolYear() }}</span>
                 <ol-icon name="chevron-down" size="xs" class="text-body-subtle" />
               </button>
@@ -458,8 +461,8 @@
 
     <!-- Ví dụ 1b: mốc gập menu -->
     <app-doc-example
-      title="1b. Mốc gập menu — collapseAt md · lg · xl và compactItems"
-      description="Thanh hẹp hơn mốc thì mục menu gập vào ☰: md = 768px, lg = 1024px, xl = 1248px (mặc định). Mốc tính theo bề rộng THANH, không theo màn hình — thanh nằm cạnh sidebar thì hẹp hơn màn. compactItems: từ mốc gập tới 1248px, mục có icon chỉ còn icon (rê chuột thấy tên, bộ đọc màn hình vẫn đọc) để menu vừa thanh hẹp. Chọn bề rộng khung để so ba mốc."
+      title="1b. Mốc gập menu — collapseAt md · lg · xl"
+      description="Thanh hẹp hơn mốc thì mục menu gập vào ☰: md = 768px, lg = 1024px, xl = 1248px (mặc định). Mốc tính theo bề rộng THANH, không theo màn hình — thanh nằm cạnh sidebar thì hẹp hơn màn. Chọn bề rộng khung để so ba mốc. Menu nhiều mục (ví dụ 1) thì thêm compactItems: thanh đo chỗ trống thật và tự co full → medium → text → compact thay vì gập."
       [htmlCode]="collapseAtCode"
       [tsCode]="collapseAtTs"
     >

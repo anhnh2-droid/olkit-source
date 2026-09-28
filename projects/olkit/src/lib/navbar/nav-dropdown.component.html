@@ -12,7 +12,12 @@
         aria-haspopup="true"
       >
         @if (icon()) {
-          <ol-icon [name]="icon()!" size="sm" class="shrink-0"></ol-icon>
+          <ol-icon
+            [name]="icon()!"
+            size="sm"
+            class="shrink-0"
+            [class.ol-nav-icon]="!!label()"
+          ></ol-icon>
         }
         <span class="whitespace-nowrap" [class.ol-nav-label]="!!icon()">{{ label() }}</span>
         <ol-icon

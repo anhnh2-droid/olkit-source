@@ -75,11 +75,39 @@ const BREAKPOINT_CLASSES: Record<
 };
 
 /**
- * `compactItems`: dưới 78rem mục CÓ ICON chỉ còn icon — chữ thành `sr-only`
- * (bộ đọc màn hình vẫn đọc, rê chuột có `title`). Mục chỉ có chữ không bị ảnh
- * hưởng: `ol-navbar-item`/`ol-nav-dropdown` chỉ gắn `ol-nav-label` khi có icon.
+ * Ba nấc hiển thị khi `compactItems` bật — thanh ĐO chỗ trống thật và chọn nấc
+ * đầy đủ nhất còn vừa, ghi vào `data-density` trên gốc `<nav>`:
+ *
+ * - `full`    — đủ hết.
+ * - `medium`  — vẫn ĐỦ CHỮ và icon menu; bỏ phần PHỤ của nơi gọi.
+ * - `text`    — đủ chữ, bỏ icon đầu mục (−24px mỗi mục).
+ * - `compact` — mục có icon chỉ còn icon (chữ `sr-only`, có `title`).
+ *
+ * Từ `medium` trở xuống gốc có thêm `data-condensed`: nơi gọi ẩn phần phụ
+ * (dòng phụ dưới logo, nhãn "Năm học:"…) bằng MỘT class
+ * `group-data-[condensed]/navbar:hidden`, không phải liệt kê từng nấc.
+ *
+ * Bản trước đổi sang icon ở mốc CỨNG 78rem: thanh 1180px chỉ thiếu 3px là vừa
+ * đủ chữ mà vẫn thành icon, để trống một khoảng lớn giữa menu và nút (báo
+ * 2026-09-28 kèm ảnh).
  */
-const COMPACT_LABELS = '[&_.ol-nav-label]:sr-only @[78rem]:[&_.ol-nav-label]:not-sr-only';
+export type NavbarDensity = 'full' | 'medium' | 'text' | 'compact';
+const DENSITIES: NavbarDensity[] = ['full', 'medium', 'text', 'compact'];
+
+/**
+ * `ol-nav-icon` / `ol-nav-label` do `ol-navbar-item`, `ol-nav-dropdown` gắn.
+ * Nhãn chỉ mang `ol-nav-label` khi mục có icon — mục chỉ có chữ không bao giờ
+ * mất chữ. Icon chỉ bị ẩn khi NGAY SAU nó có nhãn không rỗng (`:has(~ …)`) —
+ * mục chỉ có icon không bao giờ mất icon, và chữ viết bằng nội dung chiếu vào
+ * (không qua input `label`) cũng được tính.
+ *
+ * `hidden!` (important) cho icon: `ol-icon` khai `:host { display: inline-flex }`
+ * trong CSS component — CSS ngoài layer luôn thắng `@layer utilities` bất kể độ
+ * ưu tiên selector, nên `hidden` thường im lặng không có tác dụng (đo
+ * 2026-09-28: luật có sinh, selector khớp, icon vẫn `display: flex`).
+ */
+const COMPACT_LABELS =
+  'group-data-[density=text]/navbar:[&_.ol-nav-icon:has(~.ol-nav-label:not(:empty))]:hidden! group-data-[density=compact]/navbar:[&_.ol-nav-label]:sr-only';
 
 @Component({
   selector: 'ol-navbar',
@@ -106,8 +134,8 @@ export class OlNavbar {
   /** Thanh hẹp hơn mốc này thì mục menu gập vào ☰. Xem `NavbarCollapseAt`. */
   readonly collapseAt = input<NavbarCollapseAt>('xl');
   /**
-   * Từ mốc gập tới 78rem, mục có icon chỉ hiện icon để menu vừa thanh hẹp.
-   * Chỉ có tác dụng khi `collapseAt` là `md`/`lg`.
+   * Tự co theo chỗ trống thật (`full` → `medium` → `compact`, xem
+   * `NavbarDensity`) thay vì gập menu. Thường đi kèm `collapseAt="md"`/`"lg"`.
    */
   readonly compactItems = input<boolean>(false);
 
@@ -132,6 +160,7 @@ export class OlNavbar {
     afterNextRender(() => {
       this.detectMobileSlots();
       this.observeStackHeight();
+      this.observeDensity();
     });
   }
 
@@ -147,6 +176,52 @@ export class OlNavbar {
     const observer = new ResizeObserver(update);
     observer.observe(wrap);
     this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private observeDensity(): void {
+    const root = this.elementRef.nativeElement as HTMLElement;
+    const row = this.navWrap()?.nativeElement.parentElement;
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => this.updateDensity());
+    // Quan sát cả từng khối trong hàng: đổi năm học, đổi mục đang chọn (chữ
+    // đậm hơn) làm nội dung rộng ra mà khung không đổi.
+    observer.observe(root);
+    for (const child of Array.from(row.children)) observer.observe(child);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+    this.updateDensity();
+  }
+
+  /**
+   * Thử từ nấc đầy đủ nhất xuống, dừng ở nấc đầu tiên vừa hàng. Đặt thuộc tính
+   * rồi đọc kích thước NGAY (ép trình duyệt tính lại) nên không nháy khung nào
+   * — trạng thái cuối được gán trước khi vẽ.
+   *
+   * Đo bằng `scrollWidth`: logo có `min-w-0 truncate`, bị ép co thì
+   * `offsetWidth` nhỏ đi và phép đo báo "vừa" sai.
+   */
+  updateDensity(): void {
+    const nav = (this.elementRef.nativeElement as HTMLElement).querySelector('nav');
+    const wrap = this.navWrap()?.nativeElement;
+    const row = wrap?.parentElement;
+    if (!nav || !wrap || !row) return;
+    const inline = getComputedStyle(wrap).display !== 'none' && !this.isStacked();
+    const apply = (density: NavbarDensity) => {
+      nav.dataset['density'] = density;
+      nav.toggleAttribute('data-condensed', density !== 'full');
+    };
+    if (!this.compactItems() || !inline) return apply('full');
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const fits = () => {
+      const kids = Array.from(row.children).filter(
+        (el) => getComputedStyle(el).display !== 'none',
+      ) as HTMLElement[];
+      const need = kids.reduce((sum, el) => sum + Math.max(el.offsetWidth, el.scrollWidth), 0);
+      return need + gap * (kids.length - 1) <= row.clientWidth + 0.5;
+    };
+    for (const density of DENSITIES) {
+      apply(density);
+      if (fits()) return;
+    }
   }
 
   private isStacked(): boolean {
@@ -215,7 +290,9 @@ export class OlNavbar {
      * còn ~1265px — đặt 80rem là màn 1280px mất bố cục desktop vốn đang có.
      */
     const classes = [
-      '@container w-full bg-neutral-primary transition-colors duration-200 z-sticky',
+      // `group/navbar`: nội dung slot đọc `data-density` bằng
+      // `group-data-[density=…]/navbar:…` để ẩn phần phụ khi chật.
+      '@container group/navbar w-full bg-neutral-primary transition-colors duration-200 z-sticky',
     ];
     if (this.sticky()) {
       classes.push('sticky top-0');
@@ -240,6 +317,8 @@ export class OlNavbar {
     this.detectMobileSlots();
     this.isCollapsed.update((v) => !v);
     this.onToggleMobileMenu.emit(!this.isCollapsed());
+    // Xếp dọc / thôi xếp dọc đổi cách đo — chờ Angular vẽ xong rồi đo lại.
+    requestAnimationFrame(() => this.updateDensity());
   }
 
   handleSearchSubmit(): void {
