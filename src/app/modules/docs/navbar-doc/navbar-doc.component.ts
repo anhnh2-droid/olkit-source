@@ -24,6 +24,21 @@ import {
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
 
+/** Một mục menu thanh trên LMS — có `children` thì là menu thả xuống. */
+interface LmsMenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  children?: { id: string; label: string; icon: string }[];
+}
+
+interface LmsNotification {
+  id: string;
+  title: string;
+  time: string;
+  unread: boolean;
+}
+
 @Component({
   selector: 'app-navbar-doc',
   standalone: true,
@@ -100,14 +115,68 @@ onToggle(dangMo: boolean): void {
 }`;
 
   // ── Ví dụ 1: thanh trên LMS ─────────────────────────────────────────
-  readonly lmsTabs = [
+  //
+  // Menu khai MỘT lần, dùng chung cho thanh desktop và menu gập mobile — hai
+  // bản chép tay là mời chúng lệch nhau (mục thêm ở desktop quên thêm mobile).
+
+  readonly lmsMenu: LmsMenuItem[] = [
+    { id: 'overview', label: 'Tổng quan', icon: 'solar:home-2-linear' },
     { id: 'attendance', label: 'Điểm danh', icon: 'solar:clipboard-check-linear' },
     { id: 'emulation', label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear' },
-  ] as const;
-  readonly activeLmsTab = signal<(typeof this.lmsTabs)[number]['id']>('emulation');
-  readonly activeLmsTabLabel = computed(
-    () => this.lmsTabs.find((t) => t.id === this.activeLmsTab())?.label ?? '',
-  );
+    {
+      id: 'classes',
+      label: 'Lớp học',
+      icon: 'solar:users-group-rounded-linear',
+      children: [
+        { id: 'class-10a1', label: 'Lớp 10A1 — Chủ nhiệm', icon: 'solar:medal-ribbon-star-linear' },
+        { id: 'class-10a2', label: 'Lớp 10A2', icon: 'solar:users-group-rounded-linear' },
+        { id: 'class-11b1', label: 'Lớp 11B1', icon: 'solar:users-group-rounded-linear' },
+        { id: 'class-all', label: 'Tất cả lớp dạy', icon: 'solar:checklist-minimalistic-linear' },
+      ],
+    },
+    {
+      id: 'reports',
+      label: 'Báo cáo',
+      icon: 'solar:chart-2-linear',
+      children: [
+        { id: 'report-learning', label: 'Kết quả học tập', icon: 'solar:graph-up-linear' },
+        { id: 'report-attendance', label: 'Chuyên cần', icon: 'solar:calendar-linear' },
+        { id: 'report-emulation', label: 'Thi đua theo tuần', icon: 'solar:cup-star-linear' },
+      ],
+    },
+  ];
+
+  /** Trang đang mở — id của mục cấp một HOẶC mục con. */
+  readonly lmsPage = signal<string>('emulation');
+
+  /** Mục cấp một đang sáng: chính nó, hoặc cha của mục con đang mở. */
+  isLmsActive(item: LmsMenuItem): boolean {
+    const page = this.lmsPage();
+    return item.id === page || !!item.children?.some((c) => c.id === page);
+  }
+
+  readonly lmsPageLabel = computed(() => {
+    for (const item of this.lmsMenu) {
+      if (item.id === this.lmsPage()) return item.label;
+      const child = item.children?.find((c) => c.id === this.lmsPage());
+      if (child) return `${item.label} › ${child.label}`;
+    }
+    return '';
+  });
+
+  /** Menu gập (mobile): mở/đóng — đóng lại ngay khi chọn một trang. */
+  readonly lmsMenuCollapsed = signal<boolean>(true);
+  /** Nhóm đang bung trong menu gập. Mặc định bung nhóm chứa trang đang mở. */
+  readonly lmsExpanded = signal<string | null>(null);
+
+  goLms(id: string): void {
+    this.lmsPage.set(id);
+    this.lmsMenuCollapsed.set(true);
+  }
+
+  toggleLmsGroup(id: string): void {
+    this.lmsExpanded.update((cur) => (cur === id ? null : id));
+  }
 
   readonly schoolYears = ['2026-2027', '2025-2026', '2024-2025'];
   readonly schoolYearOptions: SelectOption[] = this.schoolYears.map((y) => ({
@@ -123,13 +192,51 @@ onToggle(dangMo: boolean): void {
    */
   readonly darkPreview = signal<boolean>(false);
 
-  /** Mục tab trong menu gập — gộp một chuỗi vì đang chọn đổi cả nền lẫn chữ. */
+  readonly lmsNotifications = signal<LmsNotification[]>([
+    {
+      id: 'n1',
+      title: 'Lớp 10A1 còn 5 học sinh chưa điểm danh hôm nay',
+      time: '5 phút trước',
+      unread: true,
+    },
+    {
+      id: 'n2',
+      title: 'Tổ chuyên môn Toán gửi kế hoạch tuần 6',
+      time: '1 giờ trước',
+      unread: true,
+    },
+    {
+      id: 'n3',
+      title: 'Sổ thi đua tuần 5 đã được ban giám hiệu duyệt',
+      time: 'Hôm qua',
+      unread: true,
+    },
+    {
+      id: 'n4',
+      title: 'Nhắc lịch họp hội đồng sư phạm thứ Sáu',
+      time: '2 ngày trước',
+      unread: false,
+    },
+  ]);
+  readonly lmsUnread = computed(() => this.lmsNotifications().filter((n) => n.unread).length);
+
+  markLmsRead(id: string): void {
+    this.lmsNotifications.update((list) =>
+      list.map((n) => (n.id === id ? { ...n, unread: false } : n)),
+    );
+  }
+
+  markAllLmsRead(): void {
+    this.lmsNotifications.update((list) => list.map((n) => ({ ...n, unread: false })));
+  }
+
+  /** Mục trong menu gập — gộp một chuỗi vì đang chọn đổi cả nền lẫn chữ. */
   mobileTabClass(active: boolean): string {
     const base =
-      'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium transition-colors';
+      'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm transition-colors';
     return active
-      ? `${base} bg-brand-soft text-fg-brand`
-      : `${base} text-body hover:bg-neutral-secondary hover:text-heading`;
+      ? `${base} bg-brand-soft font-semibold text-fg-brand`
+      : `${base} font-medium text-body hover:bg-neutral-secondary hover:text-heading`;
   }
 
   /** Ví dụ "Tìm kiếm toàn cục" — chuỗi `(onSearch)` bắn ra gần nhất. */
@@ -177,115 +284,141 @@ export class SearchNavbarComponent {
   }
 
   // 1. Standard Navbar Code
-  readonly standardNavbarCode = `<ol-navbar [sticky]="false" [bordered]="true">
-  <!-- Logo + tên trường: min-w-0 + truncate để màn hẹp tên co lại, không đè nút phải -->
+  readonly standardNavbarCode = `<!-- Bố cục đổi theo bề rộng THANH (container query), không theo màn hình -->
+<ol-navbar [sticky]="true" [(isCollapsed)]="menuCollapsed">
   <div slot="brand" class="flex min-w-0 items-center gap-2.5">
-    <div class="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-sm font-bold text-fg-white">
-      ÔL
-    </div>
+    <div class="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-sm font-bold text-fg-white">ÔL</div>
     <div class="min-w-0 leading-tight">
       <span class="block truncate text-sm font-bold text-heading">Ôn Luyện</span>
-      <span class="hidden truncate text-2xs font-medium text-body-subtle sm:block">Trường THPT Ôn Luyện</span>
+      <span class="hidden truncate text-2xs text-body-subtle @lg:block">Trường THPT Ôn Luyện</span>
     </div>
   </div>
 
-  <!-- Phân hệ dạng tab: không liên kết thì ol-navbar-item là <button>, Tab/Enter dùng được -->
+  <!-- Menu khai MỘT lần trong TS, dùng chung desktop và mobile -->
   <div slot="navigation" class="flex items-center gap-1">
-    @for (tab of tabs; track tab.id) {
-      <ol-navbar-item
-        [label]="tab.label"
-        [icon]="tab.icon"
-        [active]="activeTab() === tab.id"
-        (click)="activeTab.set(tab.id)"
-      />
+    @for (item of menu; track item.id) {
+      @if (item.children) {
+        <ol-nav-dropdown [label]="item.label" [icon]="item.icon" [active]="isActive(item)">
+          @for (child of item.children; track child.id) {
+            <ol-dropdown-item [icon]="child.icon" [active]="page() === child.id" (click)="go(child.id)">
+              {{ child.label }}
+            </ol-dropdown-item>
+          }
+        </ol-nav-dropdown>
+      } @else {
+        <ol-navbar-item [label]="item.label" [icon]="item.icon" [active]="isActive(item)" (click)="go(item.id)" />
+      }
     }
   </div>
 
-  <div slot="actions" class="flex items-center gap-1.5 sm:gap-2">
-    <!-- Năm học: dưới 640px chuyển vào menu gập -->
-    <ol-nav-dropdown [alignRight]="true" class="hidden sm:block">
-      <button slot="trigger" type="button" aria-haspopup="true"
-        class="inline-flex h-9 items-center gap-2 rounded-md border border-default bg-neutral-primary px-3 text-sm text-heading hover:bg-neutral-secondary">
-        <span class="text-body-subtle">Năm học:</span>
-        <span class="font-semibold">{{ schoolYear() }}</span>
-        <ol-icon name="chevron-down" size="xs" class="text-body-subtle" />
+  <div slot="actions" class="flex items-center gap-1 @lg:gap-2">
+    <!-- Năm học / thông báo / sáng-tối: khung hẹp thì vào menu gập (hidden @lg:...) -->
+    <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+      <button slot="trigger" type="button" aria-haspopup="true" class="…">
+        Năm học: <b>{{ year() }}</b> <ol-icon name="chevron-down" size="xs" />
       </button>
-      @for (year of schoolYears; track year) {
-        <ol-dropdown-item icon="solar:calendar-linear" [active]="year === schoolYear()" (click)="schoolYear.set(year)">
-          Năm học {{ year }}
+      @for (y of years; track y) {
+        <ol-dropdown-item icon="solar:calendar-linear" [active]="y === year()" (click)="year.set(y)">
+          Năm học {{ y }}
         </ol-dropdown-item>
       }
     </ol-nav-dropdown>
 
-    <button type="button"
-      [attr.aria-label]="dark() ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'"
-      [attr.aria-pressed]="dark()"
-      (click)="toggleTheme()"
-      class="inline-flex size-9 items-center justify-center rounded-md text-body-subtle hover:bg-neutral-secondary hover:text-heading">
+    <ol-nav-dropdown [alignRight]="true" class="hidden @lg:block">
+      <button slot="trigger" type="button" aria-haspopup="true" [attr.aria-label]="'Thông báo, ' + unread() + ' chưa đọc'" class="…">
+        <ol-icon name="solar:bell-linear" size="sm" />
+      </button>
+      <!-- danh sách thông báo, "Đánh dấu đã đọc hết", "Xem tất cả" -->
+    </ol-nav-dropdown>
+
+    <button type="button" class="hidden @lg:inline-flex …" [attr.aria-pressed]="dark()" (click)="toggleTheme()">
       <ol-icon [name]="dark() ? 'solar:sun-2-linear' : 'solar:moon-linear'" size="sm" />
     </button>
 
+    <!-- Tài khoản: LUÔN trên thanh -->
     <ol-nav-dropdown [alignRight]="true">
-      <button slot="trigger" type="button" aria-haspopup="true" aria-label="Tài khoản của tôi"
-        class="inline-flex size-9 items-center justify-center rounded-full text-heading hover:bg-neutral-secondary">
+      <button slot="trigger" type="button" aria-haspopup="true" aria-label="Tài khoản của tôi" class="…">
         <ol-icon name="solar:user-circle-linear" [size]="24" />
       </button>
       <ol-dropdown-item icon="solar:user-linear">Hồ sơ cá nhân</ol-dropdown-item>
+      <ol-dropdown-item icon="solar:lock-password-linear">Đổi mật khẩu</ol-dropdown-item>
       <ol-dropdown-item icon="solar:settings-linear">Cài đặt tài khoản</ol-dropdown-item>
+      <ol-dropdown-item icon="solar:question-circle-linear">Trợ giúp &amp; hướng dẫn</ol-dropdown-item>
+      <div class="border-t border-default"></div>
       <ol-dropdown-item [danger]="true" icon="solar:logout-2-linear">Đăng xuất</ol-dropdown-item>
     </ol-nav-dropdown>
   </div>
 
-  <!-- Menu gập (dưới 1280px) -->
-  <div slot="mobile-links" class="flex flex-col gap-1">
-    @for (tab of tabs; track tab.id) {
-      <button type="button" (click)="activeTab.set(tab.id)"
-        [attr.aria-current]="activeTab() === tab.id ? 'page' : null"
-        class="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium"
-        [class]="activeTab() === tab.id ? 'bg-brand-soft text-fg-brand' : 'text-body hover:bg-neutral-secondary'">
-        <ol-icon [name]="tab.icon" size="sm" /> {{ tab.label }}
-      </button>
-    }
+  <!-- Menu gập: cùng mảng menu, nhóm có children bung/thu tại chỗ -->
+  <nav slot="mobile-links" aria-label="Phân hệ" class="flex flex-col gap-1">
+    @for (item of menu; track item.id) { … }
+  </nav>
+  <div slot="mobile-actions" class="@lg:hidden">
+    <ol-select label="Năm học" size="sm" [options]="yearOptions" [value]="year()" (valueChange)="year.set($event)" />
   </div>
-  <div slot="mobile-actions" class="sm:hidden">
-    <ol-select label="Năm học" size="sm" [options]="schoolYearOptions" [value]="schoolYear()"
-      [searchable]="false" [clearable]="false" (valueChange)="schoolYear.set($event)" />
-  </div>
+  <div slot="mobile-footer"> <!-- Đăng xuất --> </div>
 </ol-navbar>`;
 
-  readonly standardNavbarTs = `import { Component, signal } from '@angular/core';
+  readonly standardNavbarTs = `import { Component, computed, signal } from '@angular/core';
 import {
-  OlNavbar,
-  OlNavbarItem,
-  OlNavDropdown,
-  OlDropdownItem,
-  OlIcon,
-  OlSelect,
-  SelectOption,
+  OlAvatar, OlDropdownItem, OlIcon, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect, SelectOption,
 } from '@edmicro/olkit';
+
+interface MenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  children?: { id: string; label: string; icon: string }[];
+}
 
 @Component({
   selector: 'app-lms-navbar',
   standalone: true,
-  imports: [OlNavbar, OlNavbarItem, OlNavDropdown, OlDropdownItem, OlIcon, OlSelect],
+  imports: [OlAvatar, OlDropdownItem, OlIcon, OlNavbar, OlNavbarItem, OlNavDropdown, OlSelect],
   templateUrl: './lms-navbar.component.html',
 })
 export class LmsNavbarComponent {
-  readonly tabs = [
+  readonly menu: MenuItem[] = [
+    { id: 'overview', label: 'Tổng quan', icon: 'solar:home-2-linear' },
     { id: 'attendance', label: 'Điểm danh', icon: 'solar:clipboard-check-linear' },
     { id: 'emulation', label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear' },
+    {
+      id: 'classes', label: 'Lớp học', icon: 'solar:users-group-rounded-linear',
+      children: [
+        { id: 'class-10a1', label: 'Lớp 10A1 — Chủ nhiệm', icon: 'solar:medal-ribbon-star-linear' },
+        { id: 'class-all', label: 'Tất cả lớp dạy', icon: 'solar:checklist-minimalistic-linear' },
+      ],
+    },
+    {
+      id: 'reports', label: 'Báo cáo', icon: 'solar:chart-2-linear',
+      children: [
+        { id: 'report-learning', label: 'Kết quả học tập', icon: 'solar:graph-up-linear' },
+        { id: 'report-attendance', label: 'Chuyên cần', icon: 'solar:calendar-linear' },
+      ],
+    },
   ];
-  readonly activeTab = signal('emulation');
 
-  readonly schoolYears = ['2026-2027', '2025-2026', '2024-2025'];
-  readonly schoolYearOptions: SelectOption[] = this.schoolYears.map((y) => ({ label: y, value: y }));
-  readonly schoolYear = signal('2026-2027');
+  readonly page = signal('emulation');
+  readonly menuCollapsed = signal(true);
+
+  /** Mục cấp một sáng khi chính nó, hoặc một mục con của nó, đang mở. */
+  isActive(item: MenuItem): boolean {
+    return item.id === this.page() || !!item.children?.some((c) => c.id === this.page());
+  }
+
+  /** Chọn trang thì đóng menu gập — ứng dụng thật gọi router.navigate ở đây. */
+  go(id: string): void {
+    this.page.set(id);
+    this.menuCollapsed.set(true);
+  }
+
+  readonly years = ['2026-2027', '2025-2026', '2024-2025'];
+  readonly yearOptions: SelectOption[] = this.years.map((y) => ({ label: y, value: y }));
+  readonly year = signal('2026-2027');
 
   readonly dark = signal(false);
-
   toggleTheme(): void {
     this.dark.update((v) => !v);
-    // Ứng dụng thật: bật/tắt class .dark ở <html> qua service giao diện của app.
     document.documentElement.classList.toggle('dark', this.dark());
   }
 }`;
