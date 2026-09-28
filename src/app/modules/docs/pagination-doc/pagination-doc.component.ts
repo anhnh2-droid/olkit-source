@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
 import { CommonModule } from '@angular/common';
-import { OlPagination, OlIcon } from '@edmicro/olkit';
+import { OlPagination, OlIcon, PaginationType } from '@edmicro/olkit';
 import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
@@ -80,8 +80,8 @@ export class PaginationDocComponent {
   (pageChange)="page.set($event)"
 />
 
-<!-- Ba cờ LOẠI TRỪ nhau: bật cả ba thì chỉ showQuickJumper sống. -->
-<ol-pagination [total]="47" [(pageIndex)]="page" [showSizeChanger]="true" />
+<!-- showInfo / showQuickJumper LOẠI TRỪ nhau; withDropdown cộng thêm vào kiểu nào cũng được. -->
+<ol-pagination [total]="47" [(pageIndex)]="page" [(pageSize)]="size" [showInfo]="true" [withDropdown]="true" />
 <ol-pagination [total]="47" [(pageIndex)]="page" [showQuickJumper]="true" />`;
 
   readonly wiredTs = `readonly page = signal(1);
@@ -122,6 +122,7 @@ readonly pagedStudents = computed(() => {
     { name: 'pageSize', type: 'number', value: 10, default: 10, min: 1, max: 100 },
     { name: 'showText', type: 'boolean', value: true, default: true },
     { name: 'showInfo', type: 'boolean', value: false, default: false },
+    { name: 'withDropdown', type: 'boolean', value: false, default: false },
     { name: 'showSizeChanger', type: 'boolean', value: false, default: false },
     { name: 'currentPage', type: 'number', value: 1, default: 1, min: 1, max: 20 },
     { name: 'showQuickJumper', type: 'boolean', value: false, default: false },
@@ -164,7 +165,7 @@ readonly pagedStudents = computed(() => {
     'text-buttons': 'Nút chữ Trước/Sau',
     'two-buttons': 'Đúng hai nút, không có số',
     'buttons-helper': 'Hai nút kèm dòng chú thích',
-    'with-dropdown': 'Số trang + menu chọn cỡ trang',
+    'with-dropdown': 'Bí danh: text-buttons + withDropdown',
     'with-input': 'Ô nhập số trang',
     'simple-input': 'Ô nhập gọn, không có dãy số',
   };
@@ -177,6 +178,9 @@ readonly pagedStudents = computed(() => {
   readonly page5 = signal<number>(1);
   readonly page6 = signal<number>(1);
   readonly page7 = signal<number>(3);
+  readonly page7Size = signal<number>(10);
+  /** Ví dụ 7: cùng cờ withDropdown trên bốn type khác nhau. */
+  readonly withDropdownTypes: PaginationType[] = ['default', 'arrows', 'two-buttons', 'with-input'];
   readonly page8 = signal<number>(3);
   readonly page9 = signal<number>(20);
 
@@ -320,14 +324,21 @@ export class ButtonsHelperExampleComponent {
 }`;
 
   // 7. Type = With dropdown
-  readonly typeWithDropdownCode = `<!-- Type = With dropdown (Figma #1149:81895) -->
+  readonly typeWithDropdownCode = `<!-- withDropdown: ô chọn cỡ trang, gắn vào type nào cũng được -->
+<ol-pagination type="default" [withDropdown]="true" [total]="990" [(pageSize)]="pageSize" [(pageIndex)]="pageIndex" />
+<ol-pagination type="arrows" [withDropdown]="true" [total]="990" [(pageSize)]="pageSize" [(pageIndex)]="pageIndex" />
+<ol-pagination type="two-buttons" [withDropdown]="true" [total]="990" [(pageSize)]="pageSize" [(pageIndex)]="pageIndex" />
 <ol-pagination
-  type="with-dropdown"
+  type="with-input"
+  [withDropdown]="true"
   [total]="990"
-  [pageSize]="10"
   [pageSizeOptions]="[10, 20, 50, 100]"
+  [(pageSize)]="pageSize"
   [(pageIndex)]="pageIndex"
-/>`;
+/>
+
+<!-- Tương thích ngược: type="with-dropdown" ≡ type="text-buttons" + [withDropdown]="true" -->
+<ol-pagination type="with-dropdown" [total]="990" [(pageIndex)]="pageIndex" />`;
 
   readonly typeWithDropdownTs = `import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -341,6 +352,7 @@ import { OlPagination } from '@edmicro/olkit';
 })
 export class WithDropdownExampleComponent {
   readonly pageIndex = signal<number>(3);
+  readonly pageSize = signal<number>(10);
 }`;
 
   // 8. Type = With input
@@ -461,10 +473,18 @@ export class SimpleInputExampleComponent {
       description: 'Hiện ô thông tin "của N trang" bên cạnh nhóm nút.',
     },
     {
+      name: 'withDropdown',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Thêm ô chọn số dòng mỗi trang vào BẤT KỲ type nào. Danh sách lấy từ `pageSizeOptions`; đổi thì cập nhật `pageSize`, về trang 1 và phát `(pageChange)`.',
+    },
+    {
       name: 'showSizeChanger',
       type: 'input<boolean>',
       default: 'false',
-      description: 'Hiện dropdown chọn số bản ghi mỗi trang, lấy danh sách từ `pageSizeOptions`.',
+      description:
+        '@deprecated — dùng `withDropdown`. Bí danh: bật là thêm ô chọn cỡ trang; không đặt `type` thì chọn bố cục text-buttons như trước.',
     },
     {
       name: 'showQuickJumper',

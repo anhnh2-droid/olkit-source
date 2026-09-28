@@ -31,6 +31,7 @@
     [showText]="$any(pgState()['showText'])"
     [showInfo]="$any(pgState()['showInfo'])"
     [showSizeChanger]="$any(pgState()['showSizeChanger'])"
+    [withDropdown]="$any(pgState()['withDropdown'])"
   />
 </app-doc-playground>
 
@@ -170,21 +171,35 @@
     </div>
   </app-doc-example>
 
-  <!-- Ví dụ 7: Type = With dropdown -->
+  <!-- Ví dụ 7: withDropdown — cờ riêng, gắn vào mọi type -->
   <app-doc-example
-    title="7. Type: With dropdown (Kèm Bộ Chọn Số Lượng Mỗi Trang)"
-    description="Thanh phân trang đi kèm menu thả xuống tùy chọn '10 mỗi trang' (Figma #1149:81895)."
+    title="7. withDropdown — thêm ô chọn số dòng mỗi trang vào MỌI type"
+    description="Ô '10 mỗi trang' (Figma #1149:81895) nay là cờ riêng [withDropdown], không còn là một type: đặt type nào cũng thêm được. Đổi cỡ trang thì pageSize cập nhật, về trang 1 và phát (pageChange). type='with-dropdown' vẫn dùng được — nó là bí danh của text-buttons + withDropdown."
     [htmlCode]="typeWithDropdownCode"
     [tsCode]="typeWithDropdownTs"
   >
-    <div class="p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
-      <ol-pagination
-        type="with-dropdown"
-        [total]="990"
-        [pageSize]="10"
-        [pageSizeOptions]="[10, 20, 50, 100]"
-        [(pageIndex)]="page7"
-      />
+    <div class="space-y-5 p-6 bg-neutral-primary rounded-lg border border-default overflow-x-auto">
+      @for (t of withDropdownTypes; track t) {
+        <div>
+          <p class="mb-2 font-mono text-xs text-body-subtle">
+            type="{{ t }}" [withDropdown]="true"
+          </p>
+          <ol-pagination
+            [type]="t"
+            [withDropdown]="true"
+            [total]="990"
+            [(pageSize)]="page7Size"
+            [pageSizeOptions]="[10, 20, 50, 100]"
+            [(pageIndex)]="page7"
+          />
+        </div>
+      }
+      <p class="text-xs text-body-subtle">
+        Chung một cỡ trang: đang
+        <span class="font-mono font-semibold text-fg-brand">{{ page7Size() }}</span> dòng mỗi trang,
+        trang <span class="font-mono font-semibold text-fg-brand">{{ page7() }}</span
+        >.
+      </p>
     </div>
   </app-doc-example>
 
@@ -216,7 +231,7 @@
 <!-- Phân trang đầy đủ: sự kiện + ba cờ hiển thị -->
 <app-doc-example
   title="Phân trang nối bảng dữ liệu — sự kiện và ba cờ hiển thị"
-  description="Một thanh phân trang không bắt (pageChange) thì vô dụng: bấm số trang mà bảng không đổi. Ba cờ showInfo / showSizeChanger / showQuickJumper LOẠI TRỪ nhau — mỗi cờ chọn một kiểu thanh khác nhau, bật cùng lúc thì chỉ cái ưu tiên cao nhất sống. Mỗi thanh giữ trang RIÊNG — dùng chung một signal thì thanh khởi tạo sau ghi đè giá trị của thanh trước, và bảng đứng yên dù nút trang đã sáng."
+  description="Một thanh phân trang không bắt (pageChange) thì vô dụng: bấm số trang mà bảng không đổi. showInfo / showQuickJumper LOẠI TRỪ nhau — mỗi cờ chọn một kiểu thanh, bật cùng lúc thì chỉ cái ưu tiên cao nhất sống. Riêng withDropdown CỘNG DỒN được với mọi kiểu. Mỗi thanh giữ trang RIÊNG — dùng chung một signal thì thanh khởi tạo sau ghi đè giá trị của thanh trước, và bảng đứng yên dù nút trang đã sáng."
   [htmlCode]="wiredHtml"
   [tsCode]="wiredTs"
 >
@@ -244,9 +259,10 @@
     </div>
 
     <!--
-      BA CỜ LOẠI TRỪ NHAU, không cộng dồn.
+      showInfo / showQuickJumper LOẠI TRỪ nhau, không cộng dồn. Riêng
+      `withDropdown` là cờ độc lập — cộng thêm vào kiểu nào cũng được.
 
-      `resolvedType` xét theo thứ tự `showQuickJumper` → `showSizeChanger` →
+      `effectiveType` xét theo thứ tự `showQuickJumper` → `showSizeChanger` →
       `showInfo` rồi trả về MỘT kiểu. Bật cả ba thì chỉ `with-input` sống, hai
       cái kia im lặng không có tác dụng — đo được: thanh chỉ còn "Đi tới trang
       / Đi", mất cả dãy số trang. Nên mỗi cờ một thanh riêng.
@@ -270,13 +286,14 @@
   <div class="mt-6 space-y-4 border-t border-default-subtle pt-4">
     <div>
       <p class="mb-2 text-xs font-semibold tracking-wider text-body-subtle uppercase">
-        showSizeChanger — đổi số dòng mỗi trang
+        withDropdown — đổi số dòng mỗi trang (cộng thêm vào showInfo)
       </p>
       <ol-pagination
         [total]="allStudents.length"
         [(pageIndex)]="sizeChangerPage"
         [(pageSize)]="wiredSize"
-        [showSizeChanger]="true"
+        [showInfo]="true"
+        [withDropdown]="true"
       />
     </div>
 
