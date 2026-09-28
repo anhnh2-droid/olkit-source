@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
+import { filesFromClipboard, pasteShortcutLabel } from './file-kind';
 
 /**
  * Vùng kéo–thả, theo Figma `ol-file-input-form` Type=Advanced (1149:48977):
@@ -31,11 +32,21 @@ import { OlIcon } from '../../icon/icon.component';
       (dragover)="onDragOver($event)"
       (dragleave)="onDragLeave($event)"
       (drop)="onDrop($event)"
+      (paste)="onPaste($event)"
     >
       <ol-icon [name]="icon()" [size]="24" class="text-fg-brand-strong" />
       <span class="text-sm text-body">{{ title() }}</span>
       @if (hint()) {
         <span class="text-xs font-medium text-heading">{{ hint() }}</span>
+      }
+      @if (pasteHint()) {
+        <span class="text-xs text-body-subtle">
+          hoặc dán
+          <kbd
+            class="rounded-xs border border-default bg-neutral-secondary px-1 font-sans text-2xs text-heading"
+            >{{ shortcut }}</kbd
+          >
+        </span>
       }
       @if (ctaLabel()) {
         <span
@@ -64,10 +75,14 @@ export class OlFileDropzone {
   /** Chiều cao tối thiểu — vùng trong khung có tiêu đề thấp hơn vùng đứng riêng. */
   readonly compact = input<boolean>(false);
   readonly describedBy = input<string>('');
+  /** Dòng "hoặc dán ⌘V / Ctrl+V". Tắt khi nơi gọi không nhận tệp dán. */
+  readonly pasteHint = input<boolean>(true);
+
+  protected readonly shortcut = pasteShortcutLabel();
 
   /** Bấm vào vùng (chuột hoặc bàn phím) — nơi gọi mở hộp chọn tệp. */
   readonly pick = output<void>();
-  /** Tệp thả vào vùng. CHƯA kiểm định dạng — việc của nơi gọi. */
+  /** Tệp thả hoặc DÁN vào vùng. CHƯA kiểm định dạng — việc của nơi gọi. */
   readonly filesDropped = output<File[]>();
 
   protected readonly dragging = signal(false);
@@ -102,6 +117,20 @@ export class OlFileDropzone {
     const to = event.relatedTarget as Node | null;
     if (to && (event.currentTarget as HTMLElement).contains(to)) return;
     this.dragging.set(false);
+  }
+
+  /**
+   * Dán khi tiêu điểm đang ở vùng. Có tệp thì nhận và `stopPropagation` — khung
+   * cha (`ol-file-upload`) cũng nghe `paste`, không chặn là nhận hai lần. Không
+   * có tệp (dán chữ) thì để yên cho trình duyệt.
+   */
+  protected onPaste(event: ClipboardEvent): void {
+    if (this.disabled()) return;
+    const files = filesFromClipboard(event.clipboardData);
+    if (!files.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.filesDropped.emit(files);
   }
 
   protected onDrop(event: DragEvent): void {

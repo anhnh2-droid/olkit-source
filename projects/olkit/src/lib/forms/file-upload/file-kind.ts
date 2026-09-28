@@ -225,3 +225,51 @@ export function toUploadFile(file: File): OlUploadFile {
     status: 'idle',
   };
 }
+
+/**
+ * Tệp trong một lần dán (Ctrl+V / ⌘V).
+ *
+ * Đọc cả `clipboardData.files` lẫn `items` loại `file`: Chrome đặt ảnh chụp
+ * màn hình ở cả hai, Safari có lúc chỉ ở `items`. Gộp theo đối tượng để không
+ * nhận một ảnh hai lần.
+ *
+ * Ảnh chụp màn hình dán vào LUÔN tên `image.png` — dán ba lần là ba tệp trùng
+ * tên, không phân biệt được trong danh sách. Đổi thành "Ảnh dán 14-32-05.png".
+ */
+export function filesFromClipboard(data: DataTransfer | null, now = new Date()): File[] {
+  if (!data) return [];
+  const found = new Set<File>(Array.from(data.files ?? []));
+  for (const item of Array.from(data.items ?? [])) {
+    if (item.kind !== 'file') continue;
+    const f = item.getAsFile();
+    if (f && ![...found].some((x) => x.name === f.name && x.size === f.size)) found.add(f);
+  }
+  const stamp = [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map((n) => String(n).padStart(2, '0'))
+    .join('-');
+  return [...found].map((f, i) => {
+    if (!/^image\.\w+$/i.test(f.name)) return f;
+    const ext = fileExtension(f.name) || 'png';
+    const suffix = found.size > 1 ? ` (${i + 1})` : '';
+    return new File([f], `Ảnh dán ${stamp}${suffix}.${ext}`, {
+      type: f.type,
+      lastModified: f.lastModified,
+    });
+  });
+}
+
+/** Phím tắt dán theo hệ điều hành — để gợi ý đúng chữ người dùng thấy trên bàn phím. */
+export function pasteShortcutLabel(
+  platform = typeof navigator === 'undefined' ? '' : navigator.platform,
+): string {
+  return /mac|iphone|ipad/i.test(platform) ? '⌘V' : 'Ctrl+V';
+}
+
+/** Đang gõ trong ô nhập chữ — dán ở đó là dán CHỮ, không được cướp. */
+export function isEditableTarget(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null;
+  if (!el || typeof el.closest !== 'function') return false;
+  if (el.isContentEditable) return true;
+  const field = el.closest('input, textarea, select');
+  return !!field && (field as HTMLInputElement).type !== 'file';
+}

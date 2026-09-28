@@ -169,9 +169,33 @@
   </div>
 </app-doc-example>
 
+<!-- Dán -->
+<app-doc-example
+  title="7. Dán tệp bằng Ctrl + V / ⌘ + V"
+  description="Chụp màn hình rồi dán thẳng vào — không phải lưu thành tệp trước. Khung này bật pasteFromPage: dán ở BẤT KỲ ĐÂU trên trang đều vào đây (trừ lúc đang gõ trong ô nhập). Các khung khác trên trang nhận tệp dán khi tiêu điểm ở trong khung (bấm hoặc Tab vào rồi dán). Ảnh chụp màn hình luôn tên image.png nên được đổi thành 'Ảnh dán giờ-phút-giây'. Dán chữ thì bỏ qua."
+  [htmlCode]="pasteHtml"
+>
+  <div class="max-w-xl space-y-3">
+    <ol-file-upload
+      title="Ảnh minh chứng"
+      mode="list"
+      accept="image/*"
+      [pasteFromPage]="true"
+      [(files)]="pastedFiles"
+    />
+    <ol-file-dropzone
+      [compact]="true"
+      [pasteHint]="false"
+      hint="Vùng này tắt dòng gợi ý dán (pasteHint = false) — dán khi tiêu điểm ở đây vẫn chạy."
+      (pick)="customPicker.click()"
+      (filesDropped)="onCustomFiles($event)"
+    />
+  </div>
+</app-doc-example>
+
 <!-- Tự dựng -->
 <app-doc-example
-  title="7. Tự dựng giao diện — chỉ mượn vùng kéo thả (ol-file-dropzone)"
+  title="8. Tự dựng giao diện — chỉ mượn vùng kéo thả (ol-file-dropzone)"
   description="Khi cần cách hiện tệp riêng (ví dụ lưới ảnh bài làm), dùng thẳng ol-file-dropzone: (pick) báo người dùng bấm vào vùng, (filesDropped) trả tệp thả vào — CHƯA kiểm, tự gọi validateFiles() nếu cần. compact cho vùng thấp hơn."
   [htmlCode]="customHtml"
   [tsCode]="customTs"
@@ -205,7 +229,7 @@
 
 <!-- 10 -->
 <app-doc-example
-  title="8. Kiểm định dạng, dung lượng và số lượng"
+  title="9. Kiểm định dạng, dung lượng và số lượng"
   description="Chỉ nhận PDF và Word, mỗi tệp tối đa 2 MB, tối đa 3 tệp. Thử kéo một ảnh, một tệp lớn, hoặc tệp thứ tư: tệp bị loại hiện câu lỗi dưới khung và phát (rejected). Đủ 3 tệp thì nút 'Tải lên' bị khoá."
   [htmlCode]="validationHtml"
 >
@@ -232,7 +256,7 @@
 
 <!-- 11 -->
 <app-doc-example
-  title="9. Trạng thái vùng kéo thả (Figma Success · Danger · Disabled)"
+  title="10. Trạng thái vùng kéo thả (Figma Success · Danger · Disabled)"
   description="Viền xanh khi đã nộp đủ, viền đỏ khi thiếu hoặc có tệp bị loại, mờ và khoá khi hết hạn nộp."
   [htmlCode]="stateHtml"
 >

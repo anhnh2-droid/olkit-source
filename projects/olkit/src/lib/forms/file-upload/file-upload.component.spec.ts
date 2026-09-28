@@ -17,6 +17,7 @@ const file = (name: string, size = 1000, type = '') =>
       [accept]="accept()"
       [maxSize]="maxSize()"
       [maxFiles]="maxFiles()"
+      [pasteFromPage]="pastePage()"
       [(files)]="files"
       (filesAdded)="added.push($event)"
       (rejected)="rejected.push($event)"
@@ -28,6 +29,7 @@ class Host {
   accept = signal('*');
   maxSize = signal(0);
   maxFiles = signal(0);
+  pastePage = signal(false);
   files = signal<OlUploadFile[]>([]);
   added: File[][] = [];
   rejected: FileRejection[][] = [];
@@ -138,6 +140,79 @@ describe('OlFileUpload', () => {
     host.upload().addFiles([file('bia-2.png', 10, 'image/png')]);
     render();
     expect(revoke).toHaveBeenCalledWith('blob:anh-1');
+  });
+
+  /** Sự kiện dán giả — jsdom không có ClipboardEvent.clipboardData thật. */
+  const paste = (target: EventTarget, files: File[]) => {
+    const ev = new Event('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, 'clipboardData', { value: { files, items: [] } });
+    target.dispatchEvent(ev);
+    return ev;
+  };
+
+  it('dán khi tiêu điểm ở nút đầu khung → nhận tệp', () => {
+    host.mode.set('multiple');
+    render();
+    const ev = paste(el.querySelector('ol-button button')!, [file('a.pdf')]);
+    render();
+    expect(host.files().map((f) => f.name)).toEqual(['a.pdf']);
+    expect(ev.defaultPrevented).toBe(true);
+  });
+
+  /** Vùng kéo thả nhận rồi stopPropagation — khung cha KHÔNG được nhận lần hai. */
+  it('dán vào vùng kéo thả chỉ nhận MỘT lần', () => {
+    host.mode.set('multiple');
+    render();
+    paste(el.querySelector('ol-file-dropzone button')!, [file('a.pdf')]);
+    render();
+    expect(host.files()).toHaveLength(1);
+  });
+
+  it('dán chữ (không tệp) → không chặn, không thêm gì', () => {
+    const ev = paste(el.querySelector('ol-button button')!, []);
+    expect(ev.defaultPrevented).toBe(false);
+    expect(host.files()).toHaveLength(0);
+  });
+
+  it('dán tệp sai định dạng vẫn qua kiểm như chọn tệp', () => {
+    host.accept.set('.pdf');
+    render();
+    paste(el.querySelector('ol-button button')!, [file('anh.png', 10, 'image/png')]);
+    render();
+    expect(host.files()).toHaveLength(0);
+    expect(host.rejected[0][0].reason).toBe('type');
+  });
+
+  it('pasteFromPage TẮT: dán ngoài khung không nhận', () => {
+    paste(document.body, [file('a.pdf')]);
+    expect(host.files()).toHaveLength(0);
+  });
+
+  it('pasteFromPage BẬT: dán ở đâu trên trang cũng nhận, trừ lúc gõ trong ô chữ', () => {
+    host.pastePage.set(true);
+    render();
+    paste(document.body, [file('a.pdf')]);
+    expect(host.files().map((f) => f.name)).toEqual(['a.pdf']);
+
+    const text = document.createElement('input');
+    document.body.appendChild(text);
+    paste(text, [file('b.pdf')]);
+    text.remove();
+    // Kiểm TÊN chứ không kiểm số lượng: chế độ một tệp thì tệp dán nhầm THAY
+    // tệp cũ, số lượng vẫn là 1 — bản đầu của ca này đã xanh trong khi lỗi.
+    expect(host.files().map((f) => f.name)).toEqual(['a.pdf']);
+  });
+
+  /** Khung A bật pasteFromPage, dán vào khung B: chỉ B nhận, A không nhận lần hai. */
+  it('pasteFromPage bỏ qua tệp đã có khung khác nhận (defaultPrevented)', () => {
+    host.pastePage.set(true);
+    render();
+    const other = document.createElement('div');
+    other.addEventListener('paste', (e) => e.preventDefault()); // giả khung B đã nhận
+    document.body.appendChild(other);
+    paste(other, [file('b.pdf')]);
+    other.remove();
+    expect(host.files()).toHaveLength(0);
   });
 
   it('ô input tệp là sr-only, không hidden — vẫn trong cây trợ năng', () => {

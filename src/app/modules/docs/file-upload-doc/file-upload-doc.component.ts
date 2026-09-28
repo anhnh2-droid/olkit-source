@@ -88,6 +88,7 @@ export class FileUploadDocComponent {
   readonly previewed = signal('');
   readonly removedLog = signal('');
   readonly coverFiles = signal<OlUploadFile[]>([]);
+  readonly pastedFiles = signal<OlUploadFile[]>([]);
 
   // ── 7. Danh sách có tiến trình ─────────────────────────────────────
   readonly listFiles = signal<OlUploadFile[]>([]);
@@ -312,6 +313,21 @@ onFiles(files: File[]): void {
   const { accepted, rejected } = validateFiles(files, { accept: 'image/*', maxSize: 10 * 1024 * 1024 });
 }`;
 
+  readonly pasteHtml = `<!-- Dán khi tiêu điểm ở trong khung: mặc định, không cần cấu hình -->
+<ol-file-upload title="Ảnh minh chứng" mode="list" accept="image/*" [(files)]="files" />
+
+<!-- Dán ở BẤT KỲ ĐÂU trên trang — chỉ bật khi màn có MỘT khung tải -->
+<ol-file-upload
+  title="Ảnh minh chứng"
+  mode="list"
+  accept="image/*"
+  [pasteFromPage]="true"
+  [(files)]="files"
+/>
+
+<!-- Tắt dòng gợi ý "hoặc dán ⌘V" khi tự dựng bằng vùng kéo thả -->
+<ol-file-dropzone [pasteHint]="false" (filesDropped)="onFiles($event)" />`;
+
   readonly validationHtml = `<ol-file-upload
   title="Bài nộp"
   mode="multiple"
@@ -373,6 +389,13 @@ onFiles(files: File[]): void {
       description: 'Hiện nút 👁 trên từng tệp.',
     },
     { name: 'helperText', type: 'string', default: "''", description: 'Dòng gợi ý dưới khung.' },
+    {
+      name: 'pasteFromPage',
+      type: 'boolean',
+      default: 'false',
+      description:
+        'Nhận tệp dán (Ctrl+V / ⌘V) ở bất kỳ đâu trên trang, trừ lúc đang gõ trong ô nhập. Tắt: chỉ nhận khi tiêu điểm ở trong khung. Chỉ bật khi màn có MỘT khung.',
+    },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Khoá toàn bộ khung.' },
     {
       name: 'files',
@@ -477,6 +500,13 @@ onFiles(files: File[]): void {
       default: "''",
       description: 'Id phần tử mô tả (gợi ý, lỗi).',
     },
+    {
+      name: 'pasteHint',
+      type: 'boolean',
+      default: 'true',
+      description:
+        'Dòng "hoặc dán ⌘V / Ctrl+V" theo hệ điều hành. Dán khi tiêu điểm ở vùng luôn chạy.',
+    },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Khoá vùng.' },
   ];
 
@@ -485,7 +515,7 @@ onFiles(files: File[]): void {
     {
       name: 'filesDropped',
       type: 'File[]',
-      description: 'Tệp thả vào — CHƯA kiểm, việc của nơi gọi.',
+      description: 'Tệp thả hoặc DÁN vào — CHƯA kiểm, việc của nơi gọi.',
     },
   ];
 

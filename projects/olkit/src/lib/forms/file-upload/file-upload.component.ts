@@ -4,6 +4,7 @@ import {
   ElementRef,
   computed,
   effect,
+  inject,
   input,
   model,
   output,
@@ -18,6 +19,8 @@ import {
   FileRejection,
   OlUploadFile,
   formatFileSize,
+  filesFromClipboard,
+  isEditableTarget,
   toUploadFile,
   validateFiles,
 } from './file-kind';
@@ -50,7 +53,7 @@ let nextId = 0;
   standalone: true,
   imports: [OlButton, OlIcon, OlFileDropzone, OlFileItem],
   templateUrl: './file-upload.component.html',
-  host: { class: 'block w-full' },
+  host: { class: 'block w-full', '(paste)': 'onPaste($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OlFileUpload {
@@ -68,6 +71,12 @@ export class OlFileUpload {
   /** Hiện nút 👁 trên từng tệp. */
   readonly previewable = input<boolean>(false);
   readonly disabled = input<boolean>(false);
+  /**
+   * Nhận tệp dán (Ctrl+V / ⌘V) ở BẤT KỲ ĐÂU trên trang, không chỉ khi tiêu
+   * điểm ở trong khung. Chỉ bật khi màn có MỘT khung tải — hai khung cùng bật
+   * thì một lần dán vào cả hai. Đang gõ trong ô nhập chữ thì bỏ qua.
+   */
+  readonly pasteFromPage = input<boolean>(false);
   /** Dòng gợi ý dưới khung, ví dụ định dạng cho phép. */
   readonly helperText = input<string>('');
 
@@ -82,6 +91,7 @@ export class OlFileUpload {
   readonly rejected = output<FileRejection[]>();
 
   private readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly uid = `ol-file-upload-${nextId++}`;
   protected readonly errors = signal<string[]>([]);
 
@@ -117,6 +127,20 @@ export class OlFileUpload {
   protected readonly imageUrl = signal<string>('');
 
   constructor() {
+    effect((onCleanup) => {
+      if (!this.pasteFromPage() || typeof document === 'undefined') return;
+      const handler = (e: ClipboardEvent) => {
+        // Dán TRONG khung thì host đã xử lý (sự kiện nổi lên document sau).
+        if (this.host.nativeElement.contains(e.target as Node)) return;
+        // Một khung/ô tải KHÁC trên trang đã nhận tệp này — không nhận lần hai.
+        if (e.defaultPrevented) return;
+        if (isEditableTarget(e.target)) return;
+        this.onPaste(e);
+      };
+      document.addEventListener('paste', handler);
+      onCleanup(() => document.removeEventListener('paste', handler));
+    });
+
     effect((onCleanup) => {
       const first = this.mode() === 'image' ? this.files()[0] : undefined;
       if (!first) return this.imageUrl.set('');
@@ -159,6 +183,15 @@ export class OlFileUpload {
     // Một tệp: tệp mới THAY tệp cũ — đúng nghĩa nút "Thay đổi".
     this.files.set(single ? added : [...this.files(), ...added]);
     this.filesAdded.emit(accepted);
+  }
+
+  /** Dán tệp khi tiêu điểm trong khung (nút, chip, dòng tệp). */
+  protected onPaste(event: ClipboardEvent): void {
+    if (this.disabled()) return;
+    const files = filesFromClipboard(event.clipboardData);
+    if (!files.length) return;
+    event.preventDefault();
+    this.addFiles(files);
   }
 
   /** Thả thêm tệp vào vùng chip đã có tệp. */

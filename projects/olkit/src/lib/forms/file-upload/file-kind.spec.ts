@@ -3,8 +3,11 @@ import {
   FILE_KIND_META,
   detectFileKind,
   fileExtension,
+  filesFromClipboard,
   formatFileSize,
+  isEditableTarget,
   matchesAccept,
+  pasteShortcutLabel,
   toUploadFile,
   validateFiles,
 } from './file-kind';
@@ -107,6 +110,58 @@ describe('file-kind', () => {
 
   it('không luật → nhận hết', () => {
     expect(validateFiles([file('a.exe', 9_999_999)]).accepted).toHaveLength(1);
+  });
+
+  /** Giả DataTransfer — jsdom không có lớp DataTransfer. */
+  const clip = (files: File[], items: File[] = []) =>
+    ({
+      files,
+      items: items.map((f) => ({ kind: 'file', getAsFile: () => f })),
+    }) as unknown as DataTransfer;
+
+  it('dán: đổi "image.png" thành "Ảnh dán giờ-phút-giây", giữ tên tệp thật', () => {
+    const at = new Date(2026, 8, 28, 14, 32, 5);
+    const r = filesFromClipboard(
+      clip([file('image.png', 10, 'image/png'), file('bai-lam.pdf')]),
+      at,
+    );
+    expect(r.map((f) => f.name)).toEqual(['Ảnh dán 14-32-05 (1).png', 'bai-lam.pdf']);
+    expect(r[0].type).toBe('image/png');
+  });
+
+  it('dán: một ảnh không đánh số (1)', () => {
+    const at = new Date(2026, 8, 28, 9, 5, 0);
+    expect(filesFromClipboard(clip([file('image.png')]), at)[0].name).toBe('Ảnh dán 09-05-00.png');
+  });
+
+  /** Chrome đặt ảnh ở CẢ files lẫn items — không được nhận hai lần. */
+  it('dán: cùng tệp ở files và items chỉ tính một lần; chỉ ở items vẫn nhận', () => {
+    const a = file('a.pdf', 5);
+    expect(filesFromClipboard(clip([a], [a]))).toHaveLength(1);
+    expect(filesFromClipboard(clip([], [file('b.pdf')])).map((f) => f.name)).toEqual(['b.pdf']);
+  });
+
+  it('dán chữ (không tệp) hoặc không có clipboardData → rỗng', () => {
+    expect(filesFromClipboard(clip([]))).toEqual([]);
+    expect(filesFromClipboard(null)).toEqual([]);
+  });
+
+  it('phím tắt theo hệ điều hành', () => {
+    expect(pasteShortcutLabel('MacIntel')).toBe('⌘V');
+    expect(pasteShortcutLabel('Win32')).toBe('Ctrl+V');
+  });
+
+  it('ô nhập chữ là vùng soạn thảo; ô tệp và nút thì không', () => {
+    const make = (html: string) => {
+      const d = document.createElement('div');
+      d.innerHTML = html;
+      return d.firstElementChild!;
+    };
+    expect(isEditableTarget(make('<input type="text">'))).toBe(true);
+    expect(isEditableTarget(make('<textarea></textarea>'))).toBe(true);
+    expect(isEditableTarget(make('<input type="file">'))).toBe(false);
+    expect(isEditableTarget(make('<button>x</button>'))).toBe(false);
+    expect(isEditableTarget(null)).toBe(false);
   });
 
   it('toUploadFile gán id khác nhau cho hai tệp trùng tên', () => {

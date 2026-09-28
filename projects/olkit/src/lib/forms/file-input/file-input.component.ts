@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   computed,
+  inject,
   input,
   output,
   signal,
@@ -13,6 +14,7 @@ import { OlFileItem } from '../file-upload/file-item.component';
 import {
   FileRejection,
   OlUploadFile,
+  filesFromClipboard,
   formatFileSize,
   toUploadFile,
   validateFiles,
@@ -37,6 +39,7 @@ let nextFileInputId = 0;
     // `ol-autocomplete` phình 240 -> 268px khi gõ chữ vì cụm icon phải chèn
     // thêm nút xoá. Sửa từng cái là vá lẻ, nên chốt cho cả họ.
     class: 'block w-full',
+    '(paste)': 'onPaste($event)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -96,6 +99,7 @@ export class OlFileInput {
   readonly rejected = output<FileRejection[]>();
 
   private readonly dropInput = viewChild<ElementRef<HTMLInputElement>>('dropInput');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly zoneState = computed(() => (this.errors().length ? 'error' : this.state()));
 
@@ -140,6 +144,30 @@ export class OlFileInput {
         : accepted.map(toUploadFile),
     );
     this.filesChanged.emit(next);
+  }
+
+  /** Dán tệp (Ctrl+V / ⌘V) khi tiêu điểm ở ô hoặc vùng kéo thả. */
+  protected onPaste(event: ClipboardEvent): void {
+    if (this.disabled()) return;
+    const files = filesFromClipboard(event.clipboardData);
+    if (!files.length) return;
+    event.preventDefault();
+    this.receive(files);
+    this.syncNativeInput();
+  }
+
+  /**
+   * Ô thường (không dropzone) hiện tên tệp bằng CHÍNH `<input type="file">` —
+   * nhận tệp dán mà không gán vào nó thì ô vẫn ghi "Chưa chọn tệp" dù đã nhận.
+   * `DataTransfer` là cách duy nhất gán `files` cho ô tệp.
+   */
+  private syncNativeInput(): void {
+    if (this.dropzone() || typeof DataTransfer === 'undefined') return;
+    const el = this.host.nativeElement.querySelector<HTMLInputElement>('input[type=file]');
+    if (!el) return;
+    const dt = new DataTransfer();
+    for (const f of this.selectedFiles()) dt.items.add(f);
+    el.files = dt.files;
   }
 
   protected removeItem(item: OlUploadFile): void {
