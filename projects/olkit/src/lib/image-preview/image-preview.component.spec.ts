@@ -173,4 +173,101 @@ describe('OlImagePreview', () => {
     await t.stable();
     expect(thumbs(t.el)).toHaveLength(0);
   });
+
+  // ── Phóng / thu ─────────────────────────────────────────────────────
+  // Toán điểm-cố-định đã test từng px ở image-zoom.spec.ts. Ở đây kiểm việc
+  // NỐI: bấm/nút/phím có đổi mức phóng, về gốc khi cần. jsdom không có layout
+  // (kích thước 0) nên offset luôn bị kẹp về 0 — chỉ so `scale(...)`.
+  const openAt = async (index = 1) => {
+    const t = await mount();
+    t.host.index.set(index);
+    t.host.open.set(true);
+    await t.stable();
+    const main = () => t.dialog()!.querySelector<HTMLImageElement>('img')!;
+    const scale = () => /scale\(([\d.]+)\)/.exec(main().style.transform)?.[1];
+    return { ...t, main, scale };
+  };
+
+  it('đối chứng: mở ra ở cỡ gốc 100%', async () => {
+    const t = await openAt();
+    expect(t.scale()).toBe('1');
+    expect(t.el.textContent).toContain('100%');
+    expect(t.main().classList).toContain('cursor-zoom-in');
+  });
+
+  it('bấm ảnh phóng 2×, bấm lần nữa về cỡ gốc; bấm ảnh KHÔNG đóng trình xem', async () => {
+    const t = await openAt();
+    t.main().click();
+    await t.stable();
+    expect(t.scale()).toBe('2');
+    expect(t.el.textContent).toContain('200%');
+    expect(t.main().classList).toContain('cursor-grab');
+    t.main().click();
+    await t.stable();
+    expect(t.scale()).toBe('1');
+    expect(t.host.open()).toBe(true);
+  });
+
+  it('nút + / − đổi mức phóng, kẹp trong 100%–400% và khoá nút ở hai đầu', async () => {
+    const t = await openAt();
+    expect(t.btn('Thu nhỏ').disabled).toBe(true);
+    t.btn('Phóng to').click();
+    await t.stable();
+    expect(t.scale()).toBe('1.5');
+    for (let i = 0; i < 5; i++) t.btn('Phóng to').click();
+    await t.stable();
+    expect(t.scale()).toBe('4');
+    expect(t.btn('Phóng to').disabled).toBe(true);
+    t.btn('Về cỡ gốc').click();
+    await t.stable();
+    expect(t.scale()).toBe('1');
+  });
+
+  it('phím + − 0', async () => {
+    const t = await openAt();
+    await t.key('+');
+    expect(t.scale()).toBe('1.5');
+    await t.key('=');
+    expect(t.scale()).toBe('2.25');
+    await t.key('-');
+    expect(t.scale()).toBe('1.5');
+    await t.key('0');
+    expect(t.scale()).toBe('1');
+  });
+
+  it('cuộn chuột lên phóng to, cuộn xuống thu nhỏ', async () => {
+    const t = await openAt();
+    t.main().dispatchEvent(
+      new WheelEvent('wheel', { deltaY: -200, bubbles: true, cancelable: true }),
+    );
+    await t.stable();
+    expect(Number(t.scale())).toBeGreaterThan(1);
+    t.main().dispatchEvent(
+      new WheelEvent('wheel', { deltaY: 2000, bubbles: true, cancelable: true }),
+    );
+    await t.stable();
+    expect(t.scale()).toBe('1');
+  });
+
+  it('chuyển sang ảnh khác thì về cỡ gốc', async () => {
+    const t = await openAt();
+    t.main().click();
+    await t.stable();
+    expect(t.scale()).toBe('2');
+    t.btn('Ảnh sau').click();
+    await t.stable();
+    expect(t.src()).toBe('/c.png');
+    expect(t.scale()).toBe('1');
+  });
+
+  it('bàn phím: ảnh nhận Tab, Enter phóng 2× rồi về, Space cũng vậy', async () => {
+    const t = await openAt();
+    expect(t.main().tabIndex).toBe(0);
+    t.main().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await t.stable();
+    expect(t.scale()).toBe('2');
+    t.main().dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    await t.stable();
+    expect(t.scale()).toBe('1');
+  });
 });

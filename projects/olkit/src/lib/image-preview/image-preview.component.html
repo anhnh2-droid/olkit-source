@@ -3,17 +3,48 @@
     #panel
     role="dialog"
     aria-modal="true"
+    tabindex="-1"
     [attr.aria-label]="'Xem ảnh ' + (current() + 1) + ' / ' + count()"
-    class="fixed inset-0 z-modal flex flex-col bg-overlay-backdrop backdrop-blur-xs"
+    class="fixed inset-0 z-modal flex flex-col bg-overlay-backdrop backdrop-blur-xs outline-hidden"
     (keydown)="onKeydown($event)"
   >
-    <!-- Thanh trên: số thứ tự + đóng. -->
+    <!-- Thanh trên: số thứ tự · phóng/thu · đóng. -->
     <div class="flex items-center justify-between gap-3 px-4 py-3 text-fg-white">
       <span class="text-sm font-medium tabular-nums" aria-live="polite">
         @if (count() > 1) {
           {{ current() + 1 }} / {{ count() }}
         }
       </span>
+      <div
+        class="ms-auto flex items-center gap-1 rounded-full bg-neutral-primary p-1 text-heading shadow-lg"
+      >
+        <button
+          type="button"
+          aria-label="Thu nhỏ"
+          class="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-40"
+          [disabled]="!canZoomOut()"
+          (click)="zoomOut()"
+        >
+          <ol-icon name="lucide:zoom-out" size="sm" />
+        </button>
+        <button
+          type="button"
+          aria-label="Về cỡ gốc"
+          class="min-w-12 rounded-full px-1 text-center text-xs font-semibold tabular-nums transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          (click)="resetZoom()"
+        >
+          {{ zoomPercent() }}%
+        </button>
+        <button
+          type="button"
+          aria-label="Phóng to"
+          class="inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle disabled:cursor-not-allowed disabled:opacity-40"
+          [disabled]="!canZoomIn()"
+          (click)="zoomIn()"
+        >
+          <ol-icon name="lucide:zoom-in" size="sm" />
+        </button>
+      </div>
       <button
         type="button"
         data-ol-dismiss
@@ -25,15 +56,33 @@
       </button>
     </div>
 
-    <!-- Ảnh: vừa khung, không cắt (object-contain). Bấm nền tối quanh ảnh để đóng. -->
+    <!--
+      Ảnh: vừa khung, không cắt (object-contain). Bấm nền tối quanh ảnh để đóng.
+      `overflow-hidden`: ảnh phóng to không được tràn đè lên thanh trên và dải
+      ảnh nhỏ — đo 2026-09-28, ảnh 364% che nút "Phóng to", không bấm được.
+      `tabindex="-1"` ở khung ngoài: bấm vào ảnh (không focus được) thì tiêu
+      điểm ở lại trình xem, phím + − 0 ← → vẫn chạy.
+    -->
     <div
-      class="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4"
+      class="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pb-4"
       (click)="onBackdropClick($event)"
     >
       <img
+        #mainImage
         [src]="img.src"
         [alt]="img.alt || ''"
-        class="max-h-full max-w-full rounded-md object-contain shadow-xl"
+        [class]="imageClasses()"
+        [style]="imageStyle()"
+        draggable="false"
+        tabindex="0"
+        (click)="onImageClick($event)"
+        (keydown.enter)="toggleZoom(); $event.preventDefault()"
+        (keydown.space)="toggleZoom(); $event.preventDefault()"
+        (wheel)="onWheel($event)"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerUp($event)"
       />
 
       @if (count() > 1) {
