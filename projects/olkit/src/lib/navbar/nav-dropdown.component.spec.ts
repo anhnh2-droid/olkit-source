@@ -19,6 +19,35 @@ describe('OlNavDropdown', () => {
     return f;
   };
 
+  // So theo TỪNG class (classList), không chuỗi thô: `hover:bg-brand-softer`
+  // chứa chuỗi con `bg-brand-soft` — bản đầu của ca dưới báo sai vì thế.
+  describe('active — đang ở trang con của menu', () => {
+    const trigger = (f: ReturnType<typeof build>) =>
+      (f.nativeElement as HTMLElement).querySelector('button[aria-haspopup]') as HTMLButtonElement;
+
+    it('mặc định: không sáng, không aria-current', () => {
+      const t = trigger(build({ label: 'Lớp học' }));
+      expect([...t.classList]).toContain('text-body');
+      expect([...t.classList]).not.toContain('bg-brand-soft');
+      expect(t.getAttribute('aria-current')).toBeNull();
+    });
+
+    /** Cùng hình với ol-navbar-item active để thanh luôn chỉ ra phân hệ đang ở. */
+    it('active: nền brand nhạt, chữ brand đậm, aria-current=page', () => {
+      const t = trigger(build({ label: 'Lớp học', active: true }));
+      expect([...t.classList]).toContain('bg-brand-soft');
+      expect([...t.classList]).toContain('text-fg-brand');
+      expect([...t.classList]).toContain('font-semibold');
+      expect([...t.classList]).not.toContain('font-medium');
+      expect(t.getAttribute('aria-current')).toBe('page');
+    });
+
+    /** Bản cũ: focus:outline-none mà KHÔNG vòng thay thế — bàn phím không thấy mình ở đâu. */
+    it('có vòng tiêu điểm khi tới bằng bàn phím', () => {
+      expect([...trigger(build({ label: 'Lớp học' })).classList]).toContain('focus-visible:ring-2');
+    });
+  });
+
   it('toggle() mở rồi đóng', () => {
     const f = build();
     expect(f.componentInstance.isOpen()).toBe(false);

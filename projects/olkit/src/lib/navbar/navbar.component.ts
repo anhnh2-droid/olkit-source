@@ -39,7 +39,21 @@ export class OlNavbar {
   private readonly elementRef = inject(ElementRef);
 
   readonly navbarClasses = computed(() => {
-    const classes = ['w-full bg-neutral-primary transition-colors duration-200 z-sticky'];
+    /**
+     * `@container`: bố cục đổi theo bề rộng CHÍNH THANH, không theo màn hình.
+     *
+     * Thanh hay nằm trong khung hẹp hơn màn (cạnh sidebar, trong khung xem trước
+     * của docs). Bản trước dùng `xl:` theo MÀN HÌNH: đo /navbar 2026-09-28, màn
+     * 1440px khung chỉ 982px mà vẫn vẽ bố cục desktop — năm mục menu + năm học
+     * + ba nút cần ~1075px, chật và tràn.
+     *
+     * Ngưỡng giữ đúng số rem của breakpoint cũ (sm 40rem, md 48rem, lg 64rem),
+     * riêng xl là 78rem chứ không 80rem: thanh full màn ở 1280px trừ thanh cuộn
+     * còn ~1265px — đặt 80rem là màn 1280px mất bố cục desktop vốn đang có.
+     */
+    const classes = [
+      '@container w-full bg-neutral-primary transition-colors duration-200 z-sticky',
+    ];
     if (this.sticky()) {
       classes.push('sticky top-0');
     }
@@ -50,7 +64,9 @@ export class OlNavbar {
   });
 
   readonly containerClasses = computed(() => {
-    return this.fluid() ? 'w-full px-4 sm:px-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+    return this.fluid()
+      ? 'w-full px-4 @[40rem]:px-6'
+      : 'max-w-7xl mx-auto px-4 @[40rem]:px-6 @5xl:px-8';
   });
 
   toggleMobileMenu(): void {

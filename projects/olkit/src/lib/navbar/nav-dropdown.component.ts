@@ -24,6 +24,21 @@ export class OlNavDropdown {
   readonly label = input<string>('');
   readonly icon = input<string | null>(null);
   readonly alignRight = input<boolean>(false);
+  /**
+   * Đang ở một trang CON của menu này (ví dụ "Lớp học" khi đang xem 10A1).
+   * Cùng hình với `ol-navbar-item` active — nền brand nhạt, chữ brand đậm —
+   * để thanh điều hướng luôn chỉ ra người dùng đang ở phân hệ nào.
+   */
+  readonly active = input<boolean>(false);
+
+  protected readonly triggerClasses = computed(() =>
+    [
+      'inline-flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-subtle cursor-pointer whitespace-nowrap shrink-0',
+      this.active()
+        ? 'bg-brand-soft text-fg-brand font-semibold hover:bg-brand-medium'
+        : 'font-medium text-body hover:text-fg-brand hover:bg-brand-softer',
+    ].join(' '),
+  );
 
   /**
    * Số cột của panel. `1` (mặc định) là menu thường; từ `2` là mega-menu.
