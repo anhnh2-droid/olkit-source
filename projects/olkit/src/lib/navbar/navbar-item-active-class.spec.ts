@@ -78,7 +78,7 @@ describe('OlNavbarItem — [active] gắn class active ở cả ba nhánh', () =
     f.detectChanges();
     await f.whenStable();
     f.detectChanges();
-    return (f.nativeElement as HTMLElement).querySelector('a')!;
+    return (f.nativeElement as HTMLElement).querySelector<HTMLElement>('a, button')!;
   };
 
   it('nhánh routerLink — router đang ở route KHÁC, class active vẫn còn', async () => {
@@ -94,6 +94,18 @@ describe('OlNavbarItem — [active] gắn class active ở cả ba nhánh', () =
   it('nhánh trần — không routerLink, không href', async () => {
     const a = await render(HostPlain);
     expect([...a.classList]).toContain('active');
+  });
+
+  /**
+   * Nhánh trần dùng để đổi tab TẠI CHỖ (không điều hướng). Bản trước vẽ `<a>`
+   * không `href`: không nhận Tab, Enter không bấm được (đo /navbar 2026-09-28).
+   */
+  it('nhánh trần là <button type="button"> — Tab và Enter dùng được', async () => {
+    const el = await render(HostPlain);
+    expect(el.tagName).toBe('BUTTON');
+    expect(el.getAttribute('type')).toBe('button');
+    expect(el.tabIndex).toBe(0);
+    expect(el.getAttribute('aria-current')).toBe('page');
   });
 
   /**

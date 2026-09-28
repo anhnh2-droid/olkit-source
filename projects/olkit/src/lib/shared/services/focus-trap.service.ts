@@ -51,15 +51,43 @@ export class OlFocusTrapService {
     this.trapElement = element;
     this.updateFocusableElements();
 
-    if (autoFocus && this.focusableElements.length > 0) {
-      // Focus vào element đầu tiên
-      this.focusableElements[0].focus();
-    }
+    if (autoFocus) this.initialFocusTarget()?.focus();
 
     // Add event listener cho tab key
     document.addEventListener('keydown', this.handleKeyDown);
 
     this.lockScroll();
+  }
+
+  /**
+   * Chọn phần tử nhận focus khi overlay mở.
+   *
+   * Bản trước lấy phần tử focus được ĐẦU TIÊN theo thứ tự DOM. Header đứng
+   * trước nội dung nên mở modal/drawer nào tiêu điểm cũng rơi vào nút ✕ —
+   * người dùng phải Tab qua nút đóng mới tới ô nhập đầu tiên, và lỡ Enter là
+   * đóng mất hộp thoại vừa mở (báo 2026-09-28).
+   *
+   * Thứ tự ưu tiên:
+   * 1. phần tử nơi gọi đánh dấu `autofocus` / `data-autofocus` — trình duyệt
+   *    chỉ tôn trọng `autofocus` lúc tải trang, không phải lúc chèn hộp thoại,
+   *    nên service tự làm
+   * 2. phần tử đầu tiên KHÔNG phải nút đóng (`[data-ol-dismiss]`) — thường là ô
+   *    nhập đầu tiên trong nội dung; nội dung không có gì bấm được thì tới nút
+   *    đầu tiên ở footer
+   * 3. không còn gì khác mới về nút đóng, như cũ
+   */
+  private initialFocusTarget(): HTMLElement | null {
+    const root = this.trapElement;
+    if (!root) return null;
+
+    const explicit = root.querySelector<HTMLElement>('[autofocus], [data-autofocus]');
+    if (explicit && this.focusableElements.includes(explicit)) return explicit;
+
+    return (
+      this.focusableElements.find((el) => !el.closest('[data-ol-dismiss]')) ??
+      this.focusableElements[0] ??
+      null
+    );
   }
 
   /**
@@ -154,14 +182,29 @@ export class OlFocusTrapService {
       this.trapElement.querySelectorAll(this.focusableSelector),
     ) as HTMLElement[];
 
-    // Filter các elements thực sự visible và có thể interact
-    this.focusableElements = elements.filter((el) => {
-      return (
-        el.offsetParent !== null &&
-        !el.hasAttribute('disabled') &&
-        el.getAttribute('tabindex') !== '-1'
-      );
-    });
+    this.focusableElements = elements.filter(
+      (el) =>
+        this.isVisible(el) && !el.hasAttribute('disabled') && el.getAttribute('tabindex') !== '-1',
+    );
+  }
+
+  /**
+   * Phần tử có đang hiện không.
+   *
+   * KHÔNG dùng `offsetParent !== null`: nó trả `null` cho chính phần tử
+   * `position: fixed` (nút nổi trong drawer/modal) dù phần tử hiện rõ, và luôn
+   * `null` trong jsdom — nên mọi phần tử bị lọc mất, service không focus được
+   * gì và spec không viết được.
+   */
+  private isVisible(el: HTMLElement): boolean {
+    if (typeof el.checkVisibility === 'function') {
+      return el.checkVisibility({ visibilityProperty: true });
+    }
+    // jsdom và trình duyệt cũ không có `checkVisibility`.
+    for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+      if (getComputedStyle(node).display === 'none') return false;
+    }
+    return getComputedStyle(el).visibility !== 'hidden';
   }
 
   /**

@@ -20,7 +20,7 @@ describe('OlNavbarItem — class trạng thái', () => {
   let fixture: ComponentFixture<OlNavbarItem>;
   let el: HTMLElement;
 
-  const link = () => el.querySelector('a') as HTMLAnchorElement;
+  const link = () => el.querySelector('a, button') as HTMLElement;
   const classes = () => [...link().classList];
 
   const setInputs = (props: Record<string, unknown>) => {
@@ -79,7 +79,12 @@ describe('OlNavbarItem — class trạng thái', () => {
     expect(classes()).toContain('opacity-50');
     expect(classes()).toContain('pointer-events-none');
     expect(classes()).not.toContain('cursor-pointer');
-    expect(link().getAttribute('aria-disabled')).toBe('true');
+    // Nhánh trần là <button>: dùng `disabled` gốc — nó còn đưa nút ra khỏi thứ
+    // tự Tab, `aria-disabled` thì không. Nhánh <a> không có `disabled` nên giữ
+    // `aria-disabled`.
+    const el = link();
+    if (el instanceof HTMLButtonElement) expect(el.disabled).toBe(true);
+    else expect(el.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('giữ luật [&.active] cho routerLinkActive', () => {
