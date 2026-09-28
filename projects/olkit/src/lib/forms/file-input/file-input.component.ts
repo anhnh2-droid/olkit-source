@@ -1,5 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { OlIcon } from '../../icon/icon.component';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { OlFileDropzone } from '../file-upload/file-dropzone.component';
+import { OlFileItem } from '../file-upload/file-item.component';
+import {
+  FileRejection,
+  OlUploadFile,
+  formatFileSize,
+  toUploadFile,
+  validateFiles,
+} from '../file-upload/file-kind';
 
 /**
  * Thang cỡ theo Figma: `sm | base | lg`. `'md'` là BÍ DANH của `'base'`,
@@ -12,7 +29,7 @@ let nextFileInputId = 0;
 @Component({
   selector: 'ol-file-input',
   standalone: true,
-  imports: [OlIcon],
+  imports: [OlFileDropzone, OlFileItem],
   templateUrl: './file-input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -62,45 +79,74 @@ export class OlFileInput {
   readonly accept = input<string>('*');
   readonly multiple = input<boolean>(false);
   readonly id = input<string>('');
+  /** Byte. 0 → không giới hạn. Có giá trị thì vùng kéo thả ghi "Dung lượng tối đa". */
+  readonly maxSize = input<number>(0);
+  /** Nhãn nút trong vùng kéo thả (Figma Advanced). Rỗng → không vẽ nút. */
+  readonly ctaLabel = input<string>('Chọn tệp');
+  /** Figma State: Danger / Success. Tệp bị loại tự chuyển sang `error`. */
+  readonly state = input<'default' | 'error' | 'success'>('default');
 
+  /** Tệp đã nhận (sau khi kiểm). */
   readonly selectedFiles = signal<File[]>([]);
-  readonly isDragging = signal<boolean>(false);
+  protected readonly items = signal<OlUploadFile[]>([]);
+  protected readonly errors = signal<string[]>([]);
 
   readonly filesChanged = output<File[]>();
+  /** Tệp bị loại kèm lý do — component đã tự hiện câu lỗi. */
+  readonly rejected = output<FileRejection[]>();
+
+  private readonly dropInput = viewChild<ElementRef<HTMLInputElement>>('dropInput');
+
+  protected readonly zoneState = computed(() => (this.errors().length ? 'error' : this.state()));
+
+  /**
+   * Dòng phụ trong vùng: "Dung lượng tối đa" nếu có `maxSize`, không thì
+   * `description` — giữ nguyên chữ của mã cũ đang truyền `description`.
+   */
+  protected readonly zoneHint = computed(() =>
+    this.maxSize() > 0
+      ? `Dung lượng tối đa: ${formatFileSize(this.maxSize())}`
+      : this.description(),
+  );
 
   onFileSelected(event: Event): void {
     const inputEl = event.target as HTMLInputElement;
-    if (inputEl.files && inputEl.files.length > 0) {
-      const filesArray = Array.from(inputEl.files);
-      this.selectedFiles.set(filesArray);
-      this.filesChanged.emit(filesArray);
-    }
+    this.receive(Array.from(inputEl.files ?? []));
+    // Cho chọn LẠI đúng tệp vừa xoá mà vẫn bắn `change`.
+    if (this.dropzone()) inputEl.value = '';
   }
 
-  onDragOver(event: DragEvent): void {
-    if (this.disabled()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    this.isDragging.set(true);
+  protected openPicker(): void {
+    if (!this.disabled()) this.dropInput()?.nativeElement.click();
   }
 
-  onDragLeave(event: DragEvent): void {
-    if (this.disabled()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    this.isDragging.set(false);
+  /** Nhận tệp từ hộp chọn hoặc kéo thả: kiểm định dạng + dung lượng rồi phát. */
+  protected receive(incoming: File[]): void {
+    if (this.disabled() || !incoming.length) return;
+    const list = this.multiple() ? incoming : incoming.slice(0, 1);
+    const { accepted, rejected } = validateFiles(list, {
+      accept: this.accept(),
+      maxSize: this.maxSize(),
+    });
+    this.errors.set(rejected.map((r) => r.message));
+    if (rejected.length) this.rejected.emit(rejected);
+    if (!accepted.length) return;
+
+    const next = this.multiple() ? [...this.selectedFiles(), ...accepted] : accepted;
+    this.selectedFiles.set(next);
+    this.items.set(
+      this.multiple()
+        ? [...this.items(), ...accepted.map(toUploadFile)]
+        : accepted.map(toUploadFile),
+    );
+    this.filesChanged.emit(next);
   }
 
-  onDrop(event: DragEvent): void {
-    if (this.disabled()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    this.isDragging.set(false);
-
-    if (event.dataTransfer?.files && event.dataTransfer.files.length > 0) {
-      const filesArray = Array.from(event.dataTransfer.files);
-      this.selectedFiles.set(filesArray);
-      this.filesChanged.emit(filesArray);
-    }
+  protected removeItem(item: OlUploadFile): void {
+    this.items.set(this.items().filter((i) => i.id !== item.id));
+    const next = this.selectedFiles().filter((f) => f !== item.file);
+    this.selectedFiles.set(next);
+    this.errors.set([]);
+    this.filesChanged.emit(next);
   }
 }

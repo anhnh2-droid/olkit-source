@@ -1,0 +1,123 @@
+@switch (variant()) {
+  @case ('chip') {
+    <span
+      class="inline-flex max-w-full items-center gap-1 rounded-md border border-default bg-neutral-primary py-0.5 ps-1 pe-1 text-sm text-heading"
+    >
+      @if (previewable()) {
+        <button
+          type="button"
+          class="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-fg-brand hover:bg-neutral-tertiary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          [disabled]="disabled()"
+          [attr.aria-label]="'Xem ' + file().name"
+          (click)="preview.emit(file())"
+        >
+          <ol-icon name="solar:eye-bold" [size]="14" />
+        </button>
+      } @else {
+        <ol-icon [name]="meta().icon" [size]="14" class="ms-1 shrink-0 text-body-subtle" />
+      }
+      <span class="min-w-0 truncate" [title]="file().name">{{ file().name }}</span>
+      @if (removable()) {
+        <button
+          type="button"
+          class="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-body-subtle hover:bg-neutral-tertiary hover:text-heading focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+          [disabled]="disabled()"
+          [attr.aria-label]="'Xoá ' + file().name"
+          (click)="remove.emit(file())"
+        >
+          <ol-icon name="close" [size]="12" />
+        </button>
+      }
+    </span>
+  }
+
+  @case ('card') {
+    <div
+      class="relative flex min-h-19 items-center justify-center gap-2 rounded-md border border-default bg-neutral-primary px-10 py-4"
+    >
+      <ol-icon [name]="meta().icon" [size]="20" class="shrink-0 text-fg-brand-strong" />
+      <span class="min-w-0 truncate text-sm font-medium text-fg-brand-strong" [title]="file().name">
+        {{ file().name }}
+      </span>
+      @if (removable()) {
+        <button
+          type="button"
+          [class]="actionClass + ' absolute end-1.5 top-1.5'"
+          [disabled]="disabled()"
+          [attr.aria-label]="'Xoá ' + file().name"
+          (click)="remove.emit(file())"
+        >
+          <ol-icon name="close" size="xs" />
+        </button>
+      }
+    </div>
+  }
+
+  @default {
+    <div [class]="rowClass()">
+      <ol-icon-shape [icon]="meta().icon" [color]="meta().color" type="square" size="sm" />
+
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="min-w-0 truncate text-sm font-medium text-heading" [title]="file().name">
+            {{ file().name }}
+          </span>
+          @if (status() === 'success') {
+            <ol-icon name="solar:check-circle-bold" [size]="16" class="shrink-0 text-fg-success" />
+          } @else if (status() === 'error') {
+            <ol-icon name="solar:danger-circle-bold" [size]="16" class="shrink-0 text-fg-danger" />
+          }
+        </div>
+        <!-- aria-live: trình đọc màn hình đọc "Đã tải lên" / lỗi khi trạng thái đổi. -->
+        <p [class]="metaClass()" aria-live="polite">{{ metaText() }}</p>
+        @if (status() === 'uploading') {
+          <ol-progress
+            class="mt-1.5 block"
+            size="sm"
+            [progress]="progress()"
+            [attr.aria-label]="'Tiến trình tải ' + file().name"
+          />
+        }
+      </div>
+
+      <div class="flex shrink-0 items-center gap-0.5">
+        @if (previewable() && status() !== 'uploading') {
+          <button
+            type="button"
+            [class]="actionClass"
+            [disabled]="disabled()"
+            [attr.aria-label]="'Xem ' + file().name"
+            (click)="preview.emit(file())"
+          >
+            <ol-icon name="solar:eye-bold" size="sm" />
+          </button>
+        }
+        @if (status() === 'error') {
+          <button
+            type="button"
+            [class]="actionClass"
+            [disabled]="disabled()"
+            [attr.aria-label]="'Thử tải lại ' + file().name"
+            (click)="retry.emit(file())"
+          >
+            <ol-icon name="solar:refresh-bold" size="sm" />
+          </button>
+        }
+        @if (removable()) {
+          <button
+            type="button"
+            [class]="actionClass"
+            [disabled]="disabled()"
+            [attr.aria-label]="(status() === 'uploading' ? 'Huỷ tải ' : 'Xoá ') + file().name"
+            (click)="remove.emit(file())"
+          >
+            <ol-icon
+              [name]="status() === 'uploading' ? 'close' : 'solar:trash-bin-trash-bold'"
+              size="sm"
+            />
+          </button>
+        }
+      </div>
+    </div>
+  }
+}

@@ -41,8 +41,55 @@ describe('OlFileInput', () => {
 
   it('dropzone dựng vùng kéo thả dùng token nền', () => {
     setInputs({ dropzone: true });
-    const dropZone = el.querySelector('label[class*="border-dashed"], div[class*="border-dashed"]');
+    const dropZone = el.querySelector('button[class*="border-dashed"]');
     expect(dropZone).toBeTruthy();
+  });
+
+  /** Bản cũ: `<input class="hidden">` — bàn phím không mở được hộp chọn tệp. */
+  it('dropzone: vùng là <button>, ô tệp sr-only chứ không hidden', () => {
+    setInputs({ dropzone: true });
+    expect(el.querySelector('ol-file-dropzone button')).toBeTruthy();
+    const input = el.querySelector('input[type=file]')!;
+    expect(input.classList).toContain('sr-only');
+    expect(input.classList).not.toContain('hidden');
+  });
+
+  it('gợi ý có id khớp aria-describedby ở cả hai chế độ', () => {
+    for (const dropzone of [false, true]) {
+      setInputs({ dropzone, helperText: 'PDF tối đa 5 MB' });
+      const help = el.querySelector('p.text-xs.text-body')!;
+      expect(help.id, `dropzone=${dropzone}`).toBeTruthy();
+    }
+    setInputs({ dropzone: false, helperText: 'PDF tối đa 5 MB' });
+    const input = el.querySelector('input[type=file]')!;
+    expect(input.getAttribute('aria-describedby')).toBe(
+      el.querySelector('p.text-xs.text-body')!.id,
+    );
+  });
+
+  it('maxSize: vùng ghi "Dung lượng tối đa", tệp quá cỡ bị loại và báo lỗi', () => {
+    setInputs({ dropzone: true, maxSize: 1024 });
+    expect(el.textContent).toContain('Dung lượng tối đa: 1 KB');
+    const ev = new Event('drop', { bubbles: true, cancelable: true }) as DragEvent;
+    Object.defineProperty(ev, 'dataTransfer', {
+      value: { files: [new File([new Uint8Array(5000)], 'to.pdf')] },
+    });
+    el.querySelector('ol-file-dropzone button')!.dispatchEvent(ev);
+    fixture.detectChanges();
+    expect(el.querySelector('[role=alert]')?.textContent).toContain('vượt quá 1 KB');
+    expect(el.querySelectorAll('ol-file-item')).toHaveLength(0);
+  });
+
+  it('thả tệp hợp lệ: hiện dòng tệp, bấm xoá thì mất', () => {
+    setInputs({ dropzone: true, multiple: true });
+    const ev = new Event('drop', { bubbles: true, cancelable: true }) as DragEvent;
+    Object.defineProperty(ev, 'dataTransfer', { value: { files: [new File(['x'], 'bai.docx')] } });
+    el.querySelector('ol-file-dropzone button')!.dispatchEvent(ev);
+    fixture.detectChanges();
+    expect(el.querySelectorAll('ol-file-item')).toHaveLength(1);
+    (el.querySelector('button[aria-label="Xoá bai.docx"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('ol-file-item')).toHaveLength(0);
   });
 
   it('không còn tên màu thô ở mọi chế độ', () => {

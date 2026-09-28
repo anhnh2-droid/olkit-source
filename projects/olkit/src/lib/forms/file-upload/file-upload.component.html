@@ -1,0 +1,151 @@
+<div
+  class="overflow-hidden rounded-md border bg-neutral-primary"
+  [class]="errors().length ? 'border-danger' : 'border-default'"
+  [attr.aria-disabled]="disabled() || null"
+>
+  <!-- Đầu khung: tiêu đề + nút (Figma "Button header"). Slot [actions] thay nút. -->
+  <div class="flex items-center justify-between gap-3 border-b border-default px-3 py-2">
+    <span class="min-w-0 truncate text-sm font-medium text-fg-brand-strong" [id]="uid + '-title'">
+      {{ title() }}
+      @if (required()) {
+        <span class="text-fg-danger" aria-hidden="true">*</span>
+      }
+    </span>
+    <div class="flex shrink-0 items-center gap-2">
+      <ng-content select="[actions]" />
+      <ol-button
+        size="sm"
+        [pill]="true"
+        [disabled]="disabled() || limitReached()"
+        [ariaLabel]="resolvedButtonLabel() + (title() ? ' — ' + title() : '')"
+        (btnClick)="openPicker()"
+      >
+        <ol-icon name="solar:upload-minimalistic-linear" [size]="16" />
+        {{ resolvedButtonLabel() }}
+      </ol-button>
+    </div>
+  </div>
+
+  <div class="bg-neutral-secondary p-3">
+    @if (!hasFiles()) {
+      <ol-file-dropzone
+        [compact]="true"
+        [hint]="hintText()"
+        [icon]="
+          mode() === 'image' ? 'solar:gallery-add-linear' : 'solar:upload-minimalistic-linear'
+        "
+        [title]="
+          mode() === 'image' ? 'Nhấn để chọn ảnh hoặc kéo thả' : 'Nhấn để tải lên hoặc kéo thả'
+        "
+        [disabled]="disabled()"
+        [state]="errors().length ? 'error' : 'default'"
+        [describedBy]="describedBy()"
+        (pick)="openPicker()"
+        (filesDropped)="addFiles($event)"
+      />
+    } @else {
+      @switch (mode()) {
+        @case ('image') {
+          <div class="relative overflow-hidden rounded-md bg-neutral-tertiary">
+            @if (imageUrl()) {
+              <img
+                [src]="imageUrl()"
+                [alt]="files()[0].name"
+                class="block h-44 w-full object-cover"
+              />
+            } @else {
+              <div class="flex h-44 items-center justify-center text-sm text-body-subtle">
+                {{ files()[0].name }}
+              </div>
+            }
+            <button
+              type="button"
+              class="absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-full bg-neutral-primary text-heading shadow-sm hover:bg-neutral-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle"
+              [disabled]="disabled()"
+              [attr.aria-label]="'Xoá ảnh ' + files()[0].name"
+              (click)="removeFile(files()[0])"
+            >
+              <ol-icon name="close" size="xs" />
+            </button>
+          </div>
+        }
+        @case ('single') {
+          <ol-file-item
+            variant="card"
+            [file]="files()[0]"
+            [disabled]="disabled()"
+            (remove)="removeFile($event)"
+          />
+        }
+        @case ('multiple') {
+          <!--
+            Thả thêm tệp vào vùng chip vẫn nhận — kéo thả không bắt buộc phải
+            nhắm đúng ô trống. max-h + cuộn dọc: danh sách dài không đẩy form.
+          -->
+          <ul
+            class="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto"
+            [attr.aria-labelledby]="uid + '-title'"
+            (dragover)="$event.preventDefault()"
+            (drop)="onListDrop($event)"
+          >
+            @for (f of files(); track f.id) {
+              <li class="min-w-0 max-w-full">
+                <ol-file-item
+                  variant="chip"
+                  [file]="f"
+                  [previewable]="previewable()"
+                  [disabled]="disabled()"
+                  (remove)="removeFile($event)"
+                  (preview)="filePreview.emit($event)"
+                />
+              </li>
+            }
+          </ul>
+        }
+        @default {
+          <ul class="flex flex-col gap-2" [attr.aria-labelledby]="uid + '-title'">
+            @for (f of files(); track f.id) {
+              <li>
+                <ol-file-item
+                  [file]="f"
+                  [previewable]="previewable()"
+                  [disabled]="disabled()"
+                  (remove)="removeFile($event)"
+                  (preview)="filePreview.emit($event)"
+                  (retry)="fileRetry.emit($event)"
+                />
+              </li>
+            }
+          </ul>
+        }
+      }
+    }
+  </div>
+</div>
+
+<!--
+  `sr-only` chứ KHÔNG `hidden`: `display: none` loại ô khỏi cây trợ năng. Mở
+  bằng nút đầu khung hoặc vùng kéo thả; tabindex -1 để Tab không dừng hai lần.
+-->
+<input
+  #fileInput
+  type="file"
+  class="sr-only"
+  tabindex="-1"
+  aria-hidden="true"
+  [accept]="accept()"
+  [multiple]="isMultiple()"
+  [disabled]="disabled()"
+  (change)="onInputChange($event)"
+/>
+
+@if (errors().length) {
+  <ul [id]="uid + '-err'" class="mt-1.5 space-y-0.5 text-xs text-fg-danger" role="alert">
+    @for (msg of errors(); track msg) {
+      <li>{{ msg }}</li>
+    }
+  </ul>
+}
+@if (helperText()) {
+  <p [id]="uid + '-help'" class="mt-1.5 text-xs text-body-subtle">{{ helperText() }}</p>
+}
