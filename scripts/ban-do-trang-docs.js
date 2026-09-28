@@ -55,6 +55,9 @@ const TRANG_GOP = {
   'range-slider-doc': ['ol-range'],
   'menubar-doc': ['ol-menubar'],
   'resizable-doc': ['ol-resizable'],
+  // Cả họ tải tệp một chỗ. `ol-file-input` vẫn có mẫu ở /forms, nhưng bảng API
+  // và đủ biến thể (dropzone, maxSize, state) nằm ở đây.
+  'file-upload-doc': ['ol-file-upload', 'ol-file-item', 'ol-file-dropzone', 'ol-file-input'],
   'utilities-doc': [
     'ol-command',
     'ol-scroll-area',

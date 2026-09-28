@@ -253,6 +253,13 @@ export class LayoutComponent {
       icon: 'lucide:chevron-down',
     },
     {
+      id: 'file-upload',
+      name: 'File Upload (Tải tệp lên)',
+      path: '/file-upload',
+      badge: 'New',
+      icon: 'lucide:file-up',
+    },
+    {
       id: 'floating-label',
       name: 'Floating Label (Nhãn nổi)',
       path: '/floating-label',

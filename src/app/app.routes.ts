@@ -188,6 +188,13 @@ export const routes: Routes = [
           import('./modules/docs/forms-doc/forms-doc.component').then((m) => m.FormsDocComponent),
       },
       {
+        path: 'file-upload',
+        loadChildren: () =>
+          import('./modules/docs/file-upload-doc/file-upload-doc.routes').then(
+            (m) => m.FILE_UPLOAD_DOC_ROUTES,
+          ),
+      },
+      {
         path: 'floating-label',
         loadComponent: () =>
           import('./modules/docs/floating-label-doc/floating-label-doc.component').then(

@@ -395,9 +395,18 @@ function tachTu(id) {
     .filter(Boolean);
 }
 
+/**
+ * Hậu tố tên trang docs do CLAUDE.md QUY ĐỊNH: `<Tên>DocComponent` và
+ * `<TÊN>_DOC_ROUTES`. `Doc` ở đây là document, không phải "dọc" — nhưng đi cùng
+ * một từ trùng âm (`FileUploadDocComponent`: `file` + `doc`) thì bị nâng thành
+ * lỗi. Bỏ hậu tố rồi mới xét PHẦN TÊN: `BaoCaoDocComponent` vẫn bị bắt.
+ */
+const HAU_TO_TRANG_DOCS = /(?:DocComponent|_DOC_ROUTES)$/;
+
 /** Trả về mảng từ Việt nếu định danh là tiếng Việt, `null` nếu không. */
 function laTiengViet(id) {
   if (BO_QUA.has(id)) return null;
+  if (HAU_TO_TRANG_DOCS.test(id)) return laTiengViet(id.replace(HAU_TO_TRANG_DOCS, '') || 'x');
   const tu = tachTu(id);
   if (!tu.length) return null;
 
@@ -498,8 +507,15 @@ for (const anh of [
   'firstDay',
   'gap',
   'rowGap',
+  // Hậu tố trang docs theo quy ước — `file` trùng âm + `doc` từng bị báo oan.
+  'FileUploadDocComponent',
+  'FILE_UPLOAD_DOC_ROUTES',
 ]) {
   if (laTiengViet(anh)) hong.push(`sai dương với tên Anh: ${anh} (${laTiengViet(anh)})`);
+}
+// Chiều ngược: bỏ hậu tố KHÔNG được thành lỗ tha cho tên trang tiếng Việt.
+for (const viet of ['BaoCaoDocComponent', 'BAO_CAO_DOC_ROUTES']) {
+  if (!laTiengViet(viet)) hong.push(`bỏ sót tên trang docs tiếng Việt: ${viet}`);
 }
 {
   const mau = locNguon(`
