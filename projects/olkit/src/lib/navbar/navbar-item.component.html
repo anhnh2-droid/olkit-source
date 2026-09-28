@@ -28,9 +28,19 @@
     <ol-icon [name]="icon()!" size="sm" class="shrink-0"></ol-icon>
   }
   @if (label()) {
-    <span class="whitespace-nowrap">{{ label() }}</span>
+    <!--
+      `ol-nav-label` (chỉ khi có icon): `ol-navbar [compactItems]` ẩn nó ở khung
+      vừa (sr-only — bộ đọc màn hình vẫn đọc tên). Không icon thì không gắn:
+      ẩn chữ của mục chỉ có chữ là ra một nút rỗng.
+    -->
+    <span class="whitespace-nowrap" [class.ol-nav-label]="!!icon()">{{ label() }}</span>
   }
-  <ng-content />
+  <!--
+    Chữ viết bằng nội dung chiếu vào (<ol-navbar-item>Trang chủ</ol-navbar-item>)
+    — cách viết phổ biến nhất — cũng phải thu gọn được, nên bọc cùng class.
+    Bản đầu chỉ gắn cho input label: compactItems im lặng không có tác dụng.
+  -->
+  <span class="whitespace-nowrap empty:hidden" [class.ol-nav-label]="!!icon()"><ng-content /></span>
 </ng-template>
 
 @if (routerLink()) {
@@ -39,12 +49,18 @@
     [routerLinkActive]="active() ? '' : routerLinkActive()"
     [routerLinkActiveOptions]="routerLinkActiveOptions()"
     [class]="itemClasses()"
+    [attr.title]="icon() ? label() : null"
     [attr.aria-disabled]="disabled()"
   >
     <ng-container [ngTemplateOutlet]="itemContent" />
   </a>
 } @else if (href()) {
-  <a [href]="href()" [class]="itemClasses()" [attr.aria-disabled]="disabled()">
+  <a
+    [href]="href()"
+    [class]="itemClasses()"
+    [attr.title]="icon() ? label() : null"
+    [attr.aria-disabled]="disabled()"
+  >
     <ng-container [ngTemplateOutlet]="itemContent" />
   </a>
 } @else {
@@ -56,6 +72,7 @@
   <button
     type="button"
     [class]="itemClasses()"
+    [attr.title]="icon() ? label() : null"
     [disabled]="disabled()"
     [attr.aria-current]="active() ? 'page' : null"
   >

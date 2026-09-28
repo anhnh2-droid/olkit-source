@@ -16,6 +16,9 @@ import {
   OlIcon,
   OlSelect,
   SelectOption,
+  OlSegmented,
+  SegmentedOption,
+  NavbarCollapseAt,
 } from '@edmicro/olkit';
 import { DocExampleComponent } from '../../../common/doc-example/doc-example.component';
 import {
@@ -52,6 +55,7 @@ interface LmsNotification {
     OlButton,
     OlIcon,
     OlSelect,
+    OlSegmented,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
@@ -166,6 +170,43 @@ onToggle(dangMo: boolean): void {
 
   /** Menu gập (mobile): mở/đóng — đóng lại ngay khi chọn một trang. */
   readonly lmsMenuCollapsed = signal<boolean>(true);
+
+  // ── Ví dụ 1b: mốc gập menu ──────────────────────────────────────────
+  readonly collapsePoints: NavbarCollapseAt[] = ['md', 'lg', 'xl'];
+  readonly collapseWidthOptions: SegmentedOption[] = [640, 900, 1100, 1300].map((w) => ({
+    value: w,
+    label: `${w}px`,
+  }));
+  readonly collapseWidth = signal<string | number | null>(900);
+  readonly collapseMenu = [
+    { label: 'Tổng quan', icon: 'solar:home-2-linear', active: true },
+    { label: 'Điểm danh', icon: 'solar:clipboard-check-linear', active: false },
+    { label: 'Sổ Thi Đua', icon: 'solar:cup-star-linear', active: false },
+    { label: 'Lớp học', icon: 'solar:users-group-rounded-linear', active: false },
+  ];
+  readonly collapseAtCode = `<!-- Giữ menu trên thanh tới 768px; từ 768px tới 1248px chỉ hiện icon -->
+<ol-navbar collapseAt="md" [compactItems]="true">
+  <ol-navbar-item icon="solar:home-2-linear" [active]="true">Tổng quan</ol-navbar-item>
+  <ol-navbar-item icon="solar:clipboard-check-linear">Điểm danh</ol-navbar-item>
+  <ol-navbar-item icon="solar:cup-star-linear">Sổ Thi Đua</ol-navbar-item>
+  <ol-navbar-item icon="solar:users-group-rounded-linear">Lớp học</ol-navbar-item>
+  <div slot="actions"><ol-avatar text="HL" size="sm" /></div>
+</ol-navbar>
+
+<!-- Gập ở 1024px -->
+<ol-navbar collapseAt="lg">…</ol-navbar>
+
+<!-- Mặc định: gập ở 1248px -->
+<ol-navbar>…</ol-navbar>`;
+  readonly collapseAtTs = `import { Component } from '@angular/core';
+import { OlAvatar, OlNavbar, OlNavbarItem } from '@edmicro/olkit';
+
+@Component({
+  standalone: true,
+  imports: [OlNavbar, OlNavbarItem, OlAvatar],
+  templateUrl: './navbar-collapse.html',
+})
+export class NavbarCollapseComponent {}`;
   /** Nhóm đang bung trong menu gập. Mặc định bung nhóm chứa trang đang mở. */
   readonly lmsExpanded = signal<string | null>(null);
 
@@ -901,6 +942,20 @@ export class NavbarFloatingComponent {}`;
       description: 'Trạng thái thu gọn/mở rộng menu trên di động.',
     },
     {
+      name: 'collapseAt',
+      type: "'md' | 'lg' | 'xl'",
+      default: "'xl'",
+      description:
+        'Mốc gập mục menu vào ☰, theo bề rộng THANH: md = 768px, lg = 1024px, xl = 1248px.',
+    },
+    {
+      name: 'compactItems',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Từ mốc gập tới 1248px, mục có icon chỉ hiện icon (chữ vẫn đọc được bằng bộ đọc màn hình, rê chuột thấy tên). Dùng kèm collapseAt="md" hoặc "lg".',
+    },
+    {
       name: 'searchPlaceholder',
       type: 'string',
       default: "'Tìm kiếm toàn cục (Ctrl + K)...'",
@@ -1027,6 +1082,14 @@ export class NavbarFloatingComponent {}`;
     },
     { name: 'brandLogo', type: 'icon', value: '', default: '' },
     { name: 'isCollapsed', type: 'boolean', value: true, default: true },
+    {
+      name: 'collapseAt',
+      type: 'select',
+      options: ['md', 'lg', 'xl'],
+      value: 'xl',
+      default: 'xl',
+    },
+    { name: 'compactItems', type: 'boolean', value: false, default: false },
   ];
 
   /**
