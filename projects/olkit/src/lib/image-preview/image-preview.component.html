@@ -57,7 +57,35 @@
     </div>
 
     @if (img.alt) {
-      <p class="truncate px-4 pb-4 text-center text-sm text-fg-white">{{ img.alt }}</p>
+      <p class="truncate px-4 pb-3 text-center text-sm text-fg-white">{{ img.alt }}</p>
+    }
+
+    <!--
+      Dải ảnh nhỏ: thấy các ảnh còn lại, bấm để nhảy tới; ảnh đang xem có viền
+      và tự cuộn vào tầm nhìn. Cuộn ngang khi dài (điện thoại), căn giữa khi
+      ngắn — bằng ms-auto/me-auto ở ô đầu/cuối, KHÔNG justify-center: nó cắt
+      mất các ô đầu khi dải tràn và không cuộn tới được. Lề dưới max() với
+      safe-area: chừa vạch Home của iPhone.
+    -->
+    @if (count() > 1) {
+      <div
+        #thumbStrip
+        class="flex shrink-0 gap-2 overflow-x-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))] [scrollbar-width:none] [&>:first-child]:ms-auto [&>:last-child]:me-auto"
+        role="group"
+        aria-label="Danh sách ảnh"
+      >
+        @for (thumb of images(); track $index; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Xem ảnh ' + (i + 1) + (thumb.alt ? ': ' + thumb.alt : '')"
+            [attr.aria-current]="i === current() ? 'true' : null"
+            [class]="thumbClasses(i)"
+            (click)="index.set(i)"
+          >
+            <img [src]="thumb.src" alt="" class="size-full object-cover" loading="lazy" />
+          </button>
+        }
+      </div>
     }
   </div>
 }

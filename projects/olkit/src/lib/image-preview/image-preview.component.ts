@@ -51,6 +51,7 @@ export class OlImagePreview {
   readonly closed = output<void>();
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly thumbStrip = viewChild<ElementRef<HTMLElement>>('thumbStrip');
   private readonly focusTrap = inject(OlFocusTrapService);
   private readonly overlayContainer = inject(OlOverlayContainer);
   private releaseEscape: (() => void) | null = null;
@@ -75,7 +76,23 @@ export class OlImagePreview {
         this.releaseTraps();
       }
     });
+    // Ảnh đang xem luôn nằm trong tầm nhìn của dải ảnh nhỏ (điện thoại chỉ
+    // thấy 4–5 ô; lướt → tới ảnh thứ 8 thì ô của nó phải trượt vào).
+    effect(() => {
+      const strip = this.thumbStrip()?.nativeElement;
+      const thumb = strip?.children[this.current()] as HTMLElement | undefined;
+      thumb?.scrollIntoView?.({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
     inject(DestroyRef).onDestroy(() => this.releaseTraps());
+  }
+
+  /** Ô ảnh nhỏ: ảnh đang xem rõ + viền trắng; ảnh khác mờ, rê chuột thì rõ. */
+  protected thumbClasses(i: number): string {
+    const base =
+      'size-14 shrink-0 overflow-hidden rounded-md transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-subtle sm:size-16';
+    return i === this.current()
+      ? `${base} ring-2 ring-fg-white opacity-100`
+      : `${base} opacity-50 hover:opacity-100`;
   }
 
   close(): void {

@@ -135,4 +135,42 @@ describe('OlImagePreview', () => {
     await t.stable();
     expect(t.src()).toBe('/b.png');
   });
+
+  const thumbs = (el: HTMLElement) => [
+    ...el.querySelectorAll<HTMLButtonElement>('[aria-label="Danh sách ảnh"] button'),
+  ];
+
+  it('nhiều ảnh: dải ảnh nhỏ đủ mọi ảnh, ảnh đang xem đánh dấu aria-current + viền', async () => {
+    const t = await mount();
+    t.host.open.set(true);
+    await t.stable();
+    const list = thumbs(t.el);
+    expect(list.map((b) => b.querySelector('img')!.getAttribute('src'))).toEqual(
+      IMAGES.map((i) => i.src),
+    );
+    expect(list.map((b) => b.getAttribute('aria-current'))).toEqual([null, 'true', null]);
+    expect(list[1].classList).toContain('ring-2');
+    expect(list[0].classList).not.toContain('ring-2');
+  });
+
+  it('bấm ảnh nhỏ nhảy tới đúng ảnh đó; lướt → thì dấu chọn đi theo', async () => {
+    const t = await mount();
+    t.host.open.set(true);
+    await t.stable();
+    thumbs(t.el)[2].click();
+    await t.stable();
+    expect(t.src()).toBe('/c.png');
+    expect(t.el.textContent).toContain('3 / 3');
+    await t.key('ArrowRight');
+    expect(thumbs(t.el)[0].getAttribute('aria-current')).toBe('true');
+  });
+
+  it('một ảnh: không có dải ảnh nhỏ', async () => {
+    const t = await mount();
+    t.host.images.set([IMAGES[0]]);
+    t.host.index.set(0);
+    t.host.open.set(true);
+    await t.stable();
+    expect(thumbs(t.el)).toHaveLength(0);
+  });
 });
