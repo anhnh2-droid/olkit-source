@@ -56,13 +56,21 @@ export class OlNavDropdown {
    */
   protected readonly panelClasses = computed(() => {
     const cols = this.columns();
+    /**
+     * Vỏ theo Figma `ol-dropdown` Type=Default (node 1149:39908): lề 8px bốn
+     * cạnh, các dòng cách nhau 6px, bóng `shadow-lg`, bo 12px — CÙNG vỏ với
+     * `ol-dropdown`. Bản trước `py-2` không lề ngang (nền mục đang chọn chạm
+     * sát mép khung), các dòng dính nhau, `shadow-2xl` — lệch cả Figma lẫn
+     * `ol-dropdown` (báo 2026-09-28).
+     */
     const base =
-      'absolute mt-2 bg-neutral-primary rounded-md shadow-2xl border border-default py-2 z-dropdown focus:outline-none transition-all duration-150';
+      'absolute mt-2 bg-neutral-primary rounded-md shadow-lg border border-default p-2 z-dropdown focus:outline-none transition-all duration-150';
 
-    // Một cột: giữ nguyên hành vi cũ — rộng tối thiểu 64, bám mép nút.
+    // Một cột: rộng tối thiểu 64, bám mép nút. `space-y` chứ không `flex gap`:
+    // dòng là khối `block`, và không đụng `display` của vỏ.
     if (cols === 1) {
       const anchor = this.fullWidth() ? 'inset-x-0' : this.alignRight() ? 'right-0' : 'left-0';
-      return `${base} min-w-64 ${anchor}`;
+      return `${base} space-y-1.5 min-w-64 ${anchor}`;
     }
 
     // Nhiều cột: lưới, nhưng dưới `md` về một cột. Hai cột trên màn 390px là

@@ -219,13 +219,14 @@
               >
                 <ol-icon name="solar:user-circle-linear" [size]="24" />
               </button>
-              <div class="border-b border-default px-4 py-2.5 whitespace-nowrap">
+              <div class="border-b border-default px-2 pt-1 pb-2.5 whitespace-nowrap">
                 <div class="text-xs font-semibold text-heading">Hoàng Long</div>
                 <div class="text-xs text-body-subtle">long.nh&#64;onluyen.vn</div>
               </div>
               <ol-dropdown-item icon="solar:user-linear">Hồ sơ cá nhân</ol-dropdown-item>
               <ol-dropdown-item icon="solar:settings-linear">Cài đặt tài khoản</ol-dropdown-item>
-              <div class="my-1 border-t border-default"></div>
+              <!-- Không my-*: vỏ đã cách các dòng 6px (space-y-1.5). -->
+              <div class="border-t border-default"></div>
               <ol-dropdown-item [danger]="true" icon="solar:logout-2-linear">
                 Đăng xuất
               </ol-dropdown-item>
