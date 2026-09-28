@@ -7,6 +7,149 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## 1.1.6 — 2026-09-28
+
+> ### ⚠ HAI THAY ĐỔI LÀM GIAO DIỆN KHÁC ĐI — đọc trước khi nâng cấp
+>
+> Số hiệu là **patch**, không xoá input công khai nào. Nhưng hai mặc định đổi,
+> nên màn đang chạy sẽ trông khác mà không sửa một dòng mã nào.
+>
+> **1. Tooltip mặc định đổi từ nền tối sang nền Primary 50.** `tooltipTheme`
+> mặc định `'dark'` → `'subtle'` (theme mới, xem bên dưới). Mọi `olTooltip`
+> không truyền theme đổi màu.
+>
+> ```html
+> <!-- Muốn giữ nền tối như cũ -->
+> <button olTooltip="Lưu" tooltipTheme="dark">…</button>
+> ```
+>
+> **2. `ol-navbar` đổi bố cục theo bề rộng THANH, không theo màn hình.** Bản
+> cũ dùng breakpoint màn hình (`xl:`), nên thanh nằm cạnh sidebar — màn 1440px
+> mà khung chỉ ~980px — vẫn vẽ bố cục desktop, chật và tràn. Nay dùng container
+> query: khung dưới 78rem (≈1248px) thì mục menu gập vào ☰. Kèm theo:
+>
+> - Menu ☰ **nổi đè lên nội dung**, không còn đẩy trang xuống.
+> - Không khai `slot="mobile-links"` thì ☰ hiện **chính các mục menu desktop**
+>   xếp dọc. Trước đây ☰ mở ra bảng trống — đo 7 thanh mẫu: 5 thanh như vậy.
+> - Host thành `block w-full`: `@container` khoá bề rộng nội tại về 0, đặt
+>   thanh trong khung `flex justify-center` là nó co về **0px**.
+>
+> **Phải làm gì:** mở các màn có navbar ở khung hẹp (cạnh sidebar, trên máy
+> tính bảng) xem lại. Nơi gọi tự viết class `sm:`/`md:` cho nội dung trong
+> slot vẫn chạy, nhưng nên đổi sang `@lg:`… để cùng theo bề rộng thanh.
+
+### Thêm mới
+
+**`ol-image-preview`** — xem ảnh phóng to trên lớp phủ toàn màn. Nhiều ảnh thì
+nút ‹ ›, phím ← →, số thứ tự "2 / 5" và dải ảnh nhỏ ở đáy (tự cuộn tới ảnh đang
+xem khi dải tràn trên điện thoại). Phóng to/thu nhỏ 100%–400%: bấm ảnh để phóng
+2× đúng chỗ bấm, nút − / + , phím `+` `-` `0`, cuộn chuột, chụm hai ngón; đang
+phóng thì kéo để xem chỗ khác. Giữ tiêu điểm trong lớp phủ, Escape đi qua ngăn
+xếp lớp nổi — mở trong modal thì Escape chỉ đóng trình xem.
+
+**Họ tải tệp — `ol-file-upload`, `ol-file-item`, `ol-file-dropzone`.** Khung có
+tiêu đề (Figma `ol-file-input-form`) với năm chế độ: `single` · `multiple`
+(chip) · `image` (một ảnh bìa, bấm để xem) · `images` (lưới nhiều ảnh, mỗi ô có
+✕, ô "Thêm ảnh") · `list` (dòng có thanh tiến trình, nút thử lại). Tự kiểm
+`accept` / `maxSize` / `maxFiles` — kể cả tệp kéo thả, thứ `accept` của trình
+duyệt không lọc — và báo lý do từng tệp bị loại qua `(rejected)`. Nhận diện 11
+loại tệp theo đuôi trước, MIME sau (`detectFileKind`, `formatFileSize`,
+`validateFiles` cũng export ra dùng riêng). Component **không** tự gọi HTTP:
+phát `(filesAdded)`, nơi gọi tải lên và cập nhật `status`/`progress` qua
+`[(files)]`.
+
+**Dán tệp bằng Ctrl+V / ⌘V** vào `ol-file-upload` và `ol-file-input`. Ảnh chụp
+màn hình dán vào luôn tên `image.png`; đổi thành "Ảnh dán 14-32-05.png" để dán
+nhiều lần không trùng tên. `[pasteFromPage]` nhận dán ở bất kỳ đâu trên trang
+(trừ lúc đang gõ trong ô nhập chữ).
+
+**`ol-segmented`** — chọn một trong vài chế độ loại trừ nhau, mục đang chọn nổi
+nền trắng trên rãnh xám. Khác `ol-tabs` (chuyển panel) và `ol-toggle` (bật/tắt):
+đây chọn giá trị, có `ControlValueAccessor`. Trợ năng theo radio group: mũi tên
+chuyển và chọn, bỏ qua mục khoá, Home/End.
+
+**`ol-pagination [withDropdown]`** — ô "10 mỗi trang" nay là cờ riêng, gắn được
+vào MỌI type (`arrows`, `two-buttons`, `with-input`…). Trước đây nó chỉ có ở
+type `with-dropdown`. Type đó vẫn dùng được — nay là bí danh của
+`text-buttons` + `withDropdown`; `showSizeChanger` thành bí danh
+(`@deprecated`) của `withDropdown`.
+
+**`olTooltip` theme `subtle`** — nền Primary 50 (`bg-brand-softer`), chữ
+`text-fg-brand-strong`, viền `border-brand-subtle`. Ba token đều có khối
+`.dark` (tối: brand-950 / brand-300 / brand-800), không ghim `dark:`.
+
+**`ol-nav-dropdown` thành mega-menu** — `columns` (2–4) xếp panel thành lưới,
+dưới `md` luôn một cột; `fullWidth` giãn panel hết bề ngang thanh. Thêm input
+`active` để phân hệ đang mở sáng lên như `ol-navbar-item`.
+
+**Sáu component đối chiếu reui:**
+
+- `ol-menubar` — thanh menu kiểu ứng dụng để bàn: mở một menu rồi rê sang menu
+  kế là mở luôn, mũi tên trái/phải đi giữa các menu, chỉ một panel mở.
+- `ol-resizable` — hai khung cạnh nhau, kéo thanh giữa đổi tỉ lệ. Tỉ lệ theo
+  phần trăm (`[(ratio)]`, `(resizeEnd)`), đi được bằng bàn phím, vùng bấm 24px.
+- `ol-scrollspy` — mục lục tự đánh dấu phần đang xem, dùng
+  `IntersectionObserver`; nội dung cuộn trong khung riêng thì truyền khung đó
+  qua `scrollRoot`.
+- `ol-item` — dòng nội dung: khe `[lead]` · tiêu đề + mô tả · khe `[actions]`.
+  Đứng một mình được, không bắt bọc `<ul>` như `ol-list-group-item`.
+- `ol-icon-stack` — chồng icon/logo kèm số đếm "+N", viền mang màu nền trang
+  nên không thành đường kẻ chói ở chế độ tối.
+- `ol-frame` — khung xếp nhiều mảng với khoảng cách đều.
+
+### Sửa lỗi
+
+**Mũi tên tooltip theme `light` hiện thành hình thoi lấn vào hộp.** Mũi tên là
+ô vuông 8px xoay 45°, viền cả bốn cạnh — nửa nằm trong hộp cũng có viền. Nay
+chỉ viền hai cạnh quay ra ngoài, theo hướng THẬT sau khi tự lật
+(`OlPositioningService.applyArrowPosition` ghi vào `data-side`).
+
+**Popup focus vào nút ✕ thay vì ô nhập.** `ol-modal`, `ol-drawer` mở ra thì
+tiêu điểm nhảy vào nút đóng. Nay thứ tự chọn: `[autofocus]` /
+`[data-autofocus]` → phần tử nhận tiêu điểm đầu tiên KHÔNG thuộc
+`[data-ol-dismiss]` → phần tử đầu tiên. Bỏ phép thử `offsetParent` (luôn `null`
+với phần tử `position: fixed`), dùng `checkVisibility()`.
+
+**`ol-dropdown`, `ol-popover` — Tab không vào được panel.** Panel treo ra cuối
+`<body>` nên theo thứ tự DOM nó nằm sau cả trang: đo 8 lượt Tab, không lượt nào
+vào panel. Nay Tab trên nút dẫn vào mục đầu, Tab ở mục cuối đóng panel và đi
+tiếp, Shift+Tab về nút; Escape trả tiêu điểm cả cho nút đặt qua slot.
+
+**`ol-dropdown` lệch Figma.** Khung không có lề ngang (nền mục đang chọn chạm
+sát mép), các dòng dính nhau, `shadow-2xl`. Nay lề 8px, dòng cách 6px,
+`shadow-lg`; mục đang chọn nền `bg-brand-soft` chữ đậm. `ol-nav-dropdown` dùng
+cùng vỏ.
+
+**`ol-navbar-item` không có link là thẻ trần.** Không `routerLink`/`href` thì
+nay render `<button type="button">` — Tab tới được, Enter/Space bấm được.
+
+**`ol-file-input`** — vùng kéo thả dùng chung `ol-file-dropzone`, thêm
+`maxSize`, `ctaLabel`, `state` và `(rejected)`; đồng bộ lại ô tệp gốc sau khi
+xoá tệp; sửa `id` dòng gợi ý (`aria-describedby` trỏ vào phần tử không tồn tại).
+
+---
+
+## 1.1.5 — 2026-09-25
+
+### Sửa lỗi
+
+**Khai thiếu `peerDependencies`.** Gói import 8 package nhưng chỉ khai 2. Nay
+khai đủ `@angular/forms`, `@angular/router`, `@angular/platform-browser`,
+`rxjs`. Rủi ro thật là `forms` và `router`: dự án không dùng form hay router sẽ
+không có chúng, cài olkit xong vỡ lúc CHẠY chứ không phải lúc cài. Lỗi có từ
+1.1.4 trở về trước.
+
+**Tooltip nội dung dài tràn khỏi hộp.** `whitespace-nowrap` và `max-w-xs` đứng
+cạnh nhau thì `nowrap` thắng: hộp bó 320px mà chữ chạy ra 1070px. Bỏ `nowrap`,
+thêm `break-words` cho từ đơn dài (URL, mã lớp). Tooltip ngắn không đổi.
+
+**`olkit.css` cảnh báo `Unexpected token Delim('.')` khi build.** Tailwind quét
+file thô, không phân biệt chú thích với mã: tên class `max-h-` viết trong chú
+thích kèm ba chấm ASCII sinh ra luật chết `max-height: var(...)`. Đã đổi chú
+thích; build không còn cảnh báo, bốn luật thật vẫn đủ.
+
+---
+
 ## 1.1.4 — 2026-09-24
 
 > ### ⚠ MỘT THAY ĐỔI PHÁ VỠ — `[dismissible]="false"` không còn ẩn nút X
