@@ -18,8 +18,14 @@ import {
   FIELD_HEIGHT,
   FIELD_PADDING_X,
   FIELD_RADIUS,
+  FIELD_STATE,
   FIELD_TEXT,
+  FieldState,
+  FloatingVariant,
 } from '../forms/shared/field-tokens';
+import { OlFieldFrame } from '../forms/shared/field-frame.component';
+
+let nextRangeId = 0;
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -33,7 +39,7 @@ export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
 @Component({
   selector: 'ol-date-range-picker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame],
   providers: [
     OlDatepickerStateService,
     {
@@ -60,7 +66,11 @@ export type OlDateRangePickerVariant = 'dual-inputs' | 'joined';
   },
 })
 export class OlDateRangePicker implements ControlValueAccessor {
-  readonly state = inject(OlDatepickerStateService);
+  /**
+   * Trạng thái lịch (ngày đang xem, khoảng đã chọn…). Tên cũ `state` nhường
+   * cho input `state` (lỗi / thành công) — cùng tên với mọi ô nhập khác.
+   */
+  readonly pickerState = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   // Inputs & Models
@@ -68,6 +78,24 @@ export class OlDateRangePicker implements ControlValueAccessor {
   readonly startPlaceholder = input<string>('Ngày bắt đầu');
   readonly endPlaceholder = input<string>('Ngày kết thúc');
   readonly label = input<string>('');
+  /** Lỗi / thành công — cùng thang `FIELD_STATE` với mọi ô nhập khác. */
+  readonly state = input<FieldState>('default');
+  /**
+   * Nhãn nổi. `joined`: một nhãn (`label`) cho cả khung. `dual-inputs`: mỗi ô
+   * một nhãn (`fromLabel` / `toLabel`), nổi riêng theo ô đó có ngày hay không.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
+
+  /**
+   * Id hai ô `dual-inputs` — để `<label for>` nối được. Bản cũ hai nhãn
+   * "Từ"/"Đến" KHÔNG có `for`, ô không có id: bấm nhãn không focus, trình đọc
+   * màn hình đọc hai ô không tên.
+   */
+  private readonly uid = `ol-date-range-${nextRangeId++}`;
+  readonly startInputId = `${this.uid}-start`;
+  readonly endInputId = `${this.uid}-end`;
   readonly fromLabel = input<string>('Từ');
   readonly toLabel = input<string>('Đến');
   readonly showInfoIcon = input<boolean>(false);
@@ -188,17 +216,17 @@ export class OlDateRangePicker implements ControlValueAccessor {
 
     // Sync external constraints into state
     effect(() => {
-      this.state.minDate.set(this.minDate());
-      this.state.maxDate.set(this.maxDate());
-      this.state.daysDisabled.set(this.daysDisabled());
-      this.state.datesDisabled.set(this.datesDisabled());
-      this.state.datesEnabled.set(this.datesEnabled());
+      this.pickerState.minDate.set(this.minDate());
+      this.pickerState.maxDate.set(this.maxDate());
+      this.pickerState.daysDisabled.set(this.daysDisabled());
+      this.pickerState.datesDisabled.set(this.datesDisabled());
+      this.pickerState.datesEnabled.set(this.datesEnabled());
     });
 
     // Sync value changes to state and inputs
     effect(() => {
       const val = this.value();
-      this.state.initRange(val);
+      this.pickerState.initRange(val);
       const start = val && val[0] ? formatDate(val[0], this.format()) : '';
       const end = val && val[1] ? formatDate(val[1], this.format()) : '';
       this.startInputValue.set(start);
@@ -232,7 +260,9 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * dùng y hệt `py-2 / py-2.5 / py-3.5` nên lệch cùng một kiểu; sửa một nửa là
    * để lại đúng lỗi đó ở chỗ khác.
    */
-  readonly inputSizeClasses = computed(() => {
+  readonly inputSizeClasses = computed(() => `${this.sizeClasses()} ${FIELD_STATE[this.state()]}`);
+
+  private readonly sizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
         // Lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`) — xem chú thích
@@ -263,7 +293,11 @@ export class OlDateRangePicker implements ControlValueAccessor {
    * Khung có `p-1` = 4px mỗi cạnh, nên input con lùi 8px để TỔNG chiều cao
    * khớp thang: h-9 → h-7, h-10 → h-8, h-12 → h-10, h-13 → h-11.
    */
-  readonly joinedWrapperClasses = computed(() => {
+  readonly joinedWrapperClasses = computed(
+    () => `${this.joinedHeight()} ${FIELD_STATE[this.state()]}`,
+  );
+
+  private readonly joinedHeight = computed(() => {
     switch (this.size()) {
       case 'sm':
         return 'h-9';
@@ -319,7 +353,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
     if (this.disabled() || this.inline()) return;
     this.isOpen.update((v) => !v);
     if (this.isOpen()) {
-      this.state.initRange(this.value());
+      this.pickerState.initRange(this.value());
     } else {
       this.onTouched();
     }
@@ -356,8 +390,8 @@ export class OlDateRangePicker implements ControlValueAccessor {
   }
 
   onPopupApply(): void {
-    const start = this.state.rangeStart();
-    const end = this.state.rangeEnd();
+    const start = this.pickerState.rangeStart();
+    const end = this.pickerState.rangeEnd();
     if (start && end) {
       const newRange: DateRange = [start, end];
       this.value.set(newRange);
@@ -374,7 +408,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
   onPopupCancel(): void {
     if (!this.inline()) {
       // Khôi phục lại state về giá trị cũ đã lưu trước đó
-      this.state.initRange(this.value());
+      this.pickerState.initRange(this.value());
       const val = this.value();
       this.startInputValue.set(val && val[0] ? formatDate(val[0], this.format()) : '');
       this.endInputValue.set(val && val[1] ? formatDate(val[1], this.format()) : '');
@@ -388,7 +422,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.endInputValue.set('');
     this.onChange(null);
     this.rangeChange.emit(null);
-    this.state.clear();
+    this.pickerState.clear();
   }
 
   onStartInputChange(val: string): void {
@@ -400,7 +434,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
       this.value.set(range);
       this.onChange(range);
       this.rangeChange.emit(range);
-      this.state.initRange(range);
+      this.pickerState.initRange(range);
     }
   }
 
@@ -413,7 +447,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
       this.value.set(range);
       this.onChange(range);
       this.rangeChange.emit(range);
-      this.state.initRange(range);
+      this.pickerState.initRange(range);
     }
   }
 
@@ -424,7 +458,7 @@ export class OlDateRangePicker implements ControlValueAccessor {
     this.endInputValue.set('');
     this.onChange(null);
     this.rangeChange.emit(null);
-    this.state.clear();
+    this.pickerState.clear();
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */

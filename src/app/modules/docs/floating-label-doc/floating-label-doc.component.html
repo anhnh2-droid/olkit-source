@@ -2,300 +2,144 @@
   <div class="mb-2">
     <app-figma-link nodeId="1149:50453" />
   </div>
-  <div class="flex items-center gap-3 mb-2">
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading">
-      Ô nhập nhãn nổi (Floating label)
-    </h1>
+  <div class="mb-2 flex items-center gap-3">
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading">Nhãn nổi (Floating label)</h1>
   </div>
-  <p class="text-base text-body leading-relaxed">
-    Thành phần ô nhập với nhãn nổi chuyển động mượt mà (Floating transition) từ vị trí placeholder
-    lên phía trên khi được focus hoặc khi đã có dữ liệu. Hỗ trợ 3 biến thể giao diện:
-    <strong>Outlined</strong> (Viền bao quanh), <strong>Filled</strong> (Nền xám đậm bo góc trên) và
-    <strong>Standard</strong> (Chỉ gạch chân dưới).
+  <p class="text-base leading-relaxed text-body">
+    Nhãn nằm TRONG ô khi trống và nổi lên khi focus hoặc đã có giá trị — tiết kiệm chiều cao form.
+    Không phải component riêng: mọi ô nhập bật được bằng <code>[floatingLabel]="true"</code>, cùng
+    ba kiểu theo Figma — <strong>Bordered</strong>, <strong>With background</strong> và
+    <strong>Default</strong>.
   </p>
 </header>
 
-<!-- Playground: chỉnh thuộc tính, xem ngay, copy code -->
 <app-doc-playground
-  title="Thử nhanh ol-floating-label"
-  description="Đổi thuộc tính bên phải để xem thay đổi tức thì. Code bên dưới tự cập nhật."
-  tag="ol-floating-label"
+  title="Thử nhanh nhãn nổi"
+  description="Đổi thuộc tính bên phải — dựng trên ol-input, bảy ô nhập kia có cùng API."
+  tag="ol-input"
   [controls]="playgroundControls"
   (stateChange)="pgState.set($event)"
 >
-  <ol-floating-label
-    [prefixVariant]="$any(pgState()['prefixVariant'])"
-    [suffixVariant]="$any(pgState()['suffixVariant'])"
-    [prefixIcon]="$any(pgState()['prefixIcon'])"
-    [suffixIcon]="$any(pgState()['suffixIcon'])"
-    [labelBg]="$any(pgState()['labelBg'])"
-    [errorText]="$any(pgState()['errorText'])"
-    [type]="$any(pgState()['type'])"
-    [readonly]="$any(pgState()['readonly'])"
-    [label]="$any(pgState()['label'])"
-    [variant]="$any(pgState()['variant'])"
-    [size]="$any(pgState()['size'])"
-    [state]="$any(pgState()['state'])"
-    [helperText]="$any(pgState()['helperText'])"
-    [disabled]="$any(pgState()['disabled'])"
-    [(value)]="pgValue"
-  />
+  <div class="w-full max-w-sm">
+    <ol-input
+      [label]="$any(pgState()['label'])"
+      [placeholder]="$any(pgState()['placeholder'])"
+      [floatingLabel]="$any(pgState()['floatingLabel'])"
+      [floatingVariant]="$any(pgState()['floatingVariant'])"
+      [size]="$any(pgState()['size'])"
+      [state]="$any(pgState()['state'])"
+      [disabled]="$any(pgState()['disabled'])"
+      [required]="$any(pgState()['required'])"
+    />
+  </div>
 </app-doc-playground>
 
 <app-doc-when-to-use
-  summary="Ô nhập có nhãn nằm trong ô, trượt lên khi bắt đầu gõ."
+  summary="Ô nhập có nhãn nằm trong ô, nổi lên khi bắt đầu nhập."
   [useWhen]="[
     'Biểu mẫu dài, muốn tiết kiệm chiều cao',
-    'Giao diện gọn, ít chữ thừa',
-    'Mỗi ô chỉ cần nhãn, không cần chú thích dài',
+    'Form đăng nhập, đăng ký gọn',
+    'Nhãn ngắn 2–3 từ',
   ]"
   [avoidWhen]="[
-    'Nhãn dài hơn bề rộng ô',
+    'Nhãn dài hơn bề rộng ô — bị cắt khi nổi lên viền',
     'Cần chú thích luôn hiện cạnh nhãn',
-    'Biểu mẫu ngắn — nhãn thường dễ đọc hơn',
+    'Đã dùng ol-label bên ngoài — sẽ lặp chữ hai lần',
   ]"
   [alternatives]="[{ label: 'Input', route: '/forms', reason: 'nhãn nằm ngoài, rõ ràng hơn' }]"
 />
 
-<!-- 1. Hướng dẫn & Quy chuẩn thiết kế từ Figma -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
-    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-fg-brand" />
-      <span>About / Định nghĩa</span>
+<div class="space-y-10">
+  <app-doc-example
+    title="1. Ba kiểu — Bordered · With background · Default"
+    description="Bordered (mặc định) nhãn nổi nằm đè lên viền trên. With background và Default nhãn nổi thành một hàng 20px phía trên khung — hàng này luôn được giữ sẵn nên khung không nhảy khi bấm vào."
+    [htmlCode]="variantsHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="grid gap-6 md:grid-cols-3">
+      <ol-input label="Email" placeholder="ten@truong.edu.vn" [floatingLabel]="true" />
+      <ol-input
+        label="Email"
+        placeholder="ten@truong.edu.vn"
+        [floatingLabel]="true"
+        floatingVariant="filled"
+      />
+      <ol-input
+        label="Email"
+        placeholder="ten@truong.edu.vn"
+        [floatingLabel]="true"
+        floatingVariant="standard"
+      />
     </div>
-    <p class="text-xs text-body leading-relaxed">
-      Ô nhập nhãn nổi tiết kiệm không gian bằng cách lồng ghép nhãn hiển thị trực tiếp vào ô nhập
-      liệu khi ở trạng thái nghỉ và tự động trượt lên viền khi tương tác.
-    </p>
-  </div>
+  </app-doc-example>
 
-  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
-    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="layers" size="xs" class="text-fg-success" />
-      <span>Dùng ở màn nào</span>
+  <app-doc-example
+    title="2. Tám ô nhập, một cách bật"
+    description="Cùng [floatingLabel] trên input, textarea, select, autocomplete, datepicker, khoảng ngày, timepicker, tag-input. Ô chọn nổi cả khi đang mở danh sách; textarea và tag-input nhãn nằm ở dòng đầu."
+    [htmlCode]="familiesHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <ol-input label="Email" [floatingLabel]="true" [(value)]="email" />
+      <ol-select label="Lớp" [options]="classOptions" [floatingLabel]="true" [(value)]="klass" />
+      <ol-autocomplete
+        label="Học sinh"
+        [options]="classOptions"
+        [floatingLabel]="true"
+        [(value)]="student"
+      />
+      <ol-datepicker label="Ngày thi" [floatingLabel]="true" [(value)]="examDay" />
+      <ol-date-range-picker label="Thời gian" variant="joined" [floatingLabel]="true" />
+      <ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" [(value)]="start" />
+      <ol-textarea label="Nhận xét" [rows]="3" [floatingLabel]="true" [(value)]="note" />
+      <ol-tag-input label="Môn học" [floatingLabel]="true" [(tags)]="subjects" />
     </div>
-    <p class="text-xs text-body leading-relaxed">
-      Màn hình Đăng nhập / Đăng ký · Form cập nhật hồ sơ cá nhân · Form thanh toán, nhập mã kích
-      hoạt khóa học · Khung tìm kiếm nâng cao.
-    </p>
-  </div>
+  </app-doc-example>
 
-  <div class="p-4 rounded-md border border-default bg-neutral-primary shadow-2xs">
-    <div class="flex items-center gap-2 mb-2 text-heading font-semibold text-sm">
-      <ol-icon name="info" size="xs" class="text-fg-warning" />
-      <span>Lưu ý khi dùng</span>
+  <app-doc-example
+    title="3. Trạng thái — lỗi · thành công · khoá · bắt buộc"
+    description="Màu nhãn theo trạng thái: lỗi đỏ, thành công xanh, khoá xám — thắng màu focus. Bắt buộc thêm dấu * vào nhãn."
+    [htmlCode]="statesHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <ol-input
+        label="Email"
+        value="sai@"
+        state="error"
+        helperText="Email chưa đúng định dạng"
+        [floatingLabel]="true"
+      />
+      <ol-input label="Email" value="hocsinh@onluyen.vn" state="success" [floatingLabel]="true" />
+      <ol-input label="Email" value="hocsinh@onluyen.vn" [disabled]="true" [floatingLabel]="true" />
+      <ol-input label="Họ tên" [required]="true" [floatingLabel]="true" />
     </div>
-    <p class="text-xs text-body leading-relaxed">
-      Dùng Outlined cho các form độc lập hiện đại, Filled cho các biểu mẫu trên nền xám nhẹ,
-      Standard cho form tối giản. Hỗ trợ kết hợp icon tiền tố/hậu tố.
-    </p>
-  </div>
+  </app-doc-example>
+
+  <app-doc-example
+    title="4. Đặt trên nền màu — --ol-field-surface"
+    description="Nhãn nổi Bordered cắt đường viền bằng một mảng nền. Mặc định mảng đó màu trắng (nền trang); ô nằm trên nền khác thì báo màu nền qua biến CSS --ol-field-surface."
+    [htmlCode]="surfaceHtml"
+    [tsCode]="commonTs"
+  >
+    <div class="rounded-md bg-brand-softer p-6 [--ol-field-surface:var(--color-brand-softer)]">
+      <div class="max-w-sm">
+        <ol-input label="Mã lớp" value="10A1" [floatingLabel]="true" />
+      </div>
+    </div>
+  </app-doc-example>
+
+  <app-doc-example
+    title="5. Ma trận soát — mọi họ × kiểu × cỡ × trạng thái"
+    description="Bày đủ tổ hợp cạnh nhau để soi. Bấm hoặc Tab vào ô bất kỳ để xem trạng thái đang focus. Lọc theo họ, kiểu, cỡ ở trên."
+  >
+    <app-floating-matrix />
+  </app-doc-example>
 </div>
 
-<!-- 1. Ba Biến Thể Giao Diện Chính (Figma Node 1149:50453) -->
-<app-doc-example
-  title="1. Ba Biến Thể Giao Diện Chính (Outlined, Filled, Standard)"
-  description="Ba kiểu dáng thiết kế chuẩn từ Figma: Outlined bo góc tròn 12px viền toàn phần, Filled có nền #F9FAFB viền đáy 2px, Standard viền đáy thanh lịch."
-  [htmlCode]="basicHtml"
-  [tsCode]="commonTs"
->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
-        >Biến thể Outlined</span
-      >
-      <ol-floating-label
-        variant="outlined"
-        label="Họ và tên"
-        [(value)]="outlinedVal"
-        helperText="Nhập đầy đủ họ và tên"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle uppercase tracking-wider mb-2"
-        >Biến thể Filled</span
-      >
-      <ol-floating-label
-        variant="filled"
-        label="Địa chỉ Email"
-        type="email"
-        [(value)]="filledVal"
-        helperText="Ví dụ: hocsinh@onluyen.vn"
-      />
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 2. Kích Thước (Size Scale: sm, md, lg) -->
-<app-doc-example
-  title="2. Ba Cấp Kích Thước (Small 32px, Medium 40px, Large 48px)"
-  description="Các cấp kích thước tỉ lệ cân đối với padding và cỡ chữ nhãn nổi tương ứng."
-  [htmlCode]="sizesHtml"
-  [tsCode]="commonTs"
->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Small (32px)</span>
-      <ol-floating-label
-        size="sm"
-        variant="outlined"
-        label="Kích thước nhỏ (sm)"
-        [(value)]="smVal"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Medium (40px - Chuẩn)</span>
-      <ol-floating-label
-        size="base"
-        variant="outlined"
-        label="Kích thước chuẩn (md)"
-        [(value)]="mdVal"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Large (48px)</span>
-      <ol-floating-label
-        size="lg"
-        variant="outlined"
-        label="Kích thước lớn (lg)"
-        [(value)]="lgVal"
-      />
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 3. Trạng Thái Tương Tác & Validation (Figma Specs) -->
-<app-doc-example
-  title="3. Trạng Thái Tương Tác & Validation (Default, Success, Error, Disabled)"
-  description="Hệ màu phản hồi tức thì với viền và thông điệp hướng dẫn tương ứng chuẩn Token Figma."
-  [htmlCode]="statesHtml"
-  [tsCode]="commonTs"
->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-2">
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Trạng thái Mặc định</span>
-      <ol-floating-label variant="outlined" label="Tên đăng nhập" [(value)]="nameVal" />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Thành công (Success)</span>
-      <ol-floating-label
-        variant="outlined"
-        state="success"
-        label="Email xác nhận"
-        [(value)]="successVal"
-        helperText="Email đã được kích hoạt"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Lỗi (Error)</span>
-      <ol-floating-label
-        variant="outlined"
-        state="error"
-        label="Định dạng không hợp lệ"
-        [(value)]="errorVal"
-        errorText="Vui lòng nhập đúng định dạng email"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Vô hiệu hóa (Disabled)</span>
-      <ol-floating-label
-        variant="outlined"
-        [disabled]="true"
-        label="Mã số học sinh (Cố định)"
-        [(value)]="disabledVal"
-      />
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 4. Nhãn Nổi Kết Hợp Icon Tiền Tố & Hậu Tố (Prefix & Suffix Icons) -->
-<app-doc-example
-  title="4. Nhãn Nổi Kết Hợp Icon (Prefix & Suffix Icons)"
-  description="Hỗ trợ chèn icon tiền tố (prefixIcon) và hậu tố (suffixIcon). Khi ở trạng thái nghỉ, nhãn tự động dạt sang phải sau icon và nổi lên vị trí viền trên khi focus."
-  [htmlCode]="iconsHtml"
-  [tsCode]="commonTs"
->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-2">
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2"
-        >Icon Tiền tố (Prefix Icon)</span
-      >
-      <ol-floating-label
-        variant="outlined"
-        label="Tài khoản người dùng"
-        prefixIcon="user"
-        [(value)]="iconUserVal"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Icon Tiền tố & Hậu tố</span>
-      <ol-floating-label
-        variant="outlined"
-        label="Địa chỉ Email"
-        prefixIcon="letter"
-        suffixIcon="info-circle"
-        [(value)]="iconEmailVal"
-        helperText="Nhập email trường học cấp"
-      />
-    </div>
-
-    <div>
-      <span class="block text-xs font-semibold text-body-subtle mb-2">Ô Mật khẩu (Password)</span>
-      <ol-floating-label
-        variant="outlined"
-        type="password"
-        label="Mật khẩu bảo vệ"
-        prefixIcon="lock"
-        suffixIcon="eye"
-        [(value)]="iconLockVal"
-      />
-    </div>
-  </div>
-</app-doc-example>
-
-<!-- 5. Bảng Tham Chiếu API Reference -->
-<!-- Ma trận variant -->
-<app-doc-variant-matrix
-  title="Ma trận Variant × Size"
-  description="Ba kiểu khung × bốn bậc kích thước."
-  rowLabel="Variant / Size"
-  [rows]="matrixVariants"
-  [columns]="matrixSizes"
-  [rowHints]="variantHints"
->
-  <ng-template #cell let-bienThe let-co="col">
-    <ol-floating-label [variant]="$any(bienThe)" [size]="$any(co)" label="Nhãn" />
-  </ng-template>
-</app-doc-variant-matrix>
-
-<app-doc-variant-matrix
-  title="Ma trận Variant × State"
-  description="Ba trạng thái xác thực trên từng kiểu khung. error và success đổi màu viền lẫn chữ gợi ý."
-  rowLabel="Variant / State"
-  [rows]="matrixVariants"
-  [columns]="matrixStates"
-  [rowHints]="variantHints"
->
-  <ng-template #cell let-bienThe let-trangThai="col">
-    <ol-floating-label
-      [variant]="$any(bienThe)"
-      [state]="$any(trangThai)"
-      label="Nhãn"
-      helperText="Chữ gợi ý"
-    />
-  </ng-template>
-</app-doc-variant-matrix>
-
-<app-doc-api-table
-  title="OlFloatingLabel API Reference"
-  componentName="OlFloatingLabel"
-  [properties]="apiProperties"
-/>
+<section class="mt-12 space-y-8">
+  <app-doc-api-table
+    title="Đặc tả API nhãn nổi (chung cho tám ô nhập)"
+    [properties]="apiProperties"
+  />
+</section>

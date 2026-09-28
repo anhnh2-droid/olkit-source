@@ -1,10 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  OlAutocomplete,
+  OlDatepicker,
+  OlDateRangePicker,
+  OlInput,
+  OlSelect,
+  OlTagInput,
+  OlTextarea,
+  OlTimepicker,
+  SelectOption,
+} from '@edmicro/olkit';
 import { DocWhenToUseComponent } from '../../../common/doc-when-to-use/doc-when-to-use.component';
 import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.component';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { OlFloatingLabel, OlIcon } from '@edmicro/olkit';
-import { DocVariantMatrixComponent } from '../../../common/doc-variant-matrix/doc-variant-matrix.component';
 import {
   DocPlaygroundComponent,
   PlaygroundControl,
@@ -14,32 +21,46 @@ import {
   DocApiProperty,
   DocApiTableComponent,
 } from '../../../common/doc-api-table/doc-api-table.component';
+import { FloatingMatrixComponent } from './floating-matrix.component';
 
+/**
+ * Trang TỔNG của nhãn nổi. Nhãn nổi không còn là component riêng
+ * (`ol-floating-label` đã gỡ 2026-09-28): nó là chế độ `[floatingLabel]` của
+ * tám ô nhập, dùng chung `OlFieldFrame`. Mỗi trang của từng ô có mẫu riêng;
+ * trang này gom lại và có ma trận soát đủ họ × kiểu × cỡ × trạng thái.
+ */
 @Component({
   selector: 'app-floating-label-doc',
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    OlFloatingLabel,
-    OlIcon,
+    OlInput,
+    OlTextarea,
+    OlTagInput,
+    OlSelect,
+    OlAutocomplete,
+    OlDatepicker,
+    OlDateRangePicker,
+    OlTimepicker,
     DocExampleComponent,
     DocApiTableComponent,
     FigmaLinkComponent,
     DocPlaygroundComponent,
-    DocVariantMatrixComponent,
     DocWhenToUseComponent,
+    FloatingMatrixComponent,
   ],
   templateUrl: './floating-label-doc.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingLabelDocComponent {
+  /** Playground dựng trên `ol-input` — cùng API `floatingLabel` / `floatingVariant` với 7 ô kia. */
   readonly playgroundControls: PlaygroundControl[] = [
-    { name: 'label', type: 'text', value: 'Địa chỉ Email', default: 'Nhãn nổi' },
+    { name: 'label', type: 'text', value: 'Email', default: '' },
+    { name: 'placeholder', type: 'text', value: 'ten@truong.edu.vn', default: '' },
+    { name: 'floatingLabel', type: 'boolean', value: true, default: false },
     {
-      name: 'variant',
+      name: 'floatingVariant',
       type: 'select',
-      options: ['outlined', 'filled'],
+      options: ['outlined', 'filled', 'standard'],
       value: 'outlined',
       default: 'outlined',
     },
@@ -56,232 +77,89 @@ export class FloatingLabelDocComponent {
       options: ['default', 'error', 'success'],
       value: 'default',
       default: 'default',
-      hint: 'Màu viền và chữ gợi ý',
     },
-    { name: 'helperText', type: 'text', value: '', default: '' },
     { name: 'disabled', type: 'boolean', value: false, default: false },
-    {
-      name: 'type',
-      type: 'text',
-      value: 'text',
-      default: 'text',
-      hint: 'Kiểu input HTML: text, email, password…',
-    },
-    { name: 'readonly', type: 'boolean', value: false, default: false },
-    { name: 'prefixIcon', type: 'icon', value: '', default: '' },
-    { name: 'suffixIcon', type: 'icon', value: '', default: '' },
-    { name: 'labelBg', type: 'text', value: '', default: '' },
-    { name: 'errorText', type: 'text', value: '', default: '' },
-    { name: 'prefixVariant', type: 'text', value: 'linear', default: 'linear' },
-    { name: 'suffixVariant', type: 'text', value: 'linear', default: 'linear' },
+    { name: 'required', type: 'boolean', value: false, default: false },
   ];
-
-  /**
-   * Suy từ `playgroundControls`, KHÔNG viết tay: hai danh sách lệch nhau thì
-   * khoá thiếu ra `undefined`, và binding `$any(...)` trong template đẩy
-   * `undefined` ĐÈ MẤT giá trị mặc định của input — Angular chỉ dùng default
-   * khi input KHÔNG được bind. Xem BUG-009.
-   */
   readonly pgState = signal<Record<string, string | number | boolean>>(
     Object.fromEntries(this.playgroundControls.map((c) => [c.name, c.value])),
   );
 
-  /** `value` là `model()` hai chiều nên giữ riêng, không đưa vào playground. */
-  readonly pgValue = signal<string>('');
+  readonly classOptions: SelectOption[] = [
+    { value: '10a1', label: 'Lớp 10A1' },
+    { value: '10a2', label: 'Lớp 10A2' },
+    { value: '11a1', label: 'Lớp 11A1' },
+  ];
+  readonly email = signal('');
+  readonly note = signal('');
+  readonly klass = signal<unknown>(null);
+  readonly student = signal<unknown>(null);
+  readonly examDay = signal<Date | null>(null);
+  readonly start = signal('');
+  readonly subjects = signal<string[]>([]);
 
-  readonly matrixVariants = ['outlined', 'filled'];
-  readonly matrixSizes = ['sm', 'base', 'lg', 'xl'];
-  readonly matrixStates = ['default', 'error', 'success'];
+  readonly variantsHtml = `<!-- Bordered (mặc định): nhãn nổi nằm đè lên viền trên -->
+<ol-input label="Email" [floatingLabel]="true" />
 
-  readonly variantHints: Record<string, string> = {
-    outlined: 'Viền quanh, nhãn cắt qua viền trên — mặc định',
-    filled: 'Nền xám nhạt, chỉ gạch chân',
-    standard: 'Chỉ gạch chân, không nền không viền',
-  };
+<!-- With background: nền xám + gạch chân, nhãn nổi thành hàng phía trên -->
+<ol-input label="Email" [floatingLabel]="true" floatingVariant="filled" />
 
-  // Model values
-  readonly outlinedVal = signal<string>('');
-  readonly filledVal = signal<string>('');
-  readonly standardVal = signal<string>('');
+<!-- Default: chỉ gạch chân -->
+<ol-input label="Email" [floatingLabel]="true" floatingVariant="standard" />`;
 
-  readonly nameVal = signal<string>('Nguyễn Văn A');
-  readonly emailVal = signal<string>('hocsinh@onluyen.vn');
-  readonly phoneVal = signal<string>('0912345678');
+  readonly familiesHtml = `<ol-input label="Email" [floatingLabel]="true" [(value)]="email" />
+<ol-textarea label="Nhận xét" [floatingLabel]="true" [(value)]="note" />
+<ol-select label="Lớp" [options]="classOptions" [floatingLabel]="true" [(value)]="klass" />
+<ol-autocomplete label="Học sinh" [options]="classOptions" [floatingLabel]="true" [(value)]="student" />
+<ol-datepicker label="Ngày thi" [floatingLabel]="true" [(value)]="examDay" />
+<ol-date-range-picker label="Thời gian" variant="joined" [floatingLabel]="true" />
+<ol-timepicker label="Giờ bắt đầu" [floatingLabel]="true" [(value)]="start" />
+<ol-tag-input label="Môn học" [floatingLabel]="true" [(tags)]="subjects" />`;
 
-  // Sizes
-  readonly smVal = signal<string>('');
-  readonly mdVal = signal<string>('Văn bản mẫu');
-  readonly lgVal = signal<string>('');
+  readonly statesHtml = `<ol-input label="Email" value="sai@" state="error" helperText="Email chưa đúng định dạng" [floatingLabel]="true" />
+<ol-input label="Email" value="hocsinh@onluyen.vn" state="success" [floatingLabel]="true" />
+<ol-input label="Email" value="hocsinh@onluyen.vn" [disabled]="true" [floatingLabel]="true" />
+<ol-input label="Họ tên" [required]="true" [floatingLabel]="true" />`;
 
-  // States
-  readonly successVal = signal<string>('hocsinh@onluyen.vn');
-  readonly errorVal = signal<string>('sai_dinh_dang');
-  readonly disabledVal = signal<string>('nguoidung@edmicro.vn');
-
-  // Icons
-  readonly iconUserVal = signal<string>('Nguyễn Văn A');
-  readonly iconEmailVal = signal<string>('');
-  readonly iconLockVal = signal<string>('123456');
+  readonly surfaceHtml = `<!-- Nhãn nổi Bordered cắt viền bằng một mảng nền. Đặt ô trên nền KHÁC trắng
+     thì báo màu nền đó qua biến CSS --ol-field-surface, không thì lộ mảng trắng. -->
+<div class="bg-brand-softer p-6 [--ol-field-surface:var(--color-brand-softer)]">
+  <ol-input label="Mã lớp" value="10A1" [floatingLabel]="true" />
+</div>`;
 
   readonly commonTs = `import { Component, signal } from '@angular/core';
-import { OlFloatingLabel } from '@edmicro/olkit';
+import { OlInput } from '@edmicro/olkit';
 
 @Component({
   standalone: true,
-  imports: [OlFloatingLabel],
-  template: \`...\`
+  imports: [OlInput],
+  templateUrl: './form.html',
 })
-export class MyFormComponent {
-  readonly val = signal('');
+export class FormComponent {
+  readonly email = signal('');
 }`;
-
-  readonly basicHtml = `<!-- 2 Kiểu giao diện Floating Label -->
-<ol-floating-label variant="outlined" label="Họ và tên (Outlined)" [(value)]="name" />
-<ol-floating-label variant="filled" label="Địa chỉ Email (Filled)" [(value)]="email" />`;
-
-  readonly sizesHtml = `<!-- 3 Kích thước Tiêu chuẩn -->
-<ol-floating-label size="sm" label="Kích thước nhỏ (Small)" [(value)]="valSm" />
-<ol-floating-label size="base" label="Kích thước chuẩn (Medium)" [(value)]="valMd" />
-<ol-floating-label size="lg" label="Kích thước lớn (Large)" [(value)]="valLg" />`;
-
-  readonly statesHtml = `<!-- Trạng thái Validation & Disabled -->
-<ol-floating-label state="default" label="Mặc định" [(value)]="val1" />
-<ol-floating-label state="success" label="Email hợp lệ" [(value)]="valSuccess" helperText="Email đã được xác thực" />
-<ol-floating-label state="error" label="Tên tài khoản" [(value)]="valError" errorText="Tên tài khoản đã tồn tại" />
-<ol-floating-label [disabled]="true" label="Không được sửa" [(value)]="valDisabled" />`;
-
-  readonly iconsHtml = `<!-- Floating Label kết hợp Icon Tiền tố & Hậu tố -->
-<ol-floating-label
-  variant="outlined"
-  label="Tài khoản người dùng"
-  prefixIcon="user"
-  [(value)]="user"
-/>
-
-<ol-floating-label
-  variant="outlined"
-  label="Địa chỉ email"
-  prefixIcon="letter"
-  suffixIcon="info-circle"
-  [(value)]="email"
-/>
-
-<ol-floating-label
-  variant="outlined"
-  type="password"
-  label="Mật khẩu bảo vệ"
-  prefixIcon="lock"
-  suffixIcon="eye"
-  [(value)]="password"
-/>`;
 
   readonly apiProperties: DocApiProperty[] = [
     {
-      name: 'value',
-      type: 'model<string>',
-      default: "''",
-      description: 'Giá trị dữ liệu 2 chiều (two-way binding) của ô nhập liệu.',
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Bật nhãn nổi: `label` nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Có ở ol-input, ol-textarea, ol-select, ol-autocomplete, ol-datepicker, ol-date-range-picker, ol-timepicker, ol-tag-input.',
     },
     {
-      name: 'label',
-      type: 'input<string>',
-      default: "'Nhãn nổi'",
-      description: 'Tiêu đề nhãn hiển thị, tự động nổi lên trên khi focus hoặc có giá trị.',
-    },
-    {
-      name: 'variant',
-      type: "'outlined' | 'filled'",
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
       default: "'outlined'",
       description:
-        'Kiểu dáng giao diện: viền toàn phần (outlined), nền xám bo góc trên (filled), gạch chân (standard).',
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background (nền + gạch chân, nhãn thành hàng phía trên) · standard = Default (chỉ gạch chân).',
     },
     {
-      name: 'size',
-      type: "'sm' | 'base' | 'lg' | 'xl'",
-      default: "'base'",
+      name: '--ol-field-surface',
+      type: 'biến CSS',
+      default: 'var(--color-neutral-primary)',
       description:
-        'Cấp kích thước chiều cao, theo trục Size của Figma: sm (36px), base (40px chuẩn), lg (48px), xl (52px).',
-    },
-    {
-      name: 'state',
-      type: "'default' | 'error' | 'success'",
-      default: "'default'",
-      description: 'Trạng thái xác thực giao diện phản hồi màu sắc viền và nhãn.',
-    },
-    {
-      name: 'prefixIcon',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tên biểu tượng tiền tố hiển thị ở góc trái ô nhập (vd: user, sms, lock).',
-    },
-    {
-      name: 'suffixIcon',
-      type: 'input<string>',
-      default: "''",
-      description: 'Tên biểu tượng hậu tố hiển thị ở góc phải ô nhập (vd: eye, info-circle).',
-    },
-    {
-      name: 'labelBg',
-      type: 'input<string>',
-      default: "''",
-      description:
-        'Class tùy biến màu nền cho nhãn nổi khi đặt ô input trên các container đặc biệt.',
-    },
-    {
-      name: 'helperText',
-      type: 'input<string>',
-      default: "''",
-      description: 'Dòng chữ hướng dẫn, ghi chú nhỏ phía dưới ô nhập liệu.',
-    },
-    {
-      name: 'errorText',
-      type: 'input<string>',
-      default: "''",
-      description: 'Thông điệp cảnh báo lỗi hiển thị khi state="error".',
-    },
-    {
-      name: 'disabled',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Vô hiệu hóa tương tác và làm mờ giao diện ô nhập.',
-    },
-    {
-      name: 'type',
-      type: 'input<string>',
-      default: "'text'",
-      description: "Kiểu ô nhập HTML: 'text', 'email', 'password', 'number'…",
-    },
-    {
-      name: 'readonly',
-      type: 'input<boolean>',
-      default: 'false',
-      description: 'Chỉ đọc — vẫn nhận focus và chọn chữ được, khác `disabled`.',
-    },
-    {
-      name: 'id',
-      type: 'input<string>',
-      default: "''",
-      description:
-        'Id của ô nhập, để `<label for>` bên ngoài trỏ vào. Bỏ trống thì component tự sinh.',
-    },
-    {
-      name: 'autocomplete',
-      type: 'input<string>',
-      default: "'off'",
-      description:
-        'Giá trị thuộc tính `autocomplete` của trình duyệt, ví dụ `email` hay `current-password`.',
-    },
-    {
-      name: 'prefixVariant',
-      type: 'input<string>',
-      default: "'linear'",
-      description: 'Kiểu nét của icon bên trái, truyền thẳng xuống `ol-icon`.',
-    },
-    {
-      name: 'suffixVariant',
-      type: 'input<string>',
-      default: "'linear'",
-      description: 'Kiểu nét của icon bên phải, truyền thẳng xuống `ol-icon`.',
+        'Màu nền phía sau ô — nhãn nổi Bordered dùng nó để cắt viền. Đặt khi ô nằm trên nền không phải trắng.',
     },
   ];
 }

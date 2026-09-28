@@ -7,6 +7,73 @@ Bản này viết cho người dùng gói: chỉ kể thứ đi vào `dist/olkit
 
 ---
 
+## Chưa phát hành
+
+> ### ⚠ THAY ĐỔI PHÁ VỠ — `ol-floating-label` đã gỡ
+>
+> Nhãn nổi không còn là component riêng. Nó là chế độ `[floatingLabel]` của
+> **tám ô nhập**: `ol-input`, `ol-textarea`, `ol-select`, `ol-autocomplete`,
+> `ol-datepicker`, `ol-date-range-picker`, `ol-timepicker`, `ol-tag-input`.
+>
+> ```html
+> <!-- TRƯỚC -->
+> <ol-floating-label label="Email" variant="filled" [(value)]="email" />
+>
+> <!-- SAU -->
+> <ol-input label="Email" [floatingLabel]="true" floatingVariant="filled" [(value)]="email" />
+> ```
+>
+> | `ol-floating-label`         | thay bằng                                              |
+> | --------------------------- | ------------------------------------------------------ |
+> | `variant`                   | `floatingVariant` (`outlined` · `filled` · `standard`) |
+> | `labelBg` (chuỗi class)     | biến CSS `--ol-field-surface` đặt trên phần tử cha     |
+> | `prefixIcon` / `suffixIcon` | nội dung `[leftIcon]` / `[rightIcon]` của `ol-input`   |
+> | `errorText`                 | `helperText` + `state="error"`                         |
+>
+> Lý do gỡ thay vì giữ song song: nó tự vẽ `<input>` một dòng nên không dùng
+> được cho textarea, ô chọn hay bộ chọn ngày; và mang ~12 lỗi — nhãn đè icon ở
+> cỡ `xl`, thiếu đệm một bên khi chỉ có icon trước hoặc sau, kiểu `filled` bỏ
+> qua cỡ, `aria-describedby` trỏ vào id không tồn tại, giá trị `0` coi như
+> rỗng, trình duyệt tự điền thì nhãn đè lên chữ.
+>
+> **Cũng đổi:** field `state` (service lịch) của `OlDatepicker` và
+> `OlDateRangePicker` đổi tên thành `pickerState`, nhường tên `state` cho input
+> trạng thái mới. Chỉ ảnh hưởng mã đọc thẳng `component.state` từ ngoài.
+
+### Thêm mới
+
+**Nhãn nổi cho mọi ô nhập — `[floatingLabel]` + `floatingVariant`.** Ba kiểu
+theo Figma `ol-floating-label` (#1149:50454): `outlined` (Bordered — nhãn nổi
+đè viền), `filled` (With background), `standard` (Default — chỉ gạch chân).
+Đủ bốn cỡ và mọi trạng thái. Một mảnh dùng chung `OlFieldFrame`:
+
+- Nhãn nổi khi focus, có giá trị (kể cả `0`), mở bảng chọn, hoặc trình duyệt
+  tự điền (bắt qua `animationstart` — autofill không bắn sự kiện `input`).
+- Vị trí nhãn nằm yên được ĐO từ ô chữ bên trong, nên tự đúng với icon đầu,
+  addon, chip, textarea nhiều dòng — không phải khai toạ độ từng ô.
+- Chọn nhiều (`ol-select`, `ol-autocomplete`, `ol-tag-input`): nhãn nổi không
+  đẩy thẻ xuống.
+- `filled`/`standard` luôn giữ sẵn hàng nhãn 20px — **lệch Figma có chủ ý**:
+  Figma cho khung cao thêm 20px khi focus, tức form nhảy xuống mỗi lần bấm.
+- Nhãn nổi Bordered cắt viền bằng nền hai nửa: trên theo `--ol-field-surface`
+  (nền trang), dưới theo nền khung — đúng cả khi ô bị khoá hay nằm trên nền màu.
+
+**`ol-datepicker`, `ol-date-range-picker` có `state`** (`default` · `error` ·
+`success`) như mọi ô nhập khác — trước đây tên `state` bị service lịch chiếm.
+
+### Sửa lỗi
+
+**`ol-input` — icon `[leftIcon]` không bao giờ hiện.** Hai `<ng-content>` cùng
+`select="[leftIcon]"` (một trong nhánh `addOnIcon`): Angular chiếu vào slot đầu
+tiên khớp — slot nằm trong nhánh đang tắt — nên icon mất hẳn. Nay chiếu một lần
+vào `ng-template` rồi dựng lại ở nhánh cần hiện.
+
+**`ol-date-range-picker` dạng hai ô — nhãn "Từ" / "Đến" không nối với ô.** Nhãn
+không có `for`, ô không có id: bấm nhãn không focus, trình đọc màn hình đọc hai
+ô không tên. Nay mỗi ô có id riêng và nhãn nối đúng.
+
+---
+
 ## 1.1.6 — 2026-09-28
 
 > ### ⚠ HAI THAY ĐỔI LÀM GIAO DIỆN KHÁC ĐI — đọc trước khi nâng cấp

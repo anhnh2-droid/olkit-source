@@ -7,8 +7,11 @@ import {
   output,
   forwardRef,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 
 export type InputSize = 'sm' | 'base' | 'lg' | 'xl';
 /**
@@ -24,7 +27,7 @@ let nextInputId = 0;
 @Component({
   selector: 'ol-input',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [FormsModule, NgTemplateOutlet, OlIcon, OlFieldFrame],
   templateUrl: './input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -99,6 +102,20 @@ export class OlInput implements ControlValueAccessor {
   readonly cleared = output<void>();
   readonly rightHelperText = input<string>('');
   readonly id = input<string>('');
+
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung, nổi lên khi focus hoặc có chữ — thay
+   * cho nhãn phía trên ô. Xem `OlFieldFrame`.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
+
+  /** Có chữ → nhãn nổi. `0` (input number) là CÓ giá trị. */
+  readonly hasValue = computed(() => {
+    const v = this.value() as unknown;
+    return v !== '' && v !== null && v !== undefined;
+  });
 
   /** Id thực dùng: ưu tiên id do nơi gọi truyền, không thì dùng id tự sinh. */
   readonly inputId = computed(() => this.id() || this.uid);

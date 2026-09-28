@@ -18,6 +18,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FIELD_PADDING_X, FIELD_TEXT, type FieldSize } from '../shared/field-tokens';
@@ -47,7 +49,7 @@ let uniqueAutocompleteId = 0;
 @Component({
   selector: 'ol-autocomplete',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlSpinner],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner, OlFieldFrame],
   templateUrl: './autocomplete.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -69,6 +71,19 @@ export class OlAutocomplete implements ControlValueAccessor {
   readonly value = model<any>(null);
   readonly options = input<any[]>([]);
   readonly label = input<string>('');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung (sau icon kính lúp), nổi lên khi focus,
+   * đang gõ, mở danh sách hoặc đã chọn. Đa chọn: nổi lên không đẩy thẻ.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
+  /** Có giá trị để nhãn nổi: đã chọn (một hay nhiều) hoặc đang có chữ gõ. */
+  protected readonly hasFloatValue = computed(() => {
+    const v = this.value() as unknown;
+    const chosen = Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== '';
+    return chosen || !!this.searchQuery();
+  });
   readonly placeholder = input<string>('Tìm kiếm hoặc chọn...');
   readonly labelKey = input<string>('label');
   readonly valueKey = input<string>('value');

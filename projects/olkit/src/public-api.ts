@@ -98,7 +98,6 @@ export * from './lib/forms/file-upload/file-dropzone.component';
 export * from './lib/forms/file-upload/file-upload.component';
 export * from './lib/image-preview/image-preview.component';
 export * from './lib/forms/range/range.component';
-export * from './lib/forms/floating-label/floating-label.component';
 export * from './lib/forms/input-counter/input-counter.component';
 export * from './lib/forms/otp-input/otp-input.component';
 export * from './lib/forms/tag-input/tag-input.component';

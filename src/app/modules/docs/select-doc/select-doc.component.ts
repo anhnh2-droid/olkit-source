@@ -38,6 +38,15 @@ import { FigmaLinkComponent } from '../../../common/figma-link/figma-link.compon
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectDocComponent {
+  readonly floatingSelectHtml = `<ol-select label="Lớp" [options]="options" [floatingLabel]="true" />
+<ol-select label="Lớp" [options]="options" [floatingLabel]="true" floatingVariant="filled" />
+<ol-select label="Lớp dạy" [options]="options" [multiple]="true" [floatingLabel]="true" floatingVariant="standard" />`;
+  readonly floatOptions = [
+    { value: '10a1', label: 'Lớp 10A1' },
+    { value: '10a2', label: 'Lớp 10A2' },
+    { value: '11a1', label: 'Lớp 11A1' },
+  ];
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'label', type: 'text', value: 'Chọn môn học', default: '' },
     { name: 'placeholder', type: 'text', value: 'Chọn...', default: 'Chọn...' },
@@ -166,6 +175,14 @@ export class SelectDocComponent {
       value: false,
       default: false,
       hint: 'Đóng danh sách ngay sau khi chọn (bật multiple để thấy rõ)',
+    },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
     },
   ];
 
@@ -795,6 +812,20 @@ taiDeThi(): void {
 
   // ── Bảng API ─────────────────────────────────────────────────────
   readonly apiProps: DocApiProperty[] = [
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
     {
       name: 'value',
       type: 'any',

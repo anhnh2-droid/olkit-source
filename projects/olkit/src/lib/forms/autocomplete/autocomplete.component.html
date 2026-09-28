@@ -1,5 +1,5 @@
 <div class="relative w-full">
-  @if (label()) {
+  @if (label() && !floatingLabel()) {
     <div class="flex items-center justify-between mb-1.5">
       <label
         [for]="inputId()"
@@ -13,7 +13,19 @@
     </div>
   }
 
-  <!--
+  <ol-field-frame
+    [enabled]="floatingLabel()"
+    [label]="label()"
+    [forId]="inputId()"
+    [variant]="floatingVariant()"
+    [size]="resolvedSize()"
+    [state]="state()"
+    [disabled]="disabled()"
+    [required]="required() || showAsterisk()"
+    [hasValue]="hasFloatValue()"
+    [open]="isOpen()"
+  >
+    <!--
     Main Input Box Container.
 
     `py-1` chứ KHÔNG phải `p-1.5` cho chế độ multiple: `p-1.5` đệm MỌI PHÍA 6px,
@@ -25,28 +37,28 @@
     `content-center` đi kèm `items-center`: với `flex-wrap`, `items-center` chỉ
     căn giữa TRONG TỪNG DÒNG, cả khối nhiều dòng vẫn dính mép trên.
   -->
-  <div
-    class="relative flex items-center content-center flex-wrap gap-1.5 w-full border shadow-xs"
-    [class.border-default-medium]="!isOpen() && state() === 'default'"
-    [class.rounded-md]="true"
-    [class.min-h-9]="resolvedSize() === 'sm'"
-    [class.min-h-10]="resolvedSize() === 'base'"
-    [class.min-h-12]="resolvedSize() === 'lg'"
-    [class.min-h-13]="resolvedSize() === 'xl'"
-    [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
-    [class.border-brand]="isOpen() && state() === 'default'"
-    [class.ring-2]="isOpen()"
-    [class.ring-brand-subtle]="isOpen()"
-    [class.border-danger]="state() === 'error' && !disabled()"
-    [class.bg-danger-soft]="state() === 'error' && !disabled()"
-    [class.border-success]="state() === 'success' && !disabled()"
-    [class.bg-success-soft]="state() === 'success' && !disabled()"
-    [class.bg-disabled]="disabled() || readonly()"
-    [class.cursor-not-allowed]="disabled()"
-    [class.opacity-60]="disabled()"
-    [ngClass]="multiple() ? 'px-1.5 py-1' : fieldPaddingClass()"
-  >
-    <!--
+    <div
+      class="ol-field-box relative flex items-center content-center flex-wrap gap-1.5 w-full border shadow-xs"
+      [class.border-default-medium]="!isOpen() && state() === 'default'"
+      [class.rounded-md]="true"
+      [class.min-h-9]="resolvedSize() === 'sm'"
+      [class.min-h-10]="resolvedSize() === 'base'"
+      [class.min-h-12]="resolvedSize() === 'lg'"
+      [class.min-h-13]="resolvedSize() === 'xl'"
+      [class.bg-neutral-secondary-medium]="state() === 'default' && !disabled() && !readonly()"
+      [class.border-brand]="isOpen() && state() === 'default'"
+      [class.ring-2]="isOpen()"
+      [class.ring-brand-subtle]="isOpen()"
+      [class.border-danger]="state() === 'error' && !disabled()"
+      [class.bg-danger-soft]="state() === 'error' && !disabled()"
+      [class.border-success]="state() === 'success' && !disabled()"
+      [class.bg-success-soft]="state() === 'success' && !disabled()"
+      [class.bg-disabled]="disabled() || readonly()"
+      [class.cursor-not-allowed]="disabled()"
+      [class.opacity-60]="disabled()"
+      [ngClass]="multiple() ? 'px-1.5 py-1' : fieldPaddingClass()"
+    >
+      <!--
       Icon kính lúp LUÔN hiện. Bản cũ ẩn nó khi `multiple` đã có giá trị
       (`@if (!multiple() || !value() || value()?.length === 0)`) — chọn một thẻ
       là icon biến mất, xoá hết thẻ thì nó quay lại. Đo 2026-09-17 trên
@@ -60,58 +72,58 @@
 
       `shrink-0` để icon không bị các thẻ ép bẹp khi ô chật.
     -->
-    <ol-icon name="magnifer" size="sm" class="shrink-0" />
+      <ol-icon name="magnifer" size="sm" class="shrink-0" />
 
-    <!-- Multiple Selected Tags / Chips -->
-    @if (multiple() && value() && value()?.length > 0) {
-      @for (itemVal of value(); track itemVal) {
-        <!--
+      <!-- Multiple Selected Tags / Chips -->
+      @if (multiple() && value() && value()?.length > 0) {
+        @for (itemVal of value(); track itemVal) {
+          <!--
           `h-6` cố định (24px): để thẻ tự co theo nội dung thì mỗi thẻ cao một
           kiểu và ô nhập bị đẩy theo thẻ cao nhất. 24px + đệm dọc 4×2 = 32px,
           vẫn nằm trong `min-h-10` (40px) nên ô đa chọn cao đúng bằng ô đơn chọn.
         -->
-        <span
-          class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
-        >
-          <span>{{ getDisplayLabelForValue(itemVal) }}</span>
-          @if (!disabled() && !readonly()) {
-            <!-- Vuông như nút xoá chung — xem lý do ở đó. -->
-            <button
-              type="button"
-              (click)="removeTag(itemVal, $event)"
-              [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
-              class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
-            >
-              <ol-icon name="close" size="xs" />
-            </button>
-          }
-        </span>
+          <span
+            class="inline-flex h-6 items-center gap-1 px-2 text-xs font-medium bg-brand-softer text-fg-brand-strong rounded-md border border-brand-subtle shrink-0"
+          >
+            <span>{{ getDisplayLabelForValue(itemVal) }}</span>
+            @if (!disabled() && !readonly()) {
+              <!-- Vuông như nút xoá chung — xem lý do ở đó. -->
+              <button
+                type="button"
+                (click)="removeTag(itemVal, $event)"
+                [attr.aria-label]="'Gỡ ' + getDisplayLabelForValue(itemVal)"
+                class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-fg-brand hover:text-fg-brand-strong focus:outline-hidden"
+              >
+                <ol-icon name="close" size="xs" />
+              </button>
+            }
+          </span>
+        }
       }
-    }
 
-    <!-- Input text field -->
-    <input
-      [id]="inputId()"
-      [attr.aria-invalid]="ariaInvalid()"
-      [attr.aria-describedby]="describedBy()"
-      role="combobox"
-      aria-autocomplete="list"
-      [attr.aria-expanded]="isOpen()"
-      [attr.aria-controls]="listboxId()"
-      [attr.aria-activedescendant]="activeOptionId()"
-      type="text"
-      [disabled]="disabled()"
-      [readonly]="readonly()"
-      [placeholder]="multiple() && value()?.length > 0 ? '' : placeholder()"
-      [ngModel]="searchQuery()"
-      (ngModelChange)="onSearchChange($event)"
-      (focus)="onInputFocus()"
-      (keydown)="onKeyDown($event)"
-      class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
-      [ngClass]="fieldTextClass()"
-    />
+      <!-- Input text field -->
+      <input
+        [id]="inputId()"
+        [attr.aria-invalid]="ariaInvalid()"
+        [attr.aria-describedby]="describedBy()"
+        role="combobox"
+        aria-autocomplete="list"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="listboxId()"
+        [attr.aria-activedescendant]="activeOptionId()"
+        type="text"
+        [disabled]="disabled()"
+        [readonly]="readonly()"
+        [placeholder]="multiple() && value()?.length > 0 ? '' : placeholder()"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChange($event)"
+        (focus)="onInputFocus()"
+        (keydown)="onKeyDown($event)"
+        class="flex-1 min-w-20 bg-transparent border-0 outline-none placeholder:text-body-subtle font-normal text-heading"
+        [ngClass]="fieldTextClass()"
+      />
 
-    <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
+      <!-- MỘT ô điều khiển, đổi vai theo trạng thái — không xếp cạnh nhau.
          Trước đây nút xoá và `chevron-down` CÙNG hiện: đo /autocomplete ngày
          2026-09-16 đếm 3 phần tử chen trong cụm 44px, cộng spinner khi `loading`
          là bốn. Ô rộng cố định `w-7` để khung không nhảy khi icon đổi vai.
@@ -124,15 +136,15 @@
 
          `ol-select` đã chốt `justify-end` từ lượt trước; đây là lần sửa cho
          hai component khớp nhau. -->
-    <div class="ms-auto flex w-7 shrink-0 items-center justify-end">
-      @if (loading()) {
-        <ol-spinner size="xs" color="brand" />
-      } @else if (
-        (searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) &&
-        !disabled() &&
-        !readonly()
-      ) {
-        <!--
+      <div class="ms-auto flex w-7 shrink-0 items-center justify-end">
+        @if (loading()) {
+          <ol-spinner size="xs" color="brand" />
+        } @else if (
+          (searchQuery() || (multiple() && value()?.length > 0) || (!multiple() && value())) &&
+          !disabled() &&
+          !readonly()
+        ) {
+          <!--
           Nút bọc `size-4` ĐÚNG BẰNG icon, không `size-6`.
 
           `size-6` (24px) bọc SVG 16px thì dư 4px mỗi bên, đẩy icon vào trong:
@@ -143,24 +155,25 @@
           Vùng bấm vẫn đủ lớn nhờ `p-1` ở NGOÀI khung đo: `size-4` + đệm
           không cộng vào bề rộng chiếm chỗ vì nút nằm trong ô `w-7` cố định.
         -->
-        <button
-          type="button"
-          (click)="clearAll($event)"
-          aria-label="Xoá toàn bộ lựa chọn"
-          class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
-        >
-          <ol-icon name="close" size="sm" />
-        </button>
-      } @else {
-        <ol-icon
-          name="chevron-down"
-          size="sm"
-          class="transition-transform"
-          [class.rotate-180]="isOpen()"
-        />
-      }
+          <button
+            type="button"
+            (click)="clearAll($event)"
+            aria-label="Xoá toàn bộ lựa chọn"
+            class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-body-subtle transition-colors hover:text-heading"
+          >
+            <ol-icon name="close" size="sm" />
+          </button>
+        } @else {
+          <ol-icon
+            name="chevron-down"
+            size="sm"
+            class="transition-transform"
+            [class.rotate-180]="isOpen()"
+          />
+        }
+      </div>
     </div>
-  </div>
+  </ol-field-frame>
 
   <!--
     Dropdown Suggestions Menu.

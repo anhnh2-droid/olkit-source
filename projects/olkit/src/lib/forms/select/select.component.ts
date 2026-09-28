@@ -19,6 +19,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { FIELD_PADDING_X, type FieldSize } from '../shared/field-tokens';
 import { OlSpinner } from '../../spinner/spinner.component';
 import { OlOverlayContainer } from '../../shared/services/overlay-container.service';
@@ -120,7 +122,7 @@ let nextSelectId = 0;
 @Component({
   selector: 'ol-select',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon, OlSpinner],
+  imports: [CommonModule, FormsModule, OlIcon, OlSpinner, OlFieldFrame],
   templateUrl: './select.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -161,6 +163,13 @@ export class OlSelect implements ControlValueAccessor {
   readonly disabled = model<boolean>(false);
 
   // ── API mới ──────────────────────────────────────────────────────
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung, nổi lên khi focus, mở danh sách hoặc có
+   * lựa chọn. Đa chọn: nhãn nằm yên ở dòng đầu, nổi lên không đẩy thẻ.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly placeholder = input<string>('Chọn...');
   readonly multiple = input<boolean>(false);
   readonly searchable = input<boolean>(true);

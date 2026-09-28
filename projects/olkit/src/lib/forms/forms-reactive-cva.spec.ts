@@ -177,7 +177,7 @@ describe('forms — tên đọc được và con trỏ khi disabled', () => {
  *
  * Nay 16/21 component trong `forms/` có CVA. Năm cái còn lại KHÔNG cần:
  * `ol-label`, `ol-helper` (chỉ hiển thị), `ol-checkbox-radio-group`,
- * `ol-toggle-group`, `ol-floating-label` (vỏ bố cục, giá trị nằm ở con).
+ * `ol-toggle-group` (vỏ bố cục, giá trị nằm ở con).
  */
 @Component({
   standalone: true,

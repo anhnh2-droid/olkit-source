@@ -18,8 +18,12 @@ import {
   FIELD_HEIGHT,
   FIELD_PADDING_X,
   FIELD_RADIUS,
+  FIELD_STATE,
   FIELD_TEXT,
+  FieldState,
+  FloatingVariant,
 } from '../forms/shared/field-tokens';
+import { OlFieldFrame } from '../forms/shared/field-frame.component';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { OlDatepickerStateService } from './services/datepicker-state.service';
 import { OlDatepickerPopup } from './components/datepicker-popup/datepicker-popup.component';
@@ -33,7 +37,7 @@ let uniqueDatepickerId = 0;
 @Component({
   selector: 'ol-datepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon],
+  imports: [CommonModule, FormsModule, OlDatepickerPopup, OlIcon, OlFieldFrame],
   providers: [
     OlDatepickerStateService,
     {
@@ -76,7 +80,11 @@ let uniqueDatepickerId = 0;
   },
 })
 export class OlDatepicker implements ControlValueAccessor {
-  readonly state = inject(OlDatepickerStateService);
+  /**
+   * Trạng thái lịch (ngày đang xem, khoảng đã chọn…). Tên cũ `state` nhường
+   * cho input `state` (lỗi / thành công) — cùng tên với mọi ô nhập khác.
+   */
+  readonly pickerState = inject(OlDatepickerStateService);
   private readonly hostEl = inject(ElementRef);
 
   /** Id do nơi gọi truyền; trống thì dùng id tự sinh bên dưới. */
@@ -94,6 +102,18 @@ export class OlDatepicker implements ControlValueAccessor {
   readonly value = model<Date | null>(null);
   readonly placeholder = input<string>('Chọn ngày');
   readonly label = input<string>('');
+  /**
+   * Trạng thái hiển thị — lỗi / thành công, cùng thang `FIELD_STATE` với mọi ô
+   * nhập khác. Trước đây datepicker không có (tên `state` bị service chiếm).
+   */
+  readonly state = input<FieldState>('default');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung (sau icon lịch), nổi lên khi focus, mở
+   * lịch hoặc đã có ngày (kể cả chữ đang gõ dở).
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly helperText = input<string>('');
   readonly required = input<boolean>(false);
   /**
@@ -224,17 +244,17 @@ export class OlDatepicker implements ControlValueAccessor {
 
     // Sync external constraints into state
     effect(() => {
-      this.state.minDate.set(this.minDate());
-      this.state.maxDate.set(this.maxDate());
-      this.state.daysDisabled.set(this.daysDisabled());
-      this.state.datesDisabled.set(this.datesDisabled());
-      this.state.datesEnabled.set(this.datesEnabled());
+      this.pickerState.minDate.set(this.minDate());
+      this.pickerState.maxDate.set(this.maxDate());
+      this.pickerState.daysDisabled.set(this.daysDisabled());
+      this.pickerState.datesDisabled.set(this.datesDisabled());
+      this.pickerState.datesEnabled.set(this.datesEnabled());
     });
 
     // Sync value changes to state and input string
     effect(() => {
       const val = this.value();
-      this.state.initSingle(val);
+      this.pickerState.initSingle(val);
       this.inputValue.set(val ? formatDate(val, this.format()) : '');
     });
   }
@@ -261,7 +281,9 @@ export class OlDatepicker implements ControlValueAccessor {
    * Bỏ `py-*`: chiều cao đã cố định thì đệm dọc chỉ ép chữ, giữ `px-*` cho đệm
    * ngang và `ps-*` cho chỗ icon lịch.
    */
-  readonly inputSizeClasses = computed(() => {
+  readonly inputSizeClasses = computed(() => `${this.sizeClasses()} ${FIELD_STATE[this.state()]}`);
+
+  private readonly sizeClasses = computed(() => {
     switch (this.size()) {
       case 'sm':
         // Đệm và cỡ chữ lấy từ bảng chuẩn (`forms/shared/field-tokens.ts`).
@@ -336,7 +358,7 @@ export class OlDatepicker implements ControlValueAccessor {
     if (this.disabled() || this.inline()) return;
     this.isOpen.update((v) => !v);
     if (this.isOpen()) {
-      this.state.initSingle(this.value());
+      this.pickerState.initSingle(this.value());
     } else {
       this.onTouched();
     }
@@ -377,12 +399,12 @@ export class OlDatepicker implements ControlValueAccessor {
       this.value.set(parsed);
       this.onChange(parsed);
       this.emitAllChanges(parsed);
-      this.state.initSingle(parsed);
+      this.pickerState.initSingle(parsed);
     } else if (!val.trim()) {
       this.value.set(null);
       this.onChange(null);
       this.emitAllChanges(null);
-      this.state.initSingle(null);
+      this.pickerState.initSingle(null);
     }
   }
 
@@ -392,7 +414,7 @@ export class OlDatepicker implements ControlValueAccessor {
     this.inputValue.set('');
     this.onChange(null);
     this.emitAllChanges(null);
-    this.state.clear();
+    this.pickerState.clear();
   }
 
   /** Ngắt theo dõi vị trí và trả panel về chỗ cũ. Gọi được nhiều lần. */

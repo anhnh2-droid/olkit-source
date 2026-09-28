@@ -6,7 +6,7 @@ import { OlToggle } from './toggle/toggle.component';
 import { OlRange } from './range/range.component';
 import { OlCheckbox } from './checkbox/checkbox.component';
 import { OlRadio } from './radio/radio.component';
-import { OlFloatingLabel } from './floating-label/floating-label.component';
+import { OlInput } from './input/input.component';
 import { OlAutocomplete } from './autocomplete/autocomplete.component';
 import { OlTimepicker } from './timepicker/timepicker.component';
 import { OlDatepicker } from '../datepicker/datepicker.component';
@@ -36,7 +36,7 @@ import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
     OlRange,
     OlCheckbox,
     OlRadio,
-    OlFloatingLabel,
+    OlInput,
     OlAutocomplete,
     OlTimepicker,
     OlDatepicker,
@@ -47,7 +47,7 @@ import { OlDateRangePicker } from '../datepicker/date-range-picker.component';
     <ol-range [formControl]="c" />
     <ol-checkbox [formControl]="c" />
     <ol-radio [formControl]="c" />
-    <ol-floating-label [formControl]="c" />
+    <ol-input label="Email" [floatingLabel]="true" [formControl]="c" />
     <ol-autocomplete [formControl]="c" />
     <ol-timepicker [formControl]="c" />
     <ol-datepicker [formControl]="c" />
@@ -74,7 +74,7 @@ describe('Forms CVA — control.disable() phải khoá được component', () =
     'ol-range',
     'ol-checkbox',
     'ol-radio',
-    'ol-floating-label',
+    'ol-input',
     'ol-autocomplete',
     'ol-timepicker',
     'ol-datepicker',

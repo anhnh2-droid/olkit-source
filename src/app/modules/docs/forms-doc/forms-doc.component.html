@@ -24,6 +24,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-input
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
     [type]="$any(pgState()['type'])"
     [value]="$any(pgState()['value'])"
     [showAsterisk]="$any(pgState()['showAsterisk'])"
@@ -101,6 +103,29 @@
 </div>
 
 <!-- 1. Bảng Ma Trận Kích Thước & Trạng Thái (Figma Node 3279:34618) -->
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Bật [floatingLabel] để nhãn nằm trong ô và nổi lên khi focus hoặc có chữ. Ba kiểu theo Figma: outlined (Bordered), filled (With background), standard (Default). Ma trận đủ cỡ và trạng thái ở trang /floating-label."
+  [htmlCode]="floatingInputHtml"
+>
+  <div class="grid gap-6 md:grid-cols-2">
+    <ol-input label="Email" placeholder="ten@truong.edu.vn" [floatingLabel]="true" />
+    <ol-input
+      label="Email"
+      placeholder="ten@truong.edu.vn"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+    />
+    <ol-input
+      label="Email"
+      placeholder="ten@truong.edu.vn"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+    />
+    <ol-textarea label="Nhận xét" [rows]="3" [floatingLabel]="true" />
+  </div>
+</app-doc-example>
+
 <app-doc-example
   title="1. Ma Trận Kích Thước & Trạng Thái Nhập Liệu (Figma Specs)"
   description="Bảng ma trận linh kiện Input chuẩn Figma gồm các kích thước (sm 32px, md 40px, lg 48px) x các trạng thái (Placeholder, Đang gõ chữ Focus, Đã nhập đầy đủ, Vô hiệu hóa) kèm Icon trái / phải."

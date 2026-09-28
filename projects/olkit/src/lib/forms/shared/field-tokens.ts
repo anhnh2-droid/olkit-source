@@ -155,3 +155,23 @@ export const FIELD_HELPER_GAP = 'mt-1.5';
 export function fieldSizeClasses(size: FieldSize): string {
   return [FIELD_HEIGHT[size], FIELD_PADDING_X[size], FIELD_TEXT[size], FIELD_RADIUS].join(' ');
 }
+
+// ── Nhãn nổi (floating label) ─────────────────────────────────────────
+
+/**
+ * Ba kiểu nhãn nổi — Figma `ol-floating-label` (#1149:50454) trục `Type`:
+ *
+ * - `outlined` — **Bordered**: viền đủ, nhãn nổi nằm ĐÈ lên viền trên.
+ * - `filled`   — **With background**: nền xám + gạch chân 2px, nhãn nổi thành
+ *                một hàng 20px ở trên, nằm trong nền.
+ * - `standard` — **Default**: chỉ gạch chân 2px, nhãn nổi thành hàng 20px ở trên.
+ */
+export type FloatingVariant = 'outlined' | 'filled' | 'standard';
+
+/**
+ * Vị trí ngang của nhãn KHI NỔI (px) = đệm ngang của ô (`FIELD_PADDING_X`) —
+ * Figma đặt nhãn nổi thẳng mép chữ, kể cả khi có icon đầu (nhãn nổi lên trên
+ * cột icon). Phải là SỐ vì nhãn đặt bằng `style.left`, cùng hệ với vị trí nằm
+ * yên (đo lúc chạy).
+ */
+export const FLOAT_LABEL_START: Record<FieldSize, number> = { sm: 10, base: 12, lg: 14, xl: 16 };

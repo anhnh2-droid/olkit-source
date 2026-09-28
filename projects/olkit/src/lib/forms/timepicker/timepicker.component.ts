@@ -16,6 +16,8 @@ import {
 } from '@angular/core';
 import { OlScrollArea } from '../../scroll-area/scroll-area.component';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FIELD_PADDING_X, FIELD_TEXT } from '../shared/field-tokens';
@@ -45,7 +47,7 @@ export type OlTimepickerAddonType = 'none' | 'left' | 'right';
 @Component({
   selector: 'ol-timepicker',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon],
+  imports: [CommonModule, FormsModule, OlScrollArea, OlIcon, OlFieldFrame],
   templateUrl: './timepicker.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -71,6 +73,13 @@ export class OlTimepicker implements ControlValueAccessor {
    * `aria-labelledby` đã lo — không cần truyền cái này.
    */
   readonly ariaLabel = input<string>('');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung (sau icon đồng hồ), nổi lên khi focus,
+   * mở bảng chọn hoặc đã có giờ. Có addon thì nhãn nằm trong ô, không trùm addon.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
   readonly placeholder = input<string>('00:00');
   readonly format = input<TimepickerFormat>('24h');
   readonly size = input<TimepickerSize>('base');

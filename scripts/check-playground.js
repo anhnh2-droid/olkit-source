@@ -47,6 +47,10 @@ const BO_QUA_TRANG = {
   'tooltip-doc': 'control nhắm directive [olTooltip], không phải input của ol-button',
   'toast-doc': 'toast hiện qua service; control ánh xạ sang ToastConfig',
   'icons-doc': 'trang tra cứu icon, control là bộ lọc chứ không phải input',
+  // Nhãn nổi là CHẾ ĐỘ của tám ô nhập, không phải component riêng. Playground
+  // dựng trên ol-input nhưng chỉ bày các input liên quan nhãn nổi — đủ control
+  // của ol-input nằm ở playground /forms.
+  'floating-label-doc': 'trang tổng nhãn nổi, control chỉ các input liên quan nhãn nổi',
 };
 
 /** Số input còn được phép thiếu control, theo trang. Chỉ được HẠ. */
@@ -56,7 +60,6 @@ const NGUONG = {
   'pagination-doc': 5, // text/totalItems/itemsPerPage là dữ liệu, không phải kiểu tô
   'timepicker-doc': 2, // addonIcon + value: dữ liệu ngoài
   'avatar-doc': 3, // src/status/helper cần dữ liệu thật để thấy khác biệt
-  'floating-label-doc': 4, // autocomplete + prefixVariant/suffixVariant: ca hiếm
   'alert-doc': 1, // headingLevel là ngữ nghĩa trợ năng, không đổi hình
   // Bốn trang dưới cùng lý do với alert-doc: `headingLevel` đổi THẺ h1–h6 chứ
   // không đổi hình, ô điều khiển không cho thấy gì. Bảng API có công bố.

@@ -119,6 +119,11 @@ onCleared(): void {
   this.lookupResult.set('');
 }`;
 
+  readonly floatingInputHtml = `<ol-input label="Email" [floatingLabel]="true" />
+<ol-input label="Email" [floatingLabel]="true" floatingVariant="filled" />
+<ol-input label="Email" [floatingLabel]="true" floatingVariant="standard" />
+<ol-textarea label="Nhận xét" [rows]="3" [floatingLabel]="true" />`;
+
   readonly playgroundControls: PlaygroundControl[] = [
     { name: 'clearable', type: 'boolean', value: false, default: false },
     { name: 'clearAriaLabel', type: 'text', value: 'Xoá nội dung', default: 'Xoá nội dung' },
@@ -151,6 +156,14 @@ onCleared(): void {
     { name: 'showAsterisk', type: 'boolean', value: false, default: false },
     { name: 'labelIcon', type: 'boolean', value: false, default: false },
     { name: 'labelTooltip', type: 'text', value: '', default: '' },
+    { name: 'floatingLabel', type: 'boolean', value: false, default: false },
+    {
+      name: 'floatingVariant',
+      type: 'select',
+      options: ['outlined', 'filled', 'standard'],
+      value: 'outlined',
+      default: 'outlined',
+    },
   ];
 
   /**
@@ -921,9 +934,23 @@ export class MyComponent {
   //   selectionControlsCode · selectionControlsTs
   //     ol-checkbox/ol-radio/ol-toggle/ol-range đều có trang riêng
   //   floatingLabelsCode · floatingLabelsTs
-  //     ol-floating-label có trang riêng /floating-label
+  //     nhãn nổi ([floatingLabel]) có trang tổng /floating-label
 
   readonly inputApiProperties: DocApiProperty[] = [
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
     {
       name: 'value',
       type: 'model<string>',
@@ -1037,6 +1064,20 @@ export class MyComponent {
   ];
 
   readonly textareaApiProperties: DocApiProperty[] = [
+    {
+      name: 'floatingLabel',
+      type: 'input<boolean>',
+      default: 'false',
+      description:
+        'Nhãn nổi: label nằm TRONG khung, nổi lên khi focus, có giá trị, mở bảng chọn hoặc trình duyệt tự điền. Xem trang /floating-label.',
+    },
+    {
+      name: 'floatingVariant',
+      type: "'outlined' | 'filled' | 'standard'",
+      default: "'outlined'",
+      description:
+        'Kiểu nhãn nổi theo Figma: outlined = Bordered (nhãn đè viền) · filled = With background · standard = Default (chỉ gạch chân).',
+    },
     {
       name: 'value',
       type: 'model<string>',

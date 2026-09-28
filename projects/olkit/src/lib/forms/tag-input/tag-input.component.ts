@@ -12,6 +12,8 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OlIcon } from '../../icon/icon.component';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 import { CommonModule } from '@angular/common';
 
 let nextTagInputId = 0;
@@ -27,7 +29,7 @@ export type TagInputSize = 'sm' | 'base' | 'lg' | 'xl';
 @Component({
   selector: 'ol-tag-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, OlIcon],
+  imports: [CommonModule, FormsModule, OlIcon, OlFieldFrame],
   templateUrl: './tag-input.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -68,6 +70,13 @@ export class OlTagInput implements ControlValueAccessor {
   readonly maxTags = input<number | undefined>(undefined);
   readonly id = input<string>('');
   readonly size = input<TagInputSize>('base');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung ở dòng đầu, nổi lên khi focus, đang gõ
+   * hoặc đã có thẻ. Khung giãn nhiều dòng — nhãn nổi không đẩy thẻ.
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
 
   /**
    * Gom chiều cao + padding vào MỘT chuỗi thay vì nhiều `[class.X]`: hai class

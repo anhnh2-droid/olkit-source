@@ -22,6 +22,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-select
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
     [options]="pgOptions"
     [label]="$any(pgState()['label'])"
     [placeholder]="$any(pgState()['placeholder'])"
@@ -87,6 +89,29 @@
     },
   ]"
 />
+
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Nhãn nổi lên khi focus, mở danh sách hoặc đã chọn. Chọn nhiều: nhãn nổi không đẩy thẻ xuống."
+  [htmlCode]="floatingSelectHtml"
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    <ol-select label="Lớp" [options]="floatOptions" [floatingLabel]="true" />
+    <ol-select
+      label="Lớp"
+      [options]="floatOptions"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+    />
+    <ol-select
+      label="Lớp dạy"
+      [options]="floatOptions"
+      [multiple]="true"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+    />
+  </div>
+</app-doc-example>
 
 <app-doc-example
   title="1. Chọn một giá trị"

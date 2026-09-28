@@ -28,7 +28,7 @@ const COMPONENTS = {
   ],
   forms: [
     { name: 'Forms & Input Groups', nodeId: '3279:34618', path: 'input' },
-    { name: 'Floating Label Input', nodeId: '1149:50453', path: 'floating-input' },
+    { name: 'Floating Label Input', nodeId: '1149:50453', path: 'floating-label' },
     { name: 'Checkbox & Radio', nodeId: '1149:54696', path: 'checkbox' },
     { name: 'Toggle Switch', nodeId: '1149:54431', path: 'toggle' },
     { name: 'Range Slider', nodeId: '1149:54339', path: 'slider' },

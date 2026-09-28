@@ -21,6 +21,8 @@
   (stateChange)="pgState.set($event)"
 >
   <ol-autocomplete
+    [floatingLabel]="$any(pgState()['floatingLabel'])"
+    [floatingVariant]="$any(pgState()['floatingVariant'])"
     [groupBy]="$any(pgState()['groupBy'])"
     [options]="pgOptions"
     [labelKey]="$any(pgState()['labelKey'])"
@@ -104,6 +106,28 @@
 </div>
 
 <!-- 1. Single Select & Multi-select (Figma Specs) -->
+<app-doc-example
+  title="Nhãn nổi — floatingLabel"
+  description="Nhãn nằm sau icon kính lúp, nổi lên khi focus, đang gõ, mở danh sách hoặc đã chọn."
+  [htmlCode]="floatingAutocompleteHtml"
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    <ol-autocomplete label="Học sinh" [options]="floatOptions" [floatingLabel]="true" />
+    <ol-autocomplete
+      label="Học sinh"
+      [options]="floatOptions"
+      [floatingLabel]="true"
+      floatingVariant="filled"
+    />
+    <ol-autocomplete
+      label="Học sinh"
+      [options]="floatOptions"
+      [floatingLabel]="true"
+      floatingVariant="standard"
+    />
+  </div>
+</app-doc-example>
+
 <app-doc-example
   title="1. Đơn Chọn & Đa Chọn Dạng Thẻ (Tags / Chips Multi-select)"
   description="Lựa chọn một mục duy nhất hoặc nhiều mục kết hợp, các mục đã chọn tự động chuyển thành thẻ Tag nhỏ gọn có nút xóa nhanh."

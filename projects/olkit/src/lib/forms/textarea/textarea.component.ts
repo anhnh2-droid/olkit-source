@@ -9,6 +9,8 @@ import {
 } from '@angular/core';
 import { OlIcon } from '../../icon/icon.component';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OlFieldFrame } from '../shared/field-frame.component';
+import type { FloatingVariant } from '../shared/field-tokens';
 
 export type TextareaState = 'default' | 'error' | 'success';
 
@@ -17,7 +19,7 @@ let nextTextareaId = 0;
 @Component({
   selector: 'ol-textarea',
   standalone: true,
-  imports: [FormsModule, OlIcon],
+  imports: [FormsModule, OlIcon, OlFieldFrame],
   templateUrl: './textarea.component.html',
   host: {
     // Họ form dùng chung một quy ước: host `block w-full`. Không khai thì thẻ
@@ -69,6 +71,13 @@ export class OlTextarea implements ControlValueAccessor {
   readonly showAsterisk = input<boolean>(false);
   readonly commentBox = input<boolean>(false);
   readonly id = input<string>('');
+  /**
+   * Nhãn nổi: `label` nằm TRONG khung ở dòng đầu, nổi lên khi focus hoặc có
+   * chữ. Không áp cho `commentBox` (thẻ bình luận có bố cục riêng).
+   */
+  readonly floatingLabel = input<boolean>(false);
+  /** Kiểu nhãn nổi — Figma Bordered / With background / Default. */
+  readonly floatingVariant = input<FloatingVariant>('outlined');
 
   readonly submitComment = output<string>();
 
