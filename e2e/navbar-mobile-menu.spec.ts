@@ -53,3 +53,15 @@ for (const route of ['/navbar', '/blocks']) {
     expect(checked).toBeGreaterThan(0);
   });
 }
+
+/** Báo 2026-09-28: "menu mobile phải đè lên nội dung chứ không đẩy nội dung xuống". */
+test('/navbar ví dụ LMS: mở ☰ không đẩy nội dung bên dưới', async ({ page }) => {
+  await page.goto('/navbar', { waitUntil: 'networkidle' });
+  const lms = page.locator('ol-navbar').nth(1);
+  const note = page.getByText('Đang xem:');
+  await lms.scrollIntoViewIfNeeded();
+  const before = (await note.boundingBox())!.y;
+  await lms.locator('button[aria-label="Đóng/Mở menu"]').tap();
+  await expect(lms.locator('[slot=mobile-footer]')).toBeVisible();
+  expect((await note.boundingBox())!.y).toBe(before);
+});

@@ -38,9 +38,9 @@
         Mục menu — MỘT chỗ chiếu duy nhất, dùng cho cả hai bố cục (Angular chỉ
         chiếu một nội dung vào một chỗ). Khung rộng: nằm ngang cạnh logo. Khung
         hẹp: ẩn, trừ khi ☰ đang mở VÀ nơi gọi không khai menu di động riêng —
-        khi đó xuống dòng và xếp dọc. Xem navWrapClasses().
+        khi đó xếp dọc, NỔI dưới thanh (đè nội dung). Xem navWrapClasses().
       -->
-      <div [class]="navWrapClasses()">
+      <div #navWrap [class]="navWrapClasses()">
         <ng-content select="[slot=navigation], [navigation], ol-navbar-item, ol-nav-dropdown" />
       </div>
 

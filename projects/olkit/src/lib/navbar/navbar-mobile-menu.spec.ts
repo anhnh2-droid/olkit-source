@@ -63,7 +63,7 @@ describe('OlNavbar — menu ☰', () => {
     const cls = navWrap().classList;
     expect(cls).not.toContain('hidden');
     expect(cls).toContain('flex-col');
-    expect(cls).toContain('col-span-full');
+    expect(cls).toContain('absolute');
   });
 
   it('không có gì cho panel di động thì panel không vẽ dải trống', async () => {
@@ -93,5 +93,17 @@ describe('OlNavbar — menu ☰', () => {
   it('host giãn hết khung (không co về 0 trong khung flex)', async () => {
     const { el } = await mount(NavOnlyHost);
     expect(el.querySelector('ol-navbar')!.classList).toContain('w-full');
+  });
+
+  /** Báo 2026-09-28: "menu mobile phải đè lên nội dung chứ không đẩy xuống". */
+  it('mở ☰: panel và khối mục xếp dọc đều NỔI (absolute), không nằm trong luồng', async () => {
+    const withLinks = await mount(MobileLinksHost);
+    await withLinks.toggle();
+    const panel = withLinks.el.querySelector('[slot=mobile-links]')!.parentElement!;
+    expect(panel.classList).toContain('absolute');
+
+    const navOnly = await mount(NavOnlyHost);
+    await navOnly.toggle();
+    expect(navOnly.navWrap().classList).toContain('absolute');
   });
 });
